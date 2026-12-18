@@ -683,6 +683,98 @@ def exercise_sandbox_cod(db):
     print("PASS: synthetic COD collection, scoped handover, balanced custody, missing cash, short and excess review")
 
 
+def exercise_return_receipt(db, connect):
+    receive = "SELECT * FROM marketplace.receive_return_into_quarantine(%s,%s,%s,%s,%s,%s)"
+    order, line, customer, seller, sku = db.execute("""SELECT
+        customer_order.id, line.id, customer_order.customer_profile_id,
+        customer_order.seller_organisation_id, line.product_sku_id
+        FROM marketplace.orders customer_order JOIN marketplace.order_lines line ON line.order_id = customer_order.id
+        WHERE customer_order.order_number = 'TEST-4'""").fetchone()
+    source, seller_location, expiry = db.execute("""UPDATE marketplace.inventory_lots
+        SET expires_on = current_date + 30 WHERE lot_code = 'second canonical lot'
+        RETURNING id, inventory_location_id, expires_on""").fetchone()
+    site = db.execute("""SELECT id, organisation_id FROM marketplace.partner_profiles
+        WHERE partner_type='COLLECTION' AND organisation_id <> %s""", (seller,)).fetchone()
+    if site is None:
+        site = db.execute("""INSERT INTO marketplace.partner_profiles (organisation_id, partner_type, capability_status)
+            SELECT id, 'COLLECTION', 'ACTIVE' FROM marketplace.organisations WHERE id <> %s LIMIT 1
+            RETURNING id, organisation_id""", (seller,)).fetchone()
+    partner, custodian = site
+    receiving_location = db.execute("""INSERT INTO marketplace.inventory_locations
+        (organisation_id, location_name, district, location_status)
+        VALUES (%s, 'Synthetic return counter', 'Ujjain', 'ACTIVE') RETURNING id""", (custodian,)).fetchone()[0]
+    assignment = db.execute("""INSERT INTO marketplace.partner_assignments
+        (partner_profile_id, order_id, assignment_type, assignment_status, completed_at)
+        VALUES (%s,%s,'COLLECTION','COMPLETED',clock_timestamp()) RETURNING id""", (partner, order)).fetchone()[0]
+    dispatch = db.execute("""INSERT INTO marketplace.inventory_movements
+        (inventory_lot_id, movement_type, quantity_delta, reference_type, reference_id)
+        VALUES (%s,'DISPATCH',-0.8,'ORDER_LINE',%s) RETURNING id""", (source, line)).fetchone()[0]
+
+    def return_case(approved, status="APPROVED", applicant=customer):
+        return db.execute("""INSERT INTO marketplace.returns
+            (order_id,order_line_id,customer_profile_id,return_reason,return_status,
+             approved_receipt_quantity,approved_receipt_assignment_id)
+            VALUES (%s,%s,%s,'Synthetic damaged item',%s,%s,%s) RETURNING id""",
+            (order, line, applicant, status, approved, assignment if approved is not None else None)).fetchone()[0]
+
+    def request(return_id, quantity):
+        return (return_id, dispatch, assignment, receiving_location, quantity, "a" * 64)
+
+    stock_before = db.execute("SELECT sum(quantity_available) FROM marketplace.inventory_lots").fetchone()
+    refunds_before = db.execute("SELECT count(*) FROM marketplace.refunds").fetchone()
+    assert_rejected(db, receive, request(return_case(None), Decimal("0.5")),
+                    "55000", "return_receipt_not_approved")
+    assert_rejected(db, receive, request(return_case(1, "REQUESTED"), Decimal("0.5")),
+                    "55000", "return_receipt_not_approved")
+    other_customer = db.execute("SELECT id FROM marketplace.customer_profiles WHERE id <> %s", (customer,)).fetchone()[0]
+    assert_rejected(db, receive, request(return_case(1, applicant=other_customer), Decimal("0.5")),
+                    "55000", "return_receipt_not_approved")
+
+    first_id = return_case(Decimal("0.5"))
+    args = request(first_id, Decimal("0.5"))
+    assert_rejected(db, receive, request(first_id, Decimal("0.6")), "55000", "return_receipt_not_approved")
+    assert_rejected(db, receive, request(first_id, Decimal("0.0005")), "22023", "invalid_return_receipt")
+    assert_rejected(db, receive, (first_id, dispatch, assignment, seller_location, *args[4:]),
+                    "55000", "return_receiving_site_ineligible")
+    assert_rejected(db, receive, (first_id, uuid4(), *args[2:]), "55000", "return_dispatch_evidence_missing")
+
+    contender_id = return_case(Decimal("0.4"))
+    with (
+        connect(application_name="return-contender", autocommit=True) as contender,
+        connect(autocommit=True) as monitor,
+        ThreadPoolExecutor(max_workers=1) as executor,
+    ):
+        with db.transaction():
+            received = db.execute(receive, args).fetchone()
+            outcome = executor.submit(assert_rejected, contender, receive, request(contender_id, Decimal("0.4")),
+                                      "55000", "return_quantity_exceeds_dispatch")
+            wait_for_transaction_lock(monitor, outcome, "return-contender")
+        outcome.result(timeout=5)
+
+    assert db.execute(receive, args).fetchone() == received
+    assert_rejected(db, receive, (*args[:4], Decimal("0.4"), args[-1]),
+                    "22023", "conflicting_return_receipt_replay")
+    db.execute(receive, request(contender_id, Decimal("0.3")))
+    assert db.execute("""SELECT organisation_id, product_sku_id, inventory_location_id, lot_status,
+        quantity_available, expires_on, sum(quantity_received) FROM marketplace.inventory_lots
+        WHERE lot_code IN (%s, %s) GROUP BY 1,2,3,4,5,6
+        """, (f"RETURN:{first_id}", f"RETURN:{contender_id}")).fetchall() == [
+        (seller, sku, receiving_location, "QUARANTINE", 0, expiry, Decimal("0.8"))]
+    assert db.execute("""SELECT count(*), sum(quantity_delta) FROM marketplace.inventory_movements
+        WHERE movement_type = 'RETURN' AND reference_id IN (%s,%s)
+        """, (first_id, contender_id)).fetchone() == (2, Decimal("0.8"))
+    assert db.execute("""SELECT count(*) FROM marketplace.returns
+        WHERE id IN (%s,%s) AND return_status = 'RECEIVED'""", (first_id, contender_id)).fetchone() == (2,)
+    assert db.execute("SELECT sum(quantity_available) FROM marketplace.inventory_lots").fetchone() == stock_before
+    assert db.execute("SELECT count(*) FROM marketplace.refunds").fetchone() == refunds_before
+    assert db.execute("SELECT order_status FROM marketplace.orders WHERE id = %s", (order,)).fetchone() == ("DELIVERED",)
+    for role in ("anonymous", "authenticated"):
+        assert db.execute("""SELECT has_table_privilege(%s, 'marketplace.return_receipts', 'select'),
+            has_function_privilege(%s, 'marketplace.receive_return_into_quarantine(uuid,uuid,uuid,uuid,numeric,text)', 'execute')
+            """, (role, role)).fetchone() == (False, False)
+    print("PASS: approved partial return receipts; concurrent dispatch limit; isolated quarantine; no saleable stock or refund change")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -726,6 +818,8 @@ def main():
         exercise_sandbox_settlement(db)
         db.execute((DB_FILES / "proposed" / "0018_sandbox_cod_cash_reconciliation.sql").read_text(encoding="utf-8"))
         exercise_sandbox_cod(db)
+        db.execute((DB_FILES / "proposed" / "0019_return_receipt_quarantine.sql").read_text(encoding="utf-8"))
+        exercise_return_receipt(db, connect)
 
 
 if __name__ == "__main__":

@@ -1,3 +1,9 @@
+## v2.2 M6 local return receipt and quarantine
+
+The disposable PostgreSQL 17 regression received two partial synthetic returns against the same dispatch. A concurrent request waited for the first receipt and failed when its quantity exceeded the remaining dispatched quantity. Exact replay returned the original receipt. Approval, customer, receiving site, and dispatch checks rejected invalid requests. Two return movements led to separate quarantine lots with unchanged source dates and zero saleable stock. Order and refund state stayed independent. This is local database evidence for the [proposed migration](db/proposed/0019_return_receipt_quarantine.sql). Real site handover, disposition and refund acceptance remain open.
+
+---
+
 ## v2.2 M5 local COD reconciliation
 
 The disposable PostgreSQL 17 test matched one synthetic COD handover and retained separate review results for short handover, excess cash and zero collection. It rejected handover before collection, wrong order assignments, the wrong currency or payment provider, a second COD payment on the same order, and a changed replay. Six nonzero custody events produced twelve balanced postings. Client roles could not read postings or execute the recorder. Payment status stayed pending. This is local database evidence for the [proposed migration](db/proposed/0018_sandbox_cod_cash_reconciliation.sql). Actual COD collection, depot controls and customer acceptance remain open.

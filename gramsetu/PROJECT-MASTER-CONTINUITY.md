@@ -143,6 +143,14 @@ The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py
 
 Prior exact head `1b1ccac950babe0a060216e52dd7a90938e0a19d` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50366360666) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50366360381)
 
+### M6 return receipt and quarantine
+
+The [proposed return receipt](marketplace/db/proposed/0019_return_receipt_quarantine.sql) requires an approved quantity and receiving assignment on the same order, a completed pickup or collection at the assigned organisation's active site, and dispatch evidence for the order line. Each accepted receipt creates a new quarantine lot at the receiving site and a return movement. The canonical owner, SKU and source dates carry forward. Available quantity starts at zero. The return becomes received and the order and refund state are independent.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) verified partial receipts, exact and conflicting replay, wrong applicant or receiving site, and missing dispatch evidence. A second case waited on the order lock and could receive only the quantity remaining from that dispatch. It verified the original stock availability, order state and refund count. The migration stays isolated. The next M6 increment is disposition authorization with item-specific checks before any resale or refund handoff.
+
+Prior exact head `05df8fb068506f7fc2fbefb60e71ca34fe6fb575` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50368951431) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50368951438)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026
