@@ -61,8 +61,8 @@ COMMENT ON COLUMN marketplace.public_discovery_catalogue.media_review_state IS
 COMMENT ON COLUMN marketplace.public_discovery_catalogue.orderability_state IS
   'Always NOT_ORDERABLE for discovery seed references.';
 
-INSERT INTO marketplace.schema_migrations(version)
-VALUES ('0008')
-ON CONFLICT (version) DO NOTHING;
+-- The migration runner records version/description/repository_path/git_blob_sha
+-- in marketplace.schema_migrations after applying this file. Its git_blob_sha is
+-- supplied from the committed file object, so it is not self-referential.
 
 COMMIT;
