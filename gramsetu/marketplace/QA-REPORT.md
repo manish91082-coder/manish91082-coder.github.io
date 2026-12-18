@@ -1,3 +1,36 @@
+## Latest exact application-head QA — 18 December 2026
+
+**Tested application SHA:** `dca118a0dc8ade8b480851e499a771b4c2ad6f1c`  
+**PR #47:** OPEN / DRAFT / UNMERGED. Main `1839676b3c22fd730c07df63256f8748e64b4bed` remains unchanged.
+
+### Browser acceptance
+- GitHub Actions run [50235893426](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893426): **196 Chromium desktop/mobile + 6 WebKit = 202 passed, 0 failed**.
+- Artifact [17200252482](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893426/artifacts/17200252482).
+- Neon discovery overlay boundary test: PASS on desktop/mobile. It verifies the staging-only anonymous discovery overlay, exact expected projection and GitHub static fallback; normal public/loopback mode does not activate Neon.
+- Reviewer inbox boundary test: PASS on desktop/mobile. It verifies staging-only display, server-RPC delegation, no direct intake/review-event client writes, and no Neon network on normal public/loopback mode.
+- GitHub Actions Neon API smoke: PASS using the Neon SDK anonymous client. 1,196 unique records, 16 categories, no private or commercial fields, service-only `MP-0030` excluded, all product rows explicitly non-orderable.
+
+### Image normalization
+- Run [50235893302](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893302): **SUCCESS**.
+- Review artifact [17199941484](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893302/artifacts/17199941484).
+- 70 normalized review outputs; 63 source candidates rejected/failed; 1,129 products pending. Product-image manifest remains 66 exact-SKU WebP previews, 1 separate AI concept and no generic/cross-SKU fallback. Rights-cleared 0, human-approved 0, production-eligible 0, publicly published 0.
+
+### Backend and security acceptance
+- Neon development branch has migrations `0001–0010`.
+- Discovery projection exposes only 1,196 public-safe reference rows; raw source seed data and private registration data remain restricted. Orderable public catalogue rows = 0.
+- Actual authenticated-role applicant isolation passed: a synthetic applicant saw exactly their own intake and no reviewer events.
+- Synthetic VERIFIER positive/negative matrix passed: reviewer-only queue, state transitions, evidence-category allowlist, idempotent retry, non-reviewer denial and direct review-table-write denial.
+- Review tests used temporary synthetic identities and a temporary VERIFIER role. Synthetic users, intake, reviewer events, audit events and role were removed. Baseline after cleanup: 1 preserved owner QA PRODUCER/SUBMITTED intake, 0 review events, 0 platform roles, 1 original submission audit event, 2 original Auth users.
+- Existing owner QA intake `865cbc39-0a74-457d-9475-097468697d76` is preserved. No organisation, producer/seller profile, listing, authorised price, stock or order was created by reviewer actions.
+
+### Deployment and remaining acceptance
+- Exact tested code deployment `dpl_FBZUm3uYv5ZEmoV1oxb4S5JSq9J4` was READY. Stable feature-preview alias: https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/ .
+- Reviewer UI remains staging-only. No real reviewer role has been assigned; an account without an authorised role is deliberately denied.
+- Owner current-host applicant/session acceptance, explicit reviewer authorisation, physical Android/iOS, TalkBack/VoiceOver, Hindi/Devanagari, focus/contrast/task clarity and independent image-rights clearance remain outstanding.
+- `production_ready=false`; PR #47 remains draft/unmerged; production `main` and production Neon were not touched.
+
+---
+
 ## Latest exact-head QA and Preview checkpoint — 18 December 2026
 
 **Tested application code SHA:** `60d9a1224a5a61d483bb0fe38808a173fd6ebe3a` · PR #47 remains OPEN / DRAFT / UNMERGED. Main `1839676b3c22fd730c07df63256f8748e64b4bed` is unchanged.
