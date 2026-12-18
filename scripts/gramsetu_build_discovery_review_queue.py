@@ -3,8 +3,10 @@
 
 import argparse
 import json
+import re
 import unicodedata
 from collections import Counter, defaultdict
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -28,7 +30,48 @@ def source_locator(value):
     return None
 
 
-def build_review_queue(master_path, registry_path, catalogue_path):
+def load_geographic_evidence(path, master, registry, locators):
+    evidence = json.loads(path.read_text(encoding="utf-8"))
+    if evidence["schema_version"] != "gramsetu-discovery-evidence/1.0":
+        raise ValueError("Unsupported geographic evidence format")
+    districts = {row["code"] for row in master["districts"]}
+    villages = {row["lgd_village_code"]: row for row in registry["villages"]}
+    collections = {"VILLAGE", "MP_FOOD", "MP_ARTS_HANDLOOM"}
+    seen = set()
+    for row in evidence["records"]:
+        ref = row["reference_id"]
+        district = row["lgd_district_code"]
+        village = row.get("lgd_village_code")
+        url = row["source_url"]
+        if ref not in locators or district not in districts:
+            raise ValueError(f"{ref}: evidence needs a known product reference and MP district")
+        if not source_locator(url) or not re.fullmatch("[0-9a-f]{64}", row["snapshot_sha256"]):
+            raise ValueError(f"{ref}: evidence needs an HTTP(S) source and snapshot SHA-256")
+        date.fromisoformat(row["observed_on"])
+        if not row["activity"].strip() or not row["observation"].strip():
+            raise ValueError(f"{ref}: evidence needs an activity and observation")
+        candidates = row["candidate_collections"]
+        if not candidates or len(set(candidates)) != len(candidates) or set(candidates) - collections:
+            raise ValueError(f"{ref}: invalid candidate collections")
+        if village is not None:
+            geographic_row = villages.get(village)
+            if (
+                geographic_row is None
+                or geographic_row["district_code"] != district
+                or geographic_row["lgd_category"] != "Rural"
+                or geographic_row["mapping_issues"]
+            ):
+                raise ValueError(f"{ref}: village code must match a rural LGD row in the recorded district without mapping exceptions")
+        elif "VILLAGE" in candidates:
+            raise ValueError(f"{ref}: Village collection evidence needs an exact LGD village code")
+        identity = (ref, district, village, url)
+        if identity in seen:
+            raise ValueError(f"{ref}: duplicate geographic evidence")
+        seen.add(identity)
+    return evidence["records"]
+
+
+def build_review_queue(master_path, registry_path, catalogue_path, evidence_path=None):
     master, registry, catalogue = (
         json.loads(path.read_text(encoding="utf-8"))
         for path in (master_path, registry_path, catalogue_path)
@@ -75,12 +118,16 @@ def build_review_queue(master_path, registry_path, catalogue_path):
         {"lgd_village_code": row["lgd_village_code"], "issues": row["mapping_issues"]}
         for row in registry["villages"] if row["mapping_issues"]
     ]
+    evidence = load_geographic_evidence(evidence_path, master, registry, locators) if evidence_path else []
+    inputs = [master_path, registry_path, catalogue_path]
+    if evidence_path:
+        inputs.append(evidence_path)
     return {
-        "schema_version": "gramsetu-mp-discovery-review/1.0",
+        "schema_version": "gramsetu-mp-discovery-review/1.1",
         "snapshot": {
             "state_code": STATE_CODE,
             "source_date": registry["snapshot"]["source_date"],
-            "inputs": [provenance(path) for path in (master_path, registry_path, catalogue_path)],
+            "inputs": [provenance(path) for path in inputs],
         },
         "summary": {
             "catalogue_references": len(records),
@@ -89,8 +136,11 @@ def build_review_queue(master_path, registry_path, catalogue_path):
             "location_states": dict(Counter(row["location_status"] for row in reviews)),
             "source_states": dict(Counter(row["source_status"] for row in reviews)),
             "lgd_mapping_review_needed": len(mapping_exceptions),
+            "geographic_evidence_records": len(evidence),
+            "village_activity_records": sum(row.get("lgd_village_code") is not None for row in evidence),
             "discovery_reviews_completed": 0,
         },
+        "geographic_evidence_records": evidence,
         "lgd_mapping_exceptions": mapping_exceptions,
         "product_leads": reviews,
     }
@@ -101,11 +151,12 @@ def main():
     parser.add_argument("--master", type=Path, required=True)
     parser.add_argument("--village-register", type=Path, required=True)
     parser.add_argument("--catalogue", type=Path, required=True)
+    parser.add_argument("--evidence", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
     try:
-        report = build_review_queue(args.master, args.village_register, args.catalogue)
+        report = build_review_queue(args.master, args.village_register, args.catalogue, args.evidence)
         write_new_json(report, args.output)
     except (ValueError, FileExistsError) as error:
         parser.error(str(error))
