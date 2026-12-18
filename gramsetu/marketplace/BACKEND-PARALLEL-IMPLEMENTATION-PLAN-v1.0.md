@@ -1,3 +1,30 @@
+## Staging execution update — 18 December 2026
+
+### Exact deployed application
+- Application code head `60d9a1224a5a61d483bb0fe38808a173fd6ebe3a`; PR #47 open/draft/unmerged; main remains `1839676b3c22fd730c07df63256f8748e64b4bed`.
+- Browser QA run [50216517479](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50216517479) passed **192 Chromium desktop/mobile + 6 WebKit = 198**.
+- Image normalization run [50216517478](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50216517478) succeeded.
+- Vercel exact-head deployment `dpl_BFqdemSrurxHCv8Rd1ZrbxBqLiE8` is READY. Deployed HTML, `backend.js`, `experience.js` and image manifest each returned HTTP 200.
+- Exact deployment host: https://gramsetu-marketplace-preview-d6q6ih3qa-manish91082-1603.vercel.app. The previous stable-looking alias still maps to old code SHA `91f1bc28ea3a029734515fd0063393c38fceeb87`; do not use it for latest-head QA.
+
+### Native Neon Auth and API configuration
+- Backend source uses Neon Better Auth native `signUp.email()`, `emailOtp.verifyEmail()`, `signIn.email()` and native session pair. The old Supabase compatibility adapter and generic `verifyOtp()` signup mapping are absent from the current branch source.
+- Development branch: `wild-glitter-21378769 / br-fancy-credit-bitdm3xt`; migrations 0001–0007 applied. Email OTP and mandatory verification active; shared Neon provider sender `auth@mail.myneon.app`.
+- Exact Preview origin added to Neon Better Auth trusted origins and Data API CORS allowlist. No wildcard.
+- Final Data API configuration verified: `db_schemas=["marketplace","public"]`, `db_anon_role="anonymous"`, `db_max_rows=100`, aggregates enabled, `jwt_role_claim_key="$.role"`, OpenAPI disabled, exact allowed-origin list only.
+- **Operational warning:** a CORS-only `update_data_api` call caused the API to return `db_schemas=["public"]`; this was immediately repaired by explicitly resubmitting the complete known settings and re-reading the config. Future Data API updates must preserve the full settings object, not just CORS.
+- Security verified by SQL: both intake tables RLS + FORCE RLS; anonymous SELECT/INSERT and anonymous RPC EXECUTE denied; authenticated direct INSERT denied; authenticated SELECT and authenticated narrow RPC EXECUTE allowed.
+- One previously recorded owner QA Producer submission remains: 1 intake row, 1 unique idempotency key, consent snapshot present, 1 audit event, verified applicant Auth user, no sensitive fields recorded per prior verification. Review-event table currently 0. Do not create a duplicate or mutate the row.
+- Auth directory: 2 users, 1 verified. Auth logs returned no event records; absence of logs is not evidence of delivery failure. The shared-provider administrative test-mail endpoint is not a valid test of the shared sender.
+
+### Remaining backend acceptance
+1. Owner verifies the current exact Preview using the staging URL in `CONTINUE-PROMPT.md`; credentials and OTP remain browser-only.
+2. Verify current-head applicant-only status list and reload/session restore/sign-out invalidation without re-submitting the existing QA row.
+3. Reviewer workflow is blocked until an authorised reviewer role is explicitly provisioned; do not self-assign or broaden grants.
+4. Re-run the exact-host authenticated acceptance after owner action. No production Neon, real KYC files, listing activation or transaction path.
+
+---
+
 # GramSetu Parallel Backend Implementation Plan v1.0
 
 **Date:** 17 December 2026  
