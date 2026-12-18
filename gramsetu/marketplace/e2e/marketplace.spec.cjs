@@ -1940,6 +1940,13 @@ async function fillRegistrationStep(form, step) {
     if (await control.getAttribute("name") === "pincode") {
       await control.fill("456001");
     } else if (tag === "select") {
+      const name = await control.getAttribute("name");
+      const isMpDistrict = await control.getAttribute("data-gs-mp-district");
+      const currentValue = await control.inputValue();
+      if (isMpDistrict && currentValue) continue;
+      if (["block_or_tehsil","subdistrict","requested_block","requested_subdistrict"].includes(name)) {
+        await expect.poll(async () => control.locator("option").count()).toBeGreaterThan(1);
+      }
       await control.selectOption({ index: 1 });
     } else if (tag === "textarea") {
       await control.fill("डेमो विवरण: वास्तविक आवेदन डेटा नहीं");
@@ -1953,6 +1960,13 @@ async function fillRegistrationStep(form, step) {
       await control.fill("डेमो आवेदक");
     }
   }
+}
+
+async function advanceRegistrationStep(form, step) {
+  await expect(form).toHaveAttribute("data-current-step", String(step));
+  await fillRegistrationStep(form, step);
+  await form.locator("[data-gs-reg-next]").click();
+  await expect(form).toHaveAttribute("data-current-step", String(step + 1));
 }
 
 async function completeRegistration(page, type, route) {
@@ -2053,6 +2067,9 @@ test("public application waits for the official MP master and populates Ujjain b
 
   const form = page.locator('form[data-gs-registration="partner"]');
   await expect(form).toBeVisible({ timeout:15000 });
+  await advanceRegistrationStep(form, 1);
+  await advanceRegistrationStep(form, 2);
+  await expect(form).toHaveAttribute("data-current-step", "3");
   const district = form.locator('[name="district"]');
   await expect(district).toHaveValue("Ujjain");
   const blocks = form.locator('[name="block_or_tehsil"]');
@@ -2358,9 +2375,10 @@ test("local partner can select multiple vehicle types and preserves an array in 
   await page.evaluate(() => { location.hash = "#/apply/partner"; });
   const form = page.locator('form[data-gs-registration="partner"]');
   for (const step of [1, 2, 3]) {
-    await fillRegistrationStep(form, step);
-    await form.locator("[data-gs-reg-next]").click();
+    await advanceRegistrationStep(form, step);
   }
+  await expect(form).toHaveAttribute("data-current-step", "4");
+  await expect(form.locator('[data-gs-reg-step-panel="4"]')).toBeVisible();
   await fillRegistrationStep(form, 4);
   const group = form.locator('[data-gs-reg-choice-group="vehicle_types"]');
   await group.locator('input[value="BICYCLE"]').check();
@@ -2376,8 +2394,7 @@ test("franchise PINCODE territory requires requested PIN Codes only when selecte
   await page.evaluate(() => { location.hash = "#/apply/franchise"; });
   const form = page.locator('form[data-gs-registration="franchise"]');
   for (const step of [1, 2, 3]) {
-    await fillRegistrationStep(form, step);
-    await form.locator("[data-gs-reg-next]").click();
+    await advanceRegistrationStep(form, step);
   }
   const territory = form.locator('[name="territory_type"]');
   const requestedPincodes = form.locator('[name="requested_pincodes"]');
@@ -2395,12 +2412,10 @@ test("service district search preserves selected districts", async ({ page }) =>
   await page.evaluate(() => { location.hash = "#/apply/partner"; });
   const form = page.locator('form[data-gs-registration="partner"]');
   await expect(form).toBeVisible();
-  await fillRegistrationStep(form, 1);
-  await form.locator("[data-gs-reg-next]").click();
-  await fillRegistrationStep(form, 2);
-  await form.locator("[data-gs-reg-next]").click();
-  await fillRegistrationStep(form, 3);
-  await form.locator("[data-gs-reg-next]").click();
+  await advanceRegistrationStep(form, 1);
+  await advanceRegistrationStep(form, 2);
+  await advanceRegistrationStep(form, 3);
+  await expect(form).toHaveAttribute("data-current-step", "4");
   const group = form.locator('[data-gs-reg-choice-group="service_districts"]');
   await expect(group.locator("[data-gs-reg-district-option]")).toHaveCount(55);
   await group.locator("[data-gs-reg-district-search]").fill("Ujjain");

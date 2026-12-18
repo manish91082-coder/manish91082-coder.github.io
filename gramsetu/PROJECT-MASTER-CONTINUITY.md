@@ -1850,3 +1850,18 @@ Fix:
 - Added Playwright regression that deliberately delays the MP master request, verifies the wizard is not rendered while pending, then confirms the six Ujjain block options and a successful block selection.
 
 This preserves the applicant's previously submitted Neon record and only fixes future registration rendering. It does not relax required-field validation or permit free-text/unchecked administrative geography.
+
+
+## MP master gate E2E step-visibility correction — 18 December 2026
+
+Browser run `50132986213` on exact feature head `465d41a4b68e0e7bcbca1145a5824622d27b7ce3` failed in two test cases after the MP administrative-master gate was added. The failure logs show Playwright attempted to select the Partner `block_or_tehsil` control and the Partner step-4 vehicle checkbox while their wizard panels were hidden. The application correctly keeps steps 2–5 hidden until the applicant advances.
+
+Corrections committed to the test suite:
+- Added `advanceRegistrationStep(form, step)`, which verifies the visible step before filling and asserts that the Next action actually advances to the next step.
+- The delayed MP master regression now completes steps 1 and 2 before checking the step-3 Ujjain district/block/sub-district controls.
+- The generic form filler preserves the preselected valid Ujjain district rather than changing it to the alphabetically first district during the same fill cycle as dependent child selectors.
+- Dependent LGD child selectors wait until their official option list is populated before selecting.
+- Partner vehicle-type and service-district tests now assert step transitions and visibility before interacting with step-4 controls.
+- These changes are in the E2E harness only; no production application code, database row, access policy, user session, application status or image asset is mutated by this correction.
+
+The MP master data remains 55 districts, 313 blocks and 445 sub-districts; Ujjain's six block options remain Badnagar, Ghatiya, Khacharod, Mahidpur, Tarana and Ujjain. Browser rerun is pending on the new exact feature head. Image normalizer run `50132986166` succeeded. Production remains untouched; PR #47 remains draft/unmerged and `production_ready=false`.

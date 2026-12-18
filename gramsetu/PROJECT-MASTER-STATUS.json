@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.61",
-  "status_date": "2026-12-17",
-  "overall_status": "PRODUCER_INTAKE_DB_VERIFIED; DRAFT_AUTOSAVE_AND_STATUS_PANEL_CODE_PRESENT; ACCOUNT_SWITCH_CACHE_FENCE_PRESENT; MP_MASTER_REGISTRATION_GATE_FIX_COMMITTED_QA_PENDING; PRIOR_BROWSER_RUN_SUCCESS_WITH_ONE_RETRIED_MOBILE_TEST; IMAGE_QA_SUCCESS; PRODUCTION_READY_FALSE",
+  "status_version": "0.5.62",
+  "status_date": "2026-12-18",
+  "overall_status": "PRODUCER_STAGING_INTAKE_DB_VERIFIED; APPLICANT_STATUS_READER_AND_SESSION_CACHE_FENCE_COMMITTED; MP_MASTER_GATE_COMMITTED; MP_STEP_VISIBILITY_TEST_FIX_COMMITTED_QA_PENDING; IMAGE_QA_SUCCESS; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -371,11 +371,11 @@
     "102 existing Neon media-assets remain preview-only with rights_status=PENDING_REVIEW; 34 carry seller_photo_verified=true but this is not rights clearance. Rights PASS count is zero; production approval remains zero."
   ],
   "next_execution": [
-    "Run exact-head browser QA including the delayed MP master and Ujjain block-selector regression, all five registration-type matrix, autosave/status panel and account-switch cache fences.",
-    "Run image-normalization review for exact same head.",
-    "When exact-head tests pass, deploy exact tested SHA and verify stable staging alias and all page/JS/CSS/backend responses.",
-    "Preserve the existing single Producer staging intake; no resubmit or status change.",
-    "Keep PR #47 draft/unmerged, production main/Neon untouched and production_ready=false."
+    "Run Browser QA on the new exact head; inspect any remaining failure context and correct only the actual cause.",
+    "Verify exact-head image normalization remains successful and the 66 existing exact-SKU staging previews are unchanged.",
+    "After browser QA passes, verify the stable Vercel alias points at the tested head and fetch HTTP 200 for index.html, backend.js, experience.js, experience.css, mp-administrative-master-v1.json and registration-payload.schema.json.",
+    "Run an authenticated read-only applicant status check in the existing owner staging session; the submitted reference remains one PRODUCER/SUBMITTED intake and must not be resubmitted or altered.",
+    "Keep operations review unavailable until an authorized reviewer role is deliberately provisioned; keep production main/Neon unchanged, PR #47 draft, and production_ready=false."
   ],
   "decisions": [
     {
@@ -1652,13 +1652,13 @@
       "live_pages_critical_path": "28_OF_28_PASSED"
     }
   },
-  "last_updated": "2026-12-18T01:30:00Z",
+  "last_updated": "2026-12-18T03:25:00Z",
   "next": [
-    "Run exact-head browser QA including the delayed MP master and Ujjain block-selector regression, all five registration-type matrix, autosave/status panel and account-switch cache fences.",
-    "Run image-normalization review for exact same head.",
-    "When exact-head tests pass, deploy exact tested SHA and verify stable staging alias and all page/JS/CSS/backend responses.",
-    "Preserve the existing single Producer staging intake; no resubmit or status change.",
-    "Keep PR #47 draft/unmerged, production main/Neon untouched and production_ready=false."
+    "Run Browser QA on the new exact head; inspect any remaining failure context and correct only the actual cause.",
+    "Verify exact-head image normalization remains successful and the 66 existing exact-SKU staging previews are unchanged.",
+    "After browser QA passes, verify the stable Vercel alias points at the tested head and fetch HTTP 200 for index.html, backend.js, experience.js, experience.css, mp-administrative-master-v1.json and registration-payload.schema.json.",
+    "Run an authenticated read-only applicant status check in the existing owner staging session; the submitted reference remains one PRODUCER/SUBMITTED intake and must not be resubmitted or altered.",
+    "Keep operations review unavailable until an authorized reviewer role is deliberately provisioned; keep production main/Neon unchanged, PR #47 draft, and production_ready=false."
   ],
   "pending_frontend_release": {
     "pr": 15,
@@ -2352,7 +2352,7 @@
       "artifact_id": 17071046949
     }
   },
-  "last_updated_at": "2026-12-18T01:30:00Z",
+  "last_updated_at": "2026-12-18T03:25:00Z",
   "neon_asset_governance_audit": {
     "observed_on": "2026-12-17",
     "project_id": "wild-glitter-21378769",
@@ -2507,8 +2507,8 @@
       "authenticated_owner_browser_login": "SUCCESS",
       "neon_active_verified_session": "CONFIRMED_READ_ONLY",
       "fictional_registration_e2e": "PENDING_OWNER_SUBMISSION",
-      "latest_feature_browser_run": 50120227845,
-      "latest_feature_browser_status": "IN_PROGRESS_NO_FAILURE_REPORTED",
+      "latest_feature_browser_run": 50132986213,
+      "latest_feature_browser_status": "FAILURE_TWO_CASES_HIDDEN_WIZARD_STEPS_INTERACTED_WITHOUT_ADVANCING",
       "latest_feature_browser_conclusion": null,
       "latest_feature_browser_tested_sha": "91f1bc28ea3a029734515fd0063393c38fceeb87",
       "latest_feature_image_normalization_run": 50120227829,
@@ -2532,7 +2532,11 @@
       "previous_hardening_browser_status": "SUCCESS_WITH_ONE_RETRIED_MOBILE_MATRIX_TEST",
       "previous_hardening_image_run": 50130639400,
       "previous_hardening_image_status": "SUCCESS",
-      "mp_master_gate": "COMMITTED_QA_PENDING"
+      "mp_master_gate": "COMMITTED_QA_PENDING",
+      "latest_feature_image_run": 50132986166,
+      "latest_feature_image_status": "SUCCESS",
+      "mp_gate_step_visibility_fix": "COMMITTED_QA_PENDING",
+      "next_browser_run": "TRIGGER_ON_NEW_EXACT_HEAD"
     },
     "preview": {
       "provider": "Vercel",
@@ -2816,7 +2820,6 @@
     },
     "mp_registration_master_gate": {
       "state": "COMMITTED_QA_PENDING",
-      "root_cause": "Public wizard cached render key before MP administrative master loaded; later master arrival did not trigger rerender",
       "master_version": "gramsetu-mp-administrative-master/1.0",
       "master_summary": {
         "districts": 55,
@@ -2833,8 +2836,10 @@
         "Ujjain"
       ],
       "behavior": "WAIT_FOR_VALIDATED_MASTER; FAIL_CLOSED_WITH_RETRY_IF_UNAVAILABLE",
-      "regression_test": "public application waits for the official MP master and populates Ujjain block choices"
-    }
+      "regression_test": "public application waits for official MP master and populates Ujjain block choices",
+      "test_fix": "ADVANCE_VISIBLE_STEPS_1_AND_2_BEFORE_STEP_3_BLOCK_SELECT; EXPLICIT_STEP_TRANSITION_ASSERTIONS"
+    },
+    "feature_head_before_step_visibility_test_fix": "465d41a4b68e0e7bcbca1145a5824622d27b7ce3"
   },
   "owner_execution_override": {
     "date": "2026-12-17",
