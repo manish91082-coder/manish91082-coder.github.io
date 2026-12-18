@@ -3467,6 +3467,11 @@ test("Producer product-family draft and Seller review share one stable catalogue
   // A Producer edit after Seller review invalidates the Seller disposition and rewinds Operations.
   await producerEditor.locator("#gs-producer-draft-specifications").fill("Updated proposed grade and handling specification; review must be repeated.");
   await producerEditor.locator('[data-gs-action="ws-shared-draft-save"]').click();
+  await expect.poll(async () => page.evaluate(() => {
+    const journey = JSON.parse(sessionStorage.getItem("gramsetu.cross-role-demo-journey.v1") || "null");
+    return journey && journey.stage;
+  }), { timeout: 10000, message: "Producer edit must persist the journey rewind before the stored state is inspected." })
+    .toBe("PRODUCER_DRAFT_PREVIEW");
   const afterProducerEdit = await page.evaluate(() => JSON.parse(sessionStorage.getItem("gramsetu.cross-role-demo-journey.v1") || "null"));
   expect(afterProducerEdit.stage).toBe("PRODUCER_DRAFT_PREVIEW");
   expect(afterProducerEdit.product_drafts[0].seller_review.status).toBe("PENDING_SELLER_REVIEW");
