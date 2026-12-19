@@ -2,6 +2,7 @@ import "./app.js";
 import { mountAssistedRequest } from "./assisted-request.js";
 import { assistedIntakeFixtureEnabled, mountAssistedIntakeFixture } from "./assisted-intake-fixture.js";
 import { supportTriageFixtureEnabled, mountSupportTriageFixture } from "./support-triage-fixture.js";
+import { transferReconciliationFixtureEnabled, mountTransferReconciliationFixture } from "./transfer-reconciliation-fixture.js";
 import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministrativeMaster, initializeRegistrationDefaults } from "./registrations.js";
 import { isBackendStagingEnabled, listMyRegistrationIntakes, listPublicDiscoveryCatalogue, listRegistrationReviewQueueStaging, reviewRegistrationStaging } from "./backend.js";
 
@@ -2309,6 +2310,10 @@ function renderRoleDemo(role,sub,district,region,recs) {
     if (assistedIntakeFixtureEnabled() && ((role === "partner" && sub === "tasks") || (role === "customer" && sub === "support"))) {
       out += '<section data-gs-assisted-intake-fixture></section>';
     }
+    if (transferReconciliationFixtureEnabled() &&
+        ((role === "partner" && sub === "deliveries") || (role === "franchise" && sub === "operations"))) {
+      out += '<section data-gs-transfer-reconciliation-fixture></section>';
+    }
     if (role === "ops" && sub === "orders" && supportTriageFixtureEnabled()) {
       out += '<section data-gs-support-triage-fixture></section>';
     }
@@ -2922,6 +2927,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var existingAssistedRequest = existing && existing.querySelector("[data-gs-assisted-request]");
     var existingAssistedFixture = existing && existing.querySelector("[data-gs-assisted-intake-fixture]");
     var existingSupportFixture = existing && existing.querySelector("[data-gs-support-triage-fixture]");
+    var existingTransferFixture = existing && existing.querySelector("[data-gs-transfer-reconciliation-fixture]");
     var assistedRequestFocus = existingAssistedRequest && existingAssistedRequest.contains(document.activeElement)
       ? document.activeElement : null;
     if (existing) existing.remove();
@@ -2982,7 +2988,14 @@ function renderRoleDemo(role,sub,district,region,recs) {
     }
     var supportFixture = host.querySelector("[data-gs-support-triage-fixture]");
     if (supportFixture && existingSupportFixture) supportFixture.replaceWith(existingSupportFixture);
+    var transferFixture = host.querySelector("[data-gs-transfer-reconciliation-fixture]");
+    var preserveTransfer = transferFixture && existingTransferFixture?.dataset.fixtureContext === role + ":" + sub;
+    if (preserveTransfer) transferFixture.replaceWith(existingTransferFixture);
     content.appendChild(host);
+    if (transferFixture && !preserveTransfer) {
+      transferFixture.dataset.fixtureContext = role + ":" + sub;
+      mountTransferReconciliationFixture(transferFixture);
+    }
     if (supportFixture && !existingSupportFixture) mountSupportTriageFixture(supportFixture);
     if (assistedRequestFocus && assistedRequestFocus.isConnected) assistedRequestFocus.focus({ preventScroll: true });
     initializeMpSelectors(host);
@@ -3064,6 +3077,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
   window.addEventListener("gramsetu:staging-session-changed", function(){
     document.querySelector("[data-gs-assisted-intake-fixture]")?.remove();
     document.querySelector("[data-gs-support-triage-fixture]")?.remove();
+    document.querySelector("[data-gs-transfer-reconciliation-fixture]")?.remove();
     state.stagingApplicationsRequestToken = (Number(state.stagingApplicationsRequestToken) || 0) + 1;
     state.stagingApplications = [];
     state.stagingApplicationsUserId = "";

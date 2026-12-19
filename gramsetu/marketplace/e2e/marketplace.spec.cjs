@@ -4446,3 +4446,99 @@ test("Hindi Operations shows synthetic notification escalation reasons without s
   await expect(fixture.getByRole("status")).toHaveText("यह कतार केवल अधिकृत सहायता खाते के लिए है।");
   expect(methods.every(name => ["session","support_triage_queue","support_notification_simulation_review_queue"].includes(name))).toBe(true);
 });
+
+test("local transfer reconciliation hides obsolete rows and separates assigned sites", async ({ page }) => {
+  const siteA = "1e6cd59a-ed05-4476-8faf-aa1b36b3e1e4";
+  const siteB = "2e6cd59a-ed05-4476-8faf-aa1b36b3e1e4";
+  let activeSites = [{ location_id: siteA, location_name: "उज्जैन परीक्षण केंद्र" }];
+  let releaseOld;
+  let resolveStarted;
+  const started = new Promise(resolve => { resolveStarted = resolve; });
+  const hold = new Promise(resolve => { releaseOld = resolve; });
+  let count = 0;
+  await page.route("**/__transfer_reconciliation_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").pop();
+    if (name === "list_assigned_reconciliation_sites") return route.fulfill({ json: activeSites });
+    expect(name).toBe("read_inventory_transfer_reconciliation");
+    const args = route.request().postDataJSON();
+    const read = count++;
+    expect(args).toEqual({ p_location_id: read < 2 ? siteA : siteB, p_dispatch_day: "2026-12-18", p_limit: 50 });
+    if (read === 2) return route.fulfill({ status: 403, json: {} });
+    if (read === 1) {
+      resolveStarted();
+      await hold;
+    }
+    return route.fulfill({ json: [{
+      transfer_id: read === 0 ? "verified-demo-transfer" : "old-session-transfer", product_sku_id: "TEST-SKU-1",
+      dispatched_at: "2026-12-18T12:00:00Z", direction: "INBOUND", receipt_status: "SHORT", dispatched_quantity: 2,
+      received_quantity: 1, quarantined_at_receipt_quantity: 1, missing_quantity: 1, in_transit_quantity: 0
+    }] });
+  });
+
+  await page.goto("./?gs_transfer_reconciliation=fixture#/workspace/partner/deliveries");
+  const panel = page.locator("[data-gs-transfer-reconciliation-fixture]");
+  await expect(panel.getByLabel("अपना केंद्र")).toHaveValue(siteA);
+  await panel.getByLabel("भेजने की तारीख").fill("2026-12-18");
+  await panel.getByRole("button", { name: "मिलान देखें" }).click();
+  const transferRow = panel.getByText("verified-demo-transfer", { exact: false });
+  await expect(transferRow).toContainText("SKU TEST-SKU-1");
+  await expect(transferRow).toContainText("कम मिला · रवाना 2 · मिला 1 · प्राप्ति पर अलग 1 · गायब 1 · रास्ते में 0");
+  await panel.getByRole("button", { name: "मिलान देखें" }).click();
+  await started;
+  const oldResponse = page.waitForResponse(response => response.url().endsWith("/read_inventory_transfer_reconciliation") && response.ok());
+  try {
+    activeSites = [{ location_id: siteB, location_name: "इंदौर परीक्षण केंद्र" }];
+    await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(panel.getByLabel("अपना केंद्र")).toHaveValue(siteB);
+    await panel.getByLabel("भेजने की तारीख").fill("2026-12-18");
+    await panel.getByRole("button", { name: "मिलान देखें" }).click();
+    await expect(panel.getByRole("status")).toHaveText("इस खाते को केंद्र का मिलान देखने की अनुमति नहीं है।");
+  } finally {
+    releaseOld();
+  }
+  await (await oldResponse).finished();
+  await expect(panel.getByText("old-session-transfer", { exact: false })).toHaveCount(0);
+  await expect(panel.getByRole("status")).toHaveText("इस खाते को केंद्र का मिलान देखने की अनुमति नहीं है।");
+});
+
+test("local transfer reconciliation pages through the assigned franchise site's records", async ({ page }) => {
+  const site = "4e6cd59a-ed05-4476-8faf-aa1b36b3e1e4";
+  const dispatched = "2026-12-18T12:00:00Z";
+  const tab = "/workspace/franchise/operations";
+  const requests = [];
+  await page.route("**/__transfer_reconciliation_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").pop();
+    if (name === "list_assigned_reconciliation_sites") {
+      return route.fulfill({ json: [{ location_id: site, location_name: "शहर परीक्षण स्टोर" }] });
+    }
+    expect(name).toBe("read_inventory_transfer_reconciliation");
+    const args = route.request().postDataJSON();
+    requests.push(args);
+    const total = requests.length === 1 ? 50 : requests.length === 2 ? 1 : 0;
+    return route.fulfill({ json: Array.from({ length: total }, (_, index) => ({
+      transfer_id: `demo-${requests.length}-${index + 1}`, product_sku_id: "TEST-SKU-1", dispatched_at: dispatched, direction: "OUTBOUND",
+      receipt_status: "IN_TRANSIT", dispatched_quantity: 2, received_quantity: 0,
+      quarantined_at_receipt_quantity: 0, missing_quantity: 0, in_transit_quantity: 2
+    })) });
+  });
+  const panel = page.locator("[data-gs-transfer-reconciliation-fixture]");
+  await page.goto(`./#${tab}`);
+  await expect(panel).toHaveCount(0);
+  await page.goto(`./?gs_transfer_reconciliation=fixture#${tab}`);
+  await expect(panel.getByLabel("अपना केंद्र")).toHaveValue(site);
+  const day = panel.getByLabel("भेजने की तारीख");
+  await day.fill("2026-12-18");
+  await panel.getByRole("button", { name: "मिलान देखें" }).click();
+  await expect(panel.getByRole("listitem")).toHaveCount(50);
+  const next = panel.getByRole("button", { name: "अगले रिकॉर्ड देखें" });
+  await next.click();
+  await expect(panel.getByRole("listitem")).toHaveCount(51);
+  await expect(panel.getByText("demo-2-1", { exact: false })).toBeVisible();
+  await expect(next).toBeHidden();
+  expect(requests[1]).toEqual({ p_location_id: site, p_dispatch_day: "2026-12-18", p_limit: 50,
+    p_before_dispatched_at: dispatched, p_before_transfer_id: "demo-1-50" });
+  await day.fill("2026-12-19");
+  await panel.getByRole("button", { name: "मिलान देखें" }).click();
+  await expect(panel.getByRole("status")).toHaveText("इस तारीख पर कोई माल रवाना नहीं हुआ।");
+  await expect(panel.getByRole("listitem")).toHaveCount(0);
+});

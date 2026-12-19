@@ -175,7 +175,13 @@ The disposable PostgreSQL regression covers wrong actors, fractional validation,
 
 The [proposed read-only reconciliation RPC](marketplace/db/proposed/0031_inventory_transfer_reconciliation.sql) groups transfers by dispatch day in Madhya Pradesh time. It shows inbound or outbound direction, dispatched, received, quarantined at receipt, missing and still-in-transit quantities. Each row reconciles the dispatched quantity to its three custody outcomes. Results are ordered and paginated by dispatch time and transfer ID.
 
-An operator needs an explicit assignment to the requested site and an active inventory-capable membership in that site's approved organisation. The read omits actor IDs and evidence digests. A revoked assignment or suspended organisation denies access. New dispatches preserve their source-site snapshot. For older dispatches, outbound records appear only when the source lot and route agree on the site and SKU. Staging assignment, the operator read surface and discrepancy disposition remain open.
+An operator needs an explicit assignment to the requested site and an active inventory-capable membership in that site's approved organisation. The read omits actor IDs and evidence digests. A revoked assignment or suspended organisation denies access. New dispatches preserve their source-site snapshot. For older dispatches, outbound records appear only when the source lot and route agree on the site and SKU. Staging assignments and discrepancy disposition remain open.
+
+### M6 Hindi operator reconciliation fixture
+
+The [loopback-only panel](marketplace/transfer-reconciliation-fixture.js) provides assigned-site and dispatch-date selection in Partner Deliveries and Franchise Operations. It shows the transfer and SKU references, dispatch time in Madhya Pradesh, direction and the recorded quantities. It uses the reconciliation cursor to load the next page. Changing the filters clears old rows, and changing the session removes the panel before any pending result can render. The endpoint and site roster are synthetic fixture responses. No live stock or settlement changes can be triggered.
+
+The next integration step is a database-backed read of the current actor's assigned sites, followed by isolated staging acceptance with approved test site memberships. The loopback panel remains unavailable on hosted Preview origins.
 
 Prior exact head `91be26dc3f08bd3a567bff3370999556e0d8498c` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50373042225) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50373042222)
 

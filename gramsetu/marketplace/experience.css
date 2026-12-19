@@ -2050,3 +2050,4 @@
 .gs-assisted-request .gs-form-field select,.gs-assisted-request .gs-form-field input{font-size:1rem;min-height:44px}
 .gs-assisted-request .gs-action{min-height:44px}
 .gs-assisted-request [role="status"]:empty{display:none}
+[data-gs-transfer-rows] li{overflow-wrap:anywhere}

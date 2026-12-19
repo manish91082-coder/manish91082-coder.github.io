@@ -1,6 +1,14 @@
+## v2.2 M6 Hindi reconciliation operator fixture
+
+Partner Deliveries and Franchise Operations mount the Hindi reconciliation controls when the loopback fixture is enabled. Focused desktop and mobile Chromium tests covered the assigned-site picker, transfer and SKU references, short-receipt quantities, the 50-row page cursor, the empty-day state and denial after a session change. An earlier response returned after account switching and its rows remained hidden. The service-worker precache and offline workspace reload regressions also passed. These tests use synthetic responses with no Neon or commerce writes.
+
+---
+
 ## v2.2 M6 site-scoped transfer reconciliation
 
 The disposable PostgreSQL suite read the same transfer as inbound for the receiving site and outbound for the dispatching site. It reconciled short, missing, received and open in-transit records and checked stable pagination. Legacy custody rows remained readable in their permitted site. Moving route configuration left the newly dispatched transfer's original source scope intact. The suite denied anonymous access, finance-only access, an unassigned operator within the same organisation, and suspended or revoked access. The reconciliation endpoint remained a local proposal with synthetic memberships.
+
+Candidate `3a71b917b3fbe57a859c0f043229ecd73a0cfcd3` passed [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50422796900) with 218 Chromium and six WebKit tests, [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50422796935) with zero public images and [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50422797076) with 507 restored rows across 81 tables.
 
 ---
 
