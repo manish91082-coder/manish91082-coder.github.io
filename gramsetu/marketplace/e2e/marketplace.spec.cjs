@@ -2950,7 +2950,7 @@ test("staging account switch isolates a pending registration and its receipt", a
   await expect(form.locator("[data-gs-reg-result]")).toBeHidden();
 });
 
-async function mockReviewerSdk(page, baseURL, allowed) {
+async function mockReviewerSdk(page, baseURL, allowed, revokeOnDecision = false) {
   await mockMarketplaceStagingSdk(page, baseURL, `
     const intakeId = "dbd63b66-203a-4d61-8308-29b29dc1d090";
     const allowed = ${allowed};
@@ -2970,7 +2970,16 @@ async function mockReviewerSdk(page, baseURL, allowed) {
         from: () => ({ select: () => ({ order: () => ({ range: async () => ({ data: [] }) }) }) }),
         async rpc(name, args) {
           if (!allowed) return fail("REVIEWER_REQUIRED");
+          if (${revokeOnDecision} && name === "review_registration") {
+            return { error: { code: "42501", message: "REVIEWER_REQUIRED" } };
+          }
           if (name === "list_registration_review_queue") {
+            if (${revokeOnDecision} && window.qaHoldNextReviewerQueue) {
+              window.qaHoldNextReviewerQueue = false;
+              return new Promise(resolve => {
+                window.qaReleaseStaleReviewerQueue = () => resolve({ data: [intake] });
+              });
+            }
             return { data: intake.application_status === "APPROVED_IN_PRINCIPLE" ? [] : [intake] };
           }
           const decision = decisions[args.p_event_type];
@@ -3003,6 +3012,26 @@ test("staging reviewer controls submit decisions for the fictional intake", asyn
   await expect(start).toBeVisible();
   await queue.getByRole("button", { name: "प्रारंभिक समीक्षा पूरी" }).click();
   await expect(queue).toContainText("इस reviewer scope में अभी कोई pending application नहीं है।");
+});
+
+test("a denied decision clears the staging reviewer queue after role revocation", async ({ page, baseURL }) => {
+  await mockReviewerSdk(page, baseURL, true, true);
+  await page.goto("./?gs_backend=staging#/workspace/ops/verification");
+  const queue = page.getByTestId("staging-review-queue");
+  const start = queue.getByRole("button", { name: "Review शुरू करें" });
+  await expect(start).toBeVisible();
+  await page.evaluate(() => { window.qaHoldNextReviewerQueue = true; });
+  await queue.getByRole("button", { name: "Queue refresh" }).click();
+  await expect.poll(() => page.evaluate(() => typeof window.qaReleaseStaleReviewerQueue)).toBe("function");
+  await start.click();
+  await expect(queue).toContainText("इस account को reviewer role नहीं दिया गया है।");
+  await page.evaluate(async () => {
+    window.qaReleaseStaleReviewerQueue();
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+  await expect(queue).toContainText("इस account को reviewer role नहीं दिया गया है।");
+  await expect(queue.locator("[data-ops-record]")).toHaveCount(0);
+  await expect(start).toHaveCount(0);
 });
 
 test("staging reviewer controls stay unavailable to an ordinary applicant", async ({ page, baseURL }) => {

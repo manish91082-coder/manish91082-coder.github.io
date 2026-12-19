@@ -2298,17 +2298,31 @@ function renderRoleDemo(role,sub,district,region,recs) {
       };
     }
     var idempotency = reviewerActionKey(intakeId,action.eventType,action.decisionCode);
+    var reviewerUserId = state.stagingReviewUserId;
     state.stagingReviewBusyId = intakeId+":"+action.eventType;
     btn.disabled = true;
     reviewRegistrationStaging(intakeId,action.eventType,action.decisionCode,idempotency.key,payload).then(function(result) {
       try { sessionStorage.removeItem(idempotency.storageKey); } catch (error) {}
+      if (reviewerUserId !== state.stagingReviewUserId) return;
       state.stagingReviewBusyId = "";
       state.stagingReviewLoaded = false;
       showToast("Review event सुरक्षित हुआ · "+String(result && result.application_status || "RECORDED"));
       return loadStagingReviewQueue(true);
     }).catch(function(error) {
+      if (reviewerUserId !== state.stagingReviewUserId) return;
       state.stagingReviewBusyId = "";
-      showToast("Reviewer action लागू नहीं हुआ: "+String(error && error.message || error));
+      var message = String(error && error.message || error);
+      var code = String(error && error.code || "");
+      var accessRequired = /REVIEWER_REQUIRED|AUTH_REQUIRED|permission denied|42501|28000/i;
+      if (accessRequired.test(code) || accessRequired.test(message)) {
+        state.stagingReviewRequestToken += 1;
+        state.stagingReviewQueue = [];
+        state.stagingReviewUserId = "";
+        state.stagingReviewLoading = false;
+        state.stagingReviewLoaded = true;
+        state.stagingReviewError = /AUTH_REQUIRED|28000/i.test(code+" "+message) ? "AUTH_REQUIRED" : "REVIEWER_REQUIRED";
+      }
+      showToast("Reviewer action लागू नहीं हुआ: "+message);
       scheduleRender();
     });
   }
