@@ -3068,6 +3068,81 @@ def exercise_gaon_saathi_checkout_review(db, connect):
     print("PASS: owner-only Gaon Saathi checkout review, price refresh, concurrent confirmation and no commerce writes")
 
 
+def exercise_gaon_saathi_order_draft(db, connect):
+    request, checkout, owner, operator, terms, listing, pickup, consent = db.execute("""
+        SELECT request.id,checkout.id,request.customer_user_id,request.operator_user_id,checkout.terms,
+               offer.listing_id,offer.pickup_approval_id,request.consent_record_id
+          FROM marketplace.gaon_saathi_checkout_confirmations confirmation
+          JOIN marketplace.gaon_saathi_checkout_drafts checkout ON checkout.id=confirmation.checkout_id
+          JOIN marketplace.gaon_saathi_assisted_drafts request ON request.id=confirmation.request_id
+          JOIN marketplace.gaon_saathi_checkout_offers offer ON offer.id=checkout.offer_id
+    """).fetchone()
+    unconfirmed, = db.execute("""SELECT id FROM marketplace.gaon_saathi_checkout_drafts
+        WHERE request_id=%s AND id<>%s LIMIT 1""", (request,checkout)).fetchone()
+    counters = """SELECT (SELECT count(*) FROM marketplace.orders),
+        (SELECT count(*) FROM marketplace.order_lines),(SELECT count(*) FROM marketplace.stock_reservations),
+        (SELECT count(*) FROM marketplace.inventory_movements),(SELECT count(*) FROM marketplace.payments),
+        (SELECT count(*) FROM marketplace.assisted_pickup_plans),(SELECT count(*) FROM marketplace.outbox_events),
+        (SELECT quantity_available FROM marketplace.inventory_lots WHERE lot_code='Synthetic checkout review lot')"""
+    before = db.execute(counters).fetchone()
+    create = "SELECT marketplace.create_my_gaon_saathi_order_draft(%s,%s)"
+    read = "SELECT * FROM marketplace.read_my_gaon_saathi_order_handoff(%s)"
+
+    with (connect(autocommit=True) as customer, connect(autocommit=True) as other,
+          connect(application_name="gaon-order-draft-contender",autocommit=True) as contender,
+          connect(autocommit=True) as monitor, ThreadPoolExecutor(max_workers=1) as executor):
+        for connection, user in ((customer,owner),(other,operator),(contender,owner)):
+            connection.execute("SET ROLE authenticated")
+            connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(user),))
+        pending, = customer.execute(read,(request,)).fetchall()
+        assert pending[:2] == (checkout,terms) and pending[2] is not None and pending[3:] == (None,None)
+        assert other.execute(read,(request,)).fetchall() == []
+        assert_rejected(other,create,(checkout,True),"42501","gaon_saathi_checkout_unavailable")
+        assert_rejected(customer,create,(checkout,False),"22023","gaon_saathi_order_draft_request_required")
+        assert_rejected(customer,create,(unconfirmed,True),"55000","gaon_saathi_checkout_confirmation_required")
+        assert_rejected(customer,"SELECT * FROM marketplace.gaon_saathi_order_drafts",(),"42501")
+
+        for update, restore, identifier, message in (
+            ("UPDATE marketplace.seller_listings SET unit_price=14 WHERE id=%s",
+             "UPDATE marketplace.seller_listings SET unit_price=13 WHERE id=%s",listing,
+             "gaon_saathi_checkout_terms_changed"),
+            ("UPDATE marketplace.partner_pickup_site_approvals SET approval_status='SUSPENDED' WHERE id=%s",
+             "UPDATE marketplace.partner_pickup_site_approvals SET approval_status='VERIFIED' WHERE id=%s",pickup,
+             "gaon_saathi_checkout_offer_unavailable"),
+            ("UPDATE marketplace.consent_records SET consent_state='WITHDRAWN' WHERE id=%s",
+             "UPDATE marketplace.consent_records SET consent_state='GRANTED' WHERE id=%s",consent,
+             "gaon_saathi_checkout_consent_required"),
+        ):
+            db.execute(update,(identifier,))
+            try:
+                assert_rejected(customer,create,(checkout,True),"55000",message)
+                assert customer.execute(read,(request,)).fetchone() == pending
+            finally:
+                db.execute(restore,(identifier,))
+
+        with customer.transaction():
+            draft, = customer.execute(create,(checkout,True)).fetchone()
+            retry = executor.submit(lambda: contender.execute(create,(checkout,True)).fetchone())
+            wait_for_transaction_lock(monitor,retry,"gaon-order-draft-contender")
+        assert retry.result(timeout=5) == (draft,)
+        saved, = customer.execute(read,(request,)).fetchall()
+        assert saved[:3] == pending[:3] and saved[3] == draft and saved[4] >= pending[2]
+
+        # Historical replay can retrieve the same draft after terms change without creating another.
+        db.execute("UPDATE marketplace.seller_listings SET unit_price=14 WHERE id=%s", (listing,))
+        try:
+            assert customer.execute(create,(checkout,True)).fetchone() == (draft,)
+            assert customer.execute(read,(request,)).fetchone() == saved
+        finally:
+            db.execute("UPDATE marketplace.seller_listings SET unit_price=13 WHERE id=%s", (listing,))
+
+    assert db.execute("SELECT count(*) FROM marketplace.gaon_saathi_order_drafts").fetchone() == (1,)
+    assert_rejected(db,"DELETE FROM marketplace.gaon_saathi_order_drafts",(),"55000",
+                    "gaon_saathi_order_drafts_is_append_only")
+    assert db.execute(counters).fetchone() == before
+    print("PASS: one customer-owned Gaon Saathi order draft, current eligibility, stable replay and no order or stock writes")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -3166,6 +3241,8 @@ def main():
         exercise_two_direction_pickup_rehearsal(db)
         db.execute((DB_FILES / "proposed" / "0044_gaon_saathi_checkout_review.sql").read_text(encoding="utf-8"))
         exercise_gaon_saathi_checkout_review(db, connect)
+        db.execute((DB_FILES / "proposed" / "0045_gaon_saathi_order_draft_handoff.sql").read_text(encoding="utf-8"))
+        exercise_gaon_saathi_order_draft(db, connect)
 
 
 if __name__ == "__main__":

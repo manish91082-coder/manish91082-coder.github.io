@@ -13,7 +13,10 @@ function validTerms(terms, quantity) {
 export function mountAssistedCheckoutFixture(panel, { rpc, run, uuidPattern }) {
   panel.innerHTML = `
     <h4 id="gs-checkout-heading">केंद्र से सामान लेने की शर्तें</h4>
-    <button class="gs-action" type="button" data-gs-checkout-load>स्वीकृत सामान देखें</button>
+    <div class="gs-action-row">
+      <button class="gs-action" type="button" data-gs-checkout-load>स्वीकृत सामान देखें</button>
+      <button class="gs-action" type="button" data-gs-checkout-resume>पुष्ट शर्तें खोलें</button>
+    </div>
     <form data-gs-checkout-offer-form hidden>
       <div class="gs-form-field"><label for="gs-checkout-offer">स्वीकृत प्रस्ताव चुनें</label>
         <select id="gs-checkout-offer" name="offer" required></select></div>
@@ -30,14 +33,22 @@ export function mountAssistedCheckoutFixture(panel, { rpc, run, uuidPattern }) {
         <label><input name="confirm" type="checkbox" required> मैंने सामान, मात्रा और ऊपर दी गई कीमत देखी है।</label>
         <div class="gs-action-row"><button class="gs-action primary" type="submit">इन शर्तों की पुष्टि करें</button></div>
       </form>
+      <div data-gs-order-handoff hidden>
+        <button class="gs-action" type="button" data-gs-order-draft>निजी ऑर्डर मसौदा बनाएँ</button>
+        <p data-gs-order-draft-result tabindex="-1" hidden></p>
+      </div>
     </section>`;
   const load = panel.querySelector("[data-gs-checkout-load]");
+  const resume = panel.querySelector("[data-gs-checkout-resume]");
   const offerForm = panel.querySelector("[data-gs-checkout-offer-form]");
   const select = offerForm.querySelector("select");
   const more = panel.querySelector("[data-gs-checkout-more]");
   const review = panel.querySelector("[data-gs-checkout-terms]");
   const confirmForm = panel.querySelector("[data-gs-checkout-confirm]");
   const details = review.querySelector("dl");
+  const handoff = review.querySelector("[data-gs-order-handoff]");
+  const createDraft = handoff.querySelector("button");
+  const draftResult = handoff.querySelector("[data-gs-order-draft-result]");
   let request = null;
   let attempts = new Map();
   let reviewed = null;
@@ -48,6 +59,10 @@ export function mountAssistedCheckoutFixture(panel, { rpc, run, uuidPattern }) {
     review.hidden = true;
     details.replaceChildren();
     confirmForm.reset();
+    handoff.hidden = true;
+    createDraft.hidden = false;
+    draftResult.hidden = true;
+    draftResult.textContent = "";
   }
 
   function reset() {
@@ -59,7 +74,43 @@ export function mountAssistedCheckoutFixture(panel, { rpc, run, uuidPattern }) {
     select.replaceChildren(new Option("चुनें", ""));
     more.hidden = true;
     load.hidden = false;
+    resume.hidden = false;
     panel.hidden = true;
+  }
+
+  function showDraft(id) {
+    createDraft.hidden = true;
+    draftResult.textContent = `निजी ऑर्डर मसौदा कोड: ${id}`;
+    draftResult.hidden = false;
+  }
+
+  function showConfirmed() {
+    confirmForm.reset();
+    confirmForm.hidden = true;
+    offerForm.hidden = true;
+    load.hidden = true;
+    resume.hidden = true;
+    handoff.hidden = false;
+  }
+
+  function renderReview(id, terms, confirmed) {
+    for (const [label, value] of [
+      ["सामान", terms.product_name], ["उत्पाद कोड", terms.sku_code],
+      ["विक्रेता", terms.seller_name], ["लेने का केंद्र", terms.pickup_location_name],
+      ["मात्रा", String(terms.quantity)], ["प्रति इकाई", money.format(terms.unit_price)],
+      ["सामान का उप-योग", money.format(terms.item_subtotal)]
+    ]) {
+      const key = document.createElement("dt");
+      const entry = document.createElement("dd");
+      key.textContent = label;
+      entry.textContent = value;
+      details.append(key, entry);
+    }
+    reviewed = { id, terms };
+    confirmForm.hidden = confirmed;
+    review.hidden = false;
+    if (confirmed) showConfirmed();
+    review.querySelector("h5").focus();
   }
 
   async function offers(append) {
@@ -93,6 +144,40 @@ export function mountAssistedCheckoutFixture(panel, { rpc, run, uuidPattern }) {
   }
 
   load.addEventListener("click", () => run(() => offers(false)));
+  resume.addEventListener("click", () => run(async () => {
+    clearReview();
+    offerForm.hidden = true;
+    const current = request;
+    if (!current) return "";
+    const rows = await rpc("read_my_gaon_saathi_order_handoff", { p_request_id: current.draft_id });
+    if (!panel.isConnected || current !== request) return "";
+    if (Array.isArray(rows) && rows.length === 0) return "इस अनुरोध की शर्तें अभी पुष्ट नहीं हुई हैं।";
+    const row = Array.isArray(rows) && rows.length === 1 ? rows[0] : null;
+    if (!uuidPattern.test(row?.checkout_id) || !row.confirmed_at || !validTerms(row.terms, current.quantity) ||
+        (row.order_draft_id !== null && !uuidPattern.test(row.order_draft_id))) {
+      throw new Error("Invalid checkout handoff");
+    }
+    renderReview(row.checkout_id,row.terms,true);
+    if (row.order_draft_id) showDraft(row.order_draft_id);
+    return row.order_draft_id ? "पहले दर्ज निजी ऑर्डर मसौदा खुला।" : "पुष्ट शर्तें खुलीं।";
+  }));
+  createDraft.addEventListener("click", () => run(async () => {
+    const snapshot = reviewed;
+    if (!snapshot || handoff.hidden) return "";
+    try {
+      const id = await rpc("create_my_gaon_saathi_order_draft", {
+        p_checkout_id: snapshot.id, p_customer_requested: true
+      });
+      if (!panel.isConnected || snapshot !== reviewed) return "";
+      if (typeof id !== "string" || !uuidPattern.test(id)) throw new Error("Invalid order draft identifier");
+      showDraft(id);
+      draftResult.focus();
+      return "निजी मसौदा दर्ज हुआ। ऑर्डर भेजा नहीं गया।";
+    } catch (error) {
+      if (error.code === "55000") return "मौजूदा कीमत या उपलब्धता की पुष्टि नहीं हुई। मसौदा दर्ज नहीं हुआ।";
+      throw error;
+    }
+  }));
   more.addEventListener("click", () => run(() => offers(true)));
   select.addEventListener("change", clearReview);
   offerForm.addEventListener("submit", event => {
@@ -115,23 +200,7 @@ export function mountAssistedCheckoutFixture(panel, { rpc, run, uuidPattern }) {
       if (row?.checkout_id !== id || row.terms?.offer_id !== offerId || !validTerms(row.terms, current.quantity)) {
         throw new Error("Invalid checkout terms");
       }
-      const terms = row.terms;
-      for (const [label, value] of [
-        ["सामान", terms.product_name], ["उत्पाद कोड", terms.sku_code],
-        ["विक्रेता", terms.seller_name], ["लेने का केंद्र", terms.pickup_location_name],
-        ["मात्रा", String(terms.quantity)], ["प्रति इकाई", money.format(terms.unit_price)],
-        ["सामान का उप-योग", money.format(terms.item_subtotal)]
-      ]) {
-        const key = document.createElement("dt");
-        const entry = document.createElement("dd");
-        key.textContent = label;
-        entry.textContent = value;
-        details.append(key, entry);
-      }
-      reviewed = { id, terms };
-      confirmForm.hidden = Boolean(row.confirmed_at);
-      review.hidden = false;
-      review.querySelector("h5").focus();
+      renderReview(id,row.terms,Boolean(row.confirmed_at));
       return row.confirmed_at ? "इन शर्तों की पुष्टि पहले दर्ज हो चुकी है।" : "शर्तें पढ़कर पुष्टि का विकल्प खुद चुनें।";
     });
   });
@@ -157,10 +226,7 @@ export function mountAssistedCheckoutFixture(panel, { rpc, run, uuidPattern }) {
         throw error;
       }
       if (!panel.isConnected || snapshot !== reviewed) return "";
-      confirmForm.reset();
-      confirmForm.hidden = true;
-      offerForm.hidden = true;
-      load.hidden = true;
+      showConfirmed();
       return "शर्तों की पुष्टि दर्ज हुई। कोई ऑर्डर या भुगतान शुरू नहीं हुआ।";
     });
   });

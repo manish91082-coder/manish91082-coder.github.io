@@ -5189,6 +5189,9 @@ test("Gaon Saathi checkout reviews new terms, retries once and clears private de
   const snapshots = new Map();
   const confirmations = [];
   let committed;
+  const orderDraft = "053d172b-e152-48d4-badb-1c1b2d6f4e8b";
+  let drafted = false;
+  let draftAttempts = 0;
   let pauseList = false;
   let startList;
   let releaseList;
@@ -5219,6 +5222,19 @@ test("Gaon Saathi checkout reviews new terms, retries once and clears private de
     }
     if (method === "read_my_gaon_saathi_checkout") {
       return json([{ checkout_id: body.p_checkout_id, terms: snapshots.get(body.p_checkout_id), confirmed_at: null }]);
+    }
+    if (method === "read_my_gaon_saathi_order_handoff") {
+      expect(body).toEqual({ p_request_id: requestId });
+      return json(committed ? [{
+        checkout_id: committed, terms: snapshots.get(committed), confirmed_at: "2026-12-19T08:00:00Z",
+        order_draft_id: drafted ? orderDraft : null
+      }] : []);
+    }
+    if (method === "create_my_gaon_saathi_order_draft") {
+      expect(body).toEqual({ p_checkout_id: committed, p_customer_requested: true });
+      if (++draftAttempts === 1) return route.fulfill({ status: 500, json: { code: "55000" } });
+      drafted = true;
+      return json(orderDraft);
     }
     expect(method).toBe("confirm_my_gaon_saathi_checkout");
     expect(body.p_customer_confirmed).toBe(true);
@@ -5284,6 +5300,23 @@ test("Gaon Saathi checkout reviews new terms, retries once and clears private de
   expect(confirmations[1]).toEqual(confirmations[2]);
   await expect(confirm).toBeHidden();
 
+  const createDraft = checkout.getByRole("button", { name: "निजी ऑर्डर मसौदा बनाएँ" });
+  const resume = checkout.getByRole("button", { name: "पुष्ट शर्तें खोलें" });
+  expect(draftAttempts).toBe(0);
+  await createDraft.press("Enter");
+  await expect(status).toContainText("मसौदा दर्ज नहीं हुआ");
+  await expect(checkout).not.toContainText(orderDraft);
+  await createDraft.press("Enter");
+  await expect(status).toContainText("ऑर्डर भेजा नहीं गया");
+  await expect(checkout).toContainText(orderDraft);
+  await expect(createDraft).toBeHidden();
+
+  await openRequest();
+  await resume.press("Enter");
+  await expect(status).toHaveText("पहले दर्ज निजी ऑर्डर मसौदा खुला।");
+  await expect(checkout).toContainText(orderDraft);
+  expect(draftAttempts).toBe(2);
+
   await openRequest();
   pauseList = true;
   await load.click();
@@ -5299,4 +5332,5 @@ test("Gaon Saathi checkout reviews new terms, retries once and clears private de
   }
   await expect(checkout).toBeHidden();
   await expect(checkout).not.toContainText("₹39.00");
+  await expect(checkout).not.toContainText(orderDraft);
 });

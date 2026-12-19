@@ -1,3 +1,9 @@
+## v2.2 Gaon Saathi order draft handoff
+
+Disposable PostgreSQL tested the exact confirmed checkout, customer-only reads and writes, new price rejection, pickup suspension, withdrawn consent, concurrent requests returning one draft, immutable history, and exact replay after a later price change. Restored PostgREST verified owner-only handoff and replay. Desktop and mobile-emulated Chromium verified the explicit draft action, retry and private reference recovery from the confirmed request. No commercial order, inventory reservation, movement, payment, pickup plan or outbound event was created.
+
+---
+
 ## v2.2 Gaon Saathi checkout review
 
 Desktop and mobile-emulated Chromium verified the Hindi customer fixture with keyboard review, fresh consent after a price change, replay after a lost response, and ignoring a late response after account switch. The browser sends the same reviewed terms it displays. The fixture is enabled only on loopback.

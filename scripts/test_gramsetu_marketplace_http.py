@@ -306,6 +306,19 @@ def exercise_gaon_saathi_checkout(db, rpc, secret):
     assert rpc(confirm, args, owner_token) == str(checkout)
     print("PASS: restored PostgREST checkout confirmation replay, owner-only terms and no further offer selection")
 
+    handoff = "read_my_gaon_saathi_order_handoff"
+    scope = {"p_request_id": str(request)}
+    assert rpc(handoff,scope,expected_status=401)["code"] == "42501"
+    assert rpc(handoff,scope,operator_token) == []
+    row, = rpc(handoff,scope,owner_token)
+    assert row["checkout_id"] == str(checkout) and row["terms"] == terms and row["order_drafted_at"]
+    draft = row["order_draft_id"]
+    create = "create_my_gaon_saathi_order_draft"
+    request_draft = {**lookup,"p_customer_requested": True}
+    assert rpc(create,request_draft,operator_token,expected_status=403)["code"] == "42501"
+    assert rpc(create,request_draft,owner_token) == draft
+    print("PASS: restored PostgREST customer-only order draft handoff and stable replay")
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
