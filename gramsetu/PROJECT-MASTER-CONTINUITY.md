@@ -413,6 +413,10 @@ The working staging alias mapped to the Preview of `6faa233`. Neon development t
 
 The existing dummy retains its Marketplace `VERIFIER` grant. It has no verified email, password or active session, and the branch has no Neon Auth admin. Positive browser testing needs a sign-in-capable staging reviewer account established via verified QA email or an authorized Neon Auth admin. No reviewer decision or staging permission changed. The preserved Producer remains the only staging intake, with status `SUBMITTED` and zero review events. The updated [owner checklist](marketplace/OWNER-ACCEPTANCE-CHECKLIST-v1.0.md) records the exact Preview build and covers both the existing Marketplace journey and the Gaon Saathi supplies and quote reviews on physical devices.
 
+### Synthetic Producer and reviewer database QA
+
+The disposable Database QA job now applies the registration migrations and exercises consent, idempotency, applicant visibility, reviewer permissions and approval in principle with fictional data. It rolls back the fixture before the larger recovery rehearsal. Keep this evidence separate from authenticated Preview acceptance, which is deferred for real accounts. The existing staging Producer application remains outside this test.
+
 ### Protected Preview staging origin
 
 The dedicated Marketplace Vercel project supplies its generated hostname during a Preview build. The build inserts that one HTTPS origin into the staging switch. Existing alias checks, the explicit staging query and the Marketplace path are still required as applicable. Browser QA checks the build guard. Authenticate on the deployment hostname only after its emitted backend module and exact Neon Auth and Data API CORS entries are verified. The preserved Producer intake remains read-only for this acceptance.

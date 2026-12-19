@@ -94,6 +94,107 @@ def assert_rejected(db, query, values, sqlstate, message=None):
         raise AssertionError(f"Expected SQLSTATE {sqlstate}")
 
 
+def exercise_registration_review(db):
+    schema = "gramsetu-registration/1.2"
+    notice = "GRAMSETU-REGISTRATION-PRIVACY-1.0"
+    consent_fields = dict(application_processing=True, accuracy_declaration=True,
+                          approval_boundary_acknowledged=True)
+    consent = Jsonb(dict(privacy_notice_version=notice, **consent_fields))
+    payload = {
+        "schema_version": schema,
+        "application_type": "PRODUCER",
+        "client_state": "SUBMITTED",
+        "organisation": {"public_name": "काल्पनिक उत्पादक समूह"},
+        "applicant": {"representative_name": "काल्पनिक आवेदक"},
+        "operating_site": {"state": "Madhya Pradesh", "district": "Ujjain"},
+        "profile": {},
+        "evidence": {"upload_status": "NOT_ENABLED_PRIVATE_EVIDENCE_REQUIRED"},
+        "consent": dict(notice_version=notice, **consent_fields),
+    }
+    submit = "SELECT marketplace.submit_registration('PRODUCER', %s, %s, %s, %s)"
+    intakes = "SELECT id, application_status FROM marketplace.registration_intakes ORDER BY id"
+    events = "SELECT id FROM marketplace.registration_review_events"
+    queue = "SELECT intake_id FROM marketplace.list_registration_review_queue(20)"
+    review = "SELECT marketplace.review_registration(%s, %s, %s, %s, %s)"
+    applicant, unrelated, reviewer = uuid4(), uuid4(), uuid4()
+    intake_key, review_key = uuid4(), uuid4()
+
+    with db.transaction(force_rollback=True):
+        db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s), (%s), (%s)', (applicant, unrelated, reviewer))
+        db.execute("INSERT INTO marketplace.platform_roles (user_id, platform_role) VALUES (%s, 'VERIFIER')", (reviewer,))
+        commerce = """SELECT (SELECT count(*) FROM marketplace.organisations),
+            (SELECT count(*) FROM marketplace.producer_profiles),
+            (SELECT count(*) FROM marketplace.seller_profiles),
+            (SELECT count(*) FROM marketplace.seller_listings)"""
+        baseline = db.execute(commerce).fetchone()
+
+        with db.transaction():
+            db.execute("SET LOCAL ROLE anonymous")
+            for query, params in ((intakes, ()), (events, ()), (queue, ()),
+                                  (submit, (schema, Jsonb(payload), consent, intake_key))):
+                with db.transaction(force_rollback=True):
+                    assert_rejected(db, query, params, "42501")
+            db.execute("RESET ROLE")
+
+        with db.transaction():
+            db.execute("SET LOCAL ROLE authenticated")
+            db.execute("SELECT set_config('request.jwt.claim.sub', %s, true)", (str(applicant),))
+            mismatched = dict(payload, consent=dict(payload["consent"], application_processing=False))
+            with db.transaction(force_rollback=True):
+                assert_rejected(db, submit, (schema, Jsonb(mismatched), consent, intake_key),
+                                "42501", "CONSENT_SNAPSHOT_MISMATCH")
+            args = (schema, Jsonb(payload), consent, intake_key)
+            intake, = db.execute(submit, args).fetchone()
+            assert db.execute(submit, args).fetchone() == (intake,)
+            assert db.execute(intakes).fetchall() == [(intake, "SUBMITTED")]
+            with db.transaction(force_rollback=True):
+                assert_rejected(db, "UPDATE marketplace.registration_intakes SET application_status = 'WITHDRAWN'",
+                                (), "42501")
+
+            action = (intake, "STARTED_REVIEW", "REVIEW_STARTED", review_key, Jsonb({}))
+            with db.transaction(force_rollback=True):
+                assert_rejected(db, review, action, "42501", "REVIEWER_REQUIRED")
+
+            db.execute("SELECT set_config('request.jwt.claim.sub', %s, true)", (str(unrelated),))
+            assert db.execute(intakes).fetchall() == []
+            with db.transaction(force_rollback=True):
+                assert_rejected(db, queue, (), "42501", "REVIEWER_REQUIRED")
+
+            db.execute("SELECT set_config('request.jwt.claim.sub', %s, true)", (str(reviewer),))
+            assert db.execute(queue).fetchall() == [(intake,)]
+            first, = db.execute(review, action).fetchone()
+            replay, = db.execute(review, action).fetchone()
+            assert first["application_status"] == "UNDER_REVIEW" and first["replayed"] is False
+            assert replay == dict(first, replayed=True)
+            event_id = UUID(first["review_event_id"])
+            assert db.execute(events).fetchall() == [(event_id,)]
+            with db.transaction(force_rollback=True):
+                assert_rejected(db, "DELETE FROM marketplace.registration_review_events WHERE id = %s",
+                                (event_id,), "42501")
+            with db.transaction(force_rollback=True):
+                assert_rejected(db, review,
+                                (intake, "NOTE_ADDED", "OTHER", review_key, Jsonb({})),
+                                "22023", "REVIEW_IDEMPOTENCY_KEY_CONFLICT")
+
+            approved, = db.execute(review, (intake, "APPROVED_IN_PRINCIPLE", "PRELIMINARY_REVIEW_PASSED",
+                                            uuid4(), Jsonb({}))).fetchone()
+            assert approved["application_status"] == "APPROVED_IN_PRINCIPLE"
+            assert all(approved[key] is False for key in (
+                "organisation_created", "profile_created", "listing_created", "seller_verified"))
+            assert db.execute(queue).fetchall() == []
+
+            db.execute("SELECT set_config('request.jwt.claim.sub', %s, true)", (str(applicant),))
+            assert db.execute(events).fetchall() == []
+            assert db.execute(intakes).fetchall() == [(intake, "APPROVED_IN_PRINCIPLE")]
+            db.execute("RESET ROLE")
+        assert db.execute(commerce).fetchone() == baseline
+        assert db.execute("SELECT count(*) FROM marketplace.audit_events WHERE target_id = %s", (intake,)).fetchone() == (3,)
+
+    assert db.execute(intakes).fetchall() == []
+    assert db.execute(events).fetchall() == []
+    print("PASS: synthetic Producer intake and reviewer workflow with idempotency, role scope and rollback")
+
+
 def wait_for_transaction_lock(monitor, outcome, application="stock-contender"):
     deadline = monotonic() + 5
     while monotonic() < deadline:
@@ -3988,8 +4089,11 @@ def main():
             nullif(current_setting('request.jwt.claims', true), '')::jsonb->>'sub'
           )::uuid $$;''')
         for filename in ("0001_marketplace_core.sql", "0002_public_listing_release_gates.sql",
-                         "0010_rls_auth_identity_helper.sql"):
+                         "0004_registration_intake.sql", "0005_registration_submission_rpc.sql",
+                         "0006_registration_form_allowlist_alignment.sql", "0007_registration_consent_snapshot_binding.sql",
+                         "0009_reviewer_queue_and_decision_rpc.sql", "0010_rls_auth_identity_helper.sql"):
             db.execute((DB_FILES / "migrations" / filename).read_text(encoding="utf-8"))
+        exercise_registration_review(db)
         db.execute((DB_FILES / "proposed" / "0011_stock_reservations.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0012_fulfilment_candidate_selection.sql").read_text(encoding="utf-8"))
         exercise(db, connect)
