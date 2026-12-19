@@ -1,6 +1,6 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.108",
+  "status_version": "0.5.109",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
     "active_milestone": "M8 synthetic read load baseline and rollback rehearsal; M7 authenticated operations pending; M6 staging acceptance pending; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
@@ -131,6 +131,12 @@
       "database_validation": "PASS_DISPOSABLE_POSTGRESQL_SHORT_MISSING_AND_DUPLICATE_RECEIPT_DENIAL",
       "applied_to_staging": false,
       "discrepancy_resolution_enabled": false
+    },
+    "m6_inventory_transfer_reconciliation_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0031_inventory_transfer_reconciliation.sql",
+      "database_validation": "PASS_DISPOSABLE_POSTGRESQL_SITE_SCOPE_QUANTITY_RECONCILIATION_PAGINATION",
+      "applied_to_staging": false,
+      "live_operator_access_enabled": false
     },
     "m6_assisted_pickup_prototype": {
       "migration_path": "gramsetu/marketplace/db/proposed/0022_assisted_pickup_handover.sql",
@@ -267,15 +273,15 @@
       "positive_hosted_reviewer_sign_in_verified": false,
       "positive_case_blocker": "VERIFIED_SIGN_IN_CAPABLE_STAGING_REVIEWER_REQUIRED"
     },
-    "previous_exact_head_sha": "e80e73674b43a0a9867727ff0d38e4fb76ae84c9",
-    "previous_exact_head_browser_qa": 50419420193,
-    "previous_browser_checkout_sha": "e80e73674b43a0a9867727ff0d38e4fb76ae84c9",
+    "previous_exact_head_sha": "15ed6e01a2d4d16c354d79d9ea0e89a1cd9a9651",
+    "previous_exact_head_browser_qa": 50421337747,
+    "previous_browser_checkout_sha": "15ed6e01a2d4d16c354d79d9ea0e89a1cd9a9651",
     "previous_browser_checkout_tree_matches_candidate": true,
     "previous_exact_head_chromium_passed": 218,
     "previous_exact_head_chromium_flaky": 0,
     "previous_exact_head_webkit_passed": 6,
-    "previous_exact_head_image_normalization": 50419420208,
-    "previous_exact_head_database_qa": 50419420531,
+    "previous_exact_head_image_normalization": 50421337781,
+    "previous_exact_head_database_qa": 50421337708,
     "milestone_ledger": "gramsetu/PROJECT-MASTER-CONTINUITY.md#gramsetu-v22-execution-ledger",
     "project_instructions": "gramsetu/AGENTS.md",
     "reconciled_baseline_sha": "31e8070e4020a15d93f54d708ed1894b3b28f6c7",

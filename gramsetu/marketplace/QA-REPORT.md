@@ -1,6 +1,14 @@
+## v2.2 M6 site-scoped transfer reconciliation
+
+The disposable PostgreSQL suite read the same transfer as inbound for the receiving site and outbound for the dispatching site. It reconciled short, missing, received and open in-transit records and checked stable pagination. Legacy custody rows remained readable in their permitted site. Moving route configuration left the newly dispatched transfer's original source scope intact. The suite denied anonymous access, finance-only access, an unassigned operator within the same organisation, and suspended or revoked access. The reconciliation endpoint remained a local proposal with synthetic memberships.
+
+---
+
 ## v2.2 M6 short and missing transfer QA
 
 The disposable PostgreSQL suite exercised a synthetic dispatch of 1.2 units with 0.7 physically received. It recorded 0.5 as missing, quarantined the 0.7 with zero saleable stock, and rejected a concurrent full receipt. A separate fully missing transfer created no destination lot. Exact replay returned the existing discrepancy, a changed report was denied, and a later source recall propagated to the quarantined lot. The proposal stays in the disposable test environment. Live custody, discrepancy settlement and finance acceptance remain open.
+
+Candidate `15ed6e01a2d4d16c354d79d9ea0e89a1cd9a9651` passed [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50421337747) with 218 Chromium and six WebKit tests, [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50421337781) with zero public images and [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50421337708) with the discrepancy suite and 495 restored rows across 80 tables.
 
 ---
 

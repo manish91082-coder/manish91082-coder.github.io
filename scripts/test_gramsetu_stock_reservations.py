@@ -1046,6 +1046,106 @@ def exercise_inventory_transfer_discrepancies(db, connect):
                    has_function_privilege(%s,'marketplace.record_inventory_transfer_discrepancy(uuid,uuid,numeric,text)','execute')
         """, (role, role)).fetchone() == (False, False)
     print("PASS: short and missing transfer custody, quarantined receipt, concurrent full receipt denial and recall")
+    return partial, missing, intact
+
+
+def exercise_inventory_transfer_reconciliation(db, connect, previous):
+    partial, missing, intact = previous
+    route, owner, sku, source, destination, dispatcher, receiver = db.execute("""
+        SELECT dispatch.route_id,dispatch.stock_owner_id,dispatch.product_sku_id,route.source_location_id,
+               dispatch.destination_location_id,dispatch.dispatcher_id,discrepancy.receiver_id
+          FROM marketplace.inventory_transfer_dispatches dispatch
+          JOIN marketplace.inventory_transfer_routes route ON route.id=dispatch.route_id
+          JOIN marketplace.inventory_transfer_discrepancies discrepancy USING (transfer_id)
+         WHERE dispatch.transfer_id=%s
+    """, (partial,)).fetchone()
+    lot, = db.execute("""
+        INSERT INTO marketplace.inventory_lots
+            (organisation_id,product_sku_id,inventory_location_id,lot_code,quantity_received,quantity_available,lot_status)
+        VALUES (%s,%s,%s,'Synthetic reconciliation source',1,1,'AVAILABLE') RETURNING id
+    """, (owner, sku, source)).fetchone()
+    alternate, = db.execute("""
+        INSERT INTO marketplace.inventory_locations (organisation_id,location_name,district,location_status)
+        VALUES (%s,'Synthetic reconciliation second site','Ujjain','ACTIVE') RETURNING id
+    """, (owner,)).fetchone()
+    outsider, finance = uuid4(), uuid4()
+    db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s),(%s)', (outsider, finance))
+    db.execute("""
+        INSERT INTO marketplace.organisation_members (organisation_id,user_id,member_role,membership_status)
+        VALUES (%s,%s,'INVENTORY_OPERATOR','ACTIVE'),(%s,%s,'FINANCE_VIEWER','ACTIVE')
+    """, (owner, outsider, owner, finance))
+    assignments = ((source, dispatcher), (destination, receiver), (alternate, dispatcher), (source, finance))
+    with db.cursor() as cursor:
+        cursor.executemany("""
+            INSERT INTO marketplace.inventory_reconciliation_site_assignments (location_id,organisation_member_id)
+            SELECT location.id,member.id FROM marketplace.inventory_locations location
+              JOIN marketplace.organisation_members member ON member.organisation_id=location.organisation_id
+             WHERE location.id=%s AND member.user_id=%s
+        """, assignments)
+
+    pending = uuid4()
+    db.execute("SELECT marketplace.dispatch_inventory_transfer(%s,%s,%s,%s,%s,%s)",
+               (pending, route, lot, dispatcher, 1, "a"*64))
+    days = dict(db.execute("""
+        SELECT transfer_id,(dispatched_at AT TIME ZONE 'Asia/Kolkata')::date
+          FROM marketplace.inventory_transfer_dispatches WHERE transfer_id=ANY(%s)
+    """, ([partial, missing, intact, pending],)).fetchall())
+    day = days[pending]
+    query = "SELECT * FROM marketplace.read_inventory_transfer_reconciliation(%s,%s,%s,%s,%s)"
+
+    def read(connection, location, dispatch_day, limit=50, cursor=(None, None)):
+        return connection.execute(query, (location, dispatch_day, limit, *cursor)).fetchall()
+
+    with (
+        connect(autocommit=True) as sender, connect(autocommit=True) as recipient,
+        connect(autocommit=True) as outsider_connection, connect(autocommit=True) as finance_connection,
+        connect(autocommit=True) as anonymous,
+    ):
+        for connection, actor in ((sender, dispatcher), (recipient, receiver),
+                                  (outsider_connection, outsider), (finance_connection, finance)):
+            connection.execute("SET ROLE authenticated")
+            connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(actor),))
+        anonymous.execute("SET ROLE anonymous")
+        assert_rejected(anonymous, query, (source, day, 50, None, None), "42501")
+        for connection, location in ((sender, destination), (recipient, source),
+                                     (outsider_connection, source), (finance_connection, source)):
+            assert_rejected(connection, query, (location, day, 50, None, None), "42501",
+                            "inventory_transfer_reconciliation_not_authorised")
+        assert_rejected(sender, query, (source, day, 101, None, None), "22023",
+                        "invalid_inventory_transfer_reconciliation_request")
+        assert_rejected(sender, query, (source, day, 1, None, pending), "22023",
+                        "invalid_inventory_transfer_reconciliation_request")
+        assert_rejected(sender, "SELECT * FROM marketplace.inventory_reconciliation_site_assignments", (), "42501")
+
+        send_rows = {row[0]: row for date in set(days.values()) for row in read(sender, source, date)}
+        receive_rows = {row[0]: row for date in set(days.values()) for row in read(recipient, destination, date)}
+        assert send_rows.keys() == receive_rows.keys()
+        assert all(row[1] == "OUTBOUND" for row in send_rows.values())
+        assert all(row[1] == "INBOUND" for row in receive_rows.values())
+        assert all(row[6] == row[7] + row[9] + row[10] for row in receive_rows.values())
+        assert receive_rows[partial][5:] == ("SHORT", Decimal("1.2"), Decimal("0.7"), Decimal("0.7"), Decimal("0.5"), 0)
+        assert receive_rows[missing][5:] == ("MISSING", Decimal("0.8"), 0, 0, Decimal("0.8"), 0)
+        assert receive_rows[intact][5:] == ("RECEIVED", Decimal("0.5"), Decimal("0.5"), 0, 0, 0)
+        assert receive_rows[pending][5:] == ("IN_TRANSIT", 1, 0, 0, 0, 1)
+        first = read(sender, source, day)
+        top, = read(sender, source, day, limit=1)
+        assert [top] + read(sender, source, day, cursor=(top[3], top[0])) == first
+
+        db.execute("UPDATE marketplace.inventory_transfer_routes SET source_location_id=%s WHERE id=%s",
+                   (alternate, route))
+        assert read(sender, alternate, day) == []
+        assert pending in {row[0] for row in read(sender, source, day)}
+        db.execute("UPDATE marketplace.inventory_transfer_routes SET source_location_id=%s WHERE id=%s",
+                   (source, route))
+        db.execute("UPDATE marketplace.organisations SET organisation_status='SUSPENDED' WHERE id=%s", (owner,))
+        assert_rejected(sender, query, (source, day, 50, None, None), "42501",
+                        "inventory_transfer_reconciliation_not_authorised")
+        db.execute("UPDATE marketplace.organisations SET organisation_status='VERIFIED' WHERE id=%s", (owner,))
+        db.execute("UPDATE marketplace.inventory_reconciliation_site_assignments SET revoked_at=clock_timestamp() WHERE location_id=%s",
+                   (destination,))
+        assert_rejected(recipient, query, (destination, day, 50, None, None), "42501",
+                        "inventory_transfer_reconciliation_not_authorised")
+    print("PASS: site-scoped transfer reconciliation, conserved quantities, pagination, legacy reads and revocation")
 
 
 def exercise_assisted_pickup(db, connect):
@@ -1907,7 +2007,9 @@ def main():
         db.execute((DB_FILES / "proposed" / "0029_support_notification_failure_simulation.sql").read_text(encoding="utf-8"))
         exercise_notification_failure_simulation(db, connect)
         db.execute((DB_FILES / "proposed" / "0030_inventory_transfer_discrepancies.sql").read_text(encoding="utf-8"))
-        exercise_inventory_transfer_discrepancies(db, connect)
+        discrepancy_fixtures = exercise_inventory_transfer_discrepancies(db, connect)
+        db.execute((DB_FILES / "proposed" / "0031_inventory_transfer_reconciliation.sql").read_text(encoding="utf-8"))
+        exercise_inventory_transfer_reconciliation(db, connect, discrepancy_fixtures)
 
 
 if __name__ == "__main__":
