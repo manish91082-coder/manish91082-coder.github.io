@@ -2793,6 +2793,21 @@ def exercise_two_direction_pickup_rehearsal(db):
         VALUES (%s,clock_timestamp()-interval '2 min',clock_timestamp()+interval '30 min',%s,%s)
         """, (village_site,village_quantity,village_quantity))
 
+    prior = db.execute("""SELECT payment.id,payment.provider_payment_reference,assessment.occurred_at,
+         assessment.amount_minor,assessment.currency,event.raw_event_hash,event.id,assessment.disposition
+        FROM marketplace.payment_events event
+        JOIN marketplace.payments payment ON payment.id=event.payment_id
+        JOIN marketplace.sandbox_payment_event_assessments assessment ON assessment.payment_event_id=event.id
+        WHERE event.provider_event_id='GRAMSETU_SANDBOX:capture'""").fetchone()
+    payment_id,reference,occurred,minor,currency,checksum,event_id,disposition = prior
+    assert disposition == "CAPTURE_WITH_ACTIVE_HOLDS"
+    assert db.execute("""SELECT payment_event_id,disposition FROM marketplace.record_verified_sandbox_payment_event(
+        %s,%s,'capture','CAPTURED',%s,%s,%s,%s)""",
+        (payment_id,reference,occurred,minor,currency,checksum)).fetchone() == (event_id,disposition)
+    for role in ("anonymous","authenticated"):
+        assert db.execute("""SELECT has_function_privilege(%s,
+            'marketplace.sandbox_fulfilment_hold_is_current(uuid,timestamptz)','execute')""",
+            (role,)).fetchone() == (False,)
     outbox = db.execute("SELECT count(*) FROM marketplace.outbox_events").fetchone()
     for label, customer, sku, listing, site, partner, operator, quantity, site_approval, pickup_slot in (
         ("rehearsal-city",city_customer,city_sku,city_listing,city_site,city_partner,city_operator,2,None,None),
@@ -2828,14 +2843,59 @@ def exercise_two_direction_pickup_rehearsal(db):
         payment = insert("""INSERT INTO marketplace.payments
             (order_id,payment_provider,provider_payment_reference,amount,payment_status,idempotency_key)
             VALUES (%s,'GRAMSETU_SANDBOX',%s,%s,'PENDING',%s)""", (order,label,amount,label))
-        event, assessment = db.execute("""SELECT payment_event_id,disposition
-              FROM marketplace.record_verified_sandbox_payment_event(%s,%s,%s,'CAPTURED',%s,%s,'INR',%s)""",
-              (payment,label,label,datetime.now(timezone.utc),amount*100,proof)).fetchone()
-        # Payment assessment currently understands delivery-slot holds only. Do not promote this capture out of suspense.
-        assert assessment == "CAPTURE_WITHOUT_ACTIVE_HOLDS"
+        capture = """SELECT payment_event_id,disposition
+            FROM marketplace.record_verified_sandbox_payment_event(%s,%s,%s,'CAPTURED',%s,%s,'INR',%s)"""
+        occurred_at, = db.execute("SELECT clock_timestamp()").fetchone()
+        args = (payment,label,label,occurred_at,amount*100,proof)
+        invalid_changes = [
+            ("UPDATE marketplace.stock_reservations SET held_until=clock_timestamp()-interval '1 sec' WHERE id=%s", hold),
+            ("UPDATE marketplace.stock_reservations SET consumed_at=clock_timestamp() WHERE id=%s", hold),
+            ("""UPDATE marketplace.stock_reservations SET released_at=clock_timestamp(),release_reason='EXPIRED'
+                WHERE id=%s""", hold),
+            ("UPDATE marketplace.inventory_lots SET lot_status='RECALLED' WHERE id=%s", lot),
+            ("UPDATE marketplace.inventory_lots SET expires_on=current_date-1 WHERE id=%s", lot),
+            ("UPDATE marketplace.partner_assignments SET assignment_status='CANCELLED' WHERE id=%s", assignment),
+            ("UPDATE marketplace.inventory_locations SET location_status='SUSPENDED' WHERE id=%s", site),
+        ]
+        if site_approval:
+            invalid_changes += [
+                ("UPDATE marketplace.partner_pickup_site_approvals SET approval_status='SUSPENDED' WHERE id=%s", site_approval),
+                ("UPDATE marketplace.assisted_pickup_slots SET slot_status='SUSPENDED' WHERE id=%s", pickup_slot),
+                ("UPDATE marketplace.assisted_pickup_slots SET closes_at=clock_timestamp()-interval '1 sec' WHERE id=%s",
+                 pickup_slot),
+                ("UPDATE marketplace.assisted_pickup_slots SET opens_at=clock_timestamp()+interval '15 min' WHERE id=%s",
+                 pickup_slot),
+            ]
+        assert db.execute("SELECT marketplace.sandbox_pickup_hold_is_current(%s,%s)", (hold,deadline)).fetchone() == (False,)
+        for invalid_query, invalid_id in invalid_changes:
+            with db.transaction(force_rollback=True):
+                db.execute(invalid_query,(invalid_id,))
+                blocked_event, disposition = db.execute(capture,args).fetchone()
+                assert disposition == "CAPTURE_WITHOUT_ACTIVE_HOLDS", invalid_query
+                assert db.execute("SELECT credit_account FROM marketplace.post_sandbox_capture_journal(%s)",
+                    (blocked_event,)).fetchone() == ("PAYMENT_REVIEW_SUSPENSE",)
+        with db.transaction(force_rollback=True):
+            mixed_slot, = db.execute("""SELECT slot.id FROM marketplace.fulfilment_slot_capacity slot
+                JOIN marketplace.fulfilment_routes route ON route.id=slot.route_id
+                WHERE route.route_status='VERIFIED' AND slot.slot_status='OPEN'
+                  AND slot.closes_at>clock_timestamp()+interval '1 min' LIMIT 1""").fetchone()
+            db.execute("""INSERT INTO marketplace.fulfilment_slot_holds (stock_reservation_id,slot_id,requested_at)
+                VALUES (%s,%s,clock_timestamp()+interval '1 min')""", (hold,mixed_slot))
+            assert db.execute("SELECT marketplace.sandbox_delivery_hold_is_current(%s,clock_timestamp())",
+                (hold,)).fetchone() == (True,)
+            assert db.execute(capture,args).fetchone()[1] == "CAPTURE_WITHOUT_ACTIVE_HOLDS"
+        event, assessment = db.execute(capture,args).fetchone()
+        assert assessment == "CAPTURE_WITH_ACTIVE_HOLDS"
+        with db.transaction(force_rollback=True):
+            db.execute("UPDATE marketplace.inventory_locations SET location_status='SUSPENDED' WHERE id=%s", (site,))
+            assert db.execute(capture,args).fetchone() == (event,assessment)
         assert db.execute("SELECT credit_account FROM marketplace.post_sandbox_capture_journal(%s)", (event,)).fetchone() == (
-            "PAYMENT_REVIEW_SUSPENSE",)
+            "ORDER_FUNDS_PENDING_ALLOCATION",)
         assert db.execute("SELECT order_status FROM marketplace.orders WHERE id=%s", (order,)).fetchone() == ("PAYMENT_PENDING",)
+        assert db.execute("SELECT consumed_at,released_at FROM marketplace.stock_reservations WHERE id=%s",
+                          (hold,)).fetchone() == (None,None)
+        assert db.execute("""SELECT movement_type FROM marketplace.inventory_movements
+            WHERE inventory_lot_id=%s""", (lot,)).fetchall() == [("RESERVE",)]
 
         # Fixture-only transitions. Handover records physical dispatch, while order/assignment state is a separate workflow.
         db.execute("UPDATE marketplace.orders SET order_status='PACKED' WHERE id=%s", (order,))
@@ -2874,10 +2934,10 @@ def exercise_two_direction_pickup_rehearsal(db):
         assert db.execute(settle,mismatch).fetchone() == ("AMOUNT_MISMATCH",1200)
         cutoff, = db.execute("SELECT clock_timestamp()").fetchone()
         statement = (payment,label,provider_ref,cutoff,proof,amount*100,1200,(amount-12)*100,"INR")
-        assert db.execute(settle,statement).fetchone() == ("CAPTURE_REVIEW",1200)
-        assert db.execute(settle,statement).fetchone() == ("CAPTURE_REVIEW",1200)
+        assert db.execute(settle,statement).fetchone() == ("MATCHED",1200)
+        assert db.execute(settle,statement).fetchone() == ("MATCHED",1200)
         assert db.execute("SELECT current_result FROM marketplace.sandbox_settlement_review WHERE payment_id=%s",
-            (payment,)).fetchone() == ("CAPTURE_REVIEW",)
+            (payment,)).fetchone() == ("MATCHED",)
         assert db.execute("""SELECT sum(CASE side WHEN 'DEBIT' THEN amount_minor ELSE -amount_minor END),
             sum(CASE WHEN account='PSP_CLEARING' THEN CASE side WHEN 'DEBIT' THEN amount_minor ELSE -amount_minor END ELSE 0 END)
             FROM (
@@ -2885,7 +2945,7 @@ def exercise_two_direction_pickup_rehearsal(db):
               UNION ALL
               SELECT account,side,amount_minor FROM marketplace.sandbox_refund_postings WHERE payment_id=%s
             ) postings""", (payment,payment)).fetchone() == (0,(amount-12)*100)
-        print(f"PASS: {label} pickup, dispatch, quarantine return and balanced sandbox cash facts on one order; capture remains in review")
+        print(f"PASS: {label} pickup, dispatch, quarantine return and matched sandbox settlement; ineligible pickup captures remain in suspense")
     assert db.execute("SELECT count(*) FROM marketplace.outbox_events").fetchone() == outbox
 
 
@@ -2983,6 +3043,7 @@ def main():
         db.execute((DB_FILES / "proposed" / "0041_return_custody_support_roster.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0042_closed_return_custody_reconciliation.sql").read_text(encoding="utf-8"))
         exercise_return_custody_support_handoff(db, connect)
+        db.execute((DB_FILES / "proposed" / "0043_sandbox_pickup_capture_readiness.sql").read_text(encoding="utf-8"))
         exercise_two_direction_pickup_rehearsal(db)
 
 
