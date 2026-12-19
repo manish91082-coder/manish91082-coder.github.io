@@ -401,6 +401,8 @@ Desktop and mobile-emulated Chromium passed the local draft and workspace-contro
 
 Prior exact head `d0aaef862cadb954ab515d90e17a39c893bbae8d` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50385806520) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50385806729)
 
+The assisted request draft keeps keyboard focus above the fixed bottom navigation. On the earlier build at 640 px, the quantity field and the edit action could receive focus behind the navigation. The mobile layout now leaves space when these controls scroll into view. Local Chromium walked the Hindi supplies and repair quote flows at 1280, 640 and 320 px, with a focus indicator, scoped Axe checks and no transaction requests. Browser QA includes a keyboard regression at 640 and 320 px. Physical Android, iPhone, TalkBack, VoiceOver and owner Hindi acceptance remain open.
+
 ### M6 Gaon Saathi district and site eligibility
 
 The [read-only eligibility proposal](marketplace/db/proposed/0025_gaon_saathi_request_eligibility.sql) requires a canonical MP district code from the existing administrative master, explicit district-wide approval for the request item, matching site and coverage district, active organisation, partner, site, coverage and positive capacity. The operator needs an active scoped membership. Narrower block or PIN coverage cannot be used to claim district-wide eligibility. A result represents approved capability, with price, current stock and fulfilment checked separately.

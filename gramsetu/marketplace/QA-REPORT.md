@@ -356,6 +356,12 @@ Disposable proposal `0071` reports separate per-channel counts for expired unpai
 
 ---
 
+## Gaon Saathi keyboard focus during Hindi draft review
+
+In a local Chromium walkthrough, the fixed bottom navigation covered keyboard focus on the quantity field and the edit control at 640 px. The revised layout keeps focused controls in view. At 1280, 640 and 320 px, local Chromium checked both Hindi supplies and repair quote summaries, focus transfer and scoped Axe WCAG A/AA without outbound transaction requests. Browser QA covers the previously covered controls at 640 and 320 px. Physical-device and screen-reader acceptance remain open.
+
+---
+
 ## Mixed-role read load on restored PostgREST
 
 Disposable Database QA executes 1,300 timed loopback read requests across one, four and eight concurrent synthetic clients. Finance reads match the expected rows for each pickup direction. Operations reads match both aggregate directions. Finance attempts to read Operations and Operations attempts to read Finance return HTTP 403 with insufficient privilege. The job records p50 and p95 for each case without imposing latency thresholds. The recovery artifact includes a sibling `read-load.json` with aggregate measurements and the matching tested commit. Database QA produces the report after the HTTP checks finish. The GitHub job summary validates the matching reports and shows the restore and Support handoff results alongside the load measurements.

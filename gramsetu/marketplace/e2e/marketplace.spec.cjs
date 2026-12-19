@@ -4666,6 +4666,43 @@ test("Gaon Saathi Hindi assisted drafts review supplies and quotes locally", asy
   expect(mutations).toEqual([]);
 });
 
+test("Gaon Saathi keeps keyboard focus above the bottom navigation", async ({ page }, testInfo) => {
+  const viewport = testInfo.project.name === "mobile-chromium"
+    ? { width: 320, height: 620 } : { width: 640, height: 550 };
+  await page.setViewportSize(viewport);
+  await page.goto("./#/workspace/partner/tasks");
+  const panel = page.locator("[data-gs-assisted-request]");
+  const kind = panel.getByLabel("अनुरोध का प्रकार");
+  const item = panel.getByLabel("सामान या सेवा");
+  const quantity = panel.getByLabel("कितनी इकाइयाँ चाहिए");
+
+  async function expectUncoveredFocus(locator) {
+    await expect(locator).toBeFocused();
+    await expect.poll(() => locator.evaluate(element => {
+      const { left, top, width, height } = element.getBoundingClientRect();
+      const visibleTarget = document.elementFromPoint(left + width / 2, top + height / 2);
+      return element.contains(visibleTarget) && getComputedStyle(element).outlineStyle !== "none";
+    })).toBe(true);
+  }
+
+  await kind.focus();
+  await kind.press("ArrowDown");
+  await expect(kind).toHaveValue("supplies");
+  await page.keyboard.press("Tab");
+  await expect(item).toBeFocused();
+  await item.press("ArrowDown");
+  await page.keyboard.press("Tab");
+  await expectUncoveredFocus(quantity);
+  await quantity.press("3");
+  await page.keyboard.press("Enter");
+  await expectUncoveredFocus(panel.getByRole("heading", { name: "मसौदे की समीक्षा" }));
+  await expect(panel.getByText("स्कूल की कॉपियाँ · 3 इकाई", { exact: true })).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expectUncoveredFocus(panel.getByRole("button", { name: "बदलें" }));
+  await page.keyboard.press("Enter");
+  await expectUncoveredFocus(kind);
+});
+
 test("local Gaon Saathi fixture separates operator preparation from customer consent", async ({ page }) => {
   const approval = "a0000000-0000-4000-8000-000000000001";
   const policyVersion = "synthetic-site-policy-v1";

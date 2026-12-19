@@ -2050,6 +2050,11 @@
 .gs-assisted-request .gs-form-field select,.gs-assisted-request .gs-form-field input{font-size:1rem;min-height:44px}
 .gs-assisted-request .gs-action{min-height:44px}
 .gs-assisted-request [role="status"]:empty{display:none}
+@media(max-width:760px) {
+  .gs-assisted-request :is(select, input, button, [tabindex="-1"]) {
+    scroll-margin-block:124px calc(80px + env(safe-area-inset-bottom));
+  }
+}
 [data-gs-transfer-rows] li{overflow-wrap:anywhere}
 
 [data-gs-return-custody-fixture] { overflow-wrap: anywhere; }
