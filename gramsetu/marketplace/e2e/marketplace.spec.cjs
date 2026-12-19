@@ -4628,13 +4628,30 @@ test("Gaon Saathi Hindi assisted drafts review supplies and quotes locally", asy
   await expect(item).toBeDisabled();
   const before = await page.evaluate(() => [Object.entries(localStorage).sort(), Object.entries(sessionStorage).sort()]);
 
+  const submit = panel.getByRole("button", { name: "मसौदा देखें" });
+  const alert = panel.getByRole("alert");
+  async function expectDraftError(field, text) {
+    await expect(field).toBeFocused();
+    await expect(field).toHaveAttribute("aria-invalid", "true");
+    await expect(field).toHaveAccessibleDescription(text);
+    await expect(alert).toHaveText(text);
+    await expect(review).toBeHidden();
+  }
+  await submit.click();
+  await expectDraftError(kind, "अनुरोध का प्रकार चुनें।");
   await kind.selectOption("supplies");
+  await expect(alert).toBeHidden();
+  await submit.click();
+  await expectDraftError(item, "सूची से सामान या सेवा चुनें।");
   await item.selectOption("school-notebooks");
-  await quantity.fill("0");
-  await panel.getByRole("button", { name: "मसौदा देखें" }).click();
-  await expect(review).toBeHidden();
-  await expect(quantity).toBeFocused();
+  for (const value of ["", "0", "1.5"]) {
+    await quantity.fill(value);
+    await submit.click();
+    await expectDraftError(quantity, "कम से कम 1 इकाई की पूरी संख्या भरें।");
+  }
   await quantity.fill("3");
+  await expect(alert).toBeHidden();
+  await expect(quantity).not.toHaveAttribute("aria-invalid", "true");
   await quantity.press("Enter");
   await expect(review).toBeFocused();
   await expect(panel.getByText("स्कूल की कॉपियाँ · 3 इकाई", { exact: true })).toBeVisible();

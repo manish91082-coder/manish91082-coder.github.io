@@ -22,7 +22,7 @@ export function mountAssistedRequest(host, district) {
   host.innerHTML = `
     <h3>गाँव साथी अनुरोध का मसौदा</h3>
     <p class="gs-form-note">नीचे दिए उदाहरण समीक्षा के लिए हैं। इससे सामान, भाव या सेवा की उपलब्धता तय नहीं होती।</p>
-    <form data-gs-assisted-request-form>
+    <form data-gs-assisted-request-form novalidate>
       <div class="gs-form-grid">
         <div class="gs-form-field">
           <label for="gs-assisted-kind">अनुरोध का प्रकार</label>
@@ -37,7 +37,7 @@ export function mountAssistedRequest(host, district) {
           <input id="gs-assisted-quantity" name="quantity" type="number" inputmode="numeric" min="1" step="1" disabled>
         </div>
       </div>
-      <p role="alert" data-gs-assisted-error hidden>सूची से अनुरोध और सामान या सेवा चुनें। सामान की मात्रा पूरी संख्या में भरें।</p>
+      <p id="gs-assisted-error" role="alert" data-gs-assisted-error hidden></p>
       <div class="gs-action-row">
         <button class="gs-action primary" type="submit">मसौदा देखें</button>
       </div>
@@ -77,6 +77,22 @@ export function mountAssistedRequest(host, district) {
     kind.add(new Option(option.label, code));
   }
 
+  function clearDraftError() {
+    const field = form.querySelector('[aria-invalid="true"]');
+    field?.removeAttribute("aria-invalid");
+    field?.removeAttribute("aria-describedby");
+    error.hidden = true;
+    error.textContent = "";
+  }
+
+  function showDraftError(field, message) {
+    field.setAttribute("aria-invalid", "true");
+    field.setAttribute("aria-describedby", error.id);
+    error.textContent = message;
+    error.hidden = false;
+    focusDraftStep(field);
+  }
+
   function updateItems() {
     const options = currentOptions();
     item.replaceChildren(new Option("चुनें", ""));
@@ -86,27 +102,38 @@ export function mountAssistedRequest(host, district) {
     quantity.disabled = quantityField.hidden;
     quantity.required = !quantity.disabled;
     quantity.value = "";
-    error.hidden = true;
+    clearDraftError();
     status.textContent = "";
   }
 
   updateItems();
   kind.addEventListener("change", updateItems);
+  form.addEventListener("input", event => {
+    if (event.target.getAttribute("aria-invalid") === "true") clearDraftError();
+  });
   form.addEventListener("submit", event => {
     event.preventDefault();
     const options = currentOptions();
     const selected = options?.items.find(([code]) => code === item.value);
     const count = quantity.valueAsNumber;
     const hasQuantity = kind.value === "supplies";
-    if (!selected || (hasQuantity && (!Number.isSafeInteger(count) || count < 1))) {
-      error.hidden = false;
+    clearDraftError();
+    if (!options) {
+      showDraftError(kind, "अनुरोध का प्रकार चुनें।");
+      return;
+    }
+    if (!selected) {
+      showDraftError(item, "सूची से सामान या सेवा चुनें।");
+      return;
+    }
+    if (hasQuantity && (!Number.isSafeInteger(count) || count < 1)) {
+      showDraftError(quantity, "कम से कम 1 इकाई की पूरी संख्या भरें।");
       return;
     }
 
     host.querySelector("[data-gs-assisted-district]").textContent = district;
     host.querySelector("[data-gs-assisted-summary]").textContent =
       hasQuantity ? `${selected[1]} · ${count.toLocaleString("hi-IN")} इकाई` : `${selected[1]} का भाव`;
-    error.hidden = true;
     form.hidden = true;
     review.hidden = false;
     focusDraftStep(review.querySelector("h4"));
