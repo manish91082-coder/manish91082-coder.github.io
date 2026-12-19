@@ -332,8 +332,16 @@ function renderRegistrationAssist(fieldName, fieldLabel, applyLabel, maxLength) 
     '<div class="gs-reg-field" data-gs-voice-review hidden>' +
     '<label>टेक्स्ट जाँचें या सुधारें' +
     '<textarea rows="2" maxlength="' + maxLength + '"></textarea></label>' +
+    (fieldName === "service_pincodes" ? '<small>हर PIN 6 अंकों में लिखें। एक से अधिक PIN हों तो कॉमा या नई लाइन से अलग करें।</small>' : "") +
     '<button type="button" class="gs-action" data-gs-voice-apply>' + applyLabel + '</button>' +
     '</div><button type="button" class="gs-action" data-gs-voice-cancel hidden>रद्द करें</button></div>';
+}
+
+function parseRegistrationServicePincodes(text) {
+  if (!text.trim()) return [];
+  const pins = text.trim().split(/\r?\n|,/).map(pin => pin.trim()
+    .replace(/[०-९]/g, digit => String(digit.charCodeAt(0) - 0x0966)));
+  return pins.every(pin => /^[1-9][0-9]{5}$/.test(pin)) ? pins : null;
 }
 
 function clearRegistrationAssist() {
@@ -398,7 +406,7 @@ async function startRegistrationVoice(panel) {
       const transcript = event.results[event.resultIndex][0].transcript.trim();
       if (!transcript) return;
       const review = panel.querySelector("textarea");
-      review.value = transcript.slice(0, review.maxLength);
+      review.value = panel.dataset.gsRegVoice === "service_pincodes" ? transcript : transcript.slice(0, review.maxLength);
       panel.querySelector("[data-gs-voice-review]").hidden = false;
       status.textContent = "जोड़ने से पहले टेक्स्ट जाँचें।";
     };
@@ -471,7 +479,7 @@ async function startRegistrationPhoto(panel) {
       return;
     }
     const review = panel.querySelector("textarea");
-    review.value = text.slice(0, review.maxLength);
+    review.value = panel.dataset.gsRegVoice === "service_pincodes" ? text : text.slice(0, review.maxLength);
     panel.querySelector("[data-gs-voice-review]").hidden = false;
     status.textContent = "जोड़ने से पहले फोटो से मिला टेक्स्ट जाँचें।";
   } catch (error) {
@@ -560,6 +568,7 @@ function operatingStep(kind, districts) {
       field("उपलब्ध वाहनों की संख्या", "vehicle_count", "number", null, "जैसे 1", true, 'min="1" max="10000" step="1"') +
       districtChoiceGroup("कौन-कौन से जिले cover करेंगे?", "service_districts", districts, true, "एक या अधिक जिले चुनें।") +
       field("Service PIN Code (वैकल्पिक)", "service_pincodes", "textarea", null, "एक या अधिक PIN code", false, 'maxlength="1200"') +
+      renderRegistrationAssist("service_pincodes", "सेवा PIN", "PIN ड्राफ़्ट में जोड़ें", 1200) +
       field("एक तरफ अधिकतम सेवा दूरी (किमी)", "max_route_km", "number", null, "जैसे 15", true, 'min="1" max="1000" step="1"') +
       field("प्रतिदिन सम्भाली जा सकने वाली डिलीवरी", "daily_deliveries", "number", null, "जैसे 25", true, 'min="1" max="100000" step="1"') +
       field("प्रतिदिन उपलब्ध काम के घंटे", "shift_hours", "number", null, "जैसे 8", true, 'min="1" max="24" step="1"') +
@@ -1385,8 +1394,22 @@ export function initRegistrationInteractions() {
           .querySelector('textarea[name="' + panel.dataset.gsRegVoice + '"]');
         const transcript = panel.querySelector("textarea").value.trim();
         if (!transcript) return;
-        const joined = [field.value.trimEnd(), transcript].filter(Boolean).join("\n");
         const status = panel.querySelector("[data-gs-voice-status]");
+        let joined = [field.value.trimEnd(), transcript].filter(Boolean).join("\n");
+        if (panel.dataset.gsRegVoice === "service_pincodes") {
+          const existing = parseRegistrationServicePincodes(field.value);
+          if (!existing) {
+            status.textContent = "पहले फ़ॉर्म में मौजूद PIN सुधारें। हर PIN 6 अंकों का होना चाहिए।";
+            field.focus();
+            return;
+          }
+          const reviewed = transcript.length <= field.maxLength && parseRegistrationServicePincodes(transcript);
+          if (!reviewed) {
+            status.textContent = "जोड़ने से पहले केवल 6 अंकों वाले PIN रखें। PIN को कॉमा या नई लाइन से अलग करें।";
+            return;
+          }
+          joined = [...new Set([...existing, ...reviewed])].join("\n");
+        }
         if (joined.length > field.maxLength) {
           status.textContent = "जोड़ने से पहले टेक्स्ट छोटा करें।";
           return;

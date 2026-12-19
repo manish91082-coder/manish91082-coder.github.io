@@ -1,3 +1,9 @@
+## v2.2 Delivery service PIN draft
+
+Desktop and mobile-emulated Chromium tested mocked Hindi speech and local OCR on a synthetic photo. The review denied prose, leading zeroes, incorrect lengths, ambiguous separators and an existing malformed draft. After correction, the form normalised Hindi digits and appended only distinct PINs. The tests verified that consent stayed unchecked. Draft input does not establish location or serviceability. Physical-device and signed-in acceptance remain open.
+
+---
+
 ## v2.2 Partner and Franchise voice and photo drafts
 
 Eighteen targeted Chromium checks passed across desktop and mobile emulation. The matrix exercised on-device speech settings with a mock and packaged OCR with a synthetic Hindi photo across Producer, Seller, Partner and Franchise. The Partner and Franchise test switched application routes within one account, ignored a late speech callback, and confirmed that the two drafts restored independent notes from browser storage. The form still requires explicit consent and submission. Live accounts and physical devices remain pending for this increment.

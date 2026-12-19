@@ -2378,6 +2378,63 @@ for (const [kind, fieldName, applyLabel] of [
   });
 }
 
+test("staging Delivery adds only reviewed and valid service PINs", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__gsRegistrationDraftTestScope = "delivery-pin-draft";
+    window.__gsRegistrationDraftTestEmail = "delivery-pin@example.invalid";
+    window.SpeechRecognition = class {
+      static async available() { return "available"; }
+      get processLocally() { return this.local; }
+      set processLocally(value) { this.local = value; }
+      start() {
+        this.onresult({ resultIndex: 0, results: [[{ transcript: "पिन ४५२००१" }]] });
+        this.onend();
+      }
+    };
+  });
+  await page.goto("./?gs_backend=staging#/apply/delivery");
+  const form = page.locator('form[data-gs-registration="delivery"]');
+  await page.locator("[data-gs-demo-fill-all]").click();
+  for (let step = 1; step < 4; step++) {
+    await form.locator("[data-gs-reg-next]").click();
+    await expect(form).toHaveAttribute("data-current-step", String(step + 1));
+  }
+  const pins = form.locator('[name="service_pincodes"]');
+  const panel = form.locator('[data-gs-reg-voice="service_pincodes"]');
+  const review = panel.getByRole("textbox", { name: "टेक्स्ट जाँचें या सुधारें" });
+  const apply = panel.getByRole("button", { name: "PIN ड्राफ़्ट में जोड़ें" });
+  await expect(pins).toHaveValue("456001");
+  await panel.getByRole("button", { name: "हिंदी में बोलें" }).click();
+  await expect(review).toHaveValue("पिन ४५२००१");
+  for (const invalid of ["पिन ४५२००१", "045200", "4520018", "452001 462001"]) {
+    await review.fill(invalid);
+    await apply.click();
+    await expect(panel.getByRole("status")).toContainText("केवल 6 अंकों");
+    await expect(pins).toHaveValue("456001");
+  }
+
+  await pins.fill("existing note");
+  await review.fill("४५६००१, ४५२००१");
+  await apply.click();
+  await expect(panel.getByRole("status")).toContainText("फ़ॉर्म में मौजूद PIN सुधारें");
+  await expect(pins).toHaveValue("existing note");
+  await pins.fill("456001");
+  await apply.click();
+  await expect(pins).toHaveValue("456001\n452001");
+
+  await panel.locator("input[type=file]").setInputFiles(path.join(__dirname, "fixtures", "synthetic-hindi-producer.png"));
+  await panel.getByRole("button", { name: "इस डिवाइस पर फोटो पढ़ें" }).click();
+  await expect(review).toHaveValue(/प्राणपुर/, { timeout: 40000 });
+  await apply.click();
+  await expect(pins).toHaveValue("456001\n452001");
+  await review.fill("462001");
+  await apply.click();
+  await expect(pins).toHaveValue("456001\n452001\n462001");
+  await expect(pins).toBeFocused();
+  await expect(review).toBeHidden();
+  await expect(form.locator('[name="consent_application_processing"]')).not.toBeChecked();
+});
+
 test("staging Partner and Franchise keep shared capacity field drafts and pending voice separate", async ({ page }) => {
   await page.addInitScript(() => {
     window.__gsRegistrationDraftTestScope = "capacity-draft-test";

@@ -85,6 +85,10 @@ The Seller staging wizard now offers Hindi voice and local photo OCR next to the
 
 The Partner and Franchise staging wizards now accept local Hindi speech and photo OCR for their operational capacity notes. Both forms keep their independent lengths and storage scope, even though the submitted field name is shared. Applicants review, edit and explicitly add the text. The Chromium regression switched roles within a shared-account session, ignored a late speech callback from the previous form, and restored each role's saved draft separately. The four-form voice and OCR matrix and route-isolation case ran on desktop and mobile emulation. Signed-in acceptance and physical microphone and camera checks remain open. [QA report](marketplace/QA-REPORT.md#v22-partner-and-franchise-voice-and-photo-drafts)
 
+### M3 Delivery service PIN draft
+
+The Delivery staging wizard lets applicants review Hindi speech or local photo OCR before appending to the existing service PIN draft. It validates the reviewed list as six-digit PINs, normalises Devanagari digits and removes duplicates. Prose and invalid PINs are rejected without changing the existing field. These checks establish format only. District and serviceability decisions still belong to the existing review process. Live account and physical device acceptance remain open. [QA report](marketplace/QA-REPORT.md#v22-delivery-service-pin-draft)
+
 ### M4 canonical stock hold prototype
 
 The [proposed stock reservation SQL](marketplace/db/proposed/0011_stock_reservations.sql) reuses canonical inventory lots and movements. The private operation locks the order, decrements available stock atomically for one eligible lot and order line, rechecks price after the stock lock, and appends the reservation movement in the same transaction. Idempotent retries return the original hold. Expiry or eligible terminal order states release a hold once; releasing a recalled lot preserves its non-sellable status. Anonymous and authenticated clients have no direct access to the table or hold functions.
