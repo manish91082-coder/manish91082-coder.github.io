@@ -41,7 +41,7 @@ export function mountReturnCustodyFixture(host) {
     <p class="gs-form-note">स्थानीय परीक्षण। मामला सहायता टीम को सौंपें।</p>
     <button class="gs-action" type="button" data-gs-custody-refresh>कतार फिर लोड करें</button>
     <p role="status" tabindex="-1"></p>
-    <div class="gs-grid" data-gs-custody-queue></div>
+    <div class="gs-grid two" data-gs-custody-queue></div>
     <button class="gs-action" type="button" data-gs-custody-next hidden>और मामले दिखाएँ</button>
   `;
   const queue = host.querySelector("[data-gs-custody-queue]");
@@ -80,7 +80,7 @@ export function mountReturnCustodyFixture(host) {
       <form>
         <fieldset>
           <label>सहायता कर्मी चुनें
-            <select required><option value="">कर्मी चुनें</option></select>
+            <select class="gs-field" required><option value="">कर्मी चुनें</option></select>
           </label>
           <button class="gs-action" type="submit">मामला सौंपें</button>
         </fieldset>

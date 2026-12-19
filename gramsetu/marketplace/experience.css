@@ -2051,3 +2051,11 @@
 .gs-assisted-request .gs-action{min-height:44px}
 .gs-assisted-request [role="status"]:empty{display:none}
 [data-gs-transfer-rows] li{overflow-wrap:anywhere}
+
+[data-gs-return-custody-fixture] { overflow-wrap: anywhere; }
+[data-gs-return-custody-fixture] fieldset { min-inline-size: 0; }
+[data-gs-return-custody-fixture] select {
+  display: block;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+}

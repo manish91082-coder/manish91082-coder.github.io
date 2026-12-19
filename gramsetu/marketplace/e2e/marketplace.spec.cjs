@@ -4985,7 +4985,9 @@ test("local Operations hands off a return discrepancy once and clears the queue 
   await more.click();
   await expect(panel.locator("[data-return-id]")).toHaveCount(21);
   await expect(more).toBeHidden();
-  await first.getByLabel("सहायता कर्मी चुनें").selectOption(assignee);
+  const assigneeSelect = first.getByLabel("सहायता कर्मी चुनें");
+  await assigneeSelect.selectOption(assignee);
+  expect(await first.evaluate(card => card.scrollWidth - card.clientWidth)).toBeLessThanOrEqual(1);
   const submit = first.getByRole("button", { name: "मामला सौंपें" });
   await submit.press("Enter");
   await expect(status).toContainText("पुष्टि नहीं मिली");
