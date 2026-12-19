@@ -356,6 +356,12 @@ Disposable proposal `0071` reports separate per-channel counts for expired unpai
 
 ---
 
+## Return custody on restored PostgREST
+
+Disposable Database QA tests the Hindi Support and Operations views at 1365px and 390px in Chromium. The assigned Support account opens the missing and received quantities with Enter, sees no return identifier and loses ticket visibility after sign-out. After the existing synthetic triage steps close the case, Operations looks it up by ticket and sees the original return identifier, adjustment and reconciled status. Switching to Support clears the result and a fresh lookup returns HTTP 403. The browser only calls the loopback read RPCs.
+
+---
+
 ## Finance panel on restored PostgREST
 
 Disposable Database QA opens the Finance panel at 1365px and 390px in Chromium against restored PostgREST. Anonymous list access returns 401. The synthetic Finance account sees reconciled rows for both pickup directions and opens the existing verification and mismatch acknowledgement with Enter. Scoped Axe WCAG A/AA checks run with that history open. The Gaon Saathi filter removes city rows. Switching to the Operations identity returns 403 and clears the list, order identifiers and review history. Browser traffic is limited to loopback and the gateway allows only the two Finance read RPCs.

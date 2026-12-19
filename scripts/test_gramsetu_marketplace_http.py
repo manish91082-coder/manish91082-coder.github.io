@@ -315,7 +315,7 @@ def exercise_listing_draft(db, rpc, secret):
     print("PASS: PostgREST seller correction and resubmission retain the original review note")
 
 
-def exercise_return_custody_handoff(db, rpc, secret):
+def exercise_return_custody_handoff(db, rpc, secret, http_port, frontend):
     operator, agent = db.execute("""
         SELECT event.actor_user_id,event.next_assignee_id
           FROM marketplace.return_custody_support_handoffs handoff
@@ -357,6 +357,24 @@ def exercise_return_custody_handoff(db, rpc, secret):
     assert rpc(closed, lookup, expected_status=401)["code"] == "42501"
     assert rpc(closed, lookup, agent_token, expected_status=403)["code"] == "42501"
     assert rpc(closed, lookup, operator_token) == []
+    def verify_custody_browser(phase):
+        if not frontend:
+            return
+        fixture = {
+            "phase": phase, "ticket": ticket, "returnId": candidate["return_id"],
+            "quantities": {key: float(candidate[key]) for key in (
+                "expected_quantity", "received_quantity", "missing_quantity", "damaged_quantity")},
+            "support": {"user": str(agent), "token": agent_token, "role": "SUPPORT"},
+            "operations": {"user": str(operator), "token": operator_token, "role": "OPERATIONS_ADMIN"},
+        }
+        env = dict(os.environ,
+                   GRAMSETU_BROWSER_FRONTEND=frontend,
+                   GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
+                   GRAMSETU_BROWSER_CUSTODY=json.dumps(fixture))
+        browser_script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/custody-restore.cjs"
+        subprocess.run(["node", str(browser_script)], env=env, check=True, timeout=90)
+
+    verify_custody_browser("assigned")
     for revision, action in enumerate(("START", "RESOLVE", "CLOSE"), start=1):
         rpc("record_support_triage_action", {
             "p_event_id": str(uuid4()), "p_ticket_id": ticket, "p_expected_revision": revision,
@@ -370,6 +388,7 @@ def exercise_return_custody_handoff(db, rpc, secret):
     assert result["receipt_quantity"] == candidate["expected_quantity"]
     assert result["quantity_adjustment"] == -candidate["missing_quantity"] and result["reconciled"] is True
 
+    verify_custody_browser("closed")
     print("PASS: PostgREST custody exception queue and redacted assigned Support handoff")
 
 
@@ -1198,7 +1217,7 @@ def main():
         exercise_sandbox_pickup_finance_review_events(db, rpc, secret, args.http_port, args.browser_frontend)
         exercise_sandbox_pickup_operations_health(db, rpc, secret, args.http_port, args.browser_frontend)
         exercise_listing_draft(db, rpc, secret)
-        exercise_return_custody_handoff(db, rpc, secret)
+        exercise_return_custody_handoff(db, rpc, secret, args.http_port, args.browser_frontend)
         if args.browser_frontend:
             exercise_registration_browser(db, rpc, secret, args.http_port, args.browser_frontend)
 

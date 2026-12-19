@@ -116,6 +116,12 @@ Disposable Database QA opens the Hindi Finance panel in desktop and mobile Chrom
 
 The preceding Operations revocation commit `debcd9c1b77b5716af4183383eb3859bc1a0469f` passed 276 Chromium and six WebKit tests, restored 778 synthetic rows across 106 tables, and retained 70 private image review outputs with zero rights clearance and zero public publication. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50517817981) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50517818091) · [Image review](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50517818012)
 
+### M7 Return custody through Support and Operations
+
+Disposable Database QA opens the assigned return in desktop and mobile Chromium against restored PostgREST. Support opens the quantity context with the keyboard, sees no return identifier and loses the ticket on sign-out. After the existing synthetic triage steps close it, Operations matches the original receipt to the stock adjustment in the closed-case lookup. Switching to Support removes the displayed identifier and the lookup receives HTTP 403. Browser requests stay on loopback and use only the existing read RPCs. Hosted acceptance remains open.
+
+The preceding Finance browser commit `6146edcaa513fd52fda45054e4e6e8d97dd58196` passed 276 Chromium and six WebKit tests, restored 778 synthetic rows across 106 tables, and retained 70 private image review outputs with zero rights clearance and zero public publication. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50519217279) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50519217226) · [Image review](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50519217218)
+
 ### M2 discovery review queue
 
 On previous branch head `50b594aa94b5eeb88da55536000e77bf8709ef53` the [204 Chromium and six WebKit browser tests](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209625) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209631) passed. Vercel deployment `dpl_JCvFk5nSNP3YSjfe1jfYMYg88w3G` was READY at that SHA and served the registration isolation patch. This workstream changes offline scripts and continuity only.
