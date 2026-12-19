@@ -1,3 +1,11 @@
+## v2.2 staging reviewer access checks
+
+On 19 December 2026, the trusted staging alias attached to `6faa233cb2a35f2622f323ec9a43a17a65cfbbc2` showed `REVIEWER_REQUIRED` in Operations Verification for an authenticated account without the reviewer role. A separate anonymous read-only SDK run verified 1,196 public discovery rows and permission-denied responses for registration intakes, registration review events and the reviewer queue. The Browser QA workflow now asserts all three private access boundaries. Staging still has one preserved `SUBMITTED` Producer intake and zero review events.
+
+The approved dummy reviewer remains unverified in Neon Auth and has no password or active session. The development branch still requires email verification. An authorized sign-in-capable reviewer and a separate fictional intake are needed for positive hosted review actions. The [physical-device checklist](OWNER-ACCEPTANCE-CHECKLIST-v1.0.md) now records the tested protected Preview and candidate SHA.
+
+---
+
 ## v2.2 M8 hosted offline reload
 
 On the exact protected `cc73790` Preview, the active worker contained the new precache request policy. With Chromium switched offline after the first online visit, a full reload of the Gaon Saathi route hung on the boot screen. Chrome reported a failed `backend.js` import from `experience.js`. The page recovered after restoring the connection. The fix precaches `backend.js` as a static module. The updated browser test checks its presence, reloads the Gaon Saathi form offline and verifies the remaining workspace routes. Eight focused desktop and mobile-emulated Chromium tests passed locally.

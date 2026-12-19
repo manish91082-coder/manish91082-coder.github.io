@@ -1,9 +1,10 @@
 # GramSetu Frontend Owner-Acceptance Checklist v1.0
 
-**Purpose:** Close the owner-controlled portion of FE-G13 and FE-G14 after automated release checks are green.  
-**Application:** https://manish91082-coder.github.io/gramsetu/marketplace/  
-**Current release under test:** main SHA `2d5dbd50797a4137d782c0c2cc7df3db0086e83f`  
-**Boundary:** This is a frontend preview. Do not enter personal, bank, Aadhaar, KYC or real customer data. Do not interpret demo states as real approvals, orders, payments, stock or delivery.
+This walkthrough covers the owner-controlled portion of FE-G13 and FE-G14 after automated release checks are green.
+
+Use the protected Marketplace Preview tied to the current candidate in [Project Master Status](../PROJECT-MASTER-STATUS.json). The coordinator verifies the deployment mapping and provides the link. Record the exact Preview hostname, deployment ID and commit SHA before beginning.
+
+Use only fictional, non-sensitive information in the frontend preview. Real approvals, orders, payments, stock and delivery remain outside this walkthrough.
 
 ## 1. Test record
 
@@ -19,7 +20,8 @@ Record the device and outcome before starting:
 | Display size / zoom | |
 | Screen reader (if used) | |
 | Network condition | |
-| Release SHA shown in this checklist | `2d5dbd50797a4137d782c0c2cc7df3db0086e83f` |
+| Exact Preview hostname and deployment ID | |
+| Verified candidate commit SHA | |
 | Overall outcome | NOT STARTED / PASS / PASS WITH ACCEPTED ISSUES / FAIL |
 
 Use only fictional, non-sensitive sample content during the walkthrough.
@@ -28,7 +30,7 @@ Use only fictional, non-sensitive sample content during the walkthrough.
 
 Run on an actual Android phone, not only desktop DevTools emulation.
 
-- [ ] Open the published URL and hard-refresh once. The header, search, navigation, first image stage and product examples load without overlapping or clipped text.
+- [ ] Open the protected Preview and refresh once while online. The header, search, navigation, first image stage and product examples load without overlapping or clipped text.
 - [ ] Switch between all three discovery divisions. Product cards fit the screen; image labels, catalogue reference IDs and pending states remain readable.
 - [ ] Search for a known catalogue reference, apply a division/district filter, open the product detail and return without losing the user's search context.
 - [ ] Open the district directory and detail. District/block/sub-district selectors remain usable and do not claim delivery serviceability.
@@ -37,6 +39,7 @@ Run on an actual Android phone, not only desktop DevTools emulation.
 - [ ] Complete the demo Producer → Seller → Partner/Franchise → Operations journey. Confirm the same demo journey ID is visible across its defined screens and each step displays its preview-only boundary.
 - [ ] Save local Producer and Seller profile drafts. Confirm each remains NOT PUBLISHED and does not appear in public directories or public detail routes.
 - [ ] Use each role's reset and the separate Operations reset. Confirm only the corresponding synthetic fixture resets and the shared journey/cart survive.
+- [ ] Review a fictional Gaon Saathi supplies draft for three school notebooks. Change it to a cycle-repair quote and check both Hindi summaries and the unsent notice.
 - [ ] Rotate the phone and test portrait/landscape where supported. No essential action becomes unreachable.
 
 ## 3. Android accessibility
@@ -57,7 +60,7 @@ Run on an actual iPhone with current Safari and iOS; a Chromium mobile emulator 
 - [ ] Repeat the Producer/Seller draft privacy and public profile not-published checks.
 - [ ] Repeat workspace navigation, reset/replay, and the shared cross-role journey.
 - [ ] Verify no horizontal overflow, clipped bottom actions, keyboard overlap, broken image decode or sticky-navigation collision.
-- [ ] Enable VoiceOver and verify accessible names, focus sequence, headings/landmarks and disabled-action explanations.
+- [ ] Repeat the Gaon Saathi supplies and quote review. Enable VoiceOver and verify accessible names, focus sequence, headings/landmarks and disabled-action explanations.
 - [ ] Check system text-size increase, reduced motion and contrast/visibility in bright conditions.
 
 ## 5. Real network and recovery acceptance
@@ -81,7 +84,7 @@ Run on an actual iPhone with current Safari and iOS; a Chromium mobile emulator 
 ## 7. Trust and transaction-boundary acceptance
 
 - [ ] Catalogue references are not misread as verified producers, active sellers or orderable stock.
-- [ ] Exact-SKU previews, category-reference images, generated illustrations and pending images are distinguishable.
+- [ ] Exact-SKU staging previews, the held AI concept and pending images have clear states. A pending product must not display a different SKU or a category image.
 - [ ] No image is represented as rights-cleared or seller-photo-verified without evidence.
 - [ ] Local profile drafts are not public. Public Producer/Seller detail pages remain NOT_FOUND_OR_NOT_PUBLISHED until future consent, verification and publication gates pass.
 - [ ] No demo step suggests that an identity, origin, seller, product, territory or finance review is a real approval.

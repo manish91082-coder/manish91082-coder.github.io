@@ -98,7 +98,7 @@ jobs:
         working-directory: gramsetu/marketplace/e2e
         run: npm install --no-save --no-audit --no-fund @neon/neon-js@0.10.3
 
-      - name: Verify Neon development discovery view through anonymous RLS
+      - name: Verify anonymous discovery access and private registration denials on Neon development
         working-directory: gramsetu/marketplace/e2e
         env:
           NEON_AUTH_URL: https://ep-plain-forest-bi4kdxxc.neonauth.c-5.ap-southeast-1.aws.neon.tech/neondb/auth

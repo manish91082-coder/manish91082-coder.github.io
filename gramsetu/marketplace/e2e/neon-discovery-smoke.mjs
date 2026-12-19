@@ -112,6 +112,18 @@ if (ids.has("MP-0030")) {
   throw new Error("Service-only reference MP-0030 must not appear in the tangible product discovery view.");
 }
 
+const privateRegistrationReads = [
+  ["registration intake", client.from("registration_intakes").select("id").limit(0)],
+  ["registration review events", client.from("registration_review_events").select("id").limit(0)],
+  ["reviewer queue", client.rpc("list_registration_review_queue", { p_limit: 1 })]
+];
+for (const [label, request] of privateRegistrationReads) {
+  const { status, error } = await request;
+  if ((status !== 401 && status !== 403) || error?.code !== "42501") {
+    throw new Error(`Anonymous ${label} did not return permission denied (${status}, ${error?.code || "no error code"}).`);
+  }
+}
+
 console.log(JSON.stringify({
   result: "PASS",
   access_mode: "ANONYMOUS_RLS_READ_ONLY",
@@ -124,5 +136,6 @@ console.log(JSON.stringify({
   service_only_excluded: "MP-0030",
   seller_verified: 0,
   orderable: 0,
-  private_or_operational_fields_exposed: 0
+  private_or_operational_fields_exposed: 0,
+  private_registration_checks_denied: privateRegistrationReads.length
 }, null, 2));

@@ -309,6 +309,12 @@ The rehearsal added a cache name and a static asset marker on synthetic commit `
 
 The warm browser then reloaded the restored build offline, reviewed an unsent Hindi Gaon Saathi draft and opened the Producer profile. This verifies the staged demo shell and static-asset recovery. A staffed staging walkthrough still needs authorized accounts, an approved recovery procedure for live obligations, device and Hindi acceptance, and owner go/no-go.
 
+### M1 and M8 reviewer access and owner acceptance checkpoint
+
+The working staging alias mapped to the Preview of `6faa233`. Neon development trusted that origin for Auth and Data API CORS. An authenticated browser session without the Marketplace reviewer role received `REVIEWER_REQUIRED`. The live Data API also denied anonymous intake and review-event reads and anonymous execution of the reviewer queue. The Browser QA workflow now requires those three permission denials alongside successful anonymous discovery reads.
+
+The existing dummy retains its Marketplace `VERIFIER` grant. It has no verified email, password or active session, and the branch has no Neon Auth admin. Positive browser testing needs a sign-in-capable staging reviewer account established via verified QA email or an authorized Neon Auth admin. No reviewer decision or staging permission changed. The preserved Producer remains the only staging intake, with status `SUBMITTED` and zero review events. The updated [owner checklist](marketplace/OWNER-ACCEPTANCE-CHECKLIST-v1.0.md) records the exact Preview build and covers both the existing Marketplace journey and the Gaon Saathi supplies and quote reviews on physical devices.
+
 ### M8 synthetic database recovery rehearsal
 
 [Database QA](../.github/workflows/gramsetu-marketplace-database-qa.yml) now dumps the synthetic regression database and restores it into a freshly started PostgreSQL cluster. It bootstraps the two test access roles, restores in one transaction, and removes both containers and the temporary archive. Both clusters have network access disabled and use separate Unix sockets.
