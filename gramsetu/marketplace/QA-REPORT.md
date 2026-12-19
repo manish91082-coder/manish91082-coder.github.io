@@ -596,6 +596,10 @@ The subsequent application change retries one successful empty response while th
 
 ---
 
+A focused synthetic Producer test also reproduced a failed first read that kept retrying as the workspace rendered. The panel now stops the automatic reads after the failure, hides application rows, and lets the same applicant try again with Refresh. Chromium verifies the stable error, one manual retry and the fictional `SUBMITTED` row. The existing empty-response retry and account-switch regressions remain in place. This is a local failure reproduction. The cause of the earlier hosted empty result is still open.
+
+---
+
 ## Live Producer account acceptance — 18 December 2026
 
 Tested [application commit `b49af28`](https://github.com/manish91082-coder/manish91082-coder.github.io/commit/b49af282e80bf331c71f8fcea4dc9875fda4a6c3) on Vercel deployment `dpl_9oCvhrtVKTvfw1B5YkjaWBCHuKue` through the verified staging branch alias.

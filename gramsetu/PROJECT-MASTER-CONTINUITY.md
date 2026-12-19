@@ -547,6 +547,8 @@ Prior exact head `4aed5df4e7fb273433a414629976681784a188a6` passed 20 database r
 
 On Preview deployment `dpl_9oCvhrtVKTvfw1B5YkjaWBCHuKue` for application commit `b49af28`, the existing QA Producer session restored after reload and sign-out persisted after another reload. The authenticated Producer panel showed no application even though the preserved intake remains `SUBMITTED` and belongs to the QA account. The read-only PostgreSQL owner-role check returned the row with the test identity installed. Diagnose the actual Data API lookup before marking applicant visibility accepted. See the [QA report](marketplace/QA-REPORT.md).
 
+A later synthetic browser regression reproduced a second issue in Producer staging. A failed intake read on entry could keep retrying on workspace re-renders. A failed or mismatched-session read now clears its rows and leaves a recoverable error for the active applicant. Refresh performs a fresh read. The single retry for a successful empty result and account-switch isolation continue to apply. The regression validates the error state and shows a fictional `SUBMITTED` intake after Refresh. This still requires authenticated acceptance on the exact hosted build.
+
 Keep PR #47 draft, `production_ready=false`, and the existing intake preserved. Reviewer authorization, device and Hindi sign-off, image rights clearance, and a fresh cohort with verified sync credentials remain open. Keep the historical dispatcher paused.
 
 ---

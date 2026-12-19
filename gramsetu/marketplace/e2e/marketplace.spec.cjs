@@ -2894,6 +2894,61 @@ test("Producer workspace retries an empty staging lookup, restores intake after 
   await expect(intake).toHaveCount(0);
 });
 
+test("Producer staging stops retrying a failed intake read until Refresh", async ({ page, baseURL }) => {
+  await mockMarketplaceStagingSdk(page, baseURL, `
+    const user = { id: "qa-producer", email: "producer@example.test" };
+    const intake = { id: "qa-intake", application_type: "PRODUCER",
+      application_status: "SUBMITTED", form_schema_version: "1.2",
+      submitted_at: "2026-12-17T00:00:00Z" };
+    window.qaIntakeReads = 0;
+    export function createClient() {
+      return {
+        auth: { getSession: async () => ({ data: { user, session: { id: "qa-session" } } }) },
+        from: table => ({
+          select: () => ({
+            eq: (column, id) => ({
+              order: () => ({
+                limit: async () => {
+                  if (table !== "registration_intakes" || column !== "applicant_user_id" || id !== user.id) {
+                    throw new Error("Unexpected applicant query");
+                  }
+                  window.qaIntakeReads++;
+                  return sessionStorage.getItem("qa-intake-service-restored")
+                    ? { data: [intake] }
+                    : { error: { message: "Synthetic lookup unavailable" } };
+                }
+              })
+            }),
+            order: () => ({ range: async () => ({ data: [] }) })
+          })
+        })
+      };
+    }
+  `);
+  const afterRenderFrames = () => page.evaluate(() => new Promise(resolve => {
+    let remaining = 6;
+    const next = () => {
+      if (--remaining) requestAnimationFrame(next);
+      else resolve(window.qaIntakeReads);
+    };
+    requestAnimationFrame(next);
+  }));
+
+  await page.goto("./?gs_backend=staging#/workspace/producer/overview");
+  const panel = page.getByTestId("staging-applications-panel");
+  await expect.poll(() => page.evaluate(() => window.qaIntakeReads)).toBeGreaterThan(0);
+  const settledReads = await afterRenderFrames();
+  expect(await afterRenderFrames()).toBe(settledReads);
+  await expect(panel).toContainText("Synthetic lookup unavailable");
+  await expect(panel.getByText("Reference: qa-intake")).toHaveCount(0);
+
+  await page.evaluate(() => sessionStorage.setItem("qa-intake-service-restored", "1"));
+  await panel.getByRole("button", { name: "Refresh", exact: true }).click();
+  await expect(panel.getByText("Reference: qa-intake")).toBeVisible();
+  await expect(panel).toContainText("आवेदन जमा हुआ");
+  expect(await afterRenderFrames()).toBe(settledReads + 1);
+});
+
 test("staging account switch isolates a pending registration and its receipt", async ({ page, baseURL }) => {
   await mockMarketplaceStagingSdk(page, baseURL, `
     let email = "first@example.test";

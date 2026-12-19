@@ -2109,6 +2109,17 @@ function renderRoleDemo(role,sub,district,region,recs) {
     state.stagingApplicationsError = "";
     var requestToken = (Number(state.stagingApplicationsRequestToken) || 0) + 1;
     state.stagingApplicationsRequestToken = requestToken;
+
+    function failLookup(message) {
+      if (requestToken !== state.stagingApplicationsRequestToken) return [];
+      var sameApplicant = String(window.__gsStagingUserId || "") === requestedUserId;
+      state.stagingApplications = [];
+      state.stagingApplicationsUserId = sameApplicant ? requestedUserId : "";
+      state.stagingApplicationsLoaded = sameApplicant;
+      state.stagingApplicationsError = sameApplicant ? message : "";
+      return [];
+    }
+
     return listMyRegistrationIntakes().then(function(result){
       // A live staging lookup can return an empty result before a refresh
       // succeeds. Retry once while the same applicant still owns this request.
@@ -2123,21 +2134,15 @@ function renderRoleDemo(role,sub,district,region,recs) {
       if (requestToken !== state.stagingApplicationsRequestToken) return [];
       var activeUserId = String(window.__gsStagingUserId || "");
       var resultUserId = result && result.userId ? String(result.userId) : "";
-      if (!activeUserId || activeUserId !== requestedUserId || resultUserId !== requestedUserId) {
-        state.stagingApplications = [];
-        state.stagingApplicationsUserId = "";
-        state.stagingApplicationsLoaded = false;
-        return [];
+      if (activeUserId !== requestedUserId || resultUserId !== requestedUserId) {
+        return failLookup("इस सत्र में आवेदन की स्थिति की पुष्टि नहीं हुई।");
       }
       state.stagingApplicationsUserId = resultUserId;
       state.stagingApplications = result && Array.isArray(result.rows) ? result.rows : [];
       state.stagingApplicationsLoaded = true;
       return state.stagingApplications;
     }).catch(function(error){
-      if (requestToken !== state.stagingApplicationsRequestToken) return [];
-      state.stagingApplicationsError = String(error && error.message || error || "Application status could not be loaded");
-      state.stagingApplicationsLoaded = true;
-      return [];
+      return failLookup(String(error && error.message || error || "Application status could not be loaded"));
     }).finally(function(){
       if (requestToken !== state.stagingApplicationsRequestToken) return;
       state.stagingApplicationsLoading = false;
