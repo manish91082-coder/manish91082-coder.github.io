@@ -4041,7 +4041,7 @@ def exercise_sandbox_pickup_operations_health(db, connect):
     print("PASS: role-scoped Operations summary shows current evidence for both pickup routes without financial amounts")
 
 
-def seed_gated_catalogue_seller(db, name):
+def seed_gated_catalogue_seller(db, name, *, verified_route=True):
     identity = uuid4()
     db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s)', (identity,))
     seller, = db.execute("""INSERT INTO marketplace.organisations
@@ -4055,9 +4055,18 @@ def seed_gated_catalogue_seller(db, name):
     location, = db.execute("""INSERT INTO marketplace.inventory_locations
         (organisation_id, location_name, district, location_status)
         VALUES (%s, 'Synthetic stock', 'Ujjain', 'ACTIVE') RETURNING id""", (seller,)).fetchone()
-    db.execute("""INSERT INTO marketplace.service_areas (organisation_id,district,pincode,service_status)
-        VALUES (%s,'Ujjain','000001','ACTIVE')""", (seller,))
+    area, = db.execute("""INSERT INTO marketplace.service_areas (organisation_id,district,pincode,service_status)
+        VALUES (%s,'Ujjain','000001','ACTIVE') RETURNING id""", (seller,)).fetchone()
+    if verified_route:
+        seed_gated_catalogue_route(db, location, area)
     return seller, site, location
+
+
+def seed_gated_catalogue_route(db, location, area):
+    route, = db.execute("""INSERT INTO marketplace.fulfilment_routes
+        (inventory_location_id,service_area_id,route_status,distance_m,eta_minutes)
+        VALUES (%s,%s,'VERIFIED',1000,20) RETURNING id""", (location, area)).fetchone()
+    return route
 
 
 def seed_gated_catalogue_sku(db, code, family=None):
@@ -4170,6 +4179,69 @@ def exercise_public_catalogue_seller_compliance(db):
             WHERE product_sku_id=%s""", (sku,)).fetchall()
         assert sorted(lots) == sorted([(first[0], 1), (second[0], 1)])
     print("PASS: two sellers share one canonical SKU while each offer requires its own approved compliance evidence")
+
+
+def exercise_public_catalogue_stock_route(db):
+    code = "TEST-GATED-STOCK-ROUTE"
+    with db.transaction(force_rollback=True):
+        seller, site, stock_location = seed_gated_catalogue_seller(db, "Synthetic route seller", verified_route=False)
+        other, _, other_location = seed_gated_catalogue_seller(db, "Synthetic partner site", verified_route=False)
+        sku = seed_gated_catalogue_sku(db, code)
+        claim = seed_gated_catalogue_claim(db, seller, site, sku, "MADE")
+        seed_gated_catalogue_offer(db, seller, stock_location, sku, claim, "original seller lot")
+        db.execute("""INSERT INTO marketplace.product_compliance_records
+            (product_sku_id,organisation_id,compliance_type,review_status)
+            VALUES (%s,%s,'FIXTURE_ONLY','NOT_APPLICABLE_REVIEWED')""", (sku, seller))
+
+        def seen():
+            with db.transaction():
+                db.execute("SET LOCAL ROLE anonymous")
+                rows = db.execute("SELECT sku_code FROM marketplace.public_catalogue WHERE sku_code = %s",
+                                  (code,)).fetchall()
+                db.execute("RESET ROLE")
+                return rows == [(code,)]
+
+        assert not seen()
+
+        area, = db.execute("SELECT id FROM marketplace.service_areas WHERE organisation_id=%s", (seller,)).fetchone()
+        seed_gated_catalogue_route(db, other_location, area)
+        assert not seen()
+        valid = seed_gated_catalogue_route(db, stock_location, area)
+        assert seen()
+        db.execute("UPDATE marketplace.fulfilment_routes SET route_status='SUSPENDED' WHERE id=%s", (valid,))
+        assert not seen()
+
+        partner, = db.execute("""INSERT INTO marketplace.partner_profiles
+            (organisation_id,partner_type,capability_status) VALUES (%s,'LOCAL_STORE','ACTIVE') RETURNING id""",
+                              (other,)).fetchone()
+        partner_area, = db.execute("""INSERT INTO marketplace.service_areas
+            (partner_profile_id,district,pincode,service_status)
+            VALUES (%s,'Ujjain','000002','ACTIVE') RETURNING id""", (partner,)).fetchone()
+        seed_gated_catalogue_route(db, stock_location, partner_area)
+        assert not seen()
+        db.execute("UPDATE marketplace.partner_profiles SET partner_type='DELIVERY' WHERE id=%s", (partner,))
+        assert seen()
+        db.execute("UPDATE marketplace.partner_profiles SET partner_type='LOCAL_STORE' WHERE id=%s", (partner,))
+        assert not seen()
+        seed_gated_catalogue_route(db, other_location, partner_area)
+        db.execute("""INSERT INTO marketplace.inventory_lots (organisation_id,product_sku_id,inventory_location_id,
+            lot_code,quantity_received,quantity_available,lot_status)
+            VALUES (%s,%s,%s,'seller-owned lot in partner custody',1,1,'AVAILABLE')""", (seller, sku, other_location))
+        assert not seen()
+        approval, = db.execute("""INSERT INTO marketplace.partner_pickup_site_approvals
+            (seller_organisation_id,product_sku_id,pickup_location_id,pickup_partner_id,approval_status)
+            VALUES (%s,%s,%s,%s,'VERIFIED') RETURNING id""", (seller, sku, other_location, partner)).fetchone()
+        assert seen()
+        db.execute("UPDATE marketplace.partner_pickup_site_approvals SET approval_status='SUSPENDED' WHERE id=%s", (approval,))
+        assert not seen()
+        db.execute("UPDATE marketplace.partner_pickup_site_approvals SET approval_status='VERIFIED' WHERE id=%s", (approval,))
+        db.execute("UPDATE marketplace.partner_profiles SET capability_status='SUSPENDED' WHERE id=%s", (partner,))
+        assert not seen()
+        lots = db.execute("""SELECT inventory_location_id,quantity_available
+            FROM marketplace.inventory_lots WHERE product_sku_id=%s AND organisation_id=%s""",
+                          (sku, seller)).fetchall()
+        assert sorted(lots) == sorted([(stock_location, 1), (other_location, 1)])
+    print("PASS: public offer requires a verified route from stocked location and approved partner custody")
 
 
 def main():
@@ -4300,8 +4372,10 @@ def main():
         exercise_sandbox_pickup_operations_health(db, connect)
         db.execute((DB_FILES / "proposed" / "0059_public_catalogue_exact_origin_claim.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0060_public_catalogue_seller_compliance.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0061_public_catalogue_verified_stock_route.sql").read_text(encoding="utf-8"))
         exercise_public_catalogue_exact_origin(db)
         exercise_public_catalogue_seller_compliance(db)
+        exercise_public_catalogue_stock_route(db)
 
 
 if __name__ == "__main__":

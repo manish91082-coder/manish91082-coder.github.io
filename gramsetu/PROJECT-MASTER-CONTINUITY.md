@@ -34,6 +34,10 @@ Proposed migration `0059` requires the verified origin claim to belong to the li
 
 Proposed migration `0060` checks approved and unresolved compliance records for the listing’s seller organisation and exact SKU. The disposable rehearsal follows two sellers sharing one handloom SKU and keeps stock lots separately accountable. An approved seller remains visible if the other seller is unreviewed or rejected. Each becomes eligible after its own approval, and a pending review hides only the affected seller’s offer. Hosted use requires a separate approved rollout.
 
+### M2 public offer route eligibility
+
+Proposed migration `0061` links the listing’s seller-owned stock to a verified route from the actual stock location into an active MP service area. The disposable cases cover seller-direct routes, an active delivery partner using seller-held stock, and an approved third-party pickup location. Partner custody uses an exact seller, SKU, site and operator approval. Suspending the route, operator or pickup approval removes offer visibility while stock stays with the seller. The regression also checks the exact-origin and seller-compliance gates after all three proposals are applied. Hosted use requires a separate approved rollout.
+
 ### M2 discovery review queue
 
 On previous branch head `50b594aa94b5eeb88da55536000e77bf8709ef53` the [204 Chromium and six WebKit browser tests](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209625) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209631) passed. Vercel deployment `dpl_JCvFk5nSNP3YSjfe1jfYMYg88w3G` was READY at that SHA and served the registration isolation patch. This workstream changes offline scripts and continuity only.
