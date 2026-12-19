@@ -2526,6 +2526,131 @@ def exercise_third_party_return_custody(db, connect):
     print("PASS: third-party return custody, original seller destination, independent inspection and recall-safe quarantine")
 
 
+def exercise_return_custody_discrepancies(db, connect):
+    case, lot, quantity, origin, source, sku, dispatcher, route, destination, inspector, prior_arrival = db.execute("""
+        SELECT receipt.return_id,receipt.quarantine_lot_id,receipt.quantity,receipt.receiving_location_id,
+               original.id,original.product_sku_id,inspection.inspector_user_id,route.id,
+               route.destination_location_id,arrival.inspector_id,arrival.return_id
+          FROM marketplace.return_receipts receipt
+          JOIN marketplace.return_inspections inspection ON inspection.return_id=receipt.return_id
+          JOIN marketplace.inventory_movements movement ON movement.id=receipt.dispatch_movement_id
+          JOIN marketplace.inventory_lots original ON original.id=movement.inventory_lot_id
+          JOIN marketplace.inventory_transfer_routes route
+            ON route.source_location_id=receipt.receiving_location_id
+           AND route.destination_location_id=original.inventory_location_id
+           AND route.stock_owner_id=original.organisation_id AND route.product_sku_id=original.product_sku_id
+          JOIN marketplace.return_custody_dispatches earlier ON earlier.route_id=route.id
+          JOIN marketplace.return_custody_arrivals arrival ON arrival.return_id=earlier.return_id
+         WHERE inspection.condition_result='FAIL' AND receipt.return_id<>arrival.return_id
+    """).fetchone()
+    dispatch = "SELECT * FROM marketplace.dispatch_quarantined_return(%s,%s,%s,%s)"
+    receive = "SELECT * FROM marketplace.inspect_quarantined_return_arrival(%s,%s,%s,%s,%s,%s)"
+    report = "SELECT * FROM marketplace.record_return_custody_discrepancy(%s,%s,%s,%s,%s,%s)"
+    lot_state = """SELECT inventory_location_id,lot_status,quantity_available,quantity_received
+        FROM marketplace.inventory_lots WHERE id=%s"""
+    handling = "UPDATE marketplace.fulfilment_handling_policies SET handling_class=%s WHERE product_sku_id=%s"
+    old_handling, = db.execute("SELECT handling_class FROM marketplace.fulfilment_handling_policies WHERE product_sku_id=%s",
+                              (sku,)).fetchone()
+    db.execute("UPDATE marketplace.inventory_transfer_routes SET authorisation_status='VERIFIED' WHERE id=%s", (route,))
+    db.execute(handling, ("AMBIENT", sku))
+    received, damaged = Decimal("0.2"), Decimal("0.1")
+    args = (case, destination, inspector, received, damaged, "a" * 64)
+    counts = """SELECT (SELECT count(*) FROM marketplace.inventory_lots),
+        (SELECT sum(quantity_available) FROM marketplace.inventory_lots),
+        (SELECT count(*) FROM marketplace.return_restock_events),
+        (SELECT count(*) FROM marketplace.refunds),(SELECT count(*) FROM marketplace.outbox_events)"""
+    before = db.execute(counts).fetchone()
+    assert_rejected(db, report, args, "55000", "return_custody_arrival_not_dispatched")
+    assert_rejected(db, report, (prior_arrival, *args[1:]), "55000", "return_custody_arrival_already_recorded")
+    db.execute(dispatch, (case, route, dispatcher, "b" * 64))
+    assert_rejected(db, report, (case, destination, dispatcher, *args[3:]),
+                    "42501", "return_custody_arrival_requires_independent_inspector")
+    assert_rejected(db, report, (case, origin, *args[2:]), "55000", "return_custody_arrival_not_dispatched")
+    assert_rejected(db, report, (*args[:3], received, quantity, args[5]), "22023", "invalid_return_custody_discrepancy")
+    assert_rejected(db, report, (*args[:3], quantity, 0, args[5]),
+                    "22023", "return_custody_discrepancy_requires_missing_or_damaged")
+
+    with db.transaction(force_rollback=True):
+        db.execute(report, (*args[:3], quantity, damaged, args[5]))
+        assert db.execute(lot_state, (lot,)).fetchone() == (destination, "QUARANTINE", 0, quantity)
+        assert not db.execute("SELECT 1 FROM marketplace.inventory_movements WHERE reference_id=%s AND movement_type='ADJUSTMENT'",
+                              (case,)).fetchone()
+    with db.transaction(force_rollback=True):
+        db.execute("UPDATE marketplace.inventory_lots SET lot_status='RECALLED' WHERE id=%s", (source,))
+        db.execute(report, args)
+        assert db.execute(lot_state, (lot,)).fetchone() == (destination, "RECALLED", 0, received)
+
+    with (
+        connect(application_name="return-discrepancy-arrival", autocommit=True) as contender,
+        connect(autocommit=True) as monitor,
+        ThreadPoolExecutor(max_workers=1) as executor,
+    ):
+        with db.transaction():
+            first = db.execute(report, args).fetchone()
+            late = executor.submit(assert_rejected, contender, receive, (case,destination,inspector,quantity,"PASS","b"*64),
+                                   "55000", "return_custody_arrival_mismatch")
+            wait_for_transaction_lock(monitor, late, "return-discrepancy-arrival")
+        late.result(timeout=5)
+    assert db.execute(report, args).fetchone() == first
+    assert first[2:6] == (quantity, received, quantity-received, damaged)
+    assert db.execute(lot_state, (lot,)).fetchone() == (destination, "QUARANTINE", 0, received)
+    assert db.execute("""SELECT sum(quantity_delta) FROM marketplace.inventory_movements WHERE inventory_lot_id=%s""",
+                      (lot,)).fetchone() == (received,)
+    assert db.execute("SELECT quantity FROM marketplace.return_receipts WHERE return_id=%s", (case,)).fetchone() == (quantity,)
+    assert_rejected(db, report, (*args[:4], 0, args[5]), "22023", "conflicting_return_custody_discrepancy")
+    assert_rejected(db, """INSERT INTO marketplace.return_custody_arrivals
+        (return_id,inspector_id,quantity,condition_result,evidence_sha256) VALUES (%s,%s,%s,'PASS',%s)""",
+        (case,inspector,quantity,"b"*64), "55000", "return_custody_discrepancy_already_recorded")
+
+    # A separate synthetic case exercises a complete loss without altering the partial receipt.
+    with db.transaction(force_rollback=True):
+        # The previous outcomes are immutable. Create a second independent return from the same verified route.
+        order, = db.execute("""INSERT INTO marketplace.orders
+            (order_number,customer_profile_id,seller_organisation_id,delivery_address_snapshot,
+             subtotal,grand_total,order_status,idempotency_key)
+            SELECT 'SYNTHETIC-LOST-RETURN',customer_profile_id,seller_organisation_id,delivery_address_snapshot,
+                   12,12,'DELIVERED','SYNTHETIC-LOST-RETURN'
+              FROM marketplace.orders WHERE order_number='TEST-4' RETURNING id""").fetchone()
+        line, = db.execute("""INSERT INTO marketplace.order_lines
+            (order_id,product_sku_id,seller_listing_id,product_name_snapshot,sku_code_snapshot,
+             quantity,unit_price_snapshot,line_total)
+            SELECT %s,product_sku_id,seller_listing_id,product_name_snapshot,sku_code_snapshot,1,12,12
+              FROM marketplace.order_lines WHERE id=(SELECT order_line_id FROM marketplace.return_receipts WHERE return_id=%s)
+            RETURNING id""", (order,case)).fetchone()
+        assignment, = db.execute("""INSERT INTO marketplace.partner_assignments
+            (partner_profile_id,order_id,assignment_type,assignment_status,completed_at)
+            SELECT original.partner_profile_id,%s,'COLLECTION','COMPLETED',clock_timestamp()
+              FROM marketplace.return_receipts receipt JOIN marketplace.partner_assignments original
+                ON original.id=receipt.receiving_assignment_id WHERE receipt.return_id=%s RETURNING id""",
+            (order,case)).fetchone()
+        movement, = db.execute("""INSERT INTO marketplace.inventory_movements
+            (inventory_lot_id,movement_type,quantity_delta,reference_type,reference_id)
+            VALUES (%s,'DISPATCH',-1,'ORDER_LINE',%s) RETURNING id""", (source,line)).fetchone()
+        lost, = db.execute("""INSERT INTO marketplace.returns
+            (order_id,order_line_id,customer_profile_id,return_reason,return_status,approved_receipt_quantity,
+             approved_receipt_assignment_id,approved_receipt_location_id)
+            SELECT id,%s,customer_profile_id,'Synthetic total loss','APPROVED',1,%s,%s
+              FROM marketplace.orders WHERE id=%s RETURNING id""", (line,assignment,origin,order)).fetchone()
+        missing_lot, = db.execute("""SELECT quarantine_lot_id FROM
+            marketplace.receive_return_into_quarantine(%s,%s,%s,%s,1,%s)""",
+            (lost,movement,assignment,origin,"c"*64)).fetchone()
+        db.execute("SELECT marketplace.record_return_inspection(%s,%s,'PASS',%s)", (lost,dispatcher,"d"*64))
+        db.execute(dispatch, (lost,route,dispatcher,"e"*64))
+        db.execute(report, (lost,destination,inspector,0,0,"f"*64))
+        assert db.execute(lot_state, (missing_lot,)).fetchone() == (origin, "CLOSED", 0, 0)
+        assert db.execute("SELECT sum(quantity_delta) FROM marketplace.inventory_movements WHERE inventory_lot_id=%s",
+                          (missing_lot,)).fetchone() == (0,)
+
+    db.execute(handling, (old_handling, sku))
+    assert db.execute(counts).fetchone() == before
+    assert_rejected(db, "DELETE FROM marketplace.return_custody_discrepancies", (),
+                    "55000", "return_custody_discrepancies_is_append_only")
+    assert db.execute("""SELECT has_table_privilege('authenticated','marketplace.return_custody_discrepancies','SELECT'),
+        has_function_privilege('anonymous','marketplace.record_return_custody_discrepancy(uuid,uuid,uuid,numeric,numeric,text)',
+        'EXECUTE')""").fetchone() == (False, False)
+    print("PASS: return custody short, missing and damaged accounting, no duplicate arrival and recall lineage")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -2614,6 +2739,8 @@ def main():
         exercise_seller_return_restock(db, connect)
         db.execute((DB_FILES / "proposed" / "0038_return_quarantine_custody.sql").read_text(encoding="utf-8"))
         exercise_third_party_return_custody(db, connect)
+        db.execute((DB_FILES / "proposed" / "0039_return_custody_discrepancies.sql").read_text(encoding="utf-8"))
+        exercise_return_custody_discrepancies(db, connect)
 
 
 if __name__ == "__main__":

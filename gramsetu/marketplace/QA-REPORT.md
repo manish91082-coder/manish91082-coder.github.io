@@ -1,3 +1,9 @@
+## v2.2 Third-party return custody discrepancies
+
+Disposable PostgreSQL tested partial loss with damage, complete loss, and a full-count damaged receipt. The destination actor recorded received, missing and damaged quantities separately. The original receipt stayed unchanged. Only the missing amount produced a negative custody adjustment, while the quantity actually received remained unavailable in the same lot. A full arrival waited for a concurrent discrepancy and was rejected after it committed. The reverse order and conflicting replays were also denied. A recalled received portion kept its hold. Saleable quantity, refunds and outbox stayed unchanged. Hosted use remains pending.
+
+---
+
 ## v2.2 Third-party return custody and destination inspection
 
 Disposable PostgreSQL exercised an initially inspected third-party return on an approved ambient route to the original seller site. Wrong actor, wrong destination, incomplete receipt quantity, out-of-scope handling and receipt before dispatch were denied. Matching concurrent dispatch requests generated one custody event. A separate site-assigned inspector recorded a failed condition at destination. Receipt during source recall preserved the recall, and a later source expiry still reached the moved lot. The original receipt and lot IDs were retained, available stock stayed zero, and no additional physical movement, restock, refund or outbox record was created. A route suspended after dispatch still allowed the exact destination to acknowledge quarantine custody. Hosted use remains pending.
