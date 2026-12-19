@@ -1006,7 +1006,7 @@ def exercise_sandbox_pickup_finance(db, rpc, secret):
     print("PASS: restored PostgREST Finance role, pending order separation, city/village matching and revocation")
 
 
-def exercise_sandbox_pickup_finance_review_events(db, rpc, secret):
+def exercise_sandbox_pickup_finance_review_events(db, rpc, secret, http_port, frontend):
     order, ack, verify, accountant, cutoff, buyer=db.execute("""
       SELECT verified.order_id,verified.acknowledgement_id,verified.event_id,verified.actor_user_id,
              observed.statement_cutoff,customer.user_id
@@ -1031,6 +1031,17 @@ def exercise_sandbox_pickup_finance_review_events(db, rpc, secret):
     assert rpc(mutate, params, finance_token) == str(verify)
     assert rpc(history, bounds, finance_token) == saved
     print("PASS: restored PostgREST Finance-only review history and exact verification replay")
+    if frontend:
+        operations = "a7d6f50b-0f4f-4d5e-b65f-7bd118ecd058"
+        env = dict(os.environ,
+                   GRAMSETU_BROWSER_FRONTEND=frontend,
+                   GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
+                   GRAMSETU_BROWSER_FINANCE_TOKEN=finance_token,
+                   GRAMSETU_BROWSER_OPERATIONS_TOKEN=access_token(operations, secret),
+                   GRAMSETU_BROWSER_REVIEWED_ORDER=str(order))
+        browser_script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/pickup-finance-restore.cjs"
+        subprocess.run(["node", str(browser_script)], env=env, check=True, timeout=90)
+
 
 
 def exercise_sandbox_pickup_operations_health(db, rpc, secret, http_port, frontend):
@@ -1184,7 +1195,7 @@ def main():
         exercise_franchise_return_work(db, rpc, secret)
         exercise_franchise_pickup_submission(db, rpc, secret)
         exercise_sandbox_pickup_finance(db, rpc, secret)
-        exercise_sandbox_pickup_finance_review_events(db, rpc, secret)
+        exercise_sandbox_pickup_finance_review_events(db, rpc, secret, args.http_port, args.browser_frontend)
         exercise_sandbox_pickup_operations_health(db, rpc, secret, args.http_port, args.browser_frontend)
         exercise_listing_draft(db, rpc, secret)
         exercise_return_custody_handoff(db, rpc, secret)

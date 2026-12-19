@@ -356,6 +356,12 @@ Disposable proposal `0071` reports separate per-channel counts for expired unpai
 
 ---
 
+## Finance panel on restored PostgREST
+
+Disposable Database QA opens the Finance panel at 1365px and 390px in Chromium against restored PostgREST. Anonymous list access returns 401. The synthetic Finance account sees reconciled rows for both pickup directions and opens the existing verification and mismatch acknowledgement with Enter. Scoped Axe WCAG A/AA checks run with that history open. The Gaon Saathi filter removes city rows. Switching to the Operations identity returns 403 and clears the list, order identifiers and review history. Browser traffic is limited to loopback and the gateway allows only the two Finance read RPCs.
+
+---
+
 ## Operations panel on restored PostgREST
 
 Disposable Database QA runs the Operations panel in 1365px and 390px Chromium against its restored loopback RPC. The fixture denies the anonymous request, renders the city payment-review hold for the Operations role, and verifies keyboard refresh and scoped automated accessibility checks. Switching to the Finance identity clears both direction cards after the RPC denies access. On each viewport it also holds a successful response while PostgreSQL revokes the synthetic Operations grant. A fresh request with the same token is denied. The stale response completes and leaves both cards hidden. The fixture restores the grant and blocks external browser requests.
