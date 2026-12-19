@@ -2430,6 +2430,102 @@ def exercise_seller_return_restock(db, connect):
     print("PASS: original seller site return release, current policy, concurrent replay and recall-safe reservation")
 
 
+def exercise_third_party_return_custody(db, connect):
+    return_id, lot, quantity, origin, destination, source, owner, sku, dispatcher, seller_admin = db.execute("""
+        SELECT receipt.return_id,held.id,receipt.quantity,receipt.receiving_location_id,
+               original.inventory_location_id,original.id,held.organisation_id,held.product_sku_id,
+               inspection.inspector_user_id,disposition.reviewer_user_id
+          FROM marketplace.return_receipts receipt
+          JOIN marketplace.return_inspections inspection ON inspection.return_id=receipt.return_id
+          JOIN marketplace.return_dispositions disposition ON disposition.return_id=receipt.return_id
+          JOIN marketplace.inventory_lots held ON held.id=receipt.quarantine_lot_id
+          JOIN marketplace.inventory_movements dispatch ON dispatch.id=receipt.dispatch_movement_id
+          JOIN marketplace.inventory_lots original ON original.id=dispatch.inventory_lot_id
+         WHERE receipt.receiving_location_id<>original.inventory_location_id
+           AND disposition.decision='RESTOCK_ELIGIBLE'
+    """).fetchone()
+    inspector = uuid4()
+    db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s)', (inspector,))
+    db.execute("""INSERT INTO marketplace.organisation_members (organisation_id,user_id,member_role,membership_status)
+        VALUES (%s,%s,'INVENTORY_OPERATOR','ACTIVE')""", (owner, inspector))
+    db.execute("""INSERT INTO marketplace.return_inspector_site_assignments(location_id,organisation_member_id)
+        SELECT %s,id FROM marketplace.organisation_members WHERE organisation_id=%s AND user_id IN (%s,%s)""",
+        (destination, owner, inspector, dispatcher))
+    route, = db.execute("""INSERT INTO marketplace.inventory_transfer_routes
+        (stock_owner_id,product_sku_id,source_location_id,destination_location_id)
+        VALUES (%s,%s,%s,%s) RETURNING id""", (owner, sku, origin, destination)).fetchone()
+    old_handling, = db.execute("""SELECT handling_class FROM marketplace.fulfilment_handling_policies
+        WHERE product_sku_id=%s""", (sku,)).fetchone()
+    handling = "UPDATE marketplace.fulfilment_handling_policies SET handling_class=%s WHERE product_sku_id=%s"
+    route_status = "UPDATE marketplace.inventory_transfer_routes SET authorisation_status=%s WHERE id=%s"
+    dispatch = "SELECT * FROM marketplace.dispatch_quarantined_return(%s,%s,%s,%s)"
+    arrival = "SELECT * FROM marketplace.inspect_quarantined_return_arrival(%s,%s,%s,%s,%s,%s)"
+    dispatch_args = (return_id, route, dispatcher, "e" * 64)
+    arrival_args = (return_id, destination, inspector, quantity, "FAIL", "f" * 64)
+    intact = "SELECT inventory_location_id,lot_status,quantity_available,quantity_received FROM marketplace.inventory_lots WHERE id=%s"
+    counts = """SELECT (SELECT count(*) FROM marketplace.inventory_lots),
+        (SELECT count(*) FROM marketplace.inventory_movements),(SELECT count(*) FROM marketplace.return_restock_events),
+        (SELECT count(*) FROM marketplace.refunds),(SELECT count(*) FROM marketplace.outbox_events)"""
+    before = db.execute(counts).fetchone()
+
+    assert_rejected(db, arrival, arrival_args, "55000", "return_custody_arrival_not_dispatched")
+    assert_rejected(db, dispatch, (return_id, route, inspector, "e" * 64),
+                    "42501", "return_custody_actor_not_authorised")
+    assert_rejected(db, dispatch, dispatch_args, "55000", "return_custody_route_not_authorised")
+    db.execute(route_status, ("VERIFIED", route))
+    db.execute(handling, ("CHILLED", sku))
+    assert_rejected(db, dispatch, dispatch_args, "55000", "return_custody_route_not_authorised")
+    db.execute(handling, ("AMBIENT", sku))
+
+    with (
+        connect(application_name="return-custody-contender", autocommit=True) as contender,
+        connect(autocommit=True) as monitor,
+        ThreadPoolExecutor(max_workers=1) as executor,
+    ):
+        with db.transaction():
+            sent = db.execute(dispatch, dispatch_args).fetchone()
+            retry = executor.submit(lambda: contender.execute(dispatch, dispatch_args).fetchone())
+            wait_for_transaction_lock(monitor, retry, "return-custody-contender")
+        assert retry.result(timeout=5) == sent
+
+    assert db.execute(intact, (lot,)).fetchone() == (origin, "QUARANTINE", 0, quantity)
+    assert_rejected(db, dispatch, (*dispatch_args[:3], "a" * 64), "22023", "conflicting_return_custody_dispatch")
+    assert_rejected(db, arrival, (return_id, origin, *arrival_args[2:]),
+                    "55000", "return_custody_arrival_not_dispatched")
+    assert_rejected(db, arrival, (return_id, destination, dispatcher, *arrival_args[3:]),
+                    "42501", "return_custody_arrival_requires_independent_inspector")
+    assert_rejected(db, arrival, (return_id, destination, inspector, quantity / 2, "PASS", "f" * 64),
+                    "55000", "return_custody_arrival_mismatch")
+    db.execute(route_status, ("SUSPENDED", route))
+    with db.transaction(force_rollback=True):
+        db.execute("UPDATE marketplace.inventory_lots SET lot_status='RECALLED' WHERE id=%s", (source,))
+        db.execute(arrival, arrival_args)
+        assert db.execute(intact, (lot,)).fetchone() == (destination, "RECALLED", 0, quantity)
+
+    received = db.execute(arrival, arrival_args).fetchone()
+    assert received[3] == "FAIL"
+    assert db.execute(arrival, arrival_args).fetchone() == received
+    assert db.execute(intact, (lot,)).fetchone() == (destination, "QUARANTINE", 0, quantity)
+    assert db.execute("SELECT receiving_location_id FROM marketplace.return_receipts WHERE return_id=%s",
+                      (return_id,)).fetchone() == (origin,)
+    assert_rejected(db, arrival, (*arrival_args[:4], "PASS", arrival_args[5]),
+                    "22023", "conflicting_return_custody_arrival")
+    assert_rejected(db, "SELECT * FROM marketplace.restock_seller_return(%s,%s,%s)",
+                    (return_id, seller_admin, "e" * 64), "55000", "return_restock_requires_original_seller_site")
+    with db.transaction(force_rollback=True):
+        db.execute("UPDATE marketplace.inventory_lots SET lot_status='EXPIRED' WHERE id=%s", (source,))
+        assert db.execute(intact, (lot,)).fetchone() == (destination, "EXPIRED", 0, quantity)
+    for table in ("return_custody_dispatches", "return_custody_arrivals"):
+        assert_rejected(db, sql.SQL("DELETE FROM marketplace.{}").format(sql.Identifier(table)), (),
+                        "55000", table + "_is_append_only")
+    assert db.execute("""SELECT has_function_privilege('authenticated',
+        'marketplace.inspect_quarantined_return_arrival(uuid,uuid,uuid,numeric,text,text)','EXECUTE'),
+        has_table_privilege('anonymous','marketplace.return_custody_arrivals','SELECT')""").fetchone() == (False, False)
+    db.execute(handling, (old_handling, sku))
+    assert db.execute(counts).fetchone() == before
+    print("PASS: third-party return custody, original seller destination, independent inspection and recall-safe quarantine")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -2516,6 +2612,8 @@ def main():
         exercise_listing_draft_review(db, connect)
         db.execute((DB_FILES / "proposed" / "0037_seller_return_restock.sql").read_text(encoding="utf-8"))
         exercise_seller_return_restock(db, connect)
+        db.execute((DB_FILES / "proposed" / "0038_return_quarantine_custody.sql").read_text(encoding="utf-8"))
+        exercise_third_party_return_custody(db, connect)
 
 
 if __name__ == "__main__":
