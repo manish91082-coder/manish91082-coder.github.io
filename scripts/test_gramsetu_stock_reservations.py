@@ -3242,6 +3242,111 @@ def exercise_gaon_saathi_sandbox_submission(db, connect):
     print("PASS: synthetic buyer submission, exact fee and stock checks, atomic rollback and one pickup reservation")
 
 
+def exercise_submitted_gaon_saathi_order_journey(db):
+    """Follow the actual sandbox submission, reusing its reserved lot and pickup plan."""
+    order, customer, seller, total, line, sku, quantity, unit_price, lot, hold, site, assignment, operator, proof = db.execute("""
+        SELECT customer_order.id,customer_order.customer_profile_id,customer_order.seller_organisation_id,
+               customer_order.grand_total,line.id,line.product_sku_id,line.quantity,line.unit_price_snapshot,
+               stock.inventory_lot_id,stock.id,plan.pickup_location_id,plan.pickup_assignment_id,
+               request.operator_user_id,plan.proof_sha256
+          FROM marketplace.gaon_saathi_sandbox_order_submissions submission
+          JOIN marketplace.gaon_saathi_order_drafts draft ON draft.id=submission.order_draft_id
+          JOIN marketplace.gaon_saathi_checkout_drafts checkout ON checkout.id=draft.checkout_id
+          JOIN marketplace.gaon_saathi_assisted_drafts request ON request.id=checkout.request_id
+          JOIN marketplace.orders customer_order ON customer_order.id=submission.order_id
+          JOIN marketplace.order_lines line ON line.order_id=customer_order.id
+          JOIN marketplace.stock_reservations stock ON stock.order_line_id=line.id
+          JOIN marketplace.assisted_pickup_plans plan ON plan.stock_reservation_id=stock.id
+    """).fetchone()
+    side_effect_counts = """SELECT (SELECT count(*) FROM marketplace.outbox_events),
+        (SELECT count(*) FROM marketplace.settlement_batches), (SELECT count(*) FROM marketplace.settlement_lines)"""
+    before = db.execute(side_effect_counts).fetchone()
+    assert db.execute("SELECT order_status FROM marketplace.orders WHERE id=%s", (order,)).fetchone() == ("ORDER_CREATED",)
+    assert db.execute("SELECT count(*) FROM marketplace.payments WHERE order_id=%s", (order,)).fetchone() == (0,)
+    handover = "SELECT handover_id FROM marketplace.complete_assisted_pickup(%s,%s,%s,%s,%s,%s)"
+    pickup_args = (uuid4(),hold,site,customer,operator,proof)
+    assert_rejected(db, handover, pickup_args, "55000", "assisted_pickup_stock_not_ready")
+
+    # The lifecycle transitions and verified event facts are supplied by the disposable test harness.
+    db.execute("UPDATE marketplace.orders SET order_status='PAYMENT_PENDING' WHERE id=%s", (order,))
+    reference = "submitted-gaon-rehearsal"
+    payment, = db.execute("""INSERT INTO marketplace.payments
+        (order_id,payment_provider,provider_payment_reference,amount,payment_status,idempotency_key)
+        VALUES (%s,'GRAMSETU_SANDBOX',%s,%s,'PENDING',%s) RETURNING id""",
+        (order,reference,total,reference)).fetchone()
+    occurred, = db.execute("SELECT clock_timestamp()").fetchone()
+    captured = int(total * 100)
+    capture = """SELECT payment_event_id,disposition FROM marketplace.record_verified_sandbox_payment_event(
+        %s,%s,%s,'CAPTURED',%s,%s,'INR',%s)"""
+    mismatch = (payment,reference,reference+"-wrong",occurred,captured-1,"c"*64)
+    _, disposition = db.execute(capture,mismatch).fetchone()
+    assert disposition == "AMOUNT_CURRENCY_REVIEW"
+    assert db.execute("SELECT payment_status FROM marketplace.payments WHERE id=%s", (payment,)).fetchone() == ("PENDING",)
+    capture_args = (payment,reference,reference+"-capture",occurred,captured,"d"*64)
+    capture_event = db.execute(capture,capture_args).fetchone()
+    event, disposition = capture_event
+    assert disposition == "CAPTURE_WITH_ACTIVE_HOLDS"
+    journal = "SELECT amount_minor,credit_account FROM marketplace.post_sandbox_capture_journal(%s)"
+    assert db.execute(journal,(event,)).fetchone() == (captured,"ORDER_FUNDS_PENDING_ALLOCATION")
+    assert db.execute(journal,(event,)).fetchone() == (captured,"ORDER_FUNDS_PENDING_ALLOCATION")
+    assert db.execute("SELECT order_status FROM marketplace.orders WHERE id=%s", (order,)).fetchone() == ("PAYMENT_PENDING",)
+    assert db.execute("SELECT consumed_at,released_at FROM marketplace.stock_reservations WHERE id=%s",
+                      (hold,)).fetchone() == (None,None)
+    assert_rejected(db,handover,pickup_args,"55000","assisted_pickup_stock_not_ready")
+
+    db.execute("UPDATE marketplace.orders SET order_status='PACKED' WHERE id=%s", (order,))
+    assert_rejected(db,handover,(*pickup_args[:3],uuid4(),*pickup_args[4:]),"42501","assisted_pickup_proof_mismatch")
+    assert db.execute(handover,pickup_args).fetchone() == pickup_args[:1]
+    assert db.execute(handover,pickup_args).fetchone() == pickup_args[:1]
+    assert db.execute(capture,capture_args).fetchone() == capture_event
+    dispatch, = db.execute("""SELECT id FROM marketplace.inventory_movements WHERE inventory_lot_id=%s
+        AND movement_type='DISPATCH' AND reference_type='ORDER_LINE' AND reference_id=%s AND quantity_delta=-%s
+        """, (lot,line,quantity)).fetchone()
+    db.execute("UPDATE marketplace.orders SET order_status='DELIVERED' WHERE id=%s", (order,))
+    db.execute("""UPDATE marketplace.partner_assignments SET assignment_status='COMPLETED',completed_at=clock_timestamp()
+        WHERE id=%s""", (assignment,))
+    return_id, = db.execute("""INSERT INTO marketplace.returns
+        (order_id,order_line_id,customer_profile_id,return_reason,return_status,approved_receipt_quantity,
+         approved_receipt_assignment_id,approved_receipt_location_id)
+        VALUES (%s,%s,%s,'Synthetic one-unit return','APPROVED',1,%s,%s) RETURNING id""",
+        (order,line,customer,assignment,site)).fetchone()
+    receive = "SELECT quarantine_lot_id FROM marketplace.receive_return_into_quarantine(%s,%s,%s,%s,1,%s)"
+    receive_args = (return_id,dispatch,assignment,site,"e"*64)
+    assert_rejected(db,receive,(return_id,uuid4(),*receive_args[2:]),"55000","return_dispatch_evidence_missing")
+    returned, = db.execute(receive,receive_args).fetchone()
+    assert db.execute(receive,receive_args).fetchone() == (returned,)
+    assert db.execute("""SELECT organisation_id,product_sku_id,quantity_received,quantity_available,lot_status
+        FROM marketplace.inventory_lots WHERE id=%s""", (returned,)).fetchone() == (seller,sku,1,0,"QUARANTINE")
+
+    # One returned unit's item price is the agreed synthetic refund fixture.
+    # Tax, pickup charge and commercial refund policy remain separate.
+    refund_reference = f"GRAMSETU_SANDBOX:{reference}-refund"
+    refund, = db.execute("""INSERT INTO marketplace.refunds
+        (payment_id,order_id,amount,refund_status,provider_refund_reference,idempotency_key)
+        VALUES (%s,%s,%s,'PROCESSING',%s,%s) RETURNING id""",
+        (payment,order,unit_price,refund_reference,reference)).fetchone()
+    refunded = int(unit_price * 100)
+    reverse = """SELECT capture_event_id,amount_minor FROM marketplace.record_verified_sandbox_refund(%s,%s,%s,%s,%s,%s)"""
+    refund_args = (refund,refund_reference,f"GRAMSETU_SANDBOX:{reference}-refund-event","f"*64,refunded,"INR")
+    assert db.execute(reverse,refund_args).fetchone() == (event,refunded)
+    assert db.execute(reverse,refund_args).fetchone() == (event,refunded)
+    cutoff, = db.execute("SELECT clock_timestamp()").fetchone()
+    statement = (payment,reference,f"GRAMSETU_SANDBOX:{reference}-settlement",cutoff,"e"*64,
+                 captured,refunded,captured-refunded,"INR")
+    settle = """SELECT result,ledger_refund_minor FROM marketplace.reconcile_sandbox_settlement_line(%s,%s,%s,%s,%s,%s,%s,%s,%s)"""
+    assert db.execute(settle,statement).fetchone() == ("MATCHED",refunded)
+    assert db.execute(settle,statement).fetchone() == ("MATCHED",refunded)
+    assert db.execute("""SELECT sum(CASE side WHEN 'DEBIT' THEN amount_minor ELSE -amount_minor END),
+        sum(CASE WHEN account='PSP_CLEARING' THEN CASE side WHEN 'DEBIT' THEN amount_minor ELSE -amount_minor END ELSE 0 END)
+        FROM (
+          SELECT account,side,amount_minor FROM marketplace.sandbox_capture_postings WHERE payment_id=%s
+          UNION ALL
+          SELECT account,side,amount_minor FROM marketplace.sandbox_refund_postings WHERE payment_id=%s
+        ) postings""", (payment,payment)).fetchone() == (0,captured-refunded)
+    assert db.execute(side_effect_counts).fetchone() == before
+    print("PASS: submitted Gaon Saathi order linked to one synthetic capture, dispatch, quarantined return and matched settlement")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -3345,6 +3450,7 @@ def main():
         db.execute((DB_FILES / "proposed" / "0046_gaon_saathi_sandbox_order_submission.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0047_gaon_saathi_sandbox_order_options.sql").read_text(encoding="utf-8"))
         exercise_gaon_saathi_sandbox_submission(db, connect)
+        exercise_submitted_gaon_saathi_order_journey(db)
 
 
 if __name__ == "__main__":

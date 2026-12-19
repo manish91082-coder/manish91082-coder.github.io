@@ -342,11 +342,24 @@ def exercise_gaon_saathi_sandbox_submission(db, rpc, secret):
     assert rpc(options,scope,owner_token) == {"order_id": str(order), "slots": []}
     wrong = {**args, "p_reviewed_quote": {**reviewed, "pickup_fee": 0}}
     assert rpc(submit,wrong,owner_token,expected_status=400)["code"] == "22023"
-    held, = db.execute("""SELECT count(*) FROM marketplace.stock_reservations stock
-        JOIN marketplace.order_lines line ON line.id=stock.order_line_id WHERE line.order_id=%s""", (order,)).fetchone()
-    assert held == 1
-    assert db.execute("SELECT count(*) FROM marketplace.payments WHERE order_id=%s", (order,)).fetchone() == (0,)
-    print("PASS: restored PostgREST synthetic order ownership, exact replay, one stock hold and no payment")
+    evidence = db.execute("""
+        SELECT stock.consumed_at IS NOT NULL,return_lot.quantity_available,receipt.quantity,
+               capture.amount_minor,refund_journal.amount_minor,observation.reported_net_minor,review.current_result
+          FROM marketplace.order_lines line
+          JOIN marketplace.stock_reservations stock ON stock.order_line_id=line.id
+          JOIN marketplace.assisted_pickup_handovers handover ON handover.stock_reservation_id=stock.id
+          JOIN marketplace.return_receipts receipt ON receipt.order_line_id=line.id
+          JOIN marketplace.inventory_lots return_lot ON return_lot.id=receipt.quarantine_lot_id
+          JOIN marketplace.payments payment ON payment.order_id=line.order_id
+          JOIN marketplace.sandbox_capture_journal capture ON capture.payment_id=payment.id
+          JOIN marketplace.sandbox_refund_journal refund_journal ON refund_journal.capture_event_id=capture.payment_event_id
+          JOIN marketplace.sandbox_settlement_review review ON review.payment_id=payment.id
+          JOIN marketplace.sandbox_settlement_observations observation
+            ON observation.statement_line_reference=review.statement_line_reference
+         WHERE line.order_id=%s
+    """, (order,)).fetchall()
+    assert evidence == [(True,0,1,4275,1300,2975,"MATCHED")], evidence
+    print("PASS: restored PostgREST synthetic order replay preserved one dispatched pickup, quarantined return and matched settlement")
 
 
 def main():
