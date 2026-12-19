@@ -149,6 +149,7 @@ def exercise_listing_draft(db, rpc, secret):
     queue = "list_listing_draft_queue"
     roster = "list_my_listing_draft_sites"
     select_review = "read_listing_review_revision"
+    select_correction = "read_listing_correction_revision"
     author_queue = {"p_location": str(location), "p_capability": "AUTHOR"}
     reviewer_queue = {**author_queue, "p_capability": "REVIEWER"}
     body = {**lookup, "p_location": str(location), "p_family": str(family), "p_expected_revision": 0,
@@ -188,20 +189,35 @@ def exercise_listing_draft(db, rpc, secret):
     first, = rpc(queue, {**reviewer_queue, "p_limit": 1}, reviewer_token)
     assert rpc(queue, {**reviewer_queue, "p_after_created_at": first["revision_created_at"],
                        "p_after_draft": first["draft_id"]}, reviewer_token) == rows[1:]
-    decision = {**lookup, "p_revision": 2, "p_decision": "REVIEWED", "p_note": None}
+    decision = {**lookup, "p_revision": 2, "p_decision": "NEEDS_INFORMATION", "p_note": "Add synthetic weave detail"}
     assert rpc(review, decision, author_token, expected_status=403)["code"] == "42501"
     rpc(review, decision, reviewer_token)
     assert rpc(select_review, selection, reviewer_token) == []
     result, = rpc(read, lookup, author_token)
     assert result == {"revision": 2, "specifications": body["p_specifications"], "evidence_reference": "REF-HTTP-QA",
-                      "submitted": True, "review_decision": "REVIEWED", "review_note": None}
+                      "submitted": True, "review_decision": decision["p_decision"], "review_note": decision["p_note"]}
     assert all(row["draft_id"] != lookup["p_draft"] for row in rpc(queue, reviewer_queue, reviewer_token))
     finished, = (row for row in rpc(queue, author_queue, author_token) if row["draft_id"] == lookup["p_draft"])
-    assert finished["draft_status"] == "REVIEWED"
+    assert finished["draft_status"] == "NEEDS_INFORMATION"
+    assert rpc(select_correction, selection, reviewer_token, expected_status=403)["code"] == "42501"
+    correction, = rpc(select_correction, selection, author_token)
+    assert correction["requested_revision"] == 2 and correction["review_note"] == decision["p_note"]
+    working = {**submitted, "p_expected_revision": 2, "p_specifications": "Revised synthetic weave detail",
+               "p_evidence_reference": "REF-HTTP-QA-2", "p_submit": False}
+    rpc(save, working, author_token)
+    assert rpc(select_correction, selection, author_token) == []
+    revised, = rpc(select_correction, {**selection, "p_revision": 3}, author_token)
+    assert revised["requested_revision"] == 2 and revised["review_note"] == decision["p_note"]
+    rpc(save, {**working, "p_expected_revision": 3, "p_submit": True}, author_token)
+    resubmitted, = rpc(select_review, {**selection, "p_revision": 4}, reviewer_token)
+    assert resubmitted["specifications"] == working["p_specifications"]
+    assert db.execute("SELECT note FROM marketplace.listing_draft_reviews WHERE draft_id=%s AND revision=2",
+                      (lookup["p_draft"],)).fetchone() == (decision["p_note"],)
     print("PASS: PostgREST listing draft author and reviewer scope, explicit submission, review and replay")
     print("PASS: PostgREST listing draft queues metadata scope, cursor and completed-review removal")
     print("PASS: PostgREST listing site roster selects assigned queue without exposing other locations")
     print("PASS: PostgREST exact submitted revision selection, review and stale access denial")
+    print("PASS: PostgREST seller correction and resubmission retain the original review note")
 
 
 def main():

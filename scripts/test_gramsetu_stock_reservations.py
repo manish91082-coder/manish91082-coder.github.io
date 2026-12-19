@@ -2141,6 +2141,7 @@ def exercise_listing_draft_review(db, connect):
     queue = "SELECT * FROM marketplace.list_listing_draft_queue(%s,%s,%s,%s,%s)"
     roster = "SELECT * FROM marketplace.list_my_listing_draft_sites(%s)"
     select_review = "SELECT * FROM marketplace.read_listing_review_revision(%s,%s,%s)"
+    select_correction = "SELECT * FROM marketplace.read_listing_correction_revision(%s,%s,%s)"
     draft = uuid4()
 
     def save_args(revision, text, reference=None, submit=False, source=family):
@@ -2276,11 +2277,25 @@ def exercise_listing_draft_review(db, connect):
         verifier.execute(review, (pending[0], 1, "NEEDS_INFORMATION", "Synthetic revision requested"))
         assert [row[0] for row in verifier.execute(queue, verifier_args).fetchall()] == pending[1:]
         assert verifier.execute(select_review, selected).fetchone() is None
+        correction = applicant.execute(select_correction, selected).fetchone()
+        assert correction == (pending[0], family, 1, "Synthetic queue description", "REF-QUEUE",
+                              1, "Synthetic revision requested")
+        assert_rejected(verifier, select_correction, selected, "42501", "listing_draft_unavailable")
+        assert outsider.execute(select_correction, (other_location, pending[0], 1)).fetchone() is None
         applicant.execute(save, (pending[0], location, family, 1, "Revised synthetic queue description",
+                                 "REF-QUEUE-2", False))
+        assert applicant.execute(select_correction, selected).fetchone() is None
+        assert applicant.execute(select_correction, (location, pending[0], 2)).fetchone()[5:] == correction[5:]
+        assert_rejected(applicant, save, (pending[0], location, family, 1, "Stale revision cannot replace the draft",
+                                        "REF-QUEUE", True), "55000", "stale_listing_draft_revision")
+        applicant.execute(save, (pending[0], location, family, 2, "Revised synthetic queue description",
                                  "REF-QUEUE-2", True))
+        assert applicant.execute(select_correction, (location, pending[0], 3)).fetchone() is None
         assert verifier.execute(select_review, selected).fetchone() is None
-        assert verifier.execute(select_review, (location, pending[0], 2)).fetchone()[1:] == (
-            2, "Revised synthetic queue description", "REF-QUEUE-2")
+        assert verifier.execute(select_review, (location, pending[0], 3)).fetchone()[1:] == (
+            3, "Revised synthetic queue description", "REF-QUEUE-2")
+        assert db.execute("""SELECT note FROM marketplace.listing_draft_reviews WHERE draft_id=%s AND revision=1""",
+                          (pending[0],)).fetchone() == ("Synthetic revision requested",)
         assert_rejected(verifier, review, (pending[0], 1, "REVIEWED", None),
                         "55000", "listing_draft_already_reviewed")
 
@@ -2296,6 +2311,7 @@ def exercise_listing_draft_review(db, connect):
     print("PASS: listing draft queues scope, submission state, pagination, role revocation and review handoff")
     print("PASS: listing draft site roster role, seller and location eligibility")
     print("PASS: exact listing revision selection, wrong site, self-review and stale review denial")
+    print("PASS: listing correction save and resubmission preserve the original verifier note")
 
 
 def main():
@@ -2380,6 +2396,7 @@ def main():
         db.execute((DB_FILES / "proposed" / "0033_listing_draft_queue.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0034_listing_draft_site_roster.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0035_listing_review_selection.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0036_listing_correction_selection.sql").read_text(encoding="utf-8"))
         exercise_listing_draft_review(db, connect)
 
 

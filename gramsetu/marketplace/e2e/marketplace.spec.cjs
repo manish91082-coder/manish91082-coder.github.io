@@ -3978,6 +3978,56 @@ test("listing queue fixture uses assigned sites, pages revisions and discards st
   await expect(verifier.getByRole("combobox")).toBeHidden();
 });
 
+test("listing Seller fixture saves a correction and resubmits against the latest revision", async ({ page }) => {
+  const site = { location_id: "seller-correction-site", location_name: "संशोधन परीक्षण केंद्र" };
+  const row = { draft_id: "CORRECTION-DRAFT", catalogue_family_id: "CORRECTION-FAMILY",
+    revision: 2, draft_status: "NEEDS_INFORMATION", revision_created_at: "2026-01-04T09:00:00.000Z" };
+  const saves = [];
+  await page.route("**/__listing_queue_fixture__/*", async route => {
+    const args = route.request().postDataJSON();
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (name === "list_my_listing_draft_sites") return route.fulfill({ json: [site] });
+    if (name === "list_listing_draft_queue") return route.fulfill({ json: [row] });
+    if (name === "read_listing_correction_revision") {
+      expect(args).toEqual({ p_location: site.location_id, p_draft: row.draft_id, p_revision: row.revision });
+      return route.fulfill({ json: [{
+        draft_id: row.draft_id, catalogue_family_id: row.catalogue_family_id, revision: row.revision,
+        specifications: saves.at(-1)?.p_specifications ?? "पुराना विवरण", evidence_reference: null,
+        requested_revision: 2, review_note: "बुनाई का विवरण जोड़ें"
+      }] });
+    }
+    expect(name).toBe("save_listing_draft_revision");
+    expect(args.p_expected_revision).toBe(row.revision);
+    expect(args.p_family).toBe(row.catalogue_family_id);
+    saves.push(args);
+    row.revision += 1;
+    row.draft_status = args.p_submit ? "SUBMITTED" : "DRAFT";
+    return route.fulfill({ json: { draft_id: row.draft_id, revision: row.revision, submitted: args.p_submit } });
+  });
+  await page.goto("./?gs_listing_queue=fixture#/workspace/seller/products");
+  const panel = page.locator('[data-gs-listing-queue-fixture="AUTHOR"]');
+  const correction = panel.locator("[data-gs-listing-correction]");
+  await expect(panel.getByLabel("सौंपा गया केंद्र")).toHaveValue(site.location_id);
+  await panel.getByRole("button", { name: "कतार देखें" }).click();
+  await panel.getByRole("button", { name: "संस्करण खोलें" }).click();
+  await expect(correction).toContainText("संस्करण 2 की समीक्षा टिप्पणी: बुनाई का विवरण जोड़ें");
+  await correction.getByLabel("उत्पाद का विवरण").fill("बुनाई का नया विवरण");
+  await correction.getByRole("button", { name: "समीक्षा के लिए भेजें" }).click();
+  await expect(panel.getByRole("status")).toContainText("संदर्भ कोड दें");
+  expect(saves).toEqual([]);
+  await correction.getByRole("button", { name: "बदलाव ड्राफ़्ट में सहेजें" }).click();
+  await expect(panel.getByRole("status")).toContainText("नया ड्राफ़्ट संस्करण सहेजा गया");
+  await panel.getByRole("button", { name: "संस्करण खोलें" }).click();
+  await expect(correction).toContainText("संस्करण 2 की समीक्षा टिप्पणी: बुनाई का विवरण जोड़ें");
+  await correction.getByLabel("सबूत का संदर्भ कोड").fill("REF_CORRECTION-123");
+  await correction.getByRole("button", { name: "समीक्षा के लिए भेजें" }).click();
+  await expect(panel.getByRole("status")).toContainText("नया संस्करण समीक्षा के लिए भेजा गया");
+  await expect(panel.getByRole("listitem")).toContainText("संस्करण 4 · समीक्षा बाकी");
+  await expect(correction).toBeHidden();
+  expect(saves.map(({ p_expected_revision, p_submit, p_evidence_reference }) =>
+    [p_expected_revision, p_submit, p_evidence_reference])).toEqual([[2, false, null], [3, true, "REF_CORRECTION-123"]]);
+});
+
 test("listing verifier fixture opens and reviews only the selected revision", async ({ page }) => {
   const site = { location_id: "verifier-selection-site", location_name: "लिस्टिंग समीक्षा केंद्र" };
   const queueRow = id => ({

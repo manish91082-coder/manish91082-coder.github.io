@@ -109,6 +109,10 @@ The [proposed roster](marketplace/db/proposed/0034_listing_draft_site_roster.sql
 
 The [proposed verifier read](marketplace/db/proposed/0035_listing_review_selection.sql) binds the selected site, draft and revision. It returns the pending submitted snapshot only to a site-assigned independent verifier. Operations Verification can open that snapshot in the loopback fixture and record a review outcome or request more information with a comment. The same exact revision is sent to the guarded mutation. Stale and reviewed selections no longer return content. Account and site changes discard late results. Hosted rollout and signed-in acceptance are still open. [QA report](marketplace/QA-REPORT.md#v22-exact-listing-revision-review)
 
+### M3 Seller correction and resubmission fixture
+
+The [proposed author read](marketplace/db/proposed/0036_listing_correction_selection.sql) binds a correction to the assigned site, draft and current editable revision. Its response includes the verifier's original request note and the revision it applies to. The loopback Seller queue can save a working correction and separately submit the next revision through the existing optimistic revision RPC. Pending reviews, stale selections and other sites cannot be edited. The verifier sees the resubmitted revision separately from the original review event. Hosted migration, access grants and signed-in acceptance remain open. [QA report](marketplace/QA-REPORT.md#v22-seller-correction-and-resubmission)
+
 ### M4 canonical stock hold prototype
 
 The [proposed stock reservation SQL](marketplace/db/proposed/0011_stock_reservations.sql) reuses canonical inventory lots and movements. The private operation locks the order, decrements available stock atomically for one eligible lot and order line, rechecks price after the stock lock, and appends the reservation movement in the same transaction. Idempotent retries return the original hold. Expiry or eligible terminal order states release a hold once; releasing a recalled lot preserves its non-sellable status. Anonymous and authenticated clients have no direct access to the table or hold functions.

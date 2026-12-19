@@ -1,3 +1,9 @@
+## v2.2 Seller correction and resubmission
+
+Disposable PostgreSQL and loopback PostgREST verified that the original verifier note remains attached to its reviewed revision. An author opened the current correction, saved a working revision, then explicitly submitted the next revision. A stale save could not overwrite the working correction, and the verifier read the newly submitted version independently. The local desktop and mobile-emulated Seller fixture checked the separate save and submit actions, required evidence reference on submission, and the original note's revision label. A separate actual loopback browser run saved two working revisions, resubmitted them, and verified that both original notes remained in the restored database. This exercise used disposable synthetic drafts and left publication disabled.
+
+---
+
 ## v2.2 Exact listing revision review
 
 Disposable PostgreSQL and restored loopback PostgREST verified exact selected-revision reads and denied wrong-site, self-authored, stale, unsubmitted, and already reviewed selections. A request for information was recorded against the selected revision and remained separate from a later submission. Desktop and mobile emulation verified the review panel, mandatory revision-request comment, row removal after success, rejection of a mismatched returned revision, and clearing a late detail response on account switch. In a separate loopback browser run, each viewport recorded a request for information via PostgREST. The restored database held two outcomes on the exact selected revisions. Review writes remain confined to disposable QA.
