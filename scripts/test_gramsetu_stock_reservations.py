@@ -2108,6 +2108,115 @@ def exercise_notification_failure_simulation(db, connect):
     print("PASS: simulated backoff, retry cap, ambiguous and permanent escalation, opt-out before retry, no provider or outbox")
 
 
+def exercise_listing_draft_review(db, connect):
+    author, reviewer, wrong_site = (uuid4() for _ in range(3))
+    db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s),(%s)', (author, reviewer, wrong_site))
+    organisation, = db.execute("""INSERT INTO marketplace.organisations
+        (organisation_type,public_name,organisation_status,created_by)
+        VALUES ('SELLER','Synthetic listing draft seller','ACTIVE',%s) RETURNING id""", (author,)).fetchone()
+    db.execute("""INSERT INTO marketplace.seller_profiles(organisation_id,verification_status)
+        VALUES (%s,'VERIFIED')""", (organisation,))
+    db.execute("""INSERT INTO marketplace.organisation_members(organisation_id,user_id,member_role,membership_status)
+        VALUES (%s,%s,'SELLER_OPERATOR','ACTIVE'),(%s,%s,'SELLER_OPERATOR','ACTIVE')""",
+        (organisation, author, organisation, wrong_site))
+    location, other_location = [db.execute("""INSERT INTO marketplace.inventory_locations
+        (organisation_id,location_name,district,location_status)
+        VALUES (%s,%s,'Ujjain','ACTIVE') RETURNING id""", (organisation, title)).fetchone()[0]
+        for title in ("Synthetic listing site", "Other synthetic listing site")]
+    db.execute("""INSERT INTO marketplace.platform_roles(user_id,platform_role)
+        VALUES (%s,'VERIFIER'),(%s,'VERIFIER'),(%s,'VERIFIER')""", (author, reviewer, wrong_site))
+    db.execute("""INSERT INTO marketplace.listing_draft_site_access(location_id,user_id,capability)
+        VALUES (%s,%s,'AUTHOR'),(%s,%s,'REVIEWER'),(%s,%s,'REVIEWER'),(%s,%s,'AUTHOR'),(%s,%s,'REVIEWER')""",
+        (location, author, location, author, location, reviewer, other_location, wrong_site, other_location, wrong_site))
+    family, service = [db.execute("""INSERT INTO marketplace.catalogue_families
+        (family_name,category_code,category_group,record_class)
+        VALUES (%s,'synthetic',%s,'OWNER_SUPPLIED_PROFILE') RETURNING id""", (title, group)).fetchone()[0]
+        for title, group in (("Synthetic handloom description", "handicraft"), ("Synthetic repair lead", "services"))]
+    unchanged = ("product_skus", "origin_claims", "seller_listings", "inventory_lots", "orders", "outbox_events")
+    before = [db.execute(sql.SQL("SELECT count(*) FROM marketplace.{}").format(sql.Identifier(table))).fetchone()
+              for table in unchanged]
+    save = "SELECT * FROM marketplace.save_listing_draft_revision(%s,%s,%s,%s,%s,%s,%s)"
+    read = "SELECT * FROM marketplace.read_current_listing_draft(%s)"
+    review = "SELECT * FROM marketplace.review_listing_draft_revision(%s,%s,%s,%s)"
+    draft = uuid4()
+
+    def save_args(revision, text, reference=None, submit=False, source=family):
+        return (draft, location, source, revision, text, reference, submit)
+
+    with (
+        connect(autocommit=True) as applicant,
+        connect(application_name="listing-draft-contender", autocommit=True) as contender,
+        connect(application_name="listing-draft-review-contender", autocommit=True) as verifier,
+        connect(autocommit=True) as outsider,
+        connect(autocommit=True) as monitor,
+        ThreadPoolExecutor(max_workers=1) as executor,
+    ):
+        for connection, actor in ((applicant, author), (contender, author), (verifier, reviewer), (outsider, wrong_site)):
+            connection.execute("SET ROLE authenticated")
+            connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(actor),))
+
+        initial = save_args(0, "Synthetic weave description")
+        assert_rejected(outsider, save, initial, "42501", "listing_draft_unavailable")
+        assert_rejected(applicant, save, save_args(0, "Synthetic repair", source=service),
+                        "55000", "listing_draft_reference_unavailable")
+        assert_rejected(applicant, save, save_args(0, "Synthetic description", "https://example.invalid/document", True),
+                        "22023", "invalid_listing_draft_revision")
+        assert_rejected(applicant, save, save_args(0, "Synthetic description", submit=True),
+                        "22023", "invalid_listing_draft_revision")
+
+        with applicant.transaction():
+            saved = applicant.execute(save, initial).fetchone()
+            conflict = executor.submit(assert_rejected, contender, save, save_args(0, "Different concurrent edit"),
+                                       "55000", "stale_listing_draft_revision")
+            wait_for_transaction_lock(monitor, conflict, "listing-draft-contender")
+        conflict.result(timeout=5)
+        assert applicant.execute(save, initial).fetchone() == saved
+        assert verifier.execute(read, (draft,)).fetchone() is None
+        assert outsider.execute(read, (draft,)).fetchone() is None
+        assert_rejected(verifier, review, (draft, 1, "REVIEWED", None),
+                        "55000", "listing_draft_not_currently_submitted")
+
+        applicant.execute(save, save_args(1, "Synthetic weave description", "REF-SYNTHETIC", True))
+        assert verifier.execute(read, (draft,)).fetchone() == (
+            2, "Synthetic weave description", "REF-SYNTHETIC", True, None, None)
+        assert_rejected(applicant, save, save_args(2, "Edit during review"),
+                        "55000", "listing_draft_review_pending")
+        assert_rejected(applicant, review, (draft, 2, "REVIEWED", None),
+                        "42501", "independent_listing_reviewer_required")
+        assert_rejected(outsider, review, (draft, 2, "REVIEWED", None), "42501", "listing_draft_unavailable")
+        request = (draft, 2, "NEEDS_INFORMATION", "Add synthetic weave detail")
+        recorded = verifier.execute(review, request).fetchone()
+        assert verifier.execute(review, request).fetchone() == recorded
+        assert_rejected(verifier, review, (draft, 2, "REVIEWED", None), "55000", "listing_draft_already_reviewed")
+        assert applicant.execute(read, (draft,)).fetchone()[4:] == request[2:]
+
+        applicant.execute(save, save_args(2, "Revised synthetic weave description", "REF-SYNTHETIC-2", True))
+        with db.transaction():
+            db.execute("""UPDATE marketplace.listing_draft_site_access SET revoked_at=clock_timestamp()
+                WHERE location_id=%s AND user_id=%s AND capability='REVIEWER'""", (location, reviewer))
+            blocked = executor.submit(assert_rejected, verifier, review, (draft, 3, "REVIEWED", None),
+                                      "42501", "listing_draft_unavailable")
+            wait_for_transaction_lock(monitor, blocked, "listing-draft-review-contender")
+        blocked.result(timeout=5)
+        assert verifier.execute(read, (draft,)).fetchone() is None
+        assert_rejected(verifier, review, request, "42501", "listing_draft_unavailable")
+        db.execute("""UPDATE marketplace.listing_draft_site_access SET revoked_at=NULL
+            WHERE location_id=%s AND user_id=%s AND capability='REVIEWER'""", (location, reviewer))
+        assert verifier.execute(review, (draft, 3, "REVIEWED", None)).fetchone()[3] == "REVIEWED"
+        assert applicant.execute(read, (draft,)).fetchone() == (
+            3, "Revised synthetic weave description", "REF-SYNTHETIC-2", True, "REVIEWED", None)
+
+    assert_rejected(db, "DELETE FROM marketplace.listing_draft_revisions", (),
+                    "55000", "listing_draft_revisions_is_append_only")
+    assert_rejected(db, "DELETE FROM marketplace.listing_draft_reviews", (),
+                    "55000", "listing_draft_reviews_is_append_only")
+    assert db.execute("""SELECT has_function_privilege('anonymous','marketplace.read_current_listing_draft(uuid)','execute'),
+        has_table_privilege('authenticated','marketplace.listing_draft_revisions','SELECT')""").fetchone() == (False, False)
+    assert [db.execute(sql.SQL("SELECT count(*) FROM marketplace.{}").format(sql.Identifier(table))).fetchone()
+            for table in unchanged] == before
+    print("PASS: listing draft site scope, immutable revisions, independent review, replay and no commercial writes")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -2186,6 +2295,8 @@ def main():
         discrepancy_fixtures = exercise_inventory_transfer_discrepancies(db, connect)
         db.execute((DB_FILES / "proposed" / "0031_inventory_transfer_reconciliation.sql").read_text(encoding="utf-8"))
         exercise_inventory_transfer_reconciliation(db, connect, discrepancy_fixtures)
+        db.execute((DB_FILES / "proposed" / "0032_listing_draft_review.sql").read_text(encoding="utf-8"))
+        exercise_listing_draft_review(db, connect)
 
 
 if __name__ == "__main__":

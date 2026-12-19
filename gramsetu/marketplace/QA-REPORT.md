@@ -1,3 +1,9 @@
+## v2.2 Listing draft backend prototype
+
+Disposable PostgreSQL tested site scope, service-only catalogue rejection, opaque evidence references, an exact save replay and a conflicting concurrent edit. It denied access from another seller site in the same organisation and prevented the author from reviewing any revision of their draft. Reviewer revocation denied a waiting review. Append-only checks protected both revision and review rows. Loopback PostgREST exercised author save, explicit submission, independent review and replay on the restored database. SKU, origin, offer, stock, order and outbox row counts stayed unchanged during the database test. This migration has no hosted rollout.
+
+---
+
 ## v2.2 Shared listing specifications voice and photo draft
 
 Desktop and mobile-emulated Chromium verified that mocked speech changes the Producer specification field only on confirmation, the text reaches the same Seller review copy only after the explicit Producer save, and missing evidence still disables Seller review. Actual local OCR read a synthetic Hindi photo. On a simulated account change, the unsaved photo suggestion was discarded and the new account could not see the saved draft. Switching back restored the prior account's saved preview. The existing Producer-to-Seller preview regression also passed in both viewports. This is a synthetic review flow with publication disabled.

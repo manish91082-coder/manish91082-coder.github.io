@@ -130,6 +130,42 @@ def exercise_assisted_intake(db, rpc, secret):
     print("PASS: PostgREST assisted draft, scoped review, explicit consent and replay with unchanged orders and outbox")
 
 
+def exercise_listing_draft(db, rpc, secret):
+    location, family, author, reviewer = db.execute("""
+        SELECT draft.location_id, draft.catalogue_family_id, revision.author_user_id, review.reviewer_user_id
+          FROM marketplace.listing_drafts draft
+          JOIN marketplace.listing_draft_revisions revision
+            ON revision.draft_id=draft.id AND revision.revision=draft.latest_revision
+          JOIN marketplace.listing_draft_reviews review
+            ON review.draft_id=revision.draft_id AND review.revision=revision.revision
+         WHERE review.decision='REVIEWED'
+    """).fetchone()
+    author_token, reviewer_token = (access_token(person, secret) for person in (author, reviewer))
+    stranger_token = access_token(uuid4(), secret)
+    lookup = {"p_draft": str(uuid4())}
+    save = "save_listing_draft_revision"
+    read = "read_current_listing_draft"
+    review = "review_listing_draft_revision"
+    body = {**lookup, "p_location": str(location), "p_family": str(family), "p_expected_revision": 0,
+            "p_specifications": "Synthetic Hindi listing description", "p_evidence_reference": None, "p_submit": False}
+
+    assert rpc(read, lookup, expected_status=401)["code"] == "42501"
+    assert rpc(save, body, stranger_token, expected_status=403)["code"] == "42501"
+    rpc(save, body, author_token)
+    assert rpc(read, lookup, reviewer_token) == []
+    submitted = {**body, "p_expected_revision": 1, "p_evidence_reference": "REF-HTTP-QA", "p_submit": True}
+    saved = rpc(save, submitted, author_token)
+    assert rpc(save, submitted, author_token) == saved
+    assert rpc(read, lookup, stranger_token) == []
+    decision = {**lookup, "p_revision": 2, "p_decision": "REVIEWED", "p_note": None}
+    assert rpc(review, decision, author_token, expected_status=403)["code"] == "42501"
+    rpc(review, decision, reviewer_token)
+    result, = rpc(read, lookup, author_token)
+    assert result == {"revision": 2, "specifications": body["p_specifications"], "evidence_reference": "REF-HTTP-QA",
+                      "submitted": True, "review_decision": "REVIEWED", "review_note": None}
+    print("PASS: PostgREST listing draft author and reviewer scope, explicit submission, review and replay")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--http-port", type=int, required=True)
@@ -160,6 +196,7 @@ def main():
                          user="gramsetu_test", autocommit=True) as db:
         exercise_transfer_reconciliation(db, rpc, secret)
         exercise_assisted_intake(db, rpc, secret)
+        exercise_listing_draft(db, rpc, secret)
 
 
 if __name__ == "__main__":
