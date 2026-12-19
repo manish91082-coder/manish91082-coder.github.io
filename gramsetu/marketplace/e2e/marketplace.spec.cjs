@@ -5440,3 +5440,138 @@ test("Gaon Saathi sandbox order reviews latest fees and recovers its reference a
   await expect(order).toBeHidden();
   await expect(order).not.toContainText(orderId);
 });
+
+test("Gaon Saathi lifecycle shows role-scoped actions and clears order details on account switch", async ({ page }) => {
+  const orderId = "557fbf14-9b44-4404-8fc6-ae7758cd089f";
+  const actionsByStage = {
+    ORDER_CREATED: { buyer: "start_payment" }, PAYMENT_PENDING: {},
+    PAID: { seller: "pack" }, PACKED: { counter: "handover" }, DELIVERED: { buyer: "request_return" },
+    RETURN_REQUESTED: { seller: "approve_return" }, RETURN_APPROVED: { counter: "receive_return" }, RECEIVED: {}
+  };
+  const methods = {
+    start_my_gaon_saathi_sandbox_payment: ["buyer", "ORDER_CREATED", "PAYMENT_PENDING"],
+    pack_gaon_saathi_sandbox_order: ["seller", "PAID", "PACKED"],
+    handover_gaon_saathi_sandbox_order: ["counter", "PACKED", "DELIVERED"],
+    request_my_gaon_saathi_sandbox_return: ["buyer", "DELIVERED", "RETURN_REQUESTED"],
+    approve_gaon_saathi_sandbox_return: ["seller", "RETURN_REQUESTED", "RETURN_APPROVED"],
+    receive_gaon_saathi_sandbox_return: ["counter", "RETURN_APPROVED", "RECEIVED"]
+  };
+  let stage = "ORDER_CREATED";
+  let role = "buyer";
+  let returnId = null;
+  let pauseRead = false;
+  let releaseRead;
+  let signalRead;
+  const readArrived = new Promise(resolve => { signalRead = resolve; });
+  const blocked = new Promise(resolve => { releaseRead = resolve; });
+
+  await page.route("**/__gaon_lifecycle_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    const args = route.request().postDataJSON();
+    if (name === "session") return route.fulfill({ json: { user_id: role, role } });
+    expect(args.p_order_id).toBe(orderId);
+    if (name === "read_gaon_saathi_sandbox_lifecycle") {
+      expect(args.p_workspace_role).toBe(role);
+      const snapshot = {
+        order_id: orderId, order_status: stage.startsWith("RETURN") || stage === "RECEIVED" ? "RETURN_REQUESTED" :
+          stage === "PAID" ? "PAYMENT_PENDING" : stage,
+        product_name: "स्कूल की कॉपियाँ", quantity: 3, pickup_location: "परीक्षण केंद्र",
+        grand_total: role === "counter" ? null : 42.75,
+        payment_status: role === "counter" ? null : stage === "ORDER_CREATED" ? "NOT_STARTED" :
+          stage === "PAYMENT_PENDING" ? "PENDING" : "CAPTURED",
+        return_id: returnId, return_status: stage === "RETURN_REQUESTED" ? "REQUESTED" :
+          stage === "RETURN_APPROVED" ? "APPROVED" : stage === "RECEIVED" ? "RECEIVED" : null,
+        requested_quantity: returnId ? 1 : null, approved_quantity: role === "counter" && returnId ? 1 : null,
+        received_quantity: stage === "RECEIVED" ? 1 : null,
+        return_reason: role === "counter" || !returnId ? null : "परीक्षण वापसी",
+        actions: actionsByStage[stage][role] ? [actionsByStage[stage][role]] : []
+      };
+      if (pauseRead) {
+        signalRead();
+        await blocked;
+      }
+      return route.fulfill({ json: snapshot });
+    }
+    expect(methods[name]?.slice(0, 2)).toEqual([role, stage]);
+    if (name === "handover_gaon_saathi_sandbox_order") expect(args.p_proof_sha256).toBe("a".repeat(64));
+    if (name === "request_my_gaon_saathi_sandbox_return") {
+      expect(args.p_quantity).toBe(1);
+      expect(args.p_reason).toBe("परीक्षण वापसी");
+      returnId = args.p_return_id;
+      expect(returnId).toMatch(/^[a-f0-9-]{36}$/);
+    }
+    if (name === "receive_gaon_saathi_sandbox_return") {
+      expect(args).toMatchObject({ p_return_id: returnId, p_quantity: 1, p_evidence_sha256: "b".repeat(64) });
+    }
+    stage = methods[name][2];
+    return route.fulfill({ json: orderId });
+  });
+
+  await page.goto("./?gs_gaon_lifecycle=fixture#/workspace/customer/orders");
+  const panel = page.locator("[data-gs-gaon-lifecycle-fixture]");
+  const id = panel.getByLabel("परीक्षण ऑर्डर कोड");
+  const open = async () => {
+    await id.fill(orderId);
+    await id.press("Enter");
+  };
+  const switchRole = async (asRole, path) => {
+    role = asRole;
+    await page.evaluate(path => {
+      location.hash = path;
+      window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
+    }, path);
+    await expect(id).toHaveValue("");
+    await expect(panel.getByText("स्कूल की कॉपियाँ", { exact: true })).toBeHidden();
+  };
+  const click = name => panel.getByRole("button", { name }).press("Enter");
+  await open();
+  await expect(panel).toContainText("₹42.75");
+  await click("परीक्षण भुगतान शुरू करें");
+  await expect(panel.getByText("परीक्षण में लंबित", { exact: true })).toBeVisible();
+
+  await switchRole("seller", "#/workspace/seller/orders");
+  await open();
+  await expect(panel.getByRole("button", { name: "सामान तैयार दर्ज करें" })).toHaveCount(0);
+  stage = "PAID";
+  await click("स्थिति देखें");
+  await click("सामान तैयार दर्ज करें");
+  await expect(panel.getByText("लेने के लिए तैयार", { exact: true })).toBeVisible();
+
+  await switchRole("counter", "#/workspace/partner/deliveries");
+  await open();
+  await expect(panel.getByLabel("परीक्षण पिकअप प्रमाण")).toBeVisible();
+  await expect(panel).not.toContainText("₹42.75");
+  await panel.getByLabel("परीक्षण पिकअप प्रमाण").fill("a".repeat(64));
+  await click("सामान सौंपना दर्ज करें");
+  await expect(panel.getByText("सामान सौंपा गया", { exact: true })).toBeVisible();
+
+  await switchRole("buyer", "#/workspace/customer/orders");
+  await open();
+  await panel.getByLabel("वापसी की मात्रा").fill("1");
+  await panel.getByLabel("वापसी का कारण").fill("परीक्षण वापसी");
+  await click("वापसी का अनुरोध भेजें");
+  await expect(panel.getByText("अनुरोध दर्ज", { exact: true })).toBeVisible();
+
+  await switchRole("seller", "#/workspace/seller/orders");
+  await open();
+  await expect(panel).toContainText("परीक्षण वापसी");
+  await click("वापसी स्वीकृत करें");
+  await expect(panel.getByText("वापसी स्वीकृत", { exact: true })).toBeVisible();
+
+  await switchRole("counter", "#/workspace/partner/deliveries");
+  await open();
+  await panel.getByLabel("मिली मात्रा").fill("1");
+  await panel.getByLabel("परीक्षण वापसी प्रमाण").fill("b".repeat(64));
+  await click("वापसी की प्राप्ति दर्ज करें");
+  await expect(panel.getByText("वापसी केंद्र पर दर्ज", { exact: true })).toBeVisible();
+  await expect(panel).not.toContainText("परीक्षण वापसी");
+  pauseRead = true;
+  await click("स्थिति देखें");
+  await readArrived;
+  try {
+    await switchRole("buyer", "#/workspace/customer/orders");
+  } finally {
+    releaseRead();
+  }
+  await expect(panel.getByText("वापसी केंद्र पर दर्ज", { exact: true })).toBeHidden();
+});

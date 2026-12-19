@@ -373,6 +373,16 @@ def exercise_gaon_saathi_sandbox_submission(db, rpc, secret):
     assert rpc(receive,receipt_args,owner_token,expected_status=403)["code"] == "42501"
     assert rpc(receive,receipt_args,operator_token) == str(return_id)
     print("PASS: restored PostgREST buyer payment and assigned counter receipt replay denied cross-role actions")
+    lifecycle = "read_gaon_saathi_sandbox_lifecycle"
+    buyer_status = rpc(lifecycle,{**scope,"p_workspace_role": "buyer"},owner_token)
+    assert buyer_status["return_status"] == "RECEIVED" and buyer_status["received_quantity"] == 1
+    assert buyer_status["actions"] == []
+    counter_status = rpc(lifecycle,{**scope,"p_workspace_role": "counter"},operator_token)
+    assert counter_status["grand_total"] is None and counter_status["payment_status"] is None
+    assert counter_status["return_reason"] is None and counter_status["received_quantity"] == 1
+    assert rpc(lifecycle,{**scope,"p_workspace_role": "counter"},owner_token,
+               expected_status=403)["code"] == "42501"
+    print("PASS: restored PostgREST scoped lifecycle read with redacted centre view")
     print("PASS: restored PostgREST synthetic order replay preserved one dispatched pickup, quarantined return and matched settlement")
 
 

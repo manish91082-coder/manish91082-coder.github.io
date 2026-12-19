@@ -3277,6 +3277,12 @@ def exercise_submitted_gaon_saathi_order_journey(db, connect):
             connection.execute("SET ROLE authenticated")
             connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(actor),))
 
+        lifecycle = "SELECT marketplace.read_gaon_saathi_sandbox_lifecycle(%s,%s)"
+        buyer_status, = buyer_db.execute(lifecycle,(order,"buyer")).fetchone()
+        assert buyer_status["actions"] == ["start_payment"] and buyer_status["grand_total"] == 42.75
+        assert_rejected(buyer_db,lifecycle,(order,"seller"),"42501","gaon_saathi_sandbox_seller_required")
+        assert_rejected(seller_db,lifecycle,(order,"buyer"),"42501","gaon_saathi_sandbox_order_unavailable")
+        assert_rejected(seller_db,lifecycle,(order,"counter"),"42501","gaon_saathi_sandbox_counter_required")
         handover = "SELECT marketplace.handover_gaon_saathi_sandbox_order(%s,%s,%s)"
         pickup_args = (order,uuid4(),proof)
         assert_rejected(counter_db,handover,pickup_args,"55000","gaon_saathi_sandbox_order_state_changed")
@@ -3311,9 +3317,15 @@ def exercise_submitted_gaon_saathi_order_journey(db, connect):
         assert db.execute("SELECT consumed_at,released_at FROM marketplace.stock_reservations WHERE id=%s",
                           (hold,)).fetchone() == (None,None)
         assert_rejected(counter_db,handover,pickup_args,"55000","gaon_saathi_sandbox_order_state_changed")
+        seller_status, = seller_db.execute(lifecycle,(order,"seller")).fetchone()
+        assert seller_status["actions"] == ["pack"] and seller_status["payment_status"] == "CAPTURED"
         assert_rejected(counter_db,pack,(order,),"42501","gaon_saathi_sandbox_seller_required")
         assert seller_db.execute(pack,(order,)).fetchone() == (order,)
         assert seller_db.execute(pack,(order,)).fetchone() == (order,)
+        counter_status, = counter_db.execute(lifecycle,(order,"counter")).fetchone()
+        assert counter_status["actions"] == ["handover"]
+        assert counter_status["grand_total"] is None and counter_status["payment_status"] is None
+        assert "proof_sha256" not in counter_status and "customer_profile_id" not in counter_status
         assert_rejected(buyer_db,handover,pickup_args,"42501","gaon_saathi_sandbox_counter_required")
         assert_rejected(counter_db,handover,(*pickup_args[:2],"a"*64),"42501","assisted_pickup_proof_mismatch")
         operator_scope = """UPDATE marketplace.gaon_saathi_operator_site_assignments scope SET revoked_at=%s
@@ -3344,10 +3356,14 @@ def exercise_submitted_gaon_saathi_order_journey(db, connect):
         assert buyer_db.execute(request,request_args).fetchone() == (return_id,)
         assert db.execute("SELECT approved_receipt_quantity FROM marketplace.returns WHERE id=%s",
                           (return_id,)).fetchone() == (None,)
+        assert seller_db.execute(lifecycle,(order,"seller")).fetchone()[0]["actions"] == ["approve_return"]
+        assert counter_db.execute(lifecycle,(order,"counter")).fetchone()[0]["actions"] == []
         assert_rejected(counter_db,receive,receive_args,"55000","return_receipt_not_approved")
         assert_rejected(counter_db,approve,(order,return_id),"42501","gaon_saathi_sandbox_seller_required")
         assert seller_db.execute(approve,(order,return_id)).fetchone() == (return_id,)
         assert seller_db.execute(approve,(order,return_id)).fetchone() == (return_id,)
+        counter_status, = counter_db.execute(lifecycle,(order,"counter")).fetchone()
+        assert counter_status["actions"] == ["receive_return"] and counter_status["return_reason"] is None
         assert_rejected(buyer_db,receive,receive_args,"42501","gaon_saathi_sandbox_counter_required")
         assert counter_db.execute(receive,receive_args).fetchone() == (return_id,)
         assert counter_db.execute(receive,receive_args).fetchone() == (return_id,)
@@ -3494,6 +3510,7 @@ def main():
         db.execute((DB_FILES / "proposed" / "0047_gaon_saathi_sandbox_order_options.sql").read_text(encoding="utf-8"))
         exercise_gaon_saathi_sandbox_submission(db, connect)
         db.execute((DB_FILES / "proposed" / "0048_gaon_saathi_sandbox_lifecycle.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0049_gaon_saathi_sandbox_lifecycle_read.sql").read_text(encoding="utf-8"))
         exercise_submitted_gaon_saathi_order_journey(db, connect)
 
 

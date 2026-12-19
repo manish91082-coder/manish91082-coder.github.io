@@ -1,0 +1,212 @@
+import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
+
+const flag = "gs_gaon_lifecycle";
+const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+const digest = /^[0-9a-f]{64}$/;
+const money = new Intl.NumberFormat("hi-IN", { style: "currency", currency: "INR" });
+const workspaces = {
+  customer: { tab: "orders", role: "buyer", heading: "गाँव साथी · मेरा परीक्षण ऑर्डर" },
+  seller: { tab: "orders", role: "seller", heading: "गाँव साथी · विक्रेता के काम" },
+  partner: { tab: "deliveries", role: "counter", heading: "गाँव साथी · केंद्र के काम" }
+};
+const stateLabels = {
+  ORDER_CREATED: "ऑर्डर दर्ज", PAYMENT_PENDING: "परीक्षण भुगतान बाकी", PACKED: "लेने के लिए तैयार",
+  DELIVERED: "सामान सौंपा गया", RETURN_REQUESTED: "वापसी का अनुरोध",
+  NOT_STARTED: "शुरू नहीं हुआ", PENDING: "परीक्षण में लंबित", CAPTURE_REVIEW: "जाँच बाकी",
+  CAPTURED: "परीक्षण राशि दर्ज", PARTIALLY_REFUNDED: "परीक्षण में कुछ राशि लौटी",
+  REFUNDED: "परीक्षण राशि लौटी", REQUESTED: "अनुरोध दर्ज", APPROVED: "वापसी स्वीकृत",
+  RECEIVED: "वापसी केंद्र पर दर्ज"
+};
+const actions = {
+  start_payment: ["परीक्षण भुगतान शुरू करें", "start_my_gaon_saathi_sandbox_payment"],
+  request_return: ["वापसी का अनुरोध भेजें", "request_my_gaon_saathi_sandbox_return"],
+  pack: ["सामान तैयार दर्ज करें", "pack_gaon_saathi_sandbox_order"],
+  approve_return: ["वापसी स्वीकृत करें", "approve_gaon_saathi_sandbox_return"],
+  handover: ["सामान सौंपना दर्ज करें", "handover_gaon_saathi_sandbox_order"],
+  receive_return: ["वापसी की प्राप्ति दर्ज करें", "receive_gaon_saathi_sandbox_return"]
+};
+const roleActions = {
+  buyer: ["start_payment", "request_return"], seller: ["pack", "approve_return"], counter: ["handover", "receive_return"]
+};
+
+export function gaonLifecycleFixtureEnabled(role, tab) {
+  return fixtureEnabled(flag) && workspaces[role]?.tab === tab;
+}
+
+function rpc(endpoint, args = {}) {
+  return callFixtureRpc(flag, "__gaon_lifecycle_fixture__", endpoint, args);
+}
+
+export function mountGaonLifecycleFixture(host, role) {
+  const workspace = workspaces[role];
+  host.classList.add("gs-card", "gs-assisted-request");
+  host.dataset.fixtureRole = role;
+  host.innerHTML = `
+    <h3>${workspace.heading}</h3>
+    <p class="gs-form-note">स्थानीय परीक्षण। केवल परीक्षण ऑर्डर कोड और प्रमाण इस्तेमाल करें।</p>
+    <p role="status">परीक्षण खाता जाँचा जा रहा है…</p>
+    <form data-gs-lifecycle-lookup hidden>
+      <div class="gs-form-field">
+        <label for="gs-lifecycle-order">परीक्षण ऑर्डर कोड</label>
+        <input id="gs-lifecycle-order" required maxlength="36" autocomplete="off">
+      </div>
+      <button class="gs-action" type="submit">स्थिति देखें</button>
+    </form>
+    <section data-gs-lifecycle-details hidden>
+      <h4 tabindex="-1">ऑर्डर की स्थिति</h4>
+      <dl></dl>
+      <form data-gs-lifecycle-action hidden></form>
+    </section>`;
+  const status = host.querySelector('[role="status"]');
+  const lookup = host.querySelector("[data-gs-lifecycle-lookup]");
+  const idField = lookup.querySelector("input");
+  const panel = host.querySelector("[data-gs-lifecycle-details]");
+  const details = panel.querySelector("dl");
+  const action = panel.querySelector("form");
+  const attempts = new Map();
+  let record = null;
+  let pending = false;
+
+  function clear() {
+    record = null;
+    panel.hidden = true;
+    details.replaceChildren();
+    action.replaceChildren();
+    action.hidden = true;
+  }
+
+  function addField(label, name, options) {
+    const fieldLabel = document.createElement("label");
+    fieldLabel.className = "gs-form-field";
+    fieldLabel.textContent = label;
+    const field = document.createElement("input");
+    Object.assign(field, { name, required: true, autocomplete: "off", ...options });
+    fieldLabel.append(field);
+    action.append(fieldLabel);
+  }
+
+  function render(row) {
+    const display = [
+      ["सामान", row.product_name], ["मात्रा", row.quantity], ["केंद्र", row.pickup_location],
+      ["ऑर्डर", stateLabels[row.order_status] ?? "स्थिति देखें"],
+      ["कुल रकम", row.grand_total === null ? null : money.format(row.grand_total)],
+      ["भुगतान", stateLabels[row.payment_status]], ["वापसी", stateLabels[row.return_status]],
+      ["वापसी का कारण", row.return_reason], ["वापसी की माँगी मात्रा", row.requested_quantity],
+      ["स्वीकृत मात्रा", row.approved_quantity], ["केंद्र पर मिली मात्रा", row.received_quantity]
+    ];
+    for (const [label, value] of display) {
+      if (value === null || value === undefined) continue;
+      const key = document.createElement("dt");
+      const entry = document.createElement("dd");
+      key.textContent = label;
+      entry.textContent = String(value);
+      details.append(key, entry);
+    }
+
+    const name = row.actions[0];
+    if (name === "request_return") {
+      addField("वापसी की मात्रा", "quantity", { type: "number", min: "1", max: String(row.quantity), step: "1" });
+      addField("वापसी का कारण", "reason", { maxLength: 240 });
+    } else if (name === "handover") {
+      addField("परीक्षण पिकअप प्रमाण", "proof", { minLength: 64, maxLength: 64, pattern: "[0-9a-f]{64}" });
+    } else if (name === "receive_return") {
+      addField("मिली मात्रा", "quantity", { type: "number", min: "1", max: String(row.approved_quantity), step: "1" });
+      addField("परीक्षण वापसी प्रमाण", "proof", { minLength: 64, maxLength: 64, pattern: "[0-9a-f]{64}" });
+    }
+    if (name) {
+      const button = document.createElement("button");
+      button.type = "submit";
+      button.className = "gs-action primary";
+      button.textContent = actions[name][0];
+      action.append(button);
+      action.hidden = false;
+    }
+    panel.hidden = false;
+    panel.querySelector("h4").focus();
+  }
+
+  async function read(id) {
+    clear();
+    const row = await rpc("read_gaon_saathi_sandbox_lifecycle", { p_order_id: id, p_workspace_role: workspace.role });
+    if (!host.isConnected || idField.value.trim().toLowerCase() !== id) return "";
+    if (row?.order_id !== id || !Array.isArray(row.actions) || row.actions.length > 1 ||
+        row.actions.some(name => !roleActions[workspace.role].includes(name))) {
+      throw new Error("Invalid lifecycle response");
+    }
+    record = row;
+    render(row);
+    return "ऑर्डर की स्थिति दिखाई गई।";
+  }
+
+  async function run(task) {
+    if (pending) return;
+    pending = true;
+    const fields = host.querySelectorAll("button:enabled,input:enabled");
+    fields.forEach(field => { field.disabled = true; });
+    status.textContent = "जाँच जारी है…";
+    try {
+      const message = await task();
+      if (host.isConnected) status.textContent = message;
+    } catch {
+      if (host.isConnected) status.textContent = "कार्रवाई पूरी नहीं हुई। कोड और अनुमति की जाँच करें या फिर से प्रयास करें।";
+    } finally {
+      pending = false;
+      fields.forEach(field => { field.disabled = false; });
+    }
+  }
+
+  idField.addEventListener("input", () => {
+    clear();
+    attempts.clear();
+    status.textContent = "";
+  });
+  lookup.addEventListener("submit", event => {
+    event.preventDefault();
+    const id = idField.value.trim().toLowerCase();
+    if (!uuid.test(id)) {
+      status.textContent = "पूरा परीक्षण ऑर्डर कोड दर्ज करें।";
+      return;
+    }
+    run(() => read(id));
+  });
+  action.addEventListener("submit", event => {
+    event.preventDefault();
+    const snapshot = record;
+    const name = snapshot?.actions[0];
+    if (!name) return;
+    const args = { p_order_id: snapshot.order_id };
+    const fields = new FormData(action);
+    if (name === "approve_return" || name === "receive_return") args.p_return_id = snapshot.return_id;
+    if (name === "request_return" || name === "receive_return") args.p_quantity = Number(fields.get("quantity"));
+    if (name === "request_return") args.p_reason = String(fields.get("reason") ?? "").trim();
+    if (name === "handover" || name === "receive_return") {
+      const proof = String(fields.get("proof") ?? "");
+      if (!digest.test(proof)) return;
+      args[name === "handover" ? "p_proof_sha256" : "p_evidence_sha256"] = proof;
+    }
+    if (name === "request_return" || name === "handover") {
+      const key = JSON.stringify([name,args]);
+      if (!attempts.has(key)) attempts.set(key,crypto.randomUUID());
+      args[name === "request_return" ? "p_return_id" : "p_handover_id"] = attempts.get(key);
+    }
+    run(async () => {
+      await rpc(actions[name][1],args);
+      if (!host.isConnected || record !== snapshot) return "";
+      attempts.clear();
+      await read(snapshot.order_id);
+      return "परीक्षण कार्रवाई दर्ज हुई।";
+    });
+  });
+
+  rpc("session").then(session => {
+    if (!host.isConnected) return;
+    if (!session?.user_id || session.role !== workspace.role) {
+      status.textContent = "इस स्क्रीन के लिए सही परीक्षण भूमिका का खाता चाहिए।";
+      return;
+    }
+    status.textContent = "";
+    lookup.hidden = false;
+  }).catch(() => {
+    if (host.isConnected) status.textContent = "स्थानीय परीक्षण API उपलब्ध नहीं है।";
+  });
+}

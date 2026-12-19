@@ -2073,3 +2073,17 @@
 }
 [data-gs-assisted-checkout] dd { margin: 0; }
 [data-gs-order-draft-result], [data-gs-sandbox-order-result] { overflow-wrap: anywhere; }
+
+[data-gs-gaon-lifecycle-fixture] {
+  overflow-wrap: anywhere;
+}
+[data-gs-gaon-lifecycle-fixture] input {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+[data-gs-gaon-lifecycle-fixture] dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0,1fr);
+  gap: 4px 12px;
+}
+[data-gs-gaon-lifecycle-fixture] dd { margin: 0; }
