@@ -3165,6 +3165,7 @@ def exercise_gaon_saathi_sandbox_submission(db, connect):
         (SELECT count(*) FROM marketplace.gaon_saathi_sandbox_order_submissions)"""
     before = db.execute(count).fetchone()
     read = "SELECT marketplace.read_my_gaon_saathi_sandbox_order_quote(%s,%s)"
+    options = "SELECT marketplace.read_my_gaon_saathi_sandbox_order_options(%s)"
     submit = "SELECT marketplace.submit_my_gaon_saathi_sandbox_order(%s,%s,%s,%s)"
 
     with (connect(autocommit=True) as customer, connect(autocommit=True) as other,
@@ -3173,6 +3174,9 @@ def exercise_gaon_saathi_sandbox_submission(db, connect):
         for connection, user in ((customer,owner),(other,operator),(contender,owner)):
             connection.execute("SET ROLE authenticated")
             connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(user),))
+        listed, = customer.execute(options,(draft,)).fetchone()
+        assert listed["order_id"] is None and str(slot) in {row["pickup_slot_id"] for row in listed["slots"]}
+        assert_rejected(other,options,(draft,),"42501","gaon_saathi_order_draft_unavailable")
         quote, = customer.execute(read,(draft,slot)).fetchone()
         assert [Decimal(str(quote[key])) for key in ("tax_total","pickup_fee","grand_total")] == [
             Decimal("1.25"),Decimal("2.50"),Decimal("42.75")]
@@ -3191,6 +3195,8 @@ def exercise_gaon_saathi_sandbox_submission(db, connect):
             db.execute("UPDATE marketplace.gaon_saathi_sandbox_checkout_fees SET pickup_fee=2.50 WHERE offer_id=%s", (offer,))
         db.execute("UPDATE marketplace.assisted_pickup_slots SET remaining_capacity=0 WHERE id=%s", (slot,))
         try:
+            available, = customer.execute(options,(draft,)).fetchone()
+            assert str(slot) not in {row["pickup_slot_id"] for row in available["slots"]}
             assert_rejected(customer,submit,args,"55000","gaon_saathi_sandbox_quote_unavailable")
         finally:
             db.execute("UPDATE marketplace.assisted_pickup_slots SET remaining_capacity=1 WHERE id=%s", (slot,))
@@ -3215,6 +3221,7 @@ def exercise_gaon_saathi_sandbox_submission(db, connect):
             retry = executor.submit(lambda: contender.execute(submit,args).fetchone())
             wait_for_transaction_lock(monitor,retry,"gaon-sandbox-submit-contender")
         assert retry.result(timeout=5) == (order,)
+        assert customer.execute(options,(draft,)).fetchone() == ({"order_id": str(order), "slots": []},)
         assert_rejected(customer,submit,(draft,slot,Jsonb({**quote,"pickup_fee":3}),True),
                         "22023","conflicting_gaon_saathi_sandbox_submission")
         assert_rejected(customer,"SELECT * FROM marketplace.gaon_saathi_sandbox_checkout_fees",(),"42501")
@@ -3336,6 +3343,7 @@ def main():
         db.execute((DB_FILES / "proposed" / "0045_gaon_saathi_order_draft_handoff.sql").read_text(encoding="utf-8"))
         exercise_gaon_saathi_order_draft(db, connect)
         db.execute((DB_FILES / "proposed" / "0046_gaon_saathi_sandbox_order_submission.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0047_gaon_saathi_sandbox_order_options.sql").read_text(encoding="utf-8"))
         exercise_gaon_saathi_sandbox_submission(db, connect)
 
 

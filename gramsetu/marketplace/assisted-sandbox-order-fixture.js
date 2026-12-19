@@ -1,0 +1,169 @@
+const localTime = new Intl.DateTimeFormat("hi-IN", {
+  timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short"
+});
+
+function validWindow(slot) {
+  return typeof slot?.opens_at === "string" && typeof slot.closes_at === "string" &&
+    Date.parse(slot.opens_at + "Z") < Date.parse(slot.closes_at + "Z");
+}
+
+function formatWindow(slot) {
+  return localTime.formatRange(new Date(slot.opens_at + "Z"), new Date(slot.closes_at + "Z"));
+}
+
+export function mountAssistedSandboxOrderFixture(panel, { rpc, run, money, uuidPattern }) {
+  panel.innerHTML = `
+    <button class="gs-action" type="button" data-gs-sandbox-load>परीक्षण ऑर्डर के विकल्प देखें</button>
+    <form data-gs-sandbox-slot hidden>
+      <div class="gs-form-field"><label for="gs-sandbox-slot">लेने का समय चुनें</label>
+        <select id="gs-sandbox-slot" required></select></div>
+      <button class="gs-action" type="submit">अंतिम रकम देखें</button>
+    </form>
+    <section data-gs-sandbox-quote hidden>
+      <h5 tabindex="-1">परीक्षण ऑर्डर की अंतिम समीक्षा</h5>
+      <dl></dl>
+      <form>
+        <label><input name="confirm" type="checkbox" required> मैंने समय और पूरी रकम की जाँच की है।</label>
+        <div class="gs-action-row"><button class="gs-action primary" type="submit">परीक्षण ऑर्डर दर्ज करें</button></div>
+      </form>
+    </section>
+    <p data-gs-sandbox-order-result tabindex="-1" hidden></p>`;
+  const load = panel.querySelector("[data-gs-sandbox-load]");
+  const slots = panel.querySelector("[data-gs-sandbox-slot]");
+  const select = slots.querySelector("select");
+  const review = panel.querySelector("[data-gs-sandbox-quote]");
+  const details = review.querySelector("dl");
+  const submit = review.querySelector("form");
+  const result = panel.querySelector("[data-gs-sandbox-order-result]");
+  let draft = null;
+  let reviewed = null;
+  function clearQuote() {
+    reviewed = null;
+    review.hidden = true;
+    details.replaceChildren();
+    submit.reset();
+  }
+
+  function reset() {
+    draft = null;
+    panel.hidden = true;
+    load.hidden = false;
+    slots.hidden = true;
+    select.replaceChildren(new Option("चुनें", ""));
+    result.hidden = true;
+    result.textContent = "";
+    clearQuote();
+  }
+
+  function showOrder(id) {
+    clearQuote();
+    slots.hidden = true;
+    load.hidden = true;
+    result.textContent = `परीक्षण ऑर्डर कोड: ${id}`;
+    result.hidden = false;
+    result.focus();
+  }
+
+  async function loadSlots() {
+    clearQuote();
+    slots.hidden = true;
+    select.replaceChildren(new Option("चुनें", ""));
+    const current = draft;
+    if (!current) return "";
+    const response = await rpc("read_my_gaon_saathi_sandbox_order_options", { p_order_draft_id: current.id });
+    if (!panel.isConnected || current !== draft) return "";
+    if (!Array.isArray(response?.slots) || response.slots.length > 20 || response.slots.some(slot =>
+      !uuidPattern.test(slot?.pickup_slot_id) || !validWindow(slot))) {
+      throw new Error("Invalid sandbox pickup options");
+    }
+    if (response.order_id !== null) {
+      if (!uuidPattern.test(response.order_id) || response.slots.length) throw new Error("Invalid sandbox order");
+      showOrder(response.order_id);
+      return "पहले दर्ज परीक्षण ऑर्डर खुला।";
+    }
+    for (const slot of response.slots) select.add(new Option(formatWindow(slot),slot.pickup_slot_id));
+    slots.hidden = !response.slots.length;
+    if (slots.hidden) return "यहाँ लेने का कोई समय उपलब्ध नहीं है।";
+    return "लेने का समय चुनें और अंतिम रकम देखें।";
+  }
+
+  load.addEventListener("click", () => run(loadSlots));
+  select.addEventListener("change", clearQuote);
+  slots.addEventListener("submit", event => {
+    event.preventDefault();
+    const slot = select.value;
+    run(async () => {
+      clearQuote();
+      const current = draft;
+      if (!current || !uuidPattern.test(slot)) return "लेने का समय चुनें।";
+      const quote = await rpc("read_my_gaon_saathi_sandbox_order_quote", {
+        p_order_draft_id: current.id, p_slot_id: slot
+      });
+      if (!panel.isConnected || current !== draft) return "";
+      const subtotal = quote?.checkout_terms?.item_subtotal;
+      const amounts = [subtotal, quote?.tax_total, quote?.pickup_fee, quote?.grand_total];
+      if (quote?.pickup_slot_id !== slot || !validWindow(quote) ||
+          quote.checkout_terms?.listing_id !== current.terms.listing_id ||
+          quote.checkout_terms?.quantity !== current.terms.quantity || quote.checkout_terms?.currency !== "INR" ||
+          subtotal !== current.terms.item_subtotal ||
+          amounts.some(amount => !Number.isFinite(amount) || amount < 0 || !Number.isSafeInteger(Math.round(amount * 100))) ||
+          amounts.slice(0, 3).reduce((sum, amount) => sum + Math.round(amount * 100), 0) !==
+            Math.round(quote.grand_total * 100)) {
+        throw new Error("Invalid sandbox quote");
+      }
+      for (const [label, value] of [
+        ["लेने का समय", formatWindow(quote)], ["सामान का उप-योग", money.format(subtotal)],
+        ["कर", money.format(quote.tax_total)], ["केंद्र शुल्क", money.format(quote.pickup_fee)],
+        ["कुल रकम", money.format(quote.grand_total)]
+      ]) {
+        const key = document.createElement("dt");
+        const entry = document.createElement("dd");
+        key.textContent = label;
+        entry.textContent = value;
+        details.append(key, entry);
+      }
+      reviewed = quote;
+      review.hidden = false;
+      review.querySelector("h5").focus();
+      return "समय और कुल रकम की पुष्टि करें। परीक्षण में भुगतान नहीं होगा।";
+    });
+  });
+
+  submit.addEventListener("submit", event => {
+    event.preventDefault();
+    const accepted = new FormData(submit).get("confirm") === "on";
+    run(async () => {
+      const current = draft;
+      const quote = reviewed;
+      if (!current || !quote || !accepted) return "पहले समय और कुल रकम की पुष्टि करें।";
+      let order;
+      try {
+        order = await rpc("submit_my_gaon_saathi_sandbox_order", {
+          p_order_draft_id: current.id, p_slot_id: quote.pickup_slot_id,
+          p_reviewed_quote: quote, p_customer_confirmed: true
+        });
+      } catch (error) {
+        submit.reset();
+        if (!panel.isConnected || current !== draft) return "";
+        if (error.code === "55000" || error.status === 409) {
+          await loadSlots();
+          return "समय, शुल्क या उपलब्धता बदल गई है। नया विकल्प चुनकर फिर से पुष्टि करें।";
+        }
+        throw error;
+      }
+      if (!panel.isConnected || current !== draft) return "";
+      if (typeof order !== "string" || !uuidPattern.test(order)) throw new Error("Invalid sandbox order");
+      showOrder(order);
+      return "परीक्षण ऑर्डर दर्ज हुआ। कोई भुगतान नहीं हुआ।";
+    });
+  });
+
+  return {
+    reset,
+    show(id, terms) {
+      reset();
+      draft = { id, terms };
+      panel.hidden = false;
+    }
+  };
+}

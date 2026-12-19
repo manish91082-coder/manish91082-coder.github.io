@@ -2072,4 +2072,4 @@
   overflow-wrap: anywhere;
 }
 [data-gs-assisted-checkout] dd { margin: 0; }
-[data-gs-order-draft-result] { overflow-wrap: anywhere; }
+[data-gs-order-draft-result], [data-gs-sandbox-order-result] { overflow-wrap: anywhere; }

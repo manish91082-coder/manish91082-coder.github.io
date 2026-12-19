@@ -1,5 +1,7 @@
 ## v2.2 Gaon Saathi synthetic order submission
 
+The buyer-scoped options RPC returns available windows only at the approved pickup site and recovers the existing synthetic order ID after submission. Desktop and mobile-emulated Chromium checked explicit confirmation, redrawing the quote after a fee change, an exact retry after a lost response, and recovering the reference after a reload. Account switch clears the order view. The UI runs only in the local fixture.
+
 Disposable PostgreSQL verified a separately authorized synthetic submission, checked current tax and pickup fees, rejected stale totals and unavailable windows, and rolled back a provisional order after a concurrent loss of stock. Exact concurrent retries created a single order, line, stock hold and pickup slot hold. Restored PostgREST verified customer ownership and stable replay. The fixture created no payment or outbound record.
 
 ---

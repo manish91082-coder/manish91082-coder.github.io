@@ -1,3 +1,5 @@
+import { mountAssistedSandboxOrderFixture } from "./assisted-sandbox-order-fixture.js";
+
 const pageSize = 20;
 const money = new Intl.NumberFormat("hi-IN", { style: "currency", currency: "INR" });
 
@@ -36,6 +38,7 @@ export function mountAssistedCheckoutFixture(panel, { rpc, run, uuidPattern }) {
       <div data-gs-order-handoff hidden>
         <button class="gs-action" type="button" data-gs-order-draft>निजी ऑर्डर मसौदा बनाएँ</button>
         <p data-gs-order-draft-result tabindex="-1" hidden></p>
+        <section data-gs-sandbox-order hidden></section>
       </div>
     </section>`;
   const load = panel.querySelector("[data-gs-checkout-load]");
@@ -49,6 +52,7 @@ export function mountAssistedCheckoutFixture(panel, { rpc, run, uuidPattern }) {
   const handoff = review.querySelector("[data-gs-order-handoff]");
   const createDraft = handoff.querySelector("button");
   const draftResult = handoff.querySelector("[data-gs-order-draft-result]");
+  const sandbox = mountAssistedSandboxOrderFixture(panel.querySelector("[data-gs-sandbox-order]"), { rpc, run, money, uuidPattern });
   let request = null;
   let attempts = new Map();
   let reviewed = null;
@@ -63,6 +67,7 @@ export function mountAssistedCheckoutFixture(panel, { rpc, run, uuidPattern }) {
     createDraft.hidden = false;
     draftResult.hidden = true;
     draftResult.textContent = "";
+    sandbox.reset();
   }
 
   function reset() {
@@ -82,6 +87,7 @@ export function mountAssistedCheckoutFixture(panel, { rpc, run, uuidPattern }) {
     createDraft.hidden = true;
     draftResult.textContent = `निजी ऑर्डर मसौदा कोड: ${id}`;
     draftResult.hidden = false;
+    sandbox.show(id, reviewed.terms);
   }
 
   function showConfirmed() {

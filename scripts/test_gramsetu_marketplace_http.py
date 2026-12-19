@@ -335,6 +335,11 @@ def exercise_gaon_saathi_sandbox_submission(db, rpc, secret):
     assert rpc(submit,args,expected_status=401)["code"] == "42501"
     assert rpc(submit,args,operator_token,expected_status=403)["code"] == "42501"
     assert rpc(submit,args,owner_token) == str(order)
+    options = "read_my_gaon_saathi_sandbox_order_options"
+    scope = {"p_order_draft_id": str(draft)}
+    assert rpc(options,scope,expected_status=401)["code"] == "42501"
+    assert rpc(options,scope,operator_token,expected_status=403)["code"] == "42501"
+    assert rpc(options,scope,owner_token) == {"order_id": str(order), "slots": []}
     wrong = {**args, "p_reviewed_quote": {**reviewed, "pickup_fee": 0}}
     assert rpc(submit,wrong,owner_token,expected_status=400)["code"] == "22023"
     held, = db.execute("""SELECT count(*) FROM marketplace.stock_reservations stock

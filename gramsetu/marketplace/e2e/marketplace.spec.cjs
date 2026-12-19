@@ -5334,3 +5334,109 @@ test("Gaon Saathi checkout reviews new terms, retries once and clears private de
   await expect(checkout).not.toContainText("₹39.00");
   await expect(checkout).not.toContainText(orderDraft);
 });
+
+test("Gaon Saathi sandbox order reviews latest fees and recovers its reference after reload", async ({ page }) => {
+  const requestId = "da46af91-38ea-48ff-8358-78c99c5d46b0";
+  const checkoutId = "75145ec9-251c-45c6-a664-c04dbecbc782";
+  const draftId = "053d172b-e152-48d4-badb-1c1b2d6f4e8b";
+  const orderId = "557fbf14-9b44-4404-8fc6-ae7758cd089f";
+  const window = { pickup_slot_id: "09b29c08-b912-4fad-8b94-a6420cfc005a",
+    opens_at: "2026-12-19T03:00:00", closes_at: "2026-12-19T03:30:00" };
+  const terms = { listing_id: "3ae1dbda-ae2f-451a-aaaa-4c8ca9f43d0e", sku_code: "BOOKS-3",
+    product_name: "स्कूल की कॉपियाँ", seller_name: "परीक्षण विक्रेता", pickup_location_name: "नमूना गाँव साथी केंद्र",
+    quantity: 3, unit_price: 13, item_subtotal: 39, currency: "INR" };
+  let owner = true;
+  let fee = 2.50;
+  let committed = false;
+  const submissions = [];
+  await page.route("**/__assisted_intake_fixture__/*", async route => {
+    const method = new URL(route.request().url()).pathname.split("/").at(-1);
+    const body = route.request().postDataJSON();
+    const json = data => route.fulfill({ json: data });
+    if (method === "session") return json({ user_id: owner ? "order-owner" : "other-account", role: "customer" });
+    if (method === "read_my_gaon_saathi_draft") return json(owner ? [{
+      draft_id: requestId, draft_status: "CONSENT_RECORDED", lgd_district_code: "435",
+      request_kind: "supplies", item_code: "school-notebooks", quantity: 3
+    }] : []);
+    expect(owner).toBe(true);
+    if (method === "read_my_gaon_saathi_order_handoff") return json([{
+      checkout_id: checkoutId, order_draft_id: draftId, terms, confirmed_at: "2026-12-19T02:00:00Z"
+    }]);
+    expect(body.p_order_draft_id).toBe(draftId);
+    if (method === "read_my_gaon_saathi_sandbox_order_options") {
+      return json({ order_id: committed ? orderId : null, slots: committed ? [] : [window] });
+    }
+    expect(body.p_slot_id).toBe(window.pickup_slot_id);
+    const quote = { ...window, checkout_terms: terms, tax_total: 1.25, pickup_fee: fee, grand_total: 40.25 + fee };
+    if (method === "read_my_gaon_saathi_sandbox_order_quote") return json(quote);
+    expect(method).toBe("submit_my_gaon_saathi_sandbox_order");
+    expect(body.p_customer_confirmed).toBe(true);
+    submissions.push(body);
+    if (body.p_reviewed_quote.pickup_fee !== fee) {
+      return route.fulfill({ status: 500, json: { code: "55000", message: "gaon_saathi_sandbox_quote_changed" } });
+    }
+    expect(body.p_reviewed_quote).toEqual(quote);
+    if (!committed) {
+      committed = true;
+      return route.fulfill({ status: 503, json: {} });
+    }
+    return json(orderId);
+  });
+
+  await page.goto("./?gs_assisted_intake=fixture#/workspace/customer/support");
+  const workspace = page.locator("[data-gs-assisted-intake-fixture]");
+  const checkout = workspace.locator("[data-gs-assisted-checkout]");
+  const order = checkout.locator("[data-gs-sandbox-order]");
+  const lookup = workspace.getByLabel("अपना मसौदा कोड");
+  const status = workspace.getByRole("status");
+  const openOrder = async () => {
+    await lookup.fill(requestId);
+    await lookup.press("Enter");
+    await checkout.getByRole("button", { name: "पुष्ट शर्तें खोलें" }).press("Enter");
+    await order.getByRole("button", { name: "परीक्षण ऑर्डर के विकल्प देखें" }).press("Enter");
+  };
+  const review = async () => {
+    await order.getByLabel("लेने का समय चुनें").selectOption(window.pickup_slot_id);
+    await order.getByRole("button", { name: "अंतिम रकम देखें" }).press("Enter");
+  };
+  await openOrder();
+  await review();
+  await expect(order).toContainText("₹42.75");
+  await expect(order.getByRole("heading", { name: "परीक्षण ऑर्डर की अंतिम समीक्षा" })).toBeFocused();
+  const accept = order.getByRole("checkbox");
+  const submit = order.getByRole("button", { name: "परीक्षण ऑर्डर दर्ज करें" });
+  await submit.click();
+  expect(submissions).toHaveLength(0);
+
+  fee = 3;
+  await accept.check();
+  await submit.click();
+  await expect(status).toContainText("समय, शुल्क या उपलब्धता बदल गई है");
+  await expect(order).not.toContainText("₹42.75");
+  await review();
+  await expect(order).toContainText("₹43.25");
+  await expect(accept).not.toBeChecked();
+  expect(await order.evaluate(panel => panel.scrollWidth - panel.clientWidth)).toBeLessThanOrEqual(1);
+  await accept.check();
+  await submit.click();
+  await expect(status).toContainText("कार्रवाई पूरी नहीं हो सकी");
+  await accept.check();
+  await submit.click();
+  await expect(order).toContainText(orderId);
+  await expect(status).toContainText("कोई भुगतान नहीं हुआ");
+  expect(submissions).toHaveLength(3);
+  expect(submissions[1]).toEqual(submissions[2]);
+
+  await page.reload();
+  await openOrder();
+  await expect(order).toContainText(orderId);
+  await expect(submit).toHaveCount(0);
+  owner = false;
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(lookup).toHaveValue("");
+  await lookup.fill(requestId);
+  await lookup.press("Enter");
+  await expect(status).toHaveText("इस खाते में यह मसौदा नहीं मिला।");
+  await expect(order).toBeHidden();
+  await expect(order).not.toContainText(orderId);
+});
