@@ -8,6 +8,15 @@ CREATE TABLE marketplace.return_restock_policies (
   verification_status text NOT NULL DEFAULT 'PENDING' CHECK (verification_status IN ('PENDING','VERIFIED','SUSPENDED'))
 );
 
+CREATE TABLE marketplace.return_inspector_site_assignments (
+  location_id uuid NOT NULL REFERENCES marketplace.inventory_locations(id),
+  organisation_member_id uuid NOT NULL REFERENCES marketplace.organisation_members(id),
+  assigned_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  revoked_at timestamptz,
+  PRIMARY KEY (location_id, organisation_member_id),
+  CHECK (revoked_at IS NULL OR revoked_at >= assigned_at)
+);
+
 CREATE TABLE marketplace.return_inspections (
   return_id uuid PRIMARY KEY REFERENCES marketplace.return_receipts(return_id),
   inspector_user_id uuid NOT NULL REFERENCES neon_auth."user"(id),
@@ -26,6 +35,7 @@ CREATE TABLE marketplace.return_dispositions (
 );
 
 ALTER TABLE marketplace.return_restock_policies ENABLE ROW LEVEL SECURITY;
+ALTER TABLE marketplace.return_inspector_site_assignments ENABLE ROW LEVEL SECURITY;
 ALTER TABLE marketplace.return_inspections ENABLE ROW LEVEL SECURITY;
 ALTER TABLE marketplace.return_dispositions ENABLE ROW LEVEL SECURITY;
 
@@ -58,10 +68,13 @@ BEGIN
 
   PERFORM 1 FROM marketplace.inventory_locations location
     JOIN marketplace.organisation_members member ON member.organisation_id = location.organisation_id
+    JOIN marketplace.return_inspector_site_assignments assignment
+      ON assignment.location_id = location.id AND assignment.organisation_member_id = member.id
    WHERE location.id = v_receipt.receiving_location_id AND location.location_status = 'ACTIVE'
      AND member.user_id = p_inspector_user_id AND member.membership_status = 'ACTIVE'
      AND member.member_role IN ('OWNER','ADMIN','INVENTORY_OPERATOR')
-   FOR SHARE OF location, member;
+     AND assignment.revoked_at IS NULL
+   FOR SHARE OF location, member, assignment;
   IF NOT FOUND THEN
     RAISE EXCEPTION 'return_inspector_not_authorised' USING ERRCODE = '42501';
   END IF;
@@ -176,7 +189,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON marketplace.return_restock_policies, marketplace.return_inspections, marketplace.return_dispositions
+REVOKE ALL ON marketplace.return_restock_policies, marketplace.return_inspector_site_assignments,
+  marketplace.return_inspections, marketplace.return_dispositions
   FROM PUBLIC, anonymous, authenticated;
 REVOKE ALL ON FUNCTION marketplace.record_return_inspection(uuid,uuid,text,text),
   marketplace.record_return_disposition(uuid,uuid,text,text) FROM PUBLIC, anonymous, authenticated;

@@ -1,3 +1,9 @@
+## v2.2 site-scoped return inspection
+
+The disposable PostgreSQL regression denied an unassigned inspector and an inspector assigned to a different counter in the same organisation. A waiting inspection held until assignment revocation committed and was denied without an inspection record. Restoring the assignment allowed inspection and exact retry. The independent seller reviewer still recorded disposition when eligible. Quarantine, saleable stock and refunds remained unchanged. The assignment table and inspection function have no direct client grants. Hosted activation remains pending.
+
+---
+
 ## v2.2 return intake at the approved counter
 
 The disposable PostgreSQL test requires an approval to contain quantity, pickup or collection assignment, and receiving counter. Another active counter under the same partner was rejected. A request waiting on an approved counter was rejected when that counter's suspension committed. Reactivating it allowed the approved partial receipt into quarantine. Exact replay, the concurrent dispatch quantity cap and unchanged saleable stock, order and refund state still passed. The proposed schema stays outside hosted environments.
