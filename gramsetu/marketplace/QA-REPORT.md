@@ -226,6 +226,10 @@ Candidate `15ed6e01a2d4d16c354d79d9ea0e89a1cd9a9651` passed [Browser QA](https:/
 
 ---
 
+## v2.2 Support triage conflict recovery
+
+The scoped synthetic Support browser scenario covers a concurrent ticket change followed by a queue read failure. Stale ticket actions disappear on conflict. Reloading the queue and choosing an action on the current revision produces a new request. The same scenario verifies that retrying an unchanged action after a transient failure reuses its original request ID. All requests use the local fixture.
+
 ## v2.2 staging reviewer access checks
 
 On 19 December 2026, the trusted staging alias attached to `6faa233cb2a35f2622f323ec9a43a17a65cfbbc2` showed `REVIEWER_REQUIRED` in Operations Verification for an authenticated account without the reviewer role. A separate anonymous read-only SDK run verified 1,196 public discovery rows and permission-denied responses for registration intakes, registration review events and the reviewer queue. The Browser QA workflow now asserts all three private access boundaries. Staging still has one preserved `SUBMITTED` Producer intake and zero review events.

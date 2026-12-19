@@ -441,6 +441,8 @@ Prior exact head `b58b2106071a1350eac41fae57559550fe4e4721` passed 212 Chromium 
 
 ### M7 Hindi support queue browser fixture
 
+The local Support queue now removes old ticket actions as soon as the API reports a revision conflict. If the automatic refresh fails, the operator can reload the queue and then choose an action from the updated ticket. The synthetic browser regression covers a successful automatic refresh, a failed refresh requiring manual reload, and the existing exact retry after a transient write error.
+
 The [loopback-only support fixture](marketplace/support-triage-fixture.js) adds a Hindi triage panel to Operations Orders in explicit test mode. A synthetic agent can claim a ticket, set priority and advance it through supported statuses. The queue shows minimal metadata. An uncertain retry reuses its operation key. A stale revision refreshes the queue and asks the operator to choose again. Account switching clears the visible cases.
 
 Desktop and mobile-emulated Chromium passed the synthetic support flow and the existing Gaon Saathi fixture. Real support records, outbound messages and hosted activation remain outside the fixture. Admin assignment is covered by the local database prototype and has no browser control in this increment. The next independent M7 increment is a dry-run notification eligibility queue that checks purpose, consent and duplicates before any provider integration.

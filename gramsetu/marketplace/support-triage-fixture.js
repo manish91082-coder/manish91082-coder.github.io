@@ -257,6 +257,7 @@ export function mountSupportTriageFixture(host) {
       } catch (error) {
         if (error.status !== 409) throw error;
         retry = null;
+        queue.replaceChildren();
         await loadQueue();
         return "टिकट बदल चुका है। नई स्थिति देखकर कार्रवाई चुनें।";
       }

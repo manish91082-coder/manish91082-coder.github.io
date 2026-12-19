@@ -5034,7 +5034,8 @@ test("local Hindi support triage handles scoped claims, retries and a stale queu
   const actions = [];
   const paths = [];
   let priorityAttempt = 0;
-  let staleStart = true;
+  let staleStarts = 2;
+  let failRefresh = false;
 
   page.on("request", request => {
     if (request.method() === "POST") paths.push(new URL(request.url()).pathname);
@@ -5048,6 +5049,10 @@ test("local Hindi support triage handles scoped claims, retries and a stale queu
     if (account !== agent) return fail(403);
     if (name === "support_triage_queue") {
       expect(args).toEqual({ p_limit: 20 });
+      if (failRefresh) {
+        failRefresh = false;
+        return fail(503);
+      }
       return json([ticket, other].filter(row => row.ticket_status !== "CLOSED" &&
         (row.assigned_to === account.user_id || row.assigned_to === null)));
     }
@@ -5064,8 +5069,9 @@ test("local Hindi support triage handles scoped claims, retries and a stale queu
       if (++priorityAttempt === 1) return fail(503);
       ticket.priority = args.p_priority;
     } else if (args.p_action === "START") {
-      if (staleStart) {
-        staleStart = false;
+      if (staleStarts > 0) {
+        staleStarts -= 1;
+        failRefresh = staleStarts === 0;
         ticket.revision += 1;
         return fail(409);
       }
@@ -5102,11 +5108,18 @@ test("local Hindi support triage handles scoped claims, retries and a stale queu
   await row.getByRole("button", { name: "काम शुरू करें" }).click();
   await expect(status).toContainText("टिकट बदल चुका है");
   await row.getByRole("button", { name: "काम शुरू करें" }).click();
+  await expect(status).toContainText("फिर से लोड करें");
+  await expect(row).toHaveCount(0);
+  expect(actions.filter(action => action.p_action === "START")).toHaveLength(2);
+  await panel.getByRole("button", { name: "कतार फिर लोड करें", exact: true }).click();
+  await row.getByRole("button", { name: "काम शुरू करें" }).click();
   await expect(row.getByText(/काम जारी/)).toBeVisible();
   const startActions = actions.filter(action => action.p_action === "START");
-  expect(startActions).toHaveLength(2);
+  expect(startActions).toHaveLength(3);
   expect(startActions[1].p_expected_revision).toBe(startActions[0].p_expected_revision + 1);
+  expect(startActions[2].p_expected_revision).toBe(startActions[1].p_expected_revision + 1);
   expect(startActions[1].p_event_id).not.toBe(startActions[0].p_event_id);
+  expect(startActions[2].p_event_id).not.toBe(startActions[1].p_event_id);
 
   account = requester;
   await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
