@@ -2138,6 +2138,7 @@ def exercise_listing_draft_review(db, connect):
     save = "SELECT * FROM marketplace.save_listing_draft_revision(%s,%s,%s,%s,%s,%s,%s)"
     read = "SELECT * FROM marketplace.read_current_listing_draft(%s)"
     review = "SELECT * FROM marketplace.review_listing_draft_revision(%s,%s,%s,%s)"
+    queue = "SELECT * FROM marketplace.list_listing_draft_queue(%s,%s,%s,%s,%s)"
     draft = uuid4()
 
     def save_args(revision, text, reference=None, submit=False, source=family):
@@ -2206,6 +2207,46 @@ def exercise_listing_draft_review(db, connect):
         assert applicant.execute(read, (draft,)).fetchone() == (
             3, "Revised synthetic weave description", "REF-SYNTHETIC-2", True, "REVIEWED", None)
 
+        pending = [uuid4(), uuid4()]
+        editable, remote = uuid4(), uuid4()
+        for draft_id, site_id, connection, submitted in (
+            (pending[0], location, applicant, True), (pending[1], location, applicant, True),
+            (editable, location, applicant, False), (remote, other_location, outsider, True),
+        ):
+            connection.execute(save, (draft_id, site_id, family, 0, "Synthetic queue description",
+                                      "REF-QUEUE" if submitted else None, submitted))
+
+        author_args = (location, "AUTHOR", 20, None, None)
+        verifier_args = (location, "REVIEWER", 20, None, None)
+        author_rows = applicant.execute(queue, author_args).fetchall()
+        assert {row[0]: row[3] for row in author_rows} == {
+            draft: "REVIEWED", pending[0]: "SUBMITTED", pending[1]: "SUBMITTED", editable: "DRAFT",
+        }
+        first, = verifier.execute(queue, (location, "REVIEWER", 1, None, None)).fetchall()
+        second, = verifier.execute(queue, (location, "REVIEWER", 1, first[4], first[0])).fetchall()
+        assert [first[0], second[0]] == pending
+        assert verifier.execute(queue, (location, "REVIEWER", 1, second[4], second[0])).fetchall() == []
+        assert applicant.execute(queue, verifier_args).fetchall() == []
+        assert [row[0] for row in outsider.execute(queue, (other_location,"AUTHOR",20,None,None))] == [remote]
+        assert_rejected(outsider, queue, verifier_args, "42501", "listing_draft_unavailable")
+        assert_rejected(verifier, queue, author_args, "42501", "listing_draft_unavailable")
+        assert_rejected(verifier, queue, (location,"REVIEWER",101,None,None),
+                        "22023", "invalid_listing_draft_queue_request")
+        assert_rejected(verifier, queue, (location,"REVIEWER",1,first[4],None),
+                        "22023", "invalid_listing_draft_queue_request")
+
+        with db.transaction():
+            db.execute("""UPDATE marketplace.platform_roles SET revoked_at=clock_timestamp()
+                WHERE user_id=%s AND platform_role='VERIFIER'""", (reviewer,))
+            blocked = executor.submit(assert_rejected, verifier, queue, verifier_args,
+                                      "42501", "listing_draft_unavailable")
+            wait_for_transaction_lock(monitor, blocked, "listing-draft-review-contender")
+        blocked.result(timeout=5)
+        db.execute("""UPDATE marketplace.platform_roles SET revoked_at=NULL
+            WHERE user_id=%s AND platform_role='VERIFIER'""", (reviewer,))
+        verifier.execute(review, (pending[0], 1, "NEEDS_INFORMATION", "Synthetic revision requested"))
+        assert [row[0] for row in verifier.execute(queue, verifier_args).fetchall()] == pending[1:]
+
     assert_rejected(db, "DELETE FROM marketplace.listing_draft_revisions", (),
                     "55000", "listing_draft_revisions_is_append_only")
     assert_rejected(db, "DELETE FROM marketplace.listing_draft_reviews", (),
@@ -2215,6 +2256,7 @@ def exercise_listing_draft_review(db, connect):
     assert [db.execute(sql.SQL("SELECT count(*) FROM marketplace.{}").format(sql.Identifier(table))).fetchone()
             for table in unchanged] == before
     print("PASS: listing draft site scope, immutable revisions, independent review, replay and no commercial writes")
+    print("PASS: listing draft queues scope, submission state, pagination, role revocation and review handoff")
 
 
 def main():
@@ -2296,6 +2338,7 @@ def main():
         db.execute((DB_FILES / "proposed" / "0031_inventory_transfer_reconciliation.sql").read_text(encoding="utf-8"))
         exercise_inventory_transfer_reconciliation(db, connect, discrepancy_fixtures)
         db.execute((DB_FILES / "proposed" / "0032_listing_draft_review.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0033_listing_draft_queue.sql").read_text(encoding="utf-8"))
         exercise_listing_draft_review(db, connect)
 
 

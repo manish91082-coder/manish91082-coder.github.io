@@ -1,3 +1,9 @@
+## v2.2 Site-scoped listing draft queues
+
+Disposable PostgreSQL verified author access to working, submitted and reviewed drafts at an assigned site. A verifier saw pending submitted revisions only, and a same-organisation user assigned elsewhere could not load the queue. A draft previously authored by the verifier stayed outside their queue. Pairwise-cursor paging reached the end without repeats, and incomplete cursors or oversized page limits were rejected. A waiting queue read failed after verifier role revocation committed. Restored loopback PostgREST verified the metadata-only response, anonymous and unassigned denials, pagination and removal after review. The proposed migration remains isolated.
+
+---
+
 ## v2.2 Listing draft backend prototype
 
 Disposable PostgreSQL tested site scope, service-only catalogue rejection, opaque evidence references, an exact save replay and a conflicting concurrent edit. It denied access from another seller site in the same organisation and prevented the author from reviewing any revision of their draft. Reviewer revocation denied a waiting review. Append-only checks protected both revision and review rows. Loopback PostgREST exercised author save, explicit submission, independent review and replay on the restored database. SKU, origin, offer, stock, order and outbox row counts stayed unchanged during the database test. This migration has no hosted rollout.

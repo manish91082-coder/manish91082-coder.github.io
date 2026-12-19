@@ -146,24 +146,41 @@ def exercise_listing_draft(db, rpc, secret):
     save = "save_listing_draft_revision"
     read = "read_current_listing_draft"
     review = "review_listing_draft_revision"
+    queue = "list_listing_draft_queue"
+    author_queue = {"p_location": str(location), "p_capability": "AUTHOR"}
+    reviewer_queue = {**author_queue, "p_capability": "REVIEWER"}
     body = {**lookup, "p_location": str(location), "p_family": str(family), "p_expected_revision": 0,
             "p_specifications": "Synthetic Hindi listing description", "p_evidence_reference": None, "p_submit": False}
 
     assert rpc(read, lookup, expected_status=401)["code"] == "42501"
+    assert rpc(queue, reviewer_queue, expected_status=401)["code"] == "42501"
+    assert rpc(queue, reviewer_queue, stranger_token, expected_status=403)["code"] == "42501"
     assert rpc(save, body, stranger_token, expected_status=403)["code"] == "42501"
     rpc(save, body, author_token)
     assert rpc(read, lookup, reviewer_token) == []
+    assert all(row["draft_id"] != lookup["p_draft"] for row in rpc(queue, reviewer_queue, reviewer_token))
     submitted = {**body, "p_expected_revision": 1, "p_evidence_reference": "REF-HTTP-QA", "p_submit": True}
     saved = rpc(save, submitted, author_token)
     assert rpc(save, submitted, author_token) == saved
     assert rpc(read, lookup, stranger_token) == []
+    rows = rpc(queue, reviewer_queue, reviewer_token)
+    queued, = (row for row in rows if row["draft_id"] == lookup["p_draft"])
+    assert set(queued) == {"draft_id", "catalogue_family_id", "revision", "draft_status", "revision_created_at"}
+    assert (queued["revision"], queued["draft_status"]) == (2, "SUBMITTED")
+    first, = rpc(queue, {**reviewer_queue, "p_limit": 1}, reviewer_token)
+    assert rpc(queue, {**reviewer_queue, "p_after_created_at": first["revision_created_at"],
+                       "p_after_draft": first["draft_id"]}, reviewer_token) == rows[1:]
     decision = {**lookup, "p_revision": 2, "p_decision": "REVIEWED", "p_note": None}
     assert rpc(review, decision, author_token, expected_status=403)["code"] == "42501"
     rpc(review, decision, reviewer_token)
     result, = rpc(read, lookup, author_token)
     assert result == {"revision": 2, "specifications": body["p_specifications"], "evidence_reference": "REF-HTTP-QA",
                       "submitted": True, "review_decision": "REVIEWED", "review_note": None}
+    assert all(row["draft_id"] != lookup["p_draft"] for row in rpc(queue, reviewer_queue, reviewer_token))
+    finished, = (row for row in rpc(queue, author_queue, author_token) if row["draft_id"] == lookup["p_draft"])
+    assert finished["draft_status"] == "REVIEWED"
     print("PASS: PostgREST listing draft author and reviewer scope, explicit submission, review and replay")
+    print("PASS: PostgREST listing draft queues metadata scope, cursor and completed-review removal")
 
 
 def main():
