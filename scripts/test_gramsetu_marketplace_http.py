@@ -1032,7 +1032,7 @@ def exercise_sandbox_pickup_finance_review_events(db, rpc, secret):
     print("PASS: restored PostgREST Finance-only review history and exact verification replay")
 
 
-def exercise_sandbox_pickup_operations_health(db, rpc, secret):
+def exercise_sandbox_pickup_operations_health(db, rpc, secret, http_port, frontend):
     operations="a7d6f50b-0f4f-4d5e-b65f-7bd118ecd058"
     finance="a7d6f50b-0f4f-4d5e-b65f-7bd118ecd056"
     staff_token=access_token(operations, secret)
@@ -1084,6 +1084,14 @@ def exercise_sandbox_pickup_operations_health(db, rpc, secret):
         """, (reference, reference, order_id)).fetchone()
         db.execute("UPDATE marketplace.orders SET order_status='PAYMENT_PENDING' WHERE id=%s", (order_id,))
         assert_expiry_counts(unpaid=0, review=1)
+        if frontend:
+            env = dict(os.environ, GRAMSETU_BROWSER_FRONTEND=frontend,
+                       GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
+                       GRAMSETU_BROWSER_OPERATIONS_TOKEN=staff_token,
+                       GRAMSETU_BROWSER_FINANCE_TOKEN=finance_token)
+            env.pop("PGRST_JWT_SECRET", None)
+            browser_script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/pickup-operations-restore.cjs"
+            subprocess.run(["node", str(browser_script)], env=env, check=True, timeout=90)
         try:
             db.execute("SELECT marketplace.release_order_line_stock(%s)", (line_id,))
         except psycopg.Error as error:
@@ -1150,7 +1158,7 @@ def main():
         exercise_franchise_pickup_submission(db, rpc, secret)
         exercise_sandbox_pickup_finance(db, rpc, secret)
         exercise_sandbox_pickup_finance_review_events(db, rpc, secret)
-        exercise_sandbox_pickup_operations_health(db, rpc, secret)
+        exercise_sandbox_pickup_operations_health(db, rpc, secret, args.http_port, args.browser_frontend)
         exercise_listing_draft(db, rpc, secret)
         exercise_return_custody_handoff(db, rpc, secret)
         if args.browser_frontend:

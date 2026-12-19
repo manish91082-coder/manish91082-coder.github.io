@@ -98,6 +98,12 @@ Disposable proposal `0071` shares the payment review check between ordinary expi
 
 The payment-aware expiry predecessor `7b8a43781791c183d7e60a2b24aefb99b260f4c6` passed 276 Chromium and six WebKit tests, restored 778 synthetic rows across 106 tables, and retained 70 private image review outputs with zero rights clearance and zero public publication. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50513125349) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50513125303) · [Image review](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50513125269)
 
+### M7 restored Operations browser acceptance
+
+Disposable Database QA opens the real Hindi Operations panel against restored PostgREST at desktop and mobile widths. Anonymous access is denied, the synthetic Operations role receives only the direction counts, keyboard refresh succeeds, and the Finance role receives a denial and clears both cards. The test uses only loopback requests and includes scoped automated WCAG A/AA checks.
+
+The Operations expiry predecessor `3d36633d37cc56778b886102b312a28c7413b9e1` passed 276 Chromium and six WebKit tests, restored 778 synthetic rows across 106 tables, and retained 70 private image review outputs with zero rights clearance and zero public publication. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50514632309) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50514632290) · [Image review](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50514632313)
+
 ### M2 discovery review queue
 
 On previous branch head `50b594aa94b5eeb88da55536000e77bf8709ef53` the [204 Chromium and six WebKit browser tests](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209625) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209631) passed. Vercel deployment `dpl_JCvFk5nSNP3YSjfe1jfYMYg88w3G` was READY at that SHA and served the registration isolation patch. This workstream changes offline scripts and continuity only.
