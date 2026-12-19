@@ -22,6 +22,9 @@ CREATE TABLE marketplace.return_receipts (
 );
 
 CREATE INDEX return_receipts_order_line_idx ON marketplace.return_receipts(order_line_id);
+CREATE INDEX return_receipts_dispatch_movement_idx ON marketplace.return_receipts(dispatch_movement_id);
+CREATE INDEX return_dispatch_moves_lot_idx ON marketplace.inventory_movements(inventory_lot_id)
+  WHERE movement_type = 'DISPATCH';
 ALTER TABLE marketplace.return_receipts ENABLE ROW LEVEL SECURITY;
 
 CREATE TRIGGER return_receipts_append_only
@@ -120,7 +123,8 @@ BEGIN
     (organisation_id, product_sku_id, inventory_location_id, lot_code, quantity_received,
      quantity_available, manufactured_on, expires_on, lot_status)
   VALUES (v_source.organisation_id, v_source.product_sku_id, p_inventory_location_id, 'RETURN:' || p_return_id,
-          p_quantity, 0, v_source.manufactured_on, v_source.expires_on, 'QUARANTINE')
+          p_quantity, 0, v_source.manufactured_on, v_source.expires_on,
+          CASE WHEN v_source.lot_status IN ('RECALLED','EXPIRED') THEN v_source.lot_status ELSE 'QUARANTINE' END)
   RETURNING id INTO v_quarantine_id;
 
   INSERT INTO marketplace.inventory_movements
@@ -137,8 +141,29 @@ BEGIN
 END;
 $$;
 
+CREATE FUNCTION marketplace.propagate_return_lot_hold()
+RETURNS trigger LANGUAGE plpgsql SET search_path = pg_catalog, marketplace
+AS $$
+BEGIN
+  -- Preserve receipt and inspection evidence while carrying a source hold to its return lots.
+  UPDATE marketplace.inventory_lots child SET lot_status = NEW.lot_status
+    FROM marketplace.inventory_movements dispatch
+    JOIN marketplace.return_receipts receipt ON receipt.dispatch_movement_id = dispatch.id
+   WHERE dispatch.inventory_lot_id = NEW.id AND dispatch.movement_type = 'DISPATCH'
+     AND child.id = receipt.quarantine_lot_id
+     AND child.lot_status <> 'RECALLED' AND child.lot_status <> NEW.lot_status;
+  RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER return_propagate_lot_hold
+AFTER UPDATE OF lot_status ON marketplace.inventory_lots FOR EACH ROW
+WHEN (OLD.lot_status IS DISTINCT FROM NEW.lot_status AND NEW.lot_status IN ('RECALLED','EXPIRED'))
+EXECUTE FUNCTION marketplace.propagate_return_lot_hold();
+
 REVOKE ALL ON marketplace.return_receipts FROM PUBLIC, anonymous, authenticated;
-REVOKE ALL ON FUNCTION marketplace.receive_return_into_quarantine(uuid,uuid,uuid,uuid,numeric,text)
+REVOKE ALL ON FUNCTION marketplace.receive_return_into_quarantine(uuid,uuid,uuid,uuid,numeric,text),
+  marketplace.propagate_return_lot_hold()
   FROM PUBLIC, anonymous, authenticated;
 
 COMMIT;

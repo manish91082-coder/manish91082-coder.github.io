@@ -838,6 +838,17 @@ def exercise_return_receipt(db, connect):
     assert db.execute(receive, args).fetchone() == received
     assert_rejected(db, receive, (*args[:4], Decimal("0.4"), args[-1]),
                     "22023", "conflicting_return_receipt_replay")
+    for hold in ("RECALLED", "EXPIRED"):
+        with db.transaction(force_rollback=True):
+            db.execute("UPDATE marketplace.inventory_lots SET lot_status=%s WHERE id=%s", (hold, source))
+            held_receipt = db.execute(receive, request(contender_id, Decimal("0.3"))).fetchone()
+            held_lots = (received[5], held_receipt[5])
+            query = "SELECT lot_status,quantity_available FROM marketplace.inventory_lots WHERE id IN (%s,%s)"
+            assert db.execute(query, held_lots).fetchall() == [(hold, 0), (hold, 0)]
+            if hold == "RECALLED":
+                db.execute("UPDATE marketplace.inventory_lots SET lot_status='EXPIRED' WHERE id=%s", (source,))
+                assert db.execute(query, held_lots).fetchall() == [("RECALLED", 0), ("RECALLED", 0)]
+            assert db.execute(receive, args).fetchone() == received
     db.execute(receive, request(contender_id, Decimal("0.3")))
     assert db.execute("""SELECT organisation_id, product_sku_id, inventory_location_id, lot_status,
         quantity_available, expires_on, sum(quantity_received) FROM marketplace.inventory_lots
@@ -856,7 +867,7 @@ def exercise_return_receipt(db, connect):
         assert db.execute("""SELECT has_table_privilege(%s, 'marketplace.return_receipts', 'select'),
             has_function_privilege(%s, 'marketplace.receive_return_into_quarantine(uuid,uuid,uuid,uuid,numeric,text)', 'execute')
             """, (role, role)).fetchone() == (False, False)
-    print("PASS: exact return counter, approved partial receipts, concurrent dispatch limit and isolated quarantine")
+    print("PASS: exact return counter, partial receipts, concurrent dispatch limit, recall and expiry custody")
 
 
 def exercise_return_disposition(db, connect):
@@ -907,6 +918,9 @@ def exercise_return_disposition(db, connect):
         outcome.result(timeout=5)
     assert not db.execute("SELECT 1 FROM marketplace.return_inspections WHERE return_id=%s", (passed,)).fetchone()
     db.execute(revocation, (None, site, member_id))
+    with db.transaction(force_rollback=True):
+        db.execute("UPDATE marketplace.inventory_lots SET lot_status='RECALLED' WHERE id=%s", (source,))
+        assert db.execute(inspect, inspection).fetchone()[2] == "PASS"
     stored = db.execute(inspect, inspection).fetchone()
     assert db.execute(inspect, inspection).fetchone() == stored
     assert_rejected(db, inspect, (passed, inspector, "FAIL", "a" * 64), "22023", "conflicting_return_inspection_replay")
@@ -920,14 +934,12 @@ def exercise_return_disposition(db, connect):
     db.execute("UPDATE marketplace.fulfilment_handling_policies SET handling_class = 'CHILLED' WHERE product_sku_id=%s", (sku,))
     assert_rejected(db, decide, restock, "55000", "return_restock_policy_denied")
     db.execute("UPDATE marketplace.fulfilment_handling_policies SET handling_class = 'FRAGILE' WHERE product_sku_id=%s", (sku,))
-    original_status, original_expiry = db.execute("SELECT lot_status, expires_on FROM marketplace.inventory_lots WHERE id=%s",
-                                                 (source,)).fetchone()
-    db.execute("UPDATE marketplace.inventory_lots SET lot_status='RECALLED' WHERE id=%s", (source,))
-    assert_rejected(db, decide, restock, "55000", "return_restock_policy_denied")
-    db.execute("UPDATE marketplace.inventory_lots SET lot_status=%s, expires_on=current_date-1 WHERE id=%s",
-               (original_status, source))
-    assert_rejected(db, decide, restock, "55000", "return_restock_policy_denied")
-    db.execute("UPDATE marketplace.inventory_lots SET expires_on=%s WHERE id=%s", (original_expiry, source))
+    with db.transaction(force_rollback=True):
+        db.execute("UPDATE marketplace.inventory_lots SET lot_status='RECALLED' WHERE id=%s", (source,))
+        assert_rejected(db, decide, restock, "55000", "return_restock_policy_denied")
+    with db.transaction(force_rollback=True):
+        db.execute("UPDATE marketplace.inventory_lots SET expires_on=current_date-1 WHERE id=%s", (source,))
+        assert_rejected(db, decide, restock, "55000", "return_restock_policy_denied")
     result = db.execute(decide, restock).fetchone()
     assert result[2:4] == ("RESTOCK_ELIGIBLE", "synthetic-policy-v1")
     assert db.execute(decide, restock).fetchone() == result

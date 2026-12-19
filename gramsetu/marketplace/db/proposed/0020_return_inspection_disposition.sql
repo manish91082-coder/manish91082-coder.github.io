@@ -93,7 +93,8 @@ BEGIN
 
   PERFORM 1 FROM marketplace.inventory_lots
    WHERE id = v_receipt.quarantine_lot_id AND inventory_location_id = v_receipt.receiving_location_id
-     AND lot_status = 'QUARANTINE' AND quantity_available = 0 AND quantity_received = v_receipt.quantity FOR SHARE;
+     AND lot_status IN ('QUARANTINE','RECALLED','EXPIRED')
+     AND quantity_available = 0 AND quantity_received = v_receipt.quantity FOR SHARE;
   IF NOT FOUND THEN
     RAISE EXCEPTION 'return_quarantine_not_intact' USING ERRCODE = '55000';
   END IF;

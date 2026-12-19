@@ -1,3 +1,9 @@
+## v2.2 return custody under source recall or expiry
+
+An explicit source hold now applies to later return receipts and earlier linked return lots. The synthetic suite verified recall and expiry before and after receipt, recall taking precedence over expiry, and unchanged receipt replay. An assigned inspector could record evidence on recalled stock with zero available quantity. Restock disposition stayed blocked. Saleable stock, refund counts and prior custody evidence stayed unchanged. The proposed schema stays outside hosted environments.
+
+---
+
 ## v2.2 site-scoped return inspection
 
 The disposable PostgreSQL regression denied an unassigned inspector and an inspector assigned to a different counter in the same organisation. A waiting inspection held until assignment revocation committed and was denied without an inspection record. Restoring the assignment allowed inspection and exact retry. The independent seller reviewer still recorded disposition when eligible. Quarantine, saleable stock and refunds remained unchanged. The assignment table and inspection function have no direct client grants. Hosted activation remains pending.
