@@ -104,7 +104,9 @@ export function mountAssistedRequest(host, district) {
     error.hidden = true;
     form.hidden = true;
     review.hidden = false;
-    review.querySelector("h4").focus();
+    const title = review.querySelector("h4");
+    title.focus({ preventScroll: true });
+    title.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
   });
 
   host.querySelector('[data-action="assisted-request-edit"]').addEventListener("click", () => {

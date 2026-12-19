@@ -4681,8 +4681,11 @@ test("Gaon Saathi keeps keyboard focus above the bottom navigation", async ({ pa
     await expect.poll(() => locator.evaluate(element => {
       const { left, top, width, height } = element.getBoundingClientRect();
       const visibleTarget = document.elementFromPoint(left + width / 2, top + height / 2);
-      return element.contains(visibleTarget) && getComputedStyle(element).outlineStyle !== "none";
-    })).toBe(true);
+      return {
+        uncovered: element.contains(visibleTarget),
+        focusRing: getComputedStyle(element).outlineStyle !== "none",
+      };
+    })).toEqual({ uncovered: true, focusRing: true });
   }
 
   await kind.focus();
