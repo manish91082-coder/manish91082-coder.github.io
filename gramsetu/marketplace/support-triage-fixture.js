@@ -236,5 +236,3 @@ export function mountSupportTriageFixture(host) {
     if (host.isConnected) status.textContent = "स्थानीय परीक्षण API उपलब्ध नहीं है।";
   });
 }
-
-// GramSetu M8 hosted rollback rehearsal candidate.
