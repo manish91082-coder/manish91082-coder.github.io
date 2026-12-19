@@ -16,6 +16,8 @@ from uuid import uuid4
 
 import psycopg
 
+from gramsetu_registration_fixture import registration_request
+
 
 def access_token(subject, secret):
     def encode(value):
@@ -25,6 +27,53 @@ def access_token(subject, secret):
     message = encode(b'{"alg":"HS256","typ":"JWT"}') + b"." + encode(claims.encode())
     signature = encode(hmac.digest(secret, message, "sha256"))
     return (message + b"." + signature).decode()
+
+
+def exercise_registration_http(db, rpc, read, secret):
+    applicant, unrelated, reviewer = uuid4(), uuid4(), uuid4()
+    db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s), (%s), (%s)', (applicant, unrelated, reviewer))
+    db.execute("INSERT INTO marketplace.platform_roles (user_id, platform_role) VALUES (%s, 'VERIFIER')", (reviewer,))
+    applicant_token, unrelated_token, reviewer_token = (
+        access_token(person, secret) for person in (applicant, unrelated, reviewer)
+    )
+    schema, payload, consent = registration_request()
+    submit = "submit_registration"
+    params = {"p_application_type": "PRODUCER", "p_form_schema_version": schema, "p_intake_payload": payload,
+              "p_consent_snapshot": consent, "p_idempotency_key": str(uuid4())}
+    queue = "list_registration_review_queue"
+    status_list = "registration_intakes?select=id,application_status"
+    events = "registration_review_events?select=id,event_type"
+    assert rpc(submit, params, expected_status=401)["code"] == "42501"
+    assert read(status_list, expected_status=401)["code"] == "42501"
+    assert read(events, expected_status=401)["code"] == "42501"
+    assert rpc(queue, {}, expected_status=401)["code"] == "42501"
+
+    intake = rpc(submit, params, applicant_token)
+    assert rpc(submit, params, applicant_token) == intake
+    assert read(status_list, applicant_token) == [{"id": intake, "application_status": "SUBMITTED"}]
+    assert read(status_list, unrelated_token) == []
+    assert rpc(queue, {}, applicant_token, expected_status=403)["message"] == "REVIEWER_REQUIRED"
+
+    pending, = rpc(queue, {}, reviewer_token)
+    assert set(pending) == {"intake_id", "application_type", "application_status",
+                            "form_schema_version", "submitted_at", "updated_at"}
+    assert pending["intake_id"] == intake and pending["application_status"] == "SUBMITTED"
+    action = {"p_registration_intake_id": intake, "p_event_type": "STARTED_REVIEW",
+              "p_decision_code": "REVIEW_STARTED", "p_idempotency_key": str(uuid4()), "p_event_payload": {}}
+    review = "review_registration"
+    assert rpc(review, action, applicant_token, expected_status=403)["message"] == "REVIEWER_REQUIRED"
+    first = rpc(review, action, reviewer_token)
+    assert rpc(review, action, reviewer_token) == dict(first, replayed=True)
+    assert first["application_status"] == "UNDER_REVIEW"
+    assert read(status_list, applicant_token) == [{"id": intake, "application_status": "UNDER_REVIEW"}]
+    assert read(events, applicant_token) == []
+    assert read(events, reviewer_token) == [{"id": first["review_event_id"], "event_type": "STARTED_REVIEW"}]
+
+    changed = dict(action, p_event_type="NOTE_ADDED", p_decision_code="OTHER")
+    assert rpc(review, changed, reviewer_token, expected_status=400)["message"] == "REVIEW_IDEMPOTENCY_KEY_CONFLICT"
+    assert db.execute("SELECT count(*) FROM marketplace.registration_intakes").fetchone() == (1,)
+    assert db.execute("SELECT count(*) FROM marketplace.registration_review_events").fetchone() == (1,)
+    print("PASS: restored HTTP Producer and reviewer routes enforce role scope and exact replay")
 
 
 def exercise_transfer_reconciliation(db, rpc, secret):
@@ -688,23 +737,29 @@ def main():
         parser.error("Use the disposable synthetic database and its local Unix socket")
     secret = os.environ["PGRST_JWT_SECRET"].encode()
 
-    def rpc(name, body, token=None, expected_status=200):
-        headers = {"Content-Type": "application/json", "Content-Profile": "marketplace"}
+    def request(path, method, headers, body, token, expected_status):
         if token:
             headers["Authorization"] = "Bearer " + token
-        request = Request(f"http://127.0.0.1:{args.http_port}/rpc/{name}",
-                          json.dumps(body).encode(), headers=headers, method="POST")
+        request = Request(f"http://127.0.0.1:{args.http_port}/{path}", body, headers=headers, method=method)
         try:
             with urlopen(request, timeout=10) as response:
                 status, payload = response.status, response.read()
         except HTTPError as error:
             with error:
                 status, payload = error.code, error.read()
-        assert status == expected_status, (name, status, payload)
+        assert status == expected_status, (path, status, payload)
         return json.loads(payload, parse_float=Decimal)
+
+    def rpc(name, body, token=None, expected_status=200):
+        headers = {"Content-Type": "application/json", "Content-Profile": "marketplace"}
+        return request(f"rpc/{name}", "POST", headers, json.dumps(body).encode(), token, expected_status)
+
+    def read(path, token=None, expected_status=200):
+        return request(path, "GET", {"Accept-Profile": "marketplace"}, None, token, expected_status)
 
     with psycopg.connect(host=str(socket), hostaddr="", dbname=args.database_name,
                          user="gramsetu_test", autocommit=True) as db:
+        exercise_registration_http(db, rpc, read, secret)
         exercise_transfer_reconciliation(db, rpc, secret)
         exercise_assisted_intake(db, rpc, secret)
         exercise_gaon_saathi_checkout(db, rpc, secret)

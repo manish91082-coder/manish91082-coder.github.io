@@ -19,6 +19,8 @@ import psycopg
 from psycopg import sql
 from psycopg.types.json import Jsonb
 
+from gramsetu_registration_fixture import registration_request
+
 
 DB_FILES = Path(__file__).resolve().parents[1] / "gramsetu" / "marketplace" / "db"
 RESERVE = "SELECT id, held_until, released_at FROM marketplace.reserve_order_line_stock(%s, %s, %s)"
@@ -95,22 +97,7 @@ def assert_rejected(db, query, values, sqlstate, message=None):
 
 
 def exercise_registration_review(db):
-    schema = "gramsetu-registration/1.2"
-    notice = "GRAMSETU-REGISTRATION-PRIVACY-1.0"
-    consent_fields = dict(application_processing=True, accuracy_declaration=True,
-                          approval_boundary_acknowledged=True)
-    consent = Jsonb(dict(privacy_notice_version=notice, **consent_fields))
-    payload = {
-        "schema_version": schema,
-        "application_type": "PRODUCER",
-        "client_state": "SUBMITTED",
-        "organisation": {"public_name": "काल्पनिक उत्पादक समूह"},
-        "applicant": {"representative_name": "काल्पनिक आवेदक"},
-        "operating_site": {"state": "Madhya Pradesh", "district": "Ujjain"},
-        "profile": {},
-        "evidence": {"upload_status": "NOT_ENABLED_PRIVATE_EVIDENCE_REQUIRED"},
-        "consent": dict(notice_version=notice, **consent_fields),
-    }
+    schema, payload, consent = registration_request()
     submit = "SELECT marketplace.submit_registration('PRODUCER', %s, %s, %s, %s)"
     intakes = "SELECT id, application_status FROM marketplace.registration_intakes ORDER BY id"
     events = "SELECT id FROM marketplace.registration_review_events"
@@ -118,6 +105,7 @@ def exercise_registration_review(db):
     review = "SELECT marketplace.review_registration(%s, %s, %s, %s, %s)"
     applicant, unrelated, reviewer = uuid4(), uuid4(), uuid4()
     intake_key, review_key = uuid4(), uuid4()
+    submission = (schema, Jsonb(payload), Jsonb(consent), intake_key)
 
     with db.transaction(force_rollback=True):
         db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s), (%s), (%s)', (applicant, unrelated, reviewer))
@@ -131,7 +119,7 @@ def exercise_registration_review(db):
         with db.transaction():
             db.execute("SET LOCAL ROLE anonymous")
             for query, params in ((intakes, ()), (events, ()), (queue, ()),
-                                  (submit, (schema, Jsonb(payload), consent, intake_key))):
+                                  (submit, submission)):
                 with db.transaction(force_rollback=True):
                     assert_rejected(db, query, params, "42501")
             db.execute("RESET ROLE")
@@ -141,11 +129,10 @@ def exercise_registration_review(db):
             db.execute("SELECT set_config('request.jwt.claim.sub', %s, true)", (str(applicant),))
             mismatched = dict(payload, consent=dict(payload["consent"], application_processing=False))
             with db.transaction(force_rollback=True):
-                assert_rejected(db, submit, (schema, Jsonb(mismatched), consent, intake_key),
+                assert_rejected(db, submit, (schema, Jsonb(mismatched), Jsonb(consent), intake_key),
                                 "42501", "CONSENT_SNAPSHOT_MISMATCH")
-            args = (schema, Jsonb(payload), consent, intake_key)
-            intake, = db.execute(submit, args).fetchone()
-            assert db.execute(submit, args).fetchone() == (intake,)
+            intake, = db.execute(submit, submission).fetchone()
+            assert db.execute(submit, submission).fetchone() == (intake,)
             assert db.execute(intakes).fetchall() == [(intake, "SUBMITTED")]
             with db.transaction(force_rollback=True):
                 assert_rejected(db, "UPDATE marketplace.registration_intakes SET application_status = 'WITHDRAWN'",

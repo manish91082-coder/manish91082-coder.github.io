@@ -7,6 +7,7 @@ on:
       - "gramsetu/marketplace/db/**"
       - "gramsetu/marketplace/mp-administrative-master-v1.json"
       - "scripts/test_gramsetu_stock_reservations.py"
+      - "scripts/gramsetu_registration_fixture.py"
       - "scripts/verify_gramsetu_database_restore.py"
       - "scripts/test_gramsetu_marketplace_http.py"
       - ".github/workflows/gramsetu-marketplace-database-qa.yml"
@@ -89,22 +90,25 @@ jobs:
           docker exec "$source_container" psql -h /socket -U gramsetu_test -d postgres -Atc 'SHOW server_version'
           python scripts/test_gramsetu_stock_reservations.py --socket-dir "$source_socket" --port 5432 --database-name "$database"
 
-          dump_started=$(date +%s%3N)
+          monotonic_ms() {
+            python -c 'from time import monotonic_ns; print(monotonic_ns() // 1_000_000)'
+          }
+          dump_started=$(monotonic_ms)
           docker exec "$source_container" pg_dump -h /socket -U gramsetu_test -Fc -d "$database" > "$scratch/recovery.dump"
-          dump_finished=$(date +%s%3N)
+          dump_finished=$(monotonic_ms)
           start_database "$target_container" "$target_socket"
           docker exec "$target_container" psql -h /socket -U gramsetu_test -d postgres -v ON_ERROR_STOP=1 \
             -c 'CREATE ROLE anonymous NOLOGIN; CREATE ROLE authenticated NOLOGIN;'
           docker exec "$target_container" createdb -h /socket -U gramsetu_test "$database"
-          restore_started=$(date +%s%3N)
+          restore_started=$(monotonic_ms)
           docker exec -i "$target_container" pg_restore -h /socket -U gramsetu_test --single-transaction --exit-on-error \
             -d "$database" < "$scratch/recovery.dump"
-          restore_finished=$(date +%s%3N)
+          restore_finished=$(monotonic_ms)
           python scripts/verify_gramsetu_database_restore.py --source-socket "$source_socket" \
             --target-socket "$target_socket" --database-name "$database" \
             --commit-sha "$(git rev-parse HEAD)" --backup-ms "$((dump_finished - dump_started))" \
             --restore-ms "$((restore_finished - restore_started))" --evidence-path "$evidence_path"
-          verified=$(date +%s%3N)
+          verified=$(monotonic_ms)
           printf 'Backup: %d ms; restore: %d ms; fresh target to verified recovery: %d ms\n' \
             "$((dump_finished - dump_started))" "$((restore_finished - restore_started))" "$((verified - dump_finished))"
 
