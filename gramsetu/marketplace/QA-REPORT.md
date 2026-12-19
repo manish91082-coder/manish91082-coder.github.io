@@ -1,3 +1,9 @@
+## v2.2 Shared listing specifications voice and photo draft
+
+Desktop and mobile-emulated Chromium verified that mocked speech changes the Producer specification field only on confirmation, the text reaches the same Seller review copy only after the explicit Producer save, and missing evidence still disables Seller review. Actual local OCR read a synthetic Hindi photo. On a simulated account change, the unsaved photo suggestion was discarded and the new account could not see the saved draft. Switching back restored the prior account's saved preview. The existing Producer-to-Seller preview regression also passed in both viewports. This is a synthetic review flow with publication disabled.
+
+---
+
 ## v2.2 Delivery service PIN draft
 
 Desktop and mobile-emulated Chromium tested mocked Hindi speech and local OCR on a synthetic photo. The review denied prose, leading zeroes, incorrect lengths, ambiguous separators and an existing malformed draft. After correction, the form normalised Hindi digits and appended only distinct PINs. The tests verified that consent stayed unchecked. Draft input does not establish location or serviceability. Physical-device and signed-in acceptance remain open.

@@ -89,6 +89,10 @@ The Partner and Franchise staging wizards now accept local Hindi speech and phot
 
 The Delivery staging wizard lets applicants review Hindi speech or local photo OCR before appending to the existing service PIN draft. It validates the reviewed list as six-digit PINs, normalises Devanagari digits and removes duplicates. Prose and invalid PINs are rejected without changing the existing field. These checks establish format only. District and serviceability decisions still belong to the existing review process. Live account and physical device acceptance remain open. [QA report](marketplace/QA-REPORT.md#v22-delivery-service-pin-draft)
 
+### M3 Shared listing specifications voice and photo draft
+
+The staging Producer editor offers Hindi voice and local photo OCR for product specifications. A user must review and add the text, then save the same synthetic product draft before the Seller preview can show it. Staging journey storage is scoped to the current account inside the tab. Switching accounts discards unsaved assistance and loads only the selected account's saved preview. The existing unscoped demo retains its session history. Evidence presence, source verification, approval, pricing, stock and publication are separate controls. Signed-in and physical-device checks are pending. [QA report](marketplace/QA-REPORT.md#v22-shared-listing-specifications-voice-and-photo-draft)
+
 ### M4 canonical stock hold prototype
 
 The [proposed stock reservation SQL](marketplace/db/proposed/0011_stock_reservations.sql) reuses canonical inventory lots and movements. The private operation locks the order, decrements available stock atomically for one eligible lot and order line, rechecks price after the stock lock, and appends the reservation movement in the same transaction. Idempotent retries return the original hold. Expiry or eligible terminal order states release a hold once; releasing a recalled lot preserves its non-sellable status. Anonymous and authenticated clients have no direct access to the table or hold functions.

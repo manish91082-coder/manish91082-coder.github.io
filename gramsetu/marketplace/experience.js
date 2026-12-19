@@ -3,7 +3,8 @@ import { mountAssistedRequest } from "./assisted-request.js";
 import { assistedIntakeFixtureEnabled, mountAssistedIntakeFixture } from "./assisted-intake-fixture.js";
 import { supportTriageFixtureEnabled, mountSupportTriageFixture } from "./support-triage-fixture.js";
 import { transferReconciliationFixtureEnabled, mountTransferReconciliationFixture } from "./transfer-reconciliation-fixture.js";
-import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministrativeMaster, initializeRegistrationDefaults } from "./registrations.js";
+import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministrativeMaster, initializeRegistrationDefaults,
+  isRegistrationDraftMode, stagingDraftUserId, renderProductSpecificationsAssist } from "./registrations.js";
 import { isBackendStagingEnabled, listMyRegistrationIntakes, listPublicDiscoveryCatalogue, listRegistrationReviewQueueStaging, reviewRegistrationStaging } from "./backend.js";
 
 (function () {
@@ -428,12 +429,23 @@ import { isBackendStagingEnabled, listMyRegistrationIntakes, listPublicDiscovery
   }
     var CROSS_ROLE_JOURNEY_KEY = "gramsetu.cross-role-demo-journey.v1";
 
+  function crossRoleJourneyStorageKey() {
+    var owner = isRegistrationDraftMode() && stagingDraftUserId();
+    return owner ? CROSS_ROLE_JOURNEY_KEY + ":staging:" + encodeURIComponent(owner) : CROSS_ROLE_JOURNEY_KEY;
+  }
+
   function getCrossRoleJourney() {
+    var storageKey = crossRoleJourneyStorageKey();
+    if (state.crossRoleJourneyKey !== storageKey) {
+      state.crossRoleJourneyKey = storageKey;
+      state.activeProductDraftId = null;
+      state.crossRoleJourneyLoaded = false;
+    }
     if (!state.crossRoleJourneyLoaded) {
       state.crossRoleJourneyLoaded = true;
       state.crossRoleJourney = null;
       try {
-        var raw = window.sessionStorage.getItem(CROSS_ROLE_JOURNEY_KEY);
+        var raw = window.sessionStorage.getItem(storageKey);
         var saved = raw ? JSON.parse(raw) : null;
         if (saved && ["gramsetu-cross-role-demo/1.0", "gramsetu-cross-role-demo/1.1", "gramsetu-cross-role-demo/1.2", "gramsetu-cross-role-demo/1.3", "gramsetu-cross-role-demo/1.4"].indexOf(saved.schema_version) >= 0 &&
             saved.id === "DEMO-JOURNEY-001" && saved.product &&
@@ -448,11 +460,13 @@ import { isBackendStagingEnabled, listMyRegistrationIntakes, listPublicDiscovery
   }
 
   function persistCrossRoleJourney() {
+    var storageKey = state.crossRoleJourneyKey;
+    if (!storageKey || storageKey !== crossRoleJourneyStorageKey()) return;
     try {
       if (state.crossRoleJourney) {
-        window.sessionStorage.setItem(CROSS_ROLE_JOURNEY_KEY, JSON.stringify(state.crossRoleJourney));
+        window.sessionStorage.setItem(storageKey, JSON.stringify(state.crossRoleJourney));
       } else {
-        window.sessionStorage.removeItem(CROSS_ROLE_JOURNEY_KEY);
+        window.sessionStorage.removeItem(storageKey);
       }
     } catch (error) {
       // The flow remains usable for this page session if browser storage is blocked.
@@ -706,6 +720,7 @@ import { isBackendStagingEnabled, listMyRegistrationIntakes, listPublicDiscovery
       return item.id === productId && item.kind !== "service" && item.category_group !== "services";
     });
     if (!product) return null;
+    getCrossRoleJourney();
     state.crossRoleJourney = {
       schema_version: "gramsetu-cross-role-demo/1.4",
       id: "DEMO-JOURNEY-001",
@@ -1352,6 +1367,7 @@ import { isBackendStagingEnabled, listMyRegistrationIntakes, listPublicDiscovery
             '</select></label>' +
             sharedDraftTextarea("Materials / ingredients / construction", "gs-producer-draft-materials", p.material_or_ingredients, "Category-appropriate non-sensitive description", 240) +
             sharedDraftTextarea("Specifications / attributes", "gs-producer-draft-specifications", p.specifications, "Dimensions, grade, material, shelf-life or other relevant specs", 500) +
+            renderProductSpecificationsAssist() +
           '</div>' +
           '<h4>Evidence reference checklist</h4><p class="gs-form-note">यहाँ केवल reference ID या non-sensitive source URL/locator दें। File upload, private identity documents और verification इस phase में enabled नहीं हैं। Any entered reference remains UNVERIFIED.</p>' +
           '<div class="gs-form-grid">' +
@@ -3075,6 +3091,9 @@ function renderRoleDemo(role,sub,district,region,recs) {
   }
 
   window.addEventListener("gramsetu:staging-session-changed", function(){
+    if (state.crossRoleJourneyKey !== crossRoleJourneyStorageKey()) {
+      document.getElementById("gs-workspace-experience")?.remove();
+    }
     document.querySelector("[data-gs-assisted-intake-fixture]")?.remove();
     document.querySelector("[data-gs-support-triage-fixture]")?.remove();
     document.querySelector("[data-gs-transfer-reconciliation-fixture]")?.remove();
@@ -3264,6 +3283,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
         showToast(customerLifecycleFeedback);
         renderWorkspace();
       } else if (key === "xj-reset") {
+        getCrossRoleJourney();
         state.crossRoleJourney = null;
         state.crossRoleJourneyLoaded = true;
         persistCrossRoleJourney();

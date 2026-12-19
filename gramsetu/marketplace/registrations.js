@@ -13,7 +13,7 @@ function isLocalDraftTestHarness() {
     return false;
   }
 }
-function isRegistrationDraftMode() {
+export function isRegistrationDraftMode() {
   return isBackendStagingEnabled() || isLocalDraftTestHarness();
 }
 
@@ -337,6 +337,12 @@ function renderRegistrationAssist(fieldName, fieldLabel, applyLabel, maxLength) 
     '</div><button type="button" class="gs-action" data-gs-voice-cancel hidden>रद्द करें</button></div>';
 }
 
+export function renderProductSpecificationsAssist() {
+  return stagingDraftUserId()
+    ? renderRegistrationAssist("gs-producer-draft-specifications", "उत्पाद का विवरण", "विवरण में जोड़ें", 500)
+    : "";
+}
+
 function parseRegistrationServicePincodes(text) {
   if (!text.trim()) return [];
   const pins = text.trim().split(/\r?\n|,/).map(pin => pin.trim()
@@ -362,8 +368,10 @@ function clearRegistrationAssist() {
 }
 
 function registrationAssistIsCurrent(attempt) {
+  const step = attempt.panel.closest("[data-gs-reg-step-panel]");
   return activeRegistrationAssist === attempt && attempt.panel.isConnected &&
-    attempt.owner === stagingDraftUserId() && !attempt.panel.closest("[data-gs-reg-step-panel]").hidden;
+    attempt.owner === stagingDraftUserId() && (step ? !step.hidden
+      : !!attempt.panel.closest('[data-testid="producer-shared-draft-editor"]'));
 }
 
 async function startRegistrationVoice(panel) {
@@ -971,7 +979,7 @@ function stagingRegistrationPayload(data, kind, form, sessionEmail) {
 }
 const GS_STAGING_DRAFT_PREFIX = "gramsetu.staging.registration-draft.v1";
 const GS_STAGING_DRAFT_TTL_MS = 14 * 24 * 60 * 60 * 1000;
-function stagingDraftUserId() {
+export function stagingDraftUserId() {
   return String(window.__gsStagingUserId || window.__gsRegistrationDraftTestScope || "");
 }
 function stagingDraftEmail() {
@@ -1390,8 +1398,12 @@ export function initRegistrationInteractions() {
         clearRegistrationAssist();
         panel.querySelector("[data-gs-voice-start]").focus();
       } else if (activeRegistrationAssist?.panel === panel && registrationAssistIsCurrent(activeRegistrationAssist)) {
-        const field = panel.closest("[data-gs-reg-step-panel]")
-          .querySelector('textarea[name="' + panel.dataset.gsRegVoice + '"]');
+        const step = panel.closest("[data-gs-reg-step-panel]");
+        const field = step
+          ? step.querySelector('textarea[name="' + panel.dataset.gsRegVoice + '"]')
+          : panel.closest('[data-testid="producer-shared-draft-editor"]')
+            ?.querySelector("#gs-producer-draft-specifications");
+        if (!field) return;
         const transcript = panel.querySelector("textarea").value.trim();
         if (!transcript) return;
         const status = panel.querySelector("[data-gs-voice-status]");

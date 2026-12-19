@@ -3923,6 +3923,68 @@ test("seller product draft, synthetic inventory and order state transitions are 
 
 
 
+test("staging Producer review input stays in the shared listing draft and current account", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__gsRegistrationDraftTestScope = "product-assist-owner";
+    window.__gsRegistrationDraftTestEmail = "product-assist@example.invalid";
+    window.SpeechRecognition = class {
+      static async available() { return "available"; }
+      get processLocally() { return this.local; }
+      set processLocally(value) { this.local = value; }
+      start() { window.productDraftRecognizer = this; }
+      abort() { this.aborted = true; }
+    };
+  });
+  await page.goto("./?gs_backend=staging#/workspace/producer/products");
+  const producer = page.getByTestId("producer-shared-draft-panel");
+  await producer.locator("#gs-producer-source-reference").selectOption("MP-0001");
+  await producer.locator('[data-gs-action="ws-shared-draft-create"]').click();
+  const editor = page.getByTestId("producer-shared-draft-editor");
+  const panel = editor.locator("[data-gs-reg-voice]");
+  const start = panel.getByRole("button", { name: "हिंदी में बोलें" });
+  const review = panel.getByRole("textbox", { name: "टेक्स्ट जाँचें या सुधारें" });
+  const specifications = editor.locator("#gs-producer-draft-specifications");
+  await start.click();
+  await expect.poll(() => page.evaluate(() => Boolean(window.productDraftRecognizer))).toBe(true);
+  await page.evaluate(() => {
+    window.productDraftRecognizer.onresult({ resultIndex: 0, results: [[{ transcript: "असमीक्षित विवरण" }]] });
+    window.productDraftRecognizer.onend();
+  });
+  await expect(specifications).toHaveValue("");
+  await review.fill("सुधारा हुआ बुनाई विवरण");
+  await panel.getByRole("button", { name: "विवरण में जोड़ें" }).click();
+  await expect(specifications).toHaveValue("सुधारा हुआ बुनाई विवरण");
+  expect(await page.evaluate(() => JSON.stringify(sessionStorage))).not.toContain("सुधारा हुआ बुनाई विवरण");
+  await editor.locator('[data-gs-action="ws-shared-draft-save"]').click();
+  await expect(producer).toContainText("DRAFT_INCOMPLETE_PREVIEW");
+
+  await page.evaluate(() => { location.hash = "#/workspace/seller/products"; });
+  const seller = page.getByTestId("seller-shared-draft-panel");
+  await expect(seller.getByTestId("seller-shared-draft-claims")).toContainText("सुधारा हुआ बुनाई विवरण");
+  await expect(seller).toContainText("NOT_PUBLISHED");
+  await expect(seller.locator('[data-gs-action="ws-shared-draft-review"]')).toBeDisabled();
+
+  await page.evaluate(() => { location.hash = "#/workspace/producer/products"; });
+  await panel.locator("input[type=file]").setInputFiles(path.join(__dirname, "fixtures", "synthetic-hindi-producer.png"));
+  await panel.getByRole("button", { name: "इस डिवाइस पर फोटो पढ़ें" }).click();
+  await expect(review).toHaveValue(/प्राणपुर/, { timeout: 40000 });
+  await review.fill("अलग खाते से पहले असहेजा फोटो विवरण");
+  await page.evaluate(() => {
+    window.__gsRegistrationDraftTestScope = "product-assist-other";
+    window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
+  });
+  await expect(producer).toBeVisible();
+  await expect(editor).toHaveCount(0);
+  await page.evaluate(() => { location.hash = "#/workspace/seller/products"; });
+  await expect(seller).toContainText("NO SHARED DRAFT");
+  expect(await page.evaluate(() => JSON.stringify(sessionStorage))).not.toContain("असहेजा फोटो विवरण");
+  await page.evaluate(() => {
+    window.__gsRegistrationDraftTestScope = "product-assist-owner";
+    window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
+  });
+  await expect(seller.getByTestId("seller-shared-draft-claims")).toContainText("सुधारा हुआ बुनाई विवरण");
+});
+
 test("Producer product-family draft and Seller review share one stable catalogue-linked demo ID", async ({ page }) => {
   await openApp(page);
   const source = await page.evaluate(async () => {
