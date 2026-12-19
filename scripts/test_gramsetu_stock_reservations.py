@@ -2661,6 +2661,7 @@ def exercise_return_custody_support_handoff(db, connect):
         (SELECT count(*) FROM marketplace.refunds),(SELECT count(*) FROM marketplace.outbox_events),
         (SELECT count(*) FROM marketplace.return_restock_events),(SELECT count(*) FROM marketplace.inventory_movements)""").fetchone()
     queue = "SELECT * FROM marketplace.list_return_custody_exceptions(%s,%s,%s)"
+    roster = "SELECT * FROM marketplace.list_return_custody_support_assignees(%s,%s)"
     handoff = "SELECT marketplace.handoff_return_custody_exception(%s,%s,%s)"
     context = "SELECT * FROM marketplace.read_assigned_return_custody_context(%s)"
     triage = "SELECT next_status FROM marketplace.record_support_triage_action(%s,%s,%s,%s,%s,NULL)"
@@ -2676,6 +2677,15 @@ def exercise_return_custody_support_handoff(db, connect):
         for connection, actor in ((supervisor,operations),(contender,operations),(assigned,support),(successor,next_support)):
             connection.execute("SET ROLE authenticated")
             connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(actor),))
+        assert_rejected(assigned, roster, (20,None), "42501", "return_custody_handoff_not_authorised")
+        assert_rejected(supervisor, roster, (101,None), "22023", "invalid_return_custody_roster_request")
+        roster_ids = [row[0] for row in supervisor.execute(roster, (100,None))]
+        assert {support,next_support}.issubset(roster_ids) and revoked not in roster_ids
+        assert operations not in roster_ids and roster_ids == sorted(set(roster_ids))
+        first_assignee, = supervisor.execute(roster, (1,None)).fetchall()
+        next_assignee, = supervisor.execute(roster, (1,first_assignee[0])).fetchall()
+        assert [first_assignee[0],next_assignee[0]] == roster_ids[:2]
+        assert supervisor.execute(roster, (1,roster_ids[-1])).fetchall() == []
         assert_rejected(assigned, queue, (20,None,None), "42501", "return_custody_handoff_not_authorised")
         assert_rejected(supervisor, queue, (101,None,None), "22023", "invalid_return_custody_queue_request")
         first, = supervisor.execute(queue, (1,None,None)).fetchall()
@@ -2805,6 +2815,7 @@ def main():
         db.execute((DB_FILES / "proposed" / "0039_return_custody_discrepancies.sql").read_text(encoding="utf-8"))
         exercise_return_custody_discrepancies(db, connect)
         db.execute((DB_FILES / "proposed" / "0040_return_custody_support_handoff.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0041_return_custody_support_roster.sql").read_text(encoding="utf-8"))
         exercise_return_custody_support_handoff(db, connect)
 
 

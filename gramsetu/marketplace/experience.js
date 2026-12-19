@@ -1,6 +1,7 @@
 import "./app.js";
 import { mountAssistedRequest } from "./assisted-request.js";
 import { assistedIntakeFixtureEnabled, mountAssistedIntakeFixture } from "./assisted-intake-fixture.js";
+import { returnCustodyFixtureEnabled, mountReturnCustodyFixture } from "./return-custody-fixture.js";
 import { supportTriageFixtureEnabled, mountSupportTriageFixture } from "./support-triage-fixture.js";
 import { transferReconciliationFixtureEnabled, mountTransferReconciliationFixture } from "./transfer-reconciliation-fixture.js";
 import { listingQueueFixtureEnabled, mountListingQueueFixture } from "./listing-queue-fixture.js";
@@ -2334,6 +2335,9 @@ function renderRoleDemo(role,sub,district,region,recs) {
     if (role === "ops" && sub === "orders" && supportTriageFixtureEnabled()) {
       out += '<section data-gs-support-triage-fixture></section>';
     }
+    if (role === "ops" && sub === "orders" && returnCustodyFixtureEnabled()) {
+      out += '<section data-gs-return-custody-fixture></section>';
+    }
     if (listingQueueFixtureEnabled()) {
       if (role === "seller" && sub === "products") out += '<section data-gs-listing-queue-fixture="AUTHOR"></section>';
       if (role === "ops" && sub === "verification") out += '<section data-gs-listing-queue-fixture="REVIEWER"></section>';
@@ -2947,6 +2951,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var existing = document.getElementById("gs-workspace-experience");
     var existingAssistedRequest = existing && existing.querySelector("[data-gs-assisted-request]");
     var existingAssistedFixture = existing && existing.querySelector("[data-gs-assisted-intake-fixture]");
+    var existingCustodyFixture = existing && existing.querySelector("[data-gs-return-custody-fixture]");
     var existingSupportFixture = existing && existing.querySelector("[data-gs-support-triage-fixture]");
     var existingTransferFixture = existing && existing.querySelector("[data-gs-transfer-reconciliation-fixture]");
     var existingListingFixture = existing && existing.querySelector("[data-gs-listing-queue-fixture]");
@@ -3010,6 +3015,8 @@ function renderRoleDemo(role,sub,district,region,recs) {
     }
     var supportFixture = host.querySelector("[data-gs-support-triage-fixture]");
     if (supportFixture && existingSupportFixture) supportFixture.replaceWith(existingSupportFixture);
+    var custodyFixture = host.querySelector("[data-gs-return-custody-fixture]");
+    if (custodyFixture && existingCustodyFixture) custodyFixture.replaceWith(existingCustodyFixture);
     var transferFixture = host.querySelector("[data-gs-transfer-reconciliation-fixture]");
     var preserveTransfer = transferFixture && existingTransferFixture?.dataset.fixtureContext === role + ":" + sub;
     if (preserveTransfer) transferFixture.replaceWith(existingTransferFixture);
@@ -3022,6 +3029,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       transferFixture.dataset.fixtureContext = role + ":" + sub;
       mountTransferReconciliationFixture(transferFixture);
     }
+    if (custodyFixture && !existingCustodyFixture) mountReturnCustodyFixture(custodyFixture);
     if (supportFixture && !existingSupportFixture) mountSupportTriageFixture(supportFixture);
     if (listingFixture && !preserveListing) mountListingQueueFixture(listingFixture);
     if (assistedRequestFocus && assistedRequestFocus.isConnected) assistedRequestFocus.focus({ preventScroll: true });
@@ -3106,6 +3114,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       document.getElementById("gs-workspace-experience")?.remove();
     }
     document.querySelector("[data-gs-assisted-intake-fixture]")?.remove();
+    document.querySelector("[data-gs-return-custody-fixture]")?.remove();
     document.querySelector("[data-gs-support-triage-fixture]")?.remove();
     document.querySelector("[data-gs-transfer-reconciliation-fixture]")?.remove();
     document.querySelector("[data-gs-listing-queue-fixture]")?.remove();

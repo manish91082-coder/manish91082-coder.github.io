@@ -1,5 +1,7 @@
 ## v2.2 Return custody exception handoff
 
+Desktop and mobile-emulated Chromium verified the local Hindi Operations fixture, including queue pagination, keyboard submission, retaining a case on missing confirmation, reuse of the event ID, removal after confirmation, and discarding a late response after an account switch. Restored PostgREST denied the Support roster to anonymous and Support callers and returned only active Support IDs to Operations. The browser fixture runs on loopback and hosted acceptance remains pending.
+
 Disposable PostgreSQL tested Operations-only pagination, unauthorized access, inactive assignee rollback, concurrent exact retry and conflicting assignment. The original Support assignee lost access to the redacted quantity context after reassignment. The new assignee opened and started the internal ticket through existing triage. The restored PostgREST exercise confirmed anonymous denial, unassigned Support denial, duplicate-safe handoff and assignment in the existing Support queue. No refund, notification, restock or inventory movement was triggered.
 
 ---

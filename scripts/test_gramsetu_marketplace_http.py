@@ -228,8 +228,14 @@ def exercise_return_custody_handoff(db, rpc, secret):
     """).fetchone()
     operator_token, agent_token, stranger_token = (access_token(actor, secret) for actor in (operator, agent, uuid4()))
     queue = "list_return_custody_exceptions"
+    roster = "list_return_custody_support_assignees"
     handoff = "handoff_return_custody_exception"
     read = "read_assigned_return_custody_context"
+    assert rpc(roster, {}, expected_status=401)["code"] == "42501"
+    assert rpc(roster, {}, agent_token, expected_status=403)["code"] == "42501"
+    assignees = rpc(roster, {}, operator_token)
+    assert {"user_id": str(agent)} in assignees
+    assert all(set(row) == {"user_id"} for row in assignees)
     assert rpc(queue, {}, expected_status=401)["code"] == "42501"
     assert rpc(queue, {}, agent_token, expected_status=403)["code"] == "42501"
     candidate, = rpc(queue, {}, operator_token)

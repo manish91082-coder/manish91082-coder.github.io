@@ -4926,3 +4926,93 @@ test("local transfer reconciliation pages through the assigned franchise site's 
   await expect(panel.getByRole("status")).toHaveText("इस तारीख पर कोई माल रवाना नहीं हुआ।");
   await expect(panel.getByRole("listitem")).toHaveCount(0);
 });
+
+test("local Operations hands off a return discrepancy once and clears the queue on account switch", async ({ page }) => {
+  const assignee = "07bcb2d7-ebaa-48b7-9d52-d47027cf4d07";
+  const ticket = "d43af173-dac7-4831-a985-2a9dee2952a5";
+  const rows = Array.from({ length: 21 }, (_, index) => ({
+    return_id: `a9d32381-15e6-401e-a082-${String(index + 1).padStart(12, "0")}`,
+    destination_id: "hidden-destination",
+    expected_quantity: 12,
+    received_quantity: 10,
+    missing_quantity: 2,
+    damaged_quantity: 1,
+    recorded_at: "2026-12-18T08:00:00Z",
+    subject: "hidden-test-customer"
+  }));
+  const actions = [];
+  let authorised = true;
+  let delay = false;
+  let releaseDelayed;
+  let signalArrival;
+  const arrived = new Promise(resolve => { signalArrival = resolve; });
+  const waitForRelease = new Promise(resolve => { releaseDelayed = resolve; });
+  await page.route("**/__return_custody_fixture__/*", async route => {
+    const endpoint = new URL(route.request().url()).pathname.split("/").pop();
+    const args = route.request().postDataJSON();
+    if (!authorised) return route.fulfill({ status: 403, json: {} });
+    switch (endpoint) {
+      case "list_return_custody_support_assignees":
+        expect(args).toEqual({ p_limit: 50, p_after_user_id: null });
+        return route.fulfill({ json: [{ user_id: assignee }] });
+      case "list_return_custody_exceptions":
+        if (delay) {
+          signalArrival();
+          await waitForRelease;
+        }
+        expect(args.p_limit).toBe(20);
+        if (args.p_after_return_id) {
+          expect(args.p_after_return_id).toBe(rows[19].return_id);
+          expect(args.p_after_recorded_at).toBe(rows[19].recorded_at);
+          return route.fulfill({ json: rows.slice(20) });
+        }
+        return route.fulfill({ json: rows.slice(0, 20) });
+      case "handoff_return_custody_exception":
+        actions.push(args);
+        if (actions.length === 1) return route.fulfill({ status: 503, json: {} });
+        return route.fulfill({ json: ticket });
+      default:
+        throw new Error(`Unexpected fixture endpoint: ${endpoint}`);
+    }
+  });
+  await page.goto("./?gs_return_custody=fixture#/workspace/ops/orders");
+  const panel = page.locator("[data-gs-return-custody-fixture]");
+  const status = panel.getByRole("status");
+  const first = panel.locator(`[data-return-id="${rows[0].return_id}"]`);
+  const more = panel.getByRole("button", { name: "और मामले दिखाएँ" });
+  await expect(first).toContainText("अपेक्षित 12 · मिली 10 · कम 2 · क्षतिग्रस्त 1");
+  await expect(panel).not.toContainText(/hidden-test-customer|hidden-destination/);
+  await more.click();
+  await expect(panel.locator("[data-return-id]")).toHaveCount(21);
+  await expect(more).toBeHidden();
+  await first.getByLabel("सहायता कर्मी चुनें").selectOption(assignee);
+  const submit = first.getByRole("button", { name: "मामला सौंपें" });
+  await submit.press("Enter");
+  await expect(status).toContainText("पुष्टि नहीं मिली");
+  await expect(first).toBeVisible();
+  await submit.press("Enter");
+  await expect(status).toContainText(ticket);
+  await expect(status).toBeFocused();
+  await expect(first).toHaveCount(0);
+  expect(actions).toHaveLength(2);
+  expect(actions[0]).toEqual({
+    p_return_id: rows[0].return_id, p_assignee_id: assignee,
+    p_event_id: expect.stringMatching(/^[0-9a-f-]{36}$/)
+  });
+  expect(actions[1]).toEqual(actions[0]);
+
+  delay = true;
+  await panel.getByRole("button", { name: "कतार फिर लोड करें" }).click();
+  await arrived;
+  try {
+    authorised = false;
+    await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(status).toContainText("अनुमति नहीं है");
+  } finally {
+    releaseDelayed();
+  }
+  await expect(panel.locator("[data-return-id]")).toHaveCount(0);
+  await expect(panel).not.toContainText(ticket);
+  await page.goto("./#/workspace/ops/orders");
+  await expect(panel).toHaveCount(0);
+});
