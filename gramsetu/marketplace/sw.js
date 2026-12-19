@@ -1,4 +1,4 @@
-const CACHE="gramsetu-ui-v21-support-triage-fixture-4";
+const CACHE="gramsetu-ui-m8-rollback-drill-candidate";
 const CORE=["./","./index.html","./styles.css","./experience.css","./app.js","./experience.js","./backend.js","./assisted-request.js","./assisted-intake-fixture.js","./fixture-api.js","./support-triage-fixture.js","./registrations.js","./registration-payload.schema.json","./catalogue-v0.5.json","./mp-administrative-master-v1.json","./image-review-manifest.json","./legacy-hosted-image-manifest.json","./catalogue-image-index-v1.json","./v26-image-candidates.json","./product-media-manifest-v1.json","./product-image-manifest-v2.json","./manifest.webmanifest","./icon.svg"];
 
 async function cacheCatalogueImages(cache){
