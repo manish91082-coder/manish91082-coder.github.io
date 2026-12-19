@@ -5858,3 +5858,58 @@ test("city return workspace scopes the seller reason and recovers an exact count
   await expect(panel.getByRole("status")).toContainText("कोई वापसी नहीं है");
   await expect(panel.getByText(row.return_id, { exact: true })).toHaveCount(0);
 });
+
+test("pickup Finance keeps both directions distinct and clears amounts on account change", async ({ page }) => {
+  const city = {
+    direction: "CITY_FRANCHISE", order_id: "bb1b2551-6831-49df-8fd2-a1f748206612",
+    currency: "INR", captured_minor: 2800, refunded_minor: 1200, ledger_net_minor: 1600,
+    statement_net_minor: 1600, statement_currency: "INR",
+    statement_cutoff: "2026-12-19T10:00:00.000Z", reconciliation_status: "MATCHED"
+  };
+  const village = { ...city, direction: "GAON_SAATHI", order_id: "bb2b2551-6831-49df-8fd2-a1f748206612",
+    captured_minor: 2200, refunded_minor: 1000, ledger_net_minor: 1200, statement_net_minor: 1200 };
+  let finance = true;
+  let holdVillage = false;
+  let markVillageRequested, releaseVillage;
+  const villageRequested = new Promise(resolve => { markVillageRequested = resolve; });
+  const waitOnVillage = new Promise(resolve => { releaseVillage = resolve; });
+  await page.route("**/__pickup_finance_fixture__/*", async route => {
+    expect(new URL(route.request().url()).pathname.split("/").at(-1)).toBe("list_sandbox_pickup_finance_review");
+    const args = route.request().postDataJSON();
+    expect(args.p_limit).toBe(10);
+    if (!finance) return route.fulfill({ status: 403, json: { code: "42501" } });
+    if (holdVillage && args.p_direction === "GAON_SAATHI") {
+      markVillageRequested();
+      await waitOnVillage;
+    }
+    return route.fulfill({ json: [city, village].filter(row => !args.p_direction || args.p_direction === row.direction) });
+  });
+
+  await page.goto("./?gs_pickup_finance=fixture#/workspace/ops/finance");
+  const panel = page.locator("[data-gs-pickup-finance]");
+  await expect(panel.getByRole("heading", { name: "शहर फ़्रेंचाइज़ी", exact: true })).toBeVisible();
+  await expect(panel.getByRole("heading", { name: "गाँव साथी", exact: true })).toBeVisible();
+  holdVillage = true;
+  const directionSelect = panel.getByLabel("ऑर्डर की दिशा");
+  await directionSelect.selectOption("GAON_SAATHI");
+  await villageRequested;
+  await directionSelect.selectOption("CITY_FRANCHISE");
+  await expect(panel.getByRole("heading", { name: "शहर फ़्रेंचाइज़ी", exact: true })).toBeVisible();
+  releaseVillage();
+  await expect(panel.getByRole("heading", { name: "गाँव साथी", exact: true })).toHaveCount(0);
+  await expect(panel.getByText("हिसाब मिला", { exact: true })).toBeVisible();
+
+  city.statement_net_minor = 1650;
+  city.reconciliation_status = "AMOUNT_MISMATCH";
+  const refresh = panel.getByRole("button", { name: "हिसाब फिर देखें" });
+  await refresh.press("Enter");
+  await expect(panel.getByText("रकम नहीं मिली", { exact: true })).toBeVisible();
+  await expect(panel.getByText("₹16.00", { exact: true })).toBeVisible();
+  await expect(panel.getByText("₹16.50", { exact: true })).toBeVisible();
+
+  finance = false;
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(panel.getByRole("status")).toContainText("फ़ाइनेंस की अनुमति चाहिए");
+  await expect(panel.getByText(city.order_id, { exact: true })).toHaveCount(0);
+  await expect(panel.getByText("₹16.50", { exact: true })).toHaveCount(0);
+});

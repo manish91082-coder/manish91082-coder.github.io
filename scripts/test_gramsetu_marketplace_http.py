@@ -580,6 +580,40 @@ def exercise_franchise_return_work(db, rpc, secret):
     print("PASS: restored PostgREST work queues scope seller reason and revoke counter access")
 
 
+def exercise_sandbox_pickup_finance(db, rpc, secret):
+    accountant = "a7d6f50b-0f4f-4d5e-b65f-7bd118ecd056"
+    buyer, = db.execute("""
+      SELECT customer.user_id FROM marketplace.franchise_sandbox_pickup_submissions submitted
+      JOIN marketplace.customer_profiles customer ON customer.id=submitted.customer_profile_id LIMIT 1
+    """).fetchone()
+    finance_token = access_token(accountant, secret)
+    buyer_token = access_token(buyer, secret)
+    read = "list_sandbox_pickup_finance_review"
+    assert rpc(read, {}, expected_status=401)["code"] == "42501"
+    assert rpc(read, {}, buyer_token, expected_status=403)["code"] == "42501"
+    assert rpc(read, {"p_direction": "UNKNOWN"}, finance_token, expected_status=400)["code"] == "22023"
+    rows = rpc(read, {"p_limit": 10}, finance_token)
+    assert len(rows) == 3, rows
+    assert rows[0]["reconciliation_status"] == "NO_PAYMENT_ATTEMPT"
+    assert rows[0]["ledger_net_minor"] is None and rows[0]["statement_net_minor"] is None
+    matched = rows[1:]
+    assert {row["direction"] for row in matched} == {"CITY_FRANCHISE", "GAON_SAATHI"}
+    for row in matched:
+        assert row["reconciliation_status"] == "MATCHED"
+        assert row["captured_minor"] - row["refunded_minor"] == row["ledger_net_minor"] == row["statement_net_minor"]
+    city = [row for row in rows if row["direction"] == "CITY_FRANCHISE"]
+    assert rpc(read, {"p_direction": "CITY_FRANCHISE"}, finance_token) == city
+    assert rpc(read, {"p_direction": "CITY_FRANCHISE", "p_limit": 1}, finance_token) == city[:1]
+    db.execute("""UPDATE marketplace.platform_roles SET revoked_at=clock_timestamp()
+      WHERE user_id=%s AND platform_role='FINANCE'""", (accountant,))
+    try:
+        assert rpc(read, {}, finance_token, expected_status=403)["code"] == "42501"
+    finally:
+        db.execute("""UPDATE marketplace.platform_roles SET revoked_at=NULL
+          WHERE user_id=%s AND platform_role='FINANCE'""", (accountant,))
+    print("PASS: restored PostgREST Finance role, pending order separation, city/village matching and revocation")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--http-port", type=int, required=True)
@@ -617,6 +651,7 @@ def main():
         exercise_franchise_pickup_return(db, rpc, secret)
         exercise_franchise_return_work(db, rpc, secret)
         exercise_franchise_pickup_submission(db, rpc, secret)
+        exercise_sandbox_pickup_finance(db, rpc, secret)
         exercise_listing_draft(db, rpc, secret)
         exercise_return_custody_handoff(db, rpc, secret)
 

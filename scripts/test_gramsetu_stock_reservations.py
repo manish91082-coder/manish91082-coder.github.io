@@ -12,7 +12,7 @@ from math import ceil
 from pathlib import Path
 from threading import Barrier
 from time import monotonic, perf_counter, sleep
-from uuid import uuid4
+from uuid import UUID, uuid4
 from zoneinfo import ZoneInfo
 
 import psycopg
@@ -3760,6 +3760,58 @@ def exercise_franchise_pickup_return(db, connect):
     print("PASS: scoped city partial return retained seller-owned quarantine and matched trusted synthetic finance postings")
 
 
+def exercise_sandbox_pickup_finance_review(db, connect):
+    finance = UUID("a7d6f50b-0f4f-4d5e-b65f-7bd118ecd056")
+    buyer, payment, reference, order = db.execute("""
+        SELECT customer.user_id,payment.id,payment.provider_payment_reference,o.id
+          FROM marketplace.franchise_sandbox_pickup_submissions submission
+          JOIN marketplace.orders o ON o.id=submission.order_id
+          JOIN marketplace.customer_profiles customer ON customer.id=o.customer_profile_id
+          JOIN marketplace.payments payment ON payment.order_id=o.id
+    """).fetchone()
+    db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s)', (finance,))
+    db.execute("INSERT INTO marketplace.platform_roles (user_id,platform_role) VALUES (%s,'FINANCE')", (finance,))
+    read = "SELECT marketplace.list_sandbox_pickup_finance_review(%s,%s)"
+    counts = """SELECT (SELECT count(*) FROM marketplace.sandbox_settlement_observations),
+        (SELECT count(*) FROM marketplace.payments),(SELECT count(*) FROM marketplace.refunds),
+        (SELECT count(*) FROM marketplace.outbox_events)"""
+    before = db.execute(counts).fetchone()
+    with connect(autocommit=True) as accountant, connect(autocommit=True) as customer:
+        for connection, subject in ((accountant, finance), (customer, buyer)):
+            connection.execute("SET ROLE authenticated")
+            connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(subject),))
+        assert_rejected(customer, read, (None, 10), "42501", "sandbox_pickup_finance_role_required")
+        assert_rejected(accountant, read, ("UNLISTED", 10), "22023", "sandbox_pickup_finance_invalid_filter")
+        assert_rejected(accountant, read, (None, 21), "22023", "sandbox_pickup_finance_invalid_filter")
+        assert_rejected(accountant, "SELECT * FROM marketplace.sandbox_settlement_review", (), "42501")
+        rows, = accountant.execute(read, (None, 10)).fetchone()
+        assert len(rows) == 2 and {row["direction"] for row in rows} == {"CITY_FRANCHISE", "GAON_SAATHI"}
+        for row in rows:
+            assert row["reconciliation_status"] == "MATCHED"
+            assert row["captured_minor"] - row["refunded_minor"] == row["ledger_net_minor"] == row["statement_net_minor"]
+            assert not {"customer_id", "proof_sha256", "statement_line_reference", "payment_id"} & row.keys()
+        city, = (row for row in rows if row["direction"] == "CITY_FRANCHISE")
+        assert city["order_id"] == str(order)
+        assert accountant.execute(read, ("CITY_FRANCHISE", 1)).fetchone() == ([city],)
+        db.execute("UPDATE marketplace.platform_roles SET revoked_at=clock_timestamp() WHERE user_id=%s AND platform_role='FINANCE'", (finance,))
+        try:
+            assert_rejected(accountant, read, (None, 10), "42501", "sandbox_pickup_finance_role_required")
+        finally:
+            db.execute("UPDATE marketplace.platform_roles SET revoked_at=NULL WHERE user_id=%s AND platform_role='FINANCE'", (finance,))
+        assert db.execute(counts).fetchone() == before
+        with db.transaction(force_rollback=True):
+            outcome, = db.execute("""SELECT result FROM marketplace.reconcile_sandbox_settlement_line(
+                    %s,%s,'GRAMSETU_SANDBOX:finance-read-fixture',clock_timestamp(),%s,%s,%s,%s,'INR')""",
+                (payment, reference, "d"*64, city["captured_minor"], city["refunded_minor"], city["ledger_net_minor"] + 1)).fetchone()
+            assert outcome == "AMOUNT_MISMATCH"
+            db.execute("SET LOCAL ROLE authenticated")
+            db.execute("SELECT set_config('request.jwt.claim.sub',%s,true)", (str(finance),))
+            changed, = db.execute(read, ("CITY_FRANCHISE", 1)).fetchone()
+            assert changed[0]["reconciliation_status"] == "AMOUNT_MISMATCH"
+    assert db.execute(counts).fetchone() == before
+    print("PASS: synthetic city and village Finance review is scoped, read-only and distinguishes statement mismatch")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -3876,6 +3928,8 @@ def main():
         db.execute((DB_FILES / "proposed" / "0054_franchise_sandbox_pickup_returns.sql").read_text(encoding="utf-8"))
         exercise_franchise_pickup_return(db, connect)
         db.execute((DB_FILES / "proposed" / "0055_franchise_sandbox_return_work_queue.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0056_sandbox_pickup_finance_review.sql").read_text(encoding="utf-8"))
+        exercise_sandbox_pickup_finance_review(db, connect)
 
 
 if __name__ == "__main__":

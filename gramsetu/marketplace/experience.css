@@ -2109,3 +2109,8 @@
 [data-gs-franchise-return-work] label { display: block; margin-block-end: 8px; }
 [data-gs-franchise-return-work] input { display: block; max-width: 100%; min-width: 0; }
 [data-gs-franchise-return-work] section + section { margin-block-start: 16px; }
+
+[data-gs-pickup-finance] dd { margin: 0 0 8px; overflow-wrap: anywhere; }
+[data-gs-pickup-finance] dl { display: grid; gap: 4px; }
+[data-gs-pickup-finance] section + section { margin-block-start: 16px; }
+[data-gs-pickup-finance] select { max-width: 100%; }
