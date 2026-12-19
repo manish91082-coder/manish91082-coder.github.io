@@ -44,6 +44,12 @@ Proposed migration `0062` requires a verified handling policy, verified packagin
 
 On predecessor `e1b4aa4c889eedabfea29f4686e3ab0f097c5df9`, 276 Chromium and six WebKit tests passed, Database QA restored 773 rows across 106 tables, and the 70 image review outputs retained zero rights clearance and zero public publication. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50500900104) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50500900071) · [Image review](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50500900141)
 
+### M2 current origin evidence and seller compliance
+
+Proposals `0063` and `0064` restrict public catalogue offers to the listing’s exact origin claim with current accepted evidence and a matching verified MP site. A public claim never includes its private evidence object. Every recorded compliance type requires a currently effective review for the same seller and SKU. A current renewal may satisfy an expired date on an earlier accepted record of the same type. A pending review still withholds that seller’s offer. The disposable suite covers these rules together with the earlier lot and route gates. Both proposals await hosted rollout approval.
+
+On predecessor `34767cd6366fcb321f20de8f12a10ba75f880d4b`, Browser QA passed 276 Chromium and six WebKit tests, Database QA recovered 773 synthetic rows across 106 tables, and the 70 image review outputs retained zero rights clearance and zero public publication. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50502448930) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50502448897) · [Image review](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50502448906)
+
 ### M2 discovery review queue
 
 On previous branch head `50b594aa94b5eeb88da55536000e77bf8709ef53` the [204 Chromium and six WebKit browser tests](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209625) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209631) passed. Vercel deployment `dpl_JCvFk5nSNP3YSjfe1jfYMYg88w3G` was READY at that SHA and served the registration isolation patch. This workstream changes offline scripts and continuity only.

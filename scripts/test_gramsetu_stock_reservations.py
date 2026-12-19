@@ -4082,11 +4082,15 @@ def seed_gated_catalogue_sku(db, code, family=None, *, verified_handling=True):
     return product
 
 
-def seed_gated_catalogue_claim(db, seller, site, product, activity):
+def seed_gated_catalogue_claim(db, seller, site, product, activity, *, accepted_evidence=True):
     claim, = db.execute("""INSERT INTO marketplace.origin_claims
         (organisation_id,producer_site_id,product_sku_id,activity_claim,village,district,claim_status)
         VALUES (%s,%s,%s,%s,'Synthetic village','Ujjain','VERIFIED') RETURNING id""",
                        (seller, site, product, activity)).fetchone()
+    if accepted_evidence:
+        db.execute("""INSERT INTO marketplace.origin_evidence
+            (origin_claim_id,evidence_type,private_object_key,evidence_status)
+            VALUES (%s,'FIXTURE','synthetic-origin-evidence','ACCEPTED')""", (claim,))
     return claim
 
 
@@ -4369,6 +4373,110 @@ def exercise_public_catalogue_lot_and_route_readiness(db):
     print("PASS: one canonical SKU filters unusable lots and routes and follows last-unit reservation and release")
 
 
+def exercise_public_catalogue_current_origin_evidence(db):
+    with db.transaction(force_rollback=True):
+        code = "TEST-CURRENT-ORIGIN-EVIDENCE"
+        seller, site, location = seed_gated_catalogue_seller(db, "Synthetic current evidence seller")
+        product = seed_gated_catalogue_sku(db, code)
+        packed = seed_gated_catalogue_claim(db, seller, site, product, "PACKED", accepted_evidence=False)
+        sibling = seed_gated_catalogue_claim(db, seller, site, product, "MADE", accepted_evidence=False)
+        seed_gated_catalogue_offer(db, seller, location, product, packed, code)
+        db.execute("""INSERT INTO marketplace.product_compliance_records
+            (product_sku_id,organisation_id,compliance_type,review_status)
+            VALUES (%s,%s,'FIXTURE_ONLY','NOT_APPLICABLE_REVIEWED')""", (product, seller))
+
+        def visible():
+            with db.transaction():
+                db.execute("SET LOCAL ROLE anonymous")
+                rows = db.execute("""SELECT sku_code, verified_origin_activity
+                    FROM marketplace.public_catalogue WHERE sku_code=%s""", (code,)).fetchall()
+                db.execute("RESET ROLE")
+            return rows
+
+        expected = [(code, "PACKED")]
+        assert visible() == []
+
+        # Accepted proof for a different activity does not qualify the listing's claim.
+        insert_proof = """INSERT INTO marketplace.origin_evidence
+            (origin_claim_id,evidence_type,private_object_key,evidence_status)
+            VALUES (%s,'FIXTURE',%s,%s) RETURNING id"""
+        db.execute(insert_proof, (sibling, "synthetic-sibling-proof", "ACCEPTED"))
+        db.execute(insert_proof, (packed, None, "ACCEPTED"))
+        proof, = db.execute(insert_proof, (packed, "synthetic-packing-proof", "SUBMITTED")).fetchone()
+        assert visible() == []
+        db.execute("UPDATE marketplace.origin_evidence SET evidence_status='ACCEPTED' WHERE id=%s", (proof,))
+        assert visible() == expected
+        assert db.execute("""SELECT has_table_privilege('anonymous','marketplace.origin_evidence','SELECT')""").fetchone() == (False,)
+        db.execute("""UPDATE marketplace.origin_evidence
+            SET issued_on=(statement_timestamp() AT TIME ZONE 'Asia/Kolkata')::date + 1 WHERE id=%s""", (proof,))
+        assert visible() == []
+        db.execute("""UPDATE marketplace.origin_evidence
+            SET issued_on=NULL, expires_on=(statement_timestamp() AT TIME ZONE 'Asia/Kolkata')::date - 1
+            WHERE id=%s""", (proof,))
+        assert visible() == []
+        db.execute("UPDATE marketplace.origin_evidence SET expires_on=NULL WHERE id=%s", (proof,))
+        assert visible() == expected
+
+        db.execute("UPDATE marketplace.producer_sites SET state='Rajasthan' WHERE id=%s", (site,))
+        assert visible() == []
+        db.execute("UPDATE marketplace.producer_sites SET state='Madhya Pradesh', district='Indore' WHERE id=%s", (site,))
+        assert visible() == []
+        db.execute("UPDATE marketplace.producer_sites SET district='Ujjain', village='Different village' WHERE id=%s", (site,))
+        assert visible() == []
+        db.execute("UPDATE marketplace.producer_sites SET village=' Synthetic village ' WHERE id=%s", (site,))
+        assert visible() == expected
+
+        db.execute("UPDATE marketplace.origin_evidence SET evidence_status='REJECTED' WHERE id=%s", (proof,))
+        assert visible() == []
+        assert db.execute("""SELECT quantity_available FROM marketplace.inventory_lots
+            WHERE organisation_id=%s AND product_sku_id=%s""", (seller, product)).fetchall() == [(1,)]
+    print("PASS: public offer requires current evidence for the exact claim and verified MP site")
+
+
+def exercise_public_catalogue_current_seller_compliance(db):
+    with db.transaction(force_rollback=True):
+        code = "TEST-COMPLIANCE-VALIDITY"
+        product = seed_gated_catalogue_sku(db, code)
+        names = ["Synthetic validity Alpha", "Synthetic validity Beta"]
+        first, second = (seed_gated_catalogue_seller(db, name) for name in names)
+        insert = """INSERT INTO marketplace.product_compliance_records
+            (product_sku_id,organisation_id,compliance_type,review_status)
+            VALUES (%s,%s,%s,'ACCEPTED') RETURNING id"""
+        for seller, site, location in (first, second):
+            claim = seed_gated_catalogue_claim(db, seller, site, product, "MADE")
+            seed_gated_catalogue_offer(db, seller, location, product, claim, code)
+            db.execute(insert, (product, seller, "FIXTURE_LABEL"))
+        permit, = db.execute(insert, (product, first[0], "FIXTURE_CERTIFICATE")).fetchone()
+
+        def seller_names():
+            with db.transaction():
+                db.execute("SET LOCAL ROLE anonymous")
+                rows = db.execute("""SELECT seller_name FROM marketplace.public_catalogue
+                    WHERE sku_code=%s ORDER BY seller_name""", (code,)).fetchall()
+                db.execute("RESET ROLE")
+            return [row[0] for row in rows]
+
+        assert seller_names() == names
+        db.execute("""UPDATE marketplace.product_compliance_records
+            SET valid_until=(statement_timestamp() AT TIME ZONE 'Asia/Kolkata')::date - 1 WHERE id=%s""", (permit,))
+        assert seller_names() == names[1:]
+        renewal, = db.execute(insert, (product, first[0], "FIXTURE_CERTIFICATE")).fetchone()
+        db.execute("""UPDATE marketplace.product_compliance_records
+            SET valid_from=(statement_timestamp() AT TIME ZONE 'Asia/Kolkata')::date + 1 WHERE id=%s""", (renewal,))
+        assert seller_names() == names[1:]
+        db.execute("""UPDATE marketplace.product_compliance_records
+            SET valid_from=(statement_timestamp() AT TIME ZONE 'Asia/Kolkata')::date,
+                valid_until=(statement_timestamp() AT TIME ZONE 'Asia/Kolkata')::date
+            WHERE id=%s""", (renewal,))
+        assert seller_names() == names
+        db.execute("UPDATE marketplace.product_compliance_records SET review_status='PENDING' WHERE id=%s", (renewal,))
+        assert seller_names() == names[1:]
+        assert db.execute("SELECT count(*) FROM marketplace.product_skus WHERE sku_code=%s", (code,)).fetchone() == (1,)
+        assert db.execute("""SELECT quantity_available FROM marketplace.inventory_lots
+            WHERE product_sku_id=%s ORDER BY quantity_available""", (product,)).fetchall() == [(1,), (1,)]
+    print("PASS: current compliance dates and renewals apply per seller and required recorded type")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -4499,10 +4607,14 @@ def main():
         db.execute((DB_FILES / "proposed" / "0060_public_catalogue_seller_compliance.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0061_public_catalogue_verified_stock_route.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0062_public_catalogue_lot_and_route_readiness.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0063_public_catalogue_current_origin_evidence.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0064_public_catalogue_current_seller_compliance.sql").read_text(encoding="utf-8"))
         exercise_public_catalogue_exact_origin(db)
         exercise_public_catalogue_seller_compliance(db)
         exercise_public_catalogue_stock_route(db)
         exercise_public_catalogue_lot_and_route_readiness(db)
+        exercise_public_catalogue_current_origin_evidence(db)
+        exercise_public_catalogue_current_seller_compliance(db)
 
 
 if __name__ == "__main__":
