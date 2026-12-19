@@ -217,6 +217,12 @@ The [proposed queue and handoff](marketplace/db/proposed/0040_return_custody_sup
 
 The [proposed read](marketplace/db/proposed/0042_closed_return_custody_reconciliation.sql) lets Operations look up the exact closed Support ticket. It ties the immutable closure event to the original return receipt, discrepancy and recorded adjustment on the original lot. It reports whether quantities and the adjustment count match without treating ticket closure as financial or restock approval. The Hindi loopback view clears case details on account switch. The hosted workflow remains pending. [QA report](marketplace/QA-REPORT.md#v22-closed-return-custody-reconciliation)
 
+### M5/M6 Two-direction pickup rehearsal
+
+The [disposable regression](../scripts/test_gramsetu_stock_reservations.py) follows one city-store pickup and one eligible Gaon Saathi supplies pickup along the same order IDs through stock reservation, handover, dispatch, partial quarantine receipt and a synthetic refund. The village case uses the consented notebook draft's customer, operator, approved site and quantity. The test seeds the order from those details because converting consent to checkout is open. It also supplies test-only order transitions and finance confirmation after the synthetic handover. There is no provider or outbound call.
+
+Both stock and financial records reconcile to their quantities and minor-unit amounts. The payment assessor currently accepts active delivery-slot holds and sends both valid pickup plans to review suspense. The correct statement amount leaves these cases at CAPTURE_REVIEW. A wrong net is flagged as AMOUNT_MISMATCH. Next, cover private pickup-hold readiness in the sandbox capture assessment without changing order status or real finance. Hosted evidence remains pending. [QA report](marketplace/QA-REPORT.md#v22-two-direction-pickup-rehearsal)
+
 ### M6 inventory transfer custody
 
 The [proposed transfer workflow](marketplace/db/proposed/0021_inventory_transfer_custody.sql) authorizes an explicit owner, SKU and site pair for ambient handling. A site-scoped dispatcher removes stock from the locked source lot and records custody in transit. A site-scoped receiver checks the full quantity before recording the destination lot. The same owner, SKU and source dates travel with the lot. Intake after a source recall goes to quarantine. A recorded recall or expiry also propagates to previously received descendant lots.

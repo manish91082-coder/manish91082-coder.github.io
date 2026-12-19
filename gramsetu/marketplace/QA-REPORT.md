@@ -1,3 +1,9 @@
+## v2.2 Two-direction pickup rehearsal
+
+Two disposable PostgreSQL orders linked the city store and consented Gaon Saathi supplies pickup paths to physical dispatch, one-unit quarantine returns and sandbox refunds. Exact handover, receipt, refund and settlement replays produced no duplicates. Seller-owned quarantine kept the returned stock unavailable. Capture and refund postings balanced, and the clearing account net matched each synthetic statement. Incorrect net amounts were flagged. Both pickup payments remained in review suspense because the payment assessor currently requires delivery-slot holds. Fixture-only order creation, approval and delivery transitions bridged integration gaps. The rehearsal produced no provider, payout, or outbound activity.
+
+---
+
 ## v2.2 Closed return custody reconciliation
 
 Disposable PostgreSQL and restored PostgREST verified exact ticket lookup, Operations permissions, no reconciliation on an open or resolved ticket, and the original receipt's match against the immutable discrepancy adjustment. An extra synthetic adjustment returned a mismatch and was rolled back. Desktop and mobile-emulated Chromium verified keyboard submission, invalid and unknown IDs, mismatch display, denial, and ignoring a late response after account switch. No stock, refund, restock or outbound write is made by the lookup.

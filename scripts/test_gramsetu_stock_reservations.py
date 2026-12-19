@@ -2744,6 +2744,151 @@ def exercise_return_custody_support_handoff(db, connect):
     print("PASS: custody exception queue, one redacted Support handoff, reassignment scope and unchanged commercial state")
 
 
+def exercise_two_direction_pickup_rehearsal(db):
+    """Join each sandbox pickup, its return and its finance entries by the same order."""
+    seller, city_sku, city_listing, city_customer = db.execute("""
+        SELECT o.seller_organisation_id,line.product_sku_id,line.seller_listing_id,o.customer_profile_id
+          FROM marketplace.orders o JOIN marketplace.order_lines line ON line.order_id=o.id
+         WHERE o.order_number='TEST-4'
+    """).fetchone()
+    city_site, city_partner, city_operator = db.execute("""
+        SELECT plan.pickup_location_id,assignment.partner_profile_id,handover.operator_user_id
+          FROM marketplace.assisted_pickup_handovers handover
+          JOIN marketplace.assisted_pickup_plans plan USING (stock_reservation_id)
+          JOIN marketplace.partner_assignments assignment ON assignment.id=plan.pickup_assignment_id
+          JOIN marketplace.orders o ON o.id=assignment.order_id
+         WHERE o.order_number='PICKUP-VALID'
+    """).fetchone()
+    village_site, village_partner, village_operator, village_user, village_quantity = db.execute("""
+        SELECT approval.site_location_id,area.partner_profile_id,draft.operator_user_id,
+               draft.customer_user_id,draft.quantity
+          FROM marketplace.gaon_saathi_assisted_drafts draft
+          JOIN marketplace.gaon_saathi_request_approvals approval ON approval.id=draft.approval_id
+          JOIN marketplace.service_areas area ON area.id=approval.service_area_id
+          JOIN marketplace.consent_records consent ON consent.id=draft.consent_record_id
+         WHERE draft.item_code='school-notebooks' AND consent.consent_state='GRANTED'
+    """).fetchone()
+
+    def insert(query, values):
+        return db.execute(query + " RETURNING id", values).fetchone()[0]
+
+    village_customer = insert("INSERT INTO marketplace.customer_profiles (user_id) VALUES (%s)", (village_user,))
+    village_sku = insert("""INSERT INTO marketplace.product_skus (sku_code,product_name,category_code,product_status)
+        VALUES ('REHEARSAL-NOTEBOOK','Synthetic school notebooks','GENERAL','ACTIVE')""", ())
+    village_origin = insert("""INSERT INTO marketplace.origin_claims
+        (organisation_id,producer_site_id,product_sku_id,activity_claim,village,district)
+        SELECT claim.organisation_id,claim.producer_site_id,%s,'PACKED',claim.village,claim.district
+          FROM marketplace.origin_claims claim JOIN marketplace.seller_listings listing ON listing.origin_claim_id=claim.id
+         WHERE listing.id=%s""", (village_sku,city_listing))
+    village_listing = insert("""INSERT INTO marketplace.seller_listings
+        (organisation_id,product_sku_id,origin_claim_id,listing_status,unit_price)
+        VALUES (%s,%s,%s,'PUBLISHED',12)""", (seller,village_sku,village_origin))
+    db.execute("""INSERT INTO marketplace.fulfilment_handling_policies
+        VALUES (%s,'AMBIENT',false,'VERIFIED')""", (village_sku,))
+    approval = insert("""INSERT INTO marketplace.partner_pickup_site_approvals
+        (seller_organisation_id,product_sku_id,pickup_location_id,pickup_partner_id,approval_status)
+        VALUES (%s,%s,%s,%s,'VERIFIED')""", (seller,village_sku,village_site,village_partner))
+    slot = insert("""INSERT INTO marketplace.assisted_pickup_slots
+        (pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
+        VALUES (%s,clock_timestamp()-interval '2 min',clock_timestamp()+interval '30 min',%s,%s)
+        """, (village_site,village_quantity,village_quantity))
+
+    outbox = db.execute("SELECT count(*) FROM marketplace.outbox_events").fetchone()
+    for label, customer, sku, listing, site, partner, operator, quantity, site_approval, pickup_slot in (
+        ("rehearsal-city",city_customer,city_sku,city_listing,city_site,city_partner,city_operator,2,None,None),
+        ("rehearsal-gaon",village_customer,village_sku,village_listing,village_site,village_partner,
+         village_operator,village_quantity,approval,slot),
+    ):
+        proof = uuid4().hex * 2
+        deadline = datetime.now(timezone.utc) + timedelta(minutes=10)
+        amount = quantity * 12
+        # These inserts represent checkout and an accepted pickup assignment, which do not have an integrated entry point.
+        order = insert("""INSERT INTO marketplace.orders (order_number,customer_profile_id,seller_organisation_id,
+            order_status,delivery_address_snapshot,subtotal,grand_total,idempotency_key)
+            VALUES (%s,%s,%s,'PAYMENT_PENDING','{}',%s,%s,%s)""", (label,customer,seller,amount,amount,label))
+        line = insert("""INSERT INTO marketplace.order_lines (order_id,product_sku_id,seller_listing_id,
+            product_name_snapshot,sku_code_snapshot,quantity,unit_price_snapshot,line_total)
+            SELECT %s,id,%s,product_name,sku_code,%s,12,%s FROM marketplace.product_skus WHERE id=%s
+            """, (order,listing,quantity,amount,sku))
+        lot = insert("""INSERT INTO marketplace.inventory_lots
+            (organisation_id,product_sku_id,inventory_location_id,lot_code,lot_status,quantity_received,quantity_available,expires_on)
+            VALUES (%s,%s,%s,%s,'AVAILABLE',%s,%s,current_date+30)""", (seller,sku,site,label,quantity,quantity))
+        assignment = insert("""INSERT INTO marketplace.partner_assignments
+            (partner_profile_id,order_id,assignment_type,assignment_status)
+            VALUES (%s,%s,'PICKUP','ACCEPTED')""", (partner,order))
+        if site_approval:
+            hold, *_ = db.execute("SELECT * FROM marketplace.allocate_partner_pickup(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+                (line,lot,site_approval,assignment,site,operator,proof,deadline,10,pickup_slot)).fetchone()
+        else:
+            hold, *_ = db.execute(RESERVE, (line,lot,10)).fetchone()
+            db.execute("""INSERT INTO marketplace.assisted_pickup_plans (stock_reservation_id,pickup_assignment_id,
+                pickup_location_id,customer_profile_id,proof_sha256,proof_expires_at)
+                VALUES (%s,%s,%s,%s,%s,%s)""", (hold,assignment,site,customer,proof,deadline))
+
+        payment = insert("""INSERT INTO marketplace.payments
+            (order_id,payment_provider,provider_payment_reference,amount,payment_status,idempotency_key)
+            VALUES (%s,'GRAMSETU_SANDBOX',%s,%s,'PENDING',%s)""", (order,label,amount,label))
+        event, assessment = db.execute("""SELECT payment_event_id,disposition
+              FROM marketplace.record_verified_sandbox_payment_event(%s,%s,%s,'CAPTURED',%s,%s,'INR',%s)""",
+              (payment,label,label,datetime.now(timezone.utc),amount*100,proof)).fetchone()
+        # Payment assessment currently understands delivery-slot holds only. Do not promote this capture out of suspense.
+        assert assessment == "CAPTURE_WITHOUT_ACTIVE_HOLDS"
+        assert db.execute("SELECT credit_account FROM marketplace.post_sandbox_capture_journal(%s)", (event,)).fetchone() == (
+            "PAYMENT_REVIEW_SUSPENSE",)
+        assert db.execute("SELECT order_status FROM marketplace.orders WHERE id=%s", (order,)).fetchone() == ("PAYMENT_PENDING",)
+
+        # Fixture-only transitions. Handover records physical dispatch, while order/assignment state is a separate workflow.
+        db.execute("UPDATE marketplace.orders SET order_status='PACKED' WHERE id=%s", (order,))
+        handover = (uuid4(),hold,site,customer,operator,proof)
+        complete = "SELECT * FROM marketplace.complete_assisted_pickup(%s,%s,%s,%s,%s,%s)"
+        assert db.execute(complete,handover).fetchone() == db.execute(complete,handover).fetchone()
+        dispatch, = db.execute("""SELECT id FROM marketplace.inventory_movements WHERE inventory_lot_id=%s
+            AND movement_type='DISPATCH' AND reference_type='ORDER_LINE' AND reference_id=%s AND quantity_delta=-%s
+            """, (lot,line,quantity)).fetchone()
+        db.execute("UPDATE marketplace.orders SET order_status='DELIVERED' WHERE id=%s", (order,))
+        db.execute("""UPDATE marketplace.partner_assignments SET assignment_status='COMPLETED',completed_at=clock_timestamp()
+            WHERE id=%s""", (assignment,))
+        return_id = insert("""INSERT INTO marketplace.returns
+            (order_id,order_line_id,customer_profile_id,return_reason,return_status,approved_receipt_quantity,
+             approved_receipt_assignment_id,approved_receipt_location_id)
+            VALUES (%s,%s,%s,'Synthetic one-unit return','APPROVED',1,%s,%s)""", (order,line,customer,assignment,site))
+        receive = "SELECT quarantine_lot_id FROM marketplace.receive_return_into_quarantine(%s,%s,%s,%s,1,%s)"
+        receipt_args = (return_id,dispatch,assignment,site,proof)
+        returned, = db.execute(receive,receipt_args).fetchone()
+        assert db.execute(receive,receipt_args).fetchone() == (returned,)
+        assert db.execute("""SELECT organisation_id,product_sku_id,quantity_received,quantity_available,lot_status
+            FROM marketplace.inventory_lots WHERE id=%s""", (returned,)).fetchone() == (seller,sku,1,0,"QUARANTINE")
+        assert db.execute("""SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s""", (lot,)).fetchone() == (0,)
+
+        # A separate sandbox finance fixture supplies an approved refund outcome for the same order and payment.
+        provider_ref = f"GRAMSETU_SANDBOX:{label}"
+        refund = insert("""INSERT INTO marketplace.refunds (payment_id,order_id,amount,refund_status,
+            provider_refund_reference,idempotency_key) VALUES (%s,%s,12,'PROCESSING',%s,%s)""", (payment,order,provider_ref,label))
+        refund_args = (refund,provider_ref,f"GRAMSETU_SANDBOX:event-{label}",proof,1200,"INR")
+        refund_query = "SELECT capture_event_id,amount_minor FROM marketplace.record_verified_sandbox_refund(%s,%s,%s,%s,%s,%s)"
+        assert db.execute(refund_query,refund_args).fetchone() == (event,1200)
+        assert db.execute(refund_query,refund_args).fetchone() == (event,1200)
+        cutoff, = db.execute("SELECT clock_timestamp()").fetchone()
+        settle = "SELECT result,ledger_refund_minor FROM marketplace.reconcile_sandbox_settlement_line(%s,%s,%s,%s,%s,%s,%s,%s,%s)"
+        mismatch = (payment,label,f"{provider_ref}-wrong-net",cutoff,proof,amount*100,1200,1,"INR")
+        assert db.execute(settle,mismatch).fetchone() == ("AMOUNT_MISMATCH",1200)
+        cutoff, = db.execute("SELECT clock_timestamp()").fetchone()
+        statement = (payment,label,provider_ref,cutoff,proof,amount*100,1200,(amount-12)*100,"INR")
+        assert db.execute(settle,statement).fetchone() == ("CAPTURE_REVIEW",1200)
+        assert db.execute(settle,statement).fetchone() == ("CAPTURE_REVIEW",1200)
+        assert db.execute("SELECT current_result FROM marketplace.sandbox_settlement_review WHERE payment_id=%s",
+            (payment,)).fetchone() == ("CAPTURE_REVIEW",)
+        assert db.execute("""SELECT sum(CASE side WHEN 'DEBIT' THEN amount_minor ELSE -amount_minor END),
+            sum(CASE WHEN account='PSP_CLEARING' THEN CASE side WHEN 'DEBIT' THEN amount_minor ELSE -amount_minor END ELSE 0 END)
+            FROM (
+              SELECT account,side,amount_minor FROM marketplace.sandbox_capture_postings WHERE payment_id=%s
+              UNION ALL
+              SELECT account,side,amount_minor FROM marketplace.sandbox_refund_postings WHERE payment_id=%s
+            ) postings""", (payment,payment)).fetchone() == (0,(amount-12)*100)
+        print(f"PASS: {label} pickup, dispatch, quarantine return and balanced sandbox cash facts on one order; capture remains in review")
+    assert db.execute("SELECT count(*) FROM marketplace.outbox_events").fetchone() == outbox
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -2838,6 +2983,7 @@ def main():
         db.execute((DB_FILES / "proposed" / "0041_return_custody_support_roster.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0042_closed_return_custody_reconciliation.sql").read_text(encoding="utf-8"))
         exercise_return_custody_support_handoff(db, connect)
+        exercise_two_direction_pickup_rehearsal(db)
 
 
 if __name__ == "__main__":
