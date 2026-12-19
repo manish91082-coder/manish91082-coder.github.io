@@ -5913,3 +5913,80 @@ test("pickup Finance keeps both directions distinct and clears amounts on accoun
   await expect(panel.getByText(city.order_id, { exact: true })).toHaveCount(0);
   await expect(panel.getByText("₹16.50", { exact: true })).toHaveCount(0);
 });
+
+test("pickup Finance acknowledges only the current mismatch and verifies a newer matching statement", async ({ page }) => {
+  const row = {
+    direction: "CITY_FRANCHISE", order_id: "bb1b2551-6831-49df-8fd2-a1f748206612",
+    currency: "INR", captured_minor: 2800, refunded_minor: 1200, ledger_net_minor: 1600,
+    statement_net_minor: 1700, statement_currency: "INR",
+    statement_cutoff: "2026-12-19T10:00:00.000Z", reconciliation_status: "AMOUNT_MISMATCH"
+  };
+  let finance = true;
+  const events = [];
+  const writes = [];
+  await page.route("**/__pickup_finance_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    const params = route.request().postDataJSON();
+    if (!finance) return route.fulfill({ status: 403, json: { code: "42501" } });
+    if (name === "list_sandbox_pickup_finance_review") return route.fulfill({ json: [row] });
+    expect(params.p_order_id).toBe(row.order_id);
+    if (name === "list_sandbox_pickup_finance_review_events") return route.fulfill({ json: events });
+    expect(name).toBe("record_sandbox_pickup_finance_review");
+    writes.push(params);
+    if (writes.length === 1) {
+      row.statement_cutoff = "2026-12-19T10:05:00.000Z";
+      return route.fulfill({ status: 500, json: { code: "55000" } });
+    }
+    expect(params.p_statement_cutoff).toBe(row.statement_cutoff);
+    if (writes.length === 2) {
+      expect(params.p_action).toBe("ACKNOWLEDGE_MISMATCH");
+      events.unshift({ event_id: params.p_event_id, action: params.p_action, acknowledgement_id: null,
+        statement_cutoff: params.p_statement_cutoff, statement_result: "AMOUNT_MISMATCH" });
+      return route.abort("failed");
+    }
+    if (params.p_action === "VERIFY_MATCH") {
+      events.unshift({ event_id: params.p_event_id, action: params.p_action,
+        acknowledgement_id: params.p_acknowledgement_id,
+        statement_cutoff: params.p_statement_cutoff, statement_result: "MATCHED" });
+    }
+    return route.fulfill({ json: params.p_event_id });
+  });
+
+  await page.goto("./?gs_pickup_finance=fixture#/workspace/ops/finance");
+  const panel = page.locator("[data-gs-pickup-finance]");
+  const review = panel.getByRole("button", { name: "मिलान समीक्षा देखें" });
+  const ack = panel.getByRole("button", { name: "अंतर देख लिया" });
+  const verify = panel.getByRole("button", { name: "सुधरा मिलान जाँच लिया" });
+  await expect(review).toBeEnabled();
+  await review.press("Enter");
+  await expect(ack).toBeEnabled();
+  await ack.press("Enter");
+  await expect(panel.getByText("स्टेटमेंट या समीक्षा बदल गई। नया हिसाब देखें।")).toBeVisible();
+  await review.press("Enter");
+  await expect(ack).toBeEnabled();
+  await ack.press("Enter");
+  await expect(panel.getByText("जवाब नहीं मिला। फिर कोशिश करें।")).toBeVisible();
+  await ack.press("Enter");
+  await expect(panel.getByText("अंतर देखा गया।", { exact: true })).toBeVisible();
+  expect(writes[1]).toEqual(writes[2]);
+  expect(writes[0].p_event_id).not.toBe(writes[1].p_event_id);
+  await expect(verify).toHaveCount(0);
+
+  row.statement_cutoff = "2026-12-19T10:10:00.000Z";
+  row.reconciliation_status = "MATCHED";
+  row.statement_net_minor = row.ledger_net_minor;
+  await panel.getByRole("button", { name: "हिसाब फिर देखें" }).press("Enter");
+  await expect(panel.getByText("हिसाब मिला", { exact: true })).toBeVisible();
+  await review.press("Enter");
+  await expect(verify).toBeEnabled();
+  await verify.press("Enter");
+  await expect(panel.getByText("सुधरा मिलान जाँचा गया।", { exact: true })).toBeVisible();
+  expect(writes).toHaveLength(4);
+  expect(writes[3].p_acknowledgement_id).toBe(writes[1].p_event_id);
+
+  finance = false;
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(panel.getByRole("status")).toContainText("फ़ाइनेंस की अनुमति चाहिए");
+  await expect(panel.getByText(row.order_id, { exact: true })).toHaveCount(0);
+  await expect(panel.getByText("सुधरा मिलान जाँचा गया", { exact: false })).toHaveCount(0);
+});

@@ -40,6 +40,8 @@ export function mountPickupFinanceFixture(panel) {
   const refresh = panel.querySelector("button");
   const list = panel.querySelector("[data-pickup-finance-entries]");
   let request = 0;
+  const attempts = new Map();
+  const rpc = (name,args) => callFixtureRpc(flag,"__pickup_finance_fixture__",name,args);
 
   async function load() {
     const current = ++request;
@@ -47,7 +49,7 @@ export function mountPickupFinanceFixture(panel) {
     list.replaceChildren();
     status.textContent = "हिसाब देखा जा रहा है।";
     try {
-      const rows = await callFixtureRpc(flag,"__pickup_finance_fixture__","list_sandbox_pickup_finance_review", {
+      const rows = await rpc("list_sandbox_pickup_finance_review", {
         p_direction:scope,p_limit:10
       });
       if (!panel.isConnected || current !== request) return;
@@ -94,7 +96,104 @@ export function mountPickupFinanceFixture(panel) {
       details.append(key,valueNode);
     }
     card.append(title,details);
+    addReview(card,row);
     return card;
+  }
+
+  function addReview(card,row) {
+    const reveal = document.createElement("button");
+    reveal.type = "button";
+    reveal.className = "gs-action";
+    reveal.textContent = "मिलान समीक्षा देखें";
+    const review = document.createElement("div");
+    const notice = document.createElement("p");
+    notice.setAttribute("role","status");
+    card.append(reveal,review,notice);
+    const captions = {ACKNOWLEDGE_MISMATCH:"अंतर देखा गया",VERIFY_MATCH:"सुधरा मिलान जाँचा गया"};
+
+    async function display() {
+      const history = await rpc("list_sandbox_pickup_finance_review_events",{p_order_id:row.order_id,p_limit:10});
+      if (!card.isConnected) return;
+      if (!Array.isArray(history) || history.length > 10 || history.some(event =>
+        !uuid.test(event.event_id) || !Object.hasOwn(captions,event.action) ||
+        typeof event.statement_cutoff !== "string" || !Number.isFinite(Date.parse(event.statement_cutoff)) ||
+        (event.acknowledgement_id !== null && !uuid.test(event.acknowledgement_id))
+      )) throw new Error("Invalid review history");
+      const historyList = document.createElement("ul");
+      for (const event of history) {
+        const item = document.createElement("li");
+        item.textContent = `${captions[event.action]} · ${time.format(new Date(event.statement_cutoff))}`;
+        historyList.append(item);
+      }
+      review.replaceChildren(historyList);
+      if (!history.length) {
+        const empty = document.createElement("p");
+        empty.textContent = "अभी कोई समीक्षा दर्ज नहीं है।";
+        review.append(empty);
+      }
+      if (["AMOUNT_MISMATCH","CURRENCY_MISMATCH"].includes(row.reconciliation_status) && row.statement_cutoff &&
+          !history.some(event => event.action === "ACKNOWLEDGE_MISMATCH" && event.statement_cutoff === row.statement_cutoff)) {
+        addAction("ACKNOWLEDGE_MISMATCH","अंतर देख लिया",null);
+      }
+      const verified = new Set(history.map(event => event.acknowledgement_id));
+      if (row.reconciliation_status === "MATCHED" && row.statement_cutoff) {
+        const candidate = history.find(event => event.action === "ACKNOWLEDGE_MISMATCH" && !verified.has(event.event_id) &&
+          Date.parse(event.statement_cutoff) < Date.parse(row.statement_cutoff));
+        if (candidate) addAction("VERIFY_MATCH","सुधरा मिलान जाँच लिया",candidate.event_id);
+      }
+    }
+
+    function addAction(action,label,acknowledgement) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "gs-action primary";
+      button.textContent = label;
+      button.addEventListener("click", async () => {
+        button.disabled = true;
+        const identity = JSON.stringify([row.order_id,action,row.statement_cutoff,acknowledgement]);
+        if (!attempts.has(identity)) attempts.set(identity,crypto.randomUUID());
+        const event = attempts.get(identity);
+        try {
+          const saved = await rpc("record_sandbox_pickup_finance_review",{
+            p_order_id:row.order_id,p_event_id:event,p_action:action,
+            p_statement_cutoff:row.statement_cutoff,p_acknowledgement_id:acknowledgement
+          });
+          if (!card.isConnected) return;
+          if (saved !== event) throw new Error("Unexpected review reference");
+          await display();
+          if (!card.isConnected) return;
+          attempts.delete(identity);
+          notice.textContent = captions[action] + "।";
+          reveal.focus();
+        } catch (error) {
+          if (!card.isConnected) return;
+          if (error.code === "55000" || error.code === "22023") {
+            await load();
+            if (panel.isConnected) status.textContent = "स्टेटमेंट या समीक्षा बदल गई। नया हिसाब देखें।";
+          } else if (error.status === 401 || error.status === 403) {
+            await load();
+          } else {
+            notice.textContent = "जवाब नहीं मिला। फिर कोशिश करें।";
+          }
+        } finally {
+          button.disabled = false;
+        }
+      });
+      review.append(button);
+    }
+
+    reveal.addEventListener("click",async () => {
+      reveal.disabled = true;
+      try {
+        await display();
+      } catch (error) {
+        if (!card.isConnected) return;
+        if (error.status === 401 || error.status === 403) await load();
+        else notice.textContent = "समीक्षा नहीं खुली। फिर कोशिश करें।";
+      } finally {
+        reveal.disabled = false;
+      }
+    });
   }
 
   select.addEventListener("change", load);

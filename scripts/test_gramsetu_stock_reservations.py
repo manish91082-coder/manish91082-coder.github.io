@@ -3812,6 +3812,76 @@ def exercise_sandbox_pickup_finance_review(db, connect):
     print("PASS: synthetic city and village Finance review is scoped, read-only and distinguishes statement mismatch")
 
 
+def exercise_sandbox_pickup_finance_review_events(db, connect):
+    finance=UUID("a7d6f50b-0f4f-4d5e-b65f-7bd118ecd056")
+    order, payment, buyer, reference, captured, refunded=db.execute("""
+      SELECT submission.order_id,payment.id,customer.user_id,payment.provider_payment_reference,capture.amount_minor,
+             (SELECT sum(journal.amount_minor)::bigint FROM marketplace.sandbox_refund_journal journal
+                WHERE journal.capture_event_id=capture.payment_event_id)
+        FROM marketplace.franchise_sandbox_pickup_submissions submission
+        JOIN marketplace.customer_profiles customer ON customer.id=submission.customer_profile_id
+        JOIN marketplace.payments payment ON payment.order_id=submission.order_id
+        JOIN marketplace.sandbox_capture_journal capture ON capture.payment_id=payment.id
+    """).fetchone()
+    counts="""SELECT (SELECT count(*) FROM marketplace.payments),(SELECT count(*) FROM marketplace.refunds),
+                     (SELECT count(*) FROM marketplace.settlement_batches),(SELECT count(*) FROM marketplace.outbox_events)"""
+    before=db.execute(counts).fetchone()
+    review="SELECT marketplace.record_sandbox_pickup_finance_review(%s,%s,%s,%s,%s)"
+    read="SELECT marketplace.list_sandbox_pickup_finance_review_events(%s,10)"
+    statement="""SELECT result,statement_cutoff FROM marketplace.reconcile_sandbox_settlement_line(
+      %s,%s,%s,clock_timestamp(),%s,%s,%s,%s,'INR')"""
+    ack, verify=uuid4(), uuid4()
+    with (connect(autocommit=True) as accountant, connect(autocommit=True) as customer,
+          connect(autocommit=True, application_name="sandbox-finance-review-retry") as retry,
+          connect(autocommit=True) as monitor, ThreadPoolExecutor(max_workers=1) as executor):
+        for connection, id in ((accountant, finance), (customer, buyer), (retry, finance)):
+            connection.execute("SET ROLE authenticated")
+            connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(id),))
+        assert accountant.execute(read, (order,)).fetchone() == ([],)
+        result, old=db.execute("SELECT current_result,statement_cutoff FROM marketplace.sandbox_settlement_review WHERE payment_id=%s", (payment,)).fetchone()
+        assert result == "MATCHED"
+        assert_rejected(accountant, review, (order, ack, "ACKNOWLEDGE_MISMATCH", old, None), "55000", "sandbox_pickup_finance_no_mismatch")
+        with db.transaction():
+            mismatch, bad=db.execute(statement, (payment, reference, "GRAMSETU_SANDBOX:finance-review-bad", "1"*64, captured, refunded, captured-refunded + 1)).fetchone()
+            stale=executor.submit(assert_rejected, retry, review, (order, ack, "ACKNOWLEDGE_MISMATCH", old, None),
+                                  "55000", "sandbox_pickup_finance_statement_changed")
+            wait_for_transaction_lock(monitor, stale, "sandbox-finance-review-retry")
+        stale.result(timeout=5)
+        assert mismatch == "AMOUNT_MISMATCH"
+        args=(order, ack, "ACKNOWLEDGE_MISMATCH", bad, None)
+        assert_rejected(customer, review, args, "42501", "sandbox_pickup_finance_role_required")
+        assert_rejected(accountant, review, (order, ack, "ACKNOWLEDGE_MISMATCH", old, None), "55000", "sandbox_pickup_finance_statement_changed")
+        with accountant.transaction():
+            assert accountant.execute(review, args).fetchone() == (ack,)
+            second=executor.submit(lambda: retry.execute(review, args).fetchone())
+            wait_for_transaction_lock(monitor, second, "sandbox-finance-review-retry")
+        assert second.result(timeout=5) == (ack,)
+        assert_rejected(accountant, review, (order, uuid4(), "ACKNOWLEDGE_MISMATCH", bad, None), "22023", "sandbox_pickup_finance_conflicting_review")
+        assert_rejected(accountant, review, (order, verify, "VERIFY_MATCH", bad, ack), "55000", "sandbox_pickup_finance_match_not_verified")
+        matched, good=db.execute(statement, (payment, reference, "GRAMSETU_SANDBOX:finance-review-good", "2"*64, captured, refunded, captured-refunded)).fetchone()
+        assert matched == "MATCHED"
+        verify_args=(order, verify, "VERIFY_MATCH", good, ack)
+        assert_rejected(accountant, review, (order, verify, "VERIFY_MATCH", good, uuid4()), "55000", "sandbox_pickup_finance_match_not_verified")
+        assert accountant.execute(review, verify_args).fetchone() == (verify,)
+        assert accountant.execute(review, verify_args).fetchone() == (verify,)
+        assert accountant.execute(review, args).fetchone() == (ack,)
+        events, =accountant.execute(read, (order,)).fetchone()
+        assert [(event["event_id"], event["action"], event["statement_result"]) for event in events] == [
+            (str(verify), "VERIFY_MATCH", "MATCHED"), (str(ack), "ACKNOWLEDGE_MISMATCH", "AMOUNT_MISMATCH")]
+        assert events[0]["acknowledgement_id"] == str(ack)
+        assert not {"payment_id", "actor_user_id", "statement_line_reference"} & events[0].keys()
+        assert_rejected(accountant, "SELECT * FROM marketplace.sandbox_pickup_finance_review_events", (), "42501")
+        db.execute("UPDATE marketplace.platform_roles SET revoked_at=clock_timestamp() WHERE user_id=%s AND platform_role='FINANCE'", (finance,))
+        try:
+            assert_rejected(accountant, review, verify_args, "42501", "sandbox_pickup_finance_role_required")
+            assert_rejected(accountant, read, (order,), "42501", "sandbox_pickup_finance_role_required")
+        finally:
+            db.execute("UPDATE marketplace.platform_roles SET revoked_at=NULL WHERE user_id=%s AND platform_role='FINANCE'", (finance,))
+    assert_rejected(db, "DELETE FROM marketplace.sandbox_pickup_finance_review_events", (), "55000")
+    assert db.execute(counts).fetchone() == before
+    print("PASS: Finance acknowledged mismatch, waited for a newer matched statement, and preserved exact audit replay without financial writes")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -3930,6 +4000,8 @@ def main():
         db.execute((DB_FILES / "proposed" / "0055_franchise_sandbox_return_work_queue.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0056_sandbox_pickup_finance_review.sql").read_text(encoding="utf-8"))
         exercise_sandbox_pickup_finance_review(db, connect)
+        db.execute((DB_FILES / "proposed" / "0057_sandbox_pickup_finance_review_events.sql").read_text(encoding="utf-8"))
+        exercise_sandbox_pickup_finance_review_events(db, connect)
 
 
 if __name__ == "__main__":

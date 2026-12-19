@@ -614,6 +614,33 @@ def exercise_sandbox_pickup_finance(db, rpc, secret):
     print("PASS: restored PostgREST Finance role, pending order separation, city/village matching and revocation")
 
 
+def exercise_sandbox_pickup_finance_review_events(db, rpc, secret):
+    order, ack, verify, accountant, cutoff, buyer=db.execute("""
+      SELECT verified.order_id,verified.acknowledgement_id,verified.event_id,verified.actor_user_id,
+             observed.statement_cutoff,customer.user_id
+        FROM marketplace.sandbox_pickup_finance_review_events verified
+        JOIN marketplace.sandbox_settlement_observations observed USING (statement_line_reference)
+        JOIN marketplace.orders o ON o.id=verified.order_id
+        JOIN marketplace.customer_profiles customer ON customer.id=o.customer_profile_id
+       WHERE verified.action='VERIFY_MATCH'
+    """).fetchone()
+    finance_token, buyer_token=(access_token(actor, secret) for actor in (accountant, buyer))
+    bounds={"p_order_id":str(order), "p_limit":10}
+    history="list_sandbox_pickup_finance_review_events"
+    mutate="record_sandbox_pickup_finance_review"
+    params={"p_order_id":str(order), "p_event_id":str(verify), "p_action":"VERIFY_MATCH",
+            "p_acknowledgement_id":str(ack), "p_statement_cutoff":cutoff.isoformat()}
+    assert rpc(history, bounds, expected_status=401)["code"] == "42501"
+    assert rpc(history, bounds, buyer_token, expected_status=403)["code"] == "42501"
+    assert rpc(mutate, params, buyer_token, expected_status=403)["code"] == "42501"
+    saved=rpc(history, bounds, finance_token)
+    assert [row["action"] for row in saved] == ["VERIFY_MATCH", "ACKNOWLEDGE_MISMATCH"]
+    assert saved[0]["acknowledgement_id"] == str(ack) and saved[0]["statement_result"] == "MATCHED"
+    assert rpc(mutate, params, finance_token) == str(verify)
+    assert rpc(history, bounds, finance_token) == saved
+    print("PASS: restored PostgREST Finance-only review history and exact verification replay")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--http-port", type=int, required=True)
@@ -652,6 +679,7 @@ def main():
         exercise_franchise_return_work(db, rpc, secret)
         exercise_franchise_pickup_submission(db, rpc, secret)
         exercise_sandbox_pickup_finance(db, rpc, secret)
+        exercise_sandbox_pickup_finance_review_events(db, rpc, secret)
         exercise_listing_draft(db, rpc, secret)
         exercise_return_custody_handoff(db, rpc, secret)
 
