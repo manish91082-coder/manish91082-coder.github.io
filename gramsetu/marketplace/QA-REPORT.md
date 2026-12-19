@@ -1,3 +1,9 @@
+## v2.2 Original seller site return restock
+
+Disposable PostgreSQL received, inspected and approved a synthetic non-food return at the original seller-operated site, then released its quarantined quantity. An exact concurrent retry returned the same event. Changed policy, suspended site, already recalled source, missing approval, unauthorized actor and third-party receiving site blocked release. A normal synthetic stock reservation succeeded after release and later failed after source recall propagated. The replay after recall left the lot held. Physical stock movements, refund and outbox counts did not change during release. The restock event is append-only and direct client access stays denied.
+
+---
+
 ## v2.2 Seller correction and resubmission
 
 Disposable PostgreSQL and loopback PostgREST verified that the original verifier note remains attached to its reviewed revision. An author opened the current correction, saved a working revision, then explicitly submitted the next revision. A stale save could not overwrite the working correction, and the verifier read the newly submitted version independently. The local desktop and mobile-emulated Seller fixture checked the separate save and submit actions, required evidence reference on submission, and the original note's revision label. A separate actual loopback browser run saved two working revisions, resubmitted them, and verified that both original notes remained in the restored database. This exercise used disposable synthetic drafts and left publication disabled.

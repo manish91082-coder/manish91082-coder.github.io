@@ -2314,6 +2314,122 @@ def exercise_listing_draft_review(db, connect):
     print("PASS: listing correction save and resubmission preserve the original verifier note")
 
 
+def exercise_seller_return_restock(db, connect):
+    restock = "SELECT * FROM marketplace.restock_seller_return(%s,%s,%s)"
+    order_ref, customer, seller, listing, sku, site, price = db.execute("""
+        SELECT orders.id,orders.customer_profile_id,orders.seller_organisation_id,line.seller_listing_id,
+               line.product_sku_id,stock.inventory_location_id,listing.unit_price
+          FROM marketplace.orders orders JOIN marketplace.order_lines line ON line.order_id=orders.id
+          JOIN marketplace.seller_listings listing ON listing.id=line.seller_listing_id
+          JOIN marketplace.inventory_lots stock ON stock.lot_code='second canonical lot'
+         WHERE orders.order_number='TEST-4'
+    """).fetchone()
+    source, = db.execute("""INSERT INTO marketplace.inventory_lots
+        (organisation_id,product_sku_id,inventory_location_id,lot_code,quantity_received,quantity_available,
+         expires_on,lot_status)
+        VALUES (%s,%s,%s,'Synthetic restock source',2,1.4,current_date+30,'AVAILABLE') RETURNING id""",
+        (seller, sku, site)).fetchone()
+    partner, = db.execute("""INSERT INTO marketplace.partner_profiles(organisation_id,partner_type,capability_status)
+        VALUES (%s,'COLLECTION','ACTIVE') RETURNING id""", (seller,)).fetchone()
+    actor, inspector = (uuid4() for _ in range(2))
+    db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s)', (actor, inspector))
+    db.execute("""INSERT INTO marketplace.organisation_members(organisation_id,user_id,member_role,membership_status)
+        VALUES (%s,%s,'OWNER','ACTIVE'),(%s,%s,'INVENTORY_OPERATOR','ACTIVE')""",
+        (seller, actor, seller, inspector))
+    db.execute("""INSERT INTO marketplace.return_inspector_site_assignments(location_id,organisation_member_id)
+        SELECT %s,id FROM marketplace.organisation_members WHERE organisation_id=%s AND user_id=%s""",
+        (site, seller, inspector))
+
+    def create_order(number, status):
+        total = price * Decimal("0.6")
+        order, = db.execute("""INSERT INTO marketplace.orders
+            (order_number,customer_profile_id,seller_organisation_id,delivery_address_snapshot,
+             subtotal,grand_total,order_status,idempotency_key)
+            SELECT %s,customer_profile_id,seller_organisation_id,delivery_address_snapshot,
+                   %s,%s,%s,%s FROM marketplace.orders WHERE id=%s RETURNING id""",
+            (number, total, total, status, number, order_ref)).fetchone()
+        line, = db.execute("""INSERT INTO marketplace.order_lines
+            (order_id,product_sku_id,seller_listing_id,product_name_snapshot,sku_code_snapshot,quantity,
+             unit_price_snapshot,line_total)
+            VALUES (%s,%s,%s,'Synthetic return goods','RESTOCK-SYNTHETIC',0.6,%s,%s) RETURNING id""",
+            (order, sku, listing, price, total)).fetchone()
+        return order, line
+
+    order, line = create_order("SYNTHETIC-RESTOCK-RETURN", "DELIVERED")
+    _, replacement_line = create_order("SYNTHETIC-RESTOCK-RESERVATION", "ORDER_CREATED")
+    assignment, = db.execute("""INSERT INTO marketplace.partner_assignments
+        (partner_profile_id,order_id,assignment_type,assignment_status,completed_at)
+        VALUES (%s,%s,'COLLECTION','COMPLETED',clock_timestamp()) RETURNING id""", (partner, order)).fetchone()
+    dispatch, = db.execute("""INSERT INTO marketplace.inventory_movements
+        (inventory_lot_id,movement_type,quantity_delta,reference_type,reference_id)
+        VALUES (%s,'DISPATCH',-0.6,'ORDER_LINE',%s) RETURNING id""", (source, line)).fetchone()
+    return_id, = db.execute("""INSERT INTO marketplace.returns
+        (order_id,order_line_id,customer_profile_id,return_reason,return_status,approved_receipt_quantity,
+         approved_receipt_assignment_id,approved_receipt_location_id)
+        VALUES (%s,%s,%s,'Synthetic sealed non-food return','APPROVED',0.6,%s,%s) RETURNING id""",
+        (order, line, customer, assignment, site)).fetchone()
+    lot, = db.execute("""SELECT quarantine_lot_id FROM
+        marketplace.receive_return_into_quarantine(%s,%s,%s,%s,0.6,%s)""",
+        (return_id, dispatch, assignment, site, "a" * 64)).fetchone()
+    args = (return_id, actor, "d" * 64)
+    assert_rejected(db, restock, args, "55000", "return_restock_not_approved")
+    db.execute("SELECT marketplace.record_return_inspection(%s,%s,'PASS',%s)", (return_id, inspector, "b" * 64))
+    db.execute("SELECT marketplace.record_return_disposition(%s,%s,'RESTOCK_ELIGIBLE',%s)",
+               (return_id, actor, "c" * 64))
+    assert_rejected(db, restock, (return_id, inspector, args[2]), "42501", "return_restock_not_authorised")
+
+    third_party, = db.execute("""SELECT receipt.return_id FROM marketplace.return_receipts receipt
+        JOIN marketplace.return_dispositions disposition ON disposition.return_id=receipt.return_id
+        WHERE disposition.decision='RESTOCK_ELIGIBLE' AND receipt.return_id<>%s""", (return_id,)).fetchone()
+    assert_rejected(db, restock, (third_party, actor, args[2]), "55000", "return_restock_requires_original_seller_site")
+    for query, identifier, error in (
+        ("UPDATE marketplace.return_restock_policies SET policy_version='superseded-test' WHERE product_sku_id=%s",
+         sku, "return_restock_policy_denied"),
+        ("UPDATE marketplace.inventory_locations SET location_status='SUSPENDED' WHERE id=%s",
+         site, "return_restock_policy_denied"),
+        ("UPDATE marketplace.inventory_lots SET lot_status='RECALLED' WHERE id=%s",
+         source, "return_restock_lot_ineligible"),
+    ):
+        with db.transaction(force_rollback=True):
+            db.execute(query, (identifier,))
+            assert_rejected(db, restock, args, "55000", error)
+
+    quantities = "SELECT lot_status,quantity_available,quantity_received FROM marketplace.inventory_lots WHERE id=%s"
+    counts = """SELECT (SELECT count(*) FROM marketplace.inventory_movements),
+        (SELECT count(*) FROM marketplace.refunds),(SELECT count(*) FROM marketplace.outbox_events)"""
+    before = db.execute(counts).fetchone()
+    assert db.execute(quantities, (lot,)).fetchone() == ("QUARANTINE", 0, Decimal("0.6"))
+    with (
+        connect(application_name="return-restock-contender", autocommit=True) as contender,
+        connect(autocommit=True) as monitor,
+        ThreadPoolExecutor(max_workers=1) as executor,
+    ):
+        with db.transaction():
+            first = db.execute(restock, args).fetchone()
+            retry = executor.submit(lambda: contender.execute(restock, args).fetchone())
+            wait_for_transaction_lock(monitor, retry, "return-restock-contender")
+        assert retry.result(timeout=5) == first
+    assert db.execute(quantities, (lot,)).fetchone() == ("AVAILABLE", Decimal("0.6"), Decimal("0.6"))
+    assert db.execute(counts).fetchone() == before
+    assert_rejected(db, restock, (*args[:2], "e" * 64), "22023", "conflicting_return_restock_replay")
+    assert_rejected(db, "DELETE FROM marketplace.return_restock_events", (),
+                    "55000", "return_restock_events_is_append_only")
+
+    with db.transaction(force_rollback=True):
+        db.execute(RESERVE, (replacement_line, lot, 5))
+        assert db.execute(quantities, (lot,)).fetchone() == ("AVAILABLE", 0, Decimal("0.6"))
+    db.execute("UPDATE marketplace.inventory_lots SET lot_status='RECALLED' WHERE id=%s", (source,))
+    assert db.execute(quantities, (lot,)).fetchone() == ("RECALLED", Decimal("0.6"), Decimal("0.6"))
+    assert db.execute(restock, args).fetchone() == first
+    assert_rejected(db, RESERVE, (replacement_line, lot, 5), "55000", "stock_unavailable_or_lot_ineligible")
+    assert db.execute(counts).fetchone() == before
+    for role in ("anonymous", "authenticated"):
+        assert db.execute("""SELECT has_table_privilege(%s,'marketplace.return_restock_events','SELECT'),
+            has_function_privilege(%s,'marketplace.restock_seller_return(uuid,uuid,text)','EXECUTE')""",
+            (role, role)).fetchone() == (False, False)
+    print("PASS: original seller site return release, current policy, concurrent replay and recall-safe reservation")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -2398,6 +2514,8 @@ def main():
         db.execute((DB_FILES / "proposed" / "0035_listing_review_selection.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0036_listing_correction_selection.sql").read_text(encoding="utf-8"))
         exercise_listing_draft_review(db, connect)
+        db.execute((DB_FILES / "proposed" / "0037_seller_return_restock.sql").read_text(encoding="utf-8"))
+        exercise_seller_return_restock(db, connect)
 
 
 if __name__ == "__main__":
