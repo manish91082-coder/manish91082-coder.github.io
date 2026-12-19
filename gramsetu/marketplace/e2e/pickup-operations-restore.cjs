@@ -22,6 +22,7 @@ async function verify(browser, width) {
   try {
     const page = await context.newPage();
     let token = null;
+    const anonymousStatuses = [];
     const statuses = [];
     let deferNextReply = false;
     let markReplyReady;
@@ -37,17 +38,22 @@ async function verify(browser, width) {
 
       assert.equal(route.request().method(), "POST");
       assert.deepEqual(route.request().postDataJSON(), {});
+      const requestToken = token;
       const response = await fetch(new URL("rpc/read_sandbox_pickup_operations_health", gateway), {
         method: "POST",
         headers: {
           "Content-Profile": "marketplace", "Content-Type": "application/json",
-          ...(token ? { Authorization: "Bearer " + token } : {}),
+          ...(requestToken ? { Authorization: "Bearer " + requestToken } : {}),
         },
         body: "{}",
         redirect: "error",
         signal: AbortSignal.timeout(10000),
       });
-      statuses.push(response.status);
+      if (requestToken) {
+        statuses.push(response.status);
+      } else {
+        anonymousStatuses.push(response.status);
+      }
       const body = await response.text();
       if (!deferNextReply) {
         return route.fulfill({ status: response.status, contentType: "application/json", body });
@@ -69,6 +75,8 @@ async function verify(browser, width) {
     await expect(panel.getByRole("status")).toContainText("संचालन की अनुमति चाहिए");
     await expect(city).toHaveCount(0);
     await expect(village).toHaveCount(0);
+    // The initial shell can mount the anonymous panel more than once.
+    assert.ok(anonymousStatuses.length >= 1);
     token = operations;
     await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
 
@@ -91,7 +99,7 @@ async function verify(browser, width) {
     await expect(panel.getByRole("status")).toContainText("संचालन की अनुमति चाहिए");
     await expect(city).toHaveCount(0);
     await expect(village).toHaveCount(0);
-    assert.deepEqual(statuses, [401, 200, 200, 403]);
+    assert.deepEqual(statuses, [200, 200, 403]);
     token = operations;
     await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
     await expect(value(city, "समय बीता, भुगतान समीक्षा बाकी")).toHaveText("1");
@@ -114,7 +122,8 @@ async function verify(browser, width) {
     await expect(city).toHaveCount(0);
     await expect(village).toHaveCount(0);
     await expect(panel.getByRole("status")).toContainText("संचालन की अनुमति चाहिए");
-    assert.deepEqual(statuses, [401, 200, 200, 403, 200, 200, 403]);
+    assert.ok(anonymousStatuses.every(status => status === 401));
+    assert.deepEqual(statuses, [200, 200, 403, 200, 200, 403]);
     console.log(`PASS: ${width}px restored Operations panel clears on same-token revocation and ignores the delayed authorized reply`);
   } finally {
     await context.close();
