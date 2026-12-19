@@ -429,6 +429,8 @@ Local desktop and mobile-emulated Chromium passed the role-split flow, the first
 
 Prior exact head `115c41922ec9b8f647649604a55ce45bff5045db` passed 210 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50392566164) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50392566171)
 
+The local operator screen now clears the displayed approval code and eligibility result when the category or item changes. If consent is rejected because the reviewed draft is stale, the customer sees a Hindi instruction to reopen the draft, and the previous review, consent checkbox and checkout panel clear. The regression opens a fresh draft snapshot and requires consent again. Role denial also clears the old review. The same result remains restricted to the loopback fixture.
+
 ### M7 internal support triage
 
 The [proposed support queue](marketplace/db/proposed/0027_support_ticket_triage.sql) uses existing support tickets and role grants. Staff see their own assigned work and minimal unassigned ticket metadata. Full descriptions stay scoped to the creator, organisation or assigned support staff. Administrators can prioritize and assign to active support staff. Assignment and lifecycle changes use a ticket lock, expected revision and append-only event. Urgent and high-priority active tickets appear before normal tickets, with resolved tickets at the end.

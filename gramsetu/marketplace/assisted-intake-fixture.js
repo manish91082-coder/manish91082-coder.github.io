@@ -90,15 +90,19 @@ export function mountAssistedIntakeFixture(host, role, districtCode, districtNam
         <div class="gs-action-row"><button class="gs-action primary" type="submit">ग्राहक की समीक्षा के लिए रखें</button></div>
       </form>`;
     bindItemOptions();
+    const approvalResult = controls.querySelector("[data-gs-approval-result]");
+    controls.querySelector("[data-gs-eligibility-form]").addEventListener("change", () => {
+      approvalResult.textContent = "";
+      status.textContent = "";
+    });
     bindForm("[data-gs-eligibility-form]", async fields => {
-      const result = controls.querySelector("[data-gs-approval-result]");
-      result.textContent = "";
+      approvalResult.textContent = "";
       const sites = await rpc("my_gaon_saathi_request_eligibility", {
         p_lgd_district_code: districtCode, p_request_kind: fields.get("kind"), p_item_code: fields.get("item")
       });
       if (!Array.isArray(sites)) throw new Error("Invalid eligibility response");
       const codes = sites.map(site => site.approval_id).filter(id => uuidPattern.test(id));
-      result.textContent = codes.length ? `केंद्र अनुमति कोड: ${codes.join(", ")}` : "";
+      approvalResult.textContent = codes.length ? `केंद्र अनुमति कोड: ${codes.join(", ")}` : "";
       return codes.length ? "नमूना पात्रता मिली।" : "इस विकल्प के लिए कोई स्वीकृत केंद्र नहीं मिला।";
     });
     bindForm("[data-gs-prepare-form]", async fields => {
@@ -139,6 +143,7 @@ export function mountAssistedIntakeFixture(host, role, districtCode, districtNam
     const lookup = controls.querySelector("#gs-intake-lookup");
     const review = controls.querySelector("[data-gs-intake-review]");
     const consentForm = controls.querySelector("[data-gs-consent-form]");
+    const summary = controls.querySelector("[data-gs-intake-summary]");
     const checkout = mountAssistedCheckoutFixture(controls.querySelector("[data-gs-assisted-checkout]"), { rpc, run, uuidPattern });
     let reviewedDraft = null;
     let startAttempt = null;
@@ -146,6 +151,7 @@ export function mountAssistedIntakeFixture(host, role, districtCode, districtNam
       reviewedDraft = null;
       checkout.reset();
       review.hidden = true;
+      summary.textContent = "";
       consentForm.reset();
     }
     lookup.addEventListener("input", () => {
@@ -188,7 +194,7 @@ export function mountAssistedIntakeFixture(host, role, districtCode, districtNam
       if (!item || !validQuantity || !draft.site_policy_version) throw new Error("Invalid draft snapshot");
       reviewedDraft = draft;
       consentForm.hidden = false;
-      controls.querySelector("[data-gs-intake-summary]").textContent =
+      summary.textContent =
         `${districtName} · ${item[1]}${draft.quantity === null ? " का भाव" : ` · ${draft.quantity} इकाई`}`;
       review.hidden = false;
       review.querySelector("h4").focus();
@@ -200,11 +206,25 @@ export function mountAssistedIntakeFixture(host, role, districtCode, districtNam
       if (!draft || draft.draft_id !== lookup.value || fields.get("confirmed") !== "on") {
         throw new Error("Review required");
       }
-      await rpc("consent_to_my_gaon_saathi_draft", {
-        p_draft_id: draft.draft_id, p_reviewed_quantity: draft.quantity,
-        p_reviewed_site_policy_version: draft.site_policy_version,
-        p_notice_version: noticeVersion, p_customer_confirmed: true
-      });
+      try {
+        await rpc("consent_to_my_gaon_saathi_draft", {
+          p_draft_id: draft.draft_id, p_reviewed_quantity: draft.quantity,
+          p_reviewed_site_policy_version: draft.site_policy_version,
+          p_notice_version: noticeVersion, p_customer_confirmed: true
+        });
+      } catch (error) {
+        if (!host.isConnected || reviewedDraft !== draft) return "";
+        if (error.status === 401 || error.status === 403 || error.code === "42501") {
+          resetReview();
+          return "इस खाते में यह मसौदा उपलब्ध नहीं है।";
+        }
+        if (error.code === "55000" || error.code === "22023" || error.status === 409) {
+          resetReview();
+          return "मसौदे की जानकारी या केंद्र की अनुमति बदल गई। समीक्षा के लिए मसौदा फिर खोलें।";
+        }
+        throw error;
+      }
+      if (!host.isConnected || reviewedDraft !== draft) return "";
       resetReview();
       if (host.isConnected && lookup.value === draft.draft_id) checkout.show(draft);
       return "सहमति दर्ज हुई। कोई अनुरोध नहीं भेजा गया।";

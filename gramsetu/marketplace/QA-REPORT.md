@@ -458,6 +458,8 @@ Six local Chromium checks passed across desktop and mobile emulation. The loopba
 
 ---
 
+The local browser regression also changes the category after eligibility is returned and verifies the old approval code and status clear. A simulated stale-consent denial keeps the checkout closed, hides the previous review and prompts the customer to reopen the draft. After a fresh snapshot is shown, the checkbox starts unchecked. Only the following explicit confirmation records the synthetic consent.
+
 ## v2.2 M6 local Gaon Saathi draft consent
 
 The disposable PostgreSQL 17 regression used distinct synthetic subjects under the authenticated database role. It verified an eligible operator can prepare a draft and only its customer can read and consent. It rejected cross-account access, direct writes, invalid quantities, missing or stale consent, suspended approval and changed site policy. Concurrent retries returned one consent record. This is local evidence for the [draft RPC proposal](db/proposed/0026_gaon_saathi_consented_draft.sql). The browser continues to show the local-only draft, and no requests were sent.

@@ -4725,7 +4725,8 @@ test("Gaon Saathi keeps keyboard focus above the bottom navigation", async ({ pa
 
 test("local Gaon Saathi fixture separates operator preparation from customer consent", async ({ page }) => {
   const approval = "a0000000-0000-4000-8000-000000000001";
-  const policyVersion = "synthetic-site-policy-v1";
+  let policyVersion = "synthetic-site-policy-v1";
+  let rejectStaleConsent = true;
   const operator = { user_id: "operator-account", role: "operator" };
   const customer = { user_id: "customer-account", role: "customer" };
   const stranger = { user_id: "another-customer", role: "customer" };
@@ -4771,6 +4772,10 @@ test("local Gaon Saathi fixture separates operator preparation from customer con
       expect(args).toEqual({ p_draft_id: draft.draft_id, p_reviewed_quantity: 3,
         p_reviewed_site_policy_version: policyVersion, p_notice_version: "GRAMSETU-GAON-SAATHI-DRAFT-PRIVACY-1.0",
         p_customer_confirmed: true });
+      if (rejectStaleConsent) {
+        rejectStaleConsent = false;
+        return route.fulfill({ status: 409, json: { code: "55000" } });
+      }
       draft.draft_status = "CONSENT_RECORDED";
       recorded += 1;
       return json("fixture-consent");
@@ -4791,6 +4796,9 @@ test("local Gaon Saathi fixture separates operator preparation from customer con
   await fixture.getByLabel("सामान या मरम्मत").selectOption("school-notebooks");
   await fixture.getByRole("button", { name: "केंद्र की पात्रता जाँचें" }).click();
   await expect(fixture.getByText(`केंद्र अनुमति कोड: ${approval}`)).toBeVisible();
+  await fixture.getByLabel("अनुरोध श्रेणी").selectOption("quote");
+  await expect(fixture.getByText(`केंद्र अनुमति कोड: ${approval}`)).toHaveCount(0);
+  await expect(fixture.locator("[data-gs-intake-status]")).toBeEmpty();
   await expect(fixture.getByRole("button", { name: "मेरी सहमति दर्ज करें" })).toHaveCount(0);
 
   await setAccount(customer, "#/workspace/customer/support");
@@ -4828,7 +4836,20 @@ test("local Gaon Saathi fixture separates operator preparation from customer con
   await setAccount(customer, "#/workspace/customer/support");
   await lookup.fill(draftId);
   await fixture.getByRole("button", { name: "अपना मसौदा खोलें" }).click();
-  await fixture.getByRole("checkbox", { name: /सहमति देता/ }).check();
+  const consentChoice = fixture.getByRole("checkbox", { name: /सहमति देता/ });
+  await consentChoice.check();
+  await confirm.click();
+  await expect(fixture.getByRole("status")).toContainText("समीक्षा के लिए मसौदा फिर खोलें");
+  await expect(confirm).toBeHidden();
+  await expect(fixture.locator("[data-gs-assisted-checkout]")).toBeHidden();
+  expect(recorded).toBe(0);
+
+  policyVersion = "synthetic-site-policy-v2";
+  draft = { ...draft, site_policy_version: policyVersion };
+  await fixture.getByRole("button", { name: "अपना मसौदा खोलें" }).click();
+  await expect(confirm).toBeVisible();
+  await expect(consentChoice).not.toBeChecked();
+  await consentChoice.check();
   await confirm.click();
   await expect(fixture.getByRole("status")).toHaveText("सहमति दर्ज हुई। कोई अनुरोध नहीं भेजा गया।");
   expect(recorded).toBe(1);
