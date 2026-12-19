@@ -326,6 +326,12 @@ Disposable Gaon Saathi and city-franchise submissions deny a previously valid qu
 
 ---
 
+## Current MP origin evidence for city-franchise pickup
+
+Disposable proposal `0068` checks the offered listing's exact MP origin claim. The restored PostgREST fixture rejects expired or rejected proof even when another claim has accepted proof, and rejects a verified-site village mismatch. Repairing the fixture restores the original quote. Revoking the selected proof after review blocks a fresh submission. Retrying an already confirmed order still returns the original result without duplicate stock, capacity, order or payment changes, and quote responses do not disclose the private evidence object key.
+
+---
+
 ## Synthetic registration database regression
 
 The disposable PostgreSQL job applies the current registration intake, consent, reviewer and identity-policy migrations. A fictional Producer submission is replayed with the same key and stays visible to its applicant. An unrelated user cannot see the intake or open the reviewer queue. A synthetic verifier starts review, replays it without an extra event, and records approval in principle. Conflicting reviewer replay and direct client mutations are denied. Organisation, profile and listing counts match their starting values after approval in principle. The transaction rolls back the accounts, application, decisions and audit rows. Hosted sign-in remains a separate acceptance step. The restored loopback PostgREST suite separately checks signed-out reads, applicant-only table results, reviewer queue metadata, role denial and exact review replay over HTTP. Revoking the dummy reviewer grant denies queue reads, intake and history access, and decisions on the same authenticated session. The applicant keeps access to the fictional intake. In the reviewer UI, an authorization denial clears displayed application data and controls. A delayed queue response from before the denial cannot repopulate the panel. Recovery durations use the runner’s monotonic clock. The same disposable job drives the Producer and Reviewer screens in desktop and mobile Chromium with simulated sign-in and real loopback PostgREST. It captures owner visibility after reload, clearing on sign-out, ordinary-applicant denial, keyboard focus, scoped Axe checks and the reviewer decision persisted in the restored database.

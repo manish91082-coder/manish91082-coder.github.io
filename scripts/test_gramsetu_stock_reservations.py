@@ -3590,6 +3590,10 @@ def exercise_franchise_quote(db, connect):
         JOIN marketplace.seller_listings listing ON listing.id=offer.listing_id
         JOIN marketplace.gaon_saathi_assisted_drafts request ON request.id=checkout.request_id
     """).fetchone()
+    db.execute("""INSERT INTO marketplace.origin_evidence
+        (origin_claim_id,evidence_type,private_object_key,evidence_status)
+        SELECT origin_claim_id,'FIXTURE','synthetic-franchise-origin','ACCEPTED'
+        FROM marketplace.seller_listings WHERE id=%s""", (listing,))
     site, partner, counter = db.execute("""
       SELECT site.id,partner.id,operator.user_id
         FROM marketplace.inventory_locations site
@@ -4701,6 +4705,7 @@ def main():
         db.execute((DB_FILES / "proposed" / "0048_gaon_saathi_sandbox_lifecycle.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0049_gaon_saathi_sandbox_lifecycle_read.sql").read_text(encoding="utf-8"))
         exercise_submitted_gaon_saathi_order_journey(db, connect)
+        db.execute((DB_FILES / "proposed" / "0068_franchise_checkout_current_origin.sql").read_text(encoding="utf-8"))
         exercise_franchise_quote(db, connect)
         db.execute((DB_FILES / "proposed" / "0051_franchise_sandbox_pickup_submission.sql").read_text(encoding="utf-8"))
         exercise_franchise_pickup_submission(db, connect)

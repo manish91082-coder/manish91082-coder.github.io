@@ -68,6 +68,12 @@ The disposable Database QA suite applies current price and seller review checks 
 
 The quote compliance predecessor `cc8120e001f57d6ee6f73e97da5cb93e1d029a6c` passed 276 Chromium and six WebKit tests, recovered 775 synthetic rows across 106 tables, and retained 70 image review outputs with zero rights clearance and zero public publication. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50506512411) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50506512431) · [Image review](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50506512441)
 
+### M4 current MP origin evidence for city-franchise pickup
+
+Disposable proposal `0068` checks that the city listing's exact MP origin claim has current accepted evidence and that its village and district match the verified producer site. Evidence for another claim cannot substitute. The city quote and fresh submission are withheld if the origin proof is no longer accepted. An exact retry of a confirmed order still returns the original order. The restored fixture verifies that quote reads and rejected submissions leave stock, pickup capacity, orders and payments intact. Hosted adoption remains subject to approval.
+
+The submission-regression predecessor `9a1d80c4cea88cc726f5e01d1437b30a080724ae` passed 276 Chromium and six WebKit tests, recovered 775 synthetic rows across 106 tables, and retained 70 image review outputs with zero rights clearance and zero public publication. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50507891096) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50507891250) · [Image review](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50507891102)
+
 ### M2 discovery review queue
 
 On previous branch head `50b594aa94b5eeb88da55536000e77bf8709ef53` the [204 Chromium and six WebKit browser tests](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209625) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209631) passed. Vercel deployment `dpl_JCvFk5nSNP3YSjfe1jfYMYg88w3G` was READY at that SHA and served the registration isolation patch. This workstream changes offline scripts and continuity only.

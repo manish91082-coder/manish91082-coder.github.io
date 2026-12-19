@@ -691,6 +691,45 @@ def exercise_franchise_pickup_quote(db, rpc, secret):
     finally:
         db.execute("UPDATE marketplace.inventory_lots SET lot_status='AVAILABLE' WHERE id=%s", (lot,))
     assert rpc(name, args, buyer_token) == result
+    evidence_id, evidence_status, expires_on, source_id, original_village = db.execute("""
+        SELECT evidence.id,evidence.evidence_status,evidence.expires_on,site.id,site.village
+          FROM marketplace.seller_listings listing
+          JOIN marketplace.origin_claims origin ON origin.id=listing.origin_claim_id
+          JOIN marketplace.producer_sites site ON site.id=origin.producer_site_id
+          JOIN marketplace.origin_evidence evidence ON evidence.origin_claim_id=origin.id
+         WHERE listing.id=%s AND evidence.private_object_key='synthetic-franchise-origin'
+    """, (listing,)).fetchone()
+    counts = """SELECT (SELECT count(*) FROM marketplace.orders),(SELECT count(*) FROM marketplace.payments),
+        (SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s),
+        (SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s)"""
+    before = db.execute(counts, (lot, slot)).fetchone()
+    sibling_evidence, = db.execute("""
+        INSERT INTO marketplace.origin_evidence
+            (origin_claim_id,evidence_type,private_object_key,evidence_status)
+        SELECT peer.origin_claim_id,'FIXTURE','synthetic-other-origin','ACCEPTED'
+          FROM marketplace.seller_listings peer
+          JOIN marketplace.seller_listings selected ON selected.id=%s AND selected.organisation_id=peer.organisation_id
+         WHERE peer.origin_claim_id<>selected.origin_claim_id
+         ORDER BY peer.id LIMIT 1 RETURNING id
+    """, (listing,)).fetchone()
+    try:
+        db.execute("UPDATE marketplace.origin_evidence SET evidence_status='REJECTED' WHERE id=%s", (evidence_id,))
+        assert rpc(name, args, buyer_token, expected_status=500)["code"] == "55000"
+        db.execute("""UPDATE marketplace.origin_evidence SET evidence_status='ACCEPTED',
+            expires_on=(statement_timestamp() AT TIME ZONE 'Asia/Kolkata')::date-1 WHERE id=%s""", (evidence_id,))
+        assert rpc(name, args, buyer_token, expected_status=500)["code"] == "55000"
+        db.execute("UPDATE marketplace.origin_evidence SET expires_on=%s WHERE id=%s", (expires_on,evidence_id))
+        db.execute("UPDATE marketplace.producer_sites SET village=%s WHERE id=%s", ("Different synthetic village",source_id))
+        assert rpc(name, args, buyer_token, expected_status=500)["code"] == "55000"
+    finally:
+        db.execute("UPDATE marketplace.origin_evidence SET expires_on=%s,evidence_status=%s WHERE id=%s",
+                   (expires_on,evidence_status,evidence_id))
+        db.execute("UPDATE marketplace.producer_sites SET village=%s WHERE id=%s", (original_village,source_id))
+        db.execute("DELETE FROM marketplace.origin_evidence WHERE id=%s", (sibling_evidence,))
+    assert rpc(name, args, buyer_token) == result
+    assert db.execute(counts, (lot, slot)).fetchone() == before
+    assert "private_object_key" not in result
+    print("PASS: city quote requires exact current MP origin evidence and recovers without stock or order writes")
     print("PASS: restored PostgREST franchise quote, signed-out and unassigned denials, recall and read recovery")
 
 
@@ -753,6 +792,20 @@ def exercise_franchise_pickup_submission(db, rpc, secret):
     finally:
         db.execute("UPDATE marketplace.product_compliance_records SET review_status=%s WHERE id=%s",
                    (status, certificate))
+    origin_proof, origin_status = db.execute("""
+        SELECT evidence.id,evidence.evidence_status
+          FROM marketplace.seller_listings listing
+          JOIN marketplace.origin_evidence evidence ON evidence.origin_claim_id=listing.origin_claim_id
+         WHERE listing.id=%s AND evidence.private_object_key='synthetic-franchise-origin'
+    """, (listing,)).fetchone()
+    db.execute("UPDATE marketplace.origin_evidence SET evidence_status='REJECTED' WHERE id=%s", (origin_proof,))
+    try:
+        assert rpc(options, quantity, buyer_token) == []
+        assert rpc(submit, args, buyer_token, expected_status=500)["code"] == "55000"
+        assert db.execute(counts, (lot, slot)).fetchone() == before
+    finally:
+        db.execute("UPDATE marketplace.origin_evidence SET evidence_status=%s WHERE id=%s", (origin_status,origin_proof))
+    print("PASS: city submission denies a previously accepted quote after its origin proof is rejected")
     order_id = rpc(submit, args, buyer_token)
     assert rpc(submit, args, buyer_token) == order_id
     after_submit = db.execute(counts, (lot, slot)).fetchone()
@@ -765,6 +818,13 @@ def exercise_franchise_pickup_submission(db, rpc, secret):
         db.execute("UPDATE marketplace.product_compliance_records SET review_status=%s WHERE id=%s",
                    (status, certificate))
     print("PASS: franchise stale quote is denied after review revocation, while exact completed replay has no writes")
+    db.execute("UPDATE marketplace.origin_evidence SET evidence_status='REJECTED' WHERE id=%s", (origin_proof,))
+    try:
+        assert rpc(submit, args, buyer_token) == order_id
+        assert db.execute(counts, (lot, slot)).fetchone() == after_submit
+    finally:
+        db.execute("UPDATE marketplace.origin_evidence SET evidence_status=%s WHERE id=%s", (origin_status,origin_proof))
+    print("PASS: exact confirmed city order replay avoids duplicate writes after origin proof rejection")
     changed_args = {**args, "p_reviewed_quote": {**submitted_quote, "grand_total": 1}}
     assert rpc(submit, changed_args, buyer_token, expected_status=400)["code"] == "22023"
     assert db.execute(counts, (lot, slot)).fetchone() == (before[0] + 1, before[1], before[2], before[3] - 1, 0)
