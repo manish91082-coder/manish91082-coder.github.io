@@ -299,7 +299,15 @@ New worker installs now fetch core shell assets from the active origin with HTTP
 
 On Preview commit `cc73790`, Chromium's Application panel showed an active worker and its Sources panel confirmed the shell reload patch. The already-open Gaon Saathi route was healthy online. A full reload with the browser offline stayed on the boot screen because `experience.js` statically imports `backend.js` and the module was absent from the initial cache. The browser was returned online and the route recovered. The fix adds this static module to the core cache and rotates the worker cache version. The offline browser check reloads the Gaon Saathi workspace before exercising cached navigation. It uses the default demo mode and covers offline app boot. Authenticated Neon calls still need a connection.
 
-Both immutable Vercel Preview deployments for the rollback scenario are ready. Their project applies SSO to deployments except custom domains. A rollback rehearsal needs a same-origin staging alias with confirmed protection throughout the switch. The working branch alias continues serving the candidate. The next check is a first-load offline reload on the fixed hosted Preview, followed by warm-browser rollback once a protected isolated alias is available.
+The exact protected `6ef5e14` Preview passed its first full offline reload after the worker activated in Chromium. The Hindi Gaon Saathi demo reviewed three school notebooks without submitting the request. The Producer profile also rendered offline. The browser returned online after the check. Authenticated queries and physical-device acceptance remain open.
+
+### M8 protected hosted rollback rehearsal
+
+Vercel generated a separate Preview alias for the `gramsetu-m8-rollback-rehearsal` branch. An unauthenticated request redirected to Vercel sign-in both before and after the switch. The ordinary staging alias stayed on the working branch. No production settings or Neon records changed.
+
+The rehearsal added a cache name and a static asset marker on synthetic commit `81dfeb8f468e19e975336ab4618eb33b1fcfe837`. After warming the Chromium tab, the rehearsal branch advanced to restore commit `ced55641201e717ee8702f6034edbe5bbb3cdde8`. Its entire Git tree matches the tested `6ef5e144c51136bfd571c6644ec109809a2fc521` tree. Vercel moved the same protected branch alias to deployment `dpl_dcABtW16RK9REKDrXwtu2tcrnAhF`. A normal reload installed and activated the restored worker, removed the rehearsal cache and cached the restored support script. Its observed ETag matched the restored source fingerprint.
+
+The warm browser then reloaded the restored build offline, reviewed an unsent Hindi Gaon Saathi draft and opened the Producer profile. This verifies the staged demo shell and static-asset recovery. A staffed staging walkthrough still needs authorized accounts, an approved recovery procedure for live obligations, device and Hindi acceptance, and owner go/no-go.
 
 ### M8 synthetic database recovery rehearsal
 
