@@ -1,3 +1,9 @@
+## v2.2 Return custody exception handoff
+
+Disposable PostgreSQL tested Operations-only pagination, unauthorized access, inactive assignee rollback, concurrent exact retry and conflicting assignment. The original Support assignee lost access to the redacted quantity context after reassignment. The new assignee opened and started the internal ticket through existing triage. The restored PostgREST exercise confirmed anonymous denial, unassigned Support denial, duplicate-safe handoff and assignment in the existing Support queue. No refund, notification, restock or inventory movement was triggered.
+
+---
+
 ## v2.2 Third-party return custody discrepancies
 
 Disposable PostgreSQL tested partial loss with damage, complete loss, and a full-count damaged receipt. The destination actor recorded received, missing and damaged quantities separately. The original receipt stayed unchanged. Only the missing amount produced a negative custody adjustment, while the quantity actually received remained unavailable in the same lot. A full arrival waited for a concurrent discrepancy and was rejected after it committed. The reverse order and conflicting replays were also denied. A recalled received portion kept its hold. Saleable quantity, refunds and outbox stayed unchanged. Hosted use remains pending.

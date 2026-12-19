@@ -2603,8 +2603,7 @@ def exercise_return_custody_discrepancies(db, connect):
         (case,inspector,quantity,"b"*64), "55000", "return_custody_discrepancy_already_recorded")
 
     # A separate synthetic case exercises a complete loss without altering the partial receipt.
-    with db.transaction(force_rollback=True):
-        # The previous outcomes are immutable. Create a second independent return from the same verified route.
+    with db.transaction():
         order, = db.execute("""INSERT INTO marketplace.orders
             (order_number,customer_profile_id,seller_organisation_id,delivery_address_snapshot,
              subtotal,grand_total,order_status,idempotency_key)
@@ -2642,13 +2641,77 @@ def exercise_return_custody_discrepancies(db, connect):
                           (missing_lot,)).fetchone() == (0,)
 
     db.execute(handling, (old_handling, sku))
-    assert db.execute(counts).fetchone() == before
+    assert db.execute(counts).fetchone() == (before[0] + 1, *before[1:])
     assert_rejected(db, "DELETE FROM marketplace.return_custody_discrepancies", (),
                     "55000", "return_custody_discrepancies_is_append_only")
     assert db.execute("""SELECT has_table_privilege('authenticated','marketplace.return_custody_discrepancies','SELECT'),
         has_function_privilege('anonymous','marketplace.record_return_custody_discrepancy(uuid,uuid,uuid,numeric,numeric,text)',
         'EXECUTE')""").fetchone() == (False, False)
     print("PASS: return custody short, missing and damaged accounting, no duplicate arrival and recall lineage")
+
+
+def exercise_return_custody_support_handoff(db, connect):
+    operations, support, next_support, revoked = (uuid4() for _ in range(4))
+    db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s),(%s),(%s)',
+               (operations, support, next_support, revoked))
+    db.execute("""INSERT INTO marketplace.platform_roles(user_id,platform_role,revoked_at)
+        VALUES (%s,'OPERATIONS_ADMIN',NULL),(%s,'SUPPORT',NULL),(%s,'SUPPORT',NULL),
+               (%s,'SUPPORT',clock_timestamp())""", (operations, support, next_support, revoked))
+    before = db.execute("""SELECT (SELECT count(*) FROM marketplace.support_tickets),
+        (SELECT count(*) FROM marketplace.refunds),(SELECT count(*) FROM marketplace.outbox_events),
+        (SELECT count(*) FROM marketplace.return_restock_events),(SELECT count(*) FROM marketplace.inventory_movements)""").fetchone()
+    queue = "SELECT * FROM marketplace.list_return_custody_exceptions(%s,%s,%s)"
+    handoff = "SELECT marketplace.handoff_return_custody_exception(%s,%s,%s)"
+    context = "SELECT * FROM marketplace.read_assigned_return_custody_context(%s)"
+    triage = "SELECT next_status FROM marketplace.record_support_triage_action(%s,%s,%s,%s,%s,NULL)"
+
+    with (
+        connect(autocommit=True) as supervisor,
+        connect(application_name="return-support-contender", autocommit=True) as contender,
+        connect(autocommit=True) as assigned,
+        connect(autocommit=True) as successor,
+        connect(autocommit=True) as monitor,
+        ThreadPoolExecutor(max_workers=1) as executor,
+    ):
+        for connection, actor in ((supervisor,operations),(contender,operations),(assigned,support),(successor,next_support)):
+            connection.execute("SET ROLE authenticated")
+            connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(actor),))
+        assert_rejected(assigned, queue, (20,None,None), "42501", "return_custody_handoff_not_authorised")
+        assert_rejected(supervisor, queue, (101,None,None), "22023", "invalid_return_custody_queue_request")
+        first, = supervisor.execute(queue, (1,None,None)).fetchall()
+        second, = supervisor.execute(queue, (1,first[6],first[0])).fetchall()
+        assert supervisor.execute(queue, (1,second[6],second[0])).fetchall() == []
+        assert first[4] > 0 and first[5] > 0 and second[3] == 0
+        args = (first[0],support,uuid4())
+        assert_rejected(assigned, handoff, args, "42501", "return_custody_handoff_not_authorised")
+        assert_rejected(supervisor, handoff, (first[0],revoked,uuid4()), "55000", "support_assignee_inactive")
+        assert db.execute("SELECT count(*) FROM marketplace.support_tickets").fetchone() == before[:1]
+        with supervisor.transaction():
+            ticket, = supervisor.execute(handoff,args).fetchone()
+            retry = executor.submit(lambda: contender.execute(handoff,args).fetchone())
+            wait_for_transaction_lock(monitor,retry,"return-support-contender")
+        assert retry.result(timeout=5) == (ticket,)
+        assert_rejected(supervisor,handoff,(first[0],next_support,uuid4()),"22023","conflicting_return_custody_handoff")
+        assert supervisor.execute(queue,(20,None,None)).fetchall() == [second]
+        assert assigned.execute(context,(ticket,)).fetchone() == (ticket,*first[2:])
+        assert successor.execute(context,(ticket,)).fetchall() == []
+        assert supervisor.execute(context,(ticket,)).fetchall() == []
+        assert assigned.execute("""SELECT customer_profile_id,organisation_id,order_id FROM marketplace.support_tickets
+            WHERE id=%s""", (ticket,)).fetchone() == (None,None,None)
+
+        assert supervisor.execute(triage,(uuid4(),ticket,1,"ASSIGN",next_support)).fetchone() == ("ASSIGNED",)
+        assert assigned.execute(context,(ticket,)).fetchall() == []
+        assert successor.execute(context,(ticket,)).fetchone() == (ticket,*first[2:])
+        assert successor.execute(triage,(uuid4(),ticket,2,"START",None)).fetchone() == ("IN_PROGRESS",)
+        assert successor.execute(context,(ticket,)).fetchone() == (ticket,*first[2:])
+
+    assert_rejected(db,"DELETE FROM marketplace.return_custody_support_handoffs",(),
+                    "55000","return_custody_support_handoffs_is_append_only")
+    assert db.execute("""SELECT (SELECT count(*) FROM marketplace.support_tickets),
+        (SELECT count(*) FROM marketplace.refunds),(SELECT count(*) FROM marketplace.outbox_events),
+        (SELECT count(*) FROM marketplace.return_restock_events),(SELECT count(*) FROM marketplace.inventory_movements)""").fetchone() == (
+            before[0]+1,*before[1:])
+    print("PASS: custody exception queue, one redacted Support handoff, reassignment scope and unchanged commercial state")
 
 
 def main():
@@ -2741,6 +2804,8 @@ def main():
         exercise_third_party_return_custody(db, connect)
         db.execute((DB_FILES / "proposed" / "0039_return_custody_discrepancies.sql").read_text(encoding="utf-8"))
         exercise_return_custody_discrepancies(db, connect)
+        db.execute((DB_FILES / "proposed" / "0040_return_custody_support_handoff.sql").read_text(encoding="utf-8"))
+        exercise_return_custody_support_handoff(db, connect)
 
 
 if __name__ == "__main__":

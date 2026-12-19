@@ -220,6 +220,41 @@ def exercise_listing_draft(db, rpc, secret):
     print("PASS: PostgREST seller correction and resubmission retain the original review note")
 
 
+def exercise_return_custody_handoff(db, rpc, secret):
+    operator, agent = db.execute("""
+        SELECT event.actor_user_id,event.next_assignee_id
+          FROM marketplace.return_custody_support_handoffs handoff
+          JOIN marketplace.support_ticket_triage_events event ON event.event_id=handoff.assignment_event_id
+    """).fetchone()
+    operator_token, agent_token, stranger_token = (access_token(actor, secret) for actor in (operator, agent, uuid4()))
+    queue = "list_return_custody_exceptions"
+    handoff = "handoff_return_custody_exception"
+    read = "read_assigned_return_custody_context"
+    assert rpc(queue, {}, expected_status=401)["code"] == "42501"
+    assert rpc(queue, {}, agent_token, expected_status=403)["code"] == "42501"
+    candidate, = rpc(queue, {}, operator_token)
+    assert set(candidate) == {"return_id", "destination_id", "expected_quantity", "received_quantity",
+                              "missing_quantity", "damaged_quantity", "recorded_at"}
+    assert candidate["received_quantity"] == 0 and candidate["missing_quantity"] == candidate["expected_quantity"]
+
+    args = {"p_return_id": candidate["return_id"], "p_assignee_id": str(agent), "p_event_id": str(uuid4())}
+    assert rpc(handoff, args, agent_token, expected_status=403)["code"] == "42501"
+    ticket = rpc(handoff, args, operator_token)
+    assert rpc(handoff, args, operator_token) == ticket
+    assert rpc(queue, {}, operator_token) == []
+    lookup = {"p_ticket_id": ticket}
+    assert rpc(read, lookup, expected_status=401)["code"] == "42501"
+    assert rpc(read, lookup, stranger_token) == []
+    assert rpc(read, lookup, operator_token) == []
+    assigned, = rpc(read, lookup, agent_token)
+    assert assigned == {"ticket_id": ticket, **{key: candidate[key] for key in
+            ("expected_quantity", "received_quantity", "missing_quantity", "damaged_quantity", "recorded_at")}}
+    support_row, = (row for row in rpc("support_triage_queue", {"p_limit": 100}, agent_token)
+                    if row["ticket_id"] == ticket)
+    assert support_row["ticket_status"] == "ASSIGNED" and support_row["revision"] == 1
+    print("PASS: PostgREST custody exception queue and redacted assigned Support handoff")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--http-port", type=int, required=True)
@@ -251,6 +286,7 @@ def main():
         exercise_transfer_reconciliation(db, rpc, secret)
         exercise_assisted_intake(db, rpc, secret)
         exercise_listing_draft(db, rpc, secret)
+        exercise_return_custody_handoff(db, rpc, secret)
 
 
 if __name__ == "__main__":

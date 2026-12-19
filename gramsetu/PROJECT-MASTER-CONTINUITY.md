@@ -207,6 +207,10 @@ The [proposed custody workflow](marketplace/db/proposed/0038_return_quarantine_c
 
 The [proposed discrepancy](marketplace/db/proposed/0039_return_custody_discrepancies.sql) lets the assigned destination inspector reconcile confirmed receipt, missing quantity and damaged quantity. The original receipt remains immutable. The retained quantity stays in the same quarantined or held lot, and a missing portion produces one stock adjustment that balances the original physical receipt. Complete loss records no stock at destination. A full arrival and a discrepancy are mutually exclusive through the return lock and full-arrival guard. No saleable quantity, refund or outbox event is produced. Dispute resolution and any subsequent commercial action remain separate. [QA report](marketplace/QA-REPORT.md#v22-third-party-return-custody-discrepancies)
 
+### M6/M7 Return custody exception handoff
+
+The [proposed queue and handoff](marketplace/db/proposed/0040_return_custody_support_handoff.sql) lets Operations page unassigned discrepancies and assign one internal ticket per discrepancy using the existing Support triage action. Support sees the redacted quantity context only while assigned. The ticket omits customer, order and raw evidence identifiers. Exact retries return the original ticket. Conflicting assignment attempts are rejected, and changing the ticket's assignee changes who can see its context. Hosted rollout and operations acceptance are still open. [QA report](marketplace/QA-REPORT.md#v22-return-custody-exception-handoff)
+
 ### M6 inventory transfer custody
 
 The [proposed transfer workflow](marketplace/db/proposed/0021_inventory_transfer_custody.sql) authorizes an explicit owner, SKU and site pair for ambient handling. A site-scoped dispatcher removes stock from the locked source lot and records custody in transit. A site-scoped receiver checks the full quantity before recording the destination lot. The same owner, SKU and source dates travel with the lot. Intake after a source recall goes to quarantine. A recorded recall or expiry also propagates to previously received descendant lots.
