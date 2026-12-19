@@ -551,6 +551,8 @@ A later synthetic browser regression reproduced a second issue in Producer stagi
 
 The synthetic reviewer queue test also reproduced an automatic read loop when the SDK returned a different account from the active staging session. The queue now clears the response and waits for Queue refresh or a session change. The regression shows that the mismatched account's rows never render, then confirms one manual refresh can load the current reviewer's fictional intake. The existing server-side role checks and denied-action handling remain in place.
 
+The reviewer queue now clears stale controls when the server reports an idempotency conflict after a changed decision. It removes the conflicted retry key and asks the reviewer to refresh the queue and explicitly choose the next action. A synthetic browser test simulates a lost response after commit, changes the evidence category and verifies there is no automatic second decision. Exact server retries and the audit trail remain unchanged.
+
 Keep PR #47 draft, `production_ready=false`, and the existing intake preserved. Reviewer authorization, device and Hindi sign-off, image rights clearance, and a fresh cohort with verified sync credentials remain open. Keep the historical dispatcher paused.
 
 ---

@@ -3140,6 +3140,62 @@ test("a denied decision clears the staging reviewer queue after role revocation"
   await expect(start).toHaveCount(0);
 });
 
+test("staging reviewer refreshes after conflicting evidence on a retried decision", async ({ page, baseURL }) => {
+  await mockMarketplaceStagingSdk(page, baseURL, `
+    const reviewer = { id: "fictional-reviewer" };
+    const intake = { intake_id: "fictional-review-intake", application_type: "PRODUCER",
+      application_status: "SUBMITTED", form_schema_version: "1.2", submitted_at: "2026-12-17T00:00:00Z" };
+    window.qaDecisionRequests = [];
+    window.qaRecordedDecisions = [];
+    export function createClient() {
+      return {
+        auth: { getSession: async () => ({ data: { user: reviewer, session: { id: "qa-session" } } }) },
+        from: () => ({ select: () => ({ order: () => ({ range: async () => ({ data: [] }) }) }) }),
+        async rpc(name, args) {
+          if (name === "list_registration_review_queue") return { data: [intake] };
+          if (name !== "review_registration" || args.p_event_type !== "NEEDS_INFORMATION" ||
+              args.p_registration_intake_id !== intake.intake_id) throw new Error("Unexpected review RPC");
+          const attempt = { key: args.p_idempotency_key, category: args.p_event_payload.requested_evidence_categories[0] };
+          window.qaDecisionRequests.push(attempt);
+          const prior = window.qaRecordedDecisions.find(row => row.key === attempt.key);
+          if (prior) return prior.category === attempt.category
+            ? { data: { application_status: intake.application_status } }
+            : { error: { code: "22023", message: "REVIEW_IDEMPOTENCY_KEY_CONFLICT" } };
+          window.qaRecordedDecisions.push(attempt);
+          intake.application_status = "NEEDS_INFORMATION";
+          if (window.qaRecordedDecisions.length === 1) throw new Error("Synthetic response lost after commit");
+          return { data: { application_status: intake.application_status } };
+        }
+      };
+    }
+  `);
+  await page.goto("./?gs_backend=staging#/workspace/ops/verification");
+  const queue = page.getByTestId("staging-review-queue");
+  const evidence = queue.getByLabel("आवश्यक प्रमाण श्रेणी");
+  const request = queue.getByRole("button", { name: "जानकारी माँगें" });
+  await evidence.selectOption("ORIGIN_ACTIVITY");
+  await request.click();
+  await expect(page.getByText(/Synthetic response lost after commit/)).toBeVisible();
+
+  await evidence.selectOption("PRODUCT_SPECIFICATION");
+  await request.click();
+  await expect(queue).toContainText("नया निर्णय लेने से पहले Queue refresh करें।");
+  await expect(request).toHaveCount(0);
+  const attempts = await page.evaluate(() => window.qaDecisionRequests);
+  expect(attempts).toHaveLength(2);
+  expect(attempts[1].key).toBe(attempts[0].key);
+  expect(await page.evaluate(() => window.qaRecordedDecisions)).toHaveLength(1);
+
+  await queue.getByRole("button", { name: "Queue refresh" }).click();
+  await expect(queue.locator("[data-ops-record]")).toHaveCount(1);
+  await evidence.selectOption("PRODUCT_SPECIFICATION");
+  await request.click();
+  await expect.poll(() => page.evaluate(() => window.qaRecordedDecisions.length)).toBe(2);
+  const decisions = await page.evaluate(() => window.qaRecordedDecisions);
+  expect(decisions.map(row => row.category)).toEqual(["ORIGIN_ACTIVITY", "PRODUCT_SPECIFICATION"]);
+  expect(decisions[1].key).not.toBe(decisions[0].key);
+});
+
 test("staging reviewer controls stay unavailable to an ordinary applicant", async ({ page, baseURL }) => {
   await mockReviewerSdk(page, baseURL, false);
   await page.goto("./?gs_backend=staging#/workspace/ops/verification");

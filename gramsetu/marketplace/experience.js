@@ -2226,9 +2226,11 @@ function renderRoleDemo(role,sub,district,region,recs) {
       var denied = /REVIEWER_REQUIRED|permission denied|42501/i.test(message);
       var authRequired = /AUTH_REQUIRED|session|not authenticated/i.test(message);
       var sessionChanged = message === "REVIEWER_SESSION_CHANGED";
+      var decisionConflict = message === "REVIEW_IDEMPOTENCY_KEY_CONFLICT";
       html += '<div class="gs-image-warning" role="status">' +
         (denied ? '<b>इस account को reviewer role नहीं दिया गया है।</b><p>Queue access default-deny है। केवल project owner द्वारा अधिकृत reviewer account ही इसे खोल सकता है।</p>' :
          sessionChanged ? '<b>समीक्षक सत्र बदल गया।</b><p>सही खाता जाँचकर Queue refresh करें।</p>' :
+         decisionConflict ? '<b>पिछला निर्णय अलग जानकारी के साथ दर्ज है।</b><p>नया निर्णय लेने से पहले Queue refresh करें।</p>' :
          authRequired ? '<b>पहले staging account से sign in करें।</b><p>Credentials और OTP केवल browser में दर्ज करें।</p>' :
          '<b>Reviewer queue अभी लोड नहीं हुई।</b><p>Neon connection, migration और access configuration जाँचें।</p>') +
         '<small>'+esc(message)+'</small></div>';
@@ -2318,13 +2320,18 @@ function renderRoleDemo(role,sub,district,region,recs) {
       var message = String(error && error.message || error);
       var code = String(error && error.code || "");
       var accessRequired = /REVIEWER_REQUIRED|AUTH_REQUIRED|permission denied|42501|28000/i;
-      if (accessRequired.test(code) || accessRequired.test(message)) {
+      var decisionConflict = code === "REVIEW_IDEMPOTENCY_KEY_CONFLICT" || message === "REVIEW_IDEMPOTENCY_KEY_CONFLICT";
+      if (decisionConflict) {
+        try { sessionStorage.removeItem(idempotency.storageKey); } catch (error) {}
+      }
+      if (decisionConflict || accessRequired.test(code) || accessRequired.test(message)) {
         state.stagingReviewRequestToken += 1;
         state.stagingReviewQueue = [];
         state.stagingReviewUserId = "";
         state.stagingReviewLoading = false;
         state.stagingReviewLoaded = true;
-        state.stagingReviewError = /AUTH_REQUIRED|28000/i.test(code+" "+message) ? "AUTH_REQUIRED" : "REVIEWER_REQUIRED";
+        state.stagingReviewError = decisionConflict ? "REVIEW_IDEMPOTENCY_KEY_CONFLICT" :
+          /AUTH_REQUIRED|28000/i.test(code+" "+message) ? "AUTH_REQUIRED" : "REVIEWER_REQUIRED";
       }
       showToast("Reviewer action लागू नहीं हुआ: "+message);
       scheduleRender();

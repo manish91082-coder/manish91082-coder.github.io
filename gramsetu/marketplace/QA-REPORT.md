@@ -592,6 +592,10 @@ A synthetic staging reviewer test reproduced repeated queue reads when the SDK s
 
 ---
 
+Reviewer Browser QA also simulates a committed decision whose response was lost. Changing its evidence category and retrying the old key produces the expected conflict. The browser then clears its stale queue and requires an explicit queue refresh before the reviewer chooses a new decision. The regression verifies one fictional event before refresh and a second event only after a new click with a new key.
+
+---
+
 ## Producer application visibility follow-up — 18 December 2026
 
 On staging Preview for `620e41a`, the signed-in QA Producer initially saw an empty application list. One click on the panel's Refresh sent an HTTP 200 applicant read and displayed the preserved `SUBMITTED` intake. The same intake remained visible after a normal page reload. The trace confirms recovery on refresh. It does not establish why the original lookup was empty.
