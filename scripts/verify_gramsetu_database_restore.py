@@ -28,6 +28,8 @@ SECURITY_METADATA = (
          FROM pg_namespace schema WHERE schema.nspname IN ('marketplace','auth','neon_auth') ORDER BY 1""",
     """SELECT schema.nspname, relation.relname, relation.relrowsecurity, relation.relforcerowsecurity,
               pg_get_userbyid(relation.relowner),
+              CASE WHEN relation.relkind = 'v' THEN pg_get_viewdef(relation.oid) END,
+              ARRAY(SELECT option FROM unnest(relation.reloptions) option ORDER BY option),
               ARRAY(SELECT acl::text FROM unnest(COALESCE(relation.relacl, acldefault('r', relation.relowner))) acl ORDER BY acl::text)
          FROM pg_class relation JOIN pg_namespace schema ON schema.oid = relation.relnamespace
         WHERE schema.nspname IN ('marketplace','neon_auth') AND relation.relkind IN ('r','v')

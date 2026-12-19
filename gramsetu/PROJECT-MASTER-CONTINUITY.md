@@ -26,6 +26,10 @@ Two independent dry runs produced identical output: 57,502 unique LGD village re
 
 The existing seed contains 1,197 references, including the service-only MP-0030. The staging public discovery view contains 1,196 product references, with zero origin claims and zero public offers in the separate commerce tables. The seed has no canonical LGD village IDs. Resolve or quarantine the 328 mapping exceptions and add source-linked, per-location discovery evidence for each of the three collections. Continue staging reviewer and owner-only device acceptance when their dependencies are available.
 
+### M2 exact-SKU origin evidence for public offers
+
+Proposed migration `0059` requires the verified origin claim to belong to the listed SKU. The disposable PostgreSQL fixture contrasts an exact village packing claim with a sibling SKU carrying that claim and an organisation-level claim without a SKU. The exact case retains the `PACKED` activity and drops from the public offer view when the claim expires. The related discovery reference stays discovery-only and stock stays canonical. Backup and restore verification compares both view definitions and their options. Hosted use requires a separate approved rollout.
+
 ### M2 discovery review queue
 
 On previous branch head `50b594aa94b5eeb88da55536000e77bf8709ef53` the [204 Chromium and six WebKit browser tests](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209625) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209631) passed. Vercel deployment `dpl_JCvFk5nSNP3YSjfe1jfYMYg88w3G` was READY at that SHA and served the registration isolation patch. This workstream changes offline scripts and continuity only.

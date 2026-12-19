@@ -4041,6 +4041,84 @@ def exercise_sandbox_pickup_operations_health(db, connect):
     print("PASS: role-scoped Operations summary shows current evidence for both pickup routes without financial amounts")
 
 
+def exercise_public_catalogue_exact_origin(db):
+    def create(query, params):
+        return db.execute(query + " RETURNING id", params).fetchone()[0]
+
+    with db.transaction(force_rollback=True):
+        identity = uuid4()
+        db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s)', (identity,))
+        seller = create("""INSERT INTO marketplace.organisations
+            (organisation_type, public_name, organisation_status, created_by)
+            VALUES ('SELLER', 'Synthetic origin-gate seller', 'VERIFIED', %s)""", (identity,))
+        db.execute("INSERT INTO marketplace.seller_profiles (organisation_id, verification_status) VALUES (%s, 'VERIFIED')",
+                   (seller,))
+        site = create("""INSERT INTO marketplace.producer_sites (organisation_id, village, district, site_status)
+            VALUES (%s, 'Synthetic packing village', 'Ujjain', 'VERIFIED')""", (seller,))
+        location = create("""INSERT INTO marketplace.inventory_locations
+            (organisation_id, location_name, district, location_status)
+            VALUES (%s, 'Synthetic packing stock', 'Ujjain', 'ACTIVE')""", (seller,))
+        db.execute("""INSERT INTO marketplace.service_areas (organisation_id,district,pincode,service_status)
+            VALUES (%s,'Ujjain','000001','ACTIVE')""", (seller,))
+
+        source_id = "TEST-DISCOVERY-ORIGIN"
+        seed_import = create("""INSERT INTO marketplace.catalogue_seed_imports
+            (source_name, source_version, source_record_count) VALUES ('Synthetic origin evidence', '1', 1)""", ())
+        family = create("""INSERT INTO marketplace.catalogue_families
+            (seed_import_id,seed_record_id,family_name,category_code,record_class)
+            VALUES (%s,%s,'Synthetic handloom discovery','ART','HANDICRAFT_CRAFT')""", (seed_import, source_id))
+        db.execute("""INSERT INTO marketplace.catalogue_seed_records (seed_import_id,source_record_id,raw_record)
+            VALUES (%s,%s,%s)""", (seed_import, source_id, Jsonb({"seller_verified": False})))
+
+        def sku(label):
+            product = create("""INSERT INTO marketplace.product_skus
+                (catalogue_family_id,sku_code,product_name,category_code,product_status)
+                VALUES (%s,%s,%s,'ART','ACTIVE')""", (family, "TEST-ORIGIN-" + label, "Synthetic " + label))
+            db.execute("INSERT INTO marketplace.product_specifications (product_sku_id, reviewed_status) VALUES (%s,'APPROVED')",
+                       (product,))
+            db.execute("""INSERT INTO marketplace.product_compliance_records
+                (product_sku_id,organisation_id,compliance_type,review_status)
+                VALUES (%s,%s,'FIXTURE_ONLY','NOT_APPLICABLE_REVIEWED')""", (product, seller))
+            db.execute("""INSERT INTO marketplace.product_media
+                (product_sku_id,organisation_id,object_key,rights_status,product_match_status,visual_status,media_status)
+                VALUES (%s,%s,'fixture-only','CLEARED','VERIFIED','APPROVED','APPROVED_FOR_LISTING')""", (product, seller))
+            db.execute("""INSERT INTO marketplace.inventory_lots
+                (organisation_id,product_sku_id,inventory_location_id,lot_code,quantity_received,quantity_available,lot_status)
+                VALUES (%s,%s,%s,%s,1,1,'AVAILABLE')""", (seller, product, location, label))
+            return product
+
+        def claim(product, activity):
+            return create("""INSERT INTO marketplace.origin_claims
+                (organisation_id, producer_site_id, product_sku_id, activity_claim, village, district, claim_status)
+                VALUES (%s,%s,%s,%s,'Synthetic packing village','Ujjain','VERIFIED')""", (seller, site, product, activity))
+
+        packed_sku, wrong_sku, broad_sku = (sku(name) for name in ("PACKED", "WRONG", "BROAD"))
+        packed_claim = claim(packed_sku, "PACKED")
+        broad_claim = claim(None, "MADE")
+        for product, origin in ((packed_sku, packed_claim), (wrong_sku, packed_claim), (broad_sku, broad_claim)):
+            db.execute("""INSERT INTO marketplace.seller_listings
+                (organisation_id,product_sku_id,origin_claim_id,unit_price,listing_status,published_at)
+                VALUES (%s,%s,%s,12.25,'PUBLISHED',now())""", (seller, product, origin))
+
+        def visible():
+            with db.transaction():
+                db.execute("SET LOCAL ROLE anonymous")
+                rows = db.execute("""SELECT sku_code, verified_origin_activity
+                    FROM marketplace.public_catalogue WHERE sku_code LIKE 'TEST-ORIGIN-%' ORDER BY sku_code""").fetchall()
+                discovery = db.execute("""SELECT product_state, price_state, inventory_state, orderability_state
+                    FROM marketplace.public_discovery_catalogue WHERE source_record_id = %s""", (source_id,)).fetchone()
+                assert discovery == ("DISCOVERY_ONLY", "NO_AUTHORISED_OFFER", "NOT_RECORDED", "NOT_ORDERABLE")
+                db.execute("RESET ROLE")
+                return rows
+
+        assert visible() == [("TEST-ORIGIN-PACKED", "PACKED")]
+        db.execute("UPDATE marketplace.origin_claims SET claim_status='EXPIRED' WHERE id=%s", (packed_claim,))
+        assert visible() == []
+        assert db.execute("""SELECT sum(quantity_available) FROM marketplace.inventory_lots
+            WHERE organisation_id = %s""", (seller,)).fetchone() == (3,)
+    print("PASS: exact PACKED origin gates the public offer while stock and discovery remain separate")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -4078,7 +4156,8 @@ def main():
         for filename in ("0001_marketplace_core.sql", "0002_public_listing_release_gates.sql",
                          "0004_registration_intake.sql", "0005_registration_submission_rpc.sql",
                          "0006_registration_form_allowlist_alignment.sql", "0007_registration_consent_snapshot_binding.sql",
-                         "0009_reviewer_queue_and_decision_rpc.sql", "0010_rls_auth_identity_helper.sql"):
+                         "0008_public_discovery_catalogue.sql", "0009_reviewer_queue_and_decision_rpc.sql",
+                         "0010_rls_auth_identity_helper.sql"):
             db.execute((DB_FILES / "migrations" / filename).read_text(encoding="utf-8"))
         exercise_registration_review(db)
         db.execute((DB_FILES / "proposed" / "0011_stock_reservations.sql").read_text(encoding="utf-8"))
@@ -4166,6 +4245,8 @@ def main():
         exercise_sandbox_pickup_finance_review_events(db, connect)
         db.execute((DB_FILES / "proposed" / "0058_sandbox_pickup_operations_health.sql").read_text(encoding="utf-8"))
         exercise_sandbox_pickup_operations_health(db, connect)
+        db.execute((DB_FILES / "proposed" / "0059_public_catalogue_exact_origin_claim.sql").read_text(encoding="utf-8"))
+        exercise_public_catalogue_exact_origin(db)
 
 
 if __name__ == "__main__":
