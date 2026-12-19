@@ -1985,7 +1985,10 @@ def main():
           CREATE TABLE neon_auth."user" (id uuid PRIMARY KEY);
           CREATE SCHEMA auth;
           CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
-          AS $$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;''')
+          AS $$ SELECT coalesce(
+            nullif(current_setting('request.jwt.claim.sub', true), ''),
+            nullif(current_setting('request.jwt.claims', true), '')::jsonb->>'sub'
+          )::uuid $$;''')
         for filename in ("0001_marketplace_core.sql", "0002_public_listing_release_gates.sql",
                          "0010_rls_auth_identity_helper.sql"):
             db.execute((DB_FILES / "migrations" / filename).read_text(encoding="utf-8"))

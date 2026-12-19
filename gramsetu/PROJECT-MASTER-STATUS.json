@@ -1,6 +1,6 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.111",
+  "status_version": "0.5.112",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
     "active_milestone": "M8 synthetic read load baseline and rollback rehearsal; M7 authenticated operations pending; M6 staging acceptance pending; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
@@ -137,6 +137,7 @@
       "database_validation": "PASS_DISPOSABLE_POSTGRESQL_SITE_SCOPE_QUANTITY_RECONCILIATION_PAGINATION",
       "assigned_site_roster_rpc": "list_assigned_reconciliation_sites",
       "assigned_site_roster_validation": "PASS_DISPOSABLE_POSTGRESQL_SCOPED_READ_AND_RESTORE",
+      "http_contract_validation": "PASS_LOCAL_LOOPBACK_POSTGREST_ON_RESTORED_SYNTHETIC_DATA",
       "applied_to_staging": false,
       "live_operator_access_enabled": false
     },

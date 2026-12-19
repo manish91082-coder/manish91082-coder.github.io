@@ -1,3 +1,9 @@
+## v2.2 M6 reconciliation HTTP regression
+
+The disposable Database QA workflow restores the synthetic database, starts pinned PostgREST on loopback and calls both M6 RPCs. The local workflow run verified the assigned operator's JSON roster and transfer cursor, an empty roster and HTTP 403 for a revoked operator's transfer read, and HTTP 401 for anonymous calls. The test uses synthetic JWT subjects and a disposable database role. Exact hosted Neon Data API and browser acceptance remain pending.
+
+---
+
 ## v2.2 M6 assigned reconciliation sites
 
 The disposable PostgreSQL roster test verified that sender and recipient receive only their assigned sites. An unassigned operator and a finance-only member see an empty roster. Anonymous execution and direct access to the internal view were denied. Suspension of the organisation, membership or site and revocation removed access. The restore rehearsal compared 507 synthetic rows across 81 tables and verified security metadata on a fresh cluster.
