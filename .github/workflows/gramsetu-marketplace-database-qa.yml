@@ -5,7 +5,13 @@ on:
     branches: [main]
     paths:
       - "gramsetu/marketplace/db/**"
+      - "gramsetu/marketplace/*.html"
+      - "gramsetu/marketplace/backend.js"
+      - "gramsetu/marketplace/experience.js"
+      - "gramsetu/marketplace/registrations.js"
       - "gramsetu/marketplace/mp-administrative-master-v1.json"
+      - "gramsetu/marketplace/e2e/package.json"
+      - "gramsetu/marketplace/e2e/registration-restore.cjs"
       - "scripts/test_gramsetu_stock_reservations.py"
       - "scripts/gramsetu_registration_fixture.py"
       - "scripts/verify_gramsetu_database_restore.py"
@@ -40,6 +46,17 @@ jobs:
       - name: Install pinned PostgreSQL client
         run: python -m pip install --disable-pip-version-check "psycopg[binary]==3.2.13"
 
+      - name: Set up Node for the isolated browser check
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install pinned Playwright and Chromium
+        working-directory: gramsetu/marketplace/e2e
+        run: |
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
       - name: Run synthetic tests and rehearse recovery
         env:
           POSTGREST_IMAGE: postgrest/postgrest:v14.5@sha256:b574528fe109c8343c1247155734d03df8c34b462f342dca0ccc20244fc36ef9
@@ -54,8 +71,12 @@ jobs:
           target_container="${source_container}-restore"
           api_container="${source_container}-postgrest"
           database="gramsetu_stock_test_$(python -c 'from uuid import uuid4; print(uuid4().hex[:12])')"
+          site_pid=
           cleanup() {
             code=$?
+            if [[ -n "$site_pid" ]]; then
+              kill "$site_pid" 2>/dev/null || true
+            fi
             if (( code != 0 )); then
               docker logs "$source_container" 2>/dev/null || true
               docker logs "$target_container" 2>/dev/null || true
@@ -129,8 +150,12 @@ jobs:
             if [[ "$status" == 401 ]]; then break; fi
             sleep 1
           done
+          python -m http.server 4173 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE" > "$scratch/marketplace-http.log" 2>&1 &
+          site_pid=$!
+          frontend="http://127.0.0.1:4173/gramsetu/marketplace/"
+          curl --fail --silent --show-error --retry 10 --retry-connrefused --output /dev/null "$frontend"
           python scripts/test_gramsetu_marketplace_http.py --socket-dir "$target_socket" \
-            --database-name "$database" --http-port "$http_port"
+            --database-name "$database" --http-port "$http_port" --browser-frontend "$frontend"
 
       - name: Upload disposable pickup recovery evidence
         uses: actions/upload-artifact@v4

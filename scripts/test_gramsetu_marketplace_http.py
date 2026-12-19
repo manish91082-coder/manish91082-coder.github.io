@@ -9,8 +9,10 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
 import time
 from urllib.error import HTTPError
+from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 from uuid import uuid4
 
@@ -74,6 +76,36 @@ def exercise_registration_http(db, rpc, read, secret):
     assert db.execute("SELECT count(*) FROM marketplace.registration_intakes").fetchone() == (1,)
     assert db.execute("SELECT count(*) FROM marketplace.registration_review_events").fetchone() == (1,)
     print("PASS: restored HTTP Producer and reviewer routes enforce role scope and exact replay")
+
+
+def exercise_registration_browser(db, rpc, secret, http_port, frontend):
+    address = urlsplit(frontend)
+    if (address.scheme, address.hostname, address.path) != ("http", "127.0.0.1", "/gramsetu/marketplace/") or (
+        not address.port or address.username or address.password or address.query or address.fragment
+    ):
+        raise ValueError("Use a loopback Marketplace page for the synthetic browser check")
+
+    browser_script = Path(__file__).resolve().parents[1] / "gramsetu" / "marketplace" / "e2e" / "registration-restore.cjs"
+    schema, payload, consent = registration_request()
+    for width in (1365, 390):
+        producer, reviewer = uuid4(), uuid4()
+        db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s), (%s)', (producer, reviewer))
+        db.execute("INSERT INTO marketplace.platform_roles (user_id, platform_role) VALUES (%s, 'VERIFIER')", (reviewer,))
+        request = {"p_application_type": "PRODUCER", "p_form_schema_version": schema, "p_intake_payload": payload,
+                   "p_consent_snapshot": consent, "p_idempotency_key": str(uuid4())}
+        intake = rpc("submit_registration", request, access_token(producer, secret))
+        actors = {role: {"id": str(subject), "token": access_token(subject, secret)}
+                  for role, subject in (("producer", producer), ("reviewer", reviewer))}
+        env = dict(os.environ, GRAMSETU_BROWSER_FRONTEND=frontend,
+                   GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
+                   GRAMSETU_BROWSER_DUMMY_INTAKE=intake, GRAMSETU_BROWSER_ACTORS=json.dumps(actors),
+                   GRAMSETU_BROWSER_VIEWPORT=str(width))
+        env.pop("PGRST_JWT_SECRET", None)
+        subprocess.run(["node", str(browser_script)], env=env, check=True, timeout=90)
+        assert db.execute("SELECT application_status FROM marketplace.registration_intakes WHERE id = %s",
+                          (intake,)).fetchone() == ("APPROVED_IN_PRINCIPLE",)
+        assert db.execute("SELECT count(*) FROM marketplace.registration_review_events WHERE registration_intake_id = %s",
+                          (intake,)).fetchone() == (2,)
 
 
 def exercise_transfer_reconciliation(db, rpc, secret):
@@ -731,6 +763,7 @@ def main():
     parser.add_argument("--http-port", type=int, required=True)
     parser.add_argument("--socket-dir", type=Path, required=True)
     parser.add_argument("--database-name", required=True)
+    parser.add_argument("--browser-frontend", help="Optional loopback Marketplace HTTP origin for browser QA")
     args = parser.parse_args()
     socket = args.socket_dir.resolve()
     if not socket.is_relative_to(Path("/tmp")) or not re.fullmatch(r"gramsetu_stock_test_[0-9a-f]{12}", args.database_name):
@@ -774,6 +807,8 @@ def main():
         exercise_sandbox_pickup_operations_health(db, rpc, secret)
         exercise_listing_draft(db, rpc, secret)
         exercise_return_custody_handoff(db, rpc, secret)
+        if args.browser_frontend:
+            exercise_registration_browser(db, rpc, secret, args.http_port, args.browser_frontend)
 
 
 if __name__ == "__main__":

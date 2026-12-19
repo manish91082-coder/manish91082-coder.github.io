@@ -415,7 +415,7 @@ The existing dummy retains its Marketplace `VERIFIER` grant. It has no verified 
 
 ### Synthetic Producer and reviewer database QA
 
-The disposable Database QA job now applies the registration migrations and exercises consent, idempotency, applicant visibility, reviewer permissions and approval in principle with fictional data. It rolls back the fixture before the larger recovery rehearsal. Keep this evidence separate from authenticated Preview acceptance, which is deferred for real accounts. The existing staging Producer application remains outside this test.
+The disposable Database QA job now applies the registration migrations and exercises consent, idempotency, applicant visibility, reviewer permissions and approval in principle with fictional data. It rolls back the fixture before the recovery rehearsal. After restore, desktop and mobile Chromium exercise the dummy Producer and Reviewer screens through loopback PostgREST and check the resulting database state. Keep this evidence separate from authenticated Preview acceptance, which is deferred for real accounts. The existing staging Producer application remains outside this test.
 
 ### Protected Preview staging origin
 
