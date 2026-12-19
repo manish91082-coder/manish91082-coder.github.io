@@ -5167,3 +5167,136 @@ test("Operations looks up closed custody reconciliation by ticket and clears it 
   }
   await expect(message).not.toContainText(returnId);
 });
+
+test("Gaon Saathi checkout reviews new terms, retries once and clears private details on switch", async ({ page }) => {
+  const requestId = "da46af91-38ea-48ff-8358-78c99c5d46b0";
+  const offerId = "75145ec9-251c-45c6-a664-c04dbecbc782";
+  const owner = { user_id: "checkout-owner", role: "customer" };
+  const stranger = { user_id: "other-customer", role: "customer" };
+  const request = {
+    draft_id: requestId, draft_status: "CONSENT_RECORDED", lgd_district_code: "435",
+    item_code: "school-notebooks", request_kind: "supplies", quantity: 3
+  };
+  const terms = {
+    offer_id: offerId, listing_id: "3ae1dbda-ae2f-451a-aaaa-4c8ca9f43d0e",
+    product_sku_id: "20ca0dfc-fa89-454c-b79e-23b2657be477", sku_code: "BOOKS-3",
+    product_name: "स्कूल की कॉपियाँ", seller_name: "परीक्षण विक्रेता",
+    pickup_location_id: "1325a0b5-c69d-45af-afd6-3aabccde4e0e", pickup_location_name: "नमूना गाँव साथी केंद्र",
+    quantity: 3, unit_price: 12, item_subtotal: 36, currency: "INR", site_policy_version: "v1"
+  };
+  let account = owner;
+  let current = terms;
+  const snapshots = new Map();
+  const confirmations = [];
+  let committed;
+  let pauseList = false;
+  let startList;
+  let releaseList;
+  const arrived = new Promise(resolve => { startList = resolve; });
+  const blocked = new Promise(resolve => { releaseList = resolve; });
+
+  await page.route("**/__assisted_intake_fixture__/*", async route => {
+    const method = new URL(route.request().url()).pathname.split("/").at(-1);
+    const body = route.request().postDataJSON();
+    const json = data => route.fulfill({ json: data });
+    if (method === "session") return json(account);
+    if (method === "read_my_gaon_saathi_draft") {
+      return json(account === owner && body.p_draft_id === requestId ? [request] : []);
+    }
+    expect(account).toBe(owner);
+    if (method === "list_my_gaon_saathi_checkout_offers") {
+      expect(body).toEqual({ p_request_id: requestId, p_after_offer_id: null, p_limit: 20 });
+      if (pauseList) {
+        startList();
+        await blocked;
+      }
+      return json([{ offer_id: offerId, terms: current }]);
+    }
+    if (method === "prepare_my_gaon_saathi_checkout") {
+      expect(body).toMatchObject({ p_request_id: requestId, p_offer_id: offerId });
+      if (!snapshots.has(body.p_checkout_id)) snapshots.set(body.p_checkout_id, current);
+      return json(body.p_checkout_id);
+    }
+    if (method === "read_my_gaon_saathi_checkout") {
+      return json([{ checkout_id: body.p_checkout_id, terms: snapshots.get(body.p_checkout_id), confirmed_at: null }]);
+    }
+    expect(method).toBe("confirm_my_gaon_saathi_checkout");
+    expect(body.p_customer_confirmed).toBe(true);
+    expect(body.p_reviewed_terms).toEqual(snapshots.get(body.p_checkout_id));
+    confirmations.push(body);
+    if (confirmations.length === 1) {
+      return route.fulfill({ status: 500, json: { code: "55000", message: "gaon_saathi_checkout_terms_changed" } });
+    }
+    expect(body.p_reviewed_terms).toEqual(current);
+    if (!committed) {
+      committed = body.p_checkout_id;
+      return route.fulfill({ status: 503, json: {} });
+    }
+    expect(body.p_checkout_id).toBe(committed);
+    return json(committed);
+  });
+
+  await page.goto("./?gs_assisted_intake=fixture#/workspace/customer/support");
+  const workspace = page.locator("[data-gs-assisted-intake-fixture]");
+  const checkout = workspace.locator("[data-gs-assisted-checkout]");
+  const lookup = workspace.getByLabel("अपना मसौदा कोड");
+  const load = checkout.getByRole("button", { name: "स्वीकृत सामान देखें" });
+  const select = checkout.getByLabel("स्वीकृत प्रस्ताव चुनें");
+  const open = checkout.getByRole("button", { name: "खरीद की शर्तें देखें" });
+  const accept = checkout.getByRole("checkbox");
+  const confirm = checkout.getByRole("button", { name: "इन शर्तों की पुष्टि करें" });
+  const status = workspace.getByRole("status");
+  const openRequest = async () => {
+    await lookup.fill(requestId);
+    await lookup.press("Enter");
+  };
+  const reviewOffer = async () => {
+    await select.selectOption(offerId);
+    await open.press("Enter");
+  };
+  await openRequest();
+  await load.press("Enter");
+  await reviewOffer();
+  await expect(checkout).toContainText("₹36.00");
+  await expect(checkout).toContainText("नमूना गाँव साथी केंद्र");
+  expect(await checkout.evaluate(panel => panel.scrollWidth - panel.clientWidth)).toBeLessThanOrEqual(1);
+  await expect(checkout.getByRole("heading", { name: "प्रस्ताव की समीक्षा" })).toBeFocused();
+  await confirm.click();
+  expect(confirmations).toHaveLength(0);
+
+  current = { ...terms, unit_price: 13, item_subtotal: 39 };
+  await accept.check();
+  await confirm.click();
+  await expect(status).toContainText("कीमत बदल गई");
+  await expect(checkout).not.toContainText("₹36.00");
+  await reviewOffer();
+  await expect(checkout).toContainText("₹39.00");
+  await expect(accept).not.toBeChecked();
+  await accept.check();
+  await confirm.click();
+  await expect(status).toContainText("कार्रवाई पूरी नहीं हो सकी");
+  await expect(accept).not.toBeChecked();
+  await accept.check();
+  await confirm.click();
+  await expect(status).toContainText("कोई ऑर्डर या भुगतान शुरू नहीं हुआ");
+  expect(confirmations).toHaveLength(3);
+  expect(confirmations[0].p_checkout_id).not.toBe(committed);
+  expect(confirmations[1]).toEqual(confirmations[2]);
+  await expect(confirm).toBeHidden();
+
+  await openRequest();
+  pauseList = true;
+  await load.click();
+  await arrived;
+  try {
+    account = stranger;
+    await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(lookup).toHaveValue("");
+    await openRequest();
+    await expect(status).toHaveText("इस खाते में यह मसौदा नहीं मिला।");
+  } finally {
+    releaseList();
+  }
+  await expect(checkout).toBeHidden();
+  await expect(checkout).not.toContainText("₹39.00");
+});

@@ -16,6 +16,8 @@ export async function callFixtureRpc(flag, namespace, name, args) {
   if (!response.ok) {
     const error = new Error("Fixture request failed");
     error.status = response.status;
+    const body = await response.json().catch(() => null);
+    if (typeof body?.code === "string") error.code = body.code;
     throw error;
   }
   return response.json();

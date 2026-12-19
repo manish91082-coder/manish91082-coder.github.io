@@ -1,3 +1,4 @@
+import { mountAssistedCheckoutFixture } from "./assisted-checkout-fixture.js";
 import { requestOptions } from "./assisted-request.js";
 import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
 
@@ -132,15 +133,18 @@ export function mountAssistedIntakeFixture(host, role, districtCode, districtNam
           <label><input name="confirmed" type="checkbox" required> मैंने यह नमूना मसौदा देखा और इसे परीक्षण में रखने की सहमति देता/देती हूँ।</label>
           <div class="gs-action-row"><button class="gs-action primary" type="submit">मेरी सहमति दर्ज करें</button></div>
         </form>
-      </section>`;
+      </section>
+      <section aria-labelledby="gs-checkout-heading" data-gs-assisted-checkout hidden></section>`;
     bindItemOptions();
     const lookup = controls.querySelector("#gs-intake-lookup");
     const review = controls.querySelector("[data-gs-intake-review]");
     const consentForm = controls.querySelector("[data-gs-consent-form]");
+    const checkout = mountAssistedCheckoutFixture(controls.querySelector("[data-gs-assisted-checkout]"), { rpc, run, uuidPattern });
     let reviewedDraft = null;
     let startAttempt = null;
     function resetReview() {
       reviewedDraft = null;
+      checkout.reset();
       review.hidden = true;
       consentForm.reset();
     }
@@ -171,13 +175,16 @@ export function mountAssistedIntakeFixture(host, role, districtCode, districtNam
       const draft = Array.isArray(rows) && rows.length === 1 ? rows[0] : null;
       if (lookup.value !== id) return "अपना मसौदा कोड फिर से खोलें।";
       if (!draft || draft.draft_id !== id) return "इस खाते में यह मसौदा नहीं मिला।";
-      if (draft.draft_status === "CONSENT_RECORDED") return "इस मसौदे की सहमति दर्ज है।";
+      if (draft.lgd_district_code !== districtCode) return "इस मसौदे का जिला बदलकर फिर खोलें।";
+      if (draft.draft_status === "CONSENT_RECORDED") {
+        checkout.show(draft);
+        return "इस मसौदे की सहमति दर्ज है।";
+      }
       if (draft.draft_status !== "READY_FOR_REVIEW") return "केंद्र पर मसौदे की तैयारी बाकी है।";
       const options = Object.hasOwn(requestOptions, draft.request_kind) ? requestOptions[draft.request_kind] : null;
       const item = options?.items.find(([code]) => code === draft.item_code);
       const validQuantity = draft.request_kind === "supplies"
         ? Number.isInteger(draft.quantity) && draft.quantity > 0 : draft.quantity === null;
-      if (draft.lgd_district_code !== districtCode) return "इस मसौदे का जिला बदलकर फिर खोलें।";
       if (!item || !validQuantity || !draft.site_policy_version) throw new Error("Invalid draft snapshot");
       reviewedDraft = draft;
       consentForm.hidden = false;
@@ -199,6 +206,7 @@ export function mountAssistedIntakeFixture(host, role, districtCode, districtNam
         p_notice_version: noticeVersion, p_customer_confirmed: true
       });
       resetReview();
+      if (host.isConnected && lookup.value === draft.draft_id) checkout.show(draft);
       return "सहमति दर्ज हुई। कोई अनुरोध नहीं भेजा गया।";
     });
   }

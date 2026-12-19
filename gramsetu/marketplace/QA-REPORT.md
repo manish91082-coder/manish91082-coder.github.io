@@ -1,5 +1,7 @@
 ## v2.2 Gaon Saathi checkout review
 
+Desktop and mobile-emulated Chromium verified the Hindi customer fixture with keyboard review, fresh consent after a price change, replay after a lost response, and ignoring a late response after account switch. The browser sends the same reviewed terms it displays. The fixture is enabled only on loopback.
+
 Disposable PostgreSQL tested owner-only offer listing, candidate relisting by cursor, pending offer and wrong request-kind denial, exact terms review, and rejection after price changes, consent withdrawal, pickup approval suspension and insufficient stock. Concurrent identical draft requests returned one draft, and competing confirmations allowed only one customer-confirmed checkout. Restored PostgREST verified privacy and exact confirmation replay. Order, stock reservation, movement, payment and outbox counts stayed unchanged.
 
 ---

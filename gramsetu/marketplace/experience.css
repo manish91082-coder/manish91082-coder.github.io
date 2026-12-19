@@ -2059,3 +2059,16 @@
   max-inline-size: 100%;
   min-block-size: 44px;
 }
+
+[data-gs-assisted-checkout] select {
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+[data-gs-assisted-checkout] dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 12px;
+  overflow-wrap: anywhere;
+}
+[data-gs-assisted-checkout] dd { margin: 0; }
