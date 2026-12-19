@@ -416,6 +416,44 @@ def exercise_franchise_pickup_quote(db, rpc, secret):
     print("PASS: restored PostgREST franchise quote, signed-out and unassigned denials, recall and read recovery")
 
 
+def exercise_franchise_pickup_submission(db, rpc, secret):
+    listing, approval, slot, buyer, lot = db.execute("""
+        SELECT terms.listing_id, terms.pickup_approval_id, slot.id, request.customer_user_id, lot.id
+          FROM marketplace.franchise_sandbox_pickup_terms terms
+          JOIN marketplace.partner_pickup_site_approvals pickup ON pickup.id = terms.pickup_approval_id
+          JOIN marketplace.assisted_pickup_slots slot ON slot.pickup_location_id = pickup.pickup_location_id
+            AND slot.remaining_capacity = 1
+          JOIN marketplace.gaon_saathi_checkout_offers offer ON offer.listing_id = terms.listing_id
+          JOIN marketplace.gaon_saathi_checkout_drafts checkout ON checkout.offer_id = offer.id
+          JOIN marketplace.gaon_saathi_assisted_drafts request ON request.id = checkout.request_id
+          JOIN marketplace.inventory_lots lot ON lot.inventory_location_id = pickup.pickup_location_id
+            AND lot.lot_code = 'FRANCHISE-QUOTE'
+    """).fetchone()
+    buyer_token = access_token(buyer, secret)
+    quote_args = {"p_listing_id": str(listing), "p_pickup_approval_id": str(approval),
+                  "p_slot_id": str(slot), "p_quantity": 1}
+    quote = rpc("read_my_franchise_sandbox_pickup_quote", quote_args, buyer_token)
+    submitted_quote = {key: float(value) if isinstance(value, Decimal) else value for key, value in quote.items()}
+    counts = """SELECT (SELECT count(*) FROM marketplace.franchise_sandbox_pickup_submissions),
+        (SELECT count(*) FROM marketplace.payments), (SELECT count(*) FROM marketplace.outbox_events),
+        (SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s),
+        (SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s)"""
+    before = db.execute(counts, (lot, slot)).fetchone()
+    submit = "submit_my_franchise_sandbox_pickup"
+    args = {"p_request_id": str(uuid4()), "p_pickup_approval_id": str(approval),
+            "p_reviewed_quote": submitted_quote, "p_confirmed": True}
+    assert rpc(submit, args, expected_status=401)["code"] == "42501"
+    assert rpc(submit, args, access_token(uuid4(), secret), expected_status=403)["code"] == "42501"
+    assert rpc(submit, {**args, "p_confirmed": False}, buyer_token, expected_status=400)["code"] == "22023"
+    assert db.execute(counts, (lot, slot)).fetchone() == before
+    order_id = rpc(submit, args, buyer_token)
+    assert rpc(submit, args, buyer_token) == order_id
+    changed_args = {**args, "p_reviewed_quote": {**submitted_quote, "grand_total": 1}}
+    assert rpc(submit, changed_args, buyer_token, expected_status=400)["code"] == "22023"
+    assert db.execute(counts, (lot, slot)).fetchone() == (before[0] + 1, before[1], before[2], before[3] - 1, 0)
+    print("PASS: restored PostgREST franchise confirmation, scoped access, one stock/slot hold and exact order replay")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--http-port", type=int, required=True)
@@ -449,6 +487,7 @@ def main():
         exercise_gaon_saathi_checkout(db, rpc, secret)
         exercise_gaon_saathi_sandbox_submission(db, rpc, secret)
         exercise_franchise_pickup_quote(db, rpc, secret)
+        exercise_franchise_pickup_submission(db, rpc, secret)
         exercise_listing_draft(db, rpc, secret)
         exercise_return_custody_handoff(db, rpc, secret)
 

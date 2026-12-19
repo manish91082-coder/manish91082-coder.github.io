@@ -3522,6 +3522,89 @@ def exercise_franchise_quote(db, connect):
     print("PASS: independent city franchise quote preserves seller/origin/site, exact fees and read-only stock, and denies unavailable terms")
 
 
+def exercise_franchise_pickup_submission(db, connect):
+    listing, approval, slot, buyer, lot, member, seller = db.execute("""
+       SELECT terms.listing_id, terms.pickup_approval_id, slot.id, request.customer_user_id,
+              lot.id, member.id, pickup.seller_organisation_id
+         FROM marketplace.franchise_sandbox_pickup_terms terms
+         JOIN marketplace.partner_pickup_site_approvals pickup ON pickup.id=terms.pickup_approval_id
+         JOIN marketplace.inventory_locations site ON site.id=pickup.pickup_location_id
+         JOIN marketplace.organisation_members member ON member.organisation_id=site.organisation_id
+         JOIN marketplace.assisted_pickup_slots slot ON slot.pickup_location_id=site.id AND slot.remaining_capacity=1
+         JOIN marketplace.inventory_lots lot ON lot.inventory_location_id=site.id AND lot.lot_code='FRANCHISE-QUOTE'
+         JOIN marketplace.gaon_saathi_checkout_offers offer ON offer.listing_id=terms.listing_id
+         JOIN marketplace.gaon_saathi_checkout_drafts checkout ON checkout.offer_id=offer.id
+         JOIN marketplace.gaon_saathi_assisted_drafts request ON request.id=checkout.request_id
+    """).fetchone()
+    another_buyer = uuid4()
+    db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s)', (another_buyer,))
+    db.execute("INSERT INTO marketplace.customer_profiles(user_id) VALUES (%s)", (another_buyer,))
+    db.execute("""INSERT INTO marketplace.franchise_sandbox_pickup_counter_assignments
+       (pickup_approval_id,organisation_member_id) VALUES (%s,%s)""", (approval, member))
+    request = uuid4()
+    counts = """SELECT (SELECT count(*) FROM marketplace.orders), (SELECT count(*) FROM marketplace.payments),
+        (SELECT count(*) FROM marketplace.outbox_events), (SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s),
+        (SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s)"""
+    before = db.execute(counts, (lot, slot)).fetchone()
+    quote_sql = "SELECT marketplace.read_my_franchise_sandbox_pickup_quote(%s,%s,%s,2)"
+    submit = "SELECT marketplace.submit_my_franchise_sandbox_pickup(%s,%s,%s,%s)"
+    with (connect(autocommit=True) as customer,
+          connect(autocommit=True, application_name="franchise-checkout-competitor") as other,
+          connect(autocommit=True, application_name="franchise-checkout-retry") as contender,
+          connect(autocommit=True) as monitor, ThreadPoolExecutor(max_workers=2) as executor):
+        for connection, identity in ((customer, buyer), (contender, buyer), (other, another_buyer)):
+            connection.execute("SET ROLE authenticated")
+            connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(identity),))
+        quote, = customer.execute(quote_sql, (listing, approval, slot)).fetchone()
+        args = (request, approval, Jsonb(quote), True)
+        assert_rejected(customer, submit, (*args[:3], False), "22023", "franchise_sandbox_confirmation_required")
+        db.execute("UPDATE marketplace.franchise_sandbox_pickup_terms SET pickup_fee=2.25 WHERE listing_id=%s AND pickup_approval_id=%s", (listing, approval))
+        try:
+            assert_rejected(customer, submit, args, "55000", "franchise_sandbox_quote_changed")
+        finally:
+            db.execute("UPDATE marketplace.franchise_sandbox_pickup_terms SET pickup_fee=2 WHERE listing_id=%s AND pickup_approval_id=%s", (listing, approval))
+        db.execute("UPDATE marketplace.franchise_sandbox_pickup_counter_assignments SET revoked_at=clock_timestamp() WHERE pickup_approval_id=%s", (approval,))
+        try:
+            assert_rejected(customer, submit, args, "55000", "franchise_sandbox_counter_unassigned")
+        finally:
+            db.execute("UPDATE marketplace.franchise_sandbox_pickup_counter_assignments SET revoked_at=NULL WHERE pickup_approval_id=%s", (approval,))
+        assert db.execute(counts, (lot, slot)).fetchone() == before
+        try:
+            with db.transaction():
+                db.execute("UPDATE marketplace.inventory_lots SET quantity_available=0 WHERE id=%s", (lot,))
+                no_stock = executor.submit(assert_rejected, contender, submit, args, "55000", "franchise_sandbox_stock_unavailable")
+                wait_for_transaction_lock(monitor, no_stock, "franchise-checkout-retry")
+            no_stock.result(timeout=5)
+            assert db.execute(counts, (lot, slot)).fetchone() == (*before[:3], 0, 1)
+        finally:
+            db.execute("UPDATE marketplace.inventory_lots SET quantity_available=%s WHERE id=%s", (before[3], lot))
+        with customer.transaction():
+            order, = customer.execute(submit, args).fetchone()
+            retry = executor.submit(lambda: contender.execute(submit, args).fetchone())
+            wait_for_transaction_lock(monitor, retry, "franchise-checkout-retry")
+            loser = executor.submit(assert_rejected, other, submit, args, "55000", "franchise_sandbox_quote_unavailable")
+            wait_for_transaction_lock(monitor, loser, "franchise-checkout-competitor")
+        assert retry.result(timeout=5) == (order,)
+        loser.result(timeout=5)
+        assert_rejected(customer, submit, (request, approval, Jsonb({**quote, "pickup_fee":99}), True),
+                        "22023", "franchise_sandbox_conflicting_confirmation")
+    assert db.execute(counts, (lot, slot)).fetchone() == (before[0] + 1, before[1], before[2], before[3] - 2, 0)
+    assert db.execute("""SELECT o.seller_organisation_id,lot.organisation_id,hold.slot_id,pickup.partner_site_approval_id,
+                                reservation.quantity,o.grand_total,o.order_status
+         FROM marketplace.orders o JOIN marketplace.order_lines line ON line.order_id=o.id
+         JOIN marketplace.stock_reservations reservation ON reservation.order_line_id=line.id
+         JOIN marketplace.inventory_lots lot ON lot.id=reservation.inventory_lot_id
+         JOIN marketplace.assisted_pickup_plans pickup ON pickup.stock_reservation_id=reservation.id
+         JOIN marketplace.assisted_pickup_slot_holds hold ON hold.stock_reservation_id=reservation.id
+        WHERE o.id=%s""", (order,)).fetchone() == (
+        seller, seller, slot, approval, 2, Decimal(str(quote["grand_total"])), "ORDER_CREATED")
+    db.execute("""INSERT INTO marketplace.assisted_pickup_slots
+       (pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
+       SELECT pickup_location_id,opens_at+interval '1 sec',closes_at,1,1
+         FROM marketplace.assisted_pickup_slots WHERE id=%s""", (slot,))
+    print("PASS: customer-confirmed franchise pickup held canonical stock and one slot, rejected stale terms and replayed the same order")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -3630,6 +3713,8 @@ def main():
         exercise_submitted_gaon_saathi_order_journey(db, connect)
         db.execute((DB_FILES / "proposed" / "0050_franchise_sandbox_pickup_quote.sql").read_text(encoding="utf-8"))
         exercise_franchise_quote(db, connect)
+        db.execute((DB_FILES / "proposed" / "0051_franchise_sandbox_pickup_submission.sql").read_text(encoding="utf-8"))
+        exercise_franchise_pickup_submission(db, connect)
 
 
 if __name__ == "__main__":

@@ -15,10 +15,10 @@ REVOKE ALL ON marketplace.franchise_sandbox_pickup_terms FROM PUBLIC,anonymous,a
 CREATE FUNCTION marketplace.read_my_franchise_sandbox_pickup_quote(
   p_listing_id uuid,p_pickup_approval_id uuid,p_slot_id uuid,p_quantity integer
 ) RETURNS jsonb
-LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog, marketplace, pg_temp
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, marketplace, pg_temp
 AS $$
 DECLARE
-  v_now timestamptz := statement_timestamp();
+  v_now timestamptz := clock_timestamp();
   v_today date := (v_now AT TIME ZONE 'Asia/Kolkata')::date;
   v_quote jsonb;
 BEGIN
@@ -37,7 +37,7 @@ BEGIN
     'seller_id',seller.id,'seller_name',seller.public_name,'origin_activity',origin.activity_claim,
     'origin_district',source.district,'origin_village',source.village,
     'pickup_site_id',site.id,'pickup_site_name',site.location_name,'pickup_operator_name',franchise.public_name,
-    'pickup_slot_id',slot.id,'opens_at',slot.opens_at AT TIME ZONE 'UTC','closes_at',slot.closes_at AT TIME ZONE 'UTC',
+    'pickup_approval_id',pickup.id,'pickup_slot_id',slot.id,'opens_at',slot.opens_at AT TIME ZONE 'UTC','closes_at',slot.closes_at AT TIME ZONE 'UTC',
     'quantity',p_quantity,'currency',listing.currency,'unit_price',listing.unit_price,
     'subtotal',listing.unit_price*p_quantity,'tax_total',terms.tax_total,'pickup_fee',terms.pickup_fee,
     'grand_total',listing.unit_price*p_quantity+terms.tax_total+terms.pickup_fee
