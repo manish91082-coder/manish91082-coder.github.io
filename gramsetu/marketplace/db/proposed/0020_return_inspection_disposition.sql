@@ -116,6 +116,7 @@ DECLARE
   v_receipt marketplace.return_receipts;
   v_inspection marketplace.return_inspections;
   v_lot marketplace.inventory_lots;
+  v_source marketplace.inventory_lots;
   v_seller_org uuid;
   v_policy_version text;
   v_disposition marketplace.return_dispositions;
@@ -128,12 +129,9 @@ BEGIN
 
   SELECT return_status INTO STRICT v_status FROM marketplace.returns WHERE id = p_return_id FOR UPDATE;
   SELECT * INTO STRICT v_receipt FROM marketplace.return_receipts WHERE return_id = p_return_id;
-  SELECT * INTO STRICT v_lot FROM marketplace.inventory_lots WHERE id = v_receipt.quarantine_lot_id FOR SHARE;
   SELECT customer_order.seller_organisation_id INTO STRICT v_seller_org
     FROM marketplace.orders customer_order JOIN marketplace.order_lines line ON line.order_id = customer_order.id
    WHERE line.id = v_receipt.order_line_id;
-
-
   PERFORM 1 FROM marketplace.organisation_members
    WHERE organisation_id = v_seller_org AND user_id = p_reviewer_user_id
      AND membership_status = 'ACTIVE' AND member_role IN ('OWNER','ADMIN') FOR SHARE;
@@ -159,11 +157,21 @@ BEGIN
   END IF;
 
   IF p_decision = 'RESTOCK_ELIGIBLE' THEN
+    PERFORM 1 FROM marketplace.organisations
+     WHERE id = v_seller_org AND organisation_status IN ('VERIFIED','ACTIVE') FOR SHARE;
+    IF NOT FOUND THEN
+      RAISE EXCEPTION 'return_restock_policy_denied' USING ERRCODE = '55000';
+    END IF;
+
+    -- Source recall locks the dispatch lot before propagating to the return lot.
+    SELECT source.* INTO STRICT v_source FROM marketplace.inventory_lots source
+      JOIN marketplace.inventory_movements dispatch ON dispatch.inventory_lot_id = source.id
+     WHERE dispatch.id = v_receipt.dispatch_movement_id FOR SHARE OF source, dispatch;
+    SELECT * INTO STRICT v_lot FROM marketplace.inventory_lots WHERE id = v_receipt.quarantine_lot_id FOR SHARE;
+
     SELECT policy.policy_version INTO v_policy_version FROM marketplace.return_restock_policies policy
       JOIN marketplace.product_skus sku ON sku.id = policy.product_sku_id
       JOIN marketplace.fulfilment_handling_policies handling ON handling.product_sku_id = sku.id
-      JOIN marketplace.inventory_movements dispatch ON dispatch.id = v_receipt.dispatch_movement_id
-      JOIN marketplace.inventory_lots source ON source.id = dispatch.inventory_lot_id
       JOIN marketplace.inventory_locations location ON location.id = v_receipt.receiving_location_id
      WHERE sku.id = v_lot.product_sku_id AND sku.product_status = 'ACTIVE'
        AND policy.non_food_restock_allowed AND policy.verification_status = 'VERIFIED'
@@ -173,11 +181,11 @@ BEGIN
        AND v_lot.inventory_location_id = location.id AND location.location_status = 'ACTIVE'
        AND (NOT handling.requires_lot_expiry OR v_lot.expires_on IS NOT NULL)
        AND (v_lot.expires_on IS NULL OR v_lot.expires_on > current_date)
-       AND v_lot.organisation_id = v_seller_org AND source.organisation_id = v_seller_org
-       AND source.product_sku_id = sku.id
-       AND source.lot_status NOT IN ('RECALLED','EXPIRED')
-       AND (source.expires_on IS NULL OR source.expires_on > current_date)
-     FOR SHARE OF policy, sku, handling, dispatch, source, location;
+       AND v_lot.organisation_id = v_seller_org AND v_source.organisation_id = v_seller_org
+       AND v_source.product_sku_id = sku.id
+       AND v_source.lot_status NOT IN ('RECALLED','EXPIRED')
+       AND (v_source.expires_on IS NULL OR v_source.expires_on > current_date)
+     FOR SHARE OF policy, sku, handling, location;
     IF NOT FOUND THEN
       RAISE EXCEPTION 'return_restock_policy_denied' USING ERRCODE = '55000';
     END IF;

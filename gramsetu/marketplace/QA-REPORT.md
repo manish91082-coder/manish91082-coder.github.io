@@ -1,3 +1,9 @@
+## v2.2 return disposition during seller suspension and recall
+
+A disposable PostgreSQL regression held a seller suspension open while an eligibility review waited. Once the suspension committed, the review was denied and no disposition was stored. A second test let an in-flight source recall reach the linked quarantine lots while eligibility review waited on the dispatch lot. The review completed after the synthetic recall transaction rolled back. An already recalled source still blocked eligibility. Authorised staff recorded refund review during seller suspension. Saleable stock, stock movements and refund counts stayed unchanged.
+
+---
+
 ## v2.2 return custody under source recall or expiry
 
 An explicit source hold now applies to later return receipts and earlier linked return lots. The synthetic suite verified recall and expiry before and after receipt, recall taking precedence over expiry, and unchanged receipt replay. An assigned inspector could record evidence on recalled stock with zero available quantity. Restock disposition stayed blocked. Saleable stock, refund counts and prior custody evidence stayed unchanged. The proposed schema stays outside hosted environments.

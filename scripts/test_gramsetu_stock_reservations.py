@@ -940,14 +940,43 @@ def exercise_return_disposition(db, connect):
     with db.transaction(force_rollback=True):
         db.execute("UPDATE marketplace.inventory_lots SET expires_on=current_date-1 WHERE id=%s", (source,))
         assert_rejected(db, decide, restock, "55000", "return_restock_policy_denied")
-    result = db.execute(decide, restock).fetchone()
+
+    seller_status, = db.execute("SELECT organisation_status FROM marketplace.organisations WHERE id=%s", (seller,)).fetchone()
+    set_status = "UPDATE marketplace.organisations SET organisation_status=%s WHERE id=%s"
+    with (
+        connect(application_name="return-review-contender", autocommit=True) as contender,
+        connect(autocommit=True) as monitor,
+        ThreadPoolExecutor(max_workers=1) as executor,
+    ):
+        with db.transaction():
+            db.execute(set_status, ("SUSPENDED", seller))
+            outcome = executor.submit(assert_rejected, contender, decide, restock,
+                                      "55000", "return_restock_policy_denied")
+            wait_for_transaction_lock(monitor, outcome, "return-review-contender")
+        outcome.result(timeout=5)
+        assert not db.execute("SELECT 1 FROM marketplace.return_dispositions WHERE return_id=%s", (passed,)).fetchone()
+
+        db.execute(set_status, (seller_status, seller))
+
+        def record_disposition():
+            return contender.execute(decide, restock).fetchone()
+
+        with db.transaction(force_rollback=True):
+            db.execute("SELECT id FROM marketplace.inventory_lots WHERE id=%s FOR UPDATE", (source,))
+            outcome = executor.submit(record_disposition)
+            wait_for_transaction_lock(monitor, outcome, "return-review-contender")
+            db.execute("UPDATE marketplace.inventory_lots SET lot_status='RECALLED' WHERE id=%s", (source,))
+        result = outcome.result(timeout=5)
     assert result[2:4] == ("RESTOCK_ELIGIBLE", "synthetic-policy-v1")
     assert db.execute(decide, restock).fetchone() == result
     assert_rejected(db, decide, (passed, reviewer, "HOLD", "b" * 64), "22023", "conflicting_return_disposition_replay")
 
     db.execute(inspect, (failed, inspector, "FAIL", "c" * 64))
     assert_rejected(db, decide, (failed, reviewer, *restock[2:]), "55000", "return_restock_policy_denied")
-    assert db.execute(decide, (failed, reviewer, "REFUND_REVIEW", "d" * 64)).fetchone()[2:4] == ("REFUND_REVIEW", None)
+    with db.transaction():
+        db.execute(set_status, ("SUSPENDED", seller))
+        assert db.execute(decide, (failed, reviewer, "REFUND_REVIEW", "d" * 64)).fetchone()[2:4] == ("REFUND_REVIEW", None)
+        db.execute(set_status, (seller_status, seller))
     for role in ("anonymous", "authenticated"):
         assert db.execute("""SELECT has_table_privilege(%s,'marketplace.return_dispositions','select'),
             has_table_privilege(%s,'marketplace.return_inspector_site_assignments','select'),
@@ -958,7 +987,7 @@ def exercise_return_disposition(db, connect):
     assert db.execute("SELECT sum(quantity_available) FROM marketplace.inventory_lots").fetchone() == stock_before
     assert db.execute("SELECT count(*) FROM marketplace.inventory_movements").fetchone() == movements_before
     assert db.execute("SELECT count(*) FROM marketplace.refunds").fetchone() == refunds_before
-    print("PASS: exact inspector counter, concurrent revocation, independent disposition, quarantine and refund review")
+    print("PASS: return inspection scope, independent disposition, concurrent suspension and recall, refund review")
 
 
 def exercise_inventory_transfer(db, connect):
