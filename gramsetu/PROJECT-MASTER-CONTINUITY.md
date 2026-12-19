@@ -74,6 +74,12 @@ Disposable proposal `0068` checks that the city listing's exact MP origin claim 
 
 The submission-regression predecessor `9a1d80c4cea88cc726f5e01d1437b30a080724ae` passed 276 Chromium and six WebKit tests, recovered 775 synthetic rows across 106 tables, and retained 70 image review outputs with zero rights clearance and zero public publication. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50507891096) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50507891250) · [Image review](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50507891102)
 
+### M4 approved exact-SKU specification at pickup
+
+Disposable proposal `0069` requires an approved specification for the listed SKU when Gaon Saathi and city-franchise pickup quotes are evaluated. Another SKU's approval cannot satisfy the check. Pending and rejected specifications withhold the quote, and fresh submissions are denied if the selected specification returns to review after the quote is issued. The synthetic tests restore the review and confirm the original quote, with stock, capacity, orders and payments preserved during rejection.
+
+The city-origin predecessor `8fe3f26aee2fdccaa670449b43cde7e708d0e9b7` passed 276 Chromium and six WebKit tests, recovered 776 synthetic rows across 106 tables, and retained 70 image review outputs with zero rights clearance and zero public publication. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50509168942) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50509168911) · [Image review](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50509168889)
+
 ### M2 discovery review queue
 
 On previous branch head `50b594aa94b5eeb88da55536000e77bf8709ef53` the [204 Chromium and six WebKit browser tests](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209625) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209631) passed. Vercel deployment `dpl_JCvFk5nSNP3YSjfe1jfYMYg88w3G` was READY at that SHA and served the registration isolation patch. This workstream changes offline scripts and continuity only.

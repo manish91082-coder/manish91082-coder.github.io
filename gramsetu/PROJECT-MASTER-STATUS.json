@@ -1,15 +1,15 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.173",
+  "status_version": "0.5.174",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
     "active_milestone": "M8 synthetic read load baseline and rollback rehearsal; M7 authenticated operations pending; M6 staging acceptance pending; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
     "verified_catalogue_checkpoint": {
-      "tested_commit": "9a1d80c4cea88cc726f5e01d1437b30a080724ae",
-      "browser_qa": {"run": 50507891096, "chromium_passed": 276, "webkit_passed": 6},
-      "database_qa": {"run": 50507891250, "restore_rows": 775, "restore_tables": 106},
-      "image_normalization": {"run": 50507891102, "review_outputs": 70, "rights_cleared": 0, "publicly_published": 0},
-      "preview_deployment_id": "dpl_98jADJiEYM325jn6dmzQMnHzaDg8",
+      "tested_commit": "8fe3f26aee2fdccaa670449b43cde7e708d0e9b7",
+      "browser_qa": {"run": 50509168942, "chromium_passed": 276, "webkit_passed": 6},
+      "database_qa": {"run": 50509168911, "restore_rows": 776, "restore_tables": 106},
+      "image_normalization": {"run": 50509168889, "review_outputs": 70, "rights_cleared": 0, "publicly_published": 0},
+      "preview_deployment_id": "dpl_FbTwFt7ntuAt88TJGCeLd5wP4cYs",
       "proposed_lot_and_route_gate": "gramsetu/marketplace/db/proposed/0062_public_catalogue_lot_and_route_readiness.sql",
       "proposed_current_origin_evidence": "gramsetu/marketplace/db/proposed/0063_public_catalogue_current_origin_evidence.sql",
       "proposed_current_seller_compliance": "gramsetu/marketplace/db/proposed/0064_public_catalogue_current_seller_compliance.sql",
@@ -17,6 +17,7 @@
       "proposed_current_pickup_price": "gramsetu/marketplace/db/proposed/0066_checkout_current_price.sql",
       "proposed_current_pickup_seller_compliance": "gramsetu/marketplace/db/proposed/0067_checkout_current_seller_compliance.sql",
       "proposed_current_franchise_origin": "gramsetu/marketplace/db/proposed/0068_franchise_checkout_current_origin.sql",
+      "proposed_current_pickup_specification": "gramsetu/marketplace/db/proposed/0069_pickup_current_product_specification.sql",
       "applied_to_hosted_neon": false
     },
     "mp_lgd_07dec2026_dry_run": {

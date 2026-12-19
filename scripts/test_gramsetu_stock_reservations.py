@@ -47,6 +47,8 @@ def seed(db):
         VALUES (%s, 'Synthetic village', %s)""", (seller, district))
     sku = insert("""INSERT INTO marketplace.product_skus (sku_code, product_name, category_code, product_status)
         VALUES ('TEST-STOCK-001', 'Synthetic handloom', 'ART', 'ACTIVE')""", ())
+    db.execute("""INSERT INTO marketplace.product_specifications (product_sku_id,reviewed_status)
+        VALUES (%s,'APPROVED')""", (sku,))
     claim = insert("""INSERT INTO marketplace.origin_claims
         (organisation_id, producer_site_id, product_sku_id, activity_claim, village, district)
         VALUES (%s,%s,%s,'MADE','Synthetic village',%s)""", (seller, site, sku, district))
@@ -2867,6 +2869,8 @@ def exercise_two_direction_pickup_rehearsal(db):
     village_customer = insert("INSERT INTO marketplace.customer_profiles (user_id) VALUES (%s)", (village_user,))
     village_sku = insert("""INSERT INTO marketplace.product_skus (sku_code,product_name,category_code,product_status)
         VALUES ('REHEARSAL-NOTEBOOK','Synthetic school notebooks','GENERAL','ACTIVE')""", ())
+    db.execute("""INSERT INTO marketplace.product_specifications (product_sku_id,reviewed_status)
+        VALUES (%s,'APPROVED')""", (village_sku,))
     village_origin = insert("""INSERT INTO marketplace.origin_claims
         (organisation_id,producer_site_id,product_sku_id,activity_claim,village,district)
         SELECT claim.organisation_id,claim.producer_site_id,%s,'PACKED',claim.village,claim.district
@@ -3363,6 +3367,19 @@ def exercise_gaon_saathi_sandbox_submission(db, connect):
             db.execute("UPDATE marketplace.product_compliance_records SET review_status=%s WHERE id=%s",
                        (review_status,certificate))
         print("PASS: Gaon Saathi observes seller revocation committed while submission waits on capacity")
+
+        spec_sku = quote["checkout_terms"]["product_sku_id"]
+        db.execute("UPDATE marketplace.product_specifications SET reviewed_status='PENDING' WHERE product_sku_id=%s",
+                   (spec_sku,))
+        try:
+            assert_rejected(customer,submit,args,"55000","gaon_saathi_checkout_offer_unavailable")
+            assert db.execute(count).fetchone() == before
+            assert db.execute("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",
+                              (slot,)).fetchone() == (1,)
+        finally:
+            db.execute("UPDATE marketplace.product_specifications SET reviewed_status='APPROVED' WHERE product_sku_id=%s",
+                       (spec_sku,))
+        print("PASS: Gaon Saathi denies a fresh submission after the SKU specification returns to review")
 
         db.execute("UPDATE marketplace.gaon_saathi_sandbox_checkout_fees SET pickup_fee=3 WHERE offer_id=%s", (offer,))
         try:
@@ -4701,11 +4718,12 @@ def main():
         db.execute((DB_FILES / "proposed" / "0050_franchise_sandbox_pickup_quote.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0066_checkout_current_price.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0067_checkout_current_seller_compliance.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0068_franchise_checkout_current_origin.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0069_pickup_current_product_specification.sql").read_text(encoding="utf-8"))
         exercise_gaon_saathi_sandbox_submission(db, connect)
         db.execute((DB_FILES / "proposed" / "0048_gaon_saathi_sandbox_lifecycle.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0049_gaon_saathi_sandbox_lifecycle_read.sql").read_text(encoding="utf-8"))
         exercise_submitted_gaon_saathi_order_journey(db, connect)
-        db.execute((DB_FILES / "proposed" / "0068_franchise_checkout_current_origin.sql").read_text(encoding="utf-8"))
         exercise_franchise_quote(db, connect)
         db.execute((DB_FILES / "proposed" / "0051_franchise_sandbox_pickup_submission.sql").read_text(encoding="utf-8"))
         exercise_franchise_pickup_submission(db, connect)

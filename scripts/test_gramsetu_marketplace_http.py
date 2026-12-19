@@ -622,6 +622,8 @@ def exercise_checkout_current_compliance(db, rpc, secret):
         FROM marketplace.product_compliance_records
         WHERE organisation_id=%s AND product_sku_id=%s AND compliance_type='FIXTURE_CERTIFICATE'""",
                                                           (seller,sku)).fetchone()
+    spec_status, = db.execute("SELECT reviewed_status FROM marketplace.product_specifications WHERE product_sku_id=%s",
+                              (sku,)).fetchone()
     same_sku_peer = None
     try:
         before = db.execute(counts_sql).fetchone()
@@ -653,10 +655,24 @@ def exercise_checkout_current_compliance(db, rpc, secret):
             WHERE id=%s""", (valid_until, review_status, certificate))
         assert db.execute(village_query, village_params).fetchone() == village
         assert rpc(franchise_rpc, franchise_args, buyer_token) == franchise
+        # A different SKU remains approved and cannot authorize the quoted SKU.
+        assert db.execute("""SELECT EXISTS (SELECT 1 FROM marketplace.product_specifications
+            WHERE product_sku_id<>%s AND reviewed_status='APPROVED')""", (sku,)).fetchone() == (True,)
+        for state in ("PENDING", "REJECTED"):
+            db.execute("UPDATE marketplace.product_specifications SET reviewed_status=%s WHERE product_sku_id=%s",
+                       (state,sku))
+            assert_ineligible()
+        db.execute("UPDATE marketplace.product_specifications SET reviewed_status=%s WHERE product_sku_id=%s",
+                   (spec_status,sku))
+        assert db.execute(village_query, village_params).fetchone() == village
+        assert rpc(franchise_rpc, franchise_args, buyer_token) == franchise
+        print("PASS: both pickup paths require approved specifications for the exact SKU")
         assert db.execute(counts_sql).fetchone() == before
         assert db.execute("""SELECT has_function_privilege('authenticated',
             'marketplace.seller_sku_compliance_is_current(uuid,uuid,date)','EXECUTE')""").fetchone() == (False,)
     finally:
+        db.execute("UPDATE marketplace.product_specifications SET reviewed_status=%s WHERE product_sku_id=%s",
+                   (spec_status,sku))
         db.execute("""UPDATE marketplace.product_compliance_records SET valid_until=%s,review_status=%s
             WHERE id=%s""", (valid_until, review_status, certificate))
         db.execute("DELETE FROM marketplace.product_compliance_records WHERE id=%s", (same_sku_peer,))
@@ -806,6 +822,17 @@ def exercise_franchise_pickup_submission(db, rpc, secret):
     finally:
         db.execute("UPDATE marketplace.origin_evidence SET evidence_status=%s WHERE id=%s", (origin_status,origin_proof))
     print("PASS: city submission denies a previously accepted quote after its origin proof is rejected")
+    sku = submitted_quote["product_sku_id"]
+    db.execute("UPDATE marketplace.product_specifications SET reviewed_status='PENDING' WHERE product_sku_id=%s",
+               (sku,))
+    try:
+        assert rpc(options, quantity, buyer_token) == []
+        assert rpc(submit, args, buyer_token, expected_status=500)["code"] == "55000"
+        assert db.execute(counts, (lot, slot)).fetchone() == before
+    finally:
+        db.execute("UPDATE marketplace.product_specifications SET reviewed_status='APPROVED' WHERE product_sku_id=%s",
+                   (sku,))
+    print("PASS: city pickup denies a fresh submission after the SKU specification returns to review")
     order_id = rpc(submit, args, buyer_token)
     assert rpc(submit, args, buyer_token) == order_id
     after_submit = db.execute(counts, (lot, slot)).fetchone()
