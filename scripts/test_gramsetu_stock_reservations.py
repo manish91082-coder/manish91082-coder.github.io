@@ -4477,6 +4477,52 @@ def exercise_public_catalogue_current_seller_compliance(db):
     print("PASS: current compliance dates and renewals apply per seller and required recorded type")
 
 
+def exercise_public_catalogue_current_price(db):
+    with db.transaction(force_rollback=True):
+        code = "TEST-QUOTE-CURRENCY-AND-PRICE"
+        sku = seed_gated_catalogue_sku(db, code)
+        names = ("Synthetic price seller", "Synthetic independent price seller")
+        first, second = (seed_gated_catalogue_seller(db, name) for name in names)
+        for seller, site, location in (first, second):
+            claim = seed_gated_catalogue_claim(db, seller, site, sku, "PACKED")
+            seed_gated_catalogue_offer(db, seller, location, sku, claim, code)
+            db.execute("""INSERT INTO marketplace.product_compliance_records
+                (product_sku_id,organisation_id,compliance_type,review_status)
+                VALUES (%s,%s,'FIXTURE_LABEL','ACCEPTED')""", (sku, seller))
+
+        def visible():
+            with db.transaction():
+                db.execute("SET LOCAL ROLE anonymous")
+                rows = db.execute("""SELECT seller_name,unit_price,currency
+                    FROM marketplace.public_catalogue WHERE sku_code=%s""", (code,)).fetchall()
+                db.execute("RESET ROLE")
+            return {seller_name: (price, currency) for seller_name, price, currency in rows}
+
+        standard = (Decimal("12.25"), "INR")
+        assert visible() == dict.fromkeys(names, standard)
+        db.execute("""UPDATE marketplace.seller_listings SET unit_price=0
+            WHERE organisation_id=%s AND product_sku_id=%s""", (first[0], sku))
+        assert visible() == {names[1]: standard}
+        for terms in (
+            "unit_price='NaN'::numeric",
+            "unit_price=12.25, currency='USD'",
+            "currency='INR', published_at=statement_timestamp()+interval '1 day'",
+            "published_at=statement_timestamp()-interval '1 day', price_valid_from=statement_timestamp()+interval '1 day'",
+            "price_valid_from=NULL, price_valid_until=statement_timestamp()-interval '1 day'",
+            "price_valid_until=NULL, listing_status='APPROVED'",
+        ):
+            db.execute("UPDATE marketplace.seller_listings SET " + terms
+                       + " WHERE organisation_id=%s AND product_sku_id=%s", (first[0], sku))
+            assert visible() == {names[1]: standard}
+        db.execute("""UPDATE marketplace.seller_listings SET listing_status='PUBLISHED', unit_price=15.75
+            WHERE organisation_id=%s AND product_sku_id=%s""", (first[0], sku))
+        assert visible() == {names[0]: (Decimal("15.75"), "INR"), names[1]: standard}
+        assert db.execute("SELECT count(*) FROM marketplace.product_skus WHERE sku_code=%s", (code,)).fetchone() == (1,)
+        assert db.execute("""SELECT quantity_available FROM marketplace.inventory_lots
+            WHERE product_sku_id=%s ORDER BY quantity_available""", (sku,)).fetchall() == [(1,), (1,)]
+    print("PASS: anonymous catalogue quotes only eligible current INR prices and preserves independent seller stock")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -4609,12 +4655,15 @@ def main():
         db.execute((DB_FILES / "proposed" / "0062_public_catalogue_lot_and_route_readiness.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0063_public_catalogue_current_origin_evidence.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0064_public_catalogue_current_seller_compliance.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0065_public_catalogue_current_price.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0066_checkout_current_price.sql").read_text(encoding="utf-8"))
         exercise_public_catalogue_exact_origin(db)
         exercise_public_catalogue_seller_compliance(db)
         exercise_public_catalogue_stock_route(db)
         exercise_public_catalogue_lot_and_route_readiness(db)
         exercise_public_catalogue_current_origin_evidence(db)
         exercise_public_catalogue_current_seller_compliance(db)
+        exercise_public_catalogue_current_price(db)
 
 
 if __name__ == "__main__":

@@ -480,6 +480,77 @@ def exercise_gaon_saathi_sandbox_submission(db, rpc, secret):
     print("PASS: restored PostgREST synthetic order replay preserved one dispatched pickup, quarantined return and matched settlement")
 
 
+def exercise_checkout_current_price(db, rpc, secret):
+    listing, request, offer, buyer = db.execute("""
+        SELECT offer.listing_id,draft.request_id,offer.id,request.customer_user_id
+        FROM marketplace.gaon_saathi_checkout_confirmations confirmation
+        JOIN marketplace.gaon_saathi_checkout_drafts draft ON draft.id=confirmation.checkout_id
+        JOIN marketplace.gaon_saathi_checkout_offers offer ON offer.id=draft.offer_id
+        JOIN marketplace.gaon_saathi_assisted_drafts request ON request.id=draft.request_id
+    """).fetchone()
+    approval, slot = db.execute("""
+        SELECT terms.pickup_approval_id,slot.id
+        FROM marketplace.franchise_sandbox_pickup_terms terms
+        JOIN marketplace.partner_pickup_site_approvals pickup ON pickup.id=terms.pickup_approval_id
+        JOIN marketplace.assisted_pickup_slots slot ON slot.pickup_location_id=pickup.pickup_location_id
+            AND slot.remaining_capacity=1
+        WHERE terms.listing_id=%s
+    """, (listing,)).fetchone()
+    village_query = """SELECT marketplace.lock_gaon_saathi_checkout_terms(draft,%s)
+        FROM marketplace.gaon_saathi_assisted_drafts draft WHERE draft.id=%s"""
+    village_params = (offer, request)
+    franchise_rpc = "read_my_franchise_sandbox_pickup_quote"
+    franchise_args = {"p_listing_id": str(listing), "p_pickup_approval_id": str(approval),
+                      "p_slot_id": str(slot), "p_quantity": 2}
+    buyer_token = access_token(buyer, secret)
+    price, published = db.execute("SELECT unit_price,published_at FROM marketplace.seller_listings WHERE id=%s",
+                                  (listing,)).fetchone()
+    fixture_lot, = db.execute("""
+        INSERT INTO marketplace.inventory_lots (organisation_id,product_sku_id,inventory_location_id,
+            lot_code,quantity_received,quantity_available,lot_status,expires_on)
+        SELECT listing.organisation_id,listing.product_sku_id,pickup.pickup_location_id,
+            'SYNTHETIC-CURRENT-PRICE',draft.quantity,draft.quantity,'AVAILABLE',
+            (statement_timestamp() AT TIME ZONE 'Asia/Kolkata')::date + 3
+        FROM marketplace.gaon_saathi_checkout_offers offer
+        JOIN marketplace.seller_listings listing ON listing.id=offer.listing_id
+        JOIN marketplace.partner_pickup_site_approvals pickup ON pickup.id=offer.pickup_approval_id
+        JOIN marketplace.gaon_saathi_assisted_drafts draft ON draft.id=%s
+        WHERE offer.id=%s RETURNING id
+    """, (request, offer)).fetchone()
+    counts_sql = """SELECT (SELECT count(*) FROM marketplace.orders),
+        (SELECT count(*) FROM marketplace.stock_reservations), (SELECT count(*) FROM marketplace.payments),
+        (SELECT sum(quantity_available) FROM marketplace.inventory_lots)"""
+    try:
+        before = db.execute(counts_sql).fetchone()
+        village = db.execute(village_query, village_params).fetchone()
+        franchise = rpc(franchise_rpc, franchise_args, buyer_token)
+
+        def assert_ineligible():
+            try:
+                db.execute(village_query, village_params).fetchone()
+            except psycopg.Error as error:
+                assert error.sqlstate == "55000" and "gaon_saathi_checkout_offer_unavailable" in str(error)
+            else:
+                raise AssertionError("Ineligible price terms were quoted by Gaon Saathi")
+            assert rpc(franchise_rpc, franchise_args, buyer_token, expected_status=500)["code"] == "55000"
+
+        db.execute("""UPDATE marketplace.seller_listings
+            SET published_at=statement_timestamp()+interval '1 day' WHERE id=%s""", (listing,))
+        assert_ineligible()
+        db.execute("""UPDATE marketplace.seller_listings SET published_at=%s,unit_price='NaN'::numeric
+            WHERE id=%s""", (published, listing))
+        assert_ineligible()
+        db.execute("UPDATE marketplace.seller_listings SET unit_price=%s WHERE id=%s", (price, listing))
+        assert db.execute(village_query, village_params).fetchone() == village
+        assert rpc(franchise_rpc, franchise_args, buyer_token) == franchise
+        assert db.execute(counts_sql).fetchone() == before
+    finally:
+        db.execute("UPDATE marketplace.seller_listings SET published_at=%s,unit_price=%s WHERE id=%s",
+                   (published, price, listing))
+        db.execute("DELETE FROM marketplace.inventory_lots WHERE id=%s", (fixture_lot,))
+    print("PASS: both pickup quote paths deny scheduled publications and non-finite prices without order or stock writes")
+
+
 def exercise_franchise_pickup_quote(db, rpc, secret):
     listing, approval, slot, buyer, lot = db.execute("""
         SELECT terms.listing_id, terms.pickup_approval_id, slot.id, request.customer_user_id, lot.id
@@ -810,6 +881,7 @@ def main():
         exercise_assisted_intake(db, rpc, secret)
         exercise_gaon_saathi_checkout(db, rpc, secret)
         exercise_gaon_saathi_sandbox_submission(db, rpc, secret)
+        exercise_checkout_current_price(db, rpc, secret)
         exercise_franchise_pickup_quote(db, rpc, secret)
         exercise_franchise_pickup_lifecycle(db, rpc, secret)
         exercise_franchise_pickup_return(db, rpc, secret)
