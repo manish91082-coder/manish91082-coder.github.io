@@ -3435,6 +3435,68 @@ def exercise_gaon_saathi_sandbox_submission(db, connect):
     print("PASS: synthetic buyer submission, exact fee and stock checks, atomic rollback and one pickup reservation")
 
 
+def exercise_pickup_payment_hold_guards(db, buyer, order, stock, start_payment, can_start_payment, channel):
+    lot, hold_until, lot_status, available, slot, slot_status, capacity = db.execute("""
+        SELECT lot.id,stock.held_until,lot.lot_status,lot.quantity_available,slot.id,slot.slot_status,slot.remaining_capacity
+          FROM marketplace.stock_reservations stock
+          JOIN marketplace.inventory_lots lot ON lot.id=stock.inventory_lot_id
+          JOIN marketplace.assisted_pickup_slot_holds hold ON hold.stock_reservation_id=stock.id
+          JOIN marketplace.assisted_pickup_slots slot ON slot.id=hold.slot_id
+         WHERE stock.id=%s
+    """, (stock,)).fetchone()
+    counts_sql = """SELECT
+        (SELECT order_status FROM marketplace.orders WHERE id=%s),
+        (SELECT count(*) FROM marketplace.payments WHERE order_id=%s),
+        (SELECT count(*) FROM marketplace.order_events WHERE order_id=%s),
+        (SELECT count(*) FROM marketplace.outbox_events),
+        (SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s),
+        (SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s)"""
+    count_args = (order, order, order, lot, slot)
+    initial = db.execute(counts_sql, count_args).fetchone()
+    assert initial[:2] == ("ORDER_CREATED", 0)
+    assert initial[-2:] == (available,capacity)
+    assert can_start_payment()
+    expired_at, = db.execute("SELECT created_at + interval '1 millisecond' FROM marketplace.stock_reservations WHERE id=%s",
+                             (stock,)).fetchone()
+    for statement, changed, restore in (
+        ("UPDATE marketplace.stock_reservations SET held_until=%s WHERE id=%s",
+         (expired_at, stock), (hold_until, stock)),
+        ("UPDATE marketplace.inventory_lots SET lot_status=%s WHERE id=%s", ("RECALLED", lot), (lot_status, lot)),
+        ("UPDATE marketplace.assisted_pickup_slots SET slot_status=%s WHERE id=%s",
+         ("SUSPENDED", slot), (slot_status, slot)),
+    ):
+        db.execute(statement, changed)
+        try:
+            assert not can_start_payment()
+            assert_rejected(buyer, start_payment, (order,), "55000", "gaon_saathi_sandbox_hold_unavailable")
+            assert db.execute(counts_sql, count_args).fetchone() == initial
+        finally:
+            db.execute(statement, restore)
+        assert can_start_payment()
+    print(f"PASS: {channel} exposes no payment action for expired, recalled or suspended pickup holds")
+
+    # Exercise the existing internal release inside a rollback-only recovery rehearsal.
+    line_id, quantity = db.execute("SELECT order_line_id,quantity FROM marketplace.stock_reservations WHERE id=%s",
+                                  (stock,)).fetchone()
+    release = """SELECT id,released_at,release_reason
+        FROM marketplace.release_order_line_stock(%s)"""
+    assert_rejected(buyer, release, (line_id,), "42501")
+    assert_rejected(db, release, (line_id,), "55000", "stock_hold_cannot_release")
+    release_count = """SELECT count(*) FROM marketplace.inventory_movements
+        WHERE reference_type='STOCK_RESERVATION' AND reference_id=%s AND movement_type='RELEASE'"""
+    assert db.execute(release_count, (stock,)).fetchone() == (0,)
+    with db.transaction(force_rollback=True):
+        db.execute("UPDATE marketplace.stock_reservations SET held_until=%s WHERE id=%s", (expired_at, stock))
+        first = db.execute(release,(line_id,)).fetchone()
+        assert first[0] == stock and first[1] is not None and first[2] == "EXPIRED"
+        assert db.execute(release,(line_id,)).fetchone() == first
+        assert db.execute(counts_sql, count_args).fetchone() == (*initial[:-2], available + quantity, capacity + 1)
+        assert db.execute(release_count, (stock,)).fetchone() == (1,)
+    assert db.execute(counts_sql, count_args).fetchone() == initial
+    assert db.execute(release_count, (stock,)).fetchone() == (0,)
+    print(f"PASS: {channel} expired unpaid pickup release restores stock and capacity once in disposable QA")
+
+
 def exercise_submitted_gaon_saathi_order_journey(db, connect):
     """Follow the actual sandbox submission, reusing its reserved lot and pickup plan."""
     order, customer, seller, total, line, sku, quantity, unit_price, lot, hold, site, assignment, operator, proof = db.execute("""
@@ -3482,6 +3544,13 @@ def exercise_submitted_gaon_saathi_order_journey(db, connect):
         start_payment = "SELECT marketplace.start_my_gaon_saathi_sandbox_payment(%s)"
         pack = "SELECT marketplace.pack_gaon_saathi_sandbox_order(%s)"
         assert_rejected(seller_db,start_payment,(order,),"42501","gaon_saathi_sandbox_order_unavailable")
+
+        def can_start_payment():
+            result, = buyer_db.execute(lifecycle, (order, "buyer")).fetchone()
+            assert result["payment_status"] == "NOT_STARTED"
+            return "start_payment" in result["actions"]
+
+        exercise_pickup_payment_hold_guards(db, buyer_db, order, hold, start_payment, can_start_payment, "Gaon Saathi")
         with buyer_db.transaction():
             payment, = buyer_db.execute(start_payment,(order,)).fetchone()
             retry = executor.submit(lambda: replay_db.execute(start_payment,(order,)).fetchone())
@@ -3815,6 +3884,14 @@ def exercise_franchise_pickup_lifecycle(db, connect):
         finally:
             db.execute("""UPDATE marketplace.franchise_sandbox_pickup_counter_assignments
               SET revoked_at=NULL WHERE pickup_approval_id=%s""", (approval,))
+
+        def can_start_payment():
+            rows, = customer.execute("SELECT marketplace.list_my_franchise_sandbox_pickup_orders(20)").fetchone()
+            selected, = (row for row in rows if row["order_id"] == str(order))
+            assert selected["payment_status"] == "NOT_STARTED"
+            return selected["can_start_payment"]
+
+        exercise_pickup_payment_hold_guards(db, customer, order, stock, start, can_start_payment, "city franchise")
         payment, = customer.execute(start, (order,)).fetchone()
         assert customer.execute(start, (order,)).fetchone() == (payment,)
         assert_rejected(merchant, pack, (order,), "55000", "franchise_sandbox_capture_required")

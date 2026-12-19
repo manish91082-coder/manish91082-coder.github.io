@@ -338,6 +338,12 @@ Disposable proposal `0069` checks specification approval for the offered SKU in 
 
 ---
 
+## Unpaid pickup hold expiry and recovery
+
+Disposable Gaon Saathi and city-franchise tests verify both the buyer action and payment RPC under an expired stock hold, recalled lot, or suspended pickup slot. No order, payment, order event, outbound event, stock or capacity changes occur during denial. The existing internal release is tested in a rollback-only transaction. It restores quantity and one pickup place exactly once for an expired unpaid hold despite retry. A buyer cannot invoke the release directly and a valid unpaid hold cannot be released early.
+
+---
+
 ## Synthetic registration database regression
 
 The disposable PostgreSQL job applies the current registration intake, consent, reviewer and identity-policy migrations. A fictional Producer submission is replayed with the same key and stays visible to its applicant. An unrelated user cannot see the intake or open the reviewer queue. A synthetic verifier starts review, replays it without an extra event, and records approval in principle. Conflicting reviewer replay and direct client mutations are denied. Organisation, profile and listing counts match their starting values after approval in principle. The transaction rolls back the accounts, application, decisions and audit rows. Hosted sign-in remains a separate acceptance step. The restored loopback PostgREST suite separately checks signed-out reads, applicant-only table results, reviewer queue metadata, role denial and exact review replay over HTTP. Revoking the dummy reviewer grant denies queue reads, intake and history access, and decisions on the same authenticated session. The applicant keeps access to the fictional intake. In the reviewer UI, an authorization denial clears displayed application data and controls. A delayed queue response from before the denial cannot repopulate the panel. Recovery durations use the runner’s monotonic clock. The same disposable job drives the Producer and Reviewer screens in desktop and mobile Chromium with simulated sign-in and real loopback PostgREST. It captures owner visibility after reload, clearing on sign-out, ordinary-applicant denial, keyboard focus, scoped Axe checks and the reviewer decision persisted in the restored database.
