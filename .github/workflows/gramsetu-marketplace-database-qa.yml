@@ -41,6 +41,7 @@ jobs:
 
       - name: Run synthetic tests and rehearse recovery
         env:
+          POSTGREST_IMAGE: postgrest/postgrest:v14.5@sha256:b574528fe109c8343c1247155734d03df8c34b462f342dca0ccc20244fc36ef9
           POSTGRES_IMAGE: postgres:17.12-bookworm@sha256:d37cf83f425854e3332fe14def56d7f1562ee512fe7b7888b9754e3b62d32a85
         shell: bash
         run: |
@@ -112,7 +113,7 @@ jobs:
             --mount "type=bind,source=$target_socket,target=/socket,readonly" \
             --env "PGRST_DB_URI=postgresql://gramsetu_http@/$database?host=/socket" \
             --env PGRST_DB_SCHEMAS=marketplace --env PGRST_DB_ANON_ROLE=anonymous \
-            --env PGRST_OPENAPI_MODE=disabled --env PGRST_JWT_SECRET "$POSTGREST_IMAGE"
+            --env PGRST_OPENAPI_MODE=disabled --env PGRST_JWT_SECRET "${POSTGREST_IMAGE:?Set the pinned PostgREST image}"
           http_port=$(docker port "$api_container" 3000/tcp | awk -F: 'NR == 1 {print $NF}')
           for attempt in $(seq 1 30); do
             status=$(curl -s --max-time 2 -o /dev/null -w '%{http_code}' -H 'Content-Profile: marketplace' \
