@@ -4064,17 +4064,21 @@ def seed_gated_catalogue_seller(db, name, *, verified_route=True):
 
 def seed_gated_catalogue_route(db, location, area):
     route, = db.execute("""INSERT INTO marketplace.fulfilment_routes
-        (inventory_location_id,service_area_id,route_status,distance_m,eta_minutes)
-        VALUES (%s,%s,'VERIFIED',1000,20) RETURNING id""", (location, area)).fetchone()
+        (inventory_location_id,service_area_id,route_status,distance_m,eta_minutes,packaging_verified)
+        VALUES (%s,%s,'VERIFIED',1000,20,true) RETURNING id""", (location, area)).fetchone()
     return route
 
 
-def seed_gated_catalogue_sku(db, code, family=None):
+def seed_gated_catalogue_sku(db, code, family=None, *, verified_handling=True):
     product, = db.execute("""INSERT INTO marketplace.product_skus
         (catalogue_family_id,sku_code,product_name,category_code,product_status)
         VALUES (%s,%s,%s,'ART','ACTIVE') RETURNING id""", (family, code, "Synthetic " + code)).fetchone()
     db.execute("INSERT INTO marketplace.product_specifications (product_sku_id,reviewed_status) VALUES (%s,'APPROVED')",
                (product,))
+    if verified_handling:
+        db.execute("""INSERT INTO marketplace.fulfilment_handling_policies
+            (product_sku_id,handling_class,requires_lot_expiry,verification_status)
+            VALUES (%s,'AMBIENT',false,'VERIFIED')""", (product,))
     return product
 
 
@@ -4244,6 +4248,127 @@ def exercise_public_catalogue_stock_route(db):
     print("PASS: public offer requires a verified route from stocked location and approved partner custody")
 
 
+def exercise_public_catalogue_lot_and_route_readiness(db):
+    code = "TEST-GATED-LOT-HANDLING"
+    with db.transaction(force_rollback=True):
+        seller, site, location = seed_gated_catalogue_seller(db, "Synthetic handling seller", verified_route=False)
+        sku = seed_gated_catalogue_sku(db, code, verified_handling=False)
+        claim = seed_gated_catalogue_claim(db, seller, site, sku, "MADE")
+        seed_gated_catalogue_offer(db, seller, location, sku, claim, code)
+        db.execute("""INSERT INTO marketplace.product_compliance_records
+            (product_sku_id,organisation_id,compliance_type,review_status)
+            VALUES (%s,%s,'FIXTURE_ONLY','NOT_APPLICABLE_REVIEWED')""", (sku, seller))
+
+        def visible():
+            with db.transaction():
+                db.execute("SET LOCAL ROLE anonymous")
+                rows = db.execute("SELECT sku_code FROM marketplace.public_catalogue WHERE sku_code = %s",
+                                  (code,)).fetchall()
+                db.execute("RESET ROLE")
+            return rows == [(code,)]
+
+        area, = db.execute("SELECT id FROM marketplace.service_areas WHERE organisation_id=%s", (seller,)).fetchone()
+        initial_route = seed_gated_catalogue_route(db, location, area)
+        assert not visible()
+
+        db.execute("""INSERT INTO marketplace.fulfilment_handling_policies
+            (product_sku_id,handling_class,requires_lot_expiry)
+            VALUES (%s,'AMBIENT',false)""", (sku,))
+        assert not visible()
+        db.execute("UPDATE marketplace.fulfilment_routes SET packaging_verified=false WHERE id=%s", (initial_route,))
+        db.execute("""UPDATE marketplace.fulfilment_handling_policies SET verification_status='VERIFIED'
+            WHERE product_sku_id=%s""", (sku,))
+        assert not visible()
+        db.execute("UPDATE marketplace.fulfilment_routes SET packaging_verified=true WHERE id=%s", (initial_route,))
+        assert visible()
+        db.execute("""UPDATE marketplace.fulfilment_handling_policies SET verification_status='SUSPENDED'
+            WHERE product_sku_id=%s""", (sku,))
+        assert not visible()
+        db.execute("""UPDATE marketplace.fulfilment_handling_policies SET verification_status='VERIFIED'
+            WHERE product_sku_id=%s""", (sku,))
+        assert visible()
+
+        db.execute("UPDATE marketplace.fulfilment_handling_policies SET requires_lot_expiry=true WHERE product_sku_id=%s",
+                   (sku,))
+        assert not visible()
+        for days in (-1, 0, 1):
+            db.execute("""UPDATE marketplace.inventory_lots
+                SET expires_on=(statement_timestamp() AT TIME ZONE 'Asia/Kolkata')::date + CAST(%s AS integer)
+                WHERE organisation_id=%s AND product_sku_id=%s""", (days, seller, sku))
+            assert visible() == (days == 1)
+
+        db.execute("""UPDATE marketplace.fulfilment_handling_policies SET requires_lot_expiry=false
+            WHERE product_sku_id=%s""", (sku,))
+        for classification, route_update in (
+            ("FRESH", "UPDATE marketplace.fulfilment_routes SET is_local_route=true WHERE inventory_location_id=%s"),
+            ("CHILLED", "UPDATE marketplace.fulfilment_routes SET supports_cold_chain=true WHERE inventory_location_id=%s"),
+            ("FRAGILE", "UPDATE marketplace.fulfilment_routes SET supports_fragile=true WHERE inventory_location_id=%s"),
+        ):
+            db.execute("UPDATE marketplace.fulfilment_handling_policies SET handling_class=%s WHERE product_sku_id=%s",
+                       (classification, sku))
+            assert not visible()
+            db.execute(route_update, (location,))
+            assert visible()
+
+        db.execute("""UPDATE marketplace.inventory_lots SET expires_on=NULL
+            WHERE organisation_id=%s AND product_sku_id=%s""", (seller, sku))
+        for classification in ("FRESH", "CHILLED"):
+            db.execute("UPDATE marketplace.fulfilment_handling_policies SET handling_class=%s WHERE product_sku_id=%s",
+                       (classification, sku))
+            assert not visible()
+        db.execute("UPDATE marketplace.fulfilment_handling_policies SET handling_class='AMBIENT' WHERE product_sku_id=%s",
+                   (sku,))
+        assert visible()
+        db.execute("""UPDATE marketplace.inventory_lots SET lot_status='RECALLED'
+            WHERE organisation_id=%s AND product_sku_id=%s""", (seller, sku))
+        assert not visible()
+        assert db.execute("""SELECT quantity_available FROM marketplace.inventory_lots
+            WHERE organisation_id=%s AND product_sku_id=%s""", (seller, sku)).fetchall() == [(1,)]
+
+        alternate, = db.execute("""INSERT INTO marketplace.inventory_locations
+            (organisation_id, location_name, district, location_status)
+            VALUES (%s,'Synthetic alternate stock location','Ujjain','ACTIVE') RETURNING id""", (seller,)).fetchone()
+        route = seed_gated_catalogue_route(db, alternate, area)
+        db.execute("""INSERT INTO marketplace.inventory_lots (organisation_id,product_sku_id,inventory_location_id,
+            lot_code,quantity_received,quantity_available,lot_status)
+            VALUES (%s,%s,%s,'synthetic alternate lot',1,1,'AVAILABLE')""", (seller, sku, alternate))
+        assert visible()
+        db.execute("UPDATE marketplace.fulfilment_routes SET route_status='SUSPENDED' WHERE id=%s", (route,))
+        assert not visible()
+        db.execute("UPDATE marketplace.fulfilment_routes SET route_status='VERIFIED' WHERE id=%s", (route,))
+        assert visible()
+        assert db.execute("SELECT count(*) FROM marketplace.product_skus WHERE sku_code=%s",
+                          (code,)).fetchone() == (1,)
+
+        buyer = uuid4()
+        db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s)', (buyer,))
+        customer, = db.execute("INSERT INTO marketplace.customer_profiles (user_id) VALUES (%s) RETURNING id",
+                               (buyer,)).fetchone()
+        listing, = db.execute("""SELECT id FROM marketplace.seller_listings
+            WHERE organisation_id=%s AND product_sku_id=%s""", (seller, sku)).fetchone()
+        order, = db.execute("""INSERT INTO marketplace.orders (order_number,customer_profile_id,seller_organisation_id,
+            delivery_address_snapshot,subtotal,grand_total,idempotency_key)
+            VALUES ('TEST-HANDLING-LAST-UNIT',%s,%s,'{}',12.25,12.25,'test-handling-last-unit') RETURNING id""",
+                            (customer, seller)).fetchone()
+        line, = db.execute("""INSERT INTO marketplace.order_lines (order_id,product_sku_id,seller_listing_id,
+            product_name_snapshot,sku_code_snapshot,quantity,unit_price_snapshot,line_total)
+            VALUES (%s,%s,%s,'Synthetic handling product',%s,1,12.25,12.25) RETURNING id""",
+                           (order, sku, listing, code)).fetchone()
+        lot, = db.execute("""SELECT id FROM marketplace.inventory_lots
+            WHERE organisation_id=%s AND product_sku_id=%s AND inventory_location_id=%s""",
+                          (seller, sku, alternate)).fetchone()
+        reserve = "SELECT id FROM marketplace.reserve_order_line_stock(%s,%s,5)"
+        held = db.execute(reserve, (line, lot)).fetchone()
+        assert db.execute(reserve, (line, lot)).fetchone() == held
+        assert not visible()
+        db.execute("UPDATE marketplace.orders SET order_status='CANCELLED' WHERE id=%s", (order,))
+        assert db.execute("SELECT id FROM marketplace.release_order_line_stock(%s)", (line,)).fetchone() == held
+        assert visible()
+        assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s",
+                          (lot,)).fetchone() == (1,)
+    print("PASS: one canonical SKU filters unusable lots and routes and follows last-unit reservation and release")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -4373,9 +4498,11 @@ def main():
         db.execute((DB_FILES / "proposed" / "0059_public_catalogue_exact_origin_claim.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0060_public_catalogue_seller_compliance.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0061_public_catalogue_verified_stock_route.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0062_public_catalogue_lot_and_route_readiness.sql").read_text(encoding="utf-8"))
         exercise_public_catalogue_exact_origin(db)
         exercise_public_catalogue_seller_compliance(db)
         exercise_public_catalogue_stock_route(db)
+        exercise_public_catalogue_lot_and_route_readiness(db)
 
 
 if __name__ == "__main__":

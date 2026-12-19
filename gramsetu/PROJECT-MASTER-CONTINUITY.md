@@ -38,6 +38,12 @@ Proposed migration `0060` checks approved and unresolved compliance records for 
 
 Proposed migration `0061` links the listing’s seller-owned stock to a verified route from the actual stock location into an active MP service area. The disposable cases cover seller-direct routes, an active delivery partner using seller-held stock, and an approved third-party pickup location. Partner custody uses an exact seller, SKU, site and operator approval. Suspending the route, operator or pickup approval removes offer visibility while stock stays with the seller. The regression also checks the exact-origin and seller-compliance gates after all three proposals are applied. Hosted use requires a separate approved rollout.
 
+### M2 public offer lot and handling readiness
+
+Proposed migration `0062` requires a verified handling policy, verified packaging and an eligible lot on the route. Madhya Pradesh lot-safety dates govern expiry. Fresh stock needs a local route, chilled stock needs cold-chain support and fragile stock needs fragile handling. The disposable regression checks that an eligible alternate lot preserves the offer under one canonical SKU and that reserving and releasing its last available unit changes public visibility. The proposal stays unapplied to hosted Neon.
+
+On predecessor `e1b4aa4c889eedabfea29f4686e3ab0f097c5df9`, 276 Chromium and six WebKit tests passed, Database QA restored 773 rows across 106 tables, and the 70 image review outputs retained zero rights clearance and zero public publication. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50500900104) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50500900071) · [Image review](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50500900141)
+
 ### M2 discovery review queue
 
 On previous branch head `50b594aa94b5eeb88da55536000e77bf8709ef53` the [204 Chromium and six WebKit browser tests](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209625) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209631) passed. Vercel deployment `dpl_JCvFk5nSNP3YSjfe1jfYMYg88w3G` was READY at that SHA and served the registration isolation patch. This workstream changes offline scripts and continuity only.
