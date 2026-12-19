@@ -74,6 +74,11 @@ function mountNotificationReview(host) {
   refresh.addEventListener("click", load);
 }
 
+const custodyQuantities = [
+  ["expected_quantity", "अपेक्षित"], ["received_quantity", "मिली"],
+  ["missing_quantity", "कम"], ["damaged_quantity", "क्षतिग्रस्त"]
+];
+
 export function mountSupportTriageFixture(host) {
   host.classList.add("gs-card", "gs-assisted-request");
   host.innerHTML = `
@@ -99,6 +104,48 @@ export function mountSupportTriageFixture(host) {
   let account;
   let pending = false;
   let retry = null;
+  let queueVersion = 0;
+
+  function addReturnCustodyDetails(article, actions, ticket) {
+    const button = document.createElement("button");
+    button.className = "gs-action";
+    button.type = "button";
+    button.textContent = "वापसी की मात्रा देखें";
+    const detail = document.createElement("p");
+    detail.dataset.gsCustodyDetail = "";
+    detail.setAttribute("aria-live", "polite");
+    detail.hidden = true;
+    article.insertBefore(detail, actions);
+    actions.append(button);
+    button.addEventListener("click", async () => {
+      if (pending || button.disabled) return;
+      const version = queueVersion;
+      const current = () => article.isConnected && version === queueVersion;
+      button.disabled = true;
+      detail.hidden = false;
+      detail.textContent = "वापसी का विवरण लोड हो रहा है…";
+      try {
+        const rows = await rpc("read_assigned_return_custody_context", { p_ticket_id: ticket.ticket_id });
+        if (!current()) return;
+        if (Array.isArray(rows) && rows.length === 0) {
+          detail.textContent = "इस टिकट में वापसी की मात्रा उपलब्ध नहीं है।";
+          return;
+        }
+        const row = rows?.[0];
+        if (!Array.isArray(rows) || rows.length !== 1 || row?.ticket_id !== ticket.ticket_id ||
+            custodyQuantities.some(([key]) => !Number.isFinite(row[key]) || row[key] < 0)) {
+          throw new Error("Invalid return custody context");
+        }
+        detail.textContent = custodyQuantities.map(([key, label]) => `${label} ${row[key]}`).join(" · ");
+      } catch (error) {
+        if (current()) detail.textContent = error.status === 401 || error.status === 403
+          ? "इस टिकट में वापसी की मात्रा उपलब्ध नहीं है।"
+          : "वापसी का विवरण लोड नहीं हुआ। फिर से प्रयास करें।";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
 
   function describe(ticket) {
     const article = document.createElement("article");
@@ -145,6 +192,9 @@ export function mountSupportTriageFixture(host) {
       actions.append(field);
       actionButton("SET_PRIORITY", "प्राथमिकता सहेजें", () => select.value);
     }
+    if (account.role === "SUPPORT" && ticket.assigned_to === account.user_id) {
+      addReturnCustodyDetails(article, actions, ticket);
+    }
     if (canManage) {
       for (const [action, label] of transitions[ticket.ticket_status] || []) actionButton(action, label);
     }
@@ -171,6 +221,11 @@ export function mountSupportTriageFixture(host) {
   async function run(task, focusResult = false) {
     if (pending) return;
     pending = true;
+    queueVersion += 1;
+    for (const detail of queue.querySelectorAll("[data-gs-custody-detail]")) {
+      detail.textContent = "";
+      detail.hidden = true;
+    }
     const enabled = controls.querySelectorAll("button:enabled, select:enabled");
     enabled.forEach(field => { field.disabled = true; });
     status.textContent = "कतार की जाँच जारी है…";

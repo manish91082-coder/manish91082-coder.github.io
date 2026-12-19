@@ -5018,3 +5018,83 @@ test("local Operations hands off a return discrepancy once and clears the queue 
   await page.goto("./#/workspace/ops/orders");
   await expect(panel).toHaveCount(0);
 });
+
+test("assigned Support sees only return quantities and clears them on reassignment or account switch", async ({ page }) => {
+  const ticket = {
+    ticket_id: "d43af173-dac7-4831-a985-2a9dee2952a5", ticket_status: "ASSIGNED", priority: "NORMAL", revision: 1
+  };
+  const original = { user_id: "first-agent", role: "SUPPORT" };
+  const successor = { user_id: "next-agent", role: "SUPPORT" };
+  const operator = { user_id: "ops", role: "OPERATIONS_ADMIN" };
+  const quantities = {
+    ticket_id: ticket.ticket_id, expected_quantity: 12, received_quantity: 10,
+    missing_quantity: 2, damaged_quantity: 1, evidence: "hidden-test-evidence"
+  };
+  let account = original;
+  let assignee = original;
+  let release;
+  let started;
+  const delayed = new Promise(resolve => { release = resolve; });
+  const arriving = new Promise(resolve => { started = resolve; });
+  let holdResponse = false;
+  let reads = 0;
+
+  await page.route("**/__support_triage_fixture__/*", async route => {
+    const rpc = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (rpc === "session") return route.fulfill({ json: account ?? {} });
+    if (rpc === "support_triage_queue") {
+      const tickets = account === assignee || account === operator ? [{ ...ticket, assigned_to: assignee.user_id }] : [];
+      return route.fulfill({ json: tickets });
+    }
+    expect(rpc).toBe("read_assigned_return_custody_context");
+    expect(route.request().postDataJSON()).toEqual({ p_ticket_id: ticket.ticket_id });
+    reads += 1;
+    const rows = account === assignee ? [quantities] : [];
+    if (holdResponse) {
+      started();
+      await delayed;
+    }
+    return route.fulfill({ json: rows });
+  });
+
+  await page.goto("./?gs_support_triage=fixture#/workspace/ops/orders");
+  const panel = page.locator("[data-gs-support-triage-fixture]");
+  const row = panel.locator(`[data-ticket-id="${ticket.ticket_id}"]`);
+  const details = row.locator("[data-gs-custody-detail]");
+  const show = row.getByRole("button", { name: "वापसी की मात्रा देखें" });
+  const refresh = panel.getByRole("button", { name: "कतार फिर लोड करें" });
+  const switchTo = async actor => {
+    account = actor;
+    await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  };
+
+  await expect(row).toBeVisible();
+  expect(reads).toBe(0);
+  await show.press("Enter");
+  await expect(details).toHaveText("अपेक्षित 12 · मिली 10 · कम 2 · क्षतिग्रस्त 1");
+  await expect(row).not.toContainText("hidden-test-evidence");
+
+  assignee = successor;
+  await show.click();
+  await expect(details).toHaveText("इस टिकट में वापसी की मात्रा उपलब्ध नहीं है।");
+  await refresh.click();
+  await expect(row).toHaveCount(0);
+  await switchTo(operator);
+  await expect(row).toBeVisible();
+  await expect(show).toHaveCount(0);
+
+  await switchTo(successor);
+  await show.click();
+  await expect(details).toContainText("क्षतिग्रस्त 1");
+  holdResponse = true;
+  await show.click();
+  await arriving;
+  try {
+    await switchTo(null);
+    await expect(panel.locator("[data-gs-support-status]")).toContainText("केवल अधिकृत सहायता खाते के लिए");
+  } finally {
+    release();
+  }
+  await expect(details).toHaveCount(0);
+  expect(reads).toBe(4);
+});
