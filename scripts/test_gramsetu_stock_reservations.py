@@ -964,6 +964,90 @@ def exercise_inventory_transfer(db, connect):
     print("PASS: authorised custody, stock unavailable in transit, concurrent source cap, exact receipt, recall and quarantine")
 
 
+def exercise_inventory_transfer_discrepancies(db, connect):
+    route, owner, sku, source, dispatcher, receiver = db.execute("""
+        SELECT dispatch.route_id, dispatch.stock_owner_id, dispatch.product_sku_id,
+               route.source_location_id, dispatch.dispatcher_id, receipt.receiver_id
+          FROM marketplace.inventory_transfer_dispatches dispatch
+          JOIN marketplace.inventory_transfer_routes route ON route.id=dispatch.route_id
+          JOIN marketplace.inventory_transfer_receipts receipt USING (transfer_id)
+         LIMIT 1
+    """).fetchone()
+    lot, = db.execute("""
+        INSERT INTO marketplace.inventory_lots
+            (organisation_id,product_sku_id,inventory_location_id,lot_code,
+             quantity_received,quantity_available,manufactured_on,expires_on,lot_status)
+        VALUES (%s,%s,%s,'Synthetic discrepancy source',3,3,current_date-1,current_date+30,'AVAILABLE')
+        RETURNING id
+    """, (owner, sku, source)).fetchone()
+    dispatch = "SELECT * FROM marketplace.dispatch_inventory_transfer(%s,%s,%s,%s,%s,%s)"
+    receive = "SELECT * FROM marketplace.receive_inventory_transfer(%s,%s,%s,%s,%s)"
+    discrepancy = "SELECT * FROM marketplace.record_inventory_transfer_discrepancy(%s,%s,%s,%s)"
+    partial, missing, intact = uuid4(), uuid4(), uuid4()
+    for transfer, amount in ((partial, Decimal("1.2")), (missing, Decimal("0.8")), (intact, Decimal("0.5"))):
+        db.execute(dispatch, (transfer, route, lot, dispatcher, amount, "e"*64))
+
+    report = (partial, receiver, Decimal("0.7"), "f"*64)
+    full_receipt = (partial, receiver, Decimal("1.2"), True, "d"*64)
+    assert_rejected(db, discrepancy, (partial, dispatcher, *report[2:]), "42501",
+                    "inventory_transfer_receiver_not_authorised")
+    assert_rejected(db, discrepancy, (partial, receiver, Decimal("0.7001"), report[3]), "22023",
+                    "invalid_inventory_transfer_discrepancy")
+    assert_rejected(db, discrepancy, (partial, receiver, full_receipt[2], report[3]), "22023",
+                    "inventory_transfer_discrepancy_requires_short_quantity")
+
+    with (
+        connect(application_name="transfer-receipt-contender", autocommit=True) as contender,
+        connect(autocommit=True) as monitor,
+        ThreadPoolExecutor(max_workers=1) as executor,
+    ):
+        with db.transaction():
+            partial_record = db.execute(discrepancy, report).fetchone()
+            outcome = executor.submit(assert_rejected, contender, receive, full_receipt, "55000",
+                                      "inventory_transfer_discrepancy_already_recorded")
+            wait_for_transaction_lock(monitor, outcome, "transfer-receipt-contender")
+        outcome.result(timeout=5)
+
+    assert db.execute(discrepancy, report).fetchone() == partial_record
+    assert_rejected(db, discrepancy, (*report[:3], "0"*64), "22023",
+                    "conflicting_inventory_transfer_discrepancy")
+    destination, observed, outstanding = partial_record[2:5]
+    assert (observed, outstanding) == (Decimal("0.7"), Decimal("0.5"))
+    assert db.execute("""
+        SELECT organisation_id, quantity_received, quantity_available, lot_status
+          FROM marketplace.inventory_lots WHERE id=%s
+    """, (destination,)).fetchone() == (owner, Decimal("0.7"), 0, "QUARANTINE")
+    assert db.execute(discrepancy, (missing, receiver, 0, "f"*64)).fetchone()[2:5] == (
+        None, 0, Decimal("0.8"))
+    assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s",
+                      (lot,)).fetchone() == (Decimal("0.5"),)
+    movement_totals = db.execute("""
+        SELECT reference_id,count(*),sum(quantity_delta) FROM marketplace.inventory_movements
+         WHERE reference_type='INVENTORY_TRANSFER' AND reference_id IN (%s,%s) GROUP BY reference_id
+    """, (partial, missing)).fetchall()
+    assert {key: (count, total) for key, count, total in movement_totals} == {
+        partial: (2, Decimal("-0.5")),
+        missing: (1, Decimal("-0.8")),
+    }
+    assert db.execute("SELECT count(*) FROM marketplace.inventory_transfer_receipts WHERE transfer_id IN (%s,%s)",
+                      (partial, missing)).fetchone() == (0,)
+
+    db.execute(receive, (intact, receiver, Decimal("0.5"), True, "d"*64))
+    assert_rejected(db, discrepancy, (intact, receiver, 0, "f"*64), "55000",
+                    "inventory_transfer_receipt_already_recorded")
+    db.execute("UPDATE marketplace.inventory_lots SET lot_status='RECALLED' WHERE id=%s", (lot,))
+    assert db.execute("SELECT lot_status FROM marketplace.inventory_lots WHERE id=%s",
+                      (destination,)).fetchone() == ("RECALLED",)
+    assert_rejected(db, "DELETE FROM marketplace.inventory_transfer_discrepancies", (), "55000",
+                    "inventory_transfer_discrepancies_is_append_only")
+    for role in ("anonymous", "authenticated"):
+        assert db.execute("""
+            SELECT has_table_privilege(%s,'marketplace.inventory_transfer_discrepancies','select'),
+                   has_function_privilege(%s,'marketplace.record_inventory_transfer_discrepancy(uuid,uuid,numeric,text)','execute')
+        """, (role, role)).fetchone() == (False, False)
+    print("PASS: short and missing transfer custody, quarantined receipt, concurrent full receipt denial and recall")
+
+
 def exercise_assisted_pickup(db, connect):
     handover = "SELECT * FROM marketplace.complete_assisted_pickup(%s,%s,%s,%s,%s,%s)"
     seller, sku, listing, customer = db.execute("""SELECT customer_order.seller_organisation_id,
@@ -1822,6 +1906,8 @@ def main():
         exercise_support_notification_dry_run(db, connect)
         db.execute((DB_FILES / "proposed" / "0029_support_notification_failure_simulation.sql").read_text(encoding="utf-8"))
         exercise_notification_failure_simulation(db, connect)
+        db.execute((DB_FILES / "proposed" / "0030_inventory_transfer_discrepancies.sql").read_text(encoding="utf-8"))
+        exercise_inventory_transfer_discrepancies(db, connect)
 
 
 if __name__ == "__main__":

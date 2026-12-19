@@ -1,3 +1,9 @@
+## v2.2 M6 short and missing transfer QA
+
+The disposable PostgreSQL suite exercised a synthetic dispatch of 1.2 units with 0.7 physically received. It recorded 0.5 as missing, quarantined the 0.7 with zero saleable stock, and rejected a concurrent full receipt. A separate fully missing transfer created no destination lot. Exact replay returned the existing discrepancy, a changed report was denied, and a later source recall propagated to the quarantined lot. The proposal stays in the disposable test environment. Live custody, discrepancy settlement and finance acceptance remain open.
+
+---
+
 ## v2.2 staging reviewer access checks
 
 On 19 December 2026, the trusted staging alias attached to `6faa233cb2a35f2622f323ec9a43a17a65cfbbc2` showed `REVIEWER_REQUIRED` in Operations Verification for an authenticated account without the reviewer role. A separate anonymous read-only SDK run verified 1,196 public discovery rows and permission-denied responses for registration intakes, registration review events and the reviewer queue. The Browser QA workflow now asserts all three private access boundaries. Staging still has one preserved `SUBMITTED` Producer intake and zero review events.
