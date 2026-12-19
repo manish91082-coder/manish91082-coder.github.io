@@ -1,0 +1,828 @@
+#!/usr/bin/env python3
+"""Exercise Marketplace RPCs over loopback PostgREST after a synthetic restore."""
+
+import argparse
+import base64
+from decimal import Decimal
+import hmac
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import time
+from urllib.error import HTTPError
+from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
+from uuid import uuid4
+
+import psycopg
+
+from gramsetu_registration_fixture import registration_request
+
+
+def access_token(subject, secret):
+    def encode(value):
+        return base64.urlsafe_b64encode(value).rstrip(b"=")
+
+    claims = json.dumps({"sub": str(subject), "role": "authenticated", "exp": int(time.time()) + 120})
+    message = encode(b'{"alg":"HS256","typ":"JWT"}') + b"." + encode(claims.encode())
+    signature = encode(hmac.digest(secret, message, "sha256"))
+    return (message + b"." + signature).decode()
+
+
+def exercise_registration_http(db, rpc, read, secret):
+    applicant, unrelated, reviewer = uuid4(), uuid4(), uuid4()
+    db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s), (%s), (%s)', (applicant, unrelated, reviewer))
+    db.execute("INSERT INTO marketplace.platform_roles (user_id, platform_role) VALUES (%s, 'VERIFIER')", (reviewer,))
+    applicant_token, unrelated_token, reviewer_token = (
+        access_token(person, secret) for person in (applicant, unrelated, reviewer)
+    )
+    schema, payload, consent = registration_request()
+    submit = "submit_registration"
+    params = {"p_application_type": "PRODUCER", "p_form_schema_version": schema, "p_intake_payload": payload,
+              "p_consent_snapshot": consent, "p_idempotency_key": str(uuid4())}
+    queue = "list_registration_review_queue"
+    status_list = "registration_intakes?select=id,application_status"
+    events = "registration_review_events?select=id,event_type"
+    assert rpc(submit, params, expected_status=401)["code"] == "42501"
+    assert read(status_list, expected_status=401)["code"] == "42501"
+    assert read(events, expected_status=401)["code"] == "42501"
+    assert rpc(queue, {}, expected_status=401)["code"] == "42501"
+
+    intake = rpc(submit, params, applicant_token)
+    assert rpc(submit, params, applicant_token) == intake
+    assert read(status_list, applicant_token) == [{"id": intake, "application_status": "SUBMITTED"}]
+    assert read(status_list, unrelated_token) == []
+    assert rpc(queue, {}, applicant_token, expected_status=403)["message"] == "REVIEWER_REQUIRED"
+
+    pending, = rpc(queue, {}, reviewer_token)
+    assert set(pending) == {"intake_id", "application_type", "application_status",
+                            "form_schema_version", "submitted_at", "updated_at"}
+    assert pending["intake_id"] == intake and pending["application_status"] == "SUBMITTED"
+    action = {"p_registration_intake_id": intake, "p_event_type": "STARTED_REVIEW",
+              "p_decision_code": "REVIEW_STARTED", "p_idempotency_key": str(uuid4()), "p_event_payload": {}}
+    review = "review_registration"
+    assert rpc(review, action, applicant_token, expected_status=403)["message"] == "REVIEWER_REQUIRED"
+    first = rpc(review, action, reviewer_token)
+    assert rpc(review, action, reviewer_token) == dict(first, replayed=True)
+    assert first["application_status"] == "UNDER_REVIEW"
+    assert read(status_list, applicant_token) == [{"id": intake, "application_status": "UNDER_REVIEW"}]
+    assert read(events, applicant_token) == []
+    assert read(events, reviewer_token) == [{"id": first["review_event_id"], "event_type": "STARTED_REVIEW"}]
+
+    changed = dict(action, p_event_type="NOTE_ADDED", p_decision_code="OTHER")
+    assert rpc(review, changed, reviewer_token, expected_status=400)["message"] == "REVIEW_IDEMPOTENCY_KEY_CONFLICT"
+    assert db.execute("SELECT count(*) FROM marketplace.registration_intakes").fetchone() == (1,)
+    assert db.execute("SELECT count(*) FROM marketplace.registration_review_events").fetchone() == (1,)
+    revoked = db.execute("""
+        UPDATE marketplace.platform_roles SET revoked_at = now()
+         WHERE user_id = %s AND platform_role = 'VERIFIER' AND revoked_at IS NULL
+    """, (reviewer,))
+    assert revoked.rowcount == 1
+    assert rpc(queue, {}, reviewer_token, expected_status=403)["message"] == "REVIEWER_REQUIRED"
+    assert read(events, reviewer_token) == []
+    assert read(status_list, reviewer_token) == []
+    assert rpc(review, action, reviewer_token, expected_status=403)["message"] == "REVIEWER_REQUIRED"
+    assert rpc(review, dict(changed, p_idempotency_key=str(uuid4())),
+               reviewer_token, expected_status=403)["message"] == "REVIEWER_REQUIRED"
+    assert read(status_list, applicant_token) == [{"id": intake, "application_status": "UNDER_REVIEW"}]
+    assert db.execute("SELECT count(*) FROM marketplace.registration_review_events").fetchone() == (1,)
+    print("PASS: restored HTTP Producer and reviewer routes enforce role scope, exact replay and same-session revocation")
+
+
+def exercise_registration_browser(db, rpc, secret, http_port, frontend):
+    address = urlsplit(frontend)
+    if (address.scheme, address.hostname, address.path) != ("http", "127.0.0.1", "/gramsetu/marketplace/") or (
+        not address.port or address.username or address.password or address.query or address.fragment
+    ):
+        raise ValueError("Use a loopback Marketplace page for the synthetic browser check")
+
+    browser_script = Path(__file__).resolve().parents[1] / "gramsetu" / "marketplace" / "e2e" / "registration-restore.cjs"
+    schema, payload, consent = registration_request()
+    for width in (1365, 390):
+        producer, reviewer = uuid4(), uuid4()
+        db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s), (%s)', (producer, reviewer))
+        db.execute("INSERT INTO marketplace.platform_roles (user_id, platform_role) VALUES (%s, 'VERIFIER')", (reviewer,))
+        request = {"p_application_type": "PRODUCER", "p_form_schema_version": schema, "p_intake_payload": payload,
+                   "p_consent_snapshot": consent, "p_idempotency_key": str(uuid4())}
+        intake = rpc("submit_registration", request, access_token(producer, secret))
+        actors = {role: {"id": str(subject), "token": access_token(subject, secret)}
+                  for role, subject in (("producer", producer), ("reviewer", reviewer))}
+        env = dict(os.environ, GRAMSETU_BROWSER_FRONTEND=frontend,
+                   GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
+                   GRAMSETU_BROWSER_DUMMY_INTAKE=intake, GRAMSETU_BROWSER_ACTORS=json.dumps(actors),
+                   GRAMSETU_BROWSER_VIEWPORT=str(width))
+        env.pop("PGRST_JWT_SECRET", None)
+        subprocess.run(["node", str(browser_script)], env=env, check=True, timeout=90)
+        assert db.execute("SELECT application_status FROM marketplace.registration_intakes WHERE id = %s",
+                          (intake,)).fetchone() == ("APPROVED_IN_PRINCIPLE",)
+        assert db.execute("SELECT count(*) FROM marketplace.registration_review_events WHERE registration_intake_id = %s",
+                          (intake,)).fetchone() == (2,)
+
+
+def exercise_transfer_reconciliation(db, rpc, secret):
+    site, name, operator, revoked_operator, day, transfer_id = db.execute("""
+        SELECT source.id, source.location_name, dispatch.dispatcher_id, revoked_member.user_id,
+               (dispatch.dispatched_at AT TIME ZONE 'Asia/Kolkata')::date, dispatch.transfer_id
+          FROM marketplace.inventory_transfer_dispatches dispatch
+          JOIN marketplace.inventory_lots lot ON lot.id = dispatch.source_lot_id
+          JOIN marketplace.inventory_locations source ON source.id = dispatch.dispatch_source_location_id
+          JOIN marketplace.inventory_reconciliation_site_assignments revoked
+            ON revoked.location_id = dispatch.destination_location_id AND revoked.revoked_at IS NOT NULL
+          JOIN marketplace.organisation_members revoked_member ON revoked_member.id = revoked.organisation_member_id
+         WHERE lot.lot_code = 'Synthetic reconciliation source'
+    """).fetchone()
+    operator_token = access_token(operator, secret)
+    revoked_token = access_token(revoked_operator, secret)
+
+    roster = "list_assigned_reconciliation_sites"
+    read = "read_inventory_transfer_reconciliation"
+    params = {"p_location_id": str(site), "p_dispatch_day": day.isoformat()}
+    assert rpc(roster, {}, operator_token) == [{"location_id": str(site), "location_name": name}]
+    assert rpc(roster, {}, revoked_token) == []
+    assert rpc(roster, {}, expected_status=401)["code"] == "42501"
+    assert rpc(read, params, expected_status=401)["code"] == "42501"
+    assert rpc(read, params, revoked_token, expected_status=403)["code"] == "42501"
+
+    all_rows = rpc(read, params, operator_token)
+    pending, = (row for row in all_rows if row["transfer_id"] == str(transfer_id))
+    assert pending["direction"] == "OUTBOUND" and pending["receipt_status"] == "IN_TRANSIT"
+    assert pending["dispatched_quantity"] == pending["in_transit_quantity"] == 1
+
+    first, = rpc(read, {**params, "p_limit": 1}, operator_token)
+    rest = rpc(read, {**params, "p_before_dispatched_at": first["dispatched_at"],
+                      "p_before_transfer_id": first["transfer_id"]}, operator_token)
+    assert [first, *rest] == all_rows
+    assert rpc(roster, {}, expected_status=401)["code"] == "42501"
+    print("PASS: PostgREST roster, signed-out and revoked denials, transfer quantities and cursor on restored synthetic data")
+
+
+def exercise_assisted_intake(db, rpc, secret):
+    approval, district, policy, operator = db.execute("""
+        SELECT approval.id, approval.lgd_district_code, approval.policy_version, member.user_id
+          FROM marketplace.gaon_saathi_request_approvals approval
+          JOIN marketplace.gaon_saathi_operator_site_assignments assignment
+            ON assignment.site_location_id = approval.site_location_id
+          JOIN marketplace.organisation_members member ON member.id = assignment.organisation_member_id
+         WHERE approval.item_code = 'school-notebooks' AND assignment.revoked_at IS NULL
+    """).fetchone()
+    customer, stranger, draft = uuid4(), uuid4(), uuid4()
+    db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s), (%s)', (customer, stranger))
+    operator_token, customer_token, stranger_token = (
+        access_token(actor, secret) for actor in (operator, customer, stranger)
+    )
+
+    counts = """SELECT (SELECT count(*) FROM marketplace.orders),
+                       (SELECT count(*) FROM marketplace.outbox_events),
+                       (SELECT count(*) FROM marketplace.gaon_saathi_assisted_drafts),
+                       (SELECT count(*) FROM marketplace.consent_records WHERE purpose = 'GAON_SAATHI_DRAFT_REVIEW')"""
+    before = db.execute(counts).fetchone()
+    item = {"p_lgd_district_code": district, "p_request_kind": "supplies", "p_item_code": "school-notebooks"}
+    result, = rpc("my_gaon_saathi_request_eligibility", item, operator_token)
+    assert result["approval_id"] == str(approval) and result["policy_version"] == policy
+    assert rpc("my_gaon_saathi_request_eligibility", item, customer_token) == []
+
+    start = "start_my_gaon_saathi_draft"
+    lookup = {"p_draft_id": str(draft)}
+    initial = {**item, **lookup, "p_approval_id": str(approval)}
+    assert rpc(start, initial, customer_token) == str(draft)
+    assert rpc(start, initial, customer_token) == str(draft)
+    area = result["service_area_id"]
+    previous_capacity, = db.execute(
+        "SELECT daily_capacity FROM marketplace.service_areas WHERE id=%s", (area,)
+    ).fetchone()
+    db.execute("UPDATE marketplace.service_areas SET daily_capacity=0 WHERE id=%s", (area,))
+    try:
+        closed_draft = {**initial, "p_draft_id": str(uuid4())}
+        assert rpc(start, closed_draft, customer_token, expected_status=403)["code"] == "42501"
+        assert rpc(start, initial, customer_token) == str(draft)
+    finally:
+        db.execute("UPDATE marketplace.service_areas SET daily_capacity=%s WHERE id=%s", (previous_capacity, area))
+    prepare = "prepare_gaon_saathi_draft"
+    quantity = {**lookup, "p_quantity": 3}
+    assert rpc(prepare, quantity, customer_token, expected_status=403)["code"] == "42501"
+    assert rpc(prepare, quantity, operator_token) == str(draft)
+
+    read = "read_my_gaon_saathi_draft"
+    assert rpc(read, lookup, stranger_token) == []
+    assert rpc(read, lookup, expected_status=401)["code"] == "42501"
+    review, = rpc(read, lookup, customer_token)
+    assert (review["draft_id"], review["quantity"], review["site_policy_version"], review["draft_status"]) == (
+        str(draft), 3, policy, "READY_FOR_REVIEW"
+    )
+    consent = "consent_to_my_gaon_saathi_draft"
+    confirmed = {**lookup, "p_reviewed_quantity": 3, "p_reviewed_site_policy_version": policy,
+                 "p_notice_version": "GRAMSETU-GAON-SAATHI-DRAFT-PRIVACY-1.0", "p_customer_confirmed": True}
+    assert rpc(consent, confirmed, operator_token, expected_status=403)["code"] == "42501"
+    assert rpc(consent, {**confirmed, "p_customer_confirmed": False}, customer_token, expected_status=400)["code"] == "22023"
+    consent_id = rpc(consent, confirmed, customer_token)
+    assert rpc(consent, confirmed, customer_token) == consent_id
+    review, = rpc(read, lookup, customer_token)
+    assert review["draft_status"] == "CONSENT_RECORDED"
+    assert db.execute(counts).fetchone() == (*before[:2], before[2] + 1, before[3] + 1)
+    print("PASS: PostgREST assisted draft, scoped review, explicit consent and replay with unchanged orders and outbox")
+
+
+def exercise_listing_draft(db, rpc, secret):
+    location, family, author, reviewer = db.execute("""
+        SELECT draft.location_id, draft.catalogue_family_id, revision.author_user_id, review.reviewer_user_id
+          FROM marketplace.listing_drafts draft
+          JOIN marketplace.listing_draft_revisions revision
+            ON revision.draft_id=draft.id AND revision.revision=draft.latest_revision
+          JOIN marketplace.listing_draft_reviews review
+            ON review.draft_id=revision.draft_id AND review.revision=revision.revision
+         WHERE review.decision='REVIEWED'
+    """).fetchone()
+    author_token, reviewer_token = (access_token(person, secret) for person in (author, reviewer))
+    stranger_token = access_token(uuid4(), secret)
+    lookup = {"p_draft": str(uuid4())}
+    save = "save_listing_draft_revision"
+    read = "read_current_listing_draft"
+    review = "review_listing_draft_revision"
+    queue = "list_listing_draft_queue"
+    roster = "list_my_listing_draft_sites"
+    select_review = "read_listing_review_revision"
+    select_correction = "read_listing_correction_revision"
+    author_queue = {"p_location": str(location), "p_capability": "AUTHOR"}
+    reviewer_queue = {**author_queue, "p_capability": "REVIEWER"}
+    body = {**lookup, "p_location": str(location), "p_family": str(family), "p_expected_revision": 0,
+            "p_specifications": "Synthetic Hindi listing description", "p_evidence_reference": None, "p_submit": False}
+
+    assert rpc(read, lookup, expected_status=401)["code"] == "42501"
+    assert rpc(queue, reviewer_queue, expected_status=401)["code"] == "42501"
+    assert rpc(queue, reviewer_queue, stranger_token, expected_status=403)["code"] == "42501"
+    assert rpc(roster, {"p_capability": "AUTHOR"}, expected_status=401)["code"] == "42501"
+    assert rpc(roster, {"p_capability": "AUTHOR"}, stranger_token) == []
+    assert rpc(roster, {"p_capability": "AUTHOR"}, reviewer_token) == []
+    expected_sites = [{"location_id": str(location), "location_name": "Synthetic listing site"}]
+    site, = rpc(roster, {"p_capability": "REVIEWER"}, reviewer_token)
+    assert [site] == rpc(roster, {"p_capability": "AUTHOR"}, author_token) == expected_sites
+    reviewer_queue["p_location"] = site["location_id"]
+    assert rpc(save, body, stranger_token, expected_status=403)["code"] == "42501"
+    rpc(save, body, author_token)
+    assert rpc(read, lookup, reviewer_token) == []
+    assert all(row["draft_id"] != lookup["p_draft"] for row in rpc(queue, reviewer_queue, reviewer_token))
+    submitted = {**body, "p_expected_revision": 1, "p_evidence_reference": "REF-HTTP-QA", "p_submit": True}
+    saved = rpc(save, submitted, author_token)
+    assert rpc(save, submitted, author_token) == saved
+    assert rpc(read, lookup, stranger_token) == []
+    rows = rpc(queue, reviewer_queue, reviewer_token)
+    queued, = (row for row in rows if row["draft_id"] == lookup["p_draft"])
+    assert set(queued) == {"draft_id", "catalogue_family_id", "revision", "draft_status", "revision_created_at"}
+    assert (queued["revision"], queued["draft_status"]) == (2, "SUBMITTED")
+    selection = {**lookup, "p_location": str(location), "p_revision": 2}
+    assert rpc(select_review, selection, expected_status=401)["code"] == "42501"
+    assert rpc(select_review, selection, stranger_token, expected_status=403)["code"] == "42501"
+    assert rpc(select_review, selection, author_token) == []
+    assert rpc(select_review, {**selection, "p_revision": 1}, reviewer_token) == []
+    assert rpc(select_review, selection, reviewer_token) == [{
+        "draft_id": lookup["p_draft"], "revision": 2, "specifications": body["p_specifications"],
+        "evidence_reference": "REF-HTTP-QA",
+    }]
+    first, = rpc(queue, {**reviewer_queue, "p_limit": 1}, reviewer_token)
+    assert rpc(queue, {**reviewer_queue, "p_after_created_at": first["revision_created_at"],
+                       "p_after_draft": first["draft_id"]}, reviewer_token) == rows[1:]
+    decision = {**lookup, "p_revision": 2, "p_decision": "NEEDS_INFORMATION", "p_note": "Add synthetic weave detail"}
+    assert rpc(review, decision, author_token, expected_status=403)["code"] == "42501"
+    rpc(review, decision, reviewer_token)
+    assert rpc(select_review, selection, reviewer_token) == []
+    result, = rpc(read, lookup, author_token)
+    assert result == {"revision": 2, "specifications": body["p_specifications"], "evidence_reference": "REF-HTTP-QA",
+                      "submitted": True, "review_decision": decision["p_decision"], "review_note": decision["p_note"]}
+    assert all(row["draft_id"] != lookup["p_draft"] for row in rpc(queue, reviewer_queue, reviewer_token))
+    finished, = (row for row in rpc(queue, author_queue, author_token) if row["draft_id"] == lookup["p_draft"])
+    assert finished["draft_status"] == "NEEDS_INFORMATION"
+    assert rpc(select_correction, selection, reviewer_token, expected_status=403)["code"] == "42501"
+    correction, = rpc(select_correction, selection, author_token)
+    assert correction["requested_revision"] == 2 and correction["review_note"] == decision["p_note"]
+    working = {**submitted, "p_expected_revision": 2, "p_specifications": "Revised synthetic weave detail",
+               "p_evidence_reference": "REF-HTTP-QA-2", "p_submit": False}
+    rpc(save, working, author_token)
+    assert rpc(select_correction, selection, author_token) == []
+    revised, = rpc(select_correction, {**selection, "p_revision": 3}, author_token)
+    assert revised["requested_revision"] == 2 and revised["review_note"] == decision["p_note"]
+    rpc(save, {**working, "p_expected_revision": 3, "p_submit": True}, author_token)
+    resubmitted, = rpc(select_review, {**selection, "p_revision": 4}, reviewer_token)
+    assert resubmitted["specifications"] == working["p_specifications"]
+    assert db.execute("SELECT note FROM marketplace.listing_draft_reviews WHERE draft_id=%s AND revision=2",
+                      (lookup["p_draft"],)).fetchone() == (decision["p_note"],)
+    print("PASS: PostgREST listing draft author and reviewer scope, explicit submission, review and replay")
+    print("PASS: PostgREST listing draft queues metadata scope, cursor and completed-review removal")
+    print("PASS: PostgREST listing site roster selects assigned queue without exposing other locations")
+    print("PASS: PostgREST exact submitted revision selection, review and stale access denial")
+    print("PASS: PostgREST seller correction and resubmission retain the original review note")
+
+
+def exercise_return_custody_handoff(db, rpc, secret):
+    operator, agent = db.execute("""
+        SELECT event.actor_user_id,event.next_assignee_id
+          FROM marketplace.return_custody_support_handoffs handoff
+          JOIN marketplace.support_ticket_triage_events event ON event.event_id=handoff.assignment_event_id
+    """).fetchone()
+    operator_token, agent_token, stranger_token = (access_token(actor, secret) for actor in (operator, agent, uuid4()))
+    queue = "list_return_custody_exceptions"
+    roster = "list_return_custody_support_assignees"
+    handoff = "handoff_return_custody_exception"
+    read = "read_assigned_return_custody_context"
+    assert rpc(roster, {}, expected_status=401)["code"] == "42501"
+    assert rpc(roster, {}, agent_token, expected_status=403)["code"] == "42501"
+    assignees = rpc(roster, {}, operator_token)
+    assert {"user_id": str(agent)} in assignees
+    assert all(set(row) == {"user_id"} for row in assignees)
+    assert rpc(queue, {}, expected_status=401)["code"] == "42501"
+    assert rpc(queue, {}, agent_token, expected_status=403)["code"] == "42501"
+    candidate, = rpc(queue, {}, operator_token)
+    assert set(candidate) == {"return_id", "destination_id", "expected_quantity", "received_quantity",
+                              "missing_quantity", "damaged_quantity", "recorded_at"}
+    assert candidate["received_quantity"] == 0 and candidate["missing_quantity"] == candidate["expected_quantity"]
+
+    args = {"p_return_id": candidate["return_id"], "p_assignee_id": str(agent), "p_event_id": str(uuid4())}
+    assert rpc(handoff, args, agent_token, expected_status=403)["code"] == "42501"
+    ticket = rpc(handoff, args, operator_token)
+    assert rpc(handoff, args, operator_token) == ticket
+    assert rpc(queue, {}, operator_token) == []
+    lookup = {"p_ticket_id": ticket}
+    assert rpc(read, lookup, expected_status=401)["code"] == "42501"
+    assert rpc(read, lookup, stranger_token) == []
+    assert rpc(read, lookup, operator_token) == []
+    assigned, = rpc(read, lookup, agent_token)
+    assert assigned == {"ticket_id": ticket, **{key: candidate[key] for key in
+            ("expected_quantity", "received_quantity", "missing_quantity", "damaged_quantity", "recorded_at")}}
+    support_row, = (row for row in rpc("support_triage_queue", {"p_limit": 100}, agent_token)
+                    if row["ticket_id"] == ticket)
+    assert support_row["ticket_status"] == "ASSIGNED" and support_row["revision"] == 1
+    closed = "read_closed_return_custody_reconciliation"
+    assert rpc(closed, lookup, expected_status=401)["code"] == "42501"
+    assert rpc(closed, lookup, agent_token, expected_status=403)["code"] == "42501"
+    assert rpc(closed, lookup, operator_token) == []
+    for revision, action in enumerate(("START", "RESOLVE", "CLOSE"), start=1):
+        rpc("record_support_triage_action", {
+            "p_event_id": str(uuid4()), "p_ticket_id": ticket, "p_expected_revision": revision,
+            "p_action": action, "p_assignee_id": None, "p_priority": None,
+        }, agent_token)
+    result, = rpc(closed, lookup, operator_token)
+    assert set(result) == {"ticket_id", "return_id", "closed_at", "receipt_quantity",
+                           "expected_quantity", "received_quantity", "missing_quantity",
+                           "damaged_quantity", "quantity_adjustment", "reconciled"}
+    assert result["ticket_id"] == ticket and result["return_id"] == candidate["return_id"]
+    assert result["receipt_quantity"] == candidate["expected_quantity"]
+    assert result["quantity_adjustment"] == -candidate["missing_quantity"] and result["reconciled"] is True
+
+    print("PASS: PostgREST custody exception queue and redacted assigned Support handoff")
+
+
+def exercise_gaon_saathi_checkout(db, rpc, secret):
+    checkout, request, owner, operator, offer = db.execute("""
+        SELECT draft.id,request.id,request.customer_user_id,request.operator_user_id,draft.offer_id
+          FROM marketplace.gaon_saathi_checkout_confirmations confirmation
+          JOIN marketplace.gaon_saathi_checkout_drafts draft ON draft.id=confirmation.checkout_id
+          JOIN marketplace.gaon_saathi_assisted_drafts request ON request.id=draft.request_id
+    """).fetchone()
+    owner_token, operator_token = (access_token(actor, secret) for actor in (owner, operator))
+    lookup = {"p_checkout_id": str(checkout)}
+    read = "read_my_gaon_saathi_checkout"
+    assert rpc(read, lookup, expected_status=401)["code"] == "42501"
+    assert rpc(read, lookup, operator_token) == []
+    confirmed, = rpc(read, lookup, owner_token)
+    assert set(confirmed) == {"checkout_id", "terms", "confirmed_at"}
+    assert confirmed["checkout_id"] == str(checkout) and confirmed["confirmed_at"]
+    terms = confirmed["terms"]
+    assert terms["offer_id"] == str(offer)
+    assert (terms["quantity"], terms["unit_price"], terms["item_subtotal"], terms["currency"]) == (3, 13, 39, "INR")
+    assert rpc("list_my_gaon_saathi_checkout_offers", {"p_request_id": str(request)}, operator_token,
+               expected_status=403)["code"] == "42501"
+    assert rpc("list_my_gaon_saathi_checkout_offers", {"p_request_id": str(request)}, owner_token) == []
+    args = {**lookup, "p_reviewed_terms": {**terms, "unit_price": 13, "item_subtotal": 39}, "p_customer_confirmed": True}
+    confirm = "confirm_my_gaon_saathi_checkout"
+    assert rpc(confirm, args, operator_token, expected_status=403)["code"] == "42501"
+    assert rpc(confirm, {**args, "p_customer_confirmed": False}, owner_token, expected_status=400)["code"] == "22023"
+    assert rpc(confirm, args, owner_token) == str(checkout)
+    print("PASS: restored PostgREST checkout confirmation replay, owner-only terms and no further offer selection")
+
+    handoff = "read_my_gaon_saathi_order_handoff"
+    scope = {"p_request_id": str(request)}
+    assert rpc(handoff,scope,expected_status=401)["code"] == "42501"
+    assert rpc(handoff,scope,operator_token) == []
+    row, = rpc(handoff,scope,owner_token)
+    assert row["checkout_id"] == str(checkout) and row["terms"] == terms and row["order_drafted_at"]
+    draft = row["order_draft_id"]
+    create = "create_my_gaon_saathi_order_draft"
+    request_draft = {**lookup,"p_customer_requested": True}
+    assert rpc(create,request_draft,operator_token,expected_status=403)["code"] == "42501"
+    assert rpc(create,request_draft,owner_token) == draft
+    print("PASS: restored PostgREST customer-only order draft handoff and stable replay")
+
+
+def exercise_gaon_saathi_sandbox_submission(db, rpc, secret):
+    draft, owner, operator, order, reviewed = db.execute("""
+        SELECT draft.id,request.customer_user_id,request.operator_user_id,submission.order_id,submission.reviewed_quote
+          FROM marketplace.gaon_saathi_sandbox_order_submissions submission
+          JOIN marketplace.gaon_saathi_order_drafts draft ON draft.id=submission.order_draft_id
+          JOIN marketplace.gaon_saathi_checkout_drafts checkout ON checkout.id=draft.checkout_id
+          JOIN marketplace.gaon_saathi_assisted_drafts request ON request.id=checkout.request_id
+    """).fetchone()
+    owner_token, operator_token = (access_token(actor, secret) for actor in (owner, operator))
+    args = {"p_order_draft_id": str(draft), "p_slot_id": reviewed["pickup_slot_id"],
+            "p_reviewed_quote": reviewed, "p_customer_confirmed": True}
+    submit = "submit_my_gaon_saathi_sandbox_order"
+    assert rpc(submit,args,expected_status=401)["code"] == "42501"
+    assert rpc(submit,args,operator_token,expected_status=403)["code"] == "42501"
+    assert rpc(submit,args,owner_token) == str(order)
+    options = "read_my_gaon_saathi_sandbox_order_options"
+    scope = {"p_order_draft_id": str(draft)}
+    assert rpc(options,scope,expected_status=401)["code"] == "42501"
+    assert rpc(options,scope,operator_token,expected_status=403)["code"] == "42501"
+    assert rpc(options,scope,owner_token) == {"order_id": str(order), "slots": []}
+    wrong = {**args, "p_reviewed_quote": {**reviewed, "pickup_fee": 0}}
+    assert rpc(submit,wrong,owner_token,expected_status=400)["code"] == "22023"
+    evidence = db.execute("""
+        SELECT stock.consumed_at IS NOT NULL,return_lot.quantity_available,receipt.quantity,
+               capture.amount_minor,refund_journal.amount_minor,observation.reported_net_minor,review.current_result
+          FROM marketplace.order_lines line
+          JOIN marketplace.stock_reservations stock ON stock.order_line_id=line.id
+          JOIN marketplace.assisted_pickup_handovers handover ON handover.stock_reservation_id=stock.id
+          JOIN marketplace.return_receipts receipt ON receipt.order_line_id=line.id
+          JOIN marketplace.inventory_lots return_lot ON return_lot.id=receipt.quarantine_lot_id
+          JOIN marketplace.payments payment ON payment.order_id=line.order_id
+          JOIN marketplace.sandbox_capture_journal capture ON capture.payment_id=payment.id
+          JOIN marketplace.sandbox_refund_journal refund_journal ON refund_journal.capture_event_id=capture.payment_event_id
+          JOIN marketplace.sandbox_settlement_review review ON review.payment_id=payment.id
+          JOIN marketplace.sandbox_settlement_observations observation
+            ON observation.statement_line_reference=review.statement_line_reference
+         WHERE line.order_id=%s
+    """, (order,)).fetchall()
+    assert evidence == [(True,0,1,4275,1300,2975,"MATCHED")], evidence
+    payment, return_id = db.execute("""SELECT payment.id,receipt.return_id FROM marketplace.payments payment
+        JOIN marketplace.order_lines line ON line.order_id=payment.order_id
+        JOIN marketplace.return_receipts receipt ON receipt.order_line_id=line.id
+        WHERE payment.order_id=%s""", (order,)).fetchone()
+    scope = {"p_order_id": str(order)}
+    start = "start_my_gaon_saathi_sandbox_payment"
+    assert rpc(start,scope,operator_token,expected_status=403)["code"] == "42501"
+    assert rpc(start,scope,owner_token) == str(payment)
+    assert rpc("pack_gaon_saathi_sandbox_order",scope,owner_token,expected_status=403)["code"] == "42501"
+    receive = "receive_gaon_saathi_sandbox_return"
+    receipt_args = {**scope,"p_return_id": str(return_id),"p_quantity": 1,"p_evidence_sha256": "e"*64}
+    assert rpc(receive,receipt_args,owner_token,expected_status=403)["code"] == "42501"
+    assert rpc(receive,receipt_args,operator_token) == str(return_id)
+    print("PASS: restored PostgREST buyer payment and assigned counter receipt replay denied cross-role actions")
+    lifecycle = "read_gaon_saathi_sandbox_lifecycle"
+    buyer_status = rpc(lifecycle,{**scope,"p_workspace_role": "buyer"},owner_token)
+    assert buyer_status["return_status"] == "RECEIVED" and buyer_status["received_quantity"] == 1
+    assert buyer_status["actions"] == []
+    counter_status = rpc(lifecycle,{**scope,"p_workspace_role": "counter"},operator_token)
+    assert counter_status["grand_total"] is None and counter_status["payment_status"] is None
+    assert counter_status["return_reason"] is None and counter_status["received_quantity"] == 1
+    assert rpc(lifecycle,{**scope,"p_workspace_role": "counter"},owner_token,
+               expected_status=403)["code"] == "42501"
+    print("PASS: restored PostgREST scoped lifecycle read with redacted centre view")
+    print("PASS: restored PostgREST synthetic order replay preserved one dispatched pickup, quarantined return and matched settlement")
+
+
+def exercise_franchise_pickup_quote(db, rpc, secret):
+    listing, approval, slot, buyer, lot = db.execute("""
+        SELECT terms.listing_id, terms.pickup_approval_id, slot.id, request.customer_user_id, lot.id
+          FROM marketplace.franchise_sandbox_pickup_terms terms
+          JOIN marketplace.partner_pickup_site_approvals pickup ON pickup.id = terms.pickup_approval_id
+          JOIN marketplace.assisted_pickup_slots slot ON slot.pickup_location_id = pickup.pickup_location_id
+            AND slot.remaining_capacity = 1
+          JOIN marketplace.gaon_saathi_checkout_offers offer ON offer.listing_id = terms.listing_id
+          JOIN marketplace.gaon_saathi_checkout_drafts checkout ON checkout.offer_id = offer.id
+          JOIN marketplace.gaon_saathi_assisted_drafts request ON request.id = checkout.request_id
+          JOIN marketplace.inventory_lots lot ON lot.inventory_location_id = pickup.pickup_location_id
+            AND lot.lot_code = 'FRANCHISE-QUOTE'
+    """).fetchone()
+    name = "read_my_franchise_sandbox_pickup_quote"
+    args = {"p_listing_id": str(listing), "p_pickup_approval_id": str(approval),
+            "p_slot_id": str(slot), "p_quantity": 2}
+    buyer_token = access_token(buyer, secret)
+    result = rpc(name, args, buyer_token)
+    assert result["pickup_operator_name"] == "Synthetic city franchise" and result["quantity"] == 2
+    assert rpc(name, args, expected_status=401)["code"] == "42501"
+    assert rpc(name, args, access_token(uuid4(), secret), expected_status=403)["code"] == "42501"
+    db.execute("UPDATE marketplace.inventory_lots SET lot_status='RECALLED' WHERE id=%s", (lot,))
+    try:
+        assert rpc(name, args, buyer_token, expected_status=500)["code"] == "55000"
+    finally:
+        db.execute("UPDATE marketplace.inventory_lots SET lot_status='AVAILABLE' WHERE id=%s", (lot,))
+    assert rpc(name, args, buyer_token) == result
+    print("PASS: restored PostgREST franchise quote, signed-out and unassigned denials, recall and read recovery")
+
+
+def exercise_franchise_pickup_submission(db, rpc, secret):
+    listing, approval, slot, buyer, lot = db.execute("""
+        SELECT terms.listing_id, terms.pickup_approval_id, slot.id, request.customer_user_id, lot.id
+          FROM marketplace.franchise_sandbox_pickup_terms terms
+          JOIN marketplace.partner_pickup_site_approvals pickup ON pickup.id = terms.pickup_approval_id
+          JOIN marketplace.assisted_pickup_slots slot ON slot.pickup_location_id = pickup.pickup_location_id
+            AND slot.remaining_capacity = 1
+          JOIN marketplace.gaon_saathi_checkout_offers offer ON offer.listing_id = terms.listing_id
+          JOIN marketplace.gaon_saathi_checkout_drafts checkout ON checkout.offer_id = offer.id
+          JOIN marketplace.gaon_saathi_assisted_drafts request ON request.id = checkout.request_id
+          JOIN marketplace.inventory_lots lot ON lot.inventory_location_id = pickup.pickup_location_id
+            AND lot.lot_code = 'FRANCHISE-QUOTE'
+    """).fetchone()
+    buyer_token = access_token(buyer, secret)
+    quote_args = {"p_listing_id": str(listing), "p_pickup_approval_id": str(approval),
+                  "p_slot_id": str(slot), "p_quantity": 1}
+    quote = rpc("read_my_franchise_sandbox_pickup_quote", quote_args, buyer_token)
+    options = "list_my_franchise_sandbox_pickup_options"
+    quantity = {"p_quantity": 1}
+    assert rpc(options, quantity, expected_status=401)["code"] == "42501"
+    assert rpc(options, quantity, access_token(uuid4(), secret), expected_status=403)["code"] == "42501"
+    assert rpc(options, quantity, buyer_token) == [quote]
+    db.execute("""UPDATE marketplace.franchise_sandbox_pickup_counter_assignments
+        SET revoked_at=clock_timestamp() WHERE pickup_approval_id=%s""", (approval,))
+    try:
+        assert rpc(options, quantity, buyer_token) == []
+    finally:
+        db.execute("""UPDATE marketplace.franchise_sandbox_pickup_counter_assignments
+            SET revoked_at=NULL WHERE pickup_approval_id=%s""", (approval,))
+    assert rpc(options, quantity, buyer_token) == [quote]
+    submitted_quote = {key: float(value) if isinstance(value, Decimal) else value for key, value in quote.items()}
+    counts = """SELECT (SELECT count(*) FROM marketplace.franchise_sandbox_pickup_submissions),
+        (SELECT count(*) FROM marketplace.payments), (SELECT count(*) FROM marketplace.outbox_events),
+        (SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s),
+        (SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s)"""
+    before = db.execute(counts, (lot, slot)).fetchone()
+    submit = "submit_my_franchise_sandbox_pickup"
+    args = {"p_request_id": str(uuid4()), "p_pickup_approval_id": str(approval),
+            "p_reviewed_quote": submitted_quote, "p_confirmed": True}
+    assert rpc(submit, args, expected_status=401)["code"] == "42501"
+    assert rpc(submit, args, access_token(uuid4(), secret), expected_status=403)["code"] == "42501"
+    assert rpc(submit, {**args, "p_confirmed": False}, buyer_token, expected_status=400)["code"] == "22023"
+    assert db.execute(counts, (lot, slot)).fetchone() == before
+    order_id = rpc(submit, args, buyer_token)
+    assert rpc(submit, args, buyer_token) == order_id
+    changed_args = {**args, "p_reviewed_quote": {**submitted_quote, "grand_total": 1}}
+    assert rpc(submit, changed_args, buyer_token, expected_status=400)["code"] == "22023"
+    assert db.execute(counts, (lot, slot)).fetchone() == (before[0] + 1, before[1], before[2], before[3] - 1, 0)
+    assert rpc(options, quantity, buyer_token) == []
+    print("PASS: restored PostgREST franchise confirmation, scoped access, one stock/slot hold and exact order replay")
+    print("PASS: restored PostgREST options exclude revoked counters and the consumed slot")
+
+
+def exercise_franchise_pickup_lifecycle(db, rpc, secret):
+    order, buyer, counter, proof, handover, payment, unrelated = db.execute("""
+        SELECT o.id,customer.user_id,event.operator_user_id,plan.proof_sha256,event.handover_id,p.id,
+               (SELECT other.user_id FROM marketplace.customer_profiles other
+                 WHERE other.id<>customer.id LIMIT 1)
+          FROM marketplace.franchise_sandbox_pickup_submissions submission
+          JOIN marketplace.orders o ON o.id=submission.order_id
+          JOIN marketplace.customer_profiles customer ON customer.id=o.customer_profile_id
+          JOIN marketplace.order_lines line ON line.order_id=o.id
+          JOIN marketplace.stock_reservations reservation ON reservation.order_line_id=line.id
+          JOIN marketplace.assisted_pickup_plans plan ON plan.stock_reservation_id=reservation.id
+          JOIN marketplace.assisted_pickup_handovers event ON event.stock_reservation_id=reservation.id
+          JOIN marketplace.payments p ON p.order_id=o.id
+    """).fetchone()
+    buyer_token, counter_token, unrelated_token = (
+        access_token(actor, secret) for actor in (buyer, counter, unrelated)
+    )
+    orders = "list_my_franchise_sandbox_pickup_orders"
+    assert rpc(orders, {}, expected_status=401)["code"] == "42501"
+    assert rpc(orders, {}, counter_token, expected_status=403)["code"] == "42501"
+    assert rpc(orders, {}, unrelated_token) == []
+    mine, = rpc(orders, {}, buyer_token)
+    assert mine["order_id"] == str(order) and mine["status"] == "RETURN_REQUESTED" and mine["payment_status"] == "CAPTURED"
+    assert "proof_sha256" not in mine and "customer_profile_id" not in mine
+    assert rpc(orders, {"p_limit":21}, buyer_token, expected_status=400)["code"] == "22023"
+    start = "start_my_franchise_sandbox_payment"
+    args = {"p_order_id":str(order)}
+    assert rpc(start, args, unrelated_token, expected_status=403)["code"] == "42501"
+    assert rpc(start, args, buyer_token) == str(payment)
+    pickup = "handover_franchise_sandbox_pickup"
+    pickup_args = {**args, "p_handover_id":str(handover), "p_proof_sha256":proof}
+    assert rpc(pickup, pickup_args, buyer_token, expected_status=403)["code"] == "42501"
+    assert rpc(pickup, pickup_args, counter_token) == str(handover)
+    assert rpc(orders, {}, buyer_token) == [mine]
+    print("PASS: restored PostgREST order recovery is buyer-only and payment and exact pickup replay stay stable")
+
+
+def exercise_franchise_pickup_return(db, rpc, secret):
+    order, case, buyer, operator, evidence, payment = db.execute("""
+      SELECT item.order_id,item.id,customer.user_id,hand.operator_user_id,receipt.evidence_sha256,payment.id
+        FROM marketplace.franchise_sandbox_pickup_return_requests request
+        JOIN marketplace.returns item ON item.id=request.return_id
+        JOIN marketplace.customer_profiles customer ON customer.id=item.customer_profile_id
+        JOIN marketplace.return_receipts receipt ON receipt.return_id=item.id
+        JOIN marketplace.assisted_pickup_plans plan ON plan.pickup_assignment_id=receipt.receiving_assignment_id
+        JOIN marketplace.assisted_pickup_handovers hand ON hand.stock_reservation_id=plan.stock_reservation_id
+        JOIN marketplace.payments payment ON payment.order_id=item.order_id
+    """).fetchone()
+    buyer_token, counter_token = (access_token(actor, secret) for actor in (buyer, operator))
+    args = {"p_order_id":str(order)}
+    read = "read_my_franchise_sandbox_return"
+    assert rpc(read, args, expected_status=401)["code"] == "42501"
+    assert rpc(read, args, counter_token, expected_status=403)["code"] == "42501"
+    status = rpc(read, args, buyer_token)
+    assert status == {"return_id":str(case), "status":"RECEIVED", "requested_quantity":1,
+                      "approved_quantity":1, "received_quantity":1}
+    base = {**args, "p_return_id":str(case), "p_quantity":1}
+    request = {**base, "p_reason":"Synthetic partial city return"}
+    assert rpc("request_my_franchise_sandbox_return", request, counter_token, expected_status=403)["code"] == "42501"
+    assert rpc("request_my_franchise_sandbox_return", request, buyer_token) == str(case)
+    receive = {**base, "p_evidence_sha256":evidence}
+    assert rpc("receive_franchise_sandbox_return", receive, buyer_token, expected_status=403)["code"] == "42501"
+    assert rpc("receive_franchise_sandbox_return", receive, counter_token) == str(case)
+    assert rpc(read, args, buyer_token) == status
+    assert db.execute("""SELECT current_result FROM marketplace.sandbox_settlement_review
+      WHERE payment_id=%s""", (payment,)).fetchone() == ("MATCHED",)
+    print("PASS: restored PostgREST buyer-only city return status, exact counter receipt replay and matched settlement")
+
+
+def exercise_franchise_return_work(db, rpc, secret):
+    case, approval, buyer, seller, counter, reason = db.execute("""
+        SELECT item.id,submission.pickup_approval_id,customer.user_id,seller.user_id,
+               handover.operator_user_id,item.return_reason
+          FROM marketplace.franchise_sandbox_pickup_return_requests request
+          JOIN marketplace.returns item ON item.id=request.return_id
+          JOIN marketplace.franchise_sandbox_pickup_submissions submission ON submission.order_id=item.order_id
+          JOIN marketplace.orders o ON o.id=item.order_id
+          JOIN marketplace.customer_profiles customer ON customer.id=o.customer_profile_id
+          JOIN marketplace.return_receipts receipt ON receipt.return_id=item.id
+          JOIN marketplace.assisted_pickup_plans plan ON plan.pickup_assignment_id=receipt.receiving_assignment_id
+          JOIN marketplace.assisted_pickup_handovers handover ON handover.stock_reservation_id=plan.stock_reservation_id
+          JOIN LATERAL (
+            SELECT member.user_id FROM marketplace.organisation_members member
+             WHERE member.organisation_id=o.seller_organisation_id AND member.member_role IN ('OWNER','ADMIN')
+               AND member.membership_status='ACTIVE' ORDER BY member.id LIMIT 1
+          ) seller ON true
+    """).fetchone()
+    buyer_token, seller_token, counter_token=(access_token(actor, secret) for actor in (buyer, seller, counter))
+    queue="list_franchise_sandbox_return_work"
+    seller_args={"p_workspace":"SELLER", "p_limit":10}
+    counter_args={"p_workspace":"COUNTER", "p_limit":10}
+    assert rpc(queue, seller_args, expected_status=401)["code"] == "42501"
+    assert rpc(queue, {**seller_args, "p_limit":21}, seller_token, expected_status=400)["code"] == "22023"
+    assert rpc(queue, seller_args, buyer_token) == []
+    assert rpc(queue, counter_args, seller_token) == []
+    assert rpc(queue, seller_args, counter_token) == []
+    seller_row, = rpc(queue, seller_args, seller_token)
+    counter_row, = rpc(queue, counter_args, counter_token)
+    assert seller_row["return_id"] == str(case) and seller_row["reason"] == reason
+    assert {key:value for key, value in seller_row.items() if key!="reason"} == counter_row
+    assert counter_row["status"] == "RECEIVED" and counter_row["received_quantity"] == 1
+    assert not {"customer_id", "buyer_id", "evidence_sha256", "grand_total"} & counter_row.keys()
+    db.execute("UPDATE marketplace.franchise_sandbox_pickup_counter_assignments SET revoked_at=clock_timestamp() WHERE pickup_approval_id=%s", (approval,))
+    try:
+        assert rpc(queue, counter_args, counter_token) == []
+    finally:
+        db.execute("UPDATE marketplace.franchise_sandbox_pickup_counter_assignments SET revoked_at=NULL WHERE pickup_approval_id=%s", (approval,))
+    assert rpc(queue, counter_args, counter_token) == [counter_row]
+    print("PASS: restored PostgREST work queues scope seller reason and revoke counter access")
+
+
+def exercise_sandbox_pickup_finance(db, rpc, secret):
+    accountant = "a7d6f50b-0f4f-4d5e-b65f-7bd118ecd056"
+    buyer, = db.execute("""
+      SELECT customer.user_id FROM marketplace.franchise_sandbox_pickup_submissions submitted
+      JOIN marketplace.customer_profiles customer ON customer.id=submitted.customer_profile_id LIMIT 1
+    """).fetchone()
+    finance_token = access_token(accountant, secret)
+    buyer_token = access_token(buyer, secret)
+    read = "list_sandbox_pickup_finance_review"
+    assert rpc(read, {}, expected_status=401)["code"] == "42501"
+    assert rpc(read, {}, buyer_token, expected_status=403)["code"] == "42501"
+    assert rpc(read, {"p_direction": "UNKNOWN"}, finance_token, expected_status=400)["code"] == "22023"
+    rows = rpc(read, {"p_limit": 10}, finance_token)
+    assert len(rows) == 3, rows
+    assert rows[0]["reconciliation_status"] == "NO_PAYMENT_ATTEMPT"
+    assert rows[0]["ledger_net_minor"] is None and rows[0]["statement_net_minor"] is None
+    matched = rows[1:]
+    assert {row["direction"] for row in matched} == {"CITY_FRANCHISE", "GAON_SAATHI"}
+    for row in matched:
+        assert row["reconciliation_status"] == "MATCHED"
+        assert row["captured_minor"] - row["refunded_minor"] == row["ledger_net_minor"] == row["statement_net_minor"]
+    city = [row for row in rows if row["direction"] == "CITY_FRANCHISE"]
+    assert rpc(read, {"p_direction": "CITY_FRANCHISE"}, finance_token) == city
+    assert rpc(read, {"p_direction": "CITY_FRANCHISE", "p_limit": 1}, finance_token) == city[:1]
+    db.execute("""UPDATE marketplace.platform_roles SET revoked_at=clock_timestamp()
+      WHERE user_id=%s AND platform_role='FINANCE'""", (accountant,))
+    try:
+        assert rpc(read, {}, finance_token, expected_status=403)["code"] == "42501"
+    finally:
+        db.execute("""UPDATE marketplace.platform_roles SET revoked_at=NULL
+          WHERE user_id=%s AND platform_role='FINANCE'""", (accountant,))
+    print("PASS: restored PostgREST Finance role, pending order separation, city/village matching and revocation")
+
+
+def exercise_sandbox_pickup_finance_review_events(db, rpc, secret):
+    order, ack, verify, accountant, cutoff, buyer=db.execute("""
+      SELECT verified.order_id,verified.acknowledgement_id,verified.event_id,verified.actor_user_id,
+             observed.statement_cutoff,customer.user_id
+        FROM marketplace.sandbox_pickup_finance_review_events verified
+        JOIN marketplace.sandbox_settlement_observations observed USING (statement_line_reference)
+        JOIN marketplace.orders o ON o.id=verified.order_id
+        JOIN marketplace.customer_profiles customer ON customer.id=o.customer_profile_id
+       WHERE verified.action='VERIFY_MATCH'
+    """).fetchone()
+    finance_token, buyer_token=(access_token(actor, secret) for actor in (accountant, buyer))
+    bounds={"p_order_id":str(order), "p_limit":10}
+    history="list_sandbox_pickup_finance_review_events"
+    mutate="record_sandbox_pickup_finance_review"
+    params={"p_order_id":str(order), "p_event_id":str(verify), "p_action":"VERIFY_MATCH",
+            "p_acknowledgement_id":str(ack), "p_statement_cutoff":cutoff.isoformat()}
+    assert rpc(history, bounds, expected_status=401)["code"] == "42501"
+    assert rpc(history, bounds, buyer_token, expected_status=403)["code"] == "42501"
+    assert rpc(mutate, params, buyer_token, expected_status=403)["code"] == "42501"
+    saved=rpc(history, bounds, finance_token)
+    assert [row["action"] for row in saved] == ["VERIFY_MATCH", "ACKNOWLEDGE_MISMATCH"]
+    assert saved[0]["acknowledgement_id"] == str(ack) and saved[0]["statement_result"] == "MATCHED"
+    assert rpc(mutate, params, finance_token) == str(verify)
+    assert rpc(history, bounds, finance_token) == saved
+    print("PASS: restored PostgREST Finance-only review history and exact verification replay")
+
+
+def exercise_sandbox_pickup_operations_health(db, rpc, secret):
+    operations="a7d6f50b-0f4f-4d5e-b65f-7bd118ecd058"
+    finance="a7d6f50b-0f4f-4d5e-b65f-7bd118ecd056"
+    staff_token=access_token(operations, secret)
+    finance_token=access_token(finance, secret)
+    query="read_sandbox_pickup_operations_health"
+    assert rpc(query, {}, expected_status=401)["code"] == "42501"
+    assert rpc(query, {}, finance_token, expected_status=403)["code"] == "42501"
+    assert rpc("list_sandbox_pickup_finance_review", {}, staff_token, expected_status=403)["code"] == "42501"
+    summary=rpc(query, {}, staff_token)
+    city, village=summary["directions"]
+    assert city["direction"] == "CITY_FRANCHISE" and city["submitted_orders"] == 2
+    assert city["dispatched_orders"] == city["orders_with_held_returns"] == city["verified_current_matches"] == 1, summary
+    assert village["direction"] == "GAON_SAATHI" and village["submitted_orders"] == village["dispatched_orders"] == 1
+    assert village["matched_statements"] == 1 and village["verified_current_matches"] == 0
+    assert city["orders_with_recalled_returns"] == 1 and village["orders_with_recalled_returns"] == 0
+    assert city["orders_with_expired_holds"] == 0
+    reservation, old_held=db.execute("""
+      SELECT stock.id,stock.held_until
+        FROM marketplace.franchise_sandbox_pickup_submissions submission
+        JOIN marketplace.orders o ON o.id=submission.order_id
+        JOIN marketplace.order_lines line ON line.order_id=o.id
+        JOIN marketplace.stock_reservations stock ON stock.order_line_id=line.id
+       WHERE o.order_status='ORDER_CREATED'
+    """).fetchone()
+    db.execute("UPDATE marketplace.stock_reservations SET held_until=created_at+interval '1 millisecond' WHERE id=%s", (reservation,))
+    try:
+        expired=rpc(query, {}, staff_token)
+        assert expired["directions"][0]["orders_with_expired_holds"] == 1
+        assert expired["directions"][1]["orders_with_expired_holds"] == 0
+    finally:
+        db.execute("UPDATE marketplace.stock_reservations SET held_until=%s WHERE id=%s", (old_held, reservation))
+    assert rpc(query, {}, staff_token)["directions"] == summary["directions"]
+    print("PASS: restored PostgREST monitors both directions, separates Finance visibility, and detects an expired city hold")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--http-port", type=int, required=True)
+    parser.add_argument("--socket-dir", type=Path, required=True)
+    parser.add_argument("--database-name", required=True)
+    parser.add_argument("--browser-frontend", help="Optional loopback Marketplace HTTP origin for browser QA")
+    args = parser.parse_args()
+    socket = args.socket_dir.resolve()
+    if not socket.is_relative_to(Path("/tmp")) or not re.fullmatch(r"gramsetu_stock_test_[0-9a-f]{12}", args.database_name):
+        parser.error("Use the disposable synthetic database and its local Unix socket")
+    secret = os.environ["PGRST_JWT_SECRET"].encode()
+
+    def request(path, method, headers, body, token, expected_status):
+        if token:
+            headers["Authorization"] = "Bearer " + token
+        request = Request(f"http://127.0.0.1:{args.http_port}/{path}", body, headers=headers, method=method)
+        try:
+            with urlopen(request, timeout=10) as response:
+                status, payload = response.status, response.read()
+        except HTTPError as error:
+            with error:
+                status, payload = error.code, error.read()
+        assert status == expected_status, (path, status, payload)
+        return json.loads(payload, parse_float=Decimal)
+
+    def rpc(name, body, token=None, expected_status=200):
+        headers = {"Content-Type": "application/json", "Content-Profile": "marketplace"}
+        return request(f"rpc/{name}", "POST", headers, json.dumps(body).encode(), token, expected_status)
+
+    def read(path, token=None, expected_status=200):
+        return request(path, "GET", {"Accept-Profile": "marketplace"}, None, token, expected_status)
+
+    with psycopg.connect(host=str(socket), hostaddr="", dbname=args.database_name,
+                         user="gramsetu_test", autocommit=True) as db:
+        exercise_registration_http(db, rpc, read, secret)
+        exercise_transfer_reconciliation(db, rpc, secret)
+        exercise_assisted_intake(db, rpc, secret)
+        exercise_gaon_saathi_checkout(db, rpc, secret)
+        exercise_gaon_saathi_sandbox_submission(db, rpc, secret)
+        exercise_franchise_pickup_quote(db, rpc, secret)
+        exercise_franchise_pickup_lifecycle(db, rpc, secret)
+        exercise_franchise_pickup_return(db, rpc, secret)
+        exercise_franchise_return_work(db, rpc, secret)
+        exercise_franchise_pickup_submission(db, rpc, secret)
+        exercise_sandbox_pickup_finance(db, rpc, secret)
+        exercise_sandbox_pickup_finance_review_events(db, rpc, secret)
+        exercise_sandbox_pickup_operations_health(db, rpc, secret)
+        exercise_listing_draft(db, rpc, secret)
+        exercise_return_custody_handoff(db, rpc, secret)
+        if args.browser_frontend:
+            exercise_registration_browser(db, rpc, secret, args.http_port, args.browser_frontend)
+
+
+if __name__ == "__main__":
+    main()

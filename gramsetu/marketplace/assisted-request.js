@@ -1,0 +1,124 @@
+export const requestOptions = {
+  supplies: {
+    label: "ज़रूरी सामान",
+    items: [
+      ["school-notebooks", "स्कूल की कॉपियाँ"],
+      ["cleaning-brush", "सफ़ाई का ब्रश"],
+      ["cloth-bag", "कपड़े का थैला"]
+    ]
+  },
+  quote: {
+    label: "मरम्मत का भाव",
+    items: [
+      ["cycle-repair", "साइकिल की मरम्मत"],
+      ["sewing-machine-repair", "सिलाई मशीन की मरम्मत"]
+    ]
+  }
+};
+
+export function mountAssistedRequest(host, district) {
+  host.classList.add("gs-card", "gs-assisted-request");
+  host.dataset.district = district;
+  host.innerHTML = `
+    <h3>गाँव साथी अनुरोध का मसौदा</h3>
+    <p class="gs-form-note">नीचे दिए उदाहरण समीक्षा के लिए हैं। इससे सामान, भाव या सेवा की उपलब्धता तय नहीं होती।</p>
+    <form data-gs-assisted-request-form>
+      <div class="gs-form-grid">
+        <div class="gs-form-field">
+          <label for="gs-assisted-kind">अनुरोध का प्रकार</label>
+          <select id="gs-assisted-kind" name="kind" required></select>
+        </div>
+        <div class="gs-form-field">
+          <label for="gs-assisted-item">सामान या सेवा</label>
+          <select id="gs-assisted-item" name="item" required disabled></select>
+        </div>
+        <div class="gs-form-field" data-gs-assisted-quantity hidden>
+          <label for="gs-assisted-quantity">कितनी इकाइयाँ चाहिए</label>
+          <input id="gs-assisted-quantity" name="quantity" type="number" inputmode="numeric" min="1" step="1" disabled>
+        </div>
+      </div>
+      <p role="alert" data-gs-assisted-error hidden>सूची से अनुरोध और सामान या सेवा चुनें। सामान की मात्रा पूरी संख्या में भरें।</p>
+      <div class="gs-action-row">
+        <button class="gs-action primary" type="submit">मसौदा देखें</button>
+      </div>
+    </form>
+    <section aria-labelledby="gs-assisted-review-title" data-gs-assisted-review hidden>
+      <h4 id="gs-assisted-review-title" tabindex="-1">मसौदे की समीक्षा</h4>
+      <dl>
+        <dt>चुना जिला</dt><dd data-gs-assisted-district></dd>
+        <dt>अनुरोध</dt><dd data-gs-assisted-summary></dd>
+        <dt>केंद्र की पात्रता</dt><dd>चुने जिले में स्वीकृत केंद्र की जाँच बाकी है।</dd>
+      </dl>
+      <p class="gs-form-note">अनुरोध भेजा नहीं गया है। पेज छोड़ने पर मसौदा मिट जाएगा।</p>
+      <div class="gs-action-row">
+        <button class="gs-action primary" type="button" data-action="assisted-request-edit">बदलें</button>
+        <button class="gs-action" type="button" data-action="assisted-request-discard">मसौदा हटाएँ</button>
+      </div>
+    </section>
+    <p role="status" data-gs-assisted-status></p>`;
+
+  const form = host.querySelector("form");
+  const kind = form.elements.namedItem("kind");
+  const item = form.elements.namedItem("item");
+  const quantity = form.elements.namedItem("quantity");
+  const quantityField = host.querySelector("[data-gs-assisted-quantity]");
+  const error = host.querySelector("[data-gs-assisted-error]");
+  const review = host.querySelector("[data-gs-assisted-review]");
+  const status = host.querySelector("[data-gs-assisted-status]");
+  const currentOptions = () => Object.hasOwn(requestOptions, kind.value) ? requestOptions[kind.value] : null;
+
+  kind.add(new Option("चुनें", ""));
+  for (const [code, option] of Object.entries(requestOptions)) {
+    kind.add(new Option(option.label, code));
+  }
+
+  function updateItems() {
+    const options = currentOptions();
+    item.replaceChildren(new Option("चुनें", ""));
+    for (const [code, label] of options?.items || []) item.add(new Option(label, code));
+    item.disabled = !options;
+    quantityField.hidden = kind.value !== "supplies";
+    quantity.disabled = quantityField.hidden;
+    quantity.required = !quantity.disabled;
+    quantity.value = "";
+    error.hidden = true;
+    status.textContent = "";
+  }
+
+  updateItems();
+  kind.addEventListener("change", updateItems);
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const options = currentOptions();
+    const selected = options?.items.find(([code]) => code === item.value);
+    const count = quantity.valueAsNumber;
+    const hasQuantity = kind.value === "supplies";
+    if (!selected || (hasQuantity && (!Number.isSafeInteger(count) || count < 1))) {
+      error.hidden = false;
+      return;
+    }
+
+    host.querySelector("[data-gs-assisted-district]").textContent = district;
+    host.querySelector("[data-gs-assisted-summary]").textContent =
+      hasQuantity ? `${selected[1]} · ${count.toLocaleString("hi-IN")} इकाई` : `${selected[1]} का भाव`;
+    error.hidden = true;
+    form.hidden = true;
+    review.hidden = false;
+    review.querySelector("h4").focus();
+  });
+
+  host.querySelector('[data-action="assisted-request-edit"]').addEventListener("click", () => {
+    review.hidden = true;
+    form.hidden = false;
+    kind.focus();
+  });
+  host.querySelector('[data-action="assisted-request-discard"]').addEventListener("click", () => {
+    review.hidden = true;
+    form.reset();
+    updateItems();
+    host.querySelector("[data-gs-assisted-summary]").textContent = "";
+    form.hidden = false;
+    status.textContent = "मसौदा हटा दिया गया।";
+    kind.focus();
+  });
+}

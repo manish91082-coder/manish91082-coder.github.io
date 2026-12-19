@@ -1,10 +1,563 @@
+## GramSetu v2.2 execution ledger
+
+The v2.2 scope extends the specialist image and marketplace staging work into a public Hindi-first marketplace and partner network across MP. Both producer-to-market and market-to-village commerce are required. Retain compatible implementations and evidence. [Project rules](AGENTS.md) summarize the operative constraints. The specialist image index and pipeline retain their existing checkpoint.
+
+Reconciled baseline: draft [PR #47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) at `31e8070e4020a15d93f54d708ed1894b3b28f6c7`, main at `1839676b3c22fd730c07df63256f8748e64b4bed`. Exact-head [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874841) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874834) succeeded. [Vercel Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/7PndjpSXJVqKh9CTSkAKcs4WogCQ) was READY for that SHA. These checks establish the prior baseline. Subsequent changes require verification against the new build.
+
+| Milestone | Reuse and current evidence | Next acceptance check |
+|---|---|---|
+| M0 Business foundation | Partial. Reuse the staging repo, operational definitions and release guardrails. v2.2 covers MP only, both directions, three collections and the Village cow-based subcategory. | Product and operations owners confirm offer-level invoice/return ownership, custody, eligible pilot areas and measured commercial thresholds before activation. |
+| M1 Identity and access | Partial. Reuse Neon Auth, owner-scoped intake, reviewer RLS/RPC and staging UI. Prior live Producer reload, intake visibility and sign-out passed. Reviewer RPC passed under rollback and reviewer UI passed with mocks. | Test shared-device account switching and late responses, then validate live signed-in reviewer access and remaining organization/site roles. |
+| M2 Discovery and catalogue | Partial. Reuse the administrative master (55 LGD districts, 313 development blocks, 445 sub-districts; no village-level table in the snapshot), source catalogue, public-safe discovery and exact-SKU pipeline. The preceding specialist baseline held 66 review previews and zero rights-cleared images. | Build a versioned LGD coverage and claims ledger. Verify city-made/village-packed eligibility, overlap, source conflicts, import deduplication and rights independently. |
+| M3 Registration and listing | Partial. Reuse wizard, validation, draft and restricted intake RPC. | Extend common editable draft to Hindi/Hinglish voice and OCR. Test access, consent, ambiguity, missing proof, offline draft, retry and reviewer corrections. |
+| M4 Storefront and fulfilment | Partial. Reuse search and catalogue. Live stock, batch recalls, reservations and eligibility routing need end-to-end evidence. | Validate last-unit concurrency, invalid batches, handling/slot filters and alternative fulfilment; leave active sales disabled before approvals. |
+| M5 Checkout and finance | Missing real commerce evidence. | Exercise sandbox PSP, orders and auditable ledger across verified, delayed and duplicate events, COD, refunds and settlement. Real provider activation requires separate approval. |
+| M6 Franchise and Gaon Saathi | Partial. Reuse current franchise surface and intake; village assisted supply, quotes and operational flows need implementation. | Test city sale/pickup/returns and village assisted ordering/collection, with custody, transfer and refund responsibility. |
+| M7 Operational automation | Partial. Reuse existing queues and test workflows. Production messaging and support automation lack evidence. | Test consent at send time, opt-outs, dedupe and redacted exceptions with synthetic recipients across required channels. |
+| M8 Release readiness | Blocked for release. Source CI and historical live staging evidence exist. Real-device accessibility, Hindi acceptance, legal/category/rights, finance, restore and staffing evidence remain open. | Run exact-candidate suites, physical Android TalkBack and iOS VoiceOver, accountable backup/restore rehearsal and an owner go/no-go review. |
+| M9 Controlled live pilot | Blocked by readiness and release approval. | Verify real receipts, fulfilment/returns and reconciliation in both directions for approved areas and categories. |
+| M10 MP rollout and handover | Blocked by pilot. | Expand by confirmed capacity and verified coverage. Observe agreed thresholds and verify recovery, support and finance handover. |
+
+**M1/M3 checkpoint.** Commit `123b60f66b7bdcbe260b99b247aed740d998c29a` passed six local desktop/mobile-emulated Playwright checks with a mocked SDK. The protected Preview served the account isolation patch. The SHA-matched branch alias remains trusted by Neon staging Auth and Data API, with the `marketplace` and `public` schemas available. A read-only Neon query confirmed the original Producer intake is still `SUBMITTED` and its full-row fingerprint matches. [QA report](marketplace/QA-REPORT.md#v22-shared-device-staging-regression).
+
+**M2 checkpoint.** The [LGD village register builder](../scripts/gramsetu_build_village_coverage.py) reconciled the `07Dec2026` village and village-by-block extracts against the existing 55-district master. Use the [LGD mirror release](https://github.com/ramSeraph/opendata/releases/tag/lgd-latest) assets `villages.07Dec2026.csv.7z` and `villages_by_blocks.07Dec2026.csv.7z`. The archive digests checked against the mirror were respectively `2f05fb877eb3bf00ff76d0dfc4f29b84c651f714a2fbebbb4a6a02a29a35db92` and `e14bc37cfcdde4ef7a4a1c87be5d6c775dfcfcab56e5b01a9222ae0daae40817`. After extraction run the builder with `--master`, `--villages`, `--villages-by-block` and `--output`. It records input hashes and refuses to overwrite an existing register.
+
+Two independent dry runs produced identical output: 57,502 unique LGD village references, zero discovery reviews, and 328 mappings for review (269 missing and 59 conflicting with the pinned hierarchy). Keep those block IDs unset. This is a reference snapshot that also includes LGD urban, forest and uninhabited records. Determine the in-scope discovery denominator explicitly before reporting coverage, public origin or serviceability. No data was imported into the app or database.
+
+The existing seed contains 1,197 references, including the service-only MP-0030. The staging public discovery view contains 1,196 product references, with zero origin claims and zero public offers in the separate commerce tables. The seed has no canonical LGD village IDs. Resolve or quarantine the 328 mapping exceptions and add source-linked, per-location discovery evidence for each of the three collections. Continue staging reviewer and owner-only device acceptance when their dependencies are available.
+
+### M2 exact-SKU origin evidence for public offers
+
+Proposed migration `0059` requires the verified origin claim to belong to the listed SKU. The disposable PostgreSQL fixture contrasts an exact village packing claim with a sibling SKU carrying that claim and an organisation-level claim without a SKU. The exact case retains the `PACKED` activity and drops from the public offer view when the claim expires. The related discovery reference stays discovery-only and stock stays canonical. Backup and restore verification compares both view definitions and their options. Hosted use requires a separate approved rollout.
+
+### M2 seller-specific compliance for public offers
+
+Proposed migration `0060` checks approved and unresolved compliance records for the listing’s seller organisation and exact SKU. The disposable rehearsal follows two sellers sharing one handloom SKU and keeps stock lots separately accountable. An approved seller remains visible if the other seller is unreviewed or rejected. Each becomes eligible after its own approval, and a pending review hides only the affected seller’s offer. Hosted use requires a separate approved rollout.
+
+### M2 public offer route eligibility
+
+Proposed migration `0061` links the listing’s seller-owned stock to a verified route from the actual stock location into an active MP service area. The disposable cases cover seller-direct routes, an active delivery partner using seller-held stock, and an approved third-party pickup location. Partner custody uses an exact seller, SKU, site and operator approval. Suspending the route, operator or pickup approval removes offer visibility while stock stays with the seller. The regression also checks the exact-origin and seller-compliance gates after all three proposals are applied. Hosted use requires a separate approved rollout.
+
+### M2 discovery review queue
+
+On previous branch head `50b594aa94b5eeb88da55536000e77bf8709ef53` the [204 Chromium and six WebKit browser tests](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209625) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209631) passed. Vercel deployment `dpl_JCvFk5nSNP3YSjfe1jfYMYg88w3G` was READY at that SHA and served the registration isolation patch. This workstream changes offline scripts and continuity only.
+
+Run the [review queue builder](../scripts/gramsetu_build_discovery_review_queue.py) with `--master gramsetu/marketplace/mp-administrative-master-v1.json`, `--village-register` pointing at the LGD builder output, `--catalogue gramsetu/marketplace/catalogue-v0.5.json`, and `--output` pointing at a new local path. The tool verifies that the village register uses the supplied MP master, excludes the service-only record, and keeps generated reports local for review. It does not update the seed, live discovery, or village register.
+
+Two offline runs agreed on 1,196 product leads. 296 have an exact district-label match and 900 need a location decision. 798 lack a usable source URL, 396 have a pointer shared with other leads, and two have separately recorded URLs. All 328 questionable LGD mappings are in the exception queue. An exact district-label match creates a district candidate, and a stored URL creates a research pointer. Village origin, seller permissions, collection eligibility and coverage remain separate decisions.
+
+Two official sources checked on 18 December 2026 provide district context:
+
+- `LOCAL-0100` / LGD district `639` / MP food. The district page describes Daal Paniye as a traditional meal in Alirajpur. It provides regional context only. Snapshot SHA-256 `e67a87961d338865da6a1770d0d04efaf588f824c81c6cdeed6572f926bc4bac`. [District Alirajpur](https://alirajpur.nic.in/en/culinary-delight/daal-paniye/)
+- `MP-0004` / LGD district `391` / MP arts, handicraft and handloom. Invest MP lists Chanderi Handloom for Ashoknagar. It provides district-product context only. Snapshot SHA-256 `e920bb8ea050da5dba33a9ea18211c9740819621f9d78b4981bcfaa587c6bbb3`. [Invest MP Export Promotion and ODOP](https://invest.mp.gov.in/export-promotion/)
+
+### M2 village activity evidence
+
+The LGD exception audit found 264 urban and five unmapped records among the 269 missing block mappings. All 59 conflicts are cross-district block assignments in the release: the mapping row retains the village district and subdistrict, while the block's district differs. Keep these distinct from missing assignments and retain the original sources for review. The snapshot contains 52,219 entries classified `Rural` and `Inhabitant`. This count describes that LGD cohort. A coverage denominator still needs an explicit rule for other in-scope categories and a reviewed-search method.
+
+The [geographic evidence register](discovery-geographic-evidence-v2.2.json) now carries the two district sources and two village activity sources. MP Tourism describes Pranpur artisans weaving Chanderi fabric. The pinned LGD snapshot identifies rural Pranpur as village `500197` in Ashoknagar `391`, subdistrict `3685`, development block `3741`, with no mapping exceptions. Record weaving as support for discovery review in both Village and MP Arts/Handloom under the single existing reference `MP-0004`. The source describes village activity. A seller/site, SKU-level origin or GI, image rights, stock, and offer authorization require their own evidence. [MP Tourism Chanderi](https://www.mptourism.com/destination-chanderi.php)
+
+MP Tourism describes handwoven Dari and Kaleen at the Taru Shilp workshops in Chhatwai, Shahdol. The pinned LGD code for Chatwai, the corresponding rural entry in Shahdol `429`, is `501328`. Capture the source spelling in the observation and both collection candidates under the single existing reference `CRAFT-0065`. [MP Tourism Taru Shilp](https://www.mptourism.com/taru-shilp-shahdol-tribal-crafts-madhya-pradesh.html)
+
+Pass `--evidence gramsetu/discovery-geographic-evidence-v2.2.json` to the offline review queue builder to carry these references and count them separately from completed discovery reviews. The builder checks the supplied LGD snapshot and rejects district-only Village entries, uncertain or conflicting village mappings, and duplicate evidence. The full dry run produced four evidence rows, two with village activity, and zero completed reviews or changes to commerce. Four focused unit tests passed. Next, use the same evidence contract for other village candidates, keeping shared pointers, unmapped locations and completed reviews distinct.
+
+### M2 geographic search coverage
+
+The offline review queue now accepts `--coverage-reviews gramsetu/discovery-coverage-reviews-v2.2.json` alongside the existing `--evidence` argument. The report includes all 55 LGD district IDs and 57,502 village reference IDs, including the separately reported rural-inhabitant cohort of 52,219. Each location has an explicit or default pending status for the three marketplace collections and five Gaon Saathi demand groups. Two district IDs and two village IDs have at least one reviewed topic. The six topic reviews are limited to the documented official sources. A district search never counts for its villages, a village search never counts for its district, and overlapping collections never add a second location to the numerator. No Gaon Saathi demand review has yet been completed.
+
+A completed topic review records method, date, source and SHA-256. Evidence-found reviews require a matching geography, topic and source snapshot in the evidence file. Source unavailability and follow-up remain open. LGD mapping exceptions remain in the separate queue. These counts measure research progress and do not confer seller, SKU, stock or serviceability approval. Two dry runs matched, and ten focused coverage and evidence unit tests passed.
+
+The prior exact head `a317343f10943fb8323cfe5c05623a43182b9e72` passed 204 Chromium and six WebKit checks and completed image normalization with zero public publication. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50331554477) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50331554448)
+
+### M2 Gaon Saathi demand evidence
+
+The [Gaon Saathi research register](discovery-gaon-saathi-evidence-v2.2.json) records one Ashoknagar district programme reference, with the source and its snapshot hash. The official district Agriculture Department page lists PDMC. This is research context for irrigation equipment and parts under LGD district `391`; the coverage row remains `NEEDS_FOLLOW_UP`. No village demand, approved provider, purchasable stock, available slot, eligibility decision or service area was established. [District Agriculture Department](https://ashoknagar.nic.in/en/agriculture-department/)
+
+Pass `--demand-evidence gramsetu/discovery-gaon-saathi-evidence-v2.2.json` together with `--coverage-reviews` to the offline builder. A direct demand review requires source evidence at the same LGD location and topic. A programme-context row cannot raise the completed demand count. Existing marketplace evidence cannot supply a demand finding, and district rows cannot substantiate a village. Two full runs produced identical output. Ashoknagar is one district follow-up, 54 districts have the default pending equipment/parts status, every village remains pending for that topic, and there are zero completed Gaon Saathi demand reviews. Twelve focused unit tests passed, including positive synthetic demand, programme-context rejection for a completed review, and no district-to-village inference. The next review requires location-specific demand evidence. Provider onboarding and authorization stay separate.
+
+The prior exact head `4ad644c07a3a24c0aae13152fc76a5a588d12e6b` passed 204 Chromium and six WebKit tests. Image normalization completed with zero public image publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50339047260) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50339047275)
+
+### M3 Producer Hindi draft input
+
+The Producer staging form now checks for local Hindi speech, shows an editable transcript and adds it to the existing product examples only when the applicant confirms that action. Unsupported devices retain manual entry. Capture is cancelled on account change, step or route change, visibility loss and form removal. The local enabler uses `processLocally` with `hi-IN` and a ready language pack. Shared-device draft scope and final consent are unchanged. Four desktop/mobile-emulated checks passed with a mocked recognizer. Real-device microphone and OCR acceptance remain separate. [QA report](marketplace/QA-REPORT.md#v22-staging-hindi-voice-draft)
+
+The preceding exact head `8d1ee32cb50ed517a0d249286959381907bdc18a` passed 204 Chromium and six WebKit checks and completed image normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50341500002) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50341500014)
+
+### M3 Producer photo draft input
+
+The staging Producer form now reads fictional JPG/PNG examples with a same-origin local worker, presents the result for editing and adds only user-confirmed text to the existing product-examples field. The browser keeps the photo in memory during recognition. Other roles, public registration, live submissions, seller approval and stock have no new activation. The earlier voice and manual paths still use the same field. Six targeted desktop/mobile-emulated checks passed, including real OCR on a synthetic Hindi photo and zero upload requests during processing. The language data and engine bundles are pinned and loaded only on demand. Physical-device camera quality and the remaining intake fields and roles are open. [QA report](marketplace/QA-REPORT.md#v22-staged-producer-photo-ocr)
+
+Prior exact head `441414b0024ad4ba97991b22c8c301f1ad13ca35` passed 206 Chromium and six WebKit tests. Review-only normalization completed with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50343964635) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50343964524)
+
+### M3 Seller voice and photo draft input
+
+The Seller staging wizard now offers Hindi voice and local photo OCR next to the existing packing and stock summary. The applicant can edit the proposed text and confirm its insertion into that one field. The same step checks, account-scoped draft and consent procedure apply. A staging session change clears pending speech, unconfirmed text and selected files in both Seller and Producer wizards. Eight targeted desktop and mobile-emulated Chromium checks passed using mocked speech and actual OCR on a synthetic Hindi photo. Signed-in and physical-device acceptance, private evidence, PDF input and the remaining forms and fields are open. [QA report](marketplace/QA-REPORT.md#v22-seller-voice-and-photo-draft)
+
+### M3 Partner and Franchise voice and photo drafts
+
+The Partner and Franchise staging wizards now accept local Hindi speech and photo OCR for their operational capacity notes. Both forms keep their independent lengths and storage scope, even though the submitted field name is shared. Applicants review, edit and explicitly add the text. The Chromium regression switched roles within a shared-account session, ignored a late speech callback from the previous form, and restored each role's saved draft separately. The four-form voice and OCR matrix and route-isolation case ran on desktop and mobile emulation. Signed-in acceptance and physical microphone and camera checks remain open. [QA report](marketplace/QA-REPORT.md#v22-partner-and-franchise-voice-and-photo-drafts)
+
+### M3 Delivery service PIN draft
+
+The Delivery staging wizard lets applicants review Hindi speech or local photo OCR before appending to the existing service PIN draft. It validates the reviewed list as six-digit PINs, normalises Devanagari digits and removes duplicates. Prose and invalid PINs are rejected without changing the existing field. These checks establish format only. District and serviceability decisions still belong to the existing review process. Live account and physical device acceptance remain open. [QA report](marketplace/QA-REPORT.md#v22-delivery-service-pin-draft)
+
+### M3 Shared listing specifications voice and photo draft
+
+The staging Producer editor offers Hindi voice and local photo OCR for product specifications. A user must review and add the text, then save the same synthetic product draft before the Seller preview can show it. Staging journey storage is scoped to the current account inside the tab. Switching accounts discards unsaved assistance and loads only the selected account's saved preview. The existing unscoped demo retains its session history. Evidence presence, source verification, approval, pricing, stock and publication are separate controls. Signed-in and physical-device checks are pending. [QA report](marketplace/QA-REPORT.md#v22-shared-listing-specifications-voice-and-photo-draft)
+
+### M3 Listing draft backend prototype
+
+The [proposed migration](marketplace/db/proposed/0032_listing_draft_review.sql) separates seller-site product drafts from SKUs, origin evidence and offers. Current site assignments and seller membership scope authors. Site-assigned verifiers can read submitted revisions and record an independent result. Revisions and review events are append-only. An exact retry returns the prior result, while stale changes and edits awaiting review are denied. Draft submissions carry an opaque evidence reference whose presence does not establish its validity. This contract has disposable PostgreSQL and loopback PostgREST tests. Hosted migration, live access grants and frontend integration remain open. [QA report](marketplace/QA-REPORT.md#v22-listing-draft-backend-prototype)
+
+### M3 Site-scoped listing draft queues
+
+The [proposed listing queue](marketplace/db/proposed/0033_listing_draft_queue.sql) returns current revision metadata for one assigned seller site. The author mode includes working and reviewed drafts. The verifier mode includes pending submitted revisions eligible for independent review. The queue omits specifications and evidence locators. It provides bounded keyset pagination with revision time and draft ID. Review mutations still require the selected revision. Disposable database and PostgREST tests cover same-organisation site isolation, missing grants, pagination and review removal. Hosted rollout and workspace integration remain open. [QA report](marketplace/QA-REPORT.md#v22-site-scoped-listing-draft-queues)
+
+### M3 Listing site roster and workspace queue fixture
+
+The [proposed roster](marketplace/db/proposed/0034_listing_draft_site_roster.sql) returns site IDs and display names for the current author's or verifier's active assignments. It reuses the queue's seller, organisation, site and role eligibility checks. The Seller Products and Operations Verification workspaces can exercise their respective queue through a loopback-only fixture. The panels load assigned sites, select a queue explicitly, page metadata and discard results across account or site switches. No hosted workspace activation or database migration was performed. [QA report](marketplace/QA-REPORT.md#v22-listing-site-roster-and-workspace-queue)
+
+### M3 Exact listing revision review fixture
+
+The [proposed verifier read](marketplace/db/proposed/0035_listing_review_selection.sql) binds the selected site, draft and revision. It returns the pending submitted snapshot only to a site-assigned independent verifier. Operations Verification can open that snapshot in the loopback fixture and record a review outcome or request more information with a comment. The same exact revision is sent to the guarded mutation. Stale and reviewed selections no longer return content. Account and site changes discard late results. Hosted rollout and signed-in acceptance are still open. [QA report](marketplace/QA-REPORT.md#v22-exact-listing-revision-review)
+
+### M3 Seller correction and resubmission fixture
+
+The [proposed author read](marketplace/db/proposed/0036_listing_correction_selection.sql) binds a correction to the assigned site, draft and current editable revision. Its response includes the verifier's original request note and the revision it applies to. The loopback Seller queue can save a working correction and separately submit the next revision through the existing optimistic revision RPC. Pending reviews, stale selections and other sites cannot be edited. The verifier sees the resubmitted revision separately from the original review event. Hosted migration, access grants and signed-in acceptance remain open. [QA report](marketplace/QA-REPORT.md#v22-seller-correction-and-resubmission)
+
+### M4 canonical stock hold prototype
+
+The [proposed stock reservation SQL](marketplace/db/proposed/0011_stock_reservations.sql) reuses canonical inventory lots and movements. The private operation locks the order, decrements available stock atomically for one eligible lot and order line, rechecks price after the stock lock, and appends the reservation movement in the same transaction. Idempotent retries return the original hold. Expiry or eligible terminal order states release a hold once; releasing a recalled lot preserves its non-sellable status. Anonymous and authenticated clients have no direct access to the table or hold functions.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) applied the core and catalogue migrations and the proposal to a disposable PostgreSQL 17 database. Separate connections proved that a contender waited on the canonical lot lock and could not reserve the last unit held by the winner. A price that expired while waiting rolled back the decrement. The run also checked wrong-seller, expired and recalled lots, replay, confirmed-order hold, movement balance, and restricted grants. The migration remains under `proposed`. There is no live database change, checkout activation, reservation endpoint, scheduled expiry, or payment event. Before wiring it into checkout, the allocator must establish destination, slot, handling and service eligibility. Fulfilment confirmation and multi-lot allocations remain open.
+
+To repeat the SQL test, start a disposable local PostgreSQL cluster with the `gramsetu_test` role and a Unix socket under `/tmp`, install psycopg 3.2.13 for the test runner, and run `python3 scripts/test_gramsetu_stock_reservations.py --socket-dir <socket-directory> --port <port>`. The script uses a fresh local test database and only synthetic records.
+
+Prior exact head `2fdd8c6c23b4dc0e8bb3c40dd575ad06501f75a7` passed 208 Chromium and six WebKit tests and completed image normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50348935077) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50348935217)
+
+### M4 read-only fulfilment candidates
+
+The [fulfilment selection proposal](marketplace/db/proposed/0012_fulfilment_candidate_selection.sql) requires a verified handling policy, seller-bound route, and open slot with sufficient recorded capacity. Candidates are filtered by the stored order PIN, active seller, current price, available canonical lot, eligibility in the selected slot, India-local expiry, packaging and carrier status. The prototype requires local routes for fresh goods, cold-chain capability for chilled goods and fragile handling for crafts that require it. Eligible choices are sorted by ETA, distance, expiry and stable identifiers. The query reserves neither stock nor slots and has no anonymous or authenticated client grant.
+
+The expanded [isolated PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) applies both M4 proposals in a disposable cluster. It verified the PIN, future slot and capacity, expiry, fresh/local, chilled, fragile, stable ranking, read-only behaviour and caller restrictions using synthetic orders. This is an offline decision primitive. Capacity must be rechecked atomically when checkout is wired. No proposal was applied to staging, and paid order, partner activation, assignment and split fulfilment remain open.
+
+Prior exact head `3b8f846be9d8c86ac0a1fc60deeaa36455a1834d` passed 208 Chromium and six WebKit tests and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50351990896) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50351990874)
+
+### M4 atomic stock and fulfilment slot holds
+
+The [paired holds proposal](marketplace/db/proposed/0013_atomic_fulfilment_holds.sql) locks order, slot and lot in that order, then locks the relevant eligibility records before rechecking the candidate. It records both stock and slot in one transaction for a single order line. Retrying the same slot, lot, quantity and requested time returns the original hold. Paired release restores the canonical stock and slot capacity once, subject to the existing expiry/cancellation rules. The proposed backend entry points retain public, anonymous and authenticated-client revocation.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) simulated two orders with independent lots competing for the last unit of slot capacity. The losing order kept all its stock. Cancellation restored both capacities exactly once. The regression also held route and carrier suspension transactions open. A booking waited for each suspension, rejected the candidate once the suspension committed and left both counters intact. The run also covered changed quantities on retry, premature release, an ineligible lot, and the existing last-unit, recall and price-expiry checks. There is no automatic expiry job, fulfilment confirmation, split order, gateway or live migration. The future checkout backend must use the paired entry points for slot-backed holds. Low-level stock-only functions stay internal.
+
+Prior exact head `11f0f229427170c444d570b20af5aa8e98e21922` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50354462192) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50354462061)
+
+### M5 sandbox payment-event reconciliation
+
+The [sandbox event reconciler](marketplace/db/proposed/0014_sandbox_payment_event_reconciliation.sql) accepts only normalized, already-verified events for synthetic `GRAMSETU_SANDBOX` payments. It preserves provider event identity and payload hash, compares amount in integer minor units and currency to the payment and order, rejects conflicting replay, and prevents an older failure from regressing a recorded capture. A capture records the payment fact and categorizes active hold, expired or missing hold, or additional capture for review. The function leaves order and fulfilment transitions, stock quantities, payment requests and refunds alone. Real signature verification remains the job of a future approved provider adapter.
+
+The [isolated PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) now exercises synthetic M5 events after the M4 tests. It checked matching capture, exact and conflicting replay, wrong amount/currency, out-of-order failure, an additional successful attempt on the same order, capture after a failed payment and capture with an expired paired hold. No order was confirmed, no refund was created, and stock/slot were unchanged by reconciliation. The migration remains a proposal; provider sandbox integration, a verified webhook endpoint, financial postings, refunds and payouts remain open.
+
+Prior exact head `6472af7b867c6c5e85449fc83e7627ddec61d5f9` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public image publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50356908393) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50356908483)
+
+### M5 sandbox capture journal
+
+The [proposed capture journal](marketplace/db/proposed/0015_sandbox_capture_journal.sql) records one append-only journal row per eligible synthetic payment. Its posting view derives equal debit and credit entries in the same currency. Captures with active holds credit order funds pending allocation. Late, expired-hold and additional captures credit review suspense. Concurrent replay returns the original row. Duplicate, mismatched and non-capture events have no posting. The journal has no buyer or seller payout flow.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) verified four balanced journals and eight postings, concurrent retry, access restrictions, and update, delete and truncate rejection. It observed no refunds, settlement lines or confirmed orders. The migration remains isolated. The next M5 increment is bounded synthetic refund reconciliation with immutable reverse postings. Provider, COD, invoicing and settlement acceptance remain open.
+
+Prior exact head `15c4195baaf8fcf9afd6d56c30230e8de6e5fe78` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50359476604) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50359476960)
+
+### M5 sandbox refund reconciliation
+
+The [proposed refund reconciler](marketplace/db/proposed/0016_sandbox_refund_reconciliation.sql) accepts a pre-verified synthetic confirmation for an existing processing refund. It matches payment, order, provider reference, amount and currency, locks the payment before checking the remaining capture balance, and records an append-only reversal in the same transaction as refund confirmation. Previous confirmed refunds count against the limit. Replayed confirmations return the original journal row and conflicting replays fail.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) held one confirmation transaction open while a second partial refund waited for the same payment lock. The second request exceeded the remaining amount and made no posting. Four accepted confirmations yielded eight balanced postings, including a reversal from review suspense. Both client roles remained denied. The next increment is to exercise synthetic settlement matching and exception holds. The migration stays isolated. Refund initiation, gateway signature verification, COD and provider settlement remain open.
+
+Prior exact head `f2abe5e455e33626b2ec27ee8a96e4a05ad9888f` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50361845851) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50361845902)
+
+### M5 sandbox settlement reconciliation
+
+The [proposed statement reconciler](marketplace/db/proposed/0017_sandbox_settlement_reconciliation.sql) compares a normalized cumulative per-payment statement's capture, refund, net and currency to the synthetic journal as of the statement cutoff. Missing statements, amount or currency mismatches, unjournaled refunds, later refund activity and suspense captures stay visible for review. A matching statement at a later cutoff can resolve an amount mismatch for that payment. Exact replay keeps the original observation and an older statement cannot clear a newer result.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) verified these states, conflicting replay, append-only observations and client-role denial. It created no payout batches or settlement lines. This prototype expects already-normalized synthetic statement input. Provider statement ingestion, fees, seller allocations, payouts and live acceptance remain open. The next independent finance increment is synthetic COD handover and cash-discrepancy reconciliation.
+
+Prior exact head `321b9fe48cb16136d48d3e699cb3dd67e573216d` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50363915804) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50363915803)
+
+### M5 sandbox COD cash reconciliation
+
+The [proposed COD reconciler](marketplace/db/proposed/0018_sandbox_cod_cash_reconciliation.sql) records one synthetic collection and handover per delivered COD order. Collection is tied to the completed delivery assignment. Handover requires a completed collection assignment for a distinct organisation on the same order. The private review reports missing cash records and signed differences between the order total, collection and handover. Its custody postings balance each observed nonzero amount. Cash discrepancies remain in review, and reconciliation makes no payment, fulfilment or payout transition.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) passed exact and conflicting replay, duplicate COD payment on the same order, wrong assignments, currency and provider, missing handover, zero collection, short and excess cash, six balanced custody events and client-role denial. This prototype covers a single collection and handover. Actual COD policy, evidence authentication, corrections and payout reconciliation remain open. The next independent increment is an M6 synthetic order-line return with receipt and quarantine controls.
+
+Prior exact head `1b1ccac950babe0a060216e52dd7a90938e0a19d` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50366360666) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50366360381)
+
+### M6 return receipt and quarantine
+
+The [proposed return receipt](marketplace/db/proposed/0019_return_receipt_quarantine.sql) requires an approved quantity, receiving assignment and exact receiving counter for the same order. It checks the completed pickup or collection, the approved location's active status and dispatch evidence for the order line. Each accepted receipt creates a new quarantine lot at the receiving site and a return movement. The canonical owner, SKU and source dates carry forward. An explicit source recall or expiry applies to both later receipts and earlier linked return lots. An expiry cannot replace a recall. An inspector can still record the held condition for review. Available quantity starts at zero. The return becomes received and the order and refund state are independent.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) verified partial receipts, exact and conflicting replay, incomplete counter approval, a different counter of the same partner, suspension of the approved counter during intake, wrong applicant and missing dispatch evidence. A second case waited on the order lock and could receive only the quantity remaining from that dispatch. It verified the original stock availability, order state and refund count. The migration stays isolated. The next M6 increment is disposition authorization with item-specific checks before any resale or refund handoff.
+
+Prior exact head `05df8fb068506f7fc2fbefb60e71ca34fe6fb575` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50368951431) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50368951438)
+
+### M6 return inspection and disposition
+
+The [proposed workflow](marketplace/db/proposed/0020_return_inspection_disposition.sql) requires an active inspector assignment at the receiving counter and an independent decision by an active administrator of the seller organisation. Decisions can hold the return, send it for refund review, or record restock eligibility. Eligibility requires a verified or active seller organisation, passed inspection, intact quarantine, a current verified non-food SKU policy and handling class, and valid source and quarantine lots. The review takes the dispatch lot lock before the return lot lock, matching source recall propagation. It stores the policy version with the decision. Restock eligibility leaves the stock in quarantine. Refund review remains available to authorised seller staff during a seller suspension and leaves provider and financial state alone.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) covered missing inspection, a wrong counter in the same organisation, a missing assignment, concurrent assignment revocation, same-person approval, exact and conflicting replay, missing policy, chilled handling, recall, expiry and failed inspection. It recorded restock eligibility for one synthetic return and refund review for another, with saleable stock, stock movements and refunds unchanged. This proposal stays isolated. Actual restock, category policy acceptance and refund execution remain open. The next independent M6 increment is canonical inventory transfer custody between eligible sites.
+
+Prior exact head `efe87d6f143e47aac19ce51440267784a06577b2` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50371002381) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50371002380)
+
+### M6 Original-site seller return restock
+
+The [proposed release](marketplace/db/proposed/0037_seller_return_restock.sql) returns an independently inspected, restock-approved non-food quantity to availability only at the original seller-operated site. It checks the current seller, location, product, handling and exact policy version, locks source before quarantine, and records the decision in an append-only event. The receipt already accounts for the physical quantity. Repeated requests return the original event and never reopen held stock. A disposable reservation succeeded after release and was blocked once source recall propagated. Third-party reception remains in quarantine. Production and hosted staging have no change. [QA report](marketplace/QA-REPORT.md#v22-original-seller-site-return-restock)
+
+### M6 Third-party return custody and destination inspection
+
+The [proposed custody workflow](marketplace/db/proposed/0038_return_quarantine_custody.sql) transfers a whole quarantined return on an approved ambient route from the third-party receiving counter to the original seller site. The dispatch and destination inspection record the assigned operators and evidence. On receipt the same lot moves, with no available quantity or additional physical receipt, and source recall or expiry still reaches that lot. An already dispatched return can be taken into quarantine at the approved destination after its route is suspended. Destination inspection records condition independently of refund and stock release. The third-party restock gate remains closed. [QA report](marketplace/QA-REPORT.md#v22-third-party-return-custody-and-destination-inspection)
+
+### M6 Third-party return custody discrepancies
+
+The [proposed discrepancy](marketplace/db/proposed/0039_return_custody_discrepancies.sql) lets the assigned destination inspector reconcile confirmed receipt, missing quantity and damaged quantity. The original receipt remains immutable. The retained quantity stays in the same quarantined or held lot, and a missing portion produces one stock adjustment that balances the original physical receipt. Complete loss records no stock at destination. A full arrival and a discrepancy are mutually exclusive through the return lock and full-arrival guard. No saleable quantity, refund or outbox event is produced. Dispute resolution and any subsequent commercial action remain separate. [QA report](marketplace/QA-REPORT.md#v22-third-party-return-custody-discrepancies)
+
+### M6/M7 Return custody exception handoff
+
+The Hindi Operations workspace includes a loopback-only fixture for reviewing quantities and assigning one pending case to active Support. The [proposed roster](marketplace/db/proposed/0041_return_custody_support_roster.sql) returns only active Support user IDs to authorized Operations. The workspace retains a case until the backend confirms the ticket, reuses the same event on a retry, and discards data on account switch. Assigned Support staff can request the expected, received, missing and damaged quantities in Hindi from the ticket. The UI clears loaded quantities on queue refresh and account switch. The read on an outdated ticket returns no quantities following reassignment. A synthetic successor resolved and closed a reassigned case, with the full sequence preserved in the triage journal. Hosted activation remains pending.
+
+The [proposed queue and handoff](marketplace/db/proposed/0040_return_custody_support_handoff.sql) lets Operations page unassigned discrepancies and assign one internal ticket per discrepancy using the existing Support triage action. Support sees the redacted quantity context only while assigned. The ticket omits customer, order and raw evidence identifiers. Exact retries return the original ticket. Conflicting assignment attempts are rejected, and changing the ticket's assignee changes who can see its context. Hosted rollout and operations acceptance are still open. [QA report](marketplace/QA-REPORT.md#v22-return-custody-exception-handoff)
+
+### M6/M7 Closed return custody reconciliation
+
+The [proposed read](marketplace/db/proposed/0042_closed_return_custody_reconciliation.sql) lets Operations look up the exact closed Support ticket. It ties the immutable closure event to the original return receipt, discrepancy and recorded adjustment on the original lot. It reports whether quantities and the adjustment count match without treating ticket closure as financial or restock approval. The Hindi loopback view clears case details on account switch. The hosted workflow remains pending. [QA report](marketplace/QA-REPORT.md#v22-closed-return-custody-reconciliation)
+
+### M5/M6 Two-direction pickup rehearsal
+
+The [proposed franchise pickup quote](marketplace/db/proposed/0050_franchise_sandbox_pickup_quote.sql) separates the seller and verified MP origin from the chosen city counter. It checks the offer, approvals, seller-owned stock, time window and slot capacity in disposable QA and reports the exact synthetic fees. The [disposable checkout proposal](marketplace/db/proposed/0051_franchise_sandbox_pickup_submission.sql) binds an explicit customer confirmation to the reviewed quote. It rechecks terms and the scoped counter assignment and reserves seller-owned stock and one pickup slot together. Exact retries recover the order. The loopback Hindi checkout lists eligible counters and times from [proposed options](marketplace/db/proposed/0052_franchise_sandbox_pickup_options.sql), presents the seller and origin separately from pickup, and requires confirmation of the exact total. Stale fees clear the previous confirmation. A lost response can be retried with the same request while the panel stays open. The [disposable lifecycle proposal](marketplace/db/proposed/0053_franchise_sandbox_pickup_lifecycle.sql) recovers a buyer's orders after reload, records one pending test payment, requires journaled synthetic capture before seller packing, and records site-scoped counter handover. The loopback buyer Orders panel clears private data on account change. The [disposable returns proposal](marketplace/db/proposed/0054_franchise_sandbox_pickup_returns.sql) links a partial return to the original seller-owned dispatch. The buyer requests a return and recovers its status on reload, the seller approves the quantity, and the assigned counter records the receipt into quarantine. A separate trusted synthetic refund and statement observation verify finance reconciliation. The [seller and counter queues](marketplace/db/proposed/0055_franchise_sandbox_return_work_queue.sql) expose only scoped city returns. The seller reviews the buyer’s reason and approves the return. The assigned counter sees the quantity it can receive and the receipt status. Revoking its assignment removes queue access. The [read-only Finance workspace](marketplace/db/proposed/0056_sandbox_pickup_finance_review.sql) shows captured, refunded, ledger net and statement net amounts for the two submitted pickup flows. An active Finance grant is required. Unpaid orders and statement mismatches have separate statuses. The [Finance exception audit](marketplace/db/proposed/0057_sandbox_pickup_finance_review_events.sql) acknowledges a mismatch against its current statement and verifies a newer matched statement against that acknowledgement. Exact retries preserve the original event. A concurrent statement update invalidates stale review, and Finance revocation blocks both actions and history. The [read-only Operations dashboard](marketplace/db/proposed/0058_sandbox_pickup_operations_health.sql) separates city and Gaon Saathi order, held return, recalled return, expired reservation and Finance verification counts. A matched statement and an audited verification have separate counts. The dashboard exposes de-identified aggregates to Operations in disposable QA. Both routes are included in the disposable recovery report described below.
+
+The disposable test includes a separate franchise organisation approved to run one city pickup counter. The original seller remains on the order and offer and retains ownership of the reserved lot and the returned quarantine lot. The franchise takes physical custody and uses one pickup slot. A partial return and a synthetic matched statement share the original order ID. Checkout and order transitions are still seeded for this test. Next add the site-scoped city checkout and order actions while preserving those boundaries.
+
+The [disposable regression](../scripts/test_gramsetu_stock_reservations.py) follows one city-store pickup and one eligible Gaon Saathi supplies pickup along the same order IDs through stock reservation, handover, dispatch, partial quarantine receipt and a synthetic refund. The village case uses the consented notebook draft's customer, operator, approved site and quantity. The test seeds the order from those details because converting consent to checkout is open. It also supplies test-only order transitions and finance confirmation after the synthetic handover. There is no provider or outbound call.
+
+The [pickup capture assessment](marketplace/db/proposed/0043_sandbox_pickup_capture_readiness.sql) recognizes a current city-store or authorized partner pickup hold and retains the existing delivery path. It checks the assigned site, customer, stock owner, SKU, handling policy, proof expiry, partner approval and the remaining pickup window. Suspended sites, invalid stock, unusable slots and ambiguous delivery/pickup holds stay in suspense. The assessment records no order or stock transition. Valid synthetic pickup captures now post to order funds pending allocation. Both restore fixtures reached MATCHED after refund and statement checks. Checkout from a consented draft, order transitions and hosted acceptance remain open. [QA report](marketplace/QA-REPORT.md#v22-two-direction-pickup-rehearsal)
+
+### M6 Gaon Saathi checkout review
+
+The [proposed checkout review](marketplace/db/proposed/0044_gaon_saathi_checkout_review.sql) lets the customer who consented to a supplies request list the exact verified offers for that approved center. It checks the active intake consent, site authorization, seller, approved pickup SKU, current INR unit price and availability in the selected center. The draft stores reviewed item subtotal and terms. Before recording one explicit customer confirmation, it rechecks those terms and requires a fresh draft if they changed. Requests for repairs and quotes retain their own intake. Confirmation records the customer's review without creating an order, reserving stock, taking payment or sending a message. The customer workspace has a Hindi loopback fixture for choosing an offer, reviewing the seller, pickup center and item subtotal, and confirming the exact terms. Changed terms require fresh review, a lost confirmation response can be retried with the same checkout ID, and switching accounts clears private details. The review can continue into a private order draft after the customer explicitly requests one. Hosted activation remains pending. [QA report](marketplace/QA-REPORT.md#v22-gaon-saathi-checkout-review)
+
+### M6 Gaon Saathi order draft handoff
+
+The [proposed draft handoff](marketplace/db/proposed/0045_gaon_saathi_order_draft_handoff.sql) creates one private draft per explicitly confirmed checkout. First creation rechecks consent, price, available canonical stock and pickup eligibility. An exact retry or reopening the customer's request returns the same draft and original terms. A stale price, withdrawn consent or suspended pickup approval blocks first creation. The Hindi loopback workspace displays the reference only to the customer. The draft stays separate from the commercial order, reservation, payment and outbound records. A separate synthetic submission from the private draft is exercised below. Hosted activation remains pending. [QA report](marketplace/QA-REPORT.md#v22-gaon-saathi-order-draft-handoff)
+
+### M6 Gaon Saathi synthetic order submission
+
+The [proposed submission](marketplace/db/proposed/0046_gaon_saathi_sandbox_order_submission.sql) accepts the draft owner's explicit confirmation of the current item subtotal, tax, pickup fee and selected window. It is gated to disposable test database names. One transaction records the synthetic order, line, pickup assignment and existing canonical allocation with one stock hold and one slot hold. Stale fees, unavailable capacity and stock changes fail closed. Concurrent loss of stock after the quote rolls back the provisional order and preserves capacity. Exact replay returns the original order ID. No provider, payment or outbound action is initiated. The Hindi loopback workspace uses [owner-scoped slot options](marketplace/db/proposed/0047_gaon_saathi_sandbox_order_options.sql), shows the time in IST, and requires reviewing the exact subtotal, tax and pickup fee before submission. A changed fee or unavailable slot requires fresh review. After a lost response or reload the customer can recover the same order reference. The submitted order now anchors the tested capture, pickup handover, quarantine receipt, refund reversal and statement match in the disposable database. The regression calls the [role-scoped sandbox lifecycle](marketplace/db/proposed/0048_gaon_saathi_sandbox_lifecycle.sql) for buyer payment initiation and return request, seller packing and return approval, and assigned-site handover and quarantine receipt. It supplies pre-verified synthetic capture and refund facts. The seller can pack only after a matching journaled capture and a current hold. The assigned centre completes pickup and records the return against the original dispatch. One partial return per order is supported in this rehearsal. The [role-scoped read](marketplace/db/proposed/0049_gaon_saathi_sandbox_lifecycle_read.sql) drives a Hindi loopback order workspace for the buyer, seller and centre. It lists actions for the current state, removes other roles' controls, and omits payment details and return notes from the centre view. Account switch clears all displayed order information. Next, connect the status workflow to hosted acceptance when the isolated backend is available and continue independent work on both-direction fulfilment and operations readiness. The finance adapter, realistic checkout authorization and hosted rollout remain separately gated. It uses the original order and stock hold from submission. Hosted approval remains pending. [QA report](marketplace/QA-REPORT.md#v22-gaon-saathi-synthetic-order-submission)
+
+### M6 inventory transfer custody
+
+The [proposed transfer workflow](marketplace/db/proposed/0021_inventory_transfer_custody.sql) authorizes an explicit owner, SKU and site pair for ambient handling. A site-scoped dispatcher removes stock from the locked source lot and records custody in transit. A site-scoped receiver checks the full quantity before recording the destination lot. The same owner, SKU and source dates travel with the lot. Intake after a source recall goes to quarantine. A recorded recall or expiry also propagates to previously received descendant lots.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) tested a concurrent dispatch competing for the same source balance, exact and conflicting replay, wrong actors, mismatched receipt quantity, custody held in transit, balanced stock movements and recall before and after receipt. This is an exact-quantity ambient transfer prototype. The assisted pickup prototype continues below.
+
+### M6 short and missing transfer custody
+
+The [proposed discrepancy record](marketplace/db/proposed/0030_inventory_transfer_discrepancies.sql) records received and missing quantities with the destination inventory operator and evidence digest. A short delivery creates one quarantined lot for the quantities physically received. A fully missing shipment creates no destination lot. Both paths preserve the original stock owner and dispatch history. The existing full-receipt and discrepancy actions use the same source-lot lock, so only one can succeed per dispatch. If the canonical lot is recalled later, the linked quarantine lot gets the same hold.
+
+The disposable PostgreSQL regression covers wrong actors, fractional validation, exact and conflicting retries, a competing full receipt, missing and partially received stock, unchanged source availability, and append-only evidence. The outstanding quantity stays recorded for investigation. Authorized discrepancy resolution, staged operator acceptance and financial treatment remain open.
+
+### M6 site-scoped transfer reconciliation
+
+The [proposed read-only reconciliation RPC](marketplace/db/proposed/0031_inventory_transfer_reconciliation.sql) groups transfers by dispatch day in Madhya Pradesh time. It shows inbound or outbound direction, dispatched, received, quarantined at receipt, missing and still-in-transit quantities. Each row reconciles the dispatched quantity to its three custody outcomes. Results are ordered and paginated by dispatch time and transfer ID.
+
+An operator needs an explicit assignment to the requested site and an active inventory-capable membership in that site's approved organisation. The read omits actor IDs and evidence digests. A revoked assignment or suspended organisation denies access. New dispatches preserve their source-site snapshot. For older dispatches, outbound records appear only when the source lot and route agree on the site and SKU. Staging assignments and discrepancy disposition remain open.
+
+### M6 Hindi operator reconciliation fixture
+
+The [loopback-only panel](marketplace/transfer-reconciliation-fixture.js) provides assigned-site and dispatch-date selection in Partner Deliveries and Franchise Operations. It shows the transfer and SKU references, dispatch time in Madhya Pradesh, direction and the recorded quantities. It uses the reconciliation cursor to load the next page. Changing the filters clears old rows, and changing the session removes the panel before any pending result can render. The endpoint and site roster are synthetic fixture responses. No live stock or settlement changes can be triggered.
+
+The [proposed site roster](marketplace/db/proposed/0031_inventory_transfer_reconciliation.sql) returns only the assigned site ID and name for the current actor. The roster and transfer read share the same explicit assignment, location, membership and organisation eligibility rules. Local disposable PostgreSQL verified allowed and denied access and restored 507 rows across 81 tables on a fresh cluster. The hosted Preview for `294f8be22fd3bc90b3cbf11794d49d01c19575bc` rendered both workspace routes and kept the fixture hidden with the query flag set. The [disposable HTTP regression](../scripts/test_gramsetu_marketplace_http.py) now checks the same RPCs on loopback PostgREST after restoring the synthetic database. It verifies the JWT subject, roster JSON, anonymous and revoked access, transfer quantities and cursor paging. The isolated `marketplace-foundation-dev` QA database now has the proposed migrations, two synthetic accounts and one site assignment. Native sign-in and sign-out passed. The managed Data API returned HTTP 500 for signed requests after cache refresh and a cold start, so hosted roster and transfer acceptance remain pending. The [QA report](marketplace/QA-REPORT.md#v22-m6-browser-and-isolated-staging-checkpoint) records the local browser-to-API evidence separately.
+
+Prior exact head `91be26dc3f08bd3a567bff3370999556e0d8498c` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50373042225) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50373042222)
+
+### M6 assisted pickup handover
+
+The [proposed assisted pickup workflow](marketplace/db/proposed/0022_assisted_pickup_handover.sql) binds a private plan to an existing stock hold, packed order, site pickup assignment, customer and expiring proof digest. A site operator can confirm the handover once. It consumes the hold and writes the dispatch against the canonical order line, preserving saleable quantity and enabling dispatch-based return traceability. The existing release path refuses to replenish consumed holds.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) verified wrong site, recipient, actor and proof, expired proof or reservation, recalled stock, exact concurrent replay and attempted release after consumption. The prototype accepts already-prepared ambient pickup plans with stock-only holds at seller-operated sites. End-to-end proof issuance, cross-operator allocation, pickup capacity, order completion and no-show handling remain open. The next M6 increment is explicit no-show and expired-plan reconciliation.
+
+Prior exact head `b6fc9d58e9997d746dff40f26180494ee535886a` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50375576471) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50375576462)
+
+### M6 pickup expiration and no-show closeout
+
+The [proposed closeout](marketplace/db/proposed/0023_assisted_pickup_no_show.sql) requires a site-scoped operator to verify unclaimed stock before releasing the hold after proof or reservation expiry. It shares the order lock with pickup handover, so a consumed hold cannot return to stock. It records which expiry came first and uses the existing stock ledger to restore the quantity once. A recalled lot remains recalled. Payment, order, refund and customer notification decisions remain separate.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) verified both expiry paths, exact concurrent retry, conflicting closeout rollback, a still-claimable pickup, wrong site or operator, an unverified physical count and a completed handover. No refunds or order transitions were triggered. The next M6 increment is to allocate owner-held stock for pickup at an approved partner-operated site. Staging integration, physical site acceptance and exception communications remain open.
+
+Prior exact head `0594e7fb4aea86fb0c9b12b76109fd272e6d5346` passed 208 Chromium and six WebKit checks after checkout moved to the runner host and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50379049811) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50379049982)
+
+### M6 partner-operated pickup allocation
+
+The [proposed allocator](marketplace/db/proposed/0024_partner_pickup_allocation.sql) attaches the order-line stock hold and pickup proof plan atomically. It checks the explicit seller, SKU, partner and active site approval, assigned pickup, active site operator and verified ambient handling. The shared stock operation locks the seller-owned lot at the partner site, retaining the seller as owner and preserving the seller-site boundary on the ordinary reservation path. Handover rechecks partner approval even after the hold was created.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) rejected a pending approval, wrong order assignment, wrong actor and expired proof. Two orders competed for one canonical unit, one plan was created, and exact retry reused it. Suspending the site approval blocked handover. Reauthorizing the synthetic fixture allowed the previously held item to be handed over without changing ownership. This prototype assumes stock has already reached the site. Pickup capacity, end-to-end proof issuance and authenticated site acceptance remain open. The next M6 increment is site-specific pickup capacity tied to the same canonical hold.
+
+Prior exact head `9230b3137fa26c3d6a4749dea9ca106758a8fe1e` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50381468715) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50381468519)
+
+### M6 partner pickup capacity
+
+The [partner allocator](marketplace/db/proposed/0024_partner_pickup_allocation.sql) now requires an open site slot and reserves one pickup place per order line alongside the canonical stock hold in the same transaction. Competing orders and releases lock the slot before the lot. Handover requires an open slot within its scheduled window and consumes the place. No-show and ordinary cancellation restore the place and stock once. The no-show deadline is the earliest of proof expiry, stock expiry and slot end. Existing seller-operated plans can continue without a partner slot.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) used separate lots to prove that competing orders cannot exceed the last shared place. It checked slot expiration while waiting for stock, exact replay, suspension and late handover, cancellation, and no-show restoration. Slots remain an isolated prototype without live operator schedules, proof issuance or authenticated site acceptance. The next independent M6 increment is the Hindi assisted request draft for eligible supplies and quotes.
+
+Prior exact head `c8d5e6218ed4dd501255d03a9a899c122c8172ba` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50383594089) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50383594104)
+
+### M6 Hindi Gaon Saathi assisted request draft
+
+Partner Tasks now includes a [Hindi assisted request](marketplace/assisted-request.js) for example household or school supplies and repair quotes. The review shows the selected district and item. Supplies require a positive whole quantity, and repair quotes do not collect one. The operator can edit or discard the draft. It lives in the page only and accepts no names, contact details, address or free text. Submission, payments, and quote pricing remain disabled.
+
+Desktop and mobile-emulated Chromium passed the local draft and workspace-controls tests. The draft test checked quantity validation, keyboard focus, review, edit, discard, clearing on navigation, and no network mutation or browser storage write. The catalogue examples do not establish live eligibility. The next M6 increment is to verify service categories against approved district and site capability before adding any case intake.
+
+Prior exact head `d0aaef862cadb954ab515d90e17a39c893bbae8d` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50385806520) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50385806729)
+
+### M6 Gaon Saathi district and site eligibility
+
+The [read-only eligibility proposal](marketplace/db/proposed/0025_gaon_saathi_request_eligibility.sql) requires a canonical MP district code from the existing administrative master, explicit district-wide approval for the request item, matching site and coverage district, active organisation, partner, site, coverage and positive capacity. The operator needs an active scoped membership. Narrower block or PIN coverage cannot be used to claim district-wide eligibility. A result represents approved capability, with price, current stock and fulfilment checked separately.
+
+The eligibility proposal requires a current assignment for the operator at the approved site as well as an active organisation membership. Draft preparation and first consent lock and recheck the assignment, so a revocation prevents further steps. The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) imported the existing district list into a disposable database. It verified eligible supplies and repair quotes against synthetic approvals and rejected wrong districts, unapproved and unsupported items, wrong roles, suspensions and narrower coverage. Browser review explicitly marks site eligibility as pending. The proposal stays isolated. The next M6 increment is an authenticated eligibility adapter and consent-bound draft intake using the same site checks. Actual site approval, verified lower-level coverage and customer submission remain open.
+
+Prior exact head `4c87b6966bfef37a91959d4752a322d60a76a5d0` passed 210 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50387990402) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50387990414)
+
+### M6 Gaon Saathi authenticated draft and consent
+
+The [proposed draft RPCs](marketplace/db/proposed/0026_gaon_saathi_consented_draft.sql) use the authenticated account for each action. A customer starts a draft for an approved district, site and item. A fresh draft locks and checks the same active site, partner, organisation, coverage and capacity used for operator eligibility. The customer can still read and retry an existing draft after the site closes. An eligible operator prepares it. Only the originating customer reads the prepared draft and records explicit consent tied to the reviewed quantity, notice version and current site policy. An operator cannot consent for the customer. A separate rule validates supplies quantity and keeps repair quotes quantity-free.
+
+The [disposable PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) used synthetic subjects under the authenticated database role. It denied cross-account access, direct writes, operator consent, invalid quantities, changed approvals and stale consent inputs. Concurrent consent retries produced one canonical consent record. The prototype records draft-review consent only. It sends no request and creates no order. The [disposable HTTP regression](../scripts/test_gramsetu_marketplace_http.py) exercises eligibility, draft replay, operator preparation, scoped review and repeated customer consent through loopback PostgREST after restore. On `36c1ac9`, an Android-emulated browser rendered real responses from the same synthetic RPCs and verified that a second customer could not read the draft. Hosted integration, approved consent copy and real site evidence remain open.
+
+Prior exact head `242cd621127de57ee2186189268aed6ee122681c` passed 210 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50390355955) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50390355949)
+
+### M6 browser fixture for operator preparation and customer consent
+
+The [loopback-only fixture](marketplace/assisted-intake-fixture.js) adds separate Hindi controls in Partner Tasks and Customer Support when explicitly enabled locally. The operator checks sample eligibility and prepares a draft. The originating customer sees the prepared district and item, then explicitly confirms consent. Switching accounts clears visible draft state. The fixture calls a same-origin test API intercepted by Playwright and has no path to the Neon client.
+
+Local desktop and mobile-emulated Chromium passed the role-split flow, the first unacknowledged consent attempt, cross-customer read denial, account switching and the normal workspace controls audit. The deployed interface remains the existing preview-only draft. Staging wiring, privacy notice approval and site acceptance are pending. The next independent M7 increment is an internal support triage queue using synthetic cases and no outbound notifications.
+
+Prior exact head `115c41922ec9b8f647649604a55ce45bff5045db` passed 210 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50392566164) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50392566171)
+
+### M7 internal support triage
+
+The [proposed support queue](marketplace/db/proposed/0027_support_ticket_triage.sql) uses existing support tickets and role grants. Staff see their own assigned work and minimal unassigned ticket metadata. Full descriptions stay scoped to the creator, organisation or assigned support staff. Administrators can prioritize and assign to active support staff. Assignment and lifecycle changes use a ticket lock, expected revision and append-only event. Urgent and high-priority active tickets appear before normal tickets, with resolved tickets at the end.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) checked one winner in a concurrent claim, priority ordering, assignment, role revocation, requester and staff data scope, stale revision, replay and allowed transitions through close. No outbound event was created. The next M7 increment is a role-gated Hindi triage screen against synthetic API fixtures. Staging staff assignment, response-time policies and all real communications remain open.
+
+Prior exact head `b58b2106071a1350eac41fae57559550fe4e4721` passed 212 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50394650971) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50394650867)
+
+### M7 Hindi support queue browser fixture
+
+The [loopback-only support fixture](marketplace/support-triage-fixture.js) adds a Hindi triage panel to Operations Orders in explicit test mode. A synthetic agent can claim a ticket, set priority and advance it through supported statuses. The queue shows minimal metadata. An uncertain retry reuses its operation key. A stale revision refreshes the queue and asks the operator to choose again. Account switching clears the visible cases.
+
+Desktop and mobile-emulated Chromium passed the synthetic support flow and the existing Gaon Saathi fixture. Real support records, outbound messages and hosted activation remain outside the fixture. Admin assignment is covered by the local database prototype and has no browser control in this increment. The next independent M7 increment is a dry-run notification eligibility queue that checks purpose, consent and duplicates before any provider integration.
+
+Prior exact head `e56cf9e3b4f89b7ac515a4060de6a320b0494066` passed 212 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50396876318) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50396876319)
+
+### M7 support notification eligibility dry-run
+
+The [dry-run eligibility proposal](marketplace/db/proposed/0028_support_notification_dry_run.sql) uses synthetic ticket events and destination-validity flags. It checks the current support status, purpose, channel-specific consent and notice version. Withdrawals override grants at the same timestamp. Each attempt records an immutable outcome. Concurrent checks for the same event and channel yield one eligible result. An exact retry reads the earlier decision. A fresh attempt checks current consent again.
+
+The [disposable PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) verified fresh and stale support events, invalid recipients, purpose denial, independent email and SMS consent, notice mismatch, withdrawal, duplicate suppression and replay. No addresses were stored, and it made no outbox entries or provider calls. Approved notice text, real channel consent, delivery and provider activation remain open. The next independent M7 increment is simulated provider failure, bounded retry and staff escalation without outbound delivery.
+
+Prior exact head `6ada1714587f932c70e428e70fe83be45b87c843` passed 214 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50399264825) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50399264891)
+
+### M7 simulated notification failure, retry and review
+
+The [simulation proposal](marketplace/db/proposed/0029_support_notification_failure_simulation.sql) takes explicit fixture outcomes and a simulation clock. Transient failures wait one minute and then five minutes before the next simulated attempt. The third transient failure, a permanent failure or an unknown outcome appears in staff review. Assigned support staff and operations administrators can see the scoped queue. Each attempt rechecks eligibility and consent before recording an outcome.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) covered concurrent replay, early retry denial, the retry limit, immediate escalation, withdrawal before retry and role-scoped review. Simulation success is only an observed fixture outcome. No provider, worker or outbox was connected. Next is to surface synthetic escalation reasons in the internal Hindi operations panel. Real channel policies, notice approval, provider activation and authenticated staging remain open.
+
+Prior exact head `f79fcecb63d3ff2ec8deeb7df31776fb45a55b56` passed 214 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50401426890) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50401426926)
+
+### M7 Hindi notification escalation review
+
+The [loopback-only Operations fixture](marketplace/support-triage-fixture.js) displays ticket reference, simulated channel, time and a Hindi reason for staff review. It covers the retry limit, permanent failures and unknown outcomes. It reads the scoped synthetic queue. It renders only those fields and offers a refresh action.
+
+Desktop and mobile-emulated Chromium tested all three reasons, keyboard disclosure, denied queue access, account switching with a delayed prior reply and absence of send actions. This remains synthetic browser evidence. Actual staging and provider acceptance are open. The next independent M8 increment is to run the disposable PostgreSQL regression automatically in source CI so database evidence is tied to each tested build.
+
+Prior exact head `92279ef09e4c13fdde22141421e06018d26d594b` passed 214 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50403278764) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50403278744)
+
+### M8 disposable database regression CI
+
+[Database QA](../.github/workflows/gramsetu-marketplace-database-qa.yml) checks out the exact PR commit and applies the existing synthetic regression suite to disposable PostgreSQL 17.12 on a GitHub-hosted runner. It logs the tested commit, pinned image digest and server version. The database container has no network interface for external traffic and exposes a local Unix socket only. The job deletes the container, test volumes and socket after the run. It needs no Neon secrets.
+
+The same workflow shell step passed locally with the pinned official image. It covered the existing stock, routing, payment, return, pickup, consent, triage and notification simulation regressions. Browser and image QA remain independent evidence. The next independent M8 increment is a synthetic backup and restore rehearsal tied to the tested schema, including recovery checks and measured runtime. Authenticated staging, live acceptance and actual recovery remain open.
+
+Prior exact head `33d46dde036287807b9bf0748b54208087979048` passed 216 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50404882973) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50404883060)
+
+### M8 support incident handoff after synthetic recovery
+
+The disposable restore drill exercises an ambiguous notification outcome from the restored data. Operations detects it in the escalation queue and identifies the assigned Support owner through the triage queue. Operations has no raw ticket access in the drill. Assigned Support resumes the case once even if the request is replayed. The original escalation remains available for investigation, and the outbox stays unchanged.
+
+For the staged operator walkthrough, Operations records the build, time, reason and assigned owner using queue metadata. Assigned Support resumes the ticket and keeps the escalation open until delivery evidence is reconciled. Record the handoff and close the support case only after the outcome is known. Named on-call owners, training, alert delivery, escalation timing and the production recovery procedure still require acceptance.
+
+### M8 synthetic read load baseline
+
+The [disposable database regression](../scripts/test_gramsetu_stock_reservations.py) checks Marketplace fresh fulfilment candidate selection and authenticated Gaon Saathi operator eligibility while 1, 4 and 8 clients query the known fixtures. Each flow validates 520 timed responses. Independent read-only connections share a local start barrier and report p50 and p95 after warming up. Test failures cover wrong results and query errors. Timings are recorded for comparison between equivalent runners. Staging capacity and live traffic limits still require their own evidence.
+
+### M8 shell cache rollback regression
+
+A local rollback from `4ab637d` to `92279ef` showed that a previous service worker could install while still caching a newer JavaScript asset. In a warm Chromium session the local mirror served full responses for the earlier build, the cached asset digest matched it and both the Producer profile and Gaon Saathi draft review worked. The exercise took about 4.9 seconds on two local runs.
+
+New worker installs now fetch core shell assets from the active origin with HTTP cache reload. Browser QA includes a two-worker fixture that makes the earlier asset's HTTP timestamp older and keeps the candidate response warm. The old worker implementation reused the candidate JavaScript. The updated implementation installed the previous asset in desktop and mobile Chromium. The fixture switches worker URLs to isolate asset caching. Hosted same-URL worker revalidation, prior deployment artifact compatibility and warmed-session acceptance remain open. Verify those on an isolated staging origin before treating rollback as a release gate pass.
+
+### M8 hosted offline reload defect and regression
+
+On Preview commit `cc73790`, Chromium's Application panel showed an active worker and its Sources panel confirmed the shell reload patch. The already-open Gaon Saathi route was healthy online. A full reload with the browser offline stayed on the boot screen because `experience.js` statically imports `backend.js` and the module was absent from the initial cache. The browser was returned online and the route recovered. The fix adds this static module to the core cache and rotates the worker cache version. The offline browser check reloads the Gaon Saathi workspace before exercising cached navigation. It uses the default demo mode and covers offline app boot. Authenticated Neon calls still need a connection.
+
+The exact protected `6ef5e14` Preview passed its first full offline reload after the worker activated in Chromium. The Hindi Gaon Saathi demo reviewed three school notebooks without submitting the request. The Producer profile also rendered offline. The browser returned online after the check. Authenticated queries and physical-device acceptance remain open.
+
+### M8 protected hosted rollback rehearsal
+
+Vercel generated a separate Preview alias for the `gramsetu-m8-rollback-rehearsal` branch. An unauthenticated request redirected to Vercel sign-in both before and after the switch. The ordinary staging alias stayed on the working branch. No production settings or Neon records changed.
+
+The rehearsal added a cache name and a static asset marker on synthetic commit `81dfeb8f468e19e975336ab4618eb33b1fcfe837`. After warming the Chromium tab, the rehearsal branch advanced to restore commit `ced55641201e717ee8702f6034edbe5bbb3cdde8`. Its entire Git tree matches the tested `6ef5e144c51136bfd571c6644ec109809a2fc521` tree. Vercel moved the same protected branch alias to deployment `dpl_dcABtW16RK9REKDrXwtu2tcrnAhF`. A normal reload installed and activated the restored worker, removed the rehearsal cache and cached the restored support script. Its observed ETag matched the restored source fingerprint.
+
+The warm browser then reloaded the restored build offline, reviewed an unsent Hindi Gaon Saathi draft and opened the Producer profile. This verifies the staged demo shell and static-asset recovery. A staffed staging walkthrough still needs authorized accounts, an approved recovery procedure for live obligations, device and Hindi acceptance, and owner go/no-go.
+
+### M1 and M8 reviewer access and owner acceptance checkpoint
+
+The working staging alias mapped to the Preview of `6faa233`. Neon development trusted that origin for Auth and Data API CORS. An authenticated browser session without the Marketplace reviewer role received `REVIEWER_REQUIRED`. The live Data API also denied anonymous intake and review-event reads and anonymous execution of the reviewer queue. The Browser QA workflow now requires those three permission denials alongside successful anonymous discovery reads.
+
+The existing dummy retains its Marketplace `VERIFIER` grant. It has no verified email, password or active session, and the branch has no Neon Auth admin. Positive browser testing needs a sign-in-capable staging reviewer account established via verified QA email or an authorized Neon Auth admin. No reviewer decision or staging permission changed. The preserved Producer remains the only staging intake, with status `SUBMITTED` and zero review events. The updated [owner checklist](marketplace/OWNER-ACCEPTANCE-CHECKLIST-v1.0.md) records the exact Preview build and covers both the existing Marketplace journey and the Gaon Saathi supplies and quote reviews on physical devices.
+
+### Synthetic Producer and reviewer database QA
+
+The disposable Database QA job now applies the registration migrations and exercises consent, idempotency, applicant visibility, reviewer permissions and approval in principle with fictional data. It rolls back the fixture before the recovery rehearsal. After restore, desktop and mobile Chromium exercise the dummy Producer and Reviewer screens through loopback PostgREST and check the resulting database state. The restored HTTP check verifies that revoking the Reviewer grant removes access while the same session is still active. A reviewer decision denied by the backend clears the displayed queue and invalidates any earlier in-flight response. Source Browser QA exercises OTP rejection and successful password login after dummy verification. Keep this evidence separate from authenticated Preview acceptance, which is deferred for real accounts. The existing staging Producer application remains outside this test.
+
+### Protected Preview staging origin
+
+The dedicated Marketplace Vercel project supplies its generated hostname during a Preview build. The build inserts that one HTTPS origin into the staging switch. Existing alias checks, the explicit staging query and the Marketplace path are still required as applicable. Browser QA checks the build guard. Authenticate on the deployment hostname only after its emitted backend module and exact Neon Auth and Data API CORS entries are verified. The preserved Producer intake remains read-only for this acceptance.
+
+### M8 synthetic database recovery rehearsal
+
+[Database QA](../.github/workflows/gramsetu-marketplace-database-qa.yml) now dumps the synthetic regression database and restores it into a freshly started PostgreSQL cluster. It bootstraps the two test access roles, restores in one transaction, and removes both containers and the temporary archive. Both clusters have network access disabled and use separate Unix sockets.
+
+The [restore verifier](../scripts/verify_gramsetu_database_restore.py) compares all synthetic rows plus effective schema and object grants, role attributes, RLS policies and function security metadata. It exercises assigned staff access, unrelated and anonymous denial, and protection of audit history after restore. The first local pass verified 481 rows across 79 tables. Backup and restore calls took 166 ms and 300 ms. Starting a fresh target and verifying recovery took 7.0 seconds. These measurements describe the synthetic fixture. Neon point-in-time recovery and approved recovery objectives remain open. The support incident drill above exercises detection and operational handoff after this restore.
+
+For the exact PR build, use the `gramsetu-pickup-recovery` artifact from its successful Database QA attempt. It records the checked-out SHA, recovery timings, synthetic storage parity, separate city and Gaon Saathi Operations counts, Finance match status and the restored Support handoff result. The report uses direction-level counts and status labels. If parity or role checks fail, record the failing stage and rerun after diagnosis. If a fix changes the build, use the new commit and its evidence. The hosted restore and staffed exercise still require an approved target, recovery thresholds and named Operations, Finance and Support owners.
+
+Prior exact head `4aed5df4e7fb273433a414629976681784a188a6` passed 20 database regression groups, 216 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50406631474) · [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50406631126) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50406631191)
+
+---
+
+## Live Producer acceptance checkpoint — 18 December 2026
+
+On Preview deployment `dpl_9oCvhrtVKTvfw1B5YkjaWBCHuKue` for application commit `b49af28`, the existing QA Producer session restored after reload and sign-out persisted after another reload. The authenticated Producer panel showed no application even though the preserved intake remains `SUBMITTED` and belongs to the QA account. The read-only PostgreSQL owner-role check returned the row with the test identity installed. Diagnose the actual Data API lookup before marking applicant visibility accepted. See the [QA report](marketplace/QA-REPORT.md).
+
+Keep PR #47 draft, `production_ready=false`, and the existing intake preserved. Reviewer authorization, device and Hindi sign-off, image rights clearance, and a fresh cohort with verified sync credentials remain open. Keep the historical dispatcher paused.
+
+---
+
+## Staging continuation checkpoint — 18 December 2026
+
+- PR [#47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) was open, draft and unmerged at the verified SHA `697dc9e52e90ca4ea5adb10bb1267bda36579cc8`. [Source Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50237464827) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50237464769) passed on that SHA. Recheck checks and deployment for any subsequent documentation commit.
+- Vercel deployment `dpl_EtSnRhAQ5rXUJ9eeLubTiTVLZ7hp` was READY for that SHA. Its unique host served marketplace HTML, `backend.js`, `experience.js` and the image manifest with HTTP 200. The shipped backend uses the native Neon signup, verification and sign-in APIs. The feature-branch alias mapped to this same deployment and is the hostname supported by the app's staging mode. The older project alias mapped to `91f1bc28ea3a029734515fd0063393c38fceeb87`.
+- The exact Preview origin was added to Neon development Auth and Data API CORS. Re-read confirmed both entries and preserved the `marketplace, public` schemas, anonymous role, row cap, aggregates, JWT role claim and disabled OpenAPI. Read-only staging SQL confirmed ten migrations, one preserved QA Producer intake, zero review events and FORCE RLS on both intake tables.
+- V7 Code Preflight [50255975995](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50255975995) passed on current main `1839676b3c22fd730c07df63256f8748e64b4bed`. The current main's public Live Pages run [50048010966](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50048010966) also passed. V31 [49988791608](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49988791608) had already processed the ten frozen SKUs. Keep that cohort closed. Any new wave requires a distinct fresh cohort and confirmed sync credential scope. No new canary was dispatched.
+- Resume with [Producer staging](https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/workspace/producer/overview) after rechecking the branch alias mapping. Complete authenticated reload, existing submission visibility and sign-out. Preserve the existing QA submission. Fresh OTP and submission RPC/idempotency on the current Preview, authorized live reviewer acceptance, owner physical-device accessibility and Hindi readability, and image rights clearance remain open.
+- Keep PR #47 draft and unmerged, `production_ready=false`, and the historical retry dispatcher paused. Keep production main, production Neon and specialist image status outside this staging checkpoint.
+
+---
+
+## Latest live execution checkpoint — 18 December 2026 (parallel delivery + discovery + reviewer workflow)
+
+**Tested application code SHA:** `dca118a0dc8ade8b480851e499a771b4c2ad6f1c`  
+**Documentation/status updates after this tested code SHA:** docs-only; they do not alter the tested HTML, CSS, JavaScript, SQL migration or E2E source.  
+**Canonical repository:** `manish91082-coder/manish91082-coder.github.io`  
+**Feature branch:** `gramsetu-parallel-delivery-20261217`  
+**PR:** [#47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47), OPEN / DRAFT / UNMERGED.  
+**Main SHA:** `1839676b3c22fd730c07df63256f8748e64b4bed`, unchanged.
+
+### Exact-head CI and deployment
+- Browser QA run [50235893426](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893426): **196 Chromium desktop/mobile + 6 WebKit = 202 passed, 0 failed**. Artifact [17200252482](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893426/artifacts/17200252482).
+- The exact-head suite includes the Neon anonymous discovery API smoke and the staging-only reviewer inbox boundary test. Both ran in desktop and mobile Chromium and passed.
+- Image normalization run [50235893302](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893302): **SUCCESS**. Review artifact [17199941484](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893302/artifacts/17199941484).
+- Vercel project `gramsetu-marketplace-preview`, project ID `prj_ZVmZKHnX6QPj1g39qA25X4LuExZ9`. Exact-head deployment `dpl_FBZUm3uYv5ZEmoV1oxb4S5JSq9J4` is READY for tested code SHA `dca118a0dc8ade8b480851e499a771b4c2ad6f1c`.
+- Stable feature-preview alias: https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/ . SSO protection remains enabled. Marketplace HTML, `backend.js` and `experience.js` returned HTTP 200. The stable alias is explicitly trusted in Neon Auth and the Data API CORS list.
+- TinyFish remains PROHIBITED / NOT USED. Browser testing uses the existing GitHub Actions Playwright pipeline.
+
+### Neon development backend — migrations 0001–0010
+- Project `wild-glitter-21378769`; development branch `br-fancy-credit-bitdm3xt` (`marketplace-schema-dev`); database `neondb` only.
+- Applied migrations: `0001` through `0010`.
+- `0008_public_discovery_catalogue.sql`: imported the canonical GitHub `catalogue-v0.5.json` source as **1,197** raw seed references; 1,196 tangible product-family references are available in a public-safe discovery view across 16 categories. The service-only reference `MP-0030` is archived but excluded from product families. All remain `DISCOVERY_ONLY / NOT_VERIFIED / NOT_ORDERABLE`.
+- Public discovery API is anonymous read-only through `marketplace.public_discovery_catalogue`. Raw seed tables, registration intake, contact, evidence and commercial records are not exposed. Anonymous API smoke verified 1,196 unique rows, 16 categories, no prohibited private/operational columns, and zero orderable records.
+- `0009_reviewer_queue_and_decision_rpc.sql`: adds a minimal role-gated reviewer queue RPC and atomic/idempotent `review_registration` RPC; status transitions are checked server-side and replay returns the original event. APPROVED_IN_PRINCIPLE does not create an organisation, profile, verified seller, SKU, listing, price, stock or order.
+- `0010_rls_auth_identity_helper.sql`: creates `marketplace.current_auth_user_id()` as a narrow SECURITY DEFINER identity wrapper and converts 22 Marketplace RLS policy expressions away from direct end-user use of Neon-owned `auth` schema. No broad USAGE grant to the managed `auth` schema was added.
+- True PostgreSQL `SET ROLE authenticated` tests passed: applicant sees only own application; applicant cannot see review events or invoke reviewer queue/decision; reviewer with temporary VERIFIER sees scoped queue; direct review-event table INSERT is denied; reviewer RPC transitions and idempotent replay succeed.
+- Synthetic applicant and reviewer users, temporary role, test intake, review events and test audit rows were removed after testing. Final baseline: 2 original Auth users, 1 preserved owner QA PRODUCER/SUBMITTED intake, 0 review events, 0 platform role assignments, 1 original submission audit event, 0 synthetic test rows.
+- Existing owner QA intake reference `865cbc39-0a74-457d-9475-097468697d76` must be preserved. Do not resubmit, edit or delete it.
+- Reviewer inbox is integrated in Operations → Verification only when `?gs_backend=staging` is enabled on the trusted feature-preview origin. Without a reviewer role, the UI correctly shows access denied. **No real reviewer role has been granted.** A named reviewer requires explicit project-owner authorisation.
+
+### Exact-SKU image state
+- 1,196 catalogue products; 66 exact-SKU staging WebP previews; 1 separate AI concept; 1,129 products pending.
+- Latest normalizer summary: 70 private/review normalised outputs, 63 rejected/failed, 4 manual holds (`KBR-01-014`, `KBR-01-018`, `MP-0166`, `MP-0181`).
+- Rights cleared 0; human-approved 0; production eligible 0; publicly published 0. Do not describe staged previews as rights-cleared seller photos. No generic or cross-SKU fallback.
+
+### Outstanding acceptance and production boundary
+1. Owner checks the current stable Preview in the browser: applicant-owned status, session reload/restore and sign-out invalidation. Never submit a duplicate Producer application.
+2. Do not grant a reviewer role automatically. The project owner must authorise the named reviewer before testing the positive live browser reviewer path.
+3. Complete physical Android/iOS, TalkBack/VoiceOver, keyboard/focus/contrast, Hindi/Devanagari and real task usability acceptance using `OWNER-ACCEPTANCE-CHECKLIST-v1.0.md`.
+4. Continue exact-SKU photo and commercial rights review; 1,129 products remain pending.
+5. Reverify exact-current-main V7 preflight and Neon sync gate before any bounded image-discovery canary. Historical retry dispatcher remains PAUSED.
+
+**Release boundary:** `production_ready=false`. Do not merge PR #47, modify `main`, touch production Neon, enable public registrations/listings, publish producer/seller profiles, activate prices/stock/checkout/payments/orders/fulfilment, or convert staging QA into real KYC. The specialist image-pipeline `gramsetu/status.json` remains a separate source of truth.
+
+---
+
 # GramSetu — Project Master Continuity & Delivery Constitution
+\n## Latest live execution checkpoint — 18 December 2026 (supersedes older 17 December preview notes)
+
+**Verified application code head:** `60d9a1224a5a61d483bb0fe38808a173fd6ebe3a`  
+**Canonical repository:** `manish91082-coder/manish91082-coder.github.io`  
+**Feature branch:** `gramsetu-parallel-delivery-20261217`  
+**PR:** [#47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47), OPEN / DRAFT / UNMERGED  
+**Main:** `1839676b3c22fd730c07df63256f8748e64b4bed` (untouched; branch was 117 ahead / 0 behind at the tested code head).
+
+### Exact-head verification
+- Browser QA run [50216517479](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50216517479): **192 Chromium desktop/mobile + 6 WebKit = 198 passed**. Artifact [17190419538](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50216517479/artifacts/17190419538).
+- Image normalization run [50216517478](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50216517478): **SUCCESS**. Artifact [17191745965](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50216517478/artifacts/17191745965).
+- Product image manifest: 1,196 products; 66 exact-SKU WebP previews; 1,129 pending; 1 separate AI concept; 133 source candidates; 63 rejected/failed; 4 manual holds; 66 unique image paths and 66 unique binaries; zero wrong-SKU mappings; rights-cleared 0; production-eligible 0; public publication 0.
+
+### Exact Vercel Preview
+- Vercel project `gramsetu-marketplace-preview`, project ID `prj_ZVmZKHnX6QPj1g39qA25X4LuExZ9`.
+- Exact-head deployment [`dpl_BFqdemSrurxHCv8Rd1ZrbxBqLiE8`](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/BFqdemSrurxHCv8Rd1ZrbxBqLiE8) is **READY** for exact Git SHA `60d9a1224a5a61d483bb0fe38808a173fd6ebe3a`.
+- Exact deployment URL: https://gramsetu-marketplace-preview-d6q6ih3qa-manish91082-1603.vercel.app/gramsetu/marketplace/
+- Deployed-origin HTTP 200 verified for marketplace HTML, `backend.js`, `experience.js` and `product-image-manifest-v2.json`.
+- The previously opened stable alias `gramsetu-marketplace-preview-manish91082-1603.vercel.app` still resolves to the older deployment SHA `91f1bc28ea3a029734515fd0063393c38fceeb87`. Do not use it as evidence for the tested head and do not reassign it without a separate decision. Use the exact deployment URL above for the next owner browser check.
+- The prior Vercel GitHub Login Connection blocker is no longer blocking deployment: the exact feature SHA now has a READY Git-linked deployment. SSO protection remains enabled.
+
+### Neon development backend — verified and origin repair completed
+- Project `gramsetu-media-catalog` / `wild-glitter-21378769`; branch `marketplace-schema-dev` / `br-fancy-credit-bitdm3xt` only.
+- Migrations `0001–0007` are applied. Neon Auth email/password is enabled; email OTP and required email verification are enabled; auto sign-in after verification is enabled; shared Neon sender is `auth@mail.myneon.app`. Do not treat the shared-provider administrative test-email endpoint as a delivery test.
+- Added exact current deployment origin `https://gramsetu-marketplace-preview-d6q6ih3qa-manish91082-1603.vercel.app` to Better Auth trusted origins and the Neon Data API CORS allowlist. No wildcard origin was added.
+- Re-read Data API configuration after update: exposed schemas `marketplace, public`; anonymous role `anonymous`; max rows 100; aggregates enabled; JWT role claim `$.role`; OpenAPI disabled. Preserve the full settings on future updates. A CORS-only partial update temporarily returned `db_schemas=["public"]`; it was immediately repaired by explicitly restoring `["marketplace","public"]` and reverified.
+- Both registration tables have RLS and FORCE RLS. Anonymous SELECT/INSERT and RPC execution are denied; authenticated direct intake INSERT is denied; authenticated SELECT and the restricted `marketplace.submit_registration` RPC are permitted.
+- Current verified staging data: one `PRODUCER/SUBMITTED` intake (continuity reference `865cbc39-0a74-457d-9475-097468697d76`), one unique idempotency key, consent snapshot present, one audit event, applicant Auth user exists and is email-verified. This is the previously recorded owner QA submission; preserve it and do not duplicate, edit or delete it. `registration_review_events` currently has 0 rows. Auth directory has 2 users, 1 verified. No usable Neon Auth log events were returned.
+- Reviewer workflow is not accepted: no reviewer action should be run until an authorised reviewer role is explicitly provisioned. No role was granted by this checkpoint.
+
+### Next execution gates
+1. Owner opens the exact Preview Producer staging link: https://gramsetu-marketplace-preview-d6q6ih3qa-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer. Authenticate only in the browser; never paste a password or OTP into chat.
+2. Verify the current deployment's authenticated applicant view, reload/session restoration, sign-out invalidation and read-only display of the existing submission. Do not submit another Producer record merely to recreate the same QA result.
+3. Reviewer permissions remain off until an authorised reviewer identity/role is deliberately configured; then test reviewer-only access and review-event path in development.
+4. Complete physical Android/iOS, TalkBack/VoiceOver, keyboard/focus, contrast, Hindi/Devanagari and task-clarity acceptance in `OWNER-ACCEPTANCE-CHECKLIST-v1.0.md`.
+5. Keep exact-current-main V7 preflight as a separate gate; historical retry dispatcher remains PAUSED. Do not start another discovery canary until the preflight and Neon sync gates are freshly verified.
+6. Preserve the image rule: 66 exact-SKU files remain preview-only; 1,129 products pending; no generic/cross-SKU fallback; rights-cleared, human-approved and production-eligible counts remain zero.
+
+**Release boundary:** `production_ready=false`. Do not merge PR #47, change `main`, write to production Neon, enable public registration, publish profiles/listings, or activate prices/stock/checkout/orders/payments/fulfilment. TinyFish remains prohibited and unused. The specialist image-pipeline `gramsetu/status.json` remains a separate source of truth and is not overwritten by marketplace checkpoint data.
+
+---
+
 
 **Project:** GramSetu  
 **Product scope:** Madhya Pradesh 3-division B2C commerce (Village-Origin, MP Local Special Foods, MP Arts/Crafts/Handloom) + producer network + territorial franchise/last-mile ecosystem + AI-assisted operations  
 **Owner:** Project owner  
 **Delivery lead:** ChatGPT project execution lead  
-**Status date:** 16 December 2026  
+**Status date:** 17 December 2026  
 **Canonical repository:** \`manish91082-coder/manish91082-coder.github.io\`  
 **Canonical project directory:** \`/gramsetu/\`  
 **Production target URL (existing image-operations site):** https://manish91082-coder.github.io/gramsetu/  
@@ -12,7 +565,23 @@
 
 > This file is the project-wide source of truth for product scope, architecture decisions, release gates and cross-workstream continuity. The existing \`CONTINUITY.md\`, \`status.json\` and \`NEXT-EXECUTION-1000-IMAGE-PLAN.md\` remain authoritative for the specialist image-catalogue pipeline. Do not collapse the two tracks.
 
+## Current execution checkpoint — 17 December 2026, 91cde54
+
+Owner-approved sequencing is frontend and isolated development backend in parallel. TinyFish is prohibited and not used. Canonical feature branch `gramsetu-parallel-delivery-20261217`, PR #47, remains draft/unmerged; `main` remains `1839676b3c22fd730c07df63256f8748e64b4bed` and is untouched.
+
+- Exact feature-head browser QA [50080259569](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50080259569): 182 Chromium desktop/mobile + 6 WebKit = 188 passed. Artifact 17129136929.
+- Exact feature-head image normalization [50080259588](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50080259588): success; 66 exact-SKU review previews, 1,129 pending, rights-cleared 0 and production-eligible 0. Artifact 17127284522.
+- Deployed branch Preview: Vercel Hobby project `gramsetu-qa-preview`, latest deployment `dpl_4dTCpQrMmKA2u2Q5qXSULgYAaMRQ`, READY on `91cde54a425ce97bdb19792ced3847d5038a789a`. Stable alias https://gramsetu-qa-preview.vercel.app/gramsetu/marketplace/. SSO remains enabled; owner-scoped Preview access is recorded. HTML, `experience.js`, CSS and the image manifest returned HTTP 200 through the connected Preview access path.
+- Neon development branch `br-fancy-credit-bitdm3xt`: migrations 0001–0007, Auth OTP, marketplace-only Data API and exact stable Preview CORS/trusted origin are active. Force-RLS and rollback-only synthetic positive/negative RPC tests pass with zero persistent synthetic rows.
+- Remaining owner actions: complete browser OTP/login and one fictional registration intake; verify idempotency, applicant/reviewer access and session restoration; execute deployed-origin Playwright; complete physical Android/iOS, TalkBack/VoiceOver, Hindi, focus/contrast and task acceptance.
+- Exact current-main V7 preflight remains pending. Keep the historical retry dispatcher paused. No production Neon, real KYC, public listings, payments/orders or fulfilment. `production_ready=false`.
+
+
 ---
+
+## Current owner execution override — 17 December 2026
+
+The owner has directed parallel delivery of the marketplace frontend and the isolated development backend. This supersedes older frontend-only sequencing notes, not the security or release gates. Current tested feature head is `d279716d1ed9d2db4c6284e4bc59f0a31f9d0555`; PR #47 remains draft and unmerged. GitHub Actions Playwright run 50072165813 passed 182 Chromium desktop/mobile plus 6 WebKit checks. Exact-head image normalization run 50072165924 passed, but all 66 staged exact-SKU images remain review-only and 1,129 catalogue products remain pending. Neon development branch `br-fancy-credit-bitdm3xt` has migrations 0001–0007; Auth/Data API configuration is verified and rollback-only RPC/RLS tests passed. Genuine email OTP and registration E2E remain pending the isolated feature Preview. TinyFish is prohibited; use the existing Playwright/GitHub Actions pipeline. A separate Vercel Hobby Preview project could not yet be created because the owner must first add the GitHub Login Connection in Vercel Account Settings → Authentication → Login Connections. Keep `main` unchanged, production writes disabled, PR #47 unmerged and `production_ready=false`.
 
 ## 1. Product mission
 
@@ -1468,3 +2037,384 @@ MP-0005's public object has an independently passing anonymous GET/WebP integrit
 - Retry dispatcher: disabled; no wave dispatched.
 - Product queue: 1,196 records; 1,195 PENDING_DISCOVERY; one MP-0005 CONCEPT_ONLY object stored; zero published_to_marketplace; zero non-null published_at.
 - Rights-cleared and production-eligible media: zero; production_ready=false.
+
+
+## 47. 17 December 2026 — Parallel frontend/backend delivery opened on isolated branch
+
+### Baseline and isolation
+- Main baseline remains `dab1eb8ed8c704e7b8c9ae028e4899ac98910f2d`; all changes below are on `gramsetu-parallel-delivery-20261217`. No main merge or production deployment has occurred.
+- Main baseline workflows on exact SHA `dab1eb8`: Pages deployment 49998191947 SUCCESS; Neon media public-read QA 49998193718 SUCCESS; live Pages browser QA 49998193666 SUCCESS. These validate the baseline only, not this feature branch.
+- Last New 17 continuation issue: CRAFT-0016 false Neon pointers. Live main Neon read-back confirms candidate 4508 retains source identity with `public_object_key=NULL`, and candidate 4509 has been demoted to PENDING with its invalid public pointer cleared. Source URLs/title/hash remain for audit. Rights=UNKNOWN and visual/form status=PENDING; do not publish or count either as a product image.
+
+### Frontend image completion increment
+- Created `gramsetu/marketplace/product-image-manifest-v2.json` from the canonical 1,196-row media queue, exact SKU manifests and the actual GitHub tree.
+- Reconciled: 133 exact-SKU source candidates / 133 unique source paths; 1 AI concept (MP-0005); 1,062 IMAGE_PENDING. No duplicate exact source paths.
+- Product-card renderer now consumes the v2 manifest. Category references, generic category illustrations and cross-SKU photos are not allowed on product cards. A missing or failed image produces a pending state. MP-0005 disclosure is outside the image and remains CONCEPT_ONLY.
+- CSS display frame is 720×540 (4:3), contain-fit. This is the presentation geometry; actual normalized source binaries are still zero and await OCR-gated worker run.
+- New E2E tests cover mapping, no borrowing, pending state, AI concept disclosure, 4:3 geometry, exact image load and offline cache v18. Branch QA remains pending.
+
+### Backend increment
+- Neon project `wild-glitter-21378769`; only development branch `br-fancy-credit-bitdm3xt` was changed.
+- Migration ledger has 0001–0006. Migrations 0004–0006 add registration intake/event tables, an authenticated idempotent submit RPC, and all five frontend forms' optional profile fields.
+- Verified: registration_intakes FORCE RLS; authenticated direct INSERT/UPDATE/DELETE denied; authenticated RPC EXECUTE true; anonymous RPC EXECUTE false; SECURITY DEFINER with fixed search_path; required caller identity and input guards active. Unauthenticated RPC call returns AUTH_REQUIRED.
+- Neon Auth email/password plus OTP and Neon Data API are enabled on the dev branch only. Staging UI is guarded by `?gs_backend=staging` on the exact GitHub Pages marketplace route. Ordinary public/demo mode still does not send data.
+- No real user registration test has yet been completed; email OTP round-trip and successful fictional RPC submission remain pending.
+
+### Fixed-size OCR-gated normalizer
+- Added `scripts/gramsetu_normalize_product_images_v1.py`, a static preflight test and `.github/workflows/gramsetu-product-image-normalization.yml`.
+- Worker enforces exact SKU/source ID, previous brand/form pass flags, source resolution, decode, multipass eng+hin OCR and 720×540 WebP output. It does not crop/retouch to hide visible marks and writes only short-retention review artifacts.
+- Workflow not yet completed; `normalized_binaries=0`, rights-cleared=0, human visual approvals=0 and production-eligible=0.
+
+### Release and next actions
+1. Open a draft PR from `gramsetu-parallel-delivery-20261217`; run source and deployed-origin desktop/mobile checks plus normalization workflow.
+2. Resolve every failing check on exact head; do not merge on partial green.
+3. Review OCR output and 720×540 files; reject text/logo/watermark/form mismatches. Source rights and human review remain independent.
+4. Complete a real Neon Auth OTP test with fictional credentials and verify successful submit, idempotency, applicant-only read, reviewer access and anonymous/direct-write denial.
+5. Keep public registration, seller/producer verification, private uploads, price/stock, payment, orders, courier and notifications disabled. `production_ready=false`.
+
+
+## 2026-12-17 parallel delivery checkpoint
+
+- Canonical repository is `manish91082-coder/manish91082-coder.github.io`; marketplace app lives in `gramsetu/marketplace/`. Current main baseline observed: `1839676b3c22fd730c07df63256f8748e64b4bed`. Active feature branch: `gramsetu-parallel-delivery-20261217`; draft PR #47. Do not merge while this branch is behind current main or any branch QA gate is red.
+- The previous feature-branch browser run `50048770389` failed with 9 distinct test classes repeated across desktop/mobile: prohibited ARIA on generic image containers, a stale pending-art test, old AI enum expectation, an incorrect cross-SKU fallback expectation, an image test using an OCR-rejected source, MP-0001 incorrectly expected to have a photo, and an image provenance attribute missing from rendered images. The current patch removes the prohibited container labels, adds `data-image-record-id`, and changes the tests to exact-only/pending-state contracts.
+- Normalizer run `50048770391` produced 70 unique 720×540 WebP review candidates. Automated QA rejected 60 for visible text/brand OCR, 2 duplicate binaries and 1 low-resolution source. Visual inspection additionally holds `KBR-01-014` (watermark), `KBR-01-018` (whole cheese block instead of cubes), `MP-0166` and `MP-0181` (uncertain paste form). The explicit staging allowlist contains 66 SKUs. Expected manifest after successful publish: 66 exact-SKU previews, 1 separate AI concept and 1,129 pending products.
+- The new publisher validates report/manifest SHA-256, exact source ID, OCR status, unique binary SHA-256 and strict WebP 720×540 dimensions. It writes only to the feature branch `gramsetu/marketplace/product-images/`; all 66 retain `rights_status=REVIEW_PENDING`. It must not be interpreted as commercial rights clearance, seller photo verification, or production approval. Rights-cleared=0, production-eligible=0, main-published=0.
+- Browser E2E waits for the exact-head normalizer/publisher run and fetches the latest branch head before testing, so it cannot race image generation. Post-fix desktop/mobile/WebKit result is still pending.
+- Neon project `wild-glitter-21378769`, dev branch `br-fancy-credit-bitdm3xt`: migrations 0001–0007 applied; force-RLS and privilege boundaries audited. Real OTP round-trip and fictional registration RPC submission remain untested because no test account was available. Production Neon branch untouched.
+- `production_ready=false`; public registration, private KYC uploads, organisation approval, seller activation, pricing, inventory, checkout, payments, orders and fulfilment remain disabled.
+
+### Next execution order
+1. Verify the normalizer/publisher workflow and exactly 66 staged WebP files plus updated manifest.
+2. Review the post-publish desktop/mobile/WebKit E2E run on its final branch SHA.
+3. Sync/rebase with current main `1839676b3c22fd730c07df63256f8748e64b4bed`, then rerun branch and live-origin checks. Keep PR #47 draft until every check passes.
+4. Complete fictional Neon Auth OTP and registration RPC round trip with idempotency, applicant-only access, reviewer scope, anonymous denial and direct-write denial checks.
+5. Keep all production gates disabled until independent rights, security and owner acceptance.
+
+
+## 2026-12-17 continuation checkpoint — exact-head browser QA green
+
+Canonical repository: `manish91082-coder/manish91082-coder.github.io`; marketplace workspace: `gramsetu/marketplace/`; feature branch: `gramsetu-parallel-delivery-20261217`; tested feature head: `06a37c8e6d2449d669016fd2d7450c0f054bf503`; production main: `1839676b3c22fd730c07df63256f8748e64b4bed`. PR #47 remains open and draft. No production merge or deployment was performed.
+
+### Verified QA
+- Browser run [50059664263](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50059664263) passed **182 Chromium desktop/mobile tests and 6 WebKit tests** on the exact feature head.
+- Normalizer/publisher run [50059664118](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50059664118) passed on the same exact head.
+- Service worker local-cache defect and stale assertions are fixed. Browser acceptance includes image manifest checks, accessibility, service worker and offline behavior.
+
+### Image ledger
+- 1,196 products; 133 exact-source candidates; 70 normalized review outputs; 63 automatic rejects/failures; four additional manual visual holds; 66 exact-SKU staging previews; one AI concept; 1,129 pending products.
+- The feature branch contains 66 unique 720×540 WebP previews with no duplicate binaries. Exact product-ID matching is enforced; no category or cross-SKU fallback is allowed.
+- Manual holds: `KBR-01-014` (watermark), `KBR-01-018` (whole block instead of cubes), `MP-0166` (onion paste identity/form uncertain), `MP-0181` (ginger paste/pickle identity/form uncertain).
+- Rights-cleared=0, production-eligible=0 and main-published=0.
+
+### Backend and release boundary
+- Neon development project `wild-glitter-21378769`, branch `br-fancy-credit-bitdm3xt`: migrations 0001–0007 applied. Force-RLS and privilege audit pass. Direct authenticated intake writes are denied; authenticated submission RPC is allowed; anonymous intake reads and anonymous RPC execution are denied.
+- There are zero test intake rows and review events. Email OTP and fictional registration submission/idempotency tests remain unexecuted because a QA mailbox is unavailable. Production Neon is untouched.
+- `production_ready=false`. Public registration, KYC uploads, organisation/seller activation, live inventory/prices, checkout, payments, orders and fulfilment remain disabled. Device, screen-reader and Hindi readability owner acceptance are still required.
+
+### Image discovery next wave
+- The historical auto-retry trigger remains disabled and paused. Do not dispatch it.
+- A fresh V31 10-SKU manifest uses OPENVERSE-COMMONS-V2.7 and explicit SKU-form rules for all ten products. It is main-only and requires exact-main V7 preflight plus validated Neon sync credentials before dispatch.
+- Of 1,129 pending products, 1,062 have no exact source; 67 retain candidate metadata for alternate discovery/review.
+
+### Next execution
+1. Synchronize PR #47 feature history with current `main`, preserving the tested feature tree. Do not merge the PR.
+2. Rerun exact-head browser and normalizer checks on the synchronized head.
+3. Complete authorized Neon email OTP and fictional registration RPC behavioral tests.
+4. Obtain device, screen-reader and Hindi readability owner acceptance.
+5. Review independent licensing/rights for all 66 staging previews.
+6. Dispatch only the fresh bounded V31 10-SKU canary after exact-main preflight and Neon credential gates pass.
+
+
+## 2026-12-17 synchronized PR #47 checkpoint — all code QA green
+
+Repository `manish91082-coder/manish91082-coder.github.io`; marketplace workspace `gramsetu/marketplace/`; branch `gramsetu-parallel-delivery-20261217`; synchronization commit `4b5a68367569ee059001d4fa276ac38be6dfae50`; current production main `1839676b3c22fd730c07df63256f8748e64b4bed`. PR #47 is open, draft and mergeable. Branch comparison: 55 ahead, zero behind. The synchronization merge commit preserved the feature tree and added current main as its second parent. Main itself was not changed or deployed.
+
+### Synced-head QA results
+- Browser run [50062702446](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50062702446): **182 Chromium desktop/mobile passed; 6 WebKit passed**.
+- Normalizer/publisher run [50062702453](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50062702453): SUCCESS.
+- Earlier same-tree browser/normalizer pair 50059664263 and 50059664118 also passed. The synced-head check confirms the merge-history update did not break the marketplace tree.
+
+### Image review and publication
+- The visible contact sheet is a 70-output normalization review sheet; it is not a 66-image storefront gallery. It includes the four manually held outputs.
+- 66 images are committed to the feature branch only, exact-SKU matched, 720×540 WebP, unique paths and zero duplicate binaries. Catalogue has 1,196 records; 133 source candidates; 70 normalized review outputs; 63 automatic rejects/failures; four manual holds; one AI concept held separately; 1,129 pending.
+- Full-resolution holds: `KBR-01-014` contains a red watermark and distracting decorative background; `KBR-01-018` is a whole block rather than cubes; `MP-0166` is generic puree with no verifiable onion identity; `MP-0181` is generic yellow paste with no verifiable ginger pickle/paste identity.
+- Rights-cleared=0, production-eligible=0, main-published=0. No category/cross-SKU fallback and no generic category illustration on product cards.
+
+### Backend and production governance
+- Neon dev branch `br-fancy-credit-bitdm3xt`: migrations 0001–0007 applied; force-RLS and privilege audit pass. Direct authenticated intake writes and anonymous RPC/read privileges remain denied; authenticated submission RPC is granted.
+- Zero registration intake and review event rows. Real email OTP and fictional registration RPC/idempotency behavior tests remain unexecuted because no QA mailbox is available. Production Neon untouched.
+- `production_ready=false`; public registration, KYC, organisation approval, seller activation, live stock/prices, checkout, payments, orders and fulfilment remain disabled. Owner device, screen-reader and Hindi acceptance pending.
+
+### Next execution gates
+1. Complete authorized Neon Auth email OTP and fictional registration RPC behavioral tests, including idempotency and applicant/reviewer access boundaries.
+2. Obtain physical Android/iOS, TalkBack/VoiceOver and Hindi readability owner acceptance.
+3. Complete source-rights review for all 66 staging previews.
+4. Run V7 Code Preflight on exact current main `1839676b3c22fd730c07df63256f8748e64b4bed`; the latest successful preflight is on older SHA `53f8911ed79eb090e0bde502dd96006e2f5c8ad4` and is not current approval.
+5. After the exact-main preflight and Neon sync credentials pass, dispatch only the fresh bounded V31 10-SKU manifest with OPENVERSE-COMMONS-V2.7 and 10/10 SKU-form rules. Do not dispatch the historical paused retry trigger.
+6. Continue exact-SKU discovery for the remaining 1,062 no-source products and alternate-source recovery for retained candidate records.
+
+PR #47 remains draft. Do not merge or enable production until all remaining gates are accepted.
+
+
+## 2026-12-17 exact application-head QA and normalization checkpoint
+
+- Tested application commit: `c276ce059918eeab1673abce6067f5f25b2aabed`; PR #47 remains open and draft on `gramsetu-parallel-delivery-20261217`. Current main remains `1839676b3c22fd730c07df63256f8748e64b4bed`; branch was 57 commits ahead and zero behind at verification. The planned documentation-only checkpoint adds nine commits, so the reconciled branch delta is 66 ahead / zero behind.
+- Browser QA [#50064612556](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50064612556) completed successfully: 182 Chromium desktop/mobile tests and 6 WebKit desktop/mobile tests passed. The run includes route/workspace, registration UI, exact-SKU image/pending-state, service-worker/offline, mobile-layout and accessibility assertions.
+- Image normalization [#50064612608](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50064612608) completed successfully. Across 1,196 products and 133 exact-SKU source candidates it recorded 70 normalized review outputs: 66 existing staging previews plus four new review-only outputs; 63 automatic rejects/failures; and 1,129 image-pending products. The 70-item contact sheet is review evidence, not the storefront gallery.
+- The feature branch retains 66 unique exact-SKU 720×540 WebP staging previews, zero duplicate binaries and no category/cross-SKU fallback. One AI concept remains separate. Rights-cleared=0, production-eligible=0 and published-to-main=0.
+- Four newly reviewed candidates remain held: `KBR-01-014` (watermark/clutter), `KBR-01-018` (whole block rather than cubes), `MP-0166` (onion form not verifiable) and `MP-0181` (ginger pickle/paste identity not verifiable).
+- Neon dev branch `br-fancy-credit-bitdm3xt`: migrations 0001–0007 are present; both `registration_intakes` and `registration_review_events` have RLS and FORCE RLS. Authenticated direct intake INSERT/UPDATE/DELETE and anonymous intake SELECT/INSERT/RPC execution are denied; authenticated SELECT and submission-RPC execution are granted. Both registration tables and registration audit-event count remain zero.
+- Email OTP, a real authorized registration RPC roundtrip and behavioral idempotency/ownership/reviewer tests are still not run because no authorized QA mailbox is available. The static/grant/RLS audit is not a substitute. Production Neon is untouched.
+- Deployed-origin Live Pages QA was not run for this PR branch. Its workflow is triggered on `main` push or `workflow_dispatch`; no feature deployment or production deploy was initiated.
+- Keep PR #47 draft; keep `production_ready=false`. Remaining gates are exact-current-main V7 preflight, Neon behavioral auth/RPC tests, live-origin QA, physical-device/screen-reader/Hindi owner acceptance and rights review.
+
+
+## 2026-12-17 Neon synthetic behavioural acceptance (rollback-only)
+
+On Neon project `wild-glitter-21378769`, branch `br-fancy-credit-bitdm3xt`, a rollback-only test exercised the registration RPC and access policies using synthetic, unverified-in-the-real-world test identities. PASS: submit RPC accepted a structurally valid fictional Producer application; same-key replay returned the same intake ID; applicant could read own intake; unrelated applicant could not; a synthetic `VERIFIER` could read the intake and append/read a review event; applicant could not read reviewer events; direct authenticated intake INSERT denied; review-event UPDATE/DELETE denied; anonymous intake SELECT denied.
+
+The whole subtransaction was rolled back. An independent count immediately afterwards returned zero synthetic Auth users, zero synthetic `platform_roles`, zero `registration_intakes`, zero `registration_review_events` and zero `REGISTRATION_SUBMITTED` audit events. This did not perform email OTP or test a genuine browser Auth session. Actual OTP acceptance still needs an authorised QA mailbox; production Neon was not touched.
+
+Additional current run state: normalizer #50067535174 completed successfully and confirmed existing 66-image staging allowlist is unchanged; review report totals remain 70 normalized outputs (66 existing + 4 review-only), 63 rejects/failures and 1,129 image-pending. PR browser QA #50067535103 is still in progress on documentation-updated head `255c5fd3b79b7673298a8382ae97af229676b526`; do not call it passed until terminal. Scheduled dispatcher #50067907829 succeeded with all queue/preflight/dispatch steps skipped because the canonical historical trigger is paused/disabled. Current-main Live Pages run #50048010966 passed 34/34 desktop/mobile checks. Latest V7 preflight #49990477356 passed on older main SHA `b1ed7dd245bce4149531119a9356044e794d2e60`, not current main `1839676b3c22fd730c07df63256f8748e64b4bed`.
+
+
+## 2026-12-17 registration validation rejection tests
+
+A second rollback-only synthetic test passed all fail-closed negative cases on the isolated Neon dev branch:
+- Consent payload and server snapshot mismatch rejected as `CONSENT_SNAPSHOT_MISMATCH`.
+- Unapproved top-level bank-account field rejected as `UNSUPPORTED_REGISTRATION_FIELD`.
+- Unapproved applicant email field rejected by the allowlist.
+- Oversized registration payload rejected as `REGISTRATION_PAYLOAD_TOO_LARGE`.
+- Missing authenticated subject rejected as `AUTH_REQUIRED`.
+
+All writes were contained in an exception subtransaction and rolled back. Independent post-test counts remained zero for synthetic users, registration intakes, review events and registration-submission audit events. These are DB/RPC validation tests only; real email OTP and a real browser Auth session remain pending.
+
+
+
+## Neon Auth staging incident resolved in code — 17 December 2026
+
+The staging registration UI exposed `Failed to retrieve user session`. Investigation confirmed a client-adapter lifecycle mismatch, not a missing Neon trusted origin: the page used the Supabase-compatible SDK entrypoint while Neon Auth requires email OTP verification before a newly signed-up account can have a session. The Supabase adapter's signup wrapper incorrectly demanded that session immediately after signup. The previous OTP verification call also targeted the passwordless sign-in operation rather than the email-verification operation.
+
+Feature-branch commits `f8b477fe674d91d30c7bd3f4792b6a649cc4a361` and `d962e2ebd3a212657cf4ac13fd29baa91dc4086c` switch to the native Neon Better Auth API, use `signUp.email`, `emailOtp.verifyEmail`, `signIn.email`, normalize the native `{user, session}` result and add a Playwright regression test. Neon Auth trusted origins already included the stable Preview host. Neon Auth uses the shared sender `auth@mail.myneon.app`; its administrative test-email endpoint is unsupported for the shared provider, so that tool's 400 response is not evidence that OTP delivery failed. Actual mailbox delivery and real browser authentication remain pending owner verification on a Preview deployment containing the fix. No password or OTP is stored.
+
+The patch is limited to `gramsetu-parallel-delivery-20261217` / PR #47. `main` and production Neon remain untouched. Registration intake and review-event counts remain zero. Keep PR #47 draft, the historical image retry dispatcher paused and `production_ready=false` until owner OTP/login, session restore, fictional intake E2E, deployed-origin QA, device/accessibility acceptance and the existing image-rights gates are complete.
+
+
+## Native Neon Auth fix — regression QA passed; Preview OAuth authorization pending (17 Dec 2026)
+
+- Corrected staging Auth adapter/API in `gramsetu/marketplace/backend.js`: native Neon Better Auth client; `signUp.email`; `emailOtp.verifyEmail`; `signIn.email`; native `{user, session}` parsing. The old Supabase compatibility adapter incorrectly demanded an immediate session while signup email verification was still pending.
+- Added Playwright regression test: `Neon staging Auth uses native Better Auth email-verification semantics`.
+- Exact feature-head browser QA run [50103999294](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50103999294) completed SUCCESS. Job: Chromium desktop + mobile acceptance. Browser artifact [17140447277](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50103999294/artifacts/17140447277).
+- Exact feature-head image normalization run [50103999165](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50103999165) completed SUCCESS. Review artifact [17141305704](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50103999165/artifacts/17141305704). This remains review-only, not image rights approval.
+- Current branch head: `b99e295bf1e43d49ed00ed8c20b70c66e21db88e`; 91 commits ahead, 0 behind unchanged production `main` `1839676b3c22fd730c07df63256f8748e64b4bed`.
+- The stable Preview alias still points to deployment `dpl_4dTCpQrMmKA2u2Q5qXSULgYAaMRQ` built from old app SHA `91cde54a425ce97bdb19792ced3847d5038a789a`. New API Git deployments fail `git_info_fail` because Vercel's team/account has no GitHub Login Connection / linked project. Attempts did not alter the stable alias.
+- Owner action: open [Vercel Account Authentication Settings](https://vercel.com/account/settings/authentication), sign into the Vercel account owning `gramsetu-qa-preview`, connect GitHub account `manish91082-coder`, complete OAuth consent, and ensure the Vercel GitHub App has access to repository `manish91082-coder/manish91082-coder.github.io`. Do not share tokens, passwords or OTPs in chat.
+- After authorization: create/reuse the Git-linked preview for `gramsetu-parallel-delivery-20261217`, deploy current HEAD as Preview, verify `backend.js` returns the native Auth implementation, then assign the stable QA alias only after smoke tests pass.
+- Neon dev branch remains isolated. Registration intake/review rows = 0. Actual owner OTP/browser login/session restoration and fictional registration E2E remain pending. `main` unchanged; PR #47 draft/unmerged; `production_ready=false`.
+
+
+## New Git-connected staging Preview — 17 December 2026
+
+GitHub authorization is now active for Vercel team `manish91082-1603`; Vercel resolves the GitHub namespace `manish91082-coder` and the canonical repository. A separate Git-linked Vercel project `gramsetu-marketplace-preview` (`prj_ZVmZKHnX6QPj1g39qA25X4LuExZ9`) was created. It is isolated from the pre-existing `gramsetu-qa-preview` project and from production Pages/main. The project repository root is preserved so GramSetu remains under `/gramsetu/marketplace/`; a first root-directory misconfiguration that exposed the repository-root Ghost Hunter page was corrected before the owner QA alias was assigned.
+
+Current owner QA alias: https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/
+Producer staging route: https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer
+
+The alias `gramsetu-marketplace-preview-manish91082-1603.vercel.app` is assigned to READY Vercel deployment `dpl_GFcmR8nV2tFryn9CAXLmz5QDCxXT`, built from feature branch `gramsetu-parallel-delivery-20261217`, commit `debe3e7bc2e0c133abb0286a4a4e470b42e1a043`. The deployed Hindi marketplace HTML, `backend.js`, `experience.js`, `styles.css`, product-image manifest and registration schema were independently fetched and returned HTTP 200. Deployed `backend.js` contains native Neon Better Auth APIs (not the Supabase compatibility adapter), the `/gramsetu/marketplace/` path guard, and the exact new staging-origin allowlist.
+
+Neon development branch `br-fancy-credit-bitdm3xt` now includes the exact owner QA origin in Better Auth trusted origins and Data API CORS:
+`https://gramsetu-marketplace-preview-manish91082-1603.vercel.app`.
+Existing GitHub Pages and historical QA origins were retained; no wildcard origin was added.
+
+Exact feature-head browser QA run `50109457010` and image normalizer run `50109456937` are in progress. Prior native-Auth correction run `50103999294` and normalization run `50103999165` both passed. Do not record the newer runs as passed until terminal. Actual owner OTP delivery, sign-in, session restore/sign-out and one fictional registration RPC test are still pending owner browser action.
+
+PR #47 stays DRAFT / UNMERGED. Current main SHA `1839676b3c22fd730c07df63256f8748e64b4bed` remains untouched; current feature branch is 98 commits ahead and 0 behind. No production Pages domain, production Neon branch, public registration, KYC, payments, orders or fulfilment were activated. `production_ready=false`.
+
+
+## Owner staging login and Neon session verification — 17 December 2026
+
+The owner completed password login in the isolated GramSetu Producer staging UI. Browser tab content shows the authenticated-session label and `Staging login सफल।`; this matches the owner screenshot. No password or OTP is stored in project files.
+
+**Independent Neon development-branch read-only verification** (`wild-glitter-21378769` / `br-fancy-credit-bitdm3xt`):
+- Auth user rows: 2 total; verified user rows: 1.
+- Password accounts: 2.
+- Sessions: 2 total; active unexpired sessions: 2; sessions created in the last 30 minutes: 2.
+- Recent sessions associated with verified users: 2; verified users with a recent session: 1.
+- Latest session timestamp: `2026-12-17T17:15:39.467Z`; expiry: `2026-12-24T17:15:39.467Z`.
+- Neon Auth logs query returned 0 records in the selected last-hour window; this is not treated as proof of no auth activity.
+- Registration intake rows: 0; registration review-event rows: 0.
+- Both registration tables have RLS and FORCE RLS enabled.
+- `marketplace.submit_registration(p_application_type text, p_form_schema_version text, p_intake_payload jsonb, p_consent_snapshot jsonb, p_idempotency_key uuid)` exists and is SECURITY DEFINER.
+- Privilege checks: authenticated EXECUTE = true; anonymous EXECUTE = false.
+
+**Interpretation:** Owner-facing login succeeded and Neon contains an active session associated with a verified test user. A deliberate page reload/sign-out/sign-in cycle remains part of final owner acceptance. The registration RPC has been structurally and privilege-checked but has not received a persisted test intake.
+
+**Next owner step:** On the authenticated Producer form at `https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer`, submit exactly one clearly fictional test application using invented non-identifying details and the explicit staging consent. Do not upload files or real personal, identity, bank or address data. This browser submission tests the actual authenticated token, applicant ownership, idempotency key and restricted RPC path. Afterwards verify intake count = 1, applicant-only reads, reviewer permissions and anonymous/direct-write denials.
+
+**Release boundary:** PR #47 stays draft/unmerged. Production `main` and production Neon were not touched. No real seller, listing, public profile, KYC document, payment or order was activated. `production_ready=false`.
+
+
+## Producer staging submission RPC schema-cache correction — 17 December 2026
+
+**Owner screenshot error:** `Staging submission नहीं हुआ: Could not find the function public.submit_registration without parameters in the schema cache`.
+
+**Root cause, independently confirmed:**
+- Neon development Data API configuration had `db_schemas = ["public"]`.
+- The deployed client calls `client.rpc("submit_registration", {p_application_type, p_form_schema_version, p_intake_payload, p_consent_snapshot, p_idempotency_key})` and its `dataApi.options.db.schema` is already set to `marketplace`.
+- The real function exists in `marketplace.submit_registration` with arguments `p_application_type text, p_form_schema_version text, p_intake_payload jsonb, p_consent_snapshot jsonb, p_idempotency_key uuid`; it is not a public-schema function.
+- Because `marketplace` was absent from the Data API exposed-schema allowlist, the API's PostgREST schema cache could not discover the RPC. This is a server-side Data API schema exposure/cache problem, not an Auth/session failure and not a missing SQL migration.
+
+**Development-branch correction applied:**
+- Updated Neon Data API `db_schemas` to `["marketplace","public"]`. The update refreshes the schema cache.
+- Preserved `db_anon_role = "anonymous"`, `db_max_rows = 100`, `openapi_mode = "disabled"`, `jwt_role_claim_key = "$.role"`, aggregates enabled, and the exact existing CORS origins.
+- Re-read the Data API configuration and confirmed `marketplace` and `public` are now both exposed.
+- Re-queried pg_proc: only `marketplace.submit_registration` exists with the expected five named parameters and UUID result. It is SECURITY DEFINER.
+- Rechecked privileges: authenticated EXECUTE true; anonymous EXECUTE false.
+- Rechecked both intake/review tables: RLS and FORCE RLS enabled.
+- Current persisted registration intake count remains 0; review-event count remains 0. No direct writes or synthetic application rows were created.
+
+**Owner retry required:** The browser currently has a failed submission message from the previous request. Reload the Producer staging page to ensure the new PostgREST schema cache is used, confirm the signed-in indicator is present, and click **Staging आवेदन जमा करें** once more. The form's prior draft may remain in the tab; verify its fields before retrying. Use invented non-identifying fictional data only; do not upload documents or enter real address, Aadhaar, PAN, bank or other personal details. The expected result is a staging reference and exactly one intake row. Do not repeatedly click submit if the first request is pending or gives an uncertain response.
+
+**Release boundary:** correction was applied only to Neon development branch `br-fancy-credit-bitdm3xt`. No production Neon branch, GitHub `main`, public registration, KYC, payments, orders or fulfilment were touched. PR #47 remains draft/unmerged and `production_ready=false`.
+
+
+## Registration wizard: staging draft autosave and test-data toolkit — 17 December 2026
+
+Owner screenshots showed that after a successful Neon login and page reload the five-step Producer form returned to step 1 empty. Root cause: the wizard is freshly generated on route/page render, and there was no local draft persistence or step restoration.
+
+Changes committed:
+- Add staging-only, per-Neon-user browser-local draft autosave in versioned localStorage, keyed by exact origin, authenticated user ID, application type and product context.
+- Restore field values and current step after login completion, route re-render and browser reload.
+- Exclude password, OTP/token, email, phone/mobile/WhatsApp, address, Aadhaar/Aadhaar variants, PAN, bank/account identifiers, document fields and all consent checkboxes from local draft storage. Auth email is repopulated from the active Neon session; fixed staging address placeholder is reapplied.
+- Persist the RPC idempotency key alongside unfinished draft state, so a reload/retry after an uncertain network response reuses the same key.
+- Keep drafts for up to 14 days. Add a visible staging-only status message, per-step demo fill, all-five-step fictional demo autofill, and an explicit clear-draft action. Demo tools never auto-submit and deliberately leave the three mandatory consent checkboxes unchecked.
+- After a successful RPC response, store only a local receipt/reference and suppress accidental duplicate resubmission in that browser. Clear draft only after confirmed successful submission. A failed request preserves values and idempotency key.
+- Add Playwright coverage for reload restoration, step restoration, sensitive-field exclusion, all-step demo fill, unchecked consent, and clear-draft behavior.
+- This functionality is guarded by the exact staging origin/path/query and is absent from normal public/demo mode.
+
+Drafts are held in this browser profile only; no draft sync to Neon/GitHub/server is performed. Do not enter real personal, identity, financial or address data in staging. User must explicitly check all mandatory consent boxes before submitting.
+
+
+
+## Staging registration draft persistence + fictional demo autofill — deployed 17 December 2026
+
+**Owner problem:** Producer form was blank after reload/login although Neon Auth session remained active. Root cause was no draft persistence; the route wizard is re-rendered and its inputs are regenerated.
+
+**Code and safety behavior (feature commit `91f1bc28ea3a029734515fd0063393c38fceeb87`):**
+- Staging-only per-user browser-local draft storage, keyed by exact origin, Neon Auth user ID, application type and product context. 14-day expiry.
+- Saves non-sensitive field values, current step and RPC idempotency key. Restores them after route re-render, reload and after authenticated session refresh.
+- Excludes password, OTP/token, email, phone/mobile/WhatsApp, private address, identity/bank/document and consent values. Auth email is rehydrated from the current Neon session, not written to localStorage. Address field is reset to the fixed non-private staging placeholder.
+- Failed submission keeps draft and idempotency key. Confirmed successful submission clears the draft and records only a local non-sensitive reference receipt to prevent an accidental duplicate.
+- Adds a staging-only Test Data Toolkit with per-step demo fill, all-five-step autofill and clear-draft controls. The script uses obvious `DEMO TEST ONLY` values, never auto-submits, and never checks mandatory consent boxes.
+- Draft restore, account scoping, sensitive-field exclusion, step persistence, demo fill, consent exclusion and clear-draft Playwright test added.
+- User data drafts remain in this browser profile only; no server/Neon/GitHub draft sync.
+
+**Deployment:** Git-linked Vercel Preview project `gramsetu-marketplace-preview` (`prj_ZVmZKHnX6QPj1g39qA25X4LuExZ9`). Deployment `dpl_CSVopxFJU6dNJYWuZmgwv8PsaW3g` is READY from exact feature SHA `91f1bc28ea3a029734515fd0063393c38fceeb87`. Stable owner QA alias `https://gramsetu-marketplace-preview-manish91082-1603.vercel.app` is now assigned to it. Live fetch checks: Hindi Producer staging page HTTP 200; `registrations.js` HTTP 200 and contains draft manager + autofill controls; `experience.css` HTTP 200 and contains draft toolkit styles.
+
+**QA as of checkpoint:** Image normalization run `50120227829` = SUCCESS, review-only. Browser QA run `50120227845` remains IN_PROGRESS at `Run published-site acceptance tests`, with no failure reported as of this checkpoint. Do not report this browser run as green until it reaches a terminal SUCCESS. Deployment-specific smoke checks are complete. Stable alias was assigned despite the still-running browser job so the owner can use the feature; revert it to the previous verified deployment `dpl_GFcmR8nV2tFryn9CAXLmz5QDCxXT` if a concrete regression is found.
+
+**Owner next action:** Hard refresh stable staging URL once (Ctrl+Shift+R), confirm login label, then use `सभी 5 चरण Auto-fill` for an entirely fictional test application. Review all fields, step backwards/forwards as needed (autosave is automatic), manually check all three mandatory consent boxes only after review, and submit once. It is not an approved seller profile or commercial onboarding. Do not enter real phone/address/Aadhaar/PAN/bank details or upload documents.
+
+**Release boundary:** PR #47 remains draft/unmerged. Production `main` and production Neon untouched; `production_ready=false`. No public registration, real KYC, profile/listing, payment, order or fulfilment activated.
+
+
+## Browser QA correction: isolate local draft harness from Neon origin security — 17 December 2026
+
+Browser QA run `50120227845` reported 184 passed and 2 failed. Both failures were the new draft/autofill test on desktop and mobile: the test expected the toolkit panel on local Playwright origin `http://127.0.0.1:4173`, but the application correctly gates the real staging UI to the exact approved Vercel/GitHub origins. The failure is a test-harness origin mismatch, not a runtime failure on the deployed Vercel staging domain.
+
+Correction:
+- Added a separate explicit local-only draft QA mode requiring all three: a Playwright-injected `window.__gsRegistrationDraftTestScope`, loopback hostname (`127.0.0.1` or `localhost`), and exact staging query/path.
+- This mode renders only the client-side draft/demo toolkit. It does not render Neon Auth controls, does not call `getStagingSession`, does not make `isBackendStagingEnabled()` true, and does not enable the registration RPC.
+- Actual backend/auth submission still uses only `isBackendStagingEnabled()` and its exact allow-listed HTTPS origins.
+- Playwright now explicitly asserts `isBackendStagingEnabled() === false` on loopback and verifies no Neon Auth/Data API/SDK network requests occur during draft/autofill tests.
+
+The two failing tests were therefore caught by the intended origin guard. They are being rerun after this test-harness isolation correction. Keep stable owner staging alias on the deployed app only; PR #47 remains draft/unmerged; production main and production Neon remain untouched; `production_ready=false`.
+
+
+## Follow-up QA correction — test syntax only — 18 December 2026
+
+Browser run `50122311920` failed before any tests could execute because the newly added request-URL guard in `marketplace.spec.cjs` used over-escaped regular-expression delimiters, causing a JavaScript parser SyntaxError. Replaced it with direct `String.includes` checks for `neonauth`, `apirest`, and `esm.sh/@neon/neon-js`. No application runtime or backend code was changed in this correction. A fresh browser QA run is required before declaring the local draft harness green.
+
+
+## Owner-submitted Producer intake independently verified in Neon — 18 December 2026
+
+Owner screenshot showed staging confirmation reference `865cbc39-0a74-457d-9475-097468697d76`. Read-only verification against Neon project `wild-glitter-21378769`, development branch `marketplace-schema-dev` (`br-fancy-credit-bitdm3xt`), database `neondb` confirmed:
+- Exactly one row exists for that reference: application type `PRODUCER`, status `SUBMITTED`, schema `gramsetu-registration/1.2`.
+- Applicant user FK resolves to an existing Neon Auth user with verified email.
+- Exactly one distinct idempotency key and one intake row; no duplicate record for that idempotency key.
+- All three mandatory server consent flags are true and the retained payload consent fields match the consent snapshot.
+- One audit event exists: `REGISTRATION_SUBMITTED`.
+- No review events, new organisations or seller listings were created by this intake. That is the correct pending-approval boundary.
+- Registration intake and review-event tables have RLS enabled and FORCE RLS. Applicant/reviewer SELECT and scoped policies are present. Anonymous role does not exist on this Neon branch; the submit RPC ACL is only owner + authenticated, and is SECURITY DEFINER.
+- Sensitive contact values were not copied into this continuity file. The record is the user's fictional staging test, not a production registration.
+
+**Current test correction:** browser run `50122644307` had 184 passed and two failures. The new local draft test had omitted the required `representative_role=SELF` selection before trying to advance step 1. This was a test-fixture mistake: the live form correctly blocked navigation because the required role was missing. Added that field to the fixture and expanded matrix coverage to all five application types (producer, seller, partner, delivery, franchise), including demo autofill, required-step progression, step-5 reload restore, no-consent autoaccept, local-only persistence and zero Neon network calls.
+
+Keep live staging application intact. Do not delete or re-submit it. PR #47 stays draft/unmerged; production main and production Neon unchanged; `production_ready=false`.
+
+
+## Applicant-owned read-only application status reader — 18 December 2026
+
+The owner-submitted staging intake was independently verified in Neon. A product gap was then identified: after successful intake, the producer workspace still displayed the generic static text "आवेदन जमा नहीं हुआ", so the submitted application was invisible in the applicant workspace.
+
+Implemented on the feature branch:
+- Added `listMyRegistrationIntakes()` to the isolated Neon backend. It calls Better Auth getSession, returns no rows when signed out, and performs a read-only Data API query with an explicit `applicant_user_id = session.user.id` filter.
+- Only `id, application_type, application_status, form_schema_version, submitted_at` are projected, ordered newest first and limited to 20. No intake payload, consent snapshot, phone, email, address or identity fields are selected. Neon RLS remains the security boundary.
+- Added a staging-only "मेरे पंजीकरण आवेदन" panel to Producer, Seller, Partner/Delivery and Franchise workspaces. It shows only the matching account's reference, type, submitted time and status. It is hidden in normal public/demo mode.
+- Producer dashboard registration status now uses the read-only application record rather than saying an application was never submitted.
+- Login/logout/session changes invalidate the in-memory list; successful submit triggers a refresh. Manual refresh is read-only.
+- No status mutation, reviewer decision, organisation creation, profile creation, listing, payment or order path is added.
+- Operations verification remains simulation-only because this development branch has no active platform reviewer role assignments. No role was granted and no application status was changed.
+- Added Playwright contract checks for minimal projection, explicit applicant filter, staging-only panel and absence of payload projection.
+
+Screenshot reference `865cbc39-0a74-457d-9475-097468697d76` remains exactly one `PRODUCER / SUBMITTED` intake in Neon development branch `marketplace-schema-dev`. Applicant email is verified, mandatory consent snapshot/payload match, one audit event is present. Phone/WhatsApp are null and private street address is not stored. The retained application text is clearly DEMO/TEST-only. Totals: 1 intake, 0 review events, 0 organisations, 0 producer profiles, 0 seller listings.
+
+Production main and production Neon are untouched. PR #47 remains draft/unmerged; `production_ready=false`.
+
+
+## Account-switch race hardening for the applicant status cache — 18 December 2026
+
+After the full owner-status feature suite passed (190 Chromium and 6 WebKit), an additional security review identified a timing edge: an in-flight status read could resolve after sign-out/account-switch and repopulate a previous user's rows in the browser cache. The underlying query already uses the authenticated user filter and Neon RLS, but the client cache also needs session-generation fencing.
+
+Correction:
+- Added a monotonically increasing `stagingApplicationsRequestToken`. Each session change invalidates all earlier query results; stale responses/failures/finalizers may no longer update UI state.
+- Each request captures the expected Neon user ID before the query and checks both the current active user ID and returned session user ID before applying results.
+- If there is no active staging user, the client clears the application cache and does not issue the status query.
+- Sign-out now dispatches the session-change invalidation immediately after clearing the client user scope, before the follow-up auth-session refresh can fail or return.
+- Extended the E2E contract test to enforce request-token invalidation and user-ID matching.
+
+This patch changes only the client-side read-only status cache lifecycle; it does not change any database record, permission, role, status, production resource or submitted application. New exact-head browser and image QA required before promoting the stable staging alias.
+
+
+## MP district/block dependency rendering fix — 18 December 2026
+
+The previous browser QA run `50130639406` completed SUCCESS, but Playwright reported one first-attempt mobile failure in the all-five-role matrix; retry passed. Artifact inspection exposed the specific problem: Partner step 3 had Ujjain selected but the required `block_or_tehsil` selector contained only its placeholder. This could prevent a real applicant from progressing if the public form rendered before the official MP administrative master completed loading.
+
+Root cause:
+- `app.js` fires `gramsetu:catalogue-ready` when the catalogue loads.
+- `experience.js` could render the public registration wizard as soon as the catalogue was ready, while the independent `mp-administrative-master-v1.json` request was still pending.
+- `renderPublicRegistration()` cached its rendered key using only application type and product id. When the LGD master later loaded, the same key caused an early return, so the existing form never rebuilt its district-dependent block options.
+- The LGD master is correct: 55 districts, 313 blocks, 445 sub-districts; Ujjain has 6 blocks (Badnagar, Ghatiya, Khacharod, Mahidpur, Tarana, Ujjain).
+
+Fix:
+- Public registration now renders a deterministic loading state and does not construct the form until the validated MP master is ready. If the master fetch fails, the form remains safely blocked and shows a retry action; it never silently presents an empty required block list.
+- Producer, Seller, Partner/Delivery and Franchise workspace application routes also show the same master-data gate until the LGD data is available.
+- The public form render key now includes the master schema version, preventing stale rendered forms when the administrative master changes.
+- Added Playwright regression that deliberately delays the MP master request, verifies the wizard is not rendered while pending, then confirms the six Ujjain block options and a successful block selection.
+
+This preserves the applicant's previously submitted Neon record and only fixes future registration rendering. It does not relax required-field validation or permit free-text/unchecked administrative geography.
+
+
+## MP master gate E2E step-visibility correction — 18 December 2026
+
+Browser run `50132986213` on exact feature head `465d41a4b68e0e7bcbca1145a5824622d27b7ce3` failed in two test cases after the MP administrative-master gate was added. The failure logs show Playwright attempted to select the Partner `block_or_tehsil` control and the Partner step-4 vehicle checkbox while their wizard panels were hidden. The application correctly keeps steps 2–5 hidden until the applicant advances.
+
+Corrections committed to the test suite:
+- Added `advanceRegistrationStep(form, step)`, which verifies the visible step before filling and asserts that the Next action actually advances to the next step.
+- The delayed MP master regression now completes steps 1 and 2 before checking the step-3 Ujjain district/block/sub-district controls.
+- The generic form filler preserves the preselected valid Ujjain district rather than changing it to the alphabetically first district during the same fill cycle as dependent child selectors.
+- Dependent LGD child selectors wait until their official option list is populated before selecting.
+- Partner vehicle-type and service-district tests now assert step transitions and visibility before interacting with step-4 controls.
+- These changes are in the E2E harness only; no production application code, database row, access policy, user session, application status or image asset is mutated by this correction.
+
+The MP master data remains 55 districts, 313 blocks and 445 sub-districts; Ujjain's six block options remain Badnagar, Ghatiya, Khacharod, Mahidpur, Tarana and Ujjain. Browser rerun is pending on the new exact feature head. Image normalizer run `50132986166` succeeded. Production remains untouched; PR #47 remains draft/unmerged and `production_ready=false`.

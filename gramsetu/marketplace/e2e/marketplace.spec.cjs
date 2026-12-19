@@ -1,5 +1,6 @@
 const { test, expect } = require("@playwright/test");
 const fs = require("node:fs");
+const { createServer } = require("node:http");
 const path = require("node:path");
 const AxeBuilder = require("@axe-core/playwright").default;
 
@@ -27,7 +28,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   page.on("response", response => {
     const pathname = new URL(response.url()).pathname;
     const file = pathname.split("/").pop();
-    if (["index.html", "styles.css", "experience.css", "app.js", "experience.js", "registrations.js", "catalogue-v0.5.json", "image-review-manifest.json", "legacy-hosted-image-manifest.json", "catalogue-image-index-v1.json", "v26-image-candidates.json", "registration-payload.schema.json", "mp-administrative-master-v1.json", "product-media-manifest-v1.json", "manifest.webmanifest", "icon.svg", "sw.js"].includes(file)) {
+    if (["index.html", "styles.css", "experience.css", "app.js", "experience.js", "registrations.js", "catalogue-v0.5.json", "image-review-manifest.json", "legacy-hosted-image-manifest.json", "catalogue-image-index-v1.json", "v26-image-candidates.json", "registration-payload.schema.json", "mp-administrative-master-v1.json", "product-media-manifest-v1.json", "product-image-manifest-v2.json", "registration-payload-v1.2.schema.json", "backend.js", "REGISTRATION-PRIVACY-NOTICE-STAGING.md", "manifest.webmanifest", "icon.svg", "sw.js"].includes(file)) {
       responses.set(file, response.status());
     }
   });
@@ -36,7 +37,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   await page.waitForLoadState("networkidle");
 
   const health = await page.evaluate(async () => {
-    const files = ["./index.html", "./styles.css", "./experience.css", "./app.js", "./experience.js", "./registrations.js", "./catalogue-v0.5.json", "./image-review-manifest.json", "./legacy-hosted-image-manifest.json", "./catalogue-image-index-v1.json", "./v26-image-candidates.json", "./product-media-manifest-v1.json", "./registration-payload.schema.json", "./mp-administrative-master-v1.json", "./manifest.webmanifest", "./icon.svg", "./sw.js"];
+    const files = ["./index.html", "./styles.css", "./experience.css", "./app.js", "./experience.js", "./registrations.js", "./catalogue-v0.5.json", "./image-review-manifest.json", "./legacy-hosted-image-manifest.json", "./catalogue-image-index-v1.json", "./v26-image-candidates.json", "./product-media-manifest-v1.json", "./product-image-manifest-v2.json", "./registration-payload-v1.2.schema.json", "./backend.js", "./REGISTRATION-PRIVACY-NOTICE-STAGING.md", "./registration-payload.schema.json", "./mp-administrative-master-v1.json", "./manifest.webmanifest", "./icon.svg", "./sw.js"];
     const assets = await Promise.all(files.map(async file => {
       try {
         const response = await fetch(file, { cache: "no-store" });
@@ -57,6 +58,10 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
     const registrationSchema = await registrationSchemaResponse.json();
     const mpMasterResponse = await fetch("./mp-administrative-master-v1.json", { cache: "no-store" });
     const mpMaster = await mpMasterResponse.json();
+    const productImageResponse = await fetch("./product-image-manifest-v2.json", { cache:"no-store" });
+    const productImages = await productImageResponse.json();
+    const backendPayloadSchemaResponse = await fetch("./registration-payload-v1.2.schema.json", { cache:"no-store" });
+    const backendPayloadSchema = await backendPayloadSchemaResponse.json();
     const districtCodes = (mpMaster.districts || []).map(item => item.code);
     const blockCodes = (mpMaster.blocks || []).map(item => item.code);
     const subdistrictCodes = (mpMaster.subdistricts || []).map(item => item.code);
@@ -76,6 +81,17 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
       imageReview: { status:imageReviewResponse.status, count:imageReview.assets?.length },
       legacyImages: { status: legacyResponse.status, count: legacy.assets?.length, uniqueSkus: new Set((legacy.assets || []).map(asset => asset.sku)).size, catalogueMatches: legacy.summary?.exact_matches_to_marketplace_catalogue, unmatched: legacy.summary?.unmatched_legacy_skus, allFilesHosted: legacy.assets?.every(asset => !!asset.github_repo_path || (asset.image_display_status === "GENERATED_CATEGORY_ILLUSTRATION_UNDECODABLE_SOURCE" && !!asset.original_image_path)) },
       registrationSchema: { status: registrationSchemaResponse.status, version: registrationSchema.properties?.schema_version?.const, applicationTypes: registrationSchema.properties?.application_type?.enum, roleRules: registrationSchema.allOf?.length },
+      stagingPayloadSchema: { status: backendPayloadSchemaResponse.status, version: backendPayloadSchema.properties?.schema_version?.const, applicationTypes: backendPayloadSchema.properties?.application_type?.enum },
+      productImageManifest: {
+        status:productImageResponse.status,
+        total:productImages.records?.length,
+        exact:productImages.records?.filter(record=>record.image_kind==="EXACT_SKU_PHOTO_PREVIEW").length,
+        concepts:productImages.records?.filter(record=>record.image_kind==="AI_CONCEPT").length,
+        pending:productImages.records?.filter(record=>record.image_kind==="NONE").length,
+        uniquePaths:new Set((productImages.records||[]).filter(record=>record.image&&record.image.repository_path).map(record=>record.image.repository_path)).size,
+        duplicatePaths:(productImages.records||[]).filter(record=>record.image&&record.image.repository_path).length-new Set((productImages.records||[]).filter(record=>record.image&&record.image.repository_path).map(record=>record.image.repository_path)).size,
+        frame:productImages.policy?.image_frame
+      },
       administrativeMaster: { status: mpMasterResponse.status, version: mpMaster.schema_version, stateCode: mpMaster.state?.code, districts: mpMaster.districts?.length, uniqueDistricts: new Set(districtCodes).size, blocks: mpMaster.blocks?.length, uniqueBlocks: new Set(blockCodes).size, subdistricts: mpMaster.subdistricts?.length, uniqueSubdistricts: new Set(subdistrictCodes).size, mappedDistricts, sourceDate: mpMaster.snapshot?.source_date },
       serviceWorkerSupported: "serviceWorker" in navigator
     };
@@ -90,6 +106,8 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   expect(health.imageReview).toEqual({ status: 200, count: 28 });
   expect(health.legacyImages).toEqual({ status: 200, count: 584, uniqueSkus: 584, catalogueMatches: 579, unmatched: 5, allFilesHosted: true });
   expect(health.registrationSchema).toEqual({ status: 200, version: "gramsetu-registration/1.1", applicationTypes: ["PRODUCER","SELLER","PARTNER","DELIVERY","FRANCHISE"], roleRules: 5 });
+  expect(health.stagingPayloadSchema).toEqual({ status:200, version:"gramsetu-registration/1.2", applicationTypes:["PRODUCER","SELLER","PARTNER","DELIVERY","FRANCHISE"] });
+  expect(health.productImageManifest).toEqual({status:200,total:1196,exact:66,concepts:1,pending:1129,uniquePaths:66,duplicatePaths:0,frame:{width:720,height:540,aspect_ratio:"4:3",format:"WebP",fit:"contain"}});
   expect(health.administrativeMaster).toEqual({ status:200, version:"gramsetu-mp-administrative-master/1.0", stateCode:"23", districts:55, uniqueDistricts:55, blocks:313, uniqueBlocks:313, subdistricts:445, uniqueSubdistricts:445, mappedDistricts:55, sourceDate:"07Dec2026" });
   expect(health.serviceWorkerSupported).toBeTruthy();
 
@@ -603,22 +621,20 @@ test("V2.6 candidates appear in Operations with explicit decisions and working p
   await expect(page.locator(".gs-modal")).toContainText("48024111745");
 });
 
-test("product cards use a generated illustration instead of a broken image when all sources fail", async ({ page }) => {
+test("an exact product image failure falls back to pending, never a generic illustration", async ({ page }) => {
   await openApp(page);
-  await page.evaluate(()=>{location.hash="#/browse/arts-crafts";});
-  const image=page.locator(".product-art .gs-product-photo").first();
+  await page.evaluate(()=>{location.hash="#/product/CRAFT-0018";});
+  await page.waitForLoadState("networkidle");
+  const art=page.locator('.product-art[data-product-id="CRAFT-0018"]').first();
+  const image=art.locator("img.gs-product-photo");
+  await expect(art).toBeVisible();
+  await expect.poll(()=>image.count(),{timeout:15000}).toBe(1);
   await expect(image).toBeVisible();
-  await image.evaluate(node=>{
-    node.loading="eager";
-    node.scrollIntoView({block:"center"});
-    node.setAttribute("data-image-fallback-index","999");
-    node.src="data:image/png;base64,not-a-valid-image";
-  });
-  await expect.poll(()=>image.evaluate(node=>({
-    illustration:(node.currentSrc||node.src).startsWith("data:image/svg+xml"),
-    width:node.naturalWidth,complete:node.complete
-  }))).toMatchObject({illustration:true,complete:true});
-  await expect.poll(()=>image.evaluate(node=>node.naturalWidth)).toBeGreaterThan(0);
+  await image.evaluate(node=>{node.src="data:image/png;base64,not-a-valid-image";});
+  await expect(art).toHaveClass(/gs-product-image-pending/);
+  await expect(art.locator("img.gs-product-photo")).toHaveCount(0);
+  await expect(art.locator("svg")).toHaveCount(0);
+  await expect(art.locator("..").locator(".gs-product-image-status")).toContainText("तस्वीर उपलब्ध नहीं");
 });
 
 test("all public, legacy, QA and V2.6 image assets are reachable and browser-decodable", async ({ page }) => {
@@ -762,64 +778,23 @@ test("all quarantined originals remain audit-only and every fallback retains dis
   expect(audit.missingProducts).toBe(0);
 });
 
-test("SKU-pending artwork is deterministic and visually distinct per catalogue record", async ({ page }) => {
+test("SKU-pending products show no guessed/category artwork and carry an honest pending state", async ({ page }) => {
   await openApp(page);
-  // Use a product without a clean related source to verify its text-free generated visual.
   await page.evaluate(() => { location.hash = "#/product/MP-0023"; });
-  await expect(page.locator(".product-detail-art")).toBeVisible();
-  await page.waitForLoadState("networkidle");
-
-  const audit = await page.locator("#app-main .product-art[data-product-id]").evaluateAll(nodes => {
-    const cards = nodes.map(node => {
-      const image = node.querySelector("img.gs-product-photo");
-      const src = image && (image.getAttribute("src") || image.currentSrc || image.src);
-      let visualSignature = "";
-      if (src && src.startsWith("data:image/svg+xml")) {
-        const encoded = src.slice(src.indexOf(",") + 1);
-        const svgText = decodeURIComponent(encoded);
-        const svg = new DOMParser().parseFromString(svgText, "image/svg+xml");
-        const artwork = svg.querySelector("g");
-        if (artwork) {
-          const circles = Array.from(artwork.querySelectorAll("circle")).map(el => [
-            el.getAttribute("r"), el.getAttribute("cx"), el.getAttribute("cy"),
-            el.getAttribute("stroke-dasharray"), el.getAttribute("stroke"), el.getAttribute("fill")
-          ].join(":"));
-          const paths = Array.from(artwork.querySelectorAll("path")).map(el => [
-            el.getAttribute("d"), el.getAttribute("fill"), el.getAttribute("stroke")
-          ].join(":"));
-          // Compare non-text artwork geometry and visual treatment, not only the
-          // complete SVG URL (which can differ merely because product text differs).
-          visualSignature = [
-            artwork.getAttribute("transform") || "",
-            circles.join(";"),
-            paths.join(";")
-          ].join("|");
-        }
-      }
-      return {
-        id: node.getAttribute("data-product-id"),
-        type: image && image.getAttribute("data-image-current-type"),
-        src,
-        visualSignature,
-        overlayCount:node.querySelectorAll(".gs-photo-preview-label,.gs-image-reference-label,.art-label,.ref-label").length,
-        hasGraphicText:!!(src&&src.startsWith("data:image/svg+xml")&&/<text[\s>]/i.test(decodeURIComponent(src.slice(src.indexOf(",")+1))))
-      };
-    });
-    const pending = cards.filter(card => card.type === "GENERATED_CATEGORY_ILLUSTRATION");
-    const signatures = pending.map(card => card.visualSignature);
-    return {
-      pending,
-      duplicateVisuals: signatures.filter((signature, index) => !signature || signatures.indexOf(signature) !== index),
-      imageOverlays:pending.filter(card=>card.overlayCount>0).map(card=>card.id),
-      graphicText:pending.filter(card=>card.hasGraphicText).map(card=>card.id)
-    };
-  });
-
-  expect(audit.pending.length).toBeGreaterThan(0);
-  expect(audit.duplicateVisuals, "SKU-pending artwork must vary in non-text geometry/treatment per catalogue record").toEqual([]);
-  expect(audit.imageOverlays).toEqual([]);
-  expect(audit.graphicText).toEqual([]);
-  expect(audit.pending.every(card => card.src && card.src.startsWith("data:image/svg+xml"))).toBe(true);
+  const frame = page.locator(".product-detail-art");
+  await expect(frame).toBeVisible();
+  await expect(frame).toHaveClass(/gs-product-image-pending/);
+  await expect(frame.locator("img.gs-product-photo,svg")).toHaveCount(0);
+  const state = await frame.evaluate(node => ({
+    imageKind: node.getAttribute("data-image-kind"),
+    imageStatus: node.getAttribute("data-image-status"),
+    matchType: node.getAttribute("data-image-match-type"),
+    nextStatus: node.nextElementSibling && node.nextElementSibling.textContent
+  }));
+  expect(state.imageKind).toBe("NONE");
+  expect(state.imageStatus).toBe("IMAGE_PENDING");
+  expect(state.matchType).toBe("IMAGE_PENDING");
+  expect(state.nextStatus).toContain("इस उत्पाद की सही तस्वीर");
 });
 
 test("Neon media manifest maps the stored concept only to its exact product ID", async ({ page }) => {
@@ -840,7 +815,7 @@ test("Neon media manifest maps the stored concept only to its exact product ID",
   const card = page.locator('.product-art[data-product-id="MP-0005"]');
   await expect(card).toBeVisible();
   const image = card.locator("img.gs-product-photo");
-  await expect(image).toHaveAttribute("data-image-current-type", "GENERATED_CONCEPT");
+  await expect(image).toHaveAttribute("data-image-current-type", "AI_CONCEPT");
   await expect(image).toHaveAttribute("data-image-provenance", "AI_GENERATED_CONCEPT");
   const src = await image.getAttribute("src");
   expect(src).toBe(populated[0].image.url);
@@ -868,56 +843,40 @@ test("nine source-backed Hindi descriptions and evidence links are joined by exa
   await expect(links.first()).toHaveAttribute("href", /^https:\/\//);
 });
 
-test("consumer listings show clean product-only images and Hindi product copy", async ({ page }) => {
+test("consumer product cards use exact-SKU photos or honest pending states only", async ({ page }) => {
   await openApp(page);
+  const manifest=await page.evaluate(async()=>fetch("./product-image-manifest-v2.json",{cache:"no-store"}).then(r=>r.json()));
+  expect(manifest.summary).toMatchObject({total_products:1196,exact_sku_image_sources:66,ai_generated_concepts:1,image_pending:1129,unique_exact_source_paths:66,duplicate_exact_source_paths:0,normalized_webp_binaries:66,manually_held_exact_candidates:4});
+  expect(manifest.policy.cross_sku_or_category_reference_fallback).toBe(false);
   for (const division of ["village-origin","local-food","arts-crafts"]) {
-    await page.evaluate(division => { location.hash = "#/browse/" + division; }, division);
+    await page.evaluate(value=>{location.hash="#/browse/"+value;},division);
     await expect(page.locator(".product-grid")).toBeVisible();
     await page.waitForLoadState("networkidle");
-    const cards = await page.locator("#app-main .product-art[data-product-id]").evaluateAll(nodes => nodes.map(node => {
-      const card = node.closest(".product-card");
-      const image = node.querySelector("img.gs-product-photo");
-      const title = card && card.querySelector(".product-info h3");
-      const description = card && card.querySelector(".product-info p");
-      return {
-        id:node.getAttribute("data-product-id"),
-        image:!!image,
-        source:image && (image.getAttribute("src") || image.currentSrc || image.src),
-        alt:image && (image.getAttribute("alt") || ""),
-        title:title && title.textContent.trim(),
-        description:description && description.textContent.trim(),
-        overlayCount:node.querySelectorAll(".gs-photo-preview-label,.gs-image-reference-label,.art-label,.ref-label").length
-      };
+    const cards=await page.locator("#app-main .product-art[data-product-id]").evaluateAll(nodes=>nodes.map(node=>{
+      const card=node.closest(".product-card"), image=node.querySelector("img.gs-product-photo");
+      const status=node.nextElementSibling?.classList.contains("gs-product-image-status")?node.nextElementSibling:null;
+      const title=card&&card.querySelector(".product-info h3"), description=card&&card.querySelector(".product-info p");
+      const rect=node.getBoundingClientRect();
+      return {id:node.getAttribute("data-product-id"),kind:node.getAttribute("data-image-kind"),status:node.getAttribute("data-image-status"),match:node.getAttribute("data-image-match-type"),image:!!image,src:image&&(image.getAttribute("src")||""),sourceSku:image&&image.getAttribute("data-image-source-sku"),alt:image&&image.alt,title:title&&title.textContent.trim(),description:description&&description.textContent.trim(),statusText:status&&status.textContent.trim(),statusOutside:!status||!node.contains(status),ratio:rect.width/Math.max(1,rect.height),overlayCount:node.querySelectorAll(".gs-photo-preview-label,.gs-image-reference-label,.art-label,.ref-label").length};
     }));
-    expect(cards.length, division + " must show product cards").toBeGreaterThan(0);
-    expect(cards.filter(card => !card.image || !card.alt || !card.source).map(card => card.id)).toEqual([]);
-    expect(cards.filter(card => !/[\u0900-\u097F]/.test(card.title || "")).map(card => card.id)).toEqual([]);
-    expect(cards.filter(card => !/[\u0900-\u097F]/.test(card.description || "")).map(card => card.id)).toEqual([]);
-    expect(cards.filter(card => card.overlayCount > 0).map(card => card.id)).toEqual([]);
-    const decoded = await page.locator("#app-main img.gs-product-photo").evaluateAll(async images => {
-      for (const image of images) image.loading = "eager";
-      return Promise.all(images.map(async image => {
-        try { await image.decode(); return {ok:image.naturalWidth > 0,src:image.currentSrc || image.src}; }
-        catch (error) { return {ok:false,src:image.currentSrc || image.src,error:String(error)}; }
-      }));
+    expect(cards.length).toBeGreaterThan(0);
+    expect(cards.filter(card=>!/[\u0900-\u097F]/.test(card.title||"")).map(card=>card.id)).toEqual([]);
+    expect(cards.filter(card=>!/[\u0900-\u097F]/.test(card.description||"")).map(card=>card.id)).toEqual([]);
+    expect(cards.filter(card=>card.overlayCount>0||!card.statusOutside).map(card=>card.id)).toEqual([]);
+    expect(cards.filter(card=>card.image&&(!card.src||card.sourceSku!==card.id||!card.alt)).map(card=>card.id)).toEqual([]);
+    expect(cards.filter(card=>card.image&&!["EXACT_SKU_PHOTO_PREVIEW","AI_CONCEPT"].includes(card.kind)).map(card=>({id:card.id,kind:card.kind,match:card.match}))).toEqual([]);
+    expect(cards.filter(card=>!card.image&&card.kind==="NONE"&&(!card.statusText||!card.statusText.includes("सही तस्वीर"))).map(card=>card.id)).toEqual([]);
+    expect(cards.filter(card=>Math.abs(card.ratio-4/3)>0.03).map(card=>({id:card.id,ratio:card.ratio}))).toEqual([]);
+    const decoded=await page.locator("#app-main img.gs-product-photo").evaluateAll(async images=>{
+      for(const image of images)image.loading="eager";
+      return Promise.all(images.map(async image=>{try{await image.decode();return {ok:image.naturalWidth>0,sku:image.getAttribute("data-image-source-sku")};}catch(error){return {ok:false,sku:image.getAttribute("data-image-source-sku"),error:String(error)};}}));
     });
-    expect(decoded.filter(item => !item.ok), division + " images must all decode").toEqual([]);
+    expect(decoded.filter(item=>!item.ok)).toEqual([]);
   }
-  await page.evaluate(() => { location.hash = "#/"; });
-  const stage = page.locator("[data-gs-home-photo-stage]");
-  await expect(stage).toBeVisible();
-  await page.waitForFunction(() => {
-    const node = document.querySelector("[data-gs-home-photo-stage]");
-    return !!node && node.getAttribute("data-gs-photo-ready") === "true";
-  });
-  const stageAudit = await page.locator(".gs-photo-stage-tile").evaluateAll(nodes => nodes.map(node => ({
-    image:!!node.querySelector("img"),
-    overlayCount:node.querySelectorAll("span,small,em,.gs-photo-preview-label").length,
-    alt:node.querySelector("img") && node.querySelector("img").alt
-  })));
-  expect(stageAudit).toHaveLength(3);
-  expect(stageAudit.filter(item => !item.image || item.overlayCount > 0 || !item.alt)).toEqual([]);
+  await page.evaluate(()=>{location.hash="#/";});
+  await expect(page.locator("[data-gs-home-photo-stage]")).toBeVisible();
 });
+
 const WORKSPACE_PAGES = {
   customer: ["overview", "orders", "wishlist", "addresses", "support"],
   producer: ["overview", "profile", "application", "products", "orders", "settlements", "verification"],
@@ -929,148 +888,153 @@ const WORKSPACE_PAGES = {
 
 
 
-test("MP-0005 AI concept image has visible non-seller disclosure and stays CONCEPT_ONLY", async ({ page }) => {
+test("MP-0005 AI concept is exact-ID only and disclosure remains outside the image", async ({ page }) => {
   await openApp(page);
-  await page.evaluate(() => { location.hash = "#/product/MP-0005"; });
-  const art = page.locator('.product-art[data-product-id="MP-0005"]').first();
+  await page.evaluate(()=>{location.hash="#/product/MP-0005";});
+  const art=page.locator('.product-art[data-product-id="MP-0005"]').first();
   await expect(art).toBeVisible();
-  const disclosure = art.locator(".gs-generated-concept-disclosure");
+  const disclosure=page.locator('.gs-product-image-status[data-product-id="MP-0005"]');
   await expect(disclosure).toBeVisible();
   await expect(disclosure).toContainText("AI-निर्मित अवधारणा");
-  await expect(disclosure).toContainText("विक्रेता/लॉट फोटो नहीं");
-  const audit = await art.evaluate(node => ({
-    matchType:node.getAttribute("data-image-match-type"),
-    provenance:node.querySelector("img.gs-product-photo")?.getAttribute("data-image-provenance"),
-    label:node.querySelector(".gs-generated-concept-disclosure")?.textContent?.trim()
-  }));
-  expect(audit.matchType).toBe("GENERATED_CONCEPT");
-  expect(audit.provenance).toBe("AI_GENERATED_CONCEPT");
-  expect(audit.label).toContain("विक्रेता/लॉट फोटो नहीं");
-  const manifest = await page.evaluate(async () => {
-    const response = await fetch("./product-media-manifest-v1.json", {cache:"no-store"});
-    if (!response.ok) throw new Error("Product media manifest unavailable");
-    const data = await response.json();
-    return (data.records || []).find(record => record.product_id === "MP-0005");
-  });
-  expect(manifest?.image?.provenance).toBe("AI_GENERATED_CONCEPT");
-  expect(manifest?.image?.product_match_status).toBe("CONCEPT_ONLY");
-  expect(manifest?.image?.published_at).toBeNull();
+  const audit=await art.evaluate(node=>({kind:node.getAttribute("data-image-kind"),match:node.getAttribute("data-image-match-type"),provenance:node.querySelector("img.gs-product-photo")?.getAttribute("data-image-provenance"),disclosureInside:!!node.querySelector(".gs-product-image-status")}));
+  expect(audit).toEqual({kind:"AI_CONCEPT",match:"AI_CONCEPT",provenance:"AI_GENERATED_CONCEPT",disclosureInside:false});
+  const manifest=await page.evaluate(async()=>fetch("./product-media-manifest-v1.json",{cache:"no-store"}).then(r=>r.json()));
+  const record=manifest.records.find(value=>value.product_id==="MP-0005");
+  expect(record.image.provenance).toBe("AI_GENERATED_CONCEPT");
+  expect(record.image.product_match_status).toBe("CONCEPT_ONLY");
+  expect(record.image.published_at).toBeNull();
 });
 
-test("catalogue images follow product-name matches and display cleanly with Hindi copy", async ({ page }) => {
-  test.setTimeout(180000);
+test("product image manifest v2 is exact-SKU only, unique and fixed to a 4:3 frame", async ({ page }) => {
   await openApp(page);
-  const audit = await page.evaluate(async () => {
-    const [imageResponse,catalogueResponse] = await Promise.all([
-      fetch("./catalogue-image-index-v1.json",{cache:"no-store"}),
-      fetch("./catalogue-v0.5.json",{cache:"no-store"})
-    ]);
-    if (!imageResponse.ok || !catalogueResponse.ok) throw new Error("Catalogue manifests could not be loaded");
-    const index = await imageResponse.json();
-    const catalogue = await catalogueResponse.json();
-    const products = (catalogue.records || []).filter(record => record.kind !== "service" && record.category_group !== "services");
-    const records = index.records || [];
+  const audit=await page.evaluate(async()=>{
+    const [manifestResponse,catalogueResponse]=await Promise.all([fetch("./product-image-manifest-v2.json",{cache:"no-store"}),fetch("./catalogue-v0.5.json",{cache:"no-store"})]);
+    if(!manifestResponse.ok||!catalogueResponse.ok)throw new Error("Product image manifest unavailable");
+    const manifest=await manifestResponse.json(), catalogue=await catalogueResponse.json(), records=manifest.records||[];
+    const urls=records.filter(record=>record.image&&record.image.repository_path).map(record=>record.image.repository_path);
     return {
-      summary:index.summary,
-      recordCount:records.length,
-      productCount:products.length,
-      typeCounts:records.reduce((counts,record)=>{counts[record.image_type]=(counts[record.image_type]||0)+1;return counts;},{}),
-      missing:records.filter(record => { const sources=Array.isArray(record.sources)&&record.sources.some(source=>source&&source.src); const generated=record.image_type==="GENERATED_CATEGORY_ILLUSTRATION"&&record.match_level==="NO_CLEAN_RELATED_IMAGE"; return !sources&&!generated; }).map(record => record.id),
-      invalidSources:records.flatMap(record => (record.sources || []).filter(source => !source.src || !["SKU_QA_PASS_PREVIEW","CATEGORY_REFERENCE"].includes(source.kind)).map(source => ({id:record.id,source}))),
-      sourcePaths:[...new Set(records.flatMap(record => (record.sources || []).map(source => source.src)).filter(Boolean))],
-      sourceQualityIssues:records.flatMap(record => (record.sources || []).filter(source => source.brand_qa !== "PASS" || source.product_form_qa !== "PASS" || source.visible_text_or_brand !== false).map(source => ({id:record.id,source}))),
-      exactSkuFilenameMismatches:records.filter(record => record.image_type === "SKU_QA_PASS_PREVIEW" && (record.sources || []).some(source => source.source_sku !== record.id || decodeURIComponent(String(source.src || "").split("/").pop().replace(/\.[^.]+$/, "")) !== record.id)).map(record => record.id),
-      crossGroupReferences:records.filter(record => record.image_type === "CATEGORY_REFERENCE" && (record.sources || []).some(source => { const sourceRecord = (catalogue.records || []).find(item => item.id === source.source_sku); return !sourceRecord || sourceRecord.category_group !== record.category_group; })).map(record => record.id),
-      missingSpecificMatchFeatures:records.filter(record => record.image_type === "CATEGORY_REFERENCE" && (record.sources || []).some(source => !Array.isArray(source.matched_features) || source.matched_features.length === 0)).map(record => record.id),
-      forbiddenVisualSourceIds:["KBR-01-014","KBR-01-033","CRAFT-0002","MP-0097","KBR-03-001","KBR-06-001","KBR-06-002","KBR-06-006","KBR-06-011","KBR-06-017","KBR-06-019","KBR-06-020","OPP-0092"],
-      forbiddenVisualSourceReferences:records.flatMap(record => (record.sources || []).filter(source => ["KBR-01-014","KBR-01-033","CRAFT-0002","MP-0097","KBR-03-001","KBR-06-001","KBR-06-002","KBR-06-006","KBR-06-011","KBR-06-017","KBR-06-019","KBR-06-020","OPP-0092"].includes(source.source_sku)).map(source => ({id:record.id,sourceSku:source.source_sku}))),
-      nonHindiNames:products.filter(record => !/[\u0900-\u097F]/.test(record.name_hi || "")).map(record => record.id),
-      nonHindiDescriptions:products.filter(record => !/[\u0900-\u097F]/.test(record.description_hi || "") || (record.description_hi || "").length < 70).map(record => record.id),
+      schema:manifest.schema_version,summary:manifest.summary,total:records.length,uniqueIds:new Set(records.map(record=>record.product_id)).size,
+      exact:records.filter(record=>record.image_kind==="EXACT_SKU_PHOTO_PREVIEW"),
+      concept:records.filter(record=>record.image_kind==="AI_CONCEPT"),pending:records.filter(record=>record.image_kind==="NONE"),
+      duplicatePaths:urls.length-new Set(urls).size,
+      invalidExact:records.filter(record=>record.image_kind==="EXACT_SKU_PHOTO_PREVIEW"&&(!record.image||record.image.source_product_id!==record.product_id||record.image.brand_qa!=="PASS"||record.image.product_form_qa!=="PASS"||record.image.visible_text_or_brand!==false||!record.image.repository_path)).map(record=>record.product_id),
+      categoryReferenceLeaks:records.filter(record=>record.image&&String(record.image.match_type||"").includes("CATEGORY_REFERENCE")).map(record=>record.product_id),
+      orange:records.filter(record=>["MP-0001","MP-0054"].includes(record.product_id)).map(record=>({id:record.product_id,kind:record.image_kind,sourceTitle:record.image&&record.image.source_title})),
+      excludedRecord:catalogue.records.find(record=>record.id==="MP-0030")
     };
   });
-  expect(audit.recordCount).toBe(1196);
-  expect(audit.productCount).toBe(1196);
-  const typeCounts = audit.typeCounts;
-  expect(audit.summary.exact_sku_visual_qa_images).toBe(typeCounts.SKU_QA_PASS_PREVIEW || 0);
-  expect(audit.summary.name_matched_reference_images).toBe(typeCounts.CATEGORY_REFERENCE || 0);
-  expect(audit.summary.same_category_reference_images).toBe(0);
-  expect(audit.summary.division_reference_images).toBe(0);
-  expect(audit.summary.products_with_image_candidates).toBe(1196);
-  expect(audit.summary.products_without_image_candidates).toBe(0);
-  expect(audit.summary.display_gate).toBe("NONE");
-  expect(audit.summary.visible_photo_overlay_text).toBe(false);
-  expect(audit.summary.generated_category_illustrations).toBe(typeCounts.GENERATED_CATEGORY_ILLUSTRATION || 0);
-  expect(audit.summary.public_products_with_photo_source).toBe((typeCounts.SKU_QA_PASS_PREVIEW || 0) + (typeCounts.CATEGORY_REFERENCE || 0));
-  expect(audit.summary.public_products_with_generated_illustration).toBe(typeCounts.GENERATED_CATEGORY_ILLUSTRATION || 0);
-  expect(audit.missing).toEqual([]);
-  expect(audit.invalidSources).toEqual([]);
-  expect(audit.sourceQualityIssues).toEqual([]);
-  expect(audit.exactSkuFilenameMismatches).toEqual([]);
-  expect(audit.crossGroupReferences).toEqual([]);
-  expect(audit.missingSpecificMatchFeatures).toEqual([]);
-  expect(audit.forbiddenVisualSourceReferences).toEqual([]);
-  expect(audit.nonHindiNames).toEqual([]);
-  expect(audit.nonHindiDescriptions).toEqual([]);
-  const failures = [];
-  for (let offset = 0; offset < audit.sourcePaths.length; offset += 16) {
-    await Promise.all(audit.sourcePaths.slice(offset,offset+16).map(async source => {
-      const url = new URL(source,page.url()).toString();
-      try {
-        const response = await page.request.head(url);
-        if (!response.ok()) failures.push({source,status:response.status()});
-      } catch (error) { failures.push({source,error:String(error)}); }
-    }));
+  expect(audit.schema).toBe("gramsetu-product-image-manifest/2.0");
+  expect(audit.total).toBe(1196); expect(audit.uniqueIds).toBe(1196);
+  expect(audit.exact).toHaveLength(66); expect(audit.concept).toHaveLength(1); expect(audit.pending).toHaveLength(1129);
+  expect(audit.duplicatePaths).toBe(0); expect(audit.invalidExact).toEqual([]); expect(audit.categoryReferenceLeaks).toEqual([]);
+  expect(audit.orange.find(record=>record.id==="MP-0001").kind).toBe("NONE");
+  expect(audit.orange.find(record=>record.id==="MP-0054").kind).toBe("NONE");
+  expect(audit.orange.find(record=>record.id==="MP-0054").sourceTitle).toBeNull();
+  expect(audit.excludedRecord).toBeTruthy();
+  const sources=audit.exact.map(record=>record.image.url), failures=[];
+  for(let offset=0;offset<sources.length;offset+=20){
+    const results=await Promise.all(sources.slice(offset,offset+20).map(async source=>{try{const response=await page.request.head(new URL(source,page.url()).toString());return {source,ok:response.ok(),status:response.status()};}catch(error){return {source,ok:false,error:String(error)};}}));
+    failures.push(...results.filter(result=>!result.ok));
   }
   expect(failures,JSON.stringify(failures.slice(0,30),null,2)).toEqual([]);
-  const decodeFailures = [];
-  for (const source of audit.sourcePaths) {
-    const result = await page.evaluate(async source => {
-      const image = new Image();
-      image.decoding = "async";
-      image.src = new URL(source,location.href).href;
-      try { await image.decode(); return {ok:image.naturalWidth > 0}; }
-      catch (error) { return {ok:false,error:String(error)}; }
-    },source);
-    if (!result.ok) decodeFailures.push({source,error:result.error});
-  }
-  expect(decodeFailures,JSON.stringify(decodeFailures,null,2)).toEqual([]);
 });
+
+async function readMarketplaceWorkerCacheName(page) {
+  const response = await page.request.get(new URL("./sw.js", page.url()).href);
+  expect(response.ok()).toBe(true);
+  const cacheName = (await response.text()).match(/^const CACHE="(gramsetu-ui-[^"]+)";/m)?.[1];
+  expect(cacheName, "published service worker declares its marketplace cache").toBeTruthy();
+  await expect.poll(() => page.evaluate(name => caches.has(name), cacheName)).toBe(true);
+  return cacheName;
+}
+
 test("storefront image renderer release rotates the service-worker cache and precaches the updated bundle", async ({ page }) => {
   await openApp(page);
   await page.waitForLoadState("networkidle");
   await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
-  const result=await page.evaluate(async()=>{
-    const cacheName="gramsetu-ui-v17-neon-media-manifest-offline";
+  const cacheName = await readMarketplaceWorkerCacheName(page);
+  const result=await page.evaluate(async cacheName=>{
     const registration=await navigator.serviceWorker.ready;
     const cache=await caches.open(cacheName);
     const experience=await cache.match("./experience.js");
     const source=experience?await experience.text():"";
-    const swResponse=await fetch("./sw.js",{cache:"no-store"});
-    const swText=swResponse.ok?await swResponse.text():"";
     return {
       active:!!registration.active,
       newCache:await caches.has(cacheName),
-      oldCache:await caches.has("gramsetu-ui-v15-product-image-hindi-catalogue") || await caches.has("gramsetu-ui-v14-storefront-image-rendering"),
+      oldCache:(await caches.keys()).some(name => name.startsWith("gramsetu-ui-") && name !== cacheName),
       experienceCached:!!experience,
-      rendererMarker:source.includes("GRAMSETU_STOREFRONT_IMAGE_RENDERER_V1_2026-12-16"),
-      serviceWorkerVersion:swText.includes('const CACHE="gramsetu-ui-v17-neon-media-manifest-offline";')
+      rendererMarker:source.includes("GRAMSETU_STOREFRONT_IMAGE_RENDERER_V1_2026-12-16")
     };
-  });
+  }, cacheName);
   expect(result).toEqual({
     active:true,
     newCache:true,
     oldCache:false,
     experienceCached:true,
-    rendererMarker:true,
-    serviceWorkerVersion:true
+    rendererMarker:true
   });
+});
+
+test("a new worker precaches the active build over a warm HTTP asset cache", async ({ page }) => {
+  const workerSource = fs.readFileSync(path.join(__dirname, "..", "sw.js"), "utf8");
+  let activeBuild = "candidate";
+  const server = createServer((request, response) => {
+    const url = new URL(request.url, "http://localhost");
+    if (url.pathname === "/marketplace/sw.js") {
+      response.writeHead(200, { "Content-Type": "text/javascript", "Cache-Control": "no-store" });
+      response.end(workerSource.replace(/const CACHE="[^"]+"/, `const CACHE="test-${activeBuild}"`));
+      return;
+    }
+    if (url.pathname === "/marketplace/support-triage-fixture.js") {
+      const modified = activeBuild === "candidate" ? "Fri, 18 Dec 2026 15:00:00 GMT" : "Fri, 18 Dec 2026 14:00:00 GMT";
+      if (Date.parse(request.headers["if-modified-since"]) >= Date.parse(modified)) {
+        response.writeHead(304).end();
+        return;
+      }
+      response.writeHead(200, {
+        "Content-Type": "text/javascript", "Cache-Control": "public, max-age=3600", "Last-Modified": modified
+      });
+      response.end(`// ${activeBuild} JavaScript\n`);
+      return;
+    }
+    const json = url.pathname.endsWith(".json");
+    response.writeHead(200, { "Content-Type": json ? "application/json" : "text/html" });
+    response.end(json ? "{}" : "<!doctype html><title>Marketplace cache fixture</title>");
+  });
+
+  await new Promise((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(0, "127.0.0.1", resolve);
+  });
+  try {
+    await page.goto(`http://127.0.0.1:${server.address().port}/marketplace/`);
+    const asset = "./support-triage-fixture.js";
+    expect(await page.evaluate(asset => fetch(asset).then(response => response.text()), asset))
+      .toContain("candidate JavaScript");
+
+    async function install(build) {
+      // Give both workers a distinct URL so the test exercises the asset cache independently.
+      await page.evaluate(build => navigator.serviceWorker.register(`./sw.js?build=${build}`), build);
+      await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller?.scriptURL || ""))
+        .toContain(`?build=${build}`);
+      await expect.poll(() => page.evaluate(() => caches.keys())).toEqual([`test-${build}`]);
+      return page.evaluate(async asset => (await caches.match(asset))?.text(), asset);
+    }
+
+    expect(await install("candidate")).toContain("candidate JavaScript");
+    activeBuild = "previous";
+    expect(await install("previous")).toContain("previous JavaScript");
+  } finally {
+    await page.close();
+    await new Promise(resolve => server.close(resolve));
+  }
 });
 
 test("mutable marketplace JSON manifests revalidate network-first and fall back offline", async ({ page }) => {
   await openApp(page);
   await page.waitForLoadState("networkidle");
   await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
-  const cacheName = "gramsetu-ui-v17-neon-media-manifest-offline";
+  const cacheName = await readMarketplaceWorkerCacheName(page);
   const manifestUrl = new URL("./catalogue-image-index-v1.json", page.url()).href;
 
   // Replace the real manifest cache entry with a deliberately stale response.
@@ -1135,6 +1099,7 @@ test("mutable marketplace JSON manifests revalidate network-first and fall back 
         "./catalogue-image-index-v1.json",
         "./image-review-manifest.json",
         "./product-media-manifest-v1.json",
+        "./product-image-manifest-v2.json",
         "./legacy-hosted-image-manifest.json",
         "./mp-administrative-master-v1.json",
         "./v26-image-candidates.json"
@@ -1155,14 +1120,15 @@ test("catalogue images are precached and remain available offline outside the ma
   await openApp(page);
   await page.waitForLoadState("networkidle");
   await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
-  const audit = await page.evaluate(async () => {
+  const cacheName = await readMarketplaceWorkerCacheName(page);
+  const audit = await page.evaluate(async cacheName => {
     const registration=await navigator.serviceWorker.ready;
     if(!registration.active)throw new Error("Marketplace service worker did not activate.");
     const indexResponse=await fetch("./catalogue-image-index-v1.json",{cache:"no-store"});
     const index=await indexResponse.json();
     const urls=[...new Set((index.records||[]).flatMap(record=>(record.sources||[]).map(source=>source.src)).filter(Boolean))]
       .map(source=>new URL(source,location.href).href);
-    const cache=await caches.open("gramsetu-ui-v17-neon-media-manifest-offline");
+    const cache=await caches.open(cacheName);
     const missing=[];
     for(const url of urls){if(!await cache.match(url))missing.push(url);}
     return {
@@ -1172,27 +1138,38 @@ test("catalogue images are precached and remain available offline outside the ma
       probe:urls[0],
       catalogueUrl:new URL("./catalogue-v0.5.json",location.href).href
     };
-  });
+  }, cacheName);
   expect(audit.total).toBeGreaterThan(0);
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
-  const reviewCacheCheck=await page.evaluate(async()=>{
+  const reviewCacheCheck=await page.evaluate(async cacheName=>{
     const manifest=await fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json());
-    const cache=await caches.open("gramsetu-ui-v17-neon-media-manifest-offline");
+    const cache=await caches.open(cacheName);
     const urls=(manifest.assets||[]).map(asset=>new URL(asset.file,location.href).href);
     const missing=[];
     for(const url of urls)if(!await cache.match(url))missing.push(url);
     return {total:urls.length,missing};
-  });
+  }, cacheName);
   expect(reviewCacheCheck.total).toBe(12);
   expect(reviewCacheCheck.missing).toEqual([]);
-  const mediaCacheCheck=await page.evaluate(async()=>{
+  const productImageCacheCheck=await page.evaluate(async cacheName=>{
+     const manifest=await fetch("./product-image-manifest-v2.json",{cache:"no-store"}).then(r=>r.json());
+     const records=(manifest.records||[]).filter(record=>record.image&&record.image.repository_path);
+     const urls=records.map(record=>new URL(record.image.url,location.href).href);
+     const cache=await caches.open(cacheName);
+     const missing=[];
+     for(const url of urls)if(!await cache.match(url))missing.push(url);
+     return {total:urls.length,missing};
+   }, cacheName);
+   expect(productImageCacheCheck.total).toBe(66);
+   expect(productImageCacheCheck.missing).toEqual([]);
+   const mediaCacheCheck=await page.evaluate(async cacheName=>{
     const manifest=await fetch("./product-media-manifest-v1.json",{cache:"no-store"}).then(response=>response.json());
     const records=(manifest.records||[]).filter(record=>record.image&&record.image.url);
-    const cache=await caches.open("gramsetu-ui-v17-neon-media-manifest-offline");
+    const cache=await caches.open(cacheName);
     const missing=[];
     for(const record of records)if(!await cache.match(record.image.url))missing.push(record.product_id);
     return {total:records.length,missing,first:records[0]||null};
-  });
+  }, cacheName);
   expect(mediaCacheCheck.total).toBe(1);
   expect(mediaCacheCheck.missing).toEqual([]);
   await page.context().setOffline(true);
@@ -1252,12 +1229,21 @@ test("all five public registration journeys use mobile-readable inputs and 44px 
   }
 });
 
-test("offline workspace navigation keeps cached catalogue and MP reference data usable", async ({ page }) => {
+test("offline workspace reload and navigation keep cached catalogue and MP reference data usable", async ({ page }) => {
   await openApp(page);
   await page.waitForLoadState("networkidle");
   await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
+  const cacheName = await readMarketplaceWorkerCacheName(page);
+  expect(await page.evaluate(async name => (await (await caches.open(name)).match("./backend.js"))?.ok, cacheName))
+    .toBe(true);
+  await page.evaluate(() => { location.hash = "#/workspace/partner/tasks"; });
+  await expect(page.locator("[data-gs-assisted-request]")).toBeVisible();
   await page.context().setOffline(true);
   try {
+    await page.reload({ waitUntil: "domcontentloaded" });
+    const requestPanel = page.locator("[data-gs-assisted-request]");
+    await expect(requestPanel.getByLabel("अनुरोध का प्रकार")).toBeEnabled();
+    await expect(requestPanel.getByRole("button", { name: "मसौदा देखें" })).toBeVisible();
     for (const [role, tab] of [
       ["customer", "cart"],
       ["producer", "profile"],
@@ -1394,14 +1380,14 @@ test("desktop and mobile layouts use the viewport efficiently without horizontal
         columns:getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length,
         headerHeight:Math.round(document.querySelector(".site-header").getBoundingClientRect().height),
         imageHeight:Math.round(document.querySelector(".product-art").getBoundingClientRect().height),
+        imageWidth:Math.round(document.querySelector(".product-art").getBoundingClientRect().width),
         cardWidth:Math.round(card.getBoundingClientRect().width),
         overflow:document.documentElement.scrollWidth > innerWidth
       };
     });
     expect(desktop.columns, "desktop grid columns at "+profile.width+"px").toBe(profile.columns);
     expect(desktop.headerHeight, "compact masthead at "+profile.width+"px").toBeLessThanOrEqual(115);
-    expect(desktop.imageHeight, "product image remains useful at "+profile.width+"px").toBeGreaterThanOrEqual(120);
-    expect(desktop.imageHeight, "product image remains bounded at "+profile.width+"px").toBeLessThanOrEqual(155);
+    expect(Math.abs(desktop.imageHeight-desktop.imageWidth*0.75), "4:3 product image frame at "+profile.width+"px").toBeLessThanOrEqual(2);
     expect(desktop.cardWidth, "product card remains readable at "+profile.width+"px").toBeGreaterThanOrEqual(180);
     expect(desktop.overflow, "no horizontal overflow at "+profile.width+"px").toBe(false);
   }
@@ -1412,11 +1398,12 @@ test("desktop and mobile layouts use the viewport efficiently without horizontal
       columns:getComputedStyle(document.querySelector(".product-grid")).gridTemplateColumns.trim().split(/\s+/).length,
       overflow:document.documentElement.scrollWidth > innerWidth,
       imageHeight:Math.round(document.querySelector(".product-art").getBoundingClientRect().height),
+      imageWidth:Math.round(document.querySelector(".product-art").getBoundingClientRect().width),
       searchVisible:getComputedStyle(document.querySelector(".site-header .header-search")).display!=="none"
     }));
     expect(mobile.columns, "two readable product columns at "+profile.width+"px").toBe(2);
     expect(mobile.overflow, "no horizontal overflow at "+profile.width+"px").toBe(false);
-    expect(mobile.imageHeight, "product image size at "+profile.width+"px").toBeGreaterThanOrEqual(108);
+    expect(Math.abs(mobile.imageHeight-mobile.imageWidth*0.75), "4:3 product image frame at "+profile.width+"px").toBeLessThanOrEqual(2);
     expect(mobile.searchVisible, "search remains visible at "+profile.width+"px").toBe(true);
   }
 });
@@ -1908,10 +1895,13 @@ test("GramSetu brand logo, approved palette and product photography appear on th
     await page.evaluate(id => { location.hash = "#/browse/" + id; }, division);
     await expect(page.locator(".page-shell .product-card").first()).toBeVisible();
     await expect(page.locator(".page-shell")).not.toContainText("undefined");
-    await expect(page.locator(".product-art.gs-has-product-photo .gs-product-photo").first(), division + " should show an exact SKU-matched GitHub preview").toBeVisible();
-    const image = page.locator(".product-art.gs-has-product-photo .gs-product-photo").first();
-    await image.scrollIntoViewIfNeeded();
-    await expect.poll(() => image.evaluate(node => node.naturalWidth)).toBeGreaterThan(0);
+    const firstArt=page.locator(".page-shell .product-art[data-product-id]").first();
+    await expect(firstArt).toBeVisible();
+    const firstImage=firstArt.locator("img.gs-product-photo");
+    const firstKind=await firstArt.getAttribute("data-image-kind");
+    expect(["EXACT_SKU_PHOTO_PREVIEW","AI_CONCEPT","NONE"]).toContain(firstKind);
+    if(firstKind==="NONE")await expect(firstArt.locator("..").locator(".gs-product-image-status")).toContainText("सही तस्वीर");
+    else {await expect(firstImage).toBeVisible();await expect.poll(()=>firstImage.evaluate(node=>node.naturalWidth)).toBeGreaterThan(0);}
   }
 });
 
@@ -2021,6 +2011,13 @@ async function fillRegistrationStep(form, step) {
     if (await control.getAttribute("name") === "pincode") {
       await control.fill("456001");
     } else if (tag === "select") {
+      const name = await control.getAttribute("name");
+      const isMpDistrict = await control.getAttribute("data-gs-mp-district");
+      const currentValue = await control.inputValue();
+      if (isMpDistrict && currentValue) continue;
+      if (["block_or_tehsil","subdistrict","requested_block","requested_subdistrict"].includes(name)) {
+        await expect.poll(async () => control.locator("option").count()).toBeGreaterThan(1);
+      }
       await control.selectOption({ index: 1 });
     } else if (tag === "textarea") {
       await control.fill("डेमो विवरण: वास्तविक आवेदन डेटा नहीं");
@@ -2034,6 +2031,13 @@ async function fillRegistrationStep(form, step) {
       await control.fill("डेमो आवेदक");
     }
   }
+}
+
+async function advanceRegistrationStep(form, step) {
+  await expect(form).toHaveAttribute("data-current-step", String(step));
+  await fillRegistrationStep(form, step);
+  await form.locator("[data-gs-reg-next]").click();
+  await expect(form).toHaveAttribute("data-current-step", String(step + 1));
 }
 
 async function completeRegistration(page, type, route) {
@@ -2104,12 +2108,542 @@ test("join hub exposes five independent registration links and each public route
   await expect(page.locator(".site-header")).not.toContainText("undefined");
 });
 
+test("Neon discovery catalogue is anonymous read-only, staged-only, and fails back to GitHub", async ({ page }) => {
+  await openApp(page);
+  const [backendSource, experienceSource] = await page.evaluate(async () => {
+    const [backendResponse, experienceResponse] = await Promise.all([
+      fetch("./backend.js", { cache: "no-store" }),
+      fetch("./experience.js", { cache: "no-store" })
+    ]);
+    if (!backendResponse.ok || !experienceResponse.ok) throw new Error("Staging data modules failed to load.");
+    return [await backendResponse.text(), await experienceResponse.text()];
+  });
+
+  expect(backendSource).toContain("allowAnonymous: true");
+  expect(backendSource).toContain('from("public_discovery_catalogue")');
+  expect(backendSource).toContain(".range(offset, end)");
+  expect(backendSource).toContain("NOT_VERIFIED");
+  expect(backendSource).toContain("DISCOVERY_ONLY");
+  expect(backendSource).toContain("NOT_PUBLISHED");
+  expect(backendSource).toContain("NO_AUTHORISED_OFFER");
+  expect(backendSource).toContain("NOT_RECORDED");
+  expect(backendSource).toContain("NOT_ORDERABLE");
+
+  expect(experienceSource).toContain("listPublicDiscoveryCatalogue()");
+  expect(experienceSource).toContain("NEON_DEV_PUBLIC_DISCOVERY");
+  expect(experienceSource).toContain("STATIC_GITHUB_FALLBACK");
+  expect(experienceSource).toContain("NEON_DISCOVERY_SOURCE_SET_INCOMPLETE");
+
+  const enabledOnLoopback = await page.evaluate(async () => {
+    const backend = await import("./backend.js");
+    return backend.isBackendStagingEnabled();
+  });
+  expect(enabledOnLoopback).toBe(false);
+
+  const network = [];
+  page.on("request", request => {
+    if (request.url().includes("neonauth") || request.url().includes("apirest") ||
+        request.url().includes("esm.sh/@neon/neon-js")) network.push(request.url());
+  });
+  await page.reload();
+  await expect(page.locator(".site-header")).toBeVisible();
+  expect(network).toHaveLength(0);
+});
+
+test("Operations reviewer inbox is staging-only and delegates all decisions to role-gated RPCs", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/ops/verification"; });
+  await expect(page.locator('.gs-ops-page[data-ops-page="verification"]')).toBeVisible();
+  await expect(page.locator('[data-testid="staging-review-queue"]')).toHaveCount(0);
+
+  const [backendSource, experienceSource] = await page.evaluate(async () => {
+    const [backendResponse, experienceResponse] = await Promise.all([
+      fetch("./backend.js", { cache: "no-store" }),
+      fetch("./experience.js", { cache: "no-store" })
+    ]);
+    if (!backendResponse.ok || !experienceResponse.ok) throw new Error("Reviewer modules failed to load.");
+    return [await backendResponse.text(), await experienceResponse.text()];
+  });
+
+  expect(backendSource).toContain('rpc("list_registration_review_queue"');
+  expect(backendSource).toContain('rpc("review_registration"');
+  expect(backendSource).toContain("export async function listRegistrationReviewQueueStaging");
+  expect(backendSource).toContain("export async function reviewRegistrationStaging");
+  expect(experienceSource).toContain("renderStagingReviewPanel");
+  expect(experienceSource).toContain("REVIEWER_REQUIRED");
+  expect(experienceSource).toContain("ops-review-approved-in-principle");
+  expect(experienceSource).toContain("reviewerActionKey");
+  expect(backendSource).not.toMatch(/from\(["']registration_review_events["']\)\.insert/);
+  expect(backendSource).not.toMatch(/from\(["']registration_intakes["']\)\.update/);
+
+  const [enabled,requests] = await page.evaluate(async () => {
+    const module = await import("./backend.js");
+    const requests = performance.getEntriesByType("resource").map(entry => entry.name)
+      .filter(url => url.includes("neonauth") || url.includes("apirest") || url.includes("esm.sh/@neon/neon-js"));
+    return [module.isBackendStagingEnabled(), requests];
+  });
+  expect(enabled).toBe(false);
+  expect(requests).toHaveLength(0);
+  await expect(page.locator('[data-testid="staging-review-queue"]')).toHaveCount(0);
+});
+
+test("Neon staging Auth uses native Better Auth email-verification semantics", async ({ page }) => {
+  await openApp(page);
+  const source = await page.evaluate(async () => {
+    const response = await fetch("./backend.js", { cache: "no-store" });
+    if (!response.ok) throw new Error("backend.js HTTP " + response.status);
+    return response.text();
+  });
+  expect(source).toContain('const SDK_URL = "https://esm.sh/@neon/neon-js@0.10.3";');
+  expect(source).not.toContain("@neon/neon-js@0.10.3/supabase");
+  expect(source).toContain("client.auth.signUp.email({");
+  expect(source).toContain("client.auth.signIn.email({");
+  expect(source).toContain("client.auth.emailOtp.verifyEmail({");
+  expect(source).toContain("data.user && data.session");
+  expect(source).toContain("https://gramsetu-marketplace-preview-manish91082-1603.vercel.app");
+  expect(source).not.toContain("client.auth.verifyOtp({");
+});
+
+
+
+test("public application waits for the official MP master and populates Ujjain block choices", async ({ page }) => {
+  let releaseMaster;
+  const masterGate = new Promise(resolve => { releaseMaster = resolve; });
+  await page.route("**/mp-administrative-master-v1.json", async route => {
+    await masterGate;
+    await route.continue();
+  });
+  const form = page.locator('form[data-gs-registration="partner"]');
+  try {
+    await page.goto("./#/apply/partner", { waitUntil: "domcontentloaded" });
+    await expect(page.locator('[data-testid="registration-master-loading"]')).toBeVisible();
+    await expect(form).toHaveCount(0);
+  } finally {
+    releaseMaster();
+  }
+
+  await expect(form).toBeVisible({ timeout:15000 });
+  await advanceRegistrationStep(form, 1);
+  await advanceRegistrationStep(form, 2);
+  await expect(form).toHaveAttribute("data-current-step", "3");
+  const district = form.locator('[name="district"]');
+  await expect(district).toHaveValue("Ujjain");
+  const blocks = form.locator('[name="block_or_tehsil"]');
+  await expect(blocks.locator("option")).toHaveCount(7);
+  for (const blockName of ["Badnagar","Ghatiya","Khacharod","Mahidpur","Tarana","Ujjain"]) {
+    await expect(blocks.locator('option[value="' + blockName + '"]')).toHaveCount(1);
+  }
+  await blocks.selectOption("Ghatiya");
+  await expect(blocks).toHaveValue("Ghatiya");
+  await form.locator('[name="subdistrict"]').selectOption({index:1});
+});
+
+for (const [kind, fieldName, applyLabel] of [
+  ["producer", "product_examples", "उदाहरण में जोड़ें"],
+  ["seller", "seller_capacity_summary", "विवरण में जोड़ें"],
+  ["partner", "capacity_notes", "विवरण में जोड़ें"],
+  ["franchise", "capacity_notes", "विवरण में जोड़ें"],
+]) {
+  test(`staging ${kind} adds only reviewed on-device Hindi transcript to the draft`, async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__gsRegistrationDraftTestScope = "voice-draft-test";
+      window.__gsRegistrationDraftTestEmail = "voice@example.invalid";
+      window.SpeechRecognition = class {
+        static async available(options) {
+          window.voiceAvailabilityQuery = options;
+          return window.voicePackReady ? "available" : "downloadable";
+        }
+        get processLocally() { return this.local; }
+        set processLocally(value) { this.local = value; }
+        start() {
+          window.voiceRecognizer = this;
+          window.voiceAttempts = (window.voiceAttempts || 0) + 1;
+        }
+        abort() { this.aborted = true; }
+      };
+    });
+
+    await page.goto(`./?gs_backend=staging#/apply/${kind}`);
+    const form = page.locator(`form[data-gs-registration="${kind}"]`);
+    await page.locator("[data-gs-demo-fill-all]").click();
+    await form.locator("[data-gs-reg-next]").click();
+    await form.locator("[data-gs-reg-next]").click();
+    await form.locator("[data-gs-reg-next]").click();
+    await expect(form).toHaveAttribute("data-current-step", "4");
+    const examples = form.locator(`[name="${fieldName}"]`);
+    const panel = form.locator("[data-gs-reg-voice]");
+    const transcript = panel.locator("textarea");
+    const start = panel.getByRole("button", { name: "हिंदी में बोलें" });
+
+    await examples.fill("काल्पनिक मूल उदाहरण");
+    await start.click();
+    await expect(panel.getByRole("status")).toContainText("भाषा पैक");
+    expect(await page.evaluate(() => window.voiceRecognizer)).toBeUndefined();
+    await expect(examples).toHaveValue("काल्पनिक मूल उदाहरण");
+
+    await page.evaluate(() => { window.voicePackReady = true; });
+    await start.click();
+    await expect.poll(() => page.evaluate(() => ({
+      local: window.voiceRecognizer?.processLocally,
+      lang: window.voiceRecognizer?.lang,
+      check: window.voiceAvailabilityQuery,
+    }))).toEqual({ local: true, lang: "hi-IN", check: { langs: ["hi-IN"], processLocally: true } });
+    await page.evaluate(() => {
+      window.voiceRecognizer.onresult({ resultIndex: 0, results: [[{ transcript: "असमीक्षित परीक्षण बुनाई" }]] });
+      window.voiceRecognizer.onend();
+    });
+    await expect(transcript).toHaveValue("असमीक्षित परीक्षण बुनाई");
+    await expect(examples).toHaveValue("काल्पनिक मूल उदाहरण");
+    await expect.poll(() => page.evaluate(() => JSON.stringify(localStorage).includes("असमीक्षित"))).toBe(false);
+    await transcript.fill("सुधारा हुआ बुनाई उदाहरण");
+    await panel.getByRole("button", { name: applyLabel }).click();
+    await expect(examples).toHaveValue("काल्पनिक मूल उदाहरण\nसुधारा हुआ बुनाई उदाहरण");
+    await expect(examples).toBeFocused();
+    await expect(transcript).toBeHidden();
+
+    await start.click();
+    await expect.poll(() => page.evaluate(() => window.voiceAttempts)).toBe(2);
+    await form.locator("[data-gs-reg-prev]").click();
+    await expect(form).toHaveAttribute("data-current-step", "3");
+    await page.evaluate(() => {
+      window.voiceRecognizer.onresult({ resultIndex: 0, results: [[{ transcript: "देर से आया टेक्स्ट" }]] });
+    });
+    expect(await page.evaluate(() => window.voiceRecognizer.aborted)).toBe(true);
+    await expect(examples).toHaveValue("काल्पनिक मूल उदाहरण\nसुधारा हुआ बुनाई उदाहरण");
+
+    await form.locator("[data-gs-reg-next]").click();
+    await start.click();
+    await expect.poll(() => page.evaluate(() => window.voiceAttempts)).toBe(3);
+    await page.evaluate(() => {
+      window.__gsRegistrationDraftTestScope = "second-voice-draft-user";
+      window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
+      window.voiceRecognizer.onresult({ resultIndex: 0, results: [[{ transcript: "पिछले खाते की आवाज़" }]] });
+    });
+    expect(await page.evaluate(() => window.voiceRecognizer.aborted)).toBe(true);
+    await expect(transcript).toHaveValue("");
+    await expect(transcript).toBeHidden();
+  });
+
+  test(`staging ${kind} photo OCR stays local and adds only reviewed text`, async ({ page }) => {
+    test.setTimeout(90000);
+    await page.addInitScript(() => {
+      window.__gsRegistrationDraftTestScope = "photo-draft-test";
+      window.__gsRegistrationDraftTestEmail = "photo@example.invalid";
+    });
+    await page.goto(`./?gs_backend=staging#/apply/${kind}`);
+    const form = page.locator(`form[data-gs-registration="${kind}"]`);
+    await page.locator("[data-gs-demo-fill-all]").click();
+    for (let step = 0; step < 3; step++) await form.locator("[data-gs-reg-next]").click();
+    await expect(form).toHaveAttribute("data-current-step", "4");
+
+    const examples = form.locator(`[name="${fieldName}"]`);
+    const panel = form.locator("[data-gs-reg-voice]");
+    const requests = [];
+    const origin = new URL(page.url()).origin;
+    page.on("request", request => requests.push(request));
+    await examples.fill("काल्पनिक मूल उदाहरण");
+    await panel.locator("input[type=file]").setInputFiles(path.join(__dirname, "fixtures", "synthetic-hindi-producer.png"));
+    await panel.getByRole("button", { name: "इस डिवाइस पर फोटो पढ़ें" }).click();
+    const transcript = panel.locator("textarea");
+    await expect(transcript).toHaveValue(/प्राणपुर/, { timeout: 40000 });
+    await expect(examples).toHaveValue("काल्पनिक मूल उदाहरण");
+    expect(requests.some(request => request.url().includes("/ocr/worker.min.js"))).toBe(true);
+    expect(requests.filter(request => request.method() !== "GET" || !request.url().startsWith(origin + "/"))
+      .filter(request => !request.url().startsWith("data:"))).toHaveLength(0);
+
+    await transcript.fill("फोटो से जाँचा हुआ उदाहरण");
+    await panel.getByRole("button", { name: applyLabel }).click();
+    await expect(examples).toHaveValue("काल्पनिक मूल उदाहरण\nफोटो से जाँचा हुआ उदाहरण");
+    await expect(transcript).toBeHidden();
+
+    await panel.locator("input[type=file]").setInputFiles({
+      name: "unsupported.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from("synthetic non-image"),
+    });
+    await panel.getByRole("button", { name: "इस डिवाइस पर फोटो पढ़ें" }).click();
+    await expect(panel.getByRole("status")).toContainText("JPG या PNG फोटो चुनें");
+    await expect(examples).toHaveValue("काल्पनिक मूल उदाहरण\nफोटो से जाँचा हुआ उदाहरण");
+
+    const picker = panel.locator("input[type=file]");
+    await picker.setInputFiles(path.join(__dirname, "fixtures", "synthetic-hindi-producer.png"));
+    await page.evaluate(() => {
+      window.__gsRegistrationDraftTestScope = "second-photo-draft-user";
+      window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
+    });
+    await expect(picker).toHaveValue("");
+    await panel.getByRole("button", { name: "इस डिवाइस पर फोटो पढ़ें" }).click();
+    await expect(panel.getByRole("status")).toContainText("पहले JPG या PNG फोटो चुनें");
+    await expect(transcript).toBeHidden();
+  });
+}
+
+test("staging Delivery adds only reviewed and valid service PINs", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__gsRegistrationDraftTestScope = "delivery-pin-draft";
+    window.__gsRegistrationDraftTestEmail = "delivery-pin@example.invalid";
+    window.SpeechRecognition = class {
+      static async available() { return "available"; }
+      get processLocally() { return this.local; }
+      set processLocally(value) { this.local = value; }
+      start() {
+        this.onresult({ resultIndex: 0, results: [[{ transcript: "पिन ४५२००१" }]] });
+        this.onend();
+      }
+    };
+  });
+  await page.goto("./?gs_backend=staging#/apply/delivery");
+  const form = page.locator('form[data-gs-registration="delivery"]');
+  await page.locator("[data-gs-demo-fill-all]").click();
+  for (let step = 1; step < 4; step++) {
+    await form.locator("[data-gs-reg-next]").click();
+    await expect(form).toHaveAttribute("data-current-step", String(step + 1));
+  }
+  const pins = form.locator('[name="service_pincodes"]');
+  const panel = form.locator('[data-gs-reg-voice="service_pincodes"]');
+  const review = panel.getByRole("textbox", { name: "टेक्स्ट जाँचें या सुधारें" });
+  const apply = panel.getByRole("button", { name: "PIN ड्राफ़्ट में जोड़ें" });
+  await expect(pins).toHaveValue("456001");
+  await panel.getByRole("button", { name: "हिंदी में बोलें" }).click();
+  await expect(review).toHaveValue("पिन ४५२००१");
+  for (const invalid of ["पिन ४५२००१", "045200", "4520018", "452001 462001"]) {
+    await review.fill(invalid);
+    await apply.click();
+    await expect(panel.getByRole("status")).toContainText("केवल 6 अंकों");
+    await expect(pins).toHaveValue("456001");
+  }
+
+  await pins.fill("existing note");
+  await review.fill("४५६००१, ४५२००१");
+  await apply.click();
+  await expect(panel.getByRole("status")).toContainText("फ़ॉर्म में मौजूद PIN सुधारें");
+  await expect(pins).toHaveValue("existing note");
+  await pins.fill("456001");
+  await apply.click();
+  await expect(pins).toHaveValue("456001\n452001");
+
+  await panel.locator("input[type=file]").setInputFiles(path.join(__dirname, "fixtures", "synthetic-hindi-producer.png"));
+  await panel.getByRole("button", { name: "इस डिवाइस पर फोटो पढ़ें" }).click();
+  await expect(review).toHaveValue(/प्राणपुर/, { timeout: 40000 });
+  await apply.click();
+  await expect(pins).toHaveValue("456001\n452001");
+  await review.fill("462001");
+  await apply.click();
+  await expect(pins).toHaveValue("456001\n452001\n462001");
+  await expect(pins).toBeFocused();
+  await expect(review).toBeHidden();
+  await expect(form.locator('[name="consent_application_processing"]')).not.toBeChecked();
+});
+
+test("staging Partner and Franchise keep shared capacity field drafts and pending voice separate", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__gsRegistrationDraftTestScope = "capacity-draft-test";
+    window.__gsRegistrationDraftTestEmail = "capacity@example.invalid";
+    window.SpeechRecognition = class {
+      static async available() { return "available"; }
+      get processLocally() { return this.local; }
+      set processLocally(value) { this.local = value; }
+      start() { window.capacityRecognizer = this; }
+      abort() { this.aborted = true; }
+    };
+  });
+
+  async function openCapacityForm(kind) {
+    await page.evaluate(kind => { location.hash = "#/apply/" + kind; }, kind);
+    const form = page.locator(`form[data-gs-registration="${kind}"]`);
+    await expect(form).toBeVisible();
+    await page.locator("[data-gs-demo-fill-all]").click();
+    for (let step = 1; step < 4; step++) {
+      await form.locator("[data-gs-reg-next]").click();
+      await expect(form).toHaveAttribute("data-current-step", String(step + 1));
+    }
+    return form;
+  }
+
+  await page.goto("./?gs_backend=staging#/apply/partner");
+  const partner = await openCapacityForm("partner");
+  await partner.locator('[name="capacity_notes"]').fill("केवल पार्टनर ड्राफ्ट");
+  await partner.getByRole("button", { name: "हिंदी में बोलें" }).click();
+  await expect.poll(() => page.evaluate(() => Boolean(window.capacityRecognizer))).toBe(true);
+
+  const franchise = await openCapacityForm("franchise");
+  const franchiseNotes = franchise.locator('[name="capacity_notes"]');
+  await expect(franchiseNotes).toHaveValue("DEMO TEST ONLY - sample team and facility data");
+  expect(await page.evaluate(() => {
+    window.capacityRecognizer.onresult({ resultIndex: 0, results: [[{ transcript: "देरी से आया पार्टनर ड्राफ्ट" }]] });
+    return window.capacityRecognizer.aborted;
+  })).toBe(true);
+  await expect(franchise.locator("[data-gs-voice-review]")).toBeHidden();
+  await franchiseNotes.fill("केवल फ्रेंचाइज़ ड्राफ्ट");
+
+  await expect.poll(() => page.evaluate(() => Object.fromEntries(
+    ["partner", "franchise"].map(kind => {
+      const key = Object.keys(localStorage).find(key =>
+        key.startsWith("gramsetu.staging.registration-draft.v1:") && key.endsWith(":" + kind + ":"));
+      return [kind, key && JSON.parse(localStorage.getItem(key)).values.capacity_notes];
+    })
+  ))).toEqual({ partner: "केवल पार्टनर ड्राफ्ट", franchise: "केवल फ्रेंचाइज़ ड्राफ्ट" });
+  await page.reload();
+  await expect(franchiseNotes).toHaveValue("केवल फ्रेंचाइज़ ड्राफ्ट");
+  await page.evaluate(() => { location.hash = "#/apply/partner"; });
+  await expect(partner.locator('[name="capacity_notes"]')).toHaveValue("केवल पार्टनर ड्राफ्ट");
+  await expect(partner.locator("[data-gs-voice-review]")).toBeHidden();
+});
+
+test("staging registration drafts autosave per account, restore step state, and demo-fill without accepting consent", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__gsRegistrationDraftTestScope = "playwright-staging-user";
+    window.__gsRegistrationDraftTestEmail = "demo.user@example.invalid";
+  });
+  await page.goto("./?gs_backend=staging#/apply/producer");
+  const form = page.locator('form[data-gs-registration="producer"]');
+  await expect(form).toBeVisible();
+  await expect(page.locator("[data-gs-staging-test-tools]")).toBeVisible();
+  const backendEnabled = await page.evaluate(async () => {
+    const module = await import("./backend.js");
+    return module.isBackendStagingEnabled();
+  });
+  expect(backendEnabled).toBe(false);
+  const neonRequests = [];
+  page.on("request", request => {
+    const url = request.url();
+    if (url.includes("neonauth") || url.includes("apirest") || url.includes("esm.sh/@neon/neon-js")) {
+      neonRequests.push(url);
+    }
+  });
+
+  await form.locator('[name="applicant_type"]').selectOption("INDIVIDUAL");
+  await form.locator('[name="organisation_type"]').selectOption("PRODUCER");
+  await form.locator('[name="representative_name"]').fill("Saved Demo Applicant");
+  await form.locator('[name="representative_role"]').selectOption("SELF");
+  await form.locator("[data-gs-reg-next]").click();
+  await expect(form).toHaveAttribute("data-current-step", "2");
+  await form.locator('[name="public_name"]').fill("Saved Demo Unit - TEST ONLY");
+
+  await page.waitForTimeout(250);
+
+  const beforeReload = await page.evaluate(() => {
+    const entries = Object.keys(localStorage)
+      .filter(key => key.startsWith("gramsetu.staging.registration-draft.v1:"))
+      .map(key => JSON.parse(localStorage.getItem(key)));
+    return entries[0] || null;
+  });
+  expect(beforeReload).toBeTruthy();
+  expect(beforeReload.currentStep).toBe(2);
+  expect(beforeReload.values.representative_name).toBe("Saved Demo Applicant");
+  expect(beforeReload.values.public_name).toBe("Saved Demo Unit - TEST ONLY");
+  expect(JSON.stringify(beforeReload.values)).not.toContain("demo.user@example.invalid");
+  expect(JSON.stringify(beforeReload.values)).not.toMatch(/contact_email|contact_phone|whatsapp_phone|consent_|password|otp|token/i);
+
+  await page.reload();
+  const restoredForm = page.locator('form[data-gs-registration="producer"]');
+  await expect(restoredForm).toHaveAttribute("data-current-step", "2");
+  await expect(restoredForm.locator('[name="representative_name"]')).toHaveValue("Saved Demo Applicant");
+  await expect(restoredForm.locator('[name="public_name"]')).toHaveValue("Saved Demo Unit - TEST ONLY");
+  await expect(restoredForm.locator('[name="contact_email"]')).toHaveValue("demo.user@example.invalid");
+
+  await page.locator("[data-gs-demo-fill-all]").click();
+  await expect(restoredForm.locator('[name="representative_name"]')).toHaveValue(/DEMO Applicant/);
+  await expect(restoredForm.locator('[name="public_name"]')).toHaveValue("GramSetu Demo Unit - TEST ONLY");
+  await expect(restoredForm.locator('[name="pincode"]')).toHaveValue("456001");
+  await expect(restoredForm.locator('[name="product_examples"]')).toHaveValue(/DEMO TEST PRODUCT/);
+  await expect(restoredForm.locator('[name="consent_application_processing"]')).not.toBeChecked();
+  await expect(restoredForm.locator('[name="consent_accuracy_declaration"]')).not.toBeChecked();
+  await expect(restoredForm.locator('[name="consent_approval_boundary"]')).not.toBeChecked();
+  await expect(page.locator("[data-gs-draft-status]")).toContainText("सभी 5 चरणों");
+
+  await page.reload();
+  const afterDemoReload = page.locator('form[data-gs-registration="producer"]');
+  await expect(afterDemoReload.locator('[name="public_name"]')).toHaveValue("GramSetu Demo Unit - TEST ONLY");
+  await expect(afterDemoReload.locator('[name="product_examples"]')).toHaveValue(/DEMO TEST PRODUCT/);
+
+  await page.locator("[data-gs-draft-clear]").click();
+  await expect(page.locator("[data-gs-draft-status]")).toContainText("Draft साफ़ हुआ");
+  await expect(afterDemoReload).toHaveAttribute("data-current-step", "1");
+  await expect(afterDemoReload.locator('[name="representative_name"]')).toHaveValue("");
+  const remainingDrafts = await page.evaluate(() => Object.keys(localStorage).filter(key => key.startsWith("gramsetu.staging.registration-draft.v1:")).length);
+  expect(remainingDrafts).toBe(0);
+  expect(neonRequests).toEqual([]);
+});
+
+
+test("all five application types support staging demo autofill, required-step navigation and reload resume", async ({ page }) => {
+  test.setTimeout(180000);
+  await page.addInitScript(() => {
+    window.__gsRegistrationDraftTestScope = "playwright-staging-matrix-user";
+    window.__gsRegistrationDraftTestEmail = "matrix.user@example.invalid";
+  });
+  const kinds = ["producer","seller","partner","delivery","franchise"];
+  const neonRequests = [];
+  page.on("request", request => {
+    const url = request.url();
+    if (url.includes("neonauth") || url.includes("apirest") || url.includes("esm.sh/@neon/neon-js")) neonRequests.push(url);
+  });
+
+  for (const kind of kinds) {
+    await page.goto("./?gs_backend=staging#/apply/" + kind);
+    const form = page.locator('form[data-gs-registration="' + kind + '"]');
+    await expect(form).toBeVisible();
+    await expect(page.locator("[data-gs-staging-test-tools]")).toBeVisible();
+
+    const backendEnabled = await page.evaluate(async () => {
+      const module = await import("./backend.js");
+      return module.isBackendStagingEnabled();
+    });
+    expect(backendEnabled).toBe(false);
+
+    await page.locator("[data-gs-demo-fill-all]").click();
+    await expect(form.locator('[name="representative_name"]')).toHaveValue(/DEMO Applicant/);
+    await expect(form.locator('[name="contact_phone"]')).toHaveValue("9000000000");
+
+    for (let current = 1; current < 5; current++) {
+      await expect(form).toHaveAttribute("data-current-step", String(current));
+      await form.locator("[data-gs-reg-next]").click();
+      await expect(form).toHaveAttribute("data-current-step", String(current + 1));
+    }
+
+    await expect(form).toHaveAttribute("data-current-step","5");
+    await expect(form.locator('[name="consent_application_processing"]')).not.toBeChecked();
+    await expect(form.locator('[name="consent_accuracy_declaration"]')).not.toBeChecked();
+    await expect(form.locator('[name="consent_approval_boundary"]')).not.toBeChecked();
+
+    const draft = await page.evaluate(kind => {
+      const key = Object.keys(localStorage).find(value =>
+        value.startsWith("gramsetu.staging.registration-draft.v1:") &&
+        value.endsWith(":" + kind + ":")
+      );
+      return key ? JSON.parse(localStorage.getItem(key)) : null;
+    },kind);
+    expect(draft).toBeTruthy();
+    expect(draft.currentStep).toBe(5);
+    expect(draft.values.representative_name).toMatch(/DEMO Applicant/);
+    expect(JSON.stringify(draft.values)).not.toContain("matrix.user@example.invalid");
+    expect(JSON.stringify(draft.values)).not.toMatch(/contact_email|contact_phone|whatsapp_phone|consent_|password|otp|token/i);
+
+    await page.reload();
+    const restored = page.locator('form[data-gs-registration="' + kind + '"]');
+    await expect(restored).toHaveAttribute("data-current-step","5");
+    await expect(restored.locator('[name="representative_name"]')).toHaveValue(/DEMO Applicant/);
+    await expect(restored.locator('[name="contact_email"]')).toHaveValue("matrix.user@example.invalid");
+    await expect(restored.locator('[name="consent_application_processing"]')).not.toBeChecked();
+
+    await page.locator("[data-gs-draft-clear]").click();
+    await expect(restored).toHaveAttribute("data-current-step","1");
+    await expect(restored.locator('[name="representative_name"]')).toHaveValue("");
+    await expect(page.locator("[data-gs-draft-status]")).toContainText("Draft साफ़ हुआ");
+  }
+  expect(neonRequests).toEqual([]);
+});
+
 test("all five registration journeys validate every step and stay local-only", async ({ page }) => {
   test.setTimeout(120000);
   await openApp(page);
   const nonReadRequests = [];
+  const stagingBackendRequests = [];
   page.on("request", request => {
-    if (!["GET", "HEAD"].includes(request.method())) nonReadRequests.push({ method:request.method(), url:request.url() });
+    const url=request.url();
+    if (!["GET", "HEAD"].includes(request.method())) nonReadRequests.push({ method:request.method(), url });
+    if (/neonauth|apirest|esm\.sh\/@neon\/neon-js/i.test(url)) stagingBackendRequests.push({method:request.method(),url});
   });
   const routes = [
     ["producer", "apply/producer"],
@@ -2144,6 +2678,368 @@ test("all five registration journeys validate every step and stay local-only", a
     }
   }
   expect(nonReadRequests, "Demo registration must never POST or mutate remote data").toEqual([]);
+  expect(stagingBackendRequests, "normal public/demo mode must never initialize or call Neon staging").toEqual([]);
+});
+
+
+test("read-only applicant status integration is owner-scoped and exposes no form payload", async ({ page }) => {
+  await openApp(page);
+  const backendSource = await page.evaluate(async () => {
+    const response = await fetch("./backend.js", { cache: "no-store" });
+    if (!response.ok) throw new Error("backend.js HTTP " + response.status);
+    return response.text();
+  });
+  const experienceSource = await page.evaluate(async () => {
+    const response = await fetch("./experience.js", { cache: "no-store" });
+    if (!response.ok) throw new Error("experience.js HTTP " + response.status);
+    return response.text();
+  });
+  const registrationSource = await page.evaluate(async () => {
+    const response = await fetch("./registrations.js", { cache: "no-store" });
+    if (!response.ok) throw new Error("registrations.js HTTP " + response.status);
+    return response.text();
+  });
+  expect(backendSource).toContain("export async function listMyRegistrationIntakes()");
+  expect(backendSource).toContain('.from("registration_intakes")');
+  expect(backendSource).toContain('.select("id, application_type, application_status, form_schema_version, submitted_at")');
+  expect(backendSource).toContain('.eq("applicant_user_id", session.user.id)');
+  expect(backendSource).toContain('.order("submitted_at", { ascending: false })');
+  expect(backendSource).toContain(".limit(20)");
+  expect(backendSource).not.toContain('.select("*")');
+  expect(backendSource).not.toContain('select("intake_payload');
+  expect(experienceSource).toContain("renderStagingApplicationsPanel");
+  expect(experienceSource).toContain('data-testid="staging-applications-panel"');
+  expect(experienceSource).toContain("gramsetu:registration-submitted");
+  expect(experienceSource).toContain("gramsetu:staging-session-changed");
+  expect(experienceSource).toContain("stagingApplicationsRequestToken");
+  expect(experienceSource).toContain("requestToken !== state.stagingApplicationsRequestToken");
+  expect(experienceSource).toContain("activeUserId !== requestedUserId");
+  expect(registrationSource).toContain('window.__gsStagingUserId=""');
+  expect(registrationSource).toContain('window.dispatchEvent(new Event("gramsetu:staging-session-changed"))');
+  await page.evaluate(() => { location.hash = "#/workspace/producer/overview"; });
+  await expect(page.locator("#gs-workspace-experience")).toBeVisible();
+  await expect(page.locator('[data-testid="staging-applications-panel"]')).toHaveCount(0);
+});
+
+async function mockMarketplaceStagingSdk(page, baseURL, sdkSource) {
+  const previewOrigin = "https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app";
+  await page.route("**/sw.js", route => route.abort());
+  await page.route("**/backend.js", async route => {
+    const response = await route.fetch();
+    const source = await response.text();
+    await route.fulfill({ response, body: source.replace(previewOrigin, new URL(baseURL).origin) });
+  });
+  await page.route("https://esm.sh/@neon/neon-js@0.10.3", route => route.fulfill({
+    contentType: "application/javascript",
+    headers: { "access-control-allow-origin": "*" },
+    body: sdkSource
+  }));
+}
+
+test.describe("Synthetic staging email verification", () => {
+  test.use({ serviceWorkers: "block" });
+
+  test("staging signup rejects an invalid dummy OTP and requires verification before password login", async ({ page, baseURL }) => {
+    const email = "producer-otp@example.test";
+    const password = "fictional-browser-password";
+    const otp = "194285";
+    let hostedRequests = 0;
+    await page.route(/^https:\/\/[^/]*\.neon\.tech\//, route => {
+      hostedRequests++;
+      return route.abort();
+    });
+    await mockMarketplaceStagingSdk(page, baseURL, `
+      const email = ${JSON.stringify(email)};
+      const password = ${JSON.stringify(password)};
+      const otp = ${JSON.stringify(otp)};
+      const reject = message => ({ error: { message } });
+      let stage = "NEW";
+
+      export function createClient() {
+        return {
+          auth: {
+            async getSession() {
+              return {
+                data: sessionStorage.getItem("qa-otp-session") === "signed-in"
+                  ? { user: { id: "otp-producer", email }, session: { id: "dummy-session" } }
+                  : null
+              };
+            },
+            signUp: { async email(input) {
+              if (stage !== "NEW" || input.email !== email || input.password !== password || input.name !== "काल्पनिक उत्पादक") {
+                return reject("DUMMY_SIGNUP_INPUT_INVALID");
+              }
+              stage = "AWAITING_OTP";
+              return { data: { user: { email, emailVerified: false }, session: null } };
+            } },
+            emailOtp: { async verifyEmail(input) {
+              if (stage !== "AWAITING_OTP" || input.email !== email || input.otp !== otp) return reject("INVALID_DUMMY_OTP");
+              stage = "VERIFIED";
+              return { data: { user: { email, emailVerified: true } } };
+            } },
+            signIn: { async email(input) {
+              if (stage !== "VERIFIED") return reject("DUMMY_EMAIL_NOT_VERIFIED");
+              if (input.email !== email || input.password !== password) return reject("DUMMY_PASSWORD_INVALID");
+              sessionStorage.setItem("qa-otp-session", "signed-in");
+              return { data: null };
+            } },
+            async signOut() {
+              sessionStorage.removeItem("qa-otp-session");
+              return { data: null };
+            }
+          },
+          from: () => ({ select: () => ({ order: () => ({ range: async () => ({ data: [] }) }) }) })
+        };
+      }
+    `);
+
+    await page.goto("./?gs_backend=staging#/apply/producer");
+    const signUp = page.locator("[data-gs-staging-signup]");
+    const signIn = page.locator("[data-gs-staging-login]");
+    const verify = page.locator("[data-gs-staging-verify]");
+    const message = page.locator("[data-gs-staging-message]");
+    const session = page.locator("[data-gs-staging-session]");
+
+    await signUp.locator('[name="name"]').fill("काल्पनिक उत्पादक");
+    await signUp.locator('[name="email"]').fill(email);
+    await signUp.locator('[name="password"]').fill(password);
+    await signUp.getByRole("button").click();
+    await expect(message).toContainText("Email OTP आने पर verify करें");
+    await expect(session).toHaveText("अभी sign in नहीं है");
+    await expect(signUp.locator('[name="password"]')).toHaveValue("");
+
+    await signIn.locator('[name="email"]').fill(email);
+    await signIn.locator('[name="password"]').fill(password);
+    await signIn.getByRole("button").click();
+    await expect(message).toContainText("DUMMY_EMAIL_NOT_VERIFIED");
+    await expect(session).toHaveText("अभी sign in नहीं है");
+
+    await verify.locator('[name="email"]').fill(email);
+    await verify.locator('[name="token"]').fill("194286");
+    await verify.getByRole("button").click();
+    await expect(message).toContainText("INVALID_DUMMY_OTP");
+    await expect(session).toHaveText("अभी sign in नहीं है");
+
+    await verify.locator('[name="token"]').fill(otp);
+    await verify.getByRole("button").click();
+    await expect(message).toContainText("Email OTP verify हुआ");
+    await expect(verify.locator('[name="token"]')).toHaveValue("");
+    await expect(session).toHaveText("अभी sign in नहीं है");
+
+    await signIn.locator('[name="email"]').fill(email);
+    await signIn.locator('[name="password"]').fill(password);
+    await signIn.getByRole("button").click();
+    await expect(session).toHaveText("साइन-इन: " + email);
+    await expect(signIn.locator('[name="password"]')).toHaveValue("");
+    await page.reload();
+    await expect(session).toHaveText("साइन-इन: " + email);
+    await page.getByRole("button", { name: "Sign out", exact: true }).click();
+    await expect(session).toHaveText("अभी sign in नहीं है");
+    await page.reload();
+    await expect(session).toHaveText("अभी sign in नहीं है");
+    expect(hostedRequests).toBe(0);
+  });
+});
+
+test("Producer workspace retries an empty staging lookup, restores intake after reload and hides it after sign-out", async ({ page, baseURL }) => {
+  await mockMarketplaceStagingSdk(page, baseURL, `
+      const user = { id: "qa-producer", email: "producer@example.test" };
+      const data = { user, session: { id: "qa-session" } };
+      const intake = { id: "qa-intake", application_type: "PRODUCER",
+        application_status: "SUBMITTED", form_schema_version: "1.2",
+        submitted_at: "2026-12-17T00:00:00Z" };
+      let ownerReads = 0;
+      export function createClient() {
+        return {
+          auth: {
+            getSession: async () => ({ data: sessionStorage.getItem("qa-signed-out") ? null : data }),
+            signOut: async () => {
+              sessionStorage.setItem("qa-signed-out", "1");
+              return { data: null };
+            }
+          },
+          from: table => ({
+            select: () => ({
+              eq: (column, id) => ({
+                order: () => ({
+                  limit: async () => {
+                    if (table !== "registration_intakes" || column !== "applicant_user_id" || id !== user.id) {
+                      return { data: [] };
+                    }
+                    ownerReads++;
+                    return { data: ownerReads === 1 ? [] : [intake] };
+                  }
+                })
+              }),
+              order: () => ({ range: async () => ({ data: [] }) })
+            })
+          })
+        };
+      }
+  `);
+
+  await page.goto("./?gs_backend=staging#/workspace/producer/overview");
+  const intake = page.getByTestId("staging-applications-panel").getByText("Reference: qa-intake");
+  await expect(intake).toBeVisible();
+  await page.reload();
+  await expect(intake).toBeVisible();
+  await page.getByRole("link", { name: "नया / जारी आवेदन देखें →" }).click();
+  const session = page.locator("[data-gs-staging-session]");
+  await expect(session).toHaveText("साइन-इन: producer@example.test");
+  await page.getByRole("button", { name: "Sign out", exact: true }).click();
+  await expect(session).toHaveText("अभी sign in नहीं है");
+  await page.goto("./?gs_backend=staging#/workspace/producer/overview");
+  await expect(page.getByTestId("staging-applications-panel"))
+    .toContainText("पहले ऊपर अपने verified Neon staging account से login करें।");
+  await expect(intake).toHaveCount(0);
+});
+
+test("staging account switch isolates a pending registration and its receipt", async ({ page, baseURL }) => {
+  await mockMarketplaceStagingSdk(page, baseURL, `
+    let email = "first@example.test";
+    export function createClient() {
+      return {
+        auth: {
+          getSession: async () => ({ data: { user: { id: email, email }, session: { id: email } } }),
+          signIn: { email: async input => {
+            email = input.email;
+            return { data: null };
+          } }
+        },
+        rpc: async (name, input) => {
+          if (name !== "submit_registration") throw new Error("Unexpected RPC");
+          window.qaSubmittingAs = email;
+          return new Promise(resolve => {
+            window.qaFinishSubmission = () => resolve({ data: "fictional-first-receipt" });
+          });
+        }
+      };
+    }
+  `);
+
+  await page.goto("./?gs_backend=staging#/apply/producer");
+  const session = page.locator("[data-gs-staging-session]");
+  await expect(session).toHaveText("साइन-इन: first@example.test");
+  const form = page.locator('form[data-gs-registration="producer"]');
+  await page.locator("[data-gs-demo-fill-all]").click();
+  for (let step = 1; step < 5; step++) {
+    await form.locator("[data-gs-reg-next]").click();
+    await expect(form).toHaveAttribute("data-current-step", String(step + 1));
+  }
+  for (const field of ["application_processing", "accuracy_declaration", "approval_boundary"]) {
+    await form.locator(`[name="consent_${field}"]`).check();
+  }
+  await form.locator("[data-gs-reg-submit]").click();
+  await expect.poll(() => page.evaluate(() => window.qaSubmittingAs)).toBe("first@example.test");
+
+  const login = page.locator("[data-gs-staging-login]");
+  await login.locator('[name="email"]').fill("second@example.test");
+  await login.locator('[name="password"]').fill("synthetic-test-password");
+  await login.getByRole("button", { name: "Login", exact: true }).click();
+  await expect(session).toHaveText("साइन-इन: second@example.test");
+  await expect(form.locator('[name="contact_email"]')).toHaveValue("second@example.test");
+  await expect(login.locator('[name="password"]')).toHaveValue("");
+
+  await page.evaluate(() => window.qaFinishSubmission());
+  await expect.poll(() => page.evaluate(() => Object.keys(localStorage)
+    .filter(key => key.startsWith("gramsetu.staging.registration-draft.v1:") && key.endsWith(":receipt"))
+    .map(key => ({ owner: decodeURIComponent(key.split(":").at(-4)), intake: JSON.parse(localStorage.getItem(key)).intakeId }))
+  )).toEqual([{ owner: "first@example.test", intake: "fictional-first-receipt" }]);
+  await expect(form).toHaveAttribute("data-current-step", "1");
+  await expect(form.locator('[name="representative_name"]')).toHaveValue("");
+  await expect(form.locator("[data-gs-reg-result]")).toBeHidden();
+});
+
+async function mockReviewerSdk(page, baseURL, allowed, revokeOnDecision = false) {
+  await mockMarketplaceStagingSdk(page, baseURL, `
+    const intakeId = "dbd63b66-203a-4d61-8308-29b29dc1d090";
+    const allowed = ${allowed};
+    const user = { id: allowed ? "qa-verifier" : "qa-applicant" };
+    const intake = { intake_id: intakeId, application_type: "PRODUCER",
+      application_status: "SUBMITTED", form_schema_version: "1.2",
+      submitted_at: "2026-12-17T00:00:00Z" };
+    const decisions = {
+      STARTED_REVIEW: ["REVIEW_STARTED", "UNDER_REVIEW"],
+      NEEDS_INFORMATION: ["ORIGIN_EVIDENCE_REQUIRED", "NEEDS_INFORMATION"],
+      APPROVED_IN_PRINCIPLE: ["PRELIMINARY_REVIEW_PASSED", "APPROVED_IN_PRINCIPLE"]
+    };
+    const fail = message => ({ error: { message } });
+    export function createClient() {
+      return {
+        auth: { getSession: async () => ({ data: { user, session: { id: "qa-session" } } }) },
+        from: () => ({ select: () => ({ order: () => ({ range: async () => ({ data: [] }) }) }) }),
+        async rpc(name, args) {
+          if (!allowed) return fail("REVIEWER_REQUIRED");
+          if (${revokeOnDecision} && name === "review_registration") {
+            return { error: { code: "42501", message: "REVIEWER_REQUIRED" } };
+          }
+          if (name === "list_registration_review_queue") {
+            if (${revokeOnDecision} && window.qaHoldNextReviewerQueue) {
+              window.qaHoldNextReviewerQueue = false;
+              return new Promise(resolve => {
+                window.qaReleaseStaleReviewerQueue = () => resolve({ data: [intake] });
+              });
+            }
+            return { data: intake.application_status === "APPROVED_IN_PRINCIPLE" ? [] : [intake] };
+          }
+          const decision = decisions[args.p_event_type];
+          if (name !== "review_registration" || args.p_registration_intake_id !== intakeId ||
+              !decision || args.p_decision_code !== decision[0] || !args.p_idempotency_key) {
+            return fail("UNEXPECTED_REVIEW_RPC");
+          }
+          if (args.p_event_type === "NEEDS_INFORMATION" &&
+              args.p_event_payload.requested_evidence_categories?.join(",") !== "PRODUCT_SPECIFICATION") {
+            return fail("EXPECTED_SELECTED_EVIDENCE_CATEGORY");
+          }
+          intake.application_status = decision[1];
+          return { data: { application_status: intake.application_status } };
+        }
+      };
+    }
+  `);
+}
+
+test("staging reviewer controls submit decisions for the fictional intake", async ({ page, baseURL }) => {
+  await mockReviewerSdk(page, baseURL, true);
+  const queue = page.getByTestId("staging-review-queue");
+  await page.goto("./?gs_backend=staging#/workspace/ops/verification");
+  const start = queue.getByRole("button", { name: "Review शुरू करें" });
+  await expect(start).toBeVisible();
+  await start.click();
+  await expect(start).toHaveCount(0);
+  await queue.getByLabel("आवश्यक प्रमाण श्रेणी").selectOption("PRODUCT_SPECIFICATION");
+  await queue.getByRole("button", { name: "जानकारी माँगें" }).click();
+  await expect(start).toBeVisible();
+  await queue.getByRole("button", { name: "प्रारंभिक समीक्षा पूरी" }).click();
+  await expect(queue).toContainText("इस reviewer scope में अभी कोई pending application नहीं है।");
+});
+
+test("a denied decision clears the staging reviewer queue after role revocation", async ({ page, baseURL }) => {
+  await mockReviewerSdk(page, baseURL, true, true);
+  await page.goto("./?gs_backend=staging#/workspace/ops/verification");
+  const queue = page.getByTestId("staging-review-queue");
+  const start = queue.getByRole("button", { name: "Review शुरू करें" });
+  await expect(start).toBeVisible();
+  await page.evaluate(() => { window.qaHoldNextReviewerQueue = true; });
+  await queue.getByRole("button", { name: "Queue refresh" }).click();
+  await expect.poll(() => page.evaluate(() => typeof window.qaReleaseStaleReviewerQueue)).toBe("function");
+  await start.click();
+  await expect(queue).toContainText("इस account को reviewer role नहीं दिया गया है।");
+  await page.evaluate(async () => {
+    window.qaReleaseStaleReviewerQueue();
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+  await expect(queue).toContainText("इस account को reviewer role नहीं दिया गया है।");
+  await expect(queue.locator("[data-ops-record]")).toHaveCount(0);
+  await expect(start).toHaveCount(0);
+});
+
+test("staging reviewer controls stay unavailable to an ordinary applicant", async ({ page, baseURL }) => {
+  await mockReviewerSdk(page, baseURL, false);
+  await page.goto("./?gs_backend=staging#/workspace/ops/verification");
+  const queue = page.getByTestId("staging-review-queue");
+  await expect(queue).toContainText("इस account को reviewer role नहीं दिया गया है।");
+  await expect(queue.getByRole("button", { name: "Review शुरू करें" })).toHaveCount(0);
 });
 
 test("workspace registration tabs open the same complete application wizards", async ({ page }) => {
@@ -2208,9 +3104,10 @@ test("local partner can select multiple vehicle types and preserves an array in 
   await page.evaluate(() => { location.hash = "#/apply/partner"; });
   const form = page.locator('form[data-gs-registration="partner"]');
   for (const step of [1, 2, 3]) {
-    await fillRegistrationStep(form, step);
-    await form.locator("[data-gs-reg-next]").click();
+    await advanceRegistrationStep(form, step);
   }
+  await expect(form).toHaveAttribute("data-current-step", "4");
+  await expect(form.locator('[data-gs-reg-step-panel="4"]')).toBeVisible();
   await fillRegistrationStep(form, 4);
   const group = form.locator('[data-gs-reg-choice-group="vehicle_types"]');
   await group.locator('input[value="BICYCLE"]').check();
@@ -2226,8 +3123,7 @@ test("franchise PINCODE territory requires requested PIN Codes only when selecte
   await page.evaluate(() => { location.hash = "#/apply/franchise"; });
   const form = page.locator('form[data-gs-registration="franchise"]');
   for (const step of [1, 2, 3]) {
-    await fillRegistrationStep(form, step);
-    await form.locator("[data-gs-reg-next]").click();
+    await advanceRegistrationStep(form, step);
   }
   const territory = form.locator('[name="territory_type"]');
   const requestedPincodes = form.locator('[name="requested_pincodes"]');
@@ -2245,12 +3141,10 @@ test("service district search preserves selected districts", async ({ page }) =>
   await page.evaluate(() => { location.hash = "#/apply/partner"; });
   const form = page.locator('form[data-gs-registration="partner"]');
   await expect(form).toBeVisible();
-  await fillRegistrationStep(form, 1);
-  await form.locator("[data-gs-reg-next]").click();
-  await fillRegistrationStep(form, 2);
-  await form.locator("[data-gs-reg-next]").click();
-  await fillRegistrationStep(form, 3);
-  await form.locator("[data-gs-reg-next]").click();
+  await advanceRegistrationStep(form, 1);
+  await advanceRegistrationStep(form, 2);
+  await advanceRegistrationStep(form, 3);
+  await expect(form).toHaveAttribute("data-current-step", "4");
   const group = form.locator('[data-gs-reg-choice-group="service_districts"]');
   await expect(group.locator("[data-gs-reg-district-option]")).toHaveCount(55);
   await group.locator("[data-gs-reg-district-search]").fill("Ujjain");
@@ -2432,9 +3326,10 @@ test("product detail exposes honest source provenance and its catalogue image", 
   await expect(panel).toContainText("स्रोत URL");
   await expect(panel).toContainText("उपलब्ध");
   await expect(panel).toContainText("कैटलॉग दृश्य संदर्भ");
-  const productImage = page.locator(".product-detail-art img.gs-product-photo");
-  await expect(productImage).toHaveCount(1);
-  await expect(productImage).toHaveAttribute("alt", /आगर मालवा संतरा/);
+  const productFrame = page.locator(".product-detail-art");
+  await expect(productFrame).toHaveClass(/gs-product-image-pending/);
+  await expect(productFrame.locator("img.gs-product-photo")).toHaveCount(0);
+  await expect(productFrame.locator("xpath=following-sibling::*[1]")).toContainText("सही तस्वीर");
   await expect(panel).toContainText("GI दावा");
   await expect(panel.locator('a[href="https://invest.mp.gov.in/export-promotion/"]')).toHaveCount(1);
   await expect(panel.locator('a[href="https://invest.mp.gov.in/export-promotion/"]')).toHaveAttribute("rel", "noopener noreferrer");
@@ -3162,6 +4057,248 @@ test("seller product draft, synthetic inventory and order state transitions are 
 
 
 
+test("listing queue fixture uses assigned sites, pages revisions and discards stale results", async ({ page }) => {
+  const sellerSite = { location_id: "seller-fixture-site", location_name: "विक्रेता परीक्षण केंद्र" };
+  const verifierSite = { location_id: "verifier-fixture-site", location_name: "समीक्षक परीक्षण केंद्र" };
+  const sellerRows = Array.from({ length: 20 }, (_, index) => ({
+    draft_id: "SELLER-DRAFT-" + (index + 1), revision: 2,
+    draft_status: "DRAFT", revision_created_at: "2026-01-04T09:00:00.000Z"
+  }));
+  const reviewRow = { ...sellerRows[0], draft_id: "REVIEWER-PENDING", draft_status: "SUBMITTED" };
+  let oldRequest, releaseOldRequest;
+  const oldQueueRequested = new Promise(resolve => { oldRequest = resolve; });
+  const holdOldQueue = new Promise(resolve => { releaseOldRequest = resolve; });
+  let accountSwitched = false;
+  await page.route("**/__listing_queue_fixture__/*", async route => {
+    const args = route.request().postDataJSON();
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (name === "list_my_listing_draft_sites") {
+      return route.fulfill({ json: accountSwitched ? [] : [args.p_capability === "AUTHOR" ? sellerSite : verifierSite] });
+    }
+    expect(name).toBe("list_listing_draft_queue");
+    expect(args.p_location).toBe(args.p_capability === "AUTHOR" ? sellerSite.location_id : verifierSite.location_id);
+    if (args.p_capability === "REVIEWER") {
+      oldRequest();
+      await holdOldQueue;
+      return route.fulfill({ json: [reviewRow] });
+    }
+    if (!args.p_after_draft) return route.fulfill({ json: sellerRows });
+    expect(args.p_after_draft).toBe("SELLER-DRAFT-20");
+    expect(args.p_after_created_at).toBe(sellerRows[19].revision_created_at);
+    return route.fulfill({ json: [{ ...sellerRows[0], draft_id: "SELLER-DRAFT-21" }] });
+  });
+  await page.goto("./?gs_listing_queue=fixture#/workspace/seller/products");
+  const seller = page.locator('[data-gs-listing-queue-fixture="AUTHOR"]');
+  await expect(seller.getByRole("combobox")).toHaveValue(sellerSite.location_id);
+  await seller.getByRole("button", { name: "कतार देखें" }).click();
+  await expect(seller.getByRole("listitem")).toHaveCount(20);
+  await seller.getByRole("button", { name: "अगली प्रविष्टियाँ देखें" }).click();
+  await expect(seller.getByRole("listitem")).toHaveCount(21);
+  await expect(seller.getByRole("button", { name: "अगली प्रविष्टियाँ देखें" })).toBeHidden();
+
+  await page.evaluate(() => { location.hash = "#/workspace/ops/verification"; });
+  const verifier = page.locator('[data-gs-listing-queue-fixture="REVIEWER"]');
+  await expect(verifier.getByRole("combobox")).toHaveValue(verifierSite.location_id);
+  await verifier.getByRole("button", { name: "कतार देखें" }).click();
+  await oldQueueRequested;
+  accountSwitched = true;
+  await page.evaluate(() => { window.dispatchEvent(new Event("gramsetu:staging-session-changed")); });
+  try {
+    await expect(verifier.getByRole("status")).toContainText("कोई केंद्र नहीं");
+  } finally {
+    releaseOldRequest();
+  }
+  await expect(verifier.getByRole("listitem")).toHaveCount(0);
+  await expect(verifier.getByRole("combobox")).toBeHidden();
+});
+
+test("listing Seller fixture saves a correction and resubmits against the latest revision", async ({ page }) => {
+  const site = { location_id: "seller-correction-site", location_name: "संशोधन परीक्षण केंद्र" };
+  const row = { draft_id: "CORRECTION-DRAFT", catalogue_family_id: "CORRECTION-FAMILY",
+    revision: 2, draft_status: "NEEDS_INFORMATION", revision_created_at: "2026-01-04T09:00:00.000Z" };
+  const saves = [];
+  await page.route("**/__listing_queue_fixture__/*", async route => {
+    const args = route.request().postDataJSON();
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (name === "list_my_listing_draft_sites") return route.fulfill({ json: [site] });
+    if (name === "list_listing_draft_queue") return route.fulfill({ json: [row] });
+    if (name === "read_listing_correction_revision") {
+      expect(args).toEqual({ p_location: site.location_id, p_draft: row.draft_id, p_revision: row.revision });
+      return route.fulfill({ json: [{
+        draft_id: row.draft_id, catalogue_family_id: row.catalogue_family_id, revision: row.revision,
+        specifications: saves.at(-1)?.p_specifications ?? "पुराना विवरण", evidence_reference: null,
+        requested_revision: 2, review_note: "बुनाई का विवरण जोड़ें"
+      }] });
+    }
+    expect(name).toBe("save_listing_draft_revision");
+    expect(args.p_expected_revision).toBe(row.revision);
+    expect(args.p_family).toBe(row.catalogue_family_id);
+    saves.push(args);
+    row.revision += 1;
+    row.draft_status = args.p_submit ? "SUBMITTED" : "DRAFT";
+    return route.fulfill({ json: { draft_id: row.draft_id, revision: row.revision, submitted: args.p_submit } });
+  });
+  await page.goto("./?gs_listing_queue=fixture#/workspace/seller/products");
+  const panel = page.locator('[data-gs-listing-queue-fixture="AUTHOR"]');
+  const correction = panel.locator("[data-gs-listing-correction]");
+  await expect(panel.getByLabel("सौंपा गया केंद्र")).toHaveValue(site.location_id);
+  await panel.getByRole("button", { name: "कतार देखें" }).click();
+  await panel.getByRole("button", { name: "संस्करण खोलें" }).click();
+  await expect(correction).toContainText("संस्करण 2 की समीक्षा टिप्पणी: बुनाई का विवरण जोड़ें");
+  await correction.getByLabel("उत्पाद का विवरण").fill("बुनाई का नया विवरण");
+  await correction.getByRole("button", { name: "समीक्षा के लिए भेजें" }).click();
+  await expect(panel.getByRole("status")).toContainText("संदर्भ कोड दें");
+  expect(saves).toEqual([]);
+  await correction.getByRole("button", { name: "बदलाव ड्राफ़्ट में सहेजें" }).click();
+  await expect(panel.getByRole("status")).toContainText("नया ड्राफ़्ट संस्करण सहेजा गया");
+  await panel.getByRole("button", { name: "संस्करण खोलें" }).click();
+  await expect(correction).toContainText("संस्करण 2 की समीक्षा टिप्पणी: बुनाई का विवरण जोड़ें");
+  await correction.getByLabel("सबूत का संदर्भ कोड").fill("REF_CORRECTION-123");
+  await correction.getByRole("button", { name: "समीक्षा के लिए भेजें" }).click();
+  await expect(panel.getByRole("status")).toContainText("नया संस्करण समीक्षा के लिए भेजा गया");
+  await expect(panel.getByRole("listitem")).toContainText("संस्करण 4 · समीक्षा बाकी");
+  await expect(correction).toBeHidden();
+  expect(saves.map(({ p_expected_revision, p_submit, p_evidence_reference }) =>
+    [p_expected_revision, p_submit, p_evidence_reference])).toEqual([[2, false, null], [3, true, "REF_CORRECTION-123"]]);
+});
+
+test("listing verifier fixture opens and reviews only the selected revision", async ({ page }) => {
+  const site = { location_id: "verifier-selection-site", location_name: "लिस्टिंग समीक्षा केंद्र" };
+  const queueRow = id => ({
+    draft_id: id, revision: 2, draft_status: "SUBMITTED", revision_created_at: "2026-01-04T09:00:00.000Z"
+  });
+  const reviewRequests = [];
+  let switched = false;
+  let lateStarted, releaseLate;
+  const waitingForLate = new Promise(resolve => { lateStarted = resolve; });
+  const holdLate = new Promise(resolve => { releaseLate = resolve; });
+  await page.route("**/__listing_queue_fixture__/*", async route => {
+    const args = route.request().postDataJSON();
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (name === "list_my_listing_draft_sites") return route.fulfill({ json: switched ? [] : [site] });
+    if (name === "list_listing_draft_queue") {
+      return route.fulfill({ json: ["STALE-DRAFT", "READY-DRAFT", "LATE-DRAFT"].map(queueRow) });
+    }
+    if (name === "read_listing_review_revision") {
+      expect(args.p_location).toBe(site.location_id);
+      expect(args.p_revision).toBe(2);
+      if (args.p_draft === "LATE-DRAFT") {
+        lateStarted();
+        await holdLate;
+      }
+      return route.fulfill({ json: [{
+        draft_id: args.p_draft, revision: args.p_draft === "STALE-DRAFT" ? 3 : 2,
+        specifications: "Synthetic specification for " + args.p_draft, evidence_reference: "REF-SYNTHETIC"
+      }] });
+    }
+    expect(name).toBe("review_listing_draft_revision");
+    reviewRequests.push(args);
+    return route.fulfill({ json: { draft_id: args.p_draft, revision: args.p_revision, decision: args.p_decision } });
+  });
+
+  await page.goto("./?gs_listing_queue=fixture#/workspace/ops/verification");
+  const panel = page.locator('[data-gs-listing-queue-fixture="REVIEWER"]');
+  const review = panel.locator("[data-gs-listing-review]");
+  const row = id => panel.getByRole("listitem").filter({ hasText: id });
+  const open = id => row(id).getByRole("button", { name: "संस्करण खोलें" }).click();
+  await expect(panel.getByLabel("सौंपा गया केंद्र")).toHaveValue(site.location_id);
+  await panel.getByRole("button", { name: "कतार देखें" }).click();
+  await open("STALE-DRAFT");
+  await expect(panel.getByRole("status")).toContainText("समीक्षा के लिए उपलब्ध नहीं");
+  await expect(review).toBeHidden();
+  await expect(panel.getByText("Synthetic specification for STALE-DRAFT")).toHaveCount(0);
+  expect(reviewRequests).toEqual([]);
+
+  await open("READY-DRAFT");
+  await expect(review.getByRole("heading")).toBeFocused();
+  await expect(review).toContainText("Synthetic specification for READY-DRAFT");
+  await review.getByLabel("समीक्षा निर्णय").selectOption("NEEDS_INFORMATION");
+  await review.getByRole("button", { name: "परीक्षण समीक्षा सहेजें" }).click();
+  await expect(panel.getByRole("status")).toContainText("टिप्पणी लिखें");
+  expect(reviewRequests).toEqual([]);
+  await review.getByLabel("समीक्षा टिप्पणी").fill("Add synthetic weave detail");
+  await review.getByRole("button", { name: "परीक्षण समीक्षा सहेजें" }).click();
+  await expect(row("READY-DRAFT")).toHaveCount(0);
+  expect(reviewRequests).toEqual([{
+    p_draft: "READY-DRAFT", p_revision: 2, p_decision: "NEEDS_INFORMATION", p_note: "Add synthetic weave detail"
+  }]);
+
+  await open("LATE-DRAFT");
+  await waitingForLate;
+  switched = true;
+  await page.evaluate(() => { window.dispatchEvent(new Event("gramsetu:staging-session-changed")); });
+  try {
+    await expect(panel.getByRole("status")).toContainText("कोई केंद्र नहीं");
+  } finally {
+    releaseLate();
+  }
+  await expect(review).toBeHidden();
+  await expect(panel.getByText("Synthetic specification for LATE-DRAFT")).toHaveCount(0);
+  expect(reviewRequests).toHaveLength(1);
+});
+
+test("staging Producer review input stays in the shared listing draft and current account", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__gsRegistrationDraftTestScope = "product-assist-owner";
+    window.__gsRegistrationDraftTestEmail = "product-assist@example.invalid";
+    window.SpeechRecognition = class {
+      static async available() { return "available"; }
+      get processLocally() { return this.local; }
+      set processLocally(value) { this.local = value; }
+      start() { window.productDraftRecognizer = this; }
+      abort() { this.aborted = true; }
+    };
+  });
+  await page.goto("./?gs_backend=staging#/workspace/producer/products");
+  const producer = page.getByTestId("producer-shared-draft-panel");
+  await producer.locator("#gs-producer-source-reference").selectOption("MP-0001");
+  await producer.locator('[data-gs-action="ws-shared-draft-create"]').click();
+  const editor = page.getByTestId("producer-shared-draft-editor");
+  const panel = editor.locator("[data-gs-reg-voice]");
+  const start = panel.getByRole("button", { name: "हिंदी में बोलें" });
+  const review = panel.getByRole("textbox", { name: "टेक्स्ट जाँचें या सुधारें" });
+  const specifications = editor.locator("#gs-producer-draft-specifications");
+  await start.click();
+  await expect.poll(() => page.evaluate(() => Boolean(window.productDraftRecognizer))).toBe(true);
+  await page.evaluate(() => {
+    window.productDraftRecognizer.onresult({ resultIndex: 0, results: [[{ transcript: "असमीक्षित विवरण" }]] });
+    window.productDraftRecognizer.onend();
+  });
+  await expect(specifications).toHaveValue("");
+  await review.fill("सुधारा हुआ बुनाई विवरण");
+  await panel.getByRole("button", { name: "विवरण में जोड़ें" }).click();
+  await expect(specifications).toHaveValue("सुधारा हुआ बुनाई विवरण");
+  expect(await page.evaluate(() => JSON.stringify(sessionStorage))).not.toContain("सुधारा हुआ बुनाई विवरण");
+  await editor.locator('[data-gs-action="ws-shared-draft-save"]').click();
+  await expect(producer).toContainText("DRAFT_INCOMPLETE_PREVIEW");
+
+  await page.evaluate(() => { location.hash = "#/workspace/seller/products"; });
+  const seller = page.getByTestId("seller-shared-draft-panel");
+  await expect(seller.getByTestId("seller-shared-draft-claims")).toContainText("सुधारा हुआ बुनाई विवरण");
+  await expect(seller).toContainText("NOT_PUBLISHED");
+  await expect(seller.locator('[data-gs-action="ws-shared-draft-review"]')).toBeDisabled();
+
+  await page.evaluate(() => { location.hash = "#/workspace/producer/products"; });
+  await panel.locator("input[type=file]").setInputFiles(path.join(__dirname, "fixtures", "synthetic-hindi-producer.png"));
+  await panel.getByRole("button", { name: "इस डिवाइस पर फोटो पढ़ें" }).click();
+  await expect(review).toHaveValue(/प्राणपुर/, { timeout: 40000 });
+  await review.fill("अलग खाते से पहले असहेजा फोटो विवरण");
+  await page.evaluate(() => {
+    window.__gsRegistrationDraftTestScope = "product-assist-other";
+    window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
+  });
+  await expect(producer).toBeVisible();
+  await expect(editor).toHaveCount(0);
+  await page.evaluate(() => { location.hash = "#/workspace/seller/products"; });
+  await expect(seller).toContainText("NO SHARED DRAFT");
+  expect(await page.evaluate(() => JSON.stringify(sessionStorage))).not.toContain("असहेजा फोटो विवरण");
+  await page.evaluate(() => {
+    window.__gsRegistrationDraftTestScope = "product-assist-owner";
+    window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
+  });
+  await expect(seller.getByTestId("seller-shared-draft-claims")).toContainText("सुधारा हुआ बुनाई विवरण");
+});
+
 test("Producer product-family draft and Seller review share one stable catalogue-linked demo ID", async ({ page }) => {
   await openApp(page);
   const source = await page.evaluate(async () => {
@@ -3301,6 +4438,11 @@ test("Producer product-family draft and Seller review share one stable catalogue
   // A Producer edit after Seller review invalidates the Seller disposition and rewinds Operations.
   await producerEditor.locator("#gs-producer-draft-specifications").fill("Updated proposed grade and handling specification; review must be repeated.");
   await producerEditor.locator('[data-gs-action="ws-shared-draft-save"]').click();
+  await expect.poll(async () => page.evaluate(() => {
+    const journey = JSON.parse(sessionStorage.getItem("gramsetu.cross-role-demo-journey.v1") || "null");
+    return journey && journey.stage;
+  }), { timeout: 10000, message: "Producer edit must persist the journey rewind before the stored state is inspected." })
+    .toBe("PRODUCER_DRAFT_PREVIEW");
   const afterProducerEdit = await page.evaluate(() => JSON.parse(sessionStorage.getItem("gramsetu.cross-role-demo-journey.v1") || "null"));
   expect(afterProducerEdit.stage).toBe("PRODUCER_DRAFT_PREVIEW");
   expect(afterProducerEdit.product_drafts[0].seller_review.status).toBe("PENDING_SELLER_REVIEW");
@@ -3470,4 +4612,1558 @@ test("franchise territory request and training progress never grant territory or
   await expect(training.locator(".gs-check").first()).toContainText("फिर खोलें");
   await page.evaluate(() => { location.hash = "#/workspace/franchise/billing"; });
   await expect(page.locator('[data-role-demo="franchise"]')).toContainText("कोई राशि या return promise प्रदर्शित नहीं होगी");
+});
+
+test("Gaon Saathi Hindi assisted drafts review supplies and quotes locally", async ({ page }) => {
+  const mutations = [];
+  page.on("request", request => {
+    if (!["GET", "HEAD", "OPTIONS"].includes(request.method())) mutations.push(request.method());
+  });
+  await page.goto("./#/workspace/partner/tasks");
+  const panel = page.locator("[data-gs-assisted-request]");
+  const kind = panel.getByLabel("अनुरोध का प्रकार");
+  const item = panel.getByLabel("सामान या सेवा");
+  const quantity = panel.getByLabel("कितनी इकाइयाँ चाहिए");
+  const review = panel.getByRole("heading", { name: "मसौदे की समीक्षा" });
+  await expect(item).toBeDisabled();
+  const before = await page.evaluate(() => [Object.entries(localStorage).sort(), Object.entries(sessionStorage).sort()]);
+
+  await kind.selectOption("supplies");
+  await item.selectOption("school-notebooks");
+  await quantity.fill("0");
+  await panel.getByRole("button", { name: "मसौदा देखें" }).click();
+  await expect(review).toBeHidden();
+  await expect(quantity).toBeFocused();
+  await quantity.fill("3");
+  await quantity.press("Enter");
+  await expect(review).toBeFocused();
+  await expect(panel.getByText("स्कूल की कॉपियाँ · 3 इकाई", { exact: true })).toBeVisible();
+  await expect(panel.getByText(/अनुरोध भेजा नहीं गया है/)).toBeVisible();
+  await expect(panel.getByText("चुने जिले में स्वीकृत केंद्र की जाँच बाकी है।")).toBeVisible();
+
+  await panel.getByRole("button", { name: "बदलें" }).click();
+  await expect(kind).toBeFocused();
+  await expect(quantity).toHaveValue("3");
+  await kind.selectOption("quote");
+  await expect(quantity).toBeHidden();
+  await item.selectOption("cycle-repair");
+  await panel.getByRole("button", { name: "मसौदा देखें" }).click();
+  await expect(panel.getByText("साइकिल की मरम्मत का भाव", { exact: true })).toBeVisible();
+  await panel.getByRole("button", { name: "मसौदा हटाएँ" }).click();
+  await expect(panel.getByRole("status")).toHaveText("मसौदा हटा दिया गया।");
+  await expect(kind).toHaveValue("");
+
+  await kind.selectOption("supplies");
+  await item.selectOption("cloth-bag");
+  await quantity.fill("4");
+  await panel.getByRole("button", { name: "मसौदा देखें" }).click();
+  const after = await page.evaluate(() => [Object.entries(localStorage).sort(), Object.entries(sessionStorage).sort()]);
+  expect(after).toEqual(before);
+  await page.evaluate(() => { location.hash = "#/workspace/partner/coverage"; });
+  await expect(panel).toHaveCount(0);
+  await page.evaluate(() => { location.hash = "#/workspace/partner/tasks"; });
+  await expect(kind).toHaveValue("");
+  expect(mutations).toEqual([]);
+});
+
+test("local Gaon Saathi fixture separates operator preparation from customer consent", async ({ page }) => {
+  const approval = "a0000000-0000-4000-8000-000000000001";
+  const policyVersion = "synthetic-site-policy-v1";
+  const operator = { user_id: "operator-account", role: "operator" };
+  const customer = { user_id: "customer-account", role: "customer" };
+  const stranger = { user_id: "another-customer", role: "customer" };
+  let account = operator;
+  let draft;
+  let recorded = 0;
+  const mutations = [];
+  const reads = [];
+  page.on("request", request => {
+    if (request.method() === "POST") mutations.push(new URL(request.url()).pathname);
+  });
+  await page.route("**/__assisted_intake_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").pop();
+    const args = route.request().postDataJSON();
+    const json = data => route.fulfill({ json: data });
+    const deny = () => route.fulfill({ status: 403, json: { error: "Synthetic actor denied" } });
+    if (name === "session") return json(account);
+    if (name === "my_gaon_saathi_request_eligibility") {
+      if (account !== operator) return deny();
+      expect(args).toEqual({ p_lgd_district_code: "435", p_request_kind: "supplies", p_item_code: "school-notebooks" });
+      return json([{ approval_id: approval, policy_version: policyVersion }]);
+    }
+    if (name === "start_my_gaon_saathi_draft") {
+      if (account !== customer) return deny();
+      expect(args).toMatchObject({ p_approval_id: approval, p_lgd_district_code: "435",
+        p_request_kind: "supplies", p_item_code: "school-notebooks" });
+      draft = { draft_id: args.p_draft_id, lgd_district_code: args.p_lgd_district_code, request_kind: "supplies", item_code: "school-notebooks",
+        quantity: null, draft_status: "AWAITING_OPERATOR", site_policy_version: null };
+      return json(draft.draft_id);
+    }
+    if (name === "prepare_gaon_saathi_draft") {
+      if (account !== operator || args.p_draft_id !== draft?.draft_id) return deny();
+      expect(args.p_quantity).toBe(3);
+      draft = { ...draft, quantity: 3, draft_status: "READY_FOR_REVIEW", site_policy_version: policyVersion };
+      return json(draft.draft_id);
+    }
+    if (name === "read_my_gaon_saathi_draft") {
+      reads.push(account.user_id);
+      return json(account === customer && args.p_draft_id === draft?.draft_id ? [draft] : []);
+    }
+    if (name === "consent_to_my_gaon_saathi_draft") {
+      if (account !== customer || draft?.draft_status !== "READY_FOR_REVIEW") return deny();
+      expect(args).toEqual({ p_draft_id: draft.draft_id, p_reviewed_quantity: 3,
+        p_reviewed_site_policy_version: policyVersion, p_notice_version: "GRAMSETU-GAON-SAATHI-DRAFT-PRIVACY-1.0",
+        p_customer_confirmed: true });
+      draft.draft_status = "CONSENT_RECORDED";
+      recorded += 1;
+      return json("fixture-consent");
+    }
+    return deny();
+  });
+
+  await page.goto("./?gs_assisted_intake=fixture#/workspace/partner/tasks");
+  const fixture = page.locator("[data-gs-assisted-intake-fixture]");
+  const setAccount = async (actor, tab) => {
+    account = actor;
+    await page.evaluate(tab => {
+      location.hash = tab;
+      window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
+    }, tab);
+  };
+
+  await fixture.getByLabel("सामान या मरम्मत").selectOption("school-notebooks");
+  await fixture.getByRole("button", { name: "केंद्र की पात्रता जाँचें" }).click();
+  await expect(fixture.getByText(`केंद्र अनुमति कोड: ${approval}`)).toBeVisible();
+  await expect(fixture.getByRole("button", { name: "मेरी सहमति दर्ज करें" })).toHaveCount(0);
+
+  await setAccount(customer, "#/workspace/customer/support");
+  await fixture.getByLabel("सामान या मरम्मत").selectOption("school-notebooks");
+  await fixture.getByLabel("केंद्र अनुमति कोड").fill(approval);
+  await fixture.getByRole("button", { name: "अपना परीक्षण मसौदा शुरू करें" }).click();
+  const lookup = fixture.getByLabel("अपना मसौदा कोड");
+  await expect(lookup).toHaveValue(/^[0-9a-f-]{36}$/);
+  const draftId = await lookup.inputValue();
+  await fixture.getByRole("button", { name: "अपना मसौदा खोलें" }).click();
+  await expect(fixture.getByRole("status")).toHaveText("केंद्र पर मसौदे की तैयारी बाकी है।");
+
+  await setAccount(operator, "#/workspace/partner/tasks");
+  await fixture.getByLabel("ग्राहक का मसौदा कोड").fill(draftId);
+  await fixture.getByLabel("मात्रा · मरम्मत के लिए खाली छोड़ें").fill("3");
+  await fixture.getByRole("button", { name: "ग्राहक की समीक्षा के लिए रखें" }).click();
+  await expect(fixture.getByRole("status")).toHaveText("मसौदा ग्राहक की समीक्षा के लिए तैयार है।");
+
+  await setAccount(customer, "#/workspace/customer/support");
+  await lookup.fill(draftId);
+  await fixture.getByRole("button", { name: "अपना मसौदा खोलें" }).click();
+  await expect(fixture.getByText("स्कूल की कॉपियाँ · 3 इकाई")).toBeVisible();
+  const confirm = fixture.getByRole("button", { name: "मेरी सहमति दर्ज करें" });
+  await confirm.click();
+  expect(recorded).toBe(0);
+
+  await setAccount(stranger, "#/workspace/customer/support");
+  await expect(lookup).toHaveValue("");
+  await expect(fixture.getByText("स्कूल की कॉपियाँ · 3 इकाई")).toBeHidden();
+  await lookup.fill(draftId);
+  await fixture.getByRole("button", { name: "अपना मसौदा खोलें" }).click();
+  await expect(fixture.getByRole("status")).toHaveText("इस खाते में यह मसौदा नहीं मिला।");
+  await expect(confirm).toBeHidden();
+
+  await setAccount(customer, "#/workspace/customer/support");
+  await lookup.fill(draftId);
+  await fixture.getByRole("button", { name: "अपना मसौदा खोलें" }).click();
+  await fixture.getByRole("checkbox", { name: /सहमति देता/ }).check();
+  await confirm.click();
+  await expect(fixture.getByRole("status")).toHaveText("सहमति दर्ज हुई। कोई अनुरोध नहीं भेजा गया।");
+  expect(recorded).toBe(1);
+  expect(reads).toContain(stranger.user_id);
+  expect(mutations.every(pathname => pathname.includes("/__assisted_intake_fixture__/"))).toBe(true);
+
+  await page.goto("./#/workspace/partner/tasks");
+  await expect(page.locator("[data-gs-assisted-request]")).toBeVisible();
+  await expect(fixture).toHaveCount(0);
+});
+
+test("local Hindi support triage handles scoped claims, retries and a stale queue", async ({ page }) => {
+  const agent = { user_id: "support-agent", role: "SUPPORT" };
+  const requester = { user_id: "customer-account", role: "CUSTOMER" };
+  let account = agent;
+  const ticket = { ticket_id: "00000000-0000-4000-8000-000000000701", ticket_status: "OPEN",
+    assigned_to: null, priority: "NORMAL", revision: 0 };
+  const other = { ticket_id: "00000000-0000-4000-8000-000000000702", ticket_status: "ASSIGNED",
+    assigned_to: "another-agent", priority: "HIGH", revision: 1 };
+  const actions = [];
+  const paths = [];
+  let priorityAttempt = 0;
+  let staleStart = true;
+
+  page.on("request", request => {
+    if (request.method() === "POST") paths.push(new URL(request.url()).pathname);
+  });
+  await page.route("**/__support_triage_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").pop();
+    const args = route.request().postDataJSON();
+    const json = value => route.fulfill({ json: value });
+    const fail = code => route.fulfill({ status: code, json: {} });
+    if (name === "session") return json(account);
+    if (account !== agent) return fail(403);
+    if (name === "support_triage_queue") {
+      expect(args).toEqual({ p_limit: 20 });
+      return json([ticket, other].filter(row => row.ticket_status !== "CLOSED" &&
+        (row.assigned_to === account.user_id || row.assigned_to === null)));
+    }
+    if (name !== "record_support_triage_action" || args.p_ticket_id !== ticket.ticket_id) return fail(403);
+
+    actions.push(args);
+    if (args.p_expected_revision !== ticket.revision) return fail(409);
+    if (args.p_action === "ASSIGN") {
+      expect(args.p_assignee_id).toBe(agent.user_id);
+      ticket.assigned_to = agent.user_id;
+      ticket.ticket_status = "ASSIGNED";
+    } else if (args.p_action === "SET_PRIORITY") {
+      expect(args.p_priority).toBe("URGENT");
+      if (++priorityAttempt === 1) return fail(503);
+      ticket.priority = args.p_priority;
+    } else if (args.p_action === "START") {
+      if (staleStart) {
+        staleStart = false;
+        ticket.revision += 1;
+        return fail(409);
+      }
+      ticket.ticket_status = "IN_PROGRESS";
+    } else if (args.p_action === "RESOLVE") {
+      ticket.ticket_status = "RESOLVED";
+    } else if (args.p_action === "CLOSE") {
+      ticket.ticket_status = "CLOSED";
+    } else {
+      return fail(403);
+    }
+    ticket.revision += 1;
+    return json({ event_id: args.p_event_id, next_status: ticket.ticket_status });
+  });
+
+  await page.goto("./?gs_support_triage=fixture#/workspace/ops/orders");
+  const panel = page.locator("[data-gs-support-triage-fixture]");
+  const row = panel.locator(`[data-ticket-id="${ticket.ticket_id}"]`);
+  const status = panel.getByRole("status");
+  await expect(row).toBeVisible();
+  await expect(panel.getByText(other.ticket_id, { exact: false })).toHaveCount(0);
+  await row.getByRole("button", { name: "टिकट अपने नाम लें" }).click();
+  await expect(row.getByText(/सौंपा गया.*आपके पास/)).toBeVisible();
+
+  await row.getByLabel("प्राथमिकता", { exact: true }).selectOption("URGENT");
+  await row.getByRole("button", { name: "प्राथमिकता सहेजें" }).click();
+  await expect(status).toContainText("फिर से लोड करें");
+  await row.getByRole("button", { name: "प्राथमिकता सहेजें" }).click();
+  await expect(row.getByText(/तत्काल प्राथमिकता/)).toBeVisible();
+  const priorityActions = actions.filter(action => action.p_action === "SET_PRIORITY");
+  expect(priorityActions).toHaveLength(2);
+  expect(priorityActions[1].p_event_id).toBe(priorityActions[0].p_event_id);
+
+  await row.getByRole("button", { name: "काम शुरू करें" }).click();
+  await expect(status).toContainText("टिकट बदल चुका है");
+  await row.getByRole("button", { name: "काम शुरू करें" }).click();
+  await expect(row.getByText(/काम जारी/)).toBeVisible();
+  const startActions = actions.filter(action => action.p_action === "START");
+  expect(startActions).toHaveLength(2);
+  expect(startActions[1].p_expected_revision).toBe(startActions[0].p_expected_revision + 1);
+  expect(startActions[1].p_event_id).not.toBe(startActions[0].p_event_id);
+
+  account = requester;
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(status).toHaveText("यह कतार केवल अधिकृत सहायता खाते के लिए है।");
+  await expect(row).toHaveCount(0);
+  expect(paths.every(path => path.includes("/__support_triage_fixture__/"))).toBe(true);
+
+  account = agent;
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await row.getByRole("button", { name: "समाधान दर्ज करें" }).click();
+  await expect(row.getByText(/समाधान दर्ज.*आपके पास/)).toBeVisible();
+  await row.getByRole("button", { name: "टिकट बंद करें" }).click();
+  await expect(panel.getByText("इस खाते के लिए कोई सक्रिय टिकट नहीं है।")).toBeVisible();
+
+  await page.goto("./#/workspace/ops/orders");
+  await expect(panel).toHaveCount(0);
+});
+
+test("Hindi Operations shows synthetic notification escalation reasons without send controls", async ({ page }) => {
+  const agent = { user_id: "support-agent", role: "SUPPORT" };
+  const other = { user_id: "second-support-agent", role: "SUPPORT" };
+  const requester = { user_id: "requester", role: "CUSTOMER" };
+  const rows = [
+    { support_ticket_id: "SYNTHETIC-701", channel: "EMAIL", reason: "RETRY_LIMIT_REACHED" },
+    { support_ticket_id: "SYNTHETIC-702", channel: "SMS", reason: "PERMANENT_FAILURE" },
+    { support_ticket_id: "SYNTHETIC-703", channel: "EMAIL", reason: "OUTCOME_UNKNOWN" }
+  ].map(row => ({ ...row, created_at: "2026-12-18T08:00:00Z", recipient: "sample-only@example.invalid" }));
+  const methods = [];
+  let account = agent;
+  let deny = false;
+  let delay = false;
+  let releaseDelayed;
+  let signalArrival;
+  const delayedRequest = new Promise(resolve => { signalArrival = resolve; });
+  const waitForRelease = new Promise(resolve => { releaseDelayed = resolve; });
+
+  await page.route("**/__support_triage_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").pop();
+    methods.push(name);
+    if (name === "session") return route.fulfill({ json: account });
+    if (name === "support_triage_queue") return route.fulfill({ json: [] });
+    if (name !== "support_notification_simulation_review_queue" || deny) {
+      return route.fulfill({ status: 403, json: {} });
+    }
+    expect(route.request().postDataJSON()).toEqual({ p_limit: 20 });
+    const actor = account;
+    if (actor === agent && delay) {
+      signalArrival();
+      await waitForRelease;
+    }
+    return route.fulfill({ json: actor === agent ? rows : [] });
+  });
+
+  await page.goto("./?gs_support_triage=fixture#/workspace/ops/orders");
+  const fixture = page.locator("[data-gs-support-triage-fixture]");
+  const review = fixture.locator("[data-gs-notification-review]");
+  const disclosure = review.locator("summary");
+  const list = review.getByRole("list", { name: "समीक्षा के लिए परीक्षण सूचनाएँ" });
+  const status = review.getByRole("status");
+  const refresh = review.getByRole("button", { name: "समीक्षा सूची फिर लोड करें" });
+  const switchTo = async actor => {
+    account = actor;
+    await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  };
+
+  await disclosure.press("Enter");
+  await expect(list.getByRole("listitem")).toHaveCount(3);
+  await expect(list.getByRole("listitem").nth(0)).toContainText("दोबारा प्रयास की सीमा पूरी हुई");
+  await expect(list.getByRole("listitem").nth(1)).toContainText("स्थायी त्रुटि दर्ज हुई");
+  await expect(list.getByRole("listitem").nth(2)).toContainText("नतीजे की पुष्टि बाकी है");
+  await expect(list.getByRole("listitem").nth(1)).toContainText(/SYNTHETIC-702.*एसएमएस/);
+  await expect(review.getByText("sample-only@example.invalid", { exact: false })).toHaveCount(0);
+  await expect(review.getByRole("button")).toHaveCount(1);
+
+  deny = true;
+  await refresh.click();
+  await expect(status).toHaveText("इस खाते को सूचना समीक्षा सूची की अनुमति नहीं है।");
+  await expect(list.getByRole("listitem")).toHaveCount(0);
+
+  deny = false;
+  delay = true;
+  await refresh.click();
+  await delayedRequest;
+  try {
+    await switchTo(other);
+    await expect(review).not.toHaveAttribute("open","");
+    await disclosure.click();
+    await expect(status).toHaveText("समीक्षा के लिए कोई परीक्षण सूचना नहीं है।");
+  } finally {
+    releaseDelayed();
+  }
+  await expect(list.getByRole("listitem")).toHaveCount(0);
+  await switchTo(requester);
+  await expect(review).toBeHidden();
+  await expect(fixture.getByRole("status")).toHaveText("यह कतार केवल अधिकृत सहायता खाते के लिए है।");
+  expect(methods.every(name => ["session","support_triage_queue","support_notification_simulation_review_queue"].includes(name))).toBe(true);
+});
+
+test("local transfer reconciliation hides obsolete rows and separates assigned sites", async ({ page }) => {
+  const siteA = "1e6cd59a-ed05-4476-8faf-aa1b36b3e1e4";
+  const siteB = "2e6cd59a-ed05-4476-8faf-aa1b36b3e1e4";
+  let activeSites = [{ location_id: siteA, location_name: "उज्जैन परीक्षण केंद्र" }];
+  let releaseOld;
+  let resolveStarted;
+  const started = new Promise(resolve => { resolveStarted = resolve; });
+  const hold = new Promise(resolve => { releaseOld = resolve; });
+  let count = 0;
+  await page.route("**/__transfer_reconciliation_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").pop();
+    if (name === "list_assigned_reconciliation_sites") return route.fulfill({ json: activeSites });
+    expect(name).toBe("read_inventory_transfer_reconciliation");
+    const args = route.request().postDataJSON();
+    const read = count++;
+    expect(args).toEqual({ p_location_id: read < 2 ? siteA : siteB, p_dispatch_day: "2026-12-18", p_limit: 50 });
+    if (read === 2) return route.fulfill({ status: 403, json: {} });
+    if (read === 1) {
+      resolveStarted();
+      await hold;
+    }
+    return route.fulfill({ json: [{
+      transfer_id: read === 0 ? "verified-demo-transfer" : "old-session-transfer", product_sku_id: "TEST-SKU-1",
+      dispatched_at: "2026-12-18T12:00:00Z", direction: "INBOUND", receipt_status: "SHORT", dispatched_quantity: 2,
+      received_quantity: 1, quarantined_at_receipt_quantity: 1, missing_quantity: 1, in_transit_quantity: 0
+    }] });
+  });
+
+  await page.goto("./?gs_transfer_reconciliation=fixture#/workspace/partner/deliveries");
+  const panel = page.locator("[data-gs-transfer-reconciliation-fixture]");
+  await expect(panel.getByLabel("अपना केंद्र")).toHaveValue(siteA);
+  await panel.getByLabel("भेजने की तारीख").fill("2026-12-18");
+  await panel.getByRole("button", { name: "मिलान देखें" }).click();
+  const transferRow = panel.getByText("verified-demo-transfer", { exact: false });
+  await expect(transferRow).toContainText("SKU TEST-SKU-1");
+  await expect(transferRow).toContainText("कम मिला · रवाना 2 · मिला 1 · प्राप्ति पर अलग 1 · गायब 1 · रास्ते में 0");
+  await panel.getByRole("button", { name: "मिलान देखें" }).click();
+  await started;
+  const oldResponse = page.waitForResponse(response => response.url().endsWith("/read_inventory_transfer_reconciliation") && response.ok());
+  try {
+    activeSites = [{ location_id: siteB, location_name: "इंदौर परीक्षण केंद्र" }];
+    await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(panel.getByLabel("अपना केंद्र")).toHaveValue(siteB);
+    await panel.getByLabel("भेजने की तारीख").fill("2026-12-18");
+    await panel.getByRole("button", { name: "मिलान देखें" }).click();
+    await expect(panel.getByRole("status")).toHaveText("इस खाते को केंद्र का मिलान देखने की अनुमति नहीं है।");
+  } finally {
+    releaseOld();
+  }
+  await (await oldResponse).finished();
+  await expect(panel.getByText("old-session-transfer", { exact: false })).toHaveCount(0);
+  await expect(panel.getByRole("status")).toHaveText("इस खाते को केंद्र का मिलान देखने की अनुमति नहीं है।");
+});
+
+test("local transfer reconciliation pages through the assigned franchise site's records", async ({ page }) => {
+  const site = "4e6cd59a-ed05-4476-8faf-aa1b36b3e1e4";
+  const dispatched = "2026-12-18T12:00:00Z";
+  const tab = "/workspace/franchise/operations";
+  const requests = [];
+  await page.route("**/__transfer_reconciliation_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").pop();
+    if (name === "list_assigned_reconciliation_sites") {
+      return route.fulfill({ json: [{ location_id: site, location_name: "शहर परीक्षण स्टोर" }] });
+    }
+    expect(name).toBe("read_inventory_transfer_reconciliation");
+    const args = route.request().postDataJSON();
+    requests.push(args);
+    const total = requests.length === 1 ? 50 : requests.length === 2 ? 1 : 0;
+    return route.fulfill({ json: Array.from({ length: total }, (_, index) => ({
+      transfer_id: `demo-${requests.length}-${index + 1}`, product_sku_id: "TEST-SKU-1", dispatched_at: dispatched, direction: "OUTBOUND",
+      receipt_status: "IN_TRANSIT", dispatched_quantity: 2, received_quantity: 0,
+      quarantined_at_receipt_quantity: 0, missing_quantity: 0, in_transit_quantity: 2
+    })) });
+  });
+  const panel = page.locator("[data-gs-transfer-reconciliation-fixture]");
+  await page.goto(`./#${tab}`);
+  await expect(panel).toHaveCount(0);
+  await page.goto(`./?gs_transfer_reconciliation=fixture#${tab}`);
+  await expect(panel.getByLabel("अपना केंद्र")).toHaveValue(site);
+  const day = panel.getByLabel("भेजने की तारीख");
+  await day.fill("2026-12-18");
+  await panel.getByRole("button", { name: "मिलान देखें" }).click();
+  await expect(panel.getByRole("listitem")).toHaveCount(50);
+  const next = panel.getByRole("button", { name: "अगले रिकॉर्ड देखें" });
+  await next.click();
+  await expect(panel.getByRole("listitem")).toHaveCount(51);
+  await expect(panel.getByText("demo-2-1", { exact: false })).toBeVisible();
+  await expect(next).toBeHidden();
+  expect(requests[1]).toEqual({ p_location_id: site, p_dispatch_day: "2026-12-18", p_limit: 50,
+    p_before_dispatched_at: dispatched, p_before_transfer_id: "demo-1-50" });
+  await day.fill("2026-12-19");
+  await panel.getByRole("button", { name: "मिलान देखें" }).click();
+  await expect(panel.getByRole("status")).toHaveText("इस तारीख पर कोई माल रवाना नहीं हुआ।");
+  await expect(panel.getByRole("listitem")).toHaveCount(0);
+});
+
+test("local Operations hands off a return discrepancy once and clears the queue on account switch", async ({ page }) => {
+  const assignee = "07bcb2d7-ebaa-48b7-9d52-d47027cf4d07";
+  const ticket = "d43af173-dac7-4831-a985-2a9dee2952a5";
+  const rows = Array.from({ length: 21 }, (_, index) => ({
+    return_id: `a9d32381-15e6-401e-a082-${String(index + 1).padStart(12, "0")}`,
+    destination_id: "hidden-destination",
+    expected_quantity: 12,
+    received_quantity: 10,
+    missing_quantity: 2,
+    damaged_quantity: 1,
+    recorded_at: "2026-12-18T08:00:00Z",
+    subject: "hidden-test-customer"
+  }));
+  const actions = [];
+  let authorised = true;
+  let delay = false;
+  let releaseDelayed;
+  let signalArrival;
+  const arrived = new Promise(resolve => { signalArrival = resolve; });
+  const waitForRelease = new Promise(resolve => { releaseDelayed = resolve; });
+  await page.route("**/__return_custody_fixture__/*", async route => {
+    const endpoint = new URL(route.request().url()).pathname.split("/").pop();
+    const args = route.request().postDataJSON();
+    if (!authorised) return route.fulfill({ status: 403, json: {} });
+    switch (endpoint) {
+      case "list_return_custody_support_assignees":
+        expect(args).toEqual({ p_limit: 50, p_after_user_id: null });
+        return route.fulfill({ json: [{ user_id: assignee }] });
+      case "list_return_custody_exceptions":
+        if (delay) {
+          signalArrival();
+          await waitForRelease;
+        }
+        expect(args.p_limit).toBe(20);
+        if (args.p_after_return_id) {
+          expect(args.p_after_return_id).toBe(rows[19].return_id);
+          expect(args.p_after_recorded_at).toBe(rows[19].recorded_at);
+          return route.fulfill({ json: rows.slice(20) });
+        }
+        return route.fulfill({ json: rows.slice(0, 20) });
+      case "handoff_return_custody_exception":
+        actions.push(args);
+        if (actions.length === 1) return route.fulfill({ status: 503, json: {} });
+        return route.fulfill({ json: ticket });
+      default:
+        throw new Error(`Unexpected fixture endpoint: ${endpoint}`);
+    }
+  });
+  await page.goto("./?gs_return_custody=fixture#/workspace/ops/orders");
+  const panel = page.locator("[data-gs-return-custody-fixture]");
+  const status = panel.getByRole("status");
+  const first = panel.locator(`[data-return-id="${rows[0].return_id}"]`);
+  const more = panel.getByRole("button", { name: "और मामले दिखाएँ" });
+  await expect(first).toContainText("अपेक्षित 12 · मिली 10 · कम 2 · क्षतिग्रस्त 1");
+  await expect(panel).not.toContainText(/hidden-test-customer|hidden-destination/);
+  await more.click();
+  await expect(panel.locator("[data-return-id]")).toHaveCount(21);
+  await expect(more).toBeHidden();
+  const assigneeSelect = first.getByLabel("सहायता कर्मी चुनें");
+  await assigneeSelect.selectOption(assignee);
+  expect(await first.evaluate(card => card.scrollWidth - card.clientWidth)).toBeLessThanOrEqual(1);
+  const submit = first.getByRole("button", { name: "मामला सौंपें" });
+  await submit.press("Enter");
+  await expect(status).toContainText("पुष्टि नहीं मिली");
+  await expect(first).toBeVisible();
+  await submit.press("Enter");
+  await expect(status).toContainText(ticket);
+  await expect(status).toBeFocused();
+  await expect(first).toHaveCount(0);
+  expect(actions).toHaveLength(2);
+  expect(actions[0]).toEqual({
+    p_return_id: rows[0].return_id, p_assignee_id: assignee,
+    p_event_id: expect.stringMatching(/^[0-9a-f-]{36}$/)
+  });
+  expect(actions[1]).toEqual(actions[0]);
+
+  delay = true;
+  await panel.getByRole("button", { name: "कतार फिर लोड करें" }).click();
+  await arrived;
+  try {
+    authorised = false;
+    await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(status).toContainText("अनुमति नहीं है");
+  } finally {
+    releaseDelayed();
+  }
+  await expect(panel.locator("[data-return-id]")).toHaveCount(0);
+  await expect(panel).not.toContainText(ticket);
+  await page.goto("./#/workspace/ops/orders");
+  await expect(panel).toHaveCount(0);
+});
+
+test("assigned Support sees only return quantities and clears them on reassignment or account switch", async ({ page }) => {
+  const ticket = {
+    ticket_id: "d43af173-dac7-4831-a985-2a9dee2952a5", ticket_status: "ASSIGNED", priority: "NORMAL", revision: 1
+  };
+  const original = { user_id: "first-agent", role: "SUPPORT" };
+  const successor = { user_id: "next-agent", role: "SUPPORT" };
+  const operator = { user_id: "ops", role: "OPERATIONS_ADMIN" };
+  const quantities = {
+    ticket_id: ticket.ticket_id, expected_quantity: 12, received_quantity: 10,
+    missing_quantity: 2, damaged_quantity: 1, evidence: "hidden-test-evidence"
+  };
+  let account = original;
+  let assignee = original;
+  let release;
+  let started;
+  const delayed = new Promise(resolve => { release = resolve; });
+  const arriving = new Promise(resolve => { started = resolve; });
+  let holdResponse = false;
+  let reads = 0;
+
+  await page.route("**/__support_triage_fixture__/*", async route => {
+    const rpc = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (rpc === "session") return route.fulfill({ json: account ?? {} });
+    if (rpc === "support_triage_queue") {
+      const tickets = account === assignee || account === operator ? [{ ...ticket, assigned_to: assignee.user_id }] : [];
+      return route.fulfill({ json: tickets });
+    }
+    expect(rpc).toBe("read_assigned_return_custody_context");
+    expect(route.request().postDataJSON()).toEqual({ p_ticket_id: ticket.ticket_id });
+    reads += 1;
+    const rows = account === assignee ? [quantities] : [];
+    if (holdResponse) {
+      started();
+      await delayed;
+    }
+    return route.fulfill({ json: rows });
+  });
+
+  await page.goto("./?gs_support_triage=fixture#/workspace/ops/orders");
+  const panel = page.locator("[data-gs-support-triage-fixture]");
+  const row = panel.locator(`[data-ticket-id="${ticket.ticket_id}"]`);
+  const details = row.locator("[data-gs-custody-detail]");
+  const show = row.getByRole("button", { name: "वापसी की मात्रा देखें" });
+  const refresh = panel.getByRole("button", { name: "कतार फिर लोड करें" });
+  const switchTo = async actor => {
+    account = actor;
+    await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  };
+
+  await expect(row).toBeVisible();
+  expect(reads).toBe(0);
+  await show.press("Enter");
+  await expect(details).toHaveText("अपेक्षित 12 · मिली 10 · कम 2 · क्षतिग्रस्त 1");
+  await expect(row).not.toContainText("hidden-test-evidence");
+
+  assignee = successor;
+  await show.click();
+  await expect(details).toHaveText("इस टिकट में वापसी की मात्रा उपलब्ध नहीं है।");
+  await refresh.click();
+  await expect(row).toHaveCount(0);
+  await switchTo(operator);
+  await expect(row).toBeVisible();
+  await expect(show).toHaveCount(0);
+
+  await switchTo(successor);
+  await show.click();
+  await expect(details).toContainText("क्षतिग्रस्त 1");
+  holdResponse = true;
+  await show.click();
+  await arriving;
+  try {
+    await switchTo(null);
+    await expect(panel.locator("[data-gs-support-status]")).toContainText("केवल अधिकृत सहायता खाते के लिए");
+  } finally {
+    release();
+  }
+  await expect(details).toHaveCount(0);
+  expect(reads).toBe(4);
+});
+
+test("Operations looks up closed custody reconciliation by ticket and clears it on account switch", async ({ page }) => {
+  const ticket = "d43af173-dac7-4831-a985-2a9dee2952a5";
+  const returnId = "07bcb2d7-ebaa-48b7-9d52-d47027cf4d07";
+  let result = [];
+  let lookupCount = 0;
+  let allowed = true;
+  let release;
+  let signal;
+  const delayed = new Promise(resolve => { release = resolve; });
+  const arrived = new Promise(resolve => { signal = resolve; });
+  await page.route("**/__return_custody_fixture__/*", async route => {
+    const method = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (method === "list_return_custody_exceptions" || method === "list_return_custody_support_assignees") {
+      return route.fulfill({ json: [] });
+    }
+    expect(method).toBe("read_closed_return_custody_reconciliation");
+    expect(route.request().postDataJSON()).toEqual({ p_ticket_id: ticket });
+    if (!allowed) return route.fulfill({ status: 403, json: {} });
+    if (++lookupCount === 4) {
+      signal();
+      await delayed;
+    }
+    return route.fulfill({ json: result });
+  });
+
+  await page.goto("./?gs_return_custody=fixture#/workspace/ops/orders");
+  const panel = page.locator("[data-gs-return-custody-fixture]");
+  const form = panel.locator("[data-gs-custody-closed-search]");
+  const field = form.getByLabel("सहायता टिकट आईडी");
+  const message = form.locator("[aria-live]");
+  await panel.getByText("बंद मामलों का हिसाब देखें", { exact: true }).press("Enter");
+  await field.fill("not-a-ticket");
+  await field.press("Enter");
+  await expect(message).toContainText("पूरा आईडी");
+  expect(lookupCount).toBe(0);
+  await field.fill(ticket.toUpperCase());
+  await field.press("Enter");
+  await expect(message).toContainText("मामला नहीं मिला");
+
+  result = [{
+    ticket_id: ticket, return_id: returnId, closed_at: "2026-12-18T08:00:00Z",
+    receipt_quantity: 12, expected_quantity: 12, received_quantity: 10, missing_quantity: 2,
+    damaged_quantity: 1, quantity_adjustment: -2, reconciled: true, evidence: "hidden-custody-evidence"
+  }];
+  await field.press("Enter");
+  await expect(message).toContainText("मूल रसीद 12");
+  await expect(message).toContainText("कम 2 · क्षतिग्रस्त 1 · स्टॉक समायोजन -2। हिसाब मिला।");
+  await expect(message).not.toContainText("hidden-custody-evidence");
+  result = [{ ...result[0], quantity_adjustment: -3, reconciled: false }];
+  await field.press("Enter");
+  await expect(message).toContainText("स्टॉक समायोजन -3। हिसाब में अंतर है।");
+
+  await field.press("Enter");
+  await arrived;
+  try {
+    allowed = false;
+    await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(field).toBeHidden();
+    await panel.getByText("बंद मामलों का हिसाब देखें", { exact: true }).click();
+    await expect(field).toHaveValue("");
+    await field.fill(ticket);
+    await field.press("Enter");
+    await expect(message).toContainText("अनुमति नहीं है");
+  } finally {
+    release();
+  }
+  await expect(message).not.toContainText(returnId);
+});
+
+test("Gaon Saathi checkout reviews new terms, retries once and clears private details on switch", async ({ page }) => {
+  const requestId = "da46af91-38ea-48ff-8358-78c99c5d46b0";
+  const offerId = "75145ec9-251c-45c6-a664-c04dbecbc782";
+  const owner = { user_id: "checkout-owner", role: "customer" };
+  const stranger = { user_id: "other-customer", role: "customer" };
+  const request = {
+    draft_id: requestId, draft_status: "CONSENT_RECORDED", lgd_district_code: "435",
+    item_code: "school-notebooks", request_kind: "supplies", quantity: 3
+  };
+  const terms = {
+    offer_id: offerId, listing_id: "3ae1dbda-ae2f-451a-aaaa-4c8ca9f43d0e",
+    product_sku_id: "20ca0dfc-fa89-454c-b79e-23b2657be477", sku_code: "BOOKS-3",
+    product_name: "स्कूल की कॉपियाँ", seller_name: "परीक्षण विक्रेता",
+    pickup_location_id: "1325a0b5-c69d-45af-afd6-3aabccde4e0e", pickup_location_name: "नमूना गाँव साथी केंद्र",
+    quantity: 3, unit_price: 12, item_subtotal: 36, currency: "INR", site_policy_version: "v1"
+  };
+  let account = owner;
+  let current = terms;
+  const snapshots = new Map();
+  const confirmations = [];
+  let committed;
+  const orderDraft = "053d172b-e152-48d4-badb-1c1b2d6f4e8b";
+  let drafted = false;
+  let draftAttempts = 0;
+  let pauseList = false;
+  let startList;
+  let releaseList;
+  const arrived = new Promise(resolve => { startList = resolve; });
+  const blocked = new Promise(resolve => { releaseList = resolve; });
+
+  await page.route("**/__assisted_intake_fixture__/*", async route => {
+    const method = new URL(route.request().url()).pathname.split("/").at(-1);
+    const body = route.request().postDataJSON();
+    const json = data => route.fulfill({ json: data });
+    if (method === "session") return json(account);
+    if (method === "read_my_gaon_saathi_draft") {
+      return json(account === owner && body.p_draft_id === requestId ? [request] : []);
+    }
+    expect(account).toBe(owner);
+    if (method === "list_my_gaon_saathi_checkout_offers") {
+      expect(body).toEqual({ p_request_id: requestId, p_after_offer_id: null, p_limit: 20 });
+      if (pauseList) {
+        startList();
+        await blocked;
+      }
+      return json([{ offer_id: offerId, terms: current }]);
+    }
+    if (method === "prepare_my_gaon_saathi_checkout") {
+      expect(body).toMatchObject({ p_request_id: requestId, p_offer_id: offerId });
+      if (!snapshots.has(body.p_checkout_id)) snapshots.set(body.p_checkout_id, current);
+      return json(body.p_checkout_id);
+    }
+    if (method === "read_my_gaon_saathi_checkout") {
+      return json([{ checkout_id: body.p_checkout_id, terms: snapshots.get(body.p_checkout_id), confirmed_at: null }]);
+    }
+    if (method === "read_my_gaon_saathi_order_handoff") {
+      expect(body).toEqual({ p_request_id: requestId });
+      return json(committed ? [{
+        checkout_id: committed, terms: snapshots.get(committed), confirmed_at: "2026-12-19T08:00:00Z",
+        order_draft_id: drafted ? orderDraft : null
+      }] : []);
+    }
+    if (method === "create_my_gaon_saathi_order_draft") {
+      expect(body).toEqual({ p_checkout_id: committed, p_customer_requested: true });
+      if (++draftAttempts === 1) return route.fulfill({ status: 500, json: { code: "55000" } });
+      drafted = true;
+      return json(orderDraft);
+    }
+    expect(method).toBe("confirm_my_gaon_saathi_checkout");
+    expect(body.p_customer_confirmed).toBe(true);
+    expect(body.p_reviewed_terms).toEqual(snapshots.get(body.p_checkout_id));
+    confirmations.push(body);
+    if (confirmations.length === 1) {
+      return route.fulfill({ status: 500, json: { code: "55000", message: "gaon_saathi_checkout_terms_changed" } });
+    }
+    expect(body.p_reviewed_terms).toEqual(current);
+    if (!committed) {
+      committed = body.p_checkout_id;
+      return route.fulfill({ status: 503, json: {} });
+    }
+    expect(body.p_checkout_id).toBe(committed);
+    return json(committed);
+  });
+
+  await page.goto("./?gs_assisted_intake=fixture#/workspace/customer/support");
+  const workspace = page.locator("[data-gs-assisted-intake-fixture]");
+  const checkout = workspace.locator("[data-gs-assisted-checkout]");
+  const lookup = workspace.getByLabel("अपना मसौदा कोड");
+  const load = checkout.getByRole("button", { name: "स्वीकृत सामान देखें" });
+  const select = checkout.getByLabel("स्वीकृत प्रस्ताव चुनें");
+  const open = checkout.getByRole("button", { name: "खरीद की शर्तें देखें" });
+  const accept = checkout.getByRole("checkbox");
+  const confirm = checkout.getByRole("button", { name: "इन शर्तों की पुष्टि करें" });
+  const status = workspace.getByRole("status");
+  const openRequest = async () => {
+    await lookup.fill(requestId);
+    await lookup.press("Enter");
+  };
+  const reviewOffer = async () => {
+    await select.selectOption(offerId);
+    await open.press("Enter");
+  };
+  await openRequest();
+  await load.press("Enter");
+  await reviewOffer();
+  await expect(checkout).toContainText("₹36.00");
+  await expect(checkout).toContainText("नमूना गाँव साथी केंद्र");
+  expect(await checkout.evaluate(panel => panel.scrollWidth - panel.clientWidth)).toBeLessThanOrEqual(1);
+  await expect(checkout.getByRole("heading", { name: "प्रस्ताव की समीक्षा" })).toBeFocused();
+  await confirm.click();
+  expect(confirmations).toHaveLength(0);
+
+  current = { ...terms, unit_price: 13, item_subtotal: 39 };
+  await accept.check();
+  await confirm.click();
+  await expect(status).toContainText("कीमत बदल गई");
+  await expect(checkout).not.toContainText("₹36.00");
+  await reviewOffer();
+  await expect(checkout).toContainText("₹39.00");
+  await expect(accept).not.toBeChecked();
+  await accept.check();
+  await confirm.click();
+  await expect(status).toContainText("कार्रवाई पूरी नहीं हो सकी");
+  await expect(accept).not.toBeChecked();
+  await accept.check();
+  await confirm.click();
+  await expect(status).toContainText("कोई ऑर्डर या भुगतान शुरू नहीं हुआ");
+  expect(confirmations).toHaveLength(3);
+  expect(confirmations[0].p_checkout_id).not.toBe(committed);
+  expect(confirmations[1]).toEqual(confirmations[2]);
+  await expect(confirm).toBeHidden();
+
+  const createDraft = checkout.getByRole("button", { name: "निजी ऑर्डर मसौदा बनाएँ" });
+  const resume = checkout.getByRole("button", { name: "पुष्ट शर्तें खोलें" });
+  expect(draftAttempts).toBe(0);
+  await createDraft.press("Enter");
+  await expect(status).toContainText("मसौदा दर्ज नहीं हुआ");
+  await expect(checkout).not.toContainText(orderDraft);
+  await createDraft.press("Enter");
+  await expect(status).toContainText("ऑर्डर भेजा नहीं गया");
+  await expect(checkout).toContainText(orderDraft);
+  await expect(createDraft).toBeHidden();
+
+  await openRequest();
+  await resume.press("Enter");
+  await expect(status).toHaveText("पहले दर्ज निजी ऑर्डर मसौदा खुला।");
+  await expect(checkout).toContainText(orderDraft);
+  expect(draftAttempts).toBe(2);
+
+  await openRequest();
+  pauseList = true;
+  await load.click();
+  await arrived;
+  try {
+    account = stranger;
+    await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(lookup).toHaveValue("");
+    await openRequest();
+    await expect(status).toHaveText("इस खाते में यह मसौदा नहीं मिला।");
+  } finally {
+    releaseList();
+  }
+  await expect(checkout).toBeHidden();
+  await expect(checkout).not.toContainText("₹39.00");
+  await expect(checkout).not.toContainText(orderDraft);
+});
+
+test("Gaon Saathi sandbox order reviews latest fees and recovers its reference after reload", async ({ page }) => {
+  const requestId = "da46af91-38ea-48ff-8358-78c99c5d46b0";
+  const checkoutId = "75145ec9-251c-45c6-a664-c04dbecbc782";
+  const draftId = "053d172b-e152-48d4-badb-1c1b2d6f4e8b";
+  const orderId = "557fbf14-9b44-4404-8fc6-ae7758cd089f";
+  const window = { pickup_slot_id: "09b29c08-b912-4fad-8b94-a6420cfc005a",
+    opens_at: "2026-12-19T03:00:00", closes_at: "2026-12-19T03:30:00" };
+  const terms = { listing_id: "3ae1dbda-ae2f-451a-aaaa-4c8ca9f43d0e", sku_code: "BOOKS-3",
+    product_name: "स्कूल की कॉपियाँ", seller_name: "परीक्षण विक्रेता", pickup_location_name: "नमूना गाँव साथी केंद्र",
+    quantity: 3, unit_price: 13, item_subtotal: 39, currency: "INR" };
+  let owner = true;
+  let fee = 2.50;
+  let committed = false;
+  const submissions = [];
+  await page.route("**/__assisted_intake_fixture__/*", async route => {
+    const method = new URL(route.request().url()).pathname.split("/").at(-1);
+    const body = route.request().postDataJSON();
+    const json = data => route.fulfill({ json: data });
+    if (method === "session") return json({ user_id: owner ? "order-owner" : "other-account", role: "customer" });
+    if (method === "read_my_gaon_saathi_draft") return json(owner ? [{
+      draft_id: requestId, draft_status: "CONSENT_RECORDED", lgd_district_code: "435",
+      request_kind: "supplies", item_code: "school-notebooks", quantity: 3
+    }] : []);
+    expect(owner).toBe(true);
+    if (method === "read_my_gaon_saathi_order_handoff") return json([{
+      checkout_id: checkoutId, order_draft_id: draftId, terms, confirmed_at: "2026-12-19T02:00:00Z"
+    }]);
+    expect(body.p_order_draft_id).toBe(draftId);
+    if (method === "read_my_gaon_saathi_sandbox_order_options") {
+      return json({ order_id: committed ? orderId : null, slots: committed ? [] : [window] });
+    }
+    expect(body.p_slot_id).toBe(window.pickup_slot_id);
+    const quote = { ...window, checkout_terms: terms, tax_total: 1.25, pickup_fee: fee, grand_total: 40.25 + fee };
+    if (method === "read_my_gaon_saathi_sandbox_order_quote") return json(quote);
+    expect(method).toBe("submit_my_gaon_saathi_sandbox_order");
+    expect(body.p_customer_confirmed).toBe(true);
+    submissions.push(body);
+    if (body.p_reviewed_quote.pickup_fee !== fee) {
+      return route.fulfill({ status: 500, json: { code: "55000", message: "gaon_saathi_sandbox_quote_changed" } });
+    }
+    expect(body.p_reviewed_quote).toEqual(quote);
+    if (!committed) {
+      committed = true;
+      return route.fulfill({ status: 503, json: {} });
+    }
+    return json(orderId);
+  });
+
+  await page.goto("./?gs_assisted_intake=fixture#/workspace/customer/support");
+  const workspace = page.locator("[data-gs-assisted-intake-fixture]");
+  const checkout = workspace.locator("[data-gs-assisted-checkout]");
+  const order = checkout.locator("[data-gs-sandbox-order]");
+  const lookup = workspace.getByLabel("अपना मसौदा कोड");
+  const status = workspace.getByRole("status");
+  const openOrder = async () => {
+    await lookup.fill(requestId);
+    await lookup.press("Enter");
+    await checkout.getByRole("button", { name: "पुष्ट शर्तें खोलें" }).press("Enter");
+    await order.getByRole("button", { name: "परीक्षण ऑर्डर के विकल्प देखें" }).press("Enter");
+  };
+  const review = async () => {
+    await order.getByLabel("लेने का समय चुनें").selectOption(window.pickup_slot_id);
+    await order.getByRole("button", { name: "अंतिम रकम देखें" }).press("Enter");
+  };
+  await openOrder();
+  await review();
+  await expect(order).toContainText("₹42.75");
+  await expect(order.getByRole("heading", { name: "परीक्षण ऑर्डर की अंतिम समीक्षा" })).toBeFocused();
+  const accept = order.getByRole("checkbox");
+  const submit = order.getByRole("button", { name: "परीक्षण ऑर्डर दर्ज करें" });
+  await submit.click();
+  expect(submissions).toHaveLength(0);
+
+  fee = 3;
+  await accept.check();
+  await submit.click();
+  await expect(status).toContainText("समय, शुल्क या उपलब्धता बदल गई है");
+  await expect(order).not.toContainText("₹42.75");
+  await review();
+  await expect(order).toContainText("₹43.25");
+  await expect(accept).not.toBeChecked();
+  expect(await order.evaluate(panel => panel.scrollWidth - panel.clientWidth)).toBeLessThanOrEqual(1);
+  await accept.check();
+  await submit.click();
+  await expect(status).toContainText("कार्रवाई पूरी नहीं हो सकी");
+  await accept.check();
+  await submit.click();
+  await expect(order).toContainText(orderId);
+  await expect(status).toContainText("कोई भुगतान नहीं हुआ");
+  expect(submissions).toHaveLength(3);
+  expect(submissions[1]).toEqual(submissions[2]);
+
+  await page.reload();
+  await openOrder();
+  await expect(order).toContainText(orderId);
+  await expect(submit).toHaveCount(0);
+  owner = false;
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(lookup).toHaveValue("");
+  await lookup.fill(requestId);
+  await lookup.press("Enter");
+  await expect(status).toHaveText("इस खाते में यह मसौदा नहीं मिला।");
+  await expect(order).toBeHidden();
+  await expect(order).not.toContainText(orderId);
+});
+
+test("Gaon Saathi lifecycle shows role-scoped actions and clears order details on account switch", async ({ page }) => {
+  const orderId = "557fbf14-9b44-4404-8fc6-ae7758cd089f";
+  const actionsByStage = {
+    ORDER_CREATED: { buyer: "start_payment" }, PAYMENT_PENDING: {},
+    PAID: { seller: "pack" }, PACKED: { counter: "handover" }, DELIVERED: { buyer: "request_return" },
+    RETURN_REQUESTED: { seller: "approve_return" }, RETURN_APPROVED: { counter: "receive_return" }, RECEIVED: {}
+  };
+  const methods = {
+    start_my_gaon_saathi_sandbox_payment: ["buyer", "ORDER_CREATED", "PAYMENT_PENDING"],
+    pack_gaon_saathi_sandbox_order: ["seller", "PAID", "PACKED"],
+    handover_gaon_saathi_sandbox_order: ["counter", "PACKED", "DELIVERED"],
+    request_my_gaon_saathi_sandbox_return: ["buyer", "DELIVERED", "RETURN_REQUESTED"],
+    approve_gaon_saathi_sandbox_return: ["seller", "RETURN_REQUESTED", "RETURN_APPROVED"],
+    receive_gaon_saathi_sandbox_return: ["counter", "RETURN_APPROVED", "RECEIVED"]
+  };
+  let stage = "ORDER_CREATED";
+  let role = "buyer";
+  let returnId = null;
+  let pauseRead = false;
+  let releaseRead;
+  let signalRead;
+  const readArrived = new Promise(resolve => { signalRead = resolve; });
+  const blocked = new Promise(resolve => { releaseRead = resolve; });
+
+  await page.route("**/__gaon_lifecycle_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    const args = route.request().postDataJSON();
+    if (name === "session") return route.fulfill({ json: { user_id: role, role } });
+    expect(args.p_order_id).toBe(orderId);
+    if (name === "read_gaon_saathi_sandbox_lifecycle") {
+      expect(args.p_workspace_role).toBe(role);
+      const snapshot = {
+        order_id: orderId, order_status: stage.startsWith("RETURN") || stage === "RECEIVED" ? "RETURN_REQUESTED" :
+          stage === "PAID" ? "PAYMENT_PENDING" : stage,
+        product_name: "स्कूल की कॉपियाँ", quantity: 3, pickup_location: "परीक्षण केंद्र",
+        grand_total: role === "counter" ? null : 42.75,
+        payment_status: role === "counter" ? null : stage === "ORDER_CREATED" ? "NOT_STARTED" :
+          stage === "PAYMENT_PENDING" ? "PENDING" : "CAPTURED",
+        return_id: returnId, return_status: stage === "RETURN_REQUESTED" ? "REQUESTED" :
+          stage === "RETURN_APPROVED" ? "APPROVED" : stage === "RECEIVED" ? "RECEIVED" : null,
+        requested_quantity: returnId ? 1 : null, approved_quantity: role === "counter" && returnId ? 1 : null,
+        received_quantity: stage === "RECEIVED" ? 1 : null,
+        return_reason: role === "counter" || !returnId ? null : "परीक्षण वापसी",
+        actions: actionsByStage[stage][role] ? [actionsByStage[stage][role]] : []
+      };
+      if (pauseRead) {
+        signalRead();
+        await blocked;
+      }
+      return route.fulfill({ json: snapshot });
+    }
+    expect(methods[name]?.slice(0, 2)).toEqual([role, stage]);
+    if (name === "handover_gaon_saathi_sandbox_order") expect(args.p_proof_sha256).toBe("a".repeat(64));
+    if (name === "request_my_gaon_saathi_sandbox_return") {
+      expect(args.p_quantity).toBe(1);
+      expect(args.p_reason).toBe("परीक्षण वापसी");
+      returnId = args.p_return_id;
+      expect(returnId).toMatch(/^[a-f0-9-]{36}$/);
+    }
+    if (name === "receive_gaon_saathi_sandbox_return") {
+      expect(args).toMatchObject({ p_return_id: returnId, p_quantity: 1, p_evidence_sha256: "b".repeat(64) });
+    }
+    stage = methods[name][2];
+    return route.fulfill({ json: orderId });
+  });
+
+  await page.goto("./?gs_gaon_lifecycle=fixture#/workspace/customer/orders");
+  const panel = page.locator("[data-gs-gaon-lifecycle-fixture]");
+  const id = panel.getByLabel("परीक्षण ऑर्डर कोड");
+  const open = async () => {
+    await id.fill(orderId);
+    await id.press("Enter");
+  };
+  const switchRole = async (asRole, path) => {
+    role = asRole;
+    await page.evaluate(path => {
+      location.hash = path;
+      window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
+    }, path);
+    await expect(id).toHaveValue("");
+    await expect(panel.getByText("स्कूल की कॉपियाँ", { exact: true })).toBeHidden();
+  };
+  const click = async name => {
+    const button = panel.getByRole("button", { name, exact: true });
+    await expect(button).toBeEnabled();
+    await button.press("Enter");
+  };
+  await open();
+  await expect(panel).toContainText("₹42.75");
+  await click("परीक्षण भुगतान शुरू करें");
+  await expect(panel.getByText("परीक्षण में लंबित", { exact: true })).toBeVisible();
+
+  await switchRole("seller", "#/workspace/seller/orders");
+  await open();
+  await expect(panel.getByText("परीक्षण में लंबित", { exact: true })).toBeVisible();
+  await expect(panel.getByRole("button", { name: "सामान तैयार दर्ज करें" })).toHaveCount(0);
+  stage = "PAID";
+  await click("स्थिति देखें");
+  await click("सामान तैयार दर्ज करें");
+  await expect(panel.getByText("लेने के लिए तैयार", { exact: true })).toBeVisible();
+
+  await switchRole("counter", "#/workspace/partner/deliveries");
+  await open();
+  await expect(panel.getByLabel("परीक्षण पिकअप प्रमाण")).toBeVisible();
+  await expect(panel).not.toContainText("₹42.75");
+  await panel.getByLabel("परीक्षण पिकअप प्रमाण").fill("a".repeat(64));
+  await click("सामान सौंपना दर्ज करें");
+  await expect(panel.getByText("सामान सौंपा गया", { exact: true })).toBeVisible();
+
+  await switchRole("buyer", "#/workspace/customer/orders");
+  await open();
+  await panel.getByLabel("वापसी की मात्रा").fill("1");
+  await panel.getByLabel("वापसी का कारण").fill("परीक्षण वापसी");
+  await click("वापसी का अनुरोध भेजें");
+  await expect(panel.getByText("अनुरोध दर्ज", { exact: true })).toBeVisible();
+
+  await switchRole("seller", "#/workspace/seller/orders");
+  await open();
+  await expect(panel).toContainText("परीक्षण वापसी");
+  await click("वापसी स्वीकृत करें");
+  await expect(panel.getByText("वापसी स्वीकृत", { exact: true })).toBeVisible();
+
+  await switchRole("counter", "#/workspace/partner/deliveries");
+  await open();
+  await panel.getByLabel("मिली मात्रा").fill("1");
+  await panel.getByLabel("परीक्षण वापसी प्रमाण").fill("b".repeat(64));
+  await click("वापसी की प्राप्ति दर्ज करें");
+  await expect(panel.getByText("वापसी केंद्र पर दर्ज", { exact: true })).toBeVisible();
+  await expect(panel).not.toContainText("परीक्षण वापसी");
+  pauseRead = true;
+  await click("स्थिति देखें");
+  await readArrived;
+  try {
+    await switchRole("buyer", "#/workspace/customer/orders");
+  } finally {
+    releaseRead();
+  }
+  await expect(panel.getByText("वापसी केंद्र पर दर्ज", { exact: true })).toBeHidden();
+});
+
+test("Hindi franchise pickup rechecks changed fees and recovers a submitted order on retry", async ({ page }) => {
+  const buyer = "bb1b2551-6831-49df-8fd2-a1f748206612";
+  const order = "aa1b2551-6831-49df-8fd2-a1f748206612";
+  const quote = {
+    listing_id: "a11b2551-6831-49df-8fd2-a1f748206612",
+    pickup_approval_id: "a21b2551-6831-49df-8fd2-a1f748206612",
+    pickup_slot_id: "a31b2551-6831-49df-8fd2-a1f748206612",
+    product_name: "स्कूल की कॉपियाँ", seller_name: "परीक्षण विक्रेता",
+    origin_activity: "PACKED", origin_district: "उज्जैन", origin_village: "परीक्षण गाँव",
+    pickup_site_name: "परीक्षण शहर केंद्र", pickup_operator_name: "परीक्षण केंद्र संचालक",
+    opens_at: "2026-12-19T11:00:00", closes_at: "2026-12-19T11:20:00",
+    quantity: 1, currency: "INR", unit_price: 24, subtotal: 24, tax_total: 1,
+    pickup_fee: 2, grand_total: 27
+  };
+  let session = buyer;
+  const submits = [];
+  await page.route("**/__franchise_pickup_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    const body = route.request().postDataJSON();
+    if (name === "session") return route.fulfill({ json: { user_id: session } });
+    if (name === "list_my_franchise_sandbox_pickup_options") {
+      expect(body).toEqual({ p_quantity: 1 });
+      return route.fulfill({ json: [quote] });
+    }
+    if (name === "read_my_franchise_sandbox_pickup_quote") {
+      expect(body).toEqual({
+        p_listing_id: quote.listing_id, p_pickup_approval_id: quote.pickup_approval_id,
+        p_slot_id: quote.pickup_slot_id, p_quantity: 1
+      });
+      return route.fulfill({ json: quote });
+    }
+    expect(name).toBe("submit_my_franchise_sandbox_pickup");
+    expect(body.p_confirmed).toBe(true);
+    expect(body.p_reviewed_quote).toEqual(quote);
+    submits.push(body);
+    if (submits.length === 1) {
+      quote.pickup_fee = 3;
+      quote.grand_total = 28;
+      return route.fulfill({ status: 500, json: { code: "55000", message: "franchise_sandbox_quote_changed" } });
+    }
+    if (submits.length === 2) return route.abort("failed");
+    return route.fulfill({ json: order });
+  });
+
+  const panel = page.locator("[data-gs-franchise-pickup-fixture]");
+  await page.goto("./#/workspace/customer/cart");
+  await expect(page.locator("#gs-workspace-experience")).toBeVisible();
+  await expect(panel).toHaveCount(0);
+  await page.goto("./?gs_franchise_pickup=fixture#/workspace/customer/cart");
+  const choose = async () => {
+    const quantity = panel.getByLabel("कितने चाहिए");
+    await expect(quantity).toBeEnabled();
+    await quantity.press("Enter");
+    await panel.getByLabel("सामान, केंद्र और समय").selectOption("0");
+    const review = panel.getByRole("button", { name: "पूरी रकम देखें" });
+    await expect(review).toBeEnabled();
+    await review.press("Enter");
+    await expect(panel.getByRole("heading", { name: "परीक्षण ऑर्डर की समीक्षा" })).toBeFocused();
+  };
+
+  const submit = panel.getByRole("button", { name: "परीक्षण ऑर्डर दर्ज करें" });
+  const confirmation = panel.getByRole("checkbox");
+  await choose();
+  await expect(panel.getByText("₹27.00", { exact: true })).toBeVisible();
+  await submit.press("Enter");
+  expect(submits).toHaveLength(0);
+  await confirmation.press("Space");
+  await submit.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("उपलब्धता बदल गई है।");
+
+  await choose();
+  await expect(panel.getByText("₹28.00", { exact: true })).toBeVisible();
+  await expect(confirmation).not.toBeChecked();
+  await confirmation.press("Space");
+  await submit.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("जवाब नहीं मिला");
+  await expect(submit).toBeEnabled();
+  await submit.press("Enter");
+  await expect(panel.getByRole("status")).toContainText(order);
+  expect(submits).toHaveLength(3);
+  expect(submits[1].p_request_id).not.toBe(submits[0].p_request_id);
+  expect(submits[1]).toEqual(submits[2]);
+
+  session = null;
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(panel.getByRole("status")).toContainText("साइन इन");
+  await expect(panel.getByText(order, { exact: false })).toHaveCount(0);
+});
+
+test("city pickup orders recover after reload and stay scoped to the signed-in buyer", async ({ page }) => {
+  const buyer = "bb1b2551-6831-49df-8fd2-a1f748206612";
+  const otherBuyer = "bb2b2551-6831-49df-8fd2-a1f748206612";
+  const order = "aa1b2551-6831-49df-8fd2-a1f748206612";
+  const payment = "cc1b2551-6831-49df-8fd2-a1f748206612";
+  const row = {
+    order_id: order, status: "ORDER_CREATED", product_name: "स्कूल की कॉपियाँ", quantity: 1,
+    pickup_site: "परीक्षण शहर केंद्र", opens_at: "2026-12-19T11:00:00",
+    closes_at: "2026-12-19T11:20:00", grand_total: 27, currency: "INR",
+    payment_status: "NOT_STARTED", can_start_payment: true
+  };
+  let session = buyer;
+  let paymentRequests = 0;
+
+  await page.route("**/__franchise_pickup_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (name === "session") return route.fulfill({ json: { user_id: session } });
+    if (name === "list_my_franchise_sandbox_pickup_orders") {
+      expect(route.request().postDataJSON()).toEqual({ p_limit: 10 });
+      return route.fulfill({ json: session === buyer ? [row] : [] });
+    }
+    expect(name).toBe("start_my_franchise_sandbox_payment");
+    expect(session).toBe(buyer);
+    expect(route.request().postDataJSON()).toEqual({ p_order_id: order });
+    paymentRequests++;
+    row.status = "PAYMENT_PENDING";
+    row.payment_status = "PENDING";
+    row.can_start_payment = false;
+    return route.fulfill({ json: payment });
+  });
+
+  await page.goto("./?gs_franchise_pickup=fixture#/workspace/customer/orders");
+  const panel = page.locator("[data-gs-franchise-orders-fixture]");
+  const start = panel.getByRole("button", { name: "परीक्षण भुगतान शुरू करें" });
+  await expect(panel.getByText(order, { exact: true })).toBeVisible();
+  await expect(start).toBeEnabled();
+
+  row.can_start_payment = false;
+  await page.reload();
+  await expect(panel.getByText(order, { exact: true })).toBeVisible();
+  await expect(start).toHaveCount(0);
+
+  row.can_start_payment = true;
+  await page.reload();
+  await expect(start).toBeEnabled();
+  await start.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("कोई रकम नहीं कटी");
+  await expect(panel.getByText("परीक्षण भुगतान लंबित", { exact: true })).toBeVisible();
+  await expect(start).toHaveCount(0);
+  expect(paymentRequests).toBe(1);
+
+  session = otherBuyer;
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(panel.getByRole("status")).toContainText("कोई परीक्षण ऑर्डर नहीं है");
+  await expect(panel.getByText(order, { exact: true })).toHaveCount(0);
+});
+
+test("city pickup return recovers after reload without exposing another buyer's return", async ({ page }) => {
+  const buyer = "bb1b2551-6831-49df-8fd2-a1f748206612";
+  const otherBuyer = "bb2b2551-6831-49df-8fd2-a1f748206612";
+  const order = "aa1b2551-6831-49df-8fd2-a1f748206612";
+  const row = {
+    order_id: order, status: "DELIVERED", product_name: "स्कूल की कॉपियाँ", quantity: 2,
+    pickup_site: "परीक्षण शहर केंद्र", opens_at: "2026-12-19T11:00:00",
+    closes_at: "2026-12-19T11:20:00", grand_total: 27, currency: "INR",
+    payment_status: "CAPTURED", can_start_payment: false
+  };
+  let session = buyer;
+  let savedReturn = null;
+  const requests = [];
+
+  await page.route("**/__franchise_pickup_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (name === "session") return route.fulfill({ json: { user_id: session } });
+    if (name === "list_my_franchise_sandbox_pickup_orders") {
+      return route.fulfill({ json: session === buyer ? [row] : [] });
+    }
+    const args = route.request().postDataJSON();
+    expect(session).toBe(buyer);
+    expect(args.p_order_id).toBe(order);
+    if (name === "read_my_franchise_sandbox_return") return route.fulfill({ json: savedReturn });
+    expect(name).toBe("request_my_franchise_sandbox_return");
+    expect(args.p_quantity).toBe(1);
+    expect(args.p_reason).toBe("परीक्षण आंशिक वापसी");
+    requests.push(args);
+    if (requests.length === 1) {
+      savedReturn = { return_id: args.p_return_id, status: "REQUESTED", requested_quantity: 1,
+        approved_quantity: null, received_quantity: null };
+      row.status = "RETURN_REQUESTED";
+      return route.abort("failed");
+    }
+    return route.fulfill({ json: savedReturn.return_id });
+  });
+
+  await page.goto("./?gs_franchise_pickup=fixture#/workspace/customer/orders");
+  const panel = page.locator("[data-gs-franchise-orders-fixture]");
+  const open = panel.getByRole("button", { name: "वापसी देखें" });
+  await expect(open).toBeEnabled();
+  await open.press("Enter");
+  await panel.getByLabel("वापसी का कारण").fill("परीक्षण आंशिक वापसी");
+  const submit = panel.getByRole("button", { name: "परीक्षण वापसी माँगें" });
+  await submit.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("फिर कोशिश करें");
+  await expect(submit).toBeEnabled();
+  await submit.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("वापसी का अनुरोध दर्ज हुआ।");
+  expect(requests).toHaveLength(2);
+  expect(requests[1]).toEqual(requests[0]);
+
+  await page.reload();
+  await expect(open).toBeEnabled();
+  await open.press("Enter");
+  await expect(panel.getByRole("heading", { name: "अनुरोध दर्ज", exact: true })).toBeFocused();
+  await expect(panel.getByText("माँगी गई मात्रा 1", { exact: true })).toBeVisible();
+  session = otherBuyer;
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(panel.getByRole("status")).toContainText("कोई परीक्षण ऑर्डर नहीं है");
+  await expect(open).toHaveCount(0);
+  await expect(panel.getByText(order, { exact: true })).toHaveCount(0);
+});
+
+test("city return workspace scopes the seller reason and recovers an exact counter receipt", async ({ page }) => {
+  const seller = "bb1b2551-6831-49df-8fd2-a1f748206612";
+  const counter = "bb2b2551-6831-49df-8fd2-a1f748206612";
+  const outsider = "bb3b2551-6831-49df-8fd2-a1f748206612";
+  const row = {
+    return_id: "aa1b2551-6831-49df-8fd2-a1f748206612",
+    order_id: "aa2b2551-6831-49df-8fd2-a1f748206612",
+    status: "REQUESTED", product_name: "स्कूल की कॉपियाँ", pickup_site: "परीक्षण शहर केंद्र",
+    requested_quantity: 1, approved_quantity: null, received_quantity: null
+  };
+  const reason = "Synthetic private reason";
+  let actor = seller;
+  const receipts = [];
+  await page.route("**/__franchise_pickup_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    const params = route.request().postDataJSON();
+    if (name === "list_franchise_sandbox_return_work") {
+      if (params.p_workspace === "SELLER" && actor === seller) return route.fulfill({ json: [{ ...row, reason }] });
+      if (params.p_workspace === "COUNTER" && actor === counter && row.status !== "REQUESTED") {
+        return route.fulfill({ json: [row] });
+      }
+      return route.fulfill({ json: [] });
+    }
+    expect(params.p_order_id).toBe(row.order_id);
+    expect(params.p_return_id).toBe(row.return_id);
+    if (name === "approve_franchise_sandbox_return") {
+      expect(actor).toBe(seller);
+      row.status = "APPROVED";
+      row.approved_quantity = 1;
+      return route.fulfill({ json: row.return_id });
+    }
+    expect(name).toBe("receive_franchise_sandbox_return");
+    expect(actor).toBe(counter);
+    receipts.push(params);
+    row.status = "RECEIVED";
+    row.received_quantity = 1;
+    if (receipts.length === 1) return route.abort("failed");
+    return route.fulfill({ json: row.return_id });
+  });
+
+  await page.goto("./?gs_franchise_pickup=fixture#/workspace/seller/orders");
+  const panel = page.locator("[data-gs-franchise-return-work]");
+  await expect(panel.getByText(reason, { exact: true })).toBeVisible();
+  const approve = panel.getByRole("button", { name: "परीक्षण वापसी स्वीकार करें" });
+  await expect(approve).toBeEnabled();
+  await approve.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("वापसी स्वीकृत हुई");
+
+  actor = counter;
+  await page.goto("./?gs_franchise_pickup=fixture&qa_role=counter#/workspace/franchise/operations");
+  await expect(panel.getByText("वापसी स्वीकृत", { exact: true })).toBeVisible();
+  await expect(panel.getByText(reason, { exact: true })).toHaveCount(0);
+  await panel.getByLabel("परीक्षण प्रमाण का हैश").fill("a".repeat(64));
+  const receive = panel.getByRole("button", { name: "परीक्षण वापसी दर्ज करें" });
+  await receive.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("कार्रवाई पूरी नहीं हुई");
+  await expect(receive).toBeEnabled();
+  await receive.press("Enter");
+  await expect(panel.getByText("केंद्र पर वापसी दर्ज", { exact: true })).toBeVisible();
+  expect(receipts).toHaveLength(2);
+  expect(receipts[1]).toEqual(receipts[0]);
+
+  actor = outsider;
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(panel.getByRole("status")).toContainText("कोई वापसी नहीं है");
+  await expect(panel.getByText(row.return_id, { exact: true })).toHaveCount(0);
+});
+
+test("pickup Finance keeps both directions distinct and clears amounts on account change", async ({ page }) => {
+  const city = {
+    direction: "CITY_FRANCHISE", order_id: "bb1b2551-6831-49df-8fd2-a1f748206612",
+    currency: "INR", captured_minor: 2800, refunded_minor: 1200, ledger_net_minor: 1600,
+    statement_net_minor: 1600, statement_currency: "INR",
+    statement_cutoff: "2026-12-19T10:00:00.000Z", reconciliation_status: "MATCHED"
+  };
+  const village = { ...city, direction: "GAON_SAATHI", order_id: "bb2b2551-6831-49df-8fd2-a1f748206612",
+    captured_minor: 2200, refunded_minor: 1000, ledger_net_minor: 1200, statement_net_minor: 1200 };
+  let finance = true;
+  let holdVillage = false;
+  let markVillageRequested, releaseVillage;
+  const villageRequested = new Promise(resolve => { markVillageRequested = resolve; });
+  const waitOnVillage = new Promise(resolve => { releaseVillage = resolve; });
+  await page.route("**/__pickup_finance_fixture__/*", async route => {
+    expect(new URL(route.request().url()).pathname.split("/").at(-1)).toBe("list_sandbox_pickup_finance_review");
+    const args = route.request().postDataJSON();
+    expect(args.p_limit).toBe(10);
+    if (!finance) return route.fulfill({ status: 403, json: { code: "42501" } });
+    if (holdVillage && args.p_direction === "GAON_SAATHI") {
+      markVillageRequested();
+      await waitOnVillage;
+    }
+    return route.fulfill({ json: [city, village].filter(row => !args.p_direction || args.p_direction === row.direction) });
+  });
+
+  await page.goto("./?gs_pickup_finance=fixture#/workspace/ops/finance");
+  const panel = page.locator("[data-gs-pickup-finance]");
+  await expect(panel.getByRole("heading", { name: "शहर फ़्रेंचाइज़ी", exact: true })).toBeVisible();
+  await expect(panel.getByRole("heading", { name: "गाँव साथी", exact: true })).toBeVisible();
+  holdVillage = true;
+  const directionSelect = panel.getByLabel("ऑर्डर की दिशा");
+  await directionSelect.selectOption("GAON_SAATHI");
+  await villageRequested;
+  await directionSelect.selectOption("CITY_FRANCHISE");
+  await expect(panel.getByRole("heading", { name: "शहर फ़्रेंचाइज़ी", exact: true })).toBeVisible();
+  releaseVillage();
+  await expect(panel.getByRole("heading", { name: "गाँव साथी", exact: true })).toHaveCount(0);
+  await expect(panel.getByText("हिसाब मिला", { exact: true })).toBeVisible();
+
+  city.statement_net_minor = 1650;
+  city.reconciliation_status = "AMOUNT_MISMATCH";
+  const refresh = panel.getByRole("button", { name: "हिसाब फिर देखें" });
+  await refresh.press("Enter");
+  await expect(panel.getByText("रकम नहीं मिली", { exact: true })).toBeVisible();
+  await expect(panel.getByText("₹16.00", { exact: true })).toBeVisible();
+  await expect(panel.getByText("₹16.50", { exact: true })).toBeVisible();
+
+  finance = false;
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(panel.getByRole("status")).toContainText("फ़ाइनेंस की अनुमति चाहिए");
+  await expect(panel.getByText(city.order_id, { exact: true })).toHaveCount(0);
+  await expect(panel.getByText("₹16.50", { exact: true })).toHaveCount(0);
+});
+
+test("pickup Finance acknowledges only the current mismatch and verifies a newer matching statement", async ({ page }) => {
+  const row = {
+    direction: "CITY_FRANCHISE", order_id: "bb1b2551-6831-49df-8fd2-a1f748206612",
+    currency: "INR", captured_minor: 2800, refunded_minor: 1200, ledger_net_minor: 1600,
+    statement_net_minor: 1700, statement_currency: "INR",
+    statement_cutoff: "2026-12-19T10:00:00.000Z", reconciliation_status: "AMOUNT_MISMATCH"
+  };
+  let finance = true;
+  const events = [];
+  const writes = [];
+  await page.route("**/__pickup_finance_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    const params = route.request().postDataJSON();
+    if (!finance) return route.fulfill({ status: 403, json: { code: "42501" } });
+    if (name === "list_sandbox_pickup_finance_review") return route.fulfill({ json: [row] });
+    expect(params.p_order_id).toBe(row.order_id);
+    if (name === "list_sandbox_pickup_finance_review_events") return route.fulfill({ json: events });
+    expect(name).toBe("record_sandbox_pickup_finance_review");
+    writes.push(params);
+    if (writes.length === 1) {
+      row.statement_cutoff = "2026-12-19T10:05:00.000Z";
+      return route.fulfill({ status: 500, json: { code: "55000" } });
+    }
+    expect(params.p_statement_cutoff).toBe(row.statement_cutoff);
+    if (writes.length === 2) {
+      expect(params.p_action).toBe("ACKNOWLEDGE_MISMATCH");
+      events.unshift({ event_id: params.p_event_id, action: params.p_action, acknowledgement_id: null,
+        statement_cutoff: params.p_statement_cutoff, statement_result: "AMOUNT_MISMATCH" });
+      return route.abort("failed");
+    }
+    if (params.p_action === "VERIFY_MATCH") {
+      events.unshift({ event_id: params.p_event_id, action: params.p_action,
+        acknowledgement_id: params.p_acknowledgement_id,
+        statement_cutoff: params.p_statement_cutoff, statement_result: "MATCHED" });
+    }
+    return route.fulfill({ json: params.p_event_id });
+  });
+
+  await page.goto("./?gs_pickup_finance=fixture#/workspace/ops/finance");
+  const panel = page.locator("[data-gs-pickup-finance]");
+  const review = panel.getByRole("button", { name: "मिलान समीक्षा देखें" });
+  const ack = panel.getByRole("button", { name: "अंतर देख लिया" });
+  const verify = panel.getByRole("button", { name: "सुधरा मिलान जाँच लिया" });
+  await expect(review).toBeEnabled();
+  await review.press("Enter");
+  await expect(ack).toBeEnabled();
+  await ack.press("Enter");
+  await expect(panel.getByText("स्टेटमेंट या समीक्षा बदल गई। नया हिसाब देखें।")).toBeVisible();
+  await review.press("Enter");
+  await expect(ack).toBeEnabled();
+  await ack.press("Enter");
+  await expect(panel.getByText("जवाब नहीं मिला। फिर कोशिश करें।")).toBeVisible();
+  await ack.press("Enter");
+  await expect(panel.getByText("अंतर देखा गया।", { exact: true })).toBeVisible();
+  expect(writes[1]).toEqual(writes[2]);
+  expect(writes[0].p_event_id).not.toBe(writes[1].p_event_id);
+  await expect(verify).toHaveCount(0);
+
+  row.statement_cutoff = "2026-12-19T10:10:00.000Z";
+  row.reconciliation_status = "MATCHED";
+  row.statement_net_minor = row.ledger_net_minor;
+  await panel.getByRole("button", { name: "हिसाब फिर देखें" }).press("Enter");
+  await expect(panel.getByText("हिसाब मिला", { exact: true })).toBeVisible();
+  await review.press("Enter");
+  await expect(verify).toBeEnabled();
+  await verify.press("Enter");
+  await expect(panel.getByText("सुधरा मिलान जाँचा गया।", { exact: true })).toBeVisible();
+  expect(writes).toHaveLength(4);
+  expect(writes[3].p_acknowledgement_id).toBe(writes[1].p_event_id);
+
+  finance = false;
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(panel.getByRole("status")).toContainText("फ़ाइनेंस की अनुमति चाहिए");
+  await expect(panel.getByText(row.order_id, { exact: true })).toHaveCount(0);
+  await expect(panel.getByText("सुधरा मिलान जाँचा गया", { exact: false })).toHaveCount(0);
+});
+
+test("pickup Operations keeps route health separate and clears counts after access changes", async ({ page }) => {
+  const city = {
+    direction: "CITY_FRANCHISE", submitted_orders: 2, ready_for_pickup: 0, dispatched_orders: 1,
+    orders_with_held_returns: 1, orders_with_recalled_returns: 1, orders_with_expired_holds: 0,
+    pending_captures: 0, missing_statements: 0, statement_exceptions: 0, matched_statements: 1,
+    open_finance_reviews: 0, verified_current_matches: 1
+  };
+  const village = { ...city, direction: "GAON_SAATHI", submitted_orders: 1,
+    orders_with_recalled_returns: 0, verified_current_matches: 0 };
+  let operations = true;
+  await page.route("**/__pickup_operations_fixture__/*", async route => {
+    expect(new URL(route.request().url()).pathname.split("/").at(-1)).toBe("read_sandbox_pickup_operations_health");
+    expect(route.request().postDataJSON()).toEqual({});
+    if (!operations) return route.fulfill({ status: 403, json: { code: "42501" } });
+    return route.fulfill({
+      json: { observed_at: "2026-12-19T11:00:00.000Z", directions: [city, village] }
+    });
+  });
+
+  await page.goto("./?gs_pickup_operations=fixture#/workspace/ops/overview");
+  const panel = page.locator("[data-gs-pickup-operations]");
+  const cityCard = panel.locator("section").filter({ has: page.getByRole("heading", { name: "शहर फ़्रेंचाइज़ी" }) });
+  const villageCard = panel.locator("section").filter({ has: page.getByRole("heading", { name: "गाँव साथी" }) });
+  const value = (card, label) => card.locator("dt", { hasText: label }).locator("+ dd");
+  const recalled = "रिकॉल वाला वापसी का सामान";
+  const expiry = "आरक्षण का समय बीता";
+  await expect(value(cityCard, recalled)).toHaveText("1");
+  await expect(value(villageCard, recalled)).toHaveText("0");
+  await expect(value(cityCard, expiry)).toHaveText("0");
+
+  city.orders_with_expired_holds = 1;
+  const refresh = panel.getByRole("button", { name: "स्थिति फिर देखें" });
+  await expect(refresh).toBeEnabled();
+  await refresh.press("Enter");
+  await expect(value(cityCard, expiry)).toHaveText("1");
+  await expect(value(villageCard, expiry)).toHaveText("0");
+  operations = false;
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(panel.getByRole("status")).toContainText("संचालन की अनुमति चाहिए");
+  await expect(cityCard).toHaveCount(0);
+  await expect(villageCard).toHaveCount(0);
 });

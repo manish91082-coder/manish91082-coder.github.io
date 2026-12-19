@@ -1,0 +1,202 @@
+import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
+
+const flag = "gs_pickup_finance";
+const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+const direction = { CITY_FRANCHISE:"शहर फ़्रेंचाइज़ी", GAON_SAATHI:"गाँव साथी" };
+const state = {
+  MATCHED:"हिसाब मिला", NO_PAYMENT_ATTEMPT:"भुगतान शुरू नहीं हुआ", PENDING_CAPTURE:"रकम दर्ज होने का इंतज़ार",
+  CAPTURE_REVIEW:"भुगतान की जाँच चाहिए", MISSING_STATEMENT:"स्टेटमेंट नहीं मिला",
+  CURRENCY_MISMATCH:"मुद्रा अलग है", AMOUNT_MISMATCH:"रकम नहीं मिली",
+  UNJOURNALED_REFUND:"वापसी की रकम खाते में दर्ज नहीं है", STALE_REFUND_ACTIVITY:"नई वापसी के बाद स्टेटमेंट पुराना है"
+};
+const money = new Intl.NumberFormat("hi-IN", { style:"currency", currency:"INR" });
+const time = new Intl.DateTimeFormat("hi-IN", {
+  timeZone:"Asia/Kolkata", dateStyle:"medium", timeStyle:"short"
+});
+
+export function pickupFinanceFixtureEnabled(role, tab) {
+  return role === "ops" && tab === "finance" && fixtureEnabled(flag);
+}
+
+function formatAmount(minor, currency = "INR") {
+  if (minor === null) return "दर्ज नहीं";
+  if (currency === "INR") return money.format(minor / 100);
+  const formatter = new Intl.NumberFormat("hi-IN", { style:"currency", currency });
+  return formatter.format(minor / (10 ** formatter.resolvedOptions().maximumFractionDigits));
+}
+
+export function mountPickupFinanceFixture(panel) {
+  panel.innerHTML = `
+    <h3>परीक्षण भुगतान का मिलान</h3>
+    <label>ऑर्डर की दिशा
+      <select><option value="">दोनों दिशाएँ</option><option value="CITY_FRANCHISE">शहर फ़्रेंचाइज़ी</option>
+        <option value="GAON_SAATHI">गाँव साथी</option></select>
+    </label>
+    <button class="gs-action" type="button">हिसाब फिर देखें</button>
+    <p role="status"></p>
+    <div data-pickup-finance-entries></div>`;
+  const status = panel.querySelector("[role=status]");
+  const select = panel.querySelector("select");
+  const refresh = panel.querySelector("button");
+  const list = panel.querySelector("[data-pickup-finance-entries]");
+  let request = 0;
+  const attempts = new Map();
+  const rpc = (name,args) => callFixtureRpc(flag,"__pickup_finance_fixture__",name,args);
+
+  async function load() {
+    const current = ++request;
+    const scope = select.value || null;
+    list.replaceChildren();
+    status.textContent = "हिसाब देखा जा रहा है।";
+    try {
+      const rows = await rpc("list_sandbox_pickup_finance_review", {
+        p_direction:scope,p_limit:10
+      });
+      if (!panel.isConnected || current !== request) return;
+      if (!Array.isArray(rows) || rows.length > 10 || rows.some(row => !validRow(row,scope))) {
+        throw new Error("Invalid reconciliation data");
+      }
+      list.replaceChildren(...rows.map(makeCard));
+      status.textContent = rows.length ? "परीक्षण हिसाब खुला।" : "इस दिशा में कोई परीक्षण हिसाब नहीं मिला।";
+    } catch (error) {
+      if (!panel.isConnected || current !== request) return;
+      status.textContent = error.status === 401 || error.status === 403
+        ? "इस हिसाब को देखने के लिए फ़ाइनेंस की अनुमति चाहिए।" : "हिसाब नहीं खुला। फिर कोशिश करें।";
+    }
+  }
+
+  function validRow(row, scope) {
+    return uuid.test(row?.order_id) && Object.hasOwn(direction,row.direction) && (!scope || row.direction === scope) &&
+      row.currency === "INR" && Object.hasOwn(state,row.reconciliation_status) &&
+      (row.statement_currency === null || /^[A-Z]{3}$/.test(row.statement_currency)) &&
+      (row.statement_cutoff === null || (typeof row.statement_cutoff === "string" && Number.isFinite(Date.parse(row.statement_cutoff)))) &&
+      ["captured_minor","refunded_minor","ledger_net_minor","statement_net_minor"].every(
+        key => row[key] === null || Number.isSafeInteger(row[key])
+      ) && row.refunded_minor >= 0 && (row.captured_minor === null || row.captured_minor >= row.refunded_minor) &&
+      row.ledger_net_minor === (row.captured_minor === null ? null : row.captured_minor - row.refunded_minor) &&
+      (row.statement_net_minor === null) === (row.statement_currency === null);
+  }
+
+  function makeCard(row) {
+    const card = document.createElement("section");
+    const title = document.createElement("h4");
+    title.textContent = direction[row.direction];
+    const details = document.createElement("dl");
+    for (const [label,value] of [
+      ["ऑर्डर कोड",row.order_id],["मिलान की स्थिति",state[row.reconciliation_status]],
+      ["दर्ज भुगतान",formatAmount(row.captured_minor)],["लौटाई रकम",formatAmount(row.refunded_minor)],
+      ["खाते में शेष रकम",formatAmount(row.ledger_net_minor)],
+      ["स्टेटमेंट की रकम",formatAmount(row.statement_net_minor,row.statement_currency)],
+      ["स्टेटमेंट का समय",row.statement_cutoff ? time.format(new Date(row.statement_cutoff)) : "दर्ज नहीं"]
+    ]) {
+      const key = document.createElement("dt");
+      const valueNode = document.createElement("dd");
+      key.textContent = label;
+      valueNode.textContent = value;
+      details.append(key,valueNode);
+    }
+    card.append(title,details);
+    addReview(card,row);
+    return card;
+  }
+
+  function addReview(card,row) {
+    const reveal = document.createElement("button");
+    reveal.type = "button";
+    reveal.className = "gs-action";
+    reveal.textContent = "मिलान समीक्षा देखें";
+    const review = document.createElement("div");
+    const notice = document.createElement("p");
+    notice.setAttribute("role","status");
+    card.append(reveal,review,notice);
+    const captions = {ACKNOWLEDGE_MISMATCH:"अंतर देखा गया",VERIFY_MATCH:"सुधरा मिलान जाँचा गया"};
+
+    async function display() {
+      const history = await rpc("list_sandbox_pickup_finance_review_events",{p_order_id:row.order_id,p_limit:10});
+      if (!card.isConnected) return;
+      if (!Array.isArray(history) || history.length > 10 || history.some(event =>
+        !uuid.test(event.event_id) || !Object.hasOwn(captions,event.action) ||
+        typeof event.statement_cutoff !== "string" || !Number.isFinite(Date.parse(event.statement_cutoff)) ||
+        (event.acknowledgement_id !== null && !uuid.test(event.acknowledgement_id))
+      )) throw new Error("Invalid review history");
+      const historyList = document.createElement("ul");
+      for (const event of history) {
+        const item = document.createElement("li");
+        item.textContent = `${captions[event.action]} · ${time.format(new Date(event.statement_cutoff))}`;
+        historyList.append(item);
+      }
+      review.replaceChildren(historyList);
+      if (!history.length) {
+        const empty = document.createElement("p");
+        empty.textContent = "अभी कोई समीक्षा दर्ज नहीं है।";
+        review.append(empty);
+      }
+      if (["AMOUNT_MISMATCH","CURRENCY_MISMATCH"].includes(row.reconciliation_status) && row.statement_cutoff &&
+          !history.some(event => event.action === "ACKNOWLEDGE_MISMATCH" && event.statement_cutoff === row.statement_cutoff)) {
+        addAction("ACKNOWLEDGE_MISMATCH","अंतर देख लिया",null);
+      }
+      const verified = new Set(history.map(event => event.acknowledgement_id));
+      if (row.reconciliation_status === "MATCHED" && row.statement_cutoff) {
+        const candidate = history.find(event => event.action === "ACKNOWLEDGE_MISMATCH" && !verified.has(event.event_id) &&
+          Date.parse(event.statement_cutoff) < Date.parse(row.statement_cutoff));
+        if (candidate) addAction("VERIFY_MATCH","सुधरा मिलान जाँच लिया",candidate.event_id);
+      }
+    }
+
+    function addAction(action,label,acknowledgement) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "gs-action primary";
+      button.textContent = label;
+      button.addEventListener("click", async () => {
+        button.disabled = true;
+        const identity = JSON.stringify([row.order_id,action,row.statement_cutoff,acknowledgement]);
+        if (!attempts.has(identity)) attempts.set(identity,crypto.randomUUID());
+        const event = attempts.get(identity);
+        try {
+          const saved = await rpc("record_sandbox_pickup_finance_review",{
+            p_order_id:row.order_id,p_event_id:event,p_action:action,
+            p_statement_cutoff:row.statement_cutoff,p_acknowledgement_id:acknowledgement
+          });
+          if (!card.isConnected) return;
+          if (saved !== event) throw new Error("Unexpected review reference");
+          await display();
+          if (!card.isConnected) return;
+          attempts.delete(identity);
+          notice.textContent = captions[action] + "।";
+          reveal.focus();
+        } catch (error) {
+          if (!card.isConnected) return;
+          if (error.code === "55000" || error.code === "22023") {
+            await load();
+            if (panel.isConnected) status.textContent = "स्टेटमेंट या समीक्षा बदल गई। नया हिसाब देखें।";
+          } else if (error.status === 401 || error.status === 403) {
+            await load();
+          } else {
+            notice.textContent = "जवाब नहीं मिला। फिर कोशिश करें।";
+          }
+        } finally {
+          button.disabled = false;
+        }
+      });
+      review.append(button);
+    }
+
+    reveal.addEventListener("click",async () => {
+      reveal.disabled = true;
+      try {
+        await display();
+      } catch (error) {
+        if (!card.isConnected) return;
+        if (error.status === 401 || error.status === 403) await load();
+        else notice.textContent = "समीक्षा नहीं खुली। फिर कोशिश करें।";
+      } finally {
+        reveal.disabled = false;
+      }
+    });
+  }
+
+  select.addEventListener("change", load);
+  refresh.addEventListener("click", load);
+  load();
+}

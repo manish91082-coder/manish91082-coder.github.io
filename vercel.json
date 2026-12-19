@@ -1,0 +1,4 @@
+{
+  "buildCommand": "node scripts/configure-vercel-marketplace-preview.mjs",
+  "outputDirectory": "."
+}

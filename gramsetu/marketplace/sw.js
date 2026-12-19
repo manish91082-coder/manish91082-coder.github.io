@@ -1,5 +1,5 @@
-const CACHE="gramsetu-ui-v17-neon-media-manifest-offline";
-const CORE=["./","./index.html","./styles.css","./experience.css","./app.js","./experience.js","./registrations.js","./registration-payload.schema.json","./catalogue-v0.5.json","./mp-administrative-master-v1.json","./image-review-manifest.json","./legacy-hosted-image-manifest.json","./catalogue-image-index-v1.json","./v26-image-candidates.json","./product-media-manifest-v1.json","./manifest.webmanifest","./icon.svg"];
+const CACHE="gramsetu-ui-v22-reviewer-revocation-1";
+const CORE=["./","./index.html","./styles.css","./experience.css","./app.js","./experience.js","./backend.js","./assisted-request.js","./assisted-intake-fixture.js","./assisted-checkout-fixture.js","./assisted-sandbox-order-fixture.js","./gaon-lifecycle-fixture.js","./franchise-pickup-fixture.js","./franchise-orders-fixture.js","./franchise-return-work-fixture.js","./pickup-finance-fixture.js","./pickup-operations-fixture.js","./fixture-api.js","./support-triage-fixture.js","./return-custody-fixture.js","./transfer-reconciliation-fixture.js","./listing-queue-fixture.js","./registrations.js","./registration-payload.schema.json","./catalogue-v0.5.json","./mp-administrative-master-v1.json","./image-review-manifest.json","./legacy-hosted-image-manifest.json","./catalogue-image-index-v1.json","./v26-image-candidates.json","./product-media-manifest-v1.json","./product-image-manifest-v2.json","./manifest.webmanifest","./icon.svg"];
 
 async function cacheCatalogueImages(cache){
   const indexResponse=await cache.match("./catalogue-image-index-v1.json");
@@ -33,7 +33,22 @@ async function cacheCatalogueImages(cache){
       if(!record||!record.image||!record.image.url)return;
       try{
         const url=new URL(record.image.url,self.location.href);
-        if(url.protocol==="https:"&&(url.origin===self.location.origin||url.hostname==="br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech"))imageUrls.add(url.href);
+        // Same-origin images are safe to cache on HTTPS Pages and the local HTTP test mirror.
+        // External Neon media remains HTTPS-only.
+        if(url.origin===self.location.origin||(url.protocol==="https:"&&url.hostname==="br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech"))imageUrls.add(url.href);
+      }catch(error){}
+    });
+  }
+  const productManifestResponse=await cache.match("./product-image-manifest-v2.json");
+  if(productManifestResponse&&productManifestResponse.ok){
+    const productManifest=await productManifestResponse.json();
+    (productManifest.records||[]).forEach(record=>{
+      if(!record||!record.image||!record.image.url)return;
+      try{
+        const url=new URL(record.image.url,self.location.href);
+        // Same-origin images are safe to cache on HTTPS Pages and the local HTTP test mirror.
+        // External Neon media remains HTTPS-only.
+        if(url.origin===self.location.origin||(url.protocol==="https:"&&url.hostname==="br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech"))imageUrls.add(url.href);
       }catch(error){}
     });
   }
@@ -55,7 +70,9 @@ async function cacheCatalogueImages(cache){
 
 self.addEventListener("install",event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
-  await cache.addAll(CORE);
+  // A rolled-back build can have older HTTP timestamps than cached assets.
+  // Install the shell from the active origin instead of reusing HTTP cache entries.
+  await cache.addAll(CORE.map(path=>new Request(new URL(path,self.location.href),{cache:"reload"})));
   await cacheCatalogueImages(cache);
   await self.skipWaiting();
 })()));

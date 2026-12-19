@@ -1,0 +1,260 @@
+// GramSetu isolated Neon development backend. This module is inert unless the
+// explicit ?gs_backend=staging switch is present on the published marketplace URL.
+const AUTH_URL = "https://ep-plain-forest-bi4kdxxc.neonauth.c-5.ap-southeast-1.aws.neon.tech/neondb/auth";
+const DATA_API_URL = "https://ep-plain-forest-bi4kdxxc.apirest.c-5.ap-southeast-1.aws.neon.tech/neondb/rest/v1";
+const SDK_URL = "https://esm.sh/@neon/neon-js@0.10.3";
+const DISCOVERY_EXPECTED_ROWS = 1196;
+const DISCOVERY_PAGE_SIZE = 100;
+
+// The isolated Vercel Preview build can inject its exact deployment origin.
+const DEPLOYED_STAGING_ORIGIN = null;
+let clientPromise = null;
+
+export function isBackendStagingEnabled() {
+  try {
+    const url = new URL(window.location.href);
+    const approvedMarketplacePath = url.pathname.startsWith("/gramsetu/marketplace/");
+    const approvedOrigin =
+      url.origin === DEPLOYED_STAGING_ORIGIN ||
+      url.origin === "https://manish91082-coder.github.io" ||
+      url.origin === "https://gramsetu-qa-preview.vercel.app" ||
+      url.origin === "https://gramsetu-qa-preview-jztvkorbp-manish91082-1603.vercel.app" ||
+      url.origin === "https://gramsetu-marketplace-preview-manish91082-1603.vercel.app" ||
+      url.origin === "https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app";
+    return url.searchParams.get("gs_backend") === "staging" &&
+      approvedOrigin &&
+      approvedMarketplacePath;
+  } catch {
+    return false;
+  }
+}
+
+async function requireClient() {
+  if (!isBackendStagingEnabled()) {
+    throw new Error("STAGING_BACKEND_DISABLED");
+  }
+  if (!clientPromise) {
+    clientPromise = import(SDK_URL).then(({ createClient }) => {
+      if (typeof createClient !== "function") throw new Error("NEON_SDK_UNAVAILABLE");
+      return createClient({
+        auth: {
+          url: AUTH_URL,
+          // Permit unauthenticated reads only where database RLS and explicit
+          // anonymous grants allow them. Private intake tables remain inaccessible.
+          allowAnonymous: true,
+          // The Neon dev branch requires email OTP verification on sign-up.
+          // Session handling remains in memory/cookies managed by Neon Auth.
+        },
+        dataApi: {
+          url: DATA_API_URL,
+          options: { db: { schema: "marketplace" } }
+        }
+      });
+    }).catch(error => {
+      clientPromise = null;
+      throw error;
+    });
+  }
+  return clientPromise;
+}
+
+function throwIfError(result) {
+  if (result && result.error) {
+    const error = new Error(result.error.message || "Neon request failed");
+    error.code = result.error.code || "NEON_REQUEST_FAILED";
+    throw error;
+  }
+  return result ? result.data : null;
+}
+
+export async function getStagingSession() {
+  const client = await requireClient();
+  const response = await client.auth.getSession();
+  const data = throwIfError(response);
+  // The native Better Auth adapter returns { user, session }.
+  // Return that pair: the Supabase adapter instead nests user inside session.
+  return data && data.user && data.session ? data : null;
+}
+
+export async function signUpStaging(email, password, name) {
+  const client = await requireClient();
+  // Native Better Auth returns the verification-pending result without requiring
+  // an authenticated session. The Supabase compatibility adapter incorrectly
+  // treats the expected no-session state as "Failed to retrieve user session".
+  const response = await client.auth.signUp.email({
+    email: String(email || "").trim(),
+    password: String(password || ""),
+    name: String(name || "").trim()
+  });
+  return throwIfError(response);
+}
+
+export async function signInStaging(email, password) {
+  const client = await requireClient();
+  const response = await client.auth.signIn.email({
+    email: String(email || "").trim(),
+    password: String(password || "")
+  });
+  return throwIfError(response);
+}
+
+export async function verifyEmailOtpStaging(email, token) {
+  const client = await requireClient();
+  // This is signup email verification, not passwordless email-OTP sign-in.
+  const response = await client.auth.emailOtp.verifyEmail({
+    email: String(email || "").trim(),
+    otp: String(token || "").trim()
+  });
+  return throwIfError(response);
+}
+
+export async function signOutStaging() {
+  const client = await requireClient();
+  const response = await client.auth.signOut();
+  return throwIfError(response);
+}
+
+export async function submitRegistrationStaging(payload, consentSnapshot, idempotencyKey) {
+  const client = await requireClient();
+  const result = await client.rpc("submit_registration", {
+    p_application_type: payload.application_type,
+    p_form_schema_version: payload.schema_version,
+    p_intake_payload: payload,
+    p_consent_snapshot: consentSnapshot,
+    p_idempotency_key: idempotencyKey
+  });
+  return throwIfError(result);
+}
+
+/**
+ * Read the public-safe development discovery projection.
+ * Uses anonymous RLS-backed SELECT only. It never reads raw seed records,
+ * private registration intake, seller identity, prices, stock or orders.
+ */
+export async function listPublicDiscoveryCatalogue() {
+  const client = await requireClient();
+  const columns = [
+    "source_record_id", "family_name", "category_code", "category_group",
+    "district_reference", "record_class", "seed_source_version",
+    "source_name", "source_name_hi", "source_category_label", "source_kind",
+    "source_description", "source_description_hi", "description_status",
+    "media_review_state", "seller_verification_state", "product_state",
+    "listing_state", "price_state", "inventory_state", "orderability_state"
+  ].join(", ");
+
+  const rows = [];
+  const seen = new Set();
+  for (let offset = 0; offset < DISCOVERY_EXPECTED_ROWS; offset += DISCOVERY_PAGE_SIZE) {
+    const end = Math.min(offset + DISCOVERY_PAGE_SIZE - 1, DISCOVERY_EXPECTED_ROWS - 1);
+    const result = await client
+      .from("public_discovery_catalogue")
+      .select(columns)
+      .order("source_record_id", { ascending: true })
+      .range(offset, end);
+    const page = throwIfError(result);
+    if (!Array.isArray(page)) throw new Error("NEON_DISCOVERY_INVALID_RESPONSE");
+    for (const row of page) {
+      const id = String(row && row.source_record_id || "");
+      if (!id || seen.has(id)) throw new Error("NEON_DISCOVERY_DUPLICATE_OR_MISSING_SOURCE_ID");
+      if (
+        row.seller_verification_state !== "NOT_VERIFIED" ||
+        row.product_state !== "DISCOVERY_ONLY" ||
+        row.listing_state !== "NOT_PUBLISHED" ||
+        row.price_state !== "NO_AUTHORISED_OFFER" ||
+        row.inventory_state !== "NOT_RECORDED" ||
+        row.orderability_state !== "NOT_ORDERABLE"
+      ) {
+        throw new Error("NEON_DISCOVERY_UNSAFE_STATE");
+      }
+      seen.add(id);
+      rows.push(row);
+    }
+    if (page.length !== end - offset + 1 && rows.length !== DISCOVERY_EXPECTED_ROWS) {
+      throw new Error("NEON_DISCOVERY_INCOMPLETE_PAGE");
+    }
+  }
+  if (rows.length !== DISCOVERY_EXPECTED_ROWS) {
+    throw new Error("NEON_DISCOVERY_ROW_COUNT_MISMATCH:" + rows.length);
+  }
+  return rows;
+}
+
+/**
+ * Read the minimal reviewer queue through the role-gated server RPC.
+ * No direct application or review-event table read is exposed to this module.
+ */
+export async function listRegistrationReviewQueueStaging(limit = 50) {
+  const session = await getStagingSession();
+  if (!session || !session.user || !session.user.id) {
+    const error = new Error("AUTH_REQUIRED");
+    error.code = "AUTH_REQUIRED";
+    throw error;
+  }
+  const safeLimit = Math.max(1, Math.min(100, Number(limit) || 50));
+  const client = await requireClient();
+  const result = await client.rpc("list_registration_review_queue", {
+    p_limit: safeLimit
+  });
+  const rows = throwIfError(result);
+  if (!Array.isArray(rows)) throw new Error("NEON_REVIEW_QUEUE_INVALID_RESPONSE");
+  return { userId: String(session.user.id), rows };
+}
+
+/**
+ * Submit one allow-listed, idempotent reviewer action through the database RPC.
+ * The database validates reviewer role, state transition and event payload.
+ */
+export async function reviewRegistrationStaging(
+  intakeId,
+  eventType,
+  decisionCode,
+  idempotencyKey,
+  eventPayload = {}
+) {
+  const session = await getStagingSession();
+  if (!session || !session.user || !session.user.id) {
+    const error = new Error("AUTH_REQUIRED");
+    error.code = "AUTH_REQUIRED";
+    throw error;
+  }
+  const safeIntakeId = String(intakeId || "").trim();
+  const safeEventType = String(eventType || "").trim();
+  const safeDecisionCode = String(decisionCode || "").trim();
+  const safeIdempotencyKey = String(idempotencyKey || "").trim();
+  if (!safeIntakeId || !safeIdempotencyKey) throw new Error("REVIEW_IDENTITY_REQUIRED");
+  const allowedEvents = [
+    "STARTED_REVIEW",
+    "NEEDS_INFORMATION",
+    "APPROVED_IN_PRINCIPLE",
+    "REJECTED",
+    "NOTE_ADDED"
+  ];
+  if (!allowedEvents.includes(safeEventType)) throw new Error("UNSUPPORTED_REVIEW_EVENT");
+  const payload = eventPayload && typeof eventPayload === "object" && !Array.isArray(eventPayload)
+    ? eventPayload
+    : {};
+  const client = await requireClient();
+  const result = await client.rpc("review_registration", {
+    p_registration_intake_id: safeIntakeId,
+    p_event_type: safeEventType,
+    p_decision_code: safeDecisionCode,
+    p_idempotency_key: safeIdempotencyKey,
+    p_event_payload: payload
+  });
+  return throwIfError(result);
+}
+
+/** Read the signed-in applicant's own minimal application status projection. */
+export async function listMyRegistrationIntakes() {
+  const session = await getStagingSession();
+  if (!session || !session.user || !session.user.id) return { userId: null, rows: [] };
+  const client = await requireClient();
+  const result = await client
+    .from("registration_intakes")
+    .select("id, application_type, application_status, form_schema_version, submitted_at")
+    .eq("applicant_user_id", session.user.id)
+    .order("submitted_at", { ascending: false })
+    .limit(20);
+  const rows = throwIfError(result);
+  return { userId: String(session.user.id), rows: Array.isArray(rows) ? rows : [] };
+}

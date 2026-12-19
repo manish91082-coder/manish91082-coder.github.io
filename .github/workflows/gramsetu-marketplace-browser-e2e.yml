@@ -9,6 +9,9 @@ on:
       - "gramsetu/marketplace/**/*.js"
       - "gramsetu/marketplace/**/*.json"
       - "gramsetu/marketplace/e2e/**"
+      - "scripts/*gramsetu_vercel_preview_origin.mjs"
+      - "scripts/configure-vercel-marketplace-preview.mjs"
+      - "vercel.json"
       - ".github/workflows/gramsetu-marketplace-browser-e2e.yml"
       - ".github/workflows/gramsetu-marketplace-live-pages-e2e.yml"
   pull_request:
@@ -19,12 +22,16 @@ on:
       - "gramsetu/marketplace/**/*.js"
       - "gramsetu/marketplace/**/*.json"
       - "gramsetu/marketplace/e2e/**"
+      - "scripts/*gramsetu_vercel_preview_origin.mjs"
+      - "scripts/configure-vercel-marketplace-preview.mjs"
+      - "vercel.json"
       - ".github/workflows/gramsetu-marketplace-browser-e2e.yml"
       - ".github/workflows/gramsetu-marketplace-live-pages-e2e.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: gramsetu-marketplace-browser-qa-${{ github.ref }}
@@ -34,13 +41,61 @@ jobs:
   browser-e2e:
     name: Chromium desktop + mobile acceptance
     runs-on: ubuntu-latest
-    container:
-      image: mcr.microsoft.com/playwright:v1.56.1-noble
-      options: --ipc=host
+    env:
+      PLAYWRIGHT_IMAGE: mcr.microsoft.com/playwright:v1.56.1-noble
     timeout-minutes: 20
     steps:
-      - name: Checkout triggering branch ref
+      - name: Checkout triggering commit
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Mark checked-out worktree safe for Git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Record tested commit
+        run: git rev-parse HEAD
+
+      - name: Verify exact Vercel Preview origin gate
+        run: node scripts/check_gramsetu_vercel_preview_origin.mjs
+
+      - name: Verify exact-SKU staging image set in checked-out PR tree
+        working-directory: gramsetu/marketplace
+        run: |
+          node <<'NODE'
+          const fs = require("fs");
+          const path = require("path");
+          const crypto = require("crypto");
+          const manifest = JSON.parse(fs.readFileSync("product-image-manifest-v2.json", "utf8"));
+          const records = manifest.records || [];
+          const exact = records.filter(r => r.image_kind === "EXACT_SKU_PHOTO_PREVIEW");
+          const concepts = records.filter(r => r.image_kind === "AI_CONCEPT");
+          const pending = records.filter(r => r.image_kind === "NONE");
+          const summary = manifest.summary || {};
+          const fail = message => { console.error(message); process.exit(1); };
+          if (records.length !== 1196 || new Set(records.map(r => r.product_id)).size !== 1196) fail("Catalogue must contain 1,196 unique product IDs.");
+          if (exact.length !== 66 || concepts.length !== 1 || pending.length !== 1129) fail("Expected 66 exact previews, 1 AI concept and 1,129 pending products.");
+          if (summary.normalized_webp_binaries !== 66 || summary.unique_exact_source_paths !== 66 || summary.duplicate_exact_source_paths !== 0) fail("Image summary does not match the 66-image staging set.");
+          if (manifest.policy?.cross_sku_or_category_reference_fallback !== false) fail("Cross-SKU/category image fallback must remain disabled.");
+          const digests = new Set();
+          for (const record of exact) {
+            const sku = String(record.product_id || "");
+            const image = record.image || {};
+            if (!sku || image.source_product_id !== sku) fail("Exact source ID mismatch: " + sku);
+            if (image.url !== "./product-images/" + sku + ".webp") fail("Unexpected staged image path: " + sku);
+            if (image.rights_status !== "REVIEW_PENDING" || image.commercial_use_allowed !== false) fail("Rights boundary missing for " + sku);
+            const file = path.join("product-images", sku + ".webp");
+            if (!fs.existsSync(file)) fail("Staged image file missing: " + file);
+            const bytes = fs.readFileSync(file);
+            const digest = crypto.createHash("sha256").update(bytes).digest("hex");
+            if (digest !== image.normalization_sha256) fail("Image SHA-256 mismatch: " + sku);
+            if (digests.has(digest)) fail("Duplicate staged image binary: " + sku);
+            digests.add(digest);
+          }
+          if (digests.size !== 66) fail("Expected 66 unique staged image binaries.");
+          for (const record of pending) {
+            if (record.image) fail("Pending product must not expose an image: " + record.product_id);
+          }
+          console.log(JSON.stringify({catalogue:records.length,exact_staging_images:exact.length,ai_concepts:concepts.length,pending:pending.length,unique_binaries:digests.size,rights_cleared:0,production_eligible:0},null,2));
+          NODE
 
       - name: Install pinned browser test dependencies
         working-directory: gramsetu/marketplace/e2e
@@ -48,24 +103,37 @@ jobs:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
         run: npm install --no-package-lock --no-audit --no-fund
 
-      - name: Verify preinstalled Playwright Chromium and WebKit
+      - name: Install pinned Neon SDK for anonymous discovery smoke
         working-directory: gramsetu/marketplace/e2e
-        run: npx playwright --version && node -e "console.log(require('@playwright/test').chromium.executablePath()); console.log(require('@playwright/test').webkit.executablePath())"
+        run: npm install --no-save --no-audit --no-fund @neon/neon-js@0.10.3
 
-      - name: Run published-site acceptance tests
+      - name: Verify anonymous discovery access and private registration denials on Neon development
+        working-directory: gramsetu/marketplace/e2e
+        env:
+          NEON_AUTH_URL: https://ep-plain-forest-bi4kdxxc.neonauth.c-5.ap-southeast-1.aws.neon.tech/neondb/auth
+          NEON_DATA_API_URL: https://ep-plain-forest-bi4kdxxc.apirest.c-5.ap-southeast-1.aws.neon.tech/neondb/rest/v1
+        run: node neon-discovery-smoke.mjs
+
+      - name: Run checked-out site acceptance tests in pinned Playwright image
         working-directory: gramsetu/marketplace/e2e
         env:
           CI: "true"
+          GRAMSETU_BASE_URL: http://127.0.0.1:4173/gramsetu/marketplace/
         run: |
-          python3 -m http.server 4173 --directory ../../../ > /tmp/gramsetu-pages-mirror.log 2>&1 &
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory ../../../ > /tmp/gramsetu-pages-mirror.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
-          for attempt in $(seq 1 20); do
-            if curl --silent --fail http://127.0.0.1:4173/gramsetu/marketplace/ > /dev/null; then break; fi
-            sleep 1
-          done
-          GRAMSETU_BASE_URL=http://127.0.0.1:4173/gramsetu/marketplace/ npm test
-          GRAMSETU_BASE_URL=http://127.0.0.1:4173/gramsetu/marketplace/ npm run test:webkit
+          curl --silent --show-error --fail --retry 20 --retry-delay 1 --retry-connrefused "$GRAMSETU_BASE_URL" > /dev/null
+          docker run --rm --ipc=host --network=host --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/workspace" \
+            --workdir /workspace/gramsetu/marketplace/e2e \
+            --env HOME=/tmp --env CI --env GRAMSETU_BASE_URL "$PLAYWRIGHT_IMAGE" bash -euc '
+              npx playwright --version
+              test -x "$(node -p "require(\"@playwright/test\").chromium.executablePath()")"
+              test -x "$(node -p "require(\"@playwright/test\").webkit.executablePath()")"
+              npm test
+              npm run test:webkit
+            '
 
       - name: Upload browser evidence
         if: always()
