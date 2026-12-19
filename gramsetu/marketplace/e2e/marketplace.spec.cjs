@@ -5669,3 +5669,60 @@ test("Hindi franchise pickup rechecks changed fees and recovers a submitted orde
   await expect(panel.getByRole("status")).toContainText("साइन इन");
   await expect(panel.getByText(order, { exact: false })).toHaveCount(0);
 });
+
+test("city pickup orders recover after reload and stay scoped to the signed-in buyer", async ({ page }) => {
+  const buyer = "bb1b2551-6831-49df-8fd2-a1f748206612";
+  const otherBuyer = "bb2b2551-6831-49df-8fd2-a1f748206612";
+  const order = "aa1b2551-6831-49df-8fd2-a1f748206612";
+  const payment = "cc1b2551-6831-49df-8fd2-a1f748206612";
+  const row = {
+    order_id: order, status: "ORDER_CREATED", product_name: "स्कूल की कॉपियाँ", quantity: 1,
+    pickup_site: "परीक्षण शहर केंद्र", opens_at: "2026-12-19T11:00:00",
+    closes_at: "2026-12-19T11:20:00", grand_total: 27, currency: "INR",
+    payment_status: "NOT_STARTED", can_start_payment: true
+  };
+  let session = buyer;
+  let paymentRequests = 0;
+
+  await page.route("**/__franchise_pickup_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (name === "session") return route.fulfill({ json: { user_id: session } });
+    if (name === "list_my_franchise_sandbox_pickup_orders") {
+      expect(route.request().postDataJSON()).toEqual({ p_limit: 10 });
+      return route.fulfill({ json: session === buyer ? [row] : [] });
+    }
+    expect(name).toBe("start_my_franchise_sandbox_payment");
+    expect(session).toBe(buyer);
+    expect(route.request().postDataJSON()).toEqual({ p_order_id: order });
+    paymentRequests++;
+    row.status = "PAYMENT_PENDING";
+    row.payment_status = "PENDING";
+    row.can_start_payment = false;
+    return route.fulfill({ json: payment });
+  });
+
+  await page.goto("./?gs_franchise_pickup=fixture#/workspace/customer/orders");
+  const panel = page.locator("[data-gs-franchise-orders-fixture]");
+  const start = panel.getByRole("button", { name: "परीक्षण भुगतान शुरू करें" });
+  await expect(panel.getByText(order, { exact: true })).toBeVisible();
+  await expect(start).toBeEnabled();
+
+  row.can_start_payment = false;
+  await page.reload();
+  await expect(panel.getByText(order, { exact: true })).toBeVisible();
+  await expect(start).toHaveCount(0);
+
+  row.can_start_payment = true;
+  await page.reload();
+  await expect(start).toBeEnabled();
+  await start.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("कोई रकम नहीं कटी");
+  await expect(panel.getByText("परीक्षण भुगतान लंबित", { exact: true })).toBeVisible();
+  await expect(start).toHaveCount(0);
+  expect(paymentRequests).toBe(1);
+
+  session = otherBuyer;
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(panel.getByRole("status")).toContainText("कोई परीक्षण ऑर्डर नहीं है");
+  await expect(panel.getByText(order, { exact: true })).toHaveCount(0);
+});

@@ -469,6 +469,43 @@ def exercise_franchise_pickup_submission(db, rpc, secret):
     print("PASS: restored PostgREST options exclude revoked counters and the consumed slot")
 
 
+def exercise_franchise_pickup_lifecycle(db, rpc, secret):
+    order, buyer, counter, proof, handover, payment, unrelated = db.execute("""
+        SELECT o.id,customer.user_id,event.operator_user_id,plan.proof_sha256,event.handover_id,p.id,
+               (SELECT other.user_id FROM marketplace.customer_profiles other
+                 WHERE other.id<>customer.id LIMIT 1)
+          FROM marketplace.franchise_sandbox_pickup_submissions submission
+          JOIN marketplace.orders o ON o.id=submission.order_id
+          JOIN marketplace.customer_profiles customer ON customer.id=o.customer_profile_id
+          JOIN marketplace.order_lines line ON line.order_id=o.id
+          JOIN marketplace.stock_reservations reservation ON reservation.order_line_id=line.id
+          JOIN marketplace.assisted_pickup_plans plan ON plan.stock_reservation_id=reservation.id
+          JOIN marketplace.assisted_pickup_handovers event ON event.stock_reservation_id=reservation.id
+          JOIN marketplace.payments p ON p.order_id=o.id
+    """).fetchone()
+    buyer_token, counter_token, unrelated_token = (
+        access_token(actor, secret) for actor in (buyer, counter, unrelated)
+    )
+    orders = "list_my_franchise_sandbox_pickup_orders"
+    assert rpc(orders, {}, expected_status=401)["code"] == "42501"
+    assert rpc(orders, {}, counter_token, expected_status=403)["code"] == "42501"
+    assert rpc(orders, {}, unrelated_token) == []
+    mine, = rpc(orders, {}, buyer_token)
+    assert mine["order_id"] == str(order) and mine["status"] == "DELIVERED" and mine["payment_status"] == "CAPTURED"
+    assert "proof_sha256" not in mine and "customer_profile_id" not in mine
+    assert rpc(orders, {"p_limit":21}, buyer_token, expected_status=400)["code"] == "22023"
+    start = "start_my_franchise_sandbox_payment"
+    args = {"p_order_id":str(order)}
+    assert rpc(start, args, unrelated_token, expected_status=403)["code"] == "42501"
+    assert rpc(start, args, buyer_token) == str(payment)
+    pickup = "handover_franchise_sandbox_pickup"
+    pickup_args = {**args, "p_handover_id":str(handover), "p_proof_sha256":proof}
+    assert rpc(pickup, pickup_args, buyer_token, expected_status=403)["code"] == "42501"
+    assert rpc(pickup, pickup_args, counter_token) == str(handover)
+    assert rpc(orders, {}, buyer_token) == [mine]
+    print("PASS: restored PostgREST order recovery is buyer-only and payment and exact pickup replay stay stable")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--http-port", type=int, required=True)
@@ -502,6 +539,7 @@ def main():
         exercise_gaon_saathi_checkout(db, rpc, secret)
         exercise_gaon_saathi_sandbox_submission(db, rpc, secret)
         exercise_franchise_pickup_quote(db, rpc, secret)
+        exercise_franchise_pickup_lifecycle(db, rpc, secret)
         exercise_franchise_pickup_submission(db, rpc, secret)
         exercise_listing_draft(db, rpc, secret)
         exercise_return_custody_handoff(db, rpc, secret)

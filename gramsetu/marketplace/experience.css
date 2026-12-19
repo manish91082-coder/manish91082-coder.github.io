@@ -2096,3 +2096,9 @@
 [data-gs-franchise-pickup-fixture] dd { margin: 0 0 8px; }
 [data-gs-franchise-pickup-fixture] dd,
 [data-gs-franchise-pickup-fixture] [role=status] { overflow-wrap: anywhere; }
+
+[data-gs-franchise-orders-fixture] dd,
+[data-gs-franchise-orders-fixture] [role=status] { overflow-wrap: anywhere; }
+[data-gs-franchise-orders-fixture] dl { display: grid; gap: 4px; }
+[data-gs-franchise-orders-fixture] dd { margin: 0 0 8px; }
+[data-gs-franchise-orders-fixture] section + section { margin-block-start: 16px; }

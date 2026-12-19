@@ -3605,6 +3605,79 @@ def exercise_franchise_pickup_submission(db, connect):
     print("PASS: customer-confirmed franchise pickup held canonical stock and one slot, rejected stale terms and replayed the same order")
 
 
+def exercise_franchise_pickup_lifecycle(db, connect):
+    order, buyer, seller, counter, approval, stock, plan_proof, amount, currency = db.execute("""
+        SELECT o.id, customer.user_id, seller.user_id, counter.user_id, submission.pickup_approval_id,
+               reservation.id, plan.proof_sha256, o.grand_total, o.currency
+          FROM marketplace.franchise_sandbox_pickup_submissions submission
+          JOIN marketplace.orders o ON o.id = submission.order_id
+          JOIN marketplace.customer_profiles customer ON customer.id = o.customer_profile_id
+          JOIN marketplace.order_lines line ON line.order_id = o.id
+          JOIN marketplace.stock_reservations reservation ON reservation.order_line_id = line.id
+          JOIN marketplace.assisted_pickup_plans plan ON plan.stock_reservation_id = reservation.id
+          JOIN marketplace.franchise_sandbox_pickup_counter_assignments scope ON scope.pickup_approval_id = submission.pickup_approval_id
+          JOIN marketplace.organisation_members counter ON counter.id = scope.organisation_member_id
+          JOIN LATERAL (
+            SELECT member.user_id FROM marketplace.organisation_members member
+             WHERE member.organisation_id=o.seller_organisation_id AND member.membership_status='ACTIVE'
+               AND member.member_role IN ('OWNER','ADMIN') ORDER BY member.id LIMIT 1
+          ) seller ON true
+    """).fetchone()
+    before_outbox, = db.execute("SELECT count(*) FROM marketplace.outbox_events").fetchone()
+    start = "SELECT marketplace.start_my_franchise_sandbox_payment(%s)"
+    pack = "SELECT marketplace.pack_franchise_sandbox_pickup(%s)"
+    handover = "SELECT marketplace.handover_franchise_sandbox_pickup(%s,%s,%s)"
+    handover_id = uuid4()
+    with (connect(autocommit=True) as customer, connect(autocommit=True) as merchant, connect(autocommit=True) as operator):
+        for connection, identity in ((customer, buyer), (merchant, seller), (operator, counter)):
+            connection.execute("SET ROLE authenticated")
+            connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(identity),))
+        assert_rejected(operator, start, (order,), "42501", "franchise_sandbox_order_unavailable")
+        db.execute("""UPDATE marketplace.franchise_sandbox_pickup_counter_assignments
+          SET revoked_at=clock_timestamp() WHERE pickup_approval_id=%s""", (approval,))
+        try:
+            assert_rejected(customer, start, (order,), "42501", "franchise_sandbox_counter_required")
+            assert db.execute("SELECT count(*) FROM marketplace.payments WHERE order_id=%s", (order,)).fetchone() == (0,)
+        finally:
+            db.execute("""UPDATE marketplace.franchise_sandbox_pickup_counter_assignments
+              SET revoked_at=NULL WHERE pickup_approval_id=%s""", (approval,))
+        payment, = customer.execute(start, (order,)).fetchone()
+        assert customer.execute(start, (order,)).fetchone() == (payment,)
+        assert_rejected(merchant, pack, (order,), "55000", "franchise_sandbox_capture_required")
+        assert_rejected(operator, handover, (order, handover_id, plan_proof), "55000", "franchise_sandbox_order_state_changed")
+        reference = f"franchise-sandbox-payment:{order}"
+        event, outcome = db.execute("""SELECT payment_event_id,disposition
+          FROM marketplace.record_verified_sandbox_payment_event(
+            %s,%s,'franchise-lifecycle-test','CAPTURED',clock_timestamp(),%s,%s,%s
+          )""", (payment, reference, int(amount * 100), currency, 'e' * 64)).fetchone()
+        assert outcome == "CAPTURE_WITH_ACTIVE_HOLDS"
+        assert db.execute("SELECT amount_minor FROM marketplace.post_sandbox_capture_journal(%s)", (event,)).fetchone() == (amount * 100,)
+        assert_rejected(operator, pack, (order,), "42501", "gaon_saathi_sandbox_seller_required")
+        assert merchant.execute(pack, (order,)).fetchone() == (order,)
+        assert merchant.execute(pack, (order,)).fetchone() == (order,)
+        assert_rejected(merchant, handover, (order, handover_id, plan_proof), "42501", "franchise_sandbox_counter_required")
+        db.execute("""UPDATE marketplace.franchise_sandbox_pickup_counter_assignments
+          SET revoked_at=clock_timestamp() WHERE pickup_approval_id=%s""", (approval,))
+        try:
+            assert_rejected(operator, handover, (order, handover_id, plan_proof), "42501", "franchise_sandbox_counter_required")
+        finally:
+            db.execute("""UPDATE marketplace.franchise_sandbox_pickup_counter_assignments
+              SET revoked_at=NULL WHERE pickup_approval_id=%s""", (approval,))
+        assert_rejected(operator, handover, (order, handover_id, '0' * 64), "42501", "assisted_pickup_proof_mismatch")
+        assert operator.execute(handover, (order, handover_id, plan_proof)).fetchone() == (handover_id,)
+        assert operator.execute(handover, (order, handover_id, plan_proof)).fetchone() == (handover_id,)
+    assert db.execute("""SELECT e.next_status,e.actor_user_id FROM marketplace.order_events e
+      WHERE e.order_id=%s ORDER BY e.created_at""", (order,)).fetchall() == [
+        ("PAYMENT_PENDING", buyer), ("PACKED", seller), ("DELIVERED", counter)]
+    assert db.execute("""SELECT a.assignment_status,r.consumed_at IS NOT NULL
+      FROM marketplace.stock_reservations r
+      JOIN marketplace.assisted_pickup_plans plan ON plan.stock_reservation_id=r.id
+      JOIN marketplace.partner_assignments a ON a.id=plan.pickup_assignment_id
+      WHERE r.id=%s""", (stock,)).fetchone() == ("COMPLETED", True)
+    assert db.execute("SELECT count(*) FROM marketplace.outbox_events").fetchone() == (before_outbox,)
+    print("PASS: scoped buyer payment, seller packing after synthetic capture, and exact franchise counter handover")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -3716,6 +3789,8 @@ def main():
         db.execute((DB_FILES / "proposed" / "0051_franchise_sandbox_pickup_submission.sql").read_text(encoding="utf-8"))
         exercise_franchise_pickup_submission(db, connect)
         db.execute((DB_FILES / "proposed" / "0052_franchise_sandbox_pickup_options.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0053_franchise_sandbox_pickup_lifecycle.sql").read_text(encoding="utf-8"))
+        exercise_franchise_pickup_lifecycle(db, connect)
 
 
 if __name__ == "__main__":

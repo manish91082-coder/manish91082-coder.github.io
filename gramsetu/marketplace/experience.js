@@ -1,3 +1,4 @@
+import { franchiseOrdersFixtureEnabled, mountFranchiseOrdersFixture } from "./franchise-orders-fixture.js";
 import { franchisePickupFixtureEnabled, mountFranchisePickupFixture } from "./franchise-pickup-fixture.js";
 import { gaonLifecycleFixtureEnabled, mountGaonLifecycleFixture } from "./gaon-lifecycle-fixture.js";
 import "./app.js";
@@ -2331,6 +2332,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       out += '<section data-gs-assisted-intake-fixture></section>';
     }
     if (gaonLifecycleFixtureEnabled(role, sub)) out += '<section data-gs-gaon-lifecycle-fixture></section>';
+    if (franchiseOrdersFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-franchise-orders-fixture></section>';
     if (franchisePickupFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-franchise-pickup-fixture></section>';
     if (transferReconciliationFixtureEnabled() &&
         ((role === "partner" && sub === "deliveries") || (role === "franchise" && sub === "operations"))) {
@@ -2955,6 +2957,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var existing = document.getElementById("gs-workspace-experience");
     var existingAssistedRequest = existing && existing.querySelector("[data-gs-assisted-request]");
     var existingGaonLifecycleFixture = existing && existing.querySelector("[data-gs-gaon-lifecycle-fixture]");
+    var existingFranchiseOrdersFixture = existing && existing.querySelector("[data-gs-franchise-orders-fixture]");
     var existingFranchisePickupFixture = existing && existing.querySelector("[data-gs-franchise-pickup-fixture]");
     var existingAssistedFixture = existing && existing.querySelector("[data-gs-assisted-intake-fixture]");
     var existingCustodyFixture = existing && existing.querySelector("[data-gs-return-custody-fixture]");
@@ -3022,6 +3025,8 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var gaonLifecycleFixture = host.querySelector("[data-gs-gaon-lifecycle-fixture]");
     var preserveGaonLifecycle = gaonLifecycleFixture && existingGaonLifecycleFixture?.dataset.fixtureRole === role;
     if (preserveGaonLifecycle) gaonLifecycleFixture.replaceWith(existingGaonLifecycleFixture);
+    var franchiseOrdersFixture = host.querySelector("[data-gs-franchise-orders-fixture]");
+    if (franchiseOrdersFixture && existingFranchiseOrdersFixture) franchiseOrdersFixture.replaceWith(existingFranchiseOrdersFixture);
     var franchisePickupFixture = host.querySelector("[data-gs-franchise-pickup-fixture]");
     if (franchisePickupFixture && existingFranchisePickupFixture) franchisePickupFixture.replaceWith(existingFranchisePickupFixture);
     var supportFixture = host.querySelector("[data-gs-support-triage-fixture]");
@@ -3037,6 +3042,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     if (preserveListing) listingFixture.replaceWith(existingListingFixture);
     content.appendChild(host);
     if (gaonLifecycleFixture && !preserveGaonLifecycle) mountGaonLifecycleFixture(gaonLifecycleFixture, role);
+    if (franchiseOrdersFixture && !existingFranchiseOrdersFixture) mountFranchiseOrdersFixture(franchiseOrdersFixture);
     if (franchisePickupFixture && !existingFranchisePickupFixture) mountFranchisePickupFixture(franchisePickupFixture);
     if (transferFixture && !preserveTransfer) {
       transferFixture.dataset.fixtureContext = role + ":" + sub;
@@ -3128,6 +3134,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     }
     document.querySelector("[data-gs-assisted-intake-fixture]")?.remove();
     document.querySelector("[data-gs-gaon-lifecycle-fixture]")?.remove();
+    document.querySelector("[data-gs-franchise-orders-fixture]")?.remove();
     document.querySelector("[data-gs-franchise-pickup-fixture]")?.remove();
     document.querySelector("[data-gs-return-custody-fixture]")?.remove();
     document.querySelector("[data-gs-support-triage-fixture]")?.remove();
