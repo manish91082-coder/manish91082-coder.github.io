@@ -3018,7 +3018,7 @@ def exercise_two_direction_pickup_rehearsal(db):
             "ORDER_FUNDS_PENDING_ALLOCATION",)
         assert db.execute("SELECT order_status FROM marketplace.orders WHERE id=%s", (order,)).fetchone() == ("PAYMENT_PENDING",)
         assert db.execute("SELECT consumed_at,released_at FROM marketplace.stock_reservations WHERE id=%s",
-                          (hold,)).fetchone() == (None,None)
+                          (hold,)).fetchone() == (None, None)
         assert db.execute("""SELECT movement_type FROM marketplace.inventory_movements
             WHERE inventory_lot_id=%s""", (lot,)).fetchall() == [("RESERVE",)]
 
@@ -3237,7 +3237,7 @@ def exercise_gaon_saathi_order_draft(db, connect):
             connection.execute("SET ROLE authenticated")
             connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(user),))
         pending, = customer.execute(read,(request,)).fetchall()
-        assert pending[:2] == (checkout,terms) and pending[2] is not None and pending[3:] == (None,None)
+        assert pending[:2] == (checkout,terms) and pending[2] is not None and pending[3:] == (None, None)
         assert other.execute(read,(request,)).fetchall() == []
         assert_rejected(other,create,(checkout,True),"42501","gaon_saathi_checkout_unavailable")
         assert_rejected(customer,create,(checkout,False),"22023","gaon_saathi_order_draft_request_required")
@@ -3496,6 +3496,68 @@ def exercise_pickup_payment_hold_guards(db, buyer, order, stock, start_payment, 
     assert db.execute(release_count, (stock,)).fetchone() == (0,)
     print(f"PASS: {channel} expired unpaid pickup release restores stock and capacity once in disposable QA")
 
+    # A pending authorization/capture can no longer be handled as an unpaid expiry.
+    for status in ("AUTHORIZED", "CAPTURED", "PARTIALLY_REFUNDED"):
+        with db.transaction(force_rollback=True):
+            db.execute("UPDATE marketplace.stock_reservations SET held_until=%s WHERE id=%s", (expired_at, stock))
+            db.execute("UPDATE marketplace.orders SET order_status='PAYMENT_PENDING' WHERE id=%s", (order,))
+            payment, = db.execute("""
+                INSERT INTO marketplace.payments (order_id,payment_provider,provider_payment_reference,
+                    amount,currency,payment_status,idempotency_key)
+                SELECT id,'GRAMSETU_SANDBOX',%s,grand_total,currency,%s,%s
+                  FROM marketplace.orders WHERE id=%s RETURNING id
+            """, (f'expiry-review:{order}', status, f'expiry-review:{order}', order)).fetchone()
+            try:
+                with db.transaction():
+                    db.execute(release, (line_id,))
+            except psycopg.Error as error:
+                assert error.sqlstate == "55000" and error.diag.message_primary == "stock_hold_expiry_requires_payment_review"
+            else:
+                raise AssertionError("Ordinary expiry released stock with a payment review pending")
+            assert db.execute(counts_sql, count_args).fetchone() == ("PAYMENT_PENDING", 1, *initial[2:])
+            assert db.execute(release_count, (stock,)).fetchone() == (0,)
+            assert db.execute("SELECT released_at FROM marketplace.stock_reservations WHERE id=%s",
+                              (stock,)).fetchone() == (None,)
+            assert db.execute("SELECT payment_status FROM marketplace.payments WHERE id=%s",
+                              (payment,)).fetchone() == (status,)
+    print(f"PASS: {channel} ordinary expiry preserves an authorized, captured or partially refunded hold")
+
+
+def exercise_expiry_payment_lock_order(db, connect, order, stock, line):
+    original_hold_until, = db.execute("SELECT held_until FROM marketplace.stock_reservations WHERE id=%s",
+                                       (stock,)).fetchone()
+    payment = None
+    reference = f'expiry-race-fixture:{order}'
+    try:
+        with (connect(autocommit=True, application_name="pickup-expiry-payment-race") as contender,
+              connect(autocommit=True) as monitor, ThreadPoolExecutor(max_workers=1) as executor):
+            with db.transaction():
+                # The trusted payment transition takes the order lock before changing payment state.
+                db.execute("SELECT id FROM marketplace.orders WHERE id=%s FOR UPDATE", (order,))
+                db.execute("UPDATE marketplace.stock_reservations SET held_until=created_at+interval '1 millisecond' WHERE id=%s",
+                           (stock,))
+                db.execute("UPDATE marketplace.orders SET order_status='PAYMENT_PENDING' WHERE id=%s", (order,))
+                payment, = db.execute("""
+                    INSERT INTO marketplace.payments (order_id,payment_provider,provider_payment_reference,
+                        amount,currency,payment_status,idempotency_key)
+                    SELECT id,'GRAMSETU_SANDBOX',%s,grand_total,currency,'AUTHORIZED',%s
+                      FROM marketplace.orders WHERE id=%s RETURNING id
+                """, (reference, reference, order)).fetchone()
+                release = executor.submit(
+                    assert_rejected, contender, "SELECT marketplace.release_order_line_stock(%s)", (line,),
+                    "55000", "stock_hold_expiry_requires_payment_review")
+                wait_for_transaction_lock(monitor, release, "pickup-expiry-payment-race")
+            release.result(timeout=5)
+        assert db.execute("SELECT released_at,consumed_at FROM marketplace.stock_reservations WHERE id=%s",
+                          (stock,)).fetchone() == (None, None)
+        assert db.execute("SELECT payment_status FROM marketplace.payments WHERE id=%s",
+                          (payment,)).fetchone() == ("AUTHORIZED",)
+    finally:
+        db.execute("DELETE FROM marketplace.payments WHERE id=%s AND idempotency_key=%s", (payment, reference))
+        db.execute("UPDATE marketplace.stock_reservations SET held_until=%s WHERE id=%s", (original_hold_until, stock))
+        db.execute("UPDATE marketplace.orders SET order_status='ORDER_CREATED' WHERE id=%s", (order,))
+    print("PASS: ordinary expiry waits for the order lock and observes a committed payment authorization")
+
 
 def exercise_submitted_gaon_saathi_order_journey(db, connect):
     """Follow the actual sandbox submission, reusing its reserved lot and pickup plan."""
@@ -3551,6 +3613,7 @@ def exercise_submitted_gaon_saathi_order_journey(db, connect):
             return "start_payment" in result["actions"]
 
         exercise_pickup_payment_hold_guards(db, buyer_db, order, hold, start_payment, can_start_payment, "Gaon Saathi")
+        exercise_expiry_payment_lock_order(db, connect, order, hold, line)
         with buyer_db.transaction():
             payment, = buyer_db.execute(start_payment,(order,)).fetchone()
             retry = executor.submit(lambda: replay_db.execute(start_payment,(order,)).fetchone())
@@ -3577,7 +3640,7 @@ def exercise_submitted_gaon_saathi_order_journey(db, connect):
         assert db.execute(journal,(event,)).fetchone() == (captured,"ORDER_FUNDS_PENDING_ALLOCATION")
         assert db.execute("SELECT order_status FROM marketplace.orders WHERE id=%s", (order,)).fetchone() == ("PAYMENT_PENDING",)
         assert db.execute("SELECT consumed_at,released_at FROM marketplace.stock_reservations WHERE id=%s",
-                          (hold,)).fetchone() == (None,None)
+                          (hold,)).fetchone() == (None, None)
         assert_rejected(counter_db,handover,pickup_args,"55000","gaon_saathi_sandbox_order_state_changed")
         seller_status, = seller_db.execute(lifecycle,(order,"seller")).fetchone()
         assert seller_status["actions"] == ["pack"] and seller_status["payment_status"] == "CAPTURED"
@@ -4800,6 +4863,7 @@ def main():
         exercise_gaon_saathi_sandbox_submission(db, connect)
         db.execute((DB_FILES / "proposed" / "0048_gaon_saathi_sandbox_lifecycle.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0049_gaon_saathi_sandbox_lifecycle_read.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0070_sandbox_payment_aware_stock_expiry.sql").read_text(encoding="utf-8"))
         exercise_submitted_gaon_saathi_order_journey(db, connect)
         exercise_franchise_quote(db, connect)
         db.execute((DB_FILES / "proposed" / "0051_franchise_sandbox_pickup_submission.sql").read_text(encoding="utf-8"))

@@ -86,6 +86,12 @@ Disposable Database QA now checks both buyer payment entry points and their read
 
 The specification predecessor `6cf8d0dd38790f2d862a99fd1ede174695cb8fb6` passed 276 Chromium and six WebKit tests, restored 778 synthetic rows across 106 tables, and retained 70 private image review outputs with zero rights clearance and zero public publication. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50510480430) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50510480433) · [Image review](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50510480496)
 
+### M5 ordinary stock expiry with a payment under review
+
+Disposable proposal `0070` checks for an authorized, captured or partially refunded payment on the same order before releasing an expired reservation. The ordinary expiry call holds the order lock while checking current payment state. The Gaon Saathi and city-franchise fixtures verify that denied expiry leaves the hold, capacity and payment unchanged. A separate race fixture commits authorization before the waiting expiry check resumes, and the check preserves the reservation. Expired unpaid release and exact release replay still pass. Hosted adoption and any operational release or payment review workflow remain subject to approval.
+
+The unpaid hold QA predecessor `cda24ad093a8a2b20bc41535439b010d04a2d7cf` passed 276 Chromium and six WebKit tests, restored 778 synthetic rows across 106 tables, and retained 70 private image review outputs with zero rights clearance and zero public publication. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50511786314) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50511786191) · [Image review](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50511786170)
+
 ### M2 discovery review queue
 
 On previous branch head `50b594aa94b5eeb88da55536000e77bf8709ef53` the [204 Chromium and six WebKit browser tests](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209625) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209631) passed. Vercel deployment `dpl_JCvFk5nSNP3YSjfe1jfYMYg88w3G` was READY at that SHA and served the registration isolation patch. This workstream changes offline scripts and continuity only.
