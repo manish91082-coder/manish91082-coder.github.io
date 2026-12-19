@@ -1,6 +1,6 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.113",
+  "status_version": "0.5.114",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
     "active_milestone": "M8 synthetic read load baseline and rollback rehearsal; M7 authenticated operations pending; M6 staging acceptance pending; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
@@ -198,12 +198,14 @@
     "m6_gaon_saathi_consented_draft": {
       "migration_path": "gramsetu/marketplace/db/proposed/0026_gaon_saathi_consented_draft.sql",
       "database_validation": "PASS_LOCAL_POSTGRESQL_17_AUTHENTICATED_DRAFT_CUSTOMER_CONSENT_AND_REPLAY",
+      "http_contract_validation": "PASS_LOCAL_LOOPBACK_POSTGREST_DRAFT_SCOPE_AND_CONSENT_REPLAY",
       "applied_to_staging": false,
       "live_submission_enabled": false
     },
     "m6_gaon_saathi_consent_browser_fixture": {
       "app_path": "gramsetu/marketplace/assisted-intake-fixture.js",
       "local_browser_validation": "PASS_CHROMIUM_DESKTOP_AND_MOBILE_ROLE_SEPARATION_AND_ACCOUNT_SWITCH",
+      "database_backed_loopback_browser_smoke": "PASS_ANDROID_EMULATION_AT_36c1ac9",
       "loopback_only": true,
       "live_submission_enabled": false
     },

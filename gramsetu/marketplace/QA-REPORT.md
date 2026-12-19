@@ -1,3 +1,13 @@
+## v2.2 Gaon Saathi draft and consent HTTP regression
+
+On `36c1ac94ab504fec357631a53b0cffcb25598aa3`, the local Android-emulated workspace used the restored synthetic database through loopback PostgREST. The operator selected an eligible site and prepared a supply draft. An unrelated customer could not open it. The customer preview required an explicit checkbox before recording consent. Repeating the draft request produced one draft. The completed flow added one consent and left orders and the outbox unchanged.
+
+Database QA now exercises the same API with synthetic operator and customer JWTs. It checks the eligibility response, scalar draft ID, duplicate start, server-side rejection of customer preparation and operator consent, cross-customer and anonymous reads, unchecked consent, and exact consent replay. It runs after the disposable restore. Hosted operator and customer acceptance, physical device testing, privacy notice approval and actual order submission remain separate gates.
+
+The local M8 browser recovery walkthrough on the same source build used real loopback PostgREST responses. Operations located the unresolved simulated outcome. Assigned Support used the Hindi queue to wait and resume, with two recorded ticket revisions. The escalation remained visible, sign-out cleared the queue and the outbox was unchanged.
+
+---
+
 ## v2.2 M6 browser and isolated staging checkpoint
 
 On exact source build `5aacff96153c6f550781a1307e51e6917a862011`, the local desktop Partner Deliveries and Android-emulated Franchise Operations panels rendered actual roster and transfer responses from loopback PostgREST on the restored disposable database. The loopback bridge forwarded the existing fixture requests to the two real RPCs. Each panel cleared its rows when the active identity changed to a revoked operator, showed an empty roster, and displayed the signed-out denial. Desktop Chromium and mobile emulation cover the local UI contract. Hosted browser acceptance remains open.

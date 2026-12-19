@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Exercise Marketplace RPCs over loopback PostgREST after a synthetic restore."""
+
+import argparse
+import base64
+from decimal import Decimal
+import hmac
+import json
+import os
+from pathlib import Path
+import re
+import time
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+from uuid import uuid4
+
+import psycopg
+
+
+def access_token(subject, secret):
+    def encode(value):
+        return base64.urlsafe_b64encode(value).rstrip(b"=")
+
+    claims = json.dumps({"sub": str(subject), "role": "authenticated", "exp": int(time.time()) + 120})
+    message = encode(b'{"alg":"HS256","typ":"JWT"}') + b"." + encode(claims.encode())
+    signature = encode(hmac.digest(secret, message, "sha256"))
+    return (message + b"." + signature).decode()
+
+
+def exercise_transfer_reconciliation(db, rpc, secret):
+    site, name, operator, revoked_operator, day, transfer_id = db.execute("""
+        SELECT source.id, source.location_name, dispatch.dispatcher_id, revoked_member.user_id,
+               (dispatch.dispatched_at AT TIME ZONE 'Asia/Kolkata')::date, dispatch.transfer_id
+          FROM marketplace.inventory_transfer_dispatches dispatch
+          JOIN marketplace.inventory_lots lot ON lot.id = dispatch.source_lot_id
+          JOIN marketplace.inventory_locations source ON source.id = dispatch.dispatch_source_location_id
+          JOIN marketplace.inventory_reconciliation_site_assignments revoked
+            ON revoked.location_id = dispatch.destination_location_id AND revoked.revoked_at IS NOT NULL
+          JOIN marketplace.organisation_members revoked_member ON revoked_member.id = revoked.organisation_member_id
+         WHERE lot.lot_code = 'Synthetic reconciliation source'
+    """).fetchone()
+    operator_token = access_token(operator, secret)
+    revoked_token = access_token(revoked_operator, secret)
+
+    roster = "list_assigned_reconciliation_sites"
+    read = "read_inventory_transfer_reconciliation"
+    params = {"p_location_id": str(site), "p_dispatch_day": day.isoformat()}
+    assert rpc(roster, {}, operator_token) == [{"location_id": str(site), "location_name": name}]
+    assert rpc(roster, {}, revoked_token) == []
+    assert rpc(roster, {}, expected_status=401)["code"] == "42501"
+    assert rpc(read, params, expected_status=401)["code"] == "42501"
+    assert rpc(read, params, revoked_token, expected_status=403)["code"] == "42501"
+
+    all_rows = rpc(read, params, operator_token)
+    pending, = (row for row in all_rows if row["transfer_id"] == str(transfer_id))
+    assert pending["direction"] == "OUTBOUND" and pending["receipt_status"] == "IN_TRANSIT"
+    assert pending["dispatched_quantity"] == pending["in_transit_quantity"] == 1
+
+    first, = rpc(read, {**params, "p_limit": 1}, operator_token)
+    rest = rpc(read, {**params, "p_before_dispatched_at": first["dispatched_at"],
+                      "p_before_transfer_id": first["transfer_id"]}, operator_token)
+    assert [first, *rest] == all_rows
+    assert rpc(roster, {}, expected_status=401)["code"] == "42501"
+    print("PASS: PostgREST roster, signed-out and revoked denials, transfer quantities and cursor on restored synthetic data")
+
+
+def exercise_assisted_intake(db, rpc, secret):
+    approval, district, policy, operator = db.execute("""
+        SELECT approval.id, approval.lgd_district_code, approval.policy_version, member.user_id
+          FROM marketplace.gaon_saathi_request_approvals approval
+          JOIN marketplace.inventory_locations site ON site.id = approval.site_location_id
+          JOIN marketplace.organisation_members member ON member.organisation_id = site.organisation_id
+         WHERE approval.item_code = 'school-notebooks' AND member.member_role = 'PARTNER_OPERATOR'
+    """).fetchone()
+    customer, stranger, draft = uuid4(), uuid4(), uuid4()
+    db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s), (%s)', (customer, stranger))
+    operator_token, customer_token, stranger_token = (
+        access_token(actor, secret) for actor in (operator, customer, stranger)
+    )
+
+    counts = """SELECT (SELECT count(*) FROM marketplace.orders),
+                       (SELECT count(*) FROM marketplace.outbox_events),
+                       (SELECT count(*) FROM marketplace.gaon_saathi_assisted_drafts),
+                       (SELECT count(*) FROM marketplace.consent_records WHERE purpose = 'GAON_SAATHI_DRAFT_REVIEW')"""
+    before = db.execute(counts).fetchone()
+    item = {"p_lgd_district_code": district, "p_request_kind": "supplies", "p_item_code": "school-notebooks"}
+    result, = rpc("my_gaon_saathi_request_eligibility", item, operator_token)
+    assert result["approval_id"] == str(approval) and result["policy_version"] == policy
+    assert rpc("my_gaon_saathi_request_eligibility", item, customer_token) == []
+
+    start = "start_my_gaon_saathi_draft"
+    lookup = {"p_draft_id": str(draft)}
+    initial = {**item, **lookup, "p_approval_id": str(approval)}
+    assert rpc(start, initial, customer_token) == str(draft)
+    assert rpc(start, initial, customer_token) == str(draft)
+    prepare = "prepare_gaon_saathi_draft"
+    quantity = {**lookup, "p_quantity": 3}
+    assert rpc(prepare, quantity, customer_token, expected_status=403)["code"] == "42501"
+    assert rpc(prepare, quantity, operator_token) == str(draft)
+
+    read = "read_my_gaon_saathi_draft"
+    assert rpc(read, lookup, stranger_token) == []
+    assert rpc(read, lookup, expected_status=401)["code"] == "42501"
+    review, = rpc(read, lookup, customer_token)
+    assert (review["draft_id"], review["quantity"], review["site_policy_version"], review["draft_status"]) == (
+        str(draft), 3, policy, "READY_FOR_REVIEW"
+    )
+    consent = "consent_to_my_gaon_saathi_draft"
+    confirmed = {**lookup, "p_reviewed_quantity": 3, "p_reviewed_site_policy_version": policy,
+                 "p_notice_version": "GRAMSETU-GAON-SAATHI-DRAFT-PRIVACY-1.0", "p_customer_confirmed": True}
+    assert rpc(consent, confirmed, operator_token, expected_status=403)["code"] == "42501"
+    assert rpc(consent, {**confirmed, "p_customer_confirmed": False}, customer_token, expected_status=400)["code"] == "22023"
+    consent_id = rpc(consent, confirmed, customer_token)
+    assert rpc(consent, confirmed, customer_token) == consent_id
+    review, = rpc(read, lookup, customer_token)
+    assert review["draft_status"] == "CONSENT_RECORDED"
+    assert db.execute(counts).fetchone() == (*before[:2], before[2] + 1, before[3] + 1)
+    print("PASS: PostgREST assisted draft, scoped review, explicit consent and replay with unchanged orders and outbox")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--http-port", type=int, required=True)
+    parser.add_argument("--socket-dir", type=Path, required=True)
+    parser.add_argument("--database-name", required=True)
+    args = parser.parse_args()
+    socket = args.socket_dir.resolve()
+    if not socket.is_relative_to(Path("/tmp")) or not re.fullmatch(r"gramsetu_stock_test_[0-9a-f]{12}", args.database_name):
+        parser.error("Use the disposable synthetic database and its local Unix socket")
+    secret = os.environ["PGRST_JWT_SECRET"].encode()
+
+    def rpc(name, body, token=None, expected_status=200):
+        headers = {"Content-Type": "application/json", "Content-Profile": "marketplace"}
+        if token:
+            headers["Authorization"] = "Bearer " + token
+        request = Request(f"http://127.0.0.1:{args.http_port}/rpc/{name}",
+                          json.dumps(body).encode(), headers=headers, method="POST")
+        try:
+            with urlopen(request, timeout=10) as response:
+                status, payload = response.status, response.read()
+        except HTTPError as error:
+            with error:
+                status, payload = error.code, error.read()
+        assert status == expected_status, (name, status, payload)
+        return json.loads(payload, parse_float=Decimal)
+
+    with psycopg.connect(host=str(socket), hostaddr="", dbname=args.database_name,
+                         user="gramsetu_test", autocommit=True) as db:
+        exercise_transfer_reconciliation(db, rpc, secret)
+        exercise_assisted_intake(db, rpc, secret)
+
+
+if __name__ == "__main__":
+    main()
