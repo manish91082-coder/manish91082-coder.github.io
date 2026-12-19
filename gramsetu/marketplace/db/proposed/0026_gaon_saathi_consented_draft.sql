@@ -87,10 +87,11 @@ BEGIN
   INSERT INTO marketplace.gaon_saathi_assisted_drafts
     (id,customer_user_id,approval_id,lgd_district_code,request_kind,item_code)
   SELECT p_draft_id,v_customer,approval.id,approval.lgd_district_code,approval.request_kind,approval.item_code
-    FROM marketplace.gaon_saathi_request_approvals approval
-   WHERE approval.id = p_approval_id AND approval.approval_status = 'VERIFIED'
+    FROM marketplace.active_gaon_saathi_request_approvals approval
+   WHERE approval.id = p_approval_id
      AND approval.lgd_district_code = p_lgd_district_code AND approval.request_kind = p_request_kind
      AND approval.item_code = p_item_code
+  FOR SHARE OF approval
   ON CONFLICT DO NOTHING RETURNING * INTO v_draft;
   IF NOT FOUND THEN
     SELECT * INTO v_draft FROM marketplace.gaon_saathi_assisted_drafts WHERE id = p_draft_id;

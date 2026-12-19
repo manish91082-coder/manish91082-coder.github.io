@@ -94,6 +94,17 @@ def exercise_assisted_intake(db, rpc, secret):
     initial = {**item, **lookup, "p_approval_id": str(approval)}
     assert rpc(start, initial, customer_token) == str(draft)
     assert rpc(start, initial, customer_token) == str(draft)
+    area = result["service_area_id"]
+    previous_capacity, = db.execute(
+        "SELECT daily_capacity FROM marketplace.service_areas WHERE id=%s", (area,)
+    ).fetchone()
+    db.execute("UPDATE marketplace.service_areas SET daily_capacity=0 WHERE id=%s", (area,))
+    try:
+        closed_draft = {**initial, "p_draft_id": str(uuid4())}
+        assert rpc(start, closed_draft, customer_token, expected_status=403)["code"] == "42501"
+        assert rpc(start, initial, customer_token) == str(draft)
+    finally:
+        db.execute("UPDATE marketplace.service_areas SET daily_capacity=%s WHERE id=%s", (previous_capacity, area))
     prepare = "prepare_gaon_saathi_draft"
     quantity = {**lookup, "p_quantity": 3}
     assert rpc(prepare, quantity, customer_token, expected_status=403)["code"] == "42501"

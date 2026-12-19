@@ -1,3 +1,9 @@
+## v2.2 Gaon Saathi active-site draft intake
+
+A fresh draft now uses the same active site and coverage rules as operator eligibility. In disposable PostgreSQL, suspending the site blocked a new draft while the original customer could retry and read the existing draft. In loopback PostgREST, setting daily capacity to zero blocked a new request and preserved the original draft ID on retry. The disposable restore suite ran operator preparation, customer consent, role isolation and draft replay with order and outbox counts unchanged. The proposed schema remains local to disposable QA.
+
+---
+
 ## v2.2 Gaon Saathi operator site scope
 
 The disposable PostgreSQL regression used two verified sites in the same district and organisation. Each operator could see only the assigned site. An active partner operator without a site assignment could neither find an eligible site nor prepare a draft. Revocation cleared the eligibility result and blocked preparation retry and first consent for the pending draft. Existing customer ownership, quantity rules and exact retry for an eligible operator still passed. The proposed migrations and synthetic assignments remain isolated from hosted environments.

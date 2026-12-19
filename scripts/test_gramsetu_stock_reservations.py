@@ -1595,8 +1595,9 @@ def exercise_gaon_saathi_eligibility(db):
     for role in ("anonymous","authenticated"):
         assert db.execute("""SELECT has_table_privilege(%s,'marketplace.gaon_saathi_request_approvals','select'),
             has_table_privilege(%s,'marketplace.gaon_saathi_operator_site_assignments','select'),
+            has_table_privilege(%s,'marketplace.active_gaon_saathi_request_approvals','select'),
             has_function_privilege(%s,'marketplace.eligible_gaon_saathi_request_sites(text,text,text,uuid)','execute')
-            """, (role,role,role)).fetchone() == (False,False,False)
+            """, (role,role,role,role)).fetchone() == (False,False,False,False)
     print("PASS: Gaon Saathi canonical district, explicit operator site assignments, item capability and fail-closed coverage")
 
 
@@ -1639,6 +1640,12 @@ def exercise_gaon_saathi_consented_draft(db, connect):
                            actor=operator)
         assert c.execute(start,initial).fetchone() == (draft,)
         assert c.execute(start,initial).fetchone() == (draft,)
+        db.execute("UPDATE marketplace.inventory_locations SET location_status='SUSPENDED' WHERE id=%s", (site,))
+        closed_draft = uuid4()
+        assert_rejected(c,start,(closed_draft,*initial[1:]),"42501","gaon_saathi_draft_unavailable")
+        assert c.execute(start,initial).fetchone() == (draft,)
+        assert c.execute(review,(closed_draft,)).fetchone() is None
+        db.execute("UPDATE marketplace.inventory_locations SET location_status='ACTIVE' WHERE id=%s", (site,))
         assert_rejected(c,start,(*initial[:4],"cloth-bag"),"22023","conflicting_gaon_saathi_draft")
         assert_rejected(op,start,initial,"42501","gaon_saathi_draft_unavailable")
         assert c.execute(review,(draft,)).fetchone()[-1] == "AWAITING_OPERATOR"
