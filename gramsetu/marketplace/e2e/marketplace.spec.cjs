@@ -5523,7 +5523,11 @@ test("Gaon Saathi lifecycle shows role-scoped actions and clears order details o
     await expect(id).toHaveValue("");
     await expect(panel.getByText("स्कूल की कॉपियाँ", { exact: true })).toBeHidden();
   };
-  const click = name => panel.getByRole("button", { name }).press("Enter");
+  const click = async name => {
+    const button = panel.getByRole("button", { name, exact: true });
+    await expect(button).toBeEnabled();
+    await button.press("Enter");
+  };
   await open();
   await expect(panel).toContainText("₹42.75");
   await click("परीक्षण भुगतान शुरू करें");
@@ -5531,6 +5535,7 @@ test("Gaon Saathi lifecycle shows role-scoped actions and clears order details o
 
   await switchRole("seller", "#/workspace/seller/orders");
   await open();
+  await expect(panel.getByText("परीक्षण में लंबित", { exact: true })).toBeVisible();
   await expect(panel.getByRole("button", { name: "सामान तैयार दर्ज करें" })).toHaveCount(0);
   stage = "PAID";
   await click("स्थिति देखें");

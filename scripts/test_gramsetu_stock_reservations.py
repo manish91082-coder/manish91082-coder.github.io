@@ -2746,7 +2746,7 @@ def exercise_return_custody_support_handoff(db, connect):
 
 
 def exercise_two_direction_pickup_rehearsal(db):
-    """Join each sandbox pickup, its return and its finance entries by the same order."""
+    """Join each sandbox pickup to its return, stock movements and finance entries."""
     seller, city_sku, city_listing, city_customer = db.execute("""
         SELECT o.seller_organisation_id,line.product_sku_id,line.seller_listing_id,o.customer_profile_id
           FROM marketplace.orders o JOIN marketplace.order_lines line ON line.order_id=o.id
@@ -2794,6 +2794,30 @@ def exercise_two_direction_pickup_rehearsal(db):
         VALUES (%s,clock_timestamp()-interval '2 min',clock_timestamp()+interval '30 min',%s,%s)
         """, (village_site,village_quantity,village_quantity))
 
+
+    franchise_operator = uuid4()
+    db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s)', (franchise_operator,))
+    franchise_owner = insert("""INSERT INTO marketplace.organisations
+        (organisation_type,public_name,organisation_status,created_by)
+        VALUES ('FRANCHISE_OPERATOR','Synthetic city franchise','ACTIVE',%s)""", (franchise_operator,))
+    db.execute("""INSERT INTO marketplace.organisation_members
+        (organisation_id,user_id,member_role,membership_status)
+        VALUES (%s,%s,'PARTNER_OPERATOR','ACTIVE')""",(franchise_owner,franchise_operator))
+    franchise_site = insert("""INSERT INTO marketplace.inventory_locations
+        (organisation_id,location_name,district,location_status)
+        VALUES (%s,'Synthetic franchise counter','Ujjain','ACTIVE')""",(franchise_owner,))
+    franchise_partner = insert("""INSERT INTO marketplace.partner_profiles
+        (organisation_id,partner_type,capability_status) VALUES (%s,'LOCAL_STORE','ACTIVE')""",(franchise_owner,))
+    franchise_approval = insert("""INSERT INTO marketplace.partner_pickup_site_approvals
+        (seller_organisation_id,product_sku_id,pickup_location_id,pickup_partner_id,approval_status)
+        VALUES (%s,%s,%s,%s,'VERIFIED')""",(seller,city_sku,franchise_site,franchise_partner))
+    franchise_slot = insert("""INSERT INTO marketplace.assisted_pickup_slots
+        (pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
+        VALUES (%s,clock_timestamp()-interval '2 min',clock_timestamp()+interval '30 min',1,1)""",(franchise_site,))
+    assert seller != franchise_owner
+    db.execute("""INSERT INTO marketplace.fulfilment_handling_policies
+        VALUES (%s,'AMBIENT',false,'VERIFIED') ON CONFLICT (product_sku_id) DO NOTHING""",(city_sku,))
+
     prior = db.execute("""SELECT payment.id,payment.provider_payment_reference,assessment.occurred_at,
          assessment.amount_minor,assessment.currency,event.raw_event_hash,event.id,assessment.disposition
         FROM marketplace.payment_events event
@@ -2814,6 +2838,8 @@ def exercise_two_direction_pickup_rehearsal(db):
         ("rehearsal-city",city_customer,city_sku,city_listing,city_site,city_partner,city_operator,2,None,None),
         ("rehearsal-gaon",village_customer,village_sku,village_listing,village_site,village_partner,
          village_operator,village_quantity,approval,slot),
+        ("rehearsal-franchise",city_customer,city_sku,city_listing,franchise_site,franchise_partner,
+         franchise_operator,2,franchise_approval,franchise_slot),
     ):
         proof = uuid4().hex * 2
         deadline = datetime.now(timezone.utc) + timedelta(minutes=10)
@@ -2946,6 +2972,24 @@ def exercise_two_direction_pickup_rehearsal(db):
               UNION ALL
               SELECT account,side,amount_minor FROM marketplace.sandbox_refund_postings WHERE payment_id=%s
             ) postings""", (payment,payment)).fetchone() == (0,(amount-12)*100)
+
+        if label == "rehearsal-franchise":
+            assert db.execute("""SELECT o.seller_organisation_id, listed.organisation_id, original.organisation_id,
+                           returned.organisation_id, physical.organisation_id, partner.organisation_id
+                    FROM marketplace.orders o JOIN marketplace.order_lines line ON line.order_id=o.id
+                    JOIN marketplace.seller_listings listed ON listed.id=line.seller_listing_id
+                    JOIN marketplace.stock_reservations reservation ON reservation.order_line_id=line.id
+                    JOIN marketplace.inventory_lots original ON original.id=reservation.inventory_lot_id
+                    JOIN marketplace.return_receipts receipt ON receipt.order_line_id=line.id
+                    JOIN marketplace.inventory_lots returned ON returned.id=receipt.quarantine_lot_id
+                    JOIN marketplace.inventory_locations physical ON physical.id=receipt.receiving_location_id
+                    JOIN marketplace.partner_assignments assignment ON assignment.id=receipt.receiving_assignment_id
+                    JOIN marketplace.partner_profiles partner ON partner.id=assignment.partner_profile_id
+                   WHERE o.id=%s""",(order,)).fetchone() == (
+                       seller,seller,seller,seller,franchise_owner,franchise_owner)
+            assert db.execute("""SELECT remaining_capacity FROM marketplace.assisted_pickup_slots
+                WHERE id=%s""",(franchise_slot,)).fetchone() == (0,)
+            print("PASS: independent franchise counter custody preserved seller-of-record and canonical stock ownership")
         print(f"PASS: {label} pickup, dispatch, quarantine return and matched sandbox settlement; ineligible pickup captures remain in suspense")
     assert db.execute("SELECT count(*) FROM marketplace.outbox_events").fetchone() == outbox
 
