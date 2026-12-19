@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 
 import psycopg
 from psycopg import sql
+from psycopg.types.json import Jsonb
 
 
 DB_FILES = Path(__file__).resolve().parents[1] / "gramsetu" / "marketplace" / "db"
@@ -2949,6 +2950,124 @@ def exercise_two_direction_pickup_rehearsal(db):
     assert db.execute("SELECT count(*) FROM marketplace.outbox_events").fetchone() == outbox
 
 
+def exercise_gaon_saathi_checkout_review(db, connect):
+    request, owner, operator, approval, consent_id = db.execute("""
+        SELECT id,customer_user_id,operator_user_id,approval_id,consent_record_id
+          FROM marketplace.gaon_saathi_assisted_drafts
+         WHERE item_code='school-notebooks' AND consent_record_id IS NOT NULL
+    """).fetchone()
+    listing, sku, seller, origin, site, pickup = db.execute("""
+        SELECT line.seller_listing_id,line.product_sku_id,customer_order.seller_organisation_id,
+               listing.origin_claim_id,plan.pickup_location_id,plan.partner_site_approval_id
+          FROM marketplace.orders customer_order
+          JOIN marketplace.order_lines line ON line.order_id=customer_order.id
+          JOIN marketplace.seller_listings listing ON listing.id=line.seller_listing_id
+          JOIN marketplace.stock_reservations stock ON stock.order_line_id=line.id
+          JOIN marketplace.assisted_pickup_plans plan ON plan.stock_reservation_id=stock.id
+         WHERE customer_order.order_number='rehearsal-gaon'
+    """).fetchone()
+    db.execute("""UPDATE marketplace.seller_listings SET published_at=clock_timestamp() WHERE id=%s""", (listing,))
+    db.execute("""UPDATE marketplace.producer_sites producer SET site_status='VERIFIED'
+        FROM marketplace.origin_claims claim WHERE claim.id=%s AND producer.id=claim.producer_site_id""", (origin,))
+    db.execute("""UPDATE marketplace.origin_claims SET claim_status='VERIFIED' WHERE id=%s""", (origin,))
+    lot, = db.execute("""INSERT INTO marketplace.inventory_lots (organisation_id,product_sku_id,inventory_location_id,
+        lot_code,lot_status,quantity_received,quantity_available,expires_on)
+        VALUES (%s,%s,%s,'Synthetic checkout review lot','AVAILABLE',3,3,current_date+30) RETURNING id
+    """, (seller,sku,site)).fetchone()
+    offer, = db.execute("""INSERT INTO marketplace.gaon_saathi_checkout_offers
+        (request_approval_id,listing_id,pickup_approval_id)
+        VALUES (%s,%s,%s) RETURNING id""", (approval,listing,pickup)).fetchone()
+    quote, quote_approval, quote_policy = db.execute("""SELECT id,approval_id,site_policy_version
+        FROM marketplace.gaon_saathi_assisted_drafts WHERE request_kind='quote' AND customer_user_id=%s
+        """, (owner,)).fetchone()
+    quote_offer, = db.execute("""INSERT INTO marketplace.gaon_saathi_checkout_offers
+        (request_approval_id,listing_id,pickup_approval_id,offer_status)
+        VALUES (%s,%s,%s,'VERIFIED') RETURNING id""", (quote_approval,listing,pickup)).fetchone()
+    counts = """SELECT (SELECT count(*) FROM marketplace.orders),
+        (SELECT count(*) FROM marketplace.stock_reservations),(SELECT count(*) FROM marketplace.inventory_movements),
+        (SELECT count(*) FROM marketplace.payments),(SELECT count(*) FROM marketplace.outbox_events),
+        (SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s)"""
+    before = db.execute(counts, (lot,)).fetchone()
+    offers = "SELECT * FROM marketplace.list_my_gaon_saathi_checkout_offers(%s,%s,%s)"
+    prepare = "SELECT marketplace.prepare_my_gaon_saathi_checkout(%s,%s,%s)"
+    read = "SELECT * FROM marketplace.read_my_gaon_saathi_checkout(%s)"
+    confirm = "SELECT marketplace.confirm_my_gaon_saathi_checkout(%s,%s,%s)"
+    first, fresh, competing = uuid4(), uuid4(), uuid4()
+
+    with (connect(autocommit=True) as customer, connect(autocommit=True) as other,
+          connect(application_name="gaon-checkout-contender",autocommit=True) as contender,
+          connect(autocommit=True) as monitor, ThreadPoolExecutor(max_workers=1) as executor):
+        for connection, user in ((customer,owner),(other,operator),(contender,owner)):
+            connection.execute("SET ROLE authenticated")
+            connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(user),))
+        assert_rejected(other,offers,(request,None,20),"42501","gaon_saathi_checkout_unavailable")
+        assert_rejected(other,prepare,(first,request,offer),"42501","gaon_saathi_checkout_unavailable")
+        assert customer.execute(offers,(request,None,20)).fetchall() == []
+        assert_rejected(customer,prepare,(first,request,offer),"55000","gaon_saathi_checkout_offer_unavailable")
+        customer.execute("SELECT marketplace.consent_to_my_gaon_saathi_draft(%s,NULL,%s,%s,true)",
+            (quote,quote_policy,"GRAMSETU-GAON-SAATHI-DRAFT-PRIVACY-1.0"))
+        assert_rejected(customer,prepare,(first,quote,quote_offer),"55000","gaon_saathi_checkout_consent_required")
+
+        db.execute("UPDATE marketplace.gaon_saathi_checkout_offers SET offer_status='VERIFIED' WHERE id=%s", (offer,))
+        available, = customer.execute(offers,(request,None,1)).fetchall()
+        assert available[0] == offer
+        assert customer.execute(offers,(request,offer,1)).fetchall() == []
+        assert customer.execute(prepare,(first,request,offer)).fetchone() == (first,)
+        assert customer.execute(prepare,(first,request,offer)).fetchone() == (first,)
+        terms = customer.execute(read,(first,)).fetchone()[1]
+        assert terms == available[1]
+        assert (terms["listing_id"],terms["product_sku_id"],terms["quantity"],terms["unit_price"],
+                terms["item_subtotal"],terms["currency"]) == (str(listing),str(sku),3,12,36,"INR")
+        assert other.execute(read,(first,)).fetchall() == []
+        args = (first,Jsonb(terms),True)
+        assert_rejected(other,confirm,args,"42501","gaon_saathi_checkout_unavailable")
+        assert_rejected(customer,confirm,(*args[:2],False),"22023","gaon_saathi_checkout_confirmation_mismatch")
+        assert_rejected(customer,confirm,(first,Jsonb({**terms,"quantity":1}),True),"22023",
+                        "gaon_saathi_checkout_confirmation_mismatch")
+
+        db.execute("UPDATE marketplace.seller_listings SET unit_price=13 WHERE id=%s", (listing,))
+        assert_rejected(customer,confirm,args,"55000","gaon_saathi_checkout_terms_changed")
+        for update, restore, identifier, message in (
+            ("UPDATE marketplace.consent_records SET consent_state='WITHDRAWN' WHERE id=%s",
+             "UPDATE marketplace.consent_records SET consent_state='GRANTED' WHERE id=%s",consent_id,
+             "gaon_saathi_checkout_consent_required"),
+            ("UPDATE marketplace.partner_pickup_site_approvals SET approval_status='SUSPENDED' WHERE id=%s",
+             "UPDATE marketplace.partner_pickup_site_approvals SET approval_status='VERIFIED' WHERE id=%s",pickup,
+             "gaon_saathi_checkout_offer_unavailable"),
+            ("UPDATE marketplace.inventory_lots SET quantity_available=2 WHERE id=%s",
+             "UPDATE marketplace.inventory_lots SET quantity_available=3 WHERE id=%s",lot,
+             "gaon_saathi_checkout_offer_unavailable"),
+        ):
+            db.execute(update,(identifier,))
+            try:
+                assert customer.execute(offers,(request,None,20)).fetchall() == []
+                assert_rejected(customer,prepare,(fresh,request,offer),"55000",message)
+            finally:
+                db.execute(restore,(identifier,))
+        with customer.transaction():
+            assert customer.execute(prepare,(fresh,request,offer)).fetchone() == (fresh,)
+            replay = executor.submit(lambda: contender.execute(prepare,(fresh,request,offer)).fetchone())
+            wait_for_transaction_lock(monitor,replay,"gaon-checkout-contender")
+        assert replay.result(timeout=5) == (fresh,)
+        assert customer.execute(prepare,(competing,request,offer)).fetchone() == (competing,)
+        current = customer.execute(read,(fresh,)).fetchone()[1]
+        assert (current["unit_price"],current["item_subtotal"]) == (13,39)
+        with customer.transaction():
+            assert customer.execute(confirm,(fresh,Jsonb(current),True)).fetchone() == (fresh,)
+            duplicate = executor.submit(assert_rejected,contender,confirm,(competing,Jsonb(current),True),"55000",
+                                        "gaon_saathi_checkout_already_confirmed")
+            wait_for_transaction_lock(monitor,duplicate,"gaon-checkout-contender")
+        duplicate.result(timeout=5)
+        assert customer.execute(read,(fresh,)).fetchone()[2] is not None
+        assert customer.execute(read,(first,)).fetchone()[2] is None
+        assert customer.execute(confirm,(fresh,Jsonb(current),True)).fetchone() == (fresh,)
+        assert_rejected(customer,prepare,(uuid4(),request,offer),"55000","gaon_saathi_checkout_already_confirmed")
+        assert_rejected(other,"SELECT * FROM marketplace.gaon_saathi_checkout_drafts",(),"42501")
+    assert db.execute("SELECT count(*) FROM marketplace.gaon_saathi_checkout_confirmations").fetchone() == (1,)
+    assert db.execute(counts,(lot,)).fetchone() == before
+    print("PASS: owner-only Gaon Saathi checkout review, price refresh, concurrent confirmation and no commerce writes")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -3045,6 +3164,8 @@ def main():
         exercise_return_custody_support_handoff(db, connect)
         db.execute((DB_FILES / "proposed" / "0043_sandbox_pickup_capture_readiness.sql").read_text(encoding="utf-8"))
         exercise_two_direction_pickup_rehearsal(db)
+        db.execute((DB_FILES / "proposed" / "0044_gaon_saathi_checkout_review.sql").read_text(encoding="utf-8"))
+        exercise_gaon_saathi_checkout_review(db, connect)
 
 
 if __name__ == "__main__":

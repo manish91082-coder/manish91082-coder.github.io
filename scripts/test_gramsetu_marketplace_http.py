@@ -278,6 +278,35 @@ def exercise_return_custody_handoff(db, rpc, secret):
     print("PASS: PostgREST custody exception queue and redacted assigned Support handoff")
 
 
+def exercise_gaon_saathi_checkout(db, rpc, secret):
+    checkout, request, owner, operator, offer = db.execute("""
+        SELECT draft.id,request.id,request.customer_user_id,request.operator_user_id,draft.offer_id
+          FROM marketplace.gaon_saathi_checkout_confirmations confirmation
+          JOIN marketplace.gaon_saathi_checkout_drafts draft ON draft.id=confirmation.checkout_id
+          JOIN marketplace.gaon_saathi_assisted_drafts request ON request.id=draft.request_id
+    """).fetchone()
+    owner_token, operator_token = (access_token(actor, secret) for actor in (owner, operator))
+    lookup = {"p_checkout_id": str(checkout)}
+    read = "read_my_gaon_saathi_checkout"
+    assert rpc(read, lookup, expected_status=401)["code"] == "42501"
+    assert rpc(read, lookup, operator_token) == []
+    confirmed, = rpc(read, lookup, owner_token)
+    assert set(confirmed) == {"checkout_id", "terms", "confirmed_at"}
+    assert confirmed["checkout_id"] == str(checkout) and confirmed["confirmed_at"]
+    terms = confirmed["terms"]
+    assert terms["offer_id"] == str(offer)
+    assert (terms["quantity"], terms["unit_price"], terms["item_subtotal"], terms["currency"]) == (3, 13, 39, "INR")
+    assert rpc("list_my_gaon_saathi_checkout_offers", {"p_request_id": str(request)}, operator_token,
+               expected_status=403)["code"] == "42501"
+    assert rpc("list_my_gaon_saathi_checkout_offers", {"p_request_id": str(request)}, owner_token) == []
+    args = {**lookup, "p_reviewed_terms": {**terms, "unit_price": 13, "item_subtotal": 39}, "p_customer_confirmed": True}
+    confirm = "confirm_my_gaon_saathi_checkout"
+    assert rpc(confirm, args, operator_token, expected_status=403)["code"] == "42501"
+    assert rpc(confirm, {**args, "p_customer_confirmed": False}, owner_token, expected_status=400)["code"] == "22023"
+    assert rpc(confirm, args, owner_token) == str(checkout)
+    print("PASS: restored PostgREST checkout confirmation replay, owner-only terms and no further offer selection")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--http-port", type=int, required=True)
@@ -308,6 +337,7 @@ def main():
                          user="gramsetu_test", autocommit=True) as db:
         exercise_transfer_reconciliation(db, rpc, secret)
         exercise_assisted_intake(db, rpc, secret)
+        exercise_gaon_saathi_checkout(db, rpc, secret)
         exercise_listing_draft(db, rpc, secret)
         exercise_return_custody_handoff(db, rpc, secret)
 

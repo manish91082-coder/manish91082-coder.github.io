@@ -1,3 +1,9 @@
+## v2.2 Gaon Saathi checkout review
+
+Disposable PostgreSQL tested owner-only offer listing, candidate relisting by cursor, pending offer and wrong request-kind denial, exact terms review, and rejection after price changes, consent withdrawal, pickup approval suspension and insufficient stock. Concurrent identical draft requests returned one draft, and competing confirmations allowed only one customer-confirmed checkout. Restored PostgREST verified privacy and exact confirmation replay. Order, stock reservation, movement, payment and outbox counts stayed unchanged.
+
+---
+
 ## v2.2 Two-direction pickup rehearsal
 
 Two disposable PostgreSQL orders linked the city store and consented Gaon Saathi supplies pickup paths to physical dispatch, one-unit quarantine returns and sandbox refunds. Exact handover, receipt, refund and settlement replays produced no duplicates. Seller-owned quarantine kept the returned stock unavailable. Capture and refund postings balanced, and the clearing account net matched each synthetic statement. Incorrect net amounts were flagged. With proposed migration 0043, both valid pickup captures posted to order funds pending allocation and matched after refund and settlement. Expired, released and consumed holds, recalled or expired stock, suspended sites and pickup approvals, unusable slots, and conflicting delivery/pickup plans stayed in review suspense. The earlier delivery event replayed unchanged after migration. Capture assessment did not advance order status or change reserved stock. Fixture-only order creation, approval and delivery transitions bridged integration gaps. The rehearsal produced no provider, payout, or outbound activity.
