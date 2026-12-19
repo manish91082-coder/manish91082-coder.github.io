@@ -6,6 +6,8 @@ const SDK_URL = "https://esm.sh/@neon/neon-js@0.10.3";
 const DISCOVERY_EXPECTED_ROWS = 1196;
 const DISCOVERY_PAGE_SIZE = 100;
 
+// The isolated Vercel Preview build can inject its exact deployment origin.
+const DEPLOYED_STAGING_ORIGIN = null;
 let clientPromise = null;
 
 export function isBackendStagingEnabled() {
@@ -13,6 +15,7 @@ export function isBackendStagingEnabled() {
     const url = new URL(window.location.href);
     const approvedMarketplacePath = url.pathname.startsWith("/gramsetu/marketplace/");
     const approvedOrigin =
+      url.origin === DEPLOYED_STAGING_ORIGIN ||
       url.origin === "https://manish91082-coder.github.io" ||
       url.origin === "https://gramsetu-qa-preview.vercel.app" ||
       url.origin === "https://gramsetu-qa-preview-jztvkorbp-manish91082-1603.vercel.app" ||

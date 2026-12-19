@@ -413,6 +413,10 @@ The working staging alias mapped to the Preview of `6faa233`. Neon development t
 
 The existing dummy retains its Marketplace `VERIFIER` grant. It has no verified email, password or active session, and the branch has no Neon Auth admin. Positive browser testing needs a sign-in-capable staging reviewer account established via verified QA email or an authorized Neon Auth admin. No reviewer decision or staging permission changed. The preserved Producer remains the only staging intake, with status `SUBMITTED` and zero review events. The updated [owner checklist](marketplace/OWNER-ACCEPTANCE-CHECKLIST-v1.0.md) records the exact Preview build and covers both the existing Marketplace journey and the Gaon Saathi supplies and quote reviews on physical devices.
 
+### Protected Preview staging origin
+
+The dedicated Marketplace Vercel project supplies its generated hostname during a Preview build. The build inserts that one HTTPS origin into the staging switch. Existing alias checks, the explicit staging query and the Marketplace path are still required as applicable. Browser QA checks the build guard. Authenticate on the deployment hostname only after its emitted backend module and exact Neon Auth and Data API CORS entries are verified. The preserved Producer intake remains read-only for this acceptance.
+
 ### M8 synthetic database recovery rehearsal
 
 [Database QA](../.github/workflows/gramsetu-marketplace-database-qa.yml) now dumps the synthetic regression database and restores it into a freshly started PostgreSQL cluster. It bootstraps the two test access roles, restores in one transaction, and removes both containers and the temporary archive. Both clusters have network access disabled and use separate Unix sockets.

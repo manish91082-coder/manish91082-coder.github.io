@@ -278,6 +278,12 @@ On 18 December 2026, [Database QA run 50408710926](https://github.com/manish9108
 
 ---
 
+## Exact Vercel Preview staging switch
+
+Local Chromium at desktop and 360 px rendered the Producer test login on the injected Preview origin with the staging switch enabled. A different deployment hostname and the same hostname without the explicit switch kept the login panel hidden. Build regression checks also cover other Vercel projects, production builds, non-Vercel builds and lookalike names. Deployed origin and authenticated acceptance are recorded separately.
+
+---
+
 ## v2.2 M8 two-route recovery evidence
 
 The local disposable restore compared 773 synthetic rows across 104 tables. City franchise and Gaon Saathi each preserved one dispatch, one order with a held return, and one matched Finance statement. The recovery check compared both sets of Operations aggregates, matched ledger and statement values inside the fixture, and verified that Operations and Finance could only access their own pickup views. The assigned Support resume and unchanged outbox checks also passed. Database QA attaches a 14-day report to a successful attempt with the tested commit, timings, counts and status labels. Hosted recovery and recovery thresholds remain open.
