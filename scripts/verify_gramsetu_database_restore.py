@@ -2,9 +2,11 @@
 """Compare a synthetic Marketplace database with a restore on a separate local cluster."""
 
 import argparse
+import json
 import re
 from contextlib import closing
 from pathlib import Path
+from time import monotonic_ns
 from uuid import uuid4
 
 import psycopg
@@ -148,12 +150,108 @@ def rehearse_support_handoff(target):
     print("PASS: restored Operations alert, assigned Support handoff, idempotent resume and unchanged outbox")
 
 
+PICKUP_OPERATION_COUNTS = (
+    "submitted_orders", "ready_for_pickup", "dispatched_orders", "orders_with_held_returns",
+    "orders_with_recalled_returns", "orders_with_expired_holds", "pending_captures", "missing_statements",
+    "statement_exceptions", "matched_statements", "open_finance_reviews", "verified_current_matches",
+)
+
+
+def summarize_pickup_directions(rows):
+    summary = []
+    for row in rows:
+        counts = {key: row[key] for key in PICKUP_OPERATION_COUNTS}
+        assert all(type(value) is int and value >= 0 for value in counts.values()), "Invalid recovery aggregate"
+        summary.append({"direction": row["direction"], **counts})
+    return summary
+
+
+def read_sandbox_pickup_contract(connection, platform_role, query):
+    subject, = connection.execute("""
+        SELECT user_id FROM marketplace.platform_roles
+         WHERE platform_role=%s AND revoked_at IS NULL ORDER BY user_id LIMIT 1
+    """, (platform_role,)).fetchone()
+    with connection.transaction():
+        connection.execute("SET LOCAL ROLE authenticated")
+        connection.execute("SELECT set_config('request.jwt.claim.sub',%s,true)", (str(subject),))
+        result, = connection.execute(query).fetchone()
+        return result
+
+
+def compare_pickup_recovery_contract(source, target):
+    operations_query = "SELECT marketplace.read_sandbox_pickup_operations_health()"
+    finance_query = "SELECT marketplace.list_sandbox_pickup_finance_review(NULL,20)"
+    source_operations = read_sandbox_pickup_contract(source, "OPERATIONS_ADMIN", operations_query)
+    restored_operations = read_sandbox_pickup_contract(target, "OPERATIONS_ADMIN", operations_query)
+    directions = source_operations["directions"]
+    assert directions == restored_operations["directions"], "Pickup Operations aggregates changed after restore"
+    assert {row["direction"] for row in directions} == {"CITY_FRANCHISE", "GAON_SAATHI"}
+    assert all(row["dispatched_orders"] == row["orders_with_held_returns"] == row["matched_statements"] == 1
+               for row in directions), "Fixture is missing pickup, return or matched finance evidence"
+
+    original_finance = read_sandbox_pickup_contract(source, "FINANCE", finance_query)
+    restored_finance = read_sandbox_pickup_contract(target, "FINANCE", finance_query)
+    assert original_finance == restored_finance, "Pickup Finance result changed after restore"
+    assert {row["direction"] for row in restored_finance} == {"CITY_FRANCHISE", "GAON_SAATHI"}
+    assert all(row["reconciliation_status"] == "MATCHED" for row in restored_finance)
+    assert all(row["ledger_net_minor"] == row["statement_net_minor"] for row in restored_finance)
+
+    for role, query in (("OPERATIONS_ADMIN", finance_query), ("FINANCE", operations_query)):
+        try:
+            read_sandbox_pickup_contract(target, role, query)
+        except psycopg.Error as error:
+            assert error.sqlstate == "42501", role
+        else:
+            raise AssertionError(f"Cross-role pickup contract became accessible after restore: {role}")
+
+    print("PASS: source and restored pickup routes match for delivery, return, Finance and separate role boundaries")
+    return {
+        "source_observed_at": source_operations["observed_at"],
+        "restored_observed_at": restored_operations["observed_at"],
+        "directions": summarize_pickup_directions(directions),
+        "finance_statuses": [
+            {
+                "direction": row["direction"],
+                "reconciliation_status": row["reconciliation_status"],
+            }
+            for row in sorted(restored_finance, key=lambda row:row["direction"])
+        ],
+        "operations_finance_role_separation": "PASS",
+    }
+
+
+def write_pickup_recovery_evidence(path, commit_sha, row_count, table_count, pickup, backup_ms, restore_ms, verification_ms):
+    evidence = {
+        "schema_version": 1,
+        "mode": "DISPOSABLE_SYNTHETIC_QA",
+        "tested_commit": commit_sha,
+        "storage_parity": {"rows": row_count, "tables": table_count, "security_metadata": "PASS"},
+        "backup_ms": backup_ms,
+        "restore_ms": restore_ms,
+        "verification_ms": verification_ms,
+        "restored_support_handoff": "PASS",
+        "pickup_contract": pickup,
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-socket", type=Path, required=True)
     parser.add_argument("--target-socket", type=Path, required=True)
     parser.add_argument("--database-name", required=True)
+    parser.add_argument("--evidence-path", type=Path)
+    parser.add_argument("--commit-sha")
+    parser.add_argument("--backup-ms", type=int)
+    parser.add_argument("--restore-ms", type=int)
     args = parser.parse_args()
+    if args.evidence_path and (
+        not re.fullmatch(r"[0-9a-f]{40}", args.commit_sha or "") or
+        any(value is None or value < 0 for value in (args.backup_ms, args.restore_ms))
+    ):
+        parser.error("Synthetic evidence requires an exact commit and non-negative timings")
+
     sockets = (args.source_socket.resolve(), args.target_socket.resolve())
     if sockets[0] == sockets[1] or any(not item.is_relative_to("/tmp") for item in sockets):
         parser.error("Use separate disposable PostgreSQL Unix sockets under /tmp")
@@ -166,10 +264,17 @@ def main():
             connect_timeout=5, autocommit=True
         )
 
+    start = monotonic_ns()
     with closing(connect(sockets[0])) as source, closing(connect(sockets[1])) as target:
         table_count, row_count = compare_data(source, target)
         check_restored_permissions(target)
+        pickup = compare_pickup_recovery_contract(source, target)
         rehearse_support_handoff(target)
+    if args.evidence_path:
+        write_pickup_recovery_evidence(
+            args.evidence_path, args.commit_sha, row_count, table_count, pickup,
+            args.backup_ms, args.restore_ms, (monotonic_ns() - start) // 1_000_000,
+        )
     print(f"PASS: restored {row_count} synthetic rows across {table_count} tables; role, RLS, grants and append-only checks passed")
 
 

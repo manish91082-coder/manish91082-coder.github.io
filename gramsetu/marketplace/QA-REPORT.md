@@ -278,6 +278,12 @@ On 18 December 2026, [Database QA run 50408710926](https://github.com/manish9108
 
 ---
 
+## v2.2 M8 two-route recovery evidence
+
+The local disposable restore compared 773 synthetic rows across 104 tables. City franchise and Gaon Saathi each preserved one dispatch, one order with a held return, and one matched Finance statement. The recovery check compared both sets of Operations aggregates, matched ledger and statement values inside the fixture, and verified that Operations and Finance could only access their own pickup views. The assigned Support resume and unchanged outbox checks also passed. Database QA attaches a 14-day report to a successful attempt with the tested commit, timings, counts and status labels. Hosted recovery and recovery thresholds remain open.
+
+---
+
 ## v2.2 M8 disposable PostgreSQL workflow
 
 The [Database QA workflow](../../.github/workflows/gramsetu-marketplace-database-qa.yml) shell step passed locally using the pinned PostgreSQL 17.12 image and a Unix socket. It ran the existing synthetic database suite with network access disabled for the database container and verified TCP listening was disabled. The runner workflow logs the exact tested commit and database build. No staging connection or credential is used.

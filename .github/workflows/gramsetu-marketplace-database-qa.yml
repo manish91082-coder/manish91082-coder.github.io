@@ -45,6 +45,7 @@ jobs:
           POSTGRES_IMAGE: postgres:17.12-bookworm@sha256:d37cf83f425854e3332fe14def56d7f1562ee512fe7b7888b9754e3b62d32a85
         shell: bash
         run: |
+          evidence_path="$RUNNER_TEMP/gramsetu-pickup-recovery/recovery.json"
           scratch=$(mktemp -d /tmp/gramsetu-db-qa.XXXXXX)
           source_socket="$scratch/source"
           target_socket="$scratch/target"
@@ -100,7 +101,9 @@ jobs:
             -d "$database" < "$scratch/recovery.dump"
           restore_finished=$(date +%s%3N)
           python scripts/verify_gramsetu_database_restore.py --source-socket "$source_socket" \
-            --target-socket "$target_socket" --database-name "$database"
+            --target-socket "$target_socket" --database-name "$database" \
+            --commit-sha "$(git rev-parse HEAD)" --backup-ms "$((dump_finished - dump_started))" \
+            --restore-ms "$((restore_finished - restore_started))" --evidence-path "$evidence_path"
           verified=$(date +%s%3N)
           printf 'Backup: %d ms; restore: %d ms; fresh target to verified recovery: %d ms\n' \
             "$((dump_finished - dump_started))" "$((restore_finished - restore_started))" "$((verified - dump_finished))"
@@ -124,3 +127,11 @@ jobs:
           done
           python scripts/test_gramsetu_marketplace_http.py --socket-dir "$target_socket" \
             --database-name "$database" --http-port "$http_port"
+
+      - name: Upload disposable pickup recovery evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: gramsetu-pickup-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/gramsetu-pickup-recovery/recovery.json
+          if-no-files-found: error
+          retention-days: 14
