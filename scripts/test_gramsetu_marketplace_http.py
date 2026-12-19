@@ -433,6 +433,19 @@ def exercise_franchise_pickup_submission(db, rpc, secret):
     quote_args = {"p_listing_id": str(listing), "p_pickup_approval_id": str(approval),
                   "p_slot_id": str(slot), "p_quantity": 1}
     quote = rpc("read_my_franchise_sandbox_pickup_quote", quote_args, buyer_token)
+    options = "list_my_franchise_sandbox_pickup_options"
+    quantity = {"p_quantity": 1}
+    assert rpc(options, quantity, expected_status=401)["code"] == "42501"
+    assert rpc(options, quantity, access_token(uuid4(), secret), expected_status=403)["code"] == "42501"
+    assert rpc(options, quantity, buyer_token) == [quote]
+    db.execute("""UPDATE marketplace.franchise_sandbox_pickup_counter_assignments
+        SET revoked_at=clock_timestamp() WHERE pickup_approval_id=%s""", (approval,))
+    try:
+        assert rpc(options, quantity, buyer_token) == []
+    finally:
+        db.execute("""UPDATE marketplace.franchise_sandbox_pickup_counter_assignments
+            SET revoked_at=NULL WHERE pickup_approval_id=%s""", (approval,))
+    assert rpc(options, quantity, buyer_token) == [quote]
     submitted_quote = {key: float(value) if isinstance(value, Decimal) else value for key, value in quote.items()}
     counts = """SELECT (SELECT count(*) FROM marketplace.franchise_sandbox_pickup_submissions),
         (SELECT count(*) FROM marketplace.payments), (SELECT count(*) FROM marketplace.outbox_events),
@@ -451,7 +464,9 @@ def exercise_franchise_pickup_submission(db, rpc, secret):
     changed_args = {**args, "p_reviewed_quote": {**submitted_quote, "grand_total": 1}}
     assert rpc(submit, changed_args, buyer_token, expected_status=400)["code"] == "22023"
     assert db.execute(counts, (lot, slot)).fetchone() == (before[0] + 1, before[1], before[2], before[3] - 1, 0)
+    assert rpc(options, quantity, buyer_token) == []
     print("PASS: restored PostgREST franchise confirmation, scoped access, one stock/slot hold and exact order replay")
+    print("PASS: restored PostgREST options exclude revoked counters and the consumed slot")
 
 
 def main():

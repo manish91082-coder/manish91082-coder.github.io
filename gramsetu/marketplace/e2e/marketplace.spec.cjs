@@ -5580,3 +5580,92 @@ test("Gaon Saathi lifecycle shows role-scoped actions and clears order details o
   }
   await expect(panel.getByText("वापसी केंद्र पर दर्ज", { exact: true })).toBeHidden();
 });
+
+test("Hindi franchise pickup rechecks changed fees and recovers a submitted order on retry", async ({ page }) => {
+  const buyer = "bb1b2551-6831-49df-8fd2-a1f748206612";
+  const order = "aa1b2551-6831-49df-8fd2-a1f748206612";
+  const quote = {
+    listing_id: "a11b2551-6831-49df-8fd2-a1f748206612",
+    pickup_approval_id: "a21b2551-6831-49df-8fd2-a1f748206612",
+    pickup_slot_id: "a31b2551-6831-49df-8fd2-a1f748206612",
+    product_name: "स्कूल की कॉपियाँ", seller_name: "परीक्षण विक्रेता",
+    origin_activity: "PACKED", origin_district: "उज्जैन", origin_village: "परीक्षण गाँव",
+    pickup_site_name: "परीक्षण शहर केंद्र", pickup_operator_name: "परीक्षण केंद्र संचालक",
+    opens_at: "2026-12-19T11:00:00", closes_at: "2026-12-19T11:20:00",
+    quantity: 1, currency: "INR", unit_price: 24, subtotal: 24, tax_total: 1,
+    pickup_fee: 2, grand_total: 27
+  };
+  let session = buyer;
+  const submits = [];
+  await page.route("**/__franchise_pickup_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    const body = route.request().postDataJSON();
+    if (name === "session") return route.fulfill({ json: { user_id: session } });
+    if (name === "list_my_franchise_sandbox_pickup_options") {
+      expect(body).toEqual({ p_quantity: 1 });
+      return route.fulfill({ json: [quote] });
+    }
+    if (name === "read_my_franchise_sandbox_pickup_quote") {
+      expect(body).toEqual({
+        p_listing_id: quote.listing_id, p_pickup_approval_id: quote.pickup_approval_id,
+        p_slot_id: quote.pickup_slot_id, p_quantity: 1
+      });
+      return route.fulfill({ json: quote });
+    }
+    expect(name).toBe("submit_my_franchise_sandbox_pickup");
+    expect(body.p_confirmed).toBe(true);
+    expect(body.p_reviewed_quote).toEqual(quote);
+    submits.push(body);
+    if (submits.length === 1) {
+      quote.pickup_fee = 3;
+      quote.grand_total = 28;
+      return route.fulfill({ status: 500, json: { code: "55000", message: "franchise_sandbox_quote_changed" } });
+    }
+    if (submits.length === 2) return route.abort("failed");
+    return route.fulfill({ json: order });
+  });
+
+  const panel = page.locator("[data-gs-franchise-pickup-fixture]");
+  await page.goto("./#/workspace/customer/cart");
+  await expect(page.locator("#gs-workspace-experience")).toBeVisible();
+  await expect(panel).toHaveCount(0);
+  await page.goto("./?gs_franchise_pickup=fixture#/workspace/customer/cart");
+  const choose = async () => {
+    const quantity = panel.getByLabel("कितने चाहिए");
+    await expect(quantity).toBeEnabled();
+    await quantity.press("Enter");
+    await panel.getByLabel("सामान, केंद्र और समय").selectOption("0");
+    const review = panel.getByRole("button", { name: "पूरी रकम देखें" });
+    await expect(review).toBeEnabled();
+    await review.press("Enter");
+    await expect(panel.getByRole("heading", { name: "परीक्षण ऑर्डर की समीक्षा" })).toBeFocused();
+  };
+
+  const submit = panel.getByRole("button", { name: "परीक्षण ऑर्डर दर्ज करें" });
+  const confirmation = panel.getByRole("checkbox");
+  await choose();
+  await expect(panel.getByText("₹27.00", { exact: true })).toBeVisible();
+  await submit.press("Enter");
+  expect(submits).toHaveLength(0);
+  await confirmation.press("Space");
+  await submit.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("उपलब्धता बदल गई है।");
+
+  await choose();
+  await expect(panel.getByText("₹28.00", { exact: true })).toBeVisible();
+  await expect(confirmation).not.toBeChecked();
+  await confirmation.press("Space");
+  await submit.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("जवाब नहीं मिला");
+  await expect(submit).toBeEnabled();
+  await submit.press("Enter");
+  await expect(panel.getByRole("status")).toContainText(order);
+  expect(submits).toHaveLength(3);
+  expect(submits[1].p_request_id).not.toBe(submits[0].p_request_id);
+  expect(submits[1]).toEqual(submits[2]);
+
+  session = null;
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(panel.getByRole("status")).toContainText("साइन इन");
+  await expect(panel.getByText(order, { exact: false })).toHaveCount(0);
+});

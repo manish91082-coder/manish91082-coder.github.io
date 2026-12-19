@@ -2087,3 +2087,12 @@
   gap: 4px 12px;
 }
 [data-gs-gaon-lifecycle-fixture] dd { margin: 0; }
+
+[data-gs-franchise-pickup-fixture] form { margin-block: 12px; }
+[data-gs-franchise-pickup-fixture] label { display: block; margin-block-end: 8px; }
+[data-gs-franchise-pickup-fixture] select { display: block; max-width: 100%; }
+[data-gs-franchise-pickup-fixture] input[type=number] { max-width: 6em; }
+[data-gs-franchise-pickup-fixture] dl { display: grid; gap: 4px; }
+[data-gs-franchise-pickup-fixture] dd { margin: 0 0 8px; }
+[data-gs-franchise-pickup-fixture] dd,
+[data-gs-franchise-pickup-fixture] [role=status] { overflow-wrap: anywhere; }

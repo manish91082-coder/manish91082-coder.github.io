@@ -12,7 +12,7 @@ CREATE TABLE marketplace.franchise_sandbox_pickup_terms (
 ALTER TABLE marketplace.franchise_sandbox_pickup_terms ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON marketplace.franchise_sandbox_pickup_terms FROM PUBLIC,anonymous,authenticated;
 
-CREATE FUNCTION marketplace.read_my_franchise_sandbox_pickup_quote(
+CREATE FUNCTION marketplace.franchise_sandbox_pickup_quote(
   p_listing_id uuid,p_pickup_approval_id uuid,p_slot_id uuid,p_quantity integer
 ) RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, marketplace, pg_temp
@@ -22,15 +22,6 @@ DECLARE
   v_today date := (v_now AT TIME ZONE 'Asia/Kolkata')::date;
   v_quote jsonb;
 BEGIN
-  IF current_database() !~ '^gramsetu_stock_test_[0-9a-f]{12}$' THEN
-    RAISE EXCEPTION 'franchise_sandbox_only' USING ERRCODE='42501';
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM marketplace.customer_profiles profile WHERE profile.user_id=auth.uid()) THEN
-    RAISE EXCEPTION 'franchise_sandbox_customer_required' USING ERRCODE='42501';
-  END IF;
-  IF p_quantity IS NULL OR p_quantity<=0 THEN
-    RAISE EXCEPTION 'franchise_sandbox_quantity_required' USING ERRCODE='22023';
-  END IF;
 
   SELECT jsonb_build_object(
     'listing_id',listing.id,'product_sku_id',sku.id,'sku_code',sku.sku_code,'product_name',sku.product_name,
@@ -81,12 +72,37 @@ BEGIN
         AND (NOT handling.requires_lot_expiry OR lot.expires_on IS NOT NULL)
         AND (lot.expires_on IS NULL OR lot.expires_on>v_today)
     );
+  RETURN v_quote;
+END;
+$$;
+CREATE FUNCTION marketplace.read_my_franchise_sandbox_pickup_quote(
+  p_listing_id uuid,p_pickup_approval_id uuid,p_slot_id uuid,p_quantity integer
+) RETURNS jsonb
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, marketplace, pg_temp
+AS $$
+DECLARE
+  v_quote jsonb;
+BEGIN
+  IF current_database() !~ '^gramsetu_stock_test_[0-9a-f]{12}$' THEN
+    RAISE EXCEPTION 'franchise_sandbox_only' USING ERRCODE='42501';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM marketplace.customer_profiles profile WHERE profile.user_id=auth.uid()) THEN
+    RAISE EXCEPTION 'franchise_sandbox_customer_required' USING ERRCODE='42501';
+  END IF;
+  IF p_quantity IS NULL OR p_quantity<=0 THEN
+    RAISE EXCEPTION 'franchise_sandbox_quantity_required' USING ERRCODE='22023';
+  END IF;
+
+  v_quote := marketplace.franchise_sandbox_pickup_quote(p_listing_id,p_pickup_approval_id,p_slot_id,p_quantity);
   IF v_quote IS NULL THEN
     RAISE EXCEPTION 'franchise_sandbox_quote_unavailable' USING ERRCODE='55000';
   END IF;
   RETURN v_quote;
 END;
 $$;
+
+REVOKE ALL ON FUNCTION marketplace.franchise_sandbox_pickup_quote(uuid,uuid,uuid,integer)
+  FROM PUBLIC,anonymous,authenticated;
 REVOKE ALL ON FUNCTION marketplace.read_my_franchise_sandbox_pickup_quote(uuid,uuid,uuid,integer)
   FROM PUBLIC,anonymous,authenticated;
 GRANT EXECUTE ON FUNCTION marketplace.read_my_franchise_sandbox_pickup_quote(uuid,uuid,uuid,integer)

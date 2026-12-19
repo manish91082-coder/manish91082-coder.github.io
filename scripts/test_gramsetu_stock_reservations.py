@@ -3715,6 +3715,7 @@ def main():
         exercise_franchise_quote(db, connect)
         db.execute((DB_FILES / "proposed" / "0051_franchise_sandbox_pickup_submission.sql").read_text(encoding="utf-8"))
         exercise_franchise_pickup_submission(db, connect)
+        db.execute((DB_FILES / "proposed" / "0052_franchise_sandbox_pickup_options.sql").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
