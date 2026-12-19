@@ -359,6 +359,20 @@ def exercise_gaon_saathi_sandbox_submission(db, rpc, secret):
          WHERE line.order_id=%s
     """, (order,)).fetchall()
     assert evidence == [(True,0,1,4275,1300,2975,"MATCHED")], evidence
+    payment, return_id = db.execute("""SELECT payment.id,receipt.return_id FROM marketplace.payments payment
+        JOIN marketplace.order_lines line ON line.order_id=payment.order_id
+        JOIN marketplace.return_receipts receipt ON receipt.order_line_id=line.id
+        WHERE payment.order_id=%s""", (order,)).fetchone()
+    scope = {"p_order_id": str(order)}
+    start = "start_my_gaon_saathi_sandbox_payment"
+    assert rpc(start,scope,operator_token,expected_status=403)["code"] == "42501"
+    assert rpc(start,scope,owner_token) == str(payment)
+    assert rpc("pack_gaon_saathi_sandbox_order",scope,owner_token,expected_status=403)["code"] == "42501"
+    receive = "receive_gaon_saathi_sandbox_return"
+    receipt_args = {**scope,"p_return_id": str(return_id),"p_quantity": 1,"p_evidence_sha256": "e"*64}
+    assert rpc(receive,receipt_args,owner_token,expected_status=403)["code"] == "42501"
+    assert rpc(receive,receipt_args,operator_token) == str(return_id)
+    print("PASS: restored PostgREST buyer payment and assigned counter receipt replay denied cross-role actions")
     print("PASS: restored PostgREST synthetic order replay preserved one dispatched pickup, quarantined return and matched settlement")
 
 
