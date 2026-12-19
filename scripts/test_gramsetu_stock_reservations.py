@@ -3326,6 +3326,44 @@ def exercise_gaon_saathi_sandbox_submission(db, connect):
                         "55000","gaon_saathi_sandbox_quote_changed")
         assert_rejected(customer,read,(draft,uuid4()),"55000","gaon_saathi_sandbox_quote_unavailable")
 
+        certificate, review_status = db.execute("""
+            SELECT review.id,review.review_status
+              FROM marketplace.gaon_saathi_checkout_offers offer
+              JOIN marketplace.seller_listings listing ON listing.id=offer.listing_id
+              JOIN marketplace.product_compliance_records review
+                ON review.organisation_id=listing.organisation_id AND review.product_sku_id=listing.product_sku_id
+             WHERE offer.id=%s AND review.compliance_type='FIXTURE_CERTIFICATE'
+        """, (offer,)).fetchone()
+        db.execute("UPDATE marketplace.product_compliance_records SET review_status='PENDING' WHERE id=%s",
+                   (certificate,))
+        try:
+            assert_rejected(customer,submit,args,"55000","gaon_saathi_checkout_offer_unavailable")
+            assert db.execute(count).fetchone() == before
+            assert db.execute("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",
+                              (slot,)).fetchone() == (1,)
+        finally:
+            db.execute("UPDATE marketplace.product_compliance_records SET review_status=%s WHERE id=%s",
+                       (review_status,certificate))
+        print("PASS: new Gaon Saathi submission denies stale seller compliance without consuming capacity")
+
+        # Commit a review change while the submitter is waiting on the pickup slot.
+        try:
+            with db.transaction():
+                db.execute("SELECT id FROM marketplace.assisted_pickup_slots WHERE id=%s FOR UPDATE", (slot,))
+                blocked = executor.submit(
+                    assert_rejected,contender,submit,args,"55000","gaon_saathi_checkout_offer_unavailable")
+                wait_for_transaction_lock(monitor,blocked,"gaon-sandbox-submit-contender")
+                monitor.execute("UPDATE marketplace.product_compliance_records SET review_status='PENDING' WHERE id=%s",
+                                (certificate,))
+            blocked.result(timeout=5)
+            assert db.execute(count).fetchone() == before
+            assert db.execute("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",
+                              (slot,)).fetchone() == (1,)
+        finally:
+            db.execute("UPDATE marketplace.product_compliance_records SET review_status=%s WHERE id=%s",
+                       (review_status,certificate))
+        print("PASS: Gaon Saathi observes seller revocation committed while submission waits on capacity")
+
         db.execute("UPDATE marketplace.gaon_saathi_sandbox_checkout_fees SET pickup_fee=3 WHERE offer_id=%s", (offer,))
         try:
             assert_rejected(customer,submit,args,"55000","gaon_saathi_sandbox_quote_changed")
@@ -3663,6 +3701,27 @@ def exercise_franchise_pickup_submission(db, connect):
         finally:
             db.execute("UPDATE marketplace.franchise_sandbox_pickup_counter_assignments SET revoked_at=NULL WHERE pickup_approval_id=%s", (approval,))
         assert db.execute(counts, (lot, slot)).fetchone() == before
+        certificate, review_status = db.execute("""
+            SELECT review.id,review.review_status
+              FROM marketplace.seller_listings listing
+              JOIN marketplace.product_compliance_records review
+                ON review.organisation_id=listing.organisation_id AND review.product_sku_id=listing.product_sku_id
+             WHERE listing.id=%s AND review.compliance_type='FIXTURE_CERTIFICATE'
+        """, (listing,)).fetchone()
+        try:
+            with db.transaction():
+                db.execute("SELECT id FROM marketplace.assisted_pickup_slots WHERE id=%s FOR UPDATE", (slot,))
+                blocked = executor.submit(
+                    assert_rejected,contender,submit,args,"55000","franchise_sandbox_quote_unavailable")
+                wait_for_transaction_lock(monitor,blocked,"franchise-checkout-retry")
+                monitor.execute("UPDATE marketplace.product_compliance_records SET review_status='PENDING' WHERE id=%s",
+                                (certificate,))
+            blocked.result(timeout=5)
+            assert db.execute(counts, (lot, slot)).fetchone() == before
+        finally:
+            db.execute("UPDATE marketplace.product_compliance_records SET review_status=%s WHERE id=%s",
+                       (review_status,certificate))
+        print("PASS: city franchise observes seller revocation committed while submission waits on capacity")
         try:
             with db.transaction():
                 db.execute("UPDATE marketplace.inventory_lots SET quantity_available=0 WHERE id=%s", (lot,))
@@ -4635,11 +4694,13 @@ def main():
         exercise_gaon_saathi_order_draft(db, connect)
         db.execute((DB_FILES / "proposed" / "0046_gaon_saathi_sandbox_order_submission.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0047_gaon_saathi_sandbox_order_options.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0050_franchise_sandbox_pickup_quote.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0066_checkout_current_price.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0067_checkout_current_seller_compliance.sql").read_text(encoding="utf-8"))
         exercise_gaon_saathi_sandbox_submission(db, connect)
         db.execute((DB_FILES / "proposed" / "0048_gaon_saathi_sandbox_lifecycle.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0049_gaon_saathi_sandbox_lifecycle_read.sql").read_text(encoding="utf-8"))
         exercise_submitted_gaon_saathi_order_journey(db, connect)
-        db.execute((DB_FILES / "proposed" / "0050_franchise_sandbox_pickup_quote.sql").read_text(encoding="utf-8"))
         exercise_franchise_quote(db, connect)
         db.execute((DB_FILES / "proposed" / "0051_franchise_sandbox_pickup_submission.sql").read_text(encoding="utf-8"))
         exercise_franchise_pickup_submission(db, connect)
@@ -4662,8 +4723,6 @@ def main():
         db.execute((DB_FILES / "proposed" / "0063_public_catalogue_current_origin_evidence.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0064_public_catalogue_current_seller_compliance.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0065_public_catalogue_current_price.sql").read_text(encoding="utf-8"))
-        db.execute((DB_FILES / "proposed" / "0066_checkout_current_price.sql").read_text(encoding="utf-8"))
-        db.execute((DB_FILES / "proposed" / "0067_checkout_current_seller_compliance.sql").read_text(encoding="utf-8"))
         exercise_public_catalogue_exact_origin(db)
         exercise_public_catalogue_seller_compliance(db)
         exercise_public_catalogue_stock_route(db)

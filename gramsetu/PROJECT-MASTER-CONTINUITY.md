@@ -62,6 +62,12 @@ Proposed migration `0067` checks effective recorded seller reviews for the exact
 
 The pricing predecessor `92101c0948492d5e8a73159e8c3d56f5ff7a43ab` passed 276 Chromium and six WebKit tests, recovered 773 synthetic rows across 106 tables, and retained 70 image review outputs with zero rights clearance and zero public publication. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50505316835) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50505316740) · [Image review](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50505316759)
 
+### M4 submission after seller review changes
+
+The disposable Database QA suite applies current price and seller review checks before the first sandbox submissions. A previously valid quote is rejected after the exact seller review moves to pending, including when that change commits while the submission waits for pickup capacity. Both paths preserve stock and capacity in the rejection. After the review is restored the city fixture accepts the original quote. A retry with the same confirmed request returns the original order without duplicating writes, even if the seller review changes later.
+
+The quote compliance predecessor `cc8120e001f57d6ee6f73e97da5cb93e1d029a6c` passed 276 Chromium and six WebKit tests, recovered 775 synthetic rows across 106 tables, and retained 70 image review outputs with zero rights clearance and zero public publication. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50506512411) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50506512431) · [Image review](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50506512441)
+
 ### M2 discovery review queue
 
 On previous branch head `50b594aa94b5eeb88da55536000e77bf8709ef53` the [204 Chromium and six WebKit browser tests](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209625) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209631) passed. Vercel deployment `dpl_JCvFk5nSNP3YSjfe1jfYMYg88w3G` was READY at that SHA and served the registration isolation patch. This workstream changes offline scripts and continuity only.

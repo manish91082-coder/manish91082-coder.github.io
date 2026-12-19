@@ -429,6 +429,29 @@ def exercise_gaon_saathi_sandbox_submission(db, rpc, secret):
     assert rpc(submit,args,expected_status=401)["code"] == "42501"
     assert rpc(submit,args,operator_token,expected_status=403)["code"] == "42501"
     assert rpc(submit,args,owner_token) == str(order)
+    certificate, status = db.execute("""
+        SELECT review.id,review.review_status
+          FROM marketplace.gaon_saathi_order_drafts draft
+          JOIN marketplace.gaon_saathi_checkout_drafts checkout ON checkout.id=draft.checkout_id
+          JOIN marketplace.gaon_saathi_checkout_offers offer ON offer.id=checkout.offer_id
+          JOIN marketplace.seller_listings listing ON listing.id=offer.listing_id
+          JOIN marketplace.product_compliance_records review
+            ON review.organisation_id=listing.organisation_id AND review.product_sku_id=listing.product_sku_id
+         WHERE draft.id=%s AND review.compliance_type='FIXTURE_CERTIFICATE'
+    """, (draft,)).fetchone()
+    rows = """SELECT (SELECT count(*) FROM marketplace.orders),
+        (SELECT count(*) FROM marketplace.stock_reservations), (SELECT count(*) FROM marketplace.payments),
+        (SELECT count(*) FROM marketplace.outbox_events)"""
+    before_replay = db.execute(rows).fetchone()
+    db.execute("UPDATE marketplace.product_compliance_records SET review_status='PENDING' WHERE id=%s",
+               (certificate,))
+    try:
+        assert rpc(submit,args,owner_token) == str(order)
+        assert db.execute(rows).fetchone() == before_replay
+    finally:
+        db.execute("UPDATE marketplace.product_compliance_records SET review_status=%s WHERE id=%s",
+                   (status, certificate))
+    print("PASS: exact Gaon Saathi replay survives a later compliance review with no writes")
     options = "read_my_gaon_saathi_sandbox_order_options"
     scope = {"p_order_draft_id": str(draft)}
     assert rpc(options,scope,expected_status=401)["code"] == "42501"
@@ -714,8 +737,34 @@ def exercise_franchise_pickup_submission(db, rpc, secret):
     assert rpc(submit, args, access_token(uuid4(), secret), expected_status=403)["code"] == "42501"
     assert rpc(submit, {**args, "p_confirmed": False}, buyer_token, expected_status=400)["code"] == "22023"
     assert db.execute(counts, (lot, slot)).fetchone() == before
+    certificate, status = db.execute("""
+        SELECT review.id,review.review_status
+          FROM marketplace.seller_listings listing
+          JOIN marketplace.product_compliance_records review
+            ON review.organisation_id=listing.organisation_id AND review.product_sku_id=listing.product_sku_id
+         WHERE listing.id=%s AND review.compliance_type='FIXTURE_CERTIFICATE'
+    """, (listing,)).fetchone()
+    db.execute("UPDATE marketplace.product_compliance_records SET review_status='PENDING' WHERE id=%s",
+               (certificate,))
+    try:
+        assert rpc(options, quantity, buyer_token) == []
+        assert rpc(submit, args, buyer_token, expected_status=500)["code"] == "55000"
+        assert db.execute(counts, (lot, slot)).fetchone() == before
+    finally:
+        db.execute("UPDATE marketplace.product_compliance_records SET review_status=%s WHERE id=%s",
+                   (status, certificate))
     order_id = rpc(submit, args, buyer_token)
     assert rpc(submit, args, buyer_token) == order_id
+    after_submit = db.execute(counts, (lot, slot)).fetchone()
+    db.execute("UPDATE marketplace.product_compliance_records SET review_status='PENDING' WHERE id=%s",
+               (certificate,))
+    try:
+        assert rpc(submit, args, buyer_token) == order_id
+        assert db.execute(counts, (lot, slot)).fetchone() == after_submit
+    finally:
+        db.execute("UPDATE marketplace.product_compliance_records SET review_status=%s WHERE id=%s",
+                   (status, certificate))
+    print("PASS: franchise stale quote is denied after review revocation, while exact completed replay has no writes")
     changed_args = {**args, "p_reviewed_quote": {**submitted_quote, "grand_total": 1}}
     assert rpc(submit, changed_args, buyer_token, expected_status=400)["code"] == "22023"
     assert db.execute(counts, (lot, slot)).fetchone() == (before[0] + 1, before[1], before[2], before[3] - 1, 0)
