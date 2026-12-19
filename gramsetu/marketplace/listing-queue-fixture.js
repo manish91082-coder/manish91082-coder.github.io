@@ -15,8 +15,8 @@ export function listingQueueFixtureEnabled() {
 
 export function mountListingQueueFixture(host) {
   const capability = host.dataset.gsListingQueueFixture;
-  const rpc = (name, args) => callFixtureRpc(fixtureFlag, "__listing_queue_fixture__", name,
-    { p_capability: capability, ...args });
+  const rpc = (name, args) => callFixtureRpc(fixtureFlag, "__listing_queue_fixture__", name, args);
+  const scopedRpc = (name, args) => rpc(name, { p_capability: capability, ...args });
   host.classList.add("gs-card", "gs-assisted-request");
   host.innerHTML = `
     <h3>${capability === "REVIEWER" ? "लिस्टिंग समीक्षा कतार" : "लिस्टिंग ड्राफ़्ट कतार"}</h3>
@@ -28,18 +28,47 @@ export function mountListingQueueFixture(host) {
       <button class="gs-action" type="submit">कतार देखें</button>
     </form>
     <ul data-gs-listing-queue-rows></ul>
-    <button class="gs-action" type="button" data-gs-listing-queue-next hidden>अगली प्रविष्टियाँ देखें</button>`;
+    <button class="gs-action" type="button" data-gs-listing-queue-next hidden>अगली प्रविष्टियाँ देखें</button>
+    ${capability === "REVIEWER" ? `
+    <form data-gs-listing-review hidden>
+      <h4 data-gs-listing-review-title tabindex="-1"></h4>
+      <p data-gs-listing-specifications></p>
+      <p data-gs-listing-reference></p>
+      <label for="gs-listing-review-decision">समीक्षा निर्णय</label>
+      <select id="gs-listing-review-decision" required>
+        <option value="">निर्णय चुनें</option>
+        <option value="REVIEWED">समीक्षा दर्ज करें</option>
+        <option value="NEEDS_INFORMATION">और जानकारी माँगें</option>
+      </select>
+      <label for="gs-listing-review-note">समीक्षा टिप्पणी</label>
+      <textarea id="gs-listing-review-note" maxlength="360"></textarea>
+      <button class="gs-action" type="submit">परीक्षण समीक्षा सहेजें</button>
+    </form>` : ""}`;
 
   const form = host.querySelector("form");
   const site = form.querySelector("select");
   const status = host.querySelector("[role=status]");
   const results = host.querySelector("ul");
   const next = host.querySelector("[data-gs-listing-queue-next]");
+  const review = host.querySelector("[data-gs-listing-review]");
   let requestNumber = 0;
+  let reviewRequest = 0;
+  let selected = null;
   let cursor = null;
+
+  function clearReview() {
+    reviewRequest += 1;
+    selected = null;
+    if (!review) return;
+    review.hidden = true;
+    review.reset();
+    review.querySelector("button").disabled = false;
+    review.querySelectorAll("h4, p").forEach(node => { node.textContent = ""; });
+  }
 
   function clearRows() {
     requestNumber += 1;
+    clearReview();
     results.replaceChildren();
     next.hidden = true;
     cursor = null;
@@ -64,8 +93,80 @@ export function mountListingQueueFixture(host) {
     }
     const item = document.createElement("li");
     item.textContent = `${row.draft_id} · संस्करण ${row.revision} · ${draftStates[row.draft_status]}`;
+    if (review && row.draft_status === "SUBMITTED") {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "gs-action";
+      button.textContent = "संस्करण खोलें";
+      button.addEventListener("click", () => openReview(row, item));
+      item.append(" ", button);
+    }
     return item;
   }
+
+  async function openReview(row, item) {
+    clearReview();
+    const current = reviewRequest;
+    status.textContent = "चुना संस्करण लोड हो रहा है…";
+    try {
+      const records = await rpc("read_listing_review_revision", {
+        p_location: site.value, p_draft: row.draft_id, p_revision: row.revision
+      });
+      if (!host.isConnected || current !== reviewRequest) return;
+      const detail = Array.isArray(records) && records.length === 1 && records[0];
+      if (detail?.draft_id !== row.draft_id || detail.revision !== row.revision ||
+          typeof detail.specifications !== "string" || typeof detail.evidence_reference !== "string") {
+        status.textContent = "चुना संस्करण समीक्षा के लिए उपलब्ध नहीं है। कतार फिर खोलें।";
+        return;
+      }
+      const heading = review.querySelector("h4");
+      heading.textContent = `${row.draft_id} · संस्करण ${row.revision}`;
+      review.querySelector("[data-gs-listing-specifications]").textContent = detail.specifications;
+      review.querySelector("[data-gs-listing-reference]").textContent = detail.evidence_reference;
+      selected = { row, item };
+      review.hidden = false;
+      heading.focus();
+      status.textContent = "चुना संस्करण समीक्षा के लिए खुला है।";
+    } catch (error) {
+      if (host.isConnected && current === reviewRequest) showError(error);
+    }
+  }
+
+  review?.addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = review.querySelector("button");
+    if (!selected || button.disabled) return;
+    const decision = review.querySelector("select").value;
+    const note = review.querySelector("textarea").value.trim();
+    if (!["REVIEWED", "NEEDS_INFORMATION"].includes(decision)) return;
+    if (decision === "NEEDS_INFORMATION" && !note) {
+      status.textContent = "और जानकारी माँगने के लिए टिप्पणी लिखें।";
+      review.querySelector("textarea").focus();
+      return;
+    }
+    button.disabled = true;
+    const current = reviewRequest;
+    const { row, item } = selected;
+    status.textContent = "परीक्षण समीक्षा सहेजी जा रही है…";
+    try {
+      const result = await rpc("review_listing_draft_revision", {
+        p_draft: row.draft_id, p_revision: row.revision, p_decision: decision, p_note: note || null
+      });
+      if (!host.isConnected || current !== reviewRequest) return;
+      if (result?.draft_id !== row.draft_id || result.revision !== row.revision || result.decision !== decision) {
+        throw new Error("Invalid listing review result");
+      }
+      clearReview();
+      item.remove();
+      status.textContent = "परीक्षण समीक्षा दर्ज हुई।";
+      form.querySelector("button").focus();
+    } catch (error) {
+      if (!host.isConnected || current !== reviewRequest) return;
+      clearReview();
+      if (error.status === 401 || error.status === 403) showError(error);
+      else status.textContent = "समीक्षा सहेजने की पुष्टि नहीं हुई। कतार फिर खोलें।";
+    }
+  });
 
   async function load(nextPage = false) {
     if (!nextPage) clearRows();
@@ -73,7 +174,7 @@ export function mountListingQueueFixture(host) {
     next.hidden = true;
     status.textContent = "कतार लोड हो रही है…";
     try {
-      const rows = await rpc("list_listing_draft_queue", {
+      const rows = await scopedRpc("list_listing_draft_queue", {
         p_location: site.value, p_limit: pageSize, ...(nextPage ? cursor : {})
       });
       if (!host.isConnected || current !== requestNumber) return;
@@ -101,7 +202,7 @@ export function mountListingQueueFixture(host) {
   next.addEventListener("click", () => { if (cursor) load(true); });
 
   status.textContent = "सौंपे गए केंद्र लोड हो रहे हैं…";
-  rpc("list_my_listing_draft_sites").then(sites => {
+  scopedRpc("list_my_listing_draft_sites").then(sites => {
     if (!host.isConnected) return;
     if (!Array.isArray(sites) || sites.some(item =>
       typeof item?.location_id !== "string" || typeof item.location_name !== "string")) {

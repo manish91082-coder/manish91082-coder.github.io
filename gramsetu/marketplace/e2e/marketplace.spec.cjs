@@ -3978,6 +3978,81 @@ test("listing queue fixture uses assigned sites, pages revisions and discards st
   await expect(verifier.getByRole("combobox")).toBeHidden();
 });
 
+test("listing verifier fixture opens and reviews only the selected revision", async ({ page }) => {
+  const site = { location_id: "verifier-selection-site", location_name: "लिस्टिंग समीक्षा केंद्र" };
+  const queueRow = id => ({
+    draft_id: id, revision: 2, draft_status: "SUBMITTED", revision_created_at: "2026-01-04T09:00:00.000Z"
+  });
+  const reviewRequests = [];
+  let switched = false;
+  let lateStarted, releaseLate;
+  const waitingForLate = new Promise(resolve => { lateStarted = resolve; });
+  const holdLate = new Promise(resolve => { releaseLate = resolve; });
+  await page.route("**/__listing_queue_fixture__/*", async route => {
+    const args = route.request().postDataJSON();
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (name === "list_my_listing_draft_sites") return route.fulfill({ json: switched ? [] : [site] });
+    if (name === "list_listing_draft_queue") {
+      return route.fulfill({ json: ["STALE-DRAFT", "READY-DRAFT", "LATE-DRAFT"].map(queueRow) });
+    }
+    if (name === "read_listing_review_revision") {
+      expect(args.p_location).toBe(site.location_id);
+      expect(args.p_revision).toBe(2);
+      if (args.p_draft === "LATE-DRAFT") {
+        lateStarted();
+        await holdLate;
+      }
+      return route.fulfill({ json: [{
+        draft_id: args.p_draft, revision: args.p_draft === "STALE-DRAFT" ? 3 : 2,
+        specifications: "Synthetic specification for " + args.p_draft, evidence_reference: "REF-SYNTHETIC"
+      }] });
+    }
+    expect(name).toBe("review_listing_draft_revision");
+    reviewRequests.push(args);
+    return route.fulfill({ json: { draft_id: args.p_draft, revision: args.p_revision, decision: args.p_decision } });
+  });
+
+  await page.goto("./?gs_listing_queue=fixture#/workspace/ops/verification");
+  const panel = page.locator('[data-gs-listing-queue-fixture="REVIEWER"]');
+  const review = panel.locator("[data-gs-listing-review]");
+  const row = id => panel.getByRole("listitem").filter({ hasText: id });
+  const open = id => row(id).getByRole("button", { name: "संस्करण खोलें" }).click();
+  await expect(panel.getByLabel("सौंपा गया केंद्र")).toHaveValue(site.location_id);
+  await panel.getByRole("button", { name: "कतार देखें" }).click();
+  await open("STALE-DRAFT");
+  await expect(panel.getByRole("status")).toContainText("समीक्षा के लिए उपलब्ध नहीं");
+  await expect(review).toBeHidden();
+  await expect(panel.getByText("Synthetic specification for STALE-DRAFT")).toHaveCount(0);
+  expect(reviewRequests).toEqual([]);
+
+  await open("READY-DRAFT");
+  await expect(review.getByRole("heading")).toBeFocused();
+  await expect(review).toContainText("Synthetic specification for READY-DRAFT");
+  await review.getByLabel("समीक्षा निर्णय").selectOption("NEEDS_INFORMATION");
+  await review.getByRole("button", { name: "परीक्षण समीक्षा सहेजें" }).click();
+  await expect(panel.getByRole("status")).toContainText("टिप्पणी लिखें");
+  expect(reviewRequests).toEqual([]);
+  await review.getByLabel("समीक्षा टिप्पणी").fill("Add synthetic weave detail");
+  await review.getByRole("button", { name: "परीक्षण समीक्षा सहेजें" }).click();
+  await expect(row("READY-DRAFT")).toHaveCount(0);
+  expect(reviewRequests).toEqual([{
+    p_draft: "READY-DRAFT", p_revision: 2, p_decision: "NEEDS_INFORMATION", p_note: "Add synthetic weave detail"
+  }]);
+
+  await open("LATE-DRAFT");
+  await waitingForLate;
+  switched = true;
+  await page.evaluate(() => { window.dispatchEvent(new Event("gramsetu:staging-session-changed")); });
+  try {
+    await expect(panel.getByRole("status")).toContainText("कोई केंद्र नहीं");
+  } finally {
+    releaseLate();
+  }
+  await expect(review).toBeHidden();
+  await expect(panel.getByText("Synthetic specification for LATE-DRAFT")).toHaveCount(0);
+  expect(reviewRequests).toHaveLength(1);
+});
+
 test("staging Producer review input stays in the shared listing draft and current account", async ({ page }) => {
   await page.addInitScript(() => {
     window.__gsRegistrationDraftTestScope = "product-assist-owner";

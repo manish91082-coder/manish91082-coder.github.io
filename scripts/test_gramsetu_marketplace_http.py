@@ -148,6 +148,7 @@ def exercise_listing_draft(db, rpc, secret):
     review = "review_listing_draft_revision"
     queue = "list_listing_draft_queue"
     roster = "list_my_listing_draft_sites"
+    select_review = "read_listing_review_revision"
     author_queue = {"p_location": str(location), "p_capability": "AUTHOR"}
     reviewer_queue = {**author_queue, "p_capability": "REVIEWER"}
     body = {**lookup, "p_location": str(location), "p_family": str(family), "p_expected_revision": 0,
@@ -175,12 +176,22 @@ def exercise_listing_draft(db, rpc, secret):
     queued, = (row for row in rows if row["draft_id"] == lookup["p_draft"])
     assert set(queued) == {"draft_id", "catalogue_family_id", "revision", "draft_status", "revision_created_at"}
     assert (queued["revision"], queued["draft_status"]) == (2, "SUBMITTED")
+    selection = {**lookup, "p_location": str(location), "p_revision": 2}
+    assert rpc(select_review, selection, expected_status=401)["code"] == "42501"
+    assert rpc(select_review, selection, stranger_token, expected_status=403)["code"] == "42501"
+    assert rpc(select_review, selection, author_token) == []
+    assert rpc(select_review, {**selection, "p_revision": 1}, reviewer_token) == []
+    assert rpc(select_review, selection, reviewer_token) == [{
+        "draft_id": lookup["p_draft"], "revision": 2, "specifications": body["p_specifications"],
+        "evidence_reference": "REF-HTTP-QA",
+    }]
     first, = rpc(queue, {**reviewer_queue, "p_limit": 1}, reviewer_token)
     assert rpc(queue, {**reviewer_queue, "p_after_created_at": first["revision_created_at"],
                        "p_after_draft": first["draft_id"]}, reviewer_token) == rows[1:]
     decision = {**lookup, "p_revision": 2, "p_decision": "REVIEWED", "p_note": None}
     assert rpc(review, decision, author_token, expected_status=403)["code"] == "42501"
     rpc(review, decision, reviewer_token)
+    assert rpc(select_review, selection, reviewer_token) == []
     result, = rpc(read, lookup, author_token)
     assert result == {"revision": 2, "specifications": body["p_specifications"], "evidence_reference": "REF-HTTP-QA",
                       "submitted": True, "review_decision": "REVIEWED", "review_note": None}
@@ -190,6 +201,7 @@ def exercise_listing_draft(db, rpc, secret):
     print("PASS: PostgREST listing draft author and reviewer scope, explicit submission, review and replay")
     print("PASS: PostgREST listing draft queues metadata scope, cursor and completed-review removal")
     print("PASS: PostgREST listing site roster selects assigned queue without exposing other locations")
+    print("PASS: PostgREST exact submitted revision selection, review and stale access denial")
 
 
 def main():

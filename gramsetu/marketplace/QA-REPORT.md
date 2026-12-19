@@ -1,3 +1,9 @@
+## v2.2 Exact listing revision review
+
+Disposable PostgreSQL and restored loopback PostgREST verified exact selected-revision reads and denied wrong-site, self-authored, stale, unsubmitted, and already reviewed selections. A request for information was recorded against the selected revision and remained separate from a later submission. Desktop and mobile emulation verified the review panel, mandatory revision-request comment, row removal after success, rejection of a mismatched returned revision, and clearing a late detail response on account switch. In a separate loopback browser run, each viewport recorded a request for information via PostgREST. The restored database held two outcomes on the exact selected revisions. Review writes remain confined to disposable QA.
+
+---
+
 ## v2.2 Listing site roster and workspace queue
 
 Disposable PostgreSQL verified that the roster omitted wrong-site, wrong-role, revoked and suspended scopes. Restored loopback PostgREST denied anonymous calls and returned only the assigned site to each authorized synthetic account. Local desktop and mobile-emulated Chromium covered site selection, queue paging and clearing late results after account switch in the workspace fixtures. The regression also covered offline workspace loading and the earlier Producer listing draft preview. Hosted access and migration are still pending.
