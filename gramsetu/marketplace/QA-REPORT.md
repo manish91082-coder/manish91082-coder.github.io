@@ -358,7 +358,7 @@ Disposable proposal `0071` reports separate per-channel counts for expired unpai
 
 ## Gaon Saathi keyboard focus during Hindi draft review
 
-In a local Chromium walkthrough, the fixed bottom navigation covered keyboard focus on the quantity field and the edit control at 640 px. The revised layout keeps focused controls in view and explicitly scrolls the review heading away from the sticky header when it gains focus. At 1280, 640 and 320 px, local Chromium checked both Hindi supplies and repair quote summaries, focus transfer and scoped Axe WCAG A/AA without outbound transaction requests. Browser QA covers the previously covered controls at 640 and 320 px. Physical-device and screen-reader acceptance remain open.
+In a local Chromium walkthrough, the fixed bottom navigation covered keyboard focus on the quantity field and the edit control at 640 px. The revised layout keeps focused controls in view and centers the review heading or first field after moving focus between draft steps. At 1280, 640 and 320 px, local Chromium checked both Hindi supplies and repair quote summaries, focus transfer and scoped Axe WCAG A/AA without outbound transaction requests. Browser QA covers the previously covered controls at 640 and 320 px. Physical-device and screen-reader acceptance remain open.
 
 ---
 

@@ -67,6 +67,11 @@ export function mountAssistedRequest(host, district) {
   const status = host.querySelector("[data-gs-assisted-status]");
   const currentOptions = () => Object.hasOwn(requestOptions, kind.value) ? requestOptions[kind.value] : null;
 
+  function focusDraftStep(element) {
+    element.focus({ preventScroll: true });
+    element.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
+  }
+
   kind.add(new Option("चुनें", ""));
   for (const [code, option] of Object.entries(requestOptions)) {
     kind.add(new Option(option.label, code));
@@ -104,15 +109,13 @@ export function mountAssistedRequest(host, district) {
     error.hidden = true;
     form.hidden = true;
     review.hidden = false;
-    const title = review.querySelector("h4");
-    title.focus({ preventScroll: true });
-    title.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
+    focusDraftStep(review.querySelector("h4"));
   });
 
   host.querySelector('[data-action="assisted-request-edit"]').addEventListener("click", () => {
     review.hidden = true;
     form.hidden = false;
-    kind.focus();
+    focusDraftStep(kind);
   });
   host.querySelector('[data-action="assisted-request-discard"]').addEventListener("click", () => {
     review.hidden = true;
@@ -121,6 +124,6 @@ export function mountAssistedRequest(host, district) {
     host.querySelector("[data-gs-assisted-summary]").textContent = "";
     form.hidden = false;
     status.textContent = "मसौदा हटा दिया गया।";
-    kind.focus();
+    focusDraftStep(kind);
   });
 }
