@@ -2736,6 +2736,111 @@ async function mockMarketplaceStagingSdk(page, baseURL, sdkSource) {
   }));
 }
 
+test.describe("Synthetic staging email verification", () => {
+  test.use({ serviceWorkers: "block" });
+
+  test("staging signup rejects an invalid dummy OTP and requires verification before password login", async ({ page, baseURL }) => {
+    const email = "producer-otp@example.test";
+    const password = "fictional-browser-password";
+    const otp = "194285";
+    let hostedRequests = 0;
+    await page.route(/^https:\/\/[^/]*\.neon\.tech\//, route => {
+      hostedRequests++;
+      return route.abort();
+    });
+    await mockMarketplaceStagingSdk(page, baseURL, `
+      const email = ${JSON.stringify(email)};
+      const password = ${JSON.stringify(password)};
+      const otp = ${JSON.stringify(otp)};
+      const reject = message => ({ error: { message } });
+      let stage = "NEW";
+
+      export function createClient() {
+        return {
+          auth: {
+            async getSession() {
+              return {
+                data: sessionStorage.getItem("qa-otp-session") === "signed-in"
+                  ? { user: { id: "otp-producer", email }, session: { id: "dummy-session" } }
+                  : null
+              };
+            },
+            signUp: { async email(input) {
+              if (stage !== "NEW" || input.email !== email || input.password !== password || input.name !== "काल्पनिक उत्पादक") {
+                return reject("DUMMY_SIGNUP_INPUT_INVALID");
+              }
+              stage = "AWAITING_OTP";
+              return { data: { user: { email, emailVerified: false }, session: null } };
+            } },
+            emailOtp: { async verifyEmail(input) {
+              if (stage !== "AWAITING_OTP" || input.email !== email || input.otp !== otp) return reject("INVALID_DUMMY_OTP");
+              stage = "VERIFIED";
+              return { data: { user: { email, emailVerified: true } } };
+            } },
+            signIn: { async email(input) {
+              if (stage !== "VERIFIED") return reject("DUMMY_EMAIL_NOT_VERIFIED");
+              if (input.email !== email || input.password !== password) return reject("DUMMY_PASSWORD_INVALID");
+              sessionStorage.setItem("qa-otp-session", "signed-in");
+              return { data: null };
+            } },
+            async signOut() {
+              sessionStorage.removeItem("qa-otp-session");
+              return { data: null };
+            }
+          },
+          from: () => ({ select: () => ({ order: () => ({ range: async () => ({ data: [] }) }) }) })
+        };
+      }
+    `);
+
+    await page.goto("./?gs_backend=staging#/apply/producer");
+    const signUp = page.locator("[data-gs-staging-signup]");
+    const signIn = page.locator("[data-gs-staging-login]");
+    const verify = page.locator("[data-gs-staging-verify]");
+    const message = page.locator("[data-gs-staging-message]");
+    const session = page.locator("[data-gs-staging-session]");
+
+    await signUp.locator('[name="name"]').fill("काल्पनिक उत्पादक");
+    await signUp.locator('[name="email"]').fill(email);
+    await signUp.locator('[name="password"]').fill(password);
+    await signUp.getByRole("button").click();
+    await expect(message).toContainText("Email OTP आने पर verify करें");
+    await expect(session).toHaveText("अभी sign in नहीं है");
+    await expect(signUp.locator('[name="password"]')).toHaveValue("");
+
+    await signIn.locator('[name="email"]').fill(email);
+    await signIn.locator('[name="password"]').fill(password);
+    await signIn.getByRole("button").click();
+    await expect(message).toContainText("DUMMY_EMAIL_NOT_VERIFIED");
+    await expect(session).toHaveText("अभी sign in नहीं है");
+
+    await verify.locator('[name="email"]').fill(email);
+    await verify.locator('[name="token"]').fill("194286");
+    await verify.getByRole("button").click();
+    await expect(message).toContainText("INVALID_DUMMY_OTP");
+    await expect(session).toHaveText("अभी sign in नहीं है");
+
+    await verify.locator('[name="token"]').fill(otp);
+    await verify.getByRole("button").click();
+    await expect(message).toContainText("Email OTP verify हुआ");
+    await expect(verify.locator('[name="token"]')).toHaveValue("");
+    await expect(session).toHaveText("अभी sign in नहीं है");
+
+    await signIn.locator('[name="email"]').fill(email);
+    await signIn.locator('[name="password"]').fill(password);
+    await signIn.getByRole("button").click();
+    await expect(session).toHaveText("साइन-इन: " + email);
+    await expect(signIn.locator('[name="password"]')).toHaveValue("");
+    await page.reload();
+    await expect(session).toHaveText("साइन-इन: " + email);
+    await page.getByRole("button", { name: "Sign out", exact: true }).click();
+    await expect(session).toHaveText("अभी sign in नहीं है");
+    await page.reload();
+    await expect(session).toHaveText("अभी sign in नहीं है");
+    expect(hostedRequests).toBe(0);
+  });
+});
+
 test("Producer workspace retries an empty staging lookup, restores intake after reload and hides it after sign-out", async ({ page, baseURL }) => {
   await mockMarketplaceStagingSdk(page, baseURL, `
       const user = { id: "qa-producer", email: "producer@example.test" };

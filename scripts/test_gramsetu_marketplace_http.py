@@ -75,7 +75,20 @@ def exercise_registration_http(db, rpc, read, secret):
     assert rpc(review, changed, reviewer_token, expected_status=400)["message"] == "REVIEW_IDEMPOTENCY_KEY_CONFLICT"
     assert db.execute("SELECT count(*) FROM marketplace.registration_intakes").fetchone() == (1,)
     assert db.execute("SELECT count(*) FROM marketplace.registration_review_events").fetchone() == (1,)
-    print("PASS: restored HTTP Producer and reviewer routes enforce role scope and exact replay")
+    revoked = db.execute("""
+        UPDATE marketplace.platform_roles SET revoked_at = now()
+         WHERE user_id = %s AND platform_role = 'VERIFIER' AND revoked_at IS NULL
+    """, (reviewer,))
+    assert revoked.rowcount == 1
+    assert rpc(queue, {}, reviewer_token, expected_status=403)["message"] == "REVIEWER_REQUIRED"
+    assert read(events, reviewer_token) == []
+    assert read(status_list, reviewer_token) == []
+    assert rpc(review, action, reviewer_token, expected_status=403)["message"] == "REVIEWER_REQUIRED"
+    assert rpc(review, dict(changed, p_idempotency_key=str(uuid4())),
+               reviewer_token, expected_status=403)["message"] == "REVIEWER_REQUIRED"
+    assert read(status_list, applicant_token) == [{"id": intake, "application_status": "UNDER_REVIEW"}]
+    assert db.execute("SELECT count(*) FROM marketplace.registration_review_events").fetchone() == (1,)
+    print("PASS: restored HTTP Producer and reviewer routes enforce role scope, exact replay and same-session revocation")
 
 
 def exercise_registration_browser(db, rpc, secret, http_port, frontend):
