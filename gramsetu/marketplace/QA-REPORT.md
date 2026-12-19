@@ -1,3 +1,9 @@
+## v2.2 return intake at the approved counter
+
+The disposable PostgreSQL test requires an approval to contain quantity, pickup or collection assignment, and receiving counter. Another active counter under the same partner was rejected. A request waiting on an approved counter was rejected when that counter's suspension committed. Reactivating it allowed the approved partial receipt into quarantine. Exact replay, the concurrent dispatch quantity cap and unchanged saleable stock, order and refund state still passed. The proposed schema stays outside hosted environments.
+
+---
+
 ## v2.2 fulfilment holds during route and carrier changes
 
 In disposable PostgreSQL, the paired hold waited for the selected route or carrier suspension to commit and then rejected the booking. It left canonical stock and slot capacity unchanged and created zero reservations. After reactivation, the last-slot contention, exact retry and paired release cases still passed. The proposed SQL stayed in disposable QA.

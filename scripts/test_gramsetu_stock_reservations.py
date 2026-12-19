@@ -768,6 +768,9 @@ def exercise_return_receipt(db, connect):
     receiving_location = db.execute("""INSERT INTO marketplace.inventory_locations
         (organisation_id, location_name, district, location_status)
         VALUES (%s, 'Synthetic return counter', 'Ujjain', 'ACTIVE') RETURNING id""", (custodian,)).fetchone()[0]
+    other_counter, = db.execute("""INSERT INTO marketplace.inventory_locations
+        (organisation_id, location_name, district, location_status)
+        VALUES (%s, 'Second synthetic return counter', 'Ujjain', 'ACTIVE') RETURNING id""", (custodian,)).fetchone()
     assignment = db.execute("""INSERT INTO marketplace.partner_assignments
         (partner_profile_id, order_id, assignment_type, assignment_status, completed_at)
         VALUES (%s,%s,'COLLECTION','COMPLETED',clock_timestamp()) RETURNING id""", (partner, order)).fetchone()[0]
@@ -778,9 +781,10 @@ def exercise_return_receipt(db, connect):
     def return_case(approved, status="APPROVED", applicant=customer):
         return db.execute("""INSERT INTO marketplace.returns
             (order_id,order_line_id,customer_profile_id,return_reason,return_status,
-             approved_receipt_quantity,approved_receipt_assignment_id)
-            VALUES (%s,%s,%s,'Synthetic damaged item',%s,%s,%s) RETURNING id""",
-            (order, line, applicant, status, approved, assignment if approved is not None else None)).fetchone()[0]
+             approved_receipt_quantity,approved_receipt_assignment_id,approved_receipt_location_id)
+            VALUES (%s,%s,%s,'Synthetic damaged item',%s,%s,%s,%s) RETURNING id""",
+            (order, line, applicant, status, approved, assignment if approved is not None else None,
+             receiving_location if approved is not None else None)).fetchone()[0]
 
     def request(return_id, quantity):
         return (return_id, dispatch, assignment, receiving_location, quantity, "a" * 64)
@@ -799,8 +803,14 @@ def exercise_return_receipt(db, connect):
     args = request(first_id, Decimal("0.5"))
     assert_rejected(db, receive, request(first_id, Decimal("0.6")), "55000", "return_receipt_not_approved")
     assert_rejected(db, receive, request(first_id, Decimal("0.0005")), "22023", "invalid_return_receipt")
-    assert_rejected(db, receive, (first_id, dispatch, assignment, seller_location, *args[4:]),
-                    "55000", "return_receiving_site_ineligible")
+    assert_rejected(db, receive, (first_id, dispatch, assignment, other_counter, *args[4:]),
+                    "55000", "return_receipt_not_approved")
+    set_counter = "UPDATE marketplace.returns SET approved_receipt_location_id=%s WHERE id=%s"
+    assert_rejected(db, set_counter, (None, first_id), "23514")
+    with db.transaction(force_rollback=True):
+        db.execute(set_counter, (seller_location, first_id))
+        assert_rejected(db, receive, (first_id, dispatch, assignment, seller_location, *args[4:]),
+                        "55000", "return_receiving_site_ineligible")
     assert_rejected(db, receive, (first_id, uuid4(), *args[2:]), "55000", "return_dispatch_evidence_missing")
 
     contender_id = return_case(Decimal("0.4"))
@@ -809,6 +819,15 @@ def exercise_return_receipt(db, connect):
         connect(autocommit=True) as monitor,
         ThreadPoolExecutor(max_workers=1) as executor,
     ):
+        set_site_status = "UPDATE marketplace.inventory_locations SET location_status=%s WHERE id=%s"
+        with db.transaction():
+            db.execute(set_site_status, ("SUSPENDED", receiving_location))
+            denied = executor.submit(assert_rejected, contender, receive, args,
+                                     "55000", "return_receiving_site_ineligible")
+            wait_for_transaction_lock(monitor, denied, "return-contender")
+        denied.result(timeout=5)
+        assert not db.execute("SELECT 1 FROM marketplace.return_receipts WHERE return_id=%s", (first_id,)).fetchone()
+        db.execute(set_site_status, ("ACTIVE", receiving_location))
         with db.transaction():
             received = db.execute(receive, args).fetchone()
             outcome = executor.submit(assert_rejected, contender, receive, request(contender_id, Decimal("0.4")),
@@ -837,7 +856,7 @@ def exercise_return_receipt(db, connect):
         assert db.execute("""SELECT has_table_privilege(%s, 'marketplace.return_receipts', 'select'),
             has_function_privilege(%s, 'marketplace.receive_return_into_quarantine(uuid,uuid,uuid,uuid,numeric,text)', 'execute')
             """, (role, role)).fetchone() == (False, False)
-    print("PASS: approved partial return receipts; concurrent dispatch limit; isolated quarantine; no saleable stock or refund change")
+    print("PASS: exact return counter, approved partial receipts, concurrent dispatch limit and isolated quarantine")
 
 
 def exercise_return_disposition(db):

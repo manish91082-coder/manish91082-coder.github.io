@@ -4,8 +4,9 @@ BEGIN;
 ALTER TABLE marketplace.returns
   ADD COLUMN approved_receipt_quantity numeric(12,3) CHECK (approved_receipt_quantity > 0),
   ADD COLUMN approved_receipt_assignment_id uuid REFERENCES marketplace.partner_assignments(id),
-  ADD CONSTRAINT returns_receipt_approval_pair CHECK (
-    (approved_receipt_quantity IS NULL) = (approved_receipt_assignment_id IS NULL)
+  ADD COLUMN approved_receipt_location_id uuid REFERENCES marketplace.inventory_locations(id),
+  ADD CONSTRAINT returns_receipt_approval_complete CHECK (
+    num_nonnulls(approved_receipt_quantity, approved_receipt_assignment_id, approved_receipt_location_id) IN (0, 3)
   );
 
 CREATE TABLE marketplace.return_receipts (
@@ -79,6 +80,7 @@ BEGIN
      OR v_order.customer_profile_id <> v_return.customer_profile_id
      OR v_return.return_status NOT IN ('APPROVED', 'PICKUP_PENDING')
      OR v_return.approved_receipt_assignment_id IS DISTINCT FROM p_receiving_assignment_id
+     OR v_return.approved_receipt_location_id IS DISTINCT FROM p_inventory_location_id
      OR v_return.approved_receipt_quantity IS NULL OR p_quantity > v_return.approved_receipt_quantity THEN
     RAISE EXCEPTION 'return_receipt_not_approved' USING ERRCODE = '55000';
   END IF;
