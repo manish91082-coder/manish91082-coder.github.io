@@ -3882,6 +3882,77 @@ def exercise_sandbox_pickup_finance_review_events(db, connect):
     print("PASS: Finance acknowledged mismatch, waited for a newer matched statement, and preserved exact audit replay without financial writes")
 
 
+def exercise_sandbox_pickup_operations_health(db, connect):
+    operations = UUID("a7d6f50b-0f4f-4d5e-b65f-7bd118ecd058")
+    finance = UUID("a7d6f50b-0f4f-4d5e-b65f-7bd118ecd056")
+    db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s)', (operations,))
+    db.execute("INSERT INTO marketplace.platform_roles(user_id,platform_role) VALUES (%s,'OPERATIONS_ADMIN')", (operations,))
+    query = "SELECT marketplace.read_sandbox_pickup_operations_health()"
+    expected = {"CITY_FRANCHISE":1, "GAON_SAATHI":0}
+    with connect(autocommit=True) as staff, connect(autocommit=True) as accountant:
+        for connection, actor in ((staff, operations), (accountant, finance)):
+            connection.execute("SET ROLE authenticated")
+            connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(actor),))
+        assert_rejected(accountant, query, (), "42501", "sandbox_pickup_operations_role_required")
+        result, =staff.execute(query).fetchone()
+        assert len(result["directions"]) == 2 and result["observed_at"]
+        for row in result["directions"]:
+            assert row["submitted_orders"] == row["dispatched_orders"] == row["orders_with_held_returns"] == row["matched_statements"] == 1
+            assert row["orders_with_recalled_returns"] == 0
+            assert row["verified_current_matches"] == expected[row["direction"]]
+            assert row["open_finance_reviews"] == row["statement_exceptions"] == row["orders_with_expired_holds"] == 0
+            assert not {"customer_id", "order_id", "payment_id", "ledger_net_minor", "statement_line_reference"} & row.keys()
+        with db.transaction(force_rollback=True):
+            order, payment, reference, captured, refunded=db.execute("""
+              SELECT submission.order_id,capture.payment_id,payment.provider_payment_reference,capture.amount_minor,
+                     (SELECT sum(journal.amount_minor)::bigint FROM marketplace.sandbox_refund_journal journal
+                       WHERE journal.capture_event_id=capture.payment_event_id)
+                FROM marketplace.franchise_sandbox_pickup_submissions submission
+                JOIN marketplace.payments payment ON payment.order_id=submission.order_id
+                JOIN marketplace.sandbox_capture_journal capture ON capture.payment_id=payment.id
+            """).fetchone()
+            result, bad_cutoff=db.execute("""SELECT result,statement_cutoff FROM marketplace.reconcile_sandbox_settlement_line(
+                %s,%s,'GRAMSETU_SANDBOX:ops-mismatch',clock_timestamp(),%s,%s,%s,%s,'INR')""",
+                (payment, reference, "3"*64, captured, refunded, captured-refunded + 1)).fetchone()
+            assert result == "AMOUNT_MISMATCH"
+            db.execute("SET LOCAL ROLE authenticated")
+            db.execute("SELECT set_config('request.jwt.claim.sub',%s,true)", (str(operations),))
+            changed, =db.execute(query).fetchone()
+            assert changed["directions"][0]["statement_exceptions"] == 1
+            assert changed["directions"][0]["verified_current_matches"] == 0
+            assert changed["directions"][1]["matched_statements"] == 1
+            db.execute("SELECT set_config('request.jwt.claim.sub',%s,true)", (str(finance),))
+            ack, verify=uuid4(), uuid4()
+            record="SELECT marketplace.record_sandbox_pickup_finance_review(%s,%s,%s,%s,%s)"
+            assert db.execute(record, (order, ack, "ACKNOWLEDGE_MISMATCH", bad_cutoff, None)).fetchone() == (ack,)
+            db.execute("SELECT set_config('request.jwt.claim.sub',%s,true)", (str(operations),))
+            pending, =db.execute(query).fetchone()
+            assert pending["directions"][0]["open_finance_reviews"] == 1
+            db.execute("RESET ROLE")
+            fixed, good_cutoff=db.execute("""SELECT result,statement_cutoff FROM marketplace.reconcile_sandbox_settlement_line(
+                %s,%s,'GRAMSETU_SANDBOX:ops-match',clock_timestamp(),%s,%s,%s,%s,'INR')""",
+                (payment, reference, "4"*64, captured, refunded, captured-refunded)).fetchone()
+            assert fixed == "MATCHED"
+            db.execute("SET LOCAL ROLE authenticated")
+            db.execute("SELECT set_config('request.jwt.claim.sub',%s,true)", (str(operations),))
+            matched, =db.execute(query).fetchone()
+            assert matched["directions"][0]["matched_statements"] == 1
+            assert matched["directions"][0]["verified_current_matches"] == 0
+            assert matched["directions"][0]["open_finance_reviews"] == 1
+            db.execute("SELECT set_config('request.jwt.claim.sub',%s,true)", (str(finance),))
+            assert db.execute(record, (order, verify, "VERIFY_MATCH", good_cutoff, ack)).fetchone() == (verify,)
+            db.execute("SELECT set_config('request.jwt.claim.sub',%s,true)", (str(operations),))
+            closed, =db.execute(query).fetchone()
+            assert closed["directions"][0]["verified_current_matches"] == 1
+            assert closed["directions"][0]["open_finance_reviews"] == 0
+        db.execute("UPDATE marketplace.platform_roles SET revoked_at=clock_timestamp() WHERE user_id=%s AND platform_role='OPERATIONS_ADMIN'", (operations,))
+        try:
+            assert_rejected(staff, query, (), "42501", "sandbox_pickup_operations_role_required")
+        finally:
+            db.execute("UPDATE marketplace.platform_roles SET revoked_at=NULL WHERE user_id=%s AND platform_role='OPERATIONS_ADMIN'", (operations,))
+    print("PASS: role-scoped Operations summary shows current evidence for both pickup routes without financial amounts")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -4002,6 +4073,8 @@ def main():
         exercise_sandbox_pickup_finance_review(db, connect)
         db.execute((DB_FILES / "proposed" / "0057_sandbox_pickup_finance_review_events.sql").read_text(encoding="utf-8"))
         exercise_sandbox_pickup_finance_review_events(db, connect)
+        db.execute((DB_FILES / "proposed" / "0058_sandbox_pickup_operations_health.sql").read_text(encoding="utf-8"))
+        exercise_sandbox_pickup_operations_health(db, connect)
 
 
 if __name__ == "__main__":

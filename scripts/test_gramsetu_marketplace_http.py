@@ -641,6 +641,42 @@ def exercise_sandbox_pickup_finance_review_events(db, rpc, secret):
     print("PASS: restored PostgREST Finance-only review history and exact verification replay")
 
 
+def exercise_sandbox_pickup_operations_health(db, rpc, secret):
+    operations="a7d6f50b-0f4f-4d5e-b65f-7bd118ecd058"
+    finance="a7d6f50b-0f4f-4d5e-b65f-7bd118ecd056"
+    staff_token=access_token(operations, secret)
+    finance_token=access_token(finance, secret)
+    query="read_sandbox_pickup_operations_health"
+    assert rpc(query, {}, expected_status=401)["code"] == "42501"
+    assert rpc(query, {}, finance_token, expected_status=403)["code"] == "42501"
+    assert rpc("list_sandbox_pickup_finance_review", {}, staff_token, expected_status=403)["code"] == "42501"
+    summary=rpc(query, {}, staff_token)
+    city, village=summary["directions"]
+    assert city["direction"] == "CITY_FRANCHISE" and city["submitted_orders"] == 2
+    assert city["dispatched_orders"] == city["orders_with_held_returns"] == city["verified_current_matches"] == 1, summary
+    assert village["direction"] == "GAON_SAATHI" and village["submitted_orders"] == village["dispatched_orders"] == 1
+    assert village["matched_statements"] == 1 and village["verified_current_matches"] == 0
+    assert city["orders_with_recalled_returns"] == 1 and village["orders_with_recalled_returns"] == 0
+    assert city["orders_with_expired_holds"] == 0
+    reservation, old_held=db.execute("""
+      SELECT stock.id,stock.held_until
+        FROM marketplace.franchise_sandbox_pickup_submissions submission
+        JOIN marketplace.orders o ON o.id=submission.order_id
+        JOIN marketplace.order_lines line ON line.order_id=o.id
+        JOIN marketplace.stock_reservations stock ON stock.order_line_id=line.id
+       WHERE o.order_status='ORDER_CREATED'
+    """).fetchone()
+    db.execute("UPDATE marketplace.stock_reservations SET held_until=created_at+interval '1 millisecond' WHERE id=%s", (reservation,))
+    try:
+        expired=rpc(query, {}, staff_token)
+        assert expired["directions"][0]["orders_with_expired_holds"] == 1
+        assert expired["directions"][1]["orders_with_expired_holds"] == 0
+    finally:
+        db.execute("UPDATE marketplace.stock_reservations SET held_until=%s WHERE id=%s", (old_held, reservation))
+    assert rpc(query, {}, staff_token)["directions"] == summary["directions"]
+    print("PASS: restored PostgREST monitors both directions, separates Finance visibility, and detects an expired city hold")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--http-port", type=int, required=True)
@@ -680,6 +716,7 @@ def main():
         exercise_franchise_pickup_submission(db, rpc, secret)
         exercise_sandbox_pickup_finance(db, rpc, secret)
         exercise_sandbox_pickup_finance_review_events(db, rpc, secret)
+        exercise_sandbox_pickup_operations_health(db, rpc, secret)
         exercise_listing_draft(db, rpc, secret)
         exercise_return_custody_handoff(db, rpc, secret)
 

@@ -5990,3 +5990,46 @@ test("pickup Finance acknowledges only the current mismatch and verifies a newer
   await expect(panel.getByText(row.order_id, { exact: true })).toHaveCount(0);
   await expect(panel.getByText("सुधरा मिलान जाँचा गया", { exact: false })).toHaveCount(0);
 });
+
+test("pickup Operations keeps route health separate and clears counts after access changes", async ({ page }) => {
+  const city = {
+    direction: "CITY_FRANCHISE", submitted_orders: 2, ready_for_pickup: 0, dispatched_orders: 1,
+    orders_with_held_returns: 1, orders_with_recalled_returns: 1, orders_with_expired_holds: 0,
+    pending_captures: 0, missing_statements: 0, statement_exceptions: 0, matched_statements: 1,
+    open_finance_reviews: 0, verified_current_matches: 1
+  };
+  const village = { ...city, direction: "GAON_SAATHI", submitted_orders: 1,
+    orders_with_recalled_returns: 0, verified_current_matches: 0 };
+  let operations = true;
+  await page.route("**/__pickup_operations_fixture__/*", async route => {
+    expect(new URL(route.request().url()).pathname.split("/").at(-1)).toBe("read_sandbox_pickup_operations_health");
+    expect(route.request().postDataJSON()).toEqual({});
+    if (!operations) return route.fulfill({ status: 403, json: { code: "42501" } });
+    return route.fulfill({
+      json: { observed_at: "2026-12-19T11:00:00.000Z", directions: [city, village] }
+    });
+  });
+
+  await page.goto("./?gs_pickup_operations=fixture#/workspace/ops/overview");
+  const panel = page.locator("[data-gs-pickup-operations]");
+  const cityCard = panel.locator("section").filter({ has: page.getByRole("heading", { name: "शहर फ़्रेंचाइज़ी" }) });
+  const villageCard = panel.locator("section").filter({ has: page.getByRole("heading", { name: "गाँव साथी" }) });
+  const value = (card, label) => card.locator("dt", { hasText: label }).locator("+ dd");
+  const recalled = "रिकॉल वाला वापसी का सामान";
+  const expiry = "आरक्षण का समय बीता";
+  await expect(value(cityCard, recalled)).toHaveText("1");
+  await expect(value(villageCard, recalled)).toHaveText("0");
+  await expect(value(cityCard, expiry)).toHaveText("0");
+
+  city.orders_with_expired_holds = 1;
+  const refresh = panel.getByRole("button", { name: "स्थिति फिर देखें" });
+  await expect(refresh).toBeEnabled();
+  await refresh.press("Enter");
+  await expect(value(cityCard, expiry)).toHaveText("1");
+  await expect(value(villageCard, expiry)).toHaveText("0");
+  operations = false;
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(panel.getByRole("status")).toContainText("संचालन की अनुमति चाहिए");
+  await expect(cityCard).toHaveCount(0);
+  await expect(villageCard).toHaveCount(0);
+});
