@@ -358,7 +358,7 @@ Disposable proposal `0071` reports separate per-channel counts for expired unpai
 
 ## Operations panel on restored PostgREST
 
-Disposable Database QA runs the Operations panel in 1365px and 390px Chromium against its restored loopback RPC. The fixture denies the anonymous request, renders the city payment-review hold for the Operations role, and verifies keyboard refresh and scoped automated accessibility checks. Switching to the Finance identity clears both direction cards after the RPC denies access. The browser harness blocks external requests.
+Disposable Database QA runs the Operations panel in 1365px and 390px Chromium against its restored loopback RPC. The fixture denies the anonymous request, renders the city payment-review hold for the Operations role, and verifies keyboard refresh and scoped automated accessibility checks. Switching to the Finance identity clears both direction cards after the RPC denies access. On each viewport it also holds a successful response while PostgreSQL revokes the synthetic Operations grant. A fresh request with the same token is denied. The stale response completes and leaves both cards hidden. The fixture restores the grant and blocks external browser requests.
 
 ---
 

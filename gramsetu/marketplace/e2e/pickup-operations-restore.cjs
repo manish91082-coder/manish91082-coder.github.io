@@ -23,6 +23,13 @@ async function verify(browser, width) {
     const page = await context.newPage();
     let token = null;
     const statuses = [];
+    let deferNextReply = false;
+    let markReplyReady;
+    let releaseReply;
+    let markReplyReturned;
+    const replyReady = new Promise(resolve => { markReplyReady = resolve; });
+    const replyMayReturn = new Promise(resolve => { releaseReply = resolve; });
+    const replyReturned = new Promise(resolve => { markReplyReturned = resolve; });
     await page.route("**/*", async route => {
       const url = new URL(route.request().url());
       if (url.origin !== base.origin) return route.abort();
@@ -41,9 +48,16 @@ async function verify(browser, width) {
         signal: AbortSignal.timeout(10000),
       });
       statuses.push(response.status);
-      return route.fulfill({
-        status: response.status, contentType: "application/json", body: await response.text(),
-      });
+      const body = await response.text();
+      if (!deferNextReply) {
+        return route.fulfill({ status: response.status, contentType: "application/json", body });
+      }
+      deferNextReply = false;
+      assert.equal(response.status, 200);
+      markReplyReady();
+      await replyMayReturn;
+      await route.fulfill({ status: response.status, contentType: "application/json", body });
+      markReplyReturned();
     });
 
     await page.goto(new URL("?gs_pickup_operations=fixture#/workspace/ops/overview", base).href);
@@ -78,7 +92,30 @@ async function verify(browser, width) {
     await expect(city).toHaveCount(0);
     await expect(village).toHaveCount(0);
     assert.deepEqual(statuses, [401, 200, 200, 403]);
-    console.log(`PASS: ${width}px browser renders restored Operations hold counts with keyboard and scoped Axe checks, then clears them on Finance denial`);
+    token = operations;
+    await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(value(city, "समय बीता, भुगतान समीक्षा बाकी")).toHaveText("1");
+
+    // Keep a legitimate response in flight while the disposable role grant is withdrawn.
+    deferNextReply = true;
+    await refresh.press("Enter");
+    await replyReady;
+    const acknowledgement = new Promise(resolve => process.stdin.once("data", data => resolve(data.toString().trim())));
+    process.stdout.write("OPERATIONS_RESPONSE_READY\n");
+    assert.equal(await acknowledgement, "OPERATIONS_ROLE_REVOKED");
+    await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(panel.getByRole("status")).toContainText("संचालन की अनुमति चाहिए");
+    const staleResponse = page.waitForResponse(response =>
+      new URL(response.url()).pathname === fixturePath && response.status() === 200);
+    releaseReply();
+    await replyReturned;
+    await (await staleResponse).finished();
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await expect(city).toHaveCount(0);
+    await expect(village).toHaveCount(0);
+    await expect(panel.getByRole("status")).toContainText("संचालन की अनुमति चाहिए");
+    assert.deepEqual(statuses, [401, 200, 200, 403, 200, 200, 403]);
+    console.log(`PASS: ${width}px restored Operations panel clears on same-token revocation and ignores the delayed authorized reply`);
   } finally {
     await context.close();
   }
@@ -87,7 +124,9 @@ async function verify(browser, width) {
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE });
   try {
-    for (const width of [1365, 390]) await verify(browser, width);
+    const width = Number(process.env.GRAMSETU_BROWSER_VIEWPORT);
+    assert.ok([1365, 390].includes(width));
+    await verify(browser, width);
   } finally {
     await browser.close();
   }

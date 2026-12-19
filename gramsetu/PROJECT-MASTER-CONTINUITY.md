@@ -104,6 +104,12 @@ Disposable Database QA opens the real Hindi Operations panel against restored Po
 
 The Operations expiry predecessor `3d36633d37cc56778b886102b312a28c7413b9e1` passed 276 Chromium and six WebKit tests, restored 778 synthetic rows across 106 tables, and retained 70 private image review outputs with zero rights clearance and zero public publication. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50514632309) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50514632290) · [Image review](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50514632313)
 
+### M7 Operations revocation during a delayed reply
+
+Restored Operations browser QA now holds a valid loopback response while the disposable Operations grant is revoked. The existing token receives denial on the next request. Once the earlier response finishes, both direction cards stay hidden and the denial remains visible. The fixture grant is restored after each viewport. This verifies late-response handling with post-restore PostgreSQL role checks.
+
+The preceding restored browser commit `3111c643fcd123623455aa3e2b945c3e75eb444d` passed 276 Chromium and six WebKit tests, recovered 778 synthetic rows across 106 tables, and retained 70 private image review outputs with zero rights clearance and zero public publication. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50516255797) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50516255865) · [Image review](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50516256045)
+
 ### M2 discovery review queue
 
 On previous branch head `50b594aa94b5eeb88da55536000e77bf8709ef53` the [204 Chromium and six WebKit browser tests](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209625) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209631) passed. Vercel deployment `dpl_JCvFk5nSNP3YSjfe1jfYMYg88w3G` was READY at that SHA and served the registration isolation patch. This workstream changes offline scripts and continuity only.

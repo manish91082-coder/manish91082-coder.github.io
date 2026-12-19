@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+from selectors import DefaultSelector, EVENT_READ
 import time
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
@@ -1091,7 +1092,33 @@ def exercise_sandbox_pickup_operations_health(db, rpc, secret, http_port, fronte
                        GRAMSETU_BROWSER_FINANCE_TOKEN=finance_token)
             env.pop("PGRST_JWT_SECRET", None)
             browser_script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/pickup-operations-restore.cjs"
-            subprocess.run(["node", str(browser_script)], env=env, check=True, timeout=90)
+            operations_grant = """UPDATE marketplace.platform_roles SET revoked_at=current_timestamp
+                 WHERE user_id=%s AND platform_role='OPERATIONS_ADMIN' AND revoked_at IS NULL"""
+            restore_grant = """UPDATE marketplace.platform_roles SET revoked_at=%s
+                 WHERE user_id=%s AND platform_role='OPERATIONS_ADMIN'"""
+            original, = db.execute("""SELECT revoked_at FROM marketplace.platform_roles
+                 WHERE user_id=%s AND platform_role='OPERATIONS_ADMIN'""", (operations,)).fetchone()
+            assert original is None
+            for width in (1365, 390):
+                process = subprocess.Popen(["node", str(browser_script)],
+                    env={**env, "GRAMSETU_BROWSER_VIEWPORT": str(width)},
+                    stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+                try:
+                    with DefaultSelector() as selector:
+                        selector.register(process.stdout, EVENT_READ)
+                        assert selector.select(timeout=45), "Operations browser did not reach the delayed reply"
+                        assert process.stdout.readline().strip() == "OPERATIONS_RESPONSE_READY"
+                    assert db.execute(operations_grant, (operations,)).rowcount == 1
+                    stdout, _ = process.communicate(input="OPERATIONS_ROLE_REVOKED\n", timeout=45)
+                    print(stdout, end="")
+                    assert process.returncode == 0, "Operations browser revocation check failed"
+                finally:
+                    try:
+                        if process.poll() is None:
+                            process.kill()
+                        process.communicate()
+                    finally:
+                        assert db.execute(restore_grant, (original, operations)).rowcount == 1
         try:
             db.execute("SELECT marketplace.release_order_line_stock(%s)", (line_id,))
         except psycopg.Error as error:
