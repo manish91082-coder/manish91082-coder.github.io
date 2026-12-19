@@ -320,6 +320,30 @@ def exercise_gaon_saathi_checkout(db, rpc, secret):
     print("PASS: restored PostgREST customer-only order draft handoff and stable replay")
 
 
+def exercise_gaon_saathi_sandbox_submission(db, rpc, secret):
+    draft, owner, operator, order, reviewed = db.execute("""
+        SELECT draft.id,request.customer_user_id,request.operator_user_id,submission.order_id,submission.reviewed_quote
+          FROM marketplace.gaon_saathi_sandbox_order_submissions submission
+          JOIN marketplace.gaon_saathi_order_drafts draft ON draft.id=submission.order_draft_id
+          JOIN marketplace.gaon_saathi_checkout_drafts checkout ON checkout.id=draft.checkout_id
+          JOIN marketplace.gaon_saathi_assisted_drafts request ON request.id=checkout.request_id
+    """).fetchone()
+    owner_token, operator_token = (access_token(actor, secret) for actor in (owner, operator))
+    args = {"p_order_draft_id": str(draft), "p_slot_id": reviewed["pickup_slot_id"],
+            "p_reviewed_quote": reviewed, "p_customer_confirmed": True}
+    submit = "submit_my_gaon_saathi_sandbox_order"
+    assert rpc(submit,args,expected_status=401)["code"] == "42501"
+    assert rpc(submit,args,operator_token,expected_status=403)["code"] == "42501"
+    assert rpc(submit,args,owner_token) == str(order)
+    wrong = {**args, "p_reviewed_quote": {**reviewed, "pickup_fee": 0}}
+    assert rpc(submit,wrong,owner_token,expected_status=400)["code"] == "22023"
+    held, = db.execute("""SELECT count(*) FROM marketplace.stock_reservations stock
+        JOIN marketplace.order_lines line ON line.id=stock.order_line_id WHERE line.order_id=%s""", (order,)).fetchone()
+    assert held == 1
+    assert db.execute("SELECT count(*) FROM marketplace.payments WHERE order_id=%s", (order,)).fetchone() == (0,)
+    print("PASS: restored PostgREST synthetic order ownership, exact replay, one stock hold and no payment")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--http-port", type=int, required=True)
@@ -351,6 +375,7 @@ def main():
         exercise_transfer_reconciliation(db, rpc, secret)
         exercise_assisted_intake(db, rpc, secret)
         exercise_gaon_saathi_checkout(db, rpc, secret)
+        exercise_gaon_saathi_sandbox_submission(db, rpc, secret)
         exercise_listing_draft(db, rpc, secret)
         exercise_return_custody_handoff(db, rpc, secret)
 

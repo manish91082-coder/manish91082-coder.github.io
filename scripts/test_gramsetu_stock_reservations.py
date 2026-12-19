@@ -3143,6 +3143,98 @@ def exercise_gaon_saathi_order_draft(db, connect):
     print("PASS: one customer-owned Gaon Saathi order draft, current eligibility, stable replay and no order or stock writes")
 
 
+def exercise_gaon_saathi_sandbox_submission(db, connect):
+    draft, owner, operator, offer, location, lot = db.execute("""
+        SELECT draft.id,request.customer_user_id,request.operator_user_id,checkout.offer_id,
+               (checkout.terms->>'pickup_location_id')::uuid,lot.id
+          FROM marketplace.gaon_saathi_order_drafts draft
+          JOIN marketplace.gaon_saathi_checkout_drafts checkout ON checkout.id=draft.checkout_id
+          JOIN marketplace.gaon_saathi_assisted_drafts request ON request.id=checkout.request_id
+          JOIN marketplace.inventory_lots lot ON lot.lot_code='Synthetic checkout review lot'
+    """).fetchone()
+    slot, = db.execute("""INSERT INTO marketplace.assisted_pickup_slots
+        (pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
+        VALUES (%s,clock_timestamp()-interval '1 min',clock_timestamp()+interval '30 min',1,1)
+        RETURNING id""", (location,)).fetchone()
+    db.execute("""INSERT INTO marketplace.gaon_saathi_sandbox_checkout_fees (offer_id,tax_total,pickup_fee,enabled)
+        VALUES (%s,1.25,2.50,true)""", (offer,))
+    count = """SELECT (SELECT count(*) FROM marketplace.orders),
+        (SELECT count(*) FROM marketplace.order_lines),(SELECT count(*) FROM marketplace.assisted_pickup_plans),
+        (SELECT count(*) FROM marketplace.stock_reservations),(SELECT count(*) FROM marketplace.inventory_movements),
+        (SELECT count(*) FROM marketplace.payments),(SELECT count(*) FROM marketplace.outbox_events),
+        (SELECT count(*) FROM marketplace.gaon_saathi_sandbox_order_submissions)"""
+    before = db.execute(count).fetchone()
+    read = "SELECT marketplace.read_my_gaon_saathi_sandbox_order_quote(%s,%s)"
+    submit = "SELECT marketplace.submit_my_gaon_saathi_sandbox_order(%s,%s,%s,%s)"
+
+    with (connect(autocommit=True) as customer, connect(autocommit=True) as other,
+          connect(application_name="gaon-sandbox-submit-contender",autocommit=True) as contender,
+          connect(autocommit=True) as monitor, ThreadPoolExecutor(max_workers=1) as executor):
+        for connection, user in ((customer,owner),(other,operator),(contender,owner)):
+            connection.execute("SET ROLE authenticated")
+            connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(user),))
+        quote, = customer.execute(read,(draft,slot)).fetchone()
+        assert [Decimal(str(quote[key])) for key in ("tax_total","pickup_fee","grand_total")] == [
+            Decimal("1.25"),Decimal("2.50"),Decimal("42.75")]
+        args = (draft,slot,Jsonb(quote),True)
+        assert_rejected(other,read,(draft,slot),"42501","gaon_saathi_order_draft_unavailable")
+        assert_rejected(other,submit,args,"42501","gaon_saathi_order_draft_unavailable")
+        assert_rejected(customer,submit,(*args[:3],False),"22023","gaon_saathi_sandbox_confirmation_required")
+        assert_rejected(customer,submit,(draft,slot,Jsonb({**quote,"grand_total":1}),True),
+                        "55000","gaon_saathi_sandbox_quote_changed")
+        assert_rejected(customer,read,(draft,uuid4()),"55000","gaon_saathi_sandbox_quote_unavailable")
+
+        db.execute("UPDATE marketplace.gaon_saathi_sandbox_checkout_fees SET pickup_fee=3 WHERE offer_id=%s", (offer,))
+        try:
+            assert_rejected(customer,submit,args,"55000","gaon_saathi_sandbox_quote_changed")
+        finally:
+            db.execute("UPDATE marketplace.gaon_saathi_sandbox_checkout_fees SET pickup_fee=2.50 WHERE offer_id=%s", (offer,))
+        db.execute("UPDATE marketplace.assisted_pickup_slots SET remaining_capacity=0 WHERE id=%s", (slot,))
+        try:
+            assert_rejected(customer,submit,args,"55000","gaon_saathi_sandbox_quote_unavailable")
+        finally:
+            db.execute("UPDATE marketplace.assisted_pickup_slots SET remaining_capacity=1 WHERE id=%s", (slot,))
+        assert db.execute(count).fetchone() == before
+
+        # A concurrent inventory change wins after the initial quote read. Allocation failure
+        # rolls back the provisional order, line and pickup assignment in the losing transaction.
+        try:
+            with db.transaction():
+                db.execute("UPDATE marketplace.inventory_lots SET quantity_available=0 WHERE id=%s", (lot,))
+                loser = executor.submit(assert_rejected,contender,submit,args,"55000","stock_unavailable_or_lot_ineligible")
+                wait_for_transaction_lock(monitor,loser,"gaon-sandbox-submit-contender")
+            loser.result(timeout=5)
+            assert db.execute(count).fetchone() == before
+            assert db.execute("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",
+                              (slot,)).fetchone() == (1,)
+        finally:
+            db.execute("UPDATE marketplace.inventory_lots SET quantity_available=3 WHERE id=%s", (lot,))
+
+        with customer.transaction():
+            order, = customer.execute(submit,args).fetchone()
+            retry = executor.submit(lambda: contender.execute(submit,args).fetchone())
+            wait_for_transaction_lock(monitor,retry,"gaon-sandbox-submit-contender")
+        assert retry.result(timeout=5) == (order,)
+        assert_rejected(customer,submit,(draft,slot,Jsonb({**quote,"pickup_fee":3}),True),
+                        "22023","conflicting_gaon_saathi_sandbox_submission")
+        assert_rejected(customer,"SELECT * FROM marketplace.gaon_saathi_sandbox_checkout_fees",(),"42501")
+
+    assert db.execute("""SELECT order_status,subtotal,tax_total,delivery_fee,grand_total
+        FROM marketplace.orders WHERE id=%s""", (order,)).fetchone() == (
+        "ORDER_CREATED",39,Decimal("1.25"),Decimal("2.50"),Decimal("42.75"))
+    assert db.execute("""SELECT stock.inventory_lot_id,stock.quantity,line.line_total,hold.slot_id,assignment.order_id
+        FROM marketplace.assisted_pickup_plans plan
+        JOIN marketplace.partner_assignments assignment ON assignment.id=plan.pickup_assignment_id
+        JOIN marketplace.stock_reservations stock ON stock.id=plan.stock_reservation_id
+        JOIN marketplace.order_lines line ON line.id=stock.order_line_id
+        JOIN marketplace.assisted_pickup_slot_holds hold ON hold.stock_reservation_id=stock.id
+        WHERE line.order_id=%s""", (order,)).fetchall() == [(lot,3,Decimal("40.25"),slot,order)]
+    assert db.execute("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s", (slot,)).fetchone() == (0,)
+    assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s", (lot,)).fetchone() == (0,)
+    assert db.execute(count).fetchone() == tuple(value + delta for value, delta in zip(before,(1,1,1,1,1,0,0,1)))
+    print("PASS: synthetic buyer submission, exact fee and stock checks, atomic rollback and one pickup reservation")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -3243,6 +3335,8 @@ def main():
         exercise_gaon_saathi_checkout_review(db, connect)
         db.execute((DB_FILES / "proposed" / "0045_gaon_saathi_order_draft_handoff.sql").read_text(encoding="utf-8"))
         exercise_gaon_saathi_order_draft(db, connect)
+        db.execute((DB_FILES / "proposed" / "0046_gaon_saathi_sandbox_order_submission.sql").read_text(encoding="utf-8"))
+        exercise_gaon_saathi_sandbox_submission(db, connect)
 
 
 if __name__ == "__main__":

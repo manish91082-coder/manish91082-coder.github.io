@@ -1,3 +1,9 @@
+## v2.2 Gaon Saathi synthetic order submission
+
+Disposable PostgreSQL verified a separately authorized synthetic submission, checked current tax and pickup fees, rejected stale totals and unavailable windows, and rolled back a provisional order after a concurrent loss of stock. Exact concurrent retries created a single order, line, stock hold and pickup slot hold. Restored PostgREST verified customer ownership and stable replay. The fixture created no payment or outbound record.
+
+---
+
 ## v2.2 Gaon Saathi order draft handoff
 
 Disposable PostgreSQL tested the exact confirmed checkout, customer-only reads and writes, new price rejection, pickup suspension, withdrawn consent, concurrent requests returning one draft, immutable history, and exact replay after a later price change. Restored PostgREST verified owner-only handoff and replay. Desktop and mobile-emulated Chromium verified the explicit draft action, retry and private reference recovery from the confirmed request. No commercial order, inventory reservation, movement, payment, pickup plan or outbound event was created.
