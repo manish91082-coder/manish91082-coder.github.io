@@ -1,3 +1,9 @@
+## v2.2 Gaon Saathi operator site scope
+
+The disposable PostgreSQL regression used two verified sites in the same district and organisation. Each operator could see only the assigned site. An active partner operator without a site assignment could neither find an eligible site nor prepare a draft. Revocation cleared the eligibility result and blocked preparation retry and first consent for the pending draft. Existing customer ownership, quantity rules and exact retry for an eligible operator still passed. The proposed migrations and synthetic assignments remain isolated from hosted environments.
+
+---
+
 ## v2.2 Gaon Saathi draft and consent HTTP regression
 
 On `36c1ac94ab504fec357631a53b0cffcb25598aa3`, the local Android-emulated workspace used the restored synthetic database through loopback PostgREST. The operator selected an eligible site and prepared a supply draft. An unrelated customer could not open it. The customer preview required an explicit checkbox before recording consent. Repeating the draft request produced one draft. The completed flow added one consent and left orders and the outbox unchanged.

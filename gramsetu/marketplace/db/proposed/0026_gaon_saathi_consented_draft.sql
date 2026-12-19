@@ -50,8 +50,10 @@ BEGIN
     JOIN marketplace.partner_profiles partner ON partner.id = area.partner_profile_id
     JOIN marketplace.organisations operator_org ON operator_org.id = partner.organisation_id
     JOIN marketplace.organisation_members member ON member.organisation_id = operator_org.id
+    JOIN marketplace.gaon_saathi_operator_site_assignments assignment
+      ON assignment.site_location_id = site.id AND assignment.organisation_member_id = member.id
    WHERE approval.id = p_draft.approval_id AND member.user_id = p_operator_id
-   FOR SHARE OF approval, district, site, area, partner, operator_org, member;
+   FOR SHARE OF approval, district, site, area, partner, operator_org, member, assignment;
   IF FOUND THEN
     SELECT eligibility.policy_version INTO v_policy_version
       FROM marketplace.eligible_gaon_saathi_request_sites(
@@ -121,6 +123,7 @@ BEGIN
      OR (v_draft.operator_user_id IS NOT NULL AND v_draft.operator_user_id <> v_operator) THEN
     RAISE EXCEPTION 'gaon_saathi_draft_unavailable' USING ERRCODE = '42501';
   END IF;
+  v_policy_version := marketplace.lock_eligible_gaon_saathi_draft_policy(v_draft, v_operator);
   IF v_draft.operator_user_id IS NOT NULL THEN
     IF v_draft.quantity IS DISTINCT FROM p_quantity THEN
       RAISE EXCEPTION 'conflicting_gaon_saathi_draft' USING ERRCODE = '22023';
@@ -128,7 +131,6 @@ BEGIN
     RETURN v_draft.id;
   END IF;
 
-  v_policy_version := marketplace.lock_eligible_gaon_saathi_draft_policy(v_draft, v_operator);
   IF (v_draft.request_kind = 'supplies' AND (p_quantity IS NULL OR p_quantity <= 0))
      OR (v_draft.request_kind = 'quote' AND p_quantity IS NOT NULL) THEN
     RAISE EXCEPTION 'invalid_gaon_saathi_draft_quantity' USING ERRCODE = '22023';

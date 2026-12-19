@@ -1520,20 +1520,26 @@ def exercise_gaon_saathi_eligibility(db):
         WHERE location_name='Synthetic return counter'""").fetchone()
     partner = db.execute("""SELECT id FROM marketplace.partner_profiles WHERE organisation_id=%s
         AND partner_type='COLLECTION' AND capability_status='ACTIVE' ORDER BY id LIMIT 1""", (organisation,)).fetchone()[0]
-    member, unrelated, inventory_only = uuid4(), uuid4(), uuid4()
-    db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s),(%s)', (member,unrelated,inventory_only))
+    member, unrelated, inventory_only, unassigned = uuid4(), uuid4(), uuid4(), uuid4()
+    db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s),(%s),(%s)',
+               (member,unrelated,inventory_only,unassigned))
     db.execute("""INSERT INTO marketplace.organisation_members (organisation_id,user_id,member_role,membership_status)
-        VALUES (%s,%s,'PARTNER_OPERATOR','ACTIVE'),(%s,%s,'INVENTORY_OPERATOR','ACTIVE')
-        """, (organisation,member,organisation,inventory_only))
+        VALUES (%s,%s,'PARTNER_OPERATOR','ACTIVE'),(%s,%s,'INVENTORY_OPERATOR','ACTIVE'),
+               (%s,%s,'PARTNER_OPERATOR','ACTIVE')
+        """, (organisation,member,organisation,inventory_only,organisation,unassigned))
+    assignment = """INSERT INTO marketplace.gaon_saathi_operator_site_assignments
+        (site_location_id,organisation_member_id)
+        SELECT %s,id FROM marketplace.organisation_members WHERE organisation_id=%s AND user_id=%s"""
+    db.execute(assignment, (site,organisation,member))
     area = db.execute("""INSERT INTO marketplace.service_areas
         (organisation_id,partner_profile_id,district,service_status,daily_capacity)
         VALUES (%s,%s,'Ujjain','ACTIVE',1) RETURNING id""", (organisation,partner)).fetchone()[0]
 
-    def approve(kind, item, status):
+    def approve(kind, item, status, location=site):
         return db.execute("""INSERT INTO marketplace.gaon_saathi_request_approvals
             (site_location_id,service_area_id,lgd_district_code,request_kind,item_code,approval_status,policy_version)
             VALUES (%s,%s,%s,%s,%s,%s,'synthetic-site-policy-v1') RETURNING id
-            """, (site,area,district,kind,item,status)).fetchone()[0]
+            """, (location,area,district,kind,item,status)).fetchone()[0]
 
     supply = approve("supplies", "school-notebooks", "VERIFIED")
     quote = approve("quote", "cycle-repair", "PENDING")
@@ -1550,10 +1556,22 @@ def exercise_gaon_saathi_eligibility(db):
         (district,"supplies","pesticide",member),
         (*input_record[:3],unrelated),
         (*input_record[:3],inventory_only),
+        (*input_record[:3],unassigned),
     ):
         assert db.execute(check,invalid).fetchall() == []
     db.execute("UPDATE marketplace.gaon_saathi_request_approvals SET approval_status='VERIFIED' WHERE id=%s", (quote,))
     assert db.execute(check,(district,"quote","cycle-repair",member)).fetchall() == [(quote,site,area,"synthetic-site-policy-v1")]
+    with db.transaction(force_rollback=True):
+        second_site, = db.execute("""INSERT INTO marketplace.inventory_locations
+            (organisation_id,location_name,district,location_status)
+            VALUES (%s,'Synthetic other Gaon Saathi counter','Ujjain','ACTIVE') RETURNING id
+            """, (organisation,)).fetchone()
+        second_approval = approve("supplies", "school-notebooks", "VERIFIED", second_site)
+        db.execute(assignment, (second_site,organisation,unassigned))
+        assert db.execute(check,input_record).fetchall() == expected
+        assert db.execute(check,(*input_record[:3],unassigned)).fetchall() == [
+            (second_approval,second_site,area,"synthetic-site-policy-v1")
+        ]
 
     cases = [
         ("gaon_saathi_request_approvals", "approval_status", "SUSPENDED", "VERIFIED", "id", supply),
@@ -1576,9 +1594,10 @@ def exercise_gaon_saathi_eligibility(db):
     assert db.execute(check,input_record).fetchall() == expected
     for role in ("anonymous","authenticated"):
         assert db.execute("""SELECT has_table_privilege(%s,'marketplace.gaon_saathi_request_approvals','select'),
+            has_table_privilege(%s,'marketplace.gaon_saathi_operator_site_assignments','select'),
             has_function_privilege(%s,'marketplace.eligible_gaon_saathi_request_sites(text,text,text,uuid)','execute')
-            """, (role,role)).fetchone() == (False,False)
-    print("PASS: Gaon Saathi canonical district, explicit site and item capability, active operator scope, fail-closed coverage")
+            """, (role,role,role)).fetchone() == (False,False,False)
+    print("PASS: Gaon Saathi canonical district, explicit operator site assignments, item capability and fail-closed coverage")
 
 
 def exercise_gaon_saathi_consented_draft(db, connect):
@@ -1589,10 +1608,16 @@ def exercise_gaon_saathi_consented_draft(db, connect):
     eligibility = "SELECT approval_id FROM marketplace.my_gaon_saathi_request_eligibility(%s,%s,%s)"
     approval, district, site_policy = db.execute("""SELECT id, lgd_district_code, policy_version
         FROM marketplace.gaon_saathi_request_approvals WHERE item_code='school-notebooks'""").fetchone()
-    operator = db.execute("""SELECT member.user_id FROM marketplace.gaon_saathi_request_approvals approval
-        JOIN marketplace.inventory_locations site ON site.id=approval.site_location_id
-        JOIN marketplace.organisation_members member ON member.organisation_id=site.organisation_id
-        WHERE approval.id=%s AND member.member_role='PARTNER_OPERATOR' LIMIT 1""", (approval,)).fetchone()[0]
+    operator, member_id, site = db.execute("""SELECT member.user_id, member.id, assignment.site_location_id
+        FROM marketplace.gaon_saathi_request_approvals approval
+        JOIN marketplace.gaon_saathi_operator_site_assignments assignment ON assignment.site_location_id=approval.site_location_id
+        JOIN marketplace.organisation_members member ON member.id=assignment.organisation_member_id
+        WHERE approval.id=%s AND assignment.revoked_at IS NULL""", (approval,)).fetchone()
+    unassigned, = db.execute("""SELECT candidate.user_id
+        FROM marketplace.organisation_members member
+        JOIN marketplace.organisation_members candidate USING (organisation_id)
+        WHERE member.id=%s AND candidate.id<>member.id AND candidate.member_role='PARTNER_OPERATOR'
+        """, (member_id,)).fetchone()
     customer, other_customer = uuid4(), uuid4()
     db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s)', (customer,other_customer))
     draft = uuid4()
@@ -1604,8 +1629,9 @@ def exercise_gaon_saathi_consented_draft(db, connect):
         connection.execute("SET ROLE authenticated")
         connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(actor),))
 
-    with connect(autocommit=True) as c, connect(autocommit=True) as op, connect(autocommit=True) as other:
-        for connection, actor in ((c,customer),(op,operator),(other,other_customer)):
+    with (connect(autocommit=True) as c, connect(autocommit=True) as op,
+          connect(autocommit=True) as other, connect(autocommit=True) as other_operator):
+        for connection, actor in ((c,customer),(op,operator),(other,other_customer),(other_operator,unassigned)):
             sign_in(connection,actor)
         assert op.execute(eligibility,initial[2:]).fetchall() == [(approval,)]
         assert c.execute(eligibility,initial[2:]).fetchall() == []
@@ -1618,6 +1644,7 @@ def exercise_gaon_saathi_consented_draft(db, connect):
         assert c.execute(review,(draft,)).fetchone()[-1] == "AWAITING_OPERATOR"
         assert other.execute(review,(draft,)).fetchone() is None
         assert_rejected(other,prepare,(draft,3),"55000","gaon_saathi_draft_site_ineligible")
+        assert_rejected(other_operator,prepare,(draft,3),"55000","gaon_saathi_draft_site_ineligible")
         assert_rejected(c,prepare,(draft,3),"42501","gaon_saathi_draft_unavailable")
         assert_rejected(c,consent,confirmed,"22023","gaon_saathi_draft_consent_mismatch")
         assert_rejected(op,prepare,(draft,0),"22023","invalid_gaon_saathi_draft_quantity")
@@ -1632,6 +1659,15 @@ def exercise_gaon_saathi_consented_draft(db, connect):
         assert_rejected(c,consent,(*confirmed[:4],False),"22023","gaon_saathi_draft_consent_mismatch")
         assert_rejected(c,consent,(draft,4,site_policy,notice,True),"22023","gaon_saathi_draft_consent_mismatch")
         assert_rejected(c,consent,(*confirmed[:3],"earlier-notice",True),"22023","gaon_saathi_draft_consent_mismatch")
+
+        set_revocation = """UPDATE marketplace.gaon_saathi_operator_site_assignments SET revoked_at=%s
+            WHERE site_location_id=%s AND organisation_member_id=%s"""
+        revoked_at, = db.execute("SELECT clock_timestamp()").fetchone()
+        db.execute(set_revocation, (revoked_at,site,member_id))
+        assert op.execute(eligibility,initial[2:]).fetchall() == []
+        assert_rejected(op,prepare,(draft,3),"55000","gaon_saathi_draft_site_ineligible")
+        assert_rejected(c,consent,confirmed,"55000","gaon_saathi_draft_site_ineligible")
+        db.execute(set_revocation, (None,site,member_id))
 
         db.execute("UPDATE marketplace.gaon_saathi_request_approvals SET approval_status='SUSPENDED' WHERE id=%s",
                    (approval,))

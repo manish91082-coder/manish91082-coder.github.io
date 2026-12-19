@@ -25,8 +25,18 @@ CREATE TABLE marketplace.gaon_saathi_request_approvals (
 CREATE INDEX gaon_saathi_request_eligibility_idx ON marketplace.gaon_saathi_request_approvals
   (lgd_district_code,request_kind,item_code) WHERE approval_status = 'VERIFIED';
 
+CREATE TABLE marketplace.gaon_saathi_operator_site_assignments (
+  site_location_id uuid NOT NULL REFERENCES marketplace.inventory_locations(id),
+  organisation_member_id uuid NOT NULL REFERENCES marketplace.organisation_members(id),
+  assigned_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  revoked_at timestamptz,
+  PRIMARY KEY (site_location_id,organisation_member_id),
+  CHECK (revoked_at IS NULL OR revoked_at >= assigned_at)
+);
+
 ALTER TABLE marketplace.gaon_saathi_district_reference ENABLE ROW LEVEL SECURITY;
 ALTER TABLE marketplace.gaon_saathi_request_approvals ENABLE ROW LEVEL SECURITY;
+ALTER TABLE marketplace.gaon_saathi_operator_site_assignments ENABLE ROW LEVEL SECURITY;
 
 -- A match is a capability decision for a district-wide approval. It promises no stock, price or slot.
 CREATE FUNCTION marketplace.eligible_gaon_saathi_request_sites(
@@ -44,6 +54,8 @@ AS $$
     JOIN marketplace.partner_profiles partner ON partner.id = area.partner_profile_id
     JOIN marketplace.organisations operator_org ON operator_org.id = partner.organisation_id
     JOIN marketplace.organisation_members member ON member.organisation_id = operator_org.id
+    JOIN marketplace.gaon_saathi_operator_site_assignments assignment
+      ON assignment.site_location_id = site.id AND assignment.organisation_member_id = member.id
    WHERE approval.lgd_district_code = p_lgd_district_code AND approval.request_kind = p_request_kind
      AND approval.item_code = p_item_code AND approval.approval_status = 'VERIFIED'
      AND area.state = 'Madhya Pradesh' AND area.district = district.district_name AND site.district = district.district_name
@@ -54,10 +66,12 @@ AS $$
      AND operator_org.organisation_status IN ('VERIFIED','ACTIVE')
      AND member.user_id = p_operator_user_id AND member.membership_status = 'ACTIVE'
      AND member.member_role IN ('OWNER','ADMIN','PARTNER_OPERATOR')
+     AND assignment.revoked_at IS NULL
    ORDER BY approval.site_location_id, approval.service_area_id;
 $$;
 
-REVOKE ALL ON marketplace.gaon_saathi_district_reference, marketplace.gaon_saathi_request_approvals
+REVOKE ALL ON marketplace.gaon_saathi_district_reference, marketplace.gaon_saathi_request_approvals,
+  marketplace.gaon_saathi_operator_site_assignments
   FROM PUBLIC, anonymous, authenticated;
 REVOKE ALL ON FUNCTION marketplace.eligible_gaon_saathi_request_sites(text,text,text,uuid)
   FROM PUBLIC, anonymous, authenticated;

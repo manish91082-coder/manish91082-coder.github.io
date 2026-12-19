@@ -68,9 +68,10 @@ def exercise_assisted_intake(db, rpc, secret):
     approval, district, policy, operator = db.execute("""
         SELECT approval.id, approval.lgd_district_code, approval.policy_version, member.user_id
           FROM marketplace.gaon_saathi_request_approvals approval
-          JOIN marketplace.inventory_locations site ON site.id = approval.site_location_id
-          JOIN marketplace.organisation_members member ON member.organisation_id = site.organisation_id
-         WHERE approval.item_code = 'school-notebooks' AND member.member_role = 'PARTNER_OPERATOR'
+          JOIN marketplace.gaon_saathi_operator_site_assignments assignment
+            ON assignment.site_location_id = approval.site_location_id
+          JOIN marketplace.organisation_members member ON member.id = assignment.organisation_member_id
+         WHERE approval.item_code = 'school-notebooks' AND assignment.revoked_at IS NULL
     """).fetchone()
     customer, stranger, draft = uuid4(), uuid4(), uuid4()
     db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s), (%s)', (customer, stranger))
