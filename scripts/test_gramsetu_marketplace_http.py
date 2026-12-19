@@ -551,6 +551,96 @@ def exercise_checkout_current_price(db, rpc, secret):
     print("PASS: both pickup quote paths deny scheduled publications and non-finite prices without order or stock writes")
 
 
+def exercise_checkout_current_compliance(db, rpc, secret):
+    listing, request, offer, buyer = db.execute("""
+        SELECT offer.listing_id,draft.request_id,offer.id,request.customer_user_id
+        FROM marketplace.gaon_saathi_checkout_confirmations confirmation
+        JOIN marketplace.gaon_saathi_checkout_drafts draft ON draft.id=confirmation.checkout_id
+        JOIN marketplace.gaon_saathi_checkout_offers offer ON offer.id=draft.offer_id
+        JOIN marketplace.gaon_saathi_assisted_drafts request ON request.id=draft.request_id
+    """).fetchone()
+    approval, slot = db.execute("""
+        SELECT terms.pickup_approval_id,slot.id
+        FROM marketplace.franchise_sandbox_pickup_terms terms
+        JOIN marketplace.partner_pickup_site_approvals pickup ON pickup.id=terms.pickup_approval_id
+        JOIN marketplace.assisted_pickup_slots slot ON slot.pickup_location_id=pickup.pickup_location_id
+            AND slot.remaining_capacity=1
+        WHERE terms.listing_id=%s
+    """, (listing,)).fetchone()
+    village_query = """SELECT marketplace.lock_gaon_saathi_checkout_terms(draft,%s)
+        FROM marketplace.gaon_saathi_assisted_drafts draft WHERE draft.id=%s"""
+    village_params = (offer, request)
+    franchise_rpc = "read_my_franchise_sandbox_pickup_quote"
+    franchise_args = {"p_listing_id": str(listing), "p_pickup_approval_id": str(approval),
+                      "p_slot_id": str(slot), "p_quantity": 2}
+    buyer_token = access_token(buyer, secret)
+    fixture_lot, = db.execute("""
+        INSERT INTO marketplace.inventory_lots (organisation_id,product_sku_id,inventory_location_id,
+            lot_code,quantity_received,quantity_available,lot_status,expires_on)
+        SELECT listing.organisation_id,listing.product_sku_id,pickup.pickup_location_id,
+            'SYNTHETIC-CURRENT-PRICE',draft.quantity,draft.quantity,'AVAILABLE',
+            (statement_timestamp() AT TIME ZONE 'Asia/Kolkata')::date + 3
+        FROM marketplace.gaon_saathi_checkout_offers offer
+        JOIN marketplace.seller_listings listing ON listing.id=offer.listing_id
+        JOIN marketplace.partner_pickup_site_approvals pickup ON pickup.id=offer.pickup_approval_id
+        JOIN marketplace.gaon_saathi_assisted_drafts draft ON draft.id=%s
+        WHERE offer.id=%s RETURNING id
+    """, (request, offer)).fetchone()
+    counts_sql = """SELECT (SELECT count(*) FROM marketplace.orders),
+        (SELECT count(*) FROM marketplace.stock_reservations), (SELECT count(*) FROM marketplace.payments),
+        (SELECT sum(quantity_available) FROM marketplace.inventory_lots)"""
+    before = db.execute(counts_sql).fetchone()
+    village = db.execute(village_query, village_params).fetchone()
+    franchise = rpc(franchise_rpc, franchise_args, buyer_token)
+
+    seller, sku = db.execute("SELECT organisation_id,product_sku_id FROM marketplace.seller_listings WHERE id=%s",
+                             (listing,)).fetchone()
+    certificate, valid_until, review_status = db.execute("""SELECT id,valid_until,review_status
+        FROM marketplace.product_compliance_records
+        WHERE organisation_id=%s AND product_sku_id=%s AND compliance_type='FIXTURE_CERTIFICATE'""",
+                                                          (seller,sku)).fetchone()
+    same_sku_peer = None
+    try:
+        before = db.execute(counts_sql).fetchone()
+        village = db.execute(village_query, village_params).fetchone()
+        franchise = rpc(franchise_rpc, franchise_args, buyer_token)
+        peer, = db.execute("SELECT organisation_id FROM marketplace.inventory_locations WHERE id=%s",
+                           (franchise["pickup_site_id"],)).fetchone()
+        same_sku_peer, = db.execute("""INSERT INTO marketplace.product_compliance_records
+            (organisation_id,product_sku_id,compliance_type,review_status)
+            VALUES (%s,%s,'FIXTURE_CERTIFICATE','ACCEPTED') RETURNING id""", (peer,sku)).fetchone()
+
+        def assert_ineligible():
+            try:
+                db.execute(village_query, village_params).fetchone()
+            except psycopg.Error as error:
+                assert error.sqlstate == "55000" and "gaon_saathi_checkout_offer_unavailable" in str(error)
+            else:
+                raise AssertionError("Ineligible seller compliance passed the village quote")
+            assert rpc(franchise_rpc, franchise_args, buyer_token, expected_status=500)["code"] == "55000"
+
+        db.execute("""UPDATE marketplace.product_compliance_records
+            SET valid_until=(statement_timestamp() AT TIME ZONE 'Asia/Kolkata')::date - 1 WHERE id=%s""", (certificate,))
+        assert_ineligible()
+        db.execute("""UPDATE marketplace.product_compliance_records SET valid_until=NULL,review_status='PENDING'
+            WHERE id=%s""", (certificate,))
+        assert_ineligible()
+
+        db.execute("""UPDATE marketplace.product_compliance_records SET valid_until=%s,review_status=%s
+            WHERE id=%s""", (valid_until, review_status, certificate))
+        assert db.execute(village_query, village_params).fetchone() == village
+        assert rpc(franchise_rpc, franchise_args, buyer_token) == franchise
+        assert db.execute(counts_sql).fetchone() == before
+        assert db.execute("""SELECT has_function_privilege('authenticated',
+            'marketplace.seller_sku_compliance_is_current(uuid,uuid,date)','EXECUTE')""").fetchone() == (False,)
+    finally:
+        db.execute("""UPDATE marketplace.product_compliance_records SET valid_until=%s,review_status=%s
+            WHERE id=%s""", (valid_until, review_status, certificate))
+        db.execute("DELETE FROM marketplace.product_compliance_records WHERE id=%s", (same_sku_peer,))
+        db.execute("DELETE FROM marketplace.inventory_lots WHERE id=%s", (fixture_lot,))
+    print("PASS: both pickup quote paths require effective compliance for the correct seller and canonical SKU")
+
+
 def exercise_franchise_pickup_quote(db, rpc, secret):
     listing, approval, slot, buyer, lot = db.execute("""
         SELECT terms.listing_id, terms.pickup_approval_id, slot.id, request.customer_user_id, lot.id
@@ -882,6 +972,7 @@ def main():
         exercise_gaon_saathi_checkout(db, rpc, secret)
         exercise_gaon_saathi_sandbox_submission(db, rpc, secret)
         exercise_checkout_current_price(db, rpc, secret)
+        exercise_checkout_current_compliance(db, rpc, secret)
         exercise_franchise_pickup_quote(db, rpc, secret)
         exercise_franchise_pickup_lifecycle(db, rpc, secret)
         exercise_franchise_pickup_return(db, rpc, secret)

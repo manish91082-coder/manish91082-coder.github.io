@@ -1,20 +1,21 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.170",
+  "status_version": "0.5.171",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
     "active_milestone": "M8 synthetic read load baseline and rollback rehearsal; M7 authenticated operations pending; M6 staging acceptance pending; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
     "verified_catalogue_checkpoint": {
-      "tested_commit": "7c4fa1fb46669b1da21b07175c2ece144027499b",
-      "browser_qa": {"run": 50503828860, "chromium_passed": 276, "webkit_passed": 6},
-      "database_qa": {"run": 50503828831, "restore_rows": 773, "restore_tables": 106},
-      "image_normalization": {"run": 50503828877, "review_outputs": 70, "rights_cleared": 0, "publicly_published": 0},
-      "preview_deployment_id": "dpl_5yRCpdUAxBHSHbWnpeNxcKp8C5Kr",
+      "tested_commit": "92101c0948492d5e8a73159e8c3d56f5ff7a43ab",
+      "browser_qa": {"run": 50505316835, "chromium_passed": 276, "webkit_passed": 6},
+      "database_qa": {"run": 50505316740, "restore_rows": 773, "restore_tables": 106},
+      "image_normalization": {"run": 50505316759, "review_outputs": 70, "rights_cleared": 0, "publicly_published": 0},
+      "preview_deployment_id": "dpl_4AyZ3PTUGtV9ggL42j8hUmeqtCeQ",
       "proposed_lot_and_route_gate": "gramsetu/marketplace/db/proposed/0062_public_catalogue_lot_and_route_readiness.sql",
       "proposed_current_origin_evidence": "gramsetu/marketplace/db/proposed/0063_public_catalogue_current_origin_evidence.sql",
       "proposed_current_seller_compliance": "gramsetu/marketplace/db/proposed/0064_public_catalogue_current_seller_compliance.sql",
       "proposed_current_catalogue_price": "gramsetu/marketplace/db/proposed/0065_public_catalogue_current_price.sql",
       "proposed_current_pickup_price": "gramsetu/marketplace/db/proposed/0066_checkout_current_price.sql",
+      "proposed_current_pickup_seller_compliance": "gramsetu/marketplace/db/proposed/0067_checkout_current_seller_compliance.sql",
       "applied_to_hosted_neon": false
     },
     "mp_lgd_07dec2026_dry_run": {

@@ -50,6 +50,9 @@ def seed(db):
     claim = insert("""INSERT INTO marketplace.origin_claims
         (organisation_id, producer_site_id, product_sku_id, activity_claim, village, district)
         VALUES (%s,%s,%s,'MADE','Synthetic village',%s)""", (seller, site, sku, district))
+    db.execute("""INSERT INTO marketplace.product_compliance_records
+        (organisation_id,product_sku_id,compliance_type,review_status)
+        VALUES (%s,%s,'FIXTURE_CERTIFICATE','ACCEPTED')""", (seller,sku))
     listing = insert("""INSERT INTO marketplace.seller_listings
         (organisation_id, product_sku_id, origin_claim_id, listing_status, unit_price)
         VALUES (%s,%s,%s,'PUBLISHED',12.00)""", (seller, sku, claim))
@@ -2869,6 +2872,9 @@ def exercise_two_direction_pickup_rehearsal(db):
         SELECT claim.organisation_id,claim.producer_site_id,%s,'PACKED',claim.village,claim.district
           FROM marketplace.origin_claims claim JOIN marketplace.seller_listings listing ON listing.origin_claim_id=claim.id
          WHERE listing.id=%s""", (village_sku,city_listing))
+    db.execute("""INSERT INTO marketplace.product_compliance_records
+        (organisation_id,product_sku_id,compliance_type,review_status)
+        VALUES (%s,%s,'FIXTURE_CERTIFICATE','ACCEPTED')""", (seller,village_sku))
     village_listing = insert("""INSERT INTO marketplace.seller_listings
         (organisation_id,product_sku_id,origin_claim_id,listing_status,unit_price)
         VALUES (%s,%s,%s,'PUBLISHED',12)""", (seller,village_sku,village_origin))
@@ -4657,6 +4663,7 @@ def main():
         db.execute((DB_FILES / "proposed" / "0064_public_catalogue_current_seller_compliance.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0065_public_catalogue_current_price.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0066_checkout_current_price.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0067_checkout_current_seller_compliance.sql").read_text(encoding="utf-8"))
         exercise_public_catalogue_exact_origin(db)
         exercise_public_catalogue_seller_compliance(db)
         exercise_public_catalogue_stock_route(db)
