@@ -320,23 +320,24 @@ function locationStep(kind, districts) {
 
 let activeRegistrationAssist = null;
 
-function renderRegistrationAssist() {
+function renderRegistrationAssist(fieldName, fieldLabel, applyLabel, maxLength) {
   if (!isRegistrationDraftMode()) return "";
-  return '<div class="gs-reg-field" data-gs-reg-voice>' +
-    '<small>बोलकर केवल काल्पनिक उत्पाद उदाहरण दें। आवाज़ की पहचान इसी डिवाइस पर होगी।</small>' +
+  return '<div class="gs-reg-field" data-gs-reg-voice="' + fieldName + '">' +
+    '<small>केवल काल्पनिक ' + fieldLabel + ' दें। आवाज़ की पहचान इसी डिवाइस पर होगी।</small>' +
     '<button type="button" class="gs-action" data-gs-voice-start>हिंदी में बोलें</button>' +
-    '<label for="gs-reg-photo">काल्पनिक उत्पाद उदाहरण की फोटो (JPG या PNG, 5 MB तक)</label>' +
-    '<input id="gs-reg-photo" type="file" accept="image/jpeg,image/png" data-gs-photo>' +
+    '<label>काल्पनिक ' + fieldLabel + ' वाली फोटो (JPG या PNG, 5 MB तक)' +
+    '<input type="file" accept="image/jpeg,image/png" data-gs-photo></label>' +
     '<button type="button" class="gs-action" data-gs-photo-start>इस डिवाइस पर फोटो पढ़ें</button>' +
     '<small role="status" data-gs-voice-status></small>' +
     '<div class="gs-reg-field" data-gs-voice-review hidden>' +
-    '<label for="gs-reg-voice-transcript">टेक्स्ट जाँचें या सुधारें</label>' +
-    '<textarea id="gs-reg-voice-transcript" rows="2" maxlength="1400"></textarea>' +
-    '<button type="button" class="gs-action" data-gs-voice-apply>उदाहरण में जोड़ें</button>' +
+    '<label>टेक्स्ट जाँचें या सुधारें' +
+    '<textarea rows="2" maxlength="' + maxLength + '"></textarea></label>' +
+    '<button type="button" class="gs-action" data-gs-voice-apply>' + applyLabel + '</button>' +
     '</div><button type="button" class="gs-action" data-gs-voice-cancel hidden>रद्द करें</button></div>';
 }
 
 function clearRegistrationAssist() {
+  document.querySelectorAll("[data-gs-photo]").forEach(picker => { picker.value = ""; });
   const attempt = activeRegistrationAssist;
   if (!attempt) return;
   activeRegistrationAssist = null;
@@ -367,7 +368,7 @@ async function startRegistrationVoice(panel) {
   }
   const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!Speech || typeof Speech.available !== "function" || !("processLocally" in Speech.prototype)) {
-    status.textContent = "इस ब्राउज़र में स्थानीय हिंदी पहचान उपलब्ध नहीं है। उदाहरण टाइप करें।";
+    status.textContent = "इस ब्राउज़र में स्थानीय हिंदी पहचान उपलब्ध नहीं है। फ़ील्ड में खुद टाइप करें।";
     return;
   }
 
@@ -385,7 +386,7 @@ async function startRegistrationVoice(panel) {
     if (!registrationAssistIsCurrent(attempt)) return;
     if (available !== "available") {
       clearRegistrationAssist();
-      status.textContent = "हिंदी भाषा पैक इस डिवाइस पर तैयार नहीं है। उदाहरण टाइप करें।";
+      status.textContent = "हिंदी भाषा पैक इस डिवाइस पर तैयार नहीं है। फ़ील्ड में खुद टाइप करें।";
       return;
     }
     const recognizer = new Speech();
@@ -396,15 +397,16 @@ async function startRegistrationVoice(panel) {
       if (!registrationAssistIsCurrent(attempt)) return;
       const transcript = event.results[event.resultIndex][0].transcript.trim();
       if (!transcript) return;
-      panel.querySelector("textarea").value = transcript.slice(0, 1400);
+      const review = panel.querySelector("textarea");
+      review.value = transcript.slice(0, review.maxLength);
       panel.querySelector("[data-gs-voice-review]").hidden = false;
-      status.textContent = "टेक्स्ट जाँचें, फिर उदाहरण में जोड़ें।";
+      status.textContent = "जोड़ने से पहले टेक्स्ट जाँचें।";
     };
     recognizer.onerror = () => {
       if (!registrationAssistIsCurrent(attempt)) return;
       attempt.recognizer = null;
       clearRegistrationAssist();
-      status.textContent = "आवाज़ पहचानी नहीं गई। फिर कोशिश करें या उदाहरण टाइप करें।";
+      status.textContent = "आवाज़ पहचानी नहीं गई। फिर कोशिश करें या फ़ील्ड में खुद टाइप करें।";
     };
     recognizer.onend = () => {
       if (!registrationAssistIsCurrent(attempt)) return;
@@ -413,7 +415,7 @@ async function startRegistrationVoice(panel) {
       panel.querySelector("[data-gs-photo-start]").disabled = false;
       panel.querySelector("[data-gs-photo]").disabled = false;
       if (panel.querySelector("[data-gs-voice-review]").hidden) {
-        status.textContent = "कोई टेक्स्ट नहीं मिला। फिर कोशिश करें या उदाहरण टाइप करें।";
+        status.textContent = "कोई टेक्स्ट नहीं मिला। फिर कोशिश करें या फ़ील्ड में खुद टाइप करें।";
         cancel.hidden = true;
         activeRegistrationAssist = null;
       }
@@ -423,7 +425,7 @@ async function startRegistrationVoice(panel) {
   } catch (error) {
     if (!registrationAssistIsCurrent(attempt)) return;
     clearRegistrationAssist();
-    status.textContent = "आवाज़ की सुविधा चालू नहीं हुई। उदाहरण टाइप करें।";
+    status.textContent = "आवाज़ की सुविधा चालू नहीं हुई। फ़ील्ड में खुद टाइप करें।";
   }
 }
 
@@ -465,16 +467,17 @@ async function startRegistrationPhoto(panel) {
     if (!registrationAssistIsCurrent(attempt)) return;
     if (!text) {
       clearRegistrationAssist();
-      status.textContent = "कोई टेक्स्ट नहीं मिला। साफ फोटो लें या उदाहरण टाइप करें।";
+      status.textContent = "कोई टेक्स्ट नहीं मिला। साफ फोटो लें या फ़ील्ड में खुद टाइप करें।";
       return;
     }
-    panel.querySelector("textarea").value = text.slice(0, 1400);
+    const review = panel.querySelector("textarea");
+    review.value = text.slice(0, review.maxLength);
     panel.querySelector("[data-gs-voice-review]").hidden = false;
-    status.textContent = "फोटो से मिला टेक्स्ट जाँचें, फिर उदाहरण में जोड़ें।";
+    status.textContent = "जोड़ने से पहले फोटो से मिला टेक्स्ट जाँचें।";
   } catch (error) {
     if (!registrationAssistIsCurrent(attempt)) return;
     clearRegistrationAssist();
-    status.textContent = "फोटो पढ़ी नहीं जा सकी। दूसरी फोटो लें या उदाहरण टाइप करें।";
+    status.textContent = "फोटो पढ़ी नहीं जा सकी। दूसरी फोटो लें या फ़ील्ड में खुद टाइप करें।";
   } finally {
     window.clearTimeout(timeout);
     if (registrationAssistIsCurrent(attempt)) {
@@ -493,7 +496,7 @@ function operatingStep(kind, districts) {
       ], true, "अपने वास्तविक उत्पाद वर्ग चुनें।") +
       choiceGroup("आप कौन-से काम वास्तव में करते हैं?", "activity_types", ACTIVITIES, true, "जो काम खुद नहीं करते, उसे न चुनें।") +
       field("उत्पाद / फसल / कारीगरी के उदाहरण", "product_examples", "textarea", null, "एक या अधिक उत्पाद के नाम और प्रकार", true, 'maxlength="1400"') +
-      renderRegistrationAssist() +
+      renderRegistrationAssist("product_examples", "उत्पाद उदाहरण", "उदाहरण में जोड़ें", 1400) +
       field("मुख्य उत्पादों का विस्तृत विवरण", "primary_products", "textarea", null, "किस्म, सामग्री, पैक size और मुख्य विशेषता; कोई अप्रमाणित दावा नहीं", true, 'maxlength="1800"') +
       field("उत्पादन प्रक्रिया का सार", "production_summary", "textarea", null, "कैसे उगाते / बनाते / प्रोसेस / पैक करते हैं?", true, 'maxlength="1800"') +
       field("उत्पाद तस्वीर / content अधिकार स्थिति", "photo_rights", "select", [["OWNED","मेरी / हमारी बनाई तस्वीर"],["LICENSED","लिखित अनुमति / licence है"],["NEED_PERMISSION","अनुमति लेना बाकी है"],["NOT_READY","तस्वीर अभी तैयार नहीं"]], "", true) +
@@ -529,7 +532,8 @@ function operatingStep(kind, districts) {
       field("GST स्थिति", "gst_status", "select", [["REGISTERED","GST पंजीकृत"],["NOT_REGISTERED","GST पंजीकरण नहीं"],["EXEMPT_OR_NOT_APPLICABLE","छूट / लागू नहीं; जाँच बाकी"],["UNSURE","समझने में सहायता चाहिए"]], "", true) +
       field("Food business / FSSAI स्थिति", "fssai_status", "select", [["LICENSED","लाइसेंस उपलब्ध"],["APPLIED","आवेदन किया है"],["NOT_APPLICABLE","लागू नहीं"],["UNSURE","लागू होने की जाँच बाकी"]], "", true) +
       field("दुकान / Pickup का सामान्य समय", "pickup_hours", "text", null, "जैसे: सोमवार-शनिवार, 10 से 6", false) +
-      field("वर्तमान पैकिंग / स्टॉक व्यवस्था", "seller_capacity_summary", "textarea", null, "भंडारण, पैकिंग, कितने SKU सँभाल सकते हैं", false, 'maxlength="1000"');
+      field("वर्तमान पैकिंग / स्टॉक व्यवस्था", "seller_capacity_summary", "textarea", null, "भंडारण, पैकिंग, कितने SKU सँभाल सकते हैं", false, 'maxlength="1000"') +
+      renderRegistrationAssist("seller_capacity_summary", "पैकिंग और स्टॉक का विवरण", "विवरण में जोड़ें", 1000);
   }
   if (kind === "partner") {
     return field("पार्टनर की सेवा श्रेणी", "partner_type", "select", PARTNER_TYPES, "", true) +
@@ -1359,9 +1363,7 @@ export function initRegistrationInteractions() {
     observeStagingRegistrationForms();
     window.addEventListener("hashchange", clearRegistrationAssist);
     window.addEventListener("pagehide", clearRegistrationAssist);
-    window.addEventListener("gramsetu:staging-session-changed", function() {
-      if (activeRegistrationAssist && activeRegistrationAssist.owner !== stagingDraftUserId()) clearRegistrationAssist();
-    });
+    window.addEventListener("gramsetu:staging-session-changed", clearRegistrationAssist);
     document.addEventListener("visibilitychange", function() {
       if (document.hidden) clearRegistrationAssist();
     });
@@ -1377,18 +1379,19 @@ export function initRegistrationInteractions() {
         clearRegistrationAssist();
         panel.querySelector("[data-gs-voice-start]").focus();
       } else if (activeRegistrationAssist?.panel === panel && registrationAssistIsCurrent(activeRegistrationAssist)) {
-        const field = panel.closest("form").elements.namedItem("product_examples");
+        const field = panel.closest("[data-gs-reg-step-panel]")
+          .querySelector('textarea[name="' + panel.dataset.gsRegVoice + '"]');
         const transcript = panel.querySelector("textarea").value.trim();
         if (!transcript) return;
         const joined = [field.value.trimEnd(), transcript].filter(Boolean).join("\n");
         const status = panel.querySelector("[data-gs-voice-status]");
         if (joined.length > field.maxLength) {
-          status.textContent = "टेक्स्ट छोटा करें, फिर उदाहरण में जोड़ें।";
+          status.textContent = "जोड़ने से पहले टेक्स्ट छोटा करें।";
           return;
         }
         field.value = joined;
         clearRegistrationAssist();
-        status.textContent = "टेक्स्ट उदाहरण में जोड़ दिया गया।";
+        status.textContent = "टेक्स्ट फ़ील्ड में जोड़ दिया गया।";
         field.dispatchEvent(new Event("input", {bubbles: true}));
         field.focus();
       }

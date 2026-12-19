@@ -77,6 +77,10 @@ The staging Producer form now reads fictional JPG/PNG examples with a same-origi
 
 Prior exact head `441414b0024ad4ba97991b22c8c301f1ad13ca35` passed 206 Chromium and six WebKit tests. Review-only normalization completed with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50343964635) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50343964524)
 
+### M3 Seller voice and photo draft input
+
+The Seller staging wizard now offers Hindi voice and local photo OCR next to the existing packing and stock summary. The applicant can edit the proposed text and confirm its insertion into that one field. The same step checks, account-scoped draft and consent procedure apply. A staging session change clears pending speech, unconfirmed text and selected files in both Seller and Producer wizards. Eight targeted desktop and mobile-emulated Chromium checks passed using mocked speech and actual OCR on a synthetic Hindi photo. Signed-in and physical-device acceptance, private evidence, PDF input and the remaining forms and fields are open. [QA report](marketplace/QA-REPORT.md#v22-seller-voice-and-photo-draft)
+
 ### M4 canonical stock hold prototype
 
 The [proposed stock reservation SQL](marketplace/db/proposed/0011_stock_reservations.sql) reuses canonical inventory lots and movements. The private operation locks the order, decrements available stock atomically for one eligible lot and order line, rechecks price after the stock lock, and appends the reservation movement in the same transaction. Idempotent retries return the original hold. Expiry or eligible terminal order states release a hold once; releasing a recalled lot preserves its non-sellable status. Anonymous and authenticated clients have no direct access to the table or hold functions.

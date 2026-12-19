@@ -1,3 +1,9 @@
+## v2.2 Seller voice and photo draft
+
+Eight local Chromium runs covered Producer and Seller on desktop and mobile emulation. In both forms, mocked Hindi speech requested on-device recognition and offered manual entry when the Hindi pack was unavailable. The packaged OCR worker read the synthetic Hindi PNG and fetched its assets from the same origin without uploading the image. Editing and explicitly adding the proposed text updated only the mapped draft field. After a simulated account switch, an old voice callback was ignored and a previously selected photo could no longer be read. This increment used synthetic staging input. Live account, camera and microphone acceptance remain open.
+
+---
+
 ## v2.2 return disposition during seller suspension and recall
 
 A disposable PostgreSQL regression held a seller suspension open while an eligibility review waited. Once the suspension committed, the review was denied and no disposition was stored. A second test let an in-flight source recall reach the linked quarantine lots while eligibility review waited on the dispatch lot. The review completed after the synthetic recall transaction rolled back. An already recalled source still blocked eligibility. Authorised staff recorded refund review during seller suspension. Saleable stock, stock movements and refund counts stayed unchanged.

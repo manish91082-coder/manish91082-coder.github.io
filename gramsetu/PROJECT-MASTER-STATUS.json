@@ -1,6 +1,6 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.121",
+  "status_version": "0.5.122",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
     "active_milestone": "M8 synthetic read load baseline and rollback rehearsal; M7 authenticated operations pending; M6 staging acceptance pending; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
@@ -52,6 +52,13 @@
       "recognition": "local worker, Hindi and English",
       "targeted_browser_checks_passed": 6,
       "physical_device_camera_verified": false
+    },
+    "seller_assisted_intake_draft": {
+      "scope": "Seller staging packing and stock summary",
+      "recognition": "on-device hi-IN voice and local Hindi/English OCR worker",
+      "targeted_browser_checks_passed_across_producer_and_seller": 8,
+      "account_switch": "CLEARS_PENDING_VOICE_AND_UNPROCESSED_PHOTO",
+      "physical_device_verified": false
     },
     "m4_stock_hold_prototype": {
       "migration_path": "gramsetu/marketplace/db/proposed/0011_stock_reservations.sql",

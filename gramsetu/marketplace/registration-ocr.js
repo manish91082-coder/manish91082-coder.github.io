@@ -1,4 +1,4 @@
-// Browser-side OCR for fictional Producer intake examples in staging.
+// Browser-side OCR for fictional registration examples in staging.
 const assets = new URL("./ocr/", import.meta.url);
 const IMAGE_LIMIT = 5 * 1024 * 1024;
 const PIXEL_LIMIT = 16_000_000;
