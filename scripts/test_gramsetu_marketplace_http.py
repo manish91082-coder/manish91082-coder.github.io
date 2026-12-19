@@ -3,14 +3,18 @@
 
 import argparse
 import base64
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from decimal import Decimal
 import hmac
 import json
+from math import ceil
 import os
 from pathlib import Path
 import re
 import subprocess
 from selectors import DefaultSelector, EVENT_READ
+from threading import Barrier
 import time
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
@@ -1063,6 +1067,61 @@ def exercise_sandbox_pickup_finance_review_events(db, rpc, secret, http_port, fr
 
 
 
+def exercise_restored_role_read_load(rpc, finance_token, operations_token, finance_rows, operation_snapshot):
+    """Validate mixed-role loopback reads on the disposable restore and report latency."""
+    finance_rpc = "list_sandbox_pickup_finance_review"
+    health_rpc = "read_sandbox_pickup_operations_health"
+    cases = []
+    for direction in ("CITY_FRANCHISE", "GAON_SAATHI"):
+        rows = [row for row in finance_rows if row["direction"] == direction]
+        assert rows and any(row["reconciliation_status"] == "MATCHED" for row in rows)
+        cases.append((direction, finance_rpc, {"p_direction": direction, "p_limit": 10}, finance_token, 200, rows))
+    cases.extend([
+        ("OPERATIONS", health_rpc, {}, operations_token, 200, operation_snapshot["directions"]),
+        ("FINANCE_DENIED", finance_rpc, {}, operations_token, 403, "42501"),
+        ("OPERATIONS_DENIED", health_rpc, {}, finance_token, 403, "42501"),
+    ])
+
+    def read_case(case):
+        label, name, params, token, status, expected = case
+        start = time.perf_counter()
+        response = rpc(name, params, token, expected_status=status)
+        elapsed = (time.perf_counter() - start) * 1000
+        if status == 403:
+            assert response["code"] == expected, label
+        elif name == health_rpc:
+            assert set(response) == {"observed_at", "directions"}
+            assert datetime.fromisoformat(response["observed_at"]).utcoffset() is not None
+            assert response["directions"] == expected, label
+        else:
+            assert response == expected, label
+        return elapsed
+
+    for workers in (1, 4, 8):
+        barrier = Barrier(workers, timeout=10)
+
+        def client(index):
+            for case in cases:
+                read_case(case)
+            barrier.wait()
+            samples = [[] for case in cases]
+            for _ in range(20):
+                for offset in range(len(cases)):
+                    slot = (offset + index) % len(cases)
+                    samples[slot].append(read_case(cases[slot]))
+            return samples
+
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            clients = list(pool.map(client, range(workers)))
+        for index, case in enumerate(cases):
+            label = case[0]
+            values = sorted(value for samples in clients for value in samples[index])
+            p50 = values[ceil(len(values) * .50) - 1]
+            p95 = values[ceil(len(values) * .95) - 1]
+            print(f"PASS: restored HTTP read load {label} clients={workers} samples={len(values)} "
+                  f"p50={p50:.2f}ms p95={p95:.2f}ms")
+
+
 def exercise_sandbox_pickup_operations_health(db, rpc, secret, http_port, frontend):
     operations="a7d6f50b-0f4f-4d5e-b65f-7bd118ecd058"
     finance="a7d6f50b-0f4f-4d5e-b65f-7bd118ecd056"
@@ -1165,6 +1224,12 @@ def exercise_sandbox_pickup_operations_health(db, rpc, secret, http_port, fronte
         db.execute("UPDATE marketplace.stock_reservations SET held_until=%s WHERE id=%s", (old_held, reservation))
     assert rpc(query, {}, staff_token)["directions"] == summary["directions"]
     print("PASS: restored PostgREST monitors both directions, separates Finance visibility, and distinguishes expired unpaid holds from payment review holds")
+    exercise_restored_role_read_load(
+        rpc, finance_token, staff_token,
+        rpc("list_sandbox_pickup_finance_review", {"p_limit": 10}, finance_token),
+        summary,
+    )
+
 
 
 def main():

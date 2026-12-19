@@ -483,6 +483,10 @@ For the staged operator walkthrough, Operations records the build, time, reason 
 
 The [disposable database regression](../scripts/test_gramsetu_stock_reservations.py) checks Marketplace fresh fulfilment candidate selection and authenticated Gaon Saathi operator eligibility while 1, 4 and 8 clients query the known fixtures. Each flow validates 520 timed responses. Independent read-only connections share a local start barrier and report p50 and p95 after warming up. Test failures cover wrong results and query errors. Timings are recorded for comparison between equivalent runners. Staging capacity and live traffic limits still require their own evidence.
 
+Database QA also exercises requests over restored loopback PostgREST. It runs 1,300 timed requests with one, four and eight simultaneous synthetic clients. The test compares city franchise and Gaon Saathi Finance results, verifies the Operations aggregates for both paths and requires 403 for each cross-role request. Operations observation times are checked separately from aggregate values. The workflow records p50 and p95 as local runner measurements. Hosted capacity and live readiness remain open.
+
+The preceding return-custody commit `2082edf12ecfdda9e73151a15e6b7d7ecdd00307` passed 276 Chromium and six WebKit tests, restored 778 synthetic rows across 106 tables, and retained 70 private image review outputs with zero public publication. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50520742263) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50520742256) · [Image review](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50520742261)
+
 ### M8 shell cache rollback regression
 
 A local rollback from `4ab637d` to `92279ef` showed that a previous service worker could install while still caching a newer JavaScript asset. In a warm Chromium session the local mirror served full responses for the earlier build, the cached asset digest matched it and both the Producer profile and Gaon Saathi draft review worked. The exercise took about 4.9 seconds on two local runs.

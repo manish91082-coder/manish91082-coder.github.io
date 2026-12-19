@@ -356,6 +356,12 @@ Disposable proposal `0071` reports separate per-channel counts for expired unpai
 
 ---
 
+## Mixed-role read load on restored PostgREST
+
+Disposable Database QA executes 1,300 timed loopback read requests across one, four and eight concurrent synthetic clients. Finance reads match the expected rows for each pickup direction. Operations reads match both aggregate directions. Finance attempts to read Operations and Operations attempts to read Finance return HTTP 403 with insufficient privilege. The job records p50 and p95 for each case without imposing latency thresholds.
+
+---
+
 ## Return custody on restored PostgREST
 
 Disposable Database QA tests the Hindi Support and Operations views at 1365px and 390px in Chromium. The assigned Support account opens the missing and received quantities with Enter, sees no return identifier and loses ticket visibility after sign-out. After the existing synthetic triage steps close the case, Operations looks it up by ticket and sees the original return identifier, adjustment and reconciled status. Switching to Support clears the result and a fresh lookup returns HTTP 403. The browser only calls the loopback read RPCs.
