@@ -358,7 +358,7 @@ Disposable proposal `0071` reports separate per-channel counts for expired unpai
 
 ## Mixed-role read load on restored PostgREST
 
-Disposable Database QA executes 1,300 timed loopback read requests across one, four and eight concurrent synthetic clients. Finance reads match the expected rows for each pickup direction. Operations reads match both aggregate directions. Finance attempts to read Operations and Operations attempts to read Finance return HTTP 403 with insufficient privilege. The job records p50 and p95 for each case without imposing latency thresholds. The recovery artifact includes a sibling `read-load.json` with aggregate measurements and the matching tested commit. Database QA produces the report after the HTTP checks finish.
+Disposable Database QA executes 1,300 timed loopback read requests across one, four and eight concurrent synthetic clients. Finance reads match the expected rows for each pickup direction. Operations reads match both aggregate directions. Finance attempts to read Operations and Operations attempts to read Finance return HTTP 403 with insufficient privilege. The job records p50 and p95 for each case without imposing latency thresholds. The recovery artifact includes a sibling `read-load.json` with aggregate measurements and the matching tested commit. Database QA produces the report after the HTTP checks finish. The GitHub job summary validates the matching reports and shows the restore and Support handoff results alongside the load measurements.
 
 ---
 

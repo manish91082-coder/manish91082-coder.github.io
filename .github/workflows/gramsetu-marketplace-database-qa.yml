@@ -18,6 +18,7 @@ on:
       - "scripts/test_gramsetu_stock_reservations.py"
       - "scripts/gramsetu_registration_fixture.py"
       - "scripts/verify_gramsetu_database_restore.py"
+      - "scripts/render_gramsetu_recovery_summary.py"
       - "scripts/test_gramsetu_marketplace_http.py"
       - ".github/workflows/gramsetu-marketplace-database-qa.yml"
   workflow_dispatch:
@@ -163,6 +164,13 @@ jobs:
             --commit-sha "$(git rev-parse HEAD)" --read-load-evidence "$load_evidence"
           test -s "$evidence_path"
           test -s "$load_evidence"
+
+      - name: Summarize disposable recovery and load evidence
+        run: |
+          evidence_dir="$RUNNER_TEMP/gramsetu-pickup-recovery"
+          python scripts/render_gramsetu_recovery_summary.py \
+            --recovery "$evidence_dir/recovery.json" --read-load "$evidence_dir/read-load.json" \
+            --commit "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload disposable pickup recovery evidence
         uses: actions/upload-artifact@v4
