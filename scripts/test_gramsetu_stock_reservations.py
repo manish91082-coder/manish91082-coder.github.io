@@ -3450,6 +3450,78 @@ def exercise_submitted_gaon_saathi_order_journey(db, connect):
 
 
 
+def exercise_franchise_quote(db, connect):
+    listing, seller, sku, buyer = db.execute("""
+      SELECT listing.id,listing.organisation_id,listing.product_sku_id,request.customer_user_id
+        FROM marketplace.gaon_saathi_checkout_drafts checkout
+        JOIN marketplace.gaon_saathi_checkout_offers offer ON offer.id=checkout.offer_id
+        JOIN marketplace.seller_listings listing ON listing.id=offer.listing_id
+        JOIN marketplace.gaon_saathi_assisted_drafts request ON request.id=checkout.request_id
+    """).fetchone()
+    site, partner, counter = db.execute("""
+      SELECT site.id,partner.id,operator.user_id
+        FROM marketplace.inventory_locations site
+        JOIN marketplace.partner_profiles partner ON partner.organisation_id=site.organisation_id
+        JOIN marketplace.organisation_members operator ON operator.organisation_id=site.organisation_id
+       WHERE site.location_name='Synthetic franchise counter'
+    """).fetchone()
+    approval, = db.execute("""INSERT INTO marketplace.partner_pickup_site_approvals
+      (seller_organisation_id,product_sku_id,pickup_location_id,pickup_partner_id,approval_status)
+      VALUES (%s,%s,%s,%s,'VERIFIED') RETURNING id""", (seller, sku, site, partner)).fetchone()
+    slot, = db.execute("""INSERT INTO marketplace.assisted_pickup_slots
+      (pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
+      VALUES (%s,clock_timestamp()-interval '1 min',clock_timestamp()+interval '15 min',1,1) RETURNING id""", (site,)).fetchone()
+    lot, = db.execute("""INSERT INTO marketplace.inventory_lots
+      (organisation_id,product_sku_id,inventory_location_id,lot_code,lot_status,
+       quantity_received,quantity_available,expires_on)
+      VALUES (%s,%s,%s,'FRANCHISE-QUOTE','AVAILABLE',4,4,current_date+30) RETURNING id""", (seller, sku, site)).fetchone()
+    db.execute("INSERT INTO marketplace.franchise_sandbox_pickup_terms VALUES (%s,%s,1.50,2.00,true)", (listing, approval))
+    sentinel = """SELECT (SELECT count(*) FROM marketplace.orders),
+       (SELECT count(*) FROM marketplace.stock_reservations),
+       (SELECT count(*) FROM marketplace.payments),
+       (SELECT count(*) FROM marketplace.outbox_events),
+       (SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s),
+       (SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s)"""
+    counts_before = db.execute(sentinel, (lot, slot)).fetchone()
+    quote = "SELECT marketplace.read_my_franchise_sandbox_pickup_quote(%s,%s,%s,%s)"
+    args = (listing, approval, slot, 2)
+    with connect(autocommit=True) as customer, connect(autocommit=True) as operator:
+        for connection, identity in ((customer, buyer), (operator, counter)):
+            connection.execute("SET ROLE authenticated")
+            connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(identity),))
+        row, = customer.execute(quote, args).fetchone()
+        assert row["seller_id"] == str(seller) and row["pickup_operator_name"] == "Synthetic city franchise"
+        assert row["pickup_site_name"] == "Synthetic franchise counter" and row["origin_district"]
+        assert row["currency"] == "INR" and Decimal(str(row["grand_total"])) == (
+            2 * Decimal(str(row["unit_price"])) + Decimal("3.50"))
+        assert "lot_id" not in row and "customer_id" not in row
+        assert_rejected(operator, quote, args, "42501", "franchise_sandbox_customer_required")
+        assert_rejected(customer, quote, (listing, approval, slot, 0), "22023", "franchise_sandbox_quantity_required")
+        assert_rejected(customer, quote, (listing, approval, uuid4(), 2), "55000", "franchise_sandbox_quote_unavailable")
+        for statement, identifier in (
+            ("UPDATE marketplace.inventory_lots SET lot_status='RECALLED' WHERE id=%s", lot),
+            ("UPDATE marketplace.assisted_pickup_slots SET remaining_capacity=0 WHERE id=%s", slot),
+            ("UPDATE marketplace.seller_listings SET listing_status='PAUSED' WHERE id=%s", listing),
+            ("UPDATE marketplace.inventory_locations SET location_status='SUSPENDED' WHERE id=%s", site),
+            ("UPDATE marketplace.partner_pickup_site_approvals SET approval_status='SUSPENDED' WHERE id=%s", approval),
+        ):
+            with db.transaction(force_rollback=True):
+                # Read the changed fixture inside the same isolated transaction.
+                db.execute(statement, (identifier,))
+                db.execute("SET LOCAL ROLE authenticated")
+                db.execute("SELECT set_config('request.jwt.claim.sub',%s,true)", (str(buyer),))
+                try:
+                    with db.transaction():
+                        db.execute(quote, args)
+                except psycopg.Error as error:
+                    assert error.sqlstate == "55000" and error.diag.message_primary == "franchise_sandbox_quote_unavailable"
+                else:
+                    raise AssertionError("Ineligible franchise quote was accepted")
+        assert_rejected(customer, "SELECT * FROM marketplace.franchise_sandbox_pickup_terms", (), "42501")
+    assert db.execute(sentinel, (lot, slot)).fetchone() == counts_before
+    print("PASS: independent city franchise quote preserves seller/origin/site, exact fees and read-only stock, and denies unavailable terms")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -3556,6 +3628,8 @@ def main():
         db.execute((DB_FILES / "proposed" / "0048_gaon_saathi_sandbox_lifecycle.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0049_gaon_saathi_sandbox_lifecycle_read.sql").read_text(encoding="utf-8"))
         exercise_submitted_gaon_saathi_order_journey(db, connect)
+        db.execute((DB_FILES / "proposed" / "0050_franchise_sandbox_pickup_quote.sql").read_text(encoding="utf-8"))
+        exercise_franchise_quote(db, connect)
 
 
 if __name__ == "__main__":

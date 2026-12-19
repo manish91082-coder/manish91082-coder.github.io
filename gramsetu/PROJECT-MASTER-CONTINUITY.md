@@ -219,6 +219,8 @@ The [proposed read](marketplace/db/proposed/0042_closed_return_custody_reconcili
 
 ### M5/M6 Two-direction pickup rehearsal
 
+The [proposed franchise pickup quote](marketplace/db/proposed/0050_franchise_sandbox_pickup_quote.sql) separates the seller and verified MP origin from the chosen city counter. It checks the offer, approvals, seller-owned stock, time window and slot capacity in disposable QA and reports the exact synthetic fees. The next step is a customer-confirmed submission that revalidates those terms and reserves stock and capacity in one transaction.
+
 The disposable test includes a separate franchise organisation approved to run one city pickup counter. The original seller remains on the order and offer and retains ownership of the reserved lot and the returned quarantine lot. The franchise takes physical custody and uses one pickup slot. A partial return and a synthetic matched statement share the original order ID. Checkout and order transitions are still seeded for this test. Next add the site-scoped city checkout and order actions while preserving those boundaries.
 
 The [disposable regression](../scripts/test_gramsetu_stock_reservations.py) follows one city-store pickup and one eligible Gaon Saathi supplies pickup along the same order IDs through stock reservation, handover, dispatch, partial quarantine receipt and a synthetic refund. The village case uses the consented notebook draft's customer, operator, approved site and quantity. The test seeds the order from those details because converting consent to checkout is open. It also supplies test-only order transitions and finance confirmation after the synthetic handover. There is no provider or outbound call.

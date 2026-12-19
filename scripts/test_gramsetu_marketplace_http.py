@@ -386,6 +386,36 @@ def exercise_gaon_saathi_sandbox_submission(db, rpc, secret):
     print("PASS: restored PostgREST synthetic order replay preserved one dispatched pickup, quarantined return and matched settlement")
 
 
+def exercise_franchise_pickup_quote(db, rpc, secret):
+    listing, approval, slot, buyer, lot = db.execute("""
+        SELECT terms.listing_id, terms.pickup_approval_id, slot.id, request.customer_user_id, lot.id
+          FROM marketplace.franchise_sandbox_pickup_terms terms
+          JOIN marketplace.partner_pickup_site_approvals pickup ON pickup.id = terms.pickup_approval_id
+          JOIN marketplace.assisted_pickup_slots slot ON slot.pickup_location_id = pickup.pickup_location_id
+            AND slot.remaining_capacity = 1
+          JOIN marketplace.gaon_saathi_checkout_offers offer ON offer.listing_id = terms.listing_id
+          JOIN marketplace.gaon_saathi_checkout_drafts checkout ON checkout.offer_id = offer.id
+          JOIN marketplace.gaon_saathi_assisted_drafts request ON request.id = checkout.request_id
+          JOIN marketplace.inventory_lots lot ON lot.inventory_location_id = pickup.pickup_location_id
+            AND lot.lot_code = 'FRANCHISE-QUOTE'
+    """).fetchone()
+    name = "read_my_franchise_sandbox_pickup_quote"
+    args = {"p_listing_id": str(listing), "p_pickup_approval_id": str(approval),
+            "p_slot_id": str(slot), "p_quantity": 2}
+    buyer_token = access_token(buyer, secret)
+    result = rpc(name, args, buyer_token)
+    assert result["pickup_operator_name"] == "Synthetic city franchise" and result["quantity"] == 2
+    assert rpc(name, args, expected_status=401)["code"] == "42501"
+    assert rpc(name, args, access_token(uuid4(), secret), expected_status=403)["code"] == "42501"
+    db.execute("UPDATE marketplace.inventory_lots SET lot_status='RECALLED' WHERE id=%s", (lot,))
+    try:
+        assert rpc(name, args, buyer_token, expected_status=500)["code"] == "55000"
+    finally:
+        db.execute("UPDATE marketplace.inventory_lots SET lot_status='AVAILABLE' WHERE id=%s", (lot,))
+    assert rpc(name, args, buyer_token) == result
+    print("PASS: restored PostgREST franchise quote, signed-out and unassigned denials, recall and read recovery")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--http-port", type=int, required=True)
@@ -418,6 +448,7 @@ def main():
         exercise_assisted_intake(db, rpc, secret)
         exercise_gaon_saathi_checkout(db, rpc, secret)
         exercise_gaon_saathi_sandbox_submission(db, rpc, secret)
+        exercise_franchise_pickup_quote(db, rpc, secret)
         exercise_listing_draft(db, rpc, secret)
         exercise_return_custody_handoff(db, rpc, secret)
 
