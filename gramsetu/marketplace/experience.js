@@ -2186,10 +2186,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       var activeUserId = String(window.__gsStagingUserId || "");
       var resultUserId = result && result.userId ? String(result.userId) : "";
       if (!resultUserId || (activeUserId && activeUserId !== resultUserId)) {
-        state.stagingReviewQueue = [];
-        state.stagingReviewUserId = "";
-        state.stagingReviewLoaded = false;
-        return [];
+        throw new Error("REVIEWER_SESSION_CHANGED");
       }
       state.stagingReviewUserId = resultUserId;
       state.stagingReviewQueue = result && Array.isArray(result.rows) ? result.rows : [];
@@ -2228,8 +2225,10 @@ function renderRoleDemo(role,sub,district,region,recs) {
       var message = state.stagingReviewError;
       var denied = /REVIEWER_REQUIRED|permission denied|42501/i.test(message);
       var authRequired = /AUTH_REQUIRED|session|not authenticated/i.test(message);
+      var sessionChanged = message === "REVIEWER_SESSION_CHANGED";
       html += '<div class="gs-image-warning" role="status">' +
         (denied ? '<b>इस account को reviewer role नहीं दिया गया है।</b><p>Queue access default-deny है। केवल project owner द्वारा अधिकृत reviewer account ही इसे खोल सकता है।</p>' :
+         sessionChanged ? '<b>समीक्षक सत्र बदल गया।</b><p>सही खाता जाँचकर Queue refresh करें।</p>' :
          authRequired ? '<b>पहले staging account से sign in करें।</b><p>Credentials और OTP केवल browser में दर्ज करें।</p>' :
          '<b>Reviewer queue अभी लोड नहीं हुई।</b><p>Neon connection, migration और access configuration जाँचें।</p>') +
         '<small>'+esc(message)+'</small></div>';

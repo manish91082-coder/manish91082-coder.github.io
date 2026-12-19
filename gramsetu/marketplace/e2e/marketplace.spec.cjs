@@ -3069,6 +3069,57 @@ test("staging reviewer controls submit decisions for the fictional intake", asyn
   await expect(queue).toContainText("इस reviewer scope में अभी कोई pending application नहीं है।");
 });
 
+test("staging reviewer queue discards a different session and waits for refresh", async ({ page, baseURL }) => {
+  await mockMarketplaceStagingSdk(page, baseURL, `
+    const currentUser = "current-reviewer@example.test";
+    const otherUser = "other-reviewer@example.test";
+    const activeUser = () => sessionStorage.getItem("qa-out-of-sync-reviewer") ? otherUser : currentUser;
+    window.qaReviewerReads = 0;
+    export function createClient() {
+      return {
+        auth: { getSession: async () => ({ data: {
+          user: { id: activeUser(), email: activeUser() }, session: { id: "qa-session" }
+        } }) },
+        from: () => ({ select: () => ({ order: () => ({ range: async () => ({ data: [] }) }) }) }),
+        async rpc(name) {
+          if (name !== "list_registration_review_queue") throw new Error("Unexpected reviewer action");
+          window.qaReviewerReads++;
+          return { data: [{ intake_id: activeUser() === currentUser ? "current-reviewer-intake" : "other-reviewer-intake",
+            application_type: "PRODUCER", application_status: "SUBMITTED", form_schema_version: "1.2",
+            submitted_at: "2026-12-17T00:00:00Z" }] };
+        }
+      };
+    }
+  `);
+  const afterRenderFrames = () => page.evaluate(() => new Promise(resolve => {
+    let remaining = 6;
+    const next = () => {
+      if (--remaining) requestAnimationFrame(next);
+      else resolve(window.qaReviewerReads);
+    };
+    requestAnimationFrame(next);
+  }));
+
+  await page.goto("./?gs_backend=staging#/apply/producer");
+  await expect(page.locator("[data-gs-staging-session]")).toHaveText("साइन-इन: current-reviewer@example.test");
+  await page.evaluate(() => {
+    sessionStorage.setItem("qa-out-of-sync-reviewer", "1");
+    location.hash = "#/workspace/ops/verification";
+  });
+  const queue = page.getByTestId("staging-review-queue");
+  await expect.poll(() => page.evaluate(() => window.qaReviewerReads)).toBeGreaterThan(0);
+  const settledReads = await afterRenderFrames();
+  expect(await afterRenderFrames()).toBe(settledReads);
+  await expect(queue).toContainText("समीक्षक सत्र बदल गया।");
+  await expect(queue.locator("[data-ops-record]")).toHaveCount(0);
+
+  await page.evaluate(() => sessionStorage.removeItem("qa-out-of-sync-reviewer"));
+  await queue.getByRole("button", { name: "Queue refresh" }).click();
+  await expect(queue.locator('[data-ops-record="current-reviewer-intake"]')).toBeVisible();
+  await expect(queue.locator('[data-ops-record="other-reviewer-intake"]')).toHaveCount(0);
+  expect(await afterRenderFrames()).toBe(settledReads + 1);
+});
+
 test("a denied decision clears the staging reviewer queue after role revocation", async ({ page, baseURL }) => {
   await mockReviewerSdk(page, baseURL, true, true);
   await page.goto("./?gs_backend=staging#/workspace/ops/verification");

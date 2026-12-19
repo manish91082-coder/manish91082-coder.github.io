@@ -588,6 +588,10 @@ Desktop and emulated-mobile Chromium run the reviewer UI against a mocked SDK. T
 
 ---
 
+A synthetic staging reviewer test reproduced repeated queue reads when the SDK session differed from the active session. The fixed panel shows a Hindi session-change error, clears the mismatched response, and waits for manual refresh or a session-change event. Refresh loads only the current synthetic reviewer’s intake. Browser QA also retains the existing ordinary applicant denial and revoked-role decision cases. Hosted positive reviewer acceptance still requires a sign-in-capable authorized staging account.
+
+---
+
 ## Producer application visibility follow-up — 18 December 2026
 
 On staging Preview for `620e41a`, the signed-in QA Producer initially saw an empty application list. One click on the panel's Refresh sent an HTTP 200 applicant read and displayed the preserved `SUBMITTED` intake. The same intake remained visible after a normal page reload. The trace confirms recovery on refresh. It does not establish why the original lookup was empty.

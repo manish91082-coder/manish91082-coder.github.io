@@ -549,6 +549,8 @@ On Preview deployment `dpl_9oCvhrtVKTvfw1B5YkjaWBCHuKue` for application commit 
 
 A later synthetic browser regression reproduced a second issue in Producer staging. A failed intake read on entry could keep retrying on workspace re-renders. A failed or mismatched-session read now clears its rows and leaves a recoverable error for the active applicant. Refresh performs a fresh read. The single retry for a successful empty result and account-switch isolation continue to apply. The regression validates the error state and shows a fictional `SUBMITTED` intake after Refresh. This still requires authenticated acceptance on the exact hosted build.
 
+The synthetic reviewer queue test also reproduced an automatic read loop when the SDK returned a different account from the active staging session. The queue now clears the response and waits for Queue refresh or a session change. The regression shows that the mismatched account's rows never render, then confirms one manual refresh can load the current reviewer's fictional intake. The existing server-side role checks and denied-action handling remain in place.
+
 Keep PR #47 draft, `production_ready=false`, and the existing intake preserved. Reviewer authorization, device and Hindi sign-off, image rights clearance, and a fresh cohort with verified sync credentials remain open. Keep the historical dispatcher paused.
 
 ---
