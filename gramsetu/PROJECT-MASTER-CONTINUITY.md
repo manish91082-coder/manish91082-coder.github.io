@@ -92,6 +92,12 @@ Disposable proposal `0070` checks for an authorized, captured or partially refun
 
 The unpaid hold QA predecessor `cda24ad093a8a2b20bc41535439b010d04a2d7cf` passed 276 Chromium and six WebKit tests, restored 778 synthetic rows across 106 tables, and retained 70 private image review outputs with zero rights clearance and zero public publication. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50511786314) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50511786191) · [Image review](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50511786170)
 
+### M7 pickup expiry review in Operations
+
+Disposable proposal `0071` shares the payment review check between ordinary expiry and Operations aggregates. The Hindi Operations fixture shows expired unpaid orders and expired orders awaiting payment review as separate counts per pickup channel. The original expired-hold total remains visible, including orders outside the two review groups. The fixture accepts older summaries and rejects a partial breakdown. Recovery checks compare both counts before and after restore. The dashboard only reads aggregate status.
+
+The payment-aware expiry predecessor `7b8a43781791c183d7e60a2b24aefb99b260f4c6` passed 276 Chromium and six WebKit tests, restored 778 synthetic rows across 106 tables, and retained 70 private image review outputs with zero rights clearance and zero public publication. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50513125349) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50513125303) · [Image review](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50513125269)
+
 ### M2 discovery review queue
 
 On previous branch head `50b594aa94b5eeb88da55536000e77bf8709ef53` the [204 Chromium and six WebKit browser tests](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209625) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209631) passed. Vercel deployment `dpl_JCvFk5nSNP3YSjfe1jfYMYg88w3G` was READY at that SHA and served the registration isolation patch. This workstream changes offline scripts and continuity only.

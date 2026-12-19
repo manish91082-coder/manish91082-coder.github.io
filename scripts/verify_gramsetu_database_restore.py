@@ -154,7 +154,8 @@ def rehearse_support_handoff(target):
 
 PICKUP_OPERATION_COUNTS = (
     "submitted_orders", "ready_for_pickup", "dispatched_orders", "orders_with_held_returns",
-    "orders_with_recalled_returns", "orders_with_expired_holds", "pending_captures", "missing_statements",
+    "orders_with_recalled_returns", "orders_with_expired_holds", "expired_orders_awaiting_payment_review",
+    "expired_unpaid_orders_for_release_review", "pending_captures", "missing_statements",
     "statement_exceptions", "matched_statements", "open_finance_reviews", "verified_current_matches",
 )
 
@@ -164,6 +165,8 @@ def summarize_pickup_directions(rows):
     for row in rows:
         counts = {key: row[key] for key in PICKUP_OPERATION_COUNTS}
         assert all(type(value) is int and value >= 0 for value in counts.values()), "Invalid recovery aggregate"
+        categorized = counts["expired_orders_awaiting_payment_review"] + counts["expired_unpaid_orders_for_release_review"]
+        assert categorized <= counts["orders_with_expired_holds"], "Invalid expiration categories"
         summary.append({"direction": row["direction"], **counts})
     return summary
 

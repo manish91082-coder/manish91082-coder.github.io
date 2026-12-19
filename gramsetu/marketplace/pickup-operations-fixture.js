@@ -2,6 +2,10 @@ import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
 
 const flag = "gs_pickup_operations";
 const directions = { CITY_FRANCHISE:"शहर फ़्रेंचाइज़ी", GAON_SAATHI:"गाँव साथी" };
+const expiryFields = {
+  expired_unpaid_orders_for_release_review:"समय बीता, बिना भुगतान",
+  expired_orders_awaiting_payment_review:"समय बीता, भुगतान समीक्षा बाकी"
+};
 const fields = {
   submitted_orders:"दर्ज ऑर्डर",
   ready_for_pickup:"लेने के लिए तैयार",
@@ -9,6 +13,7 @@ const fields = {
   orders_with_held_returns:"वापसी का सामान अलग रखा गया",
   orders_with_recalled_returns:"रिकॉल वाला वापसी का सामान",
   orders_with_expired_holds:"आरक्षण का समय बीता",
+  ...expiryFields,
   pending_captures:"भुगतान दर्ज होने का इंतज़ार",
   missing_statements:"स्टेटमेंट नहीं मिला",
   statement_exceptions:"स्टेटमेंट की जाँच बाकी",
@@ -60,7 +65,15 @@ export function mountPickupOperationsFixture(panel) {
   function validDirections(rows) {
     return Array.isArray(rows) && rows.length === 2 && new Set(rows.map(row => row?.direction)).size === 2 &&
       rows.every(row => Object.hasOwn(directions,row?.direction) &&
-        Object.keys(fields).every(key => Number.isSafeInteger(row[key]) && row[key] >= 0));
+        Object.keys(fields).every(key => Object.hasOwn(expiryFields,key) ||
+          (Number.isSafeInteger(row[key]) && row[key] >= 0)) && validExpiryCounts(row));
+  }
+
+  function validExpiryCounts(row) {
+    const values = Object.keys(expiryFields).map(key => row[key]);
+    return values.every(value => value === undefined) ||
+      (values.every(value => Number.isSafeInteger(value) && value >= 0) &&
+        values[0] + values[1] <= row.orders_with_expired_holds);
   }
 
   function makeCard(row) {
@@ -69,6 +82,7 @@ export function mountPickupOperationsFixture(panel) {
     title.textContent = directions[row.direction];
     const details = document.createElement("dl");
     for (const [key,label] of Object.entries(fields)) {
+      if (row[key] === undefined) continue;
       const term = document.createElement("dt");
       const value = document.createElement("dd");
       term.textContent = label;

@@ -4879,6 +4879,7 @@ def main():
         db.execute((DB_FILES / "proposed" / "0057_sandbox_pickup_finance_review_events.sql").read_text(encoding="utf-8"))
         exercise_sandbox_pickup_finance_review_events(db, connect)
         db.execute((DB_FILES / "proposed" / "0058_sandbox_pickup_operations_health.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0071_pickup_operations_expiry_review.sql").read_text(encoding="utf-8"))
         exercise_sandbox_pickup_operations_health(db, connect)
         db.execute((DB_FILES / "proposed" / "0059_public_catalogue_exact_origin_claim.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0060_public_catalogue_seller_compliance.sql").read_text(encoding="utf-8"))

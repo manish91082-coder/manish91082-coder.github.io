@@ -1049,23 +1049,57 @@ def exercise_sandbox_pickup_operations_health(db, rpc, secret):
     assert village["matched_statements"] == 1 and village["verified_current_matches"] == 0
     assert city["orders_with_recalled_returns"] == 1 and village["orders_with_recalled_returns"] == 0
     assert city["orders_with_expired_holds"] == 0
-    reservation, old_held=db.execute("""
-      SELECT stock.id,stock.held_until
+    reservation, old_held, order_id, line_id = db.execute("""
+      SELECT stock.id,stock.held_until,o.id,line.id
         FROM marketplace.franchise_sandbox_pickup_submissions submission
         JOIN marketplace.orders o ON o.id=submission.order_id
         JOIN marketplace.order_lines line ON line.order_id=o.id
         JOIN marketplace.stock_reservations stock ON stock.order_line_id=line.id
        WHERE o.order_status='ORDER_CREATED'
     """).fetchone()
+    for row in summary["directions"]:
+        assert row["expired_orders_awaiting_payment_review"] == row["expired_unpaid_orders_for_release_review"] == 0
+    assert db.execute("""SELECT has_function_privilege('authenticated',
+        'marketplace.stock_expiry_requires_payment_review(uuid)','EXECUTE')""").fetchone() == (False,)
+
+    def assert_expiry_counts(unpaid, review):
+        city, village = rpc(query, {}, staff_token)["directions"]
+        assert city["orders_with_expired_holds"] == 1
+        assert city["expired_unpaid_orders_for_release_review"] == unpaid
+        assert city["expired_orders_awaiting_payment_review"] == review
+        assert village["orders_with_expired_holds"] == village["expired_orders_awaiting_payment_review"] == 0
+        assert village["expired_unpaid_orders_for_release_review"] == 0
+        assert not {"customer_id", "order_id", "payment_id", "ledger_net_minor", "statement_line_reference"} & city.keys()
+
+    payment = None
+    reference = f"expiry-dashboard-fixture:{order_id}"
     db.execute("UPDATE marketplace.stock_reservations SET held_until=created_at+interval '1 millisecond' WHERE id=%s", (reservation,))
     try:
-        expired=rpc(query, {}, staff_token)
-        assert expired["directions"][0]["orders_with_expired_holds"] == 1
-        assert expired["directions"][1]["orders_with_expired_holds"] == 0
+        assert_expiry_counts(unpaid=1, review=0)
+        payment, = db.execute("""
+            INSERT INTO marketplace.payments (order_id,payment_provider,provider_payment_reference,
+                amount,currency,payment_status,idempotency_key)
+            SELECT id,'GRAMSETU_SANDBOX',%s,grand_total,currency,'AUTHORIZED',%s
+              FROM marketplace.orders WHERE id=%s RETURNING id
+        """, (reference, reference, order_id)).fetchone()
+        db.execute("UPDATE marketplace.orders SET order_status='PAYMENT_PENDING' WHERE id=%s", (order_id,))
+        assert_expiry_counts(unpaid=0, review=1)
+        try:
+            db.execute("SELECT marketplace.release_order_line_stock(%s)", (line_id,))
+        except psycopg.Error as error:
+            assert error.sqlstate == "55000"
+            assert error.diag.message_primary == "stock_hold_expiry_requires_payment_review"
+        else:
+            raise AssertionError("Protected expired order was released")
+        assert_expiry_counts(unpaid=0, review=1)
+        assert db.execute("SELECT released_at,consumed_at FROM marketplace.stock_reservations WHERE id=%s",
+                          (reservation,)).fetchone() == (None,None)
     finally:
+        db.execute("DELETE FROM marketplace.payments WHERE id=%s AND idempotency_key=%s", (payment, reference))
+        db.execute("UPDATE marketplace.orders SET order_status='ORDER_CREATED' WHERE id=%s", (order_id,))
         db.execute("UPDATE marketplace.stock_reservations SET held_until=%s WHERE id=%s", (old_held, reservation))
     assert rpc(query, {}, staff_token)["directions"] == summary["directions"]
-    print("PASS: restored PostgREST monitors both directions, separates Finance visibility, and detects an expired city hold")
+    print("PASS: restored PostgREST monitors both directions, separates Finance visibility, and distinguishes expired unpaid holds from payment review holds")
 
 
 def main():

@@ -1,15 +1,15 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.176",
+  "status_version": "0.5.177",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
     "active_milestone": "M8 synthetic read load baseline and rollback rehearsal; M7 authenticated operations pending; M6 staging acceptance pending; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
     "verified_catalogue_checkpoint": {
-      "tested_commit": "cda24ad093a8a2b20bc41535439b010d04a2d7cf",
-      "browser_qa": {"run": 50511786314, "chromium_passed": 276, "webkit_passed": 6},
-      "database_qa": {"run": 50511786191, "restore_rows": 778, "restore_tables": 106},
-      "image_normalization": {"run": 50511786170, "review_outputs": 70, "rights_cleared": 0, "publicly_published": 0},
-      "preview_deployment_id": "dpl_2tGU7NBzztGynVR6WdY6scEAKn2h",
+      "tested_commit": "7b8a43781791c183d7e60a2b24aefb99b260f4c6",
+      "browser_qa": {"run": 50513125349, "chromium_passed": 276, "webkit_passed": 6},
+      "database_qa": {"run": 50513125303, "restore_rows": 778, "restore_tables": 106},
+      "image_normalization": {"run": 50513125269, "review_outputs": 70, "rights_cleared": 0, "publicly_published": 0},
+      "preview_deployment_id": "dpl_AfT7mmaHuGfHB7ZRMcJyDhpP4f24",
       "proposed_lot_and_route_gate": "gramsetu/marketplace/db/proposed/0062_public_catalogue_lot_and_route_readiness.sql",
       "proposed_current_origin_evidence": "gramsetu/marketplace/db/proposed/0063_public_catalogue_current_origin_evidence.sql",
       "proposed_current_seller_compliance": "gramsetu/marketplace/db/proposed/0064_public_catalogue_current_seller_compliance.sql",
@@ -19,6 +19,7 @@
       "proposed_current_franchise_origin": "gramsetu/marketplace/db/proposed/0068_franchise_checkout_current_origin.sql",
       "proposed_current_pickup_specification": "gramsetu/marketplace/db/proposed/0069_pickup_current_product_specification.sql",
       "proposed_payment_aware_stock_expiry": "gramsetu/marketplace/db/proposed/0070_sandbox_payment_aware_stock_expiry.sql",
+      "proposed_pickup_operations_expiry_review": "gramsetu/marketplace/db/proposed/0071_pickup_operations_expiry_review.sql",
       "applied_to_hosted_neon": false
     },
     "mp_lgd_07dec2026_dry_run": {
