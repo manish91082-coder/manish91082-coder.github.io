@@ -4,7 +4,7 @@ const flag = "gs_franchise_pickup";
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const states = {
   ORDER_CREATED: "ऑर्डर दर्ज", PAYMENT_PENDING: "परीक्षण भुगतान लंबित",
-  PACKED: "सामान तैयार", DELIVERED: "सामान सौंपा गया"
+  PACKED: "सामान तैयार", DELIVERED: "सामान सौंपा गया", RETURN_REQUESTED: "वापसी का अनुरोध दर्ज"
 };
 const money = new Intl.NumberFormat("hi-IN", { style: "currency", currency: "INR" });
 const time = new Intl.DateTimeFormat("hi-IN", {
@@ -57,6 +57,7 @@ export function mountFranchiseOrdersFixture(panel) {
         details.append(label,item);
       }
       card.append(details);
+      if (["DELIVERED", "RETURN_REQUESTED"].includes(row.status)) addReturnReview(card, row);
       if (row.status === "ORDER_CREATED" && row.can_start_payment) {
         const button = document.createElement("button");
         button.type = "button";
@@ -77,10 +78,79 @@ export function mountFranchiseOrdersFixture(panel) {
     if (!rows.length) status.textContent = "इस खाते में कोई परीक्षण ऑर्डर नहीं है।";
   }
 
+  function addReturnReview(card, row) {
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = "gs-action";
+    open.textContent = "वापसी देखें";
+    const section = document.createElement("div");
+    let attempt = null;
+    const params = { p_order_id: row.order_id };
+
+    function showReturn(result) {
+      section.replaceChildren();
+      if (result) {
+        const names = { REQUESTED: "अनुरोध दर्ज", APPROVED: "वापसी स्वीकृत", RECEIVED: "केंद्र पर वापसी दर्ज" };
+        if (!uuid.test(result.return_id) || !Object.hasOwn(names, result.status) ||
+            !Number.isFinite(result.requested_quantity) || result.requested_quantity <= 0) {
+          throw new Error("Invalid return");
+        }
+        const heading = document.createElement("h5");
+        heading.tabIndex = -1;
+        heading.textContent = names[result.status];
+        const details = document.createElement("p");
+        details.textContent = `माँगी गई मात्रा ${result.requested_quantity}` +
+          (Number.isFinite(result.received_quantity) ? ` · केंद्र पर मिली मात्रा ${result.received_quantity}` : "");
+        section.append(heading, details);
+        heading.focus();
+        return;
+      }
+      if (row.status !== "DELIVERED") return;
+      const form = document.createElement("form");
+      form.innerHTML = `
+        <label>वापसी की मात्रा <input name="quantity" type="number" min="1" step="1" value="1" required></label>
+        <label>वापसी का कारण <textarea name="reason" maxlength="240" required></textarea></label>
+        <button class="gs-action primary" type="submit">परीक्षण वापसी माँगें</button>`;
+      form.elements.quantity.max = String(row.quantity);
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const quantity = form.elements.quantity.valueAsNumber;
+        const reason = form.elements.reason.value.trim();
+        if (!Number.isInteger(quantity) || quantity <= 0 || quantity > row.quantity || !reason || reason.length > 240) return;
+        if (!attempt || attempt.quantity !== quantity || attempt.reason !== reason) {
+          attempt = { id: crypto.randomUUID(), quantity, reason };
+        }
+        run(async () => {
+          const returned = await rpc("request_my_franchise_sandbox_return", {
+            ...params, p_return_id: attempt.id, p_quantity: quantity, p_reason: reason
+          });
+          if (!panel.isConnected) return "";
+          if (returned !== attempt.id) throw new Error("Invalid return reference");
+          const result = await rpc("read_my_franchise_sandbox_return", params);
+          if (!panel.isConnected) return "";
+          if (result?.return_id !== attempt.id) throw new Error("Invalid saved return");
+          showReturn(result);
+          attempt = null;
+          return "वापसी का अनुरोध दर्ज हुआ।";
+        });
+      });
+      section.append(form);
+      form.elements.quantity.focus();
+    }
+
+    open.addEventListener("click", () => run(async () => {
+      const result = await rpc("read_my_franchise_sandbox_return", params);
+      if (!panel.isConnected) return "";
+      showReturn(result);
+      return "";
+    }));
+    card.append(open, section);
+  }
+
   async function run(task) {
     if (pending || !panel.isConnected) return;
     pending = true;
-    const controls = [...list.querySelectorAll("button")];
+    const controls = [...list.querySelectorAll("button,input,textarea")];
     controls.forEach(button => { button.disabled = true; });
     try {
       const message = await task();

@@ -130,7 +130,7 @@ DECLARE
 BEGIN
   SELECT * INTO STRICT v_order FROM marketplace.lock_franchise_sandbox_pickup_context(p_order_id);
   PERFORM marketplace.require_franchise_sandbox_pickup_counter(v_order.approval_id,v_order.site_id,auth.uid());
-  IF v_order.order_status NOT IN ('PACKED','DELIVERED') THEN
+  IF v_order.order_status NOT IN ('PACKED','DELIVERED','RETURN_REQUESTED') THEN
     RAISE EXCEPTION 'franchise_sandbox_order_state_changed' USING ERRCODE='55000';
   END IF;
   v_handover := marketplace.complete_assisted_pickup(

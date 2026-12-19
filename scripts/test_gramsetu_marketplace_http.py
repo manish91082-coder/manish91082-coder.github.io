@@ -491,7 +491,7 @@ def exercise_franchise_pickup_lifecycle(db, rpc, secret):
     assert rpc(orders, {}, counter_token, expected_status=403)["code"] == "42501"
     assert rpc(orders, {}, unrelated_token) == []
     mine, = rpc(orders, {}, buyer_token)
-    assert mine["order_id"] == str(order) and mine["status"] == "DELIVERED" and mine["payment_status"] == "CAPTURED"
+    assert mine["order_id"] == str(order) and mine["status"] == "RETURN_REQUESTED" and mine["payment_status"] == "CAPTURED"
     assert "proof_sha256" not in mine and "customer_profile_id" not in mine
     assert rpc(orders, {"p_limit":21}, buyer_token, expected_status=400)["code"] == "22023"
     start = "start_my_franchise_sandbox_payment"
@@ -504,6 +504,38 @@ def exercise_franchise_pickup_lifecycle(db, rpc, secret):
     assert rpc(pickup, pickup_args, counter_token) == str(handover)
     assert rpc(orders, {}, buyer_token) == [mine]
     print("PASS: restored PostgREST order recovery is buyer-only and payment and exact pickup replay stay stable")
+
+
+def exercise_franchise_pickup_return(db, rpc, secret):
+    order, case, buyer, operator, evidence, payment = db.execute("""
+      SELECT item.order_id,item.id,customer.user_id,hand.operator_user_id,receipt.evidence_sha256,payment.id
+        FROM marketplace.franchise_sandbox_pickup_return_requests request
+        JOIN marketplace.returns item ON item.id=request.return_id
+        JOIN marketplace.customer_profiles customer ON customer.id=item.customer_profile_id
+        JOIN marketplace.return_receipts receipt ON receipt.return_id=item.id
+        JOIN marketplace.assisted_pickup_plans plan ON plan.pickup_assignment_id=receipt.receiving_assignment_id
+        JOIN marketplace.assisted_pickup_handovers hand ON hand.stock_reservation_id=plan.stock_reservation_id
+        JOIN marketplace.payments payment ON payment.order_id=item.order_id
+    """).fetchone()
+    buyer_token, counter_token = (access_token(actor, secret) for actor in (buyer, operator))
+    args = {"p_order_id":str(order)}
+    read = "read_my_franchise_sandbox_return"
+    assert rpc(read, args, expected_status=401)["code"] == "42501"
+    assert rpc(read, args, counter_token, expected_status=403)["code"] == "42501"
+    status = rpc(read, args, buyer_token)
+    assert status == {"return_id":str(case), "status":"RECEIVED", "requested_quantity":1,
+                      "approved_quantity":1, "received_quantity":1}
+    base = {**args, "p_return_id":str(case), "p_quantity":1}
+    request = {**base, "p_reason":"Synthetic partial city return"}
+    assert rpc("request_my_franchise_sandbox_return", request, counter_token, expected_status=403)["code"] == "42501"
+    assert rpc("request_my_franchise_sandbox_return", request, buyer_token) == str(case)
+    receive = {**base, "p_evidence_sha256":evidence}
+    assert rpc("receive_franchise_sandbox_return", receive, buyer_token, expected_status=403)["code"] == "42501"
+    assert rpc("receive_franchise_sandbox_return", receive, counter_token) == str(case)
+    assert rpc(read, args, buyer_token) == status
+    assert db.execute("""SELECT current_result FROM marketplace.sandbox_settlement_review
+      WHERE payment_id=%s""", (payment,)).fetchone() == ("MATCHED",)
+    print("PASS: restored PostgREST buyer-only city return status, exact counter receipt replay and matched settlement")
 
 
 def main():
@@ -540,6 +572,7 @@ def main():
         exercise_gaon_saathi_sandbox_submission(db, rpc, secret)
         exercise_franchise_pickup_quote(db, rpc, secret)
         exercise_franchise_pickup_lifecycle(db, rpc, secret)
+        exercise_franchise_pickup_return(db, rpc, secret)
         exercise_franchise_pickup_submission(db, rpc, secret)
         exercise_listing_draft(db, rpc, secret)
         exercise_return_custody_handoff(db, rpc, secret)

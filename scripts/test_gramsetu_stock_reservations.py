@@ -3678,6 +3678,88 @@ def exercise_franchise_pickup_lifecycle(db, connect):
     print("PASS: scoped buyer payment, seller packing after synthetic capture, and exact franchise counter handover")
 
 
+def exercise_franchise_pickup_return(db, connect):
+    order, buyer, seller, counter, site, approval, lot, unit_price, payment, reference, amount, capture = db.execute("""
+      SELECT o.id,customer.user_id,owner.user_id,handover.operator_user_id,plan.pickup_location_id,
+             submission.pickup_approval_id,stock.inventory_lot_id,line.unit_price_snapshot,
+             payment.id,payment.provider_payment_reference,payment.amount,journal.payment_event_id
+        FROM marketplace.franchise_sandbox_pickup_submissions submission
+        JOIN marketplace.orders o ON o.id=submission.order_id
+        JOIN marketplace.customer_profiles customer ON customer.id=o.customer_profile_id
+        JOIN marketplace.order_lines line ON line.order_id=o.id
+        JOIN marketplace.stock_reservations stock ON stock.order_line_id=line.id
+        JOIN marketplace.assisted_pickup_plans plan ON plan.stock_reservation_id=stock.id
+        JOIN marketplace.assisted_pickup_handovers handover ON handover.stock_reservation_id=stock.id
+        JOIN marketplace.payments payment ON payment.order_id=o.id
+        JOIN marketplace.sandbox_capture_journal journal ON journal.payment_id=payment.id
+        JOIN LATERAL (SELECT member.user_id FROM marketplace.organisation_members member
+          WHERE member.organisation_id=o.seller_organisation_id AND member.member_role IN ('OWNER','ADMIN')
+          AND member.membership_status='ACTIVE' ORDER BY member.id LIMIT 1) owner ON true
+    """).fetchone()
+    counts = """SELECT (SELECT count(*) FROM marketplace.refunds),
+        (SELECT count(*) FROM marketplace.outbox_events),
+        (SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s)"""
+    before = db.execute(counts, (lot,)).fetchone()
+    case = uuid4()
+    request = "SELECT marketplace.request_my_franchise_sandbox_return(%s,%s,%s,%s)"
+    approve = "SELECT marketplace.approve_franchise_sandbox_return(%s,%s)"
+    receive = "SELECT marketplace.receive_franchise_sandbox_return(%s,%s,%s,%s)"
+    with (connect(autocommit=True) as customer, connect(autocommit=True) as merchant, connect(autocommit=True) as operator):
+        for connection, user in ((customer, buyer), (merchant, seller), (operator, counter)):
+            connection.execute("SET ROLE authenticated")
+            connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(user),))
+        args = (order, case, 1, "Synthetic partial city return")
+        receipt = (order, case, 1, "8" * 64)
+        assert_rejected(operator, request, args, "42501", "franchise_sandbox_order_unavailable")
+        assert_rejected(customer, request, (order, case, 3, args[3]), "22023", "franchise_sandbox_invalid_return")
+        assert customer.execute(request, args).fetchone() == (case,)
+        assert customer.execute(request, args).fetchone() == (case,)
+        assert_rejected(customer, request, (* args[:3], "Changed reason"), "22023", "franchise_sandbox_conflicting_return")
+        assert_rejected(operator, receive, receipt, "55000")
+        assert_rejected(operator, approve, (order, case), "42501", "gaon_saathi_sandbox_seller_required")
+        assert merchant.execute(approve, (order, case)).fetchone() == (case,)
+        assert merchant.execute(approve, (order, case)).fetchone() == (case,)
+        db.execute("UPDATE marketplace.franchise_sandbox_pickup_counter_assignments SET revoked_at=clock_timestamp() WHERE pickup_approval_id=%s", (approval,))
+        try:
+            assert_rejected(operator, receive, receipt, "42501", "franchise_sandbox_counter_required")
+        finally:
+            db.execute("UPDATE marketplace.franchise_sandbox_pickup_counter_assignments SET revoked_at=NULL WHERE pickup_approval_id=%s", (approval,))
+        assert_rejected(merchant, receive, receipt, "42501", "franchise_sandbox_counter_required")
+        assert_rejected(operator, receive, (order, case, 2, receipt[3]), "55000", "return_receipt_not_approved")
+        assert operator.execute(receive, receipt).fetchone() == (case,)
+        assert operator.execute(receive, receipt).fetchone() == (case,)
+    assert db.execute(counts, (lot,)).fetchone() == before
+    assert db.execute("""
+      SELECT original.organisation_id=returned.organisation_id,returned.inventory_location_id,
+             returned.quantity_available,returned.lot_status,receipt.quantity
+        FROM marketplace.return_receipts receipt
+        JOIN marketplace.inventory_movements dispatch ON dispatch.id=receipt.dispatch_movement_id
+        JOIN marketplace.inventory_lots original ON original.id=dispatch.inventory_lot_id
+        JOIN marketplace.inventory_lots returned ON returned.id=receipt.quarantine_lot_id
+       WHERE receipt.return_id=%s AND original.id=%s
+    """, (case, lot)).fetchone() == (True, site, 0, "QUARANTINE", 1)
+
+    # Trusted finance fixtures model an item-only refund. Return receipt cannot admit a provider event.
+    refund_reference = "GRAMSETU_SANDBOX:franchise-pickup-return"
+    refund, = db.execute("""INSERT INTO marketplace.refunds(
+        payment_id,order_id,amount,refund_status,provider_refund_reference,idempotency_key
+      ) VALUES (%s,%s,%s,'PROCESSING',%s,%s) RETURNING id""",
+      (payment, order, unit_price, refund_reference, refund_reference)).fetchone()
+    captured, refunded = int(amount * 100), int(unit_price * 100)
+    reverse = """SELECT capture_event_id,amount_minor FROM marketplace.record_verified_sandbox_refund(%s,%s,%s,%s,%s,%s)"""
+    refund_args = (refund, refund_reference, "GRAMSETU_SANDBOX:franchise-refund-event", "9" * 64, refunded, "INR")
+    assert db.execute(reverse, refund_args).fetchone() == (capture, refunded)
+    assert db.execute(reverse, refund_args).fetchone() == (capture, refunded)
+    cutoff, = db.execute("SELECT clock_timestamp()").fetchone()
+    statement = (payment, reference, "GRAMSETU_SANDBOX:franchise-settlement", cutoff, "a" * 64,
+                 captured, refunded, captured-refunded, "INR")
+    settle = """SELECT result,ledger_refund_minor FROM marketplace.reconcile_sandbox_settlement_line(%s,%s,%s,%s,%s,%s,%s,%s,%s)"""
+    assert db.execute(settle, statement).fetchone() == ("MATCHED", refunded)
+    assert db.execute(settle, statement).fetchone() == ("MATCHED", refunded)
+    assert db.execute(counts, (lot,)).fetchone() == (before[0] + 1, before[1], before[2])
+    print("PASS: scoped city partial return retained seller-owned quarantine and matched trusted synthetic finance postings")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -3791,6 +3873,8 @@ def main():
         db.execute((DB_FILES / "proposed" / "0052_franchise_sandbox_pickup_options.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0053_franchise_sandbox_pickup_lifecycle.sql").read_text(encoding="utf-8"))
         exercise_franchise_pickup_lifecycle(db, connect)
+        db.execute((DB_FILES / "proposed" / "0054_franchise_sandbox_pickup_returns.sql").read_text(encoding="utf-8"))
+        exercise_franchise_pickup_return(db, connect)
 
 
 if __name__ == "__main__":

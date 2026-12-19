@@ -5726,3 +5726,67 @@ test("city pickup orders recover after reload and stay scoped to the signed-in b
   await expect(panel.getByRole("status")).toContainText("कोई परीक्षण ऑर्डर नहीं है");
   await expect(panel.getByText(order, { exact: true })).toHaveCount(0);
 });
+
+test("city pickup return recovers after reload without exposing another buyer's return", async ({ page }) => {
+  const buyer = "bb1b2551-6831-49df-8fd2-a1f748206612";
+  const otherBuyer = "bb2b2551-6831-49df-8fd2-a1f748206612";
+  const order = "aa1b2551-6831-49df-8fd2-a1f748206612";
+  const row = {
+    order_id: order, status: "DELIVERED", product_name: "स्कूल की कॉपियाँ", quantity: 2,
+    pickup_site: "परीक्षण शहर केंद्र", opens_at: "2026-12-19T11:00:00",
+    closes_at: "2026-12-19T11:20:00", grand_total: 27, currency: "INR",
+    payment_status: "CAPTURED", can_start_payment: false
+  };
+  let session = buyer;
+  let savedReturn = null;
+  const requests = [];
+
+  await page.route("**/__franchise_pickup_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (name === "session") return route.fulfill({ json: { user_id: session } });
+    if (name === "list_my_franchise_sandbox_pickup_orders") {
+      return route.fulfill({ json: session === buyer ? [row] : [] });
+    }
+    const args = route.request().postDataJSON();
+    expect(session).toBe(buyer);
+    expect(args.p_order_id).toBe(order);
+    if (name === "read_my_franchise_sandbox_return") return route.fulfill({ json: savedReturn });
+    expect(name).toBe("request_my_franchise_sandbox_return");
+    expect(args.p_quantity).toBe(1);
+    expect(args.p_reason).toBe("परीक्षण आंशिक वापसी");
+    requests.push(args);
+    if (requests.length === 1) {
+      savedReturn = { return_id: args.p_return_id, status: "REQUESTED", requested_quantity: 1,
+        approved_quantity: null, received_quantity: null };
+      row.status = "RETURN_REQUESTED";
+      return route.abort("failed");
+    }
+    return route.fulfill({ json: savedReturn.return_id });
+  });
+
+  await page.goto("./?gs_franchise_pickup=fixture#/workspace/customer/orders");
+  const panel = page.locator("[data-gs-franchise-orders-fixture]");
+  const open = panel.getByRole("button", { name: "वापसी देखें" });
+  await expect(open).toBeEnabled();
+  await open.press("Enter");
+  await panel.getByLabel("वापसी का कारण").fill("परीक्षण आंशिक वापसी");
+  const submit = panel.getByRole("button", { name: "परीक्षण वापसी माँगें" });
+  await submit.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("फिर कोशिश करें");
+  await expect(submit).toBeEnabled();
+  await submit.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("वापसी का अनुरोध दर्ज हुआ।");
+  expect(requests).toHaveLength(2);
+  expect(requests[1]).toEqual(requests[0]);
+
+  await page.reload();
+  await expect(open).toBeEnabled();
+  await open.press("Enter");
+  await expect(panel.getByRole("heading", { name: "अनुरोध दर्ज", exact: true })).toBeFocused();
+  await expect(panel.getByText("माँगी गई मात्रा 1", { exact: true })).toBeVisible();
+  session = otherBuyer;
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(panel.getByRole("status")).toContainText("कोई परीक्षण ऑर्डर नहीं है");
+  await expect(open).toHaveCount(0);
+  await expect(panel.getByText(order, { exact: true })).toHaveCount(0);
+});
