@@ -3875,6 +3875,7 @@ def main():
         exercise_franchise_pickup_lifecycle(db, connect)
         db.execute((DB_FILES / "proposed" / "0054_franchise_sandbox_pickup_returns.sql").read_text(encoding="utf-8"))
         exercise_franchise_pickup_return(db, connect)
+        db.execute((DB_FILES / "proposed" / "0055_franchise_sandbox_return_work_queue.sql").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

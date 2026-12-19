@@ -5790,3 +5790,71 @@ test("city pickup return recovers after reload without exposing another buyer's 
   await expect(open).toHaveCount(0);
   await expect(panel.getByText(order, { exact: true })).toHaveCount(0);
 });
+
+test("city return workspace scopes the seller reason and recovers an exact counter receipt", async ({ page }) => {
+  const seller = "bb1b2551-6831-49df-8fd2-a1f748206612";
+  const counter = "bb2b2551-6831-49df-8fd2-a1f748206612";
+  const outsider = "bb3b2551-6831-49df-8fd2-a1f748206612";
+  const row = {
+    return_id: "aa1b2551-6831-49df-8fd2-a1f748206612",
+    order_id: "aa2b2551-6831-49df-8fd2-a1f748206612",
+    status: "REQUESTED", product_name: "स्कूल की कॉपियाँ", pickup_site: "परीक्षण शहर केंद्र",
+    requested_quantity: 1, approved_quantity: null, received_quantity: null
+  };
+  const reason = "Synthetic private reason";
+  let actor = seller;
+  const receipts = [];
+  await page.route("**/__franchise_pickup_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    const params = route.request().postDataJSON();
+    if (name === "list_franchise_sandbox_return_work") {
+      if (params.p_workspace === "SELLER" && actor === seller) return route.fulfill({ json: [{ ...row, reason }] });
+      if (params.p_workspace === "COUNTER" && actor === counter && row.status !== "REQUESTED") {
+        return route.fulfill({ json: [row] });
+      }
+      return route.fulfill({ json: [] });
+    }
+    expect(params.p_order_id).toBe(row.order_id);
+    expect(params.p_return_id).toBe(row.return_id);
+    if (name === "approve_franchise_sandbox_return") {
+      expect(actor).toBe(seller);
+      row.status = "APPROVED";
+      row.approved_quantity = 1;
+      return route.fulfill({ json: row.return_id });
+    }
+    expect(name).toBe("receive_franchise_sandbox_return");
+    expect(actor).toBe(counter);
+    receipts.push(params);
+    row.status = "RECEIVED";
+    row.received_quantity = 1;
+    if (receipts.length === 1) return route.abort("failed");
+    return route.fulfill({ json: row.return_id });
+  });
+
+  await page.goto("./?gs_franchise_pickup=fixture#/workspace/seller/orders");
+  const panel = page.locator("[data-gs-franchise-return-work]");
+  await expect(panel.getByText(reason, { exact: true })).toBeVisible();
+  const approve = panel.getByRole("button", { name: "परीक्षण वापसी स्वीकार करें" });
+  await expect(approve).toBeEnabled();
+  await approve.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("वापसी स्वीकृत हुई");
+
+  actor = counter;
+  await page.goto("./?gs_franchise_pickup=fixture&qa_role=counter#/workspace/franchise/operations");
+  await expect(panel.getByText("वापसी स्वीकृत", { exact: true })).toBeVisible();
+  await expect(panel.getByText(reason, { exact: true })).toHaveCount(0);
+  await panel.getByLabel("परीक्षण प्रमाण का हैश").fill("a".repeat(64));
+  const receive = panel.getByRole("button", { name: "परीक्षण वापसी दर्ज करें" });
+  await receive.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("कार्रवाई पूरी नहीं हुई");
+  await expect(receive).toBeEnabled();
+  await receive.press("Enter");
+  await expect(panel.getByText("केंद्र पर वापसी दर्ज", { exact: true })).toBeVisible();
+  expect(receipts).toHaveLength(2);
+  expect(receipts[1]).toEqual(receipts[0]);
+
+  actor = outsider;
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(panel.getByRole("status")).toContainText("कोई वापसी नहीं है");
+  await expect(panel.getByText(row.return_id, { exact: true })).toHaveCount(0);
+});

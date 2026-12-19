@@ -538,6 +538,48 @@ def exercise_franchise_pickup_return(db, rpc, secret):
     print("PASS: restored PostgREST buyer-only city return status, exact counter receipt replay and matched settlement")
 
 
+def exercise_franchise_return_work(db, rpc, secret):
+    case, approval, buyer, seller, counter, reason = db.execute("""
+        SELECT item.id,submission.pickup_approval_id,customer.user_id,seller.user_id,
+               handover.operator_user_id,item.return_reason
+          FROM marketplace.franchise_sandbox_pickup_return_requests request
+          JOIN marketplace.returns item ON item.id=request.return_id
+          JOIN marketplace.franchise_sandbox_pickup_submissions submission ON submission.order_id=item.order_id
+          JOIN marketplace.orders o ON o.id=item.order_id
+          JOIN marketplace.customer_profiles customer ON customer.id=o.customer_profile_id
+          JOIN marketplace.return_receipts receipt ON receipt.return_id=item.id
+          JOIN marketplace.assisted_pickup_plans plan ON plan.pickup_assignment_id=receipt.receiving_assignment_id
+          JOIN marketplace.assisted_pickup_handovers handover ON handover.stock_reservation_id=plan.stock_reservation_id
+          JOIN LATERAL (
+            SELECT member.user_id FROM marketplace.organisation_members member
+             WHERE member.organisation_id=o.seller_organisation_id AND member.member_role IN ('OWNER','ADMIN')
+               AND member.membership_status='ACTIVE' ORDER BY member.id LIMIT 1
+          ) seller ON true
+    """).fetchone()
+    buyer_token, seller_token, counter_token=(access_token(actor, secret) for actor in (buyer, seller, counter))
+    queue="list_franchise_sandbox_return_work"
+    seller_args={"p_workspace":"SELLER", "p_limit":10}
+    counter_args={"p_workspace":"COUNTER", "p_limit":10}
+    assert rpc(queue, seller_args, expected_status=401)["code"] == "42501"
+    assert rpc(queue, {**seller_args, "p_limit":21}, seller_token, expected_status=400)["code"] == "22023"
+    assert rpc(queue, seller_args, buyer_token) == []
+    assert rpc(queue, counter_args, seller_token) == []
+    assert rpc(queue, seller_args, counter_token) == []
+    seller_row, = rpc(queue, seller_args, seller_token)
+    counter_row, = rpc(queue, counter_args, counter_token)
+    assert seller_row["return_id"] == str(case) and seller_row["reason"] == reason
+    assert {key:value for key, value in seller_row.items() if key!="reason"} == counter_row
+    assert counter_row["status"] == "RECEIVED" and counter_row["received_quantity"] == 1
+    assert not {"customer_id", "buyer_id", "evidence_sha256", "grand_total"} & counter_row.keys()
+    db.execute("UPDATE marketplace.franchise_sandbox_pickup_counter_assignments SET revoked_at=clock_timestamp() WHERE pickup_approval_id=%s", (approval,))
+    try:
+        assert rpc(queue, counter_args, counter_token) == []
+    finally:
+        db.execute("UPDATE marketplace.franchise_sandbox_pickup_counter_assignments SET revoked_at=NULL WHERE pickup_approval_id=%s", (approval,))
+    assert rpc(queue, counter_args, counter_token) == [counter_row]
+    print("PASS: restored PostgREST work queues scope seller reason and revoke counter access")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--http-port", type=int, required=True)
@@ -573,6 +615,7 @@ def main():
         exercise_franchise_pickup_quote(db, rpc, secret)
         exercise_franchise_pickup_lifecycle(db, rpc, secret)
         exercise_franchise_pickup_return(db, rpc, secret)
+        exercise_franchise_return_work(db, rpc, secret)
         exercise_franchise_pickup_submission(db, rpc, secret)
         exercise_listing_draft(db, rpc, secret)
         exercise_return_custody_handoff(db, rpc, secret)

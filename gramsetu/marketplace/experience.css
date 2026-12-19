@@ -2102,3 +2102,10 @@
 [data-gs-franchise-orders-fixture] dl { display: grid; gap: 4px; }
 [data-gs-franchise-orders-fixture] dd { margin: 0 0 8px; }
 [data-gs-franchise-orders-fixture] section + section { margin-block-start: 16px; }
+
+[data-gs-franchise-return-work] dd,
+[data-gs-franchise-return-work] [role=status] { overflow-wrap: anywhere; }
+[data-gs-franchise-return-work] dd { margin: 0 0 8px; }
+[data-gs-franchise-return-work] label { display: block; margin-block-end: 8px; }
+[data-gs-franchise-return-work] input { display: block; max-width: 100%; min-width: 0; }
+[data-gs-franchise-return-work] section + section { margin-block-start: 16px; }
