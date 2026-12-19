@@ -2241,6 +2241,8 @@ test("public application waits for the official MP master and populates Ujjain b
 for (const [kind, fieldName, applyLabel] of [
   ["producer", "product_examples", "उदाहरण में जोड़ें"],
   ["seller", "seller_capacity_summary", "विवरण में जोड़ें"],
+  ["partner", "capacity_notes", "विवरण में जोड़ें"],
+  ["franchise", "capacity_notes", "विवरण में जोड़ें"],
 ]) {
   test(`staging ${kind} adds only reviewed on-device Hindi transcript to the draft`, async ({ page }) => {
     await page.addInitScript(() => {
@@ -2375,6 +2377,61 @@ for (const [kind, fieldName, applyLabel] of [
     await expect(transcript).toBeHidden();
   });
 }
+
+test("staging Partner and Franchise keep shared capacity field drafts and pending voice separate", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__gsRegistrationDraftTestScope = "capacity-draft-test";
+    window.__gsRegistrationDraftTestEmail = "capacity@example.invalid";
+    window.SpeechRecognition = class {
+      static async available() { return "available"; }
+      get processLocally() { return this.local; }
+      set processLocally(value) { this.local = value; }
+      start() { window.capacityRecognizer = this; }
+      abort() { this.aborted = true; }
+    };
+  });
+
+  async function openCapacityForm(kind) {
+    await page.evaluate(kind => { location.hash = "#/apply/" + kind; }, kind);
+    const form = page.locator(`form[data-gs-registration="${kind}"]`);
+    await expect(form).toBeVisible();
+    await page.locator("[data-gs-demo-fill-all]").click();
+    for (let step = 1; step < 4; step++) {
+      await form.locator("[data-gs-reg-next]").click();
+      await expect(form).toHaveAttribute("data-current-step", String(step + 1));
+    }
+    return form;
+  }
+
+  await page.goto("./?gs_backend=staging#/apply/partner");
+  const partner = await openCapacityForm("partner");
+  await partner.locator('[name="capacity_notes"]').fill("केवल पार्टनर ड्राफ्ट");
+  await partner.getByRole("button", { name: "हिंदी में बोलें" }).click();
+  await expect.poll(() => page.evaluate(() => Boolean(window.capacityRecognizer))).toBe(true);
+
+  const franchise = await openCapacityForm("franchise");
+  const franchiseNotes = franchise.locator('[name="capacity_notes"]');
+  await expect(franchiseNotes).toHaveValue("DEMO TEST ONLY - sample team and facility data");
+  expect(await page.evaluate(() => {
+    window.capacityRecognizer.onresult({ resultIndex: 0, results: [[{ transcript: "देरी से आया पार्टनर ड्राफ्ट" }]] });
+    return window.capacityRecognizer.aborted;
+  })).toBe(true);
+  await expect(franchise.locator("[data-gs-voice-review]")).toBeHidden();
+  await franchiseNotes.fill("केवल फ्रेंचाइज़ ड्राफ्ट");
+
+  await expect.poll(() => page.evaluate(() => Object.fromEntries(
+    ["partner", "franchise"].map(kind => {
+      const key = Object.keys(localStorage).find(key =>
+        key.startsWith("gramsetu.staging.registration-draft.v1:") && key.endsWith(":" + kind + ":"));
+      return [kind, key && JSON.parse(localStorage.getItem(key)).values.capacity_notes];
+    })
+  ))).toEqual({ partner: "केवल पार्टनर ड्राफ्ट", franchise: "केवल फ्रेंचाइज़ ड्राफ्ट" });
+  await page.reload();
+  await expect(franchiseNotes).toHaveValue("केवल फ्रेंचाइज़ ड्राफ्ट");
+  await page.evaluate(() => { location.hash = "#/apply/partner"; });
+  await expect(partner.locator('[name="capacity_notes"]')).toHaveValue("केवल पार्टनर ड्राफ्ट");
+  await expect(partner.locator("[data-gs-voice-review]")).toBeHidden();
+});
 
 test("staging registration drafts autosave per account, restore step state, and demo-fill without accepting consent", async ({ page }) => {
   await page.addInitScript(() => {

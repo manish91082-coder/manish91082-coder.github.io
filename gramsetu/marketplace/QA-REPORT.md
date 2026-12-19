@@ -1,3 +1,9 @@
+## v2.2 Partner and Franchise voice and photo drafts
+
+Eighteen targeted Chromium checks passed across desktop and mobile emulation. The matrix exercised on-device speech settings with a mock and packaged OCR with a synthetic Hindi photo across Producer, Seller, Partner and Franchise. The Partner and Franchise test switched application routes within one account, ignored a late speech callback, and confirmed that the two drafts restored independent notes from browser storage. The form still requires explicit consent and submission. Live accounts and physical devices remain pending for this increment.
+
+---
+
 ## v2.2 Seller voice and photo draft
 
 Eight local Chromium runs covered Producer and Seller on desktop and mobile emulation. In both forms, mocked Hindi speech requested on-device recognition and offered manual entry when the Hindi pack was unavailable. The packaged OCR worker read the synthetic Hindi PNG and fetched its assets from the same origin without uploading the image. Editing and explicitly adding the proposed text updated only the mapped draft field. After a simulated account switch, an old voice callback was ignored and a previously selected photo could no longer be read. This increment used synthetic staging input. Live account, camera and microphone acceptance remain open.

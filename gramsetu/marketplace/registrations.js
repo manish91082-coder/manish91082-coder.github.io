@@ -547,6 +547,7 @@ function operatingStep(kind, districts) {
       field("परिसर का क्षेत्रफल (वर्ग फुट)", "premises_area_sqft", "number", null, "जैसे 500", false, 'min="0" max="10000000" step="1"') +
       choiceGroup("कौन-से वाहन / परिवहन विकल्प उपलब्ध हैं?", "vehicle_types", [["NONE","वाहन की आवश्यकता नहीं"],["BICYCLE","साइकिल"],["TWO_WHEELER","दो पहिया"],["E_RICKSHAW","ई-रिक्शा"],["THREE_WHEELER","लोडिंग ऑटो"],["CAR","कार"],["VAN","वैन"],["LIGHT_COMMERCIAL","हल्का मालवाहक"],["TRUCK","ट्रक"]], true, "एक से अधिक वाहन प्रकार चुनें। बिना वाहन सेवा के लिए केवल पहला विकल्प चुनें।") +
       field("वाहन / टीम / उपकरण की क्षमता", "capacity_notes", "textarea", null, "उदाहरण: वाहन की संख्या, स्टाफ, पैकिंग क्षेत्र, handling उपकरण", true, 'maxlength="1400"') +
+      renderRegistrationAssist("capacity_notes", "वाहन, टीम और उपकरण का विवरण", "विवरण में जोड़ें", 1400) +
       field("टीम में काम करने वाले लोगों की संख्या", "team_size", "number", null, "जैसे 2", false, 'min="0" max="10000" step="1"') +
       field("प्रतिदिन सेवा क्षमता", "daily_capacity", "number", null, "जैसे 30 parcel / collection", false, 'min="0" max="1000000" step="1"') +
       field("Cold-chain / तापमान नियंत्रण", "cold_chain", "select", [["YES","हाँ, प्रमाण / उपकरण उपलब्ध"],["NO","नहीं"],["PLANNED","योजना में"],["NOT_APPLICABLE","लागू नहीं"]], "", true) +
@@ -589,6 +590,7 @@ function operatingStep(kind, districts) {
     field("काम के सामान्य समय", "operating_hours", "text", null, "जैसे सोमवार-शनिवार, 9 से 6", false) +
     field("प्रस्तावित शुरुआत की समय-सीमा", "proposed_start_window", "select", [["IMMEDIATE_AFTER_APPROVAL","जाँच और स्वीकृति के बाद"],["WITHIN_30_DAYS","30 दिन के भीतर"],["WITHIN_90_DAYS","90 दिन के भीतर"],["EXPLORATORY","अभी केवल जानकारी / रुचि"]], "", true) +
     field("स्थानीय टीम, परिसर और अनुभव का सार", "capacity_notes", "textarea", null, "स्थानीय नेटवर्क, सुविधा, टीम और संचालन योजना", true, 'maxlength="1800"') +
+    renderRegistrationAssist("capacity_notes", "स्थानीय टीम, परिसर और अनुभव का विवरण", "विवरण में जोड़ें", 1800) +
     '<div class="gs-reg-full gs-reg-note">कोई Franchise fee, deposit, royalty, guaranteed income, ROI या territory exclusivity यहाँ घोषित नहीं की गई है। ये शर्तें unit economics, owner approval और कानूनी agreement के बाद ही तय होंगी। प्रस्तावित क्षेत्र अभी केवल preference है, territory allocation नहीं।</div>';
 }
 
