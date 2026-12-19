@@ -1,6 +1,6 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.112",
+  "status_version": "0.5.113",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
     "active_milestone": "M8 synthetic read load baseline and rollback rehearsal; M7 authenticated operations pending; M6 staging acceptance pending; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
@@ -138,6 +138,14 @@
       "assigned_site_roster_rpc": "list_assigned_reconciliation_sites",
       "assigned_site_roster_validation": "PASS_DISPOSABLE_POSTGRESQL_SCOPED_READ_AND_RESTORE",
       "http_contract_validation": "PASS_LOCAL_LOOPBACK_POSTGREST_ON_RESTORED_SYNTHETIC_DATA",
+      "isolated_hosted_qa": {
+        "branch": "marketplace-foundation-dev",
+        "database": "gramsetu_m6_qa",
+        "proposed_migrations_applied": true,
+        "native_auth": "PASS_SYNTHETIC_SIGN_IN_AND_SIGN_OUT",
+        "data_api": "BLOCKED_HTTP_500_FOR_SIGNED_REQUESTS",
+        "operator_browser_acceptance": "PENDING"
+      },
       "applied_to_staging": false,
       "live_operator_access_enabled": false
     },
@@ -146,6 +154,7 @@
       "local_browser_validation": "PASS_DESKTOP_AND_MOBILE_EMULATED_CHROMIUM",
       "workspace_routes": ["PARTNER_DELIVERIES", "FRANCHISE_OPERATIONS"],
       "scope": "LOOPBACK_ONLY_SYNTHETIC_READS",
+      "database_backed_loopback_browser_smoke": "PASS_DESKTOP_AND_ANDROID_EMULATION_AT_5aacff9",
       "hosted_fixture_enabled": false,
       "hosted_fixture_isolation_verified_at": "294f8be22fd3bc90b3cbf11794d49d01c19575bc"
     },

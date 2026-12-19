@@ -1,3 +1,13 @@
+## v2.2 M6 browser and isolated staging checkpoint
+
+On exact source build `5aacff96153c6f550781a1307e51e6917a862011`, the local desktop Partner Deliveries and Android-emulated Franchise Operations panels rendered actual roster and transfer responses from loopback PostgREST on the restored disposable database. The loopback bridge forwarded the existing fixture requests to the two real RPCs. Each panel cleared its rows when the active identity changed to a revoked operator, showed an empty roster, and displayed the signed-out denial. Desktop Chromium and mobile emulation cover the local UI contract. Hosted browser acceptance remains open.
+
+On the approved isolated Neon branch, a dedicated QA database holds two synthetic accounts and one site assignment. Native sign-in, session retrieval and sign-out passed. The Data API returned HTTP 500 for both assigned and anonymous JWTs on the reconciliation RPC, and a normal table read returned the same error. The error persisted after a schema cache refresh, a compute restart and a later cold start. The temporary compute was suspended. The existing Marketplace staging intake remains `SUBMITTED`.
+
+Exact-build CI for `5aacff9` passed 222 Chromium checks, six WebKit checks, three anonymous registration access denials, normalization with 70 review outputs and zero public images, and database recovery with 507 restored synthetic rows across 81 tables. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50426912271) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50426912300) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50426912186)
+
+---
+
 ## v2.2 M6 reconciliation HTTP regression
 
 The disposable Database QA workflow restores the synthetic database, starts pinned PostgREST on loopback and calls both M6 RPCs. The local workflow run verified the assigned operator's JSON roster and transfer cursor, an empty roster and HTTP 403 for a revoked operator's transfer read, and HTTP 401 for anonymous calls. The test uses synthetic JWT subjects and a disposable database role. Exact hosted Neon Data API and browser acceptance remain pending.
