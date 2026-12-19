@@ -157,13 +157,19 @@ jobs:
           site_pid=$!
           frontend="http://127.0.0.1:4173/gramsetu/marketplace/"
           curl --fail --silent --show-error --retry 10 --retry-connrefused --output /dev/null "$frontend"
+          load_evidence="${evidence_path%/*}/read-load.json"
           python scripts/test_gramsetu_marketplace_http.py --socket-dir "$target_socket" \
-            --database-name "$database" --http-port "$http_port" --browser-frontend "$frontend"
+            --database-name "$database" --http-port "$http_port" --browser-frontend "$frontend" \
+            --commit-sha "$(git rev-parse HEAD)" --read-load-evidence "$load_evidence"
+          test -s "$evidence_path"
+          test -s "$load_evidence"
 
       - name: Upload disposable pickup recovery evidence
         uses: actions/upload-artifact@v4
         with:
           name: gramsetu-pickup-recovery-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/gramsetu-pickup-recovery/recovery.json
+          path: |
+            ${{ runner.temp }}/gramsetu-pickup-recovery/recovery.json
+            ${{ runner.temp }}/gramsetu-pickup-recovery/read-load.json
           if-no-files-found: error
           retention-days: 14

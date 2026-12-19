@@ -1,15 +1,15 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.182",
+  "status_version": "0.5.183",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
     "active_milestone": "M8 synthetic read load baseline and rollback rehearsal; M7 authenticated operations pending; M6 staging acceptance pending; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
     "verified_catalogue_checkpoint": {
-      "tested_commit": "2082edf12ecfdda9e73151a15e6b7d7ecdd00307",
-      "browser_qa": {"run": 50520742263, "chromium_passed": 276, "webkit_passed": 6},
-      "database_qa": {"run": 50520742256, "restore_rows": 778, "restore_tables": 106},
-      "image_normalization": {"run": 50520742261, "review_outputs": 70, "rights_cleared": 0, "publicly_published": 0},
-      "preview_deployment_id": "dpl_5fAhsG2s7HF6McCF4G9tUfd3j8dZ",
+      "tested_commit": "04463c5ab164acfbe4c52fde50c13f7c0afeb72c",
+      "browser_qa": {"run": 50521952373, "chromium_passed": 276, "webkit_passed": 6},
+      "database_qa": {"run": 50521952351, "restore_rows": 778, "restore_tables": 106},
+      "image_normalization": {"run": 50521952367, "review_outputs": 70, "rights_cleared": 0, "publicly_published": 0},
+      "preview_deployment_id": "dpl_5LuxRBShiTrQJZXwL1jw2HxJbQkN",
       "proposed_lot_and_route_gate": "gramsetu/marketplace/db/proposed/0062_public_catalogue_lot_and_route_readiness.sql",
       "proposed_current_origin_evidence": "gramsetu/marketplace/db/proposed/0063_public_catalogue_current_origin_evidence.sql",
       "proposed_current_seller_compliance": "gramsetu/marketplace/db/proposed/0064_public_catalogue_current_seller_compliance.sql",

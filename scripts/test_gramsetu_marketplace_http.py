@@ -1097,6 +1097,7 @@ def exercise_restored_role_read_load(rpc, finance_token, operations_token, finan
             assert response == expected, label
         return elapsed
 
+    metrics = []
     for workers in (1, 4, 8):
         barrier = Barrier(workers, timeout=10)
 
@@ -1120,6 +1121,9 @@ def exercise_restored_role_read_load(rpc, finance_token, operations_token, finan
             p95 = values[ceil(len(values) * .95) - 1]
             print(f"PASS: restored HTTP read load {label} clients={workers} samples={len(values)} "
                   f"p50={p50:.2f}ms p95={p95:.2f}ms")
+            metrics.append({"case": label, "clients": workers, "samples": len(values),
+                            "p50_ms": round(p50, 3), "p95_ms": round(p95, 3)})
+    return metrics
 
 
 def exercise_sandbox_pickup_operations_health(db, rpc, secret, http_port, frontend):
@@ -1224,7 +1228,7 @@ def exercise_sandbox_pickup_operations_health(db, rpc, secret, http_port, fronte
         db.execute("UPDATE marketplace.stock_reservations SET held_until=%s WHERE id=%s", (old_held, reservation))
     assert rpc(query, {}, staff_token)["directions"] == summary["directions"]
     print("PASS: restored PostgREST monitors both directions, separates Finance visibility, and distinguishes expired unpaid holds from payment review holds")
-    exercise_restored_role_read_load(
+    return exercise_restored_role_read_load(
         rpc, finance_token, staff_token,
         rpc("list_sandbox_pickup_finance_review", {"p_limit": 10}, finance_token),
         summary,
@@ -1238,7 +1242,12 @@ def main():
     parser.add_argument("--socket-dir", type=Path, required=True)
     parser.add_argument("--database-name", required=True)
     parser.add_argument("--browser-frontend", help="Optional loopback Marketplace HTTP origin for browser QA")
+    parser.add_argument("--read-load-evidence", type=Path,
+                        help="Optional new JSON file for disposable PostgREST read load evidence")
+    parser.add_argument("--commit-sha", help="Exact source commit for read load evidence")
     args = parser.parse_args()
+    if args.read_load_evidence and not re.fullmatch(r"[0-9a-f]{40}", args.commit_sha or ""):
+        parser.error("--read-load-evidence requires the exact --commit-sha")
     socket = args.socket_dir.resolve()
     if not socket.is_relative_to(Path("/tmp")) or not re.fullmatch(r"gramsetu_stock_test_[0-9a-f]{12}", args.database_name):
         parser.error("Use the disposable synthetic database and its local Unix socket")
@@ -1280,11 +1289,23 @@ def main():
         exercise_franchise_pickup_submission(db, rpc, secret)
         exercise_sandbox_pickup_finance(db, rpc, secret)
         exercise_sandbox_pickup_finance_review_events(db, rpc, secret, args.http_port, args.browser_frontend)
-        exercise_sandbox_pickup_operations_health(db, rpc, secret, args.http_port, args.browser_frontend)
+        load_metrics = exercise_sandbox_pickup_operations_health(db, rpc, secret, args.http_port, args.browser_frontend)
         exercise_listing_draft(db, rpc, secret)
         exercise_return_custody_handoff(db, rpc, secret, args.http_port, args.browser_frontend)
         if args.browser_frontend:
             exercise_registration_browser(db, rpc, secret, args.http_port, args.browser_frontend)
+
+    if args.read_load_evidence:
+        evidence = {
+            "schema_version": 1,
+            "mode": "DISPOSABLE_SYNTHETIC_QA",
+            "tested_commit": args.commit_sha,
+            "transport": "LOOPBACK_POSTGREST",
+            "timed_requests": sum(metric["samples"] for metric in load_metrics),
+            "results": load_metrics,
+        }
+        with args.read_load_evidence.open("x", encoding="utf-8") as output:
+            output.write(json.dumps(evidence, indent=2) + "\n")
 
 
 if __name__ == "__main__":
