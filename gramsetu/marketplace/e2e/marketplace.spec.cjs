@@ -3923,6 +3923,61 @@ test("seller product draft, synthetic inventory and order state transitions are 
 
 
 
+test("listing queue fixture uses assigned sites, pages revisions and discards stale results", async ({ page }) => {
+  const sellerSite = { location_id: "seller-fixture-site", location_name: "विक्रेता परीक्षण केंद्र" };
+  const verifierSite = { location_id: "verifier-fixture-site", location_name: "समीक्षक परीक्षण केंद्र" };
+  const sellerRows = Array.from({ length: 20 }, (_, index) => ({
+    draft_id: "SELLER-DRAFT-" + (index + 1), revision: 2,
+    draft_status: "DRAFT", revision_created_at: "2026-01-04T09:00:00.000Z"
+  }));
+  const reviewRow = { ...sellerRows[0], draft_id: "REVIEWER-PENDING", draft_status: "SUBMITTED" };
+  let oldRequest, releaseOldRequest;
+  const oldQueueRequested = new Promise(resolve => { oldRequest = resolve; });
+  const holdOldQueue = new Promise(resolve => { releaseOldRequest = resolve; });
+  let accountSwitched = false;
+  await page.route("**/__listing_queue_fixture__/*", async route => {
+    const args = route.request().postDataJSON();
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (name === "list_my_listing_draft_sites") {
+      return route.fulfill({ json: accountSwitched ? [] : [args.p_capability === "AUTHOR" ? sellerSite : verifierSite] });
+    }
+    expect(name).toBe("list_listing_draft_queue");
+    expect(args.p_location).toBe(args.p_capability === "AUTHOR" ? sellerSite.location_id : verifierSite.location_id);
+    if (args.p_capability === "REVIEWER") {
+      oldRequest();
+      await holdOldQueue;
+      return route.fulfill({ json: [reviewRow] });
+    }
+    if (!args.p_after_draft) return route.fulfill({ json: sellerRows });
+    expect(args.p_after_draft).toBe("SELLER-DRAFT-20");
+    expect(args.p_after_created_at).toBe(sellerRows[19].revision_created_at);
+    return route.fulfill({ json: [{ ...sellerRows[0], draft_id: "SELLER-DRAFT-21" }] });
+  });
+  await page.goto("./?gs_listing_queue=fixture#/workspace/seller/products");
+  const seller = page.locator('[data-gs-listing-queue-fixture="AUTHOR"]');
+  await expect(seller.getByRole("combobox")).toHaveValue(sellerSite.location_id);
+  await seller.getByRole("button", { name: "कतार देखें" }).click();
+  await expect(seller.getByRole("listitem")).toHaveCount(20);
+  await seller.getByRole("button", { name: "अगली प्रविष्टियाँ देखें" }).click();
+  await expect(seller.getByRole("listitem")).toHaveCount(21);
+  await expect(seller.getByRole("button", { name: "अगली प्रविष्टियाँ देखें" })).toBeHidden();
+
+  await page.evaluate(() => { location.hash = "#/workspace/ops/verification"; });
+  const verifier = page.locator('[data-gs-listing-queue-fixture="REVIEWER"]');
+  await expect(verifier.getByRole("combobox")).toHaveValue(verifierSite.location_id);
+  await verifier.getByRole("button", { name: "कतार देखें" }).click();
+  await oldQueueRequested;
+  accountSwitched = true;
+  await page.evaluate(() => { window.dispatchEvent(new Event("gramsetu:staging-session-changed")); });
+  try {
+    await expect(verifier.getByRole("status")).toContainText("कोई केंद्र नहीं");
+  } finally {
+    releaseOldRequest();
+  }
+  await expect(verifier.getByRole("listitem")).toHaveCount(0);
+  await expect(verifier.getByRole("combobox")).toBeHidden();
+});
+
 test("staging Producer review input stays in the shared listing draft and current account", async ({ page }) => {
   await page.addInitScript(() => {
     window.__gsRegistrationDraftTestScope = "product-assist-owner";

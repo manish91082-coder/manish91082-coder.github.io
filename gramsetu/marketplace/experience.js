@@ -3,6 +3,7 @@ import { mountAssistedRequest } from "./assisted-request.js";
 import { assistedIntakeFixtureEnabled, mountAssistedIntakeFixture } from "./assisted-intake-fixture.js";
 import { supportTriageFixtureEnabled, mountSupportTriageFixture } from "./support-triage-fixture.js";
 import { transferReconciliationFixtureEnabled, mountTransferReconciliationFixture } from "./transfer-reconciliation-fixture.js";
+import { listingQueueFixtureEnabled, mountListingQueueFixture } from "./listing-queue-fixture.js";
 import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministrativeMaster, initializeRegistrationDefaults,
   isRegistrationDraftMode, stagingDraftUserId, renderProductSpecificationsAssist } from "./registrations.js";
 import { isBackendStagingEnabled, listMyRegistrationIntakes, listPublicDiscoveryCatalogue, listRegistrationReviewQueueStaging, reviewRegistrationStaging } from "./backend.js";
@@ -2333,6 +2334,10 @@ function renderRoleDemo(role,sub,district,region,recs) {
     if (role === "ops" && sub === "orders" && supportTriageFixtureEnabled()) {
       out += '<section data-gs-support-triage-fixture></section>';
     }
+    if (listingQueueFixtureEnabled()) {
+      if (role === "seller" && sub === "products") out += '<section data-gs-listing-queue-fixture="AUTHOR"></section>';
+      if (role === "ops" && sub === "verification") out += '<section data-gs-listing-queue-fixture="REVIEWER"></section>';
+    }
     if (role !== "customer" && role !== "ops" && (sub === "overview" || sub === "application" || sub === "profile" || sub === "delivery-application")) out += renderStagingApplicationsPanel(role);
     if (role === "ops") out += renderSharedOpsJourneyPanel(sub);
     if (role === "customer" && sub === "support" && getCrossRoleJourney() && getCrossRoleJourney().cart_preview) out += renderCustomerLifecyclePanel();
@@ -2944,6 +2949,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var existingAssistedFixture = existing && existing.querySelector("[data-gs-assisted-intake-fixture]");
     var existingSupportFixture = existing && existing.querySelector("[data-gs-support-triage-fixture]");
     var existingTransferFixture = existing && existing.querySelector("[data-gs-transfer-reconciliation-fixture]");
+    var existingListingFixture = existing && existing.querySelector("[data-gs-listing-queue-fixture]");
     var assistedRequestFocus = existingAssistedRequest && existingAssistedRequest.contains(document.activeElement)
       ? document.activeElement : null;
     if (existing) existing.remove();
@@ -3007,12 +3013,17 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var transferFixture = host.querySelector("[data-gs-transfer-reconciliation-fixture]");
     var preserveTransfer = transferFixture && existingTransferFixture?.dataset.fixtureContext === role + ":" + sub;
     if (preserveTransfer) transferFixture.replaceWith(existingTransferFixture);
+    var listingFixture = host.querySelector("[data-gs-listing-queue-fixture]");
+    var preserveListing = listingFixture &&
+      existingListingFixture?.dataset.gsListingQueueFixture === listingFixture.dataset.gsListingQueueFixture;
+    if (preserveListing) listingFixture.replaceWith(existingListingFixture);
     content.appendChild(host);
     if (transferFixture && !preserveTransfer) {
       transferFixture.dataset.fixtureContext = role + ":" + sub;
       mountTransferReconciliationFixture(transferFixture);
     }
     if (supportFixture && !existingSupportFixture) mountSupportTriageFixture(supportFixture);
+    if (listingFixture && !preserveListing) mountListingQueueFixture(listingFixture);
     if (assistedRequestFocus && assistedRequestFocus.isConnected) assistedRequestFocus.focus({ preventScroll: true });
     initializeMpSelectors(host);
   }
@@ -3097,6 +3108,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     document.querySelector("[data-gs-assisted-intake-fixture]")?.remove();
     document.querySelector("[data-gs-support-triage-fixture]")?.remove();
     document.querySelector("[data-gs-transfer-reconciliation-fixture]")?.remove();
+    document.querySelector("[data-gs-listing-queue-fixture]")?.remove();
     state.stagingApplicationsRequestToken = (Number(state.stagingApplicationsRequestToken) || 0) + 1;
     state.stagingApplications = [];
     state.stagingApplicationsUserId = "";

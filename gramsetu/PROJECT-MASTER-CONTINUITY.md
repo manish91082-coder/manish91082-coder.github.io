@@ -101,6 +101,10 @@ The [proposed migration](marketplace/db/proposed/0032_listing_draft_review.sql) 
 
 The [proposed listing queue](marketplace/db/proposed/0033_listing_draft_queue.sql) returns current revision metadata for one assigned seller site. The author mode includes working and reviewed drafts. The verifier mode includes pending submitted revisions eligible for independent review. The queue omits specifications and evidence locators. It provides bounded keyset pagination with revision time and draft ID. Review mutations still require the selected revision. Disposable database and PostgREST tests cover same-organisation site isolation, missing grants, pagination and review removal. Hosted rollout and workspace integration remain open. [QA report](marketplace/QA-REPORT.md#v22-site-scoped-listing-draft-queues)
 
+### M3 Listing site roster and workspace queue fixture
+
+The [proposed roster](marketplace/db/proposed/0034_listing_draft_site_roster.sql) returns site IDs and display names for the current author's or verifier's active assignments. It reuses the queue's seller, organisation, site and role eligibility checks. The Seller Products and Operations Verification workspaces can exercise their respective queue through a loopback-only fixture. The panels load assigned sites, select a queue explicitly, page metadata and discard results across account or site switches. No hosted workspace activation or database migration was performed. [QA report](marketplace/QA-REPORT.md#v22-listing-site-roster-and-workspace-queue)
+
 ### M4 canonical stock hold prototype
 
 The [proposed stock reservation SQL](marketplace/db/proposed/0011_stock_reservations.sql) reuses canonical inventory lots and movements. The private operation locks the order, decrements available stock atomically for one eligible lot and order line, rechecks price after the stock lock, and appends the reservation movement in the same transaction. Idempotent retries return the original hold. Expiry or eligible terminal order states release a hold once; releasing a recalled lot preserves its non-sellable status. Anonymous and authenticated clients have no direct access to the table or hold functions.

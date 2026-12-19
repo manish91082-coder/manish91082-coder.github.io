@@ -1,3 +1,9 @@
+## v2.2 Listing site roster and workspace queue
+
+Disposable PostgreSQL verified that the roster omitted wrong-site, wrong-role, revoked and suspended scopes. Restored loopback PostgREST denied anonymous calls and returned only the assigned site to each authorized synthetic account. Local desktop and mobile-emulated Chromium covered site selection, queue paging and clearing late results after account switch in the workspace fixtures. The regression also covered offline workspace loading and the earlier Producer listing draft preview. Hosted access and migration are still pending.
+
+---
+
 ## v2.2 Site-scoped listing draft queues
 
 Disposable PostgreSQL verified author access to working, submitted and reviewed drafts at an assigned site. A verifier saw pending submitted revisions only, and a same-organisation user assigned elsewhere could not load the queue. A draft previously authored by the verifier stayed outside their queue. Pairwise-cursor paging reached the end without repeats, and incomplete cursors or oversized page limits were rejected. A waiting queue read failed after verifier role revocation committed. Restored loopback PostgREST verified the metadata-only response, anonymous and unassigned denials, pagination and removal after review. The proposed migration remains isolated.

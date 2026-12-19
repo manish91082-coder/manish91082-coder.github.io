@@ -147,6 +147,7 @@ def exercise_listing_draft(db, rpc, secret):
     read = "read_current_listing_draft"
     review = "review_listing_draft_revision"
     queue = "list_listing_draft_queue"
+    roster = "list_my_listing_draft_sites"
     author_queue = {"p_location": str(location), "p_capability": "AUTHOR"}
     reviewer_queue = {**author_queue, "p_capability": "REVIEWER"}
     body = {**lookup, "p_location": str(location), "p_family": str(family), "p_expected_revision": 0,
@@ -155,6 +156,13 @@ def exercise_listing_draft(db, rpc, secret):
     assert rpc(read, lookup, expected_status=401)["code"] == "42501"
     assert rpc(queue, reviewer_queue, expected_status=401)["code"] == "42501"
     assert rpc(queue, reviewer_queue, stranger_token, expected_status=403)["code"] == "42501"
+    assert rpc(roster, {"p_capability": "AUTHOR"}, expected_status=401)["code"] == "42501"
+    assert rpc(roster, {"p_capability": "AUTHOR"}, stranger_token) == []
+    assert rpc(roster, {"p_capability": "AUTHOR"}, reviewer_token) == []
+    expected_sites = [{"location_id": str(location), "location_name": "Synthetic listing site"}]
+    site, = rpc(roster, {"p_capability": "REVIEWER"}, reviewer_token)
+    assert [site] == rpc(roster, {"p_capability": "AUTHOR"}, author_token) == expected_sites
+    reviewer_queue["p_location"] = site["location_id"]
     assert rpc(save, body, stranger_token, expected_status=403)["code"] == "42501"
     rpc(save, body, author_token)
     assert rpc(read, lookup, reviewer_token) == []
@@ -181,6 +189,7 @@ def exercise_listing_draft(db, rpc, secret):
     assert finished["draft_status"] == "REVIEWED"
     print("PASS: PostgREST listing draft author and reviewer scope, explicit submission, review and replay")
     print("PASS: PostgREST listing draft queues metadata scope, cursor and completed-review removal")
+    print("PASS: PostgREST listing site roster selects assigned queue without exposing other locations")
 
 
 def main():
