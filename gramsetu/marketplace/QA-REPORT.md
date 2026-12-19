@@ -1,3 +1,9 @@
+## v2.2 Closed return custody reconciliation
+
+Disposable PostgreSQL and restored PostgREST verified exact ticket lookup, Operations permissions, no reconciliation on an open or resolved ticket, and the original receipt's match against the immutable discrepancy adjustment. An extra synthetic adjustment returned a mismatch and was rolled back. Desktop and mobile-emulated Chromium verified keyboard submission, invalid and unknown IDs, mismatch display, denial, and ignoring a late response after account switch. No stock, refund, restock or outbound write is made by the lookup.
+
+---
+
 ## v2.2 Return custody exception handoff
 
 Desktop and mobile-emulated Chromium verified that the assigned Support agent can request only the four custody quantities. The page omits evidence and hides the control for Operations, denies reread after reassignment, and drops a late response after sign-out. The new assignee can load the same quantities. The hosted Support view remains pending.

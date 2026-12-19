@@ -5098,3 +5098,72 @@ test("assigned Support sees only return quantities and clears them on reassignme
   await expect(details).toHaveCount(0);
   expect(reads).toBe(4);
 });
+
+test("Operations looks up closed custody reconciliation by ticket and clears it on account switch", async ({ page }) => {
+  const ticket = "d43af173-dac7-4831-a985-2a9dee2952a5";
+  const returnId = "07bcb2d7-ebaa-48b7-9d52-d47027cf4d07";
+  let result = [];
+  let lookupCount = 0;
+  let allowed = true;
+  let release;
+  let signal;
+  const delayed = new Promise(resolve => { release = resolve; });
+  const arrived = new Promise(resolve => { signal = resolve; });
+  await page.route("**/__return_custody_fixture__/*", async route => {
+    const method = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (method === "list_return_custody_exceptions" || method === "list_return_custody_support_assignees") {
+      return route.fulfill({ json: [] });
+    }
+    expect(method).toBe("read_closed_return_custody_reconciliation");
+    expect(route.request().postDataJSON()).toEqual({ p_ticket_id: ticket });
+    if (!allowed) return route.fulfill({ status: 403, json: {} });
+    if (++lookupCount === 4) {
+      signal();
+      await delayed;
+    }
+    return route.fulfill({ json: result });
+  });
+
+  await page.goto("./?gs_return_custody=fixture#/workspace/ops/orders");
+  const panel = page.locator("[data-gs-return-custody-fixture]");
+  const form = panel.locator("[data-gs-custody-closed-search]");
+  const field = form.getByLabel("सहायता टिकट आईडी");
+  const message = form.locator("[aria-live]");
+  await panel.getByText("बंद मामलों का हिसाब देखें", { exact: true }).press("Enter");
+  await field.fill("not-a-ticket");
+  await field.press("Enter");
+  await expect(message).toContainText("पूरा आईडी");
+  expect(lookupCount).toBe(0);
+  await field.fill(ticket.toUpperCase());
+  await field.press("Enter");
+  await expect(message).toContainText("मामला नहीं मिला");
+
+  result = [{
+    ticket_id: ticket, return_id: returnId, closed_at: "2026-12-18T08:00:00Z",
+    receipt_quantity: 12, expected_quantity: 12, received_quantity: 10, missing_quantity: 2,
+    damaged_quantity: 1, quantity_adjustment: -2, reconciled: true, evidence: "hidden-custody-evidence"
+  }];
+  await field.press("Enter");
+  await expect(message).toContainText("मूल रसीद 12");
+  await expect(message).toContainText("कम 2 · क्षतिग्रस्त 1 · स्टॉक समायोजन -2। हिसाब मिला।");
+  await expect(message).not.toContainText("hidden-custody-evidence");
+  result = [{ ...result[0], quantity_adjustment: -3, reconciled: false }];
+  await field.press("Enter");
+  await expect(message).toContainText("स्टॉक समायोजन -3। हिसाब में अंतर है।");
+
+  await field.press("Enter");
+  await arrived;
+  try {
+    allowed = false;
+    await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(field).toBeHidden();
+    await panel.getByText("बंद मामलों का हिसाब देखें", { exact: true }).click();
+    await expect(field).toHaveValue("");
+    await field.fill(ticket);
+    await field.press("Enter");
+    await expect(message).toContainText("अनुमति नहीं है");
+  } finally {
+    release();
+  }
+  await expect(message).not.toContainText(returnId);
+});

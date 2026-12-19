@@ -4,6 +4,9 @@ const flag = "gs_return_custody";
 const pageSize = 20;
 const rosterPageSize = 50;
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+const closureTime = new Intl.DateTimeFormat("hi-IN", {
+  dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata"
+});
 const quantities = [
   ["expected_quantity", "अपेक्षित"], ["received_quantity", "मिली"],
   ["missing_quantity", "कम"], ["damaged_quantity", "क्षतिग्रस्त"]
@@ -34,6 +37,52 @@ async function loadAssignees(host) {
   return assignees;
 }
 
+function mountClosedCaseLookup(host) {
+  const form = host.querySelector("[data-gs-custody-closed-search]");
+  const field = form.querySelector("input");
+  const submit = form.querySelector("button");
+  const message = form.querySelector("[aria-live]");
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    const ticketId = field.value.trim().toLowerCase();
+    if (!uuid.test(ticketId)) {
+      message.textContent = "सहायता टिकट का पूरा आईडी दर्ज करें।";
+      field.focus();
+      return;
+    }
+    submit.disabled = true;
+    field.readOnly = true;
+    message.textContent = "बंद मामले की जाँच हो रही है…";
+    try {
+      const rows = await rpc("read_closed_return_custody_reconciliation", { p_ticket_id: ticketId });
+      if (!host.isConnected) return;
+      if (Array.isArray(rows) && rows.length === 0) {
+        message.textContent = "इस आईडी से बंद वापसी का मामला नहीं मिला।";
+        return;
+      }
+      const row = rows?.[0];
+      if (!Array.isArray(rows) || rows.length !== 1 || row?.ticket_id !== ticketId ||
+          !uuid.test(row.return_id) || typeof row.reconciled !== "boolean" ||
+          typeof row.closed_at !== "string" || !Number.isFinite(Date.parse(row.closed_at)) ||
+          [...quantities.map(([key]) => key), "receipt_quantity", "quantity_adjustment"].some(key => !Number.isFinite(row[key]))) {
+        throw new Error("Invalid return custody reconciliation");
+      }
+      const amounts = quantities.map(([key, label]) => `${label} ${row[key]}`).join(" · ");
+      const result = row.reconciled ? "हिसाब मिला।" : "हिसाब में अंतर है।";
+      message.textContent = `वापसी ${row.return_id} · टिकट बंद हुआ ${closureTime.format(new Date(row.closed_at))}। मूल रसीद ${row.receipt_quantity} · ${amounts} · स्टॉक समायोजन ${row.quantity_adjustment}। ${result}`;
+    } catch (error) {
+      if (host.isConnected) message.textContent = error.status === 401 || error.status === 403
+        ? "इस खाते को बंद मामलों का हिसाब देखने की अनुमति नहीं है।"
+        : "हिसाब नहीं खुला। फिर से प्रयास करें।";
+    } finally {
+      field.readOnly = false;
+      submit.disabled = false;
+    }
+  });
+  field.addEventListener("input", () => { message.textContent = ""; });
+}
+
 export function mountReturnCustodyFixture(host) {
   host.classList.add("gs-card", "gs-assisted-request");
   host.innerHTML = `
@@ -43,7 +92,19 @@ export function mountReturnCustodyFixture(host) {
     <p role="status" tabindex="-1"></p>
     <div class="gs-grid two" data-gs-custody-queue></div>
     <button class="gs-action" type="button" data-gs-custody-next hidden>और मामले दिखाएँ</button>
+    <details class="gs-card">
+      <summary>बंद मामलों का हिसाब देखें</summary>
+      <form data-gs-custody-closed-search>
+        <div class="gs-form-field">
+          <label for="gs-custody-ticket-id">सहायता टिकट आईडी</label>
+          <input class="gs-field" id="gs-custody-ticket-id" type="text" required autocomplete="off">
+        </div>
+        <button class="gs-action" type="submit">हिसाब देखें</button>
+        <p aria-live="polite"></p>
+      </form>
+    </details>
   `;
+  mountClosedCaseLookup(host);
   const queue = host.querySelector("[data-gs-custody-queue]");
   const status = host.querySelector('[role="status"]');
   const refresh = host.querySelector("[data-gs-custody-refresh]");

@@ -2664,6 +2664,7 @@ def exercise_return_custody_support_handoff(db, connect):
     roster = "SELECT * FROM marketplace.list_return_custody_support_assignees(%s,%s)"
     handoff = "SELECT marketplace.handoff_return_custody_exception(%s,%s,%s)"
     context = "SELECT * FROM marketplace.read_assigned_return_custody_context(%s)"
+    closed = "SELECT * FROM marketplace.read_closed_return_custody_reconciliation(%s)"
     triage = "SELECT next_status FROM marketplace.record_support_triage_action(%s,%s,%s,%s,%s,NULL)"
 
     with (
@@ -2714,6 +2715,25 @@ def exercise_return_custody_support_handoff(db, connect):
         assert successor.execute(context,(ticket,)).fetchone() == (ticket,*first[2:])
         assert successor.execute(triage,(uuid4(),ticket,2,"START",None)).fetchone() == ("IN_PROGRESS",)
         assert successor.execute(context,(ticket,)).fetchone() == (ticket,*first[2:])
+        assert supervisor.execute(closed,(ticket,)).fetchall() == []
+        assert successor.execute(triage,(uuid4(),ticket,3,"RESOLVE",None)).fetchone() == ("RESOLVED",)
+        assert supervisor.execute(closed,(ticket,)).fetchall() == []
+        assert successor.execute(triage,(uuid4(),ticket,4,"CLOSE",None)).fetchone() == ("CLOSED",)
+        assert_rejected(successor,closed,(ticket,),"42501","return_custody_reconciliation_not_authorised")
+        assert supervisor.execute(closed,(uuid4(),)).fetchall() == []
+        result, = supervisor.execute(closed,(ticket,)).fetchall()
+        assert result[:2] == (ticket,first[0]) and result[2] >= first[6]
+        assert result[3:] == (first[2],*first[2:6],-first[4],True)
+        with db.transaction(force_rollback=True):
+            db.execute("""INSERT INTO marketplace.inventory_movements
+                (inventory_lot_id,movement_type,quantity_delta,reference_type,reference_id,actor_user_id)
+                SELECT quarantine_lot_id,'ADJUSTMENT',-1,'RETURN_CUSTODY_DISCREPANCY',return_id,%s
+                  FROM marketplace.return_receipts WHERE return_id=%s""", (operations,first[0]))
+            db.execute("SET LOCAL ROLE authenticated")
+            db.execute("SELECT set_config('request.jwt.claim.sub',%s,true)", (str(operations),))
+            assert db.execute(closed,(ticket,)).fetchone()[-2:] == (-first[4]-1,False)
+        assert supervisor.execute(closed,(ticket,)).fetchone() == result
+
 
     assert_rejected(db,"DELETE FROM marketplace.return_custody_support_handoffs",(),
                     "55000","return_custody_support_handoffs_is_append_only")
@@ -2816,6 +2836,7 @@ def main():
         exercise_return_custody_discrepancies(db, connect)
         db.execute((DB_FILES / "proposed" / "0040_return_custody_support_handoff.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0041_return_custody_support_roster.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0042_closed_return_custody_reconciliation.sql").read_text(encoding="utf-8"))
         exercise_return_custody_support_handoff(db, connect)
 
 

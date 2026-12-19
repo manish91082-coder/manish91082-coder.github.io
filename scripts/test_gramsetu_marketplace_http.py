@@ -258,6 +258,23 @@ def exercise_return_custody_handoff(db, rpc, secret):
     support_row, = (row for row in rpc("support_triage_queue", {"p_limit": 100}, agent_token)
                     if row["ticket_id"] == ticket)
     assert support_row["ticket_status"] == "ASSIGNED" and support_row["revision"] == 1
+    closed = "read_closed_return_custody_reconciliation"
+    assert rpc(closed, lookup, expected_status=401)["code"] == "42501"
+    assert rpc(closed, lookup, agent_token, expected_status=403)["code"] == "42501"
+    assert rpc(closed, lookup, operator_token) == []
+    for revision, action in enumerate(("START", "RESOLVE", "CLOSE"), start=1):
+        rpc("record_support_triage_action", {
+            "p_event_id": str(uuid4()), "p_ticket_id": ticket, "p_expected_revision": revision,
+            "p_action": action, "p_assignee_id": None, "p_priority": None,
+        }, agent_token)
+    result, = rpc(closed, lookup, operator_token)
+    assert set(result) == {"ticket_id", "return_id", "closed_at", "receipt_quantity",
+                           "expected_quantity", "received_quantity", "missing_quantity",
+                           "damaged_quantity", "quantity_adjustment", "reconciled"}
+    assert result["ticket_id"] == ticket and result["return_id"] == candidate["return_id"]
+    assert result["receipt_quantity"] == candidate["expected_quantity"]
+    assert result["quantity_adjustment"] == -candidate["missing_quantity"] and result["reconciled"] is True
+
     print("PASS: PostgREST custody exception queue and redacted assigned Support handoff")
 
 
