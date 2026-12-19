@@ -4041,64 +4041,80 @@ def exercise_sandbox_pickup_operations_health(db, connect):
     print("PASS: role-scoped Operations summary shows current evidence for both pickup routes without financial amounts")
 
 
+def seed_gated_catalogue_seller(db, name):
+    identity = uuid4()
+    db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s)', (identity,))
+    seller, = db.execute("""INSERT INTO marketplace.organisations
+        (organisation_type, public_name, organisation_status, created_by)
+        VALUES ('SELLER', %s, 'VERIFIED', %s) RETURNING id""", (name, identity)).fetchone()
+    db.execute("INSERT INTO marketplace.seller_profiles (organisation_id, verification_status) VALUES (%s, 'VERIFIED')",
+               (seller,))
+    site, = db.execute("""INSERT INTO marketplace.producer_sites
+        (organisation_id, village, district, site_status)
+        VALUES (%s, 'Synthetic village', 'Ujjain', 'VERIFIED') RETURNING id""", (seller,)).fetchone()
+    location, = db.execute("""INSERT INTO marketplace.inventory_locations
+        (organisation_id, location_name, district, location_status)
+        VALUES (%s, 'Synthetic stock', 'Ujjain', 'ACTIVE') RETURNING id""", (seller,)).fetchone()
+    db.execute("""INSERT INTO marketplace.service_areas (organisation_id,district,pincode,service_status)
+        VALUES (%s,'Ujjain','000001','ACTIVE')""", (seller,))
+    return seller, site, location
+
+
+def seed_gated_catalogue_sku(db, code, family=None):
+    product, = db.execute("""INSERT INTO marketplace.product_skus
+        (catalogue_family_id,sku_code,product_name,category_code,product_status)
+        VALUES (%s,%s,%s,'ART','ACTIVE') RETURNING id""", (family, code, "Synthetic " + code)).fetchone()
+    db.execute("INSERT INTO marketplace.product_specifications (product_sku_id,reviewed_status) VALUES (%s,'APPROVED')",
+               (product,))
+    return product
+
+
+def seed_gated_catalogue_claim(db, seller, site, product, activity):
+    claim, = db.execute("""INSERT INTO marketplace.origin_claims
+        (organisation_id,producer_site_id,product_sku_id,activity_claim,village,district,claim_status)
+        VALUES (%s,%s,%s,%s,'Synthetic village','Ujjain','VERIFIED') RETURNING id""",
+                       (seller, site, product, activity)).fetchone()
+    return claim
+
+
+def seed_gated_catalogue_offer(db, seller, location, product, origin, lot_code):
+    db.execute("""INSERT INTO marketplace.product_media
+        (product_sku_id,organisation_id,object_key,rights_status,product_match_status,visual_status,media_status)
+        VALUES (%s,%s,'fixture-only','CLEARED','VERIFIED','APPROVED','APPROVED_FOR_LISTING')""", (product, seller))
+    db.execute("""INSERT INTO marketplace.inventory_lots
+        (organisation_id,product_sku_id,inventory_location_id,lot_code,quantity_received,quantity_available,lot_status)
+        VALUES (%s,%s,%s,%s,1,1,'AVAILABLE')""", (seller, product, location, lot_code))
+    db.execute("""INSERT INTO marketplace.seller_listings
+        (organisation_id,product_sku_id,origin_claim_id,unit_price,listing_status,published_at)
+        VALUES (%s,%s,%s,12.25,'PUBLISHED',now())""", (seller, product, origin))
+
+
 def exercise_public_catalogue_exact_origin(db):
-    def create(query, params):
-        return db.execute(query + " RETURNING id", params).fetchone()[0]
-
     with db.transaction(force_rollback=True):
-        identity = uuid4()
-        db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s)', (identity,))
-        seller = create("""INSERT INTO marketplace.organisations
-            (organisation_type, public_name, organisation_status, created_by)
-            VALUES ('SELLER', 'Synthetic origin-gate seller', 'VERIFIED', %s)""", (identity,))
-        db.execute("INSERT INTO marketplace.seller_profiles (organisation_id, verification_status) VALUES (%s, 'VERIFIED')",
-                   (seller,))
-        site = create("""INSERT INTO marketplace.producer_sites (organisation_id, village, district, site_status)
-            VALUES (%s, 'Synthetic packing village', 'Ujjain', 'VERIFIED')""", (seller,))
-        location = create("""INSERT INTO marketplace.inventory_locations
-            (organisation_id, location_name, district, location_status)
-            VALUES (%s, 'Synthetic packing stock', 'Ujjain', 'ACTIVE')""", (seller,))
-        db.execute("""INSERT INTO marketplace.service_areas (organisation_id,district,pincode,service_status)
-            VALUES (%s,'Ujjain','000001','ACTIVE')""", (seller,))
-
+        seller, site, location = seed_gated_catalogue_seller(db, "Synthetic origin-gate seller")
         source_id = "TEST-DISCOVERY-ORIGIN"
-        seed_import = create("""INSERT INTO marketplace.catalogue_seed_imports
-            (source_name, source_version, source_record_count) VALUES ('Synthetic origin evidence', '1', 1)""", ())
-        family = create("""INSERT INTO marketplace.catalogue_families
+        seed_import, = db.execute("""INSERT INTO marketplace.catalogue_seed_imports
+            (source_name,source_version,source_record_count) VALUES ('Synthetic origin evidence','1',1)
+            RETURNING id""").fetchone()
+        family, = db.execute("""INSERT INTO marketplace.catalogue_families
             (seed_import_id,seed_record_id,family_name,category_code,record_class)
-            VALUES (%s,%s,'Synthetic handloom discovery','ART','HANDICRAFT_CRAFT')""", (seed_import, source_id))
+            VALUES (%s,%s,'Synthetic handloom discovery','ART','HANDICRAFT_CRAFT') RETURNING id""",
+                             (seed_import, source_id)).fetchone()
         db.execute("""INSERT INTO marketplace.catalogue_seed_records (seed_import_id,source_record_id,raw_record)
             VALUES (%s,%s,%s)""", (seed_import, source_id, Jsonb({"seller_verified": False})))
 
-        def sku(label):
-            product = create("""INSERT INTO marketplace.product_skus
-                (catalogue_family_id,sku_code,product_name,category_code,product_status)
-                VALUES (%s,%s,%s,'ART','ACTIVE')""", (family, "TEST-ORIGIN-" + label, "Synthetic " + label))
-            db.execute("INSERT INTO marketplace.product_specifications (product_sku_id, reviewed_status) VALUES (%s,'APPROVED')",
-                       (product,))
+        labels = ("PACKED", "WRONG", "BROAD")
+        packed_sku, wrong_sku, broad_sku = (
+            seed_gated_catalogue_sku(db, "TEST-ORIGIN-" + label, family) for label in labels
+        )
+        packed_claim = seed_gated_catalogue_claim(db, seller, site, packed_sku, "PACKED")
+        broad_claim = seed_gated_catalogue_claim(db, seller, site, None, "MADE")
+        for label, product, origin in zip(labels, (packed_sku, wrong_sku, broad_sku),
+                                          (packed_claim, packed_claim, broad_claim), strict=True):
+            seed_gated_catalogue_offer(db, seller, location, product, origin, label)
             db.execute("""INSERT INTO marketplace.product_compliance_records
                 (product_sku_id,organisation_id,compliance_type,review_status)
                 VALUES (%s,%s,'FIXTURE_ONLY','NOT_APPLICABLE_REVIEWED')""", (product, seller))
-            db.execute("""INSERT INTO marketplace.product_media
-                (product_sku_id,organisation_id,object_key,rights_status,product_match_status,visual_status,media_status)
-                VALUES (%s,%s,'fixture-only','CLEARED','VERIFIED','APPROVED','APPROVED_FOR_LISTING')""", (product, seller))
-            db.execute("""INSERT INTO marketplace.inventory_lots
-                (organisation_id,product_sku_id,inventory_location_id,lot_code,quantity_received,quantity_available,lot_status)
-                VALUES (%s,%s,%s,%s,1,1,'AVAILABLE')""", (seller, product, location, label))
-            return product
-
-        def claim(product, activity):
-            return create("""INSERT INTO marketplace.origin_claims
-                (organisation_id, producer_site_id, product_sku_id, activity_claim, village, district, claim_status)
-                VALUES (%s,%s,%s,%s,'Synthetic packing village','Ujjain','VERIFIED')""", (seller, site, product, activity))
-
-        packed_sku, wrong_sku, broad_sku = (sku(name) for name in ("PACKED", "WRONG", "BROAD"))
-        packed_claim = claim(packed_sku, "PACKED")
-        broad_claim = claim(None, "MADE")
-        for product, origin in ((packed_sku, packed_claim), (wrong_sku, packed_claim), (broad_sku, broad_claim)):
-            db.execute("""INSERT INTO marketplace.seller_listings
-                (organisation_id,product_sku_id,origin_claim_id,unit_price,listing_status,published_at)
-                VALUES (%s,%s,%s,12.25,'PUBLISHED',now())""", (seller, product, origin))
 
         def visible():
             with db.transaction():
@@ -4117,6 +4133,43 @@ def exercise_public_catalogue_exact_origin(db):
         assert db.execute("""SELECT sum(quantity_available) FROM marketplace.inventory_lots
             WHERE organisation_id = %s""", (seller,)).fetchone() == (3,)
     print("PASS: exact PACKED origin gates the public offer while stock and discovery remain separate")
+
+
+def exercise_public_catalogue_seller_compliance(db):
+    code = "TEST-SHARED-COMPLIANCE"
+    names = ["Synthetic compliance Alpha", "Synthetic compliance Beta"]
+    with db.transaction(force_rollback=True):
+        sku = seed_gated_catalogue_sku(db, code)
+        first, second = (seed_gated_catalogue_seller(db, name) for name in names)
+        for seller, site, location in (first, second):
+            claim = seed_gated_catalogue_claim(db, seller, site, sku, "MADE")
+            seed_gated_catalogue_offer(db, seller, location, sku, claim, "shared catalogue SKU")
+
+        def visible():
+            with db.transaction():
+                db.execute("SET LOCAL ROLE anonymous")
+                rows = db.execute("""SELECT seller_name FROM marketplace.public_catalogue
+                    WHERE sku_code=%s ORDER BY seller_name""", (code,)).fetchall()
+                db.execute("RESET ROLE")
+                return [row[0] for row in rows]
+
+        compliance = """INSERT INTO marketplace.product_compliance_records
+            (product_sku_id,organisation_id,compliance_type,review_status) VALUES (%s,%s,'FIXTURE_ONLY',%s)"""
+        update = """UPDATE marketplace.product_compliance_records SET review_status=%s
+            WHERE product_sku_id=%s AND organisation_id=%s"""
+        db.execute(compliance, (sku, first[0], "NOT_APPLICABLE_REVIEWED"))
+        assert visible() == names[:1]
+        db.execute(compliance, (sku, second[0], "REJECTED"))
+        assert visible() == names[:1]
+        db.execute(update, ("ACCEPTED", sku, second[0]))
+        assert visible() == names
+        db.execute(update, ("PENDING", sku, first[0]))
+        assert visible() == names[1:]
+        assert db.execute("SELECT count(*) FROM marketplace.product_skus WHERE sku_code=%s", (code,)).fetchone() == (1,)
+        lots = db.execute("""SELECT organisation_id,quantity_available FROM marketplace.inventory_lots
+            WHERE product_sku_id=%s""", (sku,)).fetchall()
+        assert sorted(lots) == sorted([(first[0], 1), (second[0], 1)])
+    print("PASS: two sellers share one canonical SKU while each offer requires its own approved compliance evidence")
 
 
 def main():
@@ -4246,7 +4299,9 @@ def main():
         db.execute((DB_FILES / "proposed" / "0058_sandbox_pickup_operations_health.sql").read_text(encoding="utf-8"))
         exercise_sandbox_pickup_operations_health(db, connect)
         db.execute((DB_FILES / "proposed" / "0059_public_catalogue_exact_origin_claim.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0060_public_catalogue_seller_compliance.sql").read_text(encoding="utf-8"))
         exercise_public_catalogue_exact_origin(db)
+        exercise_public_catalogue_seller_compliance(db)
 
 
 if __name__ == "__main__":

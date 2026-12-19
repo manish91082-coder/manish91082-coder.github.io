@@ -30,6 +30,10 @@ The existing seed contains 1,197 references, including the service-only MP-0030.
 
 Proposed migration `0059` requires the verified origin claim to belong to the listed SKU. The disposable PostgreSQL fixture contrasts an exact village packing claim with a sibling SKU carrying that claim and an organisation-level claim without a SKU. The exact case retains the `PACKED` activity and drops from the public offer view when the claim expires. The related discovery reference stays discovery-only and stock stays canonical. Backup and restore verification compares both view definitions and their options. Hosted use requires a separate approved rollout.
 
+### M2 seller-specific compliance for public offers
+
+Proposed migration `0060` checks approved and unresolved compliance records for the listing’s seller organisation and exact SKU. The disposable rehearsal follows two sellers sharing one handloom SKU and keeps stock lots separately accountable. An approved seller remains visible if the other seller is unreviewed or rejected. Each becomes eligible after its own approval, and a pending review hides only the affected seller’s offer. Hosted use requires a separate approved rollout.
+
 ### M2 discovery review queue
 
 On previous branch head `50b594aa94b5eeb88da55536000e77bf8709ef53` the [204 Chromium and six WebKit browser tests](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209625) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209631) passed. Vercel deployment `dpl_JCvFk5nSNP3YSjfe1jfYMYg88w3G` was READY at that SHA and served the registration isolation patch. This workstream changes offline scripts and continuity only.
