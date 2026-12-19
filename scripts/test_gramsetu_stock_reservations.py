@@ -1093,6 +1093,11 @@ def exercise_inventory_transfer_reconciliation(db, connect, previous):
     day = days[pending]
     query = "SELECT * FROM marketplace.read_inventory_transfer_reconciliation(%s,%s,%s,%s,%s)"
 
+    roster = "SELECT * FROM marketplace.list_assigned_reconciliation_sites()"
+
+    def assigned_sites(connection):
+        return {location for location, _ in connection.execute(roster)}
+
     def read(connection, location, dispatch_day, limit=50, cursor=(None, None)):
         return connection.execute(query, (location, dispatch_day, limit, *cursor)).fetchall()
 
@@ -1106,6 +1111,12 @@ def exercise_inventory_transfer_reconciliation(db, connect, previous):
             connection.execute("SET ROLE authenticated")
             connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(actor),))
         anonymous.execute("SET ROLE anonymous")
+        assert_rejected(anonymous, roster, (), "42501")
+        assert assigned_sites(sender) == {source, alternate}
+        assert assigned_sites(recipient) == {destination}
+        assert assigned_sites(outsider_connection) == set()
+        assert assigned_sites(finance_connection) == set()
+        assert_rejected(sender, "SELECT * FROM marketplace.assigned_inventory_reconciliation_sites", (), "42501")
         assert_rejected(anonymous, query, (source, day, 50, None, None), "42501")
         for connection, location in ((sender, destination), (recipient, source),
                                      (outsider_connection, source), (finance_connection, source)):
@@ -1140,12 +1151,21 @@ def exercise_inventory_transfer_reconciliation(db, connect, previous):
         db.execute("UPDATE marketplace.organisations SET organisation_status='SUSPENDED' WHERE id=%s", (owner,))
         assert_rejected(sender, query, (source, day, 50, None, None), "42501",
                         "inventory_transfer_reconciliation_not_authorised")
+        assert assigned_sites(sender) == set()
         db.execute("UPDATE marketplace.organisations SET organisation_status='VERIFIED' WHERE id=%s", (owner,))
+        db.execute("UPDATE marketplace.organisation_members SET membership_status='SUSPENDED' WHERE user_id=%s AND organisation_id=%s",
+                   (dispatcher, owner))
+        assert assigned_sites(sender) == set()
+        db.execute("UPDATE marketplace.organisation_members SET membership_status='ACTIVE' WHERE user_id=%s AND organisation_id=%s",
+                   (dispatcher, owner))
+        db.execute("UPDATE marketplace.inventory_locations SET location_status='SUSPENDED' WHERE id=%s", (alternate,))
+        assert assigned_sites(sender) == {source}
         db.execute("UPDATE marketplace.inventory_reconciliation_site_assignments SET revoked_at=clock_timestamp() WHERE location_id=%s",
                    (destination,))
         assert_rejected(recipient, query, (destination, day, 50, None, None), "42501",
                         "inventory_transfer_reconciliation_not_authorised")
-    print("PASS: site-scoped transfer reconciliation, conserved quantities, pagination, legacy reads and revocation")
+        assert assigned_sites(recipient) == set()
+    print("PASS: site-scoped transfer reconciliation and roster, conserved quantities, pagination, legacy reads and revocation")
 
 
 def exercise_assisted_pickup(db, connect):

@@ -1,3 +1,13 @@
+## v2.2 M6 assigned reconciliation sites
+
+The disposable PostgreSQL roster test verified that sender and recipient receive only their assigned sites. An unassigned operator and a finance-only member see an empty roster. Anonymous execution and direct access to the internal view were denied. Suspension of the organisation, membership or site and revocation removed access. The restore rehearsal compared 507 synthetic rows across 81 tables and verified security metadata on a fresh cluster.
+
+The exact hosted Preview for `294f8be22fd3bc90b3cbf11794d49d01c19575bc` rendered Partner Deliveries and Franchise Operations with zero reconciliation panels when the loopback parameter was present. The roster database and hosted UI evidence cover different environments. Neon staging activation and signed-in site acceptance remain pending.
+
+Candidate `294f8be22fd3bc90b3cbf11794d49d01c19575bc` passed 222 Chromium and 6 WebKit browser checks, three anonymous private-registration denials, review-only normalization with 70 outputs and zero public images, and the disposable restore. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50424082804) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50424082796) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50424082798)
+
+---
+
 ## v2.2 M6 Hindi reconciliation operator fixture
 
 Partner Deliveries and Franchise Operations mount the Hindi reconciliation controls when the loopback fixture is enabled. Focused desktop and mobile Chromium tests covered the assigned-site picker, transfer and SKU references, short-receipt quantities, the 50-row page cursor, the empty-day state and denial after a session change. An earlier response returned after account switching and its rows remained hidden. The service-worker precache and offline workspace reload regressions also passed. These tests use synthetic responses with no Neon or commerce writes.

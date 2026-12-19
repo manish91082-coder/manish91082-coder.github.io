@@ -12,6 +12,32 @@ CREATE TABLE marketplace.inventory_reconciliation_site_assignments (
 
 ALTER TABLE marketplace.inventory_reconciliation_site_assignments ENABLE ROW LEVEL SECURITY;
 
+CREATE INDEX inventory_reconciliation_active_assignments_by_member_idx
+  ON marketplace.inventory_reconciliation_site_assignments(organisation_member_id, location_id)
+  WHERE revoked_at IS NULL;
+
+-- The roster and transfer read share the same site authorization.
+CREATE VIEW marketplace.assigned_inventory_reconciliation_sites AS
+SELECT location.id AS location_id, location.location_name
+  FROM marketplace.inventory_reconciliation_site_assignments assignment
+  JOIN marketplace.inventory_locations location ON location.id = assignment.location_id
+  JOIN marketplace.organisations organisation ON organisation.id = location.organisation_id
+  JOIN marketplace.organisation_members member ON member.id = assignment.organisation_member_id
+ WHERE assignment.revoked_at IS NULL
+   AND location.location_status = 'ACTIVE' AND member.organisation_id = location.organisation_id
+   AND organisation.organisation_status IN ('VERIFIED','ACTIVE')
+   AND member.user_id = marketplace.current_auth_user_id() AND member.membership_status = 'ACTIVE'
+   AND member.member_role IN ('OWNER','ADMIN','INVENTORY_OPERATOR');
+
+CREATE FUNCTION marketplace.list_assigned_reconciliation_sites()
+RETURNS TABLE (location_id uuid, location_name text)
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, marketplace, pg_temp
+AS $$
+  SELECT site.location_id, site.location_name
+    FROM marketplace.assigned_inventory_reconciliation_sites site
+   ORDER BY site.location_name, site.location_id;
+$$;
+
 ALTER TABLE marketplace.inventory_transfer_dispatches
   ADD COLUMN dispatch_source_location_id uuid REFERENCES marketplace.inventory_locations(id);
 
@@ -54,7 +80,6 @@ CREATE FUNCTION marketplace.read_inventory_transfer_reconciliation(
 LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog, marketplace, pg_temp
 AS $$
 DECLARE
-  v_actor uuid := marketplace.current_auth_user_id();
   v_start timestamptz;
   v_end timestamptz;
 BEGIN
@@ -64,16 +89,9 @@ BEGIN
     RAISE EXCEPTION 'invalid_inventory_transfer_reconciliation_request' USING ERRCODE = '22023';
   END IF;
 
-  IF v_actor IS NULL OR NOT EXISTS (
-    SELECT 1 FROM marketplace.inventory_reconciliation_site_assignments assignment
-      JOIN marketplace.inventory_locations location ON location.id = assignment.location_id
-      JOIN marketplace.organisations organisation ON organisation.id = location.organisation_id
-      JOIN marketplace.organisation_members member ON member.id = assignment.organisation_member_id
-     WHERE assignment.location_id = p_location_id AND assignment.revoked_at IS NULL
-       AND location.location_status = 'ACTIVE' AND member.organisation_id = location.organisation_id
-       AND organisation.organisation_status IN ('VERIFIED','ACTIVE')
-       AND member.user_id = v_actor AND member.membership_status = 'ACTIVE'
-       AND member.member_role IN ('OWNER','ADMIN','INVENTORY_OPERATOR')
+  IF NOT EXISTS (
+    SELECT 1 FROM marketplace.assigned_inventory_reconciliation_sites site
+     WHERE site.location_id = p_location_id
   ) THEN
     RAISE EXCEPTION 'inventory_transfer_reconciliation_not_authorised' USING ERRCODE = '42501';
   END IF;
@@ -124,11 +142,14 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON marketplace.inventory_reconciliation_site_assignments FROM PUBLIC, anonymous, authenticated;
+REVOKE ALL ON marketplace.inventory_reconciliation_site_assignments,
+  marketplace.assigned_inventory_reconciliation_sites FROM PUBLIC, anonymous, authenticated;
 REVOKE ALL ON FUNCTION marketplace.snapshot_inventory_transfer_source_location(),
+  marketplace.list_assigned_reconciliation_sites(),
   marketplace.read_inventory_transfer_reconciliation(uuid,date,integer,timestamptz,uuid)
   FROM PUBLIC, anonymous, authenticated;
-GRANT EXECUTE ON FUNCTION marketplace.read_inventory_transfer_reconciliation(uuid,date,integer,timestamptz,uuid)
+GRANT EXECUTE ON FUNCTION marketplace.list_assigned_reconciliation_sites(),
+  marketplace.read_inventory_transfer_reconciliation(uuid,date,integer,timestamptz,uuid)
   TO authenticated;
 
 COMMIT;
