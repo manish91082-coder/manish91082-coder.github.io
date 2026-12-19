@@ -1229,12 +1229,21 @@ test("all five public registration journeys use mobile-readable inputs and 44px 
   }
 });
 
-test("offline workspace navigation keeps cached catalogue and MP reference data usable", async ({ page }) => {
+test("offline workspace reload and navigation keep cached catalogue and MP reference data usable", async ({ page }) => {
   await openApp(page);
   await page.waitForLoadState("networkidle");
   await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
+  const cacheName = await readMarketplaceWorkerCacheName(page);
+  expect(await page.evaluate(async name => (await (await caches.open(name)).match("./backend.js"))?.ok, cacheName))
+    .toBe(true);
+  await page.evaluate(() => { location.hash = "#/workspace/partner/tasks"; });
+  await expect(page.locator("[data-gs-assisted-request]")).toBeVisible();
   await page.context().setOffline(true);
   try {
+    await page.reload({ waitUntil: "domcontentloaded" });
+    const requestPanel = page.locator("[data-gs-assisted-request]");
+    await expect(requestPanel.getByLabel("अनुरोध का प्रकार")).toBeEnabled();
+    await expect(requestPanel.getByRole("button", { name: "मसौदा देखें" })).toBeVisible();
     for (const [role, tab] of [
       ["customer", "cart"],
       ["producer", "profile"],

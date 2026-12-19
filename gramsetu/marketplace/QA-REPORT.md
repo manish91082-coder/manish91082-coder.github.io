@@ -1,3 +1,11 @@
+## v2.2 M8 hosted offline reload
+
+On the exact protected `cc73790` Preview, the active worker contained the new precache request policy. With Chromium switched offline after the first online visit, a full reload of the Gaon Saathi route hung on the boot screen. Chrome reported a failed `backend.js` import from `experience.js`. The page recovered after restoring the connection. The fix precaches `backend.js` as a static module. The updated browser test checks its presence, reloads the Gaon Saathi form offline and verifies the remaining workspace routes. Eight focused desktop and mobile-emulated Chromium tests passed locally. The fixed hosted build requires a fresh-browser repeat.
+
+On `cc73790fbb37bb0e6c1a18f4621739d226a3d20f`, [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50414003826) passed 218 Chromium and six WebKit tests. [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50414003846) passed with zero public publications, and [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50414003829) passed.
+
+---
+
 ## v2.2 M8 shell cache rollback
 
 In the local Chromium rollback reproduction, the previous worker installed but a support fixture script came from the candidate response in the HTTP cache. The core precache now uses HTTP reload. The loopback browser regression failed for the previous implementation and passed for the updated one in both desktop and mobile Chromium. It holds a candidate script in the HTTP cache and requires the worker to install the previous build's script after switching the origin fixture. Existing offline shell and manifest behaviour is covered by separate tests. Hosted rollback and same-URL worker revalidation still need staging evidence.

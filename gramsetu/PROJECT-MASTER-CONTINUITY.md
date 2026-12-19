@@ -295,6 +295,12 @@ A local rollback from `4ab637d` to `92279ef` showed that a previous service work
 
 New worker installs now fetch core shell assets from the active origin with HTTP cache reload. Browser QA includes a two-worker fixture that makes the earlier asset's HTTP timestamp older and keeps the candidate response warm. The old worker implementation reused the candidate JavaScript. The updated implementation installed the previous asset in desktop and mobile Chromium. The fixture switches worker URLs to isolate asset caching. Hosted same-URL worker revalidation, prior deployment artifact compatibility and warmed-session acceptance remain open. Verify those on an isolated staging origin before treating rollback as a release gate pass.
 
+### M8 hosted offline reload defect and regression
+
+On Preview commit `cc73790`, Chromium's Application panel showed an active worker and its Sources panel confirmed the shell reload patch. The already-open Gaon Saathi route was healthy online. A full reload with the browser offline stayed on the boot screen because `experience.js` statically imports `backend.js` and the module was absent from the initial cache. The browser was returned online and the route recovered. The fix adds this static module to the core cache and rotates the worker cache version. The offline browser check reloads the Gaon Saathi workspace before exercising cached navigation. It uses the default demo mode and covers offline app boot. Authenticated Neon calls still need a connection.
+
+Both immutable Vercel Preview deployments for the rollback scenario are ready. Their project applies SSO to deployments except custom domains. A rollback rehearsal needs a same-origin staging alias with confirmed protection throughout the switch. The working branch alias continues serving the candidate. The next check is a first-load offline reload on the fixed hosted Preview, followed by warm-browser rollback once a protected isolated alias is available.
+
 ### M8 synthetic database recovery rehearsal
 
 [Database QA](../.github/workflows/gramsetu-marketplace-database-qa.yml) now dumps the synthetic regression database and restores it into a freshly started PostgreSQL cluster. It bootstraps the two test access roles, restores in one transaction, and removes both containers and the temporary archive. Both clusters have network access disabled and use separate Unix sockets.
