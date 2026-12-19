@@ -1,3 +1,9 @@
+## v2.2 fulfilment holds during route and carrier changes
+
+In disposable PostgreSQL, the paired hold waited for the selected route or carrier suspension to commit and then rejected the booking. It left canonical stock and slot capacity unchanged and created zero reservations. After reactivation, the last-slot contention, exact retry and paired release cases still passed. The proposed SQL stayed in disposable QA.
+
+---
+
 ## v2.2 Gaon Saathi active-site draft intake
 
 A fresh draft now uses the same active site and coverage rules as operator eligibility. In disposable PostgreSQL, suspending the site blocked a new draft while the original customer could retry and read the existing draft. In loopback PostgREST, setting daily capacity to zero blocked a new request and preserved the original draft ID on retry. The disposable restore suite ran operator preparation, customer consent, role isolation and draft replay with order and outbox counts unchanged. The proposed schema remains local to disposable QA.

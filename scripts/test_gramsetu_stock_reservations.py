@@ -295,7 +295,14 @@ def exercise_fulfilment(db, connect):
 
 
 def exercise_combined_hold(db, connect, seller, sku, first_order, first_line, requested, route, first_lot):
-    slot = db.execute("SELECT id FROM marketplace.fulfilment_slot_capacity WHERE route_id=%s", (route,)).fetchone()[0]
+    slot, service_area = db.execute("""SELECT slot.id, route.service_area_id
+        FROM marketplace.fulfilment_slot_capacity slot
+        JOIN marketplace.fulfilment_routes route ON route.id=slot.route_id
+        WHERE route.id=%s""", (route,)).fetchone()
+    carrier, = db.execute("""INSERT INTO marketplace.partner_profiles
+        (organisation_id,partner_type,capability_status)
+        VALUES (%s,'DELIVERY','ACTIVE') RETURNING id""", (seller,)).fetchone()
+    db.execute("UPDATE marketplace.service_areas SET partner_profile_id=%s WHERE id=%s", (carrier,service_area))
     location = db.execute("SELECT inventory_location_id FROM marketplace.inventory_lots WHERE id=%s", (first_lot,)).fetchone()[0]
     second_lot = db.execute("""INSERT INTO marketplace.inventory_lots
         (organisation_id, product_sku_id, inventory_location_id, lot_code, lot_status,
@@ -322,6 +329,23 @@ def exercise_combined_hold(db, connect, seller, sku, first_order, first_line, re
         connect(autocommit=True) as monitor,
         ThreadPoolExecutor(max_workers=1) as pool,
     ):
+        for update, identifier, restored in (
+            ("UPDATE marketplace.fulfilment_routes SET route_status=%s WHERE id=%s", route, "VERIFIED"),
+            ("UPDATE marketplace.partner_profiles SET capability_status=%s WHERE id=%s", carrier, "ACTIVE"),
+        ):
+            with db.transaction():
+                db.execute(update, ("SUSPENDED", identifier))
+                denied = pool.submit(
+                    assert_rejected, contender, reserve, (first_line, slot, first_lot, requested, 5),
+                    "55000", "fulfilment_candidate_no_longer_eligible",
+                )
+                wait_for_transaction_lock(monitor, denied)
+            denied.result(timeout=5)
+            assert quantity("fulfilment_slot_capacity", slot, "remaining_quantity") == Decimal(1)
+            assert quantity("inventory_lots", first_lot, "quantity_available") == Decimal(1)
+            assert not db.execute("SELECT 1 FROM marketplace.stock_reservations WHERE order_line_id=%s", (first_line,)).fetchone()
+            db.execute(update, (restored, identifier))
+
         with db.transaction():
             first = db.execute(reserve, (first_line, slot, first_lot, requested, 5)).fetchone()
             outcome = pool.submit(
@@ -358,7 +382,7 @@ def exercise_combined_hold(db, connect, seller, sku, first_order, first_line, re
     assert db.execute("""SELECT has_function_privilege('authenticated',
         'marketplace.reserve_order_line_fulfilment(uuid,uuid,uuid,timestamptz,integer)','execute')
         """).fetchone() == (False,)
-    print("PASS: concurrent last slot, independent lots, atomic counters, exact replay, refused premature release, idempotent paired release")
+    print("PASS: concurrent route and carrier suspensions, last slot, atomic counters, exact replay and idempotent paired release")
 
 
 

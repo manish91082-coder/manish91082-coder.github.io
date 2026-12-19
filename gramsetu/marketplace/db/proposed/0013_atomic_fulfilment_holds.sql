@@ -29,6 +29,7 @@ DECLARE
   v_hold marketplace.fulfilment_slot_holds;
   v_quantity numeric(12,3);
   v_order_id uuid;
+  v_carrier_id uuid;
 BEGIN
   IF p_order_line_id IS NULL OR p_slot_id IS NULL OR p_inventory_lot_id IS NULL OR p_requested_at IS NULL
      OR p_hold_minutes IS NULL OR p_hold_minutes NOT BETWEEN 1 AND 30 THEN
@@ -64,6 +65,32 @@ BEGIN
     RAISE EXCEPTION 'fulfilment_slot_unavailable' USING ERRCODE = '55000';
   END IF;
   PERFORM 1 FROM marketplace.inventory_lots WHERE id = p_inventory_lot_id FOR UPDATE;
+
+  -- Hold the published route and the policy rows stable until the reservation commits.
+  -- The optional carrier is locked separately to avoid locking an outer join.
+  SELECT area.partner_profile_id INTO v_carrier_id
+    FROM marketplace.order_lines line
+    JOIN marketplace.seller_listings listing ON listing.id = line.seller_listing_id
+    JOIN marketplace.product_skus sku ON sku.id = line.product_sku_id
+    JOIN marketplace.organisations seller ON seller.id = listing.organisation_id
+    JOIN marketplace.seller_profiles seller_profile ON seller_profile.organisation_id = seller.id
+    JOIN marketplace.fulfilment_handling_policies policy ON policy.product_sku_id = sku.id
+    JOIN marketplace.inventory_lots lot ON lot.id = p_inventory_lot_id
+    JOIN marketplace.inventory_locations location ON location.id = lot.inventory_location_id
+    JOIN marketplace.fulfilment_routes route ON route.inventory_location_id = location.id
+    JOIN marketplace.service_areas area ON area.id = route.service_area_id
+    JOIN marketplace.fulfilment_slot_capacity slot ON slot.route_id = route.id
+   WHERE line.id = p_order_line_id AND slot.id = p_slot_id
+   FOR SHARE OF listing, sku, seller, seller_profile, policy, location, route, area;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'fulfilment_candidate_no_longer_eligible' USING ERRCODE = '55000';
+  END IF;
+  IF v_carrier_id IS NOT NULL THEN
+    PERFORM 1 FROM marketplace.partner_profiles carrier
+      JOIN marketplace.organisations carrier_org ON carrier_org.id = carrier.organisation_id
+     WHERE carrier.id = v_carrier_id FOR SHARE OF carrier, carrier_org;
+  END IF;
+
   IF NOT EXISTS (
     SELECT 1 FROM marketplace.fulfilment_candidates_for_line(
       p_order_line_id, p_requested_at, clock_timestamp()
