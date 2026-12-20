@@ -36,7 +36,11 @@ async function open(context,view,token,allowed,actorId = fixture.buyerId) {
     });
     return route.fulfill({status:response.status,contentType:"application/json",body:await response.text()});
   });
-  await page.goto(new URL("?gs_franchise_pickup=fixture&gs_p0_city=fixture&gs_offer_preview=fixture&gs_pickup_notice=fixture&gs_customer_data_requests=fixture#"+(view?.startsWith("/") ? view : view ? "/workspace/"+view : "/"),base).href);
+  const url = new URL(base);
+  url.search = fixture.phase === "pilot-availability" ? "gs_pilot_pickup=fixture" :
+    "gs_franchise_pickup=fixture&gs_p0_city=fixture&gs_offer_preview=fixture&gs_pickup_notice=fixture&gs_customer_data_requests=fixture";
+  url.hash = view?.startsWith("/") ? view : view ? "/workspace/"+view : "/";
+  await page.goto(url.href);
   return page;
 }
 
@@ -53,6 +57,28 @@ function orderCard(page) {
 }
 
 async function run(context) {
+  if (fixture.phase === "pilot-availability") {
+    const guest = await open(context,"/browse/village-origin",null,["check_pilot_pickup_availability"]);
+    await expect(guest.locator(".product-card").first()).toBeVisible();
+    await guest.getByRole("link",{name:"पिकअप क्षेत्र की जाँच"}).click();
+    const panel = guest.getByRole("region",{name:"पिकअप क्षेत्र की जाँच"});
+    const pin = panel.getByLabel("पिन कोड");
+    const checks = panel.getByRole("listitem");
+    const outside = "इस पिन कोड में अभी ऑर्डर नहीं ले रहे";
+    const ready = "परीक्षण में पात्र";
+    for (const [code,city,village] of [["456001",ready,outside],["456550",outside,ready],["462001",outside,outside]]) {
+      await pin.fill(code);
+      await panel.getByRole("button",{name:"क्षेत्र की जाँच करें"}).press("Enter");
+      await expect(checks.nth(0)).toHaveText(`शहर फ़्रेंचाइज़ पिकअप · ${city}`);
+      await expect(checks.nth(1)).toHaveText(`गाँव साथी सामान पिकअप · ${village}`);
+    }
+    await panel.getByRole("link",{name:"कैटलॉग देखें"}).click();
+    await expect(guest.locator(".product-card").first()).toBeVisible();
+    await guest.reload();
+    await expect(guest.locator(".product-card").first()).toBeVisible();
+    console.log("PASS: anonymous Chromium compares city and village test eligibility and returns to the open catalogue outside both PINs");
+    return;
+  }
   if (fixture.phase === "data-requests") {
     let token = fixture.buyerToken;
     const page = await open(context,"/help",() => token,["list_my_customer_data_requests","submit_my_customer_data_request"]);

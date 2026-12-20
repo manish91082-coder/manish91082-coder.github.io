@@ -77,7 +77,7 @@ async function run() {
     await expect(finance.locator("[data-cod-shift-totals]")).toContainText("₹38.50");
     await expect(finance.locator("[data-cod-shift-totals]")).toContainText("-₹9.50");
     await expect(finance.getByRole("status")).toContainText("समीक्षा बाकी है");
-    await finance.page().reload();
+    await finance.page().reload({waitUntil:"networkidle"});
     await finance.getByLabel("बंद शिफ्ट कोड").fill(shift);
     await finance.getByRole("button",{name:"बंद शिफ्ट देखें"}).press("Enter");
     await expect(finance.locator("[data-cod-shift-totals]")).toContainText("Synthetic cash count variance");

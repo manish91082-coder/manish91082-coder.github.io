@@ -1,5 +1,11 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Two-direction pilot availability rehearsal
+
+Rule #115 has a [disposable public read check](db/proposed/0100_pilot_pickup_availability.sql) at `#/pilot-pickup`. The exact PIN is matched separately for city-franchise pickup and Gaon Saathi supplies. An active test scope, currently qualified staff and site, reviewed offer and stock, open slot and remaining reviewed daily capacity are required. The check reuses the reviewed city handoff and exact pickup quote and the existing Gaon Saathi approval and listed-offer checks. Its only public results are the requested PIN, the two readiness booleans and an explicit closed-order flag. Browsing remains open without login, including outside approved test PINs.
+
+Restored PostgREST checks that empty scope, out-of-area PIN, missing city stock, used daily capacity, suspended village slots and a disabled scope report unavailable. It verifies unchanged orders, payments, stock reservations and the outbox. Restored Chromium opens the normal catalogue as a guest, checks both directions and returns to the catalogue from an outside PIN. The daily capacity result reflects the existing slot counters at read time. Atomic pilot-cap enforcement, approved hosted rollout and live operating evidence remain open.
+
 ### Customer data request intake
 
 Rule #114 has a [disposable intake](db/proposed/0099_customer_data_requests.sql) at `#/my-data-requests` for copy, correction and deletion requests. The existing authenticated test customer confirms the type and notice version. The RPC checks the current customer against the reviewed account, rejects active centre operator accounts including dual-role identities, and returns only the customer's receipt references and submitted status. Concurrent retries of one type share the same open request. Direct client table access is denied. The centre guidance at `#/centre-data-request-help` has no form or account data and points people without a phone to the Help Centre.

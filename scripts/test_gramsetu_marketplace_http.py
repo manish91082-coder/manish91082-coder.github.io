@@ -2364,6 +2364,75 @@ def exercise_customer_data_requests(db,rpc,secret,other_token,reviewer_token):
     return operator_token
 
 
+def exercise_pilot_pickup_availability(db,rpc,handoff,city_site,city_slot,city_lot):
+    village_offer,village_site = db.execute("""SELECT offer.id,approval.site_location_id
+      FROM marketplace.gaon_saathi_checkout_offers offer
+      JOIN marketplace.active_gaon_saathi_request_approvals approval ON approval.id=offer.request_approval_id
+      JOIN marketplace.gaon_saathi_sandbox_checkout_fees fee ON fee.offer_id=offer.id AND fee.enabled
+      JOIN marketplace.service_areas area ON area.id=approval.service_area_id
+      WHERE marketplace.lock_gaon_saathi_listed_offer(approval.id,offer.id,1) IS NOT NULL
+        AND marketplace.pilot_has_pickup_capacity(approval.site_location_id,statement_timestamp(),least(area.daily_capacity,100))
+        AND EXISTS (
+          SELECT 1 FROM marketplace.organisation_members member
+          JOIN LATERAL marketplace.eligible_gaon_saathi_request_sites(
+            approval.lgd_district_code,approval.request_kind,approval.item_code,member.user_id
+          ) works ON works.approval_id=approval.id
+          WHERE member.organisation_id=approval.organisation_id
+        )
+      ORDER BY offer.id LIMIT 1""").fetchone()
+    db.execute("""INSERT INTO marketplace.assisted_pickup_slots
+      (pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
+      VALUES (%s,statement_timestamp()-interval '5 seconds',statement_timestamp()+interval '6 minutes',4,4)""",(village_site,))
+    rpc_name = "check_pilot_pickup_availability"
+    def expected(pincode,city=False,village=False):
+        result = rpc(rpc_name,{"p_pincode":pincode})
+        assert result == {"pincode":pincode,"city_pickup":city,"village_supplies":village,"orders_open":False}, result
+    city_pin,village_pin,outside = "456001","456550","462001"
+    assert rpc(rpc_name,{"p_pincode":"000001"},expected_status=400)["code"] == "22023"
+    expected(city_pin)
+    before = db.execute("""SELECT (SELECT count(*) FROM marketplace.orders),
+      (SELECT count(*) FROM marketplace.payments),(SELECT count(*) FROM marketplace.stock_reservations),
+      (SELECT count(*) FROM marketplace.outbox_events)""").fetchone()
+    db.execute("""INSERT INTO marketplace.pilot_pickup_scopes
+      (pincode,journey,city_handoff_id,village_offer_id,enabled,starts_at,ends_at,reviewed_daily_limit)
+      VALUES (%s,'CITY',%s,NULL,true,now()-interval '1 hour',now()+interval '1 hour',100),
+             (%s,'VILLAGE',NULL,%s,true,now()-interval '1 hour',now()+interval '1 hour',100)""",
+      (city_pin,handoff,village_pin,village_offer))
+    expected(city_pin,city=True)
+    expected(village_pin,village=True)
+    expected(outside)
+    db.execute("UPDATE marketplace.inventory_lots SET quantity_available=0 WHERE id=%s",(city_lot,))
+    try:
+        expected(city_pin)
+    finally:
+        db.execute("UPDATE marketplace.inventory_lots SET quantity_available=1 WHERE id=%s",(city_lot,))
+    db.execute("UPDATE marketplace.pilot_pickup_scopes SET reviewed_daily_limit=1 WHERE pincode=%s",(city_pin,))
+    db.execute("UPDATE marketplace.assisted_pickup_slots SET remaining_capacity=capacity-1 WHERE id=%s",(city_slot,))
+    try:
+        expected(city_pin)
+        expected(village_pin,village=True)
+    finally:
+        db.execute("UPDATE marketplace.assisted_pickup_slots SET remaining_capacity=capacity WHERE id=%s",(city_slot,))
+        db.execute("UPDATE marketplace.pilot_pickup_scopes SET reviewed_daily_limit=100 WHERE pincode=%s",(city_pin,))
+    suspended = db.execute("""UPDATE marketplace.assisted_pickup_slots SET slot_status='SUSPENDED'
+      WHERE pickup_location_id=%s AND slot_status='OPEN' RETURNING id""",(village_site,)).fetchall()
+    try:
+        expected(village_pin)
+    finally:
+        db.execute("UPDATE marketplace.assisted_pickup_slots SET slot_status='OPEN' WHERE id=ANY(%s)",
+                   ([slot[0] for slot in suspended],))
+    db.execute("UPDATE marketplace.pilot_pickup_scopes SET enabled=false WHERE pincode=%s",(village_pin,))
+    try:
+        expected(village_pin)
+    finally:
+        db.execute("UPDATE marketplace.pilot_pickup_scopes SET enabled=true WHERE pincode=%s",(village_pin,))
+    assert db.execute("""SELECT (SELECT count(*) FROM marketplace.orders),
+      (SELECT count(*) FROM marketplace.payments),(SELECT count(*) FROM marketplace.stock_reservations),
+      (SELECT count(*) FROM marketplace.outbox_events)""").fetchone() == before
+    assert db.execute("SELECT pickup_location_id FROM marketplace.assisted_pickup_slots WHERE id=%s",(city_slot,)).fetchone() == (city_site,)
+    print("PASS: anonymous pilot availability respects exact PIN, city stock, daily capacity, village slots and pause without order or payment writes")
+
+
 def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,site,approval,seller_token,counter_token,reviewer_token):
     check_p0_checkout_schema(db)
     buyer,other = uuid4(),uuid4()
@@ -2411,6 +2480,10 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
         env.pop("PGRST_JWT_SECRET",None)
         script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/franchise-p0-restore.cjs"
         subprocess.run(["node",str(script)],env=env,check=True,timeout=90)
+
+    exercise_pilot_pickup_availability(db,rpc,handoff,site,slots[0],lot)
+    if frontend:
+        browser_pass("pilot-availability")
 
     applicants = {role:uuid4() for role in ("SELLER","FRANCHISE","DISTRIBUTOR")}
     db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s),(%s)',tuple(applicants.values()))
