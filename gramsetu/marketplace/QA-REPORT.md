@@ -1,5 +1,13 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Gaon Saathi repair booking
+
+The [disposable booking API](db/proposed/0085_gaon_saathi_repair_booking.sql) lists windows for the prepared site and date of the current accepted repair quote. The Hindi customer workspace asks separately for the centre, time and approved total. A confirmed appointment keeps fixed terms and a private reference. A conflicting or unavailable window creates no second booking and preserves the existing quote acceptance. Changes after booking, repair service execution, payment, reconciliation and hosted acceptance remain open.
+
+The restored PostgREST test restricts booking to the buyer, rejects withdrawn consent and superseded terms, injects a failure after capacity is allocated, and races two buyers for the last place. The surviving booking replays without consuming a second place. The losing buyer retains the accepted quote. Chromium on a mobile viewport reaches the revised-quote review, requires consent again after switching the slot, confirms it and restores the same receipt after reload. Separate desktop and mobile Chromium source tests cover the earlier Hindi assisted intake and stale-quote paths.
+
+The preceding commit `7307ff2dec184df0d523bd4681e77acfcbec1b7d` passed 312 Chromium and six WebKit checks in [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50635809979), and passed [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50635810023) and [Image Normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50635809987). Its [exact Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/CwCSEU2WaZFjxxZNXE9gXgub7eUx) was READY.
+
 ### Gaon Saathi written repair terms and revised price approval
 
 The [disposable repair quote RPCs](db/proposed/0084_gaon_saathi_repair_quotes.sql) reuse the existing assisted repair request, prepared site, operator assignment and buyer consent. The assigned operator provides work details, service date, validity date, total in INR and the inspection fee included in that total. Every revision has an immutable identifier and a reason. The existing Hindi workspace shows the earlier quoted and most recently accepted amounts as applicable. Only the request owner can accept the currently valid version with the reviewed total. Replays return the prior receipt without approving a later revision.

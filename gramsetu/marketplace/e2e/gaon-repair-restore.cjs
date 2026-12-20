@@ -17,7 +17,8 @@ async function open(context, actor, role, routeName) {
   const page = await context.newPage();
   const allowed = role === "operator"
     ? ["read_my_gaon_saathi_repair_quote","offer_gaon_saathi_repair_quote"]
-    : ["read_my_gaon_saathi_draft","read_my_gaon_saathi_repair_quote","accept_my_gaon_saathi_repair_quote"];
+    : ["read_my_gaon_saathi_draft","read_my_gaon_saathi_repair_quote","accept_my_gaon_saathi_repair_quote",
+       "read_my_gaon_saathi_repair_booking","book_my_gaon_saathi_repair"];
   await page.route("**/*", async route => {
     const url = new URL(route.request().url());
     if (url.origin !== base.origin) return route.abort();
@@ -69,7 +70,26 @@ async function main() {
     await repair.getByRole("button",{name:"इस भाव को मंज़ूरी दें"}).press("Enter");
     await expect(buyer.getByRole("status")).toContainText("भाव की मंज़ूरी दर्ज हुई");
     await expect(repair.getByRole("button",{name:"इस भाव को मंज़ूरी दें"})).toBeHidden();
-    console.log("PASS: restored Chromium repair quote and revised buyer consent through PostgREST");
+    await repair.getByRole("button",{name:"मरम्मत का समय देखें"}).press("Enter");
+    const booking = repair.locator("[data-gs-repair-booking]");
+    await expect(booking.getByRole("heading")).toBeFocused();
+    await expect(booking.getByText("मंज़ूर कुल ₹325.00।")).toBeVisible();
+    await booking.getByLabel("केंद्र और समय चुनें").selectOption({index:1});
+    await expect(booking.getByLabel(/मैंने केंद्र/)).not.toBeChecked();
+    await booking.getByLabel(/मैंने केंद्र/).check();
+    await booking.getByLabel("केंद्र और समय चुनें").selectOption({index:2});
+    await expect(booking.getByLabel(/मैंने केंद्र/)).not.toBeChecked();
+    await booking.getByLabel(/मैंने केंद्र/).check();
+    await booking.getByRole("button",{name:"मरम्मत का समय पक्का करें"}).press("Enter");
+    await expect(buyer.getByRole("status")).toContainText("मरम्मत का समय पक्का हुआ");
+    const reference = await booking.locator("[data-gs-repair-receipt]").innerText();
+    assert.match(reference,/बुकिंग कोड [0-9a-f-]{36}/);
+    await buyer.page().reload();
+    await buyer.getByLabel("अपना मसौदा कोड").fill(fixture.request);
+    await buyer.getByRole("button",{name:"अपना मसौदा खोलें"}).press("Enter");
+    await repair.getByRole("button",{name:"मरम्मत का समय देखें"}).press("Enter");
+    await expect(booking.locator("[data-gs-repair-receipt]")).toHaveText(reference);
+    console.log("PASS: restored Chromium repair quote, revised consent, separate booking and reload through PostgREST");
   } finally {
     await browser.close();
   }
