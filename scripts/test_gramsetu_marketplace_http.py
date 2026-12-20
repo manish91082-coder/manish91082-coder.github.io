@@ -920,6 +920,70 @@ def exercise_franchise_pickup_submission(db, rpc, secret):
     assert updated["grand_total"] == selected["total"] and updated["opens_at"] == selected["opens_at"].split("+")[0]
     print("PASS: restored PostgREST city pickup replacement is owner-scoped and retains the original slot on a stale option")
 
+    compare = "list_my_franchise_alternate_pickup_quotes"
+    assert rpc(compare, scope, expected_status=401)["code"] == "42501"
+    assert rpc(compare, scope, unrelated, expected_status=403)["code"] == "42501"
+    comparison = rpc(compare, scope, buyer_token)
+    assert comparison["options"] == []
+    assert comparison["current"]["opens_at"] == selected["opens_at"]
+    original = db.execute(counts, (lot, alternative)).fetchone()
+    site, = db.execute("""INSERT INTO marketplace.inventory_locations
+      (organisation_id,location_name,district,location_status)
+      SELECT site.organisation_id,'Synthetic alternate city counter',site.district,'ACTIVE'
+        FROM marketplace.partner_pickup_site_approvals pickup
+        JOIN marketplace.inventory_locations site ON site.id=pickup.pickup_location_id
+       WHERE pickup.id=%s RETURNING id""", (approval,)).fetchone()
+    alternate_approval, = db.execute("""INSERT INTO marketplace.partner_pickup_site_approvals
+      (seller_organisation_id,product_sku_id,pickup_location_id,pickup_partner_id,approval_status)
+      SELECT seller_organisation_id,product_sku_id,%s,pickup_partner_id,'VERIFIED'
+        FROM marketplace.partner_pickup_site_approvals WHERE id=%s RETURNING id""", (site,approval)).fetchone()
+    alternate_slot, = db.execute("""INSERT INTO marketplace.assisted_pickup_slots
+      (pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
+      VALUES (%s,clock_timestamp()-interval '2 seconds',clock_timestamp()+interval '4 minutes',1,1)
+      RETURNING id""", (site,)).fetchone()
+    alternate_lot, = db.execute("""INSERT INTO marketplace.inventory_lots
+      (organisation_id,product_sku_id,inventory_location_id,lot_code,quantity_received,quantity_available,lot_status,expires_on)
+      SELECT organisation_id,product_sku_id,%s,'FRANCHISE-ALT-QUOTE',2,2,'AVAILABLE',expires_on
+        FROM marketplace.inventory_lots WHERE id=%s RETURNING id""", (site,lot)).fetchone()
+    try:
+        db.execute("""INSERT INTO marketplace.franchise_sandbox_pickup_terms
+          (listing_id,pickup_approval_id,pickup_fee,tax_total,enabled)
+          SELECT listing_id,%s,pickup_fee+3,tax_total,true FROM marketplace.franchise_sandbox_pickup_terms
+           WHERE listing_id=%s AND pickup_approval_id=%s""", (alternate_approval,listing,approval))
+        assert rpc(compare, scope, buyer_token) == comparison
+        db.execute("""INSERT INTO marketplace.franchise_sandbox_pickup_counter_assignments
+          (pickup_approval_id,organisation_member_id)
+          SELECT %s,organisation_member_id FROM marketplace.franchise_sandbox_pickup_counter_assignments
+           WHERE pickup_approval_id=%s""", (alternate_approval,approval))
+        result = rpc(compare, scope, buyer_token)
+        assert result["current"] == comparison["current"]
+        other, = result["options"]
+        assert other["site"] == "Synthetic alternate city counter"
+        assert other["pickup_fee"] == result["current"]["pickup_fee"] + 3
+        assert other["total"] == result["current"]["total"] + 3
+        alternate_snapshot = db.execute(counts, (alternate_lot, alternate_slot)).fetchone()
+        assert alternate_snapshot[-2:] == (2,1)
+        db.execute("UPDATE marketplace.assisted_pickup_slots SET remaining_capacity=0 WHERE id=%s", (alternate_slot,))
+        assert rpc(compare, scope, buyer_token) == comparison
+        db.execute("UPDATE marketplace.assisted_pickup_slots SET remaining_capacity=1 WHERE id=%s", (alternate_slot,))
+        db.execute("UPDATE marketplace.inventory_lots SET quantity_available='NaN' WHERE id=%s", (alternate_lot,))
+        assert rpc(compare, scope, buyer_token) == comparison
+        db.execute("UPDATE marketplace.inventory_lots SET quantity_available=2 WHERE id=%s", (alternate_lot,))
+        assert rpc(compare, scope, buyer_token) == result
+        assert db.execute(counts, (alternate_lot, alternate_slot)).fetchone() == alternate_snapshot
+        assert db.execute(counts, (lot, alternative)).fetchone() == original
+        assert rpc("list_my_franchise_sandbox_pickup_orders", {}, buyer_token) == buyer_orders
+    finally:
+        db.execute("DELETE FROM marketplace.franchise_sandbox_pickup_counter_assignments WHERE pickup_approval_id=%s",
+                   (alternate_approval,))
+        db.execute("DELETE FROM marketplace.franchise_sandbox_pickup_terms WHERE pickup_approval_id=%s",
+                   (alternate_approval,))
+        db.execute("DELETE FROM marketplace.assisted_pickup_slots WHERE id=%s", (alternate_slot,))
+        db.execute("DELETE FROM marketplace.inventory_lots WHERE id=%s", (alternate_lot,))
+        db.execute("DELETE FROM marketplace.partner_pickup_site_approvals WHERE id=%s", (alternate_approval,))
+        db.execute("DELETE FROM marketplace.inventory_locations WHERE id=%s", (site,))
+    print("PASS: restored PostgREST city alternate centre quotes are buyer-only, current and preserve both bookings")
+
 
 def exercise_wholesale_quote_privacy(db, rpc, secret):
     request, buyer = db.execute("""SELECT rfq.id,customer.user_id

@@ -67,6 +67,7 @@ export function mountFranchiseOrdersFixture(panel) {
             status.focus();
           }
         });
+        addAlternateCentres(card, row);
         const button = document.createElement("button");
         button.type = "button";
         button.className = "gs-action";
@@ -84,6 +85,45 @@ export function mountFranchiseOrdersFixture(panel) {
     }
     list.replaceChildren(entries);
     if (!rows.length) status.textContent = "इस खाते में कोई परीक्षण ऑर्डर नहीं है।";
+  }
+
+  function addAlternateCentres(card, row) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "gs-action";
+    button.textContent = "दूसरे केंद्र के विकल्प देखें";
+    const section = document.createElement("section");
+    const details = (term, headingText) => {
+      const opens = Date.parse(term?.opens_at);
+      const closes = Date.parse(term?.closes_at);
+      if (typeof term?.site !== "string" || !term.site.trim() ||
+          typeof term.operator !== "string" || !term.operator.trim() || !(opens < closes) ||
+          term.currency !== "INR" || !Number.isFinite(term.pickup_fee) || term.pickup_fee < 0 ||
+          !Number.isFinite(term.total) || term.total < term.pickup_fee) {
+        throw new Error("Invalid pickup quote");
+      }
+      const heading = document.createElement("h5");
+      heading.textContent = headingText;
+      const summary = document.createElement("p");
+      summary.textContent = `${term.site} · संचालक ${term.operator} · ${formatPickupWindow(opens, closes)} · केंद्र शुल्क ${money.format(term.pickup_fee)} · कुल ${money.format(term.total)}`;
+      return [heading, summary];
+    };
+
+    button.addEventListener("click", () => run(async () => {
+      section.replaceChildren();
+      const terms = await rpc("list_my_franchise_alternate_pickup_quotes", {p_order_id: row.order_id});
+      if (!panel.isConnected) return "";
+      if (terms === null) return "इस ऑर्डर के लिए दूसरे केंद्र के विकल्प अब उपलब्ध नहीं हैं।";
+      if (!Array.isArray(terms.options) || terms.options.length > 20) throw new Error("Invalid pickup options");
+      const [heading, current] = details(terms.current, "मौजूदा बुकिंग");
+      const options = terms.options.flatMap(term => details(term, "दूसरे केंद्र की अनुमानित रकम"));
+      heading.tabIndex = -1;
+      section.append(heading, current, ...options);
+      heading.focus();
+      return options.length ? "अभी सिर्फ़ तुलना उपलब्ध है। आपकी बुकिंग जस की तस है।" :
+        "अभी कोई दूसरा केंद्र उपलब्ध नहीं है। आपकी बुकिंग जस की तस है।";
+    }, "केंद्र के विकल्प नहीं खुल सके। फिर कोशिश करें।"));
+    card.append(button, section);
   }
 
   function addReturnReview(card, row) {

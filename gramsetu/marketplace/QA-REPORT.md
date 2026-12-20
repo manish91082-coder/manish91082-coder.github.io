@@ -1,5 +1,11 @@
 ## Post-v2.2 Phase 2 contracts
 
+### City pickup comparison for another centre
+
+The disposable [comparison RPC](db/proposed/0080_franchise_alternate_pickup_quotes.sql) is buyer-scoped and uses the listing, SKU, quantity and seller from the original unpaid booking. It checks current approvals, operator assignment, lot eligibility and pickup capacity, then returns the booked and quoted centres, operators, windows, fees and totals. The existing city Orders test workspace offers keyboard access to this side-by-side comparison. An unavailable alternative clears the earlier quote and leaves the booking visible.
+
+Pinned PostgreSQL 17.12 and restored PostgREST passed signed-out and unrelated-identity denial, different fees, missing operator, a full slot and invalid destination stock. Before and after reads matched for both centres' stock and capacity and for existing order, payment and outbox counts. Eight targeted desktop and mobile-emulated Chromium checks passed across centre comparison, both same-centre pickup controls and cache rotation. Centre transfer, changed price confirmation, address updates and hosted acceptance remain open.
+
 ### Gaon Saathi same-centre pickup changes
 
 The buyer Orders workspace now shares the city pickup review control for [Gaon Saathi](db/proposed/0079_gaon_saathi_pickup_reschedule.sql). The customer explicitly confirms a new window at the same centre and price inside the current hold. Scope stays buyer-only. The API rejects new changes after a payment attempt, without an assigned active operator, or when the destination window is no longer valid. A successful change uses the original order, stock hold and proof and transfers only slot capacity. The UI rereads the current booking after a receipt, including an exact replay.

@@ -5096,6 +5096,7 @@ def main():
         db.execute((DB_FILES / "proposed" / "0053_franchise_sandbox_pickup_lifecycle.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0072_franchise_sandbox_pickup_reschedule.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0079_gaon_saathi_pickup_reschedule.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0080_franchise_alternate_pickup_quotes.sql").read_text(encoding="utf-8"))
         exercise_submitted_gaon_saathi_order_journey(db, connect)
         exercise_franchise_quote(db, connect)
         exercise_franchise_pickup_submission(db, connect)
