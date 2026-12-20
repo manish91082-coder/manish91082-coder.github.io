@@ -11,6 +11,7 @@ CREATE TABLE marketplace.gaon_saathi_assisted_drafts (
   operator_user_id uuid REFERENCES neon_auth."user"(id),
   quantity integer CHECK (quantity > 0),
   site_policy_version text,
+  prepared_site_id uuid REFERENCES marketplace.inventory_locations(id),
   consent_record_id uuid UNIQUE REFERENCES marketplace.consent_records(id),
   created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
   prepared_at timestamptz,
@@ -58,7 +59,8 @@ BEGIN
     SELECT eligibility.policy_version INTO v_policy_version
       FROM marketplace.eligible_gaon_saathi_request_sites(
         p_draft.lgd_district_code, p_draft.request_kind, p_draft.item_code, p_operator_id
-      ) eligibility WHERE eligibility.approval_id = p_draft.approval_id;
+      ) eligibility WHERE eligibility.approval_id = p_draft.approval_id
+        AND (p_draft.prepared_site_id IS NULL OR eligibility.site_location_id=p_draft.prepared_site_id);
   END IF;
   IF v_policy_version IS NULL THEN
     RAISE EXCEPTION 'gaon_saathi_draft_site_ineligible' USING ERRCODE = '55000';
@@ -138,6 +140,8 @@ BEGIN
   END IF;
   UPDATE marketplace.gaon_saathi_assisted_drafts
      SET operator_user_id = v_operator, quantity = p_quantity, site_policy_version = v_policy_version,
+         prepared_site_id = (SELECT site_location_id FROM marketplace.gaon_saathi_request_approvals
+                              WHERE id=v_draft.approval_id),
          prepared_at = clock_timestamp()
    WHERE id = v_draft.id;
   RETURN v_draft.id;

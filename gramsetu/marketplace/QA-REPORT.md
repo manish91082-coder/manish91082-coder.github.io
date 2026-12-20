@@ -1,5 +1,13 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Gaon Saathi written repair terms and revised price approval
+
+The [disposable repair quote RPCs](db/proposed/0084_gaon_saathi_repair_quotes.sql) reuse the existing assisted repair request, prepared site, operator assignment and buyer consent. The assigned operator provides work details, service date, validity date, total in INR and the inspection fee included in that total. Every revision has an immutable identifier and a reason. The existing Hindi workspace shows the earlier quoted and most recently accepted amounts as applicable. Only the request owner can accept the currently valid version with the reviewed total. Replays return the prior receipt without approving a later revision.
+
+Restored PostgREST tests enforce scope, consent withdrawal, revoked centre assignment, stale terms and concurrent exact acceptance. They compare order, payment, partner assignment, stock and outbox counts before and after. Chromium on a mobile viewport used the restored PostgREST service with separate synthetic operator and buyer sessions. It verified the first written quote, the revised amount, and a separate explicit buyer acceptance for each. Source-browser checks also cover removal of private details on account change. Inspection fulfilment, repair booking, service close, money and hosted acceptance remain open.
+
+The preceding Gaon Saathi pickup build `6d4a1f5bcaf7e00b8585bf9c914599feecb08269` passed 310 Chromium and 6 WebKit tests in [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50633477748), plus [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50633477662) and [Image Normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50633477648). The committed exact-origin Preview was READY at deployment `dpl_AJchvUP9CGVd7af76GchdvzfB8BJ`.
+
 ### Gaon Saathi replacement with destination-specific consent
 
 The [disposable replacement RPC](db/proposed/0083_gaon_saathi_alternate_pickup_replacement.sql) uses the existing assisted checkout confirmation and binds its order draft to the original pickup. It verifies that the destination has independently prepared terms and consent, and preserves the original district, item, quantity, seller and SKU. It allocates destination stock and capacity before releasing the old booking in one transaction, keeps both order IDs in immutable history and gives the buyer the new reference. A replacement-bound draft is refused by ordinary submission. Finance and Operations exclude the superseded order from active totals.

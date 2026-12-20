@@ -7180,3 +7180,63 @@ test("Gaon Saathi buyer only replaces a booking after reviewing a separately con
   await expect(panel.locator("[data-gs-lifecycle-details] > dl")).toContainText("नया केंद्र");
   expect(moves).toHaveLength(1);
 });
+
+test("Gaon Saathi repair shows both amounts and asks for new consent after a stale quote", async ({ page }) => {
+  const request = "aa1b2551-6831-49df-8fd2-a1f748206612";
+  const first = "aa4b2551-6831-49df-8fd2-a1f748206612";
+  const revised = "aa5b2551-6831-49df-8fd2-a1f748206612";
+  const quote = {id:first,revision:1,total_minor:25000,inspection_minor:5000,
+    service_on:"2026-12-20",valid_through:"2026-12-19",work_details:"साइकिल का ब्रेक ठीक करें",
+    revision_reason:"",previous_accepted_total_minor:null,previous_quoted_total_minor:null,accepted:false,can_accept:true};
+  let buyer = true;
+  const decisions = [];
+  await page.route("**/__assisted_intake_fixture__/*", async route => {
+    const endpoint = new URL(route.request().url()).pathname.split("/").at(-1);
+    const body = route.request().postDataJSON();
+    const respond = json => route.fulfill({json});
+    if (endpoint === "session") return respond({user_id:buyer ? "buyer" : "other",role:"customer"});
+    if (endpoint === "read_my_gaon_saathi_draft") return respond(buyer && body.p_draft_id === request ? [{
+      draft_id:request,lgd_district_code:"435",request_kind:"quote",item_code:"cycle-repair",
+      quantity:null,site_policy_version:"v1",draft_status:"CONSENT_RECORDED"
+    }] : []);
+    expect(body.p_request_id).toBe(request);
+    if (endpoint === "read_my_gaon_saathi_repair_quote") return respond({can_offer:false,quote});
+    expect(endpoint).toBe("accept_my_gaon_saathi_repair_quote");
+    expect(body.p_confirmed).toBe(true);
+    decisions.push(body);
+    if (body.p_quote_id === first) {
+      Object.assign(quote,{id:revised,revision:2,total_minor:32500,previous_quoted_total_minor:25000,
+        revision_reason:"ब्रेक के साथ केबल बदलना है"});
+      return route.fulfill({status:409,json:{code:"55000"}});
+    }
+    expect(body).toMatchObject({p_quote_id:revised,p_reviewed_total_minor:32500});
+    Object.assign(quote,{can_accept:false,accepted:true});
+    return respond(revised);
+  });
+  await page.goto("./?gs_assisted_intake=fixture#/workspace/customer/support");
+  const panel = page.locator("[data-gs-assisted-intake-fixture]");
+  await panel.getByLabel("अपना मसौदा कोड").fill(request);
+  await panel.getByRole("button",{name:"अपना मसौदा खोलें"}).press("Enter");
+  const repair = panel.locator("[data-gs-repair]");
+  await expect(repair.getByRole("heading")).toBeFocused();
+  await expect(repair.getByText("₹250.00",{exact:true})).toBeVisible();
+  const checkbox = repair.getByLabel(/मैंने इस भाव/);
+  const approve = repair.getByRole("button",{name:"इस भाव को मंज़ूरी दें"});
+  expect(decisions).toHaveLength(0);
+  await checkbox.check();
+  await approve.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("यह भाव बदल गया");
+  await expect(repair.getByText("₹250.00",{exact:true})).toBeVisible();
+  await expect(repair.getByText("₹325.00",{exact:true})).toBeVisible();
+  await expect(repair.getByText("ब्रेक के साथ केबल बदलना है")).toBeVisible();
+  await expect(checkbox).not.toBeChecked();
+  expect(decisions).toHaveLength(1);
+  await checkbox.check();
+  await approve.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("भाव की मंज़ूरी दर्ज हुई");
+  expect(decisions.map(item => item.p_reviewed_total_minor)).toEqual([25000,32500]);
+  await expect(approve).toBeHidden();
+  buyer = false;
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(repair).toBeHidden();
+});

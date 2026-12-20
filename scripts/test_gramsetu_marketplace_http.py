@@ -229,6 +229,125 @@ def exercise_assisted_intake(db, rpc, secret):
     print("PASS: PostgREST assisted draft, scoped review, explicit consent and replay with unchanged orders and outbox")
 
 
+def exercise_gaon_saathi_repair_quotes(db, rpc, secret, http_port, frontend):
+    approval, district, policy, operator, source_member, site = db.execute("""
+      SELECT approval.id,approval.lgd_district_code,approval.policy_version,member.user_id,member.id,approval.site_location_id
+        FROM marketplace.active_gaon_saathi_request_approvals approval
+        JOIN marketplace.gaon_saathi_operator_site_assignments scope ON scope.site_location_id=approval.site_location_id
+        JOIN marketplace.organisation_members member ON member.id=scope.organisation_member_id
+       WHERE approval.request_kind='quote' AND approval.item_code='cycle-repair'
+         AND member.membership_status='ACTIVE' AND scope.revoked_at IS NULL
+       ORDER BY member.id LIMIT 1
+    """).fetchone()
+    buyer, other = uuid4(), uuid4()
+    db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s),(%s)', (buyer,other))
+    buyer_token, operator_token, other_token = (access_token(actor,secret) for actor in (buyer,operator,other))
+    request_id = str(uuid4())
+    scope = {"p_request_id":request_id}
+    draft_scope = {"p_draft_id":request_id}
+    assert rpc("start_my_gaon_saathi_draft",{
+        **draft_scope,"p_approval_id":str(approval),"p_lgd_district_code":district,
+        "p_request_kind":"quote","p_item_code":"cycle-repair"
+    },buyer_token) == request_id
+    assert rpc("prepare_gaon_saathi_draft",{**draft_scope,"p_quantity":None},operator_token) == request_id
+    service, valid = db.execute("""SELECT ((clock_timestamp() AT TIME ZONE 'Asia/Kolkata')::date+3)::text,
+      ((clock_timestamp() AT TIME ZONE 'Asia/Kolkata')::date+1)::text""").fetchone()
+    offer = "offer_gaon_saathi_repair_quote"
+    accept = "accept_my_gaon_saathi_repair_quote"
+    read = "read_my_gaon_saathi_repair_quote"
+    proposed = {**scope,"p_quote_id":str(uuid4()),"p_total_minor":25000,"p_inspection_minor":5000,
+                "p_service_on":service,"p_valid_through":valid,
+                "p_work_details":"Synthetic cycle brake repair","p_revision_reason":""}
+    assert rpc(read,scope,expected_status=401)["code"] == "42501"
+    assert rpc(read,scope,other_token,expected_status=403)["code"] == "42501"
+    assert rpc(offer,proposed,buyer_token,expected_status=403)["code"] == "42501"
+    assert rpc(offer,proposed,operator_token,expected_status=500)["message"] == "gaon_saathi_repair_consent_required"
+    grant = rpc("consent_to_my_gaon_saathi_draft", {
+        **draft_scope,"p_reviewed_quantity":None,"p_reviewed_site_policy_version":policy,
+        "p_notice_version":"GRAMSETU-GAON-SAATHI-DRAFT-PRIVACY-1.0","p_customer_confirmed":True
+    },buyer_token)
+    counts = """SELECT (SELECT count(*) FROM marketplace.orders),(SELECT count(*) FROM marketplace.payments),
+      (SELECT count(*) FROM marketplace.partner_assignments),(SELECT count(*) FROM marketplace.outbox_events),
+      (SELECT count(*) FROM marketplace.stock_reservations)"""
+    before = db.execute(counts).fetchone()
+    assert rpc(read,scope,buyer_token) == {"can_offer":False,"quote":None}
+    assert rpc(read,scope,operator_token) == {"can_offer":True,"quote":None}
+    assert rpc(offer,dict(proposed,p_work_details="\t\n"),operator_token,expected_status=400)["code"] == "22023"
+    assert rpc(offer,dict(proposed,p_inspection_minor=25001),operator_token,expected_status=400)["code"] == "22023"
+    first = rpc(offer,proposed,operator_token)
+    assert rpc(offer,proposed,operator_token) == first
+    assert rpc(offer,dict(proposed,p_total_minor=26000),operator_token,expected_status=400)["message"] == \
+        "gaon_saathi_repair_conflicting_quote"
+
+    def decision(quote_id, total_minor):
+        return {**scope,"p_quote_id":quote_id,"p_reviewed_total_minor":total_minor,"p_confirmed":True}
+
+    first_choice = decision(first,25000)
+    assert rpc(accept,first_choice,operator_token,expected_status=403)["code"] == "42501"
+    assert rpc(accept,dict(first_choice,p_confirmed=False),buyer_token,expected_status=400)["code"] == "22023"
+    assert rpc(accept,dict(first_choice,p_reviewed_total_minor=1),buyer_token,expected_status=400)["code"] == "22023"
+    second_offer = dict(proposed,p_quote_id=str(uuid4()),p_total_minor=27500,p_revision_reason="Synthetic part added")
+    assert rpc(offer,dict(second_offer,p_revision_reason="\t"),operator_token,expected_status=400)["message"] == \
+        "gaon_saathi_repair_revision_reason_required"
+    second = rpc(offer,second_offer,operator_token)
+    assert rpc(accept,first_choice,buyer_token,expected_status=500)["message"] == "gaon_saathi_repair_quote_changed"
+    shown = rpc(read,scope,buyer_token)["quote"]
+    assert shown["previous_quoted_total_minor"] == 25000 and shown["previous_accepted_total_minor"] is None
+    assert shown["can_accept"] and shown["total_minor"] == 27500
+    assert not {"operator_user_id","buyer_user_id","request_id"} & shown.keys()
+    second_choice = decision(second,27500)
+    ready = Barrier(2)
+    def confirm():
+        ready.wait(timeout=5)
+        return rpc(accept,second_choice,buyer_token)
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        calls = [workers.submit(confirm) for _ in range(2)]
+        assert [call.result(timeout=15) for call in calls] == [second,second]
+    third = rpc(offer,dict(second_offer,p_quote_id=str(uuid4()),p_total_minor=30000,
+                           p_revision_reason="Synthetic housing damage"),operator_token)
+    shown = rpc(read,scope,buyer_token)["quote"]
+    assert shown["id"] == third and not shown["accepted"] and shown["can_accept"]
+    assert shown["previous_accepted_total_minor"] == 27500
+    assert rpc(accept,second_choice,buyer_token) == second
+    assert not rpc(read,scope,buyer_token)["quote"]["accepted"]
+
+    for disable, restore, field, message in (
+        ("UPDATE marketplace.consent_records SET consent_state='WITHDRAWN' WHERE id=%s",
+         "UPDATE marketplace.consent_records SET consent_state='GRANTED' WHERE id=%s",
+         (grant,),"gaon_saathi_repair_consent_required"),
+        ("UPDATE marketplace.gaon_saathi_operator_site_assignments SET revoked_at=clock_timestamp() WHERE site_location_id=%s AND organisation_member_id=%s",
+         "UPDATE marketplace.gaon_saathi_operator_site_assignments SET revoked_at=NULL WHERE site_location_id=%s AND organisation_member_id=%s",
+         (site,source_member),"gaon_saathi_draft_site_ineligible"),
+    ):
+        db.execute(disable,field)
+        try:
+            assert not rpc(read,scope,buyer_token)["quote"]["can_accept"]
+            assert rpc(read,scope,operator_token,expected_status=403)["code"] == "42501"
+            assert rpc(accept,decision(third,30000),buyer_token,expected_status=500)["message"] == message
+        finally:
+            db.execute(restore,field)
+    assert rpc(accept,decision(third,30000),buyer_token) == third
+    expected_acceptances = 2
+    if frontend:
+        env = dict(os.environ, GRAMSETU_BROWSER_FRONTEND=frontend,
+                   GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
+                   GRAMSETU_REPAIR_BROWSER_FIXTURE=json.dumps({
+                       "request":request_id,"service":service,"valid":valid,
+                       "buyer":{"id":str(buyer),"token":access_token(buyer,secret)},
+                       "operator":{"id":str(operator),"token":access_token(operator,secret)}
+                   }))
+        env.pop("PGRST_JWT_SECRET", None)
+        script = Path(__file__).resolve().parents[1] / "gramsetu" / "marketplace" / "e2e" / "gaon-repair-restore.cjs"
+        subprocess.run(["node",str(script)],env=env,check=True,timeout=90)
+        assert rpc(read,scope,buyer_token)["quote"]["accepted"]
+        expected_acceptances += 1
+    assert db.execute("""SELECT count(*) FROM marketplace.gaon_saathi_repair_quote_acceptances accepted
+        JOIN marketplace.gaon_saathi_repair_quotes quote ON quote.id=accepted.quote_id WHERE quote.request_id=%s""",
+                      (request_id,)).fetchone() == (expected_acceptances,)
+    assert db.execute(counts).fetchone() == before
+    print("PASS: restored Gaon Saathi repair written terms enforce site and buyer scope, fresh price approval and exact replay without bookings or payment")
+
+
 def exercise_listing_draft(db, rpc, secret):
     location, family, author, reviewer = db.execute("""
         SELECT draft.location_id, draft.catalogue_family_id, revision.author_user_id, review.reviewer_user_id
@@ -2212,6 +2331,7 @@ def main():
         exercise_wholesale_buyer_intake(db, rpc, secret)
         exercise_franchise_centre_replacement(db, rpc, secret, city_booking)
         exercise_gaon_saathi_alternate_pickup(db, rpc, secret, args.http_port, args.browser_frontend)
+        exercise_gaon_saathi_repair_quotes(db, rpc, secret, args.http_port, args.browser_frontend)
 
     if args.read_load_evidence:
         evidence = {

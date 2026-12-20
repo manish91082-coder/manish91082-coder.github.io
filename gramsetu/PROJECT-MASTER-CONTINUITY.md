@@ -4,6 +4,10 @@ The v2.2 scope extends the specialist image and marketplace staging work into a 
 
 Reconciled baseline: draft [PR #47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) at `31e8070e4020a15d93f54d708ed1894b3b28f6c7`, main at `1839676b3c22fd730c07df63256f8748e64b4bed`. Exact-head [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874841) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874834) succeeded. [Vercel Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/7PndjpSXJVqKh9CTSkAKcs4WogCQ) was READY for that SHA. These checks establish the prior baseline. Subsequent changes require verification against the new build.
 
+### Gaon Saathi repair quote checkpoint
+
+The existing Gaon Saathi assisted workspace has a disposable repair quote path. An assigned operator issues written terms after the request owner grants review consent. The owner sees the original and revised totals, inspection fee, work details, reason and dates. Acceptance applies only to the reviewed version and does not authorize a booking, collection or service start. Repair fulfilment, rental, service close, reconciliation and hosted acceptance remain open. [QA evidence](marketplace/QA-REPORT.md#gaon-saathi-written-repair-terms-and-revised-price-approval)
+
 ### Post-v2.2 Phase 1 evidence
 
 The [requirements-to-evidence mapping](marketplace/REQUIREMENTS-EVIDENCE.md) separates 117 approved decisions, 57 benchmark suggestions and 47 original dashboard routes. Rule #67 now exposes four large home tasks and a separate persistent shortcut set on desktop and mobile. Rules #90 and #85 remain open for atomic replacement of pickup reservations and seller-isolated wholesale quotes.

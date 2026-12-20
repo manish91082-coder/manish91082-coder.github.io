@@ -1,3 +1,4 @@
+import { mountRepairQuoteFixture } from "./repair-quote-fixture.js";
 import { mountAssistedCheckoutFixture } from "./assisted-checkout-fixture.js";
 import { requestOptions } from "./assisted-request.js";
 import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
@@ -88,7 +89,9 @@ export function mountAssistedIntakeFixture(host, role, districtCode, districtNam
             <input id="gs-intake-quantity" name="quantity" type="number" min="1" max="2147483647" step="1" inputmode="numeric"></div>
         </div>
         <div class="gs-action-row"><button class="gs-action primary" type="submit">ग्राहक की समीक्षा के लिए रखें</button></div>
-      </form>`;
+      </form>
+      <button class="gs-action" type="button" data-gs-open-repair>मरम्मत का भाव खोलें</button>
+      <section data-gs-repair hidden></section>`;
     bindItemOptions();
     const approvalResult = controls.querySelector("[data-gs-approval-result]");
     controls.querySelector("[data-gs-eligibility-form]").addEventListener("change", () => {
@@ -105,6 +108,12 @@ export function mountAssistedIntakeFixture(host, role, districtCode, districtNam
       approvalResult.textContent = codes.length ? `केंद्र अनुमति कोड: ${codes.join(", ")}` : "";
       return codes.length ? "नमूना पात्रता मिली।" : "इस विकल्प के लिए कोई स्वीकृत केंद्र नहीं मिला।";
     });
+    const repair = mountRepairQuoteFixture(controls.querySelector("[data-gs-repair]"),{isOperator,rpc,run,uuidPattern});
+    repair.reset();
+    const repairLookup = controls.querySelector("#gs-intake-draft-id");
+    repairLookup.addEventListener("input",repair.reset);
+    controls.querySelector("[data-gs-open-repair]").addEventListener("click",() =>
+      run(() => repair.show(repairLookup.value.trim())));
     bindForm("[data-gs-prepare-form]", async fields => {
       const quantity = fields.get("quantity");
       await rpc("prepare_gaon_saathi_draft", {
@@ -138,18 +147,25 @@ export function mountAssistedIntakeFixture(host, role, districtCode, districtNam
           <div class="gs-action-row"><button class="gs-action primary" type="submit">मेरी सहमति दर्ज करें</button></div>
         </form>
       </section>
-      <section aria-labelledby="gs-checkout-heading" data-gs-assisted-checkout hidden></section>`;
+      <section aria-labelledby="gs-checkout-heading" data-gs-assisted-checkout hidden></section>
+      <section data-gs-repair hidden></section>`;
     bindItemOptions();
     const lookup = controls.querySelector("#gs-intake-lookup");
     const review = controls.querySelector("[data-gs-intake-review]");
     const consentForm = controls.querySelector("[data-gs-consent-form]");
     const summary = controls.querySelector("[data-gs-intake-summary]");
     const checkout = mountAssistedCheckoutFixture(controls.querySelector("[data-gs-assisted-checkout]"), { rpc, run, uuidPattern });
+    const repair = mountRepairQuoteFixture(controls.querySelector("[data-gs-repair]"),{isOperator,rpc,run,uuidPattern});
+    const showConsented = async draft => {
+      if (draft.request_kind === "quote") await repair.show(draft.draft_id);
+      else checkout.show(draft);
+    };
     let reviewedDraft = null;
     let startAttempt = null;
     function resetReview() {
       reviewedDraft = null;
       checkout.reset();
+      repair.reset();
       review.hidden = true;
       summary.textContent = "";
       consentForm.reset();
@@ -183,7 +199,7 @@ export function mountAssistedIntakeFixture(host, role, districtCode, districtNam
       if (!draft || draft.draft_id !== id) return "इस खाते में यह मसौदा नहीं मिला।";
       if (draft.lgd_district_code !== districtCode) return "इस मसौदे का जिला बदलकर फिर खोलें।";
       if (draft.draft_status === "CONSENT_RECORDED") {
-        checkout.show(draft);
+        await showConsented(draft);
         return "इस मसौदे की सहमति दर्ज है।";
       }
       if (draft.draft_status !== "READY_FOR_REVIEW") return "केंद्र पर मसौदे की तैयारी बाकी है।";
@@ -226,7 +242,7 @@ export function mountAssistedIntakeFixture(host, role, districtCode, districtNam
       }
       if (!host.isConnected || reviewedDraft !== draft) return "";
       resetReview();
-      if (host.isConnected && lookup.value === draft.draft_id) checkout.show(draft);
+      if (host.isConnected && lookup.value === draft.draft_id) await showConsented(draft);
       return "सहमति दर्ज हुई। कोई अनुरोध नहीं भेजा गया।";
     });
   }
