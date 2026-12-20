@@ -440,6 +440,8 @@ function render(){
  else if(p==="/franchise")c=franchise();
  else if(p==="/join")c=joinPage();
  else if(p==="/workspaces")c=workspaces();
+ else if(p==="/workspace/distributor/overview" && p0IntakeEnabled(p))
+  c='<div class="page-shell">'+header("GRAMSETU","वितरक का परीक्षण कार्यक्षेत्र","अपनी आवेदन पावती और आवंटित काम देखें।")+'</div>';
  else if(p.startsWith("/workspace/"))c=workspace(r);
  else if(p.startsWith("/apply/"))c=applyPage(r);
  else if(p==="/ai")c=aiPage();
@@ -447,7 +449,7 @@ function render(){
  else if(p==="/about")c=infoPage("about");
  else if(p==="/policies")c=infoPage("policies");
  else c=notFound();
- shell(c,p);void renderP0CityCatalogue(p);if(p.startsWith("/apply/"))void renderP0RoleIntake(p);window.scrollTo({top:0,behavior:"instant"});
+ shell(c,p);void renderP0CityCatalogue(p);if(p.startsWith("/apply/") || p==="/workspace/distributor/overview")void renderP0RoleIntake(p);window.scrollTo({top:0,behavior:"instant"});
 }
 function setDistrict(v){if(!v)return;S.district=v;localStorage.setItem("gs-district",v);render();toast(v+" का visual theme चुना गया। यह delivery availability नहीं है।")}
 function speak(text){if(!("speechSynthesis"in window)){toast("इस browser में voice output नहीं है।");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="hi-IN";u.rate=.94;speechSynthesis.speak(u)}

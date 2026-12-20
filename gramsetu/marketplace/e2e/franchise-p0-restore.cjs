@@ -67,18 +67,15 @@ async function run(context) {
         await panel.getByLabel("मैं परीक्षण समझौते की शर्तें स्वीकार करता/करती हूँ।").check();
         await panel.getByRole("button",{name:"परीक्षण समझौता स्वीकार करें"}).press("Enter");
         await expect(panel.getByText("परीक्षण शर्तें स्वीकार की गईं",{exact:true})).toBeVisible();
-      } else if (role === "DISTRIBUTOR") {
-        await expect(panel.getByText("वितरक का काम · अभी कोई काम नहीं।")).toBeVisible();
       }
       await applicant.reload();
       await expect(panel.getByRole("heading",{name:documents[role]})).toBeVisible();
-      if (role !== "DISTRIBUTOR") {
-        await panel.getByRole("link",{name:"अपना कार्यक्षेत्र देखें"}).click();
-        await expect(applicant).toHaveURL(/workspace\/(seller\/orders|franchise\/operations)$/);
-        await expect(panel.getByRole("heading",{name:documents[role]})).toBeVisible();
-        await applicant.reload();
-        await expect(panel.getByRole("heading",{name:documents[role]})).toBeVisible();
-      }
+      await panel.getByRole("link",{name:"अपना कार्यक्षेत्र देखें"}).click();
+      await expect(applicant).toHaveURL(/workspace\/(seller\/orders|franchise\/operations|distributor\/overview)$/);
+      await expect(panel.getByRole("heading",{name:documents[role]})).toBeVisible();
+      await applicant.reload();
+      await expect(panel.getByRole("heading",{name:documents[role]})).toBeVisible();
+      if (role === "DISTRIBUTOR") await expect(panel.getByText("वितरक का काम · अभी कोई काम नहीं।")).toBeVisible();
       await applicant.close();
     }
     console.log("PASS: P0 Chromium submits the separate role applications and reloads the owner-scoped test documents");
@@ -137,6 +134,31 @@ async function run(context) {
   }
 
   const buyerRead = ["read_my_franchise_p0_buyer","list_my_franchise_p0_orders"];
+  if (fixture.phase === "decline") {
+    const seller = await open(context,"seller/orders",fixture.sellerToken,
+      ["read_my_franchise_p0_intake","list_franchise_sandbox_return_work","list_franchise_p0_seller_queue",
+        "read_franchise_p0_seller_work","decide_franchise_p0_order"]);
+    const panel = await openWork(seller);
+    await panel.getByRole("button",{name:"परीक्षण ऑर्डर अस्वीकार करें"}).press("Enter");
+    await expect(panel.locator("[data-work-summary]")).toContainText("विक्रेता ने अस्वीकार किया");
+    await seller.reload();
+    await openWork(seller);
+    await expect(panel.locator("[data-work-summary]")).toContainText("विक्रेता ने अस्वीकार किया");
+    console.log("PASS: P0 Chromium declines the unpaid order and reloads the seller decision");
+    return;
+  }
+  if (fixture.phase === "cancel") {
+    const buyer = await open(context,"customer/orders",fixture.cancelToken,
+      [...buyerRead,"decide_franchise_p0_order"],fixture.cancelActor);
+    const card = orderCard(buyer);
+    await card.getByLabel("मैं यह बिना भुगतान वाला परीक्षण ऑर्डर रद्द करना चाहता/चाहती हूँ।").check();
+    await card.getByRole("button",{name:"परीक्षण ऑर्डर रद्द करें"}).press("Enter");
+    await expect(card.getByText("ऑर्डर रद्द",{exact:true})).toBeVisible();
+    await buyer.reload();
+    await expect(card.getByText("ऑर्डर रद्द",{exact:true})).toBeVisible();
+    console.log("PASS: P0 Chromium cancels the unpaid order and reloads its terminal state");
+    return;
+  }
   if (fixture.phase === "accept") {
     const seller = await open(context,"seller/orders",fixture.sellerToken,
       ["read_my_franchise_p0_intake","list_franchise_sandbox_return_work","list_franchise_p0_seller_queue","read_franchise_p0_seller_work","decide_franchise_p0_order"]);

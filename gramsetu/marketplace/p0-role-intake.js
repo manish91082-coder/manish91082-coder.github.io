@@ -8,7 +8,8 @@ const roles = {
   "/workspace/seller/orders":"SELLER",
   "/apply/franchise":"FRANCHISE",
   "/workspace/franchise/operations":"FRANCHISE",
-  "/apply/distributor":"DISTRIBUTOR"
+  "/apply/distributor":"DISTRIBUTOR",
+  "/workspace/distributor/overview":"DISTRIBUTOR"
 };
 const titles = { SELLER:"परीक्षण विक्रेता आवेदन",FRANCHISE:"परीक्षण शहर फ़्रेंचाइज़ आवेदन",DISTRIBUTOR:"परीक्षण वितरक आवेदन" };
 const sellerTerms = {
@@ -16,7 +17,7 @@ const sellerTerms = {
   text:"यह परीक्षण समझौता है। इससे दुकान, बिक्री, वसूली, भुगतान या कानूनी अधिकार सक्रिय नहीं होता। परीक्षण ऑर्डर से पहले मात्रा और पिकअप समय जाँचें।"
 };
 const rpc = (name,args = {}) => callFixtureRpc(flag,"__franchise_pickup_fixture__",name,args);
-const routes = { SELLER:"#/workspace/seller/orders",FRANCHISE:"#/workspace/franchise/operations" };
+const routes = { SELLER:"#/workspace/seller/orders",FRANCHISE:"#/workspace/franchise/operations",DISTRIBUTOR:"#/workspace/distributor/overview" };
 
 export function p0IntakeEnabled(path) {
   return fixtureEnabled(flag) && Object.hasOwn(roles,path);
@@ -44,7 +45,7 @@ export async function renderP0RoleIntake(path, target = document.querySelector("
   let userId;
   let intakeId;
   let busy = false;
-  if (role === "DISTRIBUTOR") {
+  if (role === "DISTRIBUTOR" && path.startsWith("/workspace/")) {
     const work = document.createElement("p");
     work.textContent = "वितरक का काम · अभी कोई काम नहीं।";
     panel.append(work);

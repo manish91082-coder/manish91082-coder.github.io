@@ -2337,6 +2337,8 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
     assert rpc(decide,dict(scope,p_decision="CANCEL"),other_token,expected_status=403)["code"] == "42501"
 
     # Release the first test hold via the actual seller decline, then race for the last unit.
+    if frontend:
+        browser_pass("decline",order=order)
     assert rpc(decide,dict(scope,p_decision="DECLINE"),seller_token) == order
     assert rpc(decide,dict(scope,p_decision="DECLINE"),seller_token) == order
     quote_before, = db.execute("""SELECT reviewed_quote FROM marketplace.franchise_sandbox_pickup_submissions
@@ -2361,6 +2363,8 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
     assert db.execute("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",(slots[loser],)).fetchone() == (3,)
     winner_token = (buyer_token,other_token)[winner]
     cancel = {"p_order_id":results[winner],"p_decision":"CANCEL"}
+    if frontend:
+        browser_pass("cancel",order=results[winner],cancelToken=winner_token,cancelActor=str((buyer,other)[winner]))
     assert rpc(decide,cancel,winner_token) == results[winner]
     assert rpc(decide,cancel,winner_token) == results[winner]
     assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s",(lot,)).fetchone() == (1,)
@@ -2402,6 +2406,7 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
     assert rpc(receipt,ref,other_token) is None
     assert rpc(receipt,ref,counter_token) is None
     print("PASS: P0 new buyer terms, seller approval, one-unit race, decline/cancel restoration, and owner-only city receipt")
+    print(f"P0 disposable evidence: handed-over order {complete_order}; declined order {order}; cancelled order {results[winner]}")
 
 
 
