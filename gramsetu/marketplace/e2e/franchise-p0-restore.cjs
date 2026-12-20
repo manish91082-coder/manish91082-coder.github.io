@@ -36,7 +36,7 @@ async function open(context,view,token,allowed,actorId = fixture.buyerId) {
     });
     return route.fulfill({status:response.status,contentType:"application/json",body:await response.text()});
   });
-  await page.goto(new URL("?gs_franchise_pickup=fixture&gs_p0_city=fixture&gs_offer_preview=fixture&gs_pickup_notice=fixture#"+(view?.startsWith("/") ? view : view ? "/workspace/"+view : "/"),base).href);
+  await page.goto(new URL("?gs_franchise_pickup=fixture&gs_p0_city=fixture&gs_offer_preview=fixture&gs_pickup_notice=fixture&gs_customer_data_requests=fixture#"+(view?.startsWith("/") ? view : view ? "/workspace/"+view : "/"),base).href);
   return page;
 }
 
@@ -53,6 +53,51 @@ function orderCard(page) {
 }
 
 async function run(context) {
+  if (fixture.phase === "data-requests") {
+    let token = fixture.buyerToken;
+    const page = await open(context,"/help",() => token,["list_my_customer_data_requests","submit_my_customer_data_request"]);
+    await page.getByRole("link",{name:"मेरे डेटा के अनुरोध"}).click();
+    const panel = page.getByRole("region",{name:"मेरे परीक्षण डेटा अनुरोध"});
+    const kind = panel.getByLabel("अनुरोध का प्रकार");
+    const confirmation = panel.getByRole("checkbox");
+    const submit = panel.getByRole("button",{name:"परीक्षण अनुरोध भेजें"});
+    const receipts = panel.getByRole("listitem");
+    await expect(panel.getByRole("status")).toHaveText("आपका कोई अनुरोध दर्ज नहीं है।");
+    for (const [index,[value,label]] of [
+      ["COPY","डेटा की कॉपी"],["CORRECTION","डेटा में सुधार"],["DELETION","डेटा हटाने का अनुरोध"]
+    ].entries()) {
+      await kind.selectOption(value);
+      await confirmation.check();
+      await submit.press("Enter");
+      await expect(receipts).toHaveCount(index+1);
+      await expect(receipts.filter({hasText:label})).toContainText("अनुरोध मिला");
+    }
+    const saved = await receipts.allTextContents();
+    await page.reload();
+    await expect(receipts).toHaveText(saved);
+
+    token = fixture.nextCustomerToken;
+    await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(panel.getByRole("status")).toHaveText("आपका कोई अनुरोध दर्ज नहीं है।");
+    await expect(receipts).toHaveCount(0);
+    token = null;
+    await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(panel.getByRole("status")).toContainText("अपना ग्राहक खाता जाँचें");
+    await expect(submit).toBeDisabled();
+
+    const centre = await open(context,"/help",fixture.privacyOperatorToken,["list_my_customer_data_requests"]);
+    await centre.getByRole("link",{name:"केंद्र पर डेटा अनुरोध की मदद"}).click();
+    await expect(centre.getByRole("heading",{name:"साझा केंद्र पर सुरक्षित मदद"})).toBeVisible();
+    await expect(centre.getByText(/अपना फ़ोन उपलब्ध नहीं है/)).toBeVisible();
+    await expect(centre.getByRole("button",{name:"परीक्षण अनुरोध भेजें"})).toHaveCount(0);
+    await centre.getByRole("link",{name:"सहायता केंद्र खोलें"}).click();
+    await centre.getByRole("link",{name:"मेरे डेटा के अनुरोध"}).click();
+    await expect(centre.getByRole("status").filter({hasText:"अपना ग्राहक खाता जाँचें"})).toBeVisible();
+    await expect(centre.getByRole("button",{name:"परीक्षण अनुरोध भेजें"})).toBeDisabled();
+    await expect(centre.locator("[data-request-receipts] li")).toHaveCount(0);
+    console.log("PASS: restored Chromium files and reloads all three owner-only privacy receipts, with shared browser and centre guidance isolation");
+    return;
+  }
   if (fixture.phase === "notice-privacy") {
     let activeToken = fixture.noticeToken;
     const page = await open(context,"/help",() => activeToken,["preview_my_pickup_notice"]);

@@ -1,5 +1,11 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Customer data request intake
+
+Rule #114 has a [disposable intake](db/proposed/0099_customer_data_requests.sql) at `#/my-data-requests` for copy, correction and deletion requests. The existing authenticated test customer confirms the type and notice version. The RPC checks the current customer against the reviewed account, rejects active centre operator accounts including dual-role identities, and returns only the customer's receipt references and submitted status. Concurrent retries of one type share the same open request. Direct client table access is denied. The centre guidance at `#/centre-data-request-help` has no form or account data and points people without a phone to the Help Centre.
+
+Restored PostgREST verifies anonymous and operator denial, account binding, notice and confirmation, cross-customer isolation, concurrent duplicate prevention and all three receipt types. The restored browser submits all three through Help, reloads the receipts, clears them on account change and sign-out, and verifies that the centre route has no controls. Record fulfilment, verified recovery without a phone, retention decisions and a protected hosted acceptance pass remain open.
+
 ### On-device Hindi speech boundary
 
 Rule #113 has a verified boundary for marketplace search, read-aloud and the existing registration voice input. The shared speech module requires an installed Hindi pack and explicitly sets and verifies `processLocally` before it starts recording. Read-aloud selects only a browser-reported `localService` Hindi voice. A missing local capability leaves typed search, keyboard navigation and visible text available. A route or account change discards a pending voice search and cancels ongoing speech. This work retains the existing same-origin registration OCR assets and requires a user's review before recognized text is put into the draft.

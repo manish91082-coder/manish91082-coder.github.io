@@ -2314,6 +2314,56 @@ def exercise_private_pickup_notice(rpc,buyer,buyer_token,other_token,reviewer_to
     print("PASS: pickup notice defaults to generic text and rejects stale consent, another customer and anonymous access")
 
 
+def exercise_customer_data_requests(db,rpc,secret,other_token,reviewer_token):
+    reader = "list_my_customer_data_requests"
+    writer = "submit_my_customer_data_request"
+    actor,operator = uuid4(),uuid4()
+    db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s)',(actor,operator))
+    token,operator_token = (access_token(user,secret) for user in (actor,operator))
+    for identity in (token,operator_token):
+        rpc("register_my_franchise_p0_buyer",{"p_version":"P0-BUYER-1","p_confirmed":True},identity)
+    centre_org,centre_site = db.execute("""SELECT member.organisation_id,assignment.site_location_id
+      FROM marketplace.gaon_saathi_operator_site_assignments assignment
+      JOIN marketplace.organisation_members member ON member.id=assignment.organisation_member_id
+      WHERE assignment.revoked_at IS NULL ORDER BY assignment.site_location_id LIMIT 1""").fetchone()
+    membership, = db.execute("""INSERT INTO marketplace.organisation_members(organisation_id,user_id,member_role,membership_status)
+      VALUES (%s,%s,'PARTNER_OPERATOR','ACTIVE') RETURNING id""",(centre_org,operator)).fetchone()
+    args = {"p_kind":"COPY","p_notice_version":"GRAMSETU-DATA-REQUEST-1.0",
+            "p_confirmed":True,"p_expected_actor":str(actor)}
+    assert rpc(reader,{},expected_status=401)["code"] == "42501"
+    assert rpc(reader,{},operator_token,expected_status=403)["code"] == "42501"
+    assert rpc(reader,{},reviewer_token,expected_status=403)["code"] == "42501"
+    assert rpc(writer,dict(args,p_expected_actor=str(operator)),operator_token,expected_status=403)["code"] == "42501"
+    db.execute("""INSERT INTO marketplace.gaon_saathi_operator_site_assignments(site_location_id,organisation_member_id)
+      VALUES (%s,%s)""",(centre_site,membership))
+    for role in ("ADMIN","OWNER"):
+        db.execute("UPDATE marketplace.organisation_members SET member_role=%s WHERE id=%s",(role,membership))
+        assert rpc(reader,{},operator_token,expected_status=403)["code"] == "42501"
+        assert rpc(writer,dict(args,p_expected_actor=str(operator)),operator_token,expected_status=403)["code"] == "42501"
+    assert rpc(writer,args,other_token,expected_status=403)["message"] == "customer_data_request_account_changed"
+    assert rpc(writer,dict(args,p_confirmed=False),token,expected_status=400)["code"] == "22023"
+    assert rpc(writer,dict(args,p_notice_version="stale"),token,expected_status=400)["code"] == "22023"
+    assert rpc(writer,dict(args,p_kind="EXPORT_ALL"),token,expected_status=400)["code"] == "22023"
+    assert rpc(reader,{},token) == {"actor_id":str(actor),"receipts":[]}
+    barrier = Barrier(2)
+    def submit_copy(_):
+        barrier.wait(timeout=5)
+        return rpc(writer,args,token)
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        copy_a,copy_b = workers.map(submit_copy,range(2))
+    assert copy_a == copy_b and len(copy_a["receipts"]) == 1
+    for kind in ("CORRECTION","DELETION"):
+        rpc(writer,dict(args,p_kind=kind),token)
+    choices = rpc(reader,{},token)["receipts"]
+    assert {row["kind"] for row in choices} == {"COPY","CORRECTION","DELETION"}
+    assert all(set(row) == {"id","kind","status","submitted_at"} and row["status"] == "SUBMITTED" for row in choices)
+    assert rpc(reader,{},other_token)["receipts"] == []
+    assert db.execute("SELECT has_table_privilege('authenticated','marketplace.customer_data_requests','SELECT, INSERT, UPDATE, DELETE')").fetchone() == (False,)
+    assert db.execute('SELECT count(*) FROM neon_auth."user" WHERE id=%s',(actor,)).fetchone() == (1,)
+    print("PASS: privacy intake requires the confirmed customer, deduplicates concurrent requests and returns owner-only receipts")
+    return operator_token
+
+
 def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,site,approval,seller_token,counter_token,reviewer_token):
     check_p0_checkout_schema(db)
     buyer,other = uuid4(),uuid4()
@@ -2415,6 +2465,9 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
     exercise_private_pickup_notice(rpc,buyer,buyer_token,other_token,reviewer_token)
     if frontend:
         browser_pass("notice-privacy",noticeToken=buyer_token,nextNoticeToken=other_token)
+    privacy_operator = exercise_customer_data_requests(db,rpc,secret,other_token,reviewer_token)
+    if frontend:
+        browser_pass("data-requests",nextCustomerToken=other_token,privacyOperatorToken=privacy_operator)
     scope = {"p_order_id":order}
     assert rpc("start_my_franchise_sandbox_payment",scope,buyer_token,expected_status=500)["message"] == "franchise_p0_seller_approval_required"
     assert rpc(receipt,scope,buyer_token) is None
