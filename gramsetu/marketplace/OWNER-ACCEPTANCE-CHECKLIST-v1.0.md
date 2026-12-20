@@ -34,6 +34,10 @@ python scripts/check_gramsetu_release_packet.py "$release_packet_path" "$approve
 
 The checker outputs the fingerprints used for matching. Capture the candidate fingerprint before collecting evidence, then give both reviewers the finished evidence fingerprint before they approve. Recheck original reports, written records and reviewer identity through the approved private process. The check confirms document consistency. First live release still requires the separate owner decision and other applicable approvals.
 
+### Recovery of a previously approved service
+
+Record the affected PIN and journey, the incident reference, and the approved capacity at the moment of pause. Confirm whether a legal hold applies. Reconcile the affected ledger, open orders and refunds, verify the cause has been fixed, and retest the exact recovery build. The responsible operator records the original evidence references and written approval before reopening. Reopen only the original approved scope and cap. Keep a safe unaffected service available. The disposable QA rehearsal uses `pause_pilot_pickup_scope` and `restore_pilot_pickup_scope` with synthetic incidents.
+
 Use the protected Marketplace Preview tied to the current candidate in [Project Master Status](../PROJECT-MASTER-STATUS.json). The coordinator verifies the deployment mapping and provides the link. Record the exact Preview hostname, deployment ID and commit SHA before beginning.
 
 Use only fictional, non-sensitive information in the frontend preview. Real approvals, orders, payments, stock and delivery remain outside this walkthrough.

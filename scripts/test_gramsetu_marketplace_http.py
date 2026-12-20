@@ -2364,7 +2364,75 @@ def exercise_customer_data_requests(db,rpc,secret,other_token,reviewer_token):
     return operator_token
 
 
-def exercise_pilot_pickup_availability(db,rpc,handoff,city_site,city_slot,city_lot):
+def exercise_pilot_pickup_recovery(db,rpc,secret,customer_token,city_pin,village_pin):
+    ops, = db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s) RETURNING id',(uuid4(),)).fetchone()
+    db.execute("INSERT INTO marketplace.platform_roles(user_id,platform_role) VALUES (%s,'OPERATIONS_ADMIN')",(ops,))
+    auth = access_token(ops,secret)
+    pause,restore = "pause_pilot_pickup_scope","restore_pilot_pickup_scope"
+    incident = str(uuid4())
+    pause_args = {"p_pincode":city_pin,"p_journey":"CITY","p_incident_id":incident,
+                  "p_incident_reference":"Synthetic pickup incident","p_legal_hold":False}
+    reviewed_sha = "c" * 40
+    evidence = {key:f"synthetic-reviewed/{key}" for key in ("root_fix","ledger","open_orders","refunds","retest","written_approval")}
+    restore_args = {"p_incident_id":incident,"p_recovery_commit":reviewed_sha,"p_tested_commit":reviewed_sha,
+                    "p_evidence":evidence,"p_confirmed":True}
+    snapshot = "SELECT to_jsonb(scope) FROM marketplace.pilot_pickup_scopes scope ORDER BY pincode,journey"
+    original = db.execute(snapshot).fetchall()
+    assert rpc(pause,pause_args,expected_status=401)["code"] == "42501"
+    assert rpc(pause,pause_args,customer_token,expected_status=403)["code"] == "42501"
+    assert rpc(pause,pause_args,auth) == incident
+    assert rpc(pause,pause_args,auth) == incident
+    assert rpc(pause,dict(pause_args,p_incident_id=str(uuid4())),auth,expected_status=500)["message"] == "pilot_pause_scope_unavailable"
+    assert not rpc("check_pilot_pickup_availability",{"p_pincode":city_pin})["city_pickup"]
+    assert rpc("check_pilot_pickup_availability",{"p_pincode":village_pin})["village_supplies"]
+    paused = db.execute(snapshot).fetchall()
+    assert paused == [(dict(original[0][0],enabled=False),),original[1]]
+    assert rpc(restore,restore_args,customer_token,expected_status=403)["code"] == "42501"
+    assert rpc(restore,dict(restore_args,p_confirmed=False),auth,expected_status=400)["code"] == "22023"
+    assert rpc(restore,dict(restore_args,p_tested_commit="d"*40),auth,expected_status=400)["message"] == "pilot_recovery_review_required"
+    for missing in evidence:
+        incomplete = {key:value for key,value in evidence.items() if key!=missing}
+        assert rpc(restore,dict(restore_args,p_evidence=incomplete),auth,expected_status=400)["message"] == "pilot_recovery_evidence_required"
+    assert rpc(restore,dict(restore_args,p_evidence=dict(evidence,refunds="\t\n")),auth,
+               expected_status=400)["message"] == "pilot_recovery_evidence_required"
+    assert db.execute(snapshot).fetchall() == paused
+    db.execute("UPDATE marketplace.pilot_pickup_scopes SET reviewed_daily_limit=reviewed_daily_limit+1 WHERE pincode=%s",(city_pin,))
+    try:
+        assert rpc(restore,restore_args,auth,expected_status=500)["message"] == "pilot_recovery_scope_changed"
+    finally:
+        db.execute("UPDATE marketplace.pilot_pickup_scopes SET reviewed_daily_limit=reviewed_daily_limit-1 WHERE pincode=%s",(city_pin,))
+
+    barrier = Barrier(2)
+    def recover(_):
+        barrier.wait(timeout=5)
+        return rpc(restore,restore_args,auth)
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        assert list(workers.map(recover,range(2))) == [incident,incident]
+    assert db.execute(snapshot).fetchall() == original
+    assert rpc("check_pilot_pickup_availability",{"p_pincode":city_pin})["city_pickup"]
+    assert rpc(restore,dict(restore_args,p_evidence=dict(evidence,ledger="changed evidence")),auth,
+               expected_status=400)["message"] == "pilot_recovery_conflicting_replay"
+
+    later_incident = str(uuid4())
+    assert rpc(pause,dict(pause_args,p_incident_id=later_incident),auth) == later_incident
+    assert rpc(restore,restore_args,auth) == incident
+    assert not rpc("check_pilot_pickup_availability",{"p_pincode":city_pin})["city_pickup"]
+    assert rpc(restore,dict(restore_args,p_incident_id=later_incident),auth) == later_incident
+    assert db.execute(snapshot).fetchall() == original
+
+    hold = str(uuid4())
+    db.execute("""INSERT INTO marketplace.pilot_pickup_scopes
+      SELECT '462002',journey,city_handoff_id,village_offer_id,enabled,starts_at,ends_at,reviewed_daily_limit
+        FROM marketplace.pilot_pickup_scopes WHERE pincode=%s""",(city_pin,))
+    assert rpc(pause,dict(pause_args,p_incident_id=hold,p_pincode="462002",p_legal_hold=True),auth) == hold
+    assert rpc(restore,dict(restore_args,p_incident_id=hold),auth,expected_status=500)["message"] == "pilot_recovery_incident_blocked"
+    assert not rpc("check_pilot_pickup_availability",{"p_pincode":"462002"})["city_pickup"]
+    assert rpc("check_pilot_pickup_availability",{"p_pincode":village_pin})["village_supplies"]
+    assert db.execute("SELECT count(*) FROM marketplace.pilot_pickup_recoveries").fetchone() == (2,)
+    print("PASS: pilot recovery restores only prior capacity; evidence, concurrent and old-incident replay, legal hold and changed scope checked")
+
+
+def exercise_pilot_pickup_availability(db,rpc,secret,customer_token,handoff,city_site,city_slot,city_lot):
     village_offer,village_site = db.execute("""SELECT offer.id,approval.site_location_id
       FROM marketplace.gaon_saathi_checkout_offers offer
       JOIN marketplace.active_gaon_saathi_request_approvals approval ON approval.id=offer.request_approval_id
@@ -2426,6 +2494,7 @@ def exercise_pilot_pickup_availability(db,rpc,handoff,city_site,city_slot,city_l
         expected(village_pin)
     finally:
         db.execute("UPDATE marketplace.pilot_pickup_scopes SET enabled=true WHERE pincode=%s",(village_pin,))
+    exercise_pilot_pickup_recovery(db,rpc,secret,customer_token,city_pin,village_pin)
     assert db.execute("""SELECT (SELECT count(*) FROM marketplace.orders),
       (SELECT count(*) FROM marketplace.payments),(SELECT count(*) FROM marketplace.stock_reservations),
       (SELECT count(*) FROM marketplace.outbox_events)""").fetchone() == before
@@ -2481,7 +2550,7 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
         script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/franchise-p0-restore.cjs"
         subprocess.run(["node",str(script)],env=env,check=True,timeout=90)
 
-    exercise_pilot_pickup_availability(db,rpc,handoff,site,slots[0],lot)
+    exercise_pilot_pickup_availability(db,rpc,secret,other_token,handoff,site,slots[0],lot)
     if frontend:
         browser_pass("pilot-availability")
 

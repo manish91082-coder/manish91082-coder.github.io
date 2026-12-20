@@ -1,5 +1,11 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Scoped pilot pickup recovery rehearsal
+
+Rule #117 has [disposable Operations RPCs](db/proposed/0101_pilot_pickup_recovery.sql) that register a pause, retain the scope and approved daily capacity, and restore that scope in one transaction. Recovery requires confirmation and references for the cause correction, ledger, open orders, refunds, retest and responsible person's written approval. Its recorded retest SHA must match the recovery build. A legal hold, expired approval window or changed scope blocks recovery. The unaffected service remains eligible throughout the test and the public read still reports the current slot and stock gates. There is no intermediate capacity step.
+
+Restored PostgREST checks anonymous and customer denial, missing evidence, build mismatch, changed limits, legal hold, concurrent retries and an earlier recovery replayed after a newer pause. It compares the restored scope with the original and verifies orders, payments, stock reservations and the outbox remain unchanged. Evidence references are synthetic. A real incident still needs independently reviewed actual reconciliation, live retests and written approval before anyone acts on the recovery.
+
 ### Independent first-release approval rehearsal
 
 Rule #116 has an offline [release packet checker](../../scripts/check_gramsetu_release_packet.py) and [operator instructions](OWNER-ACCEPTANCE-CHECKLIST-v1.0.md#first-release-packet). The checker matches the release against the independently checked commit SHA and Preview deployment ID. It requires exact PIN, service, payment method and daily capacity and separate hosted and field reports for each direction. Tech and Operations approvals must refer to that candidate and its completed evidence, come from distinct people in the trusted roster, and have separate written records. Changed scope or evidence invalidates the earlier packet.
