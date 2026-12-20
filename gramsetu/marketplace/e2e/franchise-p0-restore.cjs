@@ -1,0 +1,189 @@
+const assert = require("node:assert/strict");
+const { chromium } = require("playwright");
+const { expect } = require("@playwright/test");
+
+const base = new URL(process.env.GRAMSETU_BROWSER_FRONTEND);
+const gateway = new URL(process.env.GRAMSETU_BROWSER_POSTGREST);
+for (const endpoint of [base,gateway]) {
+  assert.equal(endpoint.protocol,"http:");
+  assert.equal(endpoint.hostname,"127.0.0.1");
+  assert.ok(endpoint.port && !endpoint.username && !endpoint.password && !endpoint.search && !endpoint.hash);
+}
+assert.equal(base.pathname,"/gramsetu/marketplace/");
+assert.equal(gateway.pathname,"/");
+const fixture = JSON.parse(process.env.GRAMSETU_P0_CITY_FIXTURE);
+const checkout = ["list_franchise_p0_catalogue","read_my_franchise_p0_buyer","register_my_franchise_p0_buyer","list_my_reviewed_franchise_pickups",
+  "read_my_reviewed_franchise_pickup","read_franchise_p0_pack","submit_my_franchise_p0_pickup","list_my_franchise_p0_orders"];
+
+async function open(context,view,token,allowed,actorId = fixture.buyerId) {
+  const page = await context.newPage();
+  await page.route("**/*",async route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== base.origin) return route.abort();
+    const prefix = base.pathname + "__franchise_pickup_fixture__/";
+    if (!url.pathname.startsWith(prefix)) return route.continue();
+    const name = url.pathname.slice(prefix.length);
+    if (name === "session") return route.fulfill({json:{user_id:actorId,role:"synthetic"}});
+    assert.ok(allowed.includes(name),name);
+    const payload = route.request().postDataJSON();
+    if (payload.p_order_id) assert.equal(payload.p_order_id,fixture.order);
+    if (payload.p_handoff_id) assert.equal(payload.p_handoff_id,fixture.handoff);
+    const response = await fetch(new URL("rpc/"+name,gateway),{
+      method:"POST",headers:{"Content-Profile":"marketplace","Content-Type":"application/json",
+        ...(name === "list_franchise_p0_catalogue" ? {} : {Authorization:"Bearer "+token})},
+      body:JSON.stringify(payload),redirect:"error",signal:AbortSignal.timeout(10000)
+    });
+    return route.fulfill({status:response.status,contentType:"application/json",body:await response.text()});
+  });
+  await page.goto(new URL("?gs_franchise_pickup=fixture&gs_p0_city=fixture#"+(view?.startsWith("/") ? view : view ? "/workspace/"+view : "/"),base).href);
+  return page;
+}
+
+async function openWork(page) {
+  const panel = page.locator("[data-franchise-pickup-work]");
+  await panel.getByLabel("पिकअप ऑर्डर कोड").fill(fixture.order);
+  await panel.getByRole("button",{name:"पिकअप ऑर्डर देखें"}).press("Enter");
+  return panel;
+}
+
+function orderCard(page) {
+  return page.locator("[data-gs-franchise-orders-fixture] [data-order-list] > section")
+    .filter({has:page.getByText(fixture.order,{exact:true})});
+}
+
+async function run(context) {
+  if (fixture.phase === "applications") {
+    const documents = {SELLER:"विक्रेता ग्रामसेतु कार्ड",FRANCHISE:"शहर फ़्रेंचाइज़ आवेदन की पावती",DISTRIBUTOR:"वितरक आवेदन की पावती"};
+    for (const [role,actor] of Object.entries(fixture.applicants)) {
+      const applicant = await open(context,"/apply/"+role.toLowerCase(),actor.token,
+        ["read_my_franchise_p0_intake","submit_my_franchise_p0_intake","accept_my_franchise_p0_seller_agreement",
+          "list_franchise_sandbox_return_work","list_franchise_p0_seller_queue"],actor.id);
+      const panel = applicant.locator("[data-p0-role-intake]");
+      await panel.getByLabel("मैं काल्पनिक आवेदन जमा करने की पुष्टि करता/करती हूँ।").check();
+      await panel.getByRole("button",{name:"परीक्षण आवेदन जमा करें"}).press("Enter");
+      await expect(panel.getByRole("heading",{name:documents[role]})).toBeVisible();
+      await expect(panel.getByText("परीक्षण / वैध प्राधिकरण नहीं",{exact:true}).first()).toBeVisible();
+      if (role === "SELLER") {
+        await panel.getByLabel("मैं परीक्षण समझौते की शर्तें स्वीकार करता/करती हूँ।").check();
+        await panel.getByRole("button",{name:"परीक्षण समझौता स्वीकार करें"}).press("Enter");
+        await expect(panel.getByText("परीक्षण शर्तें स्वीकार की गईं",{exact:true})).toBeVisible();
+      } else if (role === "DISTRIBUTOR") {
+        await expect(panel.getByText("वितरक का काम · अभी कोई काम नहीं।")).toBeVisible();
+      }
+      await applicant.reload();
+      await expect(panel.getByRole("heading",{name:documents[role]})).toBeVisible();
+      if (role !== "DISTRIBUTOR") {
+        await panel.getByRole("link",{name:"अपना कार्यक्षेत्र देखें"}).click();
+        await expect(applicant).toHaveURL(/workspace\/(seller\/orders|franchise\/operations)$/);
+        await expect(panel.getByRole("heading",{name:documents[role]})).toBeVisible();
+        await applicant.reload();
+        await expect(panel.getByRole("heading",{name:documents[role]})).toBeVisible();
+      }
+      await applicant.close();
+    }
+    console.log("PASS: P0 Chromium submits the separate role applications and reloads the owner-scoped test documents");
+    return;
+  }
+  if (fixture.phase === "admin") {
+    const reviewer = await open(context,"ops/verification",fixture.reviewerToken,
+      ["list_franchise_p0_intake_queue","start_franchise_p0_intake_review"]);
+    const panel = reviewer.locator("[data-p0-intake-queue]");
+    const record = panel.locator("li").filter({hasText:fixture.intake});
+    await expect(panel.locator("li")).toHaveCount(3);
+    await record.getByRole("button",{name:"परीक्षण समीक्षा शुरू करें"}).click();
+    await expect(record).toContainText("समीक्षा जारी");
+    await reviewer.reload();
+    await expect(record).toContainText("समीक्षा जारी");
+    console.log("PASS: P0 Chromium opens the synthetic reviewer queue and restores the review after reload");
+    return;
+  }
+  if (fixture.phase === "checkout") {
+    const buyer = await open(context,null,fixture.buyerToken,checkout);
+    const catalogue = buyer.locator("[data-p0-catalogue]");
+    await expect(catalogue.getByRole("button",{name:"थैले में जोड़ें"})).toHaveCount(3);
+    const seed = catalogue.locator("section").filter({has:buyer.getByRole("heading",{name:fixture.productName,exact:true})});
+    await expect(seed).toContainText("पैक 0.5 kg");
+    await expect(seed).toContainText("शहर पिकअप उपलब्ध");
+    await expect(seed).toContainText(" / kg");
+    await seed.getByRole("button",{name:"थैले में जोड़ें"}).click();
+    await expect(buyer).toHaveURL(/workspace\/customer\/cart$/);
+    await buyer.reload();
+    const panel = buyer.locator("[data-gs-franchise-pickup-fixture]");
+    await panel.getByLabel("मैंने ये परीक्षण शर्तें पढ़ीं और स्वीकार कीं।").check();
+    await panel.getByRole("button",{name:"परीक्षण खरीदार पंजीकरण करें"}).press("Enter");
+    await expect(panel.getByRole("status")).toContainText("पंजीकरण दर्ज हुआ");
+    await expect(panel.getByLabel("स्वीकृत परीक्षण लिस्टिंग का कोड")).toHaveValue(fixture.handoff);
+    await panel.getByRole("button",{name:"केंद्र और समय देखें"}).press("Enter");
+    const option = panel.getByLabel("सामान, केंद्र और समय");
+    await expect(option.locator("option").nth(1)).toBeAttached();
+    await option.selectOption({index:fixture.slotIndex+1});
+    await panel.getByRole("button",{name:"पूरी रकम देखें"}).press("Enter");
+    const review = panel.locator("[data-review]");
+    await expect(review.locator("dt",{hasText:"प्रति-मात्रा भाव"}).locator("+ dd")).toBeVisible();
+    await expect(review.locator("dt").filter({hasText:/^पैक$/}).locator("+ dd")).toHaveText("0.5 kg");
+    await panel.getByLabel("मैंने केंद्र, समय और पूरी रकम देख ली है।").check();
+    await panel.getByRole("button",{name:"परीक्षण ऑर्डर दर्ज करें"}).press("Enter");
+    await expect(panel.getByRole("status")).toContainText("विक्रेता की पुष्टि बाकी है");
+    const shortcuts = buyer.getByRole("navigation",{name:"मुख्य काम",exact:true});
+    await shortcuts.getByRole("link",{name:"मेरा ऑर्डर"}).click();
+    await expect(buyer.getByRole("heading",{name:"खरीदार का पंजीकरण कार्ड"})).toBeVisible();
+    await expect(buyer.getByRole("heading",{name:"खरीदार की स्वीकार की गई शर्तें"})).toBeVisible();
+    await expect(buyer.getByText("विक्रेता की पुष्टि बाकी है।",{exact:true})).toBeVisible();
+    await buyer.reload();
+    await expect(buyer.getByRole("heading",{name:"खरीदार का पंजीकरण कार्ड"})).toBeVisible();
+    await expect(buyer.getByText("विक्रेता की पुष्टि बाकी है।",{exact:true})).toBeVisible();
+    console.log("PASS: P0 Chromium registers the test buyer, records reviewed pack and pickup, and reloads the same pending order and terms");
+    return;
+  }
+
+  const buyerRead = ["read_my_franchise_p0_buyer","list_my_franchise_p0_orders"];
+  if (fixture.phase === "accept") {
+    const seller = await open(context,"seller/orders",fixture.sellerToken,
+      ["read_my_franchise_p0_intake","list_franchise_sandbox_return_work","list_franchise_p0_seller_queue","read_franchise_p0_seller_work","decide_franchise_p0_order"]);
+    const panel = seller.locator("[data-franchise-pickup-work]");
+    const queue = panel.locator("[data-p0-seller-queue]");
+    await queue.getByRole("button",{name:/आरक्षित 1 · उपलब्ध 0/}).click();
+    await panel.getByRole("button",{name:"परीक्षण ऑर्डर स्वीकार करें"}).press("Enter");
+    await expect(panel.getByRole("button",{name:"परीक्षण ऑर्डर स्वीकार करें"})).toHaveCount(0);
+    await seller.reload();
+    await queue.getByRole("button",{name:/विक्रेता ने स्वीकार किया/}).click();
+    await expect(panel.locator("[data-work-summary]")).toContainText("विक्रेता ने स्वीकार किया");
+    const buyer = await open(context,"customer/orders",fixture.buyerToken,[...buyerRead,"start_my_franchise_sandbox_payment"]);
+    await orderCard(buyer).getByRole("button",{name:"परीक्षण भुगतान शुरू करें"}).press("Enter");
+    await expect(orderCard(buyer)).toContainText("परीक्षण भुगतान लंबित");
+    return;
+  }
+
+  assert.equal(fixture.phase,"handover");
+  const seller = await open(context,"seller/orders",fixture.sellerToken,
+    ["read_my_franchise_p0_intake","list_franchise_sandbox_return_work","list_franchise_p0_seller_queue","read_franchise_p0_seller_work","pack_franchise_sandbox_pickup"]);
+  const sellerPanel = await openWork(seller);
+  await sellerPanel.getByRole("button",{name:"पैकिंग दर्ज करें"}).press("Enter");
+  await expect(sellerPanel.locator("[data-work-summary]")).toContainText("सामान तैयार");
+  const counter = await open(context,"franchise/operations",fixture.counterToken,
+    ["read_my_franchise_p0_intake","list_franchise_sandbox_return_work","read_franchise_sandbox_pickup_work","handover_franchise_sandbox_pickup"]);
+  const counterPanel = await openWork(counter);
+  await counterPanel.getByLabel("सामान सौंपने का परीक्षण प्रमाण").fill(fixture.pickupProof);
+  await counterPanel.getByRole("button",{name:"सामान सौंपना दर्ज करें"}).press("Enter");
+  await expect(counterPanel.locator("[data-work-summary]")).toContainText("सामान सौंपा गया");
+  const buyer = await open(context,"customer/orders",fixture.buyerToken,[...buyerRead,"read_my_franchise_p0_receipt"]);
+  const showReceipt = orderCard(buyer).getByRole("button",{name:"परीक्षण रसीद देखें"});
+  await showReceipt.press("Enter");
+  await expect(orderCard(buyer).getByRole("region",{name:"शहर पिकअप की परीक्षण रसीद"})).toContainText(fixture.order);
+  await buyer.reload();
+  await showReceipt.press("Enter");
+  await expect(orderCard(buyer).getByText("परीक्षण रसीद / वैध प्राधिकरण नहीं",{exact:true})).toBeVisible();
+  console.log("PASS: P0 Chromium records seller packing and assigned city handover, then reloads the owner-only buyer receipt");
+}
+
+async function main() {
+  const executablePath = process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE;
+  const browser = await chromium.launch(executablePath ? {executablePath} : {});
+  try {
+    await run(await browser.newContext({serviceWorkers:"block",viewport:{width:390,height:844}}));
+  } finally {
+    await browser.close();
+  }
+}
+
+main().catch(error => { console.error(error); process.exitCode=1; });

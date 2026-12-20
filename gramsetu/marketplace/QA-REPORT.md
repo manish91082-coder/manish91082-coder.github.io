@@ -1,5 +1,18 @@
 ## Post-v2.2 Phase 2 contracts
 
+### P0 village-to-city evidence
+
+| Surface | Evidence |
+| --- | --- |
+| Setu Market shell | The desktop/mobile source test clicks through the four large routes and the separate Start, Bag, Orders and Help shortcuts. It checks direct reload and retains the Gaon Saathi entry. Existing navigation and visual system are reused. |
+| Synthetic catalogue | The disposable anonymous PostgREST endpoint lists three exact-SKU samples. Chromium checks pack, unit rate and city pickup, then puts the selected listing in the bag and reloads before reviewing the current quote. |
+| Buyer, seller and city counter | Chromium uses controlled synthetic sessions on loopback. The buyer accepts versioned terms, orders one reserved unit, and opens the status and registration documents. The assigned seller accepts and packs. The assigned counter records a synthetic handover and the buyer reopens the same order receipt after reload. |
+| Role applications and documents | Separate seller, city franchise and distributor submissions recover their owner-scoped test documents after reload. The permitted synthetic reviewer can open the P0 queue and start the synthetic review. The seller agreement, buyer terms and receipt are flagged as test documents. |
+| Database rules | The disposable test checks duplicate submission, concurrent claim on one last unit, stale pack rejection, unpaid cancellation and seller decline with one release, pre-handover receipt denial, wrong-account denial and zero role grants to new applicants. |
+| Protected Vercel and production | Compare deployment SHA and served files in the protected Preview. That environment does not contain the required city-order RPCs. Hosted login for the new test buyer, hosted order persistence, full Easy Mode acceptance, physical Android/iOS and field acceptance remain open. No production data, payment or publishing was part of the disposable test. |
+
+The existing Marketplace Database QA workflow runs the browser journey and real loopback PostgREST against a disposable PostgreSQL restore. See `scripts/test_gramsetu_marketplace_http.py` and `e2e/franchise-p0-restore.cjs` for the assertions. The GitHub Actions runs attached to the candidate commit carry its exact-SHA evidence. The protected reviewer baseline at `56317fa` recovered the existing queue after a hard reload and two ordinary reloads. Natural expiry and fresh email OTP remain separate acceptance checks.
+
 ### Reviewer cold reload and idle recovery
 
 On protected build 650c944, the reviewer tab sat idle for roughly 18 minutes. Its first reload settled on REVIEW_QUEUE_AUTH_REQUIRED and the live row remained hidden. One explicit Queue refresh recovered the existing SUBMITTED row with the same signed-in profile. No credential expiry timestamp or provider rejection trace was available. [Preview evidence](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/EK78SWnq8yrby8qVVVTqCmn6YEYg)

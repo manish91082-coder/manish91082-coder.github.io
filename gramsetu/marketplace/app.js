@@ -1,3 +1,5 @@
+import { p0IntakeEnabled, renderP0RoleIntake } from "./p0-role-intake.js";
+import { renderP0CityCatalogue } from "./p0-city-catalogue.js";
 const $ = id => document.getElementById(id);
 const root = $("app-root");
 const S = {records:[],cats:[],districts:[],district:localStorage.getItem("gs-district")||"Ujjain",recognition:null,listening:false,submissions:0,catalogueError:null};
@@ -389,6 +391,7 @@ function applyPage(r){
   delivery:["डिलीवरी पार्टनर पंजीकरण","Rider, bicycle / EV / वाहन और last-mile delivery fleet के लिए।"],
   franchise:["फ्रेंचाइज़ / क्षेत्रीय संचालन आवेदन","क्षेत्र, सेवा मॉडल, टीम, परिसर और क्षमता के प्रस्ताव के लिए।"]
  }[k]||["आवेदन",""];
+ if(k==="distributor" && p0IntakeEnabled(r.path))return '<div class="page-shell">'+header("JOIN GRAMSETU","वितरक का परीक्षण आवेदन","पावती और आवंटित काम अपने परीक्षण खाते में देखें।")+'</div>';
  const productId=r.params.get("product_id")||"";
  return `<div class="page-shell">${header("JOIN GRAMSETU",cfg[0],cfg[1])}<div id="gs-registration-public-root" data-registration-type="${esc(k)}" data-product-id="${esc(productId)}"></div></div>`;
 }
@@ -400,6 +403,7 @@ function joinPage(){
   ["📦","स्थानीय सेवा पार्टनर","कलेक्शन, स्थानीय स्टोर, पैकिंग और fulfilment सेवाएँ","apply/partner"],
   ["🚚","डिलीवरी पार्टनर","स्वतंत्र rider, bicycle / EV / vehicle fleet और last-mile delivery","apply/delivery"]
  ];
+ if(p0IntakeEnabled("/apply/distributor"))cards.push(["📦","वितरक परीक्षण आवेदन","परीक्षण पावती और आवंटित काम","apply/distributor"]);
  return `<div class="page-shell">${header("JOIN GRAMSETU","GramSetu से जुड़ें","अपना काम चुनें। हर आवेदन में भूमिका, संपर्क, कार्यस्थल, क्षमता, प्रमाण-readiness और consent की अलग जाँच होगी। आवेदन से स्वतः approval नहीं मिलता।")}<div class="gs-join-grid">${cards.map(x=>`<a class="gs-join-card" href="#/${x[3]}"><span>${x[0]}</span><h2>${x[1]}</h2><p>${x[2]}</p><b>आवेदन शुरू करें →</b></a>`).join("")}</div><div class="notice-panel"><b>पंजीकरण के चरण:</b> आवेदक → संस्था और संपर्क → स्थल / क्षेत्र → काम और क्षमता → प्रमाण की तैयारी → consent और review। अभी यह सुरक्षित frontend demo है; कोई वास्तविक आवेदन या database write सक्रिय नहीं। कोई fee, income, ROI या territory guarantee नहीं दी जाती।</div><div class="gs-reg-secondary-links"><a href="#/verification">सत्यापन कैसे होगा?</a><a href="#/policies">Privacy और data policy</a><a href="#/help">मदद केंद्र</a></div></div>`;
 }
 function aiCards(){return [["🔎","हिंदी खोज","स्थानीय नाम और spelling"],["🧾","फॉर्म सहायक","आवेदन को सरल बनाना"],["📚","Catalogue QA","duplicate और missing fields"],["📍","Origin evidence","reviewer को सारांश"],["📦","Demand forecast","वास्तविक order data आने पर"],["🚚","Delivery matching","क्षेत्र और क्षमता"],["💬","Support triage","शिकायत और order summary"],["🛡️","Risk alerts","असामान्य घटना की समीक्षा"],["🎙️","Voice control","browser support पर"]].map(x=>`<div class="ai-tool"><span class="ai-icon">${x[0]}</span><b>${x[1]}</b><p>${x[2]}</p><small>${x[1]==="Voice control"?"Browser सुविधा":"AI backend जुड़ना बाकी"}</small></div>`).join("")}
@@ -443,7 +447,7 @@ function render(){
  else if(p==="/about")c=infoPage("about");
  else if(p==="/policies")c=infoPage("policies");
  else c=notFound();
- shell(c,p);window.scrollTo({top:0,behavior:"instant"});
+ shell(c,p);void renderP0CityCatalogue(p);if(p.startsWith("/apply/"))void renderP0RoleIntake(p);window.scrollTo({top:0,behavior:"instant"});
 }
 function setDistrict(v){if(!v)return;S.district=v;localStorage.setItem("gs-district",v);render();toast(v+" का visual theme चुना गया। यह delivery availability नहीं है।")}
 function speak(text){if(!("speechSynthesis"in window)){toast("इस browser में voice output नहीं है।");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="hi-IN";u.rate=.94;speechSynthesis.speak(u)}

@@ -1,3 +1,5 @@
+import { renderP0IntakeQueue } from "./p0-intake-queue.js";
+import { renderP0RoleIntake } from "./p0-role-intake.js";
 import { codShiftFixtureEnabled, mountCodShiftFixture } from "./cod-shift-fixture.js";
 import { pickupOperationsFixtureEnabled, mountPickupOperationsFixture } from "./pickup-operations-fixture.js";
 import { pickupFinanceFixtureEnabled, mountPickupFinanceFixture } from "./pickup-finance-fixture.js";
@@ -3105,6 +3107,11 @@ function renderRoleDemo(role,sub,district,region,recs) {
       existingListingFixture?.dataset.gsListingQueueFixture === listingFixture.dataset.gsListingQueueFixture;
     if (preserveListing) listingFixture.replaceWith(existingListingFixture);
     content.appendChild(host);
+    if (existing?.dataset.gsRole === role && existing.dataset.gsTab === sub) {
+      existing.querySelectorAll("[data-p0-intake-queue], [data-p0-role-intake]").forEach(panel => host.append(panel));
+    }
+    void renderP0IntakeQueue("/" + path, host);
+    void renderP0RoleIntake("/" + path, host);
     if (gaonLifecycleFixture && !preserveGaonLifecycle) mountGaonLifecycleFixture(gaonLifecycleFixture, role);
     if (pickupOperations && !existingPickupOperations) mountPickupOperationsFixture(pickupOperations);
     if (pickupFinance && !existingPickupFinance) mountPickupFinanceFixture(pickupFinance);

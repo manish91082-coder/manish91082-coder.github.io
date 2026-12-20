@@ -2179,6 +2179,231 @@ def exercise_reviewed_franchise_handoff(db, rpc, secret, fixture, http_port, fro
     assert db.execute(counts,(lot,slot)).fetchone() == (before[0]+1,before[1]+1,before[2],before[3]-2,0)
     print("PASS: linked city order retains its reviewed lineage through partial return quarantine and matched Finance")
 
+    p0_draft = str(uuid4())
+    db.execute("UPDATE marketplace.product_skus SET net_quantity=0.500,quantity_unit='kg' WHERE id=%s",(sku,))
+    rpc(save,dict(submitted,p_draft=p0_draft),author_token)
+    rpc("review_listing_draft_revision",{"p_draft":p0_draft,"p_revision":1,"p_decision":"REVIEWED",
+        "p_note":"Synthetic P0 pack reviewed"},reviewer_token)
+    p0_handoff = rpc(approve,dict(activation,p_draft_id=p0_draft),operator_token)
+    db.execute("INSERT INTO marketplace.franchise_p0_catalogue(division,handoff_id) VALUES ('arts-crafts',%s)",(p0_handoff,))
+    for division,label,code,price in (
+        ("village-origin","परीक्षण गाँव का सूती थैला","P0-VILLAGE-BAG",35),
+        ("local-food","परीक्षण मध्य प्रदेश की स्थानीय मिट्टी की सजावट","P0-MP-DECOR",55),
+    ):
+        sample_sku, = db.execute("""INSERT INTO marketplace.product_skus
+          (catalogue_family_id,sku_code,product_name,category_code,category_group,net_quantity,quantity_unit,product_status)
+          SELECT catalogue_family_id,%s,%s,category_code,category_group,1,'पीस','ACTIVE'
+            FROM marketplace.product_skus WHERE id=%s RETURNING id""",(code,label,sku)).fetchone()
+        db.execute("""INSERT INTO marketplace.product_specifications(product_sku_id,ingredients_or_materials,reviewed_status)
+                    VALUES (%s,'Synthetic non-food sample','APPROVED')""",(sample_sku,))
+        origin, = db.execute("""INSERT INTO marketplace.origin_claims
+          (organisation_id,producer_site_id,product_sku_id,activity_claim,village,district,claim_status)
+          SELECT origin.organisation_id,origin.producer_site_id,%s,'MADE',origin.village,origin.district,'VERIFIED'
+          FROM marketplace.origin_claims origin JOIN marketplace.seller_listings listing ON listing.origin_claim_id=origin.id
+          WHERE listing.id=%s RETURNING id""",(sample_sku,listing)).fetchone()
+        db.execute("""INSERT INTO marketplace.origin_evidence
+          (origin_claim_id,evidence_type,private_object_key,evidence_status)
+          VALUES (%s,'SYNTHETIC',%s,'ACCEPTED')""",(origin,"qa/p0/"+code))
+        db.execute("""INSERT INTO marketplace.product_compliance_records
+          (product_sku_id,organisation_id,compliance_type,review_status)
+          VALUES (%s,%s,'SYNTHETIC_NON_FOOD','ACCEPTED')""",(sample_sku,seller))
+        sample_listing, = db.execute("""INSERT INTO marketplace.seller_listings
+          (organisation_id,product_sku_id,origin_claim_id,unit_price,listing_status,published_at)
+          VALUES (%s,%s,%s,%s,'PUBLISHED',clock_timestamp()) RETURNING id""",(seller,sample_sku,origin,price)).fetchone()
+        db.execute("""INSERT INTO marketplace.fulfilment_handling_policies
+          (product_sku_id,handling_class,requires_lot_expiry,verification_status)
+          VALUES (%s,'AMBIENT',false,'VERIFIED')""",(sample_sku,))
+        pickup, = db.execute("""INSERT INTO marketplace.partner_pickup_site_approvals
+          (seller_organisation_id,product_sku_id,pickup_location_id,pickup_partner_id,approval_status)
+          SELECT seller_organisation_id,%s,pickup_location_id,pickup_partner_id,'VERIFIED'
+          FROM marketplace.partner_pickup_site_approvals WHERE id=%s RETURNING id""",(sample_sku,approval)).fetchone()
+        db.execute("""INSERT INTO marketplace.franchise_sandbox_pickup_counter_assignments(pickup_approval_id,organisation_member_id)
+                    SELECT %s,organisation_member_id FROM marketplace.franchise_sandbox_pickup_counter_assignments
+                    WHERE pickup_approval_id=%s""",(pickup,approval))
+        db.execute("""INSERT INTO marketplace.franchise_sandbox_pickup_terms
+          (listing_id,pickup_approval_id,tax_total,pickup_fee,enabled) VALUES (%s,%s,0,5,true)""",(sample_listing,pickup))
+        db.execute("""INSERT INTO marketplace.inventory_lots
+          (organisation_id,product_sku_id,inventory_location_id,lot_code,quantity_received,quantity_available,lot_status)
+          VALUES (%s,%s,%s,%s,2,2,'AVAILABLE')""",(seller,sample_sku,site,code))
+        sample_draft = str(uuid4())
+        rpc(save,dict(submitted,p_draft=sample_draft,p_specifications=label),author_token)
+        rpc("review_listing_draft_revision",{"p_draft":sample_draft,"p_revision":1,"p_decision":"REVIEWED",
+            "p_note":"Synthetic P0 sample reviewed"},reviewer_token)
+        sample_handoff = rpc(approve,dict(activation,p_draft_id=sample_draft,p_listing_id=str(sample_listing),
+            p_reviewed_sku_id=str(sample_sku),p_pickup_approval_id=str(pickup)),operator_token)
+        db.execute("INSERT INTO marketplace.franchise_p0_catalogue(division,handoff_id) VALUES (%s,%s)",(division,sample_handoff))
+    exercise_franchise_p0(db,rpc,secret,http_port,frontend,p0_handoff,seller,sku,site,approval,seller_token,counter_token,reviewer_token)
+
+
+def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,site,approval,seller_token,counter_token,reviewer_token):
+    buyer,other = uuid4(),uuid4()
+    db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s)',(buyer,other))
+    buyer_token,other_token = (access_token(user,secret) for user in (buyer,other))
+    enrollment = {"p_version":"P0-BUYER-1","p_confirmed":True}
+    register = "register_my_franchise_p0_buyer"
+    read_buyer = "read_my_franchise_p0_buyer"
+    submit = "submit_my_franchise_p0_pickup"
+    decide = "decide_franchise_p0_order"
+    receipt = "read_my_franchise_p0_receipt"
+    assert rpc(read_buyer,{},buyer_token) is None
+    assert rpc(register,dict(enrollment,p_confirmed=False),buyer_token,expected_status=400)["code"] == "22023"
+    other_registration = rpc(register,enrollment,other_token)
+    assert other_registration["owner_id"] == str(other)
+
+    # Existing disposable fixtures share this site. Give the P0 test one known last unit.
+    db.execute("""UPDATE marketplace.inventory_lots SET quantity_available=0
+      WHERE organisation_id=%s AND product_sku_id=%s AND inventory_location_id=%s AND lot_status='AVAILABLE'""",(seller,sku,site))
+    lot, = db.execute("""INSERT INTO marketplace.inventory_lots
+      (organisation_id,product_sku_id,inventory_location_id,lot_code,quantity_received,quantity_available,expires_on,lot_status)
+      VALUES (%s,%s,%s,'P0-EXACT-LAST-UNIT',1,1,current_date+2,'AVAILABLE') RETURNING id""",(seller,sku,site)).fetchone()
+    slots = [str(db.execute("""INSERT INTO marketplace.assisted_pickup_slots
+      (pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
+      VALUES (%s,clock_timestamp()-interval '10 seconds',clock_timestamp()+interval '7 minutes',3,3)
+      RETURNING id""",(site,)).fetchone()[0]) for _ in range(2)]
+    catalogue = rpc("list_franchise_p0_catalogue",{})
+    assert {item["division"] for item in catalogue} == {"village-origin","local-food","arts-crafts"}
+    assert all((item["unit_price"] or 0)>0 and item["pickup_site"] and item["net_quantity"]>0 for item in catalogue), catalogue
+    assert len({item["sku_code"] for item in catalogue}) == 3
+    primary = next(item for item in catalogue if item["handoff_id"] == handoff)
+    args = {"p_handoff_id":handoff,"p_quantity":1}
+    pack = rpc("read_franchise_p0_pack",{"p_handoff_id":handoff},buyer_token)
+    def command(token,slot):
+        selected = rpc("read_my_reviewed_franchise_pickup",dict(args,p_slot_id=slot),token)
+        return {"p_handoff_id":handoff,"p_request_id":str(uuid4()),"p_pickup_approval_id":str(approval),
+                "p_reviewed_quote":{k:float(v) if isinstance(v,Decimal) else v for k,v in selected.items()},
+                "p_reviewed_pack":{k:float(v) if isinstance(v,Decimal) else v for k,v in pack.items()},"p_confirmed":True}
+
+    def browser_pass(phase,**data):
+        env = dict(os.environ,GRAMSETU_BROWSER_FRONTEND=frontend,
+                   GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
+                   GRAMSETU_P0_CITY_FIXTURE=json.dumps(dict(phase=phase,buyerId=str(buyer),buyerToken=buyer_token,
+                    sellerToken=seller_token,counterToken=counter_token,handoff=handoff,slot=slots[0],**data)))
+        env.pop("PGRST_JWT_SECRET",None)
+        script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/franchise-p0-restore.cjs"
+        subprocess.run(["node",str(script)],env=env,check=True,timeout=90)
+
+    applicants = {role:uuid4() for role in ("SELLER","FRANCHISE","DISTRIBUTOR")}
+    db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s),(%s)',tuple(applicants.values()))
+    application_tokens = {role:access_token(actor,secret) for role,actor in applicants.items()}
+    read_application = "read_my_franchise_p0_intake"
+    apply = "submit_my_franchise_p0_intake"
+    if frontend:
+        browser_pass("applications",applicants={role:{"id":str(actor),"token":application_tokens[role]}
+                    for role,actor in applicants.items()})
+    else:
+        for role,token in application_tokens.items():
+            rpc(apply,{"p_role":role,"p_request_id":str(uuid4()),"p_confirmed":True},token)
+    for role,token in application_tokens.items():
+        record = rpc(read_application,{"p_role":role},token)
+        assert record["owner_id"] == str(applicants[role]) and record["status"] == "SUBMITTED"
+        assert rpc(read_application,{"p_role":role},other_token) is None
+        assert rpc(apply,{"p_role":role,"p_request_id":str(uuid4()),"p_confirmed":True},token) == record
+    assert db.execute("""SELECT count(*) FROM marketplace.organisation_members WHERE user_id=ANY(%s)""",
+                      (list(applicants.values()),)).fetchone() == (0,)
+    assert db.execute("""SELECT count(*) FROM marketplace.platform_roles WHERE user_id=ANY(%s)""",
+                      (list(applicants.values()),)).fetchone() == (0,)
+    seller_document = rpc(read_application,{"p_role":"SELLER"},application_tokens["SELLER"])
+    agreement = {"p_intake_id":seller_document["intake_id"],"p_version":"P0-SELLER-1","p_confirmed":True}
+    assert rpc("accept_my_franchise_p0_seller_agreement",agreement,other_token,expected_status=403)["code"] == "42501"
+    assert rpc("accept_my_franchise_p0_seller_agreement",agreement,application_tokens["SELLER"])["agreement_accepted_at"]
+
+    assert rpc("list_franchise_p0_intake_queue",{},other_token,expected_status=403)["code"] == "42501"
+    assert rpc("start_franchise_p0_intake_review",{"p_intake_id":seller_document["intake_id"],
+        "p_request_id":str(uuid4())},application_tokens["SELLER"],expected_status=403)["code"] == "42501"
+    reviewed_roles = {entry["role"] for entry in rpc("list_franchise_p0_intake_queue",{},reviewer_token)}
+    assert reviewed_roles == set(applicants)
+    if frontend:
+        browser_pass("admin",reviewerToken=reviewer_token,intake=seller_document["intake_id"])
+
+    if frontend:
+        slot_options = rpc("list_my_reviewed_franchise_pickups",args,other_token)
+        slot_index = next(i for i,choice in enumerate(slot_options) if choice["pickup_slot_id"] == slots[0])
+        browser_pass("checkout",slotIndex=slot_index,productName=primary["product_name"])
+        order,request = db.execute("""SELECT p0.order_id,submission.request_id FROM marketplace.franchise_p0_orders p0
+          JOIN marketplace.franchise_sandbox_pickup_submissions submission ON submission.order_id=p0.order_id
+          JOIN marketplace.customer_profiles buyer ON buyer.id=submission.customer_profile_id WHERE buyer.user_id=%s""",
+          (buyer,)).fetchone()
+        order,request = str(order),str(request)
+    else:
+        rpc(register,enrollment,buyer_token)
+        command_a = command(buyer_token,slots[0])
+        order,request = rpc(submit,command_a,buyer_token),command_a["p_request_id"]
+    assert rpc(register,enrollment,buyer_token) == rpc(read_buyer,{},buyer_token)
+    assert rpc(read_buyer,{},buyer_token)["owner_id"] == str(buyer)
+    scope = {"p_order_id":order}
+    assert rpc("start_my_franchise_sandbox_payment",scope,buyer_token,expected_status=500)["message"] == "franchise_p0_seller_approval_required"
+    assert rpc(receipt,scope,buyer_token) is None
+    assert rpc(decide,dict(scope,p_decision="ACCEPT"),other_token,expected_status=403)["code"] == "42501"
+    assert rpc(decide,dict(scope,p_decision="CANCEL"),other_token,expected_status=403)["code"] == "42501"
+
+    # Release the first test hold via the actual seller decline, then race for the last unit.
+    assert rpc(decide,dict(scope,p_decision="DECLINE"),seller_token) == order
+    assert rpc(decide,dict(scope,p_decision="DECLINE"),seller_token) == order
+    quote_before, = db.execute("""SELECT reviewed_quote FROM marketplace.franchise_sandbox_pickup_submissions
+      WHERE request_id=%s AND order_id=%s""",(request,order)).fetchone()
+    first_replay = {"p_handoff_id":handoff,"p_request_id":request,"p_pickup_approval_id":str(approval),
+                    "p_reviewed_quote":quote_before,"p_reviewed_pack":{**pack,"net_quantity":float(pack["net_quantity"])},"p_confirmed":True}
+    assert rpc(submit,first_replay,buyer_token) == order
+    assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s",(lot,)).fetchone() == (1,)
+    assert db.execute("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",(slots[0],)).fetchone() == (3,)
+    command_a,command_b = command(buyer_token,slots[0]),command(other_token,slots[1])
+    barrier = Barrier(2)
+    def competing_call(command,token):
+        barrier.wait(timeout=5)
+        return rpc(submit,command,token,expected_status=(200,500))
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        first,second = pool.submit(competing_call,command_a,buyer_token),pool.submit(competing_call,command_b,other_token)
+        results = [first.result(timeout=15),second.result(timeout=15)]
+    winner, = (i for i,result in enumerate(results) if isinstance(result,str))
+    loser = 1-winner
+    assert results[loser]["code"] == "55000"
+    assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s",(lot,)).fetchone() == (0,)
+    assert db.execute("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",(slots[loser],)).fetchone() == (3,)
+    winner_token = (buyer_token,other_token)[winner]
+    cancel = {"p_order_id":results[winner],"p_decision":"CANCEL"}
+    assert rpc(decide,cancel,winner_token) == results[winner]
+    assert rpc(decide,cancel,winner_token) == results[winner]
+    assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s",(lot,)).fetchone() == (1,)
+
+    final = command(buyer_token,slots[0])
+    assert rpc(submit,dict(final,p_reviewed_pack=dict(final["p_reviewed_pack"],net_quantity=1)),buyer_token,
+               expected_status=500)["message"] == "franchise_p0_pack_changed"
+    complete_order = rpc(submit,final,buyer_token)
+    if frontend:
+        browser_pass("accept",order=complete_order)
+    else:
+        assert rpc(decide,{"p_order_id":complete_order,"p_decision":"ACCEPT"},seller_token) == complete_order
+        rpc("start_my_franchise_sandbox_payment",{"p_order_id":complete_order},buyer_token)
+    assert rpc(decide,{"p_order_id":complete_order,"p_decision":"ACCEPT"},seller_token) == complete_order
+    assert rpc(decide,{"p_order_id":complete_order,"p_decision":"CANCEL"},buyer_token,
+               expected_status=500)["message"] == "franchise_p0_order_state_changed"
+    payment,reference,amount,proof = db.execute("""SELECT payment.id,payment.provider_payment_reference,payment.amount,plan.proof_sha256
+      FROM marketplace.payments payment JOIN marketplace.order_lines line ON line.order_id=payment.order_id
+      JOIN marketplace.stock_reservations hold ON hold.order_line_id=line.id
+      JOIN marketplace.assisted_pickup_plans plan ON plan.stock_reservation_id=hold.id
+      WHERE payment.order_id=%s""",(complete_order,)).fetchone()
+    event,outcome = db.execute("""SELECT payment_event_id,disposition FROM marketplace.record_verified_sandbox_payment_event(
+      %s,%s,%s,'CAPTURED',clock_timestamp(),%s,'INR',%s)""",
+      (payment,reference,f"p0-city-capture-{complete_order}",int(amount*100),"e"*64)).fetchone()
+    assert outcome == "CAPTURE_WITH_ACTIVE_HOLDS"
+    db.execute("SELECT * FROM marketplace.post_sandbox_capture_journal(%s)",(event,))
+    if frontend:
+        browser_pass("handover",order=complete_order,pickupProof=proof)
+    else:
+        ref = {"p_order_id":complete_order}
+        assert rpc("pack_franchise_sandbox_pickup",ref,seller_token) == complete_order
+        handover = str(uuid4())
+        assert rpc("handover_franchise_sandbox_pickup",dict(ref,p_handover_id=handover,p_proof_sha256=proof),counter_token) == handover
+
+    ref = {"p_order_id":complete_order}
+    proof_row = rpc(receipt,ref,buyer_token)
+    assert proof_row["status"] == "DELIVERED" and proof_row["pack"] == pack
+    assert proof_row["grand_total"] == amount and "proof_sha256" not in proof_row and "operator_user_id" not in proof_row
+    assert rpc(receipt,ref,other_token) is None
+    assert rpc(receipt,ref,counter_token) is None
+    print("PASS: P0 new buyer terms, seller approval, one-unit race, decline/cancel restoration, and owner-only city receipt")
+
+
 
 
 def exercise_franchise_centre_replacement(db, rpc, secret, fixture):

@@ -1,11 +1,14 @@
 import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
+import { p0BuyerTerms } from "./franchise-pickup-fixture.js";
+import { mountP0TestDocuments } from "./p0-test-documents.js";
 import { formatPickupWindow, mountPickupCentreReview, mountPickupWindowReview } from "./pickup-window-review.js";
 
 const flag = "gs_franchise_pickup";
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const states = {
   ORDER_CREATED: "ऑर्डर दर्ज", PAYMENT_PENDING: "परीक्षण भुगतान लंबित",
-  PACKED: "सामान तैयार", DELIVERED: "सामान सौंपा गया", RETURN_REQUESTED: "वापसी का अनुरोध दर्ज"
+  PACKED: "सामान तैयार", DELIVERED: "सामान सौंपा गया", RETURN_REQUESTED: "वापसी का अनुरोध दर्ज",
+  CANCELLED: "ऑर्डर रद्द", SELLER_REJECTED: "विक्रेता ने अस्वीकार किया"
 };
 const money = new Intl.NumberFormat("hi-IN", { style: "currency", currency: "INR" });
 
@@ -16,17 +19,20 @@ export function franchiseOrdersFixtureEnabled(role, tab) {
 
 export function mountFranchiseOrdersFixture(panel) {
   if (!fixtureEnabled(flag)) return;
+  const p0 = fixtureEnabled("gs_p0_city");
   const rpc = (name, args = {}) => callFixtureRpc(flag, "__franchise_pickup_fixture__", name, args);
   panel.innerHTML = `
     <h3>शहर से लेने वाले परीक्षण ऑर्डर</h3>
     <p role="status"></p>
-    <div data-order-list></div>`;
+    <div data-order-list></div>
+    <section data-p0-order-documents hidden></section>`;
   const status = panel.querySelector("[role=status]");
   const list = panel.querySelector("[data-order-list]");
   let pending = false;
 
   async function showOrders() {
-    const rows = await rpc("list_my_franchise_sandbox_pickup_orders", {p_limit: 10});
+    const method = p0 ? "list_my_franchise_p0_orders" : "list_my_franchise_sandbox_pickup_orders";
+    const rows = await rpc(method, {p_limit: 10});
     if (!panel.isConnected) return;
     if (!Array.isArray(rows) || rows.length > 10) throw new Error("Invalid order list");
     const entries = document.createDocumentFragment();
@@ -57,9 +63,18 @@ export function mountFranchiseOrdersFixture(panel) {
         details.append(label,item);
       }
       card.append(details);
-      if (["DELIVERED", "RETURN_REQUESTED"].includes(row.status)) addReturnReview(card, row);
+      if (p0 && row.approval === "PENDING") {
+        const approval = document.createElement("p");
+        approval.textContent = "विक्रेता की पुष्टि बाकी है।";
+        card.append(approval);
+      }
+      if (p0 && row.can_cancel === true) addP0Cancellation(card,row);
+      if (["DELIVERED", "RETURN_REQUESTED"].includes(row.status)) {
+        if (p0) addP0Receipt(card,row);
+        addReturnReview(card,row);
+      }
       if (row.status === "ORDER_CREATED" && row.can_start_payment) {
-        mountPickupWindowReview(card,{
+        if (!p0) mountPickupWindowReview(card,{
           orderId:row.order_id,total:row.grand_total,rpc,run,
           listRpc:"list_my_franchise_pickup_slot_changes",replaceRpc:"replace_my_franchise_pickup_slot",
           refresh:async () => {
@@ -68,7 +83,7 @@ export function mountFranchiseOrdersFixture(panel) {
             status.focus();
           }
         });
-        mountPickupCentreReview(card,{
+        if (!p0) mountPickupCentreReview(card,{
           orderId:row.order_id,rpc,run,listRpc:"list_my_franchise_alternate_pickup_quotes",
           replaceRpc:"replace_my_franchise_pickup_centre",
           refresh:async () => {
@@ -94,6 +109,52 @@ export function mountFranchiseOrdersFixture(panel) {
     }
     list.replaceChildren(entries);
     if (!rows.length) status.textContent = "इस खाते में कोई परीक्षण ऑर्डर नहीं है।";
+  }
+
+  function addP0Cancellation(card,row) {
+    const form = document.createElement("form");
+    form.innerHTML = '<label><input type="checkbox" required> मैं यह बिना भुगतान वाला परीक्षण ऑर्डर रद्द करना चाहता/चाहती हूँ।</label>' +
+      '<button class="gs-action" type="submit">परीक्षण ऑर्डर रद्द करें</button>';
+    form.addEventListener("submit",event => {
+      event.preventDefault();
+      run(async () => {
+        const saved = await rpc("decide_franchise_p0_order",{p_order_id:row.order_id,p_decision:"CANCEL"});
+        if (saved !== row.order_id) throw new Error("Invalid cancellation reference");
+        await showOrders();
+        return "परीक्षण ऑर्डर रद्द हुआ।";
+      });
+    });
+    card.append(form);
+  }
+
+  function addP0Receipt(card,row) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "gs-action";
+    button.textContent = "परीक्षण रसीद देखें";
+    const receipt = document.createElement("section");
+    receipt.hidden = true;
+    receipt.setAttribute("aria-label","शहर पिकअप की परीक्षण रसीद");
+    button.addEventListener("click", () => run(async () => {
+      const proof = await rpc("read_my_franchise_p0_receipt",{p_order_id:row.order_id});
+      if (!panel.isConnected) return "";
+      if (proof?.order_id !== row.order_id || proof.currency !== "INR" || proof.grand_total !== row.grand_total ||
+          !Number.isFinite(Date.parse(proof.handed_over_at)) || proof.quantity !== row.quantity ||
+          typeof proof.pack?.sku_code !== "string") throw new Error("Invalid handover receipt");
+      const heading = document.createElement("h5");
+      heading.tabIndex = -1;
+      heading.textContent = "परीक्षण रसीद / वैध प्राधिकरण नहीं";
+      const details = document.createElement("p");
+      const issued = new Intl.DateTimeFormat("hi-IN",{timeZone:"Asia/Kolkata",dateStyle:"medium",timeStyle:"short"});
+      details.textContent = [proof.order_id,proof.product_name,proof.pack.sku_code,
+        "मात्रा "+proof.quantity,proof.pickup_site,money.format(proof.grand_total),
+        issued.format(new Date(proof.handed_over_at))].join(" · ");
+      receipt.replaceChildren(heading,details);
+      receipt.hidden = false;
+      heading.focus();
+      return "सामान सौंपने की परीक्षण रसीद खुली।";
+    }));
+    card.append(button,receipt);
   }
 
   function addReturnReview(card, row) {
@@ -184,6 +245,24 @@ export function mountFranchiseOrdersFixture(panel) {
     const session = await rpc("session");
     if (!panel.isConnected) return "";
     if (!uuid.test(session?.user_id)) return "परीक्षण ग्राहक खाते से साइन इन करें।";
+    if (p0) {
+      const buyer = await rpc("read_my_franchise_p0_buyer");
+      if (!panel.isConnected) return "";
+      if (!buyer) return "थैले में जाकर पहले परीक्षण खरीदार पंजीकरण करें।";
+      if (buyer.owner_id !== session.user_id || !uuid.test(buyer.card_id) || buyer.version !== p0BuyerTerms.version ||
+          !Number.isFinite(Date.parse(buyer.accepted_at))) throw new Error("Invalid buyer documents");
+      const host = panel.querySelector("[data-p0-order-documents]");
+      host.hidden = false;
+      const scope = {synthetic:true,ownerId:buyer.owner_id,role:"BUYER",issuedAt:buyer.accepted_at,version:buyer.version};
+      mountP0TestDocuments(host,{
+        viewer:{id:buyer.owner_id,role:"BUYER"},
+        records:[
+          {...scope,id:buyer.card_id,kind:"REGISTRATION_CARD",status:"ISSUED"},
+          {...scope,id:buyer.card_id+"-terms",kind:"TERMS_COPY",status:"ACCEPTED",
+            acceptedAt:buyer.accepted_at,text:p0BuyerTerms.text}
+        ]
+      });
+    }
     await showOrders();
     return "";
   });

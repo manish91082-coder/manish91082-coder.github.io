@@ -13,6 +13,7 @@ export function franchiseReturnWorkFixtureEnabled(role, tab) {
 export function mountFranchiseReturnWorkFixture(panel, role) {
   const workspace = role === "seller" ? "SELLER" : "COUNTER";
   const seller = workspace === "SELLER";
+  const p0Seller = seller && fixtureEnabled("gs_p0_city");
   const rpc = (name, args = {}) => callFixtureRpc(flag, "__franchise_pickup_fixture__", name, args);
   panel.innerHTML = `
     <h3>${seller ? "शहर के केंद्र से वापसी की समीक्षा" : "शहर के केंद्र पर वापसी दर्ज करें"}</h3>
@@ -20,7 +21,8 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
     <button class="gs-action" type="button" data-refresh>वापसी सूची फिर देखें</button>
     <div data-return-list></div>
     <section data-franchise-pickup-work>
-      <h4>${seller ? "शहर पिकअप की पैकिंग" : "शहर पिकअप पर सामान सौंपें"}</h4>
+      <h4>${seller ? "शहर पिकअप का काम" : "शहर पिकअप पर सामान सौंपें"}</h4>
+      ${p0Seller ? '<div data-p0-seller-queue aria-live="polite"></div>' : ''}
       <form data-work-lookup>
         <label>पिकअप ऑर्डर कोड <input name="order" maxlength="36" required></label>
         <button type="submit" class="gs-action">पिकअप ऑर्डर देखें</button>
@@ -138,20 +140,68 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
   const notice = panel.querySelector("[data-work-notice]");
   const summary = panel.querySelector("[data-work-summary]");
   const pickupStatus = {ORDER_CREATED:"ऑर्डर दर्ज",PAYMENT_PENDING:"परीक्षण भुगतान या पिकअप की जाँच बाकी",
-    PACKED:"सामान तैयार",DELIVERED:"सामान सौंपा गया",RETURN_REQUESTED:"वापसी का अनुरोध दर्ज"};
+    PACKED:"सामान तैयार",DELIVERED:"सामान सौंपा गया",RETURN_REQUESTED:"वापसी का अनुरोध दर्ज",
+    CANCELLED:"ऑर्डर रद्द",SELLER_REJECTED:"विक्रेता ने अस्वीकार किया"};
   let lookupVersion = 0;
 
+  async function refreshSellerQueue() {
+    const queue = panel.querySelector("[data-p0-seller-queue]");
+    if (!queue) return;
+    try {
+      const rows = await rpc("list_franchise_p0_seller_queue");
+      if (!panel.isConnected) return;
+      if (!Array.isArray(rows) || rows.length > 10 || rows.some(row =>
+        !uuid.test(row.order_id) || !Object.hasOwn(pickupStatus,row.status) ||
+        typeof row.product_name !== "string" || typeof row.accepted !== "boolean" ||
+        ![row.quantity,row.held_quantity,row.available_quantity].every(Number.isFinite))) {
+        throw new Error("Invalid seller queue");
+      }
+      const list = document.createElement("ul");
+      for (const row of rows) {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "gs-action";
+        button.textContent = `${row.product_name} · ${row.accepted && row.status === "ORDER_CREATED" ? "विक्रेता ने स्वीकार किया" : pickupStatus[row.status]} · आरक्षित ${row.held_quantity} · उपलब्ध ${row.available_quantity}`;
+        button.addEventListener("click", () => {
+          lookup.elements.order.value = row.order_id;
+          lookup.requestSubmit();
+        });
+        item.append(button);
+        list.append(item);
+      }
+      queue.replaceChildren(rows.length ? list : "इस विक्रेता के लिए कोई सक्रिय परीक्षण ऑर्डर नहीं है।");
+    } catch {
+      if (panel.isConnected) queue.replaceChildren("विक्रेता की परीक्षण सूची नहीं खुली।");
+    }
+  }
+
+
   async function readPickup(code,version) {
-    const row = await rpc("read_franchise_sandbox_pickup_work",{p_order_id:code,p_workspace:workspace});
+    const row = p0Seller ? await rpc("read_franchise_p0_seller_work",{p_order_id:code}) :
+      await rpc("read_franchise_sandbox_pickup_work",{p_order_id:code,p_workspace:workspace});
     if (!panel.isConnected || version !== lookupVersion) return;
     if (row?.order_id !== code || !Object.hasOwn(pickupStatus,row.status) || !Number.isFinite(row.quantity) ||
         row.quantity <= 0 || ![row.product_name,row.pickup_site].every(value => typeof value === "string" && value.trim()) ||
         typeof row.can_pack !== "boolean" || typeof row.can_handover !== "boolean") throw new Error("Invalid pickup work");
     notice.textContent = "";
     const text = document.createElement("p");
-    const stage = row.can_pack ? "परीक्षण भुगतान दर्ज है। पैकिंग बाकी है।" : pickupStatus[row.status];
+    const stage = row.can_pack ? "परीक्षण भुगतान दर्ज है। पैकिंग बाकी है।" :
+      p0Seller && row.status === "ORDER_CREATED" && row.accepted ? "विक्रेता ने स्वीकार किया। परीक्षण भुगतान बाकी है।" :
+      pickupStatus[row.status];
     text.textContent = `${row.product_name} · मात्रा ${row.quantity} · ${row.pickup_site} · ${stage}`;
     summary.replaceChildren(text);
+    if (p0Seller && row.can_decide === true) {
+      for (const [decision,label] of [["ACCEPT","परीक्षण ऑर्डर स्वीकार करें"],["DECLINE","परीक्षण ऑर्डर अस्वीकार करें"]]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "gs-action";
+        button.textContent = label;
+        button.addEventListener("click", () => actPickup(code,version,"decide_franchise_p0_order",
+          {p_order_id:code,p_decision:decision},code));
+        summary.append(button);
+      }
+    }
     if (seller && row.can_pack) {
       const pack = document.createElement("button");
       pack.type = "button";
@@ -188,6 +238,7 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
     try {
       if (await rpc(name,args) !== expected) throw new Error("Invalid pickup confirmation");
       if (panel.isConnected && version === lookupVersion) await readPickup(code,version);
+      await refreshSellerQueue();
     } catch (error) {
       if (!panel.isConnected || version !== lookupVersion) return;
       if ([401,403].includes(error.status)) {
@@ -226,4 +277,5 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
 
   panel.querySelector("[data-refresh]").addEventListener("click", () => run(refresh));
   run(refresh);
+  void refreshSellerQueue();
 }

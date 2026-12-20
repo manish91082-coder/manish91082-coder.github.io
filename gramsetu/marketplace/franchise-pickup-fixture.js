@@ -1,6 +1,11 @@
+import { clearP0Bag, readP0Bag } from "./p0-city-catalogue.js";
 import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
 
 const flag = "gs_franchise_pickup";
+export const p0BuyerTerms = Object.freeze({
+  version:"P0-BUYER-1",
+  text:"यह GramSetu का परीक्षण है। केवल नमूना सामान और परीक्षण पिकअप इस्तेमाल करें। कोई वास्तविक रकम, माल या कानूनी अधिकार नहीं मिलेगा। ऑर्डर से पहले पैक, कुल कीमत और पिकअप समय देखें।"
+});
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const money = new Intl.NumberFormat("hi-IN", { style: "currency", currency: "INR" });
 const time = new Intl.DateTimeFormat("hi-IN", {
@@ -33,11 +38,18 @@ function windowText(quote) {
 
 export function mountFranchisePickupFixture(panel) {
   if (!fixtureEnabled(flag)) return;
+  const p0 = fixtureEnabled("gs_p0_city");
   const rpc = (name, args = {}) => callFixtureRpc(flag, "__franchise_pickup_fixture__", name, args);
   panel.innerHTML = `
     <h3>शहर के फ्रेंचाइज़ केंद्र से सामान लें</h3>
     <p>स्थानीय परीक्षण। इससे कोई भुगतान नहीं होगा।</p>
     <p role="status"></p>
+    <form data-p0-buyer hidden>
+      <h4>परीक्षण खरीदार पंजीकरण</h4>
+      <p></p>
+      <label><input type="checkbox" name="accepted" required> मैंने ये परीक्षण शर्तें पढ़ीं और स्वीकार कीं।</label>
+      <button class="gs-action" type="submit">परीक्षण खरीदार पंजीकरण करें</button>
+    </form>
     <form data-quantity hidden>
       <label>स्वीकृत लिस्टिंग का कोड (वैकल्पिक) <input name="handoff" maxlength="36"></label>
       <label>कितने चाहिए <input name="quantity" type="number" min="1" step="1" value="1" required></label>
@@ -56,7 +68,14 @@ export function mountFranchisePickupFixture(panel) {
       </form>
     </section>`;
   const status = panel.querySelector("[role=status]");
+  const enrollment = panel.querySelector("[data-p0-buyer]");
+  enrollment.querySelector("p").textContent = p0BuyerTerms.text;
   const quantity = panel.querySelector("[data-quantity]");
+  quantity.elements.handoff.required = p0;
+  if (p0) {
+    quantity.querySelector("label").firstChild.textContent = "स्वीकृत परीक्षण लिस्टिंग का कोड ";
+    quantity.elements.handoff.value = readP0Bag();
+  }
   const options = panel.querySelector("[data-options]");
   const select = options.elements.option;
   const review = panel.querySelector("[data-review]");
@@ -107,7 +126,7 @@ export function mountFranchisePickupFixture(panel) {
     if (!Number.isInteger(count) || count < 1) return;
     run(async () => {
       clearOptions();
-      if (code && !uuid.test(code)) return "स्वीकृत लिस्टिंग का सही कोड डालें।";
+      if ((p0 || code) && !uuid.test(code)) return "स्वीकृत लिस्टिंग का सही कोड डालें।";
       const choices = code ? await rpc("list_my_reviewed_franchise_pickups",{p_handoff_id:code,p_quantity:count}) :
         await rpc("list_my_franchise_sandbox_pickup_options",{p_quantity:count});
       if (!panel.isConnected) return "";
@@ -143,9 +162,19 @@ export function mountFranchisePickupFixture(panel) {
           ["listing_id","pickup_approval_id","pickup_slot_id"].some(key => quote[key] !== choice[key])) {
         throw new Error("Invalid pickup quote");
       }
+      const pack = p0 ? await rpc("read_franchise_p0_pack",{p_handoff_id:handoff}) : null;
+      if (!panel.isConnected) return "";
+      if (p0 && (pack?.sku_code !== quote.sku_code || pack.name !== quote.product_name ||
+        (pack.net_quantity !== null && (!Number.isFinite(pack.net_quantity) || pack.net_quantity <= 0)))) {
+        throw new Error("Invalid product pack");
+      }
+      const packLabel = pack?.net_quantity && pack.quantity_unit ? pack.net_quantity+" "+pack.quantity_unit : "एक बिक्री इकाई";
+      const unitRate = pack?.net_quantity && pack.quantity_unit ? money.format(quote.unit_price/pack.net_quantity)+" / "+pack.quantity_unit : "";
       const origin = {GROWN:"उगाया",HARVESTED:"काटा",MADE:"बनाया",PROCESSED:"प्रसंस्करण",PACKED:"पैक किया",ASSEMBLED:"जोड़ा"};
       for (const [label, value] of [
         ["सामान", quote.product_name], ["मात्रा", quote.quantity], ["विक्रेता", quote.seller_name],
+        ...(p0 ? [["SKU",pack.sku_code],["पैक",packLabel],["प्रति पैक",money.format(quote.unit_price)],
+          ...(unitRate ? [["प्रति-मात्रा भाव",unitRate]] : [])] : []),
         ["मध्य प्रदेश में सत्यापित स्थान", `${origin[quote.origin_activity] ?? "सत्यापित"} · ${quote.origin_village}, ${quote.origin_district}`],
         ["सामान लेने का केंद्र", quote.pickup_site_name], ["केंद्र संचालक", quote.pickup_operator_name],
         ["समय", windowText(quote)], ["सामान की रकम", money.format(quote.subtotal)], ["कर", money.format(quote.tax_total)],
@@ -156,7 +185,7 @@ export function mountFranchisePickupFixture(panel) {
         definition.textContent = value;
         details.append(term, definition);
       }
-      reviewed = { quote, request: crypto.randomUUID(), handoff };
+      reviewed = { quote, request: crypto.randomUUID(), handoff, pack };
       review.hidden = false;
       review.querySelector("h4").focus();
       return "केंद्र, समय और कुल रकम की पुष्टि करें।";
@@ -169,16 +198,21 @@ export function mountFranchisePickupFixture(panel) {
     if (!current || !confirm.elements.accepted.checked) return;
     run(async () => {
       try {
-        const order = await rpc(current.handoff ? "submit_my_reviewed_franchise_pickup" : "submit_my_franchise_sandbox_pickup", {
+        const method = p0 ? "submit_my_franchise_p0_pickup" :
+          current.handoff ? "submit_my_reviewed_franchise_pickup" : "submit_my_franchise_sandbox_pickup";
+        const order = await rpc(method, {
           ...(current.handoff && {p_handoff_id:current.handoff}),
+          ...(p0 && {p_reviewed_pack:current.pack}),
           p_request_id: current.request, p_pickup_approval_id: current.quote.pickup_approval_id,
           p_reviewed_quote: current.quote, p_confirmed: true
         });
         if (!panel.isConnected) return "";
         if (!uuid.test(order)) throw new Error("Invalid order reference");
+        if (p0) clearP0Bag(current.handoff);
         clearOptions();
         quantity.hidden = true;
-        return `परीक्षण ऑर्डर दर्ज हुआ। कोड ${order}`;
+        return p0 ? "परीक्षण ऑर्डर दर्ज हुआ। विक्रेता की पुष्टि बाकी है। कोड "+order :
+          "परीक्षण ऑर्डर दर्ज हुआ। कोड "+order;
       } catch (error) {
         if (!panel.isConnected) return "";
         if (error.code === "55000" || error.status === 409) {
@@ -190,10 +224,33 @@ export function mountFranchisePickupFixture(panel) {
     });
   });
 
+  enrollment.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!p0 || !enrollment.elements.accepted.checked) return;
+    run(async () => {
+      const buyer = await rpc("register_my_franchise_p0_buyer",{p_version:p0BuyerTerms.version,p_confirmed:true});
+      if (!panel.isConnected) return "";
+      if (!uuid.test(buyer?.profile_id) || buyer.version !== p0BuyerTerms.version) throw new Error("Invalid buyer registration");
+      enrollment.hidden = true;
+      quantity.hidden = false;
+      quantity.elements.handoff.focus();
+      return "परीक्षण खरीदार पंजीकरण दर्ज हुआ।";
+    });
+  });
+
   run(async () => {
     const session = await rpc("session");
     if (!panel.isConnected) return "";
     if (!uuid.test(session?.user_id)) return "परीक्षण ग्राहक खाते से साइन इन करें।";
+    if (p0) {
+      const buyer = await rpc("read_my_franchise_p0_buyer");
+      if (!panel.isConnected) return "";
+      if (!buyer) {
+        enrollment.hidden = false;
+        return "परीक्षण शर्तें देखकर अपना खरीदार पंजीकरण करें।";
+      }
+      if (buyer.owner_id !== session.user_id || buyer.version !== p0BuyerTerms.version) throw new Error("Invalid buyer scope");
+    }
     quantity.hidden = false;
     return "";
   });

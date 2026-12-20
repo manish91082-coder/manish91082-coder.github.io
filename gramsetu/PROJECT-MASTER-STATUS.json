@@ -1,9 +1,22 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.214",
+  "status_version": "0.5.215",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
     "active_milestone": "M8 synthetic read load baseline and rollback rehearsal; M7 authenticated operations pending; M6 staging acceptance pending; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
+    "village_to_city_p0": {
+      "priority": "Village-to-city P0 within the existing v2.2 Goal",
+      "scope": "Disposable PostgreSQL and Chromium through loopback; protected Preview for exact build smoke",
+      "proposals": [
+        "0093_franchise_p0_mvp.sql",
+        "0094_franchise_p0_intake_documents.sql",
+        "0095_franchise_p0_workspaces.sql"
+      ],
+      "production_ready": false,
+      "hosted_city_order_acceptance": false,
+      "qa": "gramsetu/marketplace/QA-REPORT.md#p0-village-to-city-evidence",
+      "next": "Verify the build against exact branch CI and deployed assets; establish a dedicated protected hosted test database and controlled test identities before any hosted order claim"
+    },
     "post_v22_phase_1": {
       "requirements_evidence": "gramsetu/marketplace/REQUIREMENTS-EVIDENCE.md",
       "approved_decisions_mapped": 117,

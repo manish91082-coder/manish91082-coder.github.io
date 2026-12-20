@@ -539,6 +539,37 @@ test("home task buttons coexist with persistent shortcuts on narrow and desktop 
   await expect(shortcuts.getByRole("link", { name: "मदद" })).toHaveAttribute("href", "#/help");
 });
 
+test("P0 home links and persistent shortcuts click through on desktop and mobile", async ({ page }) => {
+  await openApp(page);
+  const home = page.getByRole("navigation", {name:"होम के बड़े काम"});
+  const shortcuts = page.getByRole("navigation",{name:"मुख्य काम",exact:true});
+  for (const [label,route] of [
+    ["सामान लो", "#/browse/village-origin"],
+    ["अपना सामान बेचो", "#/apply/producer"],
+    ["मेरा ऑर्डर", "#/workspace/customer/orders"],
+    ["मदद चाहिए", "#/help"]
+  ]) {
+    await expect(page.locator(".home-product-discovery .product-card").first()).toBeVisible();
+    await home.getByRole("link",{name:label,exact:true}).click();
+    await expect(page).toHaveURL(url => url.hash === route);
+    await expect(home).toHaveCount(0);
+    await page.reload();
+    await expect(shortcuts).toBeVisible();
+    await shortcuts.getByRole("link",{name:"शुरुआत",exact:true}).click();
+    await expect(home).toBeVisible();
+  }
+  await shortcuts.getByRole("link",{name:"मेरा थैला",exact:true}).click();
+  await expect(page).toHaveURL(url => url.hash === "#/workspace/customer/cart");
+  await page.reload();
+  await expect(shortcuts.getByRole("link",{name:"मेरा थैला",exact:true})).toHaveAttribute("aria-current","page");
+  await shortcuts.getByRole("link",{name:"मदद",exact:true}).click();
+  await expect(page).toHaveURL(url => url.hash === "#/help");
+  await page.evaluate(() => { location.hash="#/workspace/partner/tasks"; });
+  await expect(page.locator("[data-gs-assisted-request]")).toBeVisible();
+  await page.reload();
+  await expect(page.locator("[data-gs-assisted-request]")).toBeVisible();
+});
+
 test("AI assistance, help, policy and verification pages render", async ({ page }) => {
   await openApp(page);
 
