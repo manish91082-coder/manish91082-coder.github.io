@@ -1,5 +1,11 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Reviewer session recovery after a Data API authentication denial
+
+The SHA-matched Vercel branch alias at `92479b66533e838ea267d9931415a1a218880fa5` returned `REVIEW_QUEUE_AUTH_REQUIRED` both on direct navigation and on an explicit queue refresh. The staging session was present, while the authenticated queue remained unavailable. The earlier warm view showed the preserved SUBMITTED Producer application. No review or sign-out action was taken.
+
+The proposed frontend recovery forces one SDK session read after this specific read-side denial and retries the queue only for the same reviewer. It checks the subject again after a successful read and clears stale rows on denial or a change of account. Mocked desktop and mobile Chromium cover recovery, repeated denial, a subject change before or after retry and immediate role denial. A later exact-SHA Preview must establish live recovery. The Data API rejection's origin and the separate M6 HTTP 500 remain unresolved.
+
 ### Gaon Saathi pickup comparison at another centre
 
 The [disposable comparison RPC](db/proposed/0082_gaon_saathi_alternate_pickup_quotes.sql) starts from the buyer's existing unpaid supplies booking. It retains the original assisted consent and source-policy checks. Destination terms require the exact seller, SKU and quantity and a separately approved district, item, service area and pickup partner. The destination requires an independently assigned active operator, an eligible lot and available capacity inside the remaining hold. The Hindi Orders screen displays both centres, operators, windows, fees and totals through the shared pickup comparison control.

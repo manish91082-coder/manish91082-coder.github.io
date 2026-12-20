@@ -3167,6 +3167,54 @@ test("staging reviewer queue distinguishes a denied Data API session from sign-o
   await expect(queue.getByRole("button", { name: "Review शुरू करें" })).toHaveCount(0);
 });
 
+test("staging reviewer queue retries a denied read once for the same refreshed reviewer", async ({ page, baseURL }) => {
+  await mockMarketplaceStagingSdk(page, baseURL, `
+    window.qaQueue = {mode:"ready", force:0, reads:0};
+    const identity = id => ({ data:{user:{id},session:{id:"test-session"}} });
+    export function createClient() {
+      return {
+        auth:{ getSession: async options => {
+          if (options?.fetchOptions?.headers?.["X-Force-Fetch"] !== "true") {
+            const swapped = (window.qaQueue.mode === "swapped-after-retry" && window.qaQueue.reads === 2) ||
+              (window.qaQueue.mode === "swapped-first-success" && window.qaQueue.reads === 1);
+            return identity(swapped ? "qa-other-user" : "qa-reviewer");
+          }
+          window.qaQueue.force++;
+          return identity(window.qaQueue.mode === "changed" ? "qa-other-user" : "qa-reviewer");
+        }},
+        from: () => ({ select: () => ({ order: () => ({ range: async () => ({ data: [] }) }) }) }),
+        async rpc(name) {
+          if (name !== "list_registration_review_queue") throw new Error("Unexpected reviewer action");
+          const state = window.qaQueue;
+          state.reads++;
+          if (state.mode === "role-denied") return {error:{code:"42501",message:"AUTH_REQUIRED"}};
+          if (state.mode === "swapped-first-success") return {data:[]};
+          if (state.reads === 2 && ["recover","swapped-after-retry"].includes(state.mode)) return {data:[]};
+          if (state.mode !== "ready") return {error:{code:"28000",message:"AUTH_REQUIRED"}};
+          return {data:[]};
+        }
+      };
+    }
+  `);
+  await page.goto("./?gs_backend=staging#/workspace/ops/verification");
+  const queue = page.getByTestId("staging-review-queue");
+  await expect(queue).toContainText("इस reviewer scope में अभी कोई pending application नहीं है।");
+  for (const [mode, message, force, reads] of [
+    ["recover","इस reviewer scope में अभी कोई pending application नहीं है।",1,2],
+    ["persistent","REVIEW_QUEUE_AUTH_REQUIRED",1,2],
+    ["changed","REVIEWER_SESSION_CHANGED",1,1],
+    ["swapped-after-retry","REVIEWER_SESSION_CHANGED",1,2],
+    ["swapped-first-success","REVIEWER_SESSION_CHANGED",0,1],
+    ["role-denied","REVIEWER_REQUIRED",0,1]
+  ]) {
+    await page.evaluate(mode => { window.qaQueue = {mode,force:0,reads:0}; },mode);
+    await queue.getByRole("button",{name:"Queue refresh"}).click();
+    await expect(queue).toContainText(message);
+    const counts = await page.evaluate(() => [window.qaQueue.force,window.qaQueue.reads]);
+    expect(counts).toEqual([force,reads]);
+  }
+});
+
 test("staging reviewer queue discards a different session and waits for refresh", async ({ page, baseURL }) => {
   await mockMarketplaceStagingSdk(page, baseURL, `
     const currentUser = "current-reviewer@example.test";

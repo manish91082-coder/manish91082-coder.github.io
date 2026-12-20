@@ -187,28 +187,46 @@ export async function listPublicDiscoveryCatalogue() {
  */
 export async function listRegistrationReviewQueueStaging(limit = 50) {
   // Recheck an initial empty session once before showing signed-out state.
-  // Never call the reviewer RPC without a user.
-  const session = await getStagingSession() || await getStagingSession(true);
-  if (!session || !session.user || !session.user.id) {
+  const cached = await getStagingSession();
+  const session = cached || await getStagingSession(true);
+  const userId = session?.user?.id;
+  if (!userId) {
     const error = new Error("AUTH_REQUIRED");
     error.code = "AUTH_REQUIRED";
     throw error;
   }
   const safeLimit = Math.max(1, Math.min(100, Number(limit) || 50));
   const client = await requireClient();
-  const result = await client.rpc("list_registration_review_queue", {
-    p_limit: safeLimit
-  });
-  if (result?.error?.code === "28000" || result?.error?.message === "AUTH_REQUIRED") {
-    // The Auth SDK returned a session, but the queue request was not authenticated.
-    // A role denial remains distinct and the queue still fails closed.
+  const readQueue = () => client.rpc("list_registration_review_queue", {p_limit: safeLimit});
+  const authDenied = result =>
+    result?.error?.code === "28000" || (!result?.error?.code && result?.error?.message === "AUTH_REQUIRED");
+  const requireSameReviewer = current => {
+    if (current?.user?.id === userId) return;
+    const code = current?.user?.id ? "REVIEWER_SESSION_CHANGED" : "AUTH_REQUIRED";
+    const error = new Error(code);
+    error.code = code;
+    throw error;
+  };
+  let result = await readQueue();
+  if (cached && authDenied(result)) {
+    // Only the queue read can retry, and only after refreshing the same reviewer.
+    requireSameReviewer(await getStagingSession(true));
+    result = await readQueue();
+  }
+  if (authDenied(result)) {
     const error = new Error("REVIEW_QUEUE_AUTH_REQUIRED");
     error.code = "REVIEW_QUEUE_AUTH_REQUIRED";
     throw error;
   }
+  if (result?.error?.code === "42501") {
+    const error = new Error("REVIEWER_REQUIRED");
+    error.code = "42501";
+    throw error;
+  }
   const rows = throwIfError(result);
   if (!Array.isArray(rows)) throw new Error("NEON_REVIEW_QUEUE_INVALID_RESPONSE");
-  return { userId: String(session.user.id), rows };
+  requireSameReviewer(await getStagingSession());
+  return { userId: String(userId), rows };
 }
 
 /**
