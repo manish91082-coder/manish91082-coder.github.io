@@ -12,7 +12,7 @@ for (const endpoint of [base,gateway]) {
 assert.equal(base.pathname,"/gramsetu/marketplace/");
 assert.equal(gateway.pathname,"/");
 const fixture = JSON.parse(process.env.GRAMSETU_COD_SHIFT_BROWSER_FIXTURE);
-const indiaTime = value => new Date(Date.parse(value)+330*60*1000).toISOString().slice(0,19);
+const indiaTime = value => new Date(Date.parse(value)+330*60*1000).toISOString().slice(0,19).replace(/:00$/, "");
 
 async function open(browser, actor, view, allowed) {
   const context = await browser.newContext({serviceWorkers:"block",viewport:{width:390,height:844}});
