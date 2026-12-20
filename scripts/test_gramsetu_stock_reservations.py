@@ -3911,6 +3911,86 @@ def exercise_franchise_pickup_submission(db, connect):
     print("PASS: customer-confirmed franchise pickup held canonical stock and one slot, rejected stale terms and replayed the same order")
 
 
+def exercise_wholesale_rfq_quote_scope(db, connect):
+    users = [uuid4() for _ in range(6)]
+    buyer, other_buyer, *sellers = users
+    for user in users:
+        db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s)', (user,))
+    accounts = {}
+    for user in (buyer,other_buyer):
+        accounts[user], = db.execute("INSERT INTO marketplace.customer_profiles(user_id) VALUES (%s) RETURNING id",
+                                    (user,)).fetchone()
+    sku, = db.execute("SELECT id FROM marketplace.product_skus ORDER BY id LIMIT 1").fetchone()
+    request, = db.execute("""INSERT INTO marketplace.wholesale_rfqs
+      (customer_profile_id,product_sku_id,quantity,delivery_area,needed_on,response_deadline)
+      VALUES (%s,%s,100,'Synthetic MP service area',current_date+7,clock_timestamp()+interval '1 hour')
+      RETURNING id""", (accounts[buyer],sku)).fetchone()
+    organizations = []
+    for index, user in enumerate(sellers):
+        name = f"Synthetic wholesale seller {index+1}"
+        org, = db.execute("""INSERT INTO marketplace.organisations
+          (organisation_type,public_name,legal_name,organisation_status,created_by)
+          VALUES ('SELLER',%s,%s,'VERIFIED',%s) RETURNING id""", (name,name,user)).fetchone()
+        db.execute("""INSERT INTO marketplace.seller_profiles(organisation_id,verification_status)
+          VALUES (%s,'VERIFIED')""", (org,))
+        db.execute("""INSERT INTO marketplace.organisation_members(organisation_id,user_id,member_role,membership_status)
+          VALUES (%s,%s,'SELLER_OPERATOR','ACTIVE')""", (org,user))
+        if index<3:
+            db.execute("INSERT INTO marketplace.wholesale_rfq_invitations VALUES (%s,%s,%s)", (request,org,index+1))
+        organizations.append(org)
+    with db.transaction(force_rollback=True):
+        try:
+            with db.transaction():
+                db.execute("INSERT INTO marketplace.wholesale_rfq_invitations VALUES (%s,%s,4)",
+                           (request,organizations[3]))
+        except psycopg.errors.CheckViolation:
+            pass
+        else:
+            raise AssertionError("Fourth invitation was accepted")
+    dates = db.execute("""SELECT (clock_timestamp() AT TIME ZONE 'Asia/Kolkata')::date+4,
+      (clock_timestamp() AT TIME ZONE 'Asia/Kolkata')::date+2""").fetchone()
+    compare = "SELECT marketplace.read_my_wholesale_rfq(%s)"
+    read = "SELECT marketplace.read_my_wholesale_invitation(%s,%s)"
+    submit = "SELECT marketplace.submit_my_wholesale_quote(%s,%s,%s,%s,%s)"
+    with ExitStack() as stack:
+        sessions = {}
+        for user in users:
+            conn = stack.enter_context(connect(autocommit=True))
+            conn.execute("SET ROLE authenticated")
+            conn.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(user),))
+            sessions[user] = conn
+        owner = sessions[buyer]
+        assert owner.execute(compare, (request,)).fetchone()[0]["quotes"] == []
+        assert_rejected(sessions[other_buyer], compare, (request,), "42501", "wholesale_rfq_unavailable")
+        for index, user in enumerate(sellers):
+            actor = sessions[user]
+            org = organizations[index]
+            assert_rejected(actor, compare, (request,), "42501", "wholesale_rfq_unavailable")
+            assert_rejected(actor, read, (request,organizations[(index+1)%4]), "42501", "wholesale_rfq_unavailable")
+            assert_rejected(actor, "SELECT * FROM marketplace.wholesale_rfq_quotes", None, "42501", "permission denied for table wholesale_rfq_quotes")
+            args = (request,org,10000+index,*dates)
+            if index==3:
+                assert_rejected(actor, submit, args, "42501", "wholesale_rfq_unavailable")
+                continue
+            before, = actor.execute(read, (request,org)).fetchone()
+            assert before["quote"] is None and before["can_quote"]
+            assert "quotes" not in before and "customer_profile_id" not in before
+            saved, = actor.execute(submit, args).fetchone()
+            assert actor.execute(submit, args).fetchone() == (saved,)
+            assert_rejected(actor, submit, (*args[:2],99999,*dates), "22023", "wholesale_quote_already_submitted")
+            after, = actor.execute(read, (request,org)).fetchone()
+            assert after["quote"]["id"] == str(saved) and not after["can_quote"]
+            assert "quotes" not in after
+        quotes = owner.execute(compare, (request,)).fetchone()[0]["quotes"]
+        assert [quote["total_minor"] for quote in quotes] == [10000,10001,10002]
+        assert all(quote["seller"].startswith("Synthetic wholesale seller ") for quote in quotes)
+        db.execute("UPDATE marketplace.organisation_members SET membership_status='SUSPENDED' WHERE user_id=%s",
+                   (sellers[0],))
+        assert_rejected(sessions[sellers[0]], read, (request,organizations[0]), "42501", "wholesale_rfq_unavailable")
+        assert owner.execute(compare, (request,)).fetchone()[0]["quotes"] == quotes
+    print("PASS: canonical RFQ exposes at most three written quotes to its buyer, with seller-only visibility and replay")
+
+
 def exercise_franchise_pickup_slot_change(db, connect):
     order, buyer, site, stock, original_slot, total = db.execute("""
       SELECT orders.id,customer.user_id,plan.pickup_location_id,stock.id,hold.slot_id,orders.grand_total
@@ -4953,6 +5033,8 @@ def main():
         exercise_public_catalogue_current_origin_evidence(db)
         exercise_public_catalogue_current_seller_compliance(db)
         exercise_public_catalogue_current_price(db)
+        db.execute((DB_FILES / "proposed" / "0073_wholesale_rfq_quote_scope.sql").read_text(encoding="utf-8"))
+        exercise_wholesale_rfq_quote_scope(db, connect)
 
 
 if __name__ == "__main__":

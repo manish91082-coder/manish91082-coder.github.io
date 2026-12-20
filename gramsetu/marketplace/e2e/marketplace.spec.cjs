@@ -6597,3 +6597,59 @@ test("pickup Operations keeps route health separate and clears counts after acce
   await expect(cityCard).toHaveCount(0);
   await expect(villageCard).toHaveCount(0);
 });
+test("wholesale RFQ keeps seller quotes private and compares them for the buyer", async ({ page }) => {
+  const request = "aa1b2551-6831-49df-8fd2-a1f748206612";
+  const seller = "aa2b2551-6831-49df-8fd2-a1f748206612";
+  const quoteId = "aa3b2551-6831-49df-8fd2-a1f748206612";
+  const scope = {id:request,quantity:100,delivery_area:"परीक्षण क्षेत्र",needed_on:"2027-01-09"};
+  const quote = {id:quoteId,seller:"परीक्षण विक्रेता एक",total_minor:123450,currency:"INR",
+    delivery_on:"2027-01-08",valid_until:"2027-01-05"};
+  const peers = [
+    {...quote,seller:"दूसरा विक्रेता",total_minor:125000},
+    {...quote,seller:"तीसरा विक्रेता",total_minor:129900}
+  ];
+  let identity = "seller";
+  let submitted = false;
+
+  await page.route("**/__wholesale_rfq_fixture__/*", async route => {
+    if (identity === "unknown") return route.fulfill({status:403,json:{code:"42501"}});
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    const args = route.request().postDataJSON();
+    if (name === "read_my_wholesale_rfq") {
+      expect(identity).toBe("buyer");
+      expect(args).toEqual({p_rfq_id:request});
+      return route.fulfill({json:{...scope,quotes:[quote,...peers]}});
+    }
+    expect(identity).toBe("seller");
+    expect(args).toMatchObject({p_rfq_id:request,p_seller_id:seller});
+    if (name === "read_my_wholesale_invitation") {
+      return route.fulfill({json:{...scope,can_quote:!submitted,quote:submitted?quote:null}});
+    }
+    expect(name).toBe("submit_my_wholesale_quote");
+    expect(args).toMatchObject({p_total_minor:123450,p_delivery_on:quote.delivery_on,p_valid_until:quote.valid_until});
+    submitted = true;
+    return route.fulfill({json:quoteId});
+  });
+
+  const panel = page.locator("[data-gs-wholesale-rfq-fixture]");
+  await page.goto(`./?gs_wholesale_rfq=fixture&rfq=${request}&seller=${seller}#/workspace/seller/orders`);
+  await expect(panel.getByText("अभी कोई लिखित भाव दर्ज नहीं है।")).toBeVisible();
+  await expect(panel.getByText("दूसरा विक्रेता")).toHaveCount(0);
+  await panel.getByLabel("कर और ढुलाई समेत कुल रकम").fill("1234.50");
+  await panel.getByLabel("पहुँचने की तारीख").fill(quote.delivery_on);
+  await panel.getByLabel("भाव कब तक मान्य है").fill(quote.valid_until);
+  await panel.getByRole("button",{name:"लिखित भाव दर्ज करें"}).press("Enter");
+  await expect(panel.getByRole("status")).toContainText("आपका लिखित भाव दर्ज हो गया");
+  await expect(panel.getByRole("listitem")).toHaveCount(1);
+  await expect(panel.getByRole("listitem")).toContainText(quote.seller);
+  await expect(panel.getByText("दूसरा विक्रेता")).toHaveCount(0);
+
+  identity = "buyer";
+  await page.goto(`./?gs_wholesale_rfq=fixture&rfq=${request}#/workspace/customer/orders`);
+  await expect(panel.getByRole("listitem")).toHaveCount(3);
+  await expect(panel.getByRole("button",{name:"लिखित भाव दर्ज करें"})).toHaveCount(0);
+  identity = "unknown";
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(panel.getByRole("status")).toContainText("इस खाते से अनुरोध उपलब्ध नहीं है");
+  await expect(panel.getByRole("listitem")).toHaveCount(0);
+});

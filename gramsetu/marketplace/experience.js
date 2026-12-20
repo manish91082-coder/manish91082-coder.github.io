@@ -11,6 +11,7 @@ import { returnCustodyFixtureEnabled, mountReturnCustodyFixture } from "./return
 import { supportTriageFixtureEnabled, mountSupportTriageFixture } from "./support-triage-fixture.js";
 import { transferReconciliationFixtureEnabled, mountTransferReconciliationFixture } from "./transfer-reconciliation-fixture.js";
 import { listingQueueFixtureEnabled, mountListingQueueFixture } from "./listing-queue-fixture.js";
+import { wholesaleRfqFixtureEnabled, mountWholesaleRfqFixture } from "./wholesale-rfq-fixture.js";
 import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministrativeMaster, initializeRegistrationDefaults,
   isRegistrationDraftMode, stagingDraftUserId, renderProductSpecificationsAssist } from "./registrations.js";
 import { isBackendStagingEnabled, listMyRegistrationIntakes, listPublicDiscoveryCatalogue, listRegistrationReviewQueueStaging, reviewRegistrationStaging } from "./backend.js";
@@ -2366,6 +2367,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     if (pickupFinanceFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-pickup-finance></section>';
     if (franchiseReturnWorkFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-franchise-return-work></section>';
     if (franchiseOrdersFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-franchise-orders-fixture></section>';
+    if (wholesaleRfqFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-wholesale-rfq-fixture></section>';
     if (franchisePickupFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-franchise-pickup-fixture></section>';
     if (transferReconciliationFixtureEnabled() &&
         ((role === "partner" && sub === "deliveries") || (role === "franchise" && sub === "operations"))) {
@@ -2994,6 +2996,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var existingPickupFinance = existing && existing.querySelector("[data-gs-pickup-finance]");
     var existingFranchiseReturnWork = existing && existing.querySelector("[data-gs-franchise-return-work]");
     var existingFranchiseOrdersFixture = existing && existing.querySelector("[data-gs-franchise-orders-fixture]");
+    var existingWholesaleRfqFixture = existing && existing.querySelector("[data-gs-wholesale-rfq-fixture]");
     var existingFranchisePickupFixture = existing && existing.querySelector("[data-gs-franchise-pickup-fixture]");
     var existingAssistedFixture = existing && existing.querySelector("[data-gs-assisted-intake-fixture]");
     var existingCustodyFixture = existing && existing.querySelector("[data-gs-return-custody-fixture]");
@@ -3071,6 +3074,9 @@ function renderRoleDemo(role,sub,district,region,recs) {
     if (preserveFranchiseReturnWork) franchiseReturnWork.replaceWith(existingFranchiseReturnWork);
     var franchiseOrdersFixture = host.querySelector("[data-gs-franchise-orders-fixture]");
     if (franchiseOrdersFixture && existingFranchiseOrdersFixture) franchiseOrdersFixture.replaceWith(existingFranchiseOrdersFixture);
+    var wholesaleRfqFixture = host.querySelector("[data-gs-wholesale-rfq-fixture]");
+    var preserveWholesaleRfq = wholesaleRfqFixture && existingWholesaleRfqFixture?.dataset.fixtureRole === role;
+    if (preserveWholesaleRfq) wholesaleRfqFixture.replaceWith(existingWholesaleRfqFixture);
     var franchisePickupFixture = host.querySelector("[data-gs-franchise-pickup-fixture]");
     if (franchisePickupFixture && existingFranchisePickupFixture) franchisePickupFixture.replaceWith(existingFranchisePickupFixture);
     var supportFixture = host.querySelector("[data-gs-support-triage-fixture]");
@@ -3093,6 +3099,10 @@ function renderRoleDemo(role,sub,district,region,recs) {
       mountFranchiseReturnWorkFixture(franchiseReturnWork, role);
     }
     if (franchiseOrdersFixture && !existingFranchiseOrdersFixture) mountFranchiseOrdersFixture(franchiseOrdersFixture);
+    if (wholesaleRfqFixture && !preserveWholesaleRfq) {
+      wholesaleRfqFixture.dataset.fixtureRole = role;
+      mountWholesaleRfqFixture(wholesaleRfqFixture, role);
+    }
     if (franchisePickupFixture && !existingFranchisePickupFixture) mountFranchisePickupFixture(franchisePickupFixture);
     if (transferFixture && !preserveTransfer) {
       transferFixture.dataset.fixtureContext = role + ":" + sub;
@@ -3189,6 +3199,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     document.querySelector("[data-gs-pickup-finance]")?.remove();
     document.querySelector("[data-gs-franchise-return-work]")?.remove();
     document.querySelector("[data-gs-franchise-orders-fixture]")?.remove();
+    document.querySelector("[data-gs-wholesale-rfq-fixture]")?.remove();
     document.querySelector("[data-gs-franchise-pickup-fixture]")?.remove();
     document.querySelector("[data-gs-return-custody-fixture]")?.remove();
     document.querySelector("[data-gs-support-triage-fixture]")?.remove();

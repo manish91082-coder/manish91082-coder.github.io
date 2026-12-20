@@ -910,6 +910,26 @@ def exercise_franchise_pickup_submission(db, rpc, secret):
     print("PASS: restored PostgREST city pickup replacement is owner-scoped and retains the original slot on a stale option")
 
 
+def exercise_wholesale_quote_privacy(db, rpc, secret):
+    request, buyer = db.execute("""SELECT rfq.id,customer.user_id
+      FROM marketplace.wholesale_rfqs rfq
+      JOIN marketplace.customer_profiles customer ON customer.id=rfq.customer_profile_id""").fetchone()
+    seller, actor, quote_id = db.execute("""SELECT seller_id,submitted_by,id
+      FROM marketplace.wholesale_rfq_quotes WHERE total_minor=10001""").fetchone()
+    scope = {"p_rfq_id":str(request)}
+    seller_scope = {**scope,"p_seller_id":str(seller)}
+    seller_token,buyer_token = (access_token(user, secret) for user in (actor,buyer))
+    assert rpc("read_my_wholesale_rfq", scope, expected_status=401)["code"] == "42501"
+    assert rpc("read_my_wholesale_rfq", scope, seller_token, expected_status=403)["code"] == "42501"
+    assert rpc("read_my_wholesale_invitation", seller_scope, buyer_token, expected_status=403)["code"] == "42501"
+    comparison = rpc("read_my_wholesale_rfq", scope, buyer_token)
+    assert [quote["total_minor"] for quote in comparison["quotes"]] == [10000,10001,10002]
+    invitation = rpc("read_my_wholesale_invitation", seller_scope, seller_token)
+    assert "quotes" not in invitation and not invitation["can_quote"]
+    assert invitation["quote"]["id"] == str(quote_id) and invitation["quote"]["total_minor"] == 10001
+    print("PASS: restored PostgREST wholesale quote reads are scoped separately to the buyer and invited seller")
+
+
 def exercise_franchise_pickup_lifecycle(db, rpc, secret):
     order, buyer, counter, proof, handover, payment, unrelated = db.execute("""
         SELECT o.id,customer.user_id,event.operator_user_id,plan.proof_sha256,event.handover_id,p.id,
@@ -1310,6 +1330,7 @@ def main():
         exercise_checkout_current_compliance(db, rpc, secret)
         exercise_franchise_pickup_quote(db, rpc, secret)
         exercise_franchise_pickup_lifecycle(db, rpc, secret)
+        exercise_wholesale_quote_privacy(db, rpc, secret)
         exercise_franchise_pickup_return(db, rpc, secret)
         exercise_franchise_return_work(db, rpc, secret)
         exercise_franchise_pickup_submission(db, rpc, secret)
