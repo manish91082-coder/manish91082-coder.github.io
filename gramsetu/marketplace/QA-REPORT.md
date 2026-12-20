@@ -1,3 +1,13 @@
+## Post-v2.2 Phase 1
+
+Loopback desktop and mobile-emulated Chromium passed 18 targeted cases. They cover rule #67 at 320 px and desktop, the 47 route/control inventory, reviewer access states, offline reload and Gaon Saathi focus. Rule #67 has distinct home and persistent navigation, with the catalogue and existing task routes still reachable. Field acceptance remains open.
+
+The protected branch alias mapped to `a5625e2` when the user signed in to staging. The live reviewer queue with a `SUBMITTED` row opened on one direct reload. A subsequent direct reload returned `AUTH_REQUIRED`. Sign-out persisted and the queue denied access. This is a partial hosted pass. No review action or registration write was performed.
+
+The isolated M6 control plane reports active, the route points to its dedicated database, and the earlier HTTP 500 reproduced across the roster RPC and an ordinary authorized table read. Disposable PostgREST verifies the actual roster and transfer RPC contracts. A provider-side request trace is required to locate the hosted failure. No changes were applied to hosted data or settings.
+
+---
+
 ## v2.2 authenticated reviewer Preview check
 
 A loopback Playwright test reproduced keyboard focus loss when refreshing the staging reviewer queue after a session mismatch. The refresh control now retains focus across queue renders and ignores repeat activation while the read is pending. The browser regression uses a fictitious reviewer and asserts one read, the correct queue and focus after Enter. Twelve targeted checks passed across desktop and mobile-emulated Chromium, including access denial, stale queue rejection and offline workspace reload.

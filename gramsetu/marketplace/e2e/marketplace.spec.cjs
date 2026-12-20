@@ -506,6 +506,39 @@ test("desktop keyboard search works and mobile viewport has no horizontal overfl
   }
 });
 
+test("home task buttons coexist with persistent shortcuts on narrow and desktop layouts", async ({ page }, testInfo) => {
+  const mobile = testInfo.project.name === "mobile-chromium";
+  if (mobile) await page.setViewportSize({ width: 320, height: 740 });
+  await openApp(page);
+
+  const homeTasks = page.getByRole("navigation", { name: "होम के बड़े काम" });
+  const shortcuts = page.getByRole("navigation", { name: "मुख्य काम", exact: true });
+  for (const [nav, labels] of [
+    [homeTasks, ["सामान लो", "अपना सामान बेचो", "मेरा ऑर्डर", "मदद चाहिए"]],
+    [shortcuts, ["शुरुआत", "मेरा थैला", "मेरा ऑर्डर", "मदद"]]
+  ]) {
+    const links = nav.getByRole("link");
+    await expect(links).toHaveCount(labels.length);
+    for (const [index, label] of labels.entries()) {
+      await expect(links.nth(index)).toHaveAccessibleName(label);
+    }
+  }
+  await expect(shortcuts.getByRole("link", { name: "शुरुआत" })).toHaveAttribute("aria-current", "page");
+  await expect(homeTasks.getByRole("link", { name: "सामान लो" })).toHaveAttribute("href", "#/browse/village-origin");
+  await expect(homeTasks.getByRole("link", { name: "अपना सामान बेचो" })).toHaveAttribute("href", "#/apply/producer");
+  await expect(page.locator(".home-product-discovery .product-card").first()).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+
+  const orders = shortcuts.getByRole("link", { name: "मेरा ऑर्डर" });
+  await orders.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#\/workspace\/customer\/orders$/);
+  await expect(shortcuts.getByRole("link", { name: "मेरा ऑर्डर" })).toHaveAttribute("aria-current", "page");
+  await expect(homeTasks).toHaveCount(0);
+  await expect(shortcuts.getByRole("link", { name: "मेरा थैला" })).toHaveAttribute("href", "#/workspace/customer/cart");
+  await expect(shortcuts.getByRole("link", { name: "मदद" })).toHaveAttribute("href", "#/help");
+});
+
 test("AI assistance, help, policy and verification pages render", async ({ page }) => {
   await openApp(page);
 

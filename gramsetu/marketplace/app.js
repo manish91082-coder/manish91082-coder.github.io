@@ -54,6 +54,19 @@ const category=p=>GROUP[p.category_group]?.[0]||p.category||"उत्पाद 
 const ico=p=>GROUP[p.category_group]?.[1]||"🌾";
 const nav=(to,label,cls="")=>`<a class="${cls}" href="#/${to}">${label}</a>`;
 
+const taskShortcuts = [
+ ["", "शुरुआत", "⌂"],
+ ["workspace/customer/cart", "मेरा थैला", "▣"],
+ ["workspace/customer/orders", "मेरा ऑर्डर", "▤"],
+ ["help", "मदद", "?"]
+];
+
+function renderTaskShortcuts(path, className){
+ const links = taskShortcuts.map(([route,label,icon]) =>
+  `<a href="#/${route}"${path === "/" + route ? ' aria-current="page"' : ''}><span class="nav-ico" aria-hidden="true">${icon}</span>${label}</a>`);
+ return `<nav class="${className}" aria-label="मुख्य काम">${links.join("")}</nav>`;
+}
+
 function shell(content,path){
  root.innerHTML=`<header class="site-header">
   <div class="header-main">
@@ -61,6 +74,7 @@ function shell(content,path){
    <form class="header-search" id="top-search"><label class="sr-only" for="global-search">उत्पाद या जगह खोजें</label><input id="global-search" name="q" type="search" placeholder="क्या ढूँढना है? जैसे रतलामी सेव…"><button aria-label="खोजें">⌕</button></form>
    <div class="header-tools"><a class="tool-button cart-header-button" href="#/workspace/customer/cart" aria-label="कार्ट preview खोलें"><span aria-hidden="true">🛒</span><span class="tool-label">कार्ट</span><span class="gs-cart-header-count" id="gs-cart-count" aria-live="polite">${cartPreviewCount()}</span></a><button class="tool-button voice-button" id="voice-button" data-action="voice" aria-label="बोलकर खोजें">🎙️ <span class="tool-label">बोलकर खोजें</span></button><button class="tool-button" type="button" data-action="read-page" aria-label="पेज पढ़कर सुनाएँ">🔊 <span class="tool-label">सुनें</span></button><button class="tool-button" type="button" data-action="shortcuts" aria-label="कीबोर्ड शॉर्टकट">⌨️</button><a class="tool-button account-button" href="#/workspaces">👤 <span class="tool-label">मेरा कार्यक्षेत्र</span></a></div>
   </div>
+  ${renderTaskShortcuts(path,"desktop-task-shortcuts")}
   <div class="nav-row"><nav class="main-nav" aria-label="मुख्य मेन्यू">
    ${nav("","होम",path==="/"?"active":"")}
    ${nav("browse/village-origin","🌾 गाँव के उत्पाद",path==="/browse/village-origin"?"active":"")}
@@ -82,7 +96,7 @@ function shell(content,path){
   <div class="footer-col"><b>जुड़ें</b>${nav("join","सभी पंजीकरण")}${nav("apply/producer","उत्पादक आवेदन")}${nav("apply/seller","विक्रेता आवेदन")}${nav("sellers","विक्रेता निर्देशिका")}${nav("apply/partner","स्थानीय सेवा पार्टनर")}${nav("apply/delivery","डिलीवरी पार्टनर")}${nav("apply/franchise","फ्रेंचाइज़ आवेदन")}${nav("workspaces","डैशबोर्ड")}</div>
   <div class="footer-col"><b>सहायता</b>${nav("verification","सत्यापन")}${nav("about","हमारे बारे में")}${nav("help","मदद केंद्र")}${nav("policies","सुरक्षा और नीतियाँ")}${nav("ai","AI सहायता")}</div>
  </div><div class="footer-bottom"><span>© GramSetu · Madhya Pradesh</span><span>Clickable UI preview · वास्तविक ऑर्डर/भुगतान सक्रिय नहीं</span></div></footer>
- <nav class="mobile-bottom-nav" aria-label="मोबाइल शॉर्टकट"><a href="#/" class="active"><span class="nav-ico">⌂</span>होम</a><a href="#/browse/village-origin"><span class="nav-ico">⌕</span>खोजें</a><button data-action="voice"><span class="nav-ico">🎙️</span>बोलें</button><a href="#/workspaces"><span class="nav-ico">▦</span>डैशबोर्ड</a><a href="#/help"><span class="nav-ico">?</span>मदद</a></nav>`;
+ ${renderTaskShortcuts(path,"mobile-bottom-nav")}`;
  $("top-search")?.addEventListener("submit",e=>{e.preventDefault();const q=$("global-search").value.trim();if(q)go("search?q="+encodeURIComponent(q))});
  document.documentElement.classList.remove(...["region-malwa","region-nimar","region-bundelkhand","region-baghelkhand","region-mahakoshal","region-chambal","region-bhopal","region-other"]);
  document.documentElement.classList.add("region-"+theme());
@@ -121,7 +135,12 @@ function notice(t){return `<div class="notice-panel"><strong>महत्वप�
 function home(){
  const c=counts(),cats=S.cats.filter(x=>x.id!=="women"&&x.id!=="services");
  const homeSamples=productRecords().filter(p=>p.id!=="MP-0030").slice(0,6);
- return `<section class="hero hero-compact"><div class="hero-copy"><span class="hero-kicker">मध्य प्रदेश · अपने लोग · अपनी पहचान</span><h1>अपने प्रदेश की चीज़ें,<br><em>अपने लोगों के नाम।</em></h1><p class="hero-lead">गाँव की उपज, प्रदेश के खास स्वाद और स्थानीय कारीगरी। उत्पाद, स्रोत और जगह की जानकारी एक ही जगह खोजें।</p><div class="hero-actions"><a class="primary-button" href="#/browse/village-origin">कैटलॉग खोजें →</a><a class="secondary-button" href="#/apply/producer">अपना उत्पाद जोड़ें</a></div><div class="hero-meta"><span><i>✓</i> स्रोत जानकारी</span><span><i>⌖</i> जगह की पहचान</span><span><i>🎙</i> बोलकर खोजें</span></div></div>
+ return `<section class="hero hero-compact"><div class="hero-copy"><span class="hero-kicker">मध्य प्रदेश · अपने लोग · अपनी पहचान</span><h1>अपने प्रदेश की चीज़ें,<br><em>अपने लोगों के नाम।</em></h1><p class="hero-lead">गाँव की उपज, प्रदेश के खास स्वाद और स्थानीय कारीगरी। उत्पाद, स्रोत और जगह की जानकारी एक ही जगह खोजें।</p><nav class="hero-actions home-task-actions" aria-label="होम के बड़े काम">
+ <a class="primary-button" href="#/browse/village-origin"><span aria-hidden="true">🛍</span> सामान लो</a>
+ <a class="secondary-button" href="#/apply/producer"><span aria-hidden="true">🌾</span> अपना सामान बेचो</a>
+ <a class="secondary-button" href="#/workspace/customer/orders"><span aria-hidden="true">▤</span> मेरा ऑर्डर</a>
+ <a class="secondary-button" href="#/help"><span aria-hidden="true">?</span> मदद चाहिए</a>
+ </nav><div class="hero-meta"><span><i>✓</i> स्रोत जानकारी</span><span><i>⌖</i> जगह की पहचान</span><span><i>🎙</i> बोलकर खोजें</span></div></div>
  <div class="marketplace-photo-stage" data-gs-home-photo-stage><div class="gs-photo-stage-placeholder"><div class="gs-stage-index"><span>01 / 02 / 03</span><b>MP · INDIA</b></div><div><p>एक प्रदेश · तीन पहचान</p><h3>उपज, स्वाद और शिल्प।</h3><small>सटीक उत्पाद संदर्भ और स्रोत की पारदर्शिता के साथ खोजें।</small></div><div class="gs-stage-loading" aria-hidden="true"><i></i><i></i><i></i></div><small class="gs-stage-footnote">उत्पाद चित्र संग्रह</small></div></div></section>
  <div class="trust-strip"><div class="trust-item"><span class="trust-icon">01</span><span><b>उत्पादक पहचान</b><small>जाँच के बाद ही verified</small></span></div><div class="trust-item"><span class="trust-icon">02</span><span><b>स्थान और उत्पत्ति</b><small>स्रोत व locality अलग-अलग</small></span></div><div class="trust-item"><span class="trust-icon">03</span><span><b>उत्पाद विवरण</b><small>वस्तु, पैक और सामग्री</small></span></div><div class="trust-item"><span class="trust-icon">04</span><span><b>सेवा उपलब्धता</b><small>क्षेत्र की पुष्टि के बाद</small></span></div></div>
  <section class="division-section"><div class="section-inner"><div class="section-head-row"><div><p class="section-kicker">तीन अलग पहचान · एक GramSetu</p><h2 class="section-title">आप क्या ढूँढ रहे हैं?</h2><p class="section-intro">एक साझा catalogue, हर product की सही category, locality और evidence state के साथ।</p></div><a class="secondary-button" href="#/districts">जिला चुनें →</a></div>

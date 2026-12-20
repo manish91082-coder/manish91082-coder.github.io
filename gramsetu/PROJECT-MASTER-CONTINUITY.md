@@ -4,6 +4,12 @@ The v2.2 scope extends the specialist image and marketplace staging work into a 
 
 Reconciled baseline: draft [PR #47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) at `31e8070e4020a15d93f54d708ed1894b3b28f6c7`, main at `1839676b3c22fd730c07df63256f8748e64b4bed`. Exact-head [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874841) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874834) succeeded. [Vercel Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/7PndjpSXJVqKh9CTSkAKcs4WogCQ) was READY for that SHA. These checks establish the prior baseline. Subsequent changes require verification against the new build.
 
+### Post-v2.2 Phase 1 evidence
+
+The [requirements-to-evidence mapping](marketplace/REQUIREMENTS-EVIDENCE.md) separates 117 approved decisions, 57 benchmark suggestions and 47 original dashboard routes. Rule #67 now exposes four large home tasks and a separate persistent shortcut set on desktop and mobile. Rules #90 and #85 remain open for atomic replacement of pickup reservations and seller-isolated wholesale quotes.
+
+On the SHA-matched branch alias for `a5625e2`, the user completed staging sign-in. One direct reviewer reload showed the live role-gated queue; a subsequent reload reported `AUTH_REQUIRED`. Sign-out persisted after reload and the queue denied access. No review or application mutation occurred. M6 remains blocked on provider inspection of the isolated Data API HTTP 500; local roster authorization has separate disposable and loopback evidence.
+
 | Milestone | Reuse and current evidence | Next acceptance check |
 |---|---|---|
 | M0 Business foundation | Partial. Reuse the staging repo, operational definitions and release guardrails. v2.2 covers MP only, both directions, three collections and the Village cow-based subcategory. | Product and operations owners confirm offer-level invoice/return ownership, custody, eligible pilot areas and measured commercial thresholds before activation. |
