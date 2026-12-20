@@ -3114,6 +3114,9 @@ test("staging reviewer queue retries a missing SDK session with a fresh read", a
         auth: { getSession: async (options) => {
           const signedOut = window.qaReviewerSignedOut === true;
           if (options?.fetchOptions?.headers?.["X-Force-Fetch"] === "true") {
+            if (options.query?.disableCookieCache !== true || options.fetchOptions.cache !== "no-store") {
+              throw new Error("Expected review session revalidation");
+            }
             window.qaFreshReviewerSessions += 1;
             resolved = !signedOut;
           }
@@ -3155,7 +3158,7 @@ test("staging reviewer queue distinguishes a denied Data API session from sign-o
         from: () => ({ select: () => ({ order: () => ({ range: async () => ({ data: [] }) }) }) }),
         async rpc(name) {
           if (name !== "list_registration_review_queue") throw new Error("Unexpected reviewer action");
-          return { error: { code: "28000", message: "AUTH_REQUIRED" } };
+          return { status: 401, error: { code: "28000", message: "PRIVATE_FIXTURE_DETAIL" } };
         }
       };
     }
@@ -3164,6 +3167,10 @@ test("staging reviewer queue distinguishes a denied Data API session from sign-o
   const queue = page.getByTestId("staging-review-queue");
   await expect(queue).toContainText("REVIEW_QUEUE_AUTH_REQUIRED");
   await expect(queue).not.toContainText("पहले staging account से sign in करें।");
+  await expect(queue).not.toContainText("PRIVATE_FIXTURE_DETAIL");
+  await expect(queue.getByTestId("staging-review-diagnostic")).toHaveText(
+    /^HTTP 401 · कतार के अनुरोध 2 · \d{4}-\d{2}-\d{2}T.*Z$/
+  );
   await expect(queue.getByRole("button", { name: "Review शुरू करें" })).toHaveCount(0);
 });
 
@@ -3179,7 +3186,10 @@ test("staging reviewer queue retries a denied read once for the same refreshed r
               (window.qaQueue.mode === "swapped-first-success" && window.qaQueue.reads === 1);
             return identity(swapped ? "qa-other-user" : "qa-reviewer");
           }
+          if (options.query?.disableCookieCache !== true) throw new Error("Expected uncached reviewer session");
           window.qaQueue.force++;
+          if (window.qaQueue.mode === "refresh-offline") throw new Error("PRIVATE_FIXTURE_AUTH_ERROR");
+          if (["signed-out","stale-cache"].includes(window.qaQueue.mode)) return {data:null};
           return identity(window.qaQueue.mode === "changed" ? "qa-other-user" : "qa-reviewer");
         }},
         from: () => ({ select: () => ({ order: () => ({ range: async () => ({ data: [] }) }) }) }),
@@ -3187,9 +3197,13 @@ test("staging reviewer queue retries a denied read once for the same refreshed r
           if (name !== "list_registration_review_queue") throw new Error("Unexpected reviewer action");
           const state = window.qaQueue;
           state.reads++;
-          if (state.mode === "role-denied") return {error:{code:"42501",message:"AUTH_REQUIRED"}};
+          if (state.mode === "role-denied") return {status:401,error:{code:"42501",message:"AUTH_REQUIRED"}};
+          if (state.mode === "http-auth" && state.reads === 1) return {status:401,error:{code:"PGRST301"}};
+          if (state.mode === "role-message") return {status:401,error:{message:"REVIEWER_REQUIRED"}};
+          if (state.mode === "upstream-unavailable") return {status:502,error:{message:"PRIVATE_FIXTURE_RPC_ERROR"}};
+          if (state.mode === "stale-cache") return {data:[{intake_id:"private-stale-fixture"}]};
           if (state.mode === "swapped-first-success") return {data:[]};
-          if (state.reads === 2 && ["recover","swapped-after-retry"].includes(state.mode)) return {data:[]};
+          if (state.reads === 2 && ["recover","http-auth","swapped-after-retry"].includes(state.mode)) return {data:[]};
           if (state.mode !== "ready") return {error:{code:"28000",message:"AUTH_REQUIRED"}};
           return {data:[]};
         }
@@ -3201,15 +3215,23 @@ test("staging reviewer queue retries a denied read once for the same refreshed r
   await expect(queue).toContainText("इस reviewer scope में अभी कोई pending application नहीं है।");
   for (const [mode, message, force, reads] of [
     ["recover","इस reviewer scope में अभी कोई pending application नहीं है।",1,2],
+    ["http-auth","इस reviewer scope में अभी कोई pending application नहीं है।",1,2],
     ["persistent","REVIEW_QUEUE_AUTH_REQUIRED",1,2],
     ["changed","REVIEWER_SESSION_CHANGED",1,1],
     ["swapped-after-retry","REVIEWER_SESSION_CHANGED",1,2],
     ["swapped-first-success","REVIEWER_SESSION_CHANGED",0,1],
-    ["role-denied","REVIEWER_REQUIRED",0,1]
+    ["role-denied","REVIEWER_REQUIRED",0,1],
+    ["role-message","REVIEWER_REQUIRED",0,1],
+    ["refresh-offline","REVIEW_QUEUE_UNAVAILABLE",1,1],
+    ["upstream-unavailable","REVIEW_QUEUE_UNAVAILABLE",0,1],
+    ["signed-out","AUTH_REQUIRED",1,1],
+    ["stale-cache","AUTH_REQUIRED",1,0]
   ]) {
     await page.evaluate(mode => { window.qaQueue = {mode,force:0,reads:0}; },mode);
     await queue.getByRole("button",{name:"Queue refresh"}).click();
     await expect(queue).toContainText(message);
+    await expect(queue).not.toContainText(/PRIVATE_FIXTURE|private-stale-fixture/);
+    await expect(queue.getByTestId("staging-review-diagnostic")).toHaveCount(mode === "persistent" ? 1 : 0);
     const counts = await page.evaluate(() => [window.qaQueue.force,window.qaQueue.reads]);
     expect(counts).toEqual([force,reads]);
   }

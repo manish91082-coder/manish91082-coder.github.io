@@ -1,5 +1,11 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Reviewer cold reload and idle recovery
+
+On protected build 650c944, the reviewer tab sat idle for roughly 18 minutes. Its first reload settled on REVIEW_QUEUE_AUTH_REQUIRED and the live row remained hidden. One explicit Queue refresh recovered the existing SUBMITTED row with the same signed-in profile. No credential expiry timestamp or provider rejection trace was available. [Preview evidence](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/EK78SWnq8yrby8qVVVTqCmn6YEYg)
+
+The native Neon Auth SDK still owns the credentials and the database still checks reviewer roles. On the bounded read recovery, the app now asks the session endpoint to skip its cookie cache, in addition to skipping the SDK and HTTP caches. HTTP 401 and SQL authentication denial use that same revalidation path. An explicit role denial never retries. If the session endpoint confirms the session is missing, the next queue check also requires revalidation. A final queue authentication denial shows HTTP status, read attempts and UTC time. Unknown session or provider errors use a generic message. The panel excludes identity, credentials, raw provider messages and application data. Eighteen focused desktop and mobile-emulated Chromium checks passed. The suite exercised a stale SDK cache after confirmed sign-out, explicit role denial, provider errors without payload display, identity changes, a single retry and an ordinary applicant. Hosted idle acceptance for this change and the separate M6 trace remain open.
+
 ### Synthetic COD shift close
 
 On the existing Hindi Partner Tasks route, an assigned delivery operator previews the recorded INR receipts for an elapsed shift, checks the expected and recorded amounts and submits a separate physical count. A mismatch requires a reason and stays open for review. Finance can recover the saved close and responsible operator by its reference. The scope is receipt posting time. The separate per-payment review still covers collections without a receipt. Hosted workflow, resolution of a reviewed variance and approved COD restriction thresholds remain open.

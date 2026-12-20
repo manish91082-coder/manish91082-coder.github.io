@@ -9,6 +9,7 @@ const DISCOVERY_PAGE_SIZE = 100;
 // The isolated Vercel Preview build can inject its exact deployment origin.
 const DEPLOYED_STAGING_ORIGIN = null;
 let clientPromise = null;
+let reviewerMustRevalidate = false;
 
 export function isBackendStagingEnabled() {
   try {
@@ -69,8 +70,12 @@ function throwIfError(result) {
 
 export async function getStagingSession(fresh = false) {
   const client = await requireClient();
-  // The pinned Neon Auth adapter consumes this header before sending the request.
-  const options = fresh ? { fetchOptions: { headers: { "X-Force-Fetch": "true" }, cache: "no-store" } } : undefined;
+  // The adapter consumes X-Force-Fetch locally; the query option asks the
+  // session endpoint to validate the session instead of using its cookie cache.
+  const options = fresh ? {
+    query: { disableCookieCache: true },
+    fetchOptions: { headers: { "X-Force-Fetch": "true" }, cache: "no-store" }
+  } : undefined;
   const response = await client.auth.getSession(options);
   const data = throwIfError(response);
   // The native Better Auth adapter returns { user, session }.
@@ -186,9 +191,15 @@ export async function listPublicDiscoveryCatalogue() {
  * No direct application or review-event table read is exposed to this module.
  */
 export async function listRegistrationReviewQueueStaging(limit = 50) {
-  // Recheck an initial empty session once before showing signed-out state.
-  const cached = await getStagingSession();
-  const session = cached || await getStagingSession(true);
+  // A verified missing session can leave the SDK's previous cached value intact.
+  // Require revalidation again until the session endpoint confirms a user.
+  async function revalidateReviewer() {
+    const current = await getStagingSession(true);
+    reviewerMustRevalidate = !current?.user?.id;
+    return current;
+  }
+  const cached = reviewerMustRevalidate ? null : await getStagingSession();
+  const session = cached || await revalidateReviewer();
   const userId = session?.user?.id;
   if (!userId) {
     const error = new Error("AUTH_REQUIRED");
@@ -198,27 +209,42 @@ export async function listRegistrationReviewQueueStaging(limit = 50) {
   const safeLimit = Math.max(1, Math.min(100, Number(limit) || 50));
   const client = await requireClient();
   const readQueue = () => client.rpc("list_registration_review_queue", {p_limit: safeLimit});
-  const authDenied = result =>
-    result?.error?.code === "28000" || (!result?.error?.code && result?.error?.message === "AUTH_REQUIRED");
+  const roleDenied = error => error?.code === "42501" || error?.message === "REVIEWER_REQUIRED";
+  const authDenied = result => {
+    const error = result?.error;
+    return !!error && !roleDenied(error) &&
+      (result.status === 401 || error.code === "28000" || (!error.code && error.message === "AUTH_REQUIRED"));
+  };
   const requireSameReviewer = current => {
     if (current?.user?.id === userId) return;
+    if (!current?.user?.id) reviewerMustRevalidate = true;
     const code = current?.user?.id ? "REVIEWER_SESSION_CHANGED" : "AUTH_REQUIRED";
     const error = new Error(code);
     error.code = code;
     throw error;
   };
   let result = await readQueue();
+  let retried = false;
   if (cached && authDenied(result)) {
     // Only the queue read can retry, and only after refreshing the same reviewer.
-    requireSameReviewer(await getStagingSession(true));
+    requireSameReviewer(await revalidateReviewer());
+    retried = true;
     result = await readQueue();
   }
   if (authDenied(result)) {
     const error = new Error("REVIEW_QUEUE_AUTH_REQUIRED");
     error.code = "REVIEW_QUEUE_AUTH_REQUIRED";
+    // Record client time and response status without exposing payloads or identity.
+    const status = Number.isInteger(result.status) && result.status >= 100 && result.status <= 599
+      ? String(result.status) : "—";
+    error.queueDiagnostic = {
+      checkedAt: new Date().toISOString(),
+      status,
+      reads: retried ? 2 : 1
+    };
     throw error;
   }
-  if (result?.error?.code === "42501") {
+  if (roleDenied(result?.error)) {
     const error = new Error("REVIEWER_REQUIRED");
     error.code = "42501";
     throw error;

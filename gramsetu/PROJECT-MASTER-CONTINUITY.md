@@ -4,6 +4,12 @@ The v2.2 scope extends the specialist image and marketplace staging work into a 
 
 Reconciled baseline: draft [PR #47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) at `31e8070e4020a15d93f54d708ed1894b3b28f6c7`, main at `1839676b3c22fd730c07df63256f8748e64b4bed`. Exact-head [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874841) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874834) succeeded. [Vercel Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/7PndjpSXJVqKh9CTSkAKcs4WogCQ) was READY for that SHA. These checks establish the prior baseline. Subsequent changes require verification against the new build.
 
+### Reviewer session revalidation checkpoint
+
+On the protected Preview at 650c944, the first reviewer reload after roughly 18 minutes without browser activity returned REVIEW_QUEUE_AUTH_REQUIRED. One explicit Queue refresh recovered the existing SUBMITTED entry in the same profile. The queue hid application details during denial. The browser observation did not establish whether the earlier token had expired. Narrow Neon Auth and PostgreSQL log queries returned no matching evidence. This is independent of the M6 incident.
+
+A forced staging session read now requests revalidation from the session endpoint as well as bypassing the SDK and browser response caches. A read returning HTTP 401 can retry once using the same reviewer after revalidation. The panel shows a redacted HTTP status, read count and UTC timestamp only on a final queue authentication denial. Role and account changes still clear access. [QA evidence](marketplace/QA-REPORT.md#reviewer-cold-reload-and-idle-recovery)
+
 ### COD shift close checkpoint
 
 The [disposable shift close](marketplace/db/proposed/0092_sandbox_cod_shift_close.sql) sums the recorded INR collection receipts for an operator's delivery partner and completed shift window. The counted amount, reason, actor and review state are immutable. Finance can recover the closed shift by reference. The prototype scopes the total to recorded receipts. A missing collection still needs the separate payment review. Independent variance resolution, operator roster and approved rules for suspending further COD collection remain open.

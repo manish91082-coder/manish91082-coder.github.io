@@ -21,7 +21,7 @@ import { isBackendStagingEnabled, listMyRegistrationIntakes, listPublicDiscovery
   "use strict";
 
   var root = document.getElementById("app-root");
-  var state = { catalogue: null, mpMaster: null, mediaManifest: null, productImageManifest: null, productImageBySku: Object.create(null), images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), dataWarnings: [], legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null, activeProductDraftId: null, producerSourceQuery: "", producerSourceLimit: 48, producerSourceMatchCount: 0, stagingApplications: [], stagingApplicationsUserId: "", stagingApplicationsLoading: false, stagingApplicationsLoaded: false, stagingApplicationsError: "", stagingApplicationsRequestToken: 0, stagingReviewQueue: [], stagingReviewUserId: "", stagingReviewLoading: false, stagingReviewLoaded: false, stagingReviewError: "", stagingReviewRequestToken: 0, stagingReviewBusyId: "" };
+  var state = { catalogue: null, mpMaster: null, mediaManifest: null, productImageManifest: null, productImageBySku: Object.create(null), images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), dataWarnings: [], legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null, activeProductDraftId: null, producerSourceQuery: "", producerSourceLimit: 48, producerSourceMatchCount: 0, stagingApplications: [], stagingApplicationsUserId: "", stagingApplicationsLoading: false, stagingApplicationsLoaded: false, stagingApplicationsError: "", stagingApplicationsRequestToken: 0, stagingReviewQueue: [], stagingReviewUserId: "", stagingReviewLoading: false, stagingReviewLoaded: false, stagingReviewError: "", stagingReviewDiagnostic: null, stagingReviewRequestToken: 0, stagingReviewBusyId: "" };
   document.addEventListener("gramsetu:catalogue-ready", function (event) {
     var catalogue = event.detail && event.detail.catalogue;
     if (catalogue && Array.isArray(catalogue.records)) {
@@ -2181,6 +2181,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     if (!force && state.stagingReviewLoaded) return Promise.resolve(state.stagingReviewQueue || []);
     state.stagingReviewLoading = true;
     state.stagingReviewError = "";
+    state.stagingReviewDiagnostic = null;
     var token = (Number(state.stagingReviewRequestToken) || 0) + 1;
     state.stagingReviewRequestToken = token;
     return listRegistrationReviewQueueStaging(100).then(function(result) {
@@ -2199,7 +2200,11 @@ function renderRoleDemo(role,sub,district,region,recs) {
       state.stagingReviewQueue = [];
       state.stagingReviewUserId = "";
       state.stagingReviewLoaded = true;
-      state.stagingReviewError = String(error && error.message || error || "Reviewer queue could not be loaded");
+      var code = [
+        "AUTH_REQUIRED","REVIEW_QUEUE_AUTH_REQUIRED","REVIEWER_REQUIRED","REVIEWER_SESSION_CHANGED"
+      ].find(function(known) { return error?.code === known || error?.message === known; });
+      state.stagingReviewError = code || "REVIEW_QUEUE_UNAVAILABLE";
+      state.stagingReviewDiagnostic = code === "REVIEW_QUEUE_AUTH_REQUIRED" ? error.queueDiagnostic : null;
       return [];
     }).finally(function() {
       if (token !== state.stagingReviewRequestToken) return;
@@ -2228,6 +2233,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       var denied = /REVIEWER_REQUIRED|permission denied|42501/i.test(message);
       var authRequired = /AUTH_REQUIRED|session|not authenticated/i.test(message);
       var queueAuthRequired = message === "REVIEW_QUEUE_AUTH_REQUIRED";
+      var diagnostic = queueAuthRequired && state.stagingReviewDiagnostic;
       var sessionChanged = message === "REVIEWER_SESSION_CHANGED";
       var decisionConflict = message === "REVIEW_IDEMPOTENCY_KEY_CONFLICT";
       html += '<div class="gs-image-warning" role="status">' +
@@ -2237,7 +2243,9 @@ function renderRoleDemo(role,sub,district,region,recs) {
          queueAuthRequired ? '<b>Staging सत्र मिला, लेकिन कतार ने अनुरोध स्वीकार नहीं किया।</b><p>Queue refresh करें। आवेदन की जानकारी तब तक नहीं दिखाई जाएगी।</p>' :
          authRequired ? '<b>पहले staging account से sign in करें।</b><p>Credentials और OTP केवल browser में दर्ज करें।</p>' :
          '<b>Reviewer queue अभी लोड नहीं हुई।</b><p>Neon connection, migration और access configuration जाँचें।</p>') +
-        '<small>'+esc(message)+'</small></div>';
+        '<small>'+esc(message)+'</small>' +
+        (diagnostic ? '<p class="gs-muted" data-testid="staging-review-diagnostic">HTTP '+esc(diagnostic.status)+
+          ' · कतार के अनुरोध '+esc(diagnostic.reads)+' · '+esc(diagnostic.checkedAt)+'</p>' : '') + '</div>';
     } else if (!state.stagingReviewUserId) {
       html += '<div class="gs-staging-applications-empty" role="status">पहले staging account से sign in करें; फिर server reviewer role जाँचेगा।</div>';
     } else if (!rows.length) {
@@ -3224,6 +3232,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     state.stagingReviewLoading = false;
     state.stagingReviewLoaded = false;
     state.stagingReviewError = "";
+    state.stagingReviewDiagnostic = null;
     state.stagingReviewBusyId = "";
     if (isBackendStagingEnabled() && hashPath().indexOf("workspace/") === 0) {
       if (hashPath().indexOf("workspace/ops/verification") === 0) loadStagingReviewQueue(true);
