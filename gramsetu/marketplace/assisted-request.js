@@ -7,6 +7,7 @@ export const requestOptions = {
       ["cloth-bag", "कपड़े का थैला"]
     ]
   },
+  rent: {label:"उपकरण का किराया",items:[["handcart-rental","हाथ ठेला"]]},
   quote: {
     label: "मरम्मत का भाव",
     items: [
@@ -133,7 +134,8 @@ export function mountAssistedRequest(host, district) {
 
     host.querySelector("[data-gs-assisted-district]").textContent = district;
     host.querySelector("[data-gs-assisted-summary]").textContent =
-      hasQuantity ? `${selected[1]} · ${count.toLocaleString("hi-IN")} इकाई` : `${selected[1]} का भाव`;
+      hasQuantity ? `${selected[1]} · ${count.toLocaleString("hi-IN")} इकाई` :
+        `${selected[1]} का ${kind.value === "rent" ? "किराया" : "भाव"}`;
     form.hidden = true;
     review.hidden = false;
     focusDraftStep(review.querySelector("h4"));

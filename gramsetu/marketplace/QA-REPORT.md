@@ -1,5 +1,13 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Gaon Saathi equipment rental custody
+
+The [disposable rental workflow](db/proposed/0090_gaon_saathi_rental_custody.sql) uses the existing buyer consent and verified centre assignment. The Hindi assisted workspaces show the equipment identifier, included parts, the time window in India, the rental fee and deposit. The customer confirms those exact terms. Both parties record their own condition check at handover and again at return. A disputed return blocks later bookings of that equipment. Manual dispute resolution, alternate equipment, cancellation, deposit accounting and hosted acceptance remain open.
+
+Chromium used one restored handcart booking to review the written rental and deposit, collect independent handover and return confirmations, and recover all four checks after reload. Restored PostgREST rejected stale offers, exact-amount and consent mismatches, early or out-of-order custody and a second overlapping booking. It accepted adjacent time windows and blocked a later booking when a return recorded a missing part. No payment, refund, product stock or outbound event changed.
+
+On preceding commit `f55f057c2707098ae27d45faf49c58e5dd0a7d94`, [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50647113345) passed 312 Chromium and six WebKit checks. [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50647113385) and [Image Normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50647113326) passed, and the [exact Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/B2QmEBARjNLQCkhnV4NMxi94wiM8) was READY.
+
 ### Gaon Saathi repair issue to Support
 
 The [disposable repair Support handoff](db/proposed/0089_gaon_saathi_repair_support_handoff.sql) lets the customer open one internal ticket for a recorded issue and recover its status. The ticket uses the existing queue and triage actions. The raw issue stays in the source record. Only the assigned and currently authorized Support agent can read it through the dedicated detail control. Closing the ticket removes the detail from that control. The customer can still see its status. No notification, corrective booking, refund or settlement is created by the handoff.

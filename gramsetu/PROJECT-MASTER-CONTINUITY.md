@@ -4,6 +4,10 @@ The v2.2 scope extends the specialist image and marketplace staging work into a 
 
 Reconciled baseline: draft [PR #47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) at `31e8070e4020a15d93f54d708ed1894b3b28f6c7`, main at `1839676b3c22fd730c07df63256f8748e64b4bed`. Exact-head [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874841) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874834) succeeded. [Vercel Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/7PndjpSXJVqKh9CTSkAKcs4WogCQ) was READY for that SHA. These checks establish the prior baseline. Subsequent changes require verification against the new build.
 
+### Gaon Saathi rental custody checkpoint
+
+The existing Hindi assisted workspaces provide an isolated handcart rental path. A verified and assigned centre offers a separately identified unit, included parts, time window, rental amount and deposit. The buyer reviews the exact offer and confirms the booking. Staff and buyer each record the equipment and condition check at handover and return. A dispute leaves the equipment unavailable for a new reservation until resolved. An expired appointment with no custody record does not strand the unit. Alternative equipment, disputed-custody resolution, deposit accounting and hosted acceptance remain open. [QA evidence](marketplace/QA-REPORT.md#gaon-saathi-equipment-rental-custody)
+
 ### Gaon Saathi repair issue to Support checkpoint
 
 The customer can open one standard Support ticket from an existing repair issue. The customer can recover its current status. Only the assigned, active Support agent can open the issue summary through the Support workspace. Operations and queue metadata carry no raw issue notes. The existing triage actions handle assignment and status. Rework, refunds, external communication and hosted acceptance remain open. [QA evidence](marketplace/QA-REPORT.md#gaon-saathi-repair-issue-to-support)

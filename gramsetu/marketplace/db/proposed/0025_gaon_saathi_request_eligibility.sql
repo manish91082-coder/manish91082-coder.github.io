@@ -18,6 +18,7 @@ CREATE TABLE marketplace.gaon_saathi_request_approvals (
   CHECK (
     (request_kind = 'supplies' AND item_code IN ('school-notebooks','cleaning-brush','cloth-bag'))
     OR (request_kind = 'quote' AND item_code IN ('cycle-repair','sewing-machine-repair'))
+    OR (request_kind = 'rent' AND item_code = 'handcart-rental')
   ),
   UNIQUE (site_location_id,service_area_id,lgd_district_code,request_kind,item_code)
 );

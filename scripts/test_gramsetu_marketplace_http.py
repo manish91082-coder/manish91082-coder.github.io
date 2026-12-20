@@ -1611,6 +1611,154 @@ def exercise_franchise_pickup_submission(db, rpc, secret):
 
 
 
+
+def exercise_gaon_saathi_rental(db, rpc, secret, http_port, frontend):
+    site,area,district,operator = db.execute("""
+      SELECT approval.site_location_id,approval.service_area_id,approval.lgd_district_code,member.user_id
+        FROM marketplace.active_gaon_saathi_request_approvals approval
+        JOIN marketplace.gaon_saathi_operator_site_assignments scope ON scope.site_location_id=approval.site_location_id
+        JOIN marketplace.organisation_members member ON member.id=scope.organisation_member_id
+       WHERE approval.item_code='cycle-repair' AND approval.lgd_district_code='435'
+         AND member.membership_status='ACTIVE' AND scope.revoked_at IS NULL
+       ORDER BY member.id LIMIT 1
+    """).fetchone()
+    approval, = db.execute("""INSERT INTO marketplace.gaon_saathi_request_approvals
+      (site_location_id,service_area_id,lgd_district_code,request_kind,item_code,approval_status,policy_version)
+      VALUES (%s,%s,%s,'rent','handcart-rental','VERIFIED','CAPABILITY-RENTAL-1') RETURNING id""",(site,area,district)).fetchone()
+    browser_unit, race_unit = str(uuid4()),str(uuid4())
+    db.execute("""INSERT INTO marketplace.gaon_saathi_rental_units
+      (id,approval_id,site_id,asset_label,included_parts,available)
+      VALUES (%s,%s,%s,'GS-CART-1','cart and strap',true),(%s,%s,%s,'GS-CART-2','cart and straps',true)""",
+      (browser_unit,approval,site,race_unit,approval,site))
+    buyer,other = uuid4(),uuid4()
+    db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s),(%s)',(buyer,other))
+    buyer_token,other_token,operator_token = (access_token(actor,secret) for actor in (buyer,other,operator))
+    commercial_counts = """SELECT (SELECT count(*) FROM marketplace.orders),(SELECT count(*) FROM marketplace.payments),
+      (SELECT count(*) FROM marketplace.refunds),(SELECT count(*) FROM marketplace.outbox_events),
+      (SELECT count(*) FROM marketplace.stock_reservations)"""
+    before = db.execute(commercial_counts).fetchone()
+
+    def draft(token):
+        request = str(uuid4())
+        params = {"p_draft_id":request}
+        assert rpc("start_my_gaon_saathi_draft",{
+            **params,"p_approval_id":str(approval),"p_lgd_district_code":district,"p_request_kind":"rent","p_item_code":"handcart-rental"
+        },token) == request
+        assert rpc("prepare_gaon_saathi_draft",{**params,"p_quantity":None},operator_token) == request
+        consent = rpc("consent_to_my_gaon_saathi_draft",{
+            **params,"p_reviewed_quantity":None,"p_reviewed_site_policy_version":"CAPABILITY-RENTAL-1",
+            "p_notice_version":"GRAMSETU-GAON-SAATHI-DRAFT-PRIVACY-1.0","p_customer_confirmed":True
+        },token)
+        return request,consent
+
+    offer = "offer_gaon_saathi_rental"
+    book = "book_my_gaon_saathi_rental"
+    lookup = "read_my_gaon_saathi_rental"
+    inspect = "record_gaon_saathi_rental_inspection"
+    if frontend:
+        request,_ = draft(buyer_token)
+        env = dict(os.environ,GRAMSETU_BROWSER_FRONTEND=frontend,
+                   GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
+                   GRAMSETU_RENTAL_BROWSER_FIXTURE=json.dumps({
+                     "request":request,"unit":browser_unit,"buyer":{"id":str(buyer),"token":buyer_token},
+                     "operator":{"id":str(operator),"token":operator_token}
+                   }))
+        env.pop("PGRST_JWT_SECRET",None)
+        script = Path(__file__).resolve().parents[1] / "gramsetu" / "marketplace" / "e2e" / "gaon-rental-restore.cjs"
+        subprocess.run(["node",str(script)],env=env,check=True,timeout=90)
+        receipt = rpc(lookup,{"p_request_id":request},buyer_token)
+        assert receipt["booking_id"] and len(receipt["checks"]) == 4
+        assert all(check["confirmed"] for check in receipt["checks"])
+        assert {check["phase"] for check in receipt["checks"]} == {"HANDOVER","RETURN"}
+
+    start,due = db.execute("""SELECT (clock_timestamp()+interval '1 hour')::text,
+                                      (clock_timestamp()+interval '3 hours')::text""").fetchone()
+    bookings = []
+    for token in (buyer_token,other_token):
+        request,consent = draft(token)
+        args = {"p_request_id":request,"p_term_id":str(uuid4()),"p_unit_id":race_unit,
+                "p_starts_at":start,"p_due_at":due,"p_rental_minor":4000,"p_deposit_minor":12000}
+        issued = rpc(offer,args,operator_token)
+        assert rpc(offer,args,operator_token) == issued
+        assert rpc(offer,dict(args,p_rental_minor=5000),operator_token,expected_status=400)["code"] == "22023"
+        revised = rpc(offer,dict(args,p_term_id=str(uuid4())),operator_token)
+        confirmation = {key:args[key] for key in ("p_request_id","p_rental_minor","p_deposit_minor")}
+        confirmation.update(p_term_id=revised,p_confirmed=True)
+        assert rpc(book,dict(confirmation,p_confirmed=False),token,expected_status=400)["code"] == "22023"
+        assert rpc(book,dict(confirmation,p_term_id=issued),token,expected_status=500)["message"] == "gaon_saathi_rental_terms_changed"
+        assert rpc(book,confirmation,operator_token,expected_status=403)["code"] == "42501"
+        db.execute("UPDATE marketplace.consent_records SET consent_state='WITHDRAWN' WHERE id=%s",(consent,))
+        try:
+            assert rpc(book,confirmation,token,expected_status=500)["message"] == "gaon_saathi_repair_consent_required"
+        finally:
+            db.execute("UPDATE marketplace.consent_records SET consent_state='GRANTED' WHERE id=%s",(consent,))
+        bookings.append((token,confirmation))
+
+    ready = Barrier(2)
+    def reserve(token,args):
+        ready.wait(timeout=5)
+        return rpc(book,args,token,expected_status=(200,500))
+
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        calls = [workers.submit(reserve,*attempt) for attempt in bookings]
+        results = [call.result(timeout=15) for call in calls]
+    winner = next(index for index,result in enumerate(results) if isinstance(result,str))
+    loser = 1-winner
+    assert results[loser]["message"] == "gaon_saathi_rental_equipment_unavailable"
+    actor,args = bookings[winner]
+    assert rpc(book,args,actor) == results[winner]
+    assert not rpc(lookup,{"p_request_id":bookings[loser][1]["p_request_id"]},bookings[loser][0])["booking_id"]
+    attempted = {"p_request_id":args["p_request_id"],"p_booking_id":results[winner],"p_phase":"HANDOVER",
+                 "p_confirmed":True,"p_condition_note":"Synthetic early custody check"}
+    assert rpc(inspect,attempted,operator_token,expected_status=500)["message"] == "gaon_saathi_rental_handover_unavailable"
+    assert rpc(lookup,{"p_request_id":args["p_request_id"]},actor)["checks"] == []
+    assert not rpc(lookup,{"p_request_id":bookings[loser][1]["p_request_id"]},bookings[loser][0])["terms"]["can_book"]
+    assert rpc(lookup,{"p_request_id":args["p_request_id"]},bookings[loser][0],expected_status=403)["code"] == "42501"
+
+    adjacent,_ = draft(buyer_token)
+    next_due, = db.execute("SELECT (%s::timestamptz+interval '1 hour')::text",(due,)).fetchone()
+    next_offer = {"p_request_id":adjacent,"p_term_id":str(uuid4()),"p_unit_id":race_unit,
+                  "p_starts_at":due,"p_due_at":next_due,"p_rental_minor":4000,"p_deposit_minor":12000}
+    assert rpc(offer,next_offer,operator_token) == next_offer["p_term_id"]
+    adjacent_confirm = {key:next_offer[key] for key in ("p_request_id","p_term_id","p_rental_minor","p_deposit_minor")}
+    assert rpc(book,dict(adjacent_confirm,p_confirmed=True),buyer_token)
+
+    # Seed an older rental with a reported return discrepancy rather than sleeping through an appointment.
+    dispute_unit, past_term, past_booking = (str(uuid4()) for _ in range(3))
+    dispute_request,_ = draft(buyer_token)
+    db.execute("""INSERT INTO marketplace.gaon_saathi_rental_units (id,approval_id,site_id,asset_label,included_parts,available)
+      VALUES (%s,%s,%s,'GS-CART-3','cart and strap',true)""",(dispute_unit,approval,site))
+    db.execute("""INSERT INTO marketplace.gaon_saathi_rental_terms
+      (id,request_id,revision,unit_id,site_label,asset_label,included_parts,starts_at,due_at,rental_minor,deposit_minor)
+      VALUES (%s,%s,1,%s,'Synthetic rental site','GS-CART-3','cart and strap',
+              clock_timestamp()-interval '1 minute',clock_timestamp()+interval '10 minutes',4000,12000)""",
+      (past_term,dispute_request,dispute_unit))
+    db.execute("INSERT INTO marketplace.gaon_saathi_rental_bookings (id,request_id,term_id) VALUES (%s,%s,%s)",
+               (past_booking,dispute_request,past_term))
+    handover = {"p_request_id":dispute_request,"p_booking_id":past_booking,"p_phase":"HANDOVER",
+                "p_confirmed":True,"p_condition_note":"Synthetic identity and parts verified"}
+    assert rpc(inspect,dict(handover,p_phase="RETURN"),operator_token,expected_status=500)["message"] == \
+        "gaon_saathi_rental_inspection_sequence"
+    assert rpc(inspect,handover,buyer_token,expected_status=500)["message"] == "gaon_saathi_rental_inspection_sequence"
+    assert rpc(inspect,handover,operator_token) == past_booking
+    assert rpc(inspect,handover,buyer_token) == past_booking
+    assert rpc(inspect,handover,buyer_token) == past_booking
+    issue = dict(handover,p_phase="RETURN",p_confirmed=False,p_condition_note="Synthetic strap missing")
+    assert rpc(inspect,issue,operator_token) == past_booking
+    assert rpc(inspect,issue,buyer_token) == past_booking
+    assert rpc(inspect,dict(issue,p_confirmed=True),buyer_token,
+               expected_status=500)["message"] == "gaon_saathi_rental_inspection_already_recorded"
+
+    blocked,_ = draft(other_token)
+    assert rpc(offer,dict(next_offer,p_request_id=blocked,p_term_id=str(uuid4()),p_unit_id=dispute_unit),operator_token)
+    blocked_terms = rpc(lookup,{"p_request_id":blocked},other_token)["terms"]
+    assert not blocked_terms["can_book"]
+    assert rpc(book,dict(adjacent_confirm,p_request_id=blocked,p_term_id=blocked_terms["id"],p_confirmed=True),
+               other_token,expected_status=500)["message"] == "gaon_saathi_rental_equipment_unavailable"
+    assert db.execute(commercial_counts).fetchone() == before
+    print("PASS: restored rental rejects overlapping bookings and out-of-order custody, and a disputed return blocks fresh booking")
+
+
 def exercise_reviewed_franchise_handoff(db, rpc, secret, fixture, http_port, frontend):
     _,approval,listing,_,_,buyer_token,unrelated,counts = fixture
     seller,sku,family,site = db.execute("""
@@ -2869,6 +3017,7 @@ def main():
         exercise_franchise_centre_replacement(db, rpc, secret, city_booking)
         exercise_gaon_saathi_alternate_pickup(db, rpc, secret, args.http_port, args.browser_frontend)
         exercise_gaon_saathi_repair_quotes(db, rpc, secret, args.http_port, args.browser_frontend)
+        exercise_gaon_saathi_rental(db, rpc, secret, args.http_port, args.browser_frontend)
         exercise_reviewed_franchise_handoff(db, rpc, secret, city_booking, args.http_port, args.browser_frontend)
 
     if args.read_load_evidence:

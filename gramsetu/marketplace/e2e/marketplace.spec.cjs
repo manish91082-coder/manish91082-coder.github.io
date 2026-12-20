@@ -5124,7 +5124,7 @@ test("local Gaon Saathi fixture separates operator preparation from customer con
 
   await setAccount(operator, "#/workspace/partner/tasks");
   await fixture.getByLabel("ग्राहक का मसौदा कोड").fill(draftId);
-  await fixture.getByLabel("मात्रा · मरम्मत के लिए खाली छोड़ें").fill("3");
+  await fixture.getByLabel("मात्रा · मरम्मत या किराये के लिए खाली छोड़ें").fill("3");
   await fixture.getByRole("button", { name: "ग्राहक की समीक्षा के लिए रखें" }).click();
   await expect(fixture.getByRole("status")).toHaveText("मसौदा ग्राहक की समीक्षा के लिए तैयार है।");
 

@@ -1,6 +1,6 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.208",
+  "status_version": "0.5.209",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
     "active_milestone": "M8 synthetic read load baseline and rollback rehearsal; M7 authenticated operations pending; M6 staging acceptance pending; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
@@ -39,6 +39,13 @@
       "proposal": "gramsetu/marketplace/db/proposed/0082_gaon_saathi_alternate_pickup_quotes.sql",
       "hosted_acceptance": false,
       "next": "Verify exact-build CI and authorized hosted acceptance; address changes remain open"
+    },
+    "gaon_saathi_rental_custody": {
+      "rules": [17, 52, 95],
+      "status": "DISPOSABLE_RENTAL_BOOKING_AND_DUAL_CUSTODY",
+      "proposal": "gramsetu/marketplace/db/proposed/0090_gaon_saathi_rental_custody.sql",
+      "hosted_acceptance": false,
+      "next": "Resolve disputed custody, approve alternate equipment and cancellation, and integrate deposit accounting after approval"
     },
     "gaon_saathi_repair_quotes": {
       "rules": [17, 53],

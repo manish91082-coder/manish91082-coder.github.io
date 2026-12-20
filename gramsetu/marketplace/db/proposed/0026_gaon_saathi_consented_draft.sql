@@ -19,7 +19,7 @@ CREATE TABLE marketplace.gaon_saathi_assisted_drafts (
   CHECK (
     (operator_user_id IS NULL AND quantity IS NULL AND site_policy_version IS NULL AND prepared_at IS NULL AND consent_record_id IS NULL)
     OR (operator_user_id IS NOT NULL AND site_policy_version IS NOT NULL AND prepared_at IS NOT NULL
-        AND ((request_kind = 'supplies' AND quantity IS NOT NULL) OR (request_kind = 'quote' AND quantity IS NULL)))
+        AND ((request_kind = 'supplies' AND quantity IS NOT NULL) OR (request_kind IN ('quote','rent') AND quantity IS NULL)))
   )
 );
 
@@ -135,7 +135,7 @@ BEGIN
   END IF;
 
   IF (v_draft.request_kind = 'supplies' AND (p_quantity IS NULL OR p_quantity <= 0))
-     OR (v_draft.request_kind = 'quote' AND p_quantity IS NOT NULL) THEN
+     OR (v_draft.request_kind IN ('quote','rent') AND p_quantity IS NOT NULL) THEN
     RAISE EXCEPTION 'invalid_gaon_saathi_draft_quantity' USING ERRCODE = '22023';
   END IF;
   UPDATE marketplace.gaon_saathi_assisted_drafts

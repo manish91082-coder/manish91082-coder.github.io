@@ -1,3 +1,4 @@
+import { mountRentalFixture } from "./rental-fixture.js";
 import { mountRepairQuoteFixture } from "./repair-quote-fixture.js";
 import { mountAssistedCheckoutFixture } from "./assisted-checkout-fixture.js";
 import { requestOptions } from "./assisted-request.js";
@@ -85,13 +86,15 @@ export function mountAssistedIntakeFixture(host, role, districtCode, districtNam
         <div class="gs-form-grid">
           <div class="gs-form-field"><label for="gs-intake-draft-id">ग्राहक का मसौदा कोड</label>
             <input id="gs-intake-draft-id" name="draft" required maxlength="36" pattern="${uuidPattern.source.slice(1, -1)}" autocomplete="off"></div>
-          <div class="gs-form-field"><label for="gs-intake-quantity">मात्रा · मरम्मत के लिए खाली छोड़ें</label>
+          <div class="gs-form-field"><label for="gs-intake-quantity">मात्रा · मरम्मत या किराये के लिए खाली छोड़ें</label>
             <input id="gs-intake-quantity" name="quantity" type="number" min="1" max="2147483647" step="1" inputmode="numeric"></div>
         </div>
         <div class="gs-action-row"><button class="gs-action primary" type="submit">ग्राहक की समीक्षा के लिए रखें</button></div>
       </form>
       <button class="gs-action" type="button" data-gs-open-repair>मरम्मत का भाव खोलें</button>
-      <section data-gs-repair hidden></section>`;
+      <section data-gs-repair hidden></section>
+      <button class="gs-action" type="button" data-gs-open-rental>उपकरण का किराया खोलें</button>
+      <section data-gs-rental hidden></section>`;
     bindItemOptions();
     const approvalResult = controls.querySelector("[data-gs-approval-result]");
     controls.querySelector("[data-gs-eligibility-form]").addEventListener("change", () => {
@@ -109,11 +112,18 @@ export function mountAssistedIntakeFixture(host, role, districtCode, districtNam
       return codes.length ? "नमूना पात्रता मिली।" : "इस विकल्प के लिए कोई स्वीकृत केंद्र नहीं मिला।";
     });
     const repair = mountRepairQuoteFixture(controls.querySelector("[data-gs-repair]"),{isOperator,rpc,run,uuidPattern});
+    const rental = mountRentalFixture(controls.querySelector("[data-gs-rental]"),{isOperator,rpc,run,uuidPattern});
     repair.reset();
     const repairLookup = controls.querySelector("#gs-intake-draft-id");
-    repairLookup.addEventListener("input",repair.reset);
-    controls.querySelector("[data-gs-open-repair]").addEventListener("click",() =>
-      run(() => repair.show(repairLookup.value.trim())));
+    repairLookup.addEventListener("input",() => { repair.reset(); rental.reset(); });
+    controls.querySelector("[data-gs-open-rental]").addEventListener("click",() => {
+      repair.reset();
+      run(() => rental.show(repairLookup.value.trim()));
+    });
+    controls.querySelector("[data-gs-open-repair]").addEventListener("click",() => {
+      rental.reset();
+      run(() => repair.show(repairLookup.value.trim()));
+    });
     bindForm("[data-gs-prepare-form]", async fields => {
       const quantity = fields.get("quantity");
       await rpc("prepare_gaon_saathi_draft", {
@@ -148,7 +158,8 @@ export function mountAssistedIntakeFixture(host, role, districtCode, districtNam
         </form>
       </section>
       <section aria-labelledby="gs-checkout-heading" data-gs-assisted-checkout hidden></section>
-      <section data-gs-repair hidden></section>`;
+      <section data-gs-repair hidden></section>
+      <section data-gs-rental hidden></section>`;
     bindItemOptions();
     const lookup = controls.querySelector("#gs-intake-lookup");
     const review = controls.querySelector("[data-gs-intake-review]");
@@ -156,8 +167,10 @@ export function mountAssistedIntakeFixture(host, role, districtCode, districtNam
     const summary = controls.querySelector("[data-gs-intake-summary]");
     const checkout = mountAssistedCheckoutFixture(controls.querySelector("[data-gs-assisted-checkout]"), { rpc, run, uuidPattern });
     const repair = mountRepairQuoteFixture(controls.querySelector("[data-gs-repair]"),{isOperator,rpc,run,uuidPattern});
+    const rental = mountRentalFixture(controls.querySelector("[data-gs-rental]"),{isOperator,rpc,run,uuidPattern});
     const showConsented = async draft => {
       if (draft.request_kind === "quote") await repair.show(draft.draft_id);
+      else if (draft.request_kind === "rent") await rental.show(draft.draft_id);
       else checkout.show(draft);
     };
     let reviewedDraft = null;
@@ -166,6 +179,7 @@ export function mountAssistedIntakeFixture(host, role, districtCode, districtNam
       reviewedDraft = null;
       checkout.reset();
       repair.reset();
+      rental.reset();
       review.hidden = true;
       summary.textContent = "";
       consentForm.reset();
@@ -211,7 +225,7 @@ export function mountAssistedIntakeFixture(host, role, districtCode, districtNam
       reviewedDraft = draft;
       consentForm.hidden = false;
       summary.textContent =
-        `${districtName} · ${item[1]}${draft.quantity === null ? " का भाव" : ` · ${draft.quantity} इकाई`}`;
+        `${districtName} · ${item[1]}${draft.quantity === null ? (draft.request_kind === "rent" ? " का किराया" : " का भाव") : ` · ${draft.quantity} इकाई`}`;
       review.hidden = false;
       review.querySelector("h4").focus();
       return "मसौदा पढ़ें और सहमति का विकल्प खुद चुनें।";
