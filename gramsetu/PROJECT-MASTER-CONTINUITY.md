@@ -4,6 +4,10 @@ The v2.2 scope extends the specialist image and marketplace staging work into a 
 
 Reconciled baseline: draft [PR #47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) at `31e8070e4020a15d93f54d708ed1894b3b28f6c7`, main at `1839676b3c22fd730c07df63256f8748e64b4bed`. Exact-head [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874841) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874834) succeeded. [Vercel Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/7PndjpSXJVqKh9CTSkAKcs4WogCQ) was READY for that SHA. These checks establish the prior baseline. Subsequent changes require verification against the new build.
 
+### Gaon Saathi repair issue to Support checkpoint
+
+The customer can open one standard Support ticket from an existing repair issue. The customer can recover its current status. Only the assigned, active Support agent can open the issue summary through the Support workspace. Operations and queue metadata carry no raw issue notes. The existing triage actions handle assignment and status. Rework, refunds, external communication and hosted acceptance remain open. [QA evidence](marketplace/QA-REPORT.md#gaon-saathi-repair-issue-to-support)
+
 ### Reviewed city order through handover, return and Finance
 
 The existing seller and counter workspaces look up the exact order, with pack and handover controls scoped to the authorized actor. The restored journey takes the linked city order through pickup, buyer partial return, seller approval, counter quarantine and Finance. Privileged test fixtures supply the synthetic handover proof and capture, refund and statement events. The customer proof issuer, real provider integration, first product publication, changes to the approved pickup site and hosted acceptance remain open. [QA evidence](marketplace/QA-REPORT.md#reviewed-city-order-through-handover-return-and-finance)

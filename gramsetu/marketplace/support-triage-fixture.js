@@ -147,6 +147,47 @@ export function mountSupportTriageFixture(host) {
     });
   }
 
+  function addRepairIssueDetails(article, actions, ticket) {
+    const button = document.createElement("button");
+    button.className = "gs-action";
+    button.type = "button";
+    button.textContent = "मरम्मत की शिकायत देखें";
+    const detail = document.createElement("p");
+    detail.dataset.gsRepairSupportDetail = "";
+    detail.setAttribute("aria-live","polite");
+    detail.hidden = true;
+    article.insertBefore(detail,actions);
+    actions.append(button);
+    button.addEventListener("click",async () => {
+      if (pending || button.disabled) return;
+      const version = queueVersion;
+      const current = () => article.isConnected && version === queueVersion;
+      button.disabled = true;
+      detail.hidden = false;
+      detail.textContent = "शिकायत लोड हो रही है…";
+      try {
+        const issue = await rpc("read_assigned_gaon_saathi_repair_issue",{p_ticket_id:ticket.ticket_id});
+        if (!current()) return;
+        if (issue !== null && (issue?.ticket_id !== ticket.ticket_id ||
+            typeof issue.issue_summary !== "string" || !issue.issue_summary.trim())) {
+          throw new Error("Invalid repair issue");
+        }
+        detail.textContent = issue === null ? "इस टिकट की मरम्मत शिकायत उपलब्ध नहीं है।" : issue.issue_summary;
+      } catch (error) {
+        if (!current()) return;
+        if ([401,403].includes(error.status)) {
+          queueVersion += 1;
+          queue.replaceChildren();
+          status.textContent = "शिकायत की अनुमति नहीं मिली। कतार फिर लोड करें।";
+        } else {
+          detail.textContent = "शिकायत लोड नहीं हुई। फिर कोशिश करें।";
+        }
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+
   function describe(ticket) {
     const article = document.createElement("article");
     article.className = "gs-card";
@@ -194,6 +235,7 @@ export function mountSupportTriageFixture(host) {
     }
     if (account.role === "SUPPORT" && ticket.assigned_to === account.user_id) {
       addReturnCustodyDetails(article, actions, ticket);
+      addRepairIssueDetails(article, actions, ticket);
     }
     if (canManage) {
       for (const [action, label] of transitions[ticket.ticket_status] || []) actionButton(action, label);
@@ -222,7 +264,7 @@ export function mountSupportTriageFixture(host) {
     if (pending) return;
     pending = true;
     queueVersion += 1;
-    for (const detail of queue.querySelectorAll("[data-gs-custody-detail]")) {
+    for (const detail of queue.querySelectorAll("[data-gs-custody-detail], [data-gs-repair-support-detail]")) {
       detail.textContent = "";
       detail.hidden = true;
     }
@@ -255,7 +297,7 @@ export function mountSupportTriageFixture(host) {
           p_action: action, p_assignee_id: action === "ASSIGN" ? account.user_id : null, p_priority: priority
         });
       } catch (error) {
-        if (error.status !== 409) throw error;
+        if (error.status !== 409 && error.code !== "55000") throw error;
         retry = null;
         queue.replaceChildren();
         await loadQueue();

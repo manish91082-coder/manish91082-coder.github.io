@@ -41,6 +41,10 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
       <p data-gs-repair-outcome-note></p>
       <p data-gs-repair-work-summary></p>
       <p data-gs-repair-issue-summary></p>
+      <div data-gs-repair-support hidden>
+        <p data-gs-repair-ticket aria-live="polite"></p>
+        <button type="button" class="gs-action" data-gs-repair-open-ticket>सहायता टिकट खोलें</button>
+      </div>
       <form data-gs-repair-report hidden>
         <label>किए गए काम का विवरण <textarea name="workSummary" maxlength="240" required></textarea></label>
         <button class="gs-action primary" type="submit">काम पूरा होने की सूचना दर्ज करें</button>
@@ -72,6 +76,11 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
   const resultNote = resultPanel.querySelector("[data-gs-repair-outcome-note]");
   const workSummary = resultPanel.querySelector("[data-gs-repair-work-summary]");
   const issueSummary = resultPanel.querySelector("[data-gs-repair-issue-summary]");
+  const supportPanel = resultPanel.querySelector("[data-gs-repair-support]");
+  const supportStatus = resultPanel.querySelector("[data-gs-repair-ticket]");
+  const openTicket = resultPanel.querySelector("[data-gs-repair-open-ticket]");
+  const ticketStatuses = {OPEN:"खुला",ASSIGNED:"सौंपा गया",IN_PROGRESS:"काम जारी",
+    WAITING_CUSTOMER:"आपके जवाब की प्रतीक्षा",RESOLVED:"समाधान दर्ज",CLOSED:"बंद"};
   const reportForm = resultPanel.querySelector("[data-gs-repair-report]");
   const responseForm = resultPanel.querySelector("[data-gs-repair-response]");
   const issueField = responseForm.querySelector("[data-gs-issue-field]");
@@ -94,6 +103,9 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
     resultNote.textContent = "";
     workSummary.textContent = "";
     issueSummary.textContent = "";
+    supportStatus.textContent = "";
+    supportPanel.hidden = true;
+    openTicket.hidden = true;
     reportForm.hidden = true;
     reportForm.reset();
     responseForm.hidden = true;
@@ -309,6 +321,37 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
     });
   });
 
+  async function showRepairTicket(scope, completion, expectedId = null) {
+    const ticket = await rpc("read_my_gaon_saathi_repair_support",{
+      p_request_id:scope.id,p_booking_id:completion.booking_id
+    });
+    if (!panel.isConnected || request !== scope || service !== completion) return false;
+    if (ticket === null && expectedId === null) {
+      supportStatus.textContent = "सहायता चाहिए तो इस शिकायत का टिकट खोलें।";
+      openTicket.hidden = false;
+    } else {
+      if (!uuidPattern.test(ticket?.ticket_id) || !Object.hasOwn(ticketStatuses,ticket.status) ||
+          (expectedId !== null && ticket.ticket_id !== expectedId)) throw new Error("Invalid repair support ticket");
+      supportStatus.textContent = `सहायता टिकट ${ticket.ticket_id} · ${ticketStatuses[ticket.status]}।`;
+      openTicket.hidden = true;
+    }
+    supportPanel.hidden = false;
+    return true;
+  }
+
+  openTicket.addEventListener("click", () => {
+    const scope = request;
+    const completion = service;
+    if (isOperator || !scope || completion?.outcome !== "ISSUE_REPORTED") return;
+    run(async () => {
+      const id = await rpc("open_my_gaon_saathi_repair_support",{
+        p_request_id:scope.id,p_booking_id:completion.booking_id
+      });
+      if (!uuidPattern.test(id)) throw new Error("Invalid repair support ticket");
+      return await showRepairTicket(scope,completion,id) ? "सहायता टिकट खुला।" : "";
+    });
+  });
+
   async function showCompletion(scope, quote) {
     clearService();
     const response = await rpc("read_my_gaon_saathi_repair_completion",{p_request_id:scope.id});
@@ -332,9 +375,12 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
       workSummary.textContent = service.work_summary ?? "";
       issueSummary.textContent = service.issue_summary ?? "";
       const status = service.outcome === "ACCEPTED" ? "ग्राहक ने काम स्वीकार किया।" :
-        service.outcome === "ISSUE_REPORTED" ? "समस्या दर्ज है। जाँच बाकी है।" :
+        service.outcome === "ISSUE_REPORTED" ? "समस्या दर्ज है।" :
         service.work_summary ? "काम की सूचना दर्ज है। ग्राहक का जवाब बाकी है।" : "काम पूरा होने की सूचना बाकी है।";
       resultNote.textContent = `${status} मंज़ूर कुल ${money.format(service.total_minor / 100)}। इस परीक्षण में भुगतान की सुविधा नहीं है।`;
+      if (!isOperator && service.outcome === "ISSUE_REPORTED") {
+        if (!await showRepairTicket(scope,service)) return false;
+      }
     }
     resultPanel.hidden = false;
     resultHeading.focus();

@@ -20,7 +20,8 @@ async function open(context, actor, role, routeName, requestId = fixture.request
        "read_my_gaon_saathi_repair_completion","report_gaon_saathi_repair_completed"]
     : ["read_my_gaon_saathi_draft","read_my_gaon_saathi_repair_quote","accept_my_gaon_saathi_repair_quote",
        "read_my_gaon_saathi_repair_booking","book_my_gaon_saathi_repair",
-       "read_my_gaon_saathi_repair_completion","record_my_gaon_saathi_repair_outcome"];
+       "read_my_gaon_saathi_repair_completion","record_my_gaon_saathi_repair_outcome",
+       "open_my_gaon_saathi_repair_support","read_my_gaon_saathi_repair_support"];
   await page.route("**/*", async route => {
     const url = new URL(route.request().url());
     if (url.origin !== base.origin) return route.abort();
@@ -41,11 +42,62 @@ async function open(context, actor, role, routeName, requestId = fixture.request
   return page.locator("[data-gs-assisted-intake-fixture]");
 }
 
+async function verifyRepairSupport(context) {
+  const buyer = await open(context,fixture.buyer,"customer","/workspace/customer/support");
+  async function showStatus() {
+    await buyer.getByLabel("अपना मसौदा कोड").fill(fixture.request);
+    await buyer.getByRole("button",{name:"अपना मसौदा खोलें"}).press("Enter");
+    await buyer.getByRole("button",{name:"मरम्मत की स्थिति देखें"}).press("Enter");
+  }
+  await showStatus();
+  const support = buyer.locator("[data-gs-repair-support]");
+  const newTicket = support.getByRole("button",{name:"सहायता टिकट खोलें"});
+  await expect(newTicket).toBeVisible();
+  await newTicket.press("Enter");
+  await expect(support.getByText(/सहायता टिकट [0-9a-f-]{36} · खुला/)).toBeVisible();
+  const ticket = (await support.innerText()).match(/[0-9a-f-]{36}/)?.[0];
+  assert.ok(ticket);
+  await expect(newTicket).toBeHidden();
+
+  const staff = await context.newPage();
+  await staff.route("**/*",async route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== base.origin) return route.abort();
+    const prefix = base.pathname + "__support_triage_fixture__/";
+    if (!url.pathname.startsWith(prefix)) return route.continue();
+    const name = url.pathname.slice(prefix.length);
+    if (name === "session") return route.fulfill({json:{user_id:fixture.agent.id,role:"SUPPORT"}});
+    const args = route.request().postDataJSON();
+    assert.ok(["support_triage_queue","record_support_triage_action","read_assigned_gaon_saathi_repair_issue"].includes(name));
+    if (name !== "support_triage_queue") assert.equal(args.p_ticket_id,ticket);
+    const response = await fetch(new URL("rpc/" + name,gateway),{
+      method:"POST",headers:{"Content-Profile":"marketplace","Content-Type":"application/json",
+        Authorization:"Bearer "+fixture.agent.token},body:JSON.stringify(args),redirect:"error",signal:AbortSignal.timeout(10000)
+    });
+    return route.fulfill({status:response.status,contentType:"application/json",body:await response.text()});
+  });
+  await staff.goto(new URL("?gs_support_triage=fixture#/workspace/ops/orders",base).href);
+  const card = staff.locator("[data-gs-support-queue] article").filter({has:staff.getByRole("heading",{name:"टिकट "+ticket})});
+  const details = card.getByRole("button",{name:"मरम्मत की शिकायत देखें"});
+  await expect(card.getByRole("button",{name:"टिकट अपने नाम लें"})).toBeVisible();
+  await expect(details).toHaveCount(0);
+  await card.getByRole("button",{name:"टिकट अपने नाम लें"}).press("Enter");
+  await details.press("Enter");
+  await expect(card.locator("[data-gs-repair-support-detail]")).toHaveText("Synthetic reported wobble");
+  await staff.locator("[data-gs-support-triage-fixture]").getByRole("button",{name:"कतार फिर लोड करें"}).press("Enter");
+  await expect(card.locator("[data-gs-repair-support-detail]")).toBeHidden();
+  await buyer.page().reload();
+  await showStatus();
+  await expect(support.getByText(`सहायता टिकट ${ticket} · सौंपा गया।`,{exact:true})).toBeVisible();
+  console.log("PASS: restored Chromium submits the repair issue, shows details only after assignment, and reloads the buyer ticket");
+}
+
 async function main() {
   const executablePath = process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE;
   const browser = await chromium.launch(executablePath ? {executablePath} : {});
   try {
     const context = await browser.newContext({serviceWorkers:"block",viewport:{width:390,height:844}});
+    if (fixture.phase === "support") return await verifyRepairSupport(context);
     const partner = await open(context,fixture.operator,"operator","/workspace/partner/tasks");
     await partner.getByLabel("ग्राहक का मसौदा कोड").fill(fixture.request);
     await partner.getByRole("button",{name:"मरम्मत का भाव खोलें"}).press("Enter");

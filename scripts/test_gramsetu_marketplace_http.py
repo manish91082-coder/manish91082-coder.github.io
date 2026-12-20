@@ -564,6 +564,97 @@ def exercise_gaon_saathi_repair_quotes(db, rpc, secret, http_port, frontend):
     expected = "ACCEPTED" if answers[0] == race_booking else "ISSUE_REPORTED"
     assert rpc(completion,{"p_request_id":race_request},buyer_token)["outcome"] == expected
     print("PASS: restored repair completion separates operator work, buyer acceptance or issue, and payment reconciliation")
+
+    open_ticket = "open_my_gaon_saathi_repair_support"
+    read_ticket = "read_my_gaon_saathi_repair_support"
+    read_issue = "read_assigned_gaon_saathi_repair_issue"
+    action = "record_support_triage_action"
+    support_args = {**contested,"p_booking_id":issue_booking}
+    agent,unassigned,ops = (uuid4() for _ in range(3))
+    db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s),(%s),(%s)',(agent,unassigned,ops))
+    db.execute("""INSERT INTO marketplace.platform_roles (user_id,platform_role)
+      VALUES (%s,'SUPPORT'),(%s,'SUPPORT'),(%s,'OPERATIONS_ADMIN')""",(agent,unassigned,ops))
+    agent_token,unassigned_token,ops_token = (access_token(actor,secret) for actor in (agent,unassigned,ops))
+    assert rpc(open_ticket,support_args,expected_status=401)["code"] == "42501"
+    assert rpc(open_ticket,support_args,buyer_token,expected_status=403)["code"] == "42501"
+    assert rpc(open_ticket,support_args,operator_token,expected_status=403)["code"] == "42501"
+    assert rpc(open_ticket,{"p_request_id":closed_request,"p_booking_id":closed_booking},buyer_token,
+               expected_status=403)["code"] == "42501"
+    assert rpc(read_ticket,support_args,other_token) is None
+    started, = db.execute("SELECT count(*) FROM marketplace.support_tickets").fetchone()
+    if frontend:
+        env = dict(os.environ,GRAMSETU_BROWSER_FRONTEND=frontend,
+                   GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
+                   GRAMSETU_REPAIR_BROWSER_FIXTURE=json.dumps({
+                       "phase":"support","request":issue_request,
+                       "buyer":{"id":str(other),"token":other_token},
+                       "agent":{"id":str(agent),"token":agent_token}
+                   }))
+        env.pop("PGRST_JWT_SECRET",None)
+        script = Path(__file__).resolve().parents[1] / "gramsetu" / "marketplace" / "e2e" / "gaon-repair-restore.cjs"
+        subprocess.run(["node",str(script)],env=env,check=True,timeout=90)
+        saved = rpc(read_ticket,support_args,other_token)
+        assert saved["status"] == "ASSIGNED"
+        ticket_id = saved["ticket_id"]
+    else:
+        ticket_id = rpc(open_ticket,support_args,other_token)
+        assert rpc(read_issue,{"p_ticket_id":ticket_id},agent_token) is None
+        rpc(action,{"p_event_id":str(uuid4()),"p_ticket_id":ticket_id,"p_expected_revision":0,
+                    "p_action":"ASSIGN","p_assignee_id":str(agent),"p_priority":None},agent_token)
+    assert rpc(open_ticket,support_args,other_token) == ticket_id
+    assert db.execute("SELECT count(*) FROM marketplace.support_tickets").fetchone() == (started+1,)
+    assert rpc(read_ticket,support_args,buyer_token,expected_status=403)["code"] == "42501"
+    lookup = {"p_ticket_id":ticket_id}
+    assert rpc(read_issue,lookup,ops_token,expected_status=403)["code"] == "42501"
+    assert rpc(read_issue,lookup,unassigned_token) is None
+    assert rpc(read_issue,lookup,agent_token) == {"ticket_id":ticket_id,"issue_summary":"Synthetic reported wobble"}
+    public_row, = (row for row in rpc("support_triage_queue",{"p_limit":100},ops_token) if row["ticket_id"] == ticket_id)
+    assert set(public_row) == {"ticket_id","ticket_status","priority","revision","assigned_to","created_at"}
+    assert db.execute("""SELECT subject,description,order_id,organisation_id,customer_profile_id
+      FROM marketplace.support_tickets WHERE id=%s""",(ticket_id,)).fetchone() == (
+      "Gaon Saathi repair issue","Review the assigned repair issue and record the support outcome.",None,None,None)
+    db.execute("""UPDATE marketplace.platform_roles SET revoked_at=clock_timestamp()
+      WHERE user_id=%s AND platform_role='SUPPORT'""",(agent,))
+    try:
+        assert rpc(read_issue,lookup,agent_token,expected_status=403)["code"] == "42501"
+    finally:
+        db.execute("""UPDATE marketplace.platform_roles SET revoked_at=NULL
+          WHERE user_id=%s AND platform_role='SUPPORT'""",(agent,))
+    db.execute("""INSERT INTO marketplace.platform_roles (user_id,platform_role)
+      VALUES (%s,'SUPPORT'),(%s,'SUPPORT')""",(operator,other))
+    transfer = {"p_ticket_id":ticket_id,"p_expected_revision":1,"p_action":"ASSIGN","p_priority":None}
+    for conflicted in (operator,other):
+        assert rpc(action,{**transfer,"p_event_id":str(uuid4()),"p_assignee_id":str(conflicted)},ops_token,
+                   expected_status=403)["message"] == "gaon_saathi_repair_support_conflict"
+    rpc(action,{**transfer,"p_event_id":str(uuid4()),"p_assignee_id":str(unassigned)},ops_token)
+    assert rpc(read_issue,lookup,agent_token) is None
+    assert rpc(read_issue,lookup,unassigned_token)["issue_summary"] == "Synthetic reported wobble"
+    for revision,change in ((2,"START"),(3,"RESOLVE"),(4,"CLOSE")):
+        rpc(action,{"p_event_id":str(uuid4()),"p_ticket_id":ticket_id,"p_expected_revision":revision,
+                    "p_action":change,"p_assignee_id":None,"p_priority":None},unassigned_token)
+    assert rpc(read_issue,lookup,unassigned_token) is None
+    assert rpc(read_ticket,support_args,other_token) == {"ticket_id":ticket_id,"status":"CLOSED"}
+
+    concurrent_request,concurrent_booking,_ = historical_booking(buyer,buyer_token,5)
+    rpc(report,report_args(concurrent_request,concurrent_booking),operator_token)
+    rpc(respond,buyer_response(concurrent_request,concurrent_booking,"ISSUE_REPORTED","Synthetic parallel case"),buyer_token)
+    ready = Barrier(2)
+    def open_once():
+        ready.wait(timeout=5)
+        return rpc(open_ticket,{"p_request_id":concurrent_request,"p_booking_id":concurrent_booking},buyer_token)
+
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        attempt_a = workers.submit(open_once)
+        attempt_b = workers.submit(open_once)
+        assert attempt_a.result(timeout=15) == attempt_b.result(timeout=15)
+        concurrent_ticket = attempt_a.result()
+    assert rpc(action,{"p_event_id":str(uuid4()),"p_ticket_id":concurrent_ticket,"p_expected_revision":0,
+                      "p_action":"ASSIGN","p_assignee_id":str(operator),"p_priority":None},operator_token,
+               expected_status=403)["message"] == "gaon_saathi_repair_support_conflict"
+    assert rpc(read_ticket,{"p_request_id":concurrent_request,"p_booking_id":concurrent_booking},buyer_token)["status"] == "OPEN"
+    assert db.execute("SELECT count(*) FROM marketplace.support_tickets").fetchone() == (started+2,)
+    print("PASS: restored repair issue uses the standard Support queue, with assigned-only details, closed status and duplicate prevention")
+
     assert db.execute(counts).fetchone() == before
     print("PASS: restored repair quotes and bookings use scoped consent, exact replay and exclusive capacity without payment or goods stock")
 
