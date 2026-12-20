@@ -7,6 +7,8 @@ CREATE TABLE marketplace.wholesale_rfqs (
   product_sku_id uuid NOT NULL REFERENCES marketplace.product_skus(id),
   quantity integer NOT NULL CHECK (quantity BETWEEN 1 AND 1000000),
   delivery_area text NOT NULL CHECK (length(btrim(delivery_area)) BETWEEN 1 AND 120),
+  quality_requirements text CHECK (length(quality_requirements) BETWEEN 1 AND 240
+    AND quality_requirements ~ '[^[:space:]]'),
   needed_on date NOT NULL CHECK (isfinite(needed_on)),
   response_deadline timestamptz NOT NULL CHECK (isfinite(response_deadline))
 );
@@ -71,6 +73,7 @@ BEGIN
   SELECT jsonb_build_object(
     'id',request.id,'sku_id',request.product_sku_id,'quantity',request.quantity,
     'delivery_area',request.delivery_area,'needed_on',request.needed_on,
+    'sku_code',sku.sku_code,'product_name',sku.product_name,'quality_requirements',request.quality_requirements,
     'quotes',COALESCE((
       SELECT jsonb_agg(jsonb_build_object(
         'id',quote.id,'seller',quote.invoice_issuer,'total_minor',quote.total_minor,'currency','INR',
@@ -82,6 +85,7 @@ BEGIN
     ),'[]'::jsonb)
   ) INTO v_record
     FROM marketplace.wholesale_rfqs request
+    JOIN marketplace.product_skus sku ON sku.id=request.product_sku_id
     JOIN marketplace.customer_profiles customer ON customer.id=request.customer_profile_id
    WHERE request.id=p_rfq_id AND customer.user_id=v_actor
      AND marketplace.wholesale_invited_seller_membership_count(request.id,v_actor)=0;
@@ -102,6 +106,7 @@ BEGIN
   SELECT jsonb_build_object(
     'id',request.id,'sku_id',request.product_sku_id,'quantity',request.quantity,
     'delivery_area',request.delivery_area,'needed_on',request.needed_on,
+    'sku_code',sku.sku_code,'product_name',sku.product_name,'quality_requirements',request.quality_requirements,
     'can_quote',quote.id IS NULL AND request.response_deadline>statement_timestamp(),
     'quote',CASE WHEN quote.id IS NOT NULL THEN jsonb_build_object(
       'id',quote.id,'seller',quote.invoice_issuer,'total_minor',quote.total_minor,'currency','INR',
@@ -109,6 +114,7 @@ BEGIN
     ) END
   ) INTO v_record
     FROM marketplace.wholesale_rfqs request
+    JOIN marketplace.product_skus sku ON sku.id=request.product_sku_id
     JOIN marketplace.customer_profiles customer ON customer.id=request.customer_profile_id
     JOIN marketplace.wholesale_rfq_invitations invitation ON invitation.rfq_id=request.id
     JOIN marketplace.organisation_members member ON member.organisation_id=invitation.seller_id

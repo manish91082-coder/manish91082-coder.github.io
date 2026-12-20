@@ -964,11 +964,14 @@ def exercise_wholesale_buyer_intake(db, rpc, secret):
     initial = rpc(interface, {}, buyer_token)
     assert initial["requests"] == [] and initial["districts"]
     district = initial["districts"][0]
-    sku, sku_code = db.execute("""SELECT id,sku_code FROM marketplace.product_skus
-      WHERE product_status='ACTIVE' ORDER BY sku_code LIMIT 1""").fetchone()
+    sku, sku_code, product_name = db.execute("""SELECT sku.id,sku.sku_code,sku.product_name
+      FROM marketplace.product_skus sku
+      JOIN marketplace.seller_listings listing ON listing.product_sku_id=sku.id
+      JOIN marketplace.franchise_sandbox_pickup_terms terms ON terms.listing_id=listing.id
+      WHERE sku.product_status='ACTIVE' ORDER BY sku.sku_code LIMIT 1""").fetchone()
     needed, = db.execute("SELECT ((clock_timestamp() AT TIME ZONE 'Asia/Kolkata')::date+3)::text").fetchone()
     terms = {"p_request_id":str(uuid4()),"p_sku_code":sku_code,"p_quantity":12,
-             "p_lgd_district_code":district["code"],"p_needed_on":needed}
+             "p_lgd_district_code":district["code"],"p_needed_on":needed,"p_quality_requirements":"  Label weight on every pack  "}
     side_effect_counts = """SELECT (SELECT count(*) FROM marketplace.wholesale_rfq_invitations),
       (SELECT count(*) FROM marketplace.wholesale_rfq_quotes), (SELECT count(*) FROM marketplace.orders),
       (SELECT count(*) FROM marketplace.stock_reservations), (SELECT count(*) FROM marketplace.payments),
@@ -979,11 +982,15 @@ def exercise_wholesale_buyer_intake(db, rpc, secret):
     assert rpc(create, {**terms,"p_sku_code":"UNKNOWN-RFQ-SKU"}, buyer_token, expected_status=400)["message"] == "wholesale_rfq_sku_unavailable"
     assert rpc(create, {**terms,"p_quantity":0}, buyer_token, expected_status=400)["message"] == "wholesale_rfq_intake_invalid"
     assert rpc(create, {**terms,"p_needed_on":"2000-01-01"}, buyer_token, expected_status=400)["message"] == "wholesale_rfq_intake_invalid"
+    assert rpc(create, {**terms,"p_quality_requirements":" "}, buyer_token, expected_status=400)["message"] == "wholesale_rfq_intake_invalid"
+    assert rpc(create, {**terms,"p_quality_requirements":"\t\n"}, buyer_token, expected_status=400)["message"] == "wholesale_rfq_intake_invalid"
+    assert rpc(create, {**terms,"p_quality_requirements":"x"*241}, buyer_token, expected_status=400)["message"] == "wholesale_rfq_intake_invalid"
     assert rpc(interface, {}, buyer_token) == initial
 
     order_request = rpc(create, terms, buyer_token)
     assert rpc(create, terms, buyer_token) == order_request
     assert rpc(create, {**terms,"p_quantity":13}, buyer_token, expected_status=400)["message"] == "wholesale_rfq_intake_conflicting_replay"
+    assert rpc(create, {**terms,"p_quality_requirements":"Different pack"}, buyer_token, expected_status=400)["message"] == "wholesale_rfq_intake_conflicting_replay"
     db.execute("UPDATE marketplace.product_skus SET product_status='SUSPENDED' WHERE id=%s", (sku,))
     try:
         assert rpc(create, terms, buyer_token) == order_request
@@ -993,7 +1000,8 @@ def exercise_wholesale_buyer_intake(db, rpc, secret):
     scope = {"p_rfq_id":order_request}
     readback = rpc("read_my_wholesale_rfq", scope, buyer_token)
     assert readback == {"id":order_request,"sku_id":str(sku),"quantity":12,"delivery_area":district["name"],
-                        "needed_on":needed,"quotes":[]}
+                        "needed_on":needed,"quotes":[],"sku_code":sku_code,"product_name":product_name,
+                        "quality_requirements":"Label weight on every pack"}
     assert rpc(interface, {}, buyer_token)["requests"] == [
         {"id":order_request,"sku_code":sku_code,"quantity":12,"delivery_area":district["name"],"needed_on":needed}]
     assert rpc(interface, {}, other_token)["requests"] == []
@@ -1016,8 +1024,98 @@ def exercise_wholesale_buyer_intake(db, rpc, secret):
         db.execute("DELETE FROM marketplace.organisation_members WHERE organisation_id=%s AND user_id=%s",
                    (seller,owner))
     assert rpc(create, terms, buyer_token) == order_request
+    exercise_wholesale_candidate_review(db, rpc, secret, order_request, sku, district["name"], buyer_token)
     assert db.execute(side_effect_counts).fetchone() == before
     print("PASS: restored PostgREST wholesale buyer intake validates SKU, district, date and quantity; exact retry and owner-only recovery have no commercial side effects")
+
+
+def exercise_wholesale_candidate_review(db, rpc, secret, request, sku, district, buyer_token):
+    route = "list_wholesale_rfq_candidate_sellers"
+    scope = {"p_rfq_id":request}
+    operations = "a7d6f50b-0f4f-4d5e-b65f-7bd118ecd058"
+    operator_token = access_token(operations, secret)
+    assert rpc(route, scope, expected_status=401)["code"] == "42501"
+    assert rpc(route, scope, buyer_token, expected_status=403)["code"] == "42501"
+    assert rpc(route, scope, operator_token) == []
+    sellers = db.execute("""SELECT organisation.id,organisation.created_by,organisation.public_name
+      FROM marketplace.organisations organisation
+      WHERE organisation.public_name LIKE 'Synthetic wholesale seller %'
+      ORDER BY organisation.public_name""").fetchall()
+    assert len(sellers) == 4
+    for seller,actor,_ in sellers:
+        db.execute("""UPDATE marketplace.organisation_members SET membership_status='ACTIVE'
+          WHERE organisation_id=%s AND user_id=%s""", (seller,actor))
+        site, = db.execute("""INSERT INTO marketplace.producer_sites
+          (organisation_id,village,district,site_status) VALUES (%s,'Synthetic RFQ site',%s,'VERIFIED')
+          RETURNING id""", (seller,district)).fetchone()
+        origin, = db.execute("""INSERT INTO marketplace.origin_claims
+          (organisation_id,producer_site_id,product_sku_id,activity_claim,village,district,claim_status)
+          VALUES (%s,%s,%s,'PACKED','Synthetic RFQ site',%s,'VERIFIED') RETURNING id""",
+                             (seller,site,sku,district)).fetchone()
+        db.execute("""INSERT INTO marketplace.origin_evidence
+          (origin_claim_id,evidence_type,private_object_key,evidence_status)
+          VALUES (%s,'SYNTHETIC','qa/rfq-candidate-evidence','ACCEPTED')""", (origin,))
+        db.execute("""INSERT INTO marketplace.seller_listings
+          (organisation_id,product_sku_id,origin_claim_id,listing_status) VALUES (%s,%s,%s,'APPROVED')""",
+                   (seller,sku,origin))
+        db.execute("""INSERT INTO marketplace.product_compliance_records
+          (product_sku_id,organisation_id,compliance_type,review_status)
+          VALUES (%s,%s,'SYNTHETIC_RFQ','ACCEPTED')""", (sku,seller))
+        location, = db.execute("""INSERT INTO marketplace.inventory_locations
+          (organisation_id,location_name,district,location_status) VALUES (%s,'Synthetic RFQ stock',%s,'ACTIVE')
+          RETURNING id""", (seller,district)).fetchone()
+        area, = db.execute("""INSERT INTO marketplace.service_areas
+          (organisation_id,district,pincode,service_status,daily_capacity) VALUES (%s,%s,'456001','ACTIVE',20)
+          RETURNING id""", (seller,district)).fetchone()
+        db.execute("""INSERT INTO marketplace.fulfilment_routes
+          (inventory_location_id,service_area_id,route_status,distance_m,eta_minutes,packaging_verified,
+           is_local_route,supports_cold_chain,supports_fragile)
+          VALUES (%s,%s,'VERIFIED',2000,30,true,true,true,true)""", (location,area))
+        db.execute("""INSERT INTO marketplace.inventory_lots
+          (organisation_id,product_sku_id,inventory_location_id,lot_code,quantity_received,quantity_available,
+           expires_on,lot_status) VALUES (%s,%s,%s,'SYNTHETIC_RFQ_READY',30,30,current_date+30,'AVAILABLE')""",
+                   (seller,sku,location))
+
+    expected = [{"seller_id":str(seller),"seller_name":name} for seller,_,name in sellers]
+    assert rpc(route, scope, operator_token) == expected[:3]
+    seller, actor, _ = sellers[0]
+    assert rpc(route, scope, access_token(actor,secret), expected_status=403)["code"] == "42501"
+    db.execute("""INSERT INTO marketplace.organisation_members
+      (organisation_id,user_id,member_role,membership_status) VALUES (%s,%s,'FINANCE_VIEWER','ACTIVE')""",
+               (seller,operations))
+    try:
+        assert rpc(route, scope, operator_token, expected_status=403)["code"] == "42501"
+    finally:
+        db.execute("DELETE FROM marketplace.organisation_members WHERE organisation_id=%s AND user_id=%s",
+                   (seller,operations))
+    assert rpc(route, scope, operator_token) == expected[:3]
+    db.execute("UPDATE marketplace.inventory_lots SET quantity_available=11 WHERE organisation_id=%s", (seller,))
+    assert rpc(route, scope, operator_token) == expected[1:]
+    db.execute("UPDATE marketplace.inventory_lots SET quantity_available='NaN' WHERE organisation_id=%s", (seller,))
+    assert rpc(route, scope, operator_token) == expected[1:]
+    db.execute("UPDATE marketplace.inventory_lots SET quantity_available=30 WHERE organisation_id=%s", (seller,))
+    db.execute("""UPDATE marketplace.service_areas SET district='Synthetic out of district'
+      WHERE organisation_id=%s""", (seller,))
+    assert rpc(route, scope, operator_token) == expected[1:]
+    db.execute("UPDATE marketplace.service_areas SET district=%s WHERE organisation_id=%s", (district,seller))
+    db.execute("UPDATE marketplace.service_areas SET pincode='invalid' WHERE organisation_id=%s", (seller,))
+    assert rpc(route, scope, operator_token) == expected[1:]
+    db.execute("UPDATE marketplace.service_areas SET pincode='456001' WHERE organisation_id=%s", (seller,))
+    second_seller = sellers[1][0]
+    db.execute("""UPDATE marketplace.organisation_members SET membership_status='ACTIVE'
+      WHERE organisation_id=%s AND user_id=%s""", (second_seller,actor))
+    assert rpc(route, scope, operator_token) == expected[2:]
+    db.execute("""UPDATE marketplace.organisation_members SET membership_status='SUSPENDED'
+      WHERE organisation_id=%s AND user_id=%s""", (second_seller,actor))
+    db.execute("""UPDATE marketplace.product_compliance_records SET review_status='EXPIRED'
+      WHERE organisation_id=%s AND product_sku_id=%s""", (seller,sku))
+    assert rpc(route, scope, operator_token) == expected[1:]
+    db.execute("INSERT INTO marketplace.wholesale_rfq_invitations VALUES (%s,%s,1)", (request,second_seller))
+    try:
+        assert rpc(route, scope, operator_token) == []
+    finally:
+        db.execute("DELETE FROM marketplace.wholesale_rfq_invitations WHERE rfq_id=%s", (request,))
+    print("PASS: restored PostgREST shortlist checks exact SKU, covered district, current compliance, stock and active seller overlap without inviting sellers")
 
 
 def exercise_franchise_pickup_lifecycle(db, rpc, secret):
@@ -1435,7 +1533,6 @@ def main():
         exercise_franchise_pickup_quote(db, rpc, secret)
         exercise_franchise_pickup_lifecycle(db, rpc, secret)
         exercise_wholesale_quote_privacy(db, rpc, secret)
-        exercise_wholesale_buyer_intake(db, rpc, secret)
         exercise_franchise_pickup_return(db, rpc, secret)
         exercise_franchise_return_work(db, rpc, secret)
         exercise_franchise_pickup_submission(db, rpc, secret)
@@ -1446,6 +1543,7 @@ def main():
         exercise_return_custody_handoff(db, rpc, secret, args.http_port, args.browser_frontend)
         if args.browser_frontend:
             exercise_registration_browser(db, rpc, secret, args.http_port, args.browser_frontend)
+        exercise_wholesale_buyer_intake(db, rpc, secret)
 
     if args.read_load_evidence:
         evidence = {

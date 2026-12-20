@@ -14,7 +14,8 @@ ALTER TABLE marketplace.wholesale_rfqs
   ADD CONSTRAINT wholesale_rfq_buyer_request_unique UNIQUE (customer_profile_id,buyer_request_id);
 
 CREATE FUNCTION marketplace.create_my_wholesale_rfq(
-  p_request_id uuid,p_sku_code text,p_quantity integer,p_lgd_district_code text,p_needed_on date
+  p_request_id uuid,p_sku_code text,p_quantity integer,p_lgd_district_code text,p_needed_on date,
+  p_quality_requirements text DEFAULT NULL
 ) RETURNS uuid
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, marketplace, pg_temp AS $$
 DECLARE
@@ -22,12 +23,14 @@ DECLARE
   v_today date := (clock_timestamp() AT TIME ZONE 'Asia/Kolkata')::date;
   v_customer uuid;
   v_code text := btrim(p_sku_code);
+  v_quality text := NULLIF(regexp_replace(p_quality_requirements,'^[[:space:]]+|[[:space:]]+$','','g'),'');
   v_sku uuid;
   v_district text;
   v_saved marketplace.wholesale_rfqs;
 BEGIN
   IF p_request_id IS NULL OR v_code IS NULL OR length(v_code) NOT BETWEEN 1 AND 120
      OR p_quantity IS NULL OR p_quantity NOT BETWEEN 1 AND 1000000
+     OR length(v_quality)>240
      OR p_lgd_district_code IS NULL OR p_needed_on IS NULL OR NOT isfinite(p_needed_on) THEN
     RAISE EXCEPTION 'wholesale_rfq_intake_invalid' USING ERRCODE='22023';
   END IF;
@@ -42,14 +45,14 @@ BEGIN
     IF marketplace.wholesale_invited_seller_membership_count(v_saved.id,v_actor)<>0 THEN
       RAISE EXCEPTION 'wholesale_rfq_unavailable' USING ERRCODE='42501';
     END IF;
-    IF (v_saved.requested_sku_code,v_saved.quantity,v_saved.lgd_district_code,v_saved.needed_on)
-       IS DISTINCT FROM (v_code,p_quantity,p_lgd_district_code,p_needed_on) THEN
+    IF (v_saved.requested_sku_code,v_saved.quantity,v_saved.lgd_district_code,v_saved.needed_on,v_saved.quality_requirements)
+       IS DISTINCT FROM (v_code,p_quantity,p_lgd_district_code,p_needed_on,v_quality) THEN
       RAISE EXCEPTION 'wholesale_rfq_intake_conflicting_replay' USING ERRCODE='22023';
     END IF;
     RETURN v_saved.id;
   END IF;
 
-  IF p_needed_on < v_today THEN
+  IF p_needed_on < v_today OR v_quality IS NULL THEN
     RAISE EXCEPTION 'wholesale_rfq_intake_invalid' USING ERRCODE='22023';
   END IF;
   SELECT id INTO v_sku FROM marketplace.product_skus
@@ -64,9 +67,9 @@ BEGIN
   END IF;
 
   INSERT INTO marketplace.wholesale_rfqs
-    (customer_profile_id,product_sku_id,quantity,delivery_area,needed_on,response_deadline,
+    (customer_profile_id,product_sku_id,quantity,delivery_area,quality_requirements,needed_on,response_deadline,
      buyer_request_id,requested_sku_code,lgd_district_code)
-  VALUES (v_customer,v_sku,p_quantity,v_district,p_needed_on,
+  VALUES (v_customer,v_sku,p_quantity,v_district,v_quality,p_needed_on,
           ((p_needed_on+1)::timestamp AT TIME ZONE 'Asia/Kolkata'),p_request_id,v_code,p_lgd_district_code)
   RETURNING id INTO v_saved.id;
   RETURN v_saved.id;
@@ -105,9 +108,9 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION marketplace.create_my_wholesale_rfq(uuid,text,integer,text,date),
+REVOKE ALL ON FUNCTION marketplace.create_my_wholesale_rfq(uuid,text,integer,text,date,text),
   marketplace.read_my_wholesale_intake() FROM PUBLIC,anonymous,authenticated;
-GRANT EXECUTE ON FUNCTION marketplace.create_my_wholesale_rfq(uuid,text,integer,text,date),
+GRANT EXECUTE ON FUNCTION marketplace.create_my_wholesale_rfq(uuid,text,integer,text,date,text),
   marketplace.read_my_wholesale_intake() TO authenticated;
 
 COMMIT;

@@ -6601,7 +6601,8 @@ test("wholesale RFQ keeps seller quotes private and compares them for the buyer"
   const request = "aa1b2551-6831-49df-8fd2-a1f748206612";
   const seller = "aa2b2551-6831-49df-8fd2-a1f748206612";
   const quoteId = "aa3b2551-6831-49df-8fd2-a1f748206612";
-  const scope = {id:request,quantity:100,delivery_area:"परीक्षण क्षेत्र",needed_on:"2027-01-09"};
+  const scope = {id:request,quantity:100,delivery_area:"परीक्षण क्षेत्र",needed_on:"2027-01-09",
+    sku_code:"RFQ-SKU-1",product_name:"परीक्षण उत्पाद",quality_requirements:"हर पैक पर वजन लिखा हो"};
   const quote = {id:quoteId,seller:"परीक्षण विक्रेता एक",total_minor:123450,currency:"INR",
     delivery_on:"2027-01-08",valid_until:"2027-01-05"};
   const peers = [
@@ -6637,6 +6638,8 @@ test("wholesale RFQ keeps seller quotes private and compares them for the buyer"
   const panel = page.locator("[data-gs-wholesale-rfq-fixture]");
   await page.goto(`./?gs_wholesale_rfq=fixture&rfq=${request}&seller=${seller}#/workspace/seller/orders`);
   await expect(panel.getByText("अभी कोई लिखित भाव दर्ज नहीं है।")).toBeVisible();
+  await expect(panel).toContainText(scope.product_name);
+  await expect(panel).toContainText(scope.quality_requirements);
   await expect(panel.getByText("दूसरा विक्रेता")).toHaveCount(0);
   const sendQuote = async () => {
     await panel.getByLabel("कर और ढुलाई समेत कुल रकम").fill("1234.50");
@@ -6679,7 +6682,8 @@ test("wholesale RFQ buyer records and recovers an inquiry without inviting selle
   const sku = "aa5b2551-6831-49df-8fd2-a1f748206612";
   const area = {code:"525",name:"उज्जैन"};
   const linkName = "RFQ-SKU-1 · मात्रा 12 · उज्जैन · 2027-01-09";
-  const detail = {id:request,sku_id:sku,quantity:12,delivery_area:area.name,needed_on:"2027-01-09",quotes:[]};
+  const quality = "हर पैक पर सामग्री और वजन लिखा हो";
+  const detail = {id:request,sku_id:sku,sku_code:"RFQ-SKU-1",product_name:"परीक्षण उत्पाद",quantity:12,delivery_area:area.name,needed_on:"2027-01-09",quality_requirements:quality,quotes:[]};
   let saved = false;
   const calls = [];
 
@@ -6695,7 +6699,7 @@ test("wholesale RFQ buyer records and recovers an inquiry without inviting selle
       return route.fulfill({json:detail});
     }
     expect(name).toBe("create_my_wholesale_rfq");
-    expect(args).toMatchObject({p_sku_code:"RFQ-SKU-1",p_quantity:12,p_lgd_district_code:area.code,p_needed_on:detail.needed_on});
+    expect(args).toMatchObject({p_sku_code:"RFQ-SKU-1",p_quantity:12,p_lgd_district_code:area.code,p_needed_on:detail.needed_on,p_quality_requirements:quality});
     calls.push(args);
     saved = true;
     if (calls.length === 1) return route.fulfill({status:503,json:{}});
@@ -6708,6 +6712,7 @@ test("wholesale RFQ buyer records and recovers an inquiry without inviting selle
   await panel.getByLabel("मात्रा").fill("12");
   await panel.getByLabel("मध्य प्रदेश का जिला").selectOption(area.code);
   await panel.getByLabel("ज़रूरत की तारीख").fill(detail.needed_on);
+  await panel.getByLabel("गुणवत्ता की शर्तें").fill(quality);
   const submit = panel.getByRole("button",{name:"थोक अनुरोध दर्ज करें"});
   await submit.press("Enter");
   await expect(panel.getByRole("status")).toContainText("अनुरोध दर्ज होने की पुष्टि नहीं मिली");
@@ -6717,6 +6722,7 @@ test("wholesale RFQ buyer records and recovers an inquiry without inviting selle
   expect(calls[0]).toEqual(calls[1]);
   await panel.getByRole("link",{name:"दर्ज थोक अनुरोध देखें"}).click();
   await expect(panel).toContainText("मात्रा 12");
+  await expect(panel).toContainText(quality);
   await expect(panel.getByRole("status")).toContainText("अभी कोई लिखित भाव दर्ज नहीं है");
   await panel.getByRole("link",{name:"मेरे थोक अनुरोध"}).click();
   await expect(panel.getByRole("link",{name:linkName})).toBeVisible();

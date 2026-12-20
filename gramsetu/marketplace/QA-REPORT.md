@@ -1,5 +1,13 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Wholesale quality terms and preliminary seller review
+
+New buyer inquiries record the product's exact SKU and the buyer's quality terms. These are included in the retry check and exposed on the scoped buyer and invited seller read paths. The Orders UI asks for product requirements only and uses text rendering. Six desktop/mobile Chromium checks passed across both scopes, including buyer retry, seller visibility and offline shell behavior.
+
+The [Operations-only candidate review](db/proposed/0075_wholesale_rfq_candidate_review.sql) returns up to three seller names before any invitation. It checks exact-SKU catalogue, current documented origin and compliance, seller status, available quantity, handling and a verified seller-operated route in the recorded MP district. Current buyer/operator affiliations and shared active seller memberships are checked. This records preliminary candidates. Delivery slot capacity, the seller's ability to satisfy the free-text quality terms, independence of ownership, invitation approval and hosted acceptance remain open.
+
+The pinned PostgreSQL and restored PostgREST workflow passed. It exercised unauthorized and dual-role callers, the three-candidate cap, insufficient or invalid stock, wrong district or PIN, expired compliance, shared membership and no new candidates after an invitation exists. Buyer intake also rejected whitespace-only and overlong quality terms and a retry with changed terms. Neither preliminary review nor buyer intake created invitations, quotes, stock holds, orders, payments or outbound events.
+
 ### Buyer RFQ intake
 
 The [buyer intake proposal](db/proposed/0074_wholesale_rfq_buyer_intake.sql) uses the existing Orders workspace, canonical product SKU and MP LGD district reference. A submitted inquiry is recoverable from the buyer's recent requests. The same request ID returns the saved inquiry after a lost response, subject to the current account and membership checks. A changed request with the same ID is rejected. Browser coverage permits exact retry within the same form and uses the saved request list to recover after reload. Six focused Chromium tests passed across desktop and mobile emulation, including account denial, retry, saved-request recovery and offline shell behavior. Seller selection, quality terms, business-level independence and hosted acceptance remain open. The current scope audit has 28 decisions without passing requirement-specific evidence and 89 with related or partial evidence.

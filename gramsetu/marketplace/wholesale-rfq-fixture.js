@@ -56,6 +56,9 @@ export function mountWholesaleRfqFixture(panel, role) {
     }
     const request = document.createElement("p");
     request.textContent = `मात्रा ${data.quantity} · इलाका ${data.delivery_area} · ज़रूरत की तारीख ${data.needed_on}`;
+    if (typeof data.product_name === "string" && typeof data.sku_code === "string") {
+      request.textContent = `${data.product_name} (${data.sku_code}) · ${request.textContent}`;
+    }
     const options = document.createElement("ul");
     if (buyer) {
       if (!Array.isArray(data.quotes) || data.quotes.length > 3) throw new Error("Invalid buyer quotes");
@@ -64,6 +67,11 @@ export function mountWholesaleRfqFixture(panel, role) {
       options.append(quoteDetails(data.quote));
     }
     body.replaceChildren(request,options);
+    if (typeof data.quality_requirements === "string" && data.quality_requirements.trim()) {
+      const quality = document.createElement("p");
+      quality.textContent = `गुणवत्ता की शर्तें · ${data.quality_requirements}`;
+      request.after(quality);
+    }
     if (buyer) body.append(buyerLink("मेरे थोक अनुरोध",null));
     status.textContent = options.children.length ? "" : "अभी कोई लिखित भाव दर्ज नहीं है।";
     if (!buyer && data.can_quote === true && !data.quote) showQuoteForm(data.needed_on);
@@ -81,6 +89,8 @@ export function mountWholesaleRfqFixture(panel, role) {
       <label>मात्रा <input name="quantity" type="number" min="1" max="1000000" step="1" required></label>
       <label>मध्य प्रदेश का जिला <select name="district" required><option value="">जिला चुनें</option></select></label>
       <label>ज़रूरत की तारीख <input name="needed" type="date" required></label>
+      <label>गुणवत्ता की शर्तें <textarea name="quality" maxlength="240" required></textarea></label>
+      <p>केवल सामान की शर्तें लिखें। नाम, फोन नंबर या पूरा पता यहाँ न दें।</p>
       <button type="submit" class="gs-action primary">थोक अनुरोध दर्ज करें</button>`;
     const button = form.querySelector("button");
     button.disabled = data.districts.length === 0;
@@ -110,7 +120,8 @@ export function mountWholesaleRfqFixture(panel, role) {
         p_sku_code:form.elements.sku.value.trim(),
         p_quantity:form.elements.quantity.valueAsNumber,
         p_lgd_district_code:form.elements.district.value,
-        p_needed_on:form.elements.needed.value
+        p_needed_on:form.elements.needed.value,
+        p_quality_requirements:form.elements.quality.value.trim()
       };
       const key = JSON.stringify(terms);
       if (!attempts.has(key)) attempts.set(key,crypto.randomUUID());
