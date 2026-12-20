@@ -67,9 +67,11 @@ function throwIfError(result) {
   return result ? result.data : null;
 }
 
-export async function getStagingSession() {
+export async function getStagingSession(fresh = false) {
   const client = await requireClient();
-  const response = await client.auth.getSession();
+  // The pinned Neon Auth adapter consumes this header before sending the request.
+  const options = fresh ? { fetchOptions: { headers: { "X-Force-Fetch": "true" }, cache: "no-store" } } : undefined;
+  const response = await client.auth.getSession(options);
   const data = throwIfError(response);
   // The native Better Auth adapter returns { user, session }.
   // Return that pair: the Supabase adapter instead nests user inside session.
@@ -184,7 +186,9 @@ export async function listPublicDiscoveryCatalogue() {
  * No direct application or review-event table read is exposed to this module.
  */
 export async function listRegistrationReviewQueueStaging(limit = 50) {
-  const session = await getStagingSession();
+  // Recheck an initial empty session once before showing signed-out state.
+  // Never call the reviewer RPC without a user.
+  const session = await getStagingSession() || await getStagingSession(true);
   if (!session || !session.user || !session.user.id) {
     const error = new Error("AUTH_REQUIRED");
     error.code = "AUTH_REQUIRED";

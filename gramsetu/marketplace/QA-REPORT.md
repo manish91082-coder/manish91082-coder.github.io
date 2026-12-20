@@ -232,6 +232,8 @@ The scoped synthetic Support browser scenario covers a concurrent ticket change 
 
 ## v2.2 staging reviewer access checks
 
+The exact `ac52cda` hosted browser restored the verified dummy reviewer on the Producer route, opened the reviewer queue through normal navigation, and persisted sign-out after reload. A direct reload of the reviewer route returned `AUTH_REQUIRED`; no reviewer decision was sent. A synthetic cold-load regression covers an initially missing SDK session, one fresh session read and signed-out denial without invoking the reviewer RPC. The patched build still needs hosted direct-reload acceptance.
+
 On 19 December 2026, the trusted staging alias attached to `6faa233cb2a35f2622f323ec9a43a17a65cfbbc2` showed `REVIEWER_REQUIRED` in Operations Verification for an authenticated account without the reviewer role. A separate anonymous read-only SDK run verified 1,196 public discovery rows and permission-denied responses for registration intakes, registration review events and the reviewer queue. The Browser QA workflow now asserts all three private access boundaries. Staging still has one preserved `SUBMITTED` Producer intake and zero review events.
 
 The approved dummy reviewer remains unverified in Neon Auth and has no password or active session. The development branch still requires email verification. An authorized sign-in-capable reviewer and a separate fictional intake are needed for positive hosted review actions. The [physical-device checklist](OWNER-ACCEPTANCE-CHECKLIST-v1.0.md) now records the tested protected Preview and candidate SHA.

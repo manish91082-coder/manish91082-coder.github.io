@@ -3069,6 +3069,48 @@ test("staging reviewer controls submit decisions for the fictional intake", asyn
   await expect(queue).toContainText("इस reviewer scope में अभी कोई pending application नहीं है।");
 });
 
+test("staging reviewer queue retries a missing SDK session with a fresh read", async ({ page, baseURL }) => {
+  await mockMarketplaceStagingSdk(page, baseURL, `
+    const user = { id: "synthetic-cold-reload-verifier" };
+    const session = { data: { user, session: { id: "synthetic-reviewer-session" } } };
+    let resolved = false;
+    window.qaFreshReviewerSessions = 0;
+    window.qaFreshReviewerQueueReads = 0;
+    export function createClient() {
+      return {
+        auth: { getSession: async (options) => {
+          const signedOut = window.qaReviewerSignedOut === true;
+          if (options?.fetchOptions?.headers?.["X-Force-Fetch"] === "true") {
+            window.qaFreshReviewerSessions += 1;
+            resolved = !signedOut;
+          }
+          return resolved && !signedOut ? session : { data: null };
+        } },
+        from: () => ({ select: () => ({ order: () => ({ range: async () => ({ data: [] }) }) }) }),
+        async rpc(name) {
+          if (name !== "list_registration_review_queue" || !resolved) throw new Error("Unexpected reviewer RPC");
+          window.qaFreshReviewerQueueReads += 1;
+          return { data: [] };
+        }
+      };
+    }
+  `);
+  await page.goto("./?gs_backend=staging#/workspace/ops/verification");
+  const queue = page.getByTestId("staging-review-queue");
+  await expect(queue).toContainText("इस reviewer scope में अभी कोई pending application नहीं है।");
+  await page.reload();
+  await expect(queue).toContainText("इस reviewer scope में अभी कोई pending application नहीं है।");
+  const counts = await page.evaluate(() => [window.qaFreshReviewerSessions, window.qaFreshReviewerQueueReads]);
+  expect(counts[0]).toBe(1);
+  expect(counts[1]).toBeGreaterThan(0);
+
+  await page.evaluate(() => { window.qaReviewerSignedOut = true; });
+  await queue.getByRole("button", { name: "Queue refresh" }).click();
+  await expect(queue).toContainText("AUTH_REQUIRED");
+  const signedOutCounts = await page.evaluate(() => [window.qaFreshReviewerSessions, window.qaFreshReviewerQueueReads]);
+  expect(signedOutCounts).toEqual([counts[0] + 1, counts[1]]);
+});
+
 test("staging reviewer queue discards a different session and waits for refresh", async ({ page, baseURL }) => {
   await mockMarketplaceStagingSdk(page, baseURL, `
     const currentUser = "current-reviewer@example.test";
