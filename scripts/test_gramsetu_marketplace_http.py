@@ -2247,7 +2247,7 @@ def exercise_franchise_p0_offer_review(db,rpc,handoff,slot,offer_buyer,unenrolle
     settings = [
         ("परीक्षण ऑफ़र A",1,125,"APPROVED",1,slot),
         ("परीक्षण ऑफ़र B",1,250,"APPROVED",1,None),
-        ("अपात्र मात्रा",2,350,"APPROVED",1,None),
+        ("दो पैक का परीक्षण ऑफ़र",2,350,"APPROVED",1,None),
         ("समीक्षा बाकी",1,400,"PENDING",1,None),
         ("समाप्त ऑफ़र",1,500,"APPROVED",-1,None),
         ("सामान से अधिक",1,9_999_999,"APPROVED",1,None),
@@ -2290,6 +2290,41 @@ def exercise_franchise_p0_offer_review(db,rpc,handoff,slot,offer_buyer,unenrolle
         db.execute("UPDATE marketplace.franchise_p0_test_offers SET review_status='APPROVED' WHERE id=%s",(explicit["id"],))
     assert db.execute(counts).fetchone() == before
     print("PASS: eligible P0 offers require explicit selection, reject stale terms and leave order, payment and stock unchanged")
+
+
+def exercise_franchise_p0_offer_hub(db,rpc,lot,slot,offer_buyer,unenrolled_buyer,test_browser):
+    hub = "list_my_franchise_p0_offer_hub"
+    scope = {"p_pincode":"456001","p_quantity":1}
+    one_pack = {"परीक्षण ऑफ़र A","परीक्षण ऑफ़र B"}
+    counts = """SELECT (SELECT count(*) FROM marketplace.orders),
+      (SELECT count(*) FROM marketplace.payments),(SELECT count(*) FROM marketplace.stock_reservations),
+      (SELECT count(*) FROM marketplace.outbox_events)"""
+    before = db.execute(counts).fetchone()
+    assert rpc(hub,scope,expected_status=401)["code"] == "42501"
+    assert rpc(hub,scope,unenrolled_buyer,expected_status=403)["message"] == "franchise_p0_terms_required"
+    assert rpc(hub,dict(scope,p_quantity=0),offer_buyer,expected_status=400)["code"] == "22023"
+    assert rpc(hub,dict(scope,p_pincode="462001"),offer_buyer)["offers"] == []
+    assert rpc(hub,dict(scope,p_quantity=2),offer_buyer)["offers"] == []
+    offers = rpc(hub,scope,offer_buyer)["offers"]
+    assert {offer["title"] for offer in offers} == one_pack, offers
+    assert len(offers) == len(one_pack)
+    assert all(set(offer) == {"title","product_name","pickup_site","minimum_quantity","discount_minor","payable_minor","visible_until"}
+               and offer["visible_until"] for offer in offers)
+    db.execute("UPDATE marketplace.assisted_pickup_slots SET slot_status='SUSPENDED' WHERE id=%s",(slot,))
+    try:
+        assert {offer["title"] for offer in rpc(hub,scope,offer_buyer)["offers"]} == {"परीक्षण ऑफ़र B"}
+    finally:
+        db.execute("UPDATE marketplace.assisted_pickup_slots SET slot_status='OPEN' WHERE id=%s",(slot,))
+    db.execute("UPDATE marketplace.inventory_lots SET quantity_received=2,quantity_available=2 WHERE id=%s",(lot,))
+    try:
+        bigger = rpc(hub,dict(scope,p_quantity=2),offer_buyer)["offers"]
+        assert {offer["title"] for offer in bigger} == one_pack | {"दो पैक का परीक्षण ऑफ़र"}, bigger
+        if test_browser:
+            test_browser()
+    finally:
+        db.execute("UPDATE marketplace.inventory_lots SET quantity_received=1,quantity_available=1 WHERE id=%s",(lot,))
+    assert db.execute(counts).fetchone() == before
+    print("PASS: offer hub rechecks buyer, PIN, current slot, minimum quantity and stock with no order or outbound writes")
 
 
 def exercise_private_pickup_notice(rpc,buyer,buyer_token,other_token,reviewer_token):
@@ -2598,6 +2633,9 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
         browser_pass("admin",reviewerToken=reviewer_token,intake=seller_document["intake_id"])
 
     exercise_franchise_p0_offer_review(db,rpc,handoff,slots[0],other_token,buyer_token)
+    def offer_hub_browser():
+        browser_pass("offer-hub",offerToken=other_token)
+    exercise_franchise_p0_offer_hub(db,rpc,lot,slots[0],other_token,buyer_token,offer_hub_browser if frontend else None)
 
     if frontend:
         slot_options = rpc("list_my_reviewed_franchise_pickups",args,other_token)

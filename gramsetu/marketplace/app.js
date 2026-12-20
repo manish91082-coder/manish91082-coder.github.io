@@ -4,6 +4,7 @@ import { mountPickupNotice, pickupNoticeEnabled, renderPickupNotice } from "./pi
 import { createLocalHindiRecognition, localHindiRecognitionAPI, readWithLocalHindiVoice } from "./local-hindi-speech.js";
 import { customerDataRequestEnabled, mountCustomerDataRequests, renderCustomerDataRequests } from "./customer-data-request-fixture.js";
 import { mountPilotPickupAvailability, pilotPickupEnabled, renderPilotPickupAvailability } from "./pilot-pickup-fixture.js";
+import { mountOfferHub, offerHubEnabled, renderOfferHub } from "./p0-offer-hub.js";
 import { p0IntakeEnabled, renderP0RoleIntake } from "./p0-role-intake.js";
 import { readP0Bag, renderP0CityCatalogue } from "./p0-city-catalogue.js";
 const $ = id => document.getElementById(id);
@@ -220,6 +221,7 @@ function browse(r){
  <div class="region-theme-card region-${theme()}"><b>${meta.icon} ${meta.short}</b><p>${fmt(records(id).length)} source references · verified sellers नहीं</p><div class="local-theme-note">आपका चुना क्षेत्र: ${esc(S.district)} · ${esc(RNAME[theme()]||RNAME.other)}</div></div>
  ${localDiscoveryEnabled()?nav("local-discovery","नई स्थानीय खोज","secondary-button"):""}
  ${pilotPickupEnabled()?nav("pilot-pickup","पिकअप क्षेत्र की जाँच","secondary-button"):""}
+ ${offerHubEnabled()?nav("offers","परीक्षण ऑफ़र","secondary-button"):""}
  <div class="category-grid">${cats.map(tile).join("")}</div>
  <div class="product-toolbar"><div><p class="eyebrow ${meta.tone}">CATALOGUE DISCOVERY</p><h2>${cat?esc(GROUP[cat]?.[0]||cat):"उत्पाद और स्थानीय संदर्भ"}</h2><p>${fmt(list.length)} खोज-संदर्भ · लाइव ऑफर नहीं</p></div><div class="filter-tools"><form id="browse-search" class="search-field"><input class="field" name="q" value="${esc(q)}" placeholder="नाम, उत्पाद या जगह खोजें…"><button>⌕</button></form><select class="field filter-select" id="division-district" aria-label="जिला फ़िल्टर"><option value="">सभी जिले</option>${S.districts.map(d=>`<option value="${esc(d)}" ${dist===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div></div>
  <div class="result-line"><span>${fmt(list.length)} उत्पाद-संदर्भ मिले</span><a href="#/browse/${id}">फ़िल्टर साफ़ करें</a></div><p class="locality-coverage-note">जिला फ़िल्टर केवल जिले के नाम से exact-match वाले रिकॉर्ड दिखाता है। क्लस्टर, क्षेत्रीय, बहु-स्थान और स्थान-पुष्टि लंबित रिकॉर्ड स्वतः किसी जिले में नहीं जोड़े जाते।</p>${catalogueResults(list,"browse/"+id,r.params)}
@@ -481,6 +483,7 @@ function catalogueRecoveryPage(){
 function render(){
  const r=route(),p=r.path;let c="";
  if(p==="/easy")c=easyMode(r.params);
+ else if(p==="/offers" && offerHubEnabled())c=`<div class="page-shell">${renderOfferHub(false)}</div>`;
  else if(p==="/pilot-pickup" && pilotPickupEnabled())c=renderPilotPickupAvailability();
  else if(p==="/notification-privacy" && pickupNoticeEnabled())c=renderPickupNotice();
  else if((p==="/my-data-requests" || p==="/centre-data-request-help") && customerDataRequestEnabled())c=renderCustomerDataRequests(p==="/centre-data-request-help");
@@ -513,6 +516,10 @@ function render(){
  if(p==="/notification-privacy")mountPickupNotice(root.querySelector("[data-pickup-notice]"));
  if(p==="/my-data-requests")mountCustomerDataRequests(root.querySelector("[data-customer-data-requests]"));
  if(p==="/pilot-pickup")mountPilotPickupAvailability(root.querySelector("[data-pilot-pickup]"));
+ if(offerHubEnabled() && ["/workspace/customer","/workspace/customer/overview"].includes(p)) {
+  $("app-main").insertAdjacentHTML("beforeend",renderOfferHub(true));
+ }
+ if(offerHubEnabled())mountOfferHub(root.querySelector("[data-offer-hub]"));
 }
 function setDistrict(v){if(!v)return;S.district=v;localStorage.setItem("gs-district",v);render();toast(v+" का visual theme चुना गया। यह delivery availability नहीं है।")}
 function stopVoiceSearch(abort = true){
@@ -617,7 +624,9 @@ function init(){
  window.addEventListener("gramsetu:staging-session-changed",()=>{
   stopPageSpeech();
   if($("voice-transcript"))$("voice-transcript").textContent="";
-  if(["/notification-privacy","/my-data-requests"].includes(route().path))render();
+  const path=route().path;
+  if(["/notification-privacy","/my-data-requests"].includes(path) ||
+     (offerHubEnabled() && ["/offers","/workspace/customer","/workspace/customer/overview"].includes(path)))render();
  });
  window.addEventListener("pagehide",stopPageSpeech);
  fetch("./catalogue-v0.5.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("catalogue "+r.status);return r.json()}).then(d=>{

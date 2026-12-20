@@ -38,7 +38,8 @@ async function open(context,view,token,allowed,actorId = fixture.buyerId) {
   });
   const url = new URL(base);
   url.search = fixture.phase === "pilot-availability" ? "gs_pilot_pickup=fixture" :
-    "gs_franchise_pickup=fixture&gs_p0_city=fixture&gs_offer_preview=fixture&gs_pickup_notice=fixture&gs_customer_data_requests=fixture";
+    fixture.phase === "offer-hub" ? "gs_offer_hub=fixture" :
+      "gs_franchise_pickup=fixture&gs_p0_city=fixture&gs_offer_preview=fixture&gs_pickup_notice=fixture&gs_customer_data_requests=fixture";
   url.hash = view?.startsWith("/") ? view : view ? "/workspace/"+view : "/";
   await page.goto(url.href);
   return page;
@@ -57,6 +58,48 @@ function orderCard(page) {
 }
 
 async function run(context) {
+  if (fixture.phase === "offer-hub") {
+    let token = fixture.offerToken;
+    const page = await open(context,"/browse/arts-crafts",()=>token,["list_my_franchise_p0_offer_hub"]);
+    await page.locator(".product-card").first().waitFor();
+    await page.getByRole("link",{name:"परीक्षण ऑफ़र",exact:true}).click();
+    await expect(page).toHaveURL(/#\/offers$/);
+    const panel = page.getByRole("region",{name:"आपके पिकअप के परीक्षण ऑफ़र"});
+    const pin = panel.getByLabel("पिन कोड");
+    const quantity = panel.getByLabel("पैक की संख्या");
+    const search = panel.getByRole("button",{name:"पात्र ऑफ़र देखें"});
+    await pin.fill("456001");
+    await search.press("Enter");
+    await expect(panel.getByRole("listitem")).toHaveCount(2);
+    await expect(panel.getByRole("heading",{name:"एक पैक से लागू",exact:true})).toBeVisible();
+    await expect(panel.getByText("दो पैक का परीक्षण ऑफ़र",{exact:true})).toHaveCount(0);
+    await quantity.fill("2");
+    await expect(panel.getByRole("listitem")).toHaveCount(0);
+    await search.press("Enter");
+    await expect(panel.getByRole("heading",{name:"एक से ज़्यादा पैक पर लागू",exact:true})).toBeVisible();
+    await expect(panel.getByText("दो पैक का परीक्षण ऑफ़र",{exact:true})).toBeVisible();
+    await expect(panel.getByText("समाप्त ऑफ़र",{exact:true})).toHaveCount(0);
+
+    await page.evaluate(() => { location.hash = "#/workspace/customer/overview"; });
+    await panel.getByLabel("पिन कोड").fill("462001");
+    await search.press("Enter");
+    await expect(panel.getByRole("status")).toHaveText("अभी कोई पात्र परीक्षण ऑफ़र नहीं है।");
+    await expect(panel.getByRole("listitem")).toHaveCount(0);
+    await pin.fill("456001");
+    await search.press("Enter");
+    await expect(panel.getByText("परीक्षण ऑफ़र A",{exact:true})).toBeVisible();
+    await expect(panel.getByRole("link",{name:"अलग ऑफ़र पेज खोलें"})).toBeVisible();
+
+    token = null;
+    await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(panel.getByRole("listitem")).toHaveCount(0);
+    await pin.fill("456001");
+    await search.press("Enter");
+    await expect(panel.getByRole("status")).toContainText("अपना परीक्षण खरीदार खाता जाँचें");
+    await expect(panel.getByRole("listitem")).toHaveCount(0);
+    console.log("PASS: offer hub and buyer dashboard show current eligible offers by category and clear them on scope or session change");
+    return;
+  }
   if (fixture.phase === "pilot-availability") {
     const guest = await open(context,"/browse/village-origin",null,["check_pilot_pickup_availability"]);
     await expect(guest.locator(".product-card").first()).toBeVisible();

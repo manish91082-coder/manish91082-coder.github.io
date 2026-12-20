@@ -1,5 +1,11 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Buyer offer hub and dashboard
+
+Rule #84 has a dedicated `#/offers` test page and an inline panel in the buyer overview. The [disposable RPC](db/proposed/0103_p0_offer_hub.sql) checks the enrolled buyer, exact pilot PIN, requested quantity and current city pickup scope, then reuses the current quote and approved-offer rules. It groups eligible offers for one pack or a larger minimum quantity, with the product, pickup site, discount, projected total and expiry. An offer disappears on the screen by the earlier of the slot, offer or pilot expiry. Changing the form or signed-in account clears the previous results. The panels do not select an offer or add an overlay, and the existing checkout review remains separate.
+
+Restored PostgREST covers unavailable PINs, no stock at the requested quantity, a closed offer slot, minimum quantity, expired and unapproved offers, signed-out access and lack of buyer terms. The browser checks the dedicated page and dashboard, category changes, wrong-PIN empty state and sign-out. No outbound message, order, payment or stock reservation is created. Hosted catalogue acceptance and additional offer types remain open.
+
 ### City catalogue card pack chooser
 
 Rule #69 has an inline chooser for eligible city pickup test cards. The [catalogue proposal](db/proposed/0102_p0_catalogue_packs.sql) lists independently reviewed alternatives for the same product family, seller and pickup site. Each eligible pack shows its price and applicable unit rate. The customer separately chooses the pack and quantity, and the base warning stays visible alongside the selected pack's warning. The choice stays on the card and updates only the browser's test bag. Orders, fees, pickup and payment stay in the existing separate checkout flow. Rental and repair use the existing Gaon Saathi request path.

@@ -4,6 +4,10 @@ The v2.2 scope extends the specialist image and marketplace staging work into a 
 
 Reconciled baseline: draft [PR #47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) at `31e8070e4020a15d93f54d708ed1894b3b28f6c7`, main at `1839676b3c22fd730c07df63256f8748e64b4bed`. Exact-head [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874841) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874834) succeeded. [Vercel Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/7PndjpSXJVqKh9CTSkAKcs4WogCQ) was READY for that SHA. These checks establish the prior baseline. Subsequent changes require verification against the new build.
 
+### Buyer offer hub and dashboard
+
+Rule #84 has a disposable offers hub and buyer overview panel for currently eligible city pickup offers. The buyer checks a PIN and quantity. The server reuses the existing pickup quote and offer rules, and the screen clears results on changed inputs, account change or expiry. The current checkout still requires explicit review. Commercial operation and hosted acceptance remain open. [Evidence](marketplace/QA-REPORT.md#buyer-offer-hub-and-dashboard)
+
 ### City catalogue card pack chooser
 
 Rule #69 has an inline chooser on the disposable city pickup cards. The displayed alternatives come from reviewed handoffs for the same product family, seller and pickup site. The buyer chooses the exact pack and quantity and the test bag retains both after reload. The regular checkout checks the current terms before submitting. The nearby rental and repair path stays a request. [Evidence](marketplace/QA-REPORT.md#city-catalogue-card-pack-chooser)

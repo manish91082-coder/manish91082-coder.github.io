@@ -5197,6 +5197,7 @@ def main():
         db.execute((DB_FILES / "proposed" / "0100_pilot_pickup_availability.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0101_pilot_pickup_recovery.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0102_p0_catalogue_packs.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0103_p0_offer_hub.sql").read_text(encoding="utf-8"))
         exercise_submitted_gaon_saathi_order_journey(db, connect)
         exercise_franchise_quote(db, connect)
         exercise_franchise_pickup_submission(db, connect)
