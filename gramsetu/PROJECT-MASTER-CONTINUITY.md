@@ -16,6 +16,10 @@ On `591073b`, the same signed-in VERIFIER profile rendered the existing SUBMITTE
 
 Protected hosted checkout remains open. The audited staging API has registration and reviewer support. The reviewed pickup submission, order listing and staff pickup RPCs required by P0 are absent. The proposed P0 SQL and browser fixtures are limited to disposable PostgreSQL and loopback. The live GitHub Pages publishing source is main at the repository root. A browsable Preview and passing disposable orders do not establish hosted transaction readiness. Keep draft PR #47 and `production_ready=false` pending evidence from an approved protected hosted test backend.
 
+### P0 fresh schema rehearsal
+
+The [ordered P0 candidate](marketplace/db/checks/p0_checkout_replay_order.txt) replays 10 base migrations and 31 dependent proposals into a fresh socket-only PostgreSQL 17 database. The normal Database QA rehearses this sequence before restoring the broader synthetic marketplace. The focused replay checks the exact schema/permission contract and rolls back actor-scoped buyer and seller intake smoke tests to an empty database. The listed proposals retain their disposable guards. Hosted compatibility still needs a separately reviewed target and migration set. [QA evidence](marketplace/QA-REPORT.md#p0-fresh-schema-rehearsal)
+
 ### P0 hosted checkout schema gate
 
 The read-only [P0 checkout schema check](marketplace/db/checks/p0_checkout_schema.sql) inventories exact RPC signatures, anonymous and authenticated grants, direct client rights, table RLS, the seller-approval trigger and known disposable guards. The existing staging development database `neondb` on `br-fancy-credit-bitdm3xt` is missing all 22 checked city P0 RPCs, all six private tables and the payment approval trigger. The check queries PostgreSQL catalogues only. The next hosted step needs a dedicated approved test target, a reviewed hosted-compatible migration set and controlled buyer, seller and counter identities. A schema check result alone provides no hosted journey evidence. [QA evidence](marketplace/QA-REPORT.md#p0-hosted-checkout-schema-gate)

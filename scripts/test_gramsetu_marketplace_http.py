@@ -23,6 +23,7 @@ from uuid import UUID, uuid4
 
 import psycopg
 
+from gramsetu_p0_schema import check_p0_checkout_schema
 from gramsetu_registration_fixture import registration_request
 
 
@@ -2233,35 +2234,6 @@ def exercise_reviewed_franchise_handoff(db, rpc, secret, fixture, http_port, fro
             p_reviewed_sku_id=str(sample_sku),p_pickup_approval_id=str(pickup)),operator_token)
         db.execute("INSERT INTO marketplace.franchise_p0_catalogue(division,handoff_id) VALUES (%s,%s)",(division,sample_handoff))
     exercise_franchise_p0(db,rpc,secret,http_port,frontend,p0_handoff,seller,sku,site,approval,seller_token,counter_token,reviewer_token)
-
-
-def check_p0_checkout_schema(db):
-    query = (Path(__file__).resolve().parents[1] /
-             "gramsetu/marketplace/db/checks/p0_checkout_schema.sql").read_text(encoding="utf-8")
-
-    def scan():
-        return {(kind, name): state for kind, name, state in db.execute(query)}
-
-    expected_sizes = {"rpc": 22, "table": 6, "trigger": 1}
-    intact = scan()
-    for kind, expected_size in expected_sizes.items():
-        results = [state for (row_kind, _), state in intact.items() if row_kind == kind]
-        assert results == ["OK"] * expected_size, intact
-    assert intact[("fixture_guard", "lock_franchise_sandbox_pickup_context(uuid)")] == "DISPOSABLE_ONLY"
-    assert intact[("fixture_guard", "list_franchise_p0_catalogue()")] == "DISPOSABLE_ONLY"
-
-    with db.transaction(force_rollback=True):
-        db.execute("GRANT EXECUTE ON FUNCTION marketplace.read_my_franchise_p0_receipt(uuid) TO PUBLIC")
-        db.execute("REVOKE EXECUTE ON FUNCTION marketplace.list_franchise_p0_seller_queue() FROM authenticated")
-        db.execute("GRANT SELECT (version) ON marketplace.franchise_p0_buyer_terms TO anonymous")
-        db.execute("ALTER TABLE marketplace.payments DISABLE TRIGGER franchise_p0_approval_before_payment")
-        changed = scan()
-        assert changed[("rpc", "read_my_franchise_p0_receipt(uuid)")] == "PUBLIC_EXECUTE"
-        assert changed[("rpc", "list_franchise_p0_seller_queue()")] == "UNEXPECTED_EXECUTE"
-        assert changed[("table", "franchise_p0_buyer_terms")] == "DIRECT_CLIENT_GRANT"
-        assert changed[("trigger", "franchise_p0_approval_before_payment")] == "DISABLED_FOR_CLIENT_WRITES"
-    assert scan() == intact
-    print("PASS: P0 schema scan verifies required grants and detects fixture guards, altered access and disabled payment approval")
 
 
 def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,site,approval,seller_token,counter_token,reviewer_token):

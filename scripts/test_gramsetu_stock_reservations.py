@@ -19,6 +19,7 @@ import psycopg
 from psycopg import sql
 from psycopg.types.json import Jsonb
 
+from gramsetu_p0_schema import replay_p0_checkout_schema
 from gramsetu_registration_fixture import registration_request
 
 
@@ -4983,6 +4984,8 @@ def main():
     parser.add_argument("--port", required=True, type=int)
     parser.add_argument("--database-name", default=f"gramsetu_stock_test_{uuid4().hex[:12]}",
                         help="Name of the new synthetic database to use during a restore rehearsal")
+    parser.add_argument("--p0-schema-replay", action="store_true",
+                        help="Apply only the P0 candidate sequence in a fresh disposable database")
     args = parser.parse_args()
     socket = args.socket_dir.resolve()
     if not socket.is_relative_to(Path("/tmp")):
@@ -4993,6 +4996,11 @@ def main():
     if not re.fullmatch(r"gramsetu_stock_test_[0-9a-f]{12}", db_name):
         parser.error("The database name must use the synthetic test prefix and a 12-digit hex suffix")
     with psycopg.connect(dbname="postgres", autocommit=True, **options) as admin:
+        if args.p0_schema_replay and (
+            admin.execute("SHOW listen_addresses").fetchone() != ("",)
+            or admin.execute("SELECT inet_server_addr()").fetchone() != (None,)
+        ):
+            parser.error("Use a socket-only disposable PostgreSQL cluster for the P0 schema replay")
         admin.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(db_name)))
         admin.execute("""DO $$ BEGIN
           IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated; END IF;
@@ -5011,6 +5019,9 @@ def main():
             nullif(current_setting('request.jwt.claim.sub', true), ''),
             nullif(current_setting('request.jwt.claims', true), '')::jsonb->>'sub'
           )::uuid $$;''')
+        if args.p0_schema_replay:
+            replay_p0_checkout_schema(db)
+            return
         for filename in ("0001_marketplace_core.sql", "0002_public_listing_release_gates.sql",
                          "0004_registration_intake.sql", "0005_registration_submission_rpc.sql",
                          "0006_registration_form_allowlist_alignment.sql", "0007_registration_consent_snapshot_binding.sql",

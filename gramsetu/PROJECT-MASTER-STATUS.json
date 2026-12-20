@@ -1,6 +1,6 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.217",
+  "status_version": "0.5.218",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
     "active_milestone": "M8 synthetic read load baseline and rollback rehearsal; M7 authenticated operations pending; M6 staging acceptance pending; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
@@ -26,6 +26,13 @@
       "verified_database_run": 50664157653,
       "verified_image_run": 50664157640,
       "hosted_schema_check": "gramsetu/marketplace/db/checks/p0_checkout_schema.sql",
+      "disposable_schema_replay": {
+        "path": "gramsetu/marketplace/db/checks/p0_checkout_replay_order.txt",
+        "base_migrations": 10,
+        "proposals": 31,
+        "status": "EMPTY_POSTGRESQL_17_REPLAY_WITH_SCOPED_BUYER_AND_INTAKE_SMOKE",
+        "fixture_guards_preserved": true
+      },
       "hosted_schema_check_branch": "br-fancy-credit-bitdm3xt",
       "hosted_schema_check_result": "MISSING_22_RPCS_6_TABLES_AND_PAYMENT_APPROVAL_TRIGGER",
       "qa": "gramsetu/marketplace/QA-REPORT.md#p0-village-to-city-evidence",
