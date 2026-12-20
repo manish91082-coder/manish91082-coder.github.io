@@ -67,6 +67,10 @@ async function run() {
     assert.match(shift,/^[0-9a-f-]{36}$/);
     await operator.getByRole("button",{name:"बंद शिफ्ट देखें"}).press("Enter");
     await expect(operator.getByRole("status")).toHaveText("शिफ्ट बंद है। नकद के अंतर की समीक्षा बाकी है।");
+    await operator.page().evaluate(() => { location.hash = "#/workspace/ops/finance"; });
+    await expect(operator).toHaveAttribute("data-gs-cod-shift","ops");
+    await expect(operator.locator("[data-cod-shift-close]")).toHaveCount(0);
+    await expect(operator.locator("[data-cod-shift-totals]")).toBeEmpty();
     const finance = await open(browser,fixture.finance,"ops/finance",["read_sandbox_cod_shift"]);
     await finance.getByLabel("बंद शिफ्ट कोड").fill(shift);
     await finance.getByRole("button",{name:"बंद शिफ्ट देखें"}).press("Enter");
