@@ -6822,3 +6822,57 @@ test("wholesale RFQ Operations retains evidence without inviting a seller", asyn
   expect(approvals).toHaveLength(2);
   expect(approvals[0]).toEqual(approvals[1]);
 });
+
+test("wholesale RFQ seller inbox opens scoped details and clears a late page after account switch", async ({ page }) => {
+  const request = "aa1b2551-6831-49df-8fd2-a1f748206612";
+  const other = "aa4b2551-6831-49df-8fd2-a1f748206612";
+  const seller = "aa2b2551-6831-49df-8fd2-a1f748206612";
+  const item = {rfq_id:request,seller_id:seller,seller_name:"परीक्षण विक्रेता",product_name:"परीक्षण पैक",
+    quantity:12,delivery_area:"उज्जैन",needed_on:"2027-01-09",status:"OPEN"};
+  const result = {invitations:[item],next_cursor:{approved_at:"2026-12-20T11:44:00.123456+00:00",rfq_id:request}};
+  let switchAccount = false;
+  let delayNext = false;
+  let releasePage;
+  const heldPage = new Promise(resolve => { releasePage = resolve; });
+
+  await page.route("**/__wholesale_rfq_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    const args = route.request().postDataJSON();
+    if (name === "read_my_wholesale_invitation") {
+      expect(args).toEqual({p_rfq_id:request,p_seller_id:seller});
+      return route.fulfill({json:{id:request,sku_code:"SKU-1",product_name:item.product_name,quantity:12,
+        delivery_area:item.delivery_area,needed_on:item.needed_on,quality_requirements:"पैक पर वजन",can_quote:true,quote:null}});
+    }
+    expect(name).toBe("list_my_wholesale_invitations");
+    if (switchAccount) return route.fulfill({json:{invitations:[],next_cursor:null}});
+    if (!args.p_before_rfq_id) return route.fulfill({json:result});
+    expect(args).toEqual({p_before_approved_at:result.next_cursor.approved_at,p_before_rfq_id:request});
+    if (delayNext) await heldPage;
+    return route.fulfill({json:{invitations:[{...item,rfq_id:other,product_name:"दूसरा परीक्षण पैक",status:"CLOSED"}],next_cursor:null}});
+  });
+
+  await page.goto("./?gs_wholesale_rfq=fixture#/workspace/seller/orders");
+  const panel = page.locator("[data-gs-wholesale-rfq-fixture]");
+  const next = panel.getByRole("button",{name:"अगले निमंत्रण देखें"});
+  await next.press("Enter");
+  await expect(panel.getByRole("listitem")).toContainText("दूसरा परीक्षण पैक");
+  await panel.getByRole("button",{name:"पहले निमंत्रण देखें"}).press("Enter");
+  await expect(panel.getByRole("listitem")).not.toContainText("दूसरा परीक्षण पैक");
+  await panel.getByRole("link",{name:"भाव दें",exact:true}).click();
+  await expect(panel.getByRole("button",{name:"लिखित भाव दर्ज करें"})).toBeVisible();
+  await panel.getByRole("link",{name:"मेरे थोक निमंत्रण"}).click();
+  await expect(next).toBeVisible();
+  delayNext = true;
+  const pending = page.waitForRequest(request => request.url().includes("__wholesale_rfq_fixture__/list_my_wholesale_invitations")
+    && request.postDataJSON()?.p_before_rfq_id !== undefined);
+  await next.press("Enter");
+  await pending;
+  switchAccount = true;
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(panel.getByRole("status")).toContainText("अभी कोई थोक निमंत्रण उपलब्ध नहीं है");
+  const response = page.waitForResponse(response => response.url().includes("__wholesale_rfq_fixture__/list_my_wholesale_invitations")
+    && response.request().postDataJSON()?.p_before_rfq_id !== undefined);
+  releasePage();
+  await response;
+  await expect(panel.getByRole("listitem")).toHaveCount(0);
+});

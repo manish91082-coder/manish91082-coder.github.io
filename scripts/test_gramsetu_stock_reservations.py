@@ -5064,6 +5064,7 @@ def main():
         db.execute((DB_FILES / "proposed" / "0075_wholesale_rfq_candidate_review.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0076_wholesale_rfq_review_evidence.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0077_wholesale_rfq_invitation_approval.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0078_wholesale_seller_invitation_inbox.sql").read_text(encoding="utf-8"))
         exercise_wholesale_rfq_quote_scope(db, connect)
 
 

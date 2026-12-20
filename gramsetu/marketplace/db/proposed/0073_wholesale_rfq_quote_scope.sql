@@ -96,6 +96,28 @@ BEGIN
 END;
 $$;
 
+-- Shared seller visibility for a private invitation; callers bind the authenticated actor.
+CREATE FUNCTION marketplace.wholesale_seller_invitation_scope(
+  p_actor uuid,p_rfq_id uuid DEFAULT NULL,p_seller_id uuid DEFAULT NULL
+)
+RETURNS TABLE (rfq_id uuid,seller_id uuid)
+LANGUAGE sql STABLE SET search_path = pg_catalog, marketplace AS $$
+  SELECT invitation.rfq_id,invitation.seller_id
+    FROM marketplace.organisation_members member
+    JOIN marketplace.wholesale_rfq_invitations invitation ON invitation.seller_id=member.organisation_id
+    JOIN marketplace.wholesale_rfqs request ON request.id=invitation.rfq_id
+    JOIN marketplace.customer_profiles customer ON customer.id=request.customer_profile_id
+    JOIN marketplace.organisations seller ON seller.id=invitation.seller_id
+    JOIN marketplace.seller_profiles profile ON profile.organisation_id=seller.id
+   WHERE member.user_id=p_actor AND member.membership_status='ACTIVE'
+     AND member.member_role IN ('OWNER','ADMIN','SELLER_OPERATOR')
+     AND seller.organisation_status IN ('ACTIVE','VERIFIED') AND profile.verification_status='VERIFIED'
+     AND customer.user_id<>p_actor
+     AND marketplace.wholesale_invited_seller_membership_count(request.id,p_actor)=1
+     AND (p_rfq_id IS NULL OR invitation.rfq_id=p_rfq_id)
+     AND (p_seller_id IS NULL OR invitation.seller_id=p_seller_id);
+$$;
+
 CREATE FUNCTION marketplace.read_my_wholesale_invitation(p_rfq_id uuid,p_seller_id uuid)
 RETURNS jsonb
 LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog, marketplace, pg_temp AS $$
@@ -113,19 +135,11 @@ BEGIN
       'delivery_on',quote.delivery_on,'valid_until',quote.valid_until
     ) END
   ) INTO v_record
-    FROM marketplace.wholesale_rfqs request
+    FROM marketplace.wholesale_seller_invitation_scope(v_actor,p_rfq_id,p_seller_id) invitation
+    JOIN marketplace.wholesale_rfqs request ON request.id=invitation.rfq_id
     JOIN marketplace.product_skus sku ON sku.id=request.product_sku_id
-    JOIN marketplace.customer_profiles customer ON customer.id=request.customer_profile_id
-    JOIN marketplace.wholesale_rfq_invitations invitation ON invitation.rfq_id=request.id
-    JOIN marketplace.organisation_members member ON member.organisation_id=invitation.seller_id
-    JOIN marketplace.organisations seller ON seller.id=invitation.seller_id
-    JOIN marketplace.seller_profiles profile ON profile.organisation_id=seller.id
     LEFT JOIN marketplace.wholesale_rfq_quotes quote ON quote.rfq_id=request.id AND quote.seller_id=invitation.seller_id
-   WHERE request.id=p_rfq_id AND invitation.seller_id=p_seller_id
-     AND customer.user_id<>v_actor AND marketplace.wholesale_invited_seller_membership_count(request.id,v_actor)=1
-     AND member.user_id=v_actor AND member.membership_status='ACTIVE'
-     AND member.member_role IN ('OWNER','ADMIN','SELLER_OPERATOR')
-     AND seller.organisation_status IN ('ACTIVE','VERIFIED') AND profile.verification_status='VERIFIED';
+   WHERE request.id=p_rfq_id AND invitation.seller_id=p_seller_id;
   IF NOT FOUND THEN
     RAISE EXCEPTION 'wholesale_rfq_unavailable' USING ERRCODE='42501';
   END IF;
@@ -159,7 +173,9 @@ BEGIN
      AND seller.organisation_status IN ('ACTIVE','VERIFIED') AND profile.verification_status='VERIFIED'
    FOR UPDATE OF request FOR SHARE OF invitation,member,seller,profile,customer;
   -- Check again after acquiring the RFQ and seller locks, before reading an existing quote.
-  IF NOT FOUND OR v_buyer=v_actor OR marketplace.wholesale_invited_seller_membership_count(p_rfq_id,v_actor)<>1 THEN
+  IF NOT FOUND OR v_buyer=v_actor OR NOT EXISTS (
+    SELECT 1 FROM marketplace.wholesale_seller_invitation_scope(v_actor,p_rfq_id,p_seller_id)
+  ) THEN
     RAISE EXCEPTION 'wholesale_rfq_unavailable' USING ERRCODE='42501';
   END IF;
   SELECT * INTO v_quote FROM marketplace.wholesale_rfq_quotes WHERE rfq_id=p_rfq_id AND seller_id=p_seller_id;
@@ -189,6 +205,7 @@ $$;
 
 REVOKE ALL ON FUNCTION marketplace.wholesale_rfq_sandbox_actor(),
   marketplace.wholesale_invited_seller_membership_count(uuid,uuid),
+  marketplace.wholesale_seller_invitation_scope(uuid,uuid,uuid),
   marketplace.read_my_wholesale_rfq(uuid),marketplace.read_my_wholesale_invitation(uuid,uuid),
   marketplace.submit_my_wholesale_quote(uuid,uuid,bigint,date,date) FROM PUBLIC,anonymous,authenticated;
 GRANT EXECUTE ON FUNCTION marketplace.read_my_wholesale_rfq(uuid), marketplace.read_my_wholesale_invitation(uuid,uuid),

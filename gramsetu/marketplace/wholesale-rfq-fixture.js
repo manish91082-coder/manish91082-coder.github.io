@@ -34,11 +34,27 @@ export function mountWholesaleRfqFixture(panel, role) {
   const status = panel.querySelector("[role=status]");
   const body = panel.querySelector("[data-rfq-body]");
   let submitting = false;
+  let paging = false;
 
   function buyerLink(label, requestId) {
     const target = new URL(window.location.href);
     if (requestId) target.searchParams.set("rfq",requestId);
     else target.searchParams.delete("rfq");
+    const link = document.createElement("a");
+    link.href = target.href;
+    link.textContent = label;
+    return link;
+  }
+
+  function sellerLink(label, invitation) {
+    const target = new URL(window.location.href);
+    if (invitation) {
+      target.searchParams.set("rfq",invitation.rfq_id);
+      target.searchParams.set("seller",invitation.seller_id);
+    } else {
+      target.searchParams.delete("rfq");
+      target.searchParams.delete("seller");
+    }
     const link = document.createElement("a");
     link.href = target.href;
     link.textContent = label;
@@ -77,8 +93,64 @@ export function mountWholesaleRfqFixture(panel, role) {
       request.after(quality);
     }
     if (buyer) body.append(buyerLink("मेरे थोक अनुरोध",null));
+    else body.append(sellerLink("मेरे थोक निमंत्रण",null));
     status.textContent = options.children.length ? "" : "अभी कोई लिखित भाव दर्ज नहीं है।";
     if (!buyer && data.can_quote === true && !data.quote) showQuoteForm(data.needed_on);
+  }
+
+  async function showSellerInbox(cursor = null) {
+    const data = await rpc("list_my_wholesale_invitations",cursor ? {
+      p_before_approved_at:cursor.approved_at,p_before_rfq_id:cursor.rfq_id
+    } : {});
+    if (!panel.isConnected) return;
+    if (!Array.isArray(data?.invitations) || data.invitations.length > 20) throw new Error("Invalid seller inbox");
+    const states = {OPEN:"भाव दें",QUOTED:"दर्ज भाव देखें",CLOSED:"बंद अनुरोध देखें"};
+    const list = document.createElement("ul");
+    for (const invitation of data.invitations) {
+      if (!uuid.test(invitation.rfq_id) || !uuid.test(invitation.seller_id) ||
+          !Object.hasOwn(states,invitation.status) || typeof invitation.product_name !== "string" ||
+          typeof invitation.seller_name !== "string" || typeof invitation.delivery_area !== "string" ||
+          typeof invitation.needed_on !== "string" || !Number.isInteger(invitation.quantity) || invitation.quantity<1) {
+        throw new Error("Invalid seller invitation");
+      }
+      const row = document.createElement("li");
+      row.append(`${invitation.product_name} · ${invitation.seller_name} · मात्रा ${invitation.quantity} · ${invitation.delivery_area} · ${invitation.needed_on} `,
+        sellerLink(states[invitation.status],invitation));
+      list.append(row);
+    }
+    const next = data.next_cursor;
+    if (next !== null && (!uuid.test(next?.rfq_id) || typeof next.approved_at !== "string" ||
+        !Number.isFinite(Date.parse(next.approved_at)))) throw new Error("Invalid invitation cursor");
+    body.replaceChildren(list);
+    status.textContent = list.children.length ? "थोक निमंत्रण दिख रहे हैं।" : "अभी कोई थोक निमंत्रण उपलब्ध नहीं है।";
+    function addPageButton(label, target) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "gs-action";
+      button.dataset.rfqPage = "";
+      button.textContent = label;
+      button.addEventListener("click", async () => {
+        if (paging || !panel.isConnected) return;
+        paging = true;
+        const controls = [...body.querySelectorAll("[data-rfq-page]")];
+        for (const control of controls) control.disabled = true;
+        try {
+          await showSellerInbox(target);
+          if (panel.isConnected) {
+            status.tabIndex = -1;
+            status.focus();
+          }
+        } catch {
+          showUnavailable();
+        } finally {
+          paging = false;
+          for (const control of controls) control.disabled = false;
+        }
+      });
+      body.append(button);
+    }
+    if (cursor) addPageButton("पहले निमंत्रण देखें",null);
+    if (next) addPageButton("अगले निमंत्रण देखें",next);
   }
 
   async function showBuyerIntake() {
@@ -192,6 +264,10 @@ export function mountWholesaleRfqFixture(panel, role) {
 
   if (buyer && scope.p_rfq_id === null) {
     showBuyerIntake().catch(showUnavailable);
+    return;
+  }
+  if (!buyer && scope.p_rfq_id === null && scope.p_seller_id === null) {
+    showSellerInbox().catch(showUnavailable);
     return;
   }
   if (!uuid.test(scope.p_rfq_id) || (!buyer && !uuid.test(scope.p_seller_id))) {

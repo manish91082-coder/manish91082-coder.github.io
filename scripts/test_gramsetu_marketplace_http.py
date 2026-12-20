@@ -1229,6 +1229,10 @@ def exercise_wholesale_invitation_approval(db, rpc, secret, request, buyer_token
     assert rpc(approve, {**submit,"p_request_id":str(uuid4())}, approver_token, expected_status=400)["code"] == "22023"
     assert rpc(read, scope, approver_token) == {**{"id":request},"approved":True,"options":[]}
     assert db.execute("SELECT count(*) FROM marketplace.wholesale_rfq_invitations WHERE rfq_id=%s", (request,)).fetchone() == (2,)
+    inbox = "list_my_wholesale_invitations"
+    assert rpc(inbox, {}, expected_status=401)["code"] == "42501"
+    assert rpc(inbox, {}, buyer_token) == {"invitations":[],"next_cursor":None}
+    assert rpc(inbox, {"p_before_rfq_id":request}, approver_token, expected_status=400)["code"] == "22023"
     needed, today = db.execute("""SELECT needed_on::text,(clock_timestamp() AT TIME ZONE 'Asia/Kolkata')::date::text
       FROM marketplace.wholesale_rfqs WHERE id=%s""", (request,)).fetchone()
     for index,candidate in enumerate(shortlist):
@@ -1238,15 +1242,82 @@ def exercise_wholesale_invitation_approval(db, rpc, secret, request, buyer_token
         seller_scope = {**scope,"p_seller_id":seller_id}
         if index == 2:
             assert rpc("read_my_wholesale_invitation", seller_scope, token, expected_status=403)["code"] == "42501"
+            assert rpc(inbox, {}, token) == {"invitations":[],"next_cursor":None}
             continue
+        listed, = rpc(inbox, {}, token)["invitations"]
+        assert listed["rfq_id"] == request and listed["seller_id"] == seller_id and listed["status"] == "OPEN"
+        assert "quotes" not in listed and "buyer_id" not in listed and "total_minor" not in listed
         invitation = rpc("read_my_wholesale_invitation", seller_scope, token)
         assert invitation["can_quote"] and invitation["quote"] is None and "quotes" not in invitation
         rpc("submit_my_wholesale_quote", {**seller_scope,"p_total_minor":10000+index,
             "p_delivery_on":needed,"p_valid_until":today}, token)
+        assert rpc(inbox, {}, token)["invitations"] == [{**listed,"status":"QUOTED"}]
     comparison = rpc("read_my_wholesale_rfq", scope, buyer_token)
     assert [row["total_minor"] for row in comparison["quotes"]] == [10000,10001]
     assert db.execute(counts).fetchone() == before
+    legacy_seller = shortlist[2]["seller_id"]
+    legacy_actor, = db.execute("SELECT created_by FROM marketplace.organisations WHERE id=%s", (legacy_seller,)).fetchone()
+    db.execute("INSERT INTO marketplace.wholesale_rfq_invitations VALUES (%s,%s,3)", (request,legacy_seller))
+    try:
+        legacy_token = access_token(legacy_actor,secret)
+        assert rpc(inbox, {}, legacy_token)["invitations"] == []
+        assert rpc("read_my_wholesale_invitation", {**scope,"p_seller_id":legacy_seller}, legacy_token)["quote"] is None
+    finally:
+        db.execute("DELETE FROM marketplace.wholesale_rfq_invitations WHERE rfq_id=%s AND seller_id=%s",
+                   (request,legacy_seller))
+    exercise_wholesale_seller_inbox_pages(db, rpc, secret, request, shortlist)
     print("PASS: separate Operations approval creates only eligible in-app invitations and both sellers quote privately for the same buyer")
+
+
+def exercise_wholesale_seller_inbox_pages(db, rpc, secret, request, shortlist):
+    seller, peer = (row["seller_id"] for row in shortlist[:2])
+    actor, = db.execute("SELECT created_by FROM marketplace.organisations WHERE id=%s", (seller,)).fetchone()
+    token = access_token(actor,secret)
+    inbox = "list_my_wholesale_invitations"
+    db.execute("""INSERT INTO marketplace.organisation_members
+      (organisation_id,user_id,member_role,membership_status) VALUES (%s,%s,'FINANCE_VIEWER','ACTIVE')""", (peer,actor))
+    try:
+        assert rpc(inbox, {}, token)["invitations"] == []
+    finally:
+        db.execute("DELETE FROM marketplace.organisation_members WHERE organisation_id=%s AND user_id=%s", (peer,actor))
+    db.execute("UPDATE marketplace.seller_profiles SET verification_status='SUSPENDED' WHERE organisation_id=%s", (seller,))
+    assert rpc(inbox, {}, token)["invitations"] == []
+    db.execute("UPDATE marketplace.seller_profiles SET verification_status='VERIFIED' WHERE organisation_id=%s", (seller,))
+
+    # Seed tied timestamps to exercise stable keyset ordering on the disposable restore.
+    seeds = []
+    for _ in range(21):
+        seed, = db.execute("""INSERT INTO marketplace.wholesale_rfqs
+          (customer_profile_id,product_sku_id,quantity,delivery_area,needed_on,response_deadline,quality_requirements)
+          SELECT customer_profile_id,product_sku_id,quantity,delivery_area,needed_on,response_deadline,quality_requirements
+          FROM marketplace.wholesale_rfqs WHERE id=%s RETURNING id""", (request,)).fetchone()
+        seeds.append(str(seed))
+        db.execute("""INSERT INTO marketplace.wholesale_rfq_candidate_reviews
+          (rfq_id,request_id,seller_id,seller_name,reviewer_id,quality_ref,capacity_ref,independence_ref)
+          SELECT %s,request_id,seller_id,seller_name,reviewer_id,quality_ref,capacity_ref,independence_ref
+            FROM marketplace.wholesale_rfq_candidate_reviews WHERE rfq_id=%s AND seller_id=%s""",
+                   (seed,request,seller))
+        db.execute("""INSERT INTO marketplace.wholesale_rfq_invitation_approvals
+          (rfq_id,request_id,review_ids,approved_by,approved_at)
+          SELECT %s,gen_random_uuid(),review_ids,approved_by,approved_at
+          FROM marketplace.wholesale_rfq_invitation_approvals WHERE rfq_id=%s""", (seed,request))
+        db.execute("INSERT INTO marketplace.wholesale_rfq_invitations VALUES (%s,%s,1)", (seed,seller))
+    unapproved, = db.execute("""INSERT INTO marketplace.wholesale_rfqs
+      (customer_profile_id,product_sku_id,quantity,delivery_area,needed_on,response_deadline)
+      SELECT customer_profile_id,product_sku_id,quantity,delivery_area,needed_on,response_deadline
+        FROM marketplace.wholesale_rfqs WHERE id=%s RETURNING id""", (request,)).fetchone()
+    db.execute("INSERT INTO marketplace.wholesale_rfq_invitations VALUES (%s,%s,1)", (unapproved,seller))
+    db.execute("UPDATE marketplace.wholesale_rfqs SET response_deadline=clock_timestamp() WHERE id=%s", (seeds[0],))
+    first = rpc(inbox, {}, token)
+    assert len(first["invitations"]) == 20
+    cursor = first["next_cursor"]
+    last = rpc(inbox, {"p_before_approved_at":cursor["approved_at"],"p_before_rfq_id":cursor["rfq_id"]}, token)
+    assert last["next_cursor"] is None and len(last["invitations"]) == 2
+    visible = first["invitations"]+last["invitations"]
+    assert [item["rfq_id"] for item in visible] == sorted([request,*seeds],reverse=True)
+    assert {item["status"] for item in visible} == {"OPEN","CLOSED","QUOTED"}
+    assert all(item["seller_id"] == seller for item in visible)
+    print("PASS: approved seller inbox keeps quote statuses private, denies revoked or overlapping access and paginates tied timestamps")
 
 
 def exercise_franchise_pickup_lifecycle(db, rpc, secret):

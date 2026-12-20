@@ -1,5 +1,11 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Seller Orders discovers approved RFQ invitations
+
+The seller's [invitation inbox](db/proposed/0078_wholesale_seller_invitation_inbox.sql) opens the existing quote form directly from an approved invitation. It shares actor and seller scope with the detail and submission paths, and requires an approval covering that specific seller. The list exposes the request summary and whether it is open, quoted or closed. It does not include the buyer identity, other sellers or quote amounts. Ten targeted desktop and mobile-emulated Chromium checks passed, including next and first page, reopening the detail, and discarding a delayed result after an account switch.
+
+Pinned PostgreSQL and restored PostgREST passed seller verification revocation, overlapping membership denial, seller-specific approval checks and stable pagination across 22 invitations with identical approval timestamps. The same restore connected buyer RFQ creation, independent Operations approval, two seller quote submissions and buyer comparison with no stock holds, orders, payments or outbound messages. Hosted acceptance and business evidence remain open.
+
 ### Second Operations approval for disposable RFQ invitations
 
 The [invitation approval API](db/proposed/0077_wholesale_rfq_invitation_approval.sql) creates at most one batch of one to three in-app invitations per RFQ. The approver must be distinct from each selected seller's latest authorized reviewer and confirm the three recorded evidence references. Current seller eligibility, names and role conflicts are rechecked, and the approval record and invitation rows are committed together. The Operations Orders panel resets confirmation when the chosen seller set changes. This approval applies only to the disposable rehearsal. Evidence validation for real sellers, seller inbox discovery, and hosted acceptance remain open.
