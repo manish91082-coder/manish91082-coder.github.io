@@ -538,6 +538,162 @@ def exercise_gaon_saathi_sandbox_submission(db, rpc, secret):
     print("PASS: restored PostgREST synthetic order replay preserved one dispatched pickup, quarantined return and matched settlement")
 
 
+def exercise_gaon_saathi_alternate_pickup(db, rpc, secret):
+    approval, district, policy, offer, site, owner, original_operator = db.execute("""
+      SELECT request.approval_id,request.lgd_district_code,request.site_policy_version,checkout.offer_id,
+             (checkout.terms->>'pickup_location_id')::uuid,request.customer_user_id,request.operator_user_id
+        FROM marketplace.gaon_saathi_sandbox_order_submissions submission
+        JOIN marketplace.gaon_saathi_order_drafts handoff ON handoff.id=submission.order_draft_id
+        JOIN marketplace.gaon_saathi_checkout_drafts checkout ON checkout.id=handoff.checkout_id
+        JOIN marketplace.gaon_saathi_assisted_drafts request ON request.id=checkout.request_id
+    """).fetchone()
+    owner_token, original_operator_token = (access_token(actor, secret) for actor in (owner,original_operator))
+    db.execute("""INSERT INTO marketplace.inventory_lots
+      (organisation_id,product_sku_id,inventory_location_id,lot_code,quantity_received,quantity_available,lot_status,expires_on)
+      SELECT listing.organisation_id,listing.product_sku_id,%s,'GAON-ORIGINAL-HTTP',4,4,'AVAILABLE',CURRENT_DATE+5
+        FROM marketplace.gaon_saathi_checkout_offers offer
+        JOIN marketplace.seller_listings listing ON listing.id=offer.listing_id WHERE offer.id=%s
+    """, (site,offer))
+    draft, checkout = str(uuid4()), str(uuid4())
+    draft_scope = {"p_draft_id":draft}
+    checkout_scope = {"p_checkout_id":checkout}
+    assert rpc("start_my_gaon_saathi_draft", {
+        **draft_scope,"p_approval_id":str(approval),"p_lgd_district_code":district,
+        "p_request_kind":"supplies","p_item_code":"school-notebooks"
+    }, owner_token) == draft
+    assert rpc("prepare_gaon_saathi_draft",{**draft_scope,"p_quantity":2},original_operator_token) == draft
+    consent = rpc("consent_to_my_gaon_saathi_draft",{
+        **draft_scope,"p_reviewed_quantity":2,"p_reviewed_site_policy_version":policy,
+        "p_notice_version":"GRAMSETU-GAON-SAATHI-DRAFT-PRIVACY-1.0","p_customer_confirmed":True
+    }, owner_token)
+    assert rpc("prepare_my_gaon_saathi_checkout", {
+        **checkout_scope,"p_request_id":draft,"p_offer_id":str(offer)
+    }, owner_token) == checkout
+    quote, = rpc("read_my_gaon_saathi_checkout",checkout_scope,owner_token)
+    assert rpc("confirm_my_gaon_saathi_checkout", {
+        **checkout_scope,"p_reviewed_terms":json.loads(json.dumps(quote["terms"],default=float)),"p_customer_confirmed":True
+    }, owner_token) == checkout
+    order_draft = rpc("create_my_gaon_saathi_order_draft",{**checkout_scope,"p_customer_requested":True},owner_token)
+    slot, = db.execute("""INSERT INTO marketplace.assisted_pickup_slots
+      (pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
+      VALUES (%s,clock_timestamp()-interval '10 seconds',clock_timestamp()+interval '5 minutes',1,1) RETURNING id
+    """, (site,)).fetchone()
+    request = {"p_order_draft_id":order_draft,"p_slot_id":str(slot)}
+    review = rpc("read_my_gaon_saathi_sandbox_order_quote",request,owner_token)
+    order = rpc("submit_my_gaon_saathi_sandbox_order", {
+        **request,"p_reviewed_quote":json.loads(json.dumps(review,default=float)),"p_customer_confirmed":True
+    }, owner_token)
+    scope = {"p_order_id":order}
+    compare = "list_my_gaon_saathi_alternate_pickup_quotes"
+    assert rpc(compare,scope,expected_status=401)["code"] == "42501"
+    assert rpc(compare,scope,original_operator_token,expected_status=403)["code"] == "42501"
+    initial = rpc(compare,scope,owner_token)
+    assert initial["options"] == [] and initial["current"]["total"] == review["grand_total"]
+
+    alternate_site, = db.execute("""INSERT INTO marketplace.inventory_locations
+      (organisation_id,location_name,district,location_status)
+      SELECT organisation_id,'Synthetic alternate village centre',district,'ACTIVE'
+        FROM marketplace.inventory_locations WHERE id=%s RETURNING id
+    """, (site,)).fetchone()
+    alternate_area, = db.execute("""INSERT INTO marketplace.service_areas
+      (organisation_id,partner_profile_id,district,service_status,daily_capacity)
+      SELECT area.organisation_id,area.partner_profile_id,area.district,'ACTIVE',2
+        FROM marketplace.gaon_saathi_request_approvals source
+        JOIN marketplace.service_areas area ON area.id=source.service_area_id
+       WHERE source.id=%s RETURNING id
+    """, (approval,)).fetchone()
+    alternate_approval, = db.execute("""INSERT INTO marketplace.gaon_saathi_request_approvals
+      (site_location_id,service_area_id,lgd_district_code,request_kind,item_code,approval_status,policy_version)
+      VALUES (%s,%s,%s,'supplies','school-notebooks','VERIFIED','synthetic-alternate-v1') RETURNING id
+    """, (alternate_site,alternate_area,district)).fetchone()
+    pickup, = db.execute("""INSERT INTO marketplace.partner_pickup_site_approvals
+      (seller_organisation_id,product_sku_id,pickup_location_id,pickup_partner_id,approval_status)
+      SELECT seller_organisation_id,product_sku_id,%s,pickup_partner_id,'VERIFIED'
+        FROM marketplace.gaon_saathi_checkout_offers offer
+        JOIN marketplace.partner_pickup_site_approvals pickup ON pickup.id=offer.pickup_approval_id
+       WHERE offer.id=%s RETURNING id
+    """, (alternate_site,offer)).fetchone()
+    alternate_offer, = db.execute("""INSERT INTO marketplace.gaon_saathi_checkout_offers
+      (request_approval_id,listing_id,pickup_approval_id,offer_status)
+      SELECT %s,listing_id,%s,'VERIFIED' FROM marketplace.gaon_saathi_checkout_offers WHERE id=%s RETURNING id
+    """, (alternate_approval,pickup,offer)).fetchone()
+    db.execute("""INSERT INTO marketplace.gaon_saathi_sandbox_checkout_fees(offer_id,tax_total,pickup_fee,enabled)
+      SELECT %s,tax_total,pickup_fee+4,true FROM marketplace.gaon_saathi_sandbox_checkout_fees WHERE offer_id=%s
+    """, (alternate_offer,offer))
+    alternate_slot, = db.execute("""INSERT INTO marketplace.assisted_pickup_slots
+      (pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
+      VALUES (%s,clock_timestamp()-interval '5 seconds',clock_timestamp()+interval '4 minutes',1,1) RETURNING id
+    """, (alternate_site,)).fetchone()
+    alternate_lot, = db.execute("""INSERT INTO marketplace.inventory_lots
+      (organisation_id,product_sku_id,inventory_location_id,lot_code,quantity_received,quantity_available,lot_status,expires_on)
+      SELECT seller_organisation_id,product_sku_id,%s,'GAON-ALTERNATE-HTTP',3,3,'AVAILABLE',CURRENT_DATE+5
+        FROM marketplace.partner_pickup_site_approvals WHERE id=%s RETURNING id
+    """, (alternate_site,pickup)).fetchone()
+
+    assert rpc(compare,scope,owner_token) == initial
+    actor = uuid4()
+    db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s)', (actor,))
+    member, = db.execute("""INSERT INTO marketplace.organisation_members
+      (organisation_id,user_id,member_role,membership_status)
+      SELECT organisation_id,%s,'PARTNER_OPERATOR','ACTIVE' FROM marketplace.inventory_locations WHERE id=%s RETURNING id
+    """, (actor,alternate_site)).fetchone()
+    db.execute("INSERT INTO marketplace.gaon_saathi_operator_site_assignments (site_location_id,organisation_member_id) VALUES (%s,%s)",
+               (alternate_site,member))
+    before = db.execute("""SELECT
+      (SELECT count(*) FROM marketplace.orders),(SELECT count(*) FROM marketplace.consent_records),
+      (SELECT count(*) FROM marketplace.stock_reservations),(SELECT count(*) FROM marketplace.outbox_events),
+      (SELECT count(*) FROM marketplace.gaon_saathi_sandbox_order_submissions),
+      (SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s),
+      (SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s)
+    """, (alternate_lot,alternate_slot)).fetchone()
+    result = rpc(compare,scope,owner_token)
+    option, = result["options"]
+    assert result["current"] == initial["current"]
+    assert option["site"] == "Synthetic alternate village centre" and option["operator"]
+    assert option["pickup_fee"] == review["pickup_fee"] + 4 and option["total"] == review["grand_total"] + 4
+    assert set(option) == {"site","operator","opens_at","closes_at","pickup_fee","total","currency"}
+
+    for hide, restore, ids in (
+        ("UPDATE marketplace.service_areas SET daily_capacity=0 WHERE id=%s",
+         "UPDATE marketplace.service_areas SET daily_capacity=2 WHERE id=%s",(alternate_area,)),
+        ("UPDATE marketplace.gaon_saathi_request_approvals SET item_code='cloth-bag' WHERE id=%s",
+         "UPDATE marketplace.gaon_saathi_request_approvals SET item_code='school-notebooks' WHERE id=%s",(alternate_approval,)),
+        ("UPDATE marketplace.gaon_saathi_operator_site_assignments SET revoked_at=clock_timestamp() WHERE organisation_member_id=%s",
+         "UPDATE marketplace.gaon_saathi_operator_site_assignments SET revoked_at=NULL WHERE organisation_member_id=%s",(member,)),
+        ("UPDATE marketplace.inventory_lots SET quantity_available='NaN' WHERE id=%s",
+         "UPDATE marketplace.inventory_lots SET quantity_available=3 WHERE id=%s",(alternate_lot,)),
+        ("UPDATE marketplace.assisted_pickup_slots SET remaining_capacity=0 WHERE id=%s",
+         "UPDATE marketplace.assisted_pickup_slots SET remaining_capacity=1 WHERE id=%s",(alternate_slot,)),
+    ):
+        db.execute(hide,ids)
+        try:
+            assert rpc(compare,scope,owner_token) == initial
+        finally:
+            db.execute(restore,ids)
+    db.execute("UPDATE marketplace.consent_records SET consent_state='WITHDRAWN' WHERE id=%s", (consent,))
+    try:
+        assert rpc(compare,scope,owner_token,expected_status=500)["message"] == "gaon_saathi_checkout_consent_required"
+    finally:
+        db.execute("UPDATE marketplace.consent_records SET consent_state='GRANTED' WHERE id=%s", (consent,))
+    db.execute("UPDATE marketplace.gaon_saathi_request_approvals SET policy_version='synthetic-updated' WHERE id=%s", (approval,))
+    try:
+        assert rpc(compare,scope,owner_token,expected_status=500)["message"] == "gaon_saathi_draft_policy_changed"
+    finally:
+        db.execute("UPDATE marketplace.gaon_saathi_request_approvals SET policy_version=%s WHERE id=%s", (policy,approval))
+    assert rpc(compare,scope,owner_token) == result
+    after = db.execute("""SELECT
+      (SELECT count(*) FROM marketplace.orders),(SELECT count(*) FROM marketplace.consent_records),
+      (SELECT count(*) FROM marketplace.stock_reservations),(SELECT count(*) FROM marketplace.outbox_events),
+      (SELECT count(*) FROM marketplace.gaon_saathi_sandbox_order_submissions),
+      (SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s),
+      (SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s)
+    """, (alternate_lot,alternate_slot)).fetchone()
+    assert after == before
+    state = rpc("read_gaon_saathi_sandbox_lifecycle",{**scope,"p_workspace_role":"buyer"},owner_token)
+    assert state["order_status"] == "ORDER_CREATED" and state["pickup_location"] == initial["current"]["site"]
+    print("PASS: restored Gaon Saathi alternate centre comparison rechecks owner consent, source policy, destination capability, operator, stock and capacity without writes")
+
+
 def exercise_checkout_current_price(db, rpc, secret):
     listing, request, offer, buyer = db.execute("""
         SELECT offer.listing_id,draft.request_id,offer.id,request.customer_user_id
@@ -1954,6 +2110,7 @@ def main():
             exercise_registration_browser(db, rpc, secret, args.http_port, args.browser_frontend)
         exercise_wholesale_buyer_intake(db, rpc, secret)
         exercise_franchise_centre_replacement(db, rpc, secret, city_booking)
+        exercise_gaon_saathi_alternate_pickup(db, rpc, secret)
 
     if args.read_load_evidence:
         evidence = {

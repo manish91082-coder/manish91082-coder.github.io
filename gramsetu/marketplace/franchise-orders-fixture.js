@@ -1,5 +1,5 @@
 import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
-import { formatPickupWindow, mountPickupWindowReview } from "./pickup-window-review.js";
+import { formatPickupWindow, mountPickupCentreReview, mountPickupWindowReview } from "./pickup-window-review.js";
 
 const flag = "gs_franchise_pickup";
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
@@ -68,7 +68,15 @@ export function mountFranchiseOrdersFixture(panel) {
             status.focus();
           }
         });
-        addAlternateCentres(card, row);
+        mountPickupCentreReview(card,{
+          orderId:row.order_id,rpc,run,listRpc:"list_my_franchise_alternate_pickup_quotes",
+          replaceRpc:"replace_my_franchise_pickup_centre",
+          refresh:async () => {
+            await showOrders();
+            status.tabIndex = -1;
+            status.focus();
+          }
+        });
         const button = document.createElement("button");
         button.type = "button";
         button.className = "gs-action";
@@ -86,71 +94,6 @@ export function mountFranchiseOrdersFixture(panel) {
     }
     list.replaceChildren(entries);
     if (!rows.length) status.textContent = "इस खाते में कोई परीक्षण ऑर्डर नहीं है।";
-  }
-
-  function addAlternateCentres(card, row) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "gs-action";
-    button.textContent = "दूसरे केंद्र के विकल्प देखें";
-    const section = document.createElement("section");
-    const details = (term, headingText) => {
-      const opens = Date.parse(term?.opens_at);
-      const closes = Date.parse(term?.closes_at);
-      if (typeof term?.site !== "string" || !term.site.trim() ||
-          typeof term.operator !== "string" || !term.operator.trim() || !(opens < closes) ||
-          term.currency !== "INR" || !Number.isFinite(term.pickup_fee) || term.pickup_fee < 0 ||
-          !Number.isFinite(term.total) || term.total < term.pickup_fee) {
-        throw new Error("Invalid pickup quote");
-      }
-      const heading = document.createElement("h5");
-      heading.textContent = headingText;
-      const summary = document.createElement("p");
-      summary.textContent = `${term.site} · संचालक ${term.operator} · ${formatPickupWindow(opens, closes)} · केंद्र शुल्क ${money.format(term.pickup_fee)} · कुल ${money.format(term.total)}`;
-      return [heading, summary];
-    };
-
-    button.addEventListener("click", () => run(async () => {
-      section.replaceChildren();
-      const terms = await rpc("list_my_franchise_alternate_pickup_quotes", {p_order_id: row.order_id});
-      if (!panel.isConnected) return "";
-      if (terms === null) return "इस ऑर्डर के लिए दूसरे केंद्र के विकल्प अब उपलब्ध नहीं हैं।";
-      if (!Array.isArray(terms.options) || terms.options.length > 20) throw new Error("Invalid pickup options");
-      const [heading, current] = details(terms.current, "मौजूदा बुकिंग");
-      const options = terms.options.map(term => {
-        const quote = term.quote;
-        if (!uuid.test(terms.current.slot_id) || !uuid.test(quote?.pickup_slot_id) ||
-            !uuid.test(quote?.pickup_approval_id)) throw new Error("Invalid pickup references");
-        const option = document.createElement("section");
-        const confirm = document.createElement("button");
-        confirm.type = "button";
-        confirm.className = "gs-action";
-        confirm.textContent = "इस केंद्र और रकम की पुष्टि करें";
-        confirm.setAttribute("aria-label", `${term.site} और दिखाई गई रकम की पुष्टि करें`);
-        let requestId;
-        confirm.addEventListener("click", () => run(async () => {
-          requestId ??= crypto.randomUUID();
-          const replacement = await rpc("replace_my_franchise_pickup_centre", {
-            p_order_id: row.order_id, p_request_id: requestId,
-            p_reviewed_current: terms.current, p_reviewed_option: term, p_confirmed: true
-          });
-          if (!panel.isConnected) return "";
-          if (!uuid.test(replacement) || replacement === row.order_id) throw new Error("Invalid replacement");
-          await showOrders();
-          status.tabIndex = -1;
-          status.focus();
-          return "बुकिंग नए केंद्र पर दर्ज हुई। नीचे उसकी मौजूदा स्थिति देखें।";
-        }, "केंद्र बदलने की पुष्टि नहीं मिली। इसी विकल्प से दोबारा कोशिश करें या ऑर्डर फिर खोलें।"));
-        option.append(...details(term, "दूसरे केंद्र की अनुमानित रकम"), confirm);
-        return option;
-      });
-      heading.tabIndex = -1;
-      section.append(heading, current, ...options);
-      heading.focus();
-      return options.length ? "नया केंद्र चुनने से पहले समय, शुल्क और कुल रकम देख लें।" :
-        "अभी कोई दूसरा केंद्र उपलब्ध नहीं है। आपकी बुकिंग जस की तस है।";
-    }, "केंद्र के विकल्प नहीं खुल सके। फिर कोशिश करें।"));
-    card.append(button, section);
   }
 
   function addReturnReview(card, row) {

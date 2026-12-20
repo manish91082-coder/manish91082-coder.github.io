@@ -1,5 +1,13 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Gaon Saathi pickup comparison at another centre
+
+The [disposable comparison RPC](db/proposed/0082_gaon_saathi_alternate_pickup_quotes.sql) starts from the buyer's existing unpaid supplies booking. It retains the original assisted consent and source-policy checks. Destination terms require the exact seller, SKU and quantity and a separately approved district, item, service area and pickup partner. The destination requires an independently assigned active operator, an eligible lot and available capacity inside the remaining hold. The Hindi Orders screen displays both centres, operators, windows, fees and totals through the shared pickup comparison control.
+
+The regression covers role denial, withdrawn consent, a changed original site policy, a closed destination service area, wrong item capability, revoked destination operator, invalid stock and a full slot. Comparison leaves the original order, stock holds, consent, capacity and outbox intact. Confirmation and consent for a different centre remain open.
+
+The preceding commit `05b29c6494a5ef7d027bc35bbab44d0f9bc04283` passed 304 Chromium and 6 WebKit tests in [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50628729575), [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50628729586) and [Image Normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50628729587). Its Vercel Preview was READY at deployment `dpl_7xgDigeLGs1GJmTYbUm9GbxGw6C8`.
+
 ### City pickup confirmation at another centre
 
 The disposable [replacement RPC](db/proposed/0081_franchise_alternate_pickup_replacement.sql) accepts the buyer's review of the original and destination terms. It validates the fresh quote and reserves new stock and capacity before releasing the original. It links the orders in append-only history, keeps the original stock and proof deadlines as upper bounds, and blocks later payment against the superseded order. The buyer screen shows the earlier reference on the replacement. Finance and Operations count the active booking once. Browser tests exercise confirmation, a lost response, a retry using the same request ID, and the displayed replacement.

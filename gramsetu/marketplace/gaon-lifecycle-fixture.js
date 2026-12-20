@@ -1,5 +1,5 @@
 import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
-import { formatPickupWindow, mountPickupWindowReview } from "./pickup-window-review.js";
+import { formatPickupWindow, mountPickupCentreReview, mountPickupWindowReview } from "./pickup-window-review.js";
 
 const flag = "gs_gaon_lifecycle";
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
@@ -115,6 +115,9 @@ export function mountGaonLifecycleFixture(host, role) {
         orderId:row.order_id,total:row.grand_total,rpc,run,
         listRpc:"list_my_gaon_saathi_pickup_slot_changes",replaceRpc:"replace_my_gaon_saathi_pickup_slot",
         refresh:() => read(row.order_id)
+      });
+      mountPickupCentreReview(change,{
+        orderId:row.order_id,rpc,run,listRpc:"list_my_gaon_saathi_alternate_pickup_quotes"
       });
     }
     if (name === "request_return") {

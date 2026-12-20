@@ -77,3 +77,68 @@ export function mountPickupWindowReview(card,{orderId,total,rpc,listRpc,replaceR
   card.append(button,review);
 }
 
+export function mountPickupCentreReview(card,{orderId,rpc,run,listRpc,replaceRpc,refresh}) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "gs-action";
+  button.textContent = "दूसरे केंद्र के विकल्प देखें";
+  const section = document.createElement("section");
+  const details = (term, headingText) => {
+    const opens = Date.parse(term?.opens_at);
+    const closes = Date.parse(term?.closes_at);
+    if (typeof term?.site !== "string" || !term.site.trim() ||
+        typeof term.operator !== "string" || !term.operator.trim() || !(opens < closes) ||
+        term.currency !== "INR" || !Number.isFinite(term.pickup_fee) || term.pickup_fee < 0 ||
+        !Number.isFinite(term.total) || term.total < term.pickup_fee) {
+      throw new Error("Invalid pickup quote");
+    }
+    const heading = document.createElement("h5");
+    heading.textContent = headingText;
+    const summary = document.createElement("p");
+    summary.textContent = `${term.site} · संचालक ${term.operator} · ${formatPickupWindow(opens, closes)} · केंद्र शुल्क ${money.format(term.pickup_fee)} · कुल ${money.format(term.total)}`;
+    return [heading, summary];
+  };
+
+  button.addEventListener("click", () => run(async () => {
+    section.replaceChildren();
+    const terms = await rpc(listRpc, {p_order_id: orderId});
+    if (!card.isConnected) return "";
+    if (terms === null) return "इस ऑर्डर के लिए दूसरे केंद्र के विकल्प अब उपलब्ध नहीं हैं।";
+    if (!Array.isArray(terms.options) || terms.options.length > 20) throw new Error("Invalid pickup options");
+    const [heading, current] = details(terms.current, "मौजूदा बुकिंग");
+    const options = terms.options.map(term => {
+      const option = document.createElement("section");
+      option.append(...details(term, "दूसरे केंद्र की अनुमानित रकम"));
+      if (!replaceRpc) return option;
+      const quote = term.quote;
+      if (!uuid.test(terms.current.slot_id) || !uuid.test(quote?.pickup_slot_id) ||
+          !uuid.test(quote?.pickup_approval_id)) throw new Error("Invalid pickup references");
+      const confirm = document.createElement("button");
+      confirm.type = "button";
+      confirm.className = "gs-action";
+      confirm.textContent = "इस केंद्र और रकम की पुष्टि करें";
+      confirm.setAttribute("aria-label", `${term.site} और दिखाई गई रकम की पुष्टि करें`);
+      let requestId;
+      confirm.addEventListener("click", () => run(async () => {
+        requestId ??= crypto.randomUUID();
+        const replacement = await rpc(replaceRpc, {
+          p_order_id: orderId, p_request_id: requestId,
+          p_reviewed_current: terms.current, p_reviewed_option: term, p_confirmed: true
+        });
+        if (!card.isConnected) return "";
+        if (!uuid.test(replacement) || replacement === orderId) throw new Error("Invalid replacement");
+        await refresh();
+        return "बुकिंग नए केंद्र पर दर्ज हुई। नीचे उसकी मौजूदा स्थिति देखें।";
+      }, "केंद्र बदलने की पुष्टि नहीं मिली। इसी विकल्प से दोबारा कोशिश करें या ऑर्डर फिर खोलें।"));
+      option.append(confirm);
+      return option;
+    });
+    heading.tabIndex = -1;
+    section.append(heading, current, ...options);
+    heading.focus();
+    if (!options.length) return "अभी कोई दूसरा केंद्र उपलब्ध नहीं है। आपकी बुकिंग जस की तस है।";
+    return replaceRpc ? "नया केंद्र चुनने से पहले समय, शुल्क और कुल रकम देख लें।" :
+      "अभी सिर्फ़ तुलना उपलब्ध है। आपकी बुकिंग जस की तस है।";
+  }, "केंद्र के विकल्प नहीं खुल सके। फिर कोशिश करें।"));
+  card.append(button, section);
+}

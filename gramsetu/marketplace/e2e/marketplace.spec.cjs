@@ -6956,11 +6956,19 @@ test("Gaon Saathi pickup window changes only after buyer confirmation", async ({
     pickup_closes_at:option.current_closes_at,grand_total:42.75,currency:"INR",
     payment_status:"NOT_STARTED",actions:["start_payment"]
   };
+  const original = {site:row.pickup_location,operator:"पहला गाँव साथी",
+    opens_at:row.pickup_opens_at,closes_at:row.pickup_closes_at,pickup_fee:3.75,total:42.75,currency:"INR"};
+  const alternate = {...original,site:"दूसरा गाँव केंद्र",operator:"अधिकृत गाँव साथी",
+    opens_at:option.opens_at,closes_at:option.closes_at,pickup_fee:7.75,total:46.75};
   const replacements = [];
   await page.route("**/__gaon_lifecycle_fixture__/*", async route => {
     const name = new URL(route.request().url()).pathname.split("/").at(-1);
     if (name === "session") return route.fulfill({json:{user_id:"bb1b2551-6831-49df-8fd2-a1f748206612",role:"buyer"}});
     if (name === "read_gaon_saathi_sandbox_lifecycle") return route.fulfill({json:row});
+    if (name === "list_my_gaon_saathi_alternate_pickup_quotes") {
+      expect(route.request().postDataJSON()).toEqual({p_order_id:order});
+      return route.fulfill({json:{current:original,options:[alternate]}});
+    }
     if (name === "list_my_gaon_saathi_pickup_slot_changes") {
       expect(route.request().postDataJSON()).toEqual({p_order_id:order});
       return route.fulfill({json:[option]});
@@ -6984,6 +6992,13 @@ test("Gaon Saathi pickup window changes only after buyer confirmation", async ({
   const time = panel.locator("dt",{hasText:"समय"}).locator("+ dd");
   await expect(change).toBeEnabled();
   const oldTime = await time.textContent();
+  await panel.getByRole("button",{name:"दूसरे केंद्र के विकल्प देखें"}).press("Enter");
+  await expect(panel.getByRole("heading",{name:"मौजूदा बुकिंग"})).toBeFocused();
+  await expect(panel.getByText(/अधिकृत गाँव साथी/)).toContainText("शुल्क ₹7.75 · कुल ₹46.75");
+  await expect(panel.getByRole("status")).toContainText("अभी सिर्फ़ तुलना उपलब्ध है");
+  await expect(panel.getByRole("button",{name:/दूसरा गाँव केंद्र.*पुष्टि/})).toHaveCount(0);
+  await expect(time).toHaveText(oldTime);
+
   await change.press("Enter");
   const options = panel.getByRole("combobox",{name:"नया समय चुनें"});
   await options.selectOption("0");

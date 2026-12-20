@@ -9,6 +9,68 @@ BEGIN
 END;
 $migration$;
 
+-- Reuse stock and listed-offer checks for comparison, independently of consent.
+CREATE FUNCTION marketplace.lock_gaon_saathi_listed_offer(
+  p_approval_id uuid,p_offer_id uuid,p_quantity integer
+) RETURNS jsonb
+LANGUAGE plpgsql SET search_path = pg_catalog, marketplace
+AS $$
+DECLARE
+  v_terms jsonb;
+BEGIN
+  SELECT jsonb_build_object(
+    'offer_id',offer.id,'listing_id',listing.id,'product_sku_id',sku.id,'sku_code',sku.sku_code,
+    'product_name',sku.product_name,'seller_name',seller.public_name,
+    'pickup_location_id',site.id,'pickup_location_name',site.location_name,
+    'quantity',p_quantity,'unit_price',listing.unit_price,'currency',listing.currency,
+    'item_subtotal',listing.unit_price*p_quantity,'site_policy_version',approval.policy_version
+  ) INTO v_terms
+    FROM marketplace.gaon_saathi_checkout_offers offer
+    JOIN marketplace.gaon_saathi_request_approvals approval ON approval.id=offer.request_approval_id
+    JOIN marketplace.inventory_locations site ON site.id=approval.site_location_id
+    JOIN marketplace.service_areas area ON area.id=approval.service_area_id
+    JOIN marketplace.seller_listings listing ON listing.id=offer.listing_id
+    JOIN marketplace.product_skus sku ON sku.id=listing.product_sku_id
+    JOIN marketplace.organisations seller ON seller.id=listing.organisation_id
+    JOIN marketplace.seller_profiles profile ON profile.organisation_id=seller.id
+    JOIN marketplace.origin_claims origin ON origin.id=listing.origin_claim_id
+      AND origin.organisation_id=seller.id AND origin.product_sku_id=sku.id
+    JOIN marketplace.producer_sites source ON source.id=origin.producer_site_id AND source.organisation_id=seller.id
+    JOIN marketplace.fulfilment_handling_policies handling ON handling.product_sku_id=sku.id
+    JOIN marketplace.partner_pickup_site_approvals pickup ON pickup.id=offer.pickup_approval_id
+      AND pickup.product_sku_id=sku.id AND pickup.seller_organisation_id=seller.id
+      AND pickup.pickup_location_id=site.id AND pickup.pickup_partner_id=area.partner_profile_id
+   WHERE offer.id=p_offer_id AND offer.request_approval_id=p_approval_id
+     AND offer.offer_status='VERIFIED' AND pickup.approval_status='VERIFIED'
+     AND listing.listing_status='PUBLISHED' AND listing.published_at<=clock_timestamp()
+     AND listing.currency='INR' AND listing.unit_price>0 AND listing.unit_price<>'NaN'::numeric
+     AND (listing.price_valid_from IS NULL OR listing.price_valid_from<=clock_timestamp())
+     AND (listing.price_valid_until IS NULL OR listing.price_valid_until>clock_timestamp())
+     AND seller.organisation_status IN ('VERIFIED','ACTIVE') AND profile.verification_status='VERIFIED'
+     AND marketplace.seller_sku_compliance_is_current(seller.id,sku.id,(clock_timestamp() AT TIME ZONE 'Asia/Kolkata')::date)
+     AND sku.product_status='ACTIVE' AND origin.claim_status='VERIFIED' AND source.site_status='VERIFIED'
+     AND EXISTS (
+       SELECT 1 FROM marketplace.product_specifications specification
+        WHERE specification.product_sku_id=sku.id AND specification.reviewed_status='APPROVED'
+     )
+     AND (origin.valid_until IS NULL OR origin.valid_until>=(clock_timestamp() AT TIME ZONE 'Asia/Kolkata')::date)
+     AND handling.verification_status='VERIFIED' AND handling.handling_class='AMBIENT'
+     AND EXISTS (
+       SELECT 1 FROM marketplace.inventory_lots lot
+        WHERE lot.organisation_id=seller.id AND lot.product_sku_id=sku.id
+          AND lot.inventory_location_id=site.id AND lot.lot_status='AVAILABLE'
+          AND lot.quantity_available>=p_quantity AND lot.quantity_available<>'NaN'::numeric
+          AND (NOT handling.requires_lot_expiry OR lot.expires_on IS NOT NULL)
+          AND (lot.expires_on IS NULL OR lot.expires_on>(clock_timestamp() AT TIME ZONE 'Asia/Kolkata')::date)
+     )
+   FOR SHARE OF offer,listing,sku,seller,profile,origin,source,handling,pickup;
+  RETURN v_terms;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION marketplace.lock_gaon_saathi_listed_offer(uuid,uuid,integer)
+  FROM PUBLIC,anonymous,authenticated;
+
 CREATE OR REPLACE FUNCTION marketplace.lock_gaon_saathi_checkout_terms(
   p_request marketplace.gaon_saathi_assisted_drafts,p_offer_id uuid
 ) RETURNS jsonb
@@ -29,52 +91,7 @@ BEGIN
     RAISE EXCEPTION 'gaon_saathi_draft_policy_changed' USING ERRCODE='55000';
   END IF;
 
-  SELECT jsonb_build_object(
-    'offer_id',offer.id,'listing_id',listing.id,'product_sku_id',sku.id,'sku_code',sku.sku_code,
-    'product_name',sku.product_name,'seller_name',seller.public_name,
-    'pickup_location_id',site.id,'pickup_location_name',site.location_name,
-    'quantity',p_request.quantity,'unit_price',listing.unit_price,'currency',listing.currency,
-    'item_subtotal',listing.unit_price*p_request.quantity,'site_policy_version',approval.policy_version
-  ) INTO v_terms
-    FROM marketplace.gaon_saathi_checkout_offers offer
-    JOIN marketplace.gaon_saathi_request_approvals approval ON approval.id=offer.request_approval_id
-    JOIN marketplace.inventory_locations site ON site.id=approval.site_location_id
-    JOIN marketplace.service_areas area ON area.id=approval.service_area_id
-    JOIN marketplace.seller_listings listing ON listing.id=offer.listing_id
-    JOIN marketplace.product_skus sku ON sku.id=listing.product_sku_id
-    JOIN marketplace.organisations seller ON seller.id=listing.organisation_id
-    JOIN marketplace.seller_profiles profile ON profile.organisation_id=seller.id
-    JOIN marketplace.origin_claims origin ON origin.id=listing.origin_claim_id
-      AND origin.organisation_id=seller.id AND origin.product_sku_id=sku.id
-    JOIN marketplace.producer_sites source ON source.id=origin.producer_site_id AND source.organisation_id=seller.id
-    JOIN marketplace.fulfilment_handling_policies handling ON handling.product_sku_id=sku.id
-    JOIN marketplace.partner_pickup_site_approvals pickup ON pickup.id=offer.pickup_approval_id
-      AND pickup.product_sku_id=sku.id AND pickup.seller_organisation_id=seller.id
-      AND pickup.pickup_location_id=site.id AND pickup.pickup_partner_id=area.partner_profile_id
-   WHERE offer.id=p_offer_id AND offer.request_approval_id=p_request.approval_id
-     AND offer.offer_status='VERIFIED' AND pickup.approval_status='VERIFIED'
-     AND listing.listing_status='PUBLISHED' AND listing.published_at<=clock_timestamp()
-     AND listing.currency='INR' AND listing.unit_price>0 AND listing.unit_price<>'NaN'::numeric
-     AND (listing.price_valid_from IS NULL OR listing.price_valid_from<=clock_timestamp())
-     AND (listing.price_valid_until IS NULL OR listing.price_valid_until>clock_timestamp())
-     AND seller.organisation_status IN ('VERIFIED','ACTIVE') AND profile.verification_status='VERIFIED'
-     AND marketplace.seller_sku_compliance_is_current(seller.id,sku.id,(clock_timestamp() AT TIME ZONE 'Asia/Kolkata')::date)
-     AND sku.product_status='ACTIVE' AND origin.claim_status='VERIFIED' AND source.site_status='VERIFIED'
-     AND EXISTS (
-       SELECT 1 FROM marketplace.product_specifications specification
-        WHERE specification.product_sku_id=sku.id AND specification.reviewed_status='APPROVED'
-     )
-     AND (origin.valid_until IS NULL OR origin.valid_until>=(clock_timestamp() AT TIME ZONE 'Asia/Kolkata')::date)
-     AND handling.verification_status='VERIFIED' AND handling.handling_class='AMBIENT'
-     AND EXISTS (
-       SELECT 1 FROM marketplace.inventory_lots lot
-        WHERE lot.organisation_id=seller.id AND lot.product_sku_id=sku.id
-          AND lot.inventory_location_id=site.id AND lot.lot_status='AVAILABLE'
-          AND lot.quantity_available>=p_request.quantity
-          AND (NOT handling.requires_lot_expiry OR lot.expires_on IS NOT NULL)
-          AND (lot.expires_on IS NULL OR lot.expires_on>(clock_timestamp() AT TIME ZONE 'Asia/Kolkata')::date)
-     )
-   FOR SHARE OF offer,listing,sku,seller,profile,origin,source,handling,pickup;
+  v_terms := marketplace.lock_gaon_saathi_listed_offer(p_request.approval_id,p_offer_id,p_request.quantity);
   IF v_terms IS NULL THEN
     RAISE EXCEPTION 'gaon_saathi_checkout_offer_unavailable' USING ERRCODE='55000';
   END IF;
