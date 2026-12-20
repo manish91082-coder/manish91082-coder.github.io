@@ -11,6 +11,8 @@ DECLARE
   v_order_id uuid;
   v_options jsonb;
   v_now timestamptz;
+  v_parent_order uuid;
+  v_deadline timestamptz;
 BEGIN
   IF current_database() !~ '^gramsetu_stock_test_[0-9a-f]{12}$' THEN
     RAISE EXCEPTION 'gaon_saathi_sandbox_only' USING ERRCODE='42501';
@@ -45,6 +47,19 @@ BEGIN
      IS DISTINCT FROM v_checkout.terms THEN
     RAISE EXCEPTION 'gaon_saathi_checkout_terms_changed' USING ERRCODE='55000';
   END IF;
+  SELECT replacement_for_order_id INTO STRICT v_parent_order
+    FROM marketplace.gaon_saathi_order_drafts WHERE id=p_order_draft_id;
+  IF v_parent_order IS NOT NULL THEN
+    SELECT LEAST(stock.held_until,plan.proof_expires_at) INTO v_deadline
+      FROM marketplace.orders original
+      JOIN marketplace.customer_profiles customer ON customer.id=original.customer_profile_id
+      JOIN marketplace.order_lines line ON line.order_id=original.id
+      JOIN marketplace.stock_reservations stock ON stock.order_line_id=line.id
+      JOIN marketplace.assisted_pickup_plans plan ON plan.stock_reservation_id=stock.id
+     WHERE original.id=v_parent_order AND customer.user_id=auth.uid() AND original.order_status='ORDER_CREATED'
+       AND stock.released_at IS NULL AND stock.consumed_at IS NULL
+       AND NOT EXISTS (SELECT 1 FROM marketplace.payments payment WHERE payment.order_id=original.id);
+  END IF;
   v_now := clock_timestamp();
   SELECT COALESCE(jsonb_agg(jsonb_build_object(
     'pickup_slot_id',slot.id,'opens_at',slot.opens_at AT TIME ZONE 'UTC',
@@ -57,6 +72,9 @@ BEGIN
      WHERE candidate.pickup_location_id=(v_checkout.terms->>'pickup_location_id')::uuid
        AND candidate.slot_status='OPEN' AND candidate.remaining_capacity>0
        AND GREATEST(candidate.opens_at,v_now)<LEAST(candidate.closes_at,v_now+interval '10 minutes')
+       AND (v_parent_order IS NULL OR (
+         v_deadline>v_now+interval '1 minute' AND candidate.closes_at<=v_deadline-interval '1 minute'
+       ))
        AND (v_checkout.terms->>'item_subtotal')::numeric+fee.tax_total+fee.pickup_fee<=9999999999.99
      ORDER BY candidate.opens_at,candidate.id LIMIT 20
   ) slot;

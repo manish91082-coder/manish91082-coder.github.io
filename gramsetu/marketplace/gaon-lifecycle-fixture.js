@@ -1,3 +1,4 @@
+import { mountAssistedSandboxOrderFixture } from "./assisted-sandbox-order-fixture.js";
 import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
 import { formatPickupWindow, mountPickupCentreReview, mountPickupWindowReview } from "./pickup-window-review.js";
 
@@ -129,9 +130,58 @@ export function mountGaonLifecycleFixture(host, role) {
         listRpc:"list_my_gaon_saathi_pickup_slot_changes",replaceRpc:"replace_my_gaon_saathi_pickup_slot",
         refresh:() => read(row.order_id)
       });
-      mountPickupCentreReview(change,{
-        orderId:row.order_id,rpc,run,listRpc:"list_my_gaon_saathi_alternate_pickup_quotes"
+      const checkoutForm = document.createElement("form");
+      const destinationOrder = document.createElement("section");
+      checkoutForm.hidden = true;
+      checkoutForm.innerHTML = `
+        <label>नए केंद्र का पुष्ट चेकआउट कोड
+          <input name="checkout" required maxlength="36" autocomplete="off">
+        </label>
+        <button class="gs-action" type="submit">नए केंद्र की अंतिम समीक्षा खोलें</button>`;
+      const sandbox = mountAssistedSandboxOrderFixture(destinationOrder,{
+        rpc,run,money,uuidPattern:uuid,
+        onReplacement: async id => {
+          idField.value = id;
+          await read(id);
+        }
       });
+      checkoutForm.elements.checkout.addEventListener("input",() => sandbox.reset());
+      sandbox.reset();
+      let comparable = null;
+      mountPickupCentreReview(change,{
+        orderId:row.order_id,rpc,run,listRpc:"list_my_gaon_saathi_alternate_pickup_quotes",
+        onComparison(terms) {
+          comparable = terms;
+          sandbox.reset();
+          checkoutForm.hidden = !terms || !uuid.test(terms.current.slot_id);
+        }
+      });
+      checkoutForm.addEventListener("submit", event => {
+        event.preventDefault();
+        const checkout = checkoutForm.elements.checkout.value.trim().toLowerCase();
+        run(async () => {
+          const terms = comparable;
+          if (!terms || !uuid.test(checkout)) return "नए केंद्र का सही पुष्ट चेकआउट कोड दर्ज करें।";
+          sandbox.reset();
+          const results = await rpc("read_my_gaon_saathi_checkout", {p_checkout_id:checkout});
+          if (!checkoutForm.isConnected || terms !== comparable) return "";
+          const selected = Array.isArray(results) && results.length === 1 ? results[0] : null;
+          if (selected?.checkout_id !== checkout || !selected.confirmed_at ||
+              !uuid.test(selected.terms?.offer_id) || !uuid.test(selected.terms?.pickup_location_id) ||
+              !terms.options.some(option => option.site === selected.terms?.pickup_location_name)) {
+            return "कोड किसी उपलब्ध दूसरे केंद्र की पुष्ट समीक्षा से नहीं मिला।";
+          }
+          const id = await rpc("create_my_gaon_saathi_replacement_draft", {
+            p_order_id:row.order_id,p_checkout_id:checkout,p_customer_requested:true
+          });
+          if (!checkoutForm.isConnected || terms !== comparable) return "";
+          if (!uuid.test(id)) throw new Error("Invalid replacement draft");
+          sandbox.show(id,selected.terms,{orderId:row.order_id,current:terms.current});
+          destinationOrder.querySelector("[data-gs-sandbox-load]").focus();
+          return "नए केंद्र में समय चुनें और दोनों बुकिंग की शर्तें देखें।";
+        }, "नए केंद्र की समीक्षा नहीं खुली। कोड और सहमति जाँचें।");
+      });
+      change.append(checkoutForm,destinationOrder);
     }
     if (name === "request_return") {
       addField("वापसी की मात्रा", "quantity", { type: "number", min: "1", max: String(row.quantity), step: "1" });

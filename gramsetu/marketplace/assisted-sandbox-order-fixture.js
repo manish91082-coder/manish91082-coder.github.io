@@ -1,3 +1,5 @@
+import { formatPickupWindow } from "./pickup-window-review.js";
+
 const localTime = new Intl.DateTimeFormat("hi-IN", {
   timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short"
 });
@@ -11,7 +13,7 @@ function formatWindow(slot) {
   return localTime.formatRange(new Date(slot.opens_at + "Z"), new Date(slot.closes_at + "Z"));
 }
 
-export function mountAssistedSandboxOrderFixture(panel, { rpc, run, money, uuidPattern }) {
+export function mountAssistedSandboxOrderFixture(panel, { rpc, run, money, uuidPattern, onReplacement }) {
   panel.innerHTML = `
     <button class="gs-action" type="button" data-gs-sandbox-load>परीक्षण ऑर्डर के विकल्प देखें</button>
     <form data-gs-sandbox-slot hidden>
@@ -34,6 +36,7 @@ export function mountAssistedSandboxOrderFixture(panel, { rpc, run, money, uuidP
   const review = panel.querySelector("[data-gs-sandbox-quote]");
   const details = review.querySelector("dl");
   const submit = review.querySelector("form");
+  const confirmButton = submit.querySelector("button");
   const result = panel.querySelector("[data-gs-sandbox-order-result]");
   let draft = null;
   let reviewed = null;
@@ -78,7 +81,8 @@ export function mountAssistedSandboxOrderFixture(panel, { rpc, run, money, uuidP
     }
     if (response.order_id !== null) {
       if (!uuidPattern.test(response.order_id) || response.slots.length) throw new Error("Invalid sandbox order");
-      showOrder(response.order_id);
+      if (current.replacement) await onReplacement(response.order_id);
+      else showOrder(response.order_id);
       return "पहले दर्ज परीक्षण ऑर्डर खुला।";
     }
     for (const slot of response.slots) select.add(new Option(formatWindow(slot),slot.pickup_slot_id));
@@ -105,14 +109,23 @@ export function mountAssistedSandboxOrderFixture(panel, { rpc, run, money, uuidP
       if (quote?.pickup_slot_id !== slot || !validWindow(quote) ||
           quote.checkout_terms?.listing_id !== current.terms.listing_id ||
           quote.checkout_terms?.quantity !== current.terms.quantity || quote.checkout_terms?.currency !== "INR" ||
+          (current.replacement && (quote.checkout_terms.offer_id !== current.terms.offer_id ||
+            quote.checkout_terms.pickup_location_id !== current.terms.pickup_location_id)) ||
           subtotal !== current.terms.item_subtotal ||
           amounts.some(amount => !Number.isFinite(amount) || amount < 0 || !Number.isSafeInteger(Math.round(amount * 100))) ||
           amounts.slice(0, 3).reduce((sum, amount) => sum + Math.round(amount * 100), 0) !==
             Math.round(quote.grand_total * 100)) {
         throw new Error("Invalid sandbox quote");
       }
+      const previous = current.replacement?.current;
+      const pickupDetails = previous ? [
+        ["पुराना केंद्र",previous.site],
+        ["पुराना समय",formatPickupWindow(previous.opens_at,previous.closes_at)],
+        ["पुराना केंद्र शुल्क",money.format(previous.pickup_fee)],["पुरानी कुल रकम",money.format(previous.total)],
+        ["नया केंद्र",quote.checkout_terms.pickup_location_name]
+      ] : [];
       for (const [label, value] of [
-        ["लेने का समय", formatWindow(quote)], ["सामान का उप-योग", money.format(subtotal)],
+        ...pickupDetails,["लेने का समय", formatWindow(quote)], ["सामान का उप-योग", money.format(subtotal)],
         ["कर", money.format(quote.tax_total)], ["केंद्र शुल्क", money.format(quote.pickup_fee)],
         ["कुल रकम", money.format(quote.grand_total)]
       ]) {
@@ -122,7 +135,7 @@ export function mountAssistedSandboxOrderFixture(panel, { rpc, run, money, uuidP
         entry.textContent = value;
         details.append(key, entry);
       }
-      reviewed = quote;
+      reviewed = {quote,requestId: current.replacement ? crypto.randomUUID() : null};
       review.hidden = false;
       review.querySelector("h5").focus();
       return "समय और कुल रकम की पुष्टि करें। परीक्षण में भुगतान नहीं होगा।";
@@ -134,18 +147,26 @@ export function mountAssistedSandboxOrderFixture(panel, { rpc, run, money, uuidP
     const accepted = new FormData(submit).get("confirm") === "on";
     run(async () => {
       const current = draft;
-      const quote = reviewed;
+      const quote = reviewed?.quote;
       if (!current || !quote || !accepted) return "पहले समय और कुल रकम की पुष्टि करें।";
       let order;
       try {
-        order = await rpc("submit_my_gaon_saathi_sandbox_order", {
-          p_order_draft_id: current.id, p_slot_id: quote.pickup_slot_id,
-          p_reviewed_quote: quote, p_customer_confirmed: true
-        });
+        const terms = {p_order_draft_id:current.id,p_slot_id:quote.pickup_slot_id,p_reviewed_quote:quote};
+        const replacement = current.replacement;
+        order = replacement
+          ? await rpc("replace_my_gaon_saathi_pickup_centre", {
+              ...terms,p_order_id:replacement.orderId,p_request_id:reviewed.requestId,
+              p_reviewed_current:replacement.current,p_confirmed:true
+            })
+          : await rpc("submit_my_gaon_saathi_sandbox_order", {...terms,p_customer_confirmed:true});
       } catch (error) {
         submit.reset();
         if (!panel.isConnected || current !== draft) return "";
         if (error.code === "55000" || error.status === 409) {
+          if (current.replacement) {
+            reset();
+            return "पुरानी बुकिंग या नया विकल्प बदल गया। ऑर्डर और केंद्र की तुलना फिर से खोलें।";
+          }
           await loadSlots();
           return "समय, शुल्क या उपलब्धता बदल गई है। नया विकल्प चुनकर फिर से पुष्टि करें।";
         }
@@ -153,16 +174,21 @@ export function mountAssistedSandboxOrderFixture(panel, { rpc, run, money, uuidP
       }
       if (!panel.isConnected || current !== draft) return "";
       if (typeof order !== "string" || !uuidPattern.test(order)) throw new Error("Invalid sandbox order");
-      showOrder(order);
-      return "परीक्षण ऑर्डर दर्ज हुआ। कोई भुगतान नहीं हुआ।";
+      if (current.replacement) {
+        if (order === current.replacement.orderId) throw new Error("Invalid replacement order");
+        await onReplacement(order);
+      } else showOrder(order);
+      return current.replacement ? "परीक्षण बुकिंग नए केंद्र पर दर्ज हुई। कोई भुगतान नहीं हुआ।" :
+        "परीक्षण ऑर्डर दर्ज हुआ। कोई भुगतान नहीं हुआ।";
     });
   });
 
   return {
     reset,
-    show(id, terms) {
+    show(id, terms, replacement = null) {
       reset();
-      draft = { id, terms };
+      draft = { id, terms, replacement };
+      confirmButton.textContent = replacement ? "नए केंद्र पर बुकिंग की पुष्टि करें" : "परीक्षण ऑर्डर दर्ज करें";
       panel.hidden = false;
     }
   };

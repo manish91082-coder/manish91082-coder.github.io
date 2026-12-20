@@ -3237,7 +3237,7 @@ def exercise_gaon_saathi_order_draft(db, connect):
             connection.execute("SET ROLE authenticated")
             connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(user),))
         pending, = customer.execute(read,(request,)).fetchall()
-        assert pending[:2] == (checkout,terms) and pending[2] is not None and pending[3:] == (None, None)
+        assert pending[:2] == (checkout,terms) and pending[2] is not None and pending[3:] == (None, None, None)
         assert other.execute(read,(request,)).fetchall() == []
         assert_rejected(other,create,(checkout,True),"42501","gaon_saathi_checkout_unavailable")
         assert_rejected(customer,create,(checkout,False),"22023","gaon_saathi_order_draft_request_required")

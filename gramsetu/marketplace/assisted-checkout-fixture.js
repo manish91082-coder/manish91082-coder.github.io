@@ -36,6 +36,7 @@ export function mountAssistedCheckoutFixture(panel, { rpc, run, uuidPattern }) {
         <div class="gs-action-row"><button class="gs-action primary" type="submit">इन शर्तों की पुष्टि करें</button></div>
       </form>
       <div data-gs-order-handoff hidden>
+        <p data-gs-confirmed-checkout-code></p>
         <button class="gs-action" type="button" data-gs-order-draft>निजी ऑर्डर मसौदा बनाएँ</button>
         <p data-gs-order-draft-result tabindex="-1" hidden></p>
         <section data-gs-sandbox-order hidden></section>
@@ -51,6 +52,7 @@ export function mountAssistedCheckoutFixture(panel, { rpc, run, uuidPattern }) {
   const details = review.querySelector("dl");
   const handoff = review.querySelector("[data-gs-order-handoff]");
   const createDraft = handoff.querySelector("button");
+  const checkoutCode = handoff.querySelector("[data-gs-confirmed-checkout-code]");
   const draftResult = handoff.querySelector("[data-gs-order-draft-result]");
   const sandbox = mountAssistedSandboxOrderFixture(panel.querySelector("[data-gs-sandbox-order]"), { rpc, run, money, uuidPattern });
   let request = null;
@@ -91,6 +93,7 @@ export function mountAssistedCheckoutFixture(panel, { rpc, run, uuidPattern }) {
   }
 
   function showConfirmed() {
+    checkoutCode.textContent = `पुष्ट चेकआउट कोड: ${reviewed.id}। केंद्र बदलने के लिए यह कोड पुराने ऑर्डर में डालें।`;
     confirmForm.reset();
     confirmForm.hidden = true;
     offerForm.hidden = true;
@@ -164,6 +167,13 @@ export function mountAssistedCheckoutFixture(panel, { rpc, run, uuidPattern }) {
       throw new Error("Invalid checkout handoff");
     }
     renderReview(row.checkout_id,row.terms,true);
+    if (row.replacement_for_order_id) {
+      if (!uuidPattern.test(row.replacement_for_order_id)) throw new Error("Invalid replacement reference");
+      createDraft.hidden = true;
+      draftResult.hidden = false;
+      draftResult.textContent = `केंद्र बदलने के लिए यह चेकआउट पुराने ऑर्डर ${row.replacement_for_order_id} में खोलें।`;
+      return "केंद्र बदलने की पुष्ट शर्तें खुलीं।";
+    }
     if (row.order_draft_id) showDraft(row.order_draft_id);
     return row.order_draft_id ? "पहले दर्ज निजी ऑर्डर मसौदा खुला।" : "पुष्ट शर्तें खुलीं।";
   }));

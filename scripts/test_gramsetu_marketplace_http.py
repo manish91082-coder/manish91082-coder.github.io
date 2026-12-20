@@ -538,7 +538,7 @@ def exercise_gaon_saathi_sandbox_submission(db, rpc, secret):
     print("PASS: restored PostgREST synthetic order replay preserved one dispatched pickup, quarantined return and matched settlement")
 
 
-def exercise_gaon_saathi_alternate_pickup(db, rpc, secret):
+def exercise_gaon_saathi_alternate_pickup(db, rpc, secret, http_port, frontend):
     approval, district, policy, offer, site, owner, original_operator = db.execute("""
       SELECT request.approval_id,request.lgd_district_code,request.site_policy_version,checkout.offer_id,
              (checkout.terms->>'pickup_location_id')::uuid,request.customer_user_id,request.operator_user_id
@@ -752,6 +752,21 @@ def exercise_gaon_saathi_alternate_pickup(db, rpc, secret):
     assert db.execute("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s", (alternate_slot,)).fetchone() == (1,)
     assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s", (alternate_lot,)).fetchone() == (3,)
 
+    browser_order = None
+    if frontend:
+        env = dict(os.environ, GRAMSETU_BROWSER_FRONTEND=frontend,
+                   GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
+                   GRAMSETU_GAON_BROWSER_TOKEN=owner_token,GRAMSETU_GAON_BROWSER_FIXTURE=json.dumps({
+                        "owner":str(owner),"order":order,"checkout":alternate_checkout,
+                        "draft":alternate_draft,"slot":str(alternate_slot)
+                   }))
+        env.pop("PGRST_JWT_SECRET", None)
+        script = Path(__file__).resolve().parents[1] / "gramsetu" / "marketplace" / "e2e" / "gaon-centre-restore.cjs"
+        browser = subprocess.run(["node",str(script)],env=env,stdout=subprocess.PIPE,text=True,check=True,timeout=90)
+        receipt = json.loads(browser.stdout)
+        browser_order, move = receipt["order"], receipt["args"]
+        print("PASS: Chromium confirms separately consented Gaon Saathi centre change through restored PostgREST")
+
     start = Barrier(2)
     def confirm():
         start.wait(timeout=5)
@@ -760,6 +775,7 @@ def exercise_gaon_saathi_alternate_pickup(db, rpc, secret):
         pending = [workers.submit(confirm) for _ in range(2)]
         replacement, repeated = [job.result(timeout=15) for job in pending]
     assert replacement == repeated and replacement != order
+    assert browser_order is None or browser_order == replacement
     assert rpc(replace,dict(move,p_reviewed_current={}),owner_token,expected_status=400)["code"] == "22023"
     assert rpc("start_my_gaon_saathi_sandbox_payment",scope,owner_token,
                expected_status=500)["message"] == "gaon_saathi_sandbox_order_state_changed"
@@ -2195,7 +2211,7 @@ def main():
             exercise_registration_browser(db, rpc, secret, args.http_port, args.browser_frontend)
         exercise_wholesale_buyer_intake(db, rpc, secret)
         exercise_franchise_centre_replacement(db, rpc, secret, city_booking)
-        exercise_gaon_saathi_alternate_pickup(db, rpc, secret)
+        exercise_gaon_saathi_alternate_pickup(db, rpc, secret, args.http_port, args.browser_frontend)
 
     if args.read_load_evidence:
         evidence = {

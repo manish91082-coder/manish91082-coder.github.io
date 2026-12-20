@@ -78,10 +78,10 @@ REVOKE ALL ON FUNCTION marketplace.create_gaon_saathi_order_draft(uuid,boolean,u
   FROM PUBLIC,anonymous,authenticated;
 
 CREATE FUNCTION marketplace.read_my_gaon_saathi_order_handoff(p_request_id uuid)
-RETURNS TABLE (checkout_id uuid,terms jsonb,confirmed_at timestamptz,order_draft_id uuid,order_drafted_at timestamptz)
+RETURNS TABLE (checkout_id uuid,terms jsonb,confirmed_at timestamptz,order_draft_id uuid,order_drafted_at timestamptz,replacement_for_order_id uuid)
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, marketplace, pg_temp
 AS $$
-  SELECT checkout.id,checkout.terms,confirmation.confirmed_at,draft.id,draft.created_at
+  SELECT checkout.id,checkout.terms,confirmation.confirmed_at,draft.id,draft.created_at,draft.replacement_for_order_id
     FROM marketplace.gaon_saathi_assisted_drafts request
     JOIN marketplace.gaon_saathi_checkout_confirmations confirmation ON confirmation.request_id=request.id
     JOIN marketplace.gaon_saathi_checkout_drafts checkout ON checkout.id=confirmation.checkout_id

@@ -77,7 +77,7 @@ export function mountPickupWindowReview(card,{orderId,total,rpc,listRpc,replaceR
   card.append(button,review);
 }
 
-export function mountPickupCentreReview(card,{orderId,rpc,run,listRpc,replaceRpc,refresh}) {
+export function mountPickupCentreReview(card,{orderId,rpc,run,listRpc,replaceRpc,refresh,onComparison}) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "gs-action";
@@ -101,6 +101,7 @@ export function mountPickupCentreReview(card,{orderId,rpc,run,listRpc,replaceRpc
 
   button.addEventListener("click", () => run(async () => {
     section.replaceChildren();
+    onComparison?.(null);
     const terms = await rpc(listRpc, {p_order_id: orderId});
     if (!card.isConnected) return "";
     if (terms === null) return "इस ऑर्डर के लिए दूसरे केंद्र के विकल्प अब उपलब्ध नहीं हैं।";
@@ -137,8 +138,9 @@ export function mountPickupCentreReview(card,{orderId,rpc,run,listRpc,replaceRpc
     section.append(heading, current, ...options);
     heading.focus();
     if (!options.length) return "अभी कोई दूसरा केंद्र उपलब्ध नहीं है। आपकी बुकिंग जस की तस है।";
+    onComparison?.(terms);
     return replaceRpc ? "नया केंद्र चुनने से पहले समय, शुल्क और कुल रकम देख लें।" :
-      "अभी सिर्फ़ तुलना उपलब्ध है। आपकी बुकिंग जस की तस है।";
+      "तुलना पूरी है। पुष्टि से पहले आपकी बुकिंग जस की तस है।";
   }, "केंद्र के विकल्प नहीं खुल सके। फिर कोशिश करें।"));
   card.append(button, section);
 }
