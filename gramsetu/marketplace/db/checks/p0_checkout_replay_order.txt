@@ -35,6 +35,7 @@ proposed/0053_franchise_sandbox_pickup_lifecycle.sql
 proposed/0087_franchise_reviewed_listing_handoff.sql
 proposed/0088_franchise_pickup_work_lookup.sql
 proposed/0093_franchise_p0_mvp.sql
+proposed/0102_p0_catalogue_packs.sql
 proposed/0094_franchise_p0_intake_documents.sql
 proposed/0095_franchise_p0_workspaces.sql
 proposed/0054_franchise_sandbox_pickup_returns.sql

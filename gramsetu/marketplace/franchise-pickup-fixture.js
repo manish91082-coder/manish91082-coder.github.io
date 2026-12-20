@@ -82,7 +82,11 @@ export function mountFranchisePickupFixture(panel) {
   quantity.elements.handoff.required = p0;
   if (p0) {
     quantity.querySelector("label").firstChild.textContent = "स्वीकृत परीक्षण लिस्टिंग का कोड ";
-    quantity.elements.handoff.value = readP0Bag();
+    const bag = readP0Bag();
+    if (bag) {
+      quantity.elements.handoff.value = bag.handoff;
+      quantity.elements.quantity.value = bag.quantity;
+    }
   }
   const options = panel.querySelector("[data-options]");
   const select = options.elements.option;

@@ -4,6 +4,7 @@ const flag = "gs_p0_city";
 const bagKey = "gramsetu.p0.test-bag";
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const money = new Intl.NumberFormat("hi-IN",{style:"currency",currency:"INR"});
+const maxQuantity = 2147483647;
 const divisions = {
   "village-origin":"गाँव में उगे, बने या पैक हुए उत्पाद",
   "local-food":"मध्य प्रदेश की स्थानीय विशेषताएँ",
@@ -11,19 +12,111 @@ const divisions = {
 };
 
 export function readP0Bag() {
-  if (!fixtureEnabled(flag)) return "";
+  if (!fixtureEnabled(flag)) return null;
   try {
-    const handoff = sessionStorage.getItem(bagKey);
-    return uuid.test(handoff) ? handoff : "";
+    const stored = sessionStorage.getItem(bagKey);
+    if (uuid.test(stored)) return {handoff:stored,quantity:1};
+    const entry = JSON.parse(stored);
+    return uuid.test(entry?.handoff) && validQuantity(entry.quantity) ? entry : null;
   } catch {
-    return "";
+    return null;
   }
 }
 
 export function clearP0Bag(handoff) {
-  if (readP0Bag() === handoff) {
-    try { sessionStorage.removeItem(bagKey); } catch {}
+  if (readP0Bag()?.handoff === handoff) {
+    try {
+      sessionStorage.removeItem(bagKey);
+      document.dispatchEvent(new Event("gramsetu:cart-updated"));
+    } catch {}
   }
+}
+
+function validQuantity(quantity) {
+  return Number.isInteger(quantity) && quantity>=1 && quantity<=maxQuantity;
+}
+
+function validPack(item) {
+  return uuid.test(item?.handoff_id) && [item.sku_code,item.product_name]
+    .every(value => typeof value === "string" && value.trim());
+}
+
+function availablePack(item) {
+  return typeof item.pickup_site === "string" && item.pickup_site.trim() &&
+    Number.isFinite(item.unit_price) && item.unit_price > 0;
+}
+
+function packLabel(item) {
+  const measured = Number.isFinite(item.net_quantity) && item.net_quantity>0 &&
+    typeof item.quantity_unit === "string" && item.quantity_unit.trim();
+  const pack = measured ? item.net_quantity+" "+item.quantity_unit : "एक बिक्री इकाई";
+  return ["पैक "+pack, ...(availablePack(item) ? [money.format(item.unit_price)+" / पैक",
+    ...(measured ? [money.format(item.unit_price/item.net_quantity)+" / "+item.quantity_unit] : []),
+    "शहर पिकअप उपलब्ध · "+item.pickup_site] : ["अभी शहर पिकअप उपलब्ध नहीं है"])].join(" · ");
+}
+
+function mountPackChooser(card,item,status) {
+  const packs = [item,...item.variants].filter(availablePack);
+  if (!packs.length) return;
+  const open = document.createElement("button");
+  open.type = "button";
+  open.className = "gs-action";
+  open.textContent = "थैले में जोड़ें";
+  open.setAttribute("aria-expanded","false");
+  const form = document.createElement("form");
+  form.className = "gs-p0-pack-chooser";
+  form.hidden = true;
+  const packId = `p0-pack-${item.handoff_id}`;
+  const quantityId = `p0-quantity-${item.handoff_id}`;
+  const warningId = `p0-pack-warning-${item.handoff_id}`;
+  form.innerHTML = `<fieldset><legend>पैक और मात्रा चुनें</legend>
+    <label for="${packId}">पैक</label> <select class="gs-field" id="${packId}" name="pack" aria-describedby="${warningId}" required></select>
+    <label for="${quantityId}">कितने पैक</label> <input class="gs-field" id="${quantityId}" name="quantity" type="number" inputmode="numeric" min="1" max="${maxQuantity}" step="1" required>
+    <p id="${warningId}" data-pack-warning aria-live="polite"></p>
+    <p>उपलब्धता और पूरी रकम ऑर्डर से पहले फिर जाँची जाएगी।</p>
+    <button class="gs-action primary" type="submit">चुना पैक थैले में रखें</button>
+    <button class="gs-action" type="button" data-cancel-pack>बंद करें</button>
+    </fieldset>`;
+  const select = form.elements.pack;
+  select.add(new Option("पैक चुनें",""));
+  for (const pack of packs) select.add(new Option(`${pack.product_name} · ${packLabel(pack)}`,pack.handoff_id));
+  const warning = form.querySelector("[data-pack-warning]");
+
+  function close() {
+    form.hidden = true;
+    form.reset();
+    warning.textContent = "";
+    open.setAttribute("aria-expanded","false");
+    open.focus();
+  }
+
+  open.addEventListener("click",() => {
+    if (!form.hidden) return close();
+    form.hidden = false;
+    open.setAttribute("aria-expanded","true");
+    select.focus();
+  });
+  form.querySelector("[data-cancel-pack]").addEventListener("click",close);
+  form.addEventListener("keydown",event => { if (event.key === "Escape") close(); });
+  select.addEventListener("change",() => {
+    const pack = packs.find(pack => pack.handoff_id === select.value);
+    warning.textContent = pack?.safety_label && pack.safety_label!==item.safety_label ? pack.safety_label : "";
+  });
+  form.addEventListener("submit",event => {
+    event.preventDefault();
+    const quantity = form.elements.quantity.valueAsNumber;
+    const pack = packs.find(pack => pack.handoff_id === select.value);
+    if (!pack || !validQuantity(quantity)) return;
+    try {
+      sessionStorage.setItem(bagKey,JSON.stringify({handoff:pack.handoff_id,quantity}));
+      document.dispatchEvent(new Event("gramsetu:cart-updated"));
+      status.textContent = `${pack.product_name} · ${quantity} पैक परीक्षण थैले में रखे गए।`;
+      close();
+    } catch {
+      status.textContent = "इस ब्राउज़र में परीक्षण थैला नहीं खुला।";
+    }
+  });
+  card.append(open,form);
 }
 
 export async function renderP0CityCatalogue(path) {
@@ -41,15 +134,24 @@ export async function renderP0CityCatalogue(path) {
   status.setAttribute("role","status");
   const list = document.createElement("div");
   list.className = "gs-grid";
-  panel.append(heading,status,list);
+  const cart = document.createElement("a");
+  cart.href = "#/workspace/customer/cart";
+  cart.textContent = "परीक्षण थैला खोलें";
+  const assisted = document.createElement("a");
+  assisted.href = "#/workspace/partner/tasks";
+  assisted.textContent = "किराया या मरम्मत का अनुरोध";
+  const actions = document.createElement("div");
+  actions.className = "gs-action-row";
+  actions.append(cart,assisted);
+  panel.append(heading,status,list,actions);
   target.append(panel);
   try {
     const items = await callFixtureRpc(flag,"__franchise_pickup_fixture__","list_franchise_p0_catalogue",{});
     if (!panel.isConnected) return;
     if (!Array.isArray(items) || items.length > 3) throw new Error("Invalid catalogue");
     for (const item of items.filter(item => path === "/" || item.division === division)) {
-      if (!Object.hasOwn(divisions,item.division) || !uuid.test(item.handoff_id) ||
-          ![item.sku_code,item.product_name].every(value => typeof value === "string" && value.trim())) {
+      if (!Object.hasOwn(divisions,item.division) || !validPack(item) ||
+          !Array.isArray(item.variants) || item.variants.length>4 || !item.variants.every(validPack)) {
         throw new Error("Invalid catalogue item");
       }
       const card = document.createElement("section");
@@ -57,32 +159,10 @@ export async function renderP0CityCatalogue(path) {
       const title = document.createElement("h4");
       title.textContent = item.product_name;
       const description = document.createElement("p");
-      const measured = Number.isFinite(item.net_quantity) && item.net_quantity > 0 &&
-        typeof item.quantity_unit === "string" && item.quantity_unit.trim();
-      const pack = measured ? item.net_quantity+" "+item.quantity_unit : "एक बिक्री इकाई";
-      const available = typeof item.pickup_site === "string" && item.pickup_site &&
-        Number.isFinite(item.unit_price) && item.unit_price > 0;
-      description.textContent = ["परीक्षण नमूना",divisions[item.division],"पैक "+pack,
-        ...(available ? [money.format(item.unit_price)+" / पैक",
-          ...(measured ? [money.format(item.unit_price/item.net_quantity)+" / "+item.quantity_unit] : []),
-          "शहर पिकअप उपलब्ध · "+item.pickup_site] : ["अभी शहर पिकअप उपलब्ध नहीं है"]),
+      description.textContent = ["परीक्षण नमूना",divisions[item.division],packLabel(item),
         ...(typeof item.safety_label === "string" && item.safety_label ? [item.safety_label] : [])].join(" · ");
       card.append(title,description);
-      if (available) {
-        const add = document.createElement("button");
-        add.className = "gs-action";
-        add.type = "button";
-        add.textContent = "थैले में जोड़ें";
-        add.addEventListener("click",() => {
-          try {
-            sessionStorage.setItem(bagKey,item.handoff_id);
-            location.hash = "/workspace/customer/cart";
-          } catch {
-            status.textContent = "इस ब्राउज़र में परीक्षण थैला नहीं खुला।";
-          }
-        });
-        card.append(add);
-      }
+      mountPackChooser(card,item,status);
       list.append(card);
     }
     if (!list.children.length) status.textContent = "इस हिस्से में अभी कोई परीक्षण नमूना नहीं है।";

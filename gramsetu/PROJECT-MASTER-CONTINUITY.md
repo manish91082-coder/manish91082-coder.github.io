@@ -4,6 +4,10 @@ The v2.2 scope extends the specialist image and marketplace staging work into a 
 
 Reconciled baseline: draft [PR #47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) at `31e8070e4020a15d93f54d708ed1894b3b28f6c7`, main at `1839676b3c22fd730c07df63256f8748e64b4bed`. Exact-head [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874841) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874834) succeeded. [Vercel Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/7PndjpSXJVqKh9CTSkAKcs4WogCQ) was READY for that SHA. These checks establish the prior baseline. Subsequent changes require verification against the new build.
 
+### City catalogue card pack chooser
+
+Rule #69 has an inline chooser on the disposable city pickup cards. The displayed alternatives come from reviewed handoffs for the same product family, seller and pickup site. The buyer chooses the exact pack and quantity and the test bag retains both after reload. The regular checkout checks the current terms before submitting. The nearby rental and repair path stays a request. [Evidence](marketplace/QA-REPORT.md#city-catalogue-card-pack-chooser)
+
 ### Scoped pilot pickup recovery rehearsal
 
 Rule #117 has a disposable Operations contract for pausing and restoring one approved pickup scope. Restoration reopens the exact prior cap after recording the relevant checks and written approval references. A prior receipt cannot reopen a newly paused scope, and the separate unaffected journey remains available in the test. Real reconciliation, retesting and recovery authorization remain open. [Evidence](marketplace/QA-REPORT.md#scoped-pilot-pickup-recovery-rehearsal)
@@ -54,7 +58,7 @@ Protected hosted checkout remains open. The audited staging API has registration
 
 ### P0 fresh schema rehearsal
 
-The [ordered P0 candidate](marketplace/db/checks/p0_checkout_replay_order.txt) replays 10 base migrations and 32 dependent proposals into a fresh socket-only PostgreSQL 17 database. The normal Database QA rehearses this sequence before restoring the broader synthetic marketplace. The focused replay checks the exact schema/permission contract and rolls back actor-scoped buyer and seller intake smoke tests to an empty database. The listed proposals retain their disposable guards. Hosted compatibility still needs a separately reviewed target and migration set. [QA evidence](marketplace/QA-REPORT.md#p0-fresh-schema-rehearsal)
+The [ordered P0 candidate](marketplace/db/checks/p0_checkout_replay_order.txt) replays 10 base migrations and 33 dependent proposals into a fresh socket-only PostgreSQL 17 database. The normal Database QA rehearses this sequence before restoring the broader synthetic marketplace. The focused replay checks the exact schema/permission contract and rolls back actor-scoped buyer and seller intake smoke tests to an empty database. The listed proposals retain their disposable guards. Hosted compatibility still needs a separately reviewed target and migration set. [QA evidence](marketplace/QA-REPORT.md#p0-fresh-schema-rehearsal)
 
 ### P0 hosted checkout schema gate
 

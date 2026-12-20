@@ -157,6 +157,8 @@ img,svg{max-width:100%}
 .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:16px}
 .product-card{border:1px solid var(--line);background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:0 4px 14px rgba(23,63,107,.035);transition:.18s}
 .product-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.gs-p0-pack-chooser fieldset{display:grid;gap:8px;min-inline-size:0}
+.gs-p0-pack-chooser .gs-field{inline-size:100%;min-inline-size:0;max-inline-size:100%}
 .product-art{height:156px;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(140deg,#EFF4E8,#F7EBDC)}
 .product-art.food{background:linear-gradient(140deg,#FCECDD,#F6D6BA)}
 .product-art.craft{background:linear-gradient(140deg,#F0EAF7,#DED1E9)}

@@ -1,5 +1,11 @@
 ## Post-v2.2 Phase 2 contracts
 
+### City catalogue card pack chooser
+
+Rule #69 has an inline chooser for eligible city pickup test cards. The [catalogue proposal](db/proposed/0102_p0_catalogue_packs.sql) lists independently reviewed alternatives for the same product family, seller and pickup site. Each eligible pack shows its price and applicable unit rate. The customer separately chooses the pack and quantity, and the base warning stays visible alongside the selected pack's warning. The choice stays on the card and updates only the browser's test bag. Orders, fees, pickup and payment stay in the existing separate checkout flow. Rental and repair use the existing Gaon Saathi request path.
+
+The restored browser checks an unselected chooser, the more expensive reviewed variant and two-pack quantity, the original warning, checkout restoration, and switching back to the original pack before submitting the established P0 checkout. It also verifies that the chooser itself issues no order or payment request. Hosted catalogue integration and additional service and variant coverage remain open.
+
 ### Scoped pilot pickup recovery rehearsal
 
 Rule #117 has [disposable Operations RPCs](db/proposed/0101_pilot_pickup_recovery.sql) that register a pause, retain the scope and approved daily capacity, and restore that scope in one transaction. Recovery requires confirmation and references for the cause correction, ledger, open orders, refunds, retest and responsible person's written approval. Its recorded retest SHA must match the recovery build. A legal hold, expired approval window or changed scope blocks recovery. The unaffected service remains eligible throughout the test and the public read still reports the current slot and stock gates. There is no intermediate capacity step.
@@ -85,7 +91,7 @@ The existing Marketplace Database QA workflow runs the browser journey and real 
 
 ### P0 fresh schema rehearsal
 
-The [ordered list](db/checks/p0_checkout_replay_order.txt) is an executable dependency checkpoint for the city P0 schema. The 42 files include the current public catalogue view, canonical listing and stock checks, approval and pickup lifecycle, and the shared Gaon Saathi primitives called by that lifecycle. The Database QA workflow uses `scripts/test_gramsetu_stock_reservations.py --p0-schema-replay` on a new database in its socket-only PostgreSQL cluster. It retains the disposable database-name guards, creates the Auth stub used by the existing fixture harness and verifies the expected 22 RPCs, six private tables and payment trigger.
+The [ordered list](db/checks/p0_checkout_replay_order.txt) is an executable dependency checkpoint for the city P0 schema. The 43 files include the current public catalogue view, reviewed pack variants, canonical listing and stock checks, approval and pickup lifecycle, and the shared Gaon Saathi primitives called by that lifecycle. The Database QA workflow uses `scripts/test_gramsetu_stock_reservations.py --p0-schema-replay` on a new database in its socket-only PostgreSQL cluster. It retains the disposable database-name guards, creates the Auth stub used by the existing fixture harness and verifies the existing contract of 22 RPCs, six private tables and the payment trigger.
 
 The focused smoke checks an empty anonymous catalogue, buyer terms replay, empty buyer orders, seller intake and wrong-actor denial. The synthetic writes roll back and the database returns to its empty condition. This sequence checks a fresh schema and scoped access. The full order, fulfilment and receipt remain covered by the existing broad disposable restore. Hosted target review, managed Auth, CORS and protected pickup acceptance remain open.
 

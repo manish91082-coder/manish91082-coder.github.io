@@ -5,7 +5,7 @@ import { createLocalHindiRecognition, localHindiRecognitionAPI, readWithLocalHin
 import { customerDataRequestEnabled, mountCustomerDataRequests, renderCustomerDataRequests } from "./customer-data-request-fixture.js";
 import { mountPilotPickupAvailability, pilotPickupEnabled, renderPilotPickupAvailability } from "./pilot-pickup-fixture.js";
 import { p0IntakeEnabled, renderP0RoleIntake } from "./p0-role-intake.js";
-import { renderP0CityCatalogue } from "./p0-city-catalogue.js";
+import { readP0Bag, renderP0CityCatalogue } from "./p0-city-catalogue.js";
 const $ = id => document.getElementById(id);
 const root = $("app-root");
 const S = {records:[],cats:[],districts:[],district:localStorage.getItem("gs-district")||"Ujjain",voiceAttempt:null,submissions:0,catalogueError:null};
@@ -30,10 +30,11 @@ const ROLES={
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>Number(n||0).toLocaleString("en-IN");
 function cartPreviewCount(){
+ const pickupCount=readP0Bag()?.quantity??0;
  try{
   const data=JSON.parse(sessionStorage.getItem("gramsetu.cart-preview.v1")||"{}");
-  return Array.isArray(data.items)?data.items.reduce((sum,item)=>sum+Math.max(0,Math.min(99,Math.floor(Number(item.quantity)||0))),0):0;
- }catch(error){return 0;}
+  return Array.isArray(data.items)?data.items.reduce((sum,item)=>sum+Math.max(0,Math.min(99,Math.floor(Number(item.quantity)||0))),pickupCount):pickupCount;
+ }catch(error){return pickupCount;}
 }
 const route=()=>{const raw=location.hash.replace(/^#\/?/,"");const [path,q=""]=raw.split("?");return {path:"/"+path,params:new URLSearchParams(q)}};
 const go=p=>location.hash="#/"+String(p||"").replace(/^\/+/,"");

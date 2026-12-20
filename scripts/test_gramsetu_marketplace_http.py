@@ -2187,14 +2187,17 @@ def exercise_reviewed_franchise_handoff(db, rpc, secret, fixture, http_port, fro
         "p_note":"Synthetic P0 pack reviewed"},reviewer_token)
     p0_handoff = rpc(approve,dict(activation,p_draft_id=p0_draft),operator_token)
     db.execute("INSERT INTO marketplace.franchise_p0_catalogue(division,handoff_id) VALUES ('arts-crafts',%s)",(p0_handoff,))
-    for division,label,code,price in (
-        ("village-origin","परीक्षण गाँव का सूती थैला","P0-VILLAGE-BAG",35),
-        ("local-food","परीक्षण मध्य प्रदेश की स्थानीय मिट्टी की सजावट","P0-MP-DECOR",55),
+    db.execute("UPDATE marketplace.franchise_p0_catalogue SET safety_label=%s WHERE division='arts-crafts'",
+               ("सूखा रखें।",))
+    for division,label,code,price,unit,variant in (
+        ("village-origin","परीक्षण गाँव का सूती थैला","P0-VILLAGE-BAG",35,"पीस",False),
+        ("local-food","परीक्षण मध्य प्रदेश की स्थानीय मिट्टी की सजावट","P0-MP-DECOR",55,"पीस",False),
+        ("arts-crafts","परीक्षण बुनाई का बड़ा पैक","P0-LARGE-WEAVE",90,"kg",True),
     ):
         sample_sku, = db.execute("""INSERT INTO marketplace.product_skus
           (catalogue_family_id,sku_code,product_name,category_code,category_group,net_quantity,quantity_unit,product_status)
-          SELECT catalogue_family_id,%s,%s,category_code,category_group,1,'पीस','ACTIVE'
-            FROM marketplace.product_skus WHERE id=%s RETURNING id""",(code,label,sku)).fetchone()
+          SELECT catalogue_family_id,%s,%s,category_code,category_group,1,%s,'ACTIVE'
+            FROM marketplace.product_skus WHERE id=%s RETURNING id""",(code,label,unit,sku)).fetchone()
         db.execute("""INSERT INTO marketplace.product_specifications(product_sku_id,ingredients_or_materials,reviewed_status)
                     VALUES (%s,'Synthetic non-food sample','APPROVED')""",(sample_sku,))
         origin, = db.execute("""INSERT INTO marketplace.origin_claims
@@ -2232,7 +2235,11 @@ def exercise_reviewed_franchise_handoff(db, rpc, secret, fixture, http_port, fro
             "p_note":"Synthetic P0 sample reviewed"},reviewer_token)
         sample_handoff = rpc(approve,dict(activation,p_draft_id=sample_draft,p_listing_id=str(sample_listing),
             p_reviewed_sku_id=str(sample_sku),p_pickup_approval_id=str(pickup)),operator_token)
-        db.execute("INSERT INTO marketplace.franchise_p0_catalogue(division,handoff_id) VALUES (%s,%s)",(division,sample_handoff))
+        if variant:
+            db.execute("""INSERT INTO marketplace.franchise_p0_catalogue_variants(division,handoff_id,position,safety_label)
+              VALUES (%s,%s,1,'बड़े पैक को नमी से बचाएँ।')""",(division,sample_handoff))
+        else:
+            db.execute("INSERT INTO marketplace.franchise_p0_catalogue(division,handoff_id) VALUES (%s,%s)",(division,sample_handoff))
     exercise_franchise_p0(db,rpc,secret,http_port,frontend,p0_handoff,seller,sku,site,approval,seller_token,counter_token,reviewer_token)
 
 
@@ -2533,6 +2540,9 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
     assert all((item["unit_price"] or 0)>0 and item["pickup_site"] and item["net_quantity"]>0 for item in catalogue), catalogue
     assert len({item["sku_code"] for item in catalogue}) == 3
     primary = next(item for item in catalogue if item["handoff_id"] == handoff)
+    alternative, = primary["variants"]
+    assert alternative["sku_code"] == "P0-LARGE-WEAVE" and alternative["unit_price"]>primary["unit_price"]
+    assert alternative["safety_label"] == "बड़े पैक को नमी से बचाएँ।" and primary["safety_label"] == "सूखा रखें।"
     args = {"p_handoff_id":handoff,"p_quantity":1}
     pack = rpc("read_franchise_p0_pack",{"p_handoff_id":handoff},buyer_token)
     def command(token,slot):
@@ -2592,7 +2602,7 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
     if frontend:
         slot_options = rpc("list_my_reviewed_franchise_pickups",args,other_token)
         slot_index = next(i for i,choice in enumerate(slot_options) if choice["pickup_slot_id"] == slots[0])
-        browser_pass("checkout",slotIndex=slot_index,productName=primary["product_name"])
+        browser_pass("checkout",slotIndex=slot_index,productName=primary["product_name"],variant=alternative["handoff_id"])
         order,request = db.execute("""SELECT p0.order_id,submission.request_id FROM marketplace.franchise_p0_orders p0
           JOIN marketplace.franchise_sandbox_pickup_submissions submission ON submission.order_id=p0.order_id
           JOIN marketplace.customer_profiles buyer ON buyer.id=submission.customer_profile_id WHERE buyer.user_id=%s""",
