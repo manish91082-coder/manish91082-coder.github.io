@@ -81,6 +81,8 @@ CREATE TABLE marketplace.gaon_saathi_rental_custody_reviews (
   booking_id uuid PRIMARY KEY REFERENCES marketplace.gaon_saathi_rental_bookings(id),
   approved_by uuid NOT NULL REFERENCES neon_auth."user"(id),
   phase text NOT NULL CHECK (phase IN ('HANDOVER','RETURN')),
+  review_reason text NOT NULL CHECK (review_reason='DISPUTED' OR
+    (review_reason='OVERDUE_HANDOVER' AND phase='HANDOVER')),
   evidence_reference text NOT NULL CHECK (evidence_reference ~ '^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$'),
   reviewed_at timestamptz NOT NULL DEFAULT clock_timestamp()
 );
@@ -391,6 +393,7 @@ BEGIN
                                AND (v_terms->>'due_at')::timestamptz>statement_timestamp(),
                             'handover_in_window',COALESCE(v_effective_start<=statement_timestamp()
                                AND (v_terms->>'due_at')::timestamptz>statement_timestamp(),false),
+                            'handover_overdue',COALESCE((v_terms->>'due_at')::timestamptz<=statement_timestamp(),false),
                             'checks',COALESCE(v_checks,'[]'::jsonb));
 END;
 $$;

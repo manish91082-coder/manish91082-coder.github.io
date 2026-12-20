@@ -14,7 +14,7 @@ assert.equal(gateway.pathname,"/");
 const fixture = JSON.parse(process.env.GRAMSETU_RENTAL_BROWSER_FIXTURE);
 const indiaInput = epoch => new Date(epoch+330*60*1000).toISOString().slice(0,19);
 
-async function open(context, actor, role, routeName) {
+async function open(context, actor, role, routeName, requestId = fixture.request) {
   const page = await context.newPage();
   const allowed = role === "operator" ? ["offer_gaon_saathi_rental","report_gaon_saathi_rental_failure"] :
     ["read_my_gaon_saathi_draft","book_my_gaon_saathi_rental","choose_my_gaon_saathi_rental_recovery"];
@@ -28,7 +28,7 @@ async function open(context, actor, role, routeName) {
     if (name === "session") return route.fulfill({json:{user_id:actor.id,role}});
     assert.ok(allowed.includes(name));
     const args = route.request().postDataJSON();
-    assert.equal(args.p_request_id ?? args.p_draft_id,fixture.request);
+    assert.equal(args.p_request_id ?? args.p_draft_id,requestId);
     const response = await fetch(new URL("rpc/" + name,gateway),{
       method:"POST",headers:{"Content-Profile":"marketplace","Content-Type":"application/json",Authorization:"Bearer "+actor.token},
       body:JSON.stringify(args),redirect:"error",signal:AbortSignal.timeout(10000)
@@ -84,7 +84,7 @@ async function verifyRecovery(context) {
     assert.ok(["support_triage_queue","read_gaon_saathi_rental_custody_dispute","clear_gaon_saathi_rental_custody"].includes(name));
     const args = route.request().postDataJSON();
     if (name !== "support_triage_queue") {
-      assert.ok([fixture.disputedBooking,fixture.handoverBooking].includes(args.p_booking_id));
+      assert.ok([fixture.disputedBooking,fixture.handoverBooking,fixture.overdueBooking].includes(args.p_booking_id));
     }
     const response = await fetch(new URL("rpc/" + name,gateway),{
       method:"POST",headers:{"Content-Profile":"marketplace","Content-Type":"application/json",
@@ -112,6 +112,26 @@ async function verifyRecovery(context) {
   await audit.getByRole("button",{name:"सुपुर्दगी की समीक्षा और बुकिंग रद्द करें"}).press("Enter");
   await expect(audit.getByText("सुपुर्दगी की स्वतंत्र समीक्षा दर्ज हुई। बुकिंग रद्द है।",{exact:true})).toBeVisible();
   console.log("PASS: restored Chromium reviews both handover assessments and closes a disputed booking");
+  const overdueBuyer = await open(context,fixture.buyer,"customer","/workspace/customer/support",fixture.overdueRequest);
+  async function loadOverdueBuyer() {
+    await overdueBuyer.getByLabel("अपना मसौदा कोड").fill(fixture.overdueRequest);
+    await overdueBuyer.getByRole("button",{name:"अपना मसौदा खोलें"}).press("Enter");
+  }
+  await loadOverdueBuyer();
+  await expect(overdueBuyer.locator("[data-rental-status]")).toContainText("स्वतंत्र समीक्षा बाकी है।");
+  await audit.getByLabel("किराये की बुकिंग का कोड").fill(fixture.overdueBooking);
+  await audit.getByRole("button",{name:"सुपुर्दगी या वापसी की जाँच देखें"}).press("Enter");
+  await expect(audit.locator("[data-rental-review-notes]")).toContainText("ग्राहक की सुपुर्दगी जाँच दर्ज नहीं है।");
+  await expect(audit.locator("[data-rental-review-notes]")).toContainText("Synthetic counter ticket only");
+  await audit.getByLabel("उपकरण की स्वतंत्र जाँच का कोड").fill("SYNTHETIC-OVERDUE-CART-AT-CENTRE");
+  await audit.getByLabel("उपकरण सुरक्षित रूप से केंद्र पर है। मैं इस किराये की बुकिंग रद्द करने की पुष्टि करता/करती हूँ।").check();
+  await audit.getByRole("button",{name:"सुपुर्दगी की समीक्षा और बुकिंग रद्द करें"}).press("Enter");
+  await expect(audit.getByText("सुपुर्दगी की स्वतंत्र समीक्षा दर्ज हुई। बुकिंग रद्द है।",{exact:true})).toBeVisible();
+  await overdueBuyer.page().reload();
+  await loadOverdueBuyer();
+  await expect(overdueBuyer.locator("[data-rental-status]")).toContainText("बुकिंग रद्द है।");
+  console.log("PASS: restored Chromium resolves an overdue one-sided handover and reloads the buyer cancellation");
+
 }
 
 async function run() {

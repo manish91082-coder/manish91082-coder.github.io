@@ -115,6 +115,24 @@ BEGIN
 END;
 $$;
 
+CREATE VIEW marketplace.gaon_saathi_rental_custody_review_cases AS
+SELECT booking.id AS booking_id,operator.phase,
+       CASE WHEN buyer.booking_id IS NULL THEN 'OVERDUE_HANDOVER' ELSE 'DISPUTED' END AS review_reason,
+       CASE WHEN choice.choice='REPLACED' THEN failure.replacement_asset ELSE terms.asset_label END AS asset,
+       terms.included_parts AS parts,buyer.condition_note AS buyer_note,operator.condition_note AS operator_note,
+       buyer.confirmed AS buyer_confirmed,operator.confirmed AS operator_confirmed
+  FROM marketplace.gaon_saathi_rental_bookings booking
+  JOIN marketplace.gaon_saathi_rental_terms terms ON terms.id=booking.term_id
+  JOIN marketplace.gaon_saathi_rental_inspections operator ON operator.booking_id=booking.id AND NOT operator.is_buyer
+  LEFT JOIN marketplace.gaon_saathi_rental_inspections buyer ON buyer.booking_id=booking.id
+    AND buyer.phase=operator.phase AND buyer.is_buyer
+  LEFT JOIN marketplace.gaon_saathi_rental_failures failure ON failure.booking_id=booking.id
+  LEFT JOIN marketplace.gaon_saathi_rental_failure_choices choice ON choice.booking_id=booking.id
+ WHERE (buyer.booking_id IS NOT NULL AND NOT (buyer.confirmed AND operator.confirmed))
+    OR (buyer.booking_id IS NULL AND operator.phase='HANDOVER' AND terms.due_at<=statement_timestamp());
+
+REVOKE ALL ON marketplace.gaon_saathi_rental_custody_review_cases FROM PUBLIC,anonymous,authenticated;
+
 CREATE FUNCTION marketplace.read_gaon_saathi_rental_custody_dispute(p_booking_id uuid)
 RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,marketplace,pg_temp
 AS $$
@@ -122,21 +140,14 @@ BEGIN
   IF current_database() !~ '^gramsetu_stock_test_[0-9a-f]{12}$' OR NOT marketplace.has_platform_role('OPERATIONS_ADMIN') THEN
     RAISE EXCEPTION 'gaon_saathi_rental_reviewer_required' USING ERRCODE='42501';
   END IF;
-  RETURN (SELECT jsonb_build_object('booking_id',booking.id,'asset',CASE WHEN choice.choice='REPLACED' THEN failure.replacement_asset ELSE terms.asset_label END,
-    'parts',terms.included_parts,'buyer_note',buyer.condition_note,'operator_note',operator.condition_note,
-    'buyer_confirmed',buyer.confirmed,'operator_confirmed',operator.confirmed,
-    'phase',buyer.phase,'reviewed',review.booking_id IS NOT NULL)
-    FROM marketplace.gaon_saathi_rental_bookings booking
-    JOIN marketplace.gaon_saathi_rental_terms terms ON terms.id=booking.term_id
+  RETURN (SELECT to_jsonb(custody_case) || jsonb_build_object('reviewed',review.booking_id IS NOT NULL)
+    FROM marketplace.gaon_saathi_rental_custody_review_cases custody_case
+    JOIN marketplace.gaon_saathi_rental_bookings booking ON booking.id=custody_case.booking_id
     JOIN marketplace.gaon_saathi_assisted_drafts draft ON draft.id=booking.request_id
-    JOIN marketplace.gaon_saathi_rental_inspections buyer ON buyer.booking_id=booking.id AND buyer.is_buyer
-    JOIN marketplace.gaon_saathi_rental_inspections operator ON operator.booking_id=booking.id
-      AND operator.phase=buyer.phase AND NOT operator.is_buyer
-    LEFT JOIN marketplace.gaon_saathi_rental_failures failure ON failure.booking_id=booking.id
-    LEFT JOIN marketplace.gaon_saathi_rental_failure_choices choice ON choice.booking_id=booking.id
     LEFT JOIN marketplace.gaon_saathi_rental_custody_reviews review ON review.booking_id=booking.id
-    WHERE booking.id=p_booking_id AND auth.uid() NOT IN (draft.customer_user_id,draft.operator_user_id,buyer.actor_user_id,operator.actor_user_id)
-      AND NOT (buyer.confirmed AND operator.confirmed));
+    WHERE booking.id=p_booking_id AND auth.uid() NOT IN (draft.customer_user_id,draft.operator_user_id)
+      AND NOT EXISTS (SELECT 1 FROM marketplace.gaon_saathi_rental_inspections
+        WHERE booking_id=p_booking_id AND actor_user_id=auth.uid()));
 END;
 $$;
 
@@ -148,7 +159,7 @@ DECLARE
   v_booking marketplace.gaon_saathi_rental_bookings;
   v_request marketplace.gaon_saathi_assisted_drafts;
   v_review marketplace.gaon_saathi_rental_custody_reviews;
-  v_phase text;
+  v_case marketplace.gaon_saathi_rental_custody_review_cases;
 BEGIN
   IF current_database() !~ '^gramsetu_stock_test_[0-9a-f]{12}$' THEN
     RAISE EXCEPTION 'gaon_saathi_sandbox_only' USING ERRCODE='42501';
@@ -168,8 +179,7 @@ BEGIN
       OR p_confirmed IS DISTINCT FROM true THEN
     RAISE EXCEPTION 'gaon_saathi_rental_evidence_required' USING ERRCODE='22023';
   END IF;
-  SELECT phase INTO v_phase FROM marketplace.gaon_saathi_rental_inspections
-   WHERE booking_id=p_booking_id GROUP BY phase HAVING count(*)=2 AND NOT bool_and(confirmed);
+  SELECT * INTO v_case FROM marketplace.gaon_saathi_rental_custody_review_cases WHERE booking_id=p_booking_id;
   IF NOT FOUND THEN RAISE EXCEPTION 'gaon_saathi_rental_custody_dispute_required' USING ERRCODE='55000'; END IF;
   SELECT * INTO v_review FROM marketplace.gaon_saathi_rental_custody_reviews WHERE booking_id=p_booking_id;
   IF FOUND THEN
@@ -180,8 +190,8 @@ BEGIN
   UPDATE marketplace.gaon_saathi_rental_units unit SET booking_version=booking_version+1
     FROM marketplace.gaon_saathi_rental_allocations allocation
    WHERE allocation.booking_id=p_booking_id AND unit.id=allocation.unit_id;
-  INSERT INTO marketplace.gaon_saathi_rental_custody_reviews (booking_id,approved_by,phase,evidence_reference)
-  VALUES (p_booking_id,auth.uid(),v_phase,p_evidence_reference);
+  INSERT INTO marketplace.gaon_saathi_rental_custody_reviews (booking_id,approved_by,phase,review_reason,evidence_reference)
+  VALUES (p_booking_id,auth.uid(),v_case.phase,v_case.review_reason,p_evidence_reference);
   RETURN p_booking_id;
 END;
 $$;

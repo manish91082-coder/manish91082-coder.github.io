@@ -101,16 +101,22 @@ function mountRentalCustodyReview(host) {
     const row = await rpc("read_gaon_saathi_rental_custody_dispute",{p_booking_id:id});
     if (!host.isConnected || version !== request) return;
     if (row === null) {
-      status.textContent = "इस बुकिंग पर समीक्षा के लिए सुपुर्दगी या वापसी का विवाद नहीं मिला।";
+      status.textContent = "इस बुकिंग पर समीक्षा के लिए कोई खुला सुपुर्दगी या वापसी मामला नहीं मिला।";
       return;
     }
+    const overdueHandover = row.review_reason === "OVERDUE_HANDOVER";
+    const validBuyerRecord = overdueHandover
+      ? row.phase === "HANDOVER" && row.buyer_note === null && row.buyer_confirmed === null
+      : row.review_reason === "DISPUTED" && typeof row.buyer_note === "string" && typeof row.buyer_confirmed === "boolean";
     if (row.booking_id !== id || typeof row.reviewed !== "boolean" || !["HANDOVER","RETURN"].includes(row.phase) ||
-        ![row.buyer_confirmed,row.operator_confirmed].every(value => typeof value === "boolean") ||
-        ![row.asset,row.parts,row.buyer_note,row.operator_note].every(value => typeof value === "string")) {
-      throw new Error("Invalid rental dispute");
+        !validBuyerRecord || typeof row.operator_confirmed !== "boolean" ||
+        ![row.asset,row.parts,row.operator_note].every(value => typeof value === "string")) {
+      throw new Error("Invalid rental review");
     }
     const confirmation = confirmed => confirmed ? "पुष्टि की" : "असहमति दर्ज की";
-    notes.textContent = `उपकरण ${row.asset} · हिस्से ${row.parts}। ग्राहक ने ${confirmation(row.buyer_confirmed)}: ${row.buyer_note}। केंद्र ने ${confirmation(row.operator_confirmed)}: ${row.operator_note}।`;
+    const buyerRecord = overdueHandover ? "ग्राहक की सुपुर्दगी जाँच दर्ज नहीं है।"
+      : `ग्राहक ने ${confirmation(row.buyer_confirmed)}: ${row.buyer_note}।`;
+    notes.textContent = `उपकरण ${row.asset} · हिस्से ${row.parts}। ${buyerRecord} केंद्र ने ${confirmation(row.operator_confirmed)}: ${row.operator_note}।`;
     decision.querySelector("[data-rental-review-confirmation]").textContent = row.phase === "HANDOVER"
       ? "उपकरण सुरक्षित रूप से केंद्र पर है। मैं इस किराये की बुकिंग रद्द करने की पुष्टि करता/करती हूँ।"
       : "मैंने पुष्टि की कि उपकरण केंद्र पर वापस है और इस्तेमाल के लिए सुरक्षित है।";
@@ -120,6 +126,7 @@ function mountRentalCustodyReview(host) {
     decision.hidden = row.reviewed;
     if (row.reviewed) status.textContent = row.phase === "HANDOVER" ?
       "सुपुर्दगी की स्वतंत्र समीक्षा दर्ज हुई। बुकिंग रद्द है।" : "वापसी की स्वतंत्र समीक्षा दर्ज है।";
+    else if (overdueHandover) status.textContent = "किराये का समय बीत गया है। उपकरण केंद्र पर सुरक्षित मिलने पर ही बुकिंग रद्द करें।";
     else if (row.phase === "HANDOVER") status.textContent = "इस सुपुर्दगी विवाद की पुष्टि से किराये की बुकिंग रद्द होगी।";
   }
 
@@ -170,7 +177,7 @@ export function mountSupportTriageFixture(host) {
       <button class="gs-action" type="button" data-action="support-triage-refresh">कतार फिर लोड करें</button>
       <div class="gs-grid" data-gs-support-queue></div>
       <section data-rental-custody-review hidden>
-        <h4>किराये की विवादित सुपुर्दगी या वापसी की समीक्षा</h4>
+        <h4>किराये की सुपुर्दगी या वापसी की समीक्षा</h4>
         <form data-rental-review-lookup>
           <label>किराये की बुकिंग का कोड <input name="booking" maxlength="36" required></label>
           <button type="submit" class="gs-action">सुपुर्दगी या वापसी की जाँच देखें</button>

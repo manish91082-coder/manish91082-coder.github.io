@@ -88,7 +88,7 @@ export function mountRentalFixture(panel,{isOperator,rpc,run,uuidPattern}) {
     const terms = result?.terms;
     const booking = result?.booking_id;
     const checks = result?.checks;
-    if (!Array.isArray(result?.units) || !Array.isArray(checks) || typeof result.handover_in_window !== "boolean" ||
+    if (!Array.isArray(result?.units) || !Array.isArray(checks) || typeof result.handover_in_window !== "boolean" || typeof result.handover_overdue !== "boolean" ||
         (booking !== null && (!uuidPattern.test(booking) || !terms)) ||
         (terms !== null && (!uuidPattern.test(terms?.id) || typeof terms.can_book !== "boolean" ||
           ![terms.asset,terms.site,terms.parts].every(value => typeof value === "string" && value.trim()) ||
@@ -157,9 +157,14 @@ export function mountRentalFixture(panel,{isOperator,rpc,run,uuidPattern}) {
     inspection.hidden = complete || result.custody_phase === "HANDOVER" || (exception && exception.choice !== "REPLACED") || writtenByMe || (phase === "HANDOVER" && !result.handover_in_window)
       || (!isOperator && !currentChecks.some(check => !check.buyer));
     phaseLabel.textContent = `${phases[phase]} पर उपकरण और हिस्सों की जाँच`;
-    const progress = result.custody_phase === "HANDOVER" ? "सुपुर्दगी विवाद की समीक्षा हुई। बुकिंग रद्द है।" :
+    const progress = result.custody_phase === "HANDOVER" ? "सुपुर्दगी की स्वतंत्र समीक्षा हुई। बुकिंग रद्द है।" :
       exception?.choice === "CANCELLED" ? "बुकिंग रद्द हुई।" :
       result.custody_reviewed ? "वापसी की स्वतंत्र समीक्षा दर्ज है।" : complete ? "दोनों पक्षों ने वापसी की पुष्टि की।" :
+      phase === "HANDOVER" && exception && !exception.choice ? "खराबी पर ग्राहक का फैसला बाकी है।" :
+      phase === "HANDOVER" && currentChecks.length === 1
+        ? result.handover_overdue ? "सुपुर्दगी का समय बीत गया है। केंद्र की जाँच दर्ज है। स्वतंत्र समीक्षा बाकी है।"
+          : "केंद्र की जाँच दर्ज है। ग्राहक की जाँच बाकी है।" :
+      phase === "HANDOVER" && result.handover_overdue ? "सुपुर्दगी का समय बीत गया है। कोई जाँच दर्ज नहीं है।" :
       dispute ? "जाँच में अंतर दर्ज है। समीक्षा बाकी है।" :
       agreed("HANDOVER") ? "दोनों पक्षों ने सुपुर्दगी की पुष्टि की।" : "सुपुर्दगी की पुष्टि बाकी है।";
     status.textContent = `बुकिंग कोड ${booking}। ${progress} इस परीक्षण में किराया या जमा नहीं लिया गया।`;

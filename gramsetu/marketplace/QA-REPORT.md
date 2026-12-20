@@ -1,8 +1,16 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Gaon Saathi overdue handover
+
+If only the centre has recorded a handover check when the return deadline passes, the unit remains unavailable for another rental. The buyer sees that independent review is pending. Operations sees the single centre record and the missing customer check. Only an independent Operations account can confirm physical custody and cancel the reservation with an evidence reference. The original booking and the centre check remain in the record.
+
+The local restore and Chromium regression covers denial before an eligible review, no replacement booking while custody is open, exact review replay, new availability after clearance and buyer cancellation after reload. The original centre inspection remains the only inspection. Hosted and physical acceptance remain open.
+
+The previous build `5e8c80535d6fb9a04ef9c28fdcd0de72b96eeed3` passed 312 Chromium and six WebKit checks. Its exact Preview was READY. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50654163475) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50654163621) · [Image review](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50654163450) · [Vercel](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/HVYQdAoDsXm1QeKYZe9VmsiRapEC)
+
 ### Gaon Saathi rental failure and disputed return
 
-The [disposable recovery workflow](db/proposed/0091_gaon_saathi_rental_recovery.sql) allows customers to accept a matching same-site unit after the planned start and before the first custody inspection. The available window starts at acceptance when the original start has passed. The original booking reference, due time, rate and deposit are retained. Conflicting handover or return assessments are reviewed by independent Operations staff. A verified disputed handover cancellation preserves both assessments and releases the reservation. One-sided overdue handover, recovery after custody begins, actual deposits and refunds, field equivalence and hosted acceptance remain open.
+The [disposable recovery workflow](db/proposed/0091_gaon_saathi_rental_recovery.sql) allows customers to accept a matching same-site unit after the planned start and before the first custody inspection. The available window starts at acceptance when the original start has passed. The original booking reference, due time, rate and deposit are retained. Conflicting handover or return assessments are reviewed by independent Operations staff. A verified disputed handover cancellation preserves both assessments and releases the reservation. An overdue handover with only the centre check stays blocked until independent Operations verifies safe physical custody and confirms cancellation. No customer check is synthesized. Incomplete returns, recovery after custody begins, actual deposits and refunds, field equivalence and hosted acceptance remain open.
 
 Local verification on this change restored 810 synthetic rows across 131 tables. Restored PostgREST preserved the original return deadline, fare and deposit on late replacement, rejected return before settled handover, accepted an exact inspection retry after cancellation, and allowed a later booking only after independent clearance. Chromium confirmed the late replacement after reload and closed both types of dispute. All 12 focused desktop and mobile-emulated Chromium cases passed. The #85 and #90 disposable regressions also passed.
 

@@ -1790,15 +1790,15 @@ def exercise_gaon_saathi_rental(db, rpc, secret, http_port, frontend):
         booking_id = rpc(book,dict(confirmation,p_confirmed=True),token)
         return recovery_request,booking_id,confirmation
 
-    def active_recovery_fixture(token, unit_id):
+    def active_recovery_fixture(token, unit_id, *, overdue=False):
         request,_ = draft(token)
         term,booking = str(uuid4()),str(uuid4())
         db.execute("""INSERT INTO marketplace.gaon_saathi_rental_terms
           (id,request_id,revision,unit_id,site_label,asset_label,included_parts,rated_load_kg,starts_at,due_at,
            rental_minor,deposit_minor)
           SELECT %s,%s,1,id,'Synthetic rental site',asset_label,included_parts,rated_load_kg,
-                 statement_timestamp()-interval '20 minutes',statement_timestamp()+interval '1 hour',4000,12000
-          FROM marketplace.gaon_saathi_rental_units WHERE id=%s""",(term,request,unit_id))
+                 statement_timestamp()-interval '20 minutes',statement_timestamp()+%s::interval,4000,12000
+          FROM marketplace.gaon_saathi_rental_units WHERE id=%s""",(term,request,"-5 minutes" if overdue else "1 hour",unit_id))
         db.execute("INSERT INTO marketplace.gaon_saathi_rental_bookings (id,request_id,term_id) VALUES (%s,%s,%s)",
                    (booking,request,term))
         return request,booking,{"p_request_id":request,"p_term_id":term,"p_rental_minor":4000,"p_deposit_minor":12000}
@@ -1825,6 +1825,36 @@ def exercise_gaon_saathi_rental(db, rpc, secret, http_port, frontend):
     assert rpc(report_failure,{"p_request_id":handover_request,"p_booking_id":handover_booking,
                "p_replacement_unit_id":None,"p_reason":"Synthetic late failure"},operator_token,
                expected_status=500)["message"] == "gaon_saathi_rental_failure_after_custody"
+
+    overdue_asset = str(uuid4())
+    db.execute("""INSERT INTO marketplace.gaon_saathi_rental_units
+      (id,approval_id,site_id,asset_label,included_parts,rated_load_kg,available)
+      VALUES (%s,%s,%s,'GS-OVERDUE-HANDOVER','cart and strap',70,true)""",(overdue_asset,approval,site))
+    overdue_request,overdue_booking,_ = active_recovery_fixture(buyer_token,overdue_asset,overdue=True)
+    overdue_evidence = {"p_booking_id":overdue_booking,"p_evidence_reference":"SYNTHETIC-OVERDUE-CART-AT-CENTRE",
+                        "p_confirmed":True}
+    assert rpc(read_dispute,{"p_booking_id":overdue_booking},ops_token) is None
+    assert rpc(clear_custody,overdue_evidence,ops_token,expected_status=500)["message"] == "gaon_saathi_rental_custody_dispute_required"
+    db.execute("""INSERT INTO marketplace.gaon_saathi_rental_inspections
+      (booking_id,phase,is_buyer,actor_user_id,confirmed,condition_note,recorded_at)
+      VALUES (%s,'HANDOVER',false,%s,true,'Synthetic counter ticket only',statement_timestamp()-interval '10 minutes')""",
+      (overdue_booking,operator))
+    assert rpc(inspect,{"p_request_id":overdue_request,"p_booking_id":overdue_booking,"p_phase":"HANDOVER",
+                        "p_confirmed":True,"p_condition_note":"Synthetic late buyer attempt"},buyer_token,
+               expected_status=500)["message"] == "gaon_saathi_rental_handover_unavailable"
+    overdue_scope = {"p_booking_id":overdue_booking}
+    overdue_case = rpc(read_dispute,overdue_scope,ops_token)
+    assert overdue_case["review_reason"] == "OVERDUE_HANDOVER" and overdue_case["buyer_confirmed"] is None
+    assert overdue_case["operator_note"] == "Synthetic counter ticket only"
+    assert rpc(read_dispute,overdue_scope,operator_token) is None
+    assert rpc(clear_custody,overdue_evidence,operator_token,expected_status=403)["message"] == "gaon_saathi_rental_independent_review_required"
+    assert rpc(clear_custody,dict(overdue_evidence,p_confirmed=False),ops_token,expected_status=400)["code"] == "22023"
+    waiting_request,_ = draft(other_token)
+    pending_offer = dict(next_offer,p_request_id=waiting_request,p_term_id=str(uuid4()),p_unit_id=overdue_asset)
+    assert rpc(offer,pending_offer,operator_token) == pending_offer["p_term_id"]
+    pending_booking = {key:pending_offer[key] for key in ("p_request_id","p_term_id","p_rental_minor","p_deposit_minor")}
+    pending_booking["p_confirmed"] = True
+    assert rpc(book,pending_booking,other_token,expected_status=500)["message"] == "gaon_saathi_rental_equipment_unavailable"
 
     recovery_request,recovery_booking,recovery_confirmation = active_recovery_fixture(buyer_token,original_unit)
     failure = {"p_request_id":recovery_request,"p_booking_id":recovery_booking,
@@ -1860,7 +1890,8 @@ def exercise_gaon_saathi_rental(db, rpc, secret, http_port, frontend):
                    GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
                    GRAMSETU_RENTAL_BROWSER_FIXTURE=json.dumps({
                      "phase":"recovery","request":recovery_request,"booking":recovery_booking,"unit":replacement_unit,
-                     "disputedBooking":past_booking,"handoverBooking":handover_booking,"ops":{"id":str(ops),"token":ops_token},
+                     "disputedBooking":past_booking,"handoverBooking":handover_booking,
+                     "overdueBooking":overdue_booking,"overdueRequest":overdue_request,"ops":{"id":str(ops),"token":ops_token},
                      "buyer":{"id":str(buyer),"token":buyer_token},"operator":{"id":str(operator),"token":operator_token}
                    }))
         env.pop("PGRST_JWT_SECRET",None)
@@ -1870,6 +1901,14 @@ def exercise_gaon_saathi_rental(db, rpc, secret, http_port, frontend):
         assert rpc(choose_recovery,accept_recovery,buyer_token) == recovery_booking
         assert rpc(clear_custody,evidence,ops_token) == past_booking
         assert rpc(clear_custody,handover_evidence,ops_token) == handover_booking
+        assert rpc(clear_custody,overdue_evidence,ops_token) == overdue_booking
+    assert rpc(clear_custody,overdue_evidence,ops_token) == overdue_booking
+    assert rpc(read_dispute,overdue_scope,ops_token)["reviewed"] is True
+    assert rpc(lookup,{"p_request_id":overdue_request},buyer_token)["custody_phase"] == "HANDOVER"
+    assert db.execute("""SELECT review_reason,(SELECT count(*) FROM marketplace.gaon_saathi_rental_inspections
+      WHERE booking_id=review.booking_id) FROM marketplace.gaon_saathi_rental_custody_reviews review
+      WHERE booking_id=%s""",(overdue_booking,)).fetchone() == ("OVERDUE_HANDOVER",1)
+    assert rpc(book,pending_booking,other_token)
     assert rpc(choose_recovery,dict(accept_recovery,p_rental_minor=4100),buyer_token,expected_status=400)["code"] == "22023"
     assert rpc(choose_recovery,accept_recovery,buyer_token) == recovery_booking
     assert rpc(clear_custody,evidence,ops_token) == past_booking
