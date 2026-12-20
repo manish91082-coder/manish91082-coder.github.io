@@ -59,6 +59,7 @@ async function verifyRecovery(context) {
   const recovery = buyer.locator("[data-rental-recovery-choice]");
   await expect(terms).toContainText("GS-RECOVERY-OLD");
   await expect(buyer.locator("[data-rental-recovery-status]")).toContainText("GS-RECOVERY-NEW");
+  await expect(buyer.locator("[data-rental-recovery-status]")).toContainText("वह समय बीत चुका हो तो आपकी पुष्टि से");
   await recovery.getByLabel("आपका फैसला").selectOption("REPLACED");
   const confirmed = recovery.getByLabel("मैंने मूल शर्तें और यह विकल्प देख लिया है।");
   await expect(confirmed).not.toBeChecked();
@@ -82,7 +83,9 @@ async function verifyRecovery(context) {
     if (name === "session") return route.fulfill({json:{user_id:fixture.ops.id,role:"OPERATIONS_ADMIN"}});
     assert.ok(["support_triage_queue","read_gaon_saathi_rental_custody_dispute","clear_gaon_saathi_rental_custody"].includes(name));
     const args = route.request().postDataJSON();
-    if (name !== "support_triage_queue") assert.equal(args.p_booking_id,fixture.disputedBooking);
+    if (name !== "support_triage_queue") {
+      assert.ok([fixture.disputedBooking,fixture.handoverBooking].includes(args.p_booking_id));
+    }
     const response = await fetch(new URL("rpc/" + name,gateway),{
       method:"POST",headers:{"Content-Profile":"marketplace","Content-Type":"application/json",
         Authorization:"Bearer "+fixture.ops.token},
@@ -93,13 +96,22 @@ async function verifyRecovery(context) {
   await ops.goto(new URL("?gs_support_triage=fixture#/workspace/ops/orders",base).href);
   const audit = ops.locator("[data-rental-custody-review]");
   await audit.getByLabel("किराये की बुकिंग का कोड").fill(fixture.disputedBooking);
-  await audit.getByRole("button",{name:"वापसी की जाँच देखें"}).press("Enter");
+  await audit.getByRole("button",{name:"सुपुर्दगी या वापसी की जाँच देखें"}).press("Enter");
   await expect(audit.locator("[data-rental-review-notes]")).toContainText("Synthetic strap missing");
   await audit.getByLabel("उपकरण की स्वतंत्र जाँच का कोड").fill("SYNTHETIC-RENTAL-PARTS-VERIFIED");
   await audit.getByLabel("मैंने पुष्टि की कि उपकरण केंद्र पर वापस है और इस्तेमाल के लिए सुरक्षित है।").check();
   await audit.getByRole("button",{name:"वापसी की समीक्षा दर्ज करें"}).press("Enter");
   await expect(audit.getByText("वापसी की स्वतंत्र समीक्षा दर्ज है।",{exact:true})).toBeVisible();
   console.log("PASS: restored Chromium reviews both rental return records and records independent clearance");
+  await audit.getByLabel("किराये की बुकिंग का कोड").fill(fixture.handoverBooking);
+  await audit.getByRole("button",{name:"सुपुर्दगी या वापसी की जाँच देखें"}).press("Enter");
+  await expect(audit.locator("[data-rental-review-notes]")).toContainText("Synthetic buyer reports missing strap");
+  await expect(audit.getByText("इस सुपुर्दगी विवाद की पुष्टि से किराये की बुकिंग रद्द होगी।")).toBeVisible();
+  await audit.getByLabel("उपकरण की स्वतंत्र जाँच का कोड").fill("SYNTHETIC-NOT-ISSUED");
+  await audit.getByLabel("उपकरण सुरक्षित रूप से केंद्र पर है। मैं इस किराये की बुकिंग रद्द करने की पुष्टि करता/करती हूँ।").check();
+  await audit.getByRole("button",{name:"सुपुर्दगी की समीक्षा और बुकिंग रद्द करें"}).press("Enter");
+  await expect(audit.getByText("सुपुर्दगी की स्वतंत्र समीक्षा दर्ज हुई। बुकिंग रद्द है।",{exact:true})).toBeVisible();
+  console.log("PASS: restored Chromium reviews both handover assessments and closes a disputed booking");
 }
 
 async function run() {

@@ -1790,7 +1790,43 @@ def exercise_gaon_saathi_rental(db, rpc, secret, http_port, frontend):
         booking_id = rpc(book,dict(confirmation,p_confirmed=True),token)
         return recovery_request,booking_id,confirmation
 
-    recovery_request,recovery_booking,recovery_confirmation = reserve_recovery_case(buyer_token,original_unit)
+    def active_recovery_fixture(token, unit_id):
+        request,_ = draft(token)
+        term,booking = str(uuid4()),str(uuid4())
+        db.execute("""INSERT INTO marketplace.gaon_saathi_rental_terms
+          (id,request_id,revision,unit_id,site_label,asset_label,included_parts,rated_load_kg,starts_at,due_at,
+           rental_minor,deposit_minor)
+          SELECT %s,%s,1,id,'Synthetic rental site',asset_label,included_parts,rated_load_kg,
+                 statement_timestamp()-interval '20 minutes',statement_timestamp()+interval '1 hour',4000,12000
+          FROM marketplace.gaon_saathi_rental_units WHERE id=%s""",(term,request,unit_id))
+        db.execute("INSERT INTO marketplace.gaon_saathi_rental_bookings (id,request_id,term_id) VALUES (%s,%s,%s)",
+                   (booking,request,term))
+        return request,booking,{"p_request_id":request,"p_term_id":term,"p_rental_minor":4000,"p_deposit_minor":12000}
+
+    dispute_asset = str(uuid4())
+    db.execute("""INSERT INTO marketplace.gaon_saathi_rental_units
+      (id,approval_id,site_id,asset_label,included_parts,rated_load_kg,available)
+      VALUES (%s,%s,%s,'GS-HANDOVER-DISPUTE','cart and strap',70,true)""",(dispute_asset,approval,site))
+    handover_request,handover_booking,_ = active_recovery_fixture(buyer_token,dispute_asset)
+    handover_disputed = {"p_request_id":handover_request,"p_booking_id":handover_booking,"p_phase":"HANDOVER",
+                         "p_condition_note":"Synthetic counter saw both parts", "p_confirmed":True}
+    handover_evidence = {"p_booking_id":handover_booking,"p_evidence_reference":"SYNTHETIC-NOT-ISSUED",
+                         "p_confirmed":True}
+    assert rpc(inspect,handover_disputed,operator_token) == handover_booking
+    assert rpc(clear_custody,handover_evidence,ops_token,expected_status=500)["message"] == \
+        "gaon_saathi_rental_custody_dispute_required"
+    assert rpc(inspect,dict(handover_disputed,p_confirmed=False,
+                           p_condition_note="Synthetic buyer reports missing strap"),buyer_token) == handover_booking
+    handover_review = rpc(read_dispute,{"p_booking_id":handover_booking},ops_token)
+    assert handover_review["phase"] == "HANDOVER"
+    assert handover_review["operator_confirmed"] is True and handover_review["buyer_confirmed"] is False
+    assert rpc(inspect,dict(handover_disputed,p_phase="RETURN"),operator_token,
+               expected_status=500)["message"] == "gaon_saathi_rental_inspection_sequence"
+    assert rpc(report_failure,{"p_request_id":handover_request,"p_booking_id":handover_booking,
+               "p_replacement_unit_id":None,"p_reason":"Synthetic late failure"},operator_token,
+               expected_status=500)["message"] == "gaon_saathi_rental_failure_after_custody"
+
+    recovery_request,recovery_booking,recovery_confirmation = active_recovery_fixture(buyer_token,original_unit)
     failure = {"p_request_id":recovery_request,"p_booking_id":recovery_booking,
                "p_replacement_unit_id":replacement_unit,"p_reason":"Synthetic axle fault"}
     accept_recovery = {**{key:failure[key] for key in ("p_request_id","p_booking_id","p_replacement_unit_id")},
@@ -1824,7 +1860,7 @@ def exercise_gaon_saathi_rental(db, rpc, secret, http_port, frontend):
                    GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
                    GRAMSETU_RENTAL_BROWSER_FIXTURE=json.dumps({
                      "phase":"recovery","request":recovery_request,"booking":recovery_booking,"unit":replacement_unit,
-                     "disputedBooking":past_booking,"ops":{"id":str(ops),"token":ops_token},
+                     "disputedBooking":past_booking,"handoverBooking":handover_booking,"ops":{"id":str(ops),"token":ops_token},
                      "buyer":{"id":str(buyer),"token":buyer_token},"operator":{"id":str(operator),"token":operator_token}
                    }))
         env.pop("PGRST_JWT_SECRET",None)
@@ -1833,12 +1869,27 @@ def exercise_gaon_saathi_rental(db, rpc, secret, http_port, frontend):
         assert rpc(report_failure,failure,operator_token) == recovery_booking
         assert rpc(choose_recovery,accept_recovery,buyer_token) == recovery_booking
         assert rpc(clear_custody,evidence,ops_token) == past_booking
+        assert rpc(clear_custody,handover_evidence,ops_token) == handover_booking
     assert rpc(choose_recovery,dict(accept_recovery,p_rental_minor=4100),buyer_token,expected_status=400)["code"] == "22023"
     assert rpc(choose_recovery,accept_recovery,buyer_token) == recovery_booking
     assert rpc(clear_custody,evidence,ops_token) == past_booking
+    assert rpc(clear_custody,handover_evidence,ops_token) == handover_booking
+    assert rpc(lookup,{"p_request_id":handover_request},buyer_token)["custody_phase"] == "HANDOVER"
+    assert db.execute("SELECT count(*) FROM marketplace.gaon_saathi_rental_allocations WHERE booking_id=%s",
+                      (handover_booking,)).fetchone() == (0,)
+    assert rpc(inspect,dict(handover_disputed,p_phase="RETURN"),operator_token,expected_status=403)["code"] == "42501"
+    assert rpc(inspect,handover_disputed,operator_token) == handover_booking
+    assert reserve_recovery_case(other_token,dispute_asset)[1]
     restored_terms = rpc(lookup,{"p_request_id":recovery_request},buyer_token)
     assert restored_terms["terms"]["asset"] == "GS-RECOVERY-NEW" and restored_terms["booking_id"] == recovery_booking
     assert restored_terms["terms"]["rental_minor"] == 4000 and restored_terms["terms"]["deposit_minor"] == 12000
+    assert datetime.fromisoformat(restored_terms["effective_start"]) > datetime.fromisoformat(restored_terms["terms"]["starts_at"])
+    assert db.execute("""SELECT allocation.starts_at=decision.selected_at,allocation.due_at=terms.due_at
+        FROM marketplace.gaon_saathi_rental_allocations allocation
+        JOIN marketplace.gaon_saathi_rental_failure_choices decision USING (booking_id)
+        JOIN marketplace.gaon_saathi_rental_bookings booking ON booking.id=allocation.booking_id
+        JOIN marketplace.gaon_saathi_rental_terms terms ON terms.id=booking.term_id WHERE booking.id=%s""",
+        (recovery_booking,)).fetchone() == (True,True)
     assert rpc(book,dict(recovery_confirmation,p_confirmed=True),buyer_token) == recovery_booking
     assert db.execute("""SELECT terms.unit_id,allocation.unit_id FROM marketplace.gaon_saathi_rental_bookings booking
        JOIN marketplace.gaon_saathi_rental_terms terms ON terms.id=booking.term_id
@@ -1862,7 +1913,7 @@ def exercise_gaon_saathi_rental(db, rpc, secret, http_port, frontend):
     assert db.execute("SELECT count(*) FROM marketplace.gaon_saathi_rental_allocations WHERE booking_id=%s",
                       (stale_booking,)).fetchone() == (0,)
     assert db.execute(commercial_counts).fetchone() == before
-    print("PASS: restored rental fault preserves booking lineage, rejects stale replacement, and permits no-charge cancellation and reviewed custody release")
+    print("PASS: restored rental preserves booked due time and amounts after-start, and independently closes disputed handover custody")
 
 
 

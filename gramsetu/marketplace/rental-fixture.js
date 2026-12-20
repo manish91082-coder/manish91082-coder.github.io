@@ -102,6 +102,8 @@ export function mountRentalFixture(panel,{isOperator,rpc,run,uuidPattern}) {
     }
     if (!Array.isArray(result.recovery_units) || typeof result.can_report_failure !== "boolean" ||
         typeof result.custody_reviewed !== "boolean" ||
+        ![null,"HANDOVER","RETURN"].includes(result.custody_phase) ||
+        (result.effective_start !== null && !Number.isFinite(Date.parse(result.effective_start))) ||
         result.recovery_units.some(unit => !uuidPattern.test(unit?.id) || typeof unit.asset_label !== "string")) {
       throw new Error("Invalid rental recovery details");
     }
@@ -129,10 +131,14 @@ export function mountRentalFixture(panel,{isOperator,rpc,run,uuidPattern}) {
       failure.hidden = false;
     }
     if (exception) {
-      const alternative = exception.replacement_asset ? ` विकल्प ${exception.replacement_asset}। किराया, जमा और समय वही हैं।` : "";
+      const alternative = exception.replacement_asset ? ` विकल्प ${exception.replacement_asset}। किराया, जमा और लौटाने का समय वही हैं।` : "";
+      const shorter = result.effective_start && Date.parse(result.effective_start)>Date.parse(terms.starts_at)
+        ? ` विकल्प ${time.format(new Date(result.effective_start))} से लागू है।`
+        : exception.replacement_asset && !exception.choice
+          ? " विकल्प मूल सुपुर्दगी के समय से, या वह समय बीत चुका हो तो आपकी पुष्टि से, मूल वापसी समय तक लागू होगा।" : "";
       const decision = exception.choice === "REPLACED" ? "विकल्प की मंज़ूरी दर्ज है।" :
         exception.choice === "CANCELLED" ? "बुकिंग रद्द हुई।" : "ग्राहक का फैसला बाकी है।";
-      recoveryStatus.textContent = `खराबी · ${exception.reason}।${alternative} ${decision}`;
+      recoveryStatus.textContent = `खराबी · ${exception.reason}।${alternative}${shorter} ${decision}`;
       if (!isOperator && exception.choice === null) {
         recovery.elements.choice.querySelector('[value="REPLACED"]').disabled =
           !exception.can_replace;
@@ -148,10 +154,11 @@ export function mountRentalFixture(panel,{isOperator,rpc,run,uuidPattern}) {
     const complete = agreed("RETURN");
     const currentChecks = checks.filter(check => check.phase === phase);
     const writtenByMe = currentChecks.some(check => check.buyer === !isOperator);
-    inspection.hidden = complete || (exception && exception.choice !== "REPLACED") || writtenByMe || (phase === "HANDOVER" && !result.handover_in_window)
+    inspection.hidden = complete || result.custody_phase === "HANDOVER" || (exception && exception.choice !== "REPLACED") || writtenByMe || (phase === "HANDOVER" && !result.handover_in_window)
       || (!isOperator && !currentChecks.some(check => !check.buyer));
     phaseLabel.textContent = `${phases[phase]} पर उपकरण और हिस्सों की जाँच`;
-    const progress = exception?.choice === "CANCELLED" ? "बुकिंग रद्द हुई।" :
+    const progress = result.custody_phase === "HANDOVER" ? "सुपुर्दगी विवाद की समीक्षा हुई। बुकिंग रद्द है।" :
+      exception?.choice === "CANCELLED" ? "बुकिंग रद्द हुई।" :
       result.custody_reviewed ? "वापसी की स्वतंत्र समीक्षा दर्ज है।" : complete ? "दोनों पक्षों ने वापसी की पुष्टि की।" :
       dispute ? "जाँच में अंतर दर्ज है। समीक्षा बाकी है।" :
       agreed("HANDOVER") ? "दोनों पक्षों ने सुपुर्दगी की पुष्टि की।" : "सुपुर्दगी की पुष्टि बाकी है।";
