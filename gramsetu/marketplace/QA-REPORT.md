@@ -1,3 +1,13 @@
+## Post-v2.2 Phase 2 contracts
+
+Pinned disposable PostgreSQL 17.12 passed both Phase 2 contracts using synthetic roles and a schema reserved for the test. Rule #90 checked full destination, changed fee, wrong buyer, packed order and two simultaneous moves competing for one slot. The loser kept the original slot and fee; the winner released capacity once. A stale retry changed nothing. Rule #85 checked direct seller reads before and after quoting, seller impersonation denial, an uninvited fourth quote, and buyer-scoped comparison. These fixtures do not change the application's booking or quote data model. City pickup hold replacement and the wholesale RFQ API remain integration gaps. [Contract tests](../../scripts/test_gramsetu_phase2_contracts.py)
+
+On the protected branch alias mapped to `a26e990`, the warm browser initially rendered the older five-item mobile navigation. A hard reload of the visible browser tab restored the four current task shortcuts and staging login form. Use the current UI marker before collecting reviewer reload results. The observed cache mismatch does not establish the cause of the intermittent authenticated `AUTH_REQUIRED`.
+
+Neon PostgreSQL endpoint logs contain no match for hosted M6 request `dfae59c9-31cb-450d-bda5-dac91601f4fa`. The existing private report was acknowledged without a ticket number. Access to the provider-side Data API trace is still required.
+
+---
+
 ## Post-v2.2 Phase 1
 
 Loopback desktop and mobile-emulated Chromium passed 18 targeted cases. They cover rule #67 at 320 px and desktop, the 47 route/control inventory, reviewer access states, offline reload and Gaon Saathi focus. Rule #67 has distinct home and persistent navigation, with the catalogue and existing task routes still reachable. Field acceptance remains open.

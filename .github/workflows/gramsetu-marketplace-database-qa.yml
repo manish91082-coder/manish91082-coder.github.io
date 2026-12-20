@@ -16,6 +16,7 @@ on:
       - "gramsetu/marketplace/pickup-operations-fixture.js"
       - "gramsetu/marketplace/fixture-api.js"
       - "scripts/test_gramsetu_stock_reservations.py"
+      - "scripts/test_gramsetu_phase2_contracts.py"
       - "scripts/gramsetu_registration_fixture.py"
       - "scripts/verify_gramsetu_database_restore.py"
       - "scripts/render_gramsetu_recovery_summary.py"
@@ -114,6 +115,10 @@ jobs:
           docker image inspect --format '{{index .RepoDigests 0}}' "$POSTGRES_IMAGE"
           docker exec "$source_container" psql -h /socket -U gramsetu_test -d postgres -Atc 'SHOW server_version'
           python scripts/test_gramsetu_stock_reservations.py --socket-dir "$source_socket" --port 5432 --database-name "$database"
+
+          phase2_database="gramsetu_phase2_test_$(python -c 'from uuid import uuid4; print(uuid4().hex[:12])')"
+          docker exec "$source_container" createdb -h /socket -U gramsetu_test "$phase2_database"
+          python scripts/test_gramsetu_phase2_contracts.py --socket-dir "$source_socket" --database-name "$phase2_database"
 
           monotonic_ms() {
             python -c 'from time import monotonic_ns; print(monotonic_ns() // 1_000_000)'
