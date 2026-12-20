@@ -1,5 +1,15 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Easy Mode and shared customer state
+
+The source-browser test opens `#/easy` from Setu Market using the keyboard. It covers the four Hindi tasks, focus on each task heading, previous/next, reload, browser Back and return to normal home. Desktop and 320px Chromium verify identical saved-cart data, price and availability labels, and checkout eligibility before and after switching. The same catalogue, Producer application, customer Orders and Help routes serve both entries. Actual-device assistive-technology and Hindi field walkthrough remain open.
+
+### Reviewer idle reload on 591073b
+
+The existing staging VERIFIER tab remained signed in on the Vercel branch alias mapped to `591073bd25879312f2f9536c590cc1a7449b16ba`. The settled queue showed the existing SUBMITTED Producer intake after the idle reload at 18:52:00 UTC and two subsequent reloads at 18:52:13 and 18:52:14 UTC on 20 December 2026. The read-only check retained the signed-in session and the existing SUBMITTED state. Natural expiry and recovery remain open.
+
+The dedicated M6 Data API control plane reports active. An exact request-ID search and a narrowly scoped Neon mail search found no accessible ticket thread. The existing private report still requires a provider-side trace for the recorded authenticated HTTP 500.
+
 ### P0 village-to-city evidence
 
 | Surface | Evidence |
@@ -11,7 +21,7 @@
 | Database rules | The disposable test checks duplicate submission, concurrent claim on one last unit, stale pack rejection, one release after unpaid cancellation or decline, pre-handover receipt denial, wrong-account denial and zero role grants to new applicants. Chromium clicks the cancellation and decline actions and reloads their resulting states. |
 | Protected Vercel and production | Compare deployment SHA and served files in the protected Preview. That environment does not contain the required city-order RPCs. Hosted login for the new test buyer, hosted order persistence, full Easy Mode acceptance, physical Android/iOS and field acceptance remain open. No production data, payment or publishing was part of the disposable test. |
 
-The existing Marketplace Database QA workflow runs the browser journey and real loopback PostgREST against a disposable PostgreSQL restore. See `scripts/test_gramsetu_marketplace_http.py` and `e2e/franchise-p0-restore.cjs` for the assertions. The GitHub Actions runs attached to the candidate commit carry its exact-SHA evidence. The protected reviewer baseline at `56317fa` recovered the existing queue after a hard reload and two ordinary reloads. Natural expiry and fresh email OTP remain separate acceptance checks.
+The existing Marketplace Database QA workflow runs the browser journey and real loopback PostgREST against a disposable PostgreSQL restore. See `scripts/test_gramsetu_marketplace_http.py` and `e2e/franchise-p0-restore.cjs` for the assertions. Exact `591073b` evidence includes [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50664157644) with 314 Chromium and six WebKit passes, [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50664157653) with restored PostgreSQL and disposable Chrome journeys, and [Image QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50664157640). The protected reviewer baseline at `56317fa` recovered the existing queue after a hard reload and two ordinary reloads. Natural expiry and fresh email OTP remain separate acceptance checks.
 
 ### Reviewer cold reload and idle recovery
 

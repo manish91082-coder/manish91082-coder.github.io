@@ -133,15 +133,40 @@ function catalogueResults(rows,routePath,params,pageSize=48){
 }
 function districtOptions(){return `<option value="">जिला चुनें</option>${S.districts.map(d=>`<option value="${esc(d)}" ${d===S.district?"selected":""}>${esc(d)}</option>`).join("")}`}
 function notice(t){return `<div class="notice-panel"><strong>महत्वपूर्ण:</strong> ${t}</div>`}
+const homeTasks = [
+ {id:"shop",route:"browse/village-origin",icon:"🛍",label:"सामान लो",description:"गाँव के उत्पाद और उनके विवरण देखें।"},
+ {id:"sell",route:"apply/producer",icon:"🌾",label:"अपना सामान बेचो",description:"अपना उत्पाद जोड़ने के लिए उत्पादक आवेदन खोलें।"},
+ {id:"orders",route:"workspace/customer/orders",icon:"▤",label:"मेरा ऑर्डर",description:"अपने ऑर्डर और उनकी स्थिति देखें।"},
+ {id:"help",route:"help",icon:"?",label:"मदद चाहिए",description:"जानें कि मदद और शिकायत का रास्ता कहाँ है।"}
+];
+
+function easyMode(params){
+ const requested=params.get("task");
+ const current=homeTasks.findIndex(task=>task.id===requested);
+ const index=Math.max(0,current);
+ const task=homeTasks[index],previous=homeTasks[index-1],next=homeTasks[index+1];
+ const step=entry=>"easy?task="+entry.id;
+ return `<div class="page-shell">
+  <section class="gs-card" data-easy-mode aria-labelledby="easy-task-title">
+   <p class="eyebrow">आसान मोड · काम और सेवा</p>
+   <p>काम ${index+1} / ${homeTasks.length}</p>
+   <h1 id="easy-task-title" tabindex="-1">${task.label}</h1>
+   <p>${task.description}</p>
+   <div class="hero-actions">${nav(task.route,"यह काम खोलें","primary-button")}</div>
+   <nav class="hero-actions" aria-label="आसान मोड में चलें">
+    ${previous?nav(step(previous),"पिछला काम","secondary-button"):nav("","वापस सामान्य होम","secondary-button")}
+    ${next?nav(step(next),"अगला काम","secondary-button"):nav("","सामान्य होम पर लौटें","secondary-button")}
+   </nav>
+  </section>
+ </div>`;
+}
+
 function home(){
  const c=counts(),cats=S.cats.filter(x=>x.id!=="women"&&x.id!=="services");
  const homeSamples=productRecords().filter(p=>p.id!=="MP-0030").slice(0,6);
  return `<section class="hero hero-compact"><div class="hero-copy"><span class="hero-kicker">मध्य प्रदेश · अपने लोग · अपनी पहचान</span><h1>अपने प्रदेश की चीज़ें,<br><em>अपने लोगों के नाम।</em></h1><p class="hero-lead">गाँव की उपज, प्रदेश के खास स्वाद और स्थानीय कारीगरी। उत्पाद, स्रोत और जगह की जानकारी एक ही जगह खोजें।</p><nav class="hero-actions home-task-actions" aria-label="होम के बड़े काम">
- <a class="primary-button" href="#/browse/village-origin"><span aria-hidden="true">🛍</span> सामान लो</a>
- <a class="secondary-button" href="#/apply/producer"><span aria-hidden="true">🌾</span> अपना सामान बेचो</a>
- <a class="secondary-button" href="#/workspace/customer/orders"><span aria-hidden="true">▤</span> मेरा ऑर्डर</a>
- <a class="secondary-button" href="#/help"><span aria-hidden="true">?</span> मदद चाहिए</a>
- </nav><div class="hero-meta"><span><i>✓</i> स्रोत जानकारी</span><span><i>⌖</i> जगह की पहचान</span><span><i>🎙</i> बोलकर खोजें</span></div></div>
+ ${homeTasks.map(({route,icon,label},index)=>nav(route,`<span aria-hidden="true">${icon}</span> ${label}`,index===0?"primary-button":"secondary-button")).join("")}
+ </nav><div class="hero-meta">${nav("easy","आसान मोड खोलें","hero-easy-link")}<span><i>✓</i> स्रोत जानकारी</span><span><i>⌖</i> जगह की पहचान</span><span><i>🎙</i> बोलकर खोजें</span></div></div>
  <div class="marketplace-photo-stage" data-gs-home-photo-stage><div class="gs-photo-stage-placeholder"><div class="gs-stage-index"><span>01 / 02 / 03</span><b>MP · INDIA</b></div><div><p>एक प्रदेश · तीन पहचान</p><h3>उपज, स्वाद और शिल्प।</h3><small>सटीक उत्पाद संदर्भ और स्रोत की पारदर्शिता के साथ खोजें।</small></div><div class="gs-stage-loading" aria-hidden="true"><i></i><i></i><i></i></div><small class="gs-stage-footnote">उत्पाद चित्र संग्रह</small></div></div></section>
  <div class="trust-strip"><div class="trust-item"><span class="trust-icon">01</span><span><b>उत्पादक पहचान</b><small>जाँच के बाद ही verified</small></span></div><div class="trust-item"><span class="trust-icon">02</span><span><b>स्थान और उत्पत्ति</b><small>स्रोत व locality अलग-अलग</small></span></div><div class="trust-item"><span class="trust-icon">03</span><span><b>उत्पाद विवरण</b><small>वस्तु, पैक और सामग्री</small></span></div><div class="trust-item"><span class="trust-icon">04</span><span><b>सेवा उपलब्धता</b><small>क्षेत्र की पुष्टि के बाद</small></span></div></div>
  <section class="division-section"><div class="section-inner"><div class="section-head-row"><div><p class="section-kicker">तीन अलग पहचान · एक GramSetu</p><h2 class="section-title">आप क्या ढूँढ रहे हैं?</h2><p class="section-intro">एक साझा catalogue, हर product की सही category, locality और evidence state के साथ।</p></div><a class="secondary-button" href="#/districts">जिला चुनें →</a></div>
@@ -425,7 +450,8 @@ function catalogueRecoveryPage(){
 }
 function render(){
  const r=route(),p=r.path;let c="";
- if(S.catalogueError && !S.records.length && p!=="/help")c=catalogueRecoveryPage();
+ if(p==="/easy")c=easyMode(r.params);
+ else if(S.catalogueError && !S.records.length && p!=="/help")c=catalogueRecoveryPage();
  else if(p==="/")c=home();
  else if(p.startsWith("/browse/"))c=browse(r);
  else if(p==="/search")c=searchPage(r);
@@ -501,7 +527,10 @@ function init(){
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"||e.key==="/"&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)){e.preventDefault();$("global-search")?.focus()}
   if(e.altKey&&["1","2","3","4","5"].includes(e.key)){e.preventDefault();go(({"1":"","2":"browse/village-origin","3":"browse/local-food","4":"browse/arts-crafts","5":"workspaces"})[e.key])}
  });
- window.addEventListener("hashchange",render);
+ window.addEventListener("hashchange",()=>{
+  render();
+  root.querySelector("#easy-task-title")?.focus();
+ });
  fetch("./catalogue-v0.5.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("catalogue "+r.status);return r.json()}).then(d=>{
   S.catalogueError=null;
   if(!Array.isArray(d.records)||d.records.length!==1197||d.categories?.length!==16||d.district_directory?.length!==55)throw new Error("catalogue integrity");

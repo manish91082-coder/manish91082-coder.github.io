@@ -570,6 +570,64 @@ test("P0 home links and persistent shortcuts click through on desktop and mobile
   await expect(page.locator("[data-gs-assisted-request]")).toBeVisible();
 });
 
+test("Easy Mode shows one task and shares the normal catalogue, cart and checkout gates", async ({ page }, testInfo) => {
+  if (testInfo.project.name === "mobile-chromium") await page.setViewportSize({width:320,height:740});
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/product/MP-0001"; });
+  await page.locator('[data-gs-action="cart-add-reference"]').click();
+  await page.getByRole("navigation",{name:"मुख्य काम",exact:true}).getByRole("link",{name:"मेरा थैला"}).click();
+  const cart = page.getByTestId("customer-cart");
+  const savedLine = cart.locator('[data-cart-line][data-product-id="MP-0001"]');
+  await expect(savedLine).toBeVisible();
+  const before = await page.evaluate(() => sessionStorage.getItem("gramsetu.cart-preview.v1"));
+  expect(before).toContain("MP-0001");
+  const orderGates = await cart.locator(".gs-cart-gates").innerText();
+  const savedPrice = await savedLine.locator(".gs-cart-status-grid").innerText();
+
+  const shortcuts = page.getByRole("navigation",{name:"मुख्य काम",exact:true});
+  await shortcuts.getByRole("link",{name:"शुरुआत",exact:true}).click();
+  await expect(page.getByRole("navigation",{name:"होम के बड़े काम"}).getByRole("link")).toHaveCount(4);
+  await expect(page.locator(".home-product-discovery .product-card").first()).toBeVisible();
+  await page.getByRole("link",{name:"आसान मोड खोलें"}).press("Enter");
+
+  const easy = page.locator("[data-easy-mode]");
+  const heading = easy.getByRole("heading",{level:1});
+  const action = easy.getByRole("link",{name:"यह काम खोलें"});
+  const next = easy.getByRole("link",{name:"अगला काम"});
+  const previous = easy.getByRole("link",{name:"पिछला काम"});
+  const tasks = [
+    ["सामान लो","#/browse/village-origin"],
+    ["अपना सामान बेचो","#/apply/producer"],
+    ["मेरा ऑर्डर","#/workspace/customer/orders"],
+    ["मदद चाहिए","#/help"]
+  ];
+  for (const [i,[label,route]] of tasks.entries()) {
+    await expect(heading).toHaveText(label);
+    await expect(heading).toBeFocused();
+    await expect(action).toHaveCount(1);
+    await expect(action).toHaveAttribute("href",route);
+    await expect(shortcuts.getByRole("link")).toHaveCount(4);
+    await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth)).toBeLessThanOrEqual(1);
+    if (i < tasks.length-1) await next.press("Enter");
+  }
+  await page.reload();
+  await expect(heading).toHaveText("मदद चाहिए");
+  await previous.press("Enter");
+  await expect(heading).toHaveText("मेरा ऑर्डर");
+  await page.goBack();
+  await expect(heading).toHaveText("मदद चाहिए");
+  await easy.getByRole("link",{name:"सामान्य होम पर लौटें"}).click();
+  await page.getByRole("link",{name:"आसान मोड खोलें"}).click();
+  await action.click();
+  await expect(page).toHaveURL(/#\/browse\/village-origin$/);
+  await expect(page.locator(".product-card").first()).toBeVisible();
+
+  await shortcuts.getByRole("link",{name:"मेरा थैला"}).click();
+  await expect.poll(()=>savedLine.locator(".gs-cart-status-grid").innerText()).toBe(savedPrice);
+  await expect.poll(()=>cart.locator(".gs-cart-gates").innerText()).toBe(orderGates);
+  expect(await page.evaluate(() => sessionStorage.getItem("gramsetu.cart-preview.v1"))).toEqual(before);
+});
+
 test("AI assistance, help, policy and verification pages render", async ({ page }) => {
   await openApp(page);
 

@@ -4,9 +4,15 @@ The v2.2 scope extends the specialist image and marketplace staging work into a 
 
 Reconciled baseline: draft [PR #47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) at `31e8070e4020a15d93f54d708ed1894b3b28f6c7`, main at `1839676b3c22fd730c07df63256f8748e64b4bed`. Exact-head [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874841) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874834) succeeded. [Vercel Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/7PndjpSXJVqKh9CTSkAKcs4WogCQ) was READY for that SHA. These checks establish the prior baseline. Subsequent changes require verification against the new build.
 
+### Optional Easy Mode checkpoint
+
+Rule #107 has one Hindi task per guide screen with explicit previous and next links. The regular home still has four primary actions, catalogue and persistent shortcuts. The guide opens the same catalogue, application, orders and help routes. Browser tests compare the cart, commercial status and checkout gates across navigation. Readability and assistive-technology field acceptance remain open. [Evidence](marketplace/QA-REPORT.md#easy-mode-and-shared-customer-state)
+
 ### P0 village-to-city checkpoint
 
 P0 uses the current Setu Market app and preserves the two-direction v2.2 Goal. Three exact synthetic SKU samples and pickup eligibility come from disposable PostgREST. The city journey keeps an approval-pending order, seller decision, reserved stock, assigned counter handover and the buyer's own test receipt. Application acknowledgments, seller agreement and buyer terms use versioned synthetic records. Pending applicants receive zero work or platform grants. [P0 test boundaries and evidence](marketplace/QA-REPORT.md#p0-village-to-city-evidence)
+
+On `591073b`, the same signed-in VERIFIER profile rendered the existing SUBMITTED queue entry after the idle reload and two subsequent reloads. The observed session stayed valid. Natural expiry and recovery from a fresh denial remain unverified. [Reviewer evidence](marketplace/QA-REPORT.md#reviewer-idle-reload-on-591073b)
 
 Protected hosted checkout remains open. The audited staging API has registration and reviewer support. The reviewed pickup submission, order listing and staff pickup RPCs required by P0 are absent. The proposed P0 SQL and browser fixtures are limited to disposable PostgreSQL and loopback. The live GitHub Pages publishing source is main at the repository root. A browsable Preview and passing disposable orders do not establish hosted transaction readiness. Keep draft PR #47 and `production_ready=false` pending evidence from an approved protected hosted test backend.
 

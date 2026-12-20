@@ -1,9 +1,16 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.215",
+  "status_version": "0.5.216",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
     "active_milestone": "M8 synthetic read load baseline and rollback rehearsal; M7 authenticated operations pending; M6 staging acceptance pending; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
+    "easy_mode": {
+      "approved_rule": 107,
+      "route": "#/easy",
+      "status": "SOURCE_BROWSER_SHARED_CATALOGUE_CART_AND_CHECKOUT_GATES",
+      "field_acceptance": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#easy-mode-and-shared-customer-state"
+    },
     "village_to_city_p0": {
       "priority": "Village-to-city P0 within the existing v2.2 Goal",
       "scope": "Disposable PostgreSQL and Chromium through loopback; protected Preview for exact build smoke",
@@ -14,6 +21,10 @@
       ],
       "production_ready": false,
       "hosted_city_order_acceptance": false,
+      "verified_disposable_sha": "591073bd25879312f2f9536c590cc1a7449b16ba",
+      "verified_browser_run": 50664157644,
+      "verified_database_run": 50664157653,
+      "verified_image_run": 50664157640,
       "qa": "gramsetu/marketplace/QA-REPORT.md#p0-village-to-city-evidence",
       "next": "Verify the build against exact branch CI and deployed assets; establish a dedicated protected hosted test database and controlled test identities before any hosted order claim"
     },
@@ -29,6 +40,9 @@
       "reviewer_idle_baseline_result": "QUEUE_AUTH_DENIAL_THEN_SAME_SESSION_MANUAL_REFRESH_RECOVERY",
       "reviewer_revalidation": "FRESH_SESSION_COOKIE_CACHE_BYPASS_WITH_REDACTED_QUEUE_DIAGNOSTIC",
       "reviewer_sign_out_persisted": true,
+      "reviewer_idle_repeat_sha": "591073bd25879312f2f9536c590cc1a7449b16ba",
+      "reviewer_idle_repeat_result": "EXISTING_SUBMITTED_VISIBLE_AFTER_IDLE_AND_TWO_RELOADS",
+      "reviewer_natural_expiry_verified": false,
       "open_rule_ids": [85, 90],
       "m6_hosted_data_api": "BLOCKED_PROVIDER_TRACE_REQUIRED"
     },
