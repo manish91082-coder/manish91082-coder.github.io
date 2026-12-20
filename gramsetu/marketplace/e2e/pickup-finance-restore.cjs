@@ -36,6 +36,8 @@ async function verify(browser, width) {
       assert.equal(route.request().method(), "POST");
       const args = route.request().postDataJSON();
       if (rpc === history) assert.deepEqual(args, { p_order_id: order, p_limit: 10 });
+      const result = [rpc, null, args.p_direction ?? null];
+      results.push(result);
       const response = await fetch(new URL("rpc/" + rpc, gateway), {
         method: "POST",
         headers: {
@@ -46,7 +48,7 @@ async function verify(browser, width) {
         redirect: "error",
         signal: AbortSignal.timeout(10000),
       });
-      results.push([rpc, response.status, args.p_direction ?? null]);
+      result[1] = response.status;
       return route.fulfill({ status: response.status, contentType: "application/json", body: await response.text() });
     });
 
@@ -94,9 +96,13 @@ async function verify(browser, width) {
     await expect(status).toContainText("फ़ाइनेंस की अनुमति चाहिए");
     await expect(rows).toHaveCount(0);
     await expect(entries.getByText(order, { exact: true })).toHaveCount(0);
-    assert.deepEqual(results, [
-      [read, 401, null], [read, 200, null], [history, 200, null],
-      [read, 200, "GAON_SAATHI"], [read, 403, null],
+    // The shell can remount the panel during initial catalogue loading.
+    const firstNonAnonymousDenial = results.findIndex(([rpc, code, scope]) =>
+      rpc !== read || code !== 401 || scope !== null
+    );
+    assert.ok(firstNonAnonymousDenial > 0, "anonymous access must be denied before the Finance session");
+    assert.deepEqual(results.slice(firstNonAnonymousDenial), [
+      [read, 200, null], [history, 200, null], [read, 200, "GAON_SAATHI"], [read, 403, null],
     ]);
     console.log("PASS: " + width + "px restored Finance panel renders both directions and verified review history, filters scope, and clears on Operations denial");
   } finally {
