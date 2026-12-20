@@ -1521,7 +1521,7 @@ def exercise_franchise_pickup_submission(db, rpc, secret):
 
 
 def exercise_reviewed_franchise_handoff(db, rpc, secret, fixture, http_port, frontend):
-    _,approval,listing,lot,_,buyer_token,unrelated,counts = fixture
+    _,approval,listing,_,_,buyer_token,unrelated,counts = fixture
     seller,sku,family,site = db.execute("""
        SELECT listing.organisation_id,sku.id,sku.catalogue_family_id,pickup.pickup_location_id
          FROM marketplace.seller_listings listing
@@ -1567,12 +1567,18 @@ def exercise_reviewed_franchise_handoff(db, rpc, secret, fixture, http_port, fro
       (pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
       VALUES (%s,clock_timestamp()-interval '4 seconds',clock_timestamp()+interval '4 minutes',1,1)
       RETURNING id""",(site,)).fetchone()
+    # Use a fresh two-unit city lot so earlier scenarios cannot consume the return fixture.
+    lot, = db.execute("""INSERT INTO marketplace.inventory_lots
+      (organisation_id,product_sku_id,inventory_location_id,lot_code,quantity_received,quantity_available,expires_on,lot_status)
+      VALUES (%s,%s,%s,'REVIEWED-CITY-RETURN',2,2,
+              (statement_timestamp() AT TIME ZONE 'Asia/Kolkata')::date+2,'AVAILABLE') RETURNING id""",
+      (seller,sku,site)).fetchone()
     before = db.execute(counts,(lot,slot)).fetchone()
     handoff = rpc(approve,activation,operator_token)
     assert rpc(approve,activation,operator_token) == handoff
     assert db.execute(counts,(lot,slot)).fetchone() == before
     options = "list_my_reviewed_franchise_pickups"
-    list_args = {"p_handoff_id":handoff,"p_quantity":1}
+    list_args = {"p_handoff_id":handoff,"p_quantity":2}
     assert rpc(options,list_args,unrelated,expected_status=403)["code"] == "42501"
     quotes = rpc(options,list_args,buyer_token)
     selected, = (quote for quote in quotes if quote["pickup_slot_id"] == str(slot))
@@ -1603,21 +1609,24 @@ def exercise_reviewed_franchise_handoff(db, rpc, secret, fixture, http_port, fro
     assert rpc(submit,dict(confirmation,p_pickup_approval_id=str(uuid4())),buyer_token,
                expected_status=400)["message"] == "franchise_listing_handoff_mismatch"
     assert rpc(submit,dict(confirmation,p_confirmed=False),buyer_token,expected_status=400)["code"] == "22023"
-    if frontend:
-        buyer_id, = db.execute("""SELECT profile.user_id FROM marketplace.customer_profiles profile
-            JOIN marketplace.franchise_sandbox_pickup_submissions submission ON submission.customer_profile_id=profile.id
-            WHERE submission.order_id=%s""",(fixture[0],)).fetchone()
+    buyer_id, = db.execute("""SELECT profile.user_id FROM marketplace.customer_profiles profile
+        JOIN marketplace.franchise_sandbox_pickup_submissions submission ON submission.customer_profile_id=profile.id
+        WHERE submission.order_id=%s""",(fixture[0],)).fetchone()
+    browser_fixture = {"approval":activation,"handoff":handoff,"buyerId":str(buyer_id),"buyerToken":buyer_token,
+                       "operatorToken":operator_token,"slot":str(slot),"slotIndex":quotes.index(selected),
+                       "pickupSite":selected["pickup_site_name"],"item":selected["product_name"],
+                       "quantity":2,"grandTotal":float(selected["grand_total"])}
+
+    def browser_pass(phase, **data):
         env = dict(os.environ,GRAMSETU_BROWSER_FRONTEND=frontend,
                    GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
-                   GRAMSETU_FRANCHISE_HANDOFF_FIXTURE=json.dumps({
-                     "approval":activation,"handoff":handoff,"buyerId":str(buyer_id),"buyerToken":buyer_token,
-                     "operatorToken":operator_token,"slot":str(slot),"slotIndex":quotes.index(selected),
-                     "pickupSite":selected["pickup_site_name"],
-                     "item":selected["product_name"],"quantity":1,"grandTotal":float(selected["grand_total"])
-                   }))
+                   GRAMSETU_FRANCHISE_HANDOFF_FIXTURE=json.dumps(dict(browser_fixture,phase=phase,**data)))
         env.pop("PGRST_JWT_SECRET", None)
         script = Path(__file__).resolve().parents[1] / "gramsetu" / "marketplace" / "e2e" / "franchise-handoff-restore.cjs"
         subprocess.run(["node",str(script)],env=env,check=True,timeout=90)
+
+    if frontend:
+        browser_pass("checkout")
         order,request = db.execute("""SELECT trace.order_id,submission.request_id
           FROM marketplace.franchise_reviewed_listing_orders trace
           JOIN marketplace.franchise_sandbox_pickup_submissions submission ON submission.order_id=trace.order_id
@@ -1625,6 +1634,7 @@ def exercise_reviewed_franchise_handoff(db, rpc, secret, fixture, http_port, fro
         order,confirmation["p_request_id"] = str(order),str(request)
     else:
         order = rpc(submit,confirmation,buyer_token)
+        rpc("start_my_franchise_sandbox_payment",{"p_order_id":order},buyer_token)
 
     row = db.execute("""SELECT line.product_sku_id,line.seller_listing_id,hold.slot_id,trace.handoff_id,stock.inventory_lot_id
       FROM marketplace.order_lines line
@@ -1633,14 +1643,106 @@ def exercise_reviewed_franchise_handoff(db, rpc, secret, fixture, http_port, fro
       JOIN marketplace.franchise_reviewed_listing_orders trace ON trace.order_id=line.order_id WHERE line.order_id=%s""",
       (order,)).fetchone()
     assert row == (sku,listing,slot,UUID(handoff),lot)
-    assert db.execute(counts,(lot,slot)).fetchone() == (before[0]+1,before[1],before[2],before[3]-1,0)
+    assert db.execute(counts,(lot,slot)).fetchone() == (before[0]+1,before[1]+1,before[2],before[3]-2,0)
     rpc(save,dict(submitted,p_expected_revision=1,p_specifications="Synthetic newer draft",p_submit=False),author_token)
     assert rpc(options,list_args,buyer_token,expected_status=500)["message"] == "franchise_listing_handoff_unavailable"
     assert rpc(submit,dict(confirmation,p_request_id=str(uuid4())),buyer_token,expected_status=500)["message"] == \
         "franchise_listing_handoff_unavailable"
     assert rpc(submit,confirmation,buyer_token) == order
-    assert db.execute(counts,(lot,slot)).fetchone() == (before[0]+1,before[1],before[2],before[3]-1,0)
-    print("PASS: reviewed draft binds exact canonical city offer, one stock hold, independent approval and stale revision denial")
+    assert db.execute(counts,(lot,slot)).fetchone() == (before[0]+1,before[1]+1,before[2],before[3]-2,0)
+    print("PASS: reviewed draft binds exact canonical city offer, one exact stock hold, independent approval and stale revision denial")
+
+    seller_user,counter,proof,payment,reference,amount,unit_price = db.execute("""
+       SELECT seller.user_id,counter.user_id,plan.proof_sha256,payment.id,
+              payment.provider_payment_reference,payment.amount,line.unit_price_snapshot
+         FROM marketplace.franchise_sandbox_pickup_submissions submission
+         JOIN marketplace.franchise_sandbox_pickup_counter_assignments scope
+           ON scope.pickup_approval_id=submission.pickup_approval_id
+         JOIN marketplace.organisation_members counter ON counter.id=scope.organisation_member_id
+         JOIN marketplace.payments payment ON payment.order_id=submission.order_id
+         JOIN marketplace.order_lines line ON line.order_id=submission.order_id
+         JOIN marketplace.stock_reservations hold ON hold.order_line_id=line.id
+         JOIN marketplace.assisted_pickup_plans plan ON plan.stock_reservation_id=hold.id
+         JOIN LATERAL (SELECT member.user_id FROM marketplace.organisation_members member
+           WHERE member.organisation_id=%s AND member.member_role IN ('OWNER','ADMIN')
+             AND member.membership_status='ACTIVE' ORDER BY member.id LIMIT 1) seller ON true
+        WHERE submission.order_id=%s
+    """,(seller,order)).fetchone()
+    seller_token,counter_token = (access_token(actor,secret) for actor in (seller_user,counter))
+    lookup = "read_franchise_sandbox_pickup_work"
+    scope = {"p_order_id":order}
+    seller_scope = {**scope,"p_workspace":"SELLER"}
+    assert rpc(lookup,seller_scope,buyer_token,expected_status=403)["code"] == "42501"
+    assert rpc(lookup,{**scope,"p_workspace":"COUNTER"},seller_token,expected_status=403)["code"] == "42501"
+    assert rpc(lookup,seller_scope,seller_token)["can_pack"] is False
+    assert not {"proof_sha256","customer_profile_id","amount"} & rpc(lookup,seller_scope,seller_token).keys()
+    assert rpc("pack_franchise_sandbox_pickup",scope,seller_token,expected_status=500)["message"] == \
+        "franchise_sandbox_capture_required"
+
+    # Trusted test-only provider events use the same payment and ledger as the checkout.
+    captured,refunded = int(amount*100),int(unit_price*100)
+    event,outcome = db.execute("""SELECT payment_event_id,disposition FROM marketplace.record_verified_sandbox_payment_event(
+      %s,%s,%s,'CAPTURED',clock_timestamp(),%s,'INR',%s)""",
+      (payment,reference,f"linked-city-capture-{order}",captured,"d"*64)).fetchone()
+    assert outcome == "CAPTURE_WITH_ACTIVE_HOLDS"
+    assert db.execute("SELECT amount_minor FROM marketplace.post_sandbox_capture_journal(%s)",(event,)).fetchone() == (captured,)
+    assert rpc(lookup,seller_scope,seller_token)["can_pack"] is True
+    receipt_proof = "c"*64
+    if frontend:
+        browser_pass("fulfil",order=order,sellerToken=seller_token,counterToken=counter_token,
+                     pickupProof=proof,returnEvidence=receipt_proof)
+    else:
+        assert rpc("pack_franchise_sandbox_pickup",scope,seller_token) == order
+        handover = str(uuid4())
+        assert rpc("handover_franchise_sandbox_pickup",dict(scope,p_handover_id=handover,p_proof_sha256="0"*64),
+                   counter_token,expected_status=403)["message"] == "assisted_pickup_proof_mismatch"
+        assert rpc(lookup,{**scope,"p_workspace":"COUNTER"},counter_token)["status"] == "PACKED"
+        assert rpc("handover_franchise_sandbox_pickup",dict(scope,p_handover_id=handover,p_proof_sha256=proof),counter_token) == handover
+        case = str(uuid4())
+        assert rpc("request_my_franchise_sandbox_return",dict(scope,p_return_id=case,p_quantity=1,
+                   p_reason="Synthetic reviewed listing partial return"),buyer_token) == case
+        assert rpc("approve_franchise_sandbox_return",dict(scope,p_return_id=case),seller_token) == case
+        assert rpc("receive_franchise_sandbox_return",dict(scope,p_return_id=case,p_quantity=1,
+                   p_evidence_sha256=receipt_proof),counter_token) == case
+
+    returned = rpc("read_my_franchise_sandbox_return",scope,buyer_token)
+    assert (returned["status"],returned["requested_quantity"],returned["received_quantity"]) == ("RECEIVED",1,1)
+    assert db.execute("""SELECT quarantine.organisation_id,quarantine.inventory_location_id,
+                           quarantine.lot_status,quarantine.quantity_available,receipt.quantity,
+                           stock.consumed_at IS NOT NULL,receipt.evidence_sha256
+      FROM marketplace.return_receipts receipt
+      JOIN marketplace.inventory_lots quarantine ON quarantine.id=receipt.quarantine_lot_id
+      JOIN marketplace.order_lines line ON line.id=receipt.order_line_id AND line.order_id=%s
+      JOIN marketplace.stock_reservations stock ON stock.order_line_id=line.id
+      WHERE receipt.return_id=%s""",(order,returned["return_id"])).fetchone() == (seller,site,"QUARANTINE",0,1,True,receipt_proof)
+    assert db.execute("SELECT count(*) FROM marketplace.refunds WHERE order_id=%s",(order,)).fetchone() == (0,)
+    refund_reference = f"GRAMSETU_SANDBOX:reviewed-pickup-refund-{order}"
+    refund, = db.execute("""INSERT INTO marketplace.refunds
+        (payment_id,order_id,amount,refund_status,provider_refund_reference,idempotency_key)
+        VALUES (%s,%s,%s,'PROCESSING',%s,%s) RETURNING id""",
+        (payment,order,unit_price,refund_reference,refund_reference)).fetchone()
+    assert db.execute("""SELECT capture_event_id,amount_minor FROM marketplace.record_verified_sandbox_refund(
+        %s,%s,%s,%s,%s,'INR')""",
+        (refund,refund_reference,f"GRAMSETU_SANDBOX:reviewed-refund-event-{order}","b"*64,refunded)).fetchone() == (event,refunded)
+    net = captured-refunded
+    statement = f"GRAMSETU_SANDBOX:reviewed-pickup-statement-{order}"
+    assert db.execute("""SELECT result FROM marketplace.reconcile_sandbox_settlement_line(
+      %s,%s,%s,clock_timestamp(),%s,%s,%s,%s,'INR')""",
+        (payment,reference,statement,"a"*64,captured,refunded,net)).fetchone() == ("MATCHED",)
+    finance_user, = db.execute("""SELECT user_id FROM marketplace.platform_roles
+      WHERE platform_role='FINANCE' AND revoked_at IS NULL LIMIT 1""").fetchone()
+    finance_token = access_token(finance_user,secret)
+    read_finance = "list_sandbox_pickup_finance_review"
+    finance_scope = {"p_direction":"CITY_FRANCHISE","p_limit":10}
+    assert rpc(read_finance,finance_scope,buyer_token,expected_status=403)["code"] == "42501"
+    checked, = (row for row in rpc(read_finance,finance_scope,finance_token) if row["order_id"] == order)
+    assert (checked["captured_minor"],checked["refunded_minor"],checked["ledger_net_minor"],
+            checked["statement_net_minor"],checked["reconciliation_status"]) == (captured,refunded,net,net,"MATCHED")
+    if frontend:
+        browser_pass("finance",order=order,financeToken=finance_token,captured=captured,refunded=refunded,net=net)
+    assert db.execute(counts,(lot,slot)).fetchone() == (before[0]+1,before[1]+1,before[2],before[3]-2,0)
+    print("PASS: linked city order retains its reviewed lineage through partial return quarantine and matched Finance")
+
 
 
 def exercise_franchise_centre_replacement(db, rpc, secret, fixture):

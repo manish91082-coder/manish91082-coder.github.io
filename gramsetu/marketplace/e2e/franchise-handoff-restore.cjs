@@ -36,11 +36,123 @@ async function open(context,namespace,routeName,token,handlers) {
   return page;
 }
 
+function buyerOrders(context, handlers = {}) {
+  return open(context,"franchise_pickup","/workspace/customer/orders",fixture.buyerToken,{
+    session: () => {},
+    list_my_franchise_sandbox_pickup_orders: args => assert.equal(args.p_limit,10),
+    ...handlers
+  });
+}
+
+function buyerOrderCard(page,order) {
+  return page.locator("[data-gs-franchise-orders-fixture] [data-order-list] > section").filter({
+    has:page.getByText(order,{exact:true})
+  });
+}
+
+async function fulfil(context) {
+  const orderArgs = args => assert.equal(args.p_order_id,fixture.order);
+  const staff = (role,route,token,handlers) => open(context,"franchise_pickup",route,token,{
+    read_franchise_sandbox_pickup_work: args => {
+      orderArgs(args);
+      assert.equal(args.p_workspace,role);
+    },
+    list_franchise_sandbox_return_work: args => assert.equal(args.p_workspace,role),
+    ...handlers
+  });
+  const seller = await staff("SELLER","/workspace/seller/orders",fixture.sellerToken,{
+    pack_franchise_sandbox_pickup: orderArgs,
+    approve_franchise_sandbox_return: orderArgs
+  });
+  const counter = await staff("COUNTER","/workspace/franchise/operations",fixture.counterToken,{
+    handover_franchise_sandbox_pickup: args => {
+      orderArgs(args);
+      assert.ok([fixture.pickupProof,"0".repeat(64)].includes(args.p_proof_sha256),"Only this test order's proof inputs are permitted");
+    },
+    receive_franchise_sandbox_return: args => {
+      orderArgs(args);
+      assert.equal(args.p_quantity,1);
+    }
+  });
+  async function work(page) {
+    const panel = page.locator("[data-franchise-pickup-work]");
+    await panel.getByLabel("पिकअप ऑर्डर कोड").fill(fixture.order);
+    await panel.getByRole("button",{name:"पिकअप ऑर्डर देखें"}).press("Enter");
+    return panel;
+  }
+  const sellerWork = await work(seller);
+  await sellerWork.getByRole("button",{name:"पैकिंग दर्ज करें"}).press("Enter");
+  await expect(sellerWork.getByText(/सामान तैयार/)).toBeVisible();
+  const counterWork = await work(counter);
+  await counterWork.getByLabel("सामान सौंपने का परीक्षण प्रमाण").fill("0".repeat(64));
+  await counterWork.getByRole("button",{name:"सामान सौंपना दर्ज करें"}).press("Enter");
+  await expect(counterWork.getByText("इस ऑर्डर की अनुमति या परीक्षण प्रमाण जाँचें।")).toBeVisible();
+  await work(counter);
+  await expect(counterWork.getByText(/सामान तैयार/)).toBeVisible();
+  await counterWork.getByLabel("सामान सौंपने का परीक्षण प्रमाण").fill(fixture.pickupProof);
+  await counterWork.getByRole("button",{name:"सामान सौंपना दर्ज करें"}).press("Enter");
+  await expect(counterWork.getByText(/सामान सौंपा गया/)).toBeVisible();
+
+  let returnId;
+  const buyer = await buyerOrders(context,{
+    read_my_franchise_sandbox_return: orderArgs,
+    request_my_franchise_sandbox_return: args => {
+      orderArgs(args);
+      assert.equal(args.p_quantity,1);
+      returnId = args.p_return_id;
+    }
+  });
+  const buyerCard = buyerOrderCard(buyer,fixture.order);
+  await buyerCard.getByRole("button",{name:"वापसी देखें"}).press("Enter");
+  await buyerCard.getByLabel("वापसी की मात्रा").fill("1");
+  await buyerCard.getByLabel("वापसी का कारण").fill("Synthetic reviewed listing partial return");
+  await buyerCard.getByRole("button",{name:"परीक्षण वापसी माँगें"}).press("Enter");
+  await expect(buyerCard.getByRole("heading",{name:"अनुरोध दर्ज"})).toBeVisible();
+  assert.match(returnId,/^[0-9a-f-]{36}$/);
+
+  for (const page of [seller,counter]) {
+    await page.locator("[data-gs-franchise-return-work]").getByRole("button",{name:"वापसी सूची फिर देखें"}).press("Enter");
+    const item = page.locator("[data-return-list] > section").filter({has:page.getByText(returnId,{exact:true})});
+    if (page === seller) {
+      await item.getByRole("button",{name:"परीक्षण वापसी स्वीकार करें"}).press("Enter");
+      await expect(item.getByText("वापसी स्वीकृत",{exact:true})).toBeVisible();
+    } else {
+      await item.getByLabel("मिली मात्रा").fill("1");
+      await item.getByLabel("परीक्षण प्रमाण का हैश").fill(fixture.returnEvidence);
+      await item.getByRole("button",{name:"परीक्षण वापसी दर्ज करें"}).press("Enter");
+      await expect(item.getByText("केंद्र पर वापसी दर्ज",{exact:true})).toBeVisible();
+    }
+  }
+  await buyer.reload();
+  await buyerCard.getByRole("button",{name:"वापसी देखें"}).press("Enter");
+  await expect(buyerCard.getByRole("heading",{name:"केंद्र पर वापसी दर्ज"})).toBeVisible();
+  console.log("PASS: restored Chromium packs, hands over and receives a partial return on the same reviewed order");
+}
+
+async function reconcile(context) {
+  const accountant = await open(context,"pickup_finance","/workspace/ops/finance",fixture.financeToken,{
+    list_sandbox_pickup_finance_review: args => assert.equal(args.p_limit,10)
+  });
+  await accountant.locator("[data-gs-pickup-finance]").getByLabel("ऑर्डर की दिशा").selectOption("CITY_FRANCHISE");
+  const card = accountant.locator("[data-pickup-finance-entries] > section").filter({
+    has:accountant.getByText(fixture.order,{exact:true})
+  });
+  const renderMinor = value => new Intl.NumberFormat("hi-IN",{style:"currency",currency:"INR"}).format(value/100);
+  await expect(card.getByText("हिसाब मिला",{exact:true})).toBeVisible();
+  for (const [label,amount] of [["दर्ज भुगतान",fixture.captured],["लौटाई रकम",fixture.refunded],
+                                 ["खाते में शेष रकम",fixture.net],["स्टेटमेंट की रकम",fixture.net]]) {
+    await expect(card.locator("dt",{hasText:label}).locator("+ dd")).toHaveText(renderMinor(amount));
+  }
+  console.log("PASS: restored Chromium Finance matches the same reviewed order capture, partial refund and statement");
+}
+
 async function main() {
   const executablePath = process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE;
   const browser = await chromium.launch(executablePath ? {executablePath} : {});
   try {
     const context = await browser.newContext({serviceWorkers:"block",viewport:{width:390,height:844}});
+    if (fixture.phase === "fulfil") return await fulfil(context);
+    if (fixture.phase === "finance") return await reconcile(context);
     const operator = await open(context,"listing_queue","/workspace/ops/verification",fixture.operatorToken,{
       list_my_listing_draft_sites: args => assert.equal(args.p_capability,"REVIEWER"),
       approve_franchise_reviewed_listing: args => assert.deepEqual(args,fixture.approval)
@@ -58,6 +170,7 @@ async function main() {
     await expect(link.getByText(new RegExp(fixture.handoff))).toBeVisible();
 
     let selectedIndex = null;
+    let orderId;
     const buyer = await open(context,"franchise_pickup","/workspace/customer/cart",fixture.buyerToken,{
       session: () => {},
       list_my_reviewed_franchise_pickups: args => assert.deepEqual(args,{p_handoff_id:fixture.handoff,p_quantity:fixture.quantity}),
@@ -77,6 +190,7 @@ async function main() {
     });
     const panel = buyer.locator("[data-gs-franchise-pickup-fixture]");
     await panel.getByLabel("स्वीकृत लिस्टिंग का कोड").fill(fixture.handoff);
+    await panel.getByLabel("कितने चाहिए").fill(String(fixture.quantity));
     await panel.getByRole("button",{name:"केंद्र और समय देखें"}).press("Enter");
     const options = panel.getByLabel("सामान, केंद्र और समय");
     await expect(options.getByRole("option").filter({hasText:fixture.item}).first()).toBeAttached();
@@ -90,7 +204,14 @@ async function main() {
     await terms.check();
     await panel.getByRole("button",{name:"परीक्षण ऑर्डर दर्ज करें"}).press("Enter");
     await expect(panel.getByRole("status")).toContainText("परीक्षण ऑर्डर दर्ज हुआ");
-    console.log("PASS: restored Chromium follows the independently reviewed maker SKU to its exact city pickup order");
+    orderId = (await panel.getByRole("status").innerText()).match(/[0-9a-f-]{36}/)?.[0];
+    assert.ok(orderId);
+    const orders = await buyerOrders(context,{
+      start_my_franchise_sandbox_payment: args => assert.equal(args.p_order_id,orderId)
+    });
+    await buyerOrderCard(orders,orderId).getByRole("button",{name:"परीक्षण भुगतान शुरू करें"}).press("Enter");
+    await expect(orders.locator("[data-gs-franchise-orders-fixture]").getByRole("status")).toContainText("परीक्षण भुगतान शुरू हुआ");
+    console.log("PASS: restored Chromium follows the independently reviewed maker SKU to its exact city pickup order and initiates sandbox payment");
   } finally {
     await browser.close();
   }

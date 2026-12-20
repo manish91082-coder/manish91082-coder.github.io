@@ -1,5 +1,13 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Reviewed city order through handover, return and Finance
+
+The [disposable staff lookup](db/proposed/0088_franchise_pickup_work_lookup.sql) adds separate seller packing and assigned counter handover controls to the existing city workspaces. It returns the order, product, quantity, centre and status to authorized staff. The lookup supplies no buyer identity, payment amount or handover proof. The customer Orders screen uses the existing return flow. Finance continues to use the existing capture, refund and statement ledger.
+
+Chromium used the exact reviewed reference to buy two units, start sandbox payment, pack the same order, reject the wrong test proof, hand it over, request a one-unit return, approve it and record its counter receipt. The restored database linked the receipt to the original line, kept the returned unit in seller-owned quarantine with zero saleable stock, and preserved the approved listing lineage. The Finance screen matched the capture, item-only refund, net and statement after the trusted harness supplied synthetic provider facts. No provider was contacted and no outbound event was created. Production proof issuance, actual provider reconciliation, refund policy approval and linked centre replacement remain open.
+
+On preceding commit `036bbc410eb477c80f0831e452bc9bff967440a8`, [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50642404462) passed 312 Chromium and six WebKit checks. [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50642404449) and [Image Normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50642404599) passed, and the [exact Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/C1o1FZY3gLD7vn9h5tRp5NbroraC) was READY.
+
 ### Reviewed listing to city franchise pickup
 
 The [disposable handoff](db/proposed/0087_franchise_reviewed_listing_handoff.sql) gives an independent Operations approver an explicit reviewed-SKU confirmation in the existing verification workspace. It binds the current seller draft revision to its existing canonical offer, SKU, specification, producer site and franchise pickup centre. The existing customer cart rechecks the link before reviewing terms and again before reserving stock and capacity. The order retains the review reference without exposing the private draft evidence to the buyer. New SKU publication, a replacement destination for a linked booking, fulfilment and returns for this linked order, and hosted acceptance remain open.

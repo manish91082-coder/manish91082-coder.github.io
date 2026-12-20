@@ -18,7 +18,16 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
     <h3>${seller ? "शहर के केंद्र से वापसी की समीक्षा" : "शहर के केंद्र पर वापसी दर्ज करें"}</h3>
     <p role="status"></p>
     <button class="gs-action" type="button" data-refresh>वापसी सूची फिर देखें</button>
-    <div data-return-list></div>`;
+    <div data-return-list></div>
+    <section data-franchise-pickup-work>
+      <h4>${seller ? "शहर पिकअप की पैकिंग" : "शहर पिकअप पर सामान सौंपें"}</h4>
+      <form data-work-lookup>
+        <label>पिकअप ऑर्डर कोड <input name="order" maxlength="36" required></label>
+        <button type="submit" class="gs-action">पिकअप ऑर्डर देखें</button>
+      </form>
+      <p aria-live="polite" data-work-notice></p>
+      <div data-work-summary></div>
+    </section>`;
   const status = panel.querySelector("[role=status]");
   const list = panel.querySelector("[data-return-list]");
   let pending = false;
@@ -125,6 +134,96 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
     }
     return card;
   }
+  const lookup = panel.querySelector("[data-work-lookup]");
+  const notice = panel.querySelector("[data-work-notice]");
+  const summary = panel.querySelector("[data-work-summary]");
+  const pickupStatus = {ORDER_CREATED:"ऑर्डर दर्ज",PAYMENT_PENDING:"परीक्षण भुगतान या पिकअप की जाँच बाकी",
+    PACKED:"सामान तैयार",DELIVERED:"सामान सौंपा गया",RETURN_REQUESTED:"वापसी का अनुरोध दर्ज"};
+  let lookupVersion = 0;
+
+  async function readPickup(code,version) {
+    const row = await rpc("read_franchise_sandbox_pickup_work",{p_order_id:code,p_workspace:workspace});
+    if (!panel.isConnected || version !== lookupVersion) return;
+    if (row?.order_id !== code || !Object.hasOwn(pickupStatus,row.status) || !Number.isFinite(row.quantity) ||
+        row.quantity <= 0 || ![row.product_name,row.pickup_site].every(value => typeof value === "string" && value.trim()) ||
+        typeof row.can_pack !== "boolean" || typeof row.can_handover !== "boolean") throw new Error("Invalid pickup work");
+    notice.textContent = "";
+    const text = document.createElement("p");
+    const stage = row.can_pack ? "परीक्षण भुगतान दर्ज है। पैकिंग बाकी है।" : pickupStatus[row.status];
+    text.textContent = `${row.product_name} · मात्रा ${row.quantity} · ${row.pickup_site} · ${stage}`;
+    summary.replaceChildren(text);
+    if (seller && row.can_pack) {
+      const pack = document.createElement("button");
+      pack.type = "button";
+      pack.className = "gs-action primary";
+      pack.textContent = "पैकिंग दर्ज करें";
+      pack.addEventListener("click", () => actPickup(code,version,"pack_franchise_sandbox_pickup",{p_order_id:code},code));
+      summary.append(pack);
+    }
+    if (!seller && row.can_handover) {
+      const handover = document.createElement("form");
+      handover.innerHTML = `
+        <label>सामान सौंपने का परीक्षण प्रमाण <input name="proof" type="password" maxlength="64" required autocomplete="off"></label>
+        <button type="submit" class="gs-action primary">सामान सौंपना दर्ज करें</button>`;
+      const attempt = crypto.randomUUID();
+      handover.addEventListener("submit",event => {
+        event.preventDefault();
+        const proof = handover.elements.proof.value.trim().toLowerCase();
+        if (!digest.test(proof)) {
+          notice.textContent = "64 अक्षरों वाला परीक्षण प्रमाण जाँचें।";
+          return;
+        }
+        handover.elements.proof.value = "";
+        actPickup(code,version,"handover_franchise_sandbox_pickup",{
+          p_order_id:code,p_handover_id:attempt,p_proof_sha256:proof
+        },attempt);
+      });
+      summary.append(handover);
+    }
+  }
+
+  async function actPickup(code,version,name,args,expected) {
+    const fields = [...summary.querySelectorAll("input,button")];
+    fields.forEach(field => { field.disabled = true; });
+    try {
+      if (await rpc(name,args) !== expected) throw new Error("Invalid pickup confirmation");
+      if (panel.isConnected && version === lookupVersion) await readPickup(code,version);
+    } catch (error) {
+      if (!panel.isConnected || version !== lookupVersion) return;
+      if ([401,403].includes(error.status)) {
+        summary.replaceChildren();
+        notice.textContent = "इस ऑर्डर की अनुमति या परीक्षण प्रमाण जाँचें।";
+      } else {
+        notice.textContent = "पिकअप की कार्रवाई पूरी नहीं हुई। फिर देखें।";
+      }
+    } finally {
+      fields.forEach(field => { field.disabled = false; });
+    }
+  }
+
+  lookup.elements.order.addEventListener("input", () => {
+    lookupVersion++;
+    summary.replaceChildren();
+    notice.textContent = "";
+  });
+  lookup.addEventListener("submit",async event => {
+    event.preventDefault();
+    const version = ++lookupVersion;
+    const code = lookup.elements.order.value.trim().toLowerCase();
+    summary.replaceChildren();
+    if (!uuid.test(code)) {
+      notice.textContent = "सही ऑर्डर कोड डालें।";
+      return;
+    }
+    notice.textContent = "पिकअप ऑर्डर देखा जा रहा है।";
+    try {
+      await readPickup(code,version);
+    } catch (error) {
+      if (!panel.isConnected || version !== lookupVersion) return;
+      notice.textContent = error.status === 403 ? "इस पिकअप ऑर्डर की अनुमति चाहिए।" : "पिकअप ऑर्डर नहीं खुला।";
+    }
+  });
+
   panel.querySelector("[data-refresh]").addEventListener("click", () => run(refresh));
   run(refresh);
 }

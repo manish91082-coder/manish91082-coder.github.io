@@ -4,6 +4,10 @@ The v2.2 scope extends the specialist image and marketplace staging work into a 
 
 Reconciled baseline: draft [PR #47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) at `31e8070e4020a15d93f54d708ed1894b3b28f6c7`, main at `1839676b3c22fd730c07df63256f8748e64b4bed`. Exact-head [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874841) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874834) succeeded. [Vercel Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/7PndjpSXJVqKh9CTSkAKcs4WogCQ) was READY for that SHA. These checks establish the prior baseline. Subsequent changes require verification against the new build.
 
+### Reviewed city order through handover, return and Finance
+
+The existing seller and counter workspaces look up the exact order, with pack and handover controls scoped to the authorized actor. The restored journey takes the linked city order through pickup, buyer partial return, seller approval, counter quarantine and Finance. Privileged test fixtures supply the synthetic handover proof and capture, refund and statement events. The customer proof issuer, real provider integration, first product publication, changes to the approved pickup site and hosted acceptance remain open. [QA evidence](marketplace/QA-REPORT.md#reviewed-city-order-through-handover-return-and-finance)
+
 ### Reviewed producer listing to city franchise checkpoint
 
 A separately authorized Operations account binds a reviewed producer-side draft to an already approved synthetic SKU, specification, offer and pickup centre. The buyer uses the handoff reference in the existing city cart. The canonical stock and capacity transaction makes the order, with stored lineage to the exact reviewed version. A newer draft or changed canonical product facts requires a new independent approval. First publication of a new SKU, changed destinations for reviewed orders, joined fulfilment and returns, and hosted acceptance remain open. [QA evidence](marketplace/QA-REPORT.md#reviewed-listing-to-city-franchise-pickup)
