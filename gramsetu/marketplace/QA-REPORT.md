@@ -1,5 +1,11 @@
 ## Post-v2.2 Phase 2 contracts
 
+### New Local Discovery and seller rotation
+
+Rule #109 is exposed through the separate `#/local-discovery` loopback route and the proposed `marketplace.list_new_local_discovery` RPC. Discovery reuses the exact public-offer eligibility rules through private views and adds current delivery stock and slot capacity for the selected PIN. The proposal returns one eligible offer per verified independent seller with an active reviewed cohort window. The first seller rotates daily within a stable eligible cohort. Platform-owned cohorts, expired windows, out-of-area stock and full slots are excluded. The output contains public offer fields and uses price and route eligibility instead of sales history or paid placement.
+
+Disposable PostgreSQL compares the original catalogue rows around discovery, verifies stable daily rotation and display bounds, and checks locality, slot capacity and stock eligibility, and price eligibility. Restored PostgREST exercises the empty cohort and invalid PIN boundary. Desktop and mobile Chromium exercise the distinct route, result scope, errors, retry and return to the same catalogue. Commercial activation, hosted serviceability and field acceptance remain open.
+
 ### Easy Mode and shared customer state
 
 The source-browser test opens `#/easy` from Setu Market using the keyboard. It covers the four Hindi tasks, focus on each task heading, previous/next, reload, browser Back and return to normal home. Desktop and 320px Chromium verify identical saved-cart data, price and availability labels, and checkout eligibility before and after switching. The same catalogue, Producer application, customer Orders and Help routes serve both entries. Actual-device assistive-technology and Hindi field walkthrough remain open.

@@ -1,3 +1,4 @@
+import { localDiscoveryEnabled, mountLocalDiscovery } from "./local-discovery-fixture.js";
 import { p0IntakeEnabled, renderP0RoleIntake } from "./p0-role-intake.js";
 import { renderP0CityCatalogue } from "./p0-city-catalogue.js";
 const $ = id => document.getElementById(id);
@@ -182,6 +183,24 @@ function home(){
  <section class="content-section" style="padding-top:0"><div class="section-head-row"><div><p class="section-kicker">मध्य प्रदेश की अलग-अलग रंगत</p><h2 class="section-title">क्षेत्र बदले, अंदाज़ बदले।</h2><p class="section-intro">क्षेत्रीय दृश्य-भाषा design inspiration है, किसी प्रमाणित कला का दावा नहीं।</p></div></div><div class="culture-ribbon"><div class="culture-note malwa"><b>मालवा</b><p>मिट्टी के रंग और ज्यामितीय लोक-लय।</p></div><div class="culture-note nimar"><b>निमाड़</b><p>धरती, नदी और block-print से प्रेरित रंग।</p></div><div class="culture-note bundelkhand"><b>बुंदेलखंड</b><p>पत्थर, मिट्टी और किले की बनावट।</p></div><div class="culture-note mahakaushal"><b>महाकौशल</b><p>वन और प्रकृति से प्रेरित हल्की छटा।</p></div></div></section>
  <section class="content-section" style="padding-top:0"><div class="franchise-hero"><h2>अपने क्षेत्र में GramSetu का काम करना है?</h2><p>जिला, तहसील, गाँव/वार्ड, स्टोर, कलेक्शन और डिलीवरी के वास्तविक service model के लिए आवेदन करें।</p><div class="hero-actions"><a class="primary-button" href="#/franchise">फ्रेंचाइज़ मॉडल समझें</a><a class="secondary-button" href="#/apply/partner">स्थानीय पार्टनर</a></div></div></section>`;
 }
+function localDiscovery(){
+ return `<div class="page-shell">
+  ${header("परीक्षण","नई स्थानीय खोज","अपने पिन कोड में पात्र नए विक्रेताओं के उत्पाद देखें।")}
+  <section class="gs-card" data-local-discovery>
+   <form>
+    <fieldset>
+     <div class="gs-form-field"><label for="local-discovery-pin">पिन कोड</label>
+      <input class="gs-field" id="local-discovery-pin" name="pincode" type="text" inputmode="numeric"
+        autocomplete="postal-code" pattern="[1-9][0-9]{5}" maxlength="6" required></div>
+     <button class="gs-action primary" type="submit">उत्पाद देखें</button>
+    </fieldset>
+   </form>
+   <p role="status"></p>
+   <div class="gs-grid" data-local-results></div>
+  </section>
+ </div>`;
+}
+
 function browse(r){
  const id=r.path.split("/")[2]||"village-origin",meta=DIV[id];if(!meta)return notFound();
  const cat=r.params.get("category")||"",dist=r.params.get("district")||"",q=r.params.get("q")||"";
@@ -190,6 +209,7 @@ function browse(r){
  const cats=S.cats.filter(c=>c.id!=="women"&&GROUP[c.group||c.id]?.[2]===id);
  return `<div class="page-shell">${header(meta.short||meta.name,meta.name,meta.desc,`<a class="secondary-button" href="#/districts">📍 जिला चुनें</a>`)}
  <div class="region-theme-card region-${theme()}"><b>${meta.icon} ${meta.short}</b><p>${fmt(records(id).length)} source references · verified sellers नहीं</p><div class="local-theme-note">आपका चुना क्षेत्र: ${esc(S.district)} · ${esc(RNAME[theme()]||RNAME.other)}</div></div>
+ ${localDiscoveryEnabled()?nav("local-discovery","नई स्थानीय खोज","secondary-button"):""}
  <div class="category-grid">${cats.map(tile).join("")}</div>
  <div class="product-toolbar"><div><p class="eyebrow ${meta.tone}">CATALOGUE DISCOVERY</p><h2>${cat?esc(GROUP[cat]?.[0]||cat):"उत्पाद और स्थानीय संदर्भ"}</h2><p>${fmt(list.length)} खोज-संदर्भ · लाइव ऑफर नहीं</p></div><div class="filter-tools"><form id="browse-search" class="search-field"><input class="field" name="q" value="${esc(q)}" placeholder="नाम, उत्पाद या जगह खोजें…"><button>⌕</button></form><select class="field filter-select" id="division-district" aria-label="जिला फ़िल्टर"><option value="">सभी जिले</option>${S.districts.map(d=>`<option value="${esc(d)}" ${dist===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div></div>
  <div class="result-line"><span>${fmt(list.length)} उत्पाद-संदर्भ मिले</span><a href="#/browse/${id}">फ़िल्टर साफ़ करें</a></div><p class="locality-coverage-note">जिला फ़िल्टर केवल जिले के नाम से exact-match वाले रिकॉर्ड दिखाता है। क्लस्टर, क्षेत्रीय, बहु-स्थान और स्थान-पुष्टि लंबित रिकॉर्ड स्वतः किसी जिले में नहीं जोड़े जाते।</p>${catalogueResults(list,"browse/"+id,r.params)}
@@ -453,6 +473,7 @@ function render(){
  if(p==="/easy")c=easyMode(r.params);
  else if(S.catalogueError && !S.records.length && p!=="/help")c=catalogueRecoveryPage();
  else if(p==="/")c=home();
+ else if(p==="/local-discovery" && localDiscoveryEnabled())c=localDiscovery();
  else if(p.startsWith("/browse/"))c=browse(r);
  else if(p==="/search")c=searchPage(r);
  else if(p==="/districts")c=districts();
@@ -475,7 +496,7 @@ function render(){
  else if(p==="/about")c=infoPage("about");
  else if(p==="/policies")c=infoPage("policies");
  else c=notFound();
- shell(c,p);void renderP0CityCatalogue(p);if(p.startsWith("/apply/") || p==="/workspace/distributor/overview")void renderP0RoleIntake(p);window.scrollTo({top:0,behavior:"instant"});
+ shell(c,p);if(p==="/local-discovery")mountLocalDiscovery(root.querySelector("[data-local-discovery]"));void renderP0CityCatalogue(p);if(p.startsWith("/apply/") || p==="/workspace/distributor/overview")void renderP0RoleIntake(p);window.scrollTo({top:0,behavior:"instant"});
 }
 function setDistrict(v){if(!v)return;S.district=v;localStorage.setItem("gs-district",v);render();toast(v+" का visual theme चुना गया। यह delivery availability नहीं है।")}
 function speak(text){if(!("speechSynthesis"in window)){toast("इस browser में voice output नहीं है।");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="hi-IN";u.rate=.94;speechSynthesis.speak(u)}

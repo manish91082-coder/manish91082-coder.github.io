@@ -628,6 +628,59 @@ test("Easy Mode shows one task and shares the normal catalogue, cart and checkou
   expect(await page.evaluate(() => sessionStorage.getItem("gramsetu.cart-preview.v1"))).toEqual(before);
 });
 
+test("new local discovery stays separate from catalogue and shows only scoped server offers", async ({ page }) => {
+  const pin = "456001";
+  const browsePath = "#/browse/village-origin";
+  const results = [{sku_code:"P0-LOCAL-A",product_name:"परीक्षण सूती थैला",seller_name:"परीक्षण विक्रेता",
+    origin_district:"Ujjain",unit_price:48,currency:"INR"}];
+  const seen = [];
+  await page.route("**/__local_discovery_fixture__/list_new_local_discovery", async route => {
+    const body = route.request().postDataJSON();
+    seen.push(body);
+    if (body.p_pincode === "456003") {
+      await route.fulfill({status:503,json:{code:"SERVICE_UNAVAILABLE"}});
+    } else {
+      await route.fulfill({json:body.p_pincode === pin ? results : []});
+    }
+  });
+
+  await openApp(page);
+  await page.evaluate(path => { location.hash=path; }, browsePath);
+  await expect(page.locator(".product-card").first()).toBeVisible();
+  const firstProducts = await page.locator(".product-card").evaluateAll(cards=>cards.slice(0,3).map(card=>card.innerText));
+  await expect(page.getByRole("link",{name:"नई स्थानीय खोज"})).toHaveCount(0);
+  await page.goto("./?gs_local_discovery=fixture"+browsePath);
+  await page.getByRole("link",{name:"नई स्थानीय खोज"}).click();
+  await expect(page).toHaveURL(/#\/local-discovery$/);
+  const pane = page.locator("[data-local-discovery]");
+  const pincode = pane.getByLabel("पिन कोड");
+  const show = pane.getByRole("button",{name:"उत्पाद देखें"});
+  const status = pane.getByRole("status");
+  await pincode.fill(pin);
+  await show.press("Enter");
+  await expect(pane.getByRole("heading",{name:results[0].product_name})).toBeVisible();
+  await expect(pane.locator("[data-local-results] article")).toHaveCount(1);
+  await expect(pane.locator("[data-local-results]")).toContainText("₹48.00");
+  expect(seen[0]).toEqual({p_pincode:pin,p_limit:6});
+
+  await pincode.fill("456002");
+  await show.press("Enter");
+  await expect(status).toContainText("कोई पात्र परीक्षण उत्पाद");
+  await expect(pane.locator("[data-local-results] article")).toHaveCount(0);
+
+  await pincode.fill("456003");
+  await show.press("Enter");
+  await expect(status).toContainText("जाँच नहीं हो सकी");
+  await pincode.fill(pin);
+  await show.press("Enter");
+  await expect(pane.getByRole("heading",{name:results[0].product_name})).toBeVisible();
+
+  await page.goBack();
+  await expect(page).toHaveURL(url=>url.hash===browsePath);
+  await expect(page.locator(".product-card").first()).toBeVisible();
+  expect(await page.locator(".product-card").evaluateAll(cards=>cards.slice(0,3).map(card=>card.innerText))).toEqual(firstProducts);
+});
+
 test("AI assistance, help, policy and verification pages render", async ({ page }) => {
   await openApp(page);
 

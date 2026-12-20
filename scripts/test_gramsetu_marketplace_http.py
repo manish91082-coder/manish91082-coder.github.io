@@ -3491,6 +3491,8 @@ def main():
 
     with psycopg.connect(host=str(socket), hostaddr="", dbname=args.database_name,
                          user="gramsetu_test", autocommit=True) as db:
+        assert rpc("list_new_local_discovery", {"p_pincode":"456001","p_limit":6}) == []
+        assert rpc("list_new_local_discovery", {"p_pincode":"000001"}, expected_status=400)["code"] == "22023"
         exercise_registration_http(db, rpc, read, secret)
         exercise_transfer_reconciliation(db, rpc, secret)
         exercise_assisted_intake(db, rpc, secret)

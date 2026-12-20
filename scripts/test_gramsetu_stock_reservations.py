@@ -4978,6 +4978,74 @@ def exercise_public_catalogue_current_price(db):
     print("PASS: anonymous catalogue quotes only eligible current INR prices and preserves independent seller stock")
 
 
+def exercise_new_local_discovery(db):
+    pincode = "456001"
+    with db.transaction(force_rollback=True):
+        sellers = {}
+        for name, seller_class in (
+            ("Maker A", "INDEPENDENT"), ("Maker B", "INDEPENDENT"), ("Maker C", "INDEPENDENT"),
+            ("Platform brand", "PLATFORM_OWNED"), ("Maker elsewhere", "INDEPENDENT"),
+            ("Maker outside window", "INDEPENDENT"),
+        ):
+            seller, site, location = seed_gated_catalogue_seller(db, name)
+            sellers[name] = seller
+            for i in range(2 if name == "Maker A" else 1):
+                code = f"TEST-NEW-LOCAL-{len(sellers)}-{i}"
+                sku = seed_gated_catalogue_sku(db, code)
+                claim = seed_gated_catalogue_claim(db, seller, site, sku, "MADE")
+                seed_gated_catalogue_offer(db, seller, location, sku, claim, code)
+                db.execute("""INSERT INTO marketplace.product_compliance_records
+                    (product_sku_id,organisation_id,compliance_type,review_status)
+                    VALUES (%s,%s,'FIXTURE_LABEL','ACCEPTED')""", (sku, seller))
+            db.execute("""UPDATE marketplace.seller_profiles
+                SET verified_at=statement_timestamp()-interval '5 days' WHERE organisation_id=%s""", (seller,))
+            end_days = -1 if name == "Maker outside window" else 2
+            db.execute("""INSERT INTO marketplace.local_discovery_seller_windows
+                (organisation_id,seller_class,eligible_from,eligible_until)
+                VALUES (%s,%s,statement_timestamp()-interval '2 days',
+                        statement_timestamp()+%s*interval '1 day')""", (seller, seller_class, end_days))
+            pin = "456006" if name == "Maker elsewhere" else pincode
+            db.execute("""UPDATE marketplace.service_areas
+                SET pincode=%s,daily_capacity=10 WHERE organisation_id=%s""", (pin, seller))
+            db.execute("""INSERT INTO marketplace.fulfilment_slot_capacity(route_id,opens_at,closes_at,
+                      remaining_quantity,slot_status)
+                SELECT id,statement_timestamp()-interval '15 minutes',
+                    statement_timestamp()+interval '15 minutes',3,'OPEN'
+                FROM marketplace.fulfilment_routes WHERE inventory_location_id=%s""", (location,))
+
+        search = "SELECT marketplace.list_new_local_discovery(%s,%s)"
+        with db.transaction():
+            db.execute("SET LOCAL ROLE anonymous")
+            listing_before = db.execute("""SELECT sku_code,seller_name,unit_price FROM marketplace.public_catalogue
+              WHERE sku_code LIKE 'TEST-NEW-LOCAL-%' ORDER BY sku_code""").fetchall()
+            results, = db.execute(search, (pincode, 6)).fetchone()
+            assert {row["seller_name"] for row in results} == {"Maker A", "Maker B", "Maker C"}
+            assert len(results) == 3 and all(set(row) == {"sku_code","product_name","seller_name",
+                "origin_district","unit_price","currency"} for row in results)
+            assert db.execute(search, (pincode, 1)).fetchone() == (results[:1],)
+            assert db.execute(search, ("456002", 6)).fetchone() == ([],)
+            assert db.execute(search, ("456006", 6)).fetchone()[0][0]["seller_name"] == "Maker elsewhere"
+            assert db.execute("""SELECT sku_code,seller_name,unit_price FROM marketplace.public_catalogue
+              WHERE sku_code LIKE 'TEST-NEW-LOCAL-%' ORDER BY sku_code""").fetchall() == listing_before
+            assert len(listing_before) == 7
+            db.execute("RESET ROLE")
+        assert db.execute("""SELECT has_function_privilege('anonymous','marketplace.rank_local_discovery(text,date,integer)','EXECUTE'),
+                has_table_privilege('authenticated','marketplace.local_discovery_seller_windows','INSERT'),
+                has_table_privilege('anonymous','marketplace.eligible_catalogue_listings','SELECT')""").fetchone() == (False,False,False)
+        rotation = "SELECT marketplace.rank_local_discovery(%s, DATE '2026-12-20'+%s,1)"
+        heads = {db.execute(rotation, (pincode, day)).fetchone()[0][0]["seller_name"] for day in range(3)}
+        assert heads == {"Maker A", "Maker B", "Maker C"}
+
+        # A newly ineligible offer must drop immediately without changing the regular catalogue rules.
+        db.execute("""UPDATE marketplace.fulfilment_slot_capacity slot SET remaining_quantity=0
+            FROM marketplace.fulfilment_routes route,marketplace.inventory_locations location
+            WHERE slot.route_id=route.id AND route.inventory_location_id=location.id AND location.organisation_id=%s""",
+            (sellers["Maker A"],))
+        db.execute("UPDATE marketplace.seller_listings SET unit_price=0 WHERE organisation_id=%s", (sellers["Maker B"],))
+        assert [row["seller_name"] for row in db.execute(search, (pincode, 6)).fetchone()[0]] == ["Maker C"]
+    print("PASS: local discovery rotates one eligible independent offer per seller and leaves normal catalogue unchanged")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -5153,6 +5221,8 @@ def main():
         exercise_public_catalogue_current_origin_evidence(db)
         exercise_public_catalogue_current_seller_compliance(db)
         exercise_public_catalogue_current_price(db)
+        db.execute((DB_FILES / "proposed" / "0096_new_local_discovery.sql").read_text(encoding="utf-8"))
+        exercise_new_local_discovery(db)
         db.execute((DB_FILES / "proposed" / "0073_wholesale_rfq_quote_scope.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0074_wholesale_rfq_buyer_intake.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0075_wholesale_rfq_candidate_review.sql").read_text(encoding="utf-8"))

@@ -9,7 +9,59 @@ BEGIN
 END;
 $migration$;
 
-CREATE OR REPLACE VIEW marketplace.public_catalogue
+CREATE VIEW marketplace.eligible_catalogue_routes
+WITH (security_barrier = true)
+AS
+SELECT lot.product_sku_id, lot.organisation_id, location.organisation_id AS location_owner,
+  lot.quantity_available, route.id AS route_id, area.organisation_id AS area_owner,
+  area.pincode, area.daily_capacity, partner.partner_type
+FROM marketplace.inventory_lots lot
+  JOIN marketplace.inventory_locations location ON location.id = lot.inventory_location_id
+  JOIN marketplace.fulfilment_routes route ON route.inventory_location_id = location.id
+  JOIN marketplace.fulfilment_handling_policies handling
+    ON handling.product_sku_id = lot.product_sku_id AND handling.verification_status = 'VERIFIED'
+  JOIN marketplace.service_areas area ON area.id = route.service_area_id
+  LEFT JOIN marketplace.partner_profiles partner ON partner.id = area.partner_profile_id
+  LEFT JOIN marketplace.organisations operator ON operator.id = partner.organisation_id
+  WHERE lot.quantity_available > 0
+    AND lot.lot_status = 'AVAILABLE'
+    AND (lot.expires_on IS NULL OR lot.expires_on > (statement_timestamp() AT TIME ZONE 'Asia/Kolkata')::date)
+    AND ((NOT handling.requires_lot_expiry AND handling.handling_class NOT IN ('FRESH','CHILLED'))
+      OR lot.expires_on IS NOT NULL)
+    AND location.location_status = 'ACTIVE'
+    AND route.route_status = 'VERIFIED'
+    AND route.packaging_verified
+    AND (handling.handling_class <> 'FRESH' OR route.is_local_route)
+    AND (handling.handling_class <> 'CHILLED' OR route.supports_cold_chain)
+    AND (handling.handling_class <> 'FRAGILE' OR route.supports_fragile)
+    AND area.service_status = 'ACTIVE'
+    AND area.state = 'Madhya Pradesh'
+    AND area.pincode IS NOT NULL
+    AND (
+      (location.organisation_id = lot.organisation_id AND area.organisation_id = lot.organisation_id AND area.partner_profile_id IS NULL)
+      OR (
+        partner.capability_status = 'ACTIVE'
+        AND operator.organisation_status IN ('VERIFIED', 'ACTIVE')
+        AND (
+          (location.organisation_id = lot.organisation_id AND partner.partner_type IN ('DELIVERY', 'FULFILMENT'))
+          OR (
+            location.organisation_id = partner.organisation_id
+            AND partner.partner_type IN ('LOCAL_STORE', 'COLLECTION')
+            AND EXISTS (
+              SELECT 1
+              FROM marketplace.partner_pickup_site_approvals pickup
+              WHERE pickup.seller_organisation_id = lot.organisation_id
+                AND pickup.product_sku_id = lot.product_sku_id
+                AND pickup.pickup_location_id = location.id
+                AND pickup.pickup_partner_id = partner.id
+                AND pickup.approval_status = 'VERIFIED'
+            )
+          )
+        )
+      )
+    );
+
+CREATE VIEW marketplace.eligible_catalogue_listings
 WITH (security_barrier = true)
 AS
 SELECT
@@ -27,7 +79,9 @@ SELECT
   oc.activity_claim AS verified_origin_activity,
   l.unit_price,
   l.currency,
-  l.published_at
+  l.published_at,
+  l.id AS listing_id,
+  l.organisation_id
 FROM marketplace.seller_listings l
 JOIN marketplace.product_skus s ON s.id = l.product_sku_id
 JOIN marketplace.organisations o ON o.id = l.organisation_id
@@ -90,54 +144,19 @@ WHERE l.listing_status = 'PUBLISHED'
       AND m.visual_status = 'APPROVED'
   )
   AND EXISTS (
-    SELECT 1
-    FROM marketplace.inventory_lots lot
-    JOIN marketplace.inventory_locations location ON location.id = lot.inventory_location_id
-    JOIN marketplace.fulfilment_routes route ON route.inventory_location_id = location.id
-    JOIN marketplace.fulfilment_handling_policies handling
-      ON handling.product_sku_id = lot.product_sku_id AND handling.verification_status = 'VERIFIED'
-    JOIN marketplace.service_areas area ON area.id = route.service_area_id
-    LEFT JOIN marketplace.partner_profiles partner ON partner.id = area.partner_profile_id
-    LEFT JOIN marketplace.organisations operator ON operator.id = partner.organisation_id
-    WHERE lot.product_sku_id = s.id
-      AND lot.organisation_id = o.id
-      AND lot.quantity_available > 0
-      AND lot.lot_status = 'AVAILABLE'
-      AND (lot.expires_on IS NULL OR lot.expires_on > (statement_timestamp() AT TIME ZONE 'Asia/Kolkata')::date)
-      AND ((NOT handling.requires_lot_expiry AND handling.handling_class NOT IN ('FRESH','CHILLED'))
-        OR lot.expires_on IS NOT NULL)
-      AND location.location_status = 'ACTIVE'
-      AND route.route_status = 'VERIFIED'
-      AND route.packaging_verified
-      AND (handling.handling_class <> 'FRESH' OR route.is_local_route)
-      AND (handling.handling_class <> 'CHILLED' OR route.supports_cold_chain)
-      AND (handling.handling_class <> 'FRAGILE' OR route.supports_fragile)
-      AND area.service_status = 'ACTIVE'
-      AND area.state = 'Madhya Pradesh'
-      AND area.pincode IS NOT NULL
-      AND (
-        (location.organisation_id = o.id AND area.organisation_id = o.id AND area.partner_profile_id IS NULL)
-        OR (
-          partner.capability_status = 'ACTIVE'
-          AND operator.organisation_status IN ('VERIFIED', 'ACTIVE')
-          AND (
-            (location.organisation_id = o.id AND partner.partner_type IN ('DELIVERY', 'FULFILMENT'))
-            OR (
-              location.organisation_id = partner.organisation_id
-              AND partner.partner_type IN ('LOCAL_STORE', 'COLLECTION')
-              AND EXISTS (
-                SELECT 1
-                FROM marketplace.partner_pickup_site_approvals pickup
-                WHERE pickup.seller_organisation_id = o.id
-                  AND pickup.product_sku_id = s.id
-                  AND pickup.pickup_location_id = location.id
-                  AND pickup.pickup_partner_id = partner.id
-                  AND pickup.approval_status = 'VERIFIED'
-              )
-            )
-          )
-        )
-      )
+    SELECT 1 FROM marketplace.eligible_catalogue_routes route
+    WHERE route.product_sku_id=s.id AND route.organisation_id=o.id
   );
+
+REVOKE ALL ON marketplace.eligible_catalogue_routes, marketplace.eligible_catalogue_listings
+FROM PUBLIC,anonymous,authenticated;
+
+CREATE OR REPLACE VIEW marketplace.public_catalogue
+WITH (security_barrier = true)
+AS
+SELECT product_sku_id,sku_code,product_name,category_code,category_group,variant_name,
+  net_quantity,quantity_unit,seller_name,origin_village,origin_district,verified_origin_activity,
+  unit_price,currency,published_at
+FROM marketplace.eligible_catalogue_listings;
 
 COMMIT;
