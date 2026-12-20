@@ -237,10 +237,15 @@ function mountWholesaleCandidateReview(panel) {
 
   async function showReview(id) {
     const scope = {p_rfq_id:id};
-    const result = await rpc("read_wholesale_rfq_candidate_review",scope);
+    const [result,approval] = await Promise.all([
+      rpc("read_wholesale_rfq_candidate_review",scope),rpc("read_wholesale_rfq_invitation_approval",scope)
+    ]);
     if (!panel.isConnected) return;
     if (result?.id !== id || !Array.isArray(result.candidates) || result.candidates.length > 3 ||
-        !Array.isArray(result.reviews) || result.reviews.length > 20) throw new Error("Invalid candidate review");
+        !Array.isArray(result.reviews) || result.reviews.length > 20 ||
+        approval?.id !== id || !Array.isArray(approval.options) || approval.options.length > 3) {
+      throw new Error("Invalid candidate review");
+    }
     const details = document.createElement("p");
     details.textContent = `अनुरोध ${id} · ${result.sku_code} · मात्रा ${result.quantity} · ${result.delivery_area} · ${result.needed_on}`;
     const quality = document.createElement("p");
@@ -253,6 +258,11 @@ function mountWholesaleCandidateReview(panel) {
     }
     body.replaceChildren(details,quality,history);
     status.textContent = "";
+    if (approval.approved) {
+      status.textContent = "परीक्षण workspace में निमंत्रण मंज़ूर हैं।";
+      return;
+    }
+    if (approval.options.length) appendApproval(scope,approval.options);
     if (!result.candidates.length) {
       status.textContent = "समीक्षा के लिए कोई शुरुआती उम्मीदवार उपलब्ध नहीं है।";
       return;
@@ -290,6 +300,61 @@ function mountWholesaleCandidateReview(panel) {
           status.focus();
         }
       },"समीक्षा दर्ज होने की पुष्टि नहीं मिली। संदर्भ और उम्मीदवार की स्थिति जाँचें।");
+    });
+    body.append(form);
+  }
+
+  function appendApproval(scope,options) {
+    const form = document.createElement("form");
+    const candidates = document.createElement("fieldset");
+    const heading = document.createElement("legend");
+    heading.textContent = "परीक्षण निमंत्रण मंज़ूरी";
+    candidates.append(heading);
+    for (const option of options) {
+      if (!uuid.test(option.review_id) || typeof option.seller_name !== "string") throw new Error("Invalid review");
+      const label = document.createElement("label");
+      const choice = document.createElement("input");
+      choice.type = "checkbox";
+      choice.name = "review";
+      choice.value = option.review_id;
+      label.append(choice,` ${option.seller_name} · गुणवत्ता ${option.quality_ref} · क्षमता ${option.capacity_ref} · स्वतंत्रता ${option.independence_ref}`);
+      candidates.append(label);
+    }
+    form.append(candidates);
+    const confirmation = document.createElement("label");
+    const confirmed = document.createElement("input");
+    confirmed.type = "checkbox";
+    confirmed.required = true;
+    candidates.addEventListener("change", () => { confirmed.checked = false; });
+    confirmation.append(confirmed," मैंने चुने हुए विक्रेताओं के तीनों प्रमाण जाँचे हैं।");
+    const submit = document.createElement("button");
+    submit.type = "submit";
+    submit.className = "gs-action primary";
+    submit.textContent = "परीक्षण निमंत्रण मंज़ूर करें";
+    form.append(confirmation,submit);
+    const attempts = new Map();
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const ids = new FormData(form).getAll("review");
+      if (!ids.length) {
+        status.textContent = "मंज़ूरी के लिए विक्रेता चुनें।";
+        return;
+      }
+      if (!confirmed.checked) return;
+      const key = JSON.stringify(ids);
+      if (!attempts.has(key)) attempts.set(key,crypto.randomUUID());
+      run(async () => {
+        const request = attempts.get(key);
+        const saved = await rpc("approve_wholesale_rfq_invitations",{
+          ...scope,p_request_id:request,p_review_ids:ids,p_evidence_confirmed:true
+        });
+        if (saved !== request) throw new Error("Invalid invitation approval");
+        await showReview(scope.p_rfq_id);
+        if (panel.isConnected) {
+          status.tabIndex = -1;
+          status.focus();
+        }
+      },"निमंत्रण मंज़ूरी की पुष्टि नहीं मिली। उम्मीदवार और प्रमाण फिर जाँचें।");
     });
     body.append(form);
   }

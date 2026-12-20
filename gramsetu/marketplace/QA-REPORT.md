@@ -1,5 +1,11 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Second Operations approval for disposable RFQ invitations
+
+The [invitation approval API](db/proposed/0077_wholesale_rfq_invitation_approval.sql) creates at most one batch of one to three in-app invitations per RFQ. The approver must be distinct from each selected seller's latest authorized reviewer and confirm the three recorded evidence references. Current seller eligibility, names and role conflicts are rechecked, and the approval record and invitation rows are committed together. The Operations Orders panel resets confirmation when the chosen seller set changes. This approval applies only to the disposable rehearsal. Evidence validation for real sellers, seller inbox discovery, and hosted acceptance remain open.
+
+Restored PostgreSQL/PostgREST passed the stale seller, changed name, conflicted reviewer and same-reviewer denial cases. Two concurrent requests for the same RFQ yielded one successful batch. Exact replay returned that batch and added no rows. Two invited sellers opened the same RFQ through their own sessions, submitted separately scoped quotes, and the buyer received both in the comparison. An excluded seller was denied. No orders, stock holds, payments or outbound events were written. Eight focused desktop/mobile Chromium checks passed, including confirmation reset and retry after a lost response.
+
 ### Operations records RFQ candidate evidence
 
 The existing Operations Orders workspace now opens a private RFQ review by reference, shows eligible preliminary candidates and saves separate quality, delivery-capacity and independence references. The [disposable review API](db/proposed/0076_wholesale_rfq_review_evidence.sql) rechecks the role, conflicts, deadline and candidate before any new write. It rejects changes to an existing request ID and lets the same authorized reviewer recover the exact receipt. The UI clears a previous RFQ form when its lookup changes or access is denied. A saved receipt records the operator's references. The underlying evidence and any invitation still require review and approval.

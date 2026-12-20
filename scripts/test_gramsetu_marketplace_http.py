@@ -1027,6 +1027,7 @@ def exercise_wholesale_buyer_intake(db, rpc, secret):
     exercise_wholesale_candidate_review(db, rpc, secret, order_request, sku, district["name"], buyer_token)
     assert db.execute(side_effect_counts).fetchone() == before
     print("PASS: restored PostgREST wholesale buyer intake validates SKU, district, date and quantity; exact retry and owner-only recovery have no commercial side effects")
+    exercise_wholesale_invitation_approval(db, rpc, secret, order_request, buyer_token)
 
 
 def exercise_wholesale_candidate_review(db, rpc, secret, request, sku, district, buyer_token):
@@ -1161,6 +1162,91 @@ def exercise_wholesale_candidate_review(db, rpc, secret, request, sku, district,
         db.execute("DELETE FROM marketplace.wholesale_rfq_invitations WHERE rfq_id=%s", (request,))
     print("PASS: restored PostgREST shortlist checks exact SKU, covered district, current compliance, stock and active seller overlap without inviting sellers")
     print("PASS: restored PostgREST Operations saves review evidence once, rechecks active roles and denies stale candidates without inviting sellers")
+
+
+def exercise_wholesale_invitation_approval(db, rpc, secret, request, buyer_token):
+    scope = {"p_rfq_id":request}
+    reviewer = "a7d6f50b-0f4f-4d5e-b65f-7bd118ecd058"
+    approver = uuid4()
+    db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s)', (approver,))
+    db.execute("""INSERT INTO marketplace.platform_roles (user_id,platform_role)
+      VALUES (%s,'OPERATIONS_ADMIN')""", (approver,))
+    reviewer_token,approver_token = (access_token(actor,secret) for actor in (reviewer,approver))
+    read = "read_wholesale_rfq_invitation_approval"
+    approve = "approve_wholesale_rfq_invitations"
+    record = "record_wholesale_rfq_candidate_review"
+    shortlist = rpc("list_wholesale_rfq_candidate_sellers",scope,reviewer_token)
+    assert len(shortlist) == 3
+    reviews = []
+    for candidate in shortlist[:2]:
+        evidence = {**scope,"p_request_id":str(uuid4()),"p_seller_id":candidate["seller_id"],
+                    "p_quality_ref":"QA/Q1","p_capacity_ref":"OPS/C1","p_independence_ref":"OPS/I1"}
+        reviews.append(rpc(record,evidence,reviewer_token))
+    submit = {**scope,"p_request_id":str(uuid4()),"p_review_ids":reviews,"p_evidence_confirmed":True}
+    assert rpc(read, scope, buyer_token, expected_status=403)["code"] == "42501"
+    assert rpc(read, scope, reviewer_token)["options"] == []
+    assert [row["review_id"] for row in rpc(read, scope, approver_token)["options"]] == reviews
+    assert rpc(approve, submit, reviewer_token, expected_status=400)["message"] == "wholesale_rfq_invitation_review_unavailable"
+    assert rpc(approve, {**submit,"p_evidence_confirmed":False}, approver_token, expected_status=400)["code"] == "22023"
+    assert rpc(approve, {**submit,"p_review_ids":[reviews[0],reviews[0]]}, approver_token, expected_status=400)["code"] == "22023"
+    stale = shortlist[0]["seller_id"]
+    db.execute("""INSERT INTO marketplace.organisation_members
+      (organisation_id,user_id,member_role,membership_status) VALUES (%s,%s,'FINANCE_VIEWER','ACTIVE')""",
+               (shortlist[2]["seller_id"],reviewer))
+    try:
+        assert rpc(approve, submit, approver_token, expected_status=400)["message"] == "wholesale_rfq_invitation_review_unavailable"
+    finally:
+        db.execute("DELETE FROM marketplace.organisation_members WHERE organisation_id=%s AND user_id=%s",
+                   (shortlist[2]["seller_id"],reviewer))
+    db.execute("UPDATE marketplace.organisations SET public_name='Changed RFQ seller name' WHERE id=%s", (stale,))
+    try:
+        assert rpc(approve, submit, approver_token, expected_status=400)["message"] == "wholesale_rfq_invitation_review_unavailable"
+    finally:
+        db.execute("UPDATE marketplace.organisations SET public_name=%s WHERE id=%s", (shortlist[0]["seller_name"],stale))
+    db.execute("UPDATE marketplace.inventory_lots SET quantity_available=0 WHERE organisation_id=%s", (stale,))
+    assert rpc(approve, submit, approver_token, expected_status=400)["message"] == "wholesale_rfq_invitation_review_unavailable"
+    assert db.execute("SELECT count(*) FROM marketplace.wholesale_rfq_invitations WHERE rfq_id=%s", (request,)).fetchone() == (0,)
+    db.execute("UPDATE marketplace.inventory_lots SET quantity_available=30 WHERE organisation_id=%s", (stale,))
+    counts = """SELECT (SELECT count(*) FROM marketplace.orders),(SELECT count(*) FROM marketplace.payments),
+      (SELECT count(*) FROM marketplace.stock_reservations),(SELECT count(*) FROM marketplace.outbox_events)"""
+    before = db.execute(counts).fetchone()
+    competing_request = {**submit,"p_request_id":str(uuid4())}
+    start = Barrier(2)
+
+    def try_approval(payload):
+        start.wait(timeout=10)
+        return rpc(approve, payload, approver_token, expected_status=(200,400))
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        first = pool.submit(try_approval,submit)
+        second = pool.submit(try_approval,competing_request)
+        results = [first.result(timeout=20),second.result(timeout=20)]
+    winner, = (value for value in results if isinstance(value,str))
+    denied, = (value for value in results if isinstance(value,dict))
+    assert winner in {submit["p_request_id"],competing_request["p_request_id"]}
+    assert denied["message"] == "wholesale_rfq_invitation_batch_already_approved"
+    assert rpc(approve, {**submit,"p_request_id":winner,"p_review_ids":reviews[::-1]}, approver_token) == winner
+    assert rpc(approve, {**submit,"p_request_id":str(uuid4())}, approver_token, expected_status=400)["code"] == "22023"
+    assert rpc(read, scope, approver_token) == {**{"id":request},"approved":True,"options":[]}
+    assert db.execute("SELECT count(*) FROM marketplace.wholesale_rfq_invitations WHERE rfq_id=%s", (request,)).fetchone() == (2,)
+    needed, today = db.execute("""SELECT needed_on::text,(clock_timestamp() AT TIME ZONE 'Asia/Kolkata')::date::text
+      FROM marketplace.wholesale_rfqs WHERE id=%s""", (request,)).fetchone()
+    for index,candidate in enumerate(shortlist):
+        seller_id = candidate["seller_id"]
+        actor, = db.execute("SELECT created_by FROM marketplace.organisations WHERE id=%s", (seller_id,)).fetchone()
+        token = access_token(actor,secret)
+        seller_scope = {**scope,"p_seller_id":seller_id}
+        if index == 2:
+            assert rpc("read_my_wholesale_invitation", seller_scope, token, expected_status=403)["code"] == "42501"
+            continue
+        invitation = rpc("read_my_wholesale_invitation", seller_scope, token)
+        assert invitation["can_quote"] and invitation["quote"] is None and "quotes" not in invitation
+        rpc("submit_my_wholesale_quote", {**seller_scope,"p_total_minor":10000+index,
+            "p_delivery_on":needed,"p_valid_until":today}, token)
+    comparison = rpc("read_my_wholesale_rfq", scope, buyer_token)
+    assert [row["total_minor"] for row in comparison["quotes"]] == [10000,10001]
+    assert db.execute(counts).fetchone() == before
+    print("PASS: separate Operations approval creates only eligible in-app invitations and both sellers quote privately for the same buyer")
 
 
 def exercise_franchise_pickup_lifecycle(db, rpc, secret):
@@ -1556,7 +1642,8 @@ def main():
         except HTTPError as error:
             with error:
                 status, payload = error.code, error.read()
-        assert status == expected_status, (path, status, payload)
+        acceptable = expected_status if isinstance(expected_status,tuple) else (expected_status,)
+        assert status in acceptable, (path, status, payload)
         return json.loads(payload, parse_float=Decimal)
 
     def rpc(name, body, token=None, expected_status=200):

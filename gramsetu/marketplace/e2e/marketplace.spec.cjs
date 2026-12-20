@@ -6738,7 +6738,10 @@ test("wholesale RFQ Operations retains evidence without inviting a seller", asyn
     needed_on:"2027-01-09",quality_requirements:"हर पैक पर वजन लिखा हो",candidates:[seller]};
   let receipt = null;
   let denied = false;
+  let approvalMode = false;
+  let approved = false;
   const writes = [];
+  const approvals = [];
 
   await page.route("**/__wholesale_rfq_fixture__/*", async route => {
     const name = new URL(route.request().url()).pathname.split("/").at(-1);
@@ -6747,6 +6750,18 @@ test("wholesale RFQ Operations retains evidence without inviting a seller", asyn
     expect(args.p_rfq_id).toBe(request);
     if (name === "read_wholesale_rfq_candidate_review") {
       return route.fulfill({json:{...details,reviews:receipt?[receipt]:[]}});
+    }
+    if (name === "read_wholesale_rfq_invitation_approval") {
+      const options = approvalMode && !approved ? [{...receipt,review_id:writes[0].p_request_id}] : [];
+      return route.fulfill({json:{id:request,approved,options}});
+    }
+    if (name === "approve_wholesale_rfq_invitations") {
+      expect(approvalMode).toBe(true);
+      expect(args).toMatchObject({p_review_ids:[writes[0].p_request_id],p_evidence_confirmed:true});
+      approvals.push(args);
+      approved = true;
+      if (approvals.length === 1) return route.fulfill({status:503,json:{}});
+      return route.fulfill({json:args.p_request_id});
     }
     expect(name).toBe("record_wholesale_rfq_candidate_review");
     expect(args).toMatchObject({p_seller_id:seller.seller_id,p_quality_ref:"QA/1",p_capacity_ref:"OPS/2",p_independence_ref:"OPS/3"});
@@ -6785,4 +6800,25 @@ test("wholesale RFQ Operations retains evidence without inviting a seller", asyn
   await open.press("Enter");
   await expect(panel.getByRole("status")).toContainText("इस खाते से अनुरोध उपलब्ध नहीं है");
   await expect(panel.getByRole("listitem")).toHaveCount(0);
+
+  denied = false;
+  approvalMode = true;
+  await open.press("Enter");
+  const choice = panel.getByRole("checkbox",{name:/परीक्षण विक्रेता/});
+  const checked = panel.getByRole("checkbox",{name:/तीनों प्रमाण जाँचे हैं/});
+  await choice.check();
+  const approve = panel.getByRole("button",{name:"परीक्षण निमंत्रण मंज़ूर करें"});
+  await approve.press("Enter");
+  expect(approvals).toHaveLength(0);
+  await checked.check();
+  await choice.uncheck();
+  await choice.check();
+  await expect(checked).not.toBeChecked();
+  await checked.check();
+  await approve.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("निमंत्रण मंज़ूरी की पुष्टि नहीं मिली");
+  await approve.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("परीक्षण workspace में निमंत्रण मंज़ूर हैं");
+  expect(approvals).toHaveLength(2);
+  expect(approvals[0]).toEqual(approvals[1]);
 });
