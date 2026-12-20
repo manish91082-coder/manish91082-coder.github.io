@@ -6264,7 +6264,7 @@ test("city pickup window changes only after customer confirmation", async ({ pag
   await expect(panel.getByRole("status")).toContainText("बदलाव की पुष्टि नहीं मिली");
   await expect(currentTime).toHaveText(oldTime);
   await confirm.press("Enter");
-  await expect(panel.getByRole("status")).toContainText("सामान लेने का नया समय दर्ज है");
+  await expect(panel.getByRole("status")).toContainText("बुकिंग की मौजूदा स्थिति दिखाई गई");
   await expect(currentTime).not.toHaveText(oldTime);
   expect(replacements).toHaveLength(2);
   expect(replacements[0]).toEqual(replacements[1]);
@@ -6875,4 +6875,63 @@ test("wholesale RFQ seller inbox opens scoped details and clears a late page aft
   releasePage();
   await response;
   await expect(panel.getByRole("listitem")).toHaveCount(0);
+});
+
+test("Gaon Saathi pickup window changes only after buyer confirmation", async ({ page }) => {
+  const order = "aa1b2551-6831-49df-8fd2-a1f748206612";
+  const option = {
+    current_slot_id:"aa2b2551-6831-49df-8fd2-a1f748206612",
+    slot_id:"aa3b2551-6831-49df-8fd2-a1f748206612",
+    current_opens_at:"2026-12-19T11:00:00Z",current_closes_at:"2026-12-19T11:20:00Z",
+    opens_at:"2026-12-19T11:30:00Z",closes_at:"2026-12-19T11:45:00Z",
+    pickup_fee:3.75,total:42.75,currency:"INR"
+  };
+  const row = {
+    order_id:order, order_status:"ORDER_CREATED", product_name:"परीक्षण कॉपी", quantity:3,
+    pickup_location:"परीक्षण गाँव केंद्र", pickup_opens_at:option.current_opens_at,
+    pickup_closes_at:option.current_closes_at,grand_total:42.75,currency:"INR",
+    payment_status:"NOT_STARTED",actions:["start_payment"]
+  };
+  const replacements = [];
+  await page.route("**/__gaon_lifecycle_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (name === "session") return route.fulfill({json:{user_id:"bb1b2551-6831-49df-8fd2-a1f748206612",role:"buyer"}});
+    if (name === "read_gaon_saathi_sandbox_lifecycle") return route.fulfill({json:row});
+    if (name === "list_my_gaon_saathi_pickup_slot_changes") {
+      expect(route.request().postDataJSON()).toEqual({p_order_id:order});
+      return route.fulfill({json:[option]});
+    }
+    expect(name).toBe("replace_my_gaon_saathi_pickup_slot");
+    const args = route.request().postDataJSON();
+    expect(args).toMatchObject({p_order_id:order,p_reviewed_option:option});
+    replacements.push(args);
+    if (replacements.length === 1) return route.fulfill({status:409,json:{}});
+    row.pickup_opens_at = option.opens_at;
+    row.pickup_closes_at = option.closes_at;
+    return route.fulfill({json:option.slot_id});
+  });
+
+  await page.goto("./?gs_gaon_lifecycle=fixture#/workspace/customer/orders");
+  await page.waitForLoadState("networkidle");
+  const panel = page.locator("[data-gs-gaon-lifecycle-fixture]");
+  await panel.getByLabel("परीक्षण ऑर्डर कोड").fill(order);
+  await panel.getByRole("button",{name:"स्थिति देखें"}).click();
+  const change = panel.getByRole("button",{name:"सामान लेने का समय बदलें"});
+  const time = panel.locator("dt",{hasText:"समय"}).locator("+ dd");
+  await expect(change).toBeEnabled();
+  const oldTime = await time.textContent();
+  await change.press("Enter");
+  const options = panel.getByRole("combobox",{name:"नया समय चुनें"});
+  await options.selectOption("0");
+  await expect(panel.getByText(/इसी केंद्र पर लेने का शुल्क/)).toContainText("₹3.75");
+  expect(replacements).toHaveLength(0);
+  const confirm = panel.getByRole("button",{name:"नए समय की पुष्टि करें"});
+  await confirm.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("बदलाव की पुष्टि नहीं मिली");
+  await expect(time).toHaveText(oldTime);
+  await confirm.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("बुकिंग की मौजूदा स्थिति दिखाई गई");
+  await expect(time).not.toHaveText(oldTime);
+  await expect(panel.getByText("₹42.75",{exact:true})).toBeVisible();
+  expect(replacements[0]).toEqual(replacements[1]);
 });

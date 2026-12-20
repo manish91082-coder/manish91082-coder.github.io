@@ -1,4 +1,5 @@
 import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
+import { formatPickupWindow, mountPickupWindowReview } from "./pickup-window-review.js";
 
 const flag = "gs_gaon_lifecycle";
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
@@ -56,6 +57,7 @@ export function mountGaonLifecycleFixture(host, role) {
       <h4 tabindex="-1">ऑर्डर की स्थिति</h4>
       <dl></dl>
       <form data-gs-lifecycle-action hidden></form>
+      <div data-gs-lifecycle-pickup-change></div>
     </section>`;
   const status = host.querySelector('[role="status"]');
   const lookup = host.querySelector("[data-gs-lifecycle-lookup]");
@@ -63,6 +65,7 @@ export function mountGaonLifecycleFixture(host, role) {
   const panel = host.querySelector("[data-gs-lifecycle-details]");
   const details = panel.querySelector("dl");
   const action = panel.querySelector("form");
+  const change = panel.querySelector("[data-gs-lifecycle-pickup-change]");
   const attempts = new Map();
   let record = null;
   let pending = false;
@@ -73,6 +76,7 @@ export function mountGaonLifecycleFixture(host, role) {
     details.replaceChildren();
     action.replaceChildren();
     action.hidden = true;
+    change.replaceChildren();
   }
 
   function addField(label, name, options) {
@@ -88,6 +92,8 @@ export function mountGaonLifecycleFixture(host, role) {
   function render(row) {
     const display = [
       ["सामान", row.product_name], ["मात्रा", row.quantity], ["केंद्र", row.pickup_location],
+      ["समय",row.pickup_opens_at && row.pickup_closes_at
+        ? formatPickupWindow(row.pickup_opens_at,row.pickup_closes_at) : null],
       ["ऑर्डर", stateLabels[row.order_status] ?? "स्थिति देखें"],
       ["कुल रकम", row.grand_total === null ? null : money.format(row.grand_total)],
       ["भुगतान", stateLabels[row.payment_status]], ["वापसी", stateLabels[row.return_status]],
@@ -104,6 +110,13 @@ export function mountGaonLifecycleFixture(host, role) {
     }
 
     const name = row.actions[0];
+    if (workspace.role === "buyer" && name === "start_payment" && row.pickup_opens_at && row.pickup_closes_at) {
+      mountPickupWindowReview(change,{
+        orderId:row.order_id,total:row.grand_total,rpc,run,
+        listRpc:"list_my_gaon_saathi_pickup_slot_changes",replaceRpc:"replace_my_gaon_saathi_pickup_slot",
+        refresh:() => read(row.order_id)
+      });
+    }
     if (name === "request_return") {
       addField("वापसी की मात्रा", "quantity", { type: "number", min: "1", max: String(row.quantity), step: "1" });
       addField("वापसी का कारण", "reason", { maxLength: 240 });
@@ -138,17 +151,17 @@ export function mountGaonLifecycleFixture(host, role) {
     return "ऑर्डर की स्थिति दिखाई गई।";
   }
 
-  async function run(task) {
+  async function run(task, failureMessage = "कार्रवाई पूरी नहीं हुई। कोड और अनुमति की जाँच करें या फिर से प्रयास करें।") {
     if (pending) return;
     pending = true;
-    const fields = host.querySelectorAll("button:enabled,input:enabled");
+    const fields = host.querySelectorAll("button:enabled,input:enabled,select:enabled");
     fields.forEach(field => { field.disabled = true; });
     status.textContent = "जाँच जारी है…";
     try {
       const message = await task();
       if (host.isConnected) status.textContent = message;
     } catch {
-      if (host.isConnected) status.textContent = "कार्रवाई पूरी नहीं हुई। कोड और अनुमति की जाँच करें या फिर से प्रयास करें।";
+      if (host.isConnected) status.textContent = failureMessage;
     } finally {
       pending = false;
       fields.forEach(field => { field.disabled = false; });

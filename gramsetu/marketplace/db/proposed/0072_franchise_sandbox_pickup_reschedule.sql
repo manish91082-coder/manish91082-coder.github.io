@@ -37,7 +37,7 @@ CREATE TRIGGER assisted_pickup_slot_hold_update_guard
 BEFORE UPDATE ON marketplace.assisted_pickup_slot_holds
 FOR EACH ROW EXECUTE FUNCTION marketplace.guard_pickup_hold_replacement();
 
-CREATE FUNCTION marketplace.apply_franchise_pickup_slot_change()
+CREATE FUNCTION marketplace.apply_sandbox_pickup_slot_change()
 RETURNS trigger LANGUAGE plpgsql SET search_path = pg_catalog, marketplace AS $$
 BEGIN
   UPDATE marketplace.assisted_pickup_slots SET remaining_capacity=remaining_capacity-1
@@ -50,6 +50,9 @@ BEGIN
   IF NOT FOUND THEN
     RAISE EXCEPTION 'franchise_pickup_booking_changed' USING ERRCODE='55000';
   END IF;
+  IF NOT marketplace.sandbox_pickup_hold_is_current(NEW.stock_reservation_id,clock_timestamp()) THEN
+    RAISE EXCEPTION 'sandbox_pickup_replacement_hold_unavailable' USING ERRCODE='55000';
+  END IF;
   UPDATE marketplace.assisted_pickup_slots SET remaining_capacity=remaining_capacity+1
    WHERE id=NEW.old_slot_id;
   RETURN NEW;
@@ -57,26 +60,18 @@ END;
 $$;
 CREATE TRIGGER apply_franchise_pickup_slot_change
 AFTER INSERT ON marketplace.franchise_pickup_slot_changes
-FOR EACH ROW EXECUTE FUNCTION marketplace.apply_franchise_pickup_slot_change();
+FOR EACH ROW EXECUTE FUNCTION marketplace.apply_sandbox_pickup_slot_change();
 
-CREATE FUNCTION marketplace.list_my_franchise_pickup_slot_changes(p_order_id uuid)
-RETURNS jsonb
-LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, marketplace, pg_temp AS $$
-DECLARE
-  v_order record;
-  v_options jsonb;
-BEGIN
-  SELECT * INTO STRICT v_order FROM marketplace.lock_franchise_sandbox_pickup_context(p_order_id);
-  IF v_order.buyer_id <> auth.uid() THEN
-    RAISE EXCEPTION 'franchise_sandbox_order_unavailable' USING ERRCODE='42501';
-  END IF;
-  IF v_order.order_status <> 'ORDER_CREATED' THEN
-    RETURN '[]'::jsonb;
-  END IF;
-  PERFORM marketplace.require_franchise_sandbox_pickup_counter(v_order.approval_id,v_order.site_id,NULL);
-  PERFORM marketplace.require_gaon_saathi_sandbox_stock_hold(v_order.stock_id);
+CREATE FUNCTION marketplace.sandbox_pickup_window_can_change(p_order_id uuid,p_status text)
+RETURNS boolean LANGUAGE sql STABLE SET search_path = pg_catalog, marketplace AS $$
+  SELECT p_status='ORDER_CREATED' AND NOT EXISTS (
+    SELECT 1 FROM marketplace.payments WHERE order_id=p_order_id
+  );
+$$;
 
-  SELECT COALESCE(jsonb_agg(option ORDER BY opens_at,id),'[]'::jsonb) INTO v_options
+CREATE FUNCTION marketplace.sandbox_pickup_window_options(p_order_id uuid,p_stock_id uuid)
+RETURNS jsonb LANGUAGE sql SET search_path = pg_catalog, marketplace AS $$
+  SELECT COALESCE(jsonb_agg(option ORDER BY opens_at,id),'[]'::jsonb)
     FROM (
       SELECT slot.id,slot.opens_at,jsonb_build_object(
         'current_slot_id',hold.slot_id,'slot_id',slot.id,
@@ -85,7 +80,8 @@ BEGIN
         'pickup_fee',o.delivery_fee,'total',o.grand_total,'currency',o.currency
       ) AS option
         FROM marketplace.orders o
-        JOIN marketplace.stock_reservations stock ON stock.id=v_order.stock_id
+        JOIN marketplace.stock_reservations stock ON stock.id=p_stock_id
+        JOIN marketplace.inventory_lots lot ON lot.id=stock.inventory_lot_id
         JOIN marketplace.assisted_pickup_plans plan ON plan.stock_reservation_id=stock.id
         JOIN marketplace.assisted_pickup_slot_holds hold ON hold.stock_reservation_id=stock.id
         JOIN marketplace.assisted_pickup_slots current_slot ON current_slot.id=hold.slot_id
@@ -93,9 +89,29 @@ BEGIN
        WHERE o.id=p_order_id AND slot.id<>hold.slot_id AND slot.slot_status='OPEN' AND slot.remaining_capacity>0
          AND slot.closes_at>clock_timestamp()
          AND slot.closes_at<=LEAST(stock.held_until,plan.proof_expires_at)
+         AND (lot.expires_on IS NULL OR lot.expires_on>
+           (GREATEST(slot.opens_at,clock_timestamp()) AT TIME ZONE 'Asia/Kolkata')::date)
        ORDER BY slot.opens_at,slot.id LIMIT 20
     ) options;
-  RETURN v_options;
+$$;
+
+CREATE FUNCTION marketplace.list_my_franchise_pickup_slot_changes(p_order_id uuid)
+RETURNS jsonb
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, marketplace, pg_temp AS $$
+DECLARE
+  v_order record;
+BEGIN
+  SELECT * INTO STRICT v_order FROM marketplace.lock_franchise_sandbox_pickup_context(p_order_id);
+  IF v_order.buyer_id <> auth.uid() THEN
+    RAISE EXCEPTION 'franchise_sandbox_order_unavailable' USING ERRCODE='42501';
+  END IF;
+  IF NOT marketplace.sandbox_pickup_window_can_change(p_order_id,v_order.order_status) THEN
+    RETURN '[]'::jsonb;
+  END IF;
+  PERFORM marketplace.require_franchise_sandbox_pickup_counter(v_order.approval_id,v_order.site_id,NULL);
+  PERFORM marketplace.require_gaon_saathi_sandbox_stock_hold(v_order.stock_id);
+
+  RETURN marketplace.sandbox_pickup_window_options(p_order_id,v_order.stock_id);
 END;
 $$;
 
@@ -124,7 +140,7 @@ BEGIN
     END IF;
     RETURN v_change.new_slot_id;
   END IF;
-  IF v_order.order_status <> 'ORDER_CREATED' THEN
+  IF NOT marketplace.sandbox_pickup_window_can_change(p_order_id,v_order.order_status) THEN
     RAISE EXCEPTION 'franchise_sandbox_order_state_changed' USING ERRCODE='55000';
   END IF;
 
@@ -149,7 +165,9 @@ END;
 $$;
 
 REVOKE ALL ON marketplace.franchise_pickup_slot_changes FROM PUBLIC,anonymous,authenticated;
-REVOKE ALL ON FUNCTION marketplace.guard_pickup_hold_replacement(),marketplace.apply_franchise_pickup_slot_change(),
+REVOKE ALL ON FUNCTION marketplace.guard_pickup_hold_replacement(),marketplace.apply_sandbox_pickup_slot_change(),
+  marketplace.sandbox_pickup_window_options(uuid,uuid),
+  marketplace.sandbox_pickup_window_can_change(uuid,text),
   marketplace.list_my_franchise_pickup_slot_changes(uuid),
   marketplace.replace_my_franchise_pickup_slot(uuid,uuid,jsonb) FROM PUBLIC,anonymous,authenticated;
 GRANT EXECUTE ON FUNCTION marketplace.list_my_franchise_pickup_slot_changes(uuid),

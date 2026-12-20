@@ -1,5 +1,13 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Gaon Saathi same-centre pickup changes
+
+The buyer Orders workspace now shares the city pickup review control for [Gaon Saathi](db/proposed/0079_gaon_saathi_pickup_reschedule.sql). The customer explicitly confirms a new window at the same centre and price inside the current hold. Scope stays buyer-only. The API rejects new changes after a payment attempt, without an assigned active operator, or when the destination window is no longer valid. A successful change uses the original order, stock hold and proof and transfers only slot capacity. The UI rereads the current booking after a receipt, including an exact replay.
+
+Eight targeted desktop and mobile-emulated Chromium checks passed, including unchanged original details after a rejected change, exact retry, current window recovery, both buyer workspaces and offline shell behavior. Centre, address and fee changes and hosted acceptance remain open.
+
+Disposable PostgreSQL and restored PostgREST passed buyer scope, operator revocation after option review, recorded authorization before an order-state transition, a full replacement slot, changed terms, explicit rollback, concurrent same-key replay and rejection after packing. Only one change moved capacity. The original Gaon Saathi order continued through capture, pickup, return and reconciliation using its existing stock and proof. Its changed window and latest state remained readable after restore.
+
 ### Seller Orders discovers approved RFQ invitations
 
 The seller's [invitation inbox](db/proposed/0078_wholesale_seller_invitation_inbox.sql) opens the existing quote form directly from an approved invitation. It shares actor and seller scope with the detail and submission paths, and requires an approval covering that specific seller. The list exposes the request summary and whether it is open, quoted or closed. It does not include the buyer identity, other sellers or quote amounts. Ten targeted desktop and mobile-emulated Chromium checks passed, including next and first page, reopening the detail, and discarding a delayed result after an account switch.

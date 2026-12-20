@@ -21,7 +21,8 @@ BEGIN
   SELECT customer_order.order_status,customer_order.seller_organisation_id,customer.user_id AS buyer_id,
          customer_order.grand_total,customer_order.currency,line.product_name_snapshot,line.quantity,
          stock.id AS stock_id,stock.held_until,stock.released_at,stock.consumed_at,
-         plan.pickup_location_id,site.location_name,return_case.return_id,return_case.return_status,
+         plan.pickup_location_id,site.location_name,slot.opens_at AS pickup_opens_at,slot.closes_at AS pickup_closes_at,
+         return_case.return_id,return_case.return_status,
          return_case.requested_quantity,return_case.approved_receipt_quantity,return_case.return_reason,
          return_case.received_quantity
     INTO v_order
@@ -32,6 +33,8 @@ BEGIN
     JOIN marketplace.stock_reservations stock ON stock.order_line_id=line.id
     JOIN marketplace.assisted_pickup_plans plan ON plan.stock_reservation_id=stock.id
     JOIN marketplace.inventory_locations site ON site.id=plan.pickup_location_id
+    LEFT JOIN marketplace.assisted_pickup_slot_holds hold ON hold.stock_reservation_id=stock.id
+    LEFT JOIN marketplace.assisted_pickup_slots slot ON slot.id=hold.slot_id
     LEFT JOIN LATERAL (
       SELECT item.id AS return_id,item.return_status,item.approved_receipt_quantity,item.return_reason,
              request.requested_quantity,receipt.quantity AS received_quantity
@@ -91,6 +94,8 @@ BEGIN
   RETURN jsonb_build_object(
     'order_id',p_order_id,'order_status',v_order.order_status,'product_name',v_order.product_name_snapshot,
     'quantity',v_order.quantity,'pickup_location',v_order.location_name,
+    'pickup_opens_at',CASE WHEN p_workspace_role='buyer' THEN v_order.pickup_opens_at END,
+    'pickup_closes_at',CASE WHEN p_workspace_role='buyer' THEN v_order.pickup_closes_at END,
     'grand_total',CASE WHEN p_workspace_role<>'counter' THEN v_order.grand_total END,
     'currency',CASE WHEN p_workspace_role<>'counter' THEN v_order.currency END,
     'payment_status',CASE WHEN p_workspace_role<>'counter' THEN COALESCE(v_payment_status,'NOT_STARTED') END,

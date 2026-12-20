@@ -3600,6 +3600,69 @@ def exercise_submitted_gaon_saathi_order_journey(db, connect):
         assert_rejected(buyer_db,lifecycle,(order,"seller"),"42501","gaon_saathi_sandbox_seller_required")
         assert_rejected(seller_db,lifecycle,(order,"buyer"),"42501","gaon_saathi_sandbox_order_unavailable")
         assert_rejected(seller_db,lifecycle,(order,"counter"),"42501","gaon_saathi_sandbox_counter_required")
+        slot_capacity = "SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s"
+        hold_slot = "SELECT slot_id FROM marketplace.assisted_pickup_slot_holds WHERE stock_reservation_id=%s"
+        original, = db.execute(hold_slot, (hold,)).fetchone()
+        original_capacity, = db.execute(slot_capacity, (original,)).fetchone()
+        replacement, = db.execute("""INSERT INTO marketplace.assisted_pickup_slots
+          (pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
+          VALUES (%s,clock_timestamp()-interval '10 seconds',clock_timestamp()+interval '5 minutes',1,1)
+          RETURNING id""", (site,)).fetchone()
+        options_sql = "SELECT marketplace.list_my_gaon_saathi_pickup_slot_changes(%s)"
+        replace_sql = "SELECT marketplace.replace_my_gaon_saathi_pickup_slot(%s,%s,%s)"
+        assert_rejected(seller_db,options_sql,(order,),"42501","gaon_saathi_sandbox_order_unavailable")
+        options, = buyer_db.execute(options_sql, (order,)).fetchone()
+        reviewed_slot, = (option for option in options if option["slot_id"] == str(replacement))
+        assert reviewed_slot["current_slot_id"] == str(original) and reviewed_slot["total"] == 42.75
+        request_id = uuid4()
+        replace_args = (order,request_id,Jsonb(reviewed_slot))
+        assert_rejected(seller_db,replace_sql,replace_args,"42501","gaon_saathi_sandbox_order_unavailable")
+        assert_rejected(buyer_db,replace_sql,(order,request_id,Jsonb({**reviewed_slot,"pickup_fee":99})),
+                        "55000","gaon_saathi_pickup_option_changed")
+        with db.transaction(force_rollback=True):
+            db.execute("""INSERT INTO marketplace.payments
+              (order_id,payment_provider,amount,currency,payment_status,idempotency_key)
+              SELECT id,'GRAMSETU_SANDBOX',grand_total,currency,'AUTHORIZED',%s
+                FROM marketplace.orders WHERE id=%s""", (f"pickup-change-authorized:{order}",order))
+            db.execute("SET LOCAL ROLE authenticated")
+            db.execute("SELECT set_config('request.jwt.claim.sub',%s,true)",(str(buyer),))
+            assert db.execute(options_sql,(order,)).fetchone() == ([],)
+            with db.transaction(force_rollback=True):
+                assert_rejected(db,replace_sql,replace_args,"55000","gaon_saathi_sandbox_order_state_changed")
+        previously_assigned = db.execute("""UPDATE marketplace.gaon_saathi_operator_site_assignments
+          SET revoked_at=clock_timestamp() WHERE site_location_id=%s AND revoked_at IS NULL
+          RETURNING organisation_member_id""",(site,)).fetchall()
+        try:
+            assert_rejected(buyer_db,replace_sql,replace_args,"55000","gaon_saathi_pickup_operator_unavailable")
+            assert db.execute(hold_slot,(hold,)).fetchone() == (original,)
+            assert db.execute(slot_capacity,(original,)).fetchone() == (original_capacity,)
+        finally:
+            for (member,) in previously_assigned:
+                db.execute("""UPDATE marketplace.gaon_saathi_operator_site_assignments SET revoked_at=NULL
+                  WHERE site_location_id=%s AND organisation_member_id=%s""",(site,member))
+        db.execute("UPDATE marketplace.assisted_pickup_slots SET remaining_capacity=0 WHERE id=%s",(replacement,))
+        assert_rejected(buyer_db,replace_sql,replace_args,"55000","gaon_saathi_pickup_option_changed")
+        assert db.execute(hold_slot,(hold,)).fetchone() == (original,)
+        assert db.execute(slot_capacity,(original,)).fetchone() == (original_capacity,)
+        db.execute("UPDATE marketplace.assisted_pickup_slots SET remaining_capacity=1 WHERE id=%s",(replacement,))
+        with buyer_db.transaction(force_rollback=True):
+            assert buyer_db.execute(replace_sql,replace_args).fetchone() == (replacement,)
+        assert db.execute(hold_slot,(hold,)).fetchone() == (original,)
+        assert db.execute(slot_capacity,(replacement,)).fetchone() == (1,)
+        with buyer_db.transaction():
+            assert buyer_db.execute(replace_sql,replace_args).fetchone() == (replacement,)
+            change_retry = executor.submit(lambda: replay_db.execute(replace_sql,replace_args).fetchone())
+            wait_for_transaction_lock(monitor,change_retry,"gaon-payment-replay")
+        assert change_retry.result(timeout=5) == (replacement,)
+        assert db.execute("SELECT count(*) FROM marketplace.gaon_saathi_pickup_slot_changes WHERE order_id=%s",
+                          (order,)).fetchone() == (1,)
+        assert db.execute(hold_slot,(hold,)).fetchone() == (replacement,)
+        assert db.execute(slot_capacity,(original,)).fetchone() == (original_capacity+1,)
+        assert db.execute(slot_capacity,(replacement,)).fetchone() == (0,)
+        moved_status, = buyer_db.execute(lifecycle,(order,"buyer")).fetchone()
+        assert moved_status["pickup_opens_at"] == reviewed_slot["opens_at"]
+        assert moved_status["grand_total"] == buyer_status["grand_total"]
+        print("PASS: Gaon Saathi slot replacement preserves the old booking on failure and transfers capacity once")
         handover = "SELECT marketplace.handover_gaon_saathi_sandbox_order(%s,%s,%s)"
         pickup_args = (order,uuid4(),proof)
         assert_rejected(counter_db,handover,pickup_args,"55000","gaon_saathi_sandbox_order_state_changed")
@@ -3647,6 +3710,9 @@ def exercise_submitted_gaon_saathi_order_journey(db, connect):
         assert_rejected(counter_db,pack,(order,),"42501","gaon_saathi_sandbox_seller_required")
         assert seller_db.execute(pack,(order,)).fetchone() == (order,)
         assert seller_db.execute(pack,(order,)).fetchone() == (order,)
+        assert buyer_db.execute(options_sql,(order,)).fetchone() == ([],)
+        assert_rejected(buyer_db,replace_sql,(order,uuid4(),Jsonb(reviewed_slot)),
+                        "55000","gaon_saathi_sandbox_order_state_changed")
         counter_status, = counter_db.execute(lifecycle,(order,"counter")).fetchone()
         assert counter_status["actions"] == ["handover"]
         assert counter_status["grand_total"] is None and counter_status["payment_status"] is None
@@ -5026,13 +5092,14 @@ def main():
         db.execute((DB_FILES / "proposed" / "0048_gaon_saathi_sandbox_lifecycle.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0049_gaon_saathi_sandbox_lifecycle_read.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0070_sandbox_payment_aware_stock_expiry.sql").read_text(encoding="utf-8"))
-        exercise_submitted_gaon_saathi_order_journey(db, connect)
-        exercise_franchise_quote(db, connect)
         db.execute((DB_FILES / "proposed" / "0051_franchise_sandbox_pickup_submission.sql").read_text(encoding="utf-8"))
-        exercise_franchise_pickup_submission(db, connect)
-        db.execute((DB_FILES / "proposed" / "0052_franchise_sandbox_pickup_options.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0053_franchise_sandbox_pickup_lifecycle.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0072_franchise_sandbox_pickup_reschedule.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0079_gaon_saathi_pickup_reschedule.sql").read_text(encoding="utf-8"))
+        exercise_submitted_gaon_saathi_order_journey(db, connect)
+        exercise_franchise_quote(db, connect)
+        exercise_franchise_pickup_submission(db, connect)
+        db.execute((DB_FILES / "proposed" / "0052_franchise_sandbox_pickup_options.sql").read_text(encoding="utf-8"))
         exercise_franchise_pickup_slot_change(db, connect)
         exercise_franchise_pickup_lifecycle(db, connect)
         db.execute((DB_FILES / "proposed" / "0054_franchise_sandbox_pickup_returns.sql").read_text(encoding="utf-8"))

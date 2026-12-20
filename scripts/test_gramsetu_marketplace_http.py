@@ -518,6 +518,17 @@ def exercise_gaon_saathi_sandbox_submission(db, rpc, secret):
     buyer_status = rpc(lifecycle,{**scope,"p_workspace_role": "buyer"},owner_token)
     assert buyer_status["return_status"] == "RECEIVED" and buyer_status["received_quantity"] == 1
     assert buyer_status["actions"] == []
+    changes = "list_my_gaon_saathi_pickup_slot_changes"
+    replace = "replace_my_gaon_saathi_pickup_slot"
+    request_id, reviewed_option, new_slot = db.execute("""SELECT request_id,reviewed_option,new_slot_id
+      FROM marketplace.gaon_saathi_pickup_slot_changes WHERE order_id=%s""", (order,)).fetchone()
+    replacement = {**scope,"p_request_id":str(request_id),"p_reviewed_option":reviewed_option}
+    assert rpc(changes,scope,operator_token,expected_status=403)["code"] == "42501"
+    assert rpc(changes,scope,owner_token) == []
+    assert rpc(replace,replacement,owner_token) == str(new_slot)
+    assert rpc(replace,{**replacement,"p_request_id":str(uuid4())},owner_token,
+               expected_status=500)["message"] == "gaon_saathi_sandbox_order_state_changed"
+    assert buyer_status["pickup_opens_at"] == reviewed_option["opens_at"]
     counter_status = rpc(lifecycle,{**scope,"p_workspace_role": "counter"},operator_token)
     assert counter_status["grand_total"] is None and counter_status["payment_status"] is None
     assert counter_status["return_reason"] is None and counter_status["received_quantity"] == 1
