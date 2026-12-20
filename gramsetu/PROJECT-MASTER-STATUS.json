@@ -1,6 +1,6 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.216",
+  "status_version": "0.5.217",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
     "active_milestone": "M8 synthetic read load baseline and rollback rehearsal; M7 authenticated operations pending; M6 staging acceptance pending; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
@@ -25,8 +25,11 @@
       "verified_browser_run": 50664157644,
       "verified_database_run": 50664157653,
       "verified_image_run": 50664157640,
+      "hosted_schema_check": "gramsetu/marketplace/db/checks/p0_checkout_schema.sql",
+      "hosted_schema_check_branch": "br-fancy-credit-bitdm3xt",
+      "hosted_schema_check_result": "MISSING_22_RPCS_6_TABLES_AND_PAYMENT_APPROVAL_TRIGGER",
       "qa": "gramsetu/marketplace/QA-REPORT.md#p0-village-to-city-evidence",
-      "next": "Verify the build against exact branch CI and deployed assets; establish a dedicated protected hosted test database and controlled test identities before any hosted order claim"
+      "next": "Establish a dedicated protected hosted test database and controlled test identities. Reconcile P0 schemas, role grants and environment guards before protected-origin browser acceptance, then verify full order and recovery flows."
     },
     "post_v22_phase_1": {
       "requirements_evidence": "gramsetu/marketplace/REQUIREMENTS-EVIDENCE.md",

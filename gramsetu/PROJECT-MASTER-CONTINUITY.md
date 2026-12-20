@@ -16,6 +16,10 @@ On `591073b`, the same signed-in VERIFIER profile rendered the existing SUBMITTE
 
 Protected hosted checkout remains open. The audited staging API has registration and reviewer support. The reviewed pickup submission, order listing and staff pickup RPCs required by P0 are absent. The proposed P0 SQL and browser fixtures are limited to disposable PostgreSQL and loopback. The live GitHub Pages publishing source is main at the repository root. A browsable Preview and passing disposable orders do not establish hosted transaction readiness. Keep draft PR #47 and `production_ready=false` pending evidence from an approved protected hosted test backend.
 
+### P0 hosted checkout schema gate
+
+The read-only [P0 checkout schema check](marketplace/db/checks/p0_checkout_schema.sql) inventories exact RPC signatures, anonymous and authenticated grants, direct client rights, table RLS, the seller-approval trigger and known disposable guards. The existing staging development database `neondb` on `br-fancy-credit-bitdm3xt` is missing all 22 checked city P0 RPCs, all six private tables and the payment approval trigger. The check queries PostgreSQL catalogues only. The next hosted step needs a dedicated approved test target, a reviewed hosted-compatible migration set and controlled buyer, seller and counter identities. A schema check result alone provides no hosted journey evidence. [QA evidence](marketplace/QA-REPORT.md#p0-hosted-checkout-schema-gate)
+
 ### Reviewer session revalidation checkpoint
 
 On the protected Preview at 650c944, the first reviewer reload after roughly 18 minutes without browser activity returned REVIEW_QUEUE_AUTH_REQUIRED. One explicit Queue refresh recovered the existing SUBMITTED entry in the same profile. The queue hid application details during denial. The browser observation did not establish whether the earlier token had expired. Narrow Neon Auth and PostgreSQL log queries returned no matching evidence. This is independent of the M6 incident.
