@@ -4,6 +4,10 @@ The v2.2 scope extends the specialist image and marketplace staging work into a 
 
 Reconciled baseline: draft [PR #47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) at `31e8070e4020a15d93f54d708ed1894b3b28f6c7`, main at `1839676b3c22fd730c07df63256f8748e64b4bed`. Exact-head [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874841) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874834) succeeded. [Vercel Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/7PndjpSXJVqKh9CTSkAKcs4WogCQ) was READY for that SHA. These checks establish the prior baseline. Subsequent changes require verification against the new build.
 
+### Private pickup notification preview
+
+Rule #112 has a Hindi privacy screen and a disposable server preview. SMS, WhatsApp and lock screen start with generic updates. An enrolled synthetic buyer can choose the single allowed pickup-ready status separately on each surface and withdraw it. The next synthetic customer receives their own saved settings on the same browser. Real delivery continues to require separate approval and verification. [Evidence](marketplace/QA-REPORT.md#private-pickup-notification-preview)
+
 ### Limited Easy Mode screen comparison
 
 Rule #111 has a loopback-only fixture that compares one larger Easy Mode link on the current home. The same search, commerce gates, warnings and navigation are used. Its exit returns to the standard home and preserves the cart. The default on hosted builds stays unchanged. A staffed comparison of task understanding, wrong clicks and requests for help, followed by team review, remains open. [Evidence and test protocol](marketplace/QA-REPORT.md#limited-easy-mode-screen-comparison)

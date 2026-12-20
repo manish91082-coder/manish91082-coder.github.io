@@ -28,14 +28,15 @@ async function open(context,view,token,allowed,actorId = fixture.buyerId) {
     const payload = route.request().postDataJSON();
     if (payload.p_order_id) assert.equal(payload.p_order_id,fixture.order);
     if (payload.p_handoff_id) assert.equal(payload.p_handoff_id,fixture.handoff);
+    const sessionToken = typeof token === "function" ? token() : token;
     const response = await fetch(new URL("rpc/"+name,gateway),{
       method:"POST",headers:{"Content-Profile":"marketplace","Content-Type":"application/json",
-        ...(name === "list_franchise_p0_catalogue" ? {} : {Authorization:"Bearer "+token})},
+        ...(name !== "list_franchise_p0_catalogue" && sessionToken ? {Authorization:"Bearer "+sessionToken} : {})},
       body:JSON.stringify(payload),redirect:"error",signal:AbortSignal.timeout(10000)
     });
     return route.fulfill({status:response.status,contentType:"application/json",body:await response.text()});
   });
-  await page.goto(new URL("?gs_franchise_pickup=fixture&gs_p0_city=fixture&gs_offer_preview=fixture#"+(view?.startsWith("/") ? view : view ? "/workspace/"+view : "/"),base).href);
+  await page.goto(new URL("?gs_franchise_pickup=fixture&gs_p0_city=fixture&gs_offer_preview=fixture&gs_pickup_notice=fixture#"+(view?.startsWith("/") ? view : view ? "/workspace/"+view : "/"),base).href);
   return page;
 }
 
@@ -52,6 +53,51 @@ function orderCard(page) {
 }
 
 async function run(context) {
+  if (fixture.phase === "notice-privacy") {
+    let activeToken = fixture.noticeToken;
+    const page = await open(context,"/help",() => activeToken,["preview_my_pickup_notice"]);
+    await page.getByRole("link",{name:"पिकअप सूचना की निजता"}).click();
+    const channel = page.getByLabel("सूचना कहाँ दिखेगी");
+    const detail = page.getByLabel("इस जगह पिकअप तैयार होने की स्थिति दिखाएँ");
+    const save = page.getByRole("button",{name:"इस जगह का चुनाव सहेजें"});
+    const sample = page.locator("[data-notice-sample]");
+    const generic = "GramSetu: नया अपडेट है। विवरण ऐप में देखें।";
+    const pickupReady = "GramSetu: पिकअप तैयार है। विवरण ऐप में देखें।";
+
+    await expect(sample).toHaveText(generic);
+    await detail.check();
+    await save.press("Enter");
+    await expect(sample).toHaveText(pickupReady);
+    await channel.selectOption("WHATSAPP");
+    await expect(sample).toHaveText(generic);
+    await expect(detail).not.toBeChecked();
+    await channel.selectOption("LOCK_SCREEN");
+    await expect(sample).toHaveText(generic);
+    await page.reload();
+    await expect(sample).toHaveText(pickupReady);
+
+    activeToken = null;
+    await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(sample).toBeEmpty();
+    await expect(page.locator("[data-pickup-notice]").getByRole("status")).toContainText("परीक्षण सूचना उपलब्ध नहीं है");
+    await expect(save).toBeDisabled();
+
+    activeToken = fixture.nextNoticeToken;
+    await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(sample).toHaveText(generic);
+    await expect(detail).not.toBeChecked();
+
+    activeToken = fixture.noticeToken;
+    await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(sample).toHaveText(pickupReady);
+    await detail.uncheck();
+    await save.press("Enter");
+    await expect(sample).toHaveText(generic);
+    await page.reload();
+    await expect(sample).toHaveText(generic);
+    console.log("PASS: restored Chromium keeps pickup notice detail to one selected channel and clears it when a shared browser changes customer");
+    return;
+  }
   if (fixture.phase === "applications") {
     const documents = {SELLER:"विक्रेता ग्रामसेतु कार्ड",FRANCHISE:"शहर फ़्रेंचाइज़ आवेदन की पावती",DISTRIBUTOR:"वितरक आवेदन की पावती"};
     for (const [role,actor] of Object.entries(fixture.applicants)) {

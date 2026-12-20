@@ -1,5 +1,6 @@
 import { localDiscoveryEnabled, mountLocalDiscovery } from "./local-discovery-fixture.js";
 import { fixtureEnabled } from "./fixture-api.js";
+import { mountPickupNotice, pickupNoticeEnabled, renderPickupNotice } from "./pickup-notice-fixture.js";
 import { p0IntakeEnabled, renderP0RoleIntake } from "./p0-role-intake.js";
 import { renderP0CityCatalogue } from "./p0-city-catalogue.js";
 const $ = id => document.getElementById(id);
@@ -457,7 +458,7 @@ function joinPage(){
 }
 function aiCards(){return [["🔎","हिंदी खोज","स्थानीय नाम और spelling"],["🧾","फॉर्म सहायक","आवेदन को सरल बनाना"],["📚","Catalogue QA","duplicate और missing fields"],["📍","Origin evidence","reviewer को सारांश"],["📦","Demand forecast","वास्तविक order data आने पर"],["🚚","Delivery matching","क्षेत्र और क्षमता"],["💬","Support triage","शिकायत और order summary"],["🛡️","Risk alerts","असामान्य घटना की समीक्षा"],["🎙️","Voice control","browser support पर"]].map(x=>`<div class="ai-tool"><span class="ai-icon">${x[0]}</span><b>${x[1]}</b><p>${x[2]}</p><small>${x[1]==="Voice control"?"Browser सुविधा":"AI backend जुड़ना बाकी"}</small></div>`).join("")}
 function aiPage(){return `<div class="page-shell">${header("AI AND VOICE","GramSetu सहायक","बोलकर खोजें, आसान हिंदी में पूछें या लिखकर बताएँ। अभी voice और navigation demo है; AI business backend जुड़ा नहीं।")}<div class="ai-panel"><h2>नमस्ते! क्या ढूँढना है?</h2><p>कहें: “रतलामी सेव दिखाओ”, “उज्जैन के उत्पाद”, “मैं अपना उत्पाद जोड़ना चाहता हूँ”, “फ्रेंचाइज़ समझाओ”।</p><div class="ai-command"><input id="ai-query" placeholder="यहाँ लिखें या माइक दबाकर बोलें…"><button class="primary-button" data-action="ai">पूछें →</button></div><div class="ai-result" id="ai-result">मैं अभी simple demo commands से सही पेज खोल सकता हूँ। AI model आगे जुड़ेगा।</div></div><div class="panel" style="text-align:center"><p class="eyebrow">VOICE CONTROL</p><div class="voice-orb" id="voice-orb">🎙️</div><button class="primary-button" data-action="voice">बोलना शुरू करें</button><p class="local-theme-note">Microphone permission माँगी जाएगी। Voice recognition हर browser में उपलब्ध नहीं होती।</p><div class="voice-transcript" id="voice-transcript">आप जो बोलेंगे, वह यहाँ दिखाई देगा।</div></div><h2 class="section-title" style="margin-top:25px">AI कहाँ काम आएगा?</h2><div class="ai-tools-grid">${aiCards()}</div>${notice("AI पहचान, origin claim, GI, food compliance, payout, refund या franchise contract को अकेले approve नहीं करेगा।")}</div>`}
-function helpPage(){return `<div class="page-shell">${header("HELP CENTRE","आपको किस बात में मदद चाहिए?","आम बोलचाल की हिंदी में सहायता।")}<div class="help-grid"><div class="help-card"><h3>🛒 उत्पाद कैसे खोजें?</h3><p>तीन sections में जाएँ या ऊपर search लिखें। माइक से भी खोज सकते हैं।</p></div><div class="help-card"><h3>🌱 उत्पाद कैसे जोड़ें?</h3><p>उत्पादक आवेदन में अपना प्रकार, काम और जिला बताएँ।</p></div><div class="help-card"><h3>🧭 Franchise कैसे लें?</h3><p>पहले सेवा मॉडल और क्षेत्र देखें। फीस बाद में तय होगी।</p></div><div class="help-card"><h3>🎙️ Voice कैसे चलाएँ?</h3><p>बोलकर खोजें दबाएँ और “उज्जैन के खास स्वाद” कहें।</p></div></div><div class="panel"><h3>आम सवाल</h3><details class="accordion"><summary>क्या अभी खरीद सकता हूँ?</summary><p>नहीं। अभी UI preview है। Live seller, stock, price, delivery और payment बाद में जुड़ेंगे।</p></details><details class="accordion"><summary>क्या शहर के उत्पाद भी आएँगे?</summary><p>हाँ। Local Special Foods और Arts/Crafts/Handloom में गाँव, शहर और कस्बे सभी शामिल होंगे।</p></details></div></div>`}
+function helpPage(){return `<div class="page-shell">${header("HELP CENTRE","आपको किस बात में मदद चाहिए?","आम बोलचाल की हिंदी में सहायता।")}${pickupNoticeEnabled()?nav("notification-privacy","पिकअप सूचना की निजता","secondary-button"):""}<div class="help-grid"><div class="help-card"><h3>🛒 उत्पाद कैसे खोजें?</h3><p>तीन sections में जाएँ या ऊपर search लिखें। माइक से भी खोज सकते हैं।</p></div><div class="help-card"><h3>🌱 उत्पाद कैसे जोड़ें?</h3><p>उत्पादक आवेदन में अपना प्रकार, काम और जिला बताएँ।</p></div><div class="help-card"><h3>🧭 Franchise कैसे लें?</h3><p>पहले सेवा मॉडल और क्षेत्र देखें। फीस बाद में तय होगी।</p></div><div class="help-card"><h3>🎙️ Voice कैसे चलाएँ?</h3><p>बोलकर खोजें दबाएँ और “उज्जैन के खास स्वाद” कहें।</p></div></div><div class="panel"><h3>आम सवाल</h3><details class="accordion"><summary>क्या अभी खरीद सकता हूँ?</summary><p>नहीं। अभी UI preview है। Live seller, stock, price, delivery और payment बाद में जुड़ेंगे।</p></details><details class="accordion"><summary>क्या शहर के उत्पाद भी आएँगे?</summary><p>हाँ। Local Special Foods और Arts/Crafts/Handloom में गाँव, शहर और कस्बे सभी शामिल होंगे।</p></details></div></div>`}
 function infoPage(type){if(type==="verification")return verification();if(type==="franchise")return franchise();if(type==="producers")return producers();if(type==="about")return `<div class="page-shell">${header("हमारी सोच","मध्य प्रदेश की पहचान, उत्पादक के साथ","GramSetu गाँव में बने उत्पाद, स्थान-विशेष खाद्य स्वाद और प्रदेश की कला-कारीगरी को ग्राहक से जोड़ेगा।")}<div class="feature-grid"><div class="feature-card"><span class="feature-icon">🌾</span><h3>गाँव की उपज</h3><p>किसान, SHG और छोटे निर्माता।</p></div><div class="feature-card"><span class="feature-icon">🍲</span><h3>स्थानीय स्वाद</h3><p>शहर, कस्बे और गाँव की खासियत।</p></div><div class="feature-card"><span class="feature-icon">🧵</span><h3>कला और शिल्प</h3><p>कारीगर, बुनकर और कलाकार।</p></div></div></div>`;return `<div class="page-shell">${header("TRUST CENTRE","सुरक्षा और नीतियाँ","सहमति, सत्यापन, निजी जानकारी और AI review के नियम।")}<details class="accordion" open><summary>उत्पादक की सहमति</summary><p>Public directory में नाम होने से कोई active seller नहीं बनेगा। सहमति जरूरी है।</p></details><details class="accordion"><summary>उत्पाद और उत्पत्ति</summary><p>Village origin, local speciality और craft claims अलग प्रमाण से जाँचे जाएँगे।</p></details><details class="accordion"><summary>Payment और private data</summary><p>अभी real payment या private document upload नहीं है।</p></details><details class="accordion"><summary>AI और मानव समीक्षा</summary><p>AI सुझाव देगा। पहचान, compliance और financial approval जिम्मेदार reviewer करेगा।</p></details></div>`}
 function notFound(){return `<div class="page-shell">${header("पेज नहीं मिला","यह रास्ता अभी उपलब्ध नहीं है","होम पर लौटें या product sections में खोजें।")}<a class="primary-button" href="#/">होम पर जाएँ</a></div>`}
 function catalogueRecoveryPage(){
@@ -475,6 +476,7 @@ function catalogueRecoveryPage(){
 function render(){
  const r=route(),p=r.path;let c="";
  if(p==="/easy")c=easyMode(r.params);
+ else if(p==="/notification-privacy" && pickupNoticeEnabled())c=renderPickupNotice();
  else if(S.catalogueError && !S.records.length && p!=="/help")c=catalogueRecoveryPage();
  else if(p==="/")c=home();
  else if(p==="/local-discovery" && localDiscoveryEnabled())c=localDiscovery();
@@ -501,6 +503,7 @@ function render(){
  else if(p==="/policies")c=infoPage("policies");
  else c=notFound();
  shell(c,p);if(p==="/local-discovery")mountLocalDiscovery(root.querySelector("[data-local-discovery]"));void renderP0CityCatalogue(p);if(p.startsWith("/apply/") || p==="/workspace/distributor/overview")void renderP0RoleIntake(p);window.scrollTo({top:0,behavior:"instant"});
+ if(p==="/notification-privacy")mountPickupNotice(root.querySelector("[data-pickup-notice]"));
 }
 function setDistrict(v){if(!v)return;S.district=v;localStorage.setItem("gs-district",v);render();toast(v+" का visual theme चुना गया। यह delivery availability नहीं है।")}
 function speak(text){if(!("speechSynthesis"in window)){toast("इस browser में voice output नहीं है।");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="hi-IN";u.rate=.94;speechSynthesis.speak(u)}
@@ -555,6 +558,9 @@ function init(){
  window.addEventListener("hashchange",()=>{
   render();
   root.querySelector("#easy-task-title")?.focus();
+ });
+ window.addEventListener("gramsetu:staging-session-changed",()=>{
+  if(route().path==="/notification-privacy")render();
  });
  fetch("./catalogue-v0.5.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("catalogue "+r.status);return r.json()}).then(d=>{
   S.catalogueError=null;

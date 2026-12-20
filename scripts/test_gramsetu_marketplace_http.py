@@ -2285,6 +2285,35 @@ def exercise_franchise_p0_offer_review(db,rpc,handoff,slot,offer_buyer,unenrolle
     print("PASS: eligible P0 offers require explicit selection, reject stale terms and leave order, payment and stock unchanged")
 
 
+def exercise_private_pickup_notice(rpc,buyer,buyer_token,other_token,reviewer_token):
+    name = "preview_my_pickup_notice"
+    sms = {"p_channel":"SMS"}
+    generic = "GramSetu: नया अपडेट है। विवरण ऐप में देखें।"
+    pickup_ready = "GramSetu: पिकअप तैयार है। विवरण ऐप में देखें।"
+    assert rpc(name,sms,expected_status=401)["code"] == "42501"
+    assert rpc(name,sms,reviewer_token,expected_status=403)["message"] == "pickup_notice_customer_required"
+    assert rpc(name,{"p_channel":"EMAIL"},buyer_token,expected_status=400)["code"] == "22023"
+    default = rpc(name,sms,buyer_token)
+    assert default == {"actor_id":str(buyer),"channel":"SMS","revision":None,
+                       "share_pickup_ready":False,"sample_text":generic}
+    opt_in = dict(sms,p_share_pickup_ready=True,p_expected_actor=str(buyer),p_expected_revision=None)
+    assert rpc(name,opt_in,other_token,expected_status=403)["message"] == "pickup_notice_customer_changed"
+    assert rpc(name,dict(opt_in,p_expected_actor=None),buyer_token,expected_status=403)["code"] == "42501"
+    chosen = rpc(name,opt_in,buyer_token)
+    assert chosen == dict(default,revision=chosen["revision"],share_pickup_ready=True,sample_text=pickup_ready)
+    assert chosen["revision"] and rpc(name,sms,buyer_token) == chosen
+    for channel in ("WHATSAPP","LOCK_SCREEN"):
+        assert rpc(name,{"p_channel":channel},buyer_token)["sample_text"] == generic
+    other = rpc(name,sms,other_token)
+    assert other["sample_text"] == generic and other["revision"] is None and other["actor_id"] != str(buyer)
+    denied = rpc(name,dict(opt_in,p_expected_revision=chosen["revision"],p_share_pickup_ready=False),buyer_token)
+    assert denied["sample_text"] == generic and denied["revision"] != chosen["revision"]
+    assert rpc(name,dict(opt_in,p_expected_revision=chosen["revision"]),buyer_token,expected_status=500)["message"] \
+        == "pickup_notice_choice_changed"
+    assert rpc(name,sms,buyer_token) == denied
+    print("PASS: pickup notice defaults to generic text and rejects stale consent, another customer and anonymous access")
+
+
 def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,site,approval,seller_token,counter_token,reviewer_token):
     check_p0_checkout_schema(db)
     buyer,other = uuid4(),uuid4()
@@ -2383,6 +2412,9 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
         order,request = rpc(submit,command_a,buyer_token),command_a["p_request_id"]
     assert rpc(register,enrollment,buyer_token) == rpc(read_buyer,{},buyer_token)
     assert rpc(read_buyer,{},buyer_token)["owner_id"] == str(buyer)
+    exercise_private_pickup_notice(rpc,buyer,buyer_token,other_token,reviewer_token)
+    if frontend:
+        browser_pass("notice-privacy",noticeToken=buyer_token,nextNoticeToken=other_token)
     scope = {"p_order_id":order}
     assert rpc("start_my_franchise_sandbox_payment",scope,buyer_token,expected_status=500)["message"] == "franchise_p0_seller_approval_required"
     assert rpc(receipt,scope,buyer_token) is None
