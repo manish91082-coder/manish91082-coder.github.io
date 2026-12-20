@@ -281,7 +281,7 @@ async function run(context) {
     const panel = await openWork(seller);
     await panel.getByRole("button",{name:"परीक्षण ऑर्डर अस्वीकार करें"}).press("Enter");
     await expect(panel.locator("[data-work-summary]")).toContainText("विक्रेता ने अस्वीकार किया");
-    await seller.reload();
+    await seller.reload({waitUntil:"networkidle"});
     await openWork(seller);
     await expect(panel.locator("[data-work-summary]")).toContainText("विक्रेता ने अस्वीकार किया");
     console.log("PASS: P0 Chromium declines the unpaid order and reloads the seller decision");
