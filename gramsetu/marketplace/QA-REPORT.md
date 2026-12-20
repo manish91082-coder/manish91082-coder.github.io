@@ -1,5 +1,11 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Home editorial guides
+
+Rule #78 adds two guest-readable previews after the Setu Market catalogue. Each opens its own Hindi page. The kitchen guide explains which parts of the physical pack label to read and the village guide helps people prepare details for supply, hire or repair requests. The guides contain no SKU-specific nutrition or allergy statements. Verified pack-label evidence, reviewed consumer content and actual-device acceptance remain open.
+
+The browser test `guest home guides follow the catalogue and open separate read-only Hindi pages` checks position, keyboard activation and focus, reload, navigation back, mobile overflow and WCAG A/AA with axe for both pages. It verifies that the home tasks, persistent shortcuts and product provenance remain available. The existing home acceptance also covers Easy Mode and the separate Gaon Saathi workspace route.
+
 ### Buyer offer hub and dashboard
 
 Rule #84 has a dedicated `#/offers` test page and an inline panel in the buyer overview. The [disposable RPC](db/proposed/0103_p0_offer_hub.sql) checks the enrolled buyer, exact pilot PIN, requested quantity and current city pickup scope, then reuses the current quote and approved-offer rules. It groups eligible offers for one pack or a larger minimum quantity, with the product, pickup site, discount, projected total and expiry. An offer disappears on the screen by the earlier of the slot, offer or pilot expiry. Changing the form or signed-in account clears the previous results. The panels do not select an offer or add an overlay, and the existing checkout review remains separate.
@@ -7,6 +13,8 @@ Rule #84 has a dedicated `#/offers` test page and an inline panel in the buyer o
 Restored PostgREST covers unavailable PINs, no stock at the requested quantity, a closed offer slot, minimum quantity, expired and unapproved offers, signed-out access and lack of buyer terms. The browser checks the dedicated page and dashboard, category changes, wrong-PIN empty state and sign-out. No outbound message, order, payment or stock reservation is created. Hosted catalogue acceptance and additional offer types remain open.
 
 The first GitHub Database QA for this checkpoint stopped in the existing COD shift harness when Chromium normalized a shift start ending in `:00` to minute precision. The fixture now uses the browser's canonical minute format for those values and retains nonzero seconds.
+
+Commit `64c6a7da963f14ce1ab4796d0d08d72ed3f217c2` passed [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50695482206), [Browser QA with 324 Chromium and 6 WebKit passes](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50695482301), and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50695482196).
 
 ### City catalogue card pack chooser
 

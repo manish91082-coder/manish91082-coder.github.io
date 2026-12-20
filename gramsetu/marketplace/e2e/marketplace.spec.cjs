@@ -651,6 +651,49 @@ test("P0 home links and persistent shortcuts click through on desktop and mobile
   await expect(page.locator("[data-gs-assisted-request]")).toBeVisible();
 });
 
+test("guest home guides follow the catalogue and open separate read-only Hindi pages", async ({ page }, testInfo) => {
+  if (testInfo.project.name === "mobile-chromium") {
+    await page.setViewportSize({ width: 320, height: 740 });
+  }
+  await openApp(page);
+  const catalogue = page.locator(".home-product-discovery");
+  const cards = page.getByRole("region", {name:"रोज़ के काम की जानकारी"});
+  await expect(catalogue.locator(".product-card").first()).toBeVisible();
+  expect(await catalogue.evaluate(section => section.nextElementSibling?.getAttribute("aria-labelledby")))
+    .toBe("home-guides-heading");
+  await expect(page.getByRole("navigation", {name:"होम के बड़े काम"}).getByRole("link")).toHaveCount(4);
+  await expect(page.getByRole("link", {name:"आसान मोड खोलें"})).toBeVisible();
+  const shortcuts = page.getByRole("navigation", {name:"मुख्य काम", exact:true});
+  await expect(shortcuts.getByRole("link")).toHaveCount(4);
+  await expect(cards.getByRole("article")).toHaveCount(2);
+
+  for (const [title, route, continuation] of [
+    ["सेहत और रसोई", "#/guides/kitchen", "गाँव के उत्पाद देखें"],
+    ["खेती और गाँव साथी मदद", "#/guides/village-help", "GramSetu मदद खोलें"]
+  ]) {
+    const link = cards.getByRole("link", {name:`${title} की पूरी जानकारी पढ़ें`});
+    await link.focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(url => url.hash === route);
+    const article = page.getByRole("article", {name:title});
+    await expect(article.getByRole("heading", {level:1, name:title})).toBeFocused();
+    await page.reload();
+    await expect(article.getByRole("listitem")).toHaveCount(3);
+    await expect(article.getByRole("link", {name:continuation})).toBeVisible();
+    await expect(article.locator("form, button, [data-gs-product-id]")).toHaveCount(0);
+    await expect(shortcuts.getByRole("link")).toHaveCount(4);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    const a11y = await new AxeBuilder({page}).include("article[aria-labelledby='home-guide-title']")
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    expect(a11y.violations).toEqual([]);
+    await page.getByRole("link", {name:/शुरुआत पर लौटें/}).click();
+    await expect(cards).toBeVisible();
+  }
+  await catalogue.locator(".product-card a[href*='#/product/']").first().click();
+  await expect(page.locator(".provenance-panel")).toBeVisible();
+  await expect(page.locator("#home-guide-title, #home-guides-heading")).toHaveCount(0);
+});
+
 test("loopback screen pilot compares the Easy Mode link and rolls back without changing commerce", async ({ page, baseURL }, testInfo) => {
   test.skip(!["127.0.0.1", "localhost", "[::1]"].includes(new URL(baseURL).hostname), "Local pilot only");
   if (testInfo.project.name === "mobile-chromium") await page.setViewportSize({ width: 320, height: 740 });

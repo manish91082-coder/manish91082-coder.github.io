@@ -169,6 +169,43 @@ function easyMode(params){
  </div>`;
 }
 
+const homeGuides=[
+ {route:"guides/kitchen",title:"सेहत और रसोई",summary:"खाद्य पैक का लेबल पढ़ें और सामग्री, एलर्जी व भंडारण की जानकारी ढूँढें।",
+  steps:[
+   "पैक पर लिखी सामग्री और एलर्जी की चेतावनी पढ़ें। जानकारी अधूरी हो तो उत्पादक या विक्रेता से उसी पैक की पुष्टि लें।",
+   "पोषण तालिका में देखें कि मात्रा प्रति 100 ग्राम है या प्रति परोस। तुलना के लिए दोनों पैक पर एक ही मात्रा का आधार रखें।",
+   "पैक पर दिए भंडारण, इस्तेमाल की तारीख और खोलने के बाद के निर्देश देखें।"
+  ],next:{route:"browse/village-origin",label:"गाँव के उत्पाद देखें"}},
+ {route:"guides/village-help",title:"खेती और गाँव साथी मदद",summary:"सामान, किराये या मरम्मत की बात करते समय सही जानकारी साथ रखें।",
+  steps:[
+   "अपना गाँव, काम और जरूरत की तारीख बताने के लिए तैयार रखें। कौन-सी सेवा मिल सकती है, यह गाँव और उपलब्धता पर निर्भर है।",
+   "सामान के लिए पैक और मात्रा बताएं। किराये के लिए उपकरण और अवधि, तथा मरम्मत के लिए मॉडल और खराबी बताएं।",
+   "हाँ कहने से पहले पूरा भाव, पिकअप की जगह और समय, तथा लौटाने की शर्तें पढ़ें या समझ लें।"
+  ],next:{route:"help",label:"GramSetu मदद खोलें"}}
+];
+
+function homeGuidePreviews(){
+ return `<section class="content-section" aria-labelledby="home-guides-heading">
+  <h2 class="section-title" id="home-guides-heading">रोज़ के काम की जानकारी</h2>
+  <div class="gs-grid two">${homeGuides.map(guide=>`<article class="panel">
+   <h3>${guide.title}</h3><p>${guide.summary}</p>
+   ${nav(guide.route,`${guide.title} की पूरी जानकारी पढ़ें`,"secondary-button")}
+  </article>`).join("")}</div>
+ </section>`;
+}
+
+function readHomeGuide(guide){
+ return `<div class="page-shell">
+  <a href="#/">← शुरुआत पर लौटें</a>
+  <article class="panel" aria-labelledby="home-guide-title">
+   <h1 id="home-guide-title" tabindex="-1">${guide.title}</h1>
+   <p>${guide.summary}</p>
+   <ul>${guide.steps.map(step=>`<li>${step}</li>`).join("")}</ul>
+   ${nav(guide.next.route,guide.next.label,"secondary-button")}
+  </article>
+ </div>`;
+}
+
 function home(){
  const c=counts(),cats=S.cats.filter(x=>x.id!=="women"&&x.id!=="services");
  const homeSamples=productRecords().filter(p=>p.id!=="MP-0030").slice(0,6);
@@ -188,6 +225,7 @@ function home(){
  <p class="gs-catalogue-scope-note">Catalogue संख्या source references की है, verified sellers या खरीदने योग्य stock की नहीं।</p></div></section>
  <section class="content-section home-category-discovery"><div class="section-head-row"><div><p class="section-kicker">तेज़ category discovery</p><h2 class="section-title">श्रेणी से सीधे उत्पादों तक।</h2><p class="section-intro">सीधे product group चुनें और उपलब्ध संदर्भ देखें।</p></div></div><div class="category-grid">${cats.slice(0,12).map(tile).join("")}</div></section>
  <section class="content-section home-product-discovery"><div class="section-head-row"><div><p class="section-kicker">कैटलॉग से उदाहरण</p><h2 class="section-title">उत्पाद संदर्भ एक नज़र में।</h2><p class="section-intro">ये catalogue references हैं, verified seller listings या orderable stock नहीं।</p></div><a class="secondary-button" href="#/browse/village-origin">सभी उत्पाद खोजें →</a></div>${cards(homeSamples,6)}<div class="notice-panel"><strong>स्पष्ट स्थिति:</strong> उत्पादक, वास्तविक उपलब्धता, कीमत और stock की पुष्टि अलग से लंबित हो सकती है।</div></section>
+ ${homeGuidePreviews()}
  <section class="district-feature"><div class="district-content"><p class="section-kicker" style="color:#F5C979">जिला और स्थानीय पहचान</p><h2 class="section-title" style="color:white">मध्य प्रदेश के हर कोने की खोज।</h2><p class="section-intro">अपना जिला चुनें और उससे जुड़े catalogue references देखें।</p><div class="district-grid">${S.districts.slice(0,18).map(d=>`<a class="district-chip" href="#/district?name=${encodeURIComponent(d)}">${esc(d)}<small>देखें →</small></a>`).join("")}</div><div style="margin-top:17px"><a class="primary-button" href="#/districts">सभी ${S.districts.length} जिलों की सूची देखें</a></div></div></section>
  <section class="content-section"><div class="split-section"><div><p class="section-kicker">जो बनाते हैं, वे खुद जुड़ें</p><h2 class="section-title">आपके हाथ का काम, आपकी पहचान।</h2><p class="section-intro">किसान, महिला समूह, FPO, कारीगर, बुनकर, खाद्य निर्माता या व्यक्तिगत उद्यमी आवेदन कर सकते हैं।</p><div class="hero-actions"><a class="primary-button" href="#/apply/producer">उत्पादक के रूप में जुड़ें</a><a class="secondary-button" href="#/verification">जाँच कैसे होगी?</a></div></div><div class="split-visual"><span class="big-symbol">उपज · हुनर · स्वाद</span></div></div></section>
  <section class="content-section" style="padding-top:0"><div class="section-head-row"><div><p class="section-kicker">मध्य प्रदेश की अलग-अलग रंगत</p><h2 class="section-title">क्षेत्र बदले, अंदाज़ बदले।</h2><p class="section-intro">क्षेत्रीय दृश्य-भाषा design inspiration है, किसी प्रमाणित कला का दावा नहीं।</p></div></div><div class="culture-ribbon"><div class="culture-note malwa"><b>मालवा</b><p>मिट्टी के रंग और ज्यामितीय लोक-लय।</p></div><div class="culture-note nimar"><b>निमाड़</b><p>धरती, नदी और block-print से प्रेरित रंग।</p></div><div class="culture-note bundelkhand"><b>बुंदेलखंड</b><p>पत्थर, मिट्टी और किले की बनावट।</p></div><div class="culture-note mahakaushal"><b>महाकौशल</b><p>वन और प्रकृति से प्रेरित हल्की छटा।</p></div></div></section>
@@ -482,7 +520,9 @@ function catalogueRecoveryPage(){
 }
 function render(){
  const r=route(),p=r.path;let c="";
+ const guide=homeGuides.find(item=>`/${item.route}`===p);
  if(p==="/easy")c=easyMode(r.params);
+ else if(guide)c=readHomeGuide(guide);
  else if(p==="/offers" && offerHubEnabled())c=`<div class="page-shell">${renderOfferHub(false)}</div>`;
  else if(p==="/pilot-pickup" && pilotPickupEnabled())c=renderPilotPickupAvailability();
  else if(p==="/notification-privacy" && pickupNoticeEnabled())c=renderPickupNotice();
@@ -619,7 +659,7 @@ function init(){
  window.addEventListener("hashchange",()=>{
   stopPageSpeech();
   render();
-  root.querySelector("#easy-task-title")?.focus();
+  root.querySelector("#easy-task-title, #home-guide-title")?.focus();
  });
  window.addEventListener("gramsetu:staging-session-changed",()=>{
   stopPageSpeech();
