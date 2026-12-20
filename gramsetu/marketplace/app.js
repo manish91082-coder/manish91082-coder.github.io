@@ -1,11 +1,12 @@
 import { localDiscoveryEnabled, mountLocalDiscovery } from "./local-discovery-fixture.js";
 import { fixtureEnabled } from "./fixture-api.js";
 import { mountPickupNotice, pickupNoticeEnabled, renderPickupNotice } from "./pickup-notice-fixture.js";
+import { createLocalHindiRecognition, localHindiRecognitionAPI, readWithLocalHindiVoice } from "./local-hindi-speech.js";
 import { p0IntakeEnabled, renderP0RoleIntake } from "./p0-role-intake.js";
 import { renderP0CityCatalogue } from "./p0-city-catalogue.js";
 const $ = id => document.getElementById(id);
 const root = $("app-root");
-const S = {records:[],cats:[],districts:[],district:localStorage.getItem("gs-district")||"Ujjain",recognition:null,listening:false,submissions:0,catalogueError:null};
+const S = {records:[],cats:[],districts:[],district:localStorage.getItem("gs-district")||"Ujjain",voiceAttempt:null,submissions:0,catalogueError:null};
 const DIV = {
  "village-origin":{name:"गाँव में उगा, बना या पैक हुआ",short:"गाँव के उत्पाद",desc:"किसान, FPO, SHG, छोटे निर्माता और ग्रामीण उद्यम। कृषि और गैर-कृषि दोनों उत्पाद, जहाँ काम सच में गाँव में हुआ हो।",icon:"🌾",tone:"village"},
  "local-food":{name:"मध्य प्रदेश के खास स्थानीय स्वाद",short:"खास स्वाद",desc:"गाँव, शहर और कस्बे की मशहूर खाने-पीने की चीज़ें। रतलामी सेव, इंदौर का नमकीन, उज्जैन, सागर, दमोह और हर इलाके की खासियत।",icon:"🍲",tone:"food"},
@@ -506,17 +507,62 @@ function render(){
  if(p==="/notification-privacy")mountPickupNotice(root.querySelector("[data-pickup-notice]"));
 }
 function setDistrict(v){if(!v)return;S.district=v;localStorage.setItem("gs-district",v);render();toast(v+" का visual theme चुना गया। यह delivery availability नहीं है।")}
-function speak(text){if(!("speechSynthesis"in window)){toast("इस browser में voice output नहीं है।");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="hi-IN";u.rate=.94;speechSynthesis.speak(u)}
-function voice(){
- const API=window.SpeechRecognition||window.webkitSpeechRecognition;if(!API){toast("इस browser में voice recognition नहीं है। Search box या keyboard से लिखें।");return;}
- if(S.listening){S.recognition?.stop();return;}
- const rec=new API();rec.lang="hi-IN";rec.continuous=false;rec.interimResults=true;S.recognition=rec;S.listening=true;$("voice-button")?.classList.add("is-listening");$("voice-orb")?.classList.add("active");if($("voice-transcript"))$("voice-transcript").textContent="सुन रहा हूँ… बोलिए।";
- rec.onresult=e=>{let final="",interim="";for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)final+=t;else interim+=t;}if($("voice-transcript"))$("voice-transcript").textContent=final||interim||"सुन रहा हूँ…";if(final)voiceCommand(final)};
- rec.onerror=e=>toast("आवाज़ पहचान नहीं हुई। लिखकर खोजें।");
- rec.onend=()=>{S.listening=false;$("voice-button")?.classList.remove("is-listening");$("voice-orb")?.classList.remove("active")};
- try{rec.start()}catch(e){S.listening=false;toast("माइक नहीं खुला। Browser permission देखें।")}
+function stopVoiceSearch(abort = true){
+ const attempt=S.voiceAttempt;
+ S.voiceAttempt=null;
+ $("voice-button")?.classList.remove("is-listening");
+ $("voice-orb")?.classList.remove("active");
+ if(abort)attempt?.recognizer?.abort();
 }
-function speakPage(){const text=document.getElementById("app-main")?.innerText?.slice(0,3500)||"GramSetu";if(!("speechSynthesis" in window)){toast("इस browser में पढ़कर सुनाने की सुविधा उपलब्ध नहीं है।");return;}window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang="hi-IN";utterance.rate=.92;window.speechSynthesis.speak(utterance);}
+async function voice(){
+ if(S.voiceAttempt){stopVoiceSearch();return;}
+ const Speech=localHindiRecognitionAPI();
+ const fallback="डिवाइस पर हिंदी आवाज़ पहचान उपलब्ध नहीं है। लिखकर खोजें।";
+ if(!Speech){toast(fallback);return;}
+ const attempt={hash:location.hash,recognizer:null};
+ S.voiceAttempt=attempt;
+ const isCurrent=()=>S.voiceAttempt===attempt && location.hash===attempt.hash;
+ try {
+  const recognizer=await createLocalHindiRecognition(Speech);
+  if(!isCurrent())return;
+  if(!recognizer){stopVoiceSearch(false);toast(fallback);return;}
+  attempt.recognizer=recognizer;
+  recognizer.continuous=false;
+  recognizer.interimResults=true;
+  $("voice-button")?.classList.add("is-listening");
+  $("voice-orb")?.classList.add("active");
+  if($("voice-transcript"))$("voice-transcript").textContent="सुन रहा हूँ… बोलिए।";
+  recognizer.onresult=event=>{
+   if(!isCurrent())return;
+   let final="",interim="";
+   for(const result of Array.from(event.results).slice(event.resultIndex)){
+    if(result.isFinal)final+=result[0].transcript;
+    else interim+=result[0].transcript;
+   }
+   if($("voice-transcript"))$("voice-transcript").textContent=final||interim||"सुन रहा हूँ…";
+   if(final.trim())voiceCommand(final.trim());
+  };
+  recognizer.onerror=()=>{
+   if(!isCurrent())return;
+   stopVoiceSearch(false);
+   toast("आवाज़ पहचान नहीं हुई। लिखकर खोजें।");
+  };
+  recognizer.onend=()=>{if(isCurrent())stopVoiceSearch(false);};
+  recognizer.start();
+ } catch {
+  if(!isCurrent())return;
+  stopVoiceSearch(false);
+  toast(fallback);
+ }
+}
+function speakPage(){
+ const text=$("app-main")?.innerText?.slice(0,3500)||"GramSetu";
+ if(!readWithLocalHindiVoice(text))toast("डिवाइस पर हिंदी में पढ़कर सुनाने की सुविधा उपलब्ध नहीं है।");
+}
+function stopPageSpeech(){
+ stopVoiceSearch();
+ window.speechSynthesis?.cancel();
+}
 function voiceCommand(q){
  const t=q.toLowerCase(),cmd=[
  [/फ्रेंचाइज़|फ्रेंचाइजी|franchise/,"franchise"],[/उत्पादक|किसान|एसएचजी|shg|उत्पाद जोड़/,"apply/producer"],[/कारीगर|हैंडलूम|हस्तशिल्प|कला/,"browse/arts-crafts"],[/सेव|नमकीन|खाना|खाद्य|स्वाद|food/,"browse/local-food"],[/गाँव|गांव|खेती|अनाज|grain/,"browse/village-origin"],[/एडमिन|प्रशासन|admin|ऑपरेशन/,"workspace/ops"],[/मदद|सहायता|help/,"help"],[/डैशबोर्ड|कार्य क्षेत्र/,"workspaces"]
@@ -556,12 +602,16 @@ function init(){
   if(e.altKey&&["1","2","3","4","5"].includes(e.key)){e.preventDefault();go(({"1":"","2":"browse/village-origin","3":"browse/local-food","4":"browse/arts-crafts","5":"workspaces"})[e.key])}
  });
  window.addEventListener("hashchange",()=>{
+  stopPageSpeech();
   render();
   root.querySelector("#easy-task-title")?.focus();
  });
  window.addEventListener("gramsetu:staging-session-changed",()=>{
+  stopPageSpeech();
+  if($("voice-transcript"))$("voice-transcript").textContent="";
   if(route().path==="/notification-privacy")render();
  });
+ window.addEventListener("pagehide",stopPageSpeech);
  fetch("./catalogue-v0.5.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("catalogue "+r.status);return r.json()}).then(d=>{
   S.catalogueError=null;
   if(!Array.isArray(d.records)||d.records.length!==1197||d.categories?.length!==16||d.district_directory?.length!==55)throw new Error("catalogue integrity");

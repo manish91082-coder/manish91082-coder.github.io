@@ -1,4 +1,5 @@
 import { isBackendStagingEnabled, getStagingSession, signUpStaging, signInStaging, verifyEmailOtpStaging, signOutStaging, submitRegistrationStaging } from "./backend.js";
+import { createLocalHindiRecognition, localHindiRecognitionAPI } from "./local-hindi-speech.js";
 const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
 
 function isLocalDraftTestHarness() {
@@ -382,8 +383,8 @@ async function startRegistrationVoice(panel) {
     status.textContent = "पहले staging test खाते में साइन इन करें।";
     return;
   }
-  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!Speech || typeof Speech.available !== "function" || !("processLocally" in Speech.prototype)) {
+  const Speech = localHindiRecognitionAPI();
+  if (!Speech) {
     status.textContent = "इस ब्राउज़र में स्थानीय हिंदी पहचान उपलब्ध नहीं है। फ़ील्ड में खुद टाइप करें।";
     return;
   }
@@ -398,17 +399,14 @@ async function startRegistrationVoice(panel) {
   cancel.hidden = false;
   status.textContent = "डिवाइस पर हिंदी पहचान जाँच रहे हैं…";
   try {
-    const available = await Speech.available({langs: ["hi-IN"], processLocally: true});
+    const recognizer = await createLocalHindiRecognition(Speech);
     if (!registrationAssistIsCurrent(attempt)) return;
-    if (available !== "available") {
+    if (!recognizer) {
       clearRegistrationAssist();
       status.textContent = "हिंदी भाषा पैक इस डिवाइस पर तैयार नहीं है। फ़ील्ड में खुद टाइप करें।";
       return;
     }
-    const recognizer = new Speech();
     attempt.recognizer = recognizer;
-    recognizer.lang = "hi-IN";
-    recognizer.processLocally = true;
     recognizer.onresult = event => {
       if (!registrationAssistIsCurrent(attempt)) return;
       const transcript = event.results[event.resultIndex][0].transcript.trim();

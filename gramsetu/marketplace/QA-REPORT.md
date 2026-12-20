@@ -1,5 +1,11 @@
 ## Post-v2.2 Phase 2 contracts
 
+### On-device Hindi speech boundary
+
+Rule #113 has a verified boundary for marketplace search, read-aloud and the existing registration voice input. The shared speech module requires an installed Hindi pack and explicitly sets and verifies `processLocally` before it starts recording. Read-aloud selects only a browser-reported `localService` Hindi voice. A missing local capability leaves typed search, keyboard navigation and visible text available. A route or account change discards a pending voice search and cancels ongoing speech. This work retains the existing same-origin registration OCR assets and requires a user's review before recognized text is put into the draft.
+
+Desktop and mobile Chromium use controlled browser speech inputs to exercise the missing-pack, remote-only voice, local Hindi search, late transcript, read-aloud and navigation cases. Existing registration transcript and OCR checks cover draft review separately. Physical-device support for Hindi language packs and voices still needs verification. The current assistant routes to existing pages and uses normal local catalogue search. A controlled knowledge update pipeline, private model runtime, private AI index and reviewed training and model release remain open.
+
 ### Private pickup notification preview
 
 Rule #112 has a loopback-only Hindi screen at `#/notification-privacy` and [a disposable PostgREST contract](db/proposed/0098_private_pickup_notice.sql). The default outside the app is “नया अपडेट है”. The signed-in synthetic buyer can opt in to “पिकअप तैयार है” independently for SMS, WhatsApp or lock screen. Both previews are server-selected fixed text. They carry no address, price, item, complaint, record ID or recipient contact. No order or actual notification is created. Detailed records remain inside the existing signed-in workspaces.

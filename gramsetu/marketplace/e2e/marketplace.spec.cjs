@@ -506,6 +506,87 @@ test("desktop keyboard search works and mobile viewport has no horizontal overfl
   }
 });
 
+test("global voice search starts only with on-device Hindi and discards the previous session", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.searchVoiceStarts = [];
+    window.SpeechRecognition = class {
+      static async available(options) {
+        window.searchVoiceAvailability = options;
+        return window.searchVoicePack === true ? "available" : "downloadable";
+      }
+      get processLocally() { return this.local; }
+      set processLocally(value) { this.local = value; }
+      start() { window.searchVoiceStarts.push(this); }
+      abort() { this.aborted = true; }
+    };
+  });
+  await openApp(page);
+  const mic = page.getByRole("button", {name:"बोलकर खोजें",exact:true});
+  await mic.click();
+  await expect(page.locator("#toast-region")).toContainText("लिखकर खोजें");
+  expect(await page.evaluate(() => window.searchVoiceStarts.length)).toBe(0);
+  expect(await page.evaluate(() => window.searchVoiceAvailability)).toEqual({langs:["hi-IN"],processLocally:true});
+
+  const search = page.locator("#global-search");
+  await search.fill("MP-0001");
+  await search.press("Enter");
+  await expect(page.locator('.product-card a[href="#/product/MP-0001"]').first()).toBeVisible();
+
+  await page.evaluate(() => { window.searchVoicePack = true; });
+  await mic.click();
+  await expect.poll(() => page.evaluate(() => window.searchVoiceStarts.map(rec => [rec.lang,rec.processLocally])))
+    .toEqual([["hi-IN",true]]);
+  await page.evaluate(() => {
+    window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
+    const previous = window.searchVoiceStarts[0];
+    previous.onresult({resultIndex:0,results:[{0:{transcript:"MP-0002"},isFinal:true}]});
+    previous.onend();
+  });
+  expect(await page.evaluate(() => window.searchVoiceStarts[0].aborted)).toBe(true);
+  await expect(page).toHaveURL(/search\?q=MP-0001$/);
+
+  await mic.click();
+  await expect.poll(() => page.evaluate(() => window.searchVoiceStarts.length)).toBe(2);
+  await page.evaluate(() => {
+    window.searchVoiceStarts[1].onresult({resultIndex:0,results:[{0:{transcript:"MP-0002"},isFinal:true}]});
+  });
+  await expect(page).toHaveURL(/search\?q=MP-0002$/);
+  await expect(page.locator('.product-card a[href="#/product/MP-0002"]').first()).toBeVisible();
+});
+
+test("read aloud declines remote and non-Hindi voices and cancels after leaving the page", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.readRequests = [];
+    window.readCancels = 0;
+    window.readVoices = [
+      {name:"Remote Hindi",lang:"hi-IN",localService:false},
+      {name:"Local English",lang:"en-IN",localService:true}
+    ];
+    Object.defineProperty(window,"speechSynthesis",{value:{
+      getVoices:() => window.readVoices,
+      cancel:() => { window.readCancels++; },
+      speak:utterance => window.readRequests.push({name:utterance.voice.name,lang:utterance.lang,text:utterance.text})
+    }});
+    window.SpeechSynthesisUtterance = class {
+      constructor(text) { this.text = text; }
+    };
+  });
+  await openApp(page);
+  const read = page.getByRole("button", {name:"पेज पढ़कर सुनाएँ"});
+  await read.click();
+  await expect(page.locator("#toast-region")).toContainText("डिवाइस पर हिंदी में पढ़कर सुनाने की सुविधा उपलब्ध नहीं है");
+  expect(await page.evaluate(() => window.readRequests)).toEqual([]);
+  await page.evaluate(() => { window.readVoices.push({name:"Local Hindi",lang:"hi-IN",localService:true}); });
+  await read.click();
+  expect(await page.evaluate(() => window.readRequests)).toEqual([
+    {name:"Local Hindi",lang:"hi-IN",text:expect.stringContaining("अपने प्रदेश की चीज़ें")}
+  ]);
+  const cancels = await page.evaluate(() => window.readCancels);
+  await page.getByRole("navigation",{name:"मुख्य काम",exact:true}).getByRole("link",{name:"मदद",exact:true}).click();
+  await expect(page).toHaveURL(/#\/help$/);
+  await expect.poll(() => page.evaluate(() => window.readCancels)).toBeGreaterThan(cancels);
+});
+
 test("home task buttons coexist with persistent shortcuts on narrow and desktop layouts", async ({ page }, testInfo) => {
   const mobile = testInfo.project.name === "mobile-chromium";
   if (mobile) await page.setViewportSize({ width: 320, height: 740 });
