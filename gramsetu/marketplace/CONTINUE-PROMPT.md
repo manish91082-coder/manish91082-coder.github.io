@@ -2,6 +2,10 @@
 
 Start with the [v2.2 milestone ledger](../PROJECT-MASTER-CONTINUITY.md#gramsetu-v22-execution-ledger), read the [project rules](../AGENTS.md), and reconcile the tracked baseline with live SHA, CI and Preview. Historical checkpoints below preserve earlier evidence. Use the newest applicable decision for the current build. Preserve the existing Producer intake and continue the next open v2.2 milestone. Keep the release gates enforced throughout.
 
+## Current verified reviewer checkpoint
+
+The exact `1062715` Preview passed signed-in reviewer queue access on two full reloads after an initial `AUTH_REQUIRED`. Sign-out persisted across reload and denied queue access. The existing application was preserved. See the [QA report](QA-REPORT.md#v22-authenticated-reviewer-preview-check). Continue physical-device and Hindi acceptance and independent synthetic Operations work. Keep the monitored Neon issues open and require separate approval for production.
+
 ---
 
 # Current continuation checkpoint — 18 December 2026

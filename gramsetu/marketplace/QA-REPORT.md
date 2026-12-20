@@ -1,3 +1,11 @@
+## v2.2 authenticated reviewer Preview check
+
+On protected Preview `dpl_Asc8WBpFn51oy4WQV7X2T2vMXb2y` for `1062715c4d191863a0f6d08effa635d5ccef9d73`, the owner signed in with the verified staging dummy VERIFIER. The first direct navigation showed `AUTH_REQUIRED`. Two subsequent full reloads of the reviewer route showed the live queue and the existing `SUBMITTED` Producer row. GramSetu confirmed sign-out. After a full reload, the session stayed signed out and the direct reviewer route denied access. No review action was taken. This records successful reload and session invalidation with an intermittent initial queue failure.
+
+Source CI on the same commit passed 286 Chromium and six WebKit tests. Disposable Database QA restored 778 synthetic rows. Image normalization retained 70 review outputs and zero rights-cleared or published images. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50582611641) · [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50582611676) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50582611663)
+
+---
+
 ## v2.2 Gaon Saathi synthetic order submission
 
 [Browser QA on d01a808](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50477201091) finished with 257 first-pass Chromium tests, one mobile lifecycle test passing on retry, and six WebKit tests passing. The mobile test now waits for the pending payment read to finish before refreshing for the synthetic capture and waits for an enabled action before using the keyboard.
