@@ -1,5 +1,13 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Gaon Saathi replacement with destination-specific consent
+
+The [disposable replacement RPC](db/proposed/0083_gaon_saathi_alternate_pickup_replacement.sql) uses the existing assisted checkout confirmation and binds its order draft to the original pickup. It verifies that the destination has independently prepared terms and consent, and preserves the original district, item, quantity, seller and SKU. It allocates destination stock and capacity before releasing the old booking in one transaction, keeps both order IDs in immutable history and gives the buyer the new reference. A replacement-bound draft is refused by ordinary submission. Finance and Operations exclude the superseded order from active totals.
+
+Restored PostgREST verifies withheld and withdrawn destination consent, wrong actor, stale fees, failure after allocation and original release, exact concurrent replay, no subsequent payment on the original, and buyer-only replacement references. Local desktop and mobile-emulated browser tests verify finding the new receipt from the original reference. Full storefront confirmation and hosted acceptance remain open.
+
+On `cfbc4f54a5c0cdba6d65543e04a258a14d983244`, the protected Preview's SHA-matched branch alias returned `REVIEW_QUEUE_AUTH_REQUIRED` on direct navigation and an ordinary reload even with bounded same-subject recovery deployed. The existing browser session was preserved. No review or application write occurred.
+
 ### Reviewer session recovery after a Data API authentication denial
 
 The SHA-matched Vercel branch alias at `92479b66533e838ea267d9931415a1a218880fa5` returned `REVIEW_QUEUE_AUTH_REQUIRED` both on direct navigation and on an explicit queue refresh. The staging session was present, while the authenticated queue remained unavailable. The earlier warm view showed the preserved SUBMITTED Producer application. No review or sign-out action was taken.

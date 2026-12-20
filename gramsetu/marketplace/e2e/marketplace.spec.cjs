@@ -7062,3 +7062,39 @@ test("Gaon Saathi pickup window changes only after buyer confirmation", async ({
   await expect(panel.getByText("₹42.75",{exact:true})).toBeVisible();
   expect(replacements[0]).toEqual(replacements[1]);
 });
+
+test("Gaon Saathi buyer opens a replacement booking from the older receipt", async ({ page }) => {
+  const old = "aa1b2551-6831-49df-8fd2-a1f748206612";
+  const latest = "aa4b2551-6831-49df-8fd2-a1f748206612";
+  const reads = [];
+  await page.route("**/__gaon_lifecycle_fixture__/*", async route => {
+    const endpoint = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (endpoint === "session") return route.fulfill({json:{user_id:"bb1b2551-6831-49df-8fd2-a1f748206612",role:"buyer"}});
+    expect(endpoint).toBe("read_gaon_saathi_sandbox_lifecycle");
+    const {p_order_id:id,p_workspace_role:role} = route.request().postDataJSON();
+    expect(role).toBe("buyer");
+    reads.push(id);
+    const closed = id === old;
+    return route.fulfill({json:{
+      order_id:id,order_status:closed ? "CANCELLED" : "ORDER_CREATED",product_name:"परीक्षण कॉपी",
+      quantity:2,pickup_location:closed ? "पुराना गाँव केंद्र" : "नया गाँव केंद्र",
+      pickup_opens_at:"2026-12-20T13:00:00Z",pickup_closes_at:"2026-12-20T13:15:00Z",
+      grand_total:closed ? 27 : 31,currency:"INR",payment_status:"NOT_STARTED",
+      replacement_order_id:closed ? latest : null,previous_order_id:closed ? null : old,
+      actions:closed ? [] : ["start_payment"]
+    }});
+  });
+  await page.goto("./?gs_gaon_lifecycle=fixture#/workspace/customer/orders");
+  const panel = page.locator("[data-gs-gaon-lifecycle-fixture]");
+  const lookup = panel.getByLabel("परीक्षण ऑर्डर कोड");
+  await lookup.fill(old);
+  await panel.getByRole("button",{name:"स्थिति देखें"}).click();
+  await expect(panel.locator("dl")).toContainText("बुकिंग रद्द");
+  await expect(panel.getByRole("button",{name:"परीक्षण भुगतान शुरू करें"})).toHaveCount(0);
+  await panel.getByRole("button",{name:"नई बुकिंग देखें"}).press("Enter");
+  await expect(lookup).toHaveValue(latest);
+  await expect(panel.locator("dl")).toContainText("नया गाँव केंद्र");
+  await expect(panel.locator("dl")).toContainText("₹31.00");
+  await expect(panel.locator("dl")).toContainText(old);
+  expect(reads).toEqual([old,latest]);
+});

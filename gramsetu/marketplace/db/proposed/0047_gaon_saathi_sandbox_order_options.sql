@@ -25,6 +25,18 @@ BEGIN
   SELECT order_id INTO v_order_id FROM marketplace.gaon_saathi_sandbox_order_submissions
    WHERE order_draft_id=p_order_draft_id;
   IF FOUND THEN
+    WITH RECURSIVE booking AS (
+      SELECT v_order_id AS order_id
+      UNION
+      SELECT change.replacement_order_id FROM booking
+      JOIN marketplace.gaon_saathi_pickup_centre_changes change ON change.original_order_id=booking.order_id
+      JOIN marketplace.customer_profiles customer ON customer.id=change.customer_profile_id
+       AND customer.user_id=auth.uid()
+    )
+    SELECT order_id INTO STRICT v_order_id FROM booking
+    WHERE NOT EXISTS (
+      SELECT 1 FROM marketplace.gaon_saathi_pickup_centre_changes change WHERE change.original_order_id=booking.order_id
+    );
     RETURN jsonb_build_object('order_id',v_order_id,'slots','[]'::jsonb);
   END IF;
   SELECT checkout.* INTO STRICT v_checkout FROM marketplace.gaon_saathi_checkout_drafts checkout

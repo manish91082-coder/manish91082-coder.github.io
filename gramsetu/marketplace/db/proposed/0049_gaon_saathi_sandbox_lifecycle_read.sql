@@ -103,7 +103,12 @@ BEGIN
     'approved_quantity',v_order.approved_receipt_quantity,'received_quantity',v_order.received_quantity,
     'return_reason',CASE WHEN p_workspace_role<>'counter' THEN v_order.return_reason END,
     'actions',COALESCE(v_actions,ARRAY[]::text[])
-  );
+  ) || CASE WHEN p_workspace_role='buyer' THEN jsonb_strip_nulls(jsonb_build_object(
+    'replacement_order_id',(SELECT replacement_order_id FROM marketplace.gaon_saathi_pickup_centre_changes
+                             WHERE original_order_id=p_order_id),
+    'previous_order_id',(SELECT original_order_id FROM marketplace.gaon_saathi_pickup_centre_changes
+                          WHERE replacement_order_id=p_order_id)
+  )) ELSE '{}'::jsonb END;
 END;
 $$;
 

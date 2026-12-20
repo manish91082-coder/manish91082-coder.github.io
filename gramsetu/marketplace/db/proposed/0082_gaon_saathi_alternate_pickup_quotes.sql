@@ -1,6 +1,22 @@
 -- Compare independently eligible village centres without changing the assisted purchase.
 BEGIN;
 
+CREATE FUNCTION marketplace.gaon_saathi_current_pickup_terms(p_order_id uuid,p_stock_id uuid)
+RETURNS jsonb
+LANGUAGE sql STABLE SET search_path=pg_catalog,marketplace AS $$
+  SELECT jsonb_build_object('slot_id',slot.id,'site',site.location_name,'operator',operator.public_name,
+    'opens_at',slot.opens_at,'closes_at',slot.closes_at,'pickup_fee',o.delivery_fee,'total',o.grand_total,'currency',o.currency)
+    FROM marketplace.orders o
+    JOIN marketplace.order_lines line ON line.order_id=o.id
+    JOIN marketplace.stock_reservations stock ON stock.id=p_stock_id AND stock.order_line_id=line.id
+    JOIN marketplace.assisted_pickup_slot_holds hold ON hold.stock_reservation_id=stock.id
+    JOIN marketplace.assisted_pickup_slots slot ON slot.id=hold.slot_id
+    JOIN marketplace.inventory_locations site ON site.id=slot.pickup_location_id
+    JOIN marketplace.organisations operator ON operator.id=site.organisation_id
+   WHERE o.id=p_order_id;
+$$;
+REVOKE ALL ON FUNCTION marketplace.gaon_saathi_current_pickup_terms(uuid,uuid) FROM PUBLIC,anonymous,authenticated;
+
 CREATE FUNCTION marketplace.list_my_gaon_saathi_alternate_pickup_quotes(p_order_id uuid)
 RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,marketplace,pg_temp
@@ -51,18 +67,12 @@ BEGIN
     RAISE EXCEPTION 'gaon_saathi_checkout_terms_changed' USING ERRCODE='55000';
   END IF;
 
-  SELECT LEAST(stock.held_until,plan.proof_expires_at),
-         jsonb_build_object('site',site.location_name,'operator',operator.public_name,'opens_at',slot.opens_at,
-           'closes_at',slot.closes_at,'pickup_fee',o.delivery_fee,'total',o.grand_total,'currency',o.currency)
-    INTO STRICT v_deadline,v_current
-    FROM marketplace.orders o
-    JOIN marketplace.stock_reservations stock ON stock.id=v_order.stock_id
+  SELECT LEAST(stock.held_until,plan.proof_expires_at)
+    INTO STRICT v_deadline
+    FROM marketplace.stock_reservations stock
     JOIN marketplace.assisted_pickup_plans plan ON plan.stock_reservation_id=stock.id
-    JOIN marketplace.assisted_pickup_slot_holds hold ON hold.stock_reservation_id=stock.id
-    JOIN marketplace.assisted_pickup_slots slot ON slot.id=hold.slot_id
-    JOIN marketplace.inventory_locations site ON site.id=slot.pickup_location_id
-    JOIN marketplace.organisations operator ON operator.id=site.organisation_id
-   WHERE o.id=p_order_id;
+   WHERE stock.id=v_order.stock_id;
+  v_current := marketplace.gaon_saathi_current_pickup_terms(p_order_id,v_order.stock_id);
 
   v_checked_at := clock_timestamp();
   SELECT COALESCE(jsonb_agg(candidate.option ORDER BY candidate.opens_at,candidate.slot_id,candidate.offer_id),'[]'::jsonb)

@@ -82,7 +82,10 @@ BEGIN
       SELECT 1 FROM marketplace.franchise_pickup_centre_changes change WHERE change.original_order_id=city.order_id
     )
     UNION ALL
-    SELECT order_id,'GAON_SAATHI' FROM marketplace.gaon_saathi_sandbox_order_submissions
+    SELECT order_id,'GAON_SAATHI' FROM marketplace.gaon_saathi_sandbox_order_submissions village
+    WHERE NOT EXISTS (
+      SELECT 1 FROM marketplace.gaon_saathi_pickup_centre_changes change WHERE change.original_order_id=village.order_id
+    )
   ), evidence AS (
     SELECT submitted.direction,o.order_status,
       EXISTS (

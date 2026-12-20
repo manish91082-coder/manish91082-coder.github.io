@@ -12,7 +12,7 @@ const workspaces = {
 };
 const stateLabels = {
   ORDER_CREATED: "ऑर्डर दर्ज", PAYMENT_PENDING: "परीक्षण भुगतान बाकी", PACKED: "लेने के लिए तैयार",
-  DELIVERED: "सामान सौंपा गया", RETURN_REQUESTED: "वापसी का अनुरोध",
+  DELIVERED: "सामान सौंपा गया", RETURN_REQUESTED: "वापसी का अनुरोध", CANCELLED: "बुकिंग रद्द",
   NOT_STARTED: "शुरू नहीं हुआ", PENDING: "परीक्षण में लंबित", CAPTURE_REVIEW: "जाँच बाकी",
   CAPTURED: "परीक्षण राशि दर्ज", PARTIALLY_REFUNDED: "परीक्षण में कुछ राशि लौटी",
   REFUNDED: "परीक्षण राशि लौटी", REQUESTED: "अनुरोध दर्ज", APPROVED: "वापसी स्वीकृत",
@@ -91,7 +91,8 @@ export function mountGaonLifecycleFixture(host, role) {
 
   function render(row) {
     const display = [
-      ["सामान", row.product_name], ["मात्रा", row.quantity], ["केंद्र", row.pickup_location],
+      ["सामान", row.product_name],
+      ["पुरानी बुकिंग का कोड",workspace.role === "buyer" && uuid.test(row.previous_order_id) ? row.previous_order_id : null], ["मात्रा", row.quantity], ["केंद्र", row.pickup_location],
       ["समय",row.pickup_opens_at && row.pickup_closes_at
         ? formatPickupWindow(row.pickup_opens_at,row.pickup_closes_at) : null],
       ["ऑर्डर", stateLabels[row.order_status] ?? "स्थिति देखें"],
@@ -109,6 +110,18 @@ export function mountGaonLifecycleFixture(host, role) {
       details.append(key, entry);
     }
 
+    if (workspace.role === "buyer" && row.order_status === "CANCELLED" &&
+        uuid.test(row.replacement_order_id) && row.replacement_order_id !== row.order_id) {
+      const latest = document.createElement("button");
+      latest.className = "gs-action";
+      latest.type = "button";
+      latest.textContent = "नई बुकिंग देखें";
+      latest.addEventListener("click", () => {
+        idField.value = row.replacement_order_id;
+        run(() => read(row.replacement_order_id));
+      });
+      change.append(latest);
+    }
     const name = row.actions[0];
     if (workspace.role === "buyer" && name === "start_payment" && row.pickup_opens_at && row.pickup_closes_at) {
       mountPickupWindowReview(change,{

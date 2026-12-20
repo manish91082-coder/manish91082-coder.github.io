@@ -31,7 +31,9 @@ BEGIN
     UNION ALL
     SELECT submission.order_id,'GAON_SAATHI','gaon-sandbox-payment:'
       FROM marketplace.gaon_saathi_sandbox_order_submissions submission
-     WHERE p_direction IS NULL OR p_direction='GAON_SAATHI'
+     WHERE (p_direction IS NULL OR p_direction='GAON_SAATHI') AND NOT EXISTS (
+       SELECT 1 FROM marketplace.gaon_saathi_pickup_centre_changes change WHERE change.original_order_id=submission.order_id
+     )
   ), ledger AS (
     SELECT pickup.direction,o.id AS order_id,o.created_at,o.currency,
            capture.amount_minor AS captured_minor,

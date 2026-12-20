@@ -693,6 +693,91 @@ def exercise_gaon_saathi_alternate_pickup(db, rpc, secret):
     assert state["order_status"] == "ORDER_CREATED" and state["pickup_location"] == initial["current"]["site"]
     print("PASS: restored Gaon Saathi alternate centre comparison rechecks owner consent, source policy, destination capability, operator, stock and capacity without writes")
 
+    alternate_request, alternate_checkout = str(uuid4()), str(uuid4())
+    alternate_request_scope = {"p_draft_id":alternate_request}
+    alternate_checkout_scope = {"p_checkout_id":alternate_checkout}
+    assert rpc("start_my_gaon_saathi_draft", {
+        **alternate_request_scope,"p_approval_id":str(alternate_approval),"p_lgd_district_code":district,
+        "p_request_kind":"supplies","p_item_code":"school-notebooks"
+    }, owner_token) == alternate_request
+    assert rpc("prepare_gaon_saathi_draft", {**alternate_request_scope,"p_quantity":2},access_token(actor,secret)) == alternate_request
+    prepare_checkout = {**alternate_checkout_scope,"p_request_id":alternate_request,"p_offer_id":str(alternate_offer)}
+    assert rpc("prepare_my_gaon_saathi_checkout",prepare_checkout,owner_token,expected_status=500)["message"] == \
+        "gaon_saathi_checkout_consent_required"
+    destination_consent = rpc("consent_to_my_gaon_saathi_draft",{
+        **alternate_request_scope,"p_reviewed_quantity":2,"p_reviewed_site_policy_version":"synthetic-alternate-v1",
+        "p_notice_version":"GRAMSETU-GAON-SAATHI-DRAFT-PRIVACY-1.0","p_customer_confirmed":True
+    }, owner_token)
+    assert destination_consent != consent
+    assert rpc("prepare_my_gaon_saathi_checkout",prepare_checkout,owner_token) == alternate_checkout
+    destination, = rpc("read_my_gaon_saathi_checkout",alternate_checkout_scope,owner_token)
+    assert rpc("confirm_my_gaon_saathi_checkout", {
+        **alternate_checkout_scope,"p_reviewed_terms":json.loads(json.dumps(destination["terms"],default=float)),
+        "p_customer_confirmed":True
+    }, owner_token) == alternate_checkout
+    prepare_replace = {**scope,**alternate_checkout_scope,"p_customer_requested":True}
+    alternate_draft = rpc("create_my_gaon_saathi_replacement_draft",prepare_replace,owner_token)
+    assert rpc("create_my_gaon_saathi_replacement_draft",prepare_replace,owner_token) == alternate_draft
+    assert rpc("create_my_gaon_saathi_order_draft", {
+        **alternate_checkout_scope,"p_customer_requested":True
+    },owner_token,expected_status=400)["code"] == "22023"
+    alternate_quote_scope = {"p_order_draft_id":alternate_draft,"p_slot_id":str(alternate_slot)}
+    alternate_quote = rpc("read_my_gaon_saathi_sandbox_order_quote",alternate_quote_scope,owner_token)
+    confirm_payload = {**alternate_quote_scope,"p_reviewed_quote":json.loads(json.dumps(alternate_quote,default=float))}
+    assert rpc("submit_my_gaon_saathi_sandbox_order",{
+        **confirm_payload,"p_customer_confirmed":True
+    },owner_token,expected_status=400)["message"] == "gaon_saathi_order_draft_purpose_conflict"
+    replace = "replace_my_gaon_saathi_pickup_centre"
+    move = {**scope,**confirm_payload,"p_request_id":str(uuid4()),"p_confirmed":True,
+            "p_reviewed_current":json.loads(json.dumps(result["current"],default=float))}
+    assert rpc(replace,move,original_operator_token,expected_status=403)["code"] == "42501"
+    db.execute("UPDATE marketplace.consent_records SET consent_state='WITHDRAWN' WHERE id=%s", (destination_consent,))
+    try:
+        assert rpc(replace,move,owner_token,expected_status=500)["message"] == "gaon_saathi_checkout_consent_required"
+    finally:
+        db.execute("UPDATE marketplace.consent_records SET consent_state='GRANTED' WHERE id=%s", (destination_consent,))
+    db.execute("UPDATE marketplace.gaon_saathi_sandbox_checkout_fees SET pickup_fee=pickup_fee+1 WHERE offer_id=%s",(alternate_offer,))
+    assert rpc(replace,move,owner_token,expected_status=500)["message"] == "gaon_saathi_sandbox_quote_changed"
+    db.execute("UPDATE marketplace.gaon_saathi_sandbox_checkout_fees SET pickup_fee=pickup_fee-1 WHERE offer_id=%s",(alternate_offer,))
+    db.execute("""CREATE FUNCTION marketplace.synthetic_gaon_move_reject() RETURNS trigger
+      LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'synthetic_gaon_move_rollback' USING ERRCODE='55000'; END $$""")
+    db.execute("""CREATE TRIGGER synthetic_gaon_move_reject BEFORE INSERT ON marketplace.gaon_saathi_pickup_centre_changes
+      FOR EACH ROW EXECUTE FUNCTION marketplace.synthetic_gaon_move_reject()""")
+    try:
+        assert rpc(replace,move,owner_token,expected_status=500)["message"] == "synthetic_gaon_move_rollback"
+    finally:
+        db.execute("DROP TRIGGER synthetic_gaon_move_reject ON marketplace.gaon_saathi_pickup_centre_changes")
+        db.execute("DROP FUNCTION marketplace.synthetic_gaon_move_reject()")
+    assert rpc(compare,scope,owner_token) == result
+    assert db.execute("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s", (alternate_slot,)).fetchone() == (1,)
+    assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s", (alternate_lot,)).fetchone() == (3,)
+
+    start = Barrier(2)
+    def confirm():
+        start.wait(timeout=5)
+        return rpc(replace,move,owner_token)
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        pending = [workers.submit(confirm) for _ in range(2)]
+        replacement, repeated = [job.result(timeout=15) for job in pending]
+    assert replacement == repeated and replacement != order
+    assert rpc(replace,dict(move,p_reviewed_current={}),owner_token,expected_status=400)["code"] == "22023"
+    assert rpc("start_my_gaon_saathi_sandbox_payment",scope,owner_token,
+               expected_status=500)["message"] == "gaon_saathi_sandbox_order_state_changed"
+    assert rpc("read_my_gaon_saathi_sandbox_order_options",{"p_order_draft_id":order_draft},owner_token) == {
+        "order_id":replacement,"slots":[]
+    }
+    original = rpc("read_gaon_saathi_sandbox_lifecycle",{**scope,"p_workspace_role":"buyer"},owner_token)
+    latest = rpc("read_gaon_saathi_sandbox_lifecycle",{"p_order_id":replacement,"p_workspace_role":"buyer"},owner_token)
+    assert original["order_status"] == "CANCELLED" and original["replacement_order_id"] == replacement
+    assert latest["previous_order_id"] == order and latest["grand_total"] == option["total"]
+    counter = rpc("read_gaon_saathi_sandbox_lifecycle",{**scope,"p_workspace_role":"counter"},original_operator_token)
+    assert "replacement_order_id" not in counter and not counter["actions"]
+    assert db.execute("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",(slot,)).fetchone() == (1,)
+    assert db.execute("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",(alternate_slot,)).fetchone() == (0,)
+    assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s",(alternate_lot,)).fetchone() == (1,)
+    print("PASS: restored Gaon Saathi replacement requires destination consent, blocks independent submission, and preserves the original on late rollback")
+
+
 
 def exercise_checkout_current_price(db, rpc, secret):
     listing, request, offer, buyer = db.execute("""
