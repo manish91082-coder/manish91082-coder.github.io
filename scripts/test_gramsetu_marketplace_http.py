@@ -883,6 +883,32 @@ def exercise_franchise_pickup_submission(db, rpc, secret):
     print("PASS: restored PostgREST franchise confirmation, scoped access, one stock/slot hold and exact order replay")
     print("PASS: restored PostgREST options exclude revoked counters and the consumed slot")
 
+    alternative, = db.execute("""INSERT INTO marketplace.assisted_pickup_slots
+      (pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
+      SELECT pickup_location_id,clock_timestamp()-interval '2 seconds',clock_timestamp()+interval '4 minutes',1,1
+        FROM marketplace.assisted_pickup_slots WHERE id=%s RETURNING id""", (slot,)).fetchone()
+    change_options = "list_my_franchise_pickup_slot_changes"
+    change = "replace_my_franchise_pickup_slot"
+    scope = {"p_order_id": order_id}
+    unrelated = access_token(uuid4(), secret)
+    assert rpc(change_options, scope, unrelated, expected_status=403)["code"] == "42501"
+    selected, = rpc(change_options, scope, buyer_token)
+    assert selected["slot_id"] == str(alternative) and selected["current_slot_id"] == str(slot)
+    reviewed = {key: float(value) if isinstance(value, Decimal) else value for key,value in selected.items()}
+    request = {**scope, "p_request_id": str(uuid4()), "p_reviewed_option": reviewed}
+    assert rpc(change, request, unrelated, expected_status=403)["code"] == "42501"
+    db.execute("UPDATE marketplace.assisted_pickup_slots SET remaining_capacity=0 WHERE id=%s", (alternative,))
+    assert rpc(change, request, buyer_token, expected_status=500)["message"] == "franchise_pickup_option_changed"
+    assert db.execute(counts, (lot, slot)).fetchone() == (before[0]+1,before[1],before[2],before[3]-1,0)
+    db.execute("UPDATE marketplace.assisted_pickup_slots SET remaining_capacity=1 WHERE id=%s", (alternative,))
+    assert rpc(change, request, buyer_token) == str(alternative)
+    assert rpc(change, request, buyer_token) == str(alternative)
+    assert db.execute(counts, (lot, slot)).fetchone() == (before[0]+1,before[1],before[2],before[3]-1,1)
+    buyer_orders = rpc("list_my_franchise_sandbox_pickup_orders", {}, buyer_token)
+    updated, = (row for row in buyer_orders if row["order_id"] == order_id)
+    assert updated["grand_total"] == selected["total"] and updated["opens_at"] == selected["opens_at"].split("+")[0]
+    print("PASS: restored PostgREST city pickup replacement is owner-scoped and retains the original slot on a stale option")
+
 
 def exercise_franchise_pickup_lifecycle(db, rpc, secret):
     order, buyer, counter, proof, handover, payment, unrelated = db.execute("""

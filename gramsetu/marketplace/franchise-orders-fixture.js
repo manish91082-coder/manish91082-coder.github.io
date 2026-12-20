@@ -59,6 +59,7 @@ export function mountFranchiseOrdersFixture(panel) {
       card.append(details);
       if (["DELIVERED", "RETURN_REQUESTED"].includes(row.status)) addReturnReview(card, row);
       if (row.status === "ORDER_CREATED" && row.can_start_payment) {
+        addPickupChange(card, row);
         const button = document.createElement("button");
         button.type = "button";
         button.className = "gs-action";
@@ -76,6 +77,80 @@ export function mountFranchiseOrdersFixture(panel) {
     }
     list.replaceChildren(entries);
     if (!rows.length) status.textContent = "इस खाते में कोई परीक्षण ऑर्डर नहीं है।";
+  }
+
+  function addPickupChange(card, row) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "gs-action";
+    button.textContent = "सामान लेने का समय बदलें";
+    const review = document.createElement("div");
+    const params = {p_order_id: row.order_id};
+    const formatWindow = (opens, closes) => {
+      const start = new Date(opens);
+      const end = new Date(closes);
+      if (!(start < end)) throw new Error("Invalid pickup window");
+      return time.formatRange(start,end);
+    };
+
+    button.addEventListener("click", () => run(async () => {
+      const options = await rpc("list_my_franchise_pickup_slot_changes", params);
+      if (!panel.isConnected) return "";
+      if (!Array.isArray(options) || options.length > 20) throw new Error("Invalid pickup options");
+      review.replaceChildren();
+      if (!options.length) return "अभी दूसरा समय उपलब्ध नहीं है। मौजूदा बुकिंग बनी हुई है।";
+
+      const form = document.createElement("form");
+      const label = document.createElement("label");
+      label.textContent = "नया समय चुनें ";
+      const select = document.createElement("select");
+      select.required = true;
+      select.add(new Option("समय चुनें",""));
+      const previous = document.createElement("p");
+      previous.textContent = "मौजूदा समय " + formatWindow(options[0].current_opens_at, options[0].current_closes_at);
+      const terms = document.createElement("p");
+      terms.setAttribute("aria-live", "polite");
+      const requests = new Map();
+      options.forEach((option,index) => {
+        if (!uuid.test(option.slot_id) || !uuid.test(option.current_slot_id) ||
+            option.currency !== "INR" || !Number.isFinite(option.pickup_fee) ||
+            option.pickup_fee < 0 || option.total !== row.grand_total) {
+          throw new Error("Invalid pickup terms");
+        }
+        select.add(new Option(formatWindow(option.opens_at,option.closes_at),String(index)));
+      });
+      select.addEventListener("change", () => {
+        const option = options[select.value];
+        terms.textContent = option ? `इसी केंद्र पर लेने का शुल्क ${money.format(option.pickup_fee)}। कुल रकम ${money.format(option.total)}।` : "";
+      });
+      const confirm = document.createElement("button");
+      confirm.type = "submit";
+      confirm.className = "gs-action primary";
+      confirm.textContent = "नए समय की पुष्टि करें";
+      label.append(select);
+      form.append(previous,label,terms,confirm);
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const option = options[select.value];
+        if (!option) return;
+        if (!requests.has(option.slot_id)) requests.set(option.slot_id,crypto.randomUUID());
+        run(async () => {
+          const slot = await rpc("replace_my_franchise_pickup_slot", {
+            ...params,p_request_id: requests.get(option.slot_id),p_reviewed_option: option
+          });
+          if (!panel.isConnected) return "";
+          if (slot !== option.slot_id) throw new Error("Invalid pickup confirmation");
+          await showOrders();
+          status.tabIndex = -1;
+          status.focus();
+          return "सामान लेने का नया समय दर्ज है।";
+        }, "बदलाव की पुष्टि नहीं मिली। मौजूदा समय देखने के लिए ऑर्डर फिर खोलें।");
+      });
+      review.append(form);
+      select.focus();
+      return "";
+    }));
+    card.append(button,review);
   }
 
   function addReturnReview(card, row) {
@@ -147,16 +222,16 @@ export function mountFranchiseOrdersFixture(panel) {
     card.append(open, section);
   }
 
-  async function run(task) {
+  async function run(task, failureMessage = "परीक्षण ऑर्डर नहीं खुला। फिर कोशिश करें।") {
     if (pending || !panel.isConnected) return;
     pending = true;
-    const controls = [...list.querySelectorAll("button,input,textarea")];
+    const controls = [...list.querySelectorAll("button,input,textarea,select")];
     controls.forEach(button => { button.disabled = true; });
     try {
       const message = await task();
       if (panel.isConnected && message) status.textContent = message;
     } catch {
-      if (panel.isConnected) status.textContent = "परीक्षण ऑर्डर नहीं खुला। फिर कोशिश करें।";
+      if (panel.isConnected) status.textContent = failureMessage;
     } finally {
       pending = false;
       controls.forEach(button => { button.disabled = false; });

@@ -3911,6 +3911,59 @@ def exercise_franchise_pickup_submission(db, connect):
     print("PASS: customer-confirmed franchise pickup held canonical stock and one slot, rejected stale terms and replayed the same order")
 
 
+def exercise_franchise_pickup_slot_change(db, connect):
+    order, buyer, site, stock, original_slot, total = db.execute("""
+      SELECT orders.id,customer.user_id,plan.pickup_location_id,stock.id,hold.slot_id,orders.grand_total
+      FROM marketplace.franchise_sandbox_pickup_submissions submission
+      JOIN marketplace.orders orders ON orders.id=submission.order_id
+      JOIN marketplace.customer_profiles customer ON customer.id=orders.customer_profile_id
+      JOIN marketplace.order_lines line ON line.order_id=orders.id
+      JOIN marketplace.stock_reservations stock ON stock.order_line_id=line.id
+      JOIN marketplace.assisted_pickup_plans plan ON plan.stock_reservation_id=stock.id
+      JOIN marketplace.assisted_pickup_slot_holds hold ON hold.stock_reservation_id=stock.id
+    """).fetchone()
+    new_slot, = db.execute("""UPDATE marketplace.assisted_pickup_slots
+       SET closes_at=clock_timestamp()+interval '5 minutes'
+     WHERE pickup_location_id=%s AND id<>%s AND remaining_capacity=1 RETURNING id""",
+                          (site,original_slot)).fetchone()
+    options_sql = "SELECT marketplace.list_my_franchise_pickup_slot_changes(%s)"
+    replace_sql = "SELECT marketplace.replace_my_franchise_pickup_slot(%s,%s,%s)"
+    hold_sql = "SELECT slot_id FROM marketplace.assisted_pickup_slot_holds WHERE stock_reservation_id=%s"
+    capacity_sql = "SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s"
+    request = uuid4()
+    with connect(autocommit=True) as customer, connect(autocommit=True) as other:
+        for connection, identity in ((customer, buyer), (other, uuid4())):
+            connection.execute("SET ROLE authenticated")
+            connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(identity),))
+        assert_rejected(other, options_sql, (order,), "42501", "franchise_sandbox_order_unavailable")
+        options, = customer.execute(options_sql, (order,)).fetchone()
+        option, = (option for option in options if option["slot_id"] == str(new_slot))
+        assert option["current_slot_id"] == str(original_slot)
+        assert Decimal(str(option["total"])) == total
+        assert_rejected(other, replace_sql, (order,request,Jsonb(option)), "42501", "franchise_sandbox_order_unavailable")
+        changed = {**option, "pickup_fee": 99}
+        assert_rejected(customer, replace_sql, (order,request,Jsonb(changed)), "55000", "franchise_pickup_option_changed")
+        db.execute("UPDATE marketplace.assisted_pickup_slots SET remaining_capacity=0 WHERE id=%s", (new_slot,))
+        assert_rejected(customer, replace_sql, (order,request,Jsonb(option)), "55000", "franchise_pickup_option_changed")
+        assert db.execute(hold_sql, (stock,)).fetchone() == (original_slot,)
+        assert db.execute(capacity_sql, (original_slot,)).fetchone() == (0,)
+        db.execute("UPDATE marketplace.assisted_pickup_slots SET remaining_capacity=1 WHERE id=%s", (new_slot,))
+        with customer.transaction(force_rollback=True):
+            assert customer.execute(replace_sql, (order,request,Jsonb(option))).fetchone() == (new_slot,)
+        assert db.execute(hold_sql, (stock,)).fetchone() == (original_slot,)
+        assert db.execute(capacity_sql, (new_slot,)).fetchone() == (1,)
+        assert customer.execute(replace_sql, (order,request,Jsonb(option))).fetchone() == (new_slot,)
+        assert customer.execute(replace_sql, (order,request,Jsonb(option))).fetchone() == (new_slot,)
+        assert_rejected(customer, replace_sql, (order,uuid4(),Jsonb(option)), "55000", "franchise_pickup_option_changed")
+        assert_rejected(customer, replace_sql, (order,request,Jsonb(changed)), "22023", "franchise_pickup_conflicting_replay")
+    assert db.execute(hold_sql, (stock,)).fetchone() == (new_slot,)
+    assert db.execute(capacity_sql, (new_slot,)).fetchone() == (0,)
+    assert db.execute(capacity_sql, (original_slot,)).fetchone() == (1,)
+    assert db.execute("SELECT grand_total FROM marketplace.orders WHERE id=%s", (order,)).fetchone() == (total,)
+    assert db.execute("SELECT count(*) FROM marketplace.franchise_pickup_slot_changes WHERE order_id=%s", (order,)).fetchone() == (1,)
+    print("PASS: city pickup replacement preserves the original hold on rejection and moves capacity once on confirmation")
+
+
 def exercise_franchise_pickup_lifecycle(db, connect):
     order, buyer, seller, counter, approval, stock, plan_proof, amount, currency = db.execute("""
         SELECT o.id, customer.user_id, seller.user_id, counter.user_id, submission.pickup_approval_id,
@@ -3969,6 +4022,9 @@ def exercise_franchise_pickup_lifecycle(db, connect):
         assert_rejected(operator, pack, (order,), "42501", "gaon_saathi_sandbox_seller_required")
         assert merchant.execute(pack, (order,)).fetchone() == (order,)
         assert merchant.execute(pack, (order,)).fetchone() == (order,)
+        assert customer.execute("SELECT marketplace.list_my_franchise_pickup_slot_changes(%s)", (order,)).fetchone() == ([],)
+        assert_rejected(customer, "SELECT marketplace.replace_my_franchise_pickup_slot(%s,%s,%s)",
+                        (order,uuid4(),Jsonb({})), "55000", "franchise_sandbox_order_state_changed")
         assert_rejected(merchant, handover, (order, handover_id, plan_proof), "42501", "franchise_sandbox_counter_required")
         db.execute("""UPDATE marketplace.franchise_sandbox_pickup_counter_assignments
           SET revoked_at=clock_timestamp() WHERE pickup_approval_id=%s""", (approval,))
@@ -4870,6 +4926,8 @@ def main():
         exercise_franchise_pickup_submission(db, connect)
         db.execute((DB_FILES / "proposed" / "0052_franchise_sandbox_pickup_options.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0053_franchise_sandbox_pickup_lifecycle.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0072_franchise_sandbox_pickup_reschedule.sql").read_text(encoding="utf-8"))
+        exercise_franchise_pickup_slot_change(db, connect)
         exercise_franchise_pickup_lifecycle(db, connect)
         db.execute((DB_FILES / "proposed" / "0054_franchise_sandbox_pickup_returns.sql").read_text(encoding="utf-8"))
         exercise_franchise_pickup_return(db, connect)

@@ -6215,6 +6215,61 @@ test("city pickup orders recover after reload and stay scoped to the signed-in b
   await expect(panel.getByText(order, { exact: true })).toHaveCount(0);
 });
 
+test("city pickup window changes only after customer confirmation", async ({ page }) => {
+  const order = "aa1b2551-6831-49df-8fd2-a1f748206612";
+  const option = {
+    current_slot_id: "aa2b2551-6831-49df-8fd2-a1f748206612",
+    slot_id: "aa3b2551-6831-49df-8fd2-a1f748206612",
+    current_opens_at: "2026-12-19T11:00:00Z", current_closes_at: "2026-12-19T11:20:00Z",
+    opens_at: "2026-12-19T11:30:00Z", closes_at: "2026-12-19T11:45:00Z",
+    pickup_fee: 2, total: 27, currency: "INR"
+  };
+  const row = {
+    order_id: order, status: "ORDER_CREATED", product_name: "स्कूल की कॉपियाँ", quantity: 1,
+    pickup_site: "परीक्षण शहर केंद्र", opens_at: option.current_opens_at.slice(0,-1),
+    closes_at: option.current_closes_at.slice(0,-1), grand_total: 27, currency: "INR",
+    payment_status: "NOT_STARTED", can_start_payment: true
+  };
+  const replacements = [];
+  await page.route("**/__franchise_pickup_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (name === "session") return route.fulfill({ json: { user_id: "bb1b2551-6831-49df-8fd2-a1f748206612" } });
+    if (name === "list_my_franchise_sandbox_pickup_orders") return route.fulfill({ json: [row] });
+    if (name === "list_my_franchise_pickup_slot_changes") {
+      expect(route.request().postDataJSON()).toEqual({p_order_id: order});
+      return route.fulfill({ json: [option] });
+    }
+    expect(name).toBe("replace_my_franchise_pickup_slot");
+    const payload = route.request().postDataJSON();
+    expect(payload).toMatchObject({p_order_id: order,p_reviewed_option: option});
+    replacements.push(payload);
+    if (replacements.length === 1) return route.fulfill({ status: 409, json: {} });
+    row.opens_at = option.opens_at.slice(0,-1);
+    row.closes_at = option.closes_at.slice(0,-1);
+    return route.fulfill({ json: option.slot_id });
+  });
+  await page.goto("./?gs_franchise_pickup=fixture#/workspace/customer/orders");
+  const panel = page.locator("[data-gs-franchise-orders-fixture]");
+  const currentTime = panel.locator("dl dd").nth(4);
+  const change = panel.getByRole("button", { name: "सामान लेने का समय बदलें" });
+  await expect(change).toBeEnabled();
+  const oldTime = await currentTime.innerText();
+  await change.press("Enter");
+  await expect(panel.getByLabel("नया समय चुनें")).toBeFocused();
+  await panel.getByLabel("नया समय चुनें").selectOption("0");
+  await expect(panel.getByText(/इसी केंद्र पर लेने का शुल्क/)).toContainText("₹2.00");
+  expect(replacements).toHaveLength(0);
+  const confirm = panel.getByRole("button", { name: "नए समय की पुष्टि करें" });
+  await confirm.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("बदलाव की पुष्टि नहीं मिली");
+  await expect(currentTime).toHaveText(oldTime);
+  await confirm.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("सामान लेने का नया समय दर्ज है");
+  await expect(currentTime).not.toHaveText(oldTime);
+  expect(replacements).toHaveLength(2);
+  expect(replacements[0]).toEqual(replacements[1]);
+});
+
 test("city pickup return recovers after reload without exposing another buyer's return", async ({ page }) => {
   const buyer = "bb1b2551-6831-49df-8fd2-a1f748206612";
   const otherBuyer = "bb2b2551-6831-49df-8fd2-a1f748206612";
