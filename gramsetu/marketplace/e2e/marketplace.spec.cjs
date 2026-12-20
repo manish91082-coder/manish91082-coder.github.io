@@ -570,6 +570,67 @@ test("P0 home links and persistent shortcuts click through on desktop and mobile
   await expect(page.locator("[data-gs-assisted-request]")).toBeVisible();
 });
 
+test("loopback screen pilot compares the Easy Mode link and rolls back without changing commerce", async ({ page, baseURL }, testInfo) => {
+  test.skip(!["127.0.0.1", "localhost", "[::1]"].includes(new URL(baseURL).hostname), "Local pilot only");
+  if (testInfo.project.name === "mobile-chromium") await page.setViewportSize({ width: 320, height: 740 });
+  const easyLink = page.getByRole("link", {name:"आसान मोड खोलें",exact:true});
+  const stop = page.getByRole("link", {name:"स्क्रीन परीक्षण बंद करें",exact:true});
+  const shortcuts = page.getByRole("navigation", {name:"मुख्य काम",exact:true});
+  const cart = page.getByTestId("customer-cart");
+  const savedLine = cart.locator('[data-cart-line][data-product-id="MP-0001"]');
+  const homeCommerce = () => page.locator(".home-product-discovery").innerText();
+  const homeLinks = () => page.getByRole("navigation", {name:"होम के बड़े काम"}).getByRole("link")
+    .evaluateAll(links => links.map(link => [link.textContent, link.getAttribute("href")]));
+
+  await openApp(page);
+  const baselineHeight = (await easyLink.boundingBox()).height;
+  const products = await homeCommerce();
+  const actions = await homeLinks();
+  await page.locator("#global-search").fill("MP-0001");
+  await page.locator("#global-search").press("Enter");
+  const matchedProduct = page.locator('.product-card a[href="#/product/MP-0001"]').first();
+  const search = await matchedProduct.getAttribute("href");
+  await matchedProduct.click();
+  await page.locator('[data-gs-action="cart-add-reference"]').click();
+  await shortcuts.getByRole("link", {name:"मेरा थैला",exact:true}).click();
+  const terms = await cart.locator(".gs-cart-gates").innerText();
+  const amounts = await savedLine.locator(".gs-cart-status-grid").innerText();
+  const usageWarning = page.getByText(/असली ऑर्डर\/भुगतान सक्रिय नहीं/);
+
+  const pilotUrl = new URL("./?gs_home_screen_pilot=fixture#/", baseURL);
+  await page.goto(pilotUrl.href);
+  await expect(stop).toBeVisible();
+  await expect(usageWarning).toBeVisible();
+  const pilotHeight = (await easyLink.boundingBox()).height;
+  expect(pilotHeight).toBeGreaterThan(baselineHeight);
+  expect(pilotHeight).toBeGreaterThanOrEqual(44);
+  expect(await homeCommerce()).toBe(products);
+  expect(await homeLinks()).toEqual(actions);
+  await expect(shortcuts.getByRole("link")).toHaveCount(4);
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+
+  await easyLink.press("Enter");
+  await expect(page.locator("[data-easy-mode] h1")).toHaveText("सामान लो");
+  await expect(page.locator("[data-easy-mode] h1")).toBeFocused();
+  await page.locator("#global-search").fill("MP-0001");
+  await page.locator("#global-search").press("Enter");
+  await expect(matchedProduct).toHaveAttribute("href", search);
+  await shortcuts.getByRole("link", {name:"मेरा थैला",exact:true}).click();
+  await expect(cart.locator(".gs-cart-gates")).toHaveText(terms, {useInnerText:true});
+  await expect(savedLine.locator(".gs-cart-status-grid")).toHaveText(amounts, {useInnerText:true});
+
+  await shortcuts.getByRole("link", {name:"शुरुआत",exact:true}).click();
+  await page.reload();
+  await stop.press("Enter");
+  await expect(page).toHaveURL(url => !url.searchParams.has("gs_home_screen_pilot") && url.hash === "#/");
+  await expect(stop).toHaveCount(0);
+  await expect(easyLink).toHaveClass("hero-easy-link");
+  expect(await homeLinks()).toEqual(actions);
+  expect(await homeCommerce()).toBe(products);
+  await shortcuts.getByRole("link", {name:"मेरा थैला",exact:true}).click();
+  await expect(savedLine.locator(".gs-cart-status-grid")).toHaveText(amounts, {useInnerText:true});
+});
+
 test("Easy Mode shows one task and shares the normal catalogue, cart and checkout gates", async ({ page }, testInfo) => {
   if (testInfo.project.name === "mobile-chromium") await page.setViewportSize({width:320,height:740});
   await openApp(page);

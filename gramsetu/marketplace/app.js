@@ -1,4 +1,5 @@
 import { localDiscoveryEnabled, mountLocalDiscovery } from "./local-discovery-fixture.js";
+import { fixtureEnabled } from "./fixture-api.js";
 import { p0IntakeEnabled, renderP0RoleIntake } from "./p0-role-intake.js";
 import { renderP0CityCatalogue } from "./p0-city-catalogue.js";
 const $ = id => document.getElementById(id);
@@ -165,9 +166,12 @@ function easyMode(params){
 function home(){
  const c=counts(),cats=S.cats.filter(x=>x.id!=="women"&&x.id!=="services");
  const homeSamples=productRecords().filter(p=>p.id!=="MP-0030").slice(0,6);
+ const screenPilot=fixtureEnabled("gs_home_screen_pilot");
+ const easyLink=nav("easy","आसान मोड खोलें",screenPilot?"hero-easy-link hero-easy-link-pilot":"hero-easy-link");
+ const pilotExit=screenPilot?`<p class="home-screen-pilot"><a href="./#/">स्क्रीन परीक्षण बंद करें</a></p>`:"";
  return `<section class="hero hero-compact"><div class="hero-copy"><span class="hero-kicker">मध्य प्रदेश · अपने लोग · अपनी पहचान</span><h1>अपने प्रदेश की चीज़ें,<br><em>अपने लोगों के नाम।</em></h1><p class="hero-lead">गाँव की उपज, प्रदेश के खास स्वाद और स्थानीय कारीगरी। उत्पाद, स्रोत और जगह की जानकारी एक ही जगह खोजें।</p><nav class="hero-actions home-task-actions" aria-label="होम के बड़े काम">
  ${homeTasks.map(({route,icon,label},index)=>nav(route,`<span aria-hidden="true">${icon}</span> ${label}`,index===0?"primary-button":"secondary-button")).join("")}
- </nav><div class="hero-meta">${nav("easy","आसान मोड खोलें","hero-easy-link")}<span><i>✓</i> स्रोत जानकारी</span><span><i>⌖</i> जगह की पहचान</span><span><i>🎙</i> बोलकर खोजें</span></div></div>
+ </nav><div class="hero-meta">${easyLink}<span><i>✓</i> स्रोत जानकारी</span><span><i>⌖</i> जगह की पहचान</span><span><i>🎙</i> बोलकर खोजें</span></div>${pilotExit}</div>
  <div class="marketplace-photo-stage" data-gs-home-photo-stage><div class="gs-photo-stage-placeholder"><div class="gs-stage-index"><span>01 / 02 / 03</span><b>MP · INDIA</b></div><div><p>एक प्रदेश · तीन पहचान</p><h3>उपज, स्वाद और शिल्प।</h3><small>सटीक उत्पाद संदर्भ और स्रोत की पारदर्शिता के साथ खोजें।</small></div><div class="gs-stage-loading" aria-hidden="true"><i></i><i></i><i></i></div><small class="gs-stage-footnote">उत्पाद चित्र संग्रह</small></div></div></section>
  <div class="trust-strip"><div class="trust-item"><span class="trust-icon">01</span><span><b>उत्पादक पहचान</b><small>जाँच के बाद ही verified</small></span></div><div class="trust-item"><span class="trust-icon">02</span><span><b>स्थान और उत्पत्ति</b><small>स्रोत व locality अलग-अलग</small></span></div><div class="trust-item"><span class="trust-icon">03</span><span><b>उत्पाद विवरण</b><small>वस्तु, पैक और सामग्री</small></span></div><div class="trust-item"><span class="trust-icon">04</span><span><b>सेवा उपलब्धता</b><small>क्षेत्र की पुष्टि के बाद</small></span></div></div>
  <section class="division-section"><div class="section-inner"><div class="section-head-row"><div><p class="section-kicker">तीन अलग पहचान · एक GramSetu</p><h2 class="section-title">आप क्या ढूँढ रहे हैं?</h2><p class="section-intro">एक साझा catalogue, हर product की सही category, locality और evidence state के साथ।</p></div><a class="secondary-button" href="#/districts">जिला चुनें →</a></div>

@@ -1,5 +1,13 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Limited Easy Mode screen comparison
+
+Rule #111 has a loopback-only comparison at `?gs_home_screen_pilot=fixture#/`. It enlarges and outlines the existing Easy Mode link on the existing home screen. The default presentation is selected without the exact loopback fixture flag. The visible test exit opens the standard home without clearing the cart. Both appearances reuse the same home, Easy Mode, global search, warning, cart, eligibility and checkout code. The comparison collects no analytics and activates no AI service.
+
+The Chromium regression compares a 1,365 px desktop and a 320 px mobile viewport. It checks one larger keyboard-operable link, the same four home actions and shortcuts, catalogue content and search, the same cart prices and checkout gates, and rollback after reload. Automated navigation establishes functional parity. Human understanding and observed wrong clicks remain open.
+
+For a staffed comparison, give each consenting participant both versions in alternating order. Ask them to open Easy Mode, find the same product, explain if it can be purchased and locate help. Record per version whether they completed each task, understood the status or needed help, and the number of wrong destinations. Retain aggregated results only. The team reviews those results and any accessibility regressions before approving a wider rollout. The standard design stays the default while the comparison is under review.
+
 ### Explicit offer review
 
 Rule #110 is covered by [the proposed review RPC](db/proposed/0097_p0_offer_review.sql) and the optional loopback P0 pickup panel. PostgreSQL recalculates the comparison against the buyer's current reviewed pickup quote. It excludes unapproved, expired, out-of-scope and over-value offers. Each eligible offer shows its minimum quantity, expiry, discount and projected total. The cheapest eligible amount is labeled. The buyer must select an offer explicitly, and the fixture permits only one at a time.

@@ -89,6 +89,9 @@ img,svg{max-width:100%}
 .hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:25px}
 .hero-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;color:#52666B;font-size:12px;font-weight:750}
 .hero-meta .hero-easy-link{display:inline-flex;align-items:center;min-height:24px;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.hero-meta .hero-easy-link-pilot{min-height:44px;padding:0 12px;border:1px solid var(--green);border-radius:8px;background:#EEF5ED}
+.home-screen-pilot{margin:8px 0 0;font-size:.875rem}
+.home-screen-pilot a{color:var(--green);text-decoration:underline}
 .hero-meta span{display:inline-flex;align-items:center;gap:7px}
 .hero-meta i{font-style:normal;width:22px;height:22px;border-radius:8px;background:#E8F1E8;color:var(--green);display:grid;place-items:center}
 .culture-stage{min-height:430px;position:relative;border-radius:30px;overflow:hidden;background:linear-gradient(140deg,#F4E6C8 0%,#F8F1E5 47%,#E0E9DD 100%);box-shadow:var(--shadow)}

@@ -4,6 +4,10 @@ The v2.2 scope extends the specialist image and marketplace staging work into a 
 
 Reconciled baseline: draft [PR #47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) at `31e8070e4020a15d93f54d708ed1894b3b28f6c7`, main at `1839676b3c22fd730c07df63256f8748e64b4bed`. Exact-head [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874841) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874834) succeeded. [Vercel Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/7PndjpSXJVqKh9CTSkAKcs4WogCQ) was READY for that SHA. These checks establish the prior baseline. Subsequent changes require verification against the new build.
 
+### Limited Easy Mode screen comparison
+
+Rule #111 has a loopback-only fixture that compares one larger Easy Mode link on the current home. The same search, commerce gates, warnings and navigation are used. Its exit returns to the standard home and preserves the cart. The default on hosted builds stays unchanged. A staffed comparison of task understanding, wrong clicks and requests for help, followed by team review, remains open. [Evidence and test protocol](marketplace/QA-REPORT.md#limited-easy-mode-screen-comparison)
+
 ### Explicit offer review checkpoint
 
 Rule #110 now has a [disposable offer review](marketplace/db/proposed/0097_p0_offer_review.sql) using the current buyer-scoped city pickup quote. The optional loopback checkout shows each eligible reviewed offer with its terms, discount and total. Selection requires an explicit action, revalidates on the server, and clears when the buyer changes the pickup selection or returns to the original amount. Each preview supports one explicitly selected test offer at a time. Discounted order submission, budget deductions and settlement remain future work under separately approved commercial rules. [Evidence](marketplace/QA-REPORT.md#explicit-offer-review)
