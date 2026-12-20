@@ -20,21 +20,26 @@ DECLARE
   v_quantity integer;
   v_sku uuid;
   v_options jsonb;
+  v_deadline timestamptz;
 BEGIN
   SELECT * INTO STRICT v_order FROM marketplace.lock_franchise_sandbox_pickup_context(p_order_id);
   IF v_order.buyer_id IS DISTINCT FROM auth.uid() THEN
     RAISE EXCEPTION 'franchise_sandbox_order_unavailable' USING ERRCODE='42501';
   END IF;
-  IF NOT marketplace.sandbox_pickup_window_can_change(p_order_id,v_order.order_status) THEN
+  IF NOT marketplace.sandbox_pickup_window_can_change(p_order_id,v_order.order_status) OR NOT EXISTS (
+    SELECT 1 FROM marketplace.partner_assignments assignment
+     WHERE assignment.id=v_order.assignment_id AND assignment.assignment_status='ACCEPTED'
+  ) THEN
     RETURN NULL;
   END IF;
   PERFORM marketplace.require_franchise_sandbox_pickup_counter(v_order.approval_id,v_order.site_id,NULL);
   PERFORM marketplace.require_gaon_saathi_sandbox_stock_hold(v_order.stock_id);
 
   SELECT line.seller_listing_id,line.quantity::integer,line.product_sku_id,
-         jsonb_build_object('site',site.location_name,'opens_at',slot.opens_at,'closes_at',slot.closes_at,
+         LEAST(stock.held_until,plan.proof_expires_at),
+         jsonb_build_object('slot_id',slot.id,'site',site.location_name,'opens_at',slot.opens_at,'closes_at',slot.closes_at,
            'operator',submission.reviewed_quote->'pickup_operator_name','pickup_fee',o.delivery_fee,'total',o.grand_total,'currency',o.currency)
-    INTO STRICT v_listing,v_quantity,v_sku,v_current
+    INTO STRICT v_listing,v_quantity,v_sku,v_deadline,v_current
     FROM marketplace.franchise_sandbox_pickup_submissions submission
     JOIN marketplace.orders o ON o.id=submission.order_id
     JOIN marketplace.stock_reservations stock ON stock.id=v_order.stock_id
@@ -42,6 +47,7 @@ BEGIN
       AND line.product_sku_id=(submission.reviewed_quote->>'product_sku_id')::uuid
       AND line.seller_listing_id=(submission.reviewed_quote->>'listing_id')::uuid
       AND line.quantity=(submission.reviewed_quote->>'quantity')::integer
+    JOIN marketplace.assisted_pickup_plans plan ON plan.stock_reservation_id=stock.id
     JOIN marketplace.assisted_pickup_slot_holds hold ON hold.stock_reservation_id=stock.id
     JOIN marketplace.assisted_pickup_slots slot ON slot.id=hold.slot_id
     JOIN marketplace.inventory_locations site ON site.id=slot.pickup_location_id
@@ -54,7 +60,7 @@ BEGIN
              jsonb_build_object('site',quote.terms->'pickup_site_name','opens_at',slot.opens_at,
                'closes_at',slot.closes_at,'operator',quote.terms->'pickup_operator_name',
                'pickup_fee',quote.terms->'pickup_fee',
-               'total',quote.terms->'grand_total','currency',quote.terms->'currency') AS option
+               'total',quote.terms->'grand_total','currency',quote.terms->'currency','quote',quote.terms) AS option
         FROM marketplace.franchise_sandbox_pickup_terms terms
         JOIN marketplace.partner_pickup_site_approvals pickup ON pickup.id=terms.pickup_approval_id
         JOIN marketplace.assisted_pickup_slots slot ON slot.pickup_location_id=pickup.pickup_location_id
@@ -65,6 +71,8 @@ BEGIN
        WHERE terms.listing_id=v_listing AND terms.enabled AND pickup.pickup_location_id<>v_order.site_id
          AND pickup.seller_organisation_id=v_order.seller_id AND pickup.product_sku_id=v_sku
          AND slot.slot_status='OPEN' AND slot.remaining_capacity>0 AND quote.terms IS NOT NULL
+         AND slot.closes_at<=v_deadline-interval '1 minute'
+         AND v_deadline>clock_timestamp()+interval '1 minute'
          AND EXISTS (
            SELECT 1 FROM marketplace.inventory_lots lot
              JOIN marketplace.fulfilment_handling_policies handling ON handling.product_sku_id=lot.product_sku_id

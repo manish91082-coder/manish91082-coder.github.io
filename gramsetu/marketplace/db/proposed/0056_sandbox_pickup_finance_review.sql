@@ -25,7 +25,9 @@ BEGIN
   WITH submitted AS (
     SELECT submission.order_id,'CITY_FRANCHISE' AS direction,'franchise-sandbox-payment:' AS payment_prefix
       FROM marketplace.franchise_sandbox_pickup_submissions submission
-     WHERE p_direction IS NULL OR p_direction='CITY_FRANCHISE'
+     WHERE (p_direction IS NULL OR p_direction='CITY_FRANCHISE') AND NOT EXISTS (
+       SELECT 1 FROM marketplace.franchise_pickup_centre_changes change WHERE change.original_order_id=submission.order_id
+     )
     UNION ALL
     SELECT submission.order_id,'GAON_SAATHI','gaon-sandbox-payment:'
       FROM marketplace.gaon_saathi_sandbox_order_submissions submission

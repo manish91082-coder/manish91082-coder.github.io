@@ -1,5 +1,13 @@
 ## Post-v2.2 Phase 2 contracts
 
+### City pickup confirmation at another centre
+
+The disposable [replacement RPC](db/proposed/0081_franchise_alternate_pickup_replacement.sql) accepts the buyer's review of the original and destination terms. It validates the fresh quote and reserves new stock and capacity before releasing the original. It links the orders in append-only history, keeps the original stock and proof deadlines as upper bounds, and blocks later payment against the superseded order. The buyer screen shows the earlier reference on the replacement. Finance and Operations count the active booking once. Browser tests exercise confirmation, a lost response, a retry using the same request ID, and the displayed replacement.
+
+PostgREST regressions cover wrong buyer, missing confirmation, packed orders, a changed destination fee, failure at the journal insert after allocation and release, simultaneous exact replay, and payment competing with a replacement. The expiry and accounting checks inspect both reservations, capacity, old assignment cancellation and the read-side projections. Village cross-centre and address changes and hosted acceptance remain open.
+
+At the preceding commit `a1b885f9e2c88ec63c3bf3139dcad7f5239e40b2`, [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50626782897) passed 304 Chromium and 6 WebKit tests. [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50626782875) and [Image Normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50626782929) passed on that SHA. The Vercel branch alias mapped to READY deployment `dpl_ATqC7gDPKrD3LrQyWe8Wokdtwdwm`. The existing reviewer session showed `AUTH_REQUIRED` on direct open and the first reload. The second reload recovered the queue without credentials. The existing application was observed read-only and the browser remained signed in.
+
 ### City pickup comparison for another centre
 
 The disposable [comparison RPC](db/proposed/0080_franchise_alternate_pickup_quotes.sql) is buyer-scoped and uses the listing, SKU, quantity and seller from the original unpaid booking. It checks current approvals, operator assignment, lot eligibility and pickup capacity, then returns the booked and quoted centres, operators, windows, fees and totals. The existing city Orders test workspace offers keyboard access to this side-by-side comparison. An unavailable alternative clears the earlier quote and leaves the booking visible.

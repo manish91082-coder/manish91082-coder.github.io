@@ -183,8 +183,9 @@ BEGIN
                AND member.organisation_id=site.organisation_id AND member.membership_status='ACTIVE'
                AND member.member_role='PARTNER_OPERATOR'
           )
-      ) AS summary
+      ) || jsonb_strip_nulls(jsonb_build_object('previous_order_id',replacement.original_order_id)) AS summary
       FROM marketplace.franchise_sandbox_pickup_submissions submission
+      LEFT JOIN marketplace.franchise_pickup_centre_changes replacement ON replacement.replacement_order_id=submission.order_id
       JOIN marketplace.orders o ON o.id=submission.order_id AND o.customer_profile_id=v_customer
       JOIN marketplace.order_lines line ON line.order_id=o.id
       JOIN marketplace.stock_reservations stock ON stock.order_line_id=line.id
@@ -194,7 +195,9 @@ BEGIN
       JOIN marketplace.assisted_pickup_slots slot ON slot.id=hold.slot_id
       LEFT JOIN marketplace.payments payment ON payment.order_id=o.id
         AND payment.idempotency_key='franchise-sandbox-payment:'||o.id AND payment.payment_provider='GRAMSETU_SANDBOX'
-      WHERE submission.customer_profile_id=v_customer
+      WHERE submission.customer_profile_id=v_customer AND NOT EXISTS (
+        SELECT 1 FROM marketplace.franchise_pickup_centre_changes change WHERE change.original_order_id=o.id
+      )
       ORDER BY o.created_at DESC,o.id DESC LIMIT p_limit
     ) recent;
   RETURN v_orders;

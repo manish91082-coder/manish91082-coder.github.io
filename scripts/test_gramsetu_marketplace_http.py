@@ -920,12 +920,20 @@ def exercise_franchise_pickup_submission(db, rpc, secret):
     assert updated["grand_total"] == selected["total"] and updated["opens_at"] == selected["opens_at"].split("+")[0]
     print("PASS: restored PostgREST city pickup replacement is owner-scoped and retains the original slot on a stale option")
 
+    return order_id,approval,listing,lot,alternative,buyer_token,unrelated,counts
+
+
+def exercise_franchise_centre_replacement(db, rpc, secret, fixture):
+    order_id,approval,listing,lot,alternative,buyer_token,unrelated,counts = fixture
+    scope = {"p_order_id":order_id}
+    orders = "list_my_franchise_sandbox_pickup_orders"
+    buyer_orders = rpc(orders, {}, buyer_token)
     compare = "list_my_franchise_alternate_pickup_quotes"
     assert rpc(compare, scope, expected_status=401)["code"] == "42501"
     assert rpc(compare, scope, unrelated, expected_status=403)["code"] == "42501"
     comparison = rpc(compare, scope, buyer_token)
     assert comparison["options"] == []
-    assert comparison["current"]["opens_at"] == selected["opens_at"]
+    assert comparison["current"]["slot_id"] == str(alternative)
     original = db.execute(counts, (lot, alternative)).fetchone()
     site, = db.execute("""INSERT INTO marketplace.inventory_locations
       (organisation_id,location_name,district,location_status)
@@ -945,6 +953,7 @@ def exercise_franchise_pickup_submission(db, rpc, secret):
       (organisation_id,product_sku_id,inventory_location_id,lot_code,quantity_received,quantity_available,lot_status,expires_on)
       SELECT organisation_id,product_sku_id,%s,'FRANCHISE-ALT-QUOTE',2,2,'AVAILABLE',expires_on
         FROM marketplace.inventory_lots WHERE id=%s RETURNING id""", (site,lot)).fetchone()
+    retained = False
     try:
         db.execute("""INSERT INTO marketplace.franchise_sandbox_pickup_terms
           (listing_id,pickup_approval_id,pickup_fee,tax_total,enabled)
@@ -972,17 +981,139 @@ def exercise_franchise_pickup_submission(db, rpc, secret):
         assert rpc(compare, scope, buyer_token) == result
         assert db.execute(counts, (alternate_lot, alternate_slot)).fetchone() == alternate_snapshot
         assert db.execute(counts, (lot, alternative)).fetchone() == original
-        assert rpc("list_my_franchise_sandbox_pickup_orders", {}, buyer_token) == buyer_orders
+        assert rpc(orders, {}, buyer_token) == buyer_orders
+
+        replace = "replace_my_franchise_pickup_centre"
+        request = {**scope, "p_request_id":str(uuid4()), "p_confirmed":True,
+                   "p_reviewed_current":json.loads(json.dumps(result["current"], default=float)),
+                   "p_reviewed_option":json.loads(json.dumps(other, default=float))}
+        assert rpc(replace, request, expected_status=401)["code"] == "42501"
+        assert rpc(replace, request, unrelated, expected_status=403)["code"] == "42501"
+        assert rpc(replace, dict(request,p_confirmed=False), buyer_token, expected_status=400)["code"] == "22023"
+        db.execute("UPDATE marketplace.orders SET order_status='PACKED' WHERE id=%s", (order_id,))
+        try:
+            assert rpc(compare, scope, buyer_token) is None
+            assert rpc(replace,request,buyer_token,expected_status=500)["message"] == "franchise_sandbox_order_state_changed"
+        finally:
+            db.execute("UPDATE marketplace.orders SET order_status='ORDER_CREATED' WHERE id=%s", (order_id,))
+
+        db.execute("UPDATE marketplace.franchise_sandbox_pickup_terms SET pickup_fee=pickup_fee+1 WHERE pickup_approval_id=%s",
+                   (alternate_approval,))
+        assert rpc(replace, request, buyer_token, expected_status=500)["message"] == "franchise_pickup_option_changed"
+        db.execute("UPDATE marketplace.franchise_sandbox_pickup_terms SET pickup_fee=pickup_fee-1 WHERE pickup_approval_id=%s",
+                   (alternate_approval,))
+        db.execute("""CREATE FUNCTION marketplace.synthetic_replacement_reject() RETURNS trigger
+          LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'synthetic_replacement_rollback' USING ERRCODE='55000'; END $$""")
+        db.execute("""CREATE TRIGGER synthetic_replacement_reject BEFORE INSERT
+          ON marketplace.franchise_pickup_centre_changes FOR EACH ROW
+          EXECUTE FUNCTION marketplace.synthetic_replacement_reject()""")
+        try:
+            assert rpc(replace,request,buyer_token,expected_status=500)["message"] == "synthetic_replacement_rollback"
+        finally:
+            db.execute("DROP TRIGGER synthetic_replacement_reject ON marketplace.franchise_pickup_centre_changes")
+            db.execute("DROP FUNCTION marketplace.synthetic_replacement_reject()")
+        assert db.execute(counts, (lot, alternative)).fetchone() == original
+        assert db.execute(counts, (alternate_lot, alternate_slot)).fetchone() == alternate_snapshot
+        assert rpc(orders, {}, buyer_token) == buyer_orders
+
+        start = Barrier(2)
+        def confirm():
+            start.wait(timeout=5)
+            return rpc(replace,request,buyer_token)
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            pending = [workers.submit(confirm) for _ in range(2)]
+            replacement, replay = [job.result(timeout=15) for job in pending]
+        retained = True
+        assert replay == replacement and replacement != order_id
+        assert rpc(replace,dict(request,p_reviewed_current={}),buyer_token,expected_status=400)["code"] == "22023"
+        assert rpc("start_my_franchise_sandbox_payment", scope, buyer_token,
+                   expected_status=500)["message"] == "franchise_sandbox_order_state_changed"
+        assert rpc(compare, scope, buyer_token) is None
+        assert db.execute(counts, (lot, alternative)).fetchone() == (
+            original[0]+1,original[1],original[2],original[3]+1,original[4]+1)
+        assert db.execute(counts, (alternate_lot, alternate_slot)).fetchone() == (
+            alternate_snapshot[0]+1,alternate_snapshot[1],alternate_snapshot[2],1,0)
+        link = db.execute("""SELECT old.order_status,new.order_status,old_assign.assignment_status,
+            new_assign.assignment_status,old_stock.released_at IS NOT NULL,
+            new_stock.held_until<=old_stock.held_until,
+            new_plan.proof_expires_at<=old_plan.proof_expires_at,new.grand_total
+          FROM marketplace.franchise_pickup_centre_changes change
+          JOIN marketplace.orders old ON old.id=change.original_order_id
+          JOIN marketplace.orders new ON new.id=change.replacement_order_id
+          JOIN marketplace.order_lines old_line ON old_line.order_id=old.id
+          JOIN marketplace.order_lines new_line ON new_line.order_id=new.id
+          JOIN marketplace.stock_reservations old_stock ON old_stock.order_line_id=old_line.id
+          JOIN marketplace.stock_reservations new_stock ON new_stock.order_line_id=new_line.id
+          JOIN marketplace.assisted_pickup_plans old_plan ON old_plan.stock_reservation_id=old_stock.id
+          JOIN marketplace.assisted_pickup_plans new_plan ON new_plan.stock_reservation_id=new_stock.id
+          JOIN marketplace.partner_assignments old_assign ON old_assign.id=old_plan.pickup_assignment_id
+          JOIN marketplace.partner_assignments new_assign ON new_assign.id=new_plan.pickup_assignment_id
+         WHERE old.id=%s AND new.id=%s""", (order_id,replacement)).fetchone()
+        assert link == ("CANCELLED","ORDER_CREATED","CANCELLED","ACCEPTED",True,True,True,other["total"])
+        refreshed = rpc(orders, {}, buyer_token)
+        assert not any(row["order_id"] == order_id for row in refreshed)
+        moved, = (row for row in refreshed if row["order_id"] == replacement)
+        assert moved["can_start_payment"] and moved["previous_order_id"] == order_id and moved["pickup_site"] == other["site"]
+
+        finance, operations = db.execute("""SELECT
+          (SELECT user_id FROM marketplace.platform_roles WHERE platform_role='FINANCE' AND revoked_at IS NULL LIMIT 1),
+          (SELECT user_id FROM marketplace.platform_roles WHERE platform_role='OPERATIONS_ADMIN' AND revoked_at IS NULL LIMIT 1)
+        """).fetchone()
+        finance_rows = rpc("list_sandbox_pickup_finance_review", {"p_direction":"CITY_FRANCHISE"}, access_token(finance,secret))
+        assert order_id not in {item["order_id"] for item in finance_rows}
+        assert replacement in {item["order_id"] for item in finance_rows}
+        health = rpc("read_sandbox_pickup_operations_health", {}, access_token(operations,secret))
+        city, = (item for item in health["directions"] if item["direction"] == "CITY_FRANCHISE")
+        assert city["submitted_orders"] == len(finance_rows) == 2
+
+        race_slot, = db.execute("""INSERT INTO marketplace.assisted_pickup_slots
+          (pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
+          VALUES (%s,clock_timestamp()-interval '2 seconds',clock_timestamp()+interval '4 minutes',1,1)
+          RETURNING id""", (site,)).fetchone()
+        fresh_quote = rpc("read_my_franchise_sandbox_pickup_quote", {
+            "p_listing_id":str(listing), "p_pickup_approval_id":str(approval),
+            "p_slot_id":str(alternative), "p_quantity":1
+        }, buyer_token)
+        race_order = rpc("submit_my_franchise_sandbox_pickup", {
+            "p_request_id":str(uuid4()),"p_pickup_approval_id":str(approval),
+            "p_reviewed_quote":json.loads(json.dumps(fresh_quote,default=float)), "p_confirmed":True
+        }, buyer_token)
+        race_scope = {"p_order_id":race_order}
+        race_comparison = rpc(compare,race_scope,buyer_token)
+        race_option, = race_comparison["options"]
+        assert race_option["quote"]["pickup_slot_id"] == str(race_slot)
+        race_request = {**race_scope,"p_request_id":str(uuid4()),"p_confirmed":True,
+                        "p_reviewed_current":json.loads(json.dumps(race_comparison["current"],default=float)),
+                        "p_reviewed_option":json.loads(json.dumps(race_option,default=float))}
+        barrier = Barrier(2)
+        def compete(name, payload):
+            barrier.wait(timeout=5)
+            return rpc(name,payload,buyer_token,expected_status=(200,500))
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            change = workers.submit(compete,replace,race_request)
+            pay = workers.submit(compete,"start_my_franchise_sandbox_payment",race_scope)
+            changed, paid = change.result(timeout=15), pay.result(timeout=15)
+        state, payments = db.execute("""SELECT o.order_status,
+          (SELECT count(*) FROM marketplace.payments WHERE order_id=o.id)
+          FROM marketplace.orders o WHERE o.id=%s""", (race_order,)).fetchone()
+        if isinstance(changed,str):
+            assert paid["message"] == "franchise_sandbox_order_state_changed"
+            assert (state,payments) == ("CANCELLED",0)
+        else:
+            assert isinstance(paid,str) and changed["message"] == "franchise_sandbox_order_state_changed"
+            assert (state,payments) == ("PAYMENT_PENDING",1)
+
     finally:
-        db.execute("DELETE FROM marketplace.franchise_sandbox_pickup_counter_assignments WHERE pickup_approval_id=%s",
-                   (alternate_approval,))
-        db.execute("DELETE FROM marketplace.franchise_sandbox_pickup_terms WHERE pickup_approval_id=%s",
-                   (alternate_approval,))
-        db.execute("DELETE FROM marketplace.assisted_pickup_slots WHERE id=%s", (alternate_slot,))
-        db.execute("DELETE FROM marketplace.inventory_lots WHERE id=%s", (alternate_lot,))
-        db.execute("DELETE FROM marketplace.partner_pickup_site_approvals WHERE id=%s", (alternate_approval,))
-        db.execute("DELETE FROM marketplace.inventory_locations WHERE id=%s", (site,))
-    print("PASS: restored PostgREST city alternate centre quotes are buyer-only, current and preserve both bookings")
+        if not retained:
+            db.execute("DELETE FROM marketplace.franchise_sandbox_pickup_counter_assignments WHERE pickup_approval_id=%s",
+                       (alternate_approval,))
+            db.execute("DELETE FROM marketplace.franchise_sandbox_pickup_terms WHERE pickup_approval_id=%s",
+                       (alternate_approval,))
+            db.execute("DELETE FROM marketplace.assisted_pickup_slots WHERE id=%s", (alternate_slot,))
+            db.execute("DELETE FROM marketplace.inventory_lots WHERE id=%s", (alternate_lot,))
+            db.execute("DELETE FROM marketplace.partner_pickup_site_approvals WHERE id=%s", (alternate_approval,))
+            db.execute("DELETE FROM marketplace.inventory_locations WHERE id=%s", (site,))
+    print("PASS: restored PostgREST cross-centre booking checks consent, fresh terms, late rollback, concurrent replay, payment race and superseded-order exclusion")
 
 
 def exercise_wholesale_quote_privacy(db, rpc, secret):
@@ -1813,7 +1944,7 @@ def main():
         exercise_wholesale_quote_privacy(db, rpc, secret)
         exercise_franchise_pickup_return(db, rpc, secret)
         exercise_franchise_return_work(db, rpc, secret)
-        exercise_franchise_pickup_submission(db, rpc, secret)
+        city_booking = exercise_franchise_pickup_submission(db, rpc, secret)
         exercise_sandbox_pickup_finance(db, rpc, secret)
         exercise_sandbox_pickup_finance_review_events(db, rpc, secret, args.http_port, args.browser_frontend)
         load_metrics = exercise_sandbox_pickup_operations_health(db, rpc, secret, args.http_port, args.browser_frontend)
@@ -1822,6 +1953,7 @@ def main():
         if args.browser_frontend:
             exercise_registration_browser(db, rpc, secret, args.http_port, args.browser_frontend)
         exercise_wholesale_buyer_intake(db, rpc, secret)
+        exercise_franchise_centre_replacement(db, rpc, secret, city_booking)
 
     if args.read_load_evidence:
         evidence = {

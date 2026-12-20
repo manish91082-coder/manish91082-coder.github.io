@@ -77,7 +77,10 @@ BEGIN
   WITH directions(direction) AS (
     VALUES ('CITY_FRANCHISE'::text),('GAON_SAATHI'::text)
   ), submitted AS (
-    SELECT order_id,'CITY_FRANCHISE' AS direction FROM marketplace.franchise_sandbox_pickup_submissions
+    SELECT order_id,'CITY_FRANCHISE' AS direction FROM marketplace.franchise_sandbox_pickup_submissions city
+    WHERE NOT EXISTS (
+      SELECT 1 FROM marketplace.franchise_pickup_centre_changes change WHERE change.original_order_id=city.order_id
+    )
     UNION ALL
     SELECT order_id,'GAON_SAATHI' FROM marketplace.gaon_saathi_sandbox_order_submissions
   ), evidence AS (

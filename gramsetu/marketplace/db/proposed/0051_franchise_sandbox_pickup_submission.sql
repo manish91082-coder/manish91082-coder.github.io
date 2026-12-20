@@ -16,6 +16,23 @@ CREATE TABLE marketplace.franchise_sandbox_pickup_submissions (
   PRIMARY KEY (customer_profile_id,request_id)
 );
 
+CREATE TABLE marketplace.franchise_pickup_centre_changes (
+  original_order_id uuid PRIMARY KEY REFERENCES marketplace.orders(id),
+  replacement_order_id uuid NOT NULL UNIQUE REFERENCES marketplace.orders(id),
+  customer_profile_id uuid NOT NULL REFERENCES marketplace.customer_profiles(id),
+  request_id uuid NOT NULL,
+  reviewed_current jsonb NOT NULL,
+  reviewed_option jsonb NOT NULL,
+  changed_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  UNIQUE (customer_profile_id,request_id),
+  CHECK (original_order_id<>replacement_order_id)
+);
+ALTER TABLE marketplace.franchise_pickup_centre_changes ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON marketplace.franchise_pickup_centre_changes FROM PUBLIC,anonymous,authenticated;
+CREATE TRIGGER franchise_pickup_centre_changes_append_only
+BEFORE UPDATE OR DELETE OR TRUNCATE ON marketplace.franchise_pickup_centre_changes
+FOR EACH STATEMENT EXECUTE FUNCTION marketplace.reject_sandbox_journal_rewrite();
+
 ALTER TABLE marketplace.franchise_sandbox_pickup_counter_assignments ENABLE ROW LEVEL SECURITY;
 ALTER TABLE marketplace.franchise_sandbox_pickup_submissions ENABLE ROW LEVEL SECURITY;
 
@@ -23,8 +40,9 @@ CREATE TRIGGER franchise_sandbox_pickup_submissions_append_only
 BEFORE UPDATE OR DELETE OR TRUNCATE ON marketplace.franchise_sandbox_pickup_submissions
 FOR EACH STATEMENT EXECUTE FUNCTION marketplace.reject_sandbox_journal_rewrite();
 
-CREATE FUNCTION marketplace.submit_my_franchise_sandbox_pickup(
-  p_request_id uuid, p_pickup_approval_id uuid, p_reviewed_quote jsonb, p_confirmed boolean
+CREATE FUNCTION marketplace.submit_franchise_sandbox_pickup(
+  p_request_id uuid, p_pickup_approval_id uuid, p_reviewed_quote jsonb, p_confirmed boolean,
+  p_latest_expiry timestamptz,p_replaced_lot_id uuid
 ) RETURNS uuid
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, marketplace, pg_temp
 AS $$
@@ -41,6 +59,8 @@ DECLARE
   v_order uuid;
   v_line uuid;
   v_assignment uuid;
+  v_plan marketplace.assisted_pickup_plans;
+  v_hold_minutes integer := 10;
 BEGIN
   IF current_database() !~ '^gramsetu_stock_test_[0-9a-f]{12}$' THEN
     RAISE EXCEPTION 'franchise_sandbox_only' USING ERRCODE='42501';
@@ -111,10 +131,19 @@ BEGIN
   IF v_quote IS DISTINCT FROM p_reviewed_quote THEN
     RAISE EXCEPTION 'franchise_sandbox_quote_changed' USING ERRCODE='55000';
   END IF;
+  IF p_replaced_lot_id IS NOT NULL THEN
+    -- Lock the original and eligible destination lots in the same order for crossed moves.
+    PERFORM lot.id FROM marketplace.inventory_lots lot
+     WHERE lot.id=p_replaced_lot_id OR (
+       lot.organisation_id=v_terms.seller_id AND lot.product_sku_id=v_terms.sku_id
+       AND lot.inventory_location_id=v_terms.site_id
+     )
+     ORDER BY lot.id FOR UPDATE;
+  END IF;
   SELECT lot.id INTO v_lot FROM marketplace.inventory_lots lot
    WHERE lot.organisation_id=v_terms.seller_id AND lot.product_sku_id=v_terms.sku_id
      AND lot.inventory_location_id=v_terms.site_id AND lot.lot_status='AVAILABLE'
-     AND lot.quantity_available>=v_quantity
+     AND lot.quantity_available>=v_quantity AND lot.quantity_available<>'NaN'::numeric
      AND (NOT v_terms.requires_lot_expiry OR lot.expires_on IS NOT NULL)
      AND (lot.expires_on IS NULL OR lot.expires_on>((clock_timestamp()+interval '10 minutes') AT TIME ZONE 'Asia/Kolkata')::date)
    ORDER BY lot.expires_on NULLS LAST,lot.id LIMIT 1 FOR UPDATE;
@@ -148,17 +177,42 @@ BEGIN
   INSERT INTO marketplace.partner_assignments(partner_profile_id,order_id,assignment_type,assignment_status)
   VALUES (v_terms.partner_id,v_order,'PICKUP','ACCEPTED') RETURNING id INTO v_assignment;
 
-  PERFORM marketplace.allocate_partner_pickup(
+  IF p_latest_expiry IS NOT NULL THEN
+    v_hold_minutes := LEAST(10,floor(extract(epoch FROM p_latest_expiry-clock_timestamp())/60)::integer);
+    IF v_hold_minutes<1 THEN
+      RAISE EXCEPTION 'franchise_sandbox_replacement_expired' USING ERRCODE='55000';
+    END IF;
+  END IF;
+  v_plan := marketplace.allocate_partner_pickup(
     v_line,v_lot,p_pickup_approval_id,v_assignment,v_terms.site_id,v_counter,
     encode(sha256(convert_to(gen_random_uuid()::text,'UTF8')),'hex'),
-    clock_timestamp()+interval '10 minutes',10,v_slot
+    COALESCE(p_latest_expiry,clock_timestamp()+interval '10 minutes'),v_hold_minutes,v_slot
   );
+  IF p_latest_expiry IS NOT NULL AND EXISTS (
+    SELECT 1 FROM marketplace.stock_reservations stock
+    JOIN marketplace.assisted_pickup_slots slot ON slot.id=v_slot
+    WHERE stock.id=v_plan.stock_reservation_id
+      AND (stock.held_until>p_latest_expiry OR slot.closes_at>stock.held_until)
+  ) THEN
+    RAISE EXCEPTION 'franchise_sandbox_replacement_expired' USING ERRCODE='55000';
+  END IF;
   INSERT INTO marketplace.franchise_sandbox_pickup_submissions(
     customer_profile_id,request_id,pickup_approval_id,order_id,reviewed_quote
   ) VALUES (v_customer,p_request_id,p_pickup_approval_id,v_order,v_quote);
   RETURN v_order;
 END;
 $$;
+
+CREATE FUNCTION marketplace.submit_my_franchise_sandbox_pickup(
+  p_request_id uuid,p_pickup_approval_id uuid,p_reviewed_quote jsonb,p_confirmed boolean
+) RETURNS uuid
+LANGUAGE sql SECURITY DEFINER SET search_path = pg_catalog, marketplace, pg_temp
+AS $$
+  SELECT marketplace.submit_franchise_sandbox_pickup(p_request_id,p_pickup_approval_id,p_reviewed_quote,p_confirmed,NULL,NULL);
+$$;
+
+REVOKE ALL ON FUNCTION marketplace.submit_franchise_sandbox_pickup(uuid,uuid,jsonb,boolean,timestamptz,uuid)
+  FROM PUBLIC,anonymous,authenticated;
 
 REVOKE ALL ON marketplace.franchise_sandbox_pickup_counter_assignments,marketplace.franchise_sandbox_pickup_submissions
   FROM PUBLIC,anonymous,authenticated;

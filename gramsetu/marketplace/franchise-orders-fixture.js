@@ -45,7 +45,8 @@ export function mountFranchiseOrdersFixture(panel) {
       card.append(title);
       const details = document.createElement("dl");
       for (const [name,value] of [
-        ["ऑर्डर कोड",row.order_id], ["स्थिति",Object.hasOwn(states, row.status) ? states[row.status] : "स्थिति बदली है"], ["मात्रा",row.quantity],
+        ["ऑर्डर कोड",row.order_id],
+        ...(uuid.test(row.previous_order_id) ? [["पिछला ऑर्डर कोड",row.previous_order_id]] : []), ["स्थिति",Object.hasOwn(states, row.status) ? states[row.status] : "स्थिति बदली है"], ["मात्रा",row.quantity],
         ["सामान लेने का केंद्र",row.pickup_site], ["समय",formatPickupWindow(opens,closes)],
         ["कुल रकम",money.format(row.grand_total)]
       ]) {
@@ -116,11 +117,37 @@ export function mountFranchiseOrdersFixture(panel) {
       if (terms === null) return "इस ऑर्डर के लिए दूसरे केंद्र के विकल्प अब उपलब्ध नहीं हैं।";
       if (!Array.isArray(terms.options) || terms.options.length > 20) throw new Error("Invalid pickup options");
       const [heading, current] = details(terms.current, "मौजूदा बुकिंग");
-      const options = terms.options.flatMap(term => details(term, "दूसरे केंद्र की अनुमानित रकम"));
+      const options = terms.options.map(term => {
+        const quote = term.quote;
+        if (!uuid.test(terms.current.slot_id) || !uuid.test(quote?.pickup_slot_id) ||
+            !uuid.test(quote?.pickup_approval_id)) throw new Error("Invalid pickup references");
+        const option = document.createElement("section");
+        const confirm = document.createElement("button");
+        confirm.type = "button";
+        confirm.className = "gs-action";
+        confirm.textContent = "इस केंद्र और रकम की पुष्टि करें";
+        confirm.setAttribute("aria-label", `${term.site} और दिखाई गई रकम की पुष्टि करें`);
+        let requestId;
+        confirm.addEventListener("click", () => run(async () => {
+          requestId ??= crypto.randomUUID();
+          const replacement = await rpc("replace_my_franchise_pickup_centre", {
+            p_order_id: row.order_id, p_request_id: requestId,
+            p_reviewed_current: terms.current, p_reviewed_option: term, p_confirmed: true
+          });
+          if (!panel.isConnected) return "";
+          if (!uuid.test(replacement) || replacement === row.order_id) throw new Error("Invalid replacement");
+          await showOrders();
+          status.tabIndex = -1;
+          status.focus();
+          return "बुकिंग नए केंद्र पर दर्ज हुई। नीचे उसकी मौजूदा स्थिति देखें।";
+        }, "केंद्र बदलने की पुष्टि नहीं मिली। इसी विकल्प से दोबारा कोशिश करें या ऑर्डर फिर खोलें।"));
+        option.append(...details(term, "दूसरे केंद्र की अनुमानित रकम"), confirm);
+        return option;
+      });
       heading.tabIndex = -1;
       section.append(heading, current, ...options);
       heading.focus();
-      return options.length ? "अभी सिर्फ़ तुलना उपलब्ध है। आपकी बुकिंग जस की तस है।" :
+      return options.length ? "नया केंद्र चुनने से पहले समय, शुल्क और कुल रकम देख लें।" :
         "अभी कोई दूसरा केंद्र उपलब्ध नहीं है। आपकी बुकिंग जस की तस है।";
     }, "केंद्र के विकल्प नहीं खुल सके। फिर कोशिश करें।"));
     card.append(button, section);

@@ -6270,41 +6270,68 @@ test("city pickup window changes only after customer confirmation", async ({ pag
   expect(replacements[0]).toEqual(replacements[1]);
 });
 
-test("city alternate pickup quote compares both centres without changing the order", async ({ page }) => {
+test("city alternate pickup quote requires confirmation and preserves booking on failed move", async ({ page }) => {
   const order = "aa1b2551-6831-49df-8fd2-a1f748206612";
+  const replacement = "aa4b2551-6831-49df-8fd2-a1f748206612";
   const current = {
+    slot_id: "aa2b2551-6831-49df-8fd2-a1f748206612",
     site: "मौजूदा केंद्र", operator: "पहला संचालक", opens_at: "2026-12-19T11:00:00+00:00",
     closes_at: "2026-12-19T11:20:00+00:00", pickup_fee: 2, total: 27, currency: "INR"
   };
-  const alternate = { ...current, site: "दूसरा केंद्र", operator: "दूसरा संचालक",
-    opens_at: "2026-12-19T11:30:00+00:00", closes_at: "2026-12-19T11:55:00+00:00", pickup_fee: 7, total: 32 };
+  const alternate = {
+    site: "दूसरा केंद्र", operator: "दूसरा संचालक", opens_at: "2026-12-19T11:30:00+00:00",
+    closes_at: "2026-12-19T11:55:00+00:00", pickup_fee: 7, total: 32, currency: "INR",
+    quote: {pickup_slot_id: "aa3b2551-6831-49df-8fd2-a1f748206612",pickup_approval_id: "aa5b2551-6831-49df-8fd2-a1f748206612"}
+  };
   let reads = 0;
+  const requests = [];
   await page.route("**/__franchise_pickup_fixture__/*", async route => {
     const name = new URL(route.request().url()).pathname.split("/").at(-1);
     if (name === "session") return route.fulfill({ json: { user_id: "bb1b2551-6831-49df-8fd2-a1f748206612" } });
-    if (name === "list_my_franchise_sandbox_pickup_orders") return route.fulfill({ json: [{
-      order_id: order, status: "ORDER_CREATED", product_name: "स्कूल की कॉपियाँ", quantity: 1,
-      pickup_site: current.site, opens_at: current.opens_at.split("+")[0], closes_at: current.closes_at.split("+")[0],
-      grand_total: current.total, currency: "INR", can_start_payment: true
-    }] });
-    expect(name).toBe("list_my_franchise_alternate_pickup_quotes");
-    expect(route.request().postDataJSON()).toEqual({p_order_id: order});
-    reads += 1;
-    return route.fulfill({ json: {current, options: reads === 1 ? [alternate] : []} });
+    if (name === "list_my_franchise_sandbox_pickup_orders") {
+      const moved = requests.length === 2;
+      const shown = moved ? alternate : current;
+      return route.fulfill({ json: [{
+        order_id: moved ? replacement : order, previous_order_id: moved ? order : undefined,
+        status: "ORDER_CREATED", product_name: "स्कूल की कॉपियाँ", quantity: 1,
+        pickup_site: shown.site, opens_at: shown.opens_at.split("+")[0], closes_at: shown.closes_at.split("+")[0],
+        grand_total: shown.total, currency: "INR", can_start_payment: true
+      }] });
+    }
+    const args = route.request().postDataJSON();
+    if (name === "list_my_franchise_alternate_pickup_quotes") {
+      expect(args).toEqual({p_order_id: order});
+      reads += 1;
+      return route.fulfill({ json: {current, options: reads === 1 ? [] : [alternate]} });
+    }
+    expect(name).toBe("replace_my_franchise_pickup_centre");
+    expect(args).toMatchObject({p_order_id: order,p_reviewed_current: current,p_reviewed_option: alternate,p_confirmed: true});
+    requests.push(args);
+    if (requests.length === 1) return route.abort("failed");
+    return route.fulfill({ json: replacement });
   });
   await page.goto("./?gs_franchise_pickup=fixture#/workspace/customer/orders");
   const panel = page.locator("[data-gs-franchise-orders-fixture]");
   const compare = panel.getByRole("button", { name: "दूसरे केंद्र के विकल्प देखें" });
   await compare.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("अभी कोई दूसरा केंद्र उपलब्ध नहीं है");
+  await compare.press("Enter");
   await expect(panel.getByRole("heading", {name: "मौजूदा बुकिंग"})).toBeFocused();
   await expect(panel.getByText(/पहला संचालक/)).toContainText("शुल्क ₹2.00 · कुल ₹27.00");
   await expect(panel.getByText(/दूसरा संचालक/)).toContainText("शुल्क ₹7.00 · कुल ₹32.00");
-  await compare.press("Enter");
-  await expect(panel.getByRole("status")).toContainText("अभी कोई दूसरा केंद्र उपलब्ध नहीं है");
-  await expect(panel.getByText(/दूसरा संचालक/)).toHaveCount(0);
+  expect(requests).toHaveLength(0);
+  const confirm = panel.getByRole("button", {name: "दूसरा केंद्र और दिखाई गई रकम की पुष्टि करें"});
+  await confirm.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("केंद्र बदलने की पुष्टि नहीं मिली");
   await expect(panel.locator("dl")).toContainText("मौजूदा केंद्र");
   await expect(panel.locator("dl")).toContainText("₹27.00");
-  expect(reads).toBe(2);
+  await confirm.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("बुकिंग नए केंद्र पर दर्ज हुई");
+  await expect(panel.locator("dl")).toContainText("दूसरा केंद्र");
+  await expect(panel.locator("dl")).toContainText("₹32.00");
+  await expect(panel.locator("dl")).toContainText("पिछला ऑर्डर कोड");
+  expect(requests).toHaveLength(2);
+  expect(requests[0]).toEqual(requests[1]);
 });
 
 test("city pickup return recovers after reload without exposing another buyer's return", async ({ page }) => {
