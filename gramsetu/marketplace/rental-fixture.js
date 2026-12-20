@@ -19,6 +19,21 @@ export function mountRentalFixture(panel,{isOperator,rpc,run,uuidPattern}) {
       <label><input name="agreed" type="checkbox" required> मैंने उपकरण, हिस्से, समय, किराया और जमा देख लिया है।</label>
       <button class="gs-action primary" type="submit">परीक्षण किराया बुक करें</button>
     </form>
+    <form data-rental-failure hidden>
+      <label>खराबी का विवरण <textarea name="reason" maxlength="240" required></textarea></label>
+      <label>बराबर उपकरण <select name="replacement"></select></label>
+      <button class="gs-action" type="submit">उपकरण की खराबी दर्ज करें</button>
+    </form>
+    <p data-rental-recovery-status></p>
+    <form data-rental-recovery-choice hidden>
+      <label>आपका फैसला <select name="choice" required>
+        <option value="">चुनें</option>
+        <option value="REPLACED">इसी रकम पर विकल्प स्वीकार करें</option>
+        <option value="CANCELLED">बुकिंग रद्द करें</option>
+      </select></label>
+      <label><input type="checkbox" name="confirmation" required> मैंने मूल शर्तें और यह विकल्प देख लिया है।</label>
+      <button class="gs-action primary" type="submit">किराये का फैसला दर्ज करें</button>
+    </form>
     <ul data-rental-checks></ul>
     <form data-rental-inspection hidden>
       <h5 data-rental-phase></h5>
@@ -37,6 +52,9 @@ export function mountRentalFixture(panel,{isOperator,rpc,run,uuidPattern}) {
   const checksList = panel.querySelector("[data-rental-checks]");
   const offer = panel.querySelector("[data-rental-offer]");
   const book = panel.querySelector("[data-rental-book]");
+  const failure = panel.querySelector("[data-rental-failure]");
+  const recovery = panel.querySelector("[data-rental-recovery-choice]");
+  const recoveryStatus = panel.querySelector("[data-rental-recovery-status]");
   const inspection = panel.querySelector("[data-rental-inspection]");
   const phaseLabel = panel.querySelector("[data-rental-phase]");
   let request = null;
@@ -51,7 +69,9 @@ export function mountRentalFixture(panel,{isOperator,rpc,run,uuidPattern}) {
     termsLine.textContent = "";
     status.textContent = "";
     checksList.replaceChildren();
-    for (const form of [offer,book,inspection]) {
+    recoveryStatus.textContent = "";
+    failure.elements.replacement.replaceChildren();
+    for (const form of [offer,book,inspection,failure,recovery]) {
       form.hidden = true;
       form.reset();
     }
@@ -80,8 +100,21 @@ export function mountRentalFixture(panel,{isOperator,rpc,run,uuidPattern}) {
           typeof check.confirmed !== "boolean" || typeof check.note !== "string")) {
       throw new Error("Invalid rental details");
     }
+    if (!Array.isArray(result.recovery_units) || typeof result.can_report_failure !== "boolean" ||
+        typeof result.custody_reviewed !== "boolean" ||
+        result.recovery_units.some(unit => !uuidPattern.test(unit?.id) || typeof unit.asset_label !== "string")) {
+      throw new Error("Invalid rental recovery details");
+    }
+    const exception = result.exception;
+    if (exception !== null &&
+        (typeof exception?.reason !== "string" || typeof exception.can_replace !== "boolean" ||
+          ![null,"REPLACED","CANCELLED"].includes(exception.choice) ||
+         (exception.replacement_unit_id !== null &&
+          (!uuidPattern.test(exception.replacement_unit_id) || typeof exception.replacement_asset !== "string")))) {
+      throw new Error("Invalid rental recovery state");
+    }
     snapshot = result;
-    termsLine.textContent = terms ? `${terms.site} · उपकरण ${terms.asset} · हिस्से ${terms.parts} · ${time.formatRange(
+    termsLine.textContent = terms ? `${terms.site} · उपकरण ${terms.asset} · हिस्से ${terms.parts}${terms.rated_load_kg ? ` · भार सीमा ${terms.rated_load_kg} किलो` : ""} · ${time.formatRange(
       new Date(terms.starts_at),new Date(terms.due_at))} · किराया ${money.format(terms.rental_minor/100)} · जमा ${money.format(terms.deposit_minor/100)} · कुल ${money.format((terms.rental_minor+terms.deposit_minor)/100)}`
       : "अभी लिखा हुआ किराया उपलब्ध नहीं है।";
     offer.hidden = !isOperator || booking !== null || result.units.length === 0;
@@ -90,16 +123,36 @@ export function mountRentalFixture(panel,{isOperator,rpc,run,uuidPattern}) {
     book.hidden = isOperator || !terms?.can_book || booking !== null;
 
     if (!booking) return;
+    if (result.can_report_failure) {
+      failure.elements.replacement.append(new Option("कोई विकल्प उपलब्ध नहीं",""),
+        ...result.recovery_units.map(unit => new Option(unit.asset_label,unit.id)));
+      failure.hidden = false;
+    }
+    if (exception) {
+      const alternative = exception.replacement_asset ? ` विकल्प ${exception.replacement_asset}। किराया, जमा और समय वही हैं।` : "";
+      const decision = exception.choice === "REPLACED" ? "विकल्प की मंज़ूरी दर्ज है।" :
+        exception.choice === "CANCELLED" ? "बुकिंग रद्द हुई।" : "ग्राहक का फैसला बाकी है।";
+      recoveryStatus.textContent = `खराबी · ${exception.reason}।${alternative} ${decision}`;
+      if (!isOperator && exception.choice === null) {
+        recovery.elements.choice.querySelector('[value="REPLACED"]').disabled =
+          !exception.can_replace;
+        if (exception.replacement_unit_id && !exception.can_replace) {
+          recoveryStatus.textContent += " प्रस्तावित उपकरण अभी उपलब्ध नहीं है। बुकिंग रद्द कर सकते हैं।";
+        }
+        recovery.hidden = false;
+      }
+    }
     const agreed = step => checks.filter(check => check.phase === step && check.confirmed).length === 2;
     const dispute = checks.some(check => !check.confirmed);
     phase = agreed("HANDOVER") ? "RETURN" : "HANDOVER";
     const complete = agreed("RETURN");
     const currentChecks = checks.filter(check => check.phase === phase);
     const writtenByMe = currentChecks.some(check => check.buyer === !isOperator);
-    inspection.hidden = complete || writtenByMe || (phase === "HANDOVER" && !result.handover_in_window)
+    inspection.hidden = complete || (exception && exception.choice !== "REPLACED") || writtenByMe || (phase === "HANDOVER" && !result.handover_in_window)
       || (!isOperator && !currentChecks.some(check => !check.buyer));
     phaseLabel.textContent = `${phases[phase]} पर उपकरण और हिस्सों की जाँच`;
-    const progress = complete ? "दोनों पक्षों ने वापसी की पुष्टि की।" :
+    const progress = exception?.choice === "CANCELLED" ? "बुकिंग रद्द हुई।" :
+      result.custody_reviewed ? "वापसी की स्वतंत्र समीक्षा दर्ज है।" : complete ? "दोनों पक्षों ने वापसी की पुष्टि की।" :
       dispute ? "जाँच में अंतर दर्ज है। समीक्षा बाकी है।" :
       agreed("HANDOVER") ? "दोनों पक्षों ने सुपुर्दगी की पुष्टि की।" : "सुपुर्दगी की पुष्टि बाकी है।";
     status.textContent = `बुकिंग कोड ${booking}। ${progress} इस परीक्षण में किराया या जमा नहीं लिया गया।`;
@@ -178,6 +231,49 @@ export function mountRentalFixture(panel,{isOperator,rpc,run,uuidPattern}) {
       } catch (error) {
         return recover(scope,error);
       }
+    });
+  });
+
+  failure.addEventListener("submit",event => {
+    event.preventDefault();
+    const scope = request;
+    const booking = snapshot?.booking_id;
+    const reason = failure.elements.reason.value.trim();
+    if (!scope || !booking || !isOperator || !snapshot?.can_report_failure || !reason) return;
+    const candidate = failure.elements.replacement.value || null;
+    run(async () => {
+      try {
+        if (await rpc("report_gaon_saathi_rental_failure",{
+          p_request_id:scope.id,p_booking_id:booking,p_replacement_unit_id:candidate,p_reason:reason
+        }) !== booking) throw new Error("Invalid rental failure reference");
+      } catch (error) {
+        return recover(scope,error);
+      }
+      return await show(scope) ? "उपकरण की खराबी दर्ज हुई।" : "";
+    });
+  });
+
+  recovery.elements.choice.addEventListener("change",() => { recovery.elements.confirmation.checked = false; });
+  recovery.addEventListener("submit",event => {
+    event.preventDefault();
+    const scope = request;
+    const booking = snapshot?.booking_id;
+    const terms = snapshot?.terms;
+    const choice = recovery.elements.choice.value;
+    if (!scope || !booking || isOperator || !terms || snapshot.exception?.choice !== null ||
+        !recovery.elements.confirmation.checked || !["REPLACED","CANCELLED"].includes(choice)) return;
+    const payload = {p_request_id:scope.id,p_booking_id:booking,p_choice:choice,p_confirmed:true,
+      p_replacement_unit_id:choice === "REPLACED" ? snapshot.exception.replacement_unit_id : null,
+      p_rental_minor:terms.rental_minor,p_deposit_minor:terms.deposit_minor};
+    run(async () => {
+      try {
+        if (await rpc("choose_my_gaon_saathi_rental_recovery",payload) !== booking) {
+          throw new Error("Invalid rental recovery reference");
+        }
+      } catch (error) {
+        return recover(scope,error);
+      }
+      return await show(scope) ? "किराये का फैसला दर्ज हुआ।" : "";
     });
   });
 

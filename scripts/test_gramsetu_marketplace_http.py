@@ -1758,6 +1758,113 @@ def exercise_gaon_saathi_rental(db, rpc, secret, http_port, frontend):
     assert db.execute(commercial_counts).fetchone() == before
     print("PASS: restored rental rejects overlapping bookings and out-of-order custody, and a disputed return blocks fresh booking")
 
+    report_failure = "report_gaon_saathi_rental_failure"
+    choose_recovery = "choose_my_gaon_saathi_rental_recovery"
+    read_dispute = "read_gaon_saathi_rental_custody_dispute"
+    clear_custody = "clear_gaon_saathi_rental_custody"
+    ops, = db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s) RETURNING id',(uuid4(),)).fetchone()
+    db.execute("""INSERT INTO marketplace.platform_roles (user_id,platform_role)
+      VALUES (%s,'OPERATIONS_ADMIN'),(%s,'OPERATIONS_ADMIN')""",(ops,operator))
+    ops_token = access_token(ops,secret)
+    dispute_scope = {"p_booking_id":past_booking}
+    evidence = dict(dispute_scope,p_evidence_reference="SYNTHETIC-RENTAL-PARTS-VERIFIED",p_confirmed=True)
+    assert rpc(read_dispute,dispute_scope,buyer_token,expected_status=403)["code"] == "42501"
+    assert rpc(read_dispute,dispute_scope,operator_token) is None
+    assert rpc(read_dispute,dispute_scope,ops_token)["operator_note"] == "Synthetic strap missing"
+    assert rpc(clear_custody,evidence,operator_token,expected_status=403)["message"] == \
+        "gaon_saathi_rental_independent_review_required"
+    assert rpc(clear_custody,dict(evidence,p_confirmed=False),ops_token,expected_status=400)["code"] == "22023"
+
+    original_unit, replacement_unit, later_original, later_candidate = (str(uuid4()) for _ in range(4))
+    for unit_id, name in ((original_unit,"GS-RECOVERY-OLD"),(replacement_unit,"GS-RECOVERY-NEW"),
+                          (later_original,"GS-RECOVERY-STALE-OLD"),(later_candidate,"GS-RECOVERY-STALE-OFFER")):
+        db.execute("""INSERT INTO marketplace.gaon_saathi_rental_units
+          (id,approval_id,site_id,asset_label,included_parts,rated_load_kg,available) VALUES (%s,%s,%s,%s,'cart and strap',70,true)""",
+          (unit_id,approval,site,name))
+
+    def reserve_recovery_case(token, unit_id):
+        recovery_request,_ = draft(token)
+        proposal = dict(next_offer,p_request_id=recovery_request,p_term_id=str(uuid4()),p_unit_id=unit_id)
+        assert rpc(offer,proposal,operator_token) == proposal["p_term_id"]
+        confirmation = {key:proposal[key] for key in ("p_request_id","p_term_id","p_rental_minor","p_deposit_minor")}
+        booking_id = rpc(book,dict(confirmation,p_confirmed=True),token)
+        return recovery_request,booking_id,confirmation
+
+    recovery_request,recovery_booking,recovery_confirmation = reserve_recovery_case(buyer_token,original_unit)
+    failure = {"p_request_id":recovery_request,"p_booking_id":recovery_booking,
+               "p_replacement_unit_id":replacement_unit,"p_reason":"Synthetic axle fault"}
+    accept_recovery = {**{key:failure[key] for key in ("p_request_id","p_booking_id","p_replacement_unit_id")},
+                       "p_rental_minor":4000,"p_deposit_minor":12000,"p_choice":"REPLACED","p_confirmed":True}
+    assert rpc(report_failure,failure,buyer_token,expected_status=403)["code"] == "42501"
+    db.execute("UPDATE marketplace.gaon_saathi_rental_units SET rated_load_kg=50 WHERE id=%s",(replacement_unit,))
+    assert rpc(report_failure,failure,operator_token,expected_status=500)["message"] == "gaon_saathi_rental_equivalent_required"
+    db.execute("UPDATE marketplace.gaon_saathi_rental_units SET rated_load_kg=85 WHERE id=%s",(replacement_unit,))
+
+    # A handoff of the equipment to a different approval invalidates the old centre's authority.
+    other_approval = uuid4()
+    db.execute("""INSERT INTO marketplace.gaon_saathi_request_approvals
+      (id,site_location_id,service_area_id,lgd_district_code,request_kind,item_code,approval_status,policy_version)
+      VALUES (%s,%s,%s,%s,'quote','sewing-machine-repair','PENDING','SYNTHETIC-OTHER-APPROVAL')
+      ON CONFLICT (site_location_id,service_area_id,lgd_district_code,request_kind,item_code) DO NOTHING""",
+      (other_approval,site,area,district))
+    moved_approval, = db.execute("""SELECT id FROM marketplace.gaon_saathi_request_approvals
+      WHERE site_location_id=%s AND service_area_id=%s AND lgd_district_code=%s
+        AND request_kind='quote' AND item_code='sewing-machine-repair'""",(site,area,district)).fetchone()
+    db.execute("UPDATE marketplace.gaon_saathi_rental_units SET approval_id=%s WHERE id=%s",(moved_approval,original_unit))
+    try:
+        assert rpc(report_failure,dict(failure,p_replacement_unit_id=None),operator_token,
+                   expected_status=500)["message"] == "gaon_saathi_rental_equipment_unavailable"
+        assert db.execute("SELECT available FROM marketplace.gaon_saathi_rental_units WHERE id=%s",
+                          (original_unit,)).fetchone() == (True,)
+    finally:
+        db.execute("UPDATE marketplace.gaon_saathi_rental_units SET approval_id=%s WHERE id=%s",(approval,original_unit))
+
+    if frontend:
+        env = dict(os.environ,GRAMSETU_BROWSER_FRONTEND=frontend,
+                   GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
+                   GRAMSETU_RENTAL_BROWSER_FIXTURE=json.dumps({
+                     "phase":"recovery","request":recovery_request,"booking":recovery_booking,"unit":replacement_unit,
+                     "disputedBooking":past_booking,"ops":{"id":str(ops),"token":ops_token},
+                     "buyer":{"id":str(buyer),"token":buyer_token},"operator":{"id":str(operator),"token":operator_token}
+                   }))
+        env.pop("PGRST_JWT_SECRET",None)
+        subprocess.run(["node",str(script)],env=env,check=True,timeout=90)
+    else:
+        assert rpc(report_failure,failure,operator_token) == recovery_booking
+        assert rpc(choose_recovery,accept_recovery,buyer_token) == recovery_booking
+        assert rpc(clear_custody,evidence,ops_token) == past_booking
+    assert rpc(choose_recovery,dict(accept_recovery,p_rental_minor=4100),buyer_token,expected_status=400)["code"] == "22023"
+    assert rpc(choose_recovery,accept_recovery,buyer_token) == recovery_booking
+    assert rpc(clear_custody,evidence,ops_token) == past_booking
+    restored_terms = rpc(lookup,{"p_request_id":recovery_request},buyer_token)
+    assert restored_terms["terms"]["asset"] == "GS-RECOVERY-NEW" and restored_terms["booking_id"] == recovery_booking
+    assert restored_terms["terms"]["rental_minor"] == 4000 and restored_terms["terms"]["deposit_minor"] == 12000
+    assert rpc(book,dict(recovery_confirmation,p_confirmed=True),buyer_token) == recovery_booking
+    assert db.execute("""SELECT terms.unit_id,allocation.unit_id FROM marketplace.gaon_saathi_rental_bookings booking
+       JOIN marketplace.gaon_saathi_rental_terms terms ON terms.id=booking.term_id
+       JOIN marketplace.gaon_saathi_rental_allocations allocation ON allocation.booking_id=booking.id
+       WHERE booking.id=%s""",(recovery_booking,)).fetchone() == (UUID(original_unit),UUID(replacement_unit))
+    assert rpc(book,dict(adjacent_confirm,p_request_id=blocked,p_term_id=blocked_terms["id"],p_confirmed=True),other_token)
+
+    stale_request,stale_booking,_ = reserve_recovery_case(buyer_token,later_original)
+    stale = dict(failure,p_request_id=stale_request,p_booking_id=stale_booking,p_replacement_unit_id=later_candidate)
+    assert rpc(report_failure,stale,operator_token) == stale_booking
+    assert rpc(lookup,{"p_request_id":stale_request},buyer_token)["exception"]["can_replace"]
+    reserve_recovery_case(other_token,later_candidate)
+    assert not rpc(lookup,{"p_request_id":stale_request},buyer_token)["exception"]["can_replace"]
+    stale_accept = dict(accept_recovery,p_request_id=stale_request,p_booking_id=stale_booking,p_replacement_unit_id=later_candidate)
+    assert rpc(choose_recovery,stale_accept,buyer_token,expected_status=500)["message"] == "gaon_saathi_rental_equipment_unavailable"
+    cancel = dict(stale_accept,p_choice="CANCELLED",p_replacement_unit_id=None)
+    assert rpc(choose_recovery,cancel,buyer_token) == stale_booking
+    assert rpc(choose_recovery,cancel,buyer_token) == stale_booking
+    assert rpc(choose_recovery,stale_accept,buyer_token,expected_status=500)["message"] == "gaon_saathi_rental_recovery_already_chosen"
+    assert rpc(lookup,{"p_request_id":stale_request},buyer_token)["exception"]["choice"] == "CANCELLED"
+    assert db.execute("SELECT count(*) FROM marketplace.gaon_saathi_rental_allocations WHERE booking_id=%s",
+                      (stale_booking,)).fetchone() == (0,)
+    assert db.execute(commercial_counts).fetchone() == before
+    print("PASS: restored rental fault preserves booking lineage, rejects stale replacement, and permits no-charge cancellation and reviewed custody release")
+
+
 
 def exercise_reviewed_franchise_handoff(db, rpc, secret, fixture, http_port, frontend):
     _,approval,listing,_,_,buyer_token,unrelated,counts = fixture

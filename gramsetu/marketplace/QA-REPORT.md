@@ -1,5 +1,13 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Gaon Saathi rental failure and disputed return
+
+The [disposable recovery workflow](db/proposed/0091_gaon_saathi_rental_recovery.sql) records a centre-reported failure before handover and keeps the unavailable asset out of new bookings. A customer explicitly accepts a same-site alternative with matching parts and at least the original recorded load rating, or cancels. The original booking ID, time, rent and deposit remain the source of truth. The Operations review displays both return notes and records verified custody clearance from an independent account. Functional equipment equivalence in the field, after-start substitution, disputed handover, actual deposit release and refunds remain open.
+
+Chromium recovered the same booked reference after an equipment-failure report, explicitly accepted the equal-price replacement, and recorded Operations clearance through the dispute workspace. Restored PostgREST rejected a lower load rating, a different approval and a replacement taken by another booking. The stale choice still allowed explicit cancellation. Independent clearance made a disputed unit bookable again only after both return checks were recorded. Order, payment, refund, product stock and outbound counts were unchanged.
+
+On preceding commit `9090d5b604d7e7c86a7e6ef1e200b4e604611ede`, [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50649677880) passed 312 Chromium and six WebKit checks. [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50649677923) and [Image Normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50649677886) passed, and the [exact Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/BLT8cYpmfah351ndAd4cakteYmyF) was READY.
+
 ### Gaon Saathi equipment rental custody
 
 The [disposable rental workflow](db/proposed/0090_gaon_saathi_rental_custody.sql) uses the existing buyer consent and verified centre assignment. The Hindi assisted workspaces show the equipment identifier, included parts, the time window in India, the rental fee and deposit. The customer confirms those exact terms. Both parties record their own condition check at handover and again at return. A disputed return blocks later bookings of that equipment. Manual dispute resolution, alternate equipment, cancellation, deposit accounting and hosted acceptance remain open.

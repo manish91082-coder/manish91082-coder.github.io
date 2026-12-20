@@ -16,8 +16,8 @@ const indiaInput = epoch => new Date(epoch+330*60*1000).toISOString().slice(0,19
 
 async function open(context, actor, role, routeName) {
   const page = await context.newPage();
-  const allowed = role === "operator" ? ["offer_gaon_saathi_rental"] :
-    ["read_my_gaon_saathi_draft","book_my_gaon_saathi_rental"];
+  const allowed = role === "operator" ? ["offer_gaon_saathi_rental","report_gaon_saathi_rental_failure"] :
+    ["read_my_gaon_saathi_draft","book_my_gaon_saathi_rental","choose_my_gaon_saathi_rental_recovery"];
   allowed.push("read_my_gaon_saathi_rental","record_gaon_saathi_rental_inspection");
   await page.route("**/*",async route => {
     const url = new URL(route.request().url());
@@ -39,11 +39,75 @@ async function open(context, actor, role, routeName) {
   return page.locator("[data-gs-assisted-intake-fixture]");
 }
 
+async function verifyRecovery(context) {
+  const operator = await open(context,fixture.operator,"operator","/workspace/partner/tasks");
+  await operator.getByLabel("ग्राहक का मसौदा कोड").fill(fixture.request);
+  await operator.getByRole("button",{name:"उपकरण का किराया खोलें"}).press("Enter");
+  const failure = operator.locator("[data-rental-failure]");
+  await failure.getByLabel("खराबी का विवरण").fill("Synthetic axle fault");
+  await failure.getByLabel("बराबर उपकरण").selectOption(fixture.unit);
+  await failure.getByRole("button",{name:"उपकरण की खराबी दर्ज करें"}).press("Enter");
+  await expect(operator.getByRole("status")).toContainText("उपकरण की खराबी दर्ज हुई");
+
+  const buyer = await open(context,fixture.buyer,"customer","/workspace/customer/support");
+  async function loadBuyer() {
+    await buyer.getByLabel("अपना मसौदा कोड").fill(fixture.request);
+    await buyer.getByRole("button",{name:"अपना मसौदा खोलें"}).press("Enter");
+  }
+  await loadBuyer();
+  const terms = buyer.locator("[data-rental-terms]");
+  const recovery = buyer.locator("[data-rental-recovery-choice]");
+  await expect(terms).toContainText("GS-RECOVERY-OLD");
+  await expect(buyer.locator("[data-rental-recovery-status]")).toContainText("GS-RECOVERY-NEW");
+  await recovery.getByLabel("आपका फैसला").selectOption("REPLACED");
+  const confirmed = recovery.getByLabel("मैंने मूल शर्तें और यह विकल्प देख लिया है।");
+  await expect(confirmed).not.toBeChecked();
+  await confirmed.check();
+  await recovery.getByRole("button",{name:"किराये का फैसला दर्ज करें"}).press("Enter");
+  await expect(terms).toContainText("GS-RECOVERY-NEW");
+  await expect(terms).toContainText("कुल ₹160.00");
+  await buyer.page().reload();
+  await loadBuyer();
+  await expect(buyer.locator("[data-rental-status]")).toContainText(fixture.booking);
+  await expect(terms).toContainText("GS-RECOVERY-NEW");
+  console.log("PASS: restored Chromium records an equipment failure and confirms an equivalent rental at the original amount");
+
+  const ops = await context.newPage();
+  await ops.route("**/*",async route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== base.origin) return route.abort();
+    const prefix = base.pathname + "__support_triage_fixture__/";
+    if (!url.pathname.startsWith(prefix)) return route.continue();
+    const name = url.pathname.slice(prefix.length);
+    if (name === "session") return route.fulfill({json:{user_id:fixture.ops.id,role:"OPERATIONS_ADMIN"}});
+    assert.ok(["support_triage_queue","read_gaon_saathi_rental_custody_dispute","clear_gaon_saathi_rental_custody"].includes(name));
+    const args = route.request().postDataJSON();
+    if (name !== "support_triage_queue") assert.equal(args.p_booking_id,fixture.disputedBooking);
+    const response = await fetch(new URL("rpc/" + name,gateway),{
+      method:"POST",headers:{"Content-Profile":"marketplace","Content-Type":"application/json",
+        Authorization:"Bearer "+fixture.ops.token},
+      body:JSON.stringify(args),redirect:"error",signal:AbortSignal.timeout(10000)
+    });
+    return route.fulfill({status:response.status,contentType:"application/json",body:await response.text()});
+  });
+  await ops.goto(new URL("?gs_support_triage=fixture#/workspace/ops/orders",base).href);
+  const audit = ops.locator("[data-rental-custody-review]");
+  await audit.getByLabel("किराये की बुकिंग का कोड").fill(fixture.disputedBooking);
+  await audit.getByRole("button",{name:"वापसी की जाँच देखें"}).press("Enter");
+  await expect(audit.locator("[data-rental-review-notes]")).toContainText("Synthetic strap missing");
+  await audit.getByLabel("उपकरण की स्वतंत्र जाँच का कोड").fill("SYNTHETIC-RENTAL-PARTS-VERIFIED");
+  await audit.getByLabel("मैंने पुष्टि की कि उपकरण केंद्र पर वापस है और इस्तेमाल के लिए सुरक्षित है।").check();
+  await audit.getByRole("button",{name:"वापसी की समीक्षा दर्ज करें"}).press("Enter");
+  await expect(audit.getByText("वापसी की स्वतंत्र समीक्षा दर्ज है।",{exact:true})).toBeVisible();
+  console.log("PASS: restored Chromium reviews both rental return records and records independent clearance");
+}
+
 async function run() {
   const executablePath = process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE;
   const browser = await chromium.launch(executablePath ? {executablePath} : {});
   try {
     const context = await browser.newContext({serviceWorkers:"block",viewport:{width:390,height:844}});
+    if (fixture.phase === "recovery") return await verifyRecovery(context);
     const operator = await open(context,fixture.operator,"operator","/workspace/partner/tasks");
     const buyer = await open(context,fixture.buyer,"customer","/workspace/customer/support");
     async function showOperator() {

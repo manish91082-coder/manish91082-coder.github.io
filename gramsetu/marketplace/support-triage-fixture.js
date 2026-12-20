@@ -79,6 +79,78 @@ const custodyQuantities = [
   ["missing_quantity", "कम"], ["damaged_quantity", "क्षतिग्रस्त"]
 ];
 
+function mountRentalCustodyReview(host) {
+  const panel = host.querySelector("[data-rental-custody-review]");
+  const lookup = panel.querySelector("[data-rental-review-lookup]");
+  const decision = panel.querySelector("[data-rental-review-submit]");
+  const status = panel.querySelector("[data-rental-review-status]");
+  const notes = panel.querySelector("[data-rental-review-notes]");
+  let reviewed = null;
+  let request = 0;
+  const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
+  function clear() {
+    reviewed = null;
+    notes.textContent = "";
+    status.textContent = "";
+    decision.hidden = true;
+    decision.reset();
+  }
+
+  async function load(id, version) {
+    const row = await rpc("read_gaon_saathi_rental_custody_dispute",{p_booking_id:id});
+    if (!host.isConnected || version !== request) return;
+    if (row === null) {
+      status.textContent = "इस बुकिंग पर समीक्षा के लिए वापसी का विवाद नहीं मिला।";
+      return;
+    }
+    if (row.booking_id !== id || typeof row.reviewed !== "boolean" ||
+        ![row.asset,row.parts,row.buyer_note,row.operator_note].every(value => typeof value === "string")) {
+      throw new Error("Invalid rental dispute");
+    }
+    notes.textContent = `उपकरण ${row.asset} · हिस्से ${row.parts}। ग्राहक की जाँच: ${row.buyer_note}। केंद्र की जाँच: ${row.operator_note}।`;
+    reviewed = row;
+    decision.hidden = row.reviewed;
+    if (row.reviewed) status.textContent = "वापसी की स्वतंत्र समीक्षा दर्ज है।";
+  }
+
+  lookup.elements.booking.addEventListener("input",() => { request++; clear(); });
+  lookup.addEventListener("submit",async event => {
+    event.preventDefault();
+    const version = ++request;
+    const id = lookup.elements.booking.value.trim().toLowerCase();
+    clear();
+    if (!uuid.test(id)) {
+      status.textContent = "किराये की बुकिंग का सही कोड डालें।";
+      return;
+    }
+    try { await load(id,version); }
+    catch {
+      if (!host.isConnected || version !== request) return;
+      status.textContent = "इस खाते से समीक्षा नहीं खुली।";
+    }
+  });
+  decision.addEventListener("submit",async event => {
+    event.preventDefault();
+    if (!reviewed || reviewed.reviewed || !decision.elements.confirmed.checked) return;
+    const version = ++request;
+    const id = reviewed.booking_id;
+    const evidence = decision.elements.evidence.value.trim();
+    clear();
+    try {
+      const saved = await rpc("clear_gaon_saathi_rental_custody",{
+        p_booking_id:id,p_evidence_reference:evidence,p_confirmed:true
+      });
+      if (saved !== id) throw new Error("Invalid custody review reference");
+      await load(id,version);
+    } catch {
+      if (!host.isConnected || version !== request) return;
+      status.textContent = "समीक्षा दर्ज नहीं हुई। रिकॉर्ड और अनुमति फिर जाँचें।";
+    }
+  });
+  panel.hidden = false;
+}
+
 export function mountSupportTriageFixture(host) {
   host.classList.add("gs-card", "gs-assisted-request");
   host.innerHTML = `
@@ -88,6 +160,20 @@ export function mountSupportTriageFixture(host) {
     <div data-gs-support-controls hidden>
       <button class="gs-action" type="button" data-action="support-triage-refresh">कतार फिर लोड करें</button>
       <div class="gs-grid" data-gs-support-queue></div>
+      <section data-rental-custody-review hidden>
+        <h4>किराये की विवादित वापसी की समीक्षा</h4>
+        <form data-rental-review-lookup>
+          <label>किराये की बुकिंग का कोड <input name="booking" maxlength="36" required></label>
+          <button type="submit" class="gs-action">वापसी की जाँच देखें</button>
+        </form>
+        <p data-rental-review-notes></p>
+        <p aria-live="polite" data-rental-review-status></p>
+        <form data-rental-review-submit hidden>
+          <label>उपकरण की स्वतंत्र जाँच का कोड <input name="evidence" maxlength="96" required></label>
+          <label><input type="checkbox" name="confirmed" required> मैंने पुष्टि की कि उपकरण केंद्र पर वापस है और इस्तेमाल के लिए सुरक्षित है।</label>
+          <button type="submit" class="gs-action">वापसी की समीक्षा दर्ज करें</button>
+        </form>
+      </section>
       <details class="gs-card" data-gs-notification-review>
         <summary>परीक्षण सूचनाओं की समीक्षा</summary>
         <p class="gs-form-note">सिर्फ़ समीक्षा के लिए दर्ज परीक्षण नतीजे।</p>
@@ -328,6 +414,7 @@ export function mountSupportTriageFixture(host) {
     }
     account = session;
     mountNotificationReview(host);
+    if (account.role === "OPERATIONS_ADMIN") mountRentalCustodyReview(host);
     controls.hidden = false;
     refresh.click();
   }).catch(() => {

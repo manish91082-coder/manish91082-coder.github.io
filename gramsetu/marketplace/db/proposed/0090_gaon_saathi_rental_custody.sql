@@ -7,6 +7,7 @@ CREATE TABLE marketplace.gaon_saathi_rental_units (
   site_id uuid NOT NULL REFERENCES marketplace.inventory_locations(id),
   asset_label text NOT NULL CHECK (asset_label ~ '[^[:space:]]' AND length(asset_label)<=80),
   included_parts text NOT NULL CHECK (included_parts ~ '[^[:space:]]' AND length(included_parts)<=160),
+  rated_load_kg integer CHECK (rated_load_kg>0),
   available boolean NOT NULL DEFAULT false,
   booking_version bigint NOT NULL DEFAULT 0,
   UNIQUE (site_id,asset_label)
@@ -20,6 +21,7 @@ CREATE TABLE marketplace.gaon_saathi_rental_terms (
   site_label text NOT NULL,
   asset_label text NOT NULL,
   included_parts text NOT NULL,
+  rated_load_kg integer CHECK (rated_load_kg>0),
   starts_at timestamptz NOT NULL CHECK (isfinite(starts_at)),
   due_at timestamptz NOT NULL CHECK (isfinite(due_at) AND due_at>starts_at),
   rental_minor integer NOT NULL CHECK (rental_minor>0),
@@ -58,6 +60,54 @@ CREATE TRIGGER gaon_saathi_rental_bookings_append_only BEFORE UPDATE OR DELETE O
 ON marketplace.gaon_saathi_rental_bookings FOR EACH STATEMENT EXECUTE FUNCTION marketplace.reject_sandbox_journal_rewrite();
 CREATE TRIGGER gaon_saathi_rental_inspections_append_only BEFORE UPDATE OR DELETE OR TRUNCATE
 ON marketplace.gaon_saathi_rental_inspections FOR EACH STATEMENT EXECUTE FUNCTION marketplace.reject_sandbox_journal_rewrite();
+
+CREATE TABLE marketplace.gaon_saathi_rental_failures (
+  booking_id uuid PRIMARY KEY REFERENCES marketplace.gaon_saathi_rental_bookings(id),
+  reason text NOT NULL CHECK (reason ~ '[^[:space:]]' AND length(reason)<=240),
+  replacement_unit_id uuid REFERENCES marketplace.gaon_saathi_rental_units(id),
+  replacement_asset text,
+  reported_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  CHECK ((replacement_unit_id IS NULL)=(replacement_asset IS NULL))
+);
+
+CREATE TABLE marketplace.gaon_saathi_rental_failure_choices (
+  booking_id uuid PRIMARY KEY REFERENCES marketplace.gaon_saathi_rental_failures(booking_id),
+  choice text NOT NULL CHECK (choice IN ('REPLACED','CANCELLED')),
+  buyer_id uuid NOT NULL REFERENCES neon_auth."user"(id),
+  selected_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+
+CREATE TABLE marketplace.gaon_saathi_rental_custody_reviews (
+  booking_id uuid PRIMARY KEY REFERENCES marketplace.gaon_saathi_rental_bookings(id),
+  approved_by uuid NOT NULL REFERENCES neon_auth."user"(id),
+  evidence_reference text NOT NULL CHECK (evidence_reference ~ '^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$'),
+  reviewed_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+
+ALTER TABLE marketplace.gaon_saathi_rental_failures ENABLE ROW LEVEL SECURITY;
+ALTER TABLE marketplace.gaon_saathi_rental_failure_choices ENABLE ROW LEVEL SECURITY;
+ALTER TABLE marketplace.gaon_saathi_rental_custody_reviews ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON marketplace.gaon_saathi_rental_failures,marketplace.gaon_saathi_rental_failure_choices,
+  marketplace.gaon_saathi_rental_custody_reviews FROM PUBLIC,anonymous,authenticated;
+CREATE TRIGGER gaon_saathi_rental_failures_append_only BEFORE UPDATE OR DELETE OR TRUNCATE
+ON marketplace.gaon_saathi_rental_failures FOR EACH STATEMENT EXECUTE FUNCTION marketplace.reject_sandbox_journal_rewrite();
+CREATE TRIGGER gaon_saathi_rental_failure_choices_append_only BEFORE UPDATE OR DELETE OR TRUNCATE
+ON marketplace.gaon_saathi_rental_failure_choices FOR EACH STATEMENT EXECUTE FUNCTION marketplace.reject_sandbox_journal_rewrite();
+CREATE TRIGGER gaon_saathi_rental_custody_reviews_append_only BEFORE UPDATE OR DELETE OR TRUNCATE
+ON marketplace.gaon_saathi_rental_custody_reviews FOR EACH STATEMENT EXECUTE FUNCTION marketplace.reject_sandbox_journal_rewrite();
+
+-- Read one effective allocation while keeping the original booking and quoted terms immutable.
+CREATE VIEW marketplace.gaon_saathi_rental_allocations AS
+SELECT booking.id AS booking_id,booking.request_id,terms.starts_at,terms.due_at,terms.included_parts,terms.rated_load_kg,
+       CASE WHEN decision.choice='REPLACED' THEN failure.replacement_unit_id ELSE terms.unit_id END AS unit_id,
+       CASE WHEN decision.choice='REPLACED' THEN failure.replacement_asset ELSE terms.asset_label END AS asset_label,
+       (failure.booking_id IS NOT NULL AND decision.booking_id IS NULL) AS failure_pending
+  FROM marketplace.gaon_saathi_rental_bookings booking
+  JOIN marketplace.gaon_saathi_rental_terms terms ON terms.id=booking.term_id
+  LEFT JOIN marketplace.gaon_saathi_rental_failures failure ON failure.booking_id=booking.id
+  LEFT JOIN marketplace.gaon_saathi_rental_failure_choices decision ON decision.booking_id=booking.id
+ WHERE decision.choice IS DISTINCT FROM 'CANCELLED';
+REVOKE ALL ON marketplace.gaon_saathi_rental_allocations FROM PUBLIC,anonymous,authenticated;
 
 CREATE FUNCTION marketplace.offer_gaon_saathi_rental(
   p_request_id uuid,p_term_id uuid,p_unit_id uuid,p_starts_at timestamptz,p_due_at timestamptz,
@@ -100,8 +150,8 @@ BEGIN
   SELECT location_name INTO STRICT v_site FROM marketplace.inventory_locations WHERE id=v_unit.site_id;
   SELECT COALESCE(max(revision),0)+1 INTO v_revision FROM marketplace.gaon_saathi_rental_terms WHERE request_id=p_request_id;
   INSERT INTO marketplace.gaon_saathi_rental_terms
-    (id,request_id,revision,unit_id,site_label,asset_label,included_parts,starts_at,due_at,rental_minor,deposit_minor)
-  VALUES (p_term_id,p_request_id,v_revision,p_unit_id,v_site,v_unit.asset_label,v_unit.included_parts,
+    (id,request_id,revision,unit_id,site_label,asset_label,included_parts,rated_load_kg,starts_at,due_at,rental_minor,deposit_minor)
+  VALUES (p_term_id,p_request_id,v_revision,p_unit_id,v_site,v_unit.asset_label,v_unit.included_parts,v_unit.rated_load_kg,
           p_starts_at,p_due_at,p_rental_minor,p_deposit_minor);
   RETURN p_term_id;
 END;
@@ -112,13 +162,13 @@ CREATE FUNCTION marketplace.gaon_saathi_rental_open_custody(p_unit_id uuid,p_sta
 RETURNS boolean LANGUAGE sql STABLE SET search_path=pg_catalog,marketplace
 AS $$
   SELECT EXISTS (
-    SELECT 1 FROM marketplace.gaon_saathi_rental_bookings booking
-    JOIN marketplace.gaon_saathi_rental_terms terms ON terms.id=booking.term_id
-    WHERE terms.unit_id=p_unit_id AND terms.starts_at<p_start
+    SELECT 1 FROM marketplace.gaon_saathi_rental_allocations allocation
+    WHERE allocation.unit_id=p_unit_id AND allocation.starts_at<p_start
       AND EXISTS (SELECT 1 FROM marketplace.gaon_saathi_rental_inspections inspection
-        WHERE inspection.booking_id=booking.id AND (terms.due_at<=p_now OR NOT inspection.confirmed))
+        WHERE inspection.booking_id=allocation.booking_id AND (allocation.due_at<=p_now OR NOT inspection.confirmed))
       AND (SELECT count(*) FROM marketplace.gaon_saathi_rental_inspections inspection
-           WHERE inspection.booking_id=booking.id AND inspection.phase='RETURN' AND inspection.confirmed)<>2
+           WHERE inspection.booking_id=allocation.booking_id AND inspection.phase='RETURN' AND inspection.confirmed)<>2
+      AND NOT EXISTS (SELECT 1 FROM marketplace.gaon_saathi_rental_custody_reviews WHERE booking_id=allocation.booking_id)
   );
 $$;
 
@@ -130,9 +180,9 @@ AS $$
     SELECT 1 FROM marketplace.gaon_saathi_rental_units
     WHERE id=p_terms.unit_id AND approval_id=p_request.approval_id AND site_id=p_request.prepared_site_id
       AND available AND asset_label=p_terms.asset_label AND included_parts=p_terms.included_parts
+      AND (p_terms.rated_load_kg IS NULL OR rated_load_kg>=p_terms.rated_load_kg)
   ) AND NOT EXISTS (
-    SELECT 1 FROM marketplace.gaon_saathi_rental_bookings booking
-    JOIN marketplace.gaon_saathi_rental_terms reserved ON reserved.id=booking.term_id
+    SELECT 1 FROM marketplace.gaon_saathi_rental_allocations reserved
     WHERE reserved.unit_id=p_terms.unit_id AND reserved.starts_at<p_terms.due_at AND reserved.due_at>p_terms.starts_at
   ) AND NOT marketplace.gaon_saathi_rental_open_custody(p_terms.unit_id,p_terms.starts_at,p_now);
 $$;
@@ -186,7 +236,7 @@ CREATE FUNCTION marketplace.record_gaon_saathi_rental_inspection(
 AS $$
 DECLARE
   v_request marketplace.gaon_saathi_assisted_drafts;
-  v_terms marketplace.gaon_saathi_rental_terms;
+  v_terms marketplace.gaon_saathi_rental_allocations;
   v_inspection marketplace.gaon_saathi_rental_inspections;
   v_actor uuid := auth.uid();
   v_buyer boolean;
@@ -199,9 +249,8 @@ BEGIN
    WHERE id=p_request_id AND request_kind='rent' AND v_actor IN (customer_user_id,operator_user_id) FOR UPDATE;
   IF NOT FOUND THEN RAISE EXCEPTION 'gaon_saathi_rental_unavailable' USING ERRCODE='42501'; END IF;
   v_buyer := v_actor=v_request.customer_user_id;
-  SELECT terms.* INTO v_terms FROM marketplace.gaon_saathi_rental_bookings booking
-    JOIN marketplace.gaon_saathi_rental_terms terms ON terms.id=booking.term_id
-   WHERE booking.id=p_booking_id AND booking.request_id=p_request_id;
+  SELECT * INTO v_terms FROM marketplace.gaon_saathi_rental_allocations
+   WHERE booking_id=p_booking_id AND request_id=p_request_id;
   IF NOT FOUND THEN RAISE EXCEPTION 'gaon_saathi_rental_unavailable' USING ERRCODE='42501'; END IF;
   IF p_phase IS NULL OR p_phase NOT IN ('HANDOVER','RETURN') OR p_confirmed IS NULL
     OR v_note IS NULL OR v_note !~ '[^[:space:]]' OR length(v_note)>240 THEN
@@ -217,10 +266,11 @@ BEGIN
   END IF;
   PERFORM 1 FROM marketplace.gaon_saathi_rental_units WHERE id=v_terms.unit_id FOR UPDATE;
   IF p_phase='HANDOVER' AND (
-    clock_timestamp()<v_terms.starts_at OR clock_timestamp()>=v_terms.due_at
+    v_terms.failure_pending OR clock_timestamp()<v_terms.starts_at OR clock_timestamp()>=v_terms.due_at
     OR NOT EXISTS (SELECT 1 FROM marketplace.gaon_saathi_rental_units WHERE id=v_terms.unit_id AND available
        AND site_id=v_request.prepared_site_id AND approval_id=v_request.approval_id
-       AND asset_label=v_terms.asset_label AND included_parts=v_terms.included_parts)
+       AND asset_label=v_terms.asset_label AND included_parts=v_terms.included_parts
+       AND (v_terms.rated_load_kg IS NULL OR rated_load_kg>=v_terms.rated_load_kg))
     OR marketplace.gaon_saathi_rental_open_custody(v_terms.unit_id,v_terms.starts_at,clock_timestamp())
   ) THEN RAISE EXCEPTION 'gaon_saathi_rental_handover_unavailable' USING ERRCODE='55000'; END IF;
   IF (p_phase='RETURN' AND (SELECT count(*) FROM marketplace.gaon_saathi_rental_inspections
@@ -235,6 +285,24 @@ BEGIN
 END;
 $$;
 
+CREATE FUNCTION marketplace.gaon_saathi_rental_candidate_available(
+  p_booking_id uuid,p_unit_id uuid,p_asset text,p_request marketplace.gaon_saathi_assisted_drafts,p_now timestamptz
+) RETURNS boolean LANGUAGE plpgsql STABLE SET search_path=pg_catalog,marketplace
+AS $$
+DECLARE
+  v_candidate marketplace.gaon_saathi_rental_terms;
+BEGIN
+  SELECT terms.* INTO v_candidate FROM marketplace.gaon_saathi_rental_bookings booking
+   JOIN marketplace.gaon_saathi_rental_terms terms ON terms.id=booking.term_id
+   WHERE booking.id=p_booking_id AND booking.request_id=p_request.id;
+  IF NOT FOUND OR p_unit_id IS NULL OR p_unit_id=v_candidate.unit_id OR p_asset IS NULL
+      OR v_candidate.rated_load_kg IS NULL THEN RETURN false; END IF;
+  v_candidate.unit_id := p_unit_id;
+  v_candidate.asset_label := p_asset;
+  RETURN marketplace.gaon_saathi_rental_terms_available(v_candidate,p_request,p_now);
+END;
+$$;
+
 CREATE FUNCTION marketplace.read_my_gaon_saathi_rental(p_request_id uuid)
 RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,marketplace,pg_temp
 AS $$
@@ -246,6 +314,9 @@ DECLARE
   v_units jsonb;
   v_booking uuid;
   v_checks jsonb;
+  v_exception jsonb;
+  v_recovery_units jsonb;
+  v_custody_reviewed boolean;
 BEGIN
   IF current_database() !~ '^gramsetu_stock_test_[0-9a-f]{12}$' THEN
     RAISE EXCEPTION 'gaon_saathi_sandbox_only' USING ERRCODE='42501';
@@ -264,7 +335,7 @@ BEGIN
   IF NOT v_buyer AND NOT v_active THEN RAISE EXCEPTION 'gaon_saathi_rental_unavailable' USING ERRCODE='42501'; END IF;
   SELECT booking.id INTO v_booking FROM marketplace.gaon_saathi_rental_bookings booking WHERE booking.request_id=p_request_id;
   SELECT jsonb_build_object('id',id,'site',site_label,'asset',asset_label,'parts',included_parts,
-                           'starts_at',starts_at,'due_at',due_at,'rental_minor',rental_minor,'deposit_minor',deposit_minor,
+                           'starts_at',starts_at,'due_at',due_at,'rated_load_kg',rated_load_kg,'rental_minor',rental_minor,'deposit_minor',deposit_minor,
                            'can_book',v_buyer AND v_active AND v_booking IS NULL
                               AND marketplace.gaon_saathi_rental_terms_available(terms,v_request,statement_timestamp()))
   INTO v_terms FROM marketplace.gaon_saathi_rental_terms terms
@@ -278,7 +349,31 @@ BEGIN
   SELECT jsonb_agg(jsonb_build_object('phase',phase,'buyer',is_buyer,'confirmed',confirmed,'note',condition_note)
                    ORDER BY phase,is_buyer) INTO v_checks
     FROM marketplace.gaon_saathi_rental_inspections WHERE booking_id=v_booking;
+  SELECT jsonb_build_object('reason',failure.reason,'replacement_unit_id',failure.replacement_unit_id,
+    'replacement_asset',failure.replacement_asset,'choice',choice.choice,'can_replace',
+    v_buyer AND v_active AND choice.choice IS NULL AND marketplace.gaon_saathi_rental_candidate_available(
+      failure.booking_id,failure.replacement_unit_id,failure.replacement_asset,v_request,statement_timestamp()))
+    INTO v_exception FROM marketplace.gaon_saathi_rental_failures failure
+    LEFT JOIN marketplace.gaon_saathi_rental_failure_choices choice USING (booking_id) WHERE failure.booking_id=v_booking;
+  IF v_exception->>'choice'='REPLACED' THEN
+    v_terms := jsonb_set(v_terms,'{asset}',v_exception->'replacement_asset');
+  END IF;
+  IF NOT v_buyer AND v_active AND v_booking IS NOT NULL AND v_exception IS NULL
+      AND v_checks IS NULL AND (v_terms->>'due_at')::timestamptz>statement_timestamp() THEN
+    SELECT jsonb_agg(to_jsonb(options) ORDER BY asset_label,id) INTO v_recovery_units
+      FROM (SELECT unit.id,unit.asset_label FROM marketplace.gaon_saathi_rental_units unit
+        JOIN marketplace.gaon_saathi_rental_allocations original ON original.booking_id=v_booking
+       WHERE unit.approval_id=v_request.approval_id AND unit.site_id=v_request.prepared_site_id
+         AND marketplace.gaon_saathi_rental_candidate_available(v_booking,unit.id,unit.asset_label,v_request,statement_timestamp())
+       ORDER BY unit.asset_label,unit.id LIMIT 20) options;
+  END IF;
+  v_custody_reviewed := EXISTS (SELECT 1 FROM marketplace.gaon_saathi_rental_custody_reviews WHERE booking_id=v_booking);
   RETURN jsonb_build_object('terms',v_terms,'units',COALESCE(v_units,'[]'::jsonb),'booking_id',v_booking,
+                            'exception',v_exception,'recovery_units',COALESCE(v_recovery_units,'[]'::jsonb),
+                            'custody_reviewed',v_custody_reviewed,
+                            'can_report_failure',NOT v_buyer AND v_active AND v_booking IS NOT NULL
+                               AND v_exception IS NULL AND v_checks IS NULL
+                               AND (v_terms->>'due_at')::timestamptz>statement_timestamp(),
                             'handover_in_window',COALESCE((v_terms->>'starts_at')::timestamptz<=statement_timestamp()
                                AND (v_terms->>'due_at')::timestamptz>statement_timestamp(),false),
                             'checks',COALESCE(v_checks,'[]'::jsonb));
@@ -287,6 +382,7 @@ $$;
 
 REVOKE ALL ON FUNCTION marketplace.gaon_saathi_rental_open_custody(uuid,timestamptz,timestamptz),
   marketplace.gaon_saathi_rental_terms_available(marketplace.gaon_saathi_rental_terms,marketplace.gaon_saathi_assisted_drafts,timestamptz),
+  marketplace.gaon_saathi_rental_candidate_available(uuid,uuid,text,marketplace.gaon_saathi_assisted_drafts,timestamptz),
   marketplace.offer_gaon_saathi_rental(uuid,uuid,uuid,timestamptz,timestamptz,integer,integer),
   marketplace.book_my_gaon_saathi_rental(uuid,uuid,integer,integer,boolean),
   marketplace.record_gaon_saathi_rental_inspection(uuid,uuid,text,boolean,text),
