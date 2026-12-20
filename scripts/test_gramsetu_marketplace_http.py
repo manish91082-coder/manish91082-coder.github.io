@@ -1078,6 +1078,41 @@ def exercise_wholesale_candidate_review(db, rpc, secret, request, sku, district,
 
     expected = [{"seller_id":str(seller),"seller_name":name} for seller,_,name in sellers]
     assert rpc(route, scope, operator_token) == expected[:3]
+    review_read = "read_wholesale_rfq_candidate_review"
+    review_write = "record_wholesale_rfq_candidate_review"
+    review = {**scope,"p_request_id":str(uuid4()),"p_seller_id":expected[0]["seller_id"],
+              "p_quality_ref":"QA/QUALITY-1","p_capacity_ref":"OPS/CAPACITY-1","p_independence_ref":"OPS/INDEPENDENCE-1"}
+    snapshot = rpc(review_read, scope, operator_token)
+    assert snapshot["candidates"] == expected[:3] and snapshot["reviews"] == []
+    assert snapshot["quality_requirements"] == "Label weight on every pack"
+    assert rpc(review_read, scope, buyer_token, expected_status=403)["code"] == "42501"
+    assert rpc(review_write, review, buyer_token, expected_status=403)["code"] == "42501"
+    assert rpc(review_write, {**review,"p_quality_ref":""}, operator_token, expected_status=400)["code"] == "22023"
+    assert rpc(review_write, {**review,"p_seller_id":expected[3]["seller_id"]},
+               operator_token, expected_status=400)["message"] == "wholesale_rfq_candidate_no_longer_available"
+    assert rpc(review_write, review, operator_token) == review["p_request_id"]
+    assert rpc(review_write, review, operator_token) == review["p_request_id"]
+    assert rpc(review_write, {**review,"p_capacity_ref":"OPS/OTHER"}, operator_token, expected_status=400)["message"] == "wholesale_rfq_candidate_review_conflicting_replay"
+    saved, = rpc(review_read, scope, operator_token)["reviews"]
+    assert saved["seller_id"] == review["p_seller_id"]
+    assert saved["quality_ref"] == "QA/QUALITY-1" and saved["capacity_ref"] == "OPS/CAPACITY-1"
+    assert saved["independence_ref"] == "OPS/INDEPENDENCE-1"
+    deadline, = db.execute("SELECT response_deadline FROM marketplace.wholesale_rfqs WHERE id=%s", (request,)).fetchone()
+    db.execute("UPDATE marketplace.wholesale_rfqs SET response_deadline=clock_timestamp() WHERE id=%s", (request,))
+    try:
+        assert rpc(review_write, review, operator_token) == review["p_request_id"]
+        assert rpc(review_write, {**review,"p_request_id":str(uuid4())}, operator_token,
+                   expected_status=400)["message"] == "wholesale_rfq_candidate_no_longer_available"
+    finally:
+        db.execute("UPDATE marketplace.wholesale_rfqs SET response_deadline=%s WHERE id=%s", (deadline,request))
+    db.execute("""UPDATE marketplace.platform_roles SET revoked_at=clock_timestamp()
+      WHERE user_id=%s AND platform_role='OPERATIONS_ADMIN'""", (operations,))
+    try:
+        assert rpc(review_read, scope, operator_token, expected_status=403)["code"] == "42501"
+        assert rpc(review_write, review, operator_token, expected_status=403)["code"] == "42501"
+    finally:
+        db.execute("""UPDATE marketplace.platform_roles SET revoked_at=NULL
+          WHERE user_id=%s AND platform_role='OPERATIONS_ADMIN'""", (operations,))
     seller, actor, _ = sellers[0]
     assert rpc(route, scope, access_token(actor,secret), expected_status=403)["code"] == "42501"
     db.execute("""INSERT INTO marketplace.organisation_members
@@ -1085,12 +1120,21 @@ def exercise_wholesale_candidate_review(db, rpc, secret, request, sku, district,
                (seller,operations))
     try:
         assert rpc(route, scope, operator_token, expected_status=403)["code"] == "42501"
+        db.execute("""UPDATE marketplace.seller_listings SET listing_status='PAUSED'
+          WHERE organisation_id=%s AND product_sku_id=%s""", (seller,sku))
+        assert rpc(review_read, scope, operator_token, expected_status=403)["code"] == "42501"
+        assert rpc(review_write, review, operator_token, expected_status=403)["code"] == "42501"
     finally:
+        db.execute("""UPDATE marketplace.seller_listings SET listing_status='APPROVED'
+          WHERE organisation_id=%s AND product_sku_id=%s""", (seller,sku))
         db.execute("DELETE FROM marketplace.organisation_members WHERE organisation_id=%s AND user_id=%s",
                    (seller,operations))
     assert rpc(route, scope, operator_token) == expected[:3]
     db.execute("UPDATE marketplace.inventory_lots SET quantity_available=11 WHERE organisation_id=%s", (seller,))
     assert rpc(route, scope, operator_token) == expected[1:]
+    assert rpc(review_write, {**review,"p_request_id":str(uuid4())}, operator_token,
+               expected_status=400)["message"] == "wholesale_rfq_candidate_no_longer_available"
+    assert rpc(review_read, scope, operator_token)["reviews"] == [saved]
     db.execute("UPDATE marketplace.inventory_lots SET quantity_available='NaN' WHERE organisation_id=%s", (seller,))
     assert rpc(route, scope, operator_token) == expected[1:]
     db.execute("UPDATE marketplace.inventory_lots SET quantity_available=30 WHERE organisation_id=%s", (seller,))
@@ -1116,6 +1160,7 @@ def exercise_wholesale_candidate_review(db, rpc, secret, request, sku, district,
     finally:
         db.execute("DELETE FROM marketplace.wholesale_rfq_invitations WHERE rfq_id=%s", (request,))
     print("PASS: restored PostgREST shortlist checks exact SKU, covered district, current compliance, stock and active seller overlap without inviting sellers")
+    print("PASS: restored PostgREST Operations saves review evidence once, rechecks active roles and denies stale candidates without inviting sellers")
 
 
 def exercise_franchise_pickup_lifecycle(db, rpc, secret):

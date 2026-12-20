@@ -6,7 +6,7 @@ const currency = new Intl.NumberFormat("hi-IN", {style:"currency",currency:"INR"
 const rpc = (name, args) => callFixtureRpc(flag,"__wholesale_rfq_fixture__",name,args);
 
 export function wholesaleRfqFixtureEnabled(role, tab) {
-  return tab === "orders" && (role === "customer" || role === "seller") && fixtureEnabled(flag);
+  return tab === "orders" && ["customer","seller","ops"].includes(role) && fixtureEnabled(flag);
 }
 
 function quoteDetails(quote) {
@@ -21,6 +21,10 @@ function quoteDetails(quote) {
 
 export function mountWholesaleRfqFixture(panel, role) {
   if (!wholesaleRfqFixtureEnabled(role,"orders")) return;
+  if (role === "ops") {
+    mountWholesaleCandidateReview(panel);
+    return;
+  }
   const buyer = role === "customer";
   const search = new URL(window.location.href).searchParams;
   const scope = {p_rfq_id:search.get("rfq")};
@@ -195,4 +199,116 @@ export function mountWholesaleRfqFixture(panel, role) {
     return;
   }
   load().catch(showUnavailable);
+}
+
+function mountWholesaleCandidateReview(panel) {
+  panel.innerHTML = `
+    <h3>थोक अनुरोध की उम्मीदवार समीक्षा</h3>
+    <form data-rfq-lookup>
+      <label>थोक अनुरोध कोड <input name="rfq" maxlength="36" autocomplete="off" required></label>
+      <button class="gs-action" type="submit">उम्मीदवार देखें</button>
+    </form>
+    <p role="status"></p><div data-rfq-review></div>`;
+  const lookup = panel.querySelector("[data-rfq-lookup]");
+  const status = panel.querySelector("[role=status]");
+  const body = panel.querySelector("[data-rfq-review]");
+  let busy = false;
+
+  async function run(action,onError) {
+    if (busy || !panel.isConnected) return;
+    busy = true;
+    const controls = [...panel.querySelectorAll("input:enabled,button:enabled,select:enabled")];
+    for (const control of controls) control.disabled = true;
+    try {
+      await action();
+    } catch (error) {
+      if (!panel.isConnected) return;
+      if (error?.status === 401 || error?.status === 403) {
+        body.replaceChildren();
+        status.textContent = "इस खाते से अनुरोध उपलब्ध नहीं है।";
+      } else {
+        status.textContent = onError;
+      }
+    } finally {
+      for (const control of controls) control.disabled = false;
+      busy = false;
+    }
+  }
+
+  async function showReview(id) {
+    const scope = {p_rfq_id:id};
+    const result = await rpc("read_wholesale_rfq_candidate_review",scope);
+    if (!panel.isConnected) return;
+    if (result?.id !== id || !Array.isArray(result.candidates) || result.candidates.length > 3 ||
+        !Array.isArray(result.reviews) || result.reviews.length > 20) throw new Error("Invalid candidate review");
+    const details = document.createElement("p");
+    details.textContent = `अनुरोध ${id} · ${result.sku_code} · मात्रा ${result.quantity} · ${result.delivery_area} · ${result.needed_on}`;
+    const quality = document.createElement("p");
+    quality.textContent = `गुणवत्ता की शर्तें · ${result.quality_requirements || "दर्ज नहीं"}`;
+    const history = document.createElement("ul");
+    for (const review of result.reviews) {
+      const item = document.createElement("li");
+      item.textContent = `${review.seller_name} · गुणवत्ता ${review.quality_ref} · क्षमता ${review.capacity_ref} · स्वतंत्रता ${review.independence_ref}`;
+      history.append(item);
+    }
+    body.replaceChildren(details,quality,history);
+    status.textContent = "";
+    if (!result.candidates.length) {
+      status.textContent = "समीक्षा के लिए कोई शुरुआती उम्मीदवार उपलब्ध नहीं है।";
+      return;
+    }
+
+    const form = document.createElement("form");
+    form.innerHTML = `
+      <p>यह शुरुआती सूची है। गुणवत्ता, डिलीवरी क्षमता और स्वतंत्र स्वामित्व के प्रमाण अलग दर्ज करें।</p>
+      <label>विक्रेता <select name="seller" required><option value="">विक्रेता चुनें</option></select></label>
+      <label>गुणवत्ता की पुष्टि का संदर्भ <input name="quality" maxlength="80" required></label>
+      <label>डिलीवरी क्षमता की पुष्टि का संदर्भ <input name="capacity" maxlength="80" required></label>
+      <label>स्वतंत्र स्वामित्व जाँच का संदर्भ <input name="independence" maxlength="80" required></label>
+      <button class="gs-action primary" type="submit">समीक्षा प्रमाण दर्ज करें</button>`;
+    for (const candidate of result.candidates) {
+      if (!uuid.test(candidate.seller_id) || typeof candidate.seller_name !== "string") throw new Error("Invalid seller");
+      form.elements.seller.add(new Option(candidate.seller_name,candidate.seller_id));
+    }
+    const attempts = new Map();
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const record = {
+        ...scope,p_seller_id:form.elements.seller.value,p_quality_ref:form.elements.quality.value.trim(),
+        p_capacity_ref:form.elements.capacity.value.trim(),p_independence_ref:form.elements.independence.value.trim()
+      };
+      const key = JSON.stringify(record);
+      if (!attempts.has(key)) attempts.set(key,crypto.randomUUID());
+      run(async () => {
+        const request = attempts.get(key);
+        const saved = await rpc("record_wholesale_rfq_candidate_review",{...record,p_request_id:request});
+        if (saved !== request) throw new Error("Invalid review receipt");
+        await showReview(id);
+        if (panel.isConnected) {
+          status.textContent = "समीक्षा का रिकॉर्ड मिला। इस कार्रवाई से कोई निमंत्रण नहीं भेजा गया।";
+          status.tabIndex = -1;
+          status.focus();
+        }
+      },"समीक्षा दर्ज होने की पुष्टि नहीं मिली। संदर्भ और उम्मीदवार की स्थिति जाँचें।");
+    });
+    body.append(form);
+  }
+
+  lookup.elements.rfq.addEventListener("input", () => {
+    body.replaceChildren();
+    status.textContent = "";
+  });
+  lookup.addEventListener("submit", event => {
+    event.preventDefault();
+    const id = lookup.elements.rfq.value.trim().toLowerCase();
+    if (!uuid.test(id)) {
+      body.replaceChildren();
+      status.textContent = "पूरा थोक अनुरोध कोड दर्ज करें।";
+      return;
+    }
+    run(async () => {
+      body.replaceChildren();
+      await showReview(id);
+    },"उम्मीदवारों की समीक्षा अभी लोड नहीं हुई।");
+  });
 }

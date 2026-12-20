@@ -6729,3 +6729,60 @@ test("wholesale RFQ buyer records and recovers an inquiry without inviting selle
   await page.reload();
   await expect(panel.getByRole("link",{name:linkName})).toBeVisible();
 });
+
+test("wholesale RFQ Operations retains evidence without inviting a seller", async ({ page }) => {
+  const request = "aa4b2551-6831-49df-8fd2-a1f748206612";
+  const other = "aa5b2551-6831-49df-8fd2-a1f748206612";
+  const seller = {seller_id:"aa2b2551-6831-49df-8fd2-a1f748206612",seller_name:"परीक्षण विक्रेता"};
+  const details = {id:request,sku_code:"RFQ-SKU-1",quantity:12,delivery_area:"उज्जैन",
+    needed_on:"2027-01-09",quality_requirements:"हर पैक पर वजन लिखा हो",candidates:[seller]};
+  let receipt = null;
+  let denied = false;
+  const writes = [];
+
+  await page.route("**/__wholesale_rfq_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    const args = route.request().postDataJSON();
+    if (denied) return route.fulfill({status:403,json:{code:"42501"}});
+    expect(args.p_rfq_id).toBe(request);
+    if (name === "read_wholesale_rfq_candidate_review") {
+      return route.fulfill({json:{...details,reviews:receipt?[receipt]:[]}});
+    }
+    expect(name).toBe("record_wholesale_rfq_candidate_review");
+    expect(args).toMatchObject({p_seller_id:seller.seller_id,p_quality_ref:"QA/1",p_capacity_ref:"OPS/2",p_independence_ref:"OPS/3"});
+    writes.push(args);
+    receipt = {...seller,quality_ref:args.p_quality_ref,capacity_ref:args.p_capacity_ref,independence_ref:args.p_independence_ref};
+    if (writes.length === 1) return route.fulfill({status:503,json:{}});
+    return route.fulfill({json:args.p_request_id});
+  });
+
+  await page.goto("./?gs_wholesale_rfq=fixture#/workspace/ops/orders");
+  const panel = page.locator("[data-gs-wholesale-rfq-fixture]");
+  const lookup = panel.getByLabel("थोक अनुरोध कोड");
+  const open = panel.getByRole("button",{name:"उम्मीदवार देखें"});
+  await lookup.fill(request);
+  await open.press("Enter");
+  await expect(panel).toContainText(request);
+  await expect(panel).toContainText(details.quality_requirements);
+  await lookup.fill(other);
+  await expect(panel.getByRole("button",{name:"समीक्षा प्रमाण दर्ज करें"})).toHaveCount(0);
+  expect(writes).toHaveLength(0);
+  await lookup.fill(request);
+  await open.press("Enter");
+  await panel.getByRole("combobox",{name:"विक्रेता",exact:true}).selectOption(seller.seller_id);
+  await panel.getByLabel("गुणवत्ता की पुष्टि का संदर्भ").fill("QA/1");
+  await panel.getByLabel("डिलीवरी क्षमता की पुष्टि का संदर्भ").fill("OPS/2");
+  await panel.getByLabel("स्वतंत्र स्वामित्व जाँच का संदर्भ").fill("OPS/3");
+  const save = panel.getByRole("button",{name:"समीक्षा प्रमाण दर्ज करें"});
+  await save.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("समीक्षा दर्ज होने की पुष्टि नहीं मिली");
+  await save.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("कोई निमंत्रण नहीं भेजा गया");
+  await expect(panel.getByRole("listitem")).toContainText("OPS/3");
+  expect(writes).toHaveLength(2);
+  expect(writes[0]).toEqual(writes[1]);
+  denied = true;
+  await open.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("इस खाते से अनुरोध उपलब्ध नहीं है");
+  await expect(panel.getByRole("listitem")).toHaveCount(0);
+});

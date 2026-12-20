@@ -1,15 +1,13 @@
 -- Read-only Operations review of existing seller records for a wholesale inquiry.
 BEGIN;
 
-CREATE FUNCTION marketplace.list_wholesale_rfq_candidate_sellers(p_rfq_id uuid)
-RETURNS TABLE (seller_id uuid,seller_name text)
-LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog, marketplace, pg_temp AS $$
+CREATE FUNCTION marketplace.require_wholesale_candidate_review(p_rfq_id uuid)
+RETURNS marketplace.wholesale_rfqs
+LANGUAGE plpgsql STABLE SET search_path = pg_catalog, marketplace AS $$
 DECLARE
   v_actor uuid := marketplace.wholesale_rfq_sandbox_actor();
-  v_today date := (statement_timestamp() AT TIME ZONE 'Asia/Kolkata')::date;
   v_request marketplace.wholesale_rfqs;
   v_buyer uuid;
-  v_district text;
 BEGIN
   IF NOT EXISTS (
     SELECT 1 FROM marketplace.platform_roles role
@@ -35,6 +33,22 @@ BEGIN
      ) THEN
     RAISE EXCEPTION 'wholesale_rfq_candidate_review_denied' USING ERRCODE='42501';
   END IF;
+  RETURN v_request;
+END;
+$$;
+
+CREATE FUNCTION marketplace.list_wholesale_rfq_candidate_sellers(p_rfq_id uuid)
+RETURNS TABLE (seller_id uuid,seller_name text)
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog, marketplace, pg_temp AS $$
+DECLARE
+  v_actor uuid := marketplace.wholesale_rfq_sandbox_actor();
+  v_today date := (statement_timestamp() AT TIME ZONE 'Asia/Kolkata')::date;
+  v_request marketplace.wholesale_rfqs := marketplace.require_wholesale_candidate_review(p_rfq_id);
+  v_buyer uuid;
+  v_district text;
+BEGIN
+  SELECT customer.user_id INTO STRICT v_buyer FROM marketplace.customer_profiles customer
+   WHERE customer.id=v_request.customer_profile_id;
   IF v_request.response_deadline<=statement_timestamp() OR v_request.needed_on<v_today OR EXISTS (
     SELECT 1 FROM marketplace.wholesale_rfq_invitations invitation WHERE invitation.rfq_id=p_rfq_id
   ) THEN
@@ -116,7 +130,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION marketplace.list_wholesale_rfq_candidate_sellers(uuid) FROM PUBLIC,anonymous,authenticated;
+REVOKE ALL ON FUNCTION marketplace.require_wholesale_candidate_review(uuid),
+  marketplace.list_wholesale_rfq_candidate_sellers(uuid) FROM PUBLIC,anonymous,authenticated;
 GRANT EXECUTE ON FUNCTION marketplace.list_wholesale_rfq_candidate_sellers(uuid) TO authenticated;
 
 COMMIT;

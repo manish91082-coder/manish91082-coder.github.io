@@ -1,5 +1,11 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Operations records RFQ candidate evidence
+
+The existing Operations Orders workspace now opens a private RFQ review by reference, shows eligible preliminary candidates and saves separate quality, delivery-capacity and independence references. The [disposable review API](db/proposed/0076_wholesale_rfq_review_evidence.sql) rechecks the role, conflicts, deadline and candidate before any new write. It rejects changes to an existing request ID and lets the same authorized reviewer recover the exact receipt. The UI clears a previous RFQ form when its lookup changes or access is denied. A saved receipt records the operator's references. The underlying evidence and any invitation still require review and approval.
+
+Restored PostgreSQL/PostgREST passed rejection for revoked Operations access, conflicted historical access, stale candidates and new reviews after the deadline. Exact replay retained the original references and raised no new invitation. Eight desktop and mobile-emulated Chromium checks passed, including switching the lookup, retrying a lost response and clearing the view after access is denied. Both existing buyer–Finance pickup recovery paths also passed in the disposable restore.
+
 ### Wholesale quality terms and preliminary seller review
 
 New buyer inquiries record the product's exact SKU and the buyer's quality terms. These are included in the retry check and exposed on the scoped buyer and invited seller read paths. The Orders UI asks for product requirements only and uses text rendering. Six desktop/mobile Chromium checks passed across both scopes, including buyer retry, seller visibility and offline shell behavior.
