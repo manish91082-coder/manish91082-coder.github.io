@@ -3150,6 +3150,75 @@ def exercise_sandbox_pickup_operations_health(db, rpc, secret, http_port, fronte
 
 
 
+def exercise_cod_shift_close(db, rpc, secret, http_port, frontend):
+    partner,org,starts,ends = db.execute("""
+      SELECT profile.id,profile.organisation_id,
+             date_trunc('second',min(event.recorded_at))-interval '1 second',
+             date_trunc('second',max(event.recorded_at))+interval '1 second'
+      FROM marketplace.sandbox_cod_cash_events event
+      JOIN marketplace.partner_assignments assignment ON assignment.id=event.delivery_assignment_id
+      JOIN marketplace.partner_profiles profile ON profile.id=assignment.partner_profile_id
+      WHERE event.event_type='COLLECTED' AND event.currency='INR'
+      GROUP BY profile.id HAVING count(*)=4
+    """).fetchone()
+    operator,finance,unrelated = (uuid4() for _ in range(3))
+    db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s),(%s),(%s)',(operator,finance,unrelated))
+    db.execute("""INSERT INTO marketplace.organisation_members
+      (organisation_id,user_id,member_role,membership_status) VALUES (%s,%s,'PARTNER_OPERATOR','ACTIVE')""",(org,operator))
+    db.execute("INSERT INTO marketplace.platform_roles (user_id,platform_role) VALUES (%s,'FINANCE')",(finance,))
+    operator_token,finance_token,unrelated_token = (access_token(user,secret) for user in (operator,finance,unrelated))
+    base = {"p_partner_id":str(partner),"p_starts_at":starts.isoformat(),"p_ends_at":ends.isoformat()}
+    preview,close,lookup = ("preview_sandbox_cod_shift","close_sandbox_cod_shift","read_sandbox_cod_shift")
+    def event_snapshot():
+        return db.execute("""SELECT md5(string_agg(to_jsonb(event)::text,',' ORDER BY event_reference))
+          FROM marketplace.sandbox_cod_cash_events event""").fetchone()
+    evidence_before = event_snapshot()
+    assert rpc(preview,base,unrelated_token,expected_status=403)["code"] == "42501"
+    assert rpc(preview,base,finance_token,expected_status=403)["code"] == "42501"
+    assert rpc(preview,base,expected_status=401)["code"] == "42501"
+    assert rpc(preview,dict(base,p_ends_at=starts.isoformat()),operator_token,expected_status=400)["code"] == "22023"
+    summary = rpc(preview,base,operator_token)
+    assert summary == {"expected_minor":4800,"recorded_minor":3700,"receipt_count":4,"discrepant_receipts":2}
+    command = dict(base,p_shift_id=str(uuid4()),p_preview=summary,p_counted_minor=3850,p_reason="Synthetic cash count variance")
+    assert rpc(close,dict(command,p_reason=None),operator_token,expected_status=400)["message"] == "sandbox_cod_shift_reason_required"
+    assert rpc(close,dict(command,p_preview=dict(summary,receipt_count=3)),operator_token,
+               expected_status=500)["message"] == "sandbox_cod_shift_preview_changed"
+    if frontend:
+        script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/cod-shift-restore.cjs"
+        env = dict(os.environ,GRAMSETU_BROWSER_FRONTEND=frontend,
+                   GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
+                   GRAMSETU_COD_SHIFT_BROWSER_FIXTURE=json.dumps({"partner":str(partner),"starts":starts.isoformat(),
+                     "ends":ends.isoformat(),"operator":operator_token,"finance":finance_token}))
+        env.pop("PGRST_JWT_SECRET",None)
+        subprocess.run(["node",str(script)],env=env,check=True,timeout=90)
+        command["p_shift_id"] = str(db.execute(
+            "SELECT id FROM marketplace.sandbox_cod_shift_closes WHERE partner_id=%s",(partner,)).fetchone()[0])
+    assert rpc(close,command,operator_token) == command["p_shift_id"]
+    assert rpc(close,dict(command,p_counted_minor=3900),operator_token,
+               expected_status=400)["message"] == "sandbox_cod_shift_conflicting_replay"
+    assert rpc(close,dict(command,p_shift_id=str(uuid4())),operator_token,
+               expected_status=500)["message"] == "sandbox_cod_shift_overlap"
+    ref = {"p_shift_id":command["p_shift_id"]}
+    result = rpc(lookup,ref,finance_token)
+    assert (result["difference_minor"],result["review_required"],result["closed_by"]) == (-950,True,str(operator))
+    assert rpc(lookup,ref,operator_token) == result
+    assert rpc(lookup,ref,unrelated_token) is None
+    assert rpc(close,command,finance_token,expected_status=403)["code"] == "42501"
+    org_status, = db.execute("SELECT organisation_status FROM marketplace.organisations WHERE id=%s",(org,)).fetchone()
+    db.execute("UPDATE marketplace.organisations SET organisation_status='SUSPENDED' WHERE id=%s",(org,))
+    assert rpc(preview,base,operator_token,expected_status=403)["code"] == "42501"
+    assert rpc(close,command,operator_token,expected_status=403)["code"] == "42501"
+    assert rpc(lookup,ref,operator_token) is None
+    assert rpc(lookup,ref,finance_token) == result
+    db.execute("UPDATE marketplace.organisations SET organisation_status=%s WHERE id=%s",(org_status,org))
+    db.execute("""UPDATE marketplace.organisation_members SET membership_status='SUSPENDED'
+      WHERE user_id=%s""",(operator,))
+    assert rpc(close,command,operator_token,expected_status=403)["code"] == "42501"
+    assert rpc(lookup,ref,operator_token) is None
+    assert event_snapshot() == evidence_before
+    print("PASS: restored COD shift keeps the source receipts immutable, isolates partner and Finance access, and leaves the variance in review")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--http-port", type=int, required=True)
@@ -3205,6 +3274,7 @@ def main():
         city_booking = exercise_franchise_pickup_submission(db, rpc, secret)
         exercise_sandbox_pickup_finance(db, rpc, secret)
         exercise_sandbox_pickup_finance_review_events(db, rpc, secret, args.http_port, args.browser_frontend)
+        exercise_cod_shift_close(db, rpc, secret, args.http_port, args.browser_frontend)
         load_metrics = exercise_sandbox_pickup_operations_health(db, rpc, secret, args.http_port, args.browser_frontend)
         exercise_listing_draft(db, rpc, secret)
         exercise_return_custody_handoff(db, rpc, secret, args.http_port, args.browser_frontend)

@@ -5108,6 +5108,7 @@ def main():
         db.execute((DB_FILES / "proposed" / "0089_gaon_saathi_repair_support_handoff.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0090_gaon_saathi_rental_custody.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0091_gaon_saathi_rental_recovery.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0092_sandbox_cod_shift_close.sql").read_text(encoding="utf-8"))
         exercise_submitted_gaon_saathi_order_journey(db, connect)
         exercise_franchise_quote(db, connect)
         exercise_franchise_pickup_submission(db, connect)

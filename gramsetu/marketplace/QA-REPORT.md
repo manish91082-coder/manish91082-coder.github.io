@@ -1,5 +1,15 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Synthetic COD shift close
+
+On the existing Hindi Partner Tasks route, an assigned delivery operator previews the recorded INR receipts for an elapsed shift, checks the expected and recorded amounts and submits a separate physical count. A mismatch requires a reason and stays open for review. Finance can recover the saved close and responsible operator by its reference. The scope is receipt posting time. The separate per-payment review still covers collections without a receipt. Hosted workflow, resolution of a reviewed variance and approved COD restriction thresholds remain open.
+
+The restored PostgreSQL/PostgREST and mobile Chromium run verified a ₹48.00 expected total, ₹37.00 recorded receipts and ₹38.50 counted, with a ₹9.50 shortfall against expected receipts. Two concurrent exact requests saved one close, the browser recovered the reference after losing the response, and Finance recovered the same facts after reload. Altered replay, overlapping close, unassigned membership and suspended organisation were denied. The underlying receipt snapshot was unchanged.
+
+### Protected reviewer acceptance on 6efca49
+
+On 20 December 2026 UTC, the live staging queue showed the existing SUBMITTED entry on direct open and on both subsequent reloads in the same Cloud Chrome profile. Vercel's branch alias was matched to the exact deployment before and after the check. Neon Auth trusted domains and Data API CORS both allowed the alias. No review decision was made. Browser token expiry and recovery after expiry still need evidence, and the intermittent AUTH_REQUIRED history stays open. [Protected deployment](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/EQR2GzgZqRLxuvqyVbFjdT3n19zr)
+
 ### Gaon Saathi overdue handover
 
 If only the centre has recorded a handover check when the return deadline passes, the unit remains unavailable for another rental. The buyer sees that independent review is pending. Operations sees the single centre record and the missing customer check. Only an independent Operations account can confirm physical custody and cancel the reservation with an evidence reference. The original booking and the centre check remain in the record.

@@ -1,3 +1,4 @@
+import { codShiftFixtureEnabled, mountCodShiftFixture } from "./cod-shift-fixture.js";
 import { pickupOperationsFixtureEnabled, mountPickupOperationsFixture } from "./pickup-operations-fixture.js";
 import { pickupFinanceFixtureEnabled, mountPickupFinanceFixture } from "./pickup-finance-fixture.js";
 import { franchiseReturnWorkFixtureEnabled, mountFranchiseReturnWorkFixture } from "./franchise-return-work-fixture.js";
@@ -2364,6 +2365,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     }
     if (gaonLifecycleFixtureEnabled(role, sub)) out += '<section data-gs-gaon-lifecycle-fixture></section>';
     if (pickupOperationsFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-pickup-operations></section>';
+    if (codShiftFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-cod-shift></section>';
     if (pickupFinanceFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-pickup-finance></section>';
     if (franchiseReturnWorkFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-franchise-return-work></section>';
     if (franchiseOrdersFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-franchise-orders-fixture></section>';
@@ -2993,6 +2995,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var existingAssistedRequest = existing && existing.querySelector("[data-gs-assisted-request]");
     var existingGaonLifecycleFixture = existing && existing.querySelector("[data-gs-gaon-lifecycle-fixture]");
     var existingPickupOperations = existing && existing.querySelector("[data-gs-pickup-operations]");
+    var existingCodShift = existing && existing.querySelector("[data-gs-cod-shift]");
     var existingPickupFinance = existing && existing.querySelector("[data-gs-pickup-finance]");
     var existingFranchiseReturnWork = existing && existing.querySelector("[data-gs-franchise-return-work]");
     var existingFranchiseOrdersFixture = existing && existing.querySelector("[data-gs-franchise-orders-fixture]");
@@ -3067,6 +3070,8 @@ function renderRoleDemo(role,sub,district,region,recs) {
     if (preserveGaonLifecycle) gaonLifecycleFixture.replaceWith(existingGaonLifecycleFixture);
     var pickupOperations = host.querySelector("[data-gs-pickup-operations]");
     if (pickupOperations && existingPickupOperations) pickupOperations.replaceWith(existingPickupOperations);
+    var codShift = host.querySelector("[data-gs-cod-shift]");
+    if (codShift && existingCodShift) codShift.replaceWith(existingCodShift);
     var pickupFinance = host.querySelector("[data-gs-pickup-finance]");
     if (pickupFinance && existingPickupFinance) pickupFinance.replaceWith(existingPickupFinance);
     var franchiseReturnWork = host.querySelector("[data-gs-franchise-return-work]");
@@ -3094,6 +3099,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     if (gaonLifecycleFixture && !preserveGaonLifecycle) mountGaonLifecycleFixture(gaonLifecycleFixture, role);
     if (pickupOperations && !existingPickupOperations) mountPickupOperationsFixture(pickupOperations);
     if (pickupFinance && !existingPickupFinance) mountPickupFinanceFixture(pickupFinance);
+    if (codShift && !existingCodShift) mountCodShiftFixture(codShift, role);
     if (franchiseReturnWork && !preserveFranchiseReturnWork) {
       franchiseReturnWork.dataset.fixtureRole = role;
       mountFranchiseReturnWorkFixture(franchiseReturnWork, role);
