@@ -1,5 +1,13 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Gaon Saathi repair service outcome
+
+The [disposable service outcome API](db/proposed/0086_gaon_saathi_repair_completion.sql) records the assigned operator's work after the booked start and the customer's separate acceptance or issue. The Finance workspace shows the approved price and service outcome by booking reference. A missing payment integration leaves the ledger amount unset and hides customer issue text from Finance and the operator. The original quote stays fixed. Issue resolution, payment recording and reconciliation, changes after booking, rental and hosted acceptance remain open.
+
+Restored PostgREST checked premature reporting, unauthorized and withdrawn consent, buyer response after operator consent withdrawal, competing acceptance and issue replies, exact retry, and Finance role revocation. Chromium continued a separately seeded historical appointment through the operator report, buyer acceptance and reload, then showed the same reference in Finance and denied the buyer's access to that view. The new appointment in the same suite separately verifies booking and reload. No monetary or stock record changed.
+
+The preceding commit `a0874acf009c196b1da8ce041182363c6f4ded17` passed 312 Chromium and six WebKit checks in [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50638054662), and passed [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50638054641) and [Image Normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50638054642). Its [exact Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/31FRMq7qnhGzuSZHpVXTfKbkQTNB) was READY.
+
 ### Gaon Saathi repair booking
 
 The [disposable booking API](db/proposed/0085_gaon_saathi_repair_booking.sql) lists windows for the prepared site and date of the current accepted repair quote. The Hindi customer workspace asks separately for the centre, time and approved total. A confirmed appointment keeps fixed terms and a private reference. A conflicting or unavailable window creates no second booking and preserves the existing quote acceptance. Changes after booking, repair service execution, payment, reconciliation and hosted acceptance remain open.

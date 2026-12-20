@@ -34,6 +34,27 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
         <label><input name="bookingConfirmed" type="checkbox" required> मैंने केंद्र, समय और मंज़ूर पूरी रकम देख ली है।</label>
         <button class="gs-action primary" type="submit">मरम्मत का समय पक्का करें</button>
       </form>
+    </section>
+    <button type="button" class="gs-action" data-gs-repair-completion hidden>मरम्मत की स्थिति देखें</button>
+    <section data-gs-repair-result hidden>
+      <h5 tabindex="-1">मरम्मत की स्थिति</h5>
+      <p data-gs-repair-outcome-note></p>
+      <p data-gs-repair-work-summary></p>
+      <p data-gs-repair-issue-summary></p>
+      <form data-gs-repair-report hidden>
+        <label>किए गए काम का विवरण <textarea name="workSummary" maxlength="240" required></textarea></label>
+        <button class="gs-action primary" type="submit">काम पूरा होने की सूचना दर्ज करें</button>
+      </form>
+      <form data-gs-repair-response hidden>
+        <label>काम पर आपका जवाब
+          <select name="outcome" required>
+            <option value="">चुनें</option><option value="ACCEPTED">काम स्वीकार करें</option>
+            <option value="ISSUE_REPORTED">समस्या दर्ज करें</option>
+          </select>
+        </label>
+        <label data-gs-issue-field hidden>समस्या का विवरण <textarea name="issueSummary" maxlength="240"></textarea></label>
+        <button class="gs-action primary" type="submit">अपना जवाब दर्ज करें</button>
+      </form>
     </section>`;
   const heading = panel.querySelector("h4");
   const detail = panel.querySelector("[data-gs-repair-detail]");
@@ -45,6 +66,16 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
   const bookingHeading = bookingPanel.querySelector("h5");
   const receipt = bookingPanel.querySelector("[data-gs-repair-receipt]");
   const bookingForm = bookingPanel.querySelector("form");
+  const completionButton = panel.querySelector("[data-gs-repair-completion]");
+  const resultPanel = panel.querySelector("[data-gs-repair-result]");
+  const resultHeading = resultPanel.querySelector("h5");
+  const resultNote = resultPanel.querySelector("[data-gs-repair-outcome-note]");
+  const workSummary = resultPanel.querySelector("[data-gs-repair-work-summary]");
+  const issueSummary = resultPanel.querySelector("[data-gs-repair-issue-summary]");
+  const reportForm = resultPanel.querySelector("[data-gs-repair-report]");
+  const responseForm = resultPanel.querySelector("[data-gs-repair-response]");
+  const issueField = responseForm.querySelector("[data-gs-issue-field]");
+  let service = null;
   let request = null;
   let current = null;
   let attempt = null;
@@ -57,12 +88,28 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
     receipt.textContent = "";
   }
 
+  function clearService() {
+    service = null;
+    resultPanel.hidden = true;
+    resultNote.textContent = "";
+    workSummary.textContent = "";
+    issueSummary.textContent = "";
+    reportForm.hidden = true;
+    reportForm.reset();
+    responseForm.hidden = true;
+    responseForm.reset();
+    issueField.hidden = true;
+    responseForm.elements.issueSummary.required = false;
+  }
+
   function reset() {
     request = null;
     current = null;
     attempt = null;
     panel.hidden = true;
     slotsButton.hidden = true;
+    completionButton.hidden = true;
+    clearService();
     clearBooking();
     detail.textContent = "";
     rows.replaceChildren();
@@ -77,6 +124,8 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
   function render(response) {
     if (typeof response?.can_offer !== "boolean") throw new Error("Invalid repair response");
     current = response.quote;
+    completionButton.hidden = true;
+    clearService();
     clearBooking();
     slotsButton.hidden = true;
     rows.replaceChildren();
@@ -114,10 +163,11 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
       dd.textContent = value;
       rows.append(dt,dd);
     }
-    detail.textContent = current.accepted ? "इस भाव की मंज़ूरी दर्ज है। बुकिंग और भुगतान बाकी हैं।" :
+    detail.textContent = current.accepted ? "इस भाव की मंज़ूरी दर्ज है।" :
       "यह भाव समीक्षा के लिए है। बुकिंग और भुगतान शुरू नहीं हुए हैं।";
     acceptForm.hidden = isOperator || current.accepted || !current.can_accept;
     slotsButton.hidden = isOperator || !current.accepted;
+    completionButton.hidden = !current.accepted;
   }
 
   async function read(scope) {
@@ -201,8 +251,9 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
           (expectedBooking && (booking.id !== expectedBooking.id || booking.slot_id !== expectedBooking.slot))) {
         throw new Error("Invalid booking receipt");
       }
-      receipt.textContent = `${slotLabel(booking)} · ${money.format(booking.total_minor / 100)} · बुकिंग कोड ${booking.id}। भुगतान बाकी है।`;
-      detail.textContent = "मरम्मत का समय पक्का है। भुगतान बाकी है।";
+      if (service === null) clearService();
+      receipt.textContent = `${slotLabel(booking)} · ${money.format(booking.total_minor / 100)} · बुकिंग कोड ${booking.id}।`;
+      detail.textContent = "मरम्मत का समय पक्का है।";
     } else if (expectedBooking) {
       throw new Error("Booking receipt unavailable");
     } else if (response.slots.length) {
@@ -255,6 +306,105 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
       }
       if (!await showBooking(scope,quote,{id,slot})) return "";
       return "मरम्मत का समय पक्का हुआ। कोई भुगतान शुरू नहीं हुआ।";
+    });
+  });
+
+  async function showCompletion(scope, quote) {
+    clearService();
+    const response = await rpc("read_my_gaon_saathi_repair_completion",{p_request_id:scope.id});
+    if (!panel.isConnected || scope !== request || current !== quote) return false;
+    if (response === null) {
+      resultNote.textContent = "इस भाव पर अभी मरम्मत का समय पक्का नहीं है।";
+    } else {
+      if (response.quote_id !== quote.id) {
+        await read(scope);
+        return false;
+      }
+      if (!uuidPattern.test(response.booking_id) || response.total_minor !== quote.total_minor ||
+          ![null,"ACCEPTED","ISSUE_REPORTED"].includes(response.outcome) ||
+          typeof response.can_report !== "boolean" || typeof response.can_respond !== "boolean") {
+        throw new Error("Invalid repair service status");
+      }
+      service = response;
+      offerForm.hidden = true;
+      reportForm.hidden = !isOperator || !service.can_report;
+      responseForm.hidden = isOperator || !service.can_respond;
+      workSummary.textContent = service.work_summary ?? "";
+      issueSummary.textContent = service.issue_summary ?? "";
+      const status = service.outcome === "ACCEPTED" ? "ग्राहक ने काम स्वीकार किया।" :
+        service.outcome === "ISSUE_REPORTED" ? "समस्या दर्ज है। जाँच बाकी है।" :
+        service.work_summary ? "काम की सूचना दर्ज है। ग्राहक का जवाब बाकी है।" : "काम पूरा होने की सूचना बाकी है।";
+      resultNote.textContent = `${status} मंज़ूर कुल ${money.format(service.total_minor / 100)}। इस परीक्षण में भुगतान की सुविधा नहीं है।`;
+    }
+    resultPanel.hidden = false;
+    resultHeading.focus();
+    return true;
+  }
+
+  completionButton.addEventListener("click", () => {
+    const scope = request;
+    const quote = current;
+    if (!scope || !quote?.accepted) return;
+    run(async () => {
+      if (await showCompletion(scope,quote)) return "मरम्मत की स्थिति दिखाई गई।";
+      return request === scope ? "भाव बदल गया है। मौजूदा शर्तें फिर देखें।" : "";
+    });
+  });
+
+  reportForm.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!isOperator || !service?.can_report) return;
+    const summary = reportForm.elements.workSummary.value.trim();
+    if (!summary) return;
+    const scope = request;
+    const quote = current;
+    const booking = service.booking_id;
+    run(async () => {
+      try {
+        const issued = await rpc("report_gaon_saathi_repair_completed", {
+          p_request_id:scope.id,p_booking_id:booking,p_work_summary:summary
+        });
+        if (issued !== booking) throw new Error("Invalid service reference");
+      } catch (error) {
+        if (request !== scope) return "";
+        if ([401,403].includes(error.status)) reset();
+        if (error.code !== "55000") throw error;
+        return await showCompletion(scope,quote) ? "काम की स्थिति बदली है। फिर देखें।" : "";
+      }
+      return await showCompletion(scope,quote) ? "काम की सूचना दर्ज हुई।" : "";
+    });
+  });
+
+  responseForm.elements.outcome.addEventListener("change", () => {
+    const issue = responseForm.elements.outcome.value === "ISSUE_REPORTED";
+    issueField.hidden = !issue;
+    responseForm.elements.issueSummary.required = issue;
+    if (!issue) responseForm.elements.issueSummary.value = "";
+  });
+
+  responseForm.addEventListener("submit", event => {
+    event.preventDefault();
+    if (isOperator || !service?.can_respond) return;
+    const outcome = responseForm.elements.outcome.value;
+    const issue = responseForm.elements.issueSummary.value.trim();
+    if (outcome !== "ACCEPTED" && (outcome !== "ISSUE_REPORTED" || !issue)) return;
+    const scope = request;
+    const quote = current;
+    const booking = service.booking_id;
+    run(async () => {
+      try {
+        const issued = await rpc("record_my_gaon_saathi_repair_outcome",{
+          p_request_id:scope.id,p_booking_id:booking,p_reviewed_total_minor:quote.total_minor,
+          p_outcome:outcome,p_issue_summary:issue || null
+        });
+        if (issued !== booking) throw new Error("Invalid service outcome reference");
+      } catch (error) {
+        if (request !== scope) return "";
+        if ([401,403].includes(error.status)) reset();
+        if (error.code !== "55000") throw error;
+        return await showCompletion(scope,quote) ? "जवाब की स्थिति बदली है। फिर देखें।" : "";
+      }
+      return await showCompletion(scope,quote) ? "आपका जवाब दर्ज हुआ।" : "";
     });
   });
 

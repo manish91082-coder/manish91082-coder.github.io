@@ -327,6 +327,9 @@ def exercise_gaon_saathi_repair_quotes(db, rpc, secret, http_port, frontend):
         finally:
             db.execute(restore,field)
     assert rpc(accept,decision(third,30000),buyer_token) == third
+    finance_user, = db.execute("""SELECT user_id FROM marketplace.platform_roles
+      WHERE platform_role='FINANCE' AND revoked_at IS NULL LIMIT 1""").fetchone()
+    finance_token = access_token(finance_user,secret)
     expected_acceptances = 2
     booking_read = "read_my_gaon_saathi_repair_booking"
     book = "book_my_gaon_saathi_repair"
@@ -340,6 +343,42 @@ def exercise_gaon_saathi_repair_quotes(db, rpc, secret, http_port, frontend):
                    (slot_id,approval,site,service,day_offset,hour))
         return slot_id
 
+    def historical_booking(actor, token, days_ago):
+        request, quote, slot, booking = (str(uuid4()) for _ in range(4))
+        args = {"p_draft_id":request}
+        rpc("start_my_gaon_saathi_draft",{
+            **args,"p_approval_id":str(approval),"p_lgd_district_code":district,
+            "p_request_kind":"quote","p_item_code":"cycle-repair"
+        },token)
+        rpc("prepare_gaon_saathi_draft",{**args,"p_quantity":None},operator_token)
+        consent_id = rpc("consent_to_my_gaon_saathi_draft",{
+            **args,"p_reviewed_quantity":None,"p_reviewed_site_policy_version":policy,
+            "p_notice_version":"GRAMSETU-GAON-SAATHI-DRAFT-PRIVACY-1.0","p_customer_confirmed":True
+        },token)
+        # Restore a past appointment as synthetic seed without changing the clock or booking guards.
+        window = db.execute("""SELECT ((clock_timestamp() AT TIME ZONE 'Asia/Kolkata')::date-%s
+                                + time '10:00') AT TIME ZONE 'Asia/Kolkata'""",
+                            (days_ago,)).fetchone()[0]
+        db.execute("""INSERT INTO marketplace.gaon_saathi_repair_quotes
+          (id,request_id,operator_user_id,revision,total_minor,inspection_minor,service_on,valid_through,
+           work_details,revision_reason,created_at)
+          VALUES (%s,%s,%s,1,25000,5000,(%s AT TIME ZONE 'Asia/Kolkata')::date,
+                  (%s AT TIME ZONE 'Asia/Kolkata')::date,'Synthetic brake work','',%s - interval '1 day')""",
+                   (quote,request,operator,window,window,window))
+        db.execute("""INSERT INTO marketplace.gaon_saathi_repair_quote_acceptances (quote_id,buyer_user_id,accepted_at)
+          VALUES (%s,%s,%s - interval '12 hours')""",(quote,actor,window))
+        db.execute("""INSERT INTO marketplace.gaon_saathi_repair_slots
+          (id,approval_id,site_id,opens_at,closes_at,capacity,remaining)
+          VALUES (%s,%s,%s,%s,%s + interval '1 hour',1,0)""",(slot,approval,site,window,window))
+        db.execute("""INSERT INTO marketplace.gaon_saathi_repair_bookings
+          (id,request_id,quote_id,slot_id,site_name,opens_at,closes_at,booked_at)
+          SELECT %s,%s,%s,id,site_name,opens_at,closes_at,opens_at - interval '4 hours'
+          FROM marketplace.gaon_saathi_repair_slots WHERE id=%s""",(booking,request,quote,slot))
+        return request,booking,consent_id
+
+    closed_request,closed_booking,_ = historical_booking(buyer,buyer_token,2)
+    issue_request,issue_booking,issue_consent = historical_booking(other,other_token,3)
+
     browser_slot = seed_slot(10)
     second_browser_slot = seed_slot(13)
     wrong_day = seed_slot(10,day_offset=1)
@@ -351,6 +390,8 @@ def exercise_gaon_saathi_repair_quotes(db, rpc, secret, http_port, frontend):
                    GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
                    GRAMSETU_REPAIR_BROWSER_FIXTURE=json.dumps({
                        "request":request_id,"service":service,"valid":valid,
+                       "pastRequest":closed_request,"pastBooking":closed_booking,
+                       "financeToken":finance_token,
                        "buyer":{"id":str(buyer),"token":access_token(buyer,secret)},
                        "operator":{"id":str(operator),"token":access_token(operator,secret)}
                    }))
@@ -436,6 +477,93 @@ def exercise_gaon_saathi_repair_quotes(db, rpc, secret, http_port, frontend):
                        operator_token,expected_status=500)["message"] == "gaon_saathi_repair_already_booked"
         else:
             assert outcome["booking"] is None
+    completion = "read_my_gaon_saathi_repair_completion"
+    report = "report_gaon_saathi_repair_completed"
+    respond = "record_my_gaon_saathi_repair_outcome"
+    finance_read = "review_sandbox_repair_finance"
+
+    def report_args(request, booking):
+        return {"p_request_id":request,"p_booking_id":booking,"p_work_summary":"Synthetic brake adjustment verified"}
+
+    def buyer_response(request, booking, outcome, summary=None):
+        return {"p_request_id":request,"p_booking_id":booking,"p_reviewed_total_minor":25000,
+                "p_outcome":outcome,"p_issue_summary":summary}
+
+    winning_args = booking_attempts[winner][1]
+    assert rpc(report,report_args(winning_args["p_request_id"],outcomes[winner]),operator_token,
+               expected_status=500)["message"] == "gaon_saathi_repair_service_not_started"
+    contested = {"p_request_id":issue_request}
+    assert rpc(completion,contested,buyer_token,expected_status=403)["code"] == "42501"
+    assert rpc(respond,buyer_response(issue_request,issue_booking,"ACCEPTED"),other_token,
+               expected_status=500)["message"] == "gaon_saathi_repair_completion_required"
+    assert rpc(report,report_args(issue_request,issue_booking),other_token,expected_status=403)["code"] == "42501"
+    assert rpc(report,report_args(issue_request,closed_booking),operator_token,expected_status=500)["code"] == "55000"
+    db.execute("UPDATE marketplace.consent_records SET consent_state='WITHDRAWN' WHERE id=%s",(issue_consent,))
+    try:
+        assert rpc(report,report_args(issue_request,issue_booking),operator_token,expected_status=500)["message"] == \
+            "gaon_saathi_repair_consent_required"
+    finally:
+        db.execute("UPDATE marketplace.consent_records SET consent_state='GRANTED' WHERE id=%s",(issue_consent,))
+
+    issued = report_args(issue_request,issue_booking)
+    assert rpc(report,issued,operator_token) == issue_booking
+    assert rpc(report,issued,operator_token) == issue_booking
+    assert rpc(report,dict(issued,p_work_summary="Different work"),operator_token,
+               expected_status=500)["message"] == "gaon_saathi_repair_completion_already_recorded"
+    finance_lookup = {"p_booking_id":issue_booking}
+    assert rpc(finance_read,finance_lookup,other_token,expected_status=403)["code"] == "42501"
+    assert rpc(finance_read,finance_lookup,finance_token)["service_status"] == "AWAITING_CUSTOMER"
+    issue_response = buyer_response(issue_request,issue_booking,"ISSUE_REPORTED","Synthetic reported wobble")
+    assert rpc(respond,dict(issue_response,p_reviewed_total_minor=100),other_token,expected_status=400)["code"] == "22023"
+    assert rpc(respond,dict(issue_response,p_issue_summary=" "),other_token,expected_status=400)["code"] == "22023"
+    db.execute("UPDATE marketplace.consent_records SET consent_state='WITHDRAWN' WHERE id=%s",(issue_consent,))
+    try:
+        assert rpc(completion,contested,operator_token,expected_status=403)["code"] == "42501"
+        assert rpc(completion,contested,other_token)["can_respond"]
+        assert rpc(respond,issue_response,other_token) == issue_booking
+    finally:
+        db.execute("UPDATE marketplace.consent_records SET consent_state='GRANTED' WHERE id=%s",(issue_consent,))
+    assert rpc(respond,issue_response,other_token) == issue_booking
+    assert rpc(respond,buyer_response(issue_request,issue_booking,"ACCEPTED"),other_token,
+               expected_status=500)["message"] == "gaon_saathi_repair_outcome_already_recorded"
+    operator_view = rpc(completion,contested,operator_token)
+    assert operator_view["outcome"] == "ISSUE_REPORTED" and operator_view["issue_summary"] is None
+    assert rpc(completion,contested,other_token)["issue_summary"] == "Synthetic reported wobble"
+    finance = rpc(finance_read,finance_lookup,finance_token)
+    assert finance == {"booking_id":issue_booking,"currency":"INR","quoted_minor":25000,
+                       "service_status":"ISSUE_REVIEW_REQUIRED","reconciliation_status":"PAYMENT_INTEGRATION_REQUIRED",
+                       "ledger_net_minor":None}
+    if not frontend:
+        assert rpc(report,report_args(closed_request,closed_booking),operator_token) == closed_booking
+        assert rpc(respond,buyer_response(closed_request,closed_booking,"ACCEPTED"),buyer_token) == closed_booking
+    assert rpc(finance_read,{"p_booking_id":closed_booking},finance_token)["service_status"] == "CUSTOMER_ACCEPTED"
+    db.execute("""UPDATE marketplace.platform_roles SET revoked_at=clock_timestamp()
+        WHERE user_id=%s AND platform_role='FINANCE' AND revoked_at IS NULL""",(finance_user,))
+    try:
+        assert rpc(finance_read,finance_lookup,finance_token,expected_status=403)["code"] == "42501"
+    finally:
+        db.execute("""UPDATE marketplace.platform_roles SET revoked_at=NULL
+          WHERE user_id=%s AND platform_role='FINANCE'""",(finance_user,))
+
+    race_request,race_booking,_ = historical_booking(buyer,buyer_token,4)
+    assert rpc(report,report_args(race_request,race_booking),operator_token) == race_booking
+    answer_ready = Barrier(2)
+
+    def answer(outcome, summary):
+        answer_ready.wait(timeout=5)
+        return rpc(respond,buyer_response(race_request,race_booking,outcome,summary),buyer_token,
+                   expected_status=(200,500))
+
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        accepted = workers.submit(answer,"ACCEPTED",None)
+        disputed = workers.submit(answer,"ISSUE_REPORTED","Synthetic conflicting response")
+        answers = [accepted.result(timeout=15),disputed.result(timeout=15)]
+    assert answers.count(race_booking) == 1
+    assert next(item for item in answers if isinstance(item,dict))["message"] == \
+        "gaon_saathi_repair_outcome_already_recorded"
+    expected = "ACCEPTED" if answers[0] == race_booking else "ISSUE_REPORTED"
+    assert rpc(completion,{"p_request_id":race_request},buyer_token)["outcome"] == expected
+    print("PASS: restored repair completion separates operator work, buyer acceptance or issue, and payment reconciliation")
     assert db.execute(counts).fetchone() == before
     print("PASS: restored repair quotes and bookings use scoped consent, exact replay and exclusive capacity without payment or goods stock")
 

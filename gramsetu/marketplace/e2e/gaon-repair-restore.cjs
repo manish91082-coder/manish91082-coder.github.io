@@ -13,12 +13,14 @@ assert.equal(base.pathname, "/gramsetu/marketplace/");
 assert.equal(gateway.pathname, "/");
 const fixture = JSON.parse(process.env.GRAMSETU_REPAIR_BROWSER_FIXTURE);
 
-async function open(context, actor, role, routeName) {
+async function open(context, actor, role, routeName, requestId = fixture.request) {
   const page = await context.newPage();
   const allowed = role === "operator"
-    ? ["read_my_gaon_saathi_repair_quote","offer_gaon_saathi_repair_quote"]
+    ? ["read_my_gaon_saathi_repair_quote","offer_gaon_saathi_repair_quote",
+       "read_my_gaon_saathi_repair_completion","report_gaon_saathi_repair_completed"]
     : ["read_my_gaon_saathi_draft","read_my_gaon_saathi_repair_quote","accept_my_gaon_saathi_repair_quote",
-       "read_my_gaon_saathi_repair_booking","book_my_gaon_saathi_repair"];
+       "read_my_gaon_saathi_repair_booking","book_my_gaon_saathi_repair",
+       "read_my_gaon_saathi_repair_completion","record_my_gaon_saathi_repair_outcome"];
   await page.route("**/*", async route => {
     const url = new URL(route.request().url());
     if (url.origin !== base.origin) return route.abort();
@@ -28,7 +30,7 @@ async function open(context, actor, role, routeName) {
     if (endpoint === "session") return route.fulfill({json:{user_id:actor.id,role}});
     assert.ok(allowed.includes(endpoint));
     const args = route.request().postDataJSON();
-    assert.equal(args.p_request_id ?? args.p_draft_id,fixture.request);
+    assert.equal(args.p_request_id ?? args.p_draft_id,requestId);
     const response = await fetch(new URL("rpc/" + endpoint,gateway),{
       method:"POST",headers:{"Content-Profile":"marketplace","Content-Type":"application/json",Authorization:"Bearer "+actor.token},
       body:JSON.stringify(args),redirect:"error",signal:AbortSignal.timeout(10000)
@@ -90,6 +92,67 @@ async function main() {
     await repair.getByRole("button",{name:"मरम्मत का समय देखें"}).press("Enter");
     await expect(booking.locator("[data-gs-repair-receipt]")).toHaveText(reference);
     console.log("PASS: restored Chromium repair quote, revised consent, separate booking and reload through PostgREST");
+    const technician = await open(context,fixture.operator,"operator","/workspace/partner/tasks",fixture.pastRequest);
+    await technician.getByLabel("ग्राहक का मसौदा कोड").fill(fixture.pastRequest);
+    await technician.getByRole("button",{name:"मरम्मत का भाव खोलें"}).press("Enter");
+    await technician.getByRole("button",{name:"मरम्मत की स्थिति देखें"}).press("Enter");
+    const report = technician.locator("[data-gs-repair-result]");
+    await expect(report.getByRole("heading")).toBeFocused();
+    await report.getByLabel("किए गए काम का विवरण").fill("Synthetic brake adjustment verified");
+    await report.getByRole("button",{name:"काम पूरा होने की सूचना दर्ज करें"}).press("Enter");
+    await expect(technician.getByRole("status")).toContainText("काम की सूचना दर्ज हुई");
+    await expect(report.getByText("ग्राहक का जवाब बाकी है",{exact:false})).toBeVisible();
+
+    const recipient = await open(context,fixture.buyer,"customer","/workspace/customer/support",fixture.pastRequest);
+    async function showService() {
+      await recipient.getByLabel("अपना मसौदा कोड").fill(fixture.pastRequest);
+      await recipient.getByRole("button",{name:"अपना मसौदा खोलें"}).press("Enter");
+      await recipient.getByRole("button",{name:"मरम्मत की स्थिति देखें"}).press("Enter");
+    }
+    await showService();
+    const outcome = recipient.locator("[data-gs-repair-result]");
+    await expect(outcome.getByText("Synthetic brake adjustment verified")).toBeVisible();
+    await expect(outcome.getByText(/₹250.00/)).toBeVisible();
+    await expect(outcome.getByLabel("काम पर आपका जवाब")).toHaveValue("");
+    await outcome.getByLabel("काम पर आपका जवाब").selectOption("ISSUE_REPORTED");
+    await expect(outcome.getByLabel("समस्या का विवरण")).toBeVisible();
+    await outcome.getByLabel("काम पर आपका जवाब").selectOption("ACCEPTED");
+    await expect(outcome.getByLabel("समस्या का विवरण")).toBeHidden();
+    await outcome.getByRole("button",{name:"अपना जवाब दर्ज करें"}).press("Enter");
+    await expect(recipient.getByRole("status")).toContainText("आपका जवाब दर्ज हुआ");
+    await recipient.page().reload();
+    await showService();
+    await expect(outcome.getByText(/ग्राहक ने काम स्वीकार किया/)).toBeVisible();
+    await expect(outcome.getByRole("button",{name:"अपना जवाब दर्ज करें"})).toBeHidden();
+    console.log("PASS: restored Chromium reports a past repair, records buyer acceptance and reloads the outcome");
+    const finance = await context.newPage();
+    let financeToken = fixture.financeToken;
+    await finance.route("**/*",async route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== base.origin) return route.abort();
+      const prefix = base.pathname + "__pickup_finance_fixture__/";
+      if (!url.pathname.startsWith(prefix)) return route.continue();
+      const name = url.pathname.slice(prefix.length);
+      assert.ok(["list_sandbox_pickup_finance_review","review_sandbox_repair_finance"].includes(name));
+      const args = route.request().postDataJSON();
+      if (name === "review_sandbox_repair_finance") assert.equal(args.p_booking_id,fixture.pastBooking);
+      const response = await fetch(new URL("rpc/" + name,gateway),{
+        method:"POST",headers:{"Content-Profile":"marketplace","Content-Type":"application/json",Authorization:"Bearer "+financeToken},
+        body:JSON.stringify(args),redirect:"error",signal:AbortSignal.timeout(10000)
+      });
+      return route.fulfill({status:response.status,contentType:"application/json",body:await response.text()});
+    });
+    await finance.goto(new URL("?gs_pickup_finance=fixture#/workspace/ops/finance",base).href);
+    const review = finance.locator("[data-repair-finance-lookup]");
+    await review.getByLabel("मरम्मत बुकिंग कोड").fill(fixture.pastBooking);
+    const lookup = review.getByRole("button",{name:"मरम्मत का हिसाब देखें"});
+    await lookup.press("Enter");
+    await expect(review.getByText(/ग्राहक ने काम स्वीकार किया.*₹250.00.*मिलान बाकी है/)).toBeVisible();
+    financeToken = fixture.buyer.token;
+    await lookup.press("Enter");
+    await expect(review.getByText("इस हिसाब को देखने के लिए फ़ाइनेंस की अनुमति चाहिए।")).toBeVisible();
+    await expect(review.getByText(/₹250.00/)).toHaveCount(0);
+    console.log("PASS: restored Chromium verifies scoped repair Finance lookup without fictitious settlement");
   } finally {
     await browser.close();
   }

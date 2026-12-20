@@ -4,6 +4,10 @@ The v2.2 scope extends the specialist image and marketplace staging work into a 
 
 Reconciled baseline: draft [PR #47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) at `31e8070e4020a15d93f54d708ed1894b3b28f6c7`, main at `1839676b3c22fd730c07df63256f8748e64b4bed`. Exact-head [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874841) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874834) succeeded. [Vercel Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/7PndjpSXJVqKh9CTSkAKcs4WogCQ) was READY for that SHA. These checks establish the prior baseline. Subsequent changes require verification against the new build.
 
+### Gaon Saathi repair completion checkpoint
+
+A disposable booking now has an operator completion report and a separate buyer acceptance or issue. The assigned operator can report only after the booked start. The app retains the original written price and shows a private response after reload. Finance can look up the booking, see the quoted amount and service outcome, and see that payment integration remains pending. Issue resolution, post-booking quote changes, reconciliation against actual payment events, rental and hosted acceptance remain open. [QA evidence](marketplace/QA-REPORT.md#gaon-saathi-repair-service-outcome)
+
 ### Gaon Saathi repair booking checkpoint
 
 The existing customer support workspace lists repair windows for the accepted quote and original prepared site. The customer separately confirms the selected time and accepted total. The disposable database takes the last place atomically and records a private receipt. An unavailable appointment or failed insert preserves the accepted quote and leaves no new booking. Existing booked terms stay fixed pending a separate change flow. No payment, repair work, hosted operation or service close is activated. [QA evidence](marketplace/QA-REPORT.md#gaon-saathi-repair-booking)

@@ -32,7 +32,7 @@ export function mountAssistedIntakeFixture(host, role, districtCode, districtNam
   async function run(action) {
     if (pending) return;
     pending = true;
-    const enabledFields = controls.querySelectorAll("button:enabled, input:enabled, select:enabled");
+    const enabledFields = controls.querySelectorAll("button:enabled, input:enabled, select:enabled, textarea:enabled");
     enabledFields.forEach(field => { field.disabled = true; });
     status.textContent = "जाँच जारी है…";
     try {

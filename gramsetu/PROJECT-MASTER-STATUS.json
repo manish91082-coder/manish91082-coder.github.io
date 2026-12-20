@@ -1,6 +1,6 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.204",
+  "status_version": "0.5.205",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
     "active_milestone": "M8 synthetic read load baseline and rollback rehearsal; M7 authenticated operations pending; M6 staging acceptance pending; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
@@ -35,11 +35,12 @@
     },
     "gaon_saathi_repair_quotes": {
       "rules": [17, 53],
-      "status": "DISPOSABLE_REPAIR_BOOKING_WITH_SEPARATE_CONFIRMATION",
+      "status": "DISPOSABLE_REPAIR_BOOKING_AND_SERVICE_OUTCOME",
       "proposal": "gramsetu/marketplace/db/proposed/0084_gaon_saathi_repair_quotes.sql",
       "hosted_acceptance": false,
       "booking_proposal": "gramsetu/marketplace/db/proposed/0085_gaon_saathi_repair_booking.sql",
-      "next": "Repair service execution and close, changed terms after booking, reconciliation, and separate rental inspection and return workflow"
+      "completion_proposal": "gramsetu/marketplace/db/proposed/0086_gaon_saathi_repair_completion.sql",
+      "next": "Route reported issues to approved Support, add payment ledger integration under separate approval, and implement the separate rental inspection and return workflow"
     },
     "reviewer_refresh_keyboard_qa": {
       "environment": "loopback with synthetic Neon SDK",

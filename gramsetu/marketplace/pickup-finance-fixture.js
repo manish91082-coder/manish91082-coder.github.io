@@ -34,7 +34,13 @@ export function mountPickupFinanceFixture(panel) {
     </label>
     <button class="gs-action" type="button">हिसाब फिर देखें</button>
     <p role="status"></p>
-    <div data-pickup-finance-entries></div>`;
+    <div data-pickup-finance-entries></div>
+    <form data-repair-finance-lookup>
+      <h4>परीक्षण मरम्मत का हिसाब</h4>
+      <label>मरम्मत बुकिंग कोड <input name="booking" type="text" required maxlength="36"></label>
+      <button class="gs-action" type="submit">मरम्मत का हिसाब देखें</button>
+      <p aria-live="polite"></p>
+    </form>`;
   const status = panel.querySelector("[role=status]");
   const select = panel.querySelector("select");
   const refresh = panel.querySelector("button");
@@ -195,6 +201,48 @@ export function mountPickupFinanceFixture(panel) {
       }
     });
   }
+
+  const repairLookup = panel.querySelector("[data-repair-finance-lookup]");
+  const repairCode = repairLookup.elements.booking;
+  const repairResult = repairLookup.querySelector("p");
+  const repairState = {
+    BOOKED:"समय पक्का है",AWAITING_CUSTOMER:"ग्राहक का जवाब बाकी है",
+    CUSTOMER_ACCEPTED:"ग्राहक ने काम स्वीकार किया",ISSUE_REVIEW_REQUIRED:"समस्या की जाँच बाकी है"
+  };
+  let repairRequest = 0;
+
+  repairCode.addEventListener("input", () => {
+    repairRequest++;
+    repairResult.textContent = "";
+  });
+  repairLookup.addEventListener("submit", async event => {
+    event.preventDefault();
+    const current = ++repairRequest;
+    const code = repairCode.value.trim().toLowerCase();
+    if (!uuid.test(code)) {
+      repairResult.textContent = "मरम्मत का सही बुकिंग कोड डालें।";
+      return;
+    }
+    repairResult.textContent = "मरम्मत का रिकॉर्ड देखा जा रहा है।";
+    try {
+      const row = await rpc("review_sandbox_repair_finance",{p_booking_id:code});
+      if (!panel.isConnected || current !== repairRequest) return;
+      if (row === null) {
+        repairResult.textContent = "इस कोड का रिकॉर्ड नहीं मिला।";
+        return;
+      }
+      if (row.booking_id !== code || row.currency !== "INR" || !Number.isSafeInteger(row.quoted_minor) ||
+          row.quoted_minor < 0 || row.reconciliation_status !== "PAYMENT_INTEGRATION_REQUIRED" ||
+          row.ledger_net_minor !== null || !Object.hasOwn(repairState,row.service_status)) {
+        throw new Error("Invalid repair reconciliation data");
+      }
+      repairResult.textContent = `${repairState[row.service_status]}। मंज़ूर भाव ${formatAmount(row.quoted_minor)}। भुगतान का रिकॉर्ड उपलब्ध नहीं है। मिलान बाकी है।`;
+    } catch (error) {
+      if (!panel.isConnected || current !== repairRequest) return;
+      repairResult.textContent = error.status === 401 || error.status === 403
+        ? "इस हिसाब को देखने के लिए फ़ाइनेंस की अनुमति चाहिए।" : "मरम्मत का हिसाब नहीं खुला।";
+    }
+  });
 
   select.addEventListener("change", load);
   refresh.addEventListener("click", load);
