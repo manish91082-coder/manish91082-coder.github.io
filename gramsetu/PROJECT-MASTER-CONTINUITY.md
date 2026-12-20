@@ -521,6 +521,8 @@ The warm browser then reloaded the restored build offline, reviewed an unsent Hi
 
 ### M1 and M8 reviewer access and owner acceptance checkpoint
 
+A loopback Playwright test reproduced keyboard focus loss when refreshing the staging reviewer queue after a session mismatch. The refresh control now retains focus across queue renders and ignores repeat activation while the read is pending. The browser regression uses a fictitious reviewer and asserts one read, the correct queue and focus after Enter. Twelve targeted checks passed across desktop and mobile-emulated Chromium, including access denial, stale queue rejection and offline workspace reload.
+
 On protected Preview `dpl_Asc8WBpFn51oy4WQV7X2T2vMXb2y` for `1062715c4d191863a0f6d08effa635d5ccef9d73`, the owner signed in with the verified staging dummy VERIFIER. The first direct navigation showed `AUTH_REQUIRED`. Two subsequent full reloads of the reviewer route showed the live queue and the existing `SUBMITTED` Producer row. GramSetu confirmed sign-out. After a full reload, the session stayed signed out and the direct reviewer route denied access. No review action was taken. This records successful reload and session invalidation with an intermittent initial queue failure.
 
 The approved Neon staging Data API CORS change replaced only the expired `d6q6ih3qa` Preview origin with the exact `npcke3qd8` origin. Other settings remained intact. The existing Neon support report and isolated M6 hosted Data API error remain open. Continue M8 physical-device and Hindi acceptance, and the remaining authorized staging role and recovery rehearsals.

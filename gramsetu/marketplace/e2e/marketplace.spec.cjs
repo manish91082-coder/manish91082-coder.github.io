@@ -3156,8 +3156,11 @@ test("staging reviewer queue discards a different session and waits for refresh"
   await expect(queue.locator("[data-ops-record]")).toHaveCount(0);
 
   await page.evaluate(() => sessionStorage.removeItem("qa-out-of-sync-reviewer"));
-  await queue.getByRole("button", { name: "Queue refresh" }).click();
+  const refresh = queue.getByRole("button", { name: "Queue refresh" });
+  await refresh.focus();
+  await page.keyboard.press("Enter");
   await expect(queue.locator('[data-ops-record="current-reviewer-intake"]')).toBeVisible();
+  await expect(refresh).toBeFocused();
   await expect(queue.locator('[data-ops-record="other-reviewer-intake"]')).toHaveCount(0);
   expect(await afterRenderFrames()).toBe(settledReads + 1);
 });

@@ -2218,7 +2218,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var rows = Array.isArray(state.stagingReviewQueue) ? state.stagingReviewQueue : [];
     var html = '<section class="gs-card gs-staging-applications" data-testid="staging-review-queue" aria-live="polite">' +
       '<div class="gs-staging-applications-head"><div><p class="gs-kicker">NEON STAGING · ROLE-GATED REVIEW</p><h3>वास्तविक staging आवेदन कतार</h3><p class="gs-muted">यह panel केवल authenticated VERIFIER / OPERATIONS_ADMIN / SUPER_ADMIN role को RPC से उपलब्ध होगा। कोई public listing या seller activation नहीं होता।</p></div>' +
-      '<button type="button" class="gs-action" data-gs-staging-review-refresh>Queue refresh</button></div>';
+      '<button type="button" class="gs-action" data-gs-staging-review-refresh' + (state.stagingReviewLoading ? ' aria-disabled="true"' : '') + '>Queue refresh</button></div>';
     if (state.stagingReviewLoading) {
       html += '<div class="gs-staging-applications-empty" role="status">Neon की reviewer queue लोड हो रही है…</div>';
     } else if (state.stagingReviewError) {
@@ -3000,6 +3000,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var existingListingFixture = existing && existing.querySelector("[data-gs-listing-queue-fixture]");
     var assistedRequestFocus = existingAssistedRequest && existingAssistedRequest.contains(document.activeElement)
       ? document.activeElement : null;
+    var reviewerRefreshFocused = existing && document.activeElement === existing.querySelector("[data-gs-staging-review-refresh]");
     if (existing) existing.remove();
     Array.prototype.slice.call(content.children).forEach(function (node) {
       if (!node.classList.contains("workspace-banner") && !node.classList.contains("region-theme-card")) node.hidden = true;
@@ -3099,6 +3100,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     if (supportFixture && !existingSupportFixture) mountSupportTriageFixture(supportFixture);
     if (listingFixture && !preserveListing) mountListingQueueFixture(listingFixture);
     if (assistedRequestFocus && assistedRequestFocus.isConnected) assistedRequestFocus.focus({ preventScroll: true });
+    if (reviewerRefreshFocused) host.querySelector("[data-gs-staging-review-refresh]")?.focus({ preventScroll: true });
     initializeMpSelectors(host);
   }
   function renderPublicRegistration() {
@@ -3225,8 +3227,8 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var reviewerRefresh = event.target.closest("[data-gs-staging-review-refresh]");
     if (reviewerRefresh) {
       event.preventDefault();
-      reviewerRefresh.disabled = true;
-      state.stagingReviewLoaded = false;
+      if (state.stagingReviewLoading || reviewerRefresh.getAttribute("aria-disabled") === "true") return;
+      reviewerRefresh.setAttribute("aria-disabled", "true");
       loadStagingReviewQueue(true);
     }
   });
