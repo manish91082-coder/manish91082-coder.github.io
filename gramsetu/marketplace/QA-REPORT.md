@@ -6,6 +6,10 @@ The protected branch alias mapped to `a5625e2` when the user signed in to stagin
 
 The isolated M6 control plane reports active, the route points to its dedicated database, and the earlier HTTP 500 reproduced across the roster RPC and an ordinary authorized table read. Disposable PostgREST verifies the actual roster and transfer RPC contracts. A provider-side request trace is required to locate the hosted failure. No changes were applied to hosted data or settings.
 
+The restored Finance browser harness now tolerates repeated initial 401s from a boot remount while requiring the exact authenticated request sequence. Pinned disposable recovery passed locally, and GitHub Database QA `50602642898` passed after the correction.
+
+Full Browser QA `50602642906` found a taller desktop masthead. The persistent desktop shortcuts now share the existing navigation row. The rule #67 test and both existing layout budget tests passed in desktop and mobile-emulated Chromium after the correction.
+
 ---
 
 ## v2.2 authenticated reviewer Preview check

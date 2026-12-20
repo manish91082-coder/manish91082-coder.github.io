@@ -55,8 +55,16 @@ img,svg{max-width:100%}
 .main-nav a:hover,.main-nav a.active{background:#EDF4EE;color:var(--green)}
 .main-nav a.nav-food:hover{background:#FBF0E9;color:var(--food)}
 .main-nav a.nav-craft:hover{background:#F3EFF8;color:var(--craft)}
-.desktop-task-shortcuts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;padding:0 12px}
-.desktop-task-shortcuts a{display:inline-flex;align-items:center;gap:6px;padding:6px 8px;font-weight:700}
+.desktop-task-shortcuts{display:flex;align-items:center;flex-shrink:0;gap:4px;padding-inline:8px}
+.desktop-task-shortcuts a{display:inline-flex;align-items:center;gap:4px;padding:6px 5px;font-size:12px;font-weight:700;white-space:nowrap}
+@media(min-width:761px){
+ .nav-row{display:flex;align-items:center;justify-content:center}
+ .nav-row .main-nav{min-width:0;margin:0;padding-inline:8px}
+}
+@media(min-width:1100px){
+ .hero .home-task-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .hero .home-task-actions a{padding-inline:6px;text-align:center}
+}
 .desktop-task-shortcuts a[aria-current="page"],.mobile-bottom-nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:3px}
 .home-task-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .home-task-actions a{min-height:48px}

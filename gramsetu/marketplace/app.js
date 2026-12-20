@@ -74,8 +74,7 @@ function shell(content,path){
    <form class="header-search" id="top-search"><label class="sr-only" for="global-search">उत्पाद या जगह खोजें</label><input id="global-search" name="q" type="search" placeholder="क्या ढूँढना है? जैसे रतलामी सेव…"><button aria-label="खोजें">⌕</button></form>
    <div class="header-tools"><a class="tool-button cart-header-button" href="#/workspace/customer/cart" aria-label="कार्ट preview खोलें"><span aria-hidden="true">🛒</span><span class="tool-label">कार्ट</span><span class="gs-cart-header-count" id="gs-cart-count" aria-live="polite">${cartPreviewCount()}</span></a><button class="tool-button voice-button" id="voice-button" data-action="voice" aria-label="बोलकर खोजें">🎙️ <span class="tool-label">बोलकर खोजें</span></button><button class="tool-button" type="button" data-action="read-page" aria-label="पेज पढ़कर सुनाएँ">🔊 <span class="tool-label">सुनें</span></button><button class="tool-button" type="button" data-action="shortcuts" aria-label="कीबोर्ड शॉर्टकट">⌨️</button><a class="tool-button account-button" href="#/workspaces">👤 <span class="tool-label">मेरा कार्यक्षेत्र</span></a></div>
   </div>
-  ${renderTaskShortcuts(path,"desktop-task-shortcuts")}
-  <div class="nav-row"><nav class="main-nav" aria-label="मुख्य मेन्यू">
+  <div class="nav-row">${renderTaskShortcuts(path,"desktop-task-shortcuts")}<nav class="main-nav" aria-label="मुख्य मेन्यू">
    ${nav("","होम",path==="/"?"active":"")}
    ${nav("browse/village-origin","🌾 गाँव के उत्पाद",path==="/browse/village-origin"?"active":"")}
    ${nav("browse/local-food","🍲 खास स्वाद",path==="/browse/local-food"?"active nav-food":"nav-food")}
