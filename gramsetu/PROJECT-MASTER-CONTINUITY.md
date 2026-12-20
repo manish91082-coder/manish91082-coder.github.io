@@ -4,6 +4,10 @@ The v2.2 scope extends the specialist image and marketplace staging work into a 
 
 Reconciled baseline: draft [PR #47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) at `31e8070e4020a15d93f54d708ed1894b3b28f6c7`, main at `1839676b3c22fd730c07df63256f8748e64b4bed`. Exact-head [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874841) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874834) succeeded. [Vercel Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/7PndjpSXJVqKh9CTSkAKcs4WogCQ) was READY for that SHA. These checks establish the prior baseline. Subsequent changes require verification against the new build.
 
+### Independent first-release approval rehearsal
+
+Rule #116 has an offline checker that binds pilot areas, services, payment methods, limits and the original evidence references to the exact release candidate. The synthetic tests require independent Tech and Operations reviewers after hosted and field evidence for both directions. The packet only qualifies for manual review. Original reports and written approvals are pending. [Evidence](marketplace/QA-REPORT.md#independent-first-release-approval-rehearsal)
+
 ### Two-direction pilot availability rehearsal
 
 Rule #115 has a guest-facing exact-PIN test checking the appropriate city-franchise and Gaon Saathi supplies scope independently. It reuses site and staff checks, reviewed offers, stock and pickup slot capacity. Scope outside the selected area or without capacity reports unavailable and the catalogue stays open. This read does not authorize orders or reserve a pilot allocation. Atomic pilot controls and authorized live operations remain open. [Evidence](marketplace/QA-REPORT.md#two-direction-pilot-availability-rehearsal)

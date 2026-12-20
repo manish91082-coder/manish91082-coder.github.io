@@ -15,6 +15,25 @@ Use the SHA-matched protected Preview and isolated synthetic accounts supplied b
 
 Record only synthetic order references and redacted evidence. The city and village run remain open wherever a production-like step has no approved staging endpoint.
 
+### First release packet
+
+Keep the packet and trusted reviewer roster in the approved private release records. Independently verify the full commit SHA and protected Vercel deployment ID before checking the packet. Use stable person identifiers in the roster, mapped to the person's approved name and `TECH` or `OPERATIONS` role. Use one identifier per person across roles and environments.
+
+| Packet section | Required fields |
+| --- | --- |
+| `candidate` | `version`, `commit`, `deployment`, and `scope`. Each scope row contains `journey` (`CITY_FRANCHISE` or `GAON_SAATHI`), `pin`, `locality`, `service`, `payment_method` and integer `daily_limit`. |
+| `evidence` | Four rows, one `HOSTED_E2E` and one `FIELD_REHEARSAL` for each `journey`. Each includes `result` (`PASS`), `completed_at` with timezone, the original report `reference`, and `candidate_fingerprint`. |
+| `approvals` | Two written confirmations after the evidence dates. Each includes `role`, `reviewer_id`, `name`, `decision` (`APPROVED`), `approved_at` with timezone, the original `written_reference`, `candidate_fingerprint` and `evidence_fingerprint`. |
+
+Run the local checker from the repository root with the privately stored JSON files. The roster has the form `{"person-id":{"role":"TECH","name":"Approved reviewer name"}}` and includes the operations reviewer under their own ID.
+
+```bash
+python scripts/check_gramsetu_release_packet.py "$release_packet_path" "$approved_reviewer_roster_path" \
+  --expected-commit "$verified_commit_sha" --expected-deployment "$verified_preview_deployment"
+```
+
+The checker outputs the fingerprints used for matching. Capture the candidate fingerprint before collecting evidence, then give both reviewers the finished evidence fingerprint before they approve. Recheck original reports, written records and reviewer identity through the approved private process. The check confirms document consistency. First live release still requires the separate owner decision and other applicable approvals.
+
 Use the protected Marketplace Preview tied to the current candidate in [Project Master Status](../PROJECT-MASTER-STATUS.json). The coordinator verifies the deployment mapping and provides the link. Record the exact Preview hostname, deployment ID and commit SHA before beginning.
 
 Use only fictional, non-sensitive information in the frontend preview. Real approvals, orders, payments, stock and delivery remain outside this walkthrough.

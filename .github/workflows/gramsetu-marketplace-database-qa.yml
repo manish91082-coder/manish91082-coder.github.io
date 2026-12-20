@@ -24,6 +24,8 @@ on:
       - "scripts/test_gramsetu_stock_reservations.py"
       - "scripts/gramsetu_p0_schema.py"
       - "scripts/check_gramsetu_requirements.py"
+      - "scripts/check_gramsetu_release_packet.py"
+      - "scripts/test_gramsetu_release_packet.py"
       - "scripts/test_gramsetu_phase2_contracts.py"
       - "scripts/gramsetu_registration_fixture.py"
       - "scripts/verify_gramsetu_database_restore.py"
@@ -53,6 +55,9 @@ jobs:
 
       - name: Verify requirements and milestone coverage
         run: python3 scripts/check_gramsetu_requirements.py
+
+      - name: Rehearse independent release approval checks
+        run: python3 scripts/test_gramsetu_release_packet.py
 
       - name: Set up Python
         uses: actions/setup-python@v5

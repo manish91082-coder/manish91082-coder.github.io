@@ -1,5 +1,11 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Independent first-release approval rehearsal
+
+Rule #116 has an offline [release packet checker](../../scripts/check_gramsetu_release_packet.py) and [operator instructions](OWNER-ACCEPTANCE-CHECKLIST-v1.0.md#first-release-packet). The checker matches the release against the independently checked commit SHA and Preview deployment ID. It requires exact PIN, service, payment method and daily capacity and separate hosted and field reports for each direction. Tech and Operations approvals must refer to that candidate and its completed evidence, come from distinct people in the trusted roster, and have separate written records. Changed scope or evidence invalidates the earlier packet.
+
+Synthetic tests cover the complete packet, missing field reports and approvals, changed build and deployment, altered scope and evidence, untrusted roles, duplicate approvers, backdated approvals and malformed limits. A complete packet goes to manual review with `production_ready=false`. Original reports, signer authority, written release approval, hosted checks and field evidence still require actual verification.
+
 ### Two-direction pilot availability rehearsal
 
 Rule #115 has a [disposable public read check](db/proposed/0100_pilot_pickup_availability.sql) at `#/pilot-pickup`. The exact PIN is matched separately for city-franchise pickup and Gaon Saathi supplies. An active test scope, currently qualified staff and site, reviewed offer and stock, open slot and remaining reviewed daily capacity are required. The check reuses the reviewed city handoff and exact pickup quote and the existing Gaon Saathi approval and listed-offer checks. Its only public results are the requested PIN, the two readiness booleans and an explicit closed-order flag. Browsing remains open without login, including outside approved test PINs.
