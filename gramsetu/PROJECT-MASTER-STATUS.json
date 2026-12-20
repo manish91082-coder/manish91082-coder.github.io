@@ -29,7 +29,7 @@
       "disposable_schema_replay": {
         "path": "gramsetu/marketplace/db/checks/p0_checkout_replay_order.txt",
         "base_migrations": 10,
-        "proposals": 31,
+        "proposals": 32,
         "status": "EMPTY_POSTGRESQL_17_REPLAY_WITH_SCOPED_BUYER_AND_INTAKE_SMOKE",
         "fixture_guards_preserved": true
       },

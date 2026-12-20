@@ -39,3 +39,4 @@ proposed/0094_franchise_p0_intake_documents.sql
 proposed/0095_franchise_p0_workspaces.sql
 proposed/0054_franchise_sandbox_pickup_returns.sql
 proposed/0055_franchise_sandbox_return_work_queue.sql
+proposed/0065_public_catalogue_current_price.sql

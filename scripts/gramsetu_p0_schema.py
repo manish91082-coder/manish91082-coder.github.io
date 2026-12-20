@@ -64,6 +64,7 @@ def replay_p0_checkout_schema(db):
         db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s),(%s)', (buyer, other, applicant))
         db.execute("SET LOCAL ROLE anonymous")
         assert db.execute("SELECT marketplace.list_franchise_p0_catalogue()").fetchone() == ([],)
+        assert db.execute("SELECT count(*) FROM marketplace.public_catalogue").fetchone() == (0,)
 
         db.execute("SET LOCAL ROLE authenticated")
         db.execute("SELECT set_config('request.jwt.claim.sub',%s,true)", (str(buyer),))

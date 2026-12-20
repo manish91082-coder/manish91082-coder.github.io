@@ -18,7 +18,7 @@ Protected hosted checkout remains open. The audited staging API has registration
 
 ### P0 fresh schema rehearsal
 
-The [ordered P0 candidate](marketplace/db/checks/p0_checkout_replay_order.txt) replays 10 base migrations and 31 dependent proposals into a fresh socket-only PostgreSQL 17 database. The normal Database QA rehearses this sequence before restoring the broader synthetic marketplace. The focused replay checks the exact schema/permission contract and rolls back actor-scoped buyer and seller intake smoke tests to an empty database. The listed proposals retain their disposable guards. Hosted compatibility still needs a separately reviewed target and migration set. [QA evidence](marketplace/QA-REPORT.md#p0-fresh-schema-rehearsal)
+The [ordered P0 candidate](marketplace/db/checks/p0_checkout_replay_order.txt) replays 10 base migrations and 32 dependent proposals into a fresh socket-only PostgreSQL 17 database. The normal Database QA rehearses this sequence before restoring the broader synthetic marketplace. The focused replay checks the exact schema/permission contract and rolls back actor-scoped buyer and seller intake smoke tests to an empty database. The listed proposals retain their disposable guards. Hosted compatibility still needs a separately reviewed target and migration set. [QA evidence](marketplace/QA-REPORT.md#p0-fresh-schema-rehearsal)
 
 ### P0 hosted checkout schema gate
 
