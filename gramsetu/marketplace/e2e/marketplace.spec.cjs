@@ -659,7 +659,16 @@ test("loopback screen pilot compares the Easy Mode link and rolls back without c
   const shortcuts = page.getByRole("navigation", {name:"मुख्य काम",exact:true});
   const cart = page.getByTestId("customer-cart");
   const savedLine = cart.locator('[data-cart-line][data-product-id="MP-0001"]');
-  const homeCommerce = () => page.locator(".home-product-discovery").innerText();
+  const catalogue = page.locator(".home-product-discovery");
+  async function homeCommerce() {
+    const cards = catalogue.locator(".product-card .product-info");
+    await expect(cards).toHaveCount(6);
+    return {
+      products: await cards.allTextContents(),
+      scope: await catalogue.locator(".section-intro").innerText(),
+      availability: await catalogue.locator(".notice-panel").innerText()
+    };
+  }
   const homeLinks = () => page.getByRole("navigation", {name:"होम के बड़े काम"}).getByRole("link")
     .evaluateAll(links => links.map(link => [link.textContent, link.getAttribute("href")]));
 
@@ -685,7 +694,7 @@ test("loopback screen pilot compares the Easy Mode link and rolls back without c
   const pilotHeight = (await easyLink.boundingBox()).height;
   expect(pilotHeight).toBeGreaterThan(baselineHeight);
   expect(pilotHeight).toBeGreaterThanOrEqual(44);
-  expect(await homeCommerce()).toBe(products);
+  expect(await homeCommerce()).toEqual(products);
   expect(await homeLinks()).toEqual(actions);
   await expect(shortcuts.getByRole("link")).toHaveCount(4);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
@@ -702,12 +711,14 @@ test("loopback screen pilot compares the Easy Mode link and rolls back without c
 
   await shortcuts.getByRole("link", {name:"शुरुआत",exact:true}).click();
   await page.reload();
+  await expect(page.locator(".home-product-discovery .product-card").first()).toBeVisible();
+  await expect(stop).toBeVisible();
   await stop.press("Enter");
   await expect(page).toHaveURL(url => !url.searchParams.has("gs_home_screen_pilot") && url.hash === "#/");
   await expect(stop).toHaveCount(0);
   await expect(easyLink).toHaveClass("hero-easy-link");
   expect(await homeLinks()).toEqual(actions);
-  expect(await homeCommerce()).toBe(products);
+  expect(await homeCommerce()).toEqual(products);
   await shortcuts.getByRole("link", {name:"मेरा थैला",exact:true}).click();
   await expect(savedLine.locator(".gs-cart-status-grid")).toHaveText(amounts, {useInnerText:true});
 });

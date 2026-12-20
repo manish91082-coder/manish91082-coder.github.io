@@ -24,6 +24,8 @@ Rule #111 has a loopback-only comparison at `?gs_home_screen_pilot=fixture#/`. I
 
 The Chromium regression compares a 1,365 px desktop and a 320 px mobile viewport. It checks one larger keyboard-operable link, the same four home actions and shortcuts, catalogue content and search, the same cart prices and checkout gates, and rollback after reload. Automated navigation establishes functional parity. Human understanding and observed wrong clicks remain open.
 
+The desktop rollback keypress needed one retry in Browser QA run 50682035141. The source test waits for the reloaded catalogue before operating the exit link. Catalogue parity compares product information and availability warnings. Asynchronous image loading and its separate review state have dedicated tests.
+
 For a staffed comparison, give each consenting participant both versions in alternating order. Ask them to open Easy Mode, find the same product, explain if it can be purchased and locate help. Record per version whether they completed each task, understood the status or needed help, and the number of wrong destinations. Retain aggregated results only. The team reviews those results and any accessibility regressions before approving a wider rollout. The standard design stays the default while the comparison is under review.
 
 ### Explicit offer review
