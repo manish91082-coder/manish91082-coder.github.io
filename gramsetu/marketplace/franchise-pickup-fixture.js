@@ -39,6 +39,7 @@ export function mountFranchisePickupFixture(panel) {
     <p>स्थानीय परीक्षण। इससे कोई भुगतान नहीं होगा।</p>
     <p role="status"></p>
     <form data-quantity hidden>
+      <label>स्वीकृत लिस्टिंग का कोड (वैकल्पिक) <input name="handoff" maxlength="36"></label>
       <label>कितने चाहिए <input name="quantity" type="number" min="1" step="1" value="1" required></label>
       <button class="gs-action" type="submit">केंद्र और समय देखें</button>
     </form>
@@ -62,6 +63,7 @@ export function mountFranchisePickupFixture(panel) {
   const details = review.querySelector("dl");
   const confirm = review.querySelector("form");
   let listed = [];
+  let handoff = "";
   let reviewed = null;
   let pending = false;
 
@@ -74,6 +76,7 @@ export function mountFranchisePickupFixture(panel) {
 
   function clearOptions() {
     listed = [];
+    handoff = "";
     select.replaceChildren();
     options.hidden = true;
     clearReview();
@@ -96,19 +99,24 @@ export function mountFranchisePickupFixture(panel) {
   }
 
   quantity.elements.quantity.addEventListener("input", clearOptions);
+  quantity.elements.handoff.addEventListener("input", clearOptions);
   quantity.addEventListener("submit", event => {
     event.preventDefault();
     const count = quantity.elements.quantity.valueAsNumber;
+    const code = quantity.elements.handoff.value.trim().toLowerCase();
     if (!Number.isInteger(count) || count < 1) return;
     run(async () => {
       clearOptions();
-      const choices = await rpc("list_my_franchise_sandbox_pickup_options", {p_quantity: count});
+      if (code && !uuid.test(code)) return "स्वीकृत लिस्टिंग का सही कोड डालें।";
+      const choices = code ? await rpc("list_my_reviewed_franchise_pickups",{p_handoff_id:code,p_quantity:count}) :
+        await rpc("list_my_franchise_sandbox_pickup_options",{p_quantity:count});
       if (!panel.isConnected) return "";
       if (!Array.isArray(choices) || choices.length > 20 || choices.some(quote => !validQuote(quote,count))) {
         throw new Error("Invalid pickup options");
       }
       if (!choices.length) return "अभी कोई केंद्र और समय उपलब्ध नहीं है।";
       listed = choices;
+      handoff = code;
       select.add(new Option("विकल्प चुनें", ""));
       choices.forEach((quote, index) => select.add(new Option(
         `${quote.product_name} · ${quote.pickup_site_name} · ${windowText(quote)}`, String(index))));
@@ -124,10 +132,12 @@ export function mountFranchisePickupFixture(panel) {
     if (!choice) return;
     run(async () => {
       clearReview();
-      const quote = await rpc("read_my_franchise_sandbox_pickup_quote", {
-        p_listing_id: choice.listing_id, p_pickup_approval_id: choice.pickup_approval_id,
-        p_slot_id: choice.pickup_slot_id, p_quantity: choice.quantity
-      });
+      const quote = await (handoff ? rpc("read_my_reviewed_franchise_pickup",{
+        p_handoff_id:handoff,p_slot_id:choice.pickup_slot_id,p_quantity:choice.quantity
+      }) : rpc("read_my_franchise_sandbox_pickup_quote",{
+        p_listing_id:choice.listing_id,p_pickup_approval_id:choice.pickup_approval_id,
+        p_slot_id:choice.pickup_slot_id,p_quantity:choice.quantity
+      }));
       if (!panel.isConnected) return "";
       if (!validQuote(quote, choice.quantity) ||
           ["listing_id","pickup_approval_id","pickup_slot_id"].some(key => quote[key] !== choice[key])) {
@@ -146,7 +156,7 @@ export function mountFranchisePickupFixture(panel) {
         definition.textContent = value;
         details.append(term, definition);
       }
-      reviewed = { quote, request: crypto.randomUUID() };
+      reviewed = { quote, request: crypto.randomUUID(), handoff };
       review.hidden = false;
       review.querySelector("h4").focus();
       return "केंद्र, समय और कुल रकम की पुष्टि करें।";
@@ -159,7 +169,8 @@ export function mountFranchisePickupFixture(panel) {
     if (!current || !confirm.elements.accepted.checked) return;
     run(async () => {
       try {
-        const order = await rpc("submit_my_franchise_sandbox_pickup", {
+        const order = await rpc(current.handoff ? "submit_my_reviewed_franchise_pickup" : "submit_my_franchise_sandbox_pickup", {
+          ...(current.handoff && {p_handoff_id:current.handoff}),
           p_request_id: current.request, p_pickup_approval_id: current.quote.pickup_approval_id,
           p_reviewed_quote: current.quote, p_confirmed: true
         });

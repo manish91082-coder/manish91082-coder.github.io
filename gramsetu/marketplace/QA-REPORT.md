@@ -1,5 +1,13 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Reviewed listing to city franchise pickup
+
+The [disposable handoff](db/proposed/0087_franchise_reviewed_listing_handoff.sql) gives an independent Operations approver an explicit reviewed-SKU confirmation in the existing verification workspace. It binds the current seller draft revision to its existing canonical offer, SKU, specification, producer site and franchise pickup centre. The existing customer cart rechecks the link before reviewing terms and again before reserving stock and capacity. The order retains the review reference without exposing the private draft evidence to the buyer. New SKU publication, a replacement destination for a linked booking, fulfilment and returns for this linked order, and hosted acceptance remain open.
+
+Restored PostgREST checked explicit independent approval, mismatched offer and centre, changed pack quantity and specification, and stale draft revision. Chromium at a mobile viewport retrieved the approved reference through verification and used it in the city cart to review terms and confirm the order. The restored database verified that it held one slot and one unit of the exact canonical stock, retained the draft lineage, and replayed the same order after a new draft revision. Payment and outbound event counts stayed unchanged.
+
+The preceding commit `7c077ae8b7d35955561d30eafcf60f5b13fb7646` passed 312 Chromium and six WebKit checks in [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50640024135), and passed [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50640024167) and [Image Normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50640024123). Its [exact Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/83sYkJSWuKudRNZyUqSRp6ypGeQJ) was READY.
+
 ### Gaon Saathi repair service outcome
 
 The [disposable service outcome API](db/proposed/0086_gaon_saathi_repair_completion.sql) records the assigned operator's work after the booked start and the customer's separate acceptance or issue. The Finance workspace shows the approved price and service outcome by booking reference. A missing payment integration leaves the ledger amount unset and hides customer issue text from Finance and the operator. The original quote stays fixed. Issue resolution, payment recording and reconciliation, changes after booking, rental and hosted acceptance remain open.

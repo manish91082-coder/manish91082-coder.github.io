@@ -19,7 +19,7 @@ import time
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import psycopg
 
@@ -1519,6 +1519,130 @@ def exercise_franchise_pickup_submission(db, rpc, secret):
     return order_id,approval,listing,lot,alternative,buyer_token,unrelated,counts
 
 
+
+def exercise_reviewed_franchise_handoff(db, rpc, secret, fixture, http_port, frontend):
+    _,approval,listing,lot,_,buyer_token,unrelated,counts = fixture
+    seller,sku,family,site = db.execute("""
+       SELECT listing.organisation_id,sku.id,sku.catalogue_family_id,pickup.pickup_location_id
+         FROM marketplace.seller_listings listing
+         JOIN marketplace.product_skus sku ON sku.id=listing.product_sku_id
+         JOIN marketplace.partner_pickup_site_approvals pickup ON pickup.id=%s WHERE listing.id=%s
+    """,(approval,listing)).fetchone()
+    if family is None:
+        family, = db.execute("""INSERT INTO marketplace.catalogue_families
+          (family_name,category_code,category_group,record_class)
+          VALUES ('Synthetic reviewed franchise item','synthetic','handicraft','OWNER_SUPPLIED_PROFILE') RETURNING id""").fetchone()
+        db.execute("UPDATE marketplace.product_skus SET catalogue_family_id=%s WHERE id=%s",(family,sku))
+    author,reviewer,operator = (uuid4() for _ in range(3))
+    db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s),(%s)',(author,reviewer,operator))
+    db.execute("""INSERT INTO marketplace.organisation_members (organisation_id,user_id,member_role,membership_status)
+                 VALUES (%s,%s,'SELLER_OPERATOR','ACTIVE')""",(seller,author))
+    location, = db.execute("""INSERT INTO marketplace.inventory_locations
+      (organisation_id,location_name,district,location_status)
+      VALUES (%s,'Synthetic maker stock site','Ujjain','ACTIVE') RETURNING id""",(seller,)).fetchone()
+    db.execute("""INSERT INTO marketplace.listing_draft_site_access (location_id,user_id,capability)
+                 VALUES (%s,%s,'AUTHOR'),(%s,%s,'REVIEWER')""",(location,author,location,reviewer))
+    db.execute("""INSERT INTO marketplace.platform_roles (user_id,platform_role)
+                 VALUES (%s,'VERIFIER'),(%s,'OPERATIONS_ADMIN'),(%s,'OPERATIONS_ADMIN')""",
+               (reviewer,reviewer,operator))
+    author_token,reviewer_token,operator_token = (access_token(actor,secret) for actor in (author,reviewer,operator))
+    draft = str(uuid4())
+    save = "save_listing_draft_revision"
+    submitted = {"p_draft":draft,"p_location":str(location),"p_family":str(family),"p_expected_revision":0,
+                 "p_specifications":"Synthetic reviewed item","p_evidence_reference":"PRIVATE-REVIEWED-FRANCHISE",
+                 "p_submit":True}
+    rpc(save,submitted,author_token)
+    approve = "approve_franchise_reviewed_listing"
+    activation = {"p_draft_id":draft,"p_revision":1,"p_listing_id":str(listing),"p_reviewed_sku_id":str(sku),"p_pickup_approval_id":str(approval),"p_confirmed":True}
+    assert rpc(approve,dict(activation,p_confirmed=False),operator_token,expected_status=400)["code"] == "22023"
+    assert rpc(approve,activation,operator_token,expected_status=500)["message"] == "franchise_listing_review_required"
+    rpc("review_listing_draft_revision",{"p_draft":draft,"p_revision":1,"p_decision":"REVIEWED",
+                                       "p_note":"Synthetic private review note"},reviewer_token)
+    assert rpc(approve,activation,reviewer_token,expected_status=403)["message"] == \
+        "franchise_listing_independent_approval_required"
+    assert rpc(approve,dict(activation,p_listing_id=str(uuid4())),operator_token,expected_status=500)["message"] == \
+        "franchise_listing_canonical_match_required"
+
+    slot, = db.execute("""INSERT INTO marketplace.assisted_pickup_slots
+      (pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
+      VALUES (%s,clock_timestamp()-interval '4 seconds',clock_timestamp()+interval '4 minutes',1,1)
+      RETURNING id""",(site,)).fetchone()
+    before = db.execute(counts,(lot,slot)).fetchone()
+    handoff = rpc(approve,activation,operator_token)
+    assert rpc(approve,activation,operator_token) == handoff
+    assert db.execute(counts,(lot,slot)).fetchone() == before
+    options = "list_my_reviewed_franchise_pickups"
+    list_args = {"p_handoff_id":handoff,"p_quantity":1}
+    assert rpc(options,list_args,unrelated,expected_status=403)["code"] == "42501"
+    quotes = rpc(options,list_args,buyer_token)
+    selected, = (quote for quote in quotes if quote["pickup_slot_id"] == str(slot))
+    assert selected["product_sku_id"] == str(sku) and selected["listing_id"] == str(listing)
+    assert "PRIVATE-REVIEWED-FRANCHISE" not in str(selected) and "Synthetic private review note" not in str(selected)
+    # An edited approved specification still requires a new handoff.
+    original, = db.execute("SELECT storage_instructions FROM marketplace.product_specifications WHERE product_sku_id=%s",
+                           (sku,)).fetchone()
+    db.execute("UPDATE marketplace.product_specifications SET storage_instructions=%s WHERE product_sku_id=%s",
+               ("Synthetic changed storage",sku))
+    try:
+        assert rpc(options,list_args,buyer_token,expected_status=500)["message"] == "franchise_listing_handoff_unavailable"
+    finally:
+        db.execute("UPDATE marketplace.product_specifications SET storage_instructions=%s WHERE product_sku_id=%s",
+                   (original,sku))
+    pack_size, = db.execute("SELECT net_quantity FROM marketplace.product_skus WHERE id=%s",(sku,)).fetchone()
+    db.execute("UPDATE marketplace.product_skus SET net_quantity=COALESCE(net_quantity,0)+1 WHERE id=%s",(sku,))
+    try:
+        scoped_review = {**list_args,"p_slot_id":str(slot)}
+        assert rpc("read_my_reviewed_franchise_pickup",scoped_review,buyer_token,
+                   expected_status=500)["message"] == "franchise_listing_handoff_unavailable"
+    finally:
+        db.execute("UPDATE marketplace.product_skus SET net_quantity=%s WHERE id=%s",(pack_size,sku))
+    submit = "submit_my_reviewed_franchise_pickup"
+    quote = {key:float(value) if isinstance(value,Decimal) else value for key,value in selected.items()}
+    confirmation = {"p_handoff_id":handoff,"p_request_id":str(uuid4()),"p_pickup_approval_id":str(approval),
+                    "p_reviewed_quote":quote,"p_confirmed":True}
+    assert rpc(submit,dict(confirmation,p_pickup_approval_id=str(uuid4())),buyer_token,
+               expected_status=400)["message"] == "franchise_listing_handoff_mismatch"
+    assert rpc(submit,dict(confirmation,p_confirmed=False),buyer_token,expected_status=400)["code"] == "22023"
+    if frontend:
+        buyer_id, = db.execute("""SELECT profile.user_id FROM marketplace.customer_profiles profile
+            JOIN marketplace.franchise_sandbox_pickup_submissions submission ON submission.customer_profile_id=profile.id
+            WHERE submission.order_id=%s""",(fixture[0],)).fetchone()
+        env = dict(os.environ,GRAMSETU_BROWSER_FRONTEND=frontend,
+                   GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
+                   GRAMSETU_FRANCHISE_HANDOFF_FIXTURE=json.dumps({
+                     "approval":activation,"handoff":handoff,"buyerId":str(buyer_id),"buyerToken":buyer_token,
+                     "operatorToken":operator_token,"slot":str(slot),"slotIndex":quotes.index(selected),
+                     "pickupSite":selected["pickup_site_name"],
+                     "item":selected["product_name"],"quantity":1,"grandTotal":float(selected["grand_total"])
+                   }))
+        env.pop("PGRST_JWT_SECRET", None)
+        script = Path(__file__).resolve().parents[1] / "gramsetu" / "marketplace" / "e2e" / "franchise-handoff-restore.cjs"
+        subprocess.run(["node",str(script)],env=env,check=True,timeout=90)
+        order,request = db.execute("""SELECT trace.order_id,submission.request_id
+          FROM marketplace.franchise_reviewed_listing_orders trace
+          JOIN marketplace.franchise_sandbox_pickup_submissions submission ON submission.order_id=trace.order_id
+          WHERE trace.handoff_id=%s""",(handoff,)).fetchone()
+        order,confirmation["p_request_id"] = str(order),str(request)
+    else:
+        order = rpc(submit,confirmation,buyer_token)
+
+    row = db.execute("""SELECT line.product_sku_id,line.seller_listing_id,hold.slot_id,trace.handoff_id,stock.inventory_lot_id
+      FROM marketplace.order_lines line
+      JOIN marketplace.stock_reservations stock ON stock.order_line_id=line.id
+      JOIN marketplace.assisted_pickup_slot_holds hold ON hold.stock_reservation_id=stock.id
+      JOIN marketplace.franchise_reviewed_listing_orders trace ON trace.order_id=line.order_id WHERE line.order_id=%s""",
+      (order,)).fetchone()
+    assert row == (sku,listing,slot,UUID(handoff),lot)
+    assert db.execute(counts,(lot,slot)).fetchone() == (before[0]+1,before[1],before[2],before[3]-1,0)
+    rpc(save,dict(submitted,p_expected_revision=1,p_specifications="Synthetic newer draft",p_submit=False),author_token)
+    assert rpc(options,list_args,buyer_token,expected_status=500)["message"] == "franchise_listing_handoff_unavailable"
+    assert rpc(submit,dict(confirmation,p_request_id=str(uuid4())),buyer_token,expected_status=500)["message"] == \
+        "franchise_listing_handoff_unavailable"
+    assert rpc(submit,confirmation,buyer_token) == order
+    assert db.execute(counts,(lot,slot)).fetchone() == (before[0]+1,before[1],before[2],before[3]-1,0)
+    print("PASS: reviewed draft binds exact canonical city offer, one stock hold, independent approval and stale revision denial")
+
+
 def exercise_franchise_centre_replacement(db, rpc, secret, fixture):
     order_id,approval,listing,lot,alternative,buyer_token,unrelated,counts = fixture
     scope = {"p_order_id":order_id}
@@ -2552,6 +2676,7 @@ def main():
         exercise_franchise_centre_replacement(db, rpc, secret, city_booking)
         exercise_gaon_saathi_alternate_pickup(db, rpc, secret, args.http_port, args.browser_frontend)
         exercise_gaon_saathi_repair_quotes(db, rpc, secret, args.http_port, args.browser_frontend)
+        exercise_reviewed_franchise_handoff(db, rpc, secret, city_booking, args.http_port, args.browser_frontend)
 
     if args.read_load_evidence:
         evidence = {

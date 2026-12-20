@@ -2,6 +2,7 @@ import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
 
 const fixtureFlag = "gs_listing_queue";
 const pageSize = 20;
+const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const draftStates = {
   DRAFT: "ड्राफ़्ट",
   SUBMITTED: "समीक्षा बाकी",
@@ -43,6 +44,17 @@ export function mountListingQueueFixture(host) {
       <label for="gs-listing-review-note">समीक्षा टिप्पणी</label>
       <textarea id="gs-listing-review-note" maxlength="360"></textarea>
       <button class="gs-action" type="submit">परीक्षण समीक्षा सहेजें</button>
+    </form>
+    <form data-gs-franchise-listing-handoff>
+      <h4>शहर फ़्रेंचाइज़ केंद्र के लिए लिस्टिंग जोड़ें</h4>
+      <label>समीक्षित ड्राफ़्ट कोड <input name="draft" required maxlength="36"></label>
+      <label>समीक्षित संस्करण <input name="revision" type="number" min="1" max="2147483647" step="1" required></label>
+      <label>मौजूदा ऑफ़र कोड <input name="listing" required maxlength="36"></label>
+      <label>जाँचे गए SKU का कोड <input name="sku" required maxlength="36"></label>
+      <label>पिकअप केंद्र की मंज़ूरी का कोड <input name="pickup" required maxlength="36"></label>
+      <label><input name="handoffConfirmed" type="checkbox" required> मैंने समीक्षा, SKU और केंद्र की मंज़ूरी मिलाई है।</label>
+      <button class="gs-action" type="submit">परीक्षण लिस्टिंग जोड़ें</button>
+      <p aria-live="polite"></p>
     </form>` : `
     <form data-gs-listing-correction hidden>
       <h4 tabindex="-1"></h4>
@@ -67,6 +79,42 @@ export function mountListingQueueFixture(host) {
   let selectionRequest = 0;
   let selected = null;
   let cursor = null;
+
+  const handoff = host.querySelector("[data-gs-franchise-listing-handoff]");
+  handoff?.addEventListener("input",event => {
+    if (event.target !== handoff.elements.handoffConfirmed) handoff.elements.handoffConfirmed.checked = false;
+    handoff.querySelector("p").textContent = "";
+  });
+  handoff?.addEventListener("submit",async event => {
+    event.preventDefault();
+    const inputs = handoff.elements;
+    const values = [inputs.draft,inputs.listing,inputs.sku,inputs.pickup].map(field => field.value.trim().toLowerCase());
+    const result = handoff.querySelector("p");
+    if (values.some(value => !uuid.test(value))) {
+      result.textContent = "संदर्भ कोड जाँचें।";
+      return;
+    }
+    const [draft,listing,sku,pickup] = values;
+    const args = {p_draft_id:draft,p_revision:inputs.revision.valueAsNumber,
+      p_listing_id:listing,p_reviewed_sku_id:sku,p_pickup_approval_id:pickup,p_confirmed:inputs.handoffConfirmed.checked};
+    const fields = [...inputs];
+    fields.forEach(field => { field.disabled = true; });
+    result.textContent = "समीक्षा और मौजूदा ऑफ़र जाँचे जा रहे हैं।";
+    try {
+      const id = await rpc("approve_franchise_reviewed_listing",args);
+      if (!host.isConnected) return;
+      if (!uuid.test(id)) throw new Error("Invalid listing handoff");
+      result.textContent = `स्वीकृत लिस्टिंग का कोड ${id}।`;
+    } catch (error) {
+      if (!host.isConnected) return;
+      result.textContent = error.status === 403
+        ? "लिस्टिंग जोड़ने के लिए स्वतंत्र संचालन मंज़ूरी चाहिए।"
+        : "लिस्टिंग नहीं जुड़ी। मौजूदा संस्करण, ऑफ़र और केंद्र जाँचें।";
+    } finally {
+      fields.forEach(field => { field.disabled = false; });
+    }
+  });
+
 
   function clearSelection() {
     selectionRequest += 1;

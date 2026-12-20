@@ -4,6 +4,10 @@ The v2.2 scope extends the specialist image and marketplace staging work into a 
 
 Reconciled baseline: draft [PR #47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) at `31e8070e4020a15d93f54d708ed1894b3b28f6c7`, main at `1839676b3c22fd730c07df63256f8748e64b4bed`. Exact-head [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874841) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874834) succeeded. [Vercel Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/7PndjpSXJVqKh9CTSkAKcs4WogCQ) was READY for that SHA. These checks establish the prior baseline. Subsequent changes require verification against the new build.
 
+### Reviewed producer listing to city franchise checkpoint
+
+A separately authorized Operations account binds a reviewed producer-side draft to an already approved synthetic SKU, specification, offer and pickup centre. The buyer uses the handoff reference in the existing city cart. The canonical stock and capacity transaction makes the order, with stored lineage to the exact reviewed version. A newer draft or changed canonical product facts requires a new independent approval. First publication of a new SKU, changed destinations for reviewed orders, joined fulfilment and returns, and hosted acceptance remain open. [QA evidence](marketplace/QA-REPORT.md#reviewed-listing-to-city-franchise-pickup)
+
 ### Gaon Saathi repair completion checkpoint
 
 A disposable booking now has an operator completion report and a separate buyer acceptance or issue. The assigned operator can report only after the booked start. The app retains the original written price and shows a private response after reload. Finance can look up the booking, see the quoted amount and service outcome, and see that payment integration remains pending. Issue resolution, post-booking quote changes, reconciliation against actual payment events, rental and hosted acceptance remain open. [QA evidence](marketplace/QA-REPORT.md#gaon-saathi-repair-service-outcome)
