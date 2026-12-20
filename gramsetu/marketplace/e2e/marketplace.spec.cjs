@@ -6610,9 +6610,12 @@ test("wholesale RFQ keeps seller quotes private and compares them for the buyer"
   ];
   let identity = "seller";
   let submitted = false;
+  let hasMembershipConflict = false;
 
   await page.route("**/__wholesale_rfq_fixture__/*", async route => {
-    if (identity === "unknown") return route.fulfill({status:403,json:{code:"42501"}});
+    if (identity === "unknown" || hasMembershipConflict) {
+      return route.fulfill({status:403,json:{code:"42501"}});
+    }
     const name = new URL(route.request().url()).pathname.split("/").at(-1);
     const args = route.request().postDataJSON();
     if (name === "read_my_wholesale_rfq") {
@@ -6635,15 +6638,32 @@ test("wholesale RFQ keeps seller quotes private and compares them for the buyer"
   await page.goto(`./?gs_wholesale_rfq=fixture&rfq=${request}&seller=${seller}#/workspace/seller/orders`);
   await expect(panel.getByText("अभी कोई लिखित भाव दर्ज नहीं है।")).toBeVisible();
   await expect(panel.getByText("दूसरा विक्रेता")).toHaveCount(0);
-  await panel.getByLabel("कर और ढुलाई समेत कुल रकम").fill("1234.50");
-  await panel.getByLabel("पहुँचने की तारीख").fill(quote.delivery_on);
-  await panel.getByLabel("भाव कब तक मान्य है").fill(quote.valid_until);
-  await panel.getByRole("button",{name:"लिखित भाव दर्ज करें"}).press("Enter");
+  const sendQuote = async () => {
+    await panel.getByLabel("कर और ढुलाई समेत कुल रकम").fill("1234.50");
+    await panel.getByLabel("पहुँचने की तारीख").fill(quote.delivery_on);
+    await panel.getByLabel("भाव कब तक मान्य है").fill(quote.valid_until);
+    await panel.getByRole("button",{name:"लिखित भाव दर्ज करें"}).press("Enter");
+  };
+  hasMembershipConflict = true;
+  await sendQuote();
+  await expect(panel.getByRole("status")).toContainText("इस खाते से अनुरोध उपलब्ध नहीं है");
+  await expect(panel.getByText("परीक्षण क्षेत्र",{exact:false})).toHaveCount(0);
+  await expect(panel.getByRole("button",{name:"लिखित भाव दर्ज करें"})).toHaveCount(0);
+  expect(submitted).toBe(false);
+
+  hasMembershipConflict = false;
+  await page.reload();
+  await sendQuote();
   await expect(panel.getByRole("status")).toContainText("आपका लिखित भाव दर्ज हो गया");
   await expect(panel.getByRole("listitem")).toHaveCount(1);
   await expect(panel.getByRole("listitem")).toContainText(quote.seller);
   await expect(panel.getByText("दूसरा विक्रेता")).toHaveCount(0);
 
+  hasMembershipConflict = true;
+  await page.reload();
+  await expect(panel.getByRole("status")).toContainText("इस खाते से अनुरोध उपलब्ध नहीं है");
+  await expect(panel.getByRole("listitem")).toHaveCount(0);
+  hasMembershipConflict = false;
   identity = "buyer";
   await page.goto(`./?gs_wholesale_rfq=fixture&rfq=${request}#/workspace/customer/orders`);
   await expect(panel.getByRole("listitem")).toHaveCount(3);

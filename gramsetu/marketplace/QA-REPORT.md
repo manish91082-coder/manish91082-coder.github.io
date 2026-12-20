@@ -1,5 +1,9 @@
 ## Post-v2.2 Phase 2 contracts
 
+### RFQ active membership conflicts
+
+The [RFQ proposal](db/proposed/0073_wholesale_rfq_quote_scope.sql) checks active memberships among sellers invited to the same request, including memberships without quote permission. A buyer with an active membership in an invited seller cannot compare quotes, and the request owner cannot act on a seller invitation. An actor affiliated with multiple invited sellers cannot use either seller's read, submit or replay path. Three originally quoted amounts remain intact and accessible to eligible actors after the conflict is removed. Disposable PostgreSQL and restored PostgREST passed the overlapping-role and recovery regressions. Four focused desktop/mobile Chromium checks passed, including clearing the open quote form on an authorization denial, denying reload, and retaining offline shell navigation. Business-level seller independence, historical changes and hosted role provisioning remain separate acceptance work.
+
 ### Scope coverage and two-direction acceptance
 
 The [requirements tracker](REQUIREMENTS-EVIDENCE.md) maps H0–H7 to M0–M10. A scripted comparison against the original Source Pack verified the complete wording of 117 approved decisions and the IDs and titles of 57 benchmark suggestions. The 47 original dashboard options remain in the same tracker. Twenty-nine decisions have no requirement-specific passing evidence, and 88 have related or partial evidence. The [minimum operator run](OWNER-ACCEPTANCE-CHECKLIST-v1.0.md#minimum-operator-run-for-the-current-release) records the physical-device and field checks separately.

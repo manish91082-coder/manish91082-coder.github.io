@@ -3962,6 +3962,22 @@ def exercise_wholesale_rfq_quote_scope(db, connect):
         owner = sessions[buyer]
         assert owner.execute(compare, (request,)).fetchone()[0]["quotes"] == []
         assert_rejected(sessions[other_buyer], compare, (request,), "42501", "wholesale_rfq_unavailable")
+        add_member = """INSERT INTO marketplace.organisation_members
+          (organisation_id,user_id,member_role,membership_status) VALUES (%s,%s,%s,'ACTIVE')"""
+        update_member = """UPDATE marketplace.organisation_members SET membership_status=%s
+          WHERE organisation_id=%s AND user_id=%s"""
+        conflicting_seller = sessions[sellers[0]]
+        db.execute(add_member, (organizations[1],sellers[0],"FINANCE_VIEWER"))
+        assert_rejected(conflicting_seller, read, (request,organizations[0]), "42501", "wholesale_rfq_unavailable")
+        assert_rejected(conflicting_seller, submit, (request,organizations[0],10000,*dates),
+                        "42501", "wholesale_rfq_unavailable")
+        assert owner.execute(compare, (request,)).fetchone()[0]["quotes"] == []
+        db.execute(update_member, ("SUSPENDED",organizations[1],sellers[0]))
+        db.execute(add_member, (organizations[0],buyer,"SELLER_OPERATOR"))
+        assert_rejected(owner, compare, (request,), "42501", "wholesale_rfq_unavailable")
+        assert_rejected(owner, read, (request,organizations[0]), "42501", "wholesale_rfq_unavailable")
+        assert_rejected(owner, submit, (request,organizations[0],10000,*dates), "42501", "wholesale_rfq_unavailable")
+        db.execute(update_member, ("REMOVED",organizations[0],buyer))
         for index, user in enumerate(sellers):
             actor = sessions[user]
             org = organizations[index]
@@ -3984,11 +4000,21 @@ def exercise_wholesale_rfq_quote_scope(db, connect):
         quotes = owner.execute(compare, (request,)).fetchone()[0]["quotes"]
         assert [quote["total_minor"] for quote in quotes] == [10000,10001,10002]
         assert all(quote["seller"].startswith("Synthetic wholesale seller ") for quote in quotes)
+        db.execute(update_member, ("ACTIVE",organizations[1],sellers[0]))
+        for index in (0,1):
+            assert_rejected(conflicting_seller, read, (request,organizations[index]),
+                            "42501", "wholesale_rfq_unavailable")
+            assert_rejected(conflicting_seller, submit, (request,organizations[index],10000+index,*dates),
+                            "42501", "wholesale_rfq_unavailable")
+        db.execute(update_member, ("SUSPENDED",organizations[1],sellers[0]))
+        assert conflicting_seller.execute(read, (request,organizations[0])).fetchone()[0]["quote"]["total_minor"] == 10000
+        assert owner.execute(compare, (request,)).fetchone()[0]["quotes"] == quotes
         db.execute("UPDATE marketplace.organisation_members SET membership_status='SUSPENDED' WHERE user_id=%s",
                    (sellers[0],))
         assert_rejected(sessions[sellers[0]], read, (request,organizations[0]), "42501", "wholesale_rfq_unavailable")
         assert owner.execute(compare, (request,)).fetchone()[0]["quotes"] == quotes
     print("PASS: canonical RFQ exposes at most three written quotes to its buyer, with seller-only visibility and replay")
+    print("PASS: overlapping RFQ memberships deny comparison, seller reads, submission and replay without changing saved quotes")
 
 
 def exercise_franchise_pickup_slot_change(db, connect):

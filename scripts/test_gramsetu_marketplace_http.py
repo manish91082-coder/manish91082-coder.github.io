@@ -927,7 +927,29 @@ def exercise_wholesale_quote_privacy(db, rpc, secret):
     invitation = rpc("read_my_wholesale_invitation", seller_scope, seller_token)
     assert "quotes" not in invitation and not invitation["can_quote"]
     assert invitation["quote"]["id"] == str(quote_id) and invitation["quote"]["total_minor"] == 10001
+    second_seller, = db.execute("""SELECT seller_id FROM marketplace.wholesale_rfq_quotes
+      WHERE rfq_id=%s AND total_minor=10002""", (request,)).fetchone()
+    cross_scope = {**scope,"p_seller_id":str(second_seller)}
+    db.execute("""INSERT INTO marketplace.organisation_members
+      (organisation_id,user_id,member_role,membership_status)
+      VALUES (%s,%s,'SELLER_OPERATOR','ACTIVE'),(%s,%s,'SELLER_OPERATOR','ACTIVE')""",
+               (second_seller,actor,seller,buyer))
+    try:
+        for invitation_scope in (seller_scope,cross_scope):
+            assert rpc("read_my_wholesale_invitation", invitation_scope, seller_token,
+                       expected_status=403)["code"] == "42501"
+        assert rpc("submit_my_wholesale_quote", {**seller_scope,"p_total_minor":10001,
+                    "p_delivery_on":invitation["quote"]["delivery_on"],"p_valid_until":invitation["quote"]["valid_until"]},
+                   seller_token, expected_status=403)["code"] == "42501"
+        assert rpc("read_my_wholesale_rfq", scope, buyer_token, expected_status=403)["code"] == "42501"
+        assert rpc("read_my_wholesale_invitation", seller_scope, buyer_token, expected_status=403)["code"] == "42501"
+    finally:
+        db.execute("""DELETE FROM marketplace.organisation_members
+          WHERE (organisation_id,user_id) IN ((%s,%s),(%s,%s))""", (second_seller,actor,seller,buyer))
+    assert rpc("read_my_wholesale_rfq", scope, buyer_token) == comparison
+    assert rpc("read_my_wholesale_invitation", seller_scope, seller_token) == invitation
     print("PASS: restored PostgREST wholesale quote reads are scoped separately to the buyer and invited seller")
+    print("PASS: restored PostgREST rechecks shared RFQ memberships for comparison, seller reads and replay")
 
 
 def exercise_franchise_pickup_lifecycle(db, rpc, secret):

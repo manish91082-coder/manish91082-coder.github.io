@@ -31,6 +31,12 @@ export function mountWholesaleRfqFixture(panel, role) {
   const body = panel.querySelector("[data-rfq-body]");
   let submitting = false;
 
+  function showUnavailable() {
+    if (!panel.isConnected) return;
+    body.replaceChildren();
+    status.textContent = "इस खाते से अनुरोध उपलब्ध नहीं है।";
+  }
+
   async function load() {
     const data = await rpc(buyer ? "read_my_wholesale_rfq" : "read_my_wholesale_invitation",scope);
     if (!panel.isConnected) return;
@@ -82,8 +88,9 @@ export function mountWholesaleRfqFixture(panel, role) {
           status.tabIndex = -1;
           status.focus();
         }
-      } catch {
-        if (panel.isConnected) status.textContent = "भाव दर्ज होने की पुष्टि नहीं मिली। रकम और तारीख जाँचें।";
+      } catch (error) {
+        if (error?.status === 401 || error?.status === 403) showUnavailable();
+        else if (panel.isConnected) status.textContent = "भाव दर्ज होने की पुष्टि नहीं मिली। रकम और तारीख जाँचें।";
       } finally {
         button.disabled = false;
         submitting = false;
@@ -96,7 +103,5 @@ export function mountWholesaleRfqFixture(panel, role) {
     status.textContent = "इस खाते का परीक्षण अनुरोध खोलें।";
     return;
   }
-  load().catch(() => {
-    if (panel.isConnected) status.textContent = "इस खाते से अनुरोध उपलब्ध नहीं है।";
-  });
+  load().catch(showUnavailable);
 }

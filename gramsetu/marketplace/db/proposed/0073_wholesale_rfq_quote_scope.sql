@@ -53,6 +53,14 @@ BEGIN
 END;
 $$;
 
+CREATE FUNCTION marketplace.wholesale_invited_seller_membership_count(p_rfq_id uuid,p_actor uuid)
+RETURNS bigint LANGUAGE sql STABLE SET search_path = pg_catalog, marketplace AS $$
+  SELECT count(*)
+    FROM marketplace.wholesale_rfq_invitations invitation
+    JOIN marketplace.organisation_members member ON member.organisation_id=invitation.seller_id
+   WHERE invitation.rfq_id=p_rfq_id AND member.user_id=p_actor AND member.membership_status='ACTIVE';
+$$;
+
 CREATE FUNCTION marketplace.read_my_wholesale_rfq(p_rfq_id uuid)
 RETURNS jsonb
 LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog, marketplace, pg_temp AS $$
@@ -75,7 +83,8 @@ BEGIN
   ) INTO v_record
     FROM marketplace.wholesale_rfqs request
     JOIN marketplace.customer_profiles customer ON customer.id=request.customer_profile_id
-   WHERE request.id=p_rfq_id AND customer.user_id=v_actor;
+   WHERE request.id=p_rfq_id AND customer.user_id=v_actor
+     AND marketplace.wholesale_invited_seller_membership_count(request.id,v_actor)=0;
   IF NOT FOUND THEN
     RAISE EXCEPTION 'wholesale_rfq_unavailable' USING ERRCODE='42501';
   END IF;
@@ -100,12 +109,14 @@ BEGIN
     ) END
   ) INTO v_record
     FROM marketplace.wholesale_rfqs request
+    JOIN marketplace.customer_profiles customer ON customer.id=request.customer_profile_id
     JOIN marketplace.wholesale_rfq_invitations invitation ON invitation.rfq_id=request.id
     JOIN marketplace.organisation_members member ON member.organisation_id=invitation.seller_id
     JOIN marketplace.organisations seller ON seller.id=invitation.seller_id
     JOIN marketplace.seller_profiles profile ON profile.organisation_id=seller.id
     LEFT JOIN marketplace.wholesale_rfq_quotes quote ON quote.rfq_id=request.id AND quote.seller_id=invitation.seller_id
    WHERE request.id=p_rfq_id AND invitation.seller_id=p_seller_id
+     AND customer.user_id<>v_actor AND marketplace.wholesale_invited_seller_membership_count(request.id,v_actor)=1
      AND member.user_id=v_actor AND member.membership_status='ACTIVE'
      AND member.member_role IN ('OWNER','ADMIN','SELLER_OPERATOR')
      AND seller.organisation_status IN ('ACTIVE','VERIFIED') AND profile.verification_status='VERIFIED';
@@ -141,7 +152,8 @@ BEGIN
      AND member.membership_status='ACTIVE' AND member.member_role IN ('OWNER','ADMIN','SELLER_OPERATOR')
      AND seller.organisation_status IN ('ACTIVE','VERIFIED') AND profile.verification_status='VERIFIED'
    FOR UPDATE OF request FOR SHARE OF invitation,member,seller,profile,customer;
-  IF NOT FOUND OR v_buyer=v_actor THEN
+  -- Check again after acquiring the RFQ and seller locks, before reading an existing quote.
+  IF NOT FOUND OR v_buyer=v_actor OR marketplace.wholesale_invited_seller_membership_count(p_rfq_id,v_actor)<>1 THEN
     RAISE EXCEPTION 'wholesale_rfq_unavailable' USING ERRCODE='42501';
   END IF;
   SELECT * INTO v_quote FROM marketplace.wholesale_rfq_quotes WHERE rfq_id=p_rfq_id AND seller_id=p_seller_id;
@@ -170,6 +182,7 @@ END;
 $$;
 
 REVOKE ALL ON FUNCTION marketplace.wholesale_rfq_sandbox_actor(),
+  marketplace.wholesale_invited_seller_membership_count(uuid,uuid),
   marketplace.read_my_wholesale_rfq(uuid),marketplace.read_my_wholesale_invitation(uuid,uuid),
   marketplace.submit_my_wholesale_quote(uuid,uuid,bigint,date,date) FROM PUBLIC,anonymous,authenticated;
 GRANT EXECUTE ON FUNCTION marketplace.read_my_wholesale_rfq(uuid), marketplace.read_my_wholesale_invitation(uuid,uuid),
