@@ -1,4 +1,5 @@
 import { clearP0Bag, readP0Bag } from "./p0-city-catalogue.js";
+import { mountP0OfferPreview } from "./p0-offer-preview.js";
 import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
 
 const flag = "gs_franchise_pickup";
@@ -62,6 +63,13 @@ export function mountFranchisePickupFixture(panel) {
     <section data-review hidden>
       <h4 tabindex="-1">परीक्षण ऑर्डर की समीक्षा</h4>
       <dl></dl>
+      <section data-p0-offer-preview hidden aria-label="पात्र परीक्षण ऑफ़र">
+        <h4>पात्र परीक्षण ऑफ़र</h4>
+        <p aria-live="polite"></p>
+        <div data-offer-choices></div>
+        <p data-selected-offer></p>
+        <button class="gs-action" type="button" data-remove-offer hidden>मूल रकम पर लौटें</button>
+      </section>
       <form>
         <label><input name="accepted" type="checkbox" required> मैंने केंद्र, समय और पूरी रकम देख ली है।</label>
         <button class="gs-action primary" type="submit">परीक्षण ऑर्डर दर्ज करें</button>
@@ -85,11 +93,20 @@ export function mountFranchisePickupFixture(panel) {
   let handoff = "";
   let reviewed = null;
   let pending = false;
+  const offerPreview = p0 && fixtureEnabled("gs_offer_preview") &&
+    mountP0OfferPreview(review.querySelector("[data-p0-offer-preview]"),rpc,run,active => {
+      if (!reviewed) return;
+      reviewed.offerPreviewActive = active;
+      confirm.reset();
+      confirm.hidden = active;
+    });
 
   function clearReview() {
     reviewed = null;
     details.replaceChildren();
     confirm.reset();
+    confirm.hidden = false;
+    if (offerPreview) offerPreview.clear();
     review.hidden = true;
   }
 
@@ -178,7 +195,7 @@ export function mountFranchisePickupFixture(panel) {
         ["मध्य प्रदेश में सत्यापित स्थान", `${origin[quote.origin_activity] ?? "सत्यापित"} · ${quote.origin_village}, ${quote.origin_district}`],
         ["सामान लेने का केंद्र", quote.pickup_site_name], ["केंद्र संचालक", quote.pickup_operator_name],
         ["समय", windowText(quote)], ["सामान की रकम", money.format(quote.subtotal)], ["कर", money.format(quote.tax_total)],
-        ["केंद्र शुल्क", money.format(quote.pickup_fee)], ["कुल रकम", money.format(quote.grand_total)]
+        ["केंद्र शुल्क", money.format(quote.pickup_fee)], [offerPreview ? "मूल कुल रकम" : "कुल रकम", money.format(quote.grand_total)]
       ]) {
         const term = document.createElement("dt"), definition = document.createElement("dd");
         term.textContent = label;
@@ -188,6 +205,7 @@ export function mountFranchisePickupFixture(panel) {
       reviewed = { quote, request: crypto.randomUUID(), handoff, pack };
       review.hidden = false;
       review.querySelector("h4").focus();
+      if (offerPreview) await offerPreview.show(reviewed);
       return "केंद्र, समय और कुल रकम की पुष्टि करें।";
     });
   });
@@ -195,7 +213,7 @@ export function mountFranchisePickupFixture(panel) {
   confirm.addEventListener("submit", event => {
     event.preventDefault();
     const current = reviewed;
-    if (!current || !confirm.elements.accepted.checked) return;
+    if (!current || current.offerPreviewActive || !confirm.elements.accepted.checked) return;
     run(async () => {
       try {
         const method = p0 ? "submit_my_franchise_p0_pickup" :

@@ -13,7 +13,7 @@ assert.equal(base.pathname,"/gramsetu/marketplace/");
 assert.equal(gateway.pathname,"/");
 const fixture = JSON.parse(process.env.GRAMSETU_P0_CITY_FIXTURE);
 const checkout = ["list_franchise_p0_catalogue","read_my_franchise_p0_buyer","register_my_franchise_p0_buyer","list_my_reviewed_franchise_pickups",
-  "read_my_reviewed_franchise_pickup","read_franchise_p0_pack","submit_my_franchise_p0_pickup","list_my_franchise_p0_orders"];
+  "read_my_reviewed_franchise_pickup","read_franchise_p0_pack","review_my_franchise_p0_offers","submit_my_franchise_p0_pickup","list_my_franchise_p0_orders"];
 
 async function open(context,view,token,allowed,actorId = fixture.buyerId) {
   const page = await context.newPage();
@@ -35,7 +35,7 @@ async function open(context,view,token,allowed,actorId = fixture.buyerId) {
     });
     return route.fulfill({status:response.status,contentType:"application/json",body:await response.text()});
   });
-  await page.goto(new URL("?gs_franchise_pickup=fixture&gs_p0_city=fixture#"+(view?.startsWith("/") ? view : view ? "/workspace/"+view : "/"),base).href);
+  await page.goto(new URL("?gs_franchise_pickup=fixture&gs_p0_city=fixture&gs_offer_preview=fixture#"+(view?.startsWith("/") ? view : view ? "/workspace/"+view : "/"),base).href);
   return page;
 }
 
@@ -118,6 +118,29 @@ async function run(context) {
     const review = panel.locator("[data-review]");
     await expect(review.locator("dt",{hasText:"प्रति-मात्रा भाव"}).locator("+ dd")).toBeVisible();
     await expect(review.locator("dt").filter({hasText:/^पैक$/}).locator("+ dd")).toHaveText("0.5 kg");
+    const offerPanel = review.getByRole("region",{name:"पात्र परीक्षण ऑफ़र"});
+    const offerA = offerPanel.locator("article").filter({hasText:"परीक्षण ऑफ़र A"});
+    await expect(offerA).toContainText("ऑफ़र के बाद कुल देय");
+    await expect(offerPanel.locator("article")).toHaveCount(2);
+    const placeOrder = review.getByRole("button",{name:"परीक्षण ऑर्डर दर्ज करें"});
+    await expect(placeOrder).toBeVisible();
+    await offerA.getByRole("button",{name:"यह ऑफ़र चुनें"}).press("Enter");
+    await expect(offerPanel.locator("[data-selected-offer]")).toContainText("परीक्षण ऑफ़र A");
+    await expect(placeOrder).toBeHidden();
+    await offerPanel.getByRole("button",{name:"मूल रकम पर लौटें"}).press("Enter");
+    await expect(placeOrder).toBeVisible();
+    await expect(review.getByLabel("मैंने केंद्र, समय और पूरी रकम देख ली है।")).not.toBeChecked();
+    await offerA.getByRole("button",{name:"यह ऑफ़र चुनें"}).press("Enter");
+    await expect(placeOrder).toBeHidden();
+    await option.selectOption({index:0});
+    await expect(review).toBeHidden();
+    await option.selectOption({index:fixture.slotIndex+1});
+    await panel.getByRole("button",{name:"पूरी रकम देखें"}).press("Enter");
+    await expect(offerA).toBeVisible();
+    await expect(offerPanel.locator("[data-selected-offer]")).toBeEmpty();
+    await expect(placeOrder).toBeVisible();
+    console.log("PASS: P0 Chromium previews a buyer's chosen offer and clears it on removal or a new pickup review");
+
     await panel.getByLabel("मैंने केंद्र, समय और पूरी रकम देख ली है।").check();
     await panel.getByRole("button",{name:"परीक्षण ऑर्डर दर्ज करें"}).press("Enter");
     await expect(panel.getByRole("status")).toContainText("विक्रेता की पुष्टि बाकी है");

@@ -4,6 +4,10 @@ The v2.2 scope extends the specialist image and marketplace staging work into a 
 
 Reconciled baseline: draft [PR #47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) at `31e8070e4020a15d93f54d708ed1894b3b28f6c7`, main at `1839676b3c22fd730c07df63256f8748e64b4bed`. Exact-head [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874841) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874834) succeeded. [Vercel Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/7PndjpSXJVqKh9CTSkAKcs4WogCQ) was READY for that SHA. These checks establish the prior baseline. Subsequent changes require verification against the new build.
 
+### Explicit offer review checkpoint
+
+Rule #110 now has a [disposable offer review](marketplace/db/proposed/0097_p0_offer_review.sql) using the current buyer-scoped city pickup quote. The optional loopback checkout shows each eligible reviewed offer with its terms, discount and total. Selection requires an explicit action, revalidates on the server, and clears when the buyer changes the pickup selection or returns to the original amount. Each preview supports one explicitly selected test offer at a time. Discounted order submission, budget deductions and settlement remain future work under separately approved commercial rules. [Evidence](marketplace/QA-REPORT.md#explicit-offer-review)
+
 ### New Local Discovery checkpoint
 
 Rule #109 has a [disposable discovery query](marketplace/db/proposed/0096_new_local_discovery.sql) and a separate loopback route. It reuses the normal listing gates and checks the exact PIN, a ready delivery route, available stock and an open slot. Within the verified independent seller cohort, it selects one eligible offer per seller and rotates first position daily in MP time. Seller cohorts use bounded reviewed windows. Hosted publication and cohort operation remain gated. [Evidence](marketplace/QA-REPORT.md#new-local-discovery-and-seller-rotation)

@@ -2236,6 +2236,55 @@ def exercise_reviewed_franchise_handoff(db, rpc, secret, fixture, http_port, fro
     exercise_franchise_p0(db,rpc,secret,http_port,frontend,p0_handoff,seller,sku,site,approval,seller_token,counter_token,reviewer_token)
 
 
+def exercise_franchise_p0_offer_review(db,rpc,handoff,slot,offer_buyer,unenrolled_buyer):
+    settings = [
+        ("परीक्षण ऑफ़र A",1,125,"APPROVED",1,slot),
+        ("परीक्षण ऑफ़र B",1,250,"APPROVED",1,None),
+        ("अपात्र मात्रा",2,350,"APPROVED",1,None),
+        ("समीक्षा बाकी",1,400,"PENDING",1,None),
+        ("समाप्त ऑफ़र",1,500,"APPROVED",-1,None),
+        ("सामान से अधिक",1,9_999_999,"APPROVED",1,None),
+    ]
+    for position,(title,quantity,discount,status,hours,restricted_slot) in enumerate(settings,1):
+        db.execute("""INSERT INTO marketplace.franchise_p0_test_offers
+          (handoff_id,slot_id,position,title,minimum_quantity,discount_minor,starts_at,ends_at,review_status)
+          VALUES (%s,%s,%s,%s,%s,%s,clock_timestamp()-interval '2 hours',
+                  clock_timestamp()+%s*interval '1 hour',%s)""",
+          (handoff,restricted_slot,position,title,quantity,discount,hours,status))
+    selection = {"p_handoff_id":handoff,"p_slot_id":slot,"p_quantity":1}
+    quote = rpc("read_my_reviewed_franchise_pickup",selection,offer_buyer)
+    args = {**selection,"p_reviewed_quote":{k:float(v) if isinstance(v,Decimal) else v for k,v in quote.items()}}
+    review = "review_my_franchise_p0_offers"
+    counts = """SELECT (SELECT count(*) FROM marketplace.orders),
+      (SELECT count(*) FROM marketplace.payments),(SELECT count(*) FROM marketplace.stock_reservations)"""
+    before = db.execute(counts).fetchone()
+    assert rpc(review,args,expected_status=401)["code"] == "42501"
+    assert rpc(review,args,unenrolled_buyer,expected_status=403)["message"] == "franchise_p0_terms_required"
+    result = rpc(review,args,offer_buyer)
+    assert result["selected"] is None and result["base_total_minor"] == int(quote["grand_total"]*100)
+    assert [offer["discount_minor"] for offer in result["offers"]] == [250,125]
+    for item in result["offers"]:
+        assert item["payable_minor"] == result["base_total_minor"]-item["discount_minor"]
+        assert item["combinable"] is False
+    explicit = result["offers"][1]
+    assert rpc(review,dict(args,p_selected_offer=explicit),offer_buyer)["selected"] == explicit
+    assert rpc(review,dict(args,p_selected_offer=dict(explicit,discount_minor=1)),
+               offer_buyer,expected_status=500)["message"] == "franchise_p0_offer_changed"
+    assert rpc(review,dict(args,p_reviewed_quote=dict(args["p_reviewed_quote"],grand_total=1)),
+               offer_buyer,expected_status=500)["message"] == "franchise_p0_offer_quote_changed"
+    # A committed change is visible to the separate PostgREST session.
+    db.execute("UPDATE marketplace.franchise_p0_test_offers SET review_status='WITHDRAWN' WHERE id=%s",(explicit["id"],))
+    try:
+        assert rpc(review,dict(args,p_selected_offer=explicit),offer_buyer,
+                   expected_status=500)["message"] == "franchise_p0_offer_changed"
+        remaining = rpc(review,args,offer_buyer)
+        assert remaining["selected"] is None and remaining["offers"] == [result["offers"][0]]
+    finally:
+        db.execute("UPDATE marketplace.franchise_p0_test_offers SET review_status='APPROVED' WHERE id=%s",(explicit["id"],))
+    assert db.execute(counts).fetchone() == before
+    print("PASS: eligible P0 offers require explicit selection, reject stale terms and leave order, payment and stock unchanged")
+
+
 def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,site,approval,seller_token,counter_token,reviewer_token):
     check_p0_checkout_schema(db)
     buyer,other = uuid4(),uuid4()
@@ -2316,6 +2365,8 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
     assert reviewed_roles == set(applicants)
     if frontend:
         browser_pass("admin",reviewerToken=reviewer_token,intake=seller_document["intake_id"])
+
+    exercise_franchise_p0_offer_review(db,rpc,handoff,slots[0],other_token,buyer_token)
 
     if frontend:
         slot_options = rpc("list_my_reviewed_franchise_pickups",args,other_token)

@@ -1,5 +1,11 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Explicit offer review
+
+Rule #110 is covered by [the proposed review RPC](db/proposed/0097_p0_offer_review.sql) and the optional loopback P0 pickup panel. PostgreSQL recalculates the comparison against the buyer's current reviewed pickup quote. It excludes unapproved, expired, out-of-scope and over-value offers. Each eligible offer shows its minimum quantity, expiry, discount and projected total. The cheapest eligible amount is labeled. The buyer must select an offer explicitly, and the fixture permits only one at a time.
+
+The restored PostgREST test exercises signed-out and unregistered denial, selection of a smaller discount, forged offer and stale base amounts, and withdrawal between display and selection. It verifies unchanged order, payment and stock reservation counts. Chromium selects an offer in the existing pickup review, verifies the regular-price submit control is hidden, returns to the original amount and re-reviews pickup with no selected offer. The normal synthetic checkout then continues with a fresh confirmation. Discounted orders, stacking policy, financial reconciliation and hosted acceptance remain open.
+
 ### New Local Discovery and seller rotation
 
 Rule #109 is exposed through the separate `#/local-discovery` loopback route and the proposed `marketplace.list_new_local_discovery` RPC. Discovery reuses the exact public-offer eligibility rules through private views and adds current delivery stock and slot capacity for the selected PIN. The proposal returns one eligible offer per verified independent seller with an active reviewed cohort window. The first seller rotates daily within a stable eligible cohort. Platform-owned cohorts, expired windows, out-of-area stock and full slots are excluded. The output contains public offer fields and uses price and route eligibility instead of sales history or paid placement.
