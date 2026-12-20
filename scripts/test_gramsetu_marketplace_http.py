@@ -1102,11 +1102,25 @@ def exercise_sandbox_pickup_finance_review_events(db, rpc, secret, http_port, fr
     print("PASS: restored PostgREST Finance-only review history and exact verification replay")
     if frontend:
         operations = "a7d6f50b-0f4f-4d5e-b65f-7bd118ecd058"
+        matched_orders = {}
+        for row in rpc("list_sandbox_pickup_finance_review", {"p_limit": 10}, finance_token):
+            if row["reconciliation_status"] != "MATCHED":
+                continue
+            actor, = db.execute("""SELECT customer.user_id FROM marketplace.orders orders
+              JOIN marketplace.customer_profiles customer ON customer.id=orders.customer_profile_id
+              WHERE orders.id=%s""", (row["order_id"],)).fetchone()
+            matched_orders[row["direction"]] = {
+                "id": row["order_id"], "buyer": str(actor), "token": access_token(actor, secret),
+                "captured": row["captured_minor"], "refunded": row["refunded_minor"],
+                "net": row["ledger_net_minor"], "statement": row["statement_net_minor"],
+            }
+        assert set(matched_orders) == {"CITY_FRANCHISE", "GAON_SAATHI"}
         env = dict(os.environ,
                    GRAMSETU_BROWSER_FRONTEND=frontend,
                    GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
                    GRAMSETU_BROWSER_FINANCE_TOKEN=finance_token,
                    GRAMSETU_BROWSER_OPERATIONS_TOKEN=access_token(operations, secret),
+                   GRAMSETU_BROWSER_MATCHED_ORDERS=json.dumps(matched_orders),
                    GRAMSETU_BROWSER_REVIEWED_ORDER=str(order))
         browser_script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/pickup-finance-restore.cjs"
         subprocess.run(["node", str(browser_script)], env=env, check=True, timeout=90)

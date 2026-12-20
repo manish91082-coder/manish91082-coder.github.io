@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "gramsetu/marketplace/db/**"
+      - "gramsetu/marketplace/REQUIREMENTS-EVIDENCE.md"
       - "gramsetu/marketplace/*.html"
       - "gramsetu/marketplace/backend.js"
       - "gramsetu/marketplace/experience.js"
@@ -13,9 +14,14 @@ on:
       - "gramsetu/marketplace/e2e/package.json"
       - "gramsetu/marketplace/e2e/registration-restore.cjs"
       - "gramsetu/marketplace/e2e/pickup-operations-restore.cjs"
+      - "gramsetu/marketplace/e2e/pickup-finance-restore.cjs"
+      - "gramsetu/marketplace/franchise-orders-fixture.js"
+      - "gramsetu/marketplace/gaon-lifecycle-fixture.js"
+      - "gramsetu/marketplace/pickup-finance-fixture.js"
       - "gramsetu/marketplace/pickup-operations-fixture.js"
       - "gramsetu/marketplace/fixture-api.js"
       - "scripts/test_gramsetu_stock_reservations.py"
+      - "scripts/check_gramsetu_requirements.py"
       - "scripts/test_gramsetu_phase2_contracts.py"
       - "scripts/gramsetu_registration_fixture.py"
       - "scripts/verify_gramsetu_database_restore.py"
@@ -42,6 +48,9 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+
+      - name: Verify requirements and milestone coverage
+        run: python3 scripts/check_gramsetu_requirements.py
 
       - name: Set up Python
         uses: actions/setup-python@v5

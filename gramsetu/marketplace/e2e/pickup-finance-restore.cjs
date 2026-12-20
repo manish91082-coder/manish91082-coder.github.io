@@ -19,7 +19,66 @@ const prefix = base.pathname + "__pickup_finance_fixture__/";
 const finance = process.env.GRAMSETU_BROWSER_FINANCE_TOKEN;
 const operations = process.env.GRAMSETU_BROWSER_OPERATIONS_TOKEN;
 const order = process.env.GRAMSETU_BROWSER_REVIEWED_ORDER;
+const matched = JSON.parse(process.env.GRAMSETU_BROWSER_MATCHED_ORDERS);
+const money = new Intl.NumberFormat("hi-IN", {style:"currency",currency:"INR"});
+const amount = minor => money.format(minor/100);
 assert.ok(finance && operations && order);
+
+async function verifyBuyerOrders(context) {
+  const city = matched.CITY_FRANCHISE;
+  const village = matched.GAON_SAATHI;
+  const page = await context.newPage();
+  let active = "city";
+  try {
+    await page.route("**/*", async route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== base.origin) return route.abort();
+      const endpoint = url.pathname.slice(base.pathname.length);
+      const [namespace,rpc] = endpoint.split("/");
+      const cityScope = namespace === "__franchise_pickup_fixture__";
+      if (!cityScope && namespace !== "__gaon_lifecycle_fixture__") return route.continue();
+      assert.equal(cityScope ? "city" : "village",active);
+      const scope = cityScope ? city : village;
+      if (rpc === "session") return route.fulfill({json:{user_id:scope.buyer,role:"buyer"}});
+      const allowed = cityScope
+        ? ["list_my_franchise_sandbox_pickup_orders","read_my_franchise_sandbox_return"]
+        : ["read_gaon_saathi_sandbox_lifecycle"];
+      assert.ok(allowed.includes(rpc), "Buyer acceptance only reads restored fixture orders");
+      const args = route.request().postDataJSON();
+      if (rpc !== "list_my_franchise_sandbox_pickup_orders") assert.equal(args.p_order_id,scope.id);
+      if (!cityScope) assert.equal(args.p_workspace_role,"buyer");
+      const response = await fetch(new URL("rpc/" + rpc,gateway), {
+        method:"POST",
+        headers:{"Content-Profile":"marketplace","Content-Type":"application/json",Authorization:"Bearer " + scope.token},
+        body:JSON.stringify(args),redirect:"error",signal:AbortSignal.timeout(10000)
+      });
+      return route.fulfill({status:response.status,contentType:"application/json",body:await response.text()});
+    });
+
+    await page.goto(new URL("?gs_franchise_pickup=fixture#/workspace/customer/orders",base).href);
+    const cityPanel = page.locator("[data-gs-franchise-orders-fixture]");
+    const cityOrder = cityPanel.locator("[data-order-list] > section").filter({
+      has: page.getByText(city.id,{exact:true})
+    });
+    await expect(cityOrder).toContainText("वापसी का अनुरोध दर्ज");
+    await expect(cityOrder.locator("dt",{hasText:"कुल रकम"}).locator("+ dd")).toHaveText(amount(city.captured));
+    await cityOrder.getByRole("button",{name:"वापसी देखें"}).press("Enter");
+    await expect(cityOrder).toContainText("केंद्र पर वापसी दर्ज");
+
+    active = "village";
+    await page.goto(new URL("?gs_gaon_lifecycle=fixture#/workspace/customer/orders",base).href);
+    await page.waitForLoadState("networkidle");
+    const villagePanel = page.locator("[data-gs-gaon-lifecycle-fixture]");
+    const lookup = villagePanel.getByLabel("परीक्षण ऑर्डर कोड");
+    await lookup.fill(village.id);
+    await expect(lookup).toHaveValue(village.id);
+    await villagePanel.getByRole("button",{name:"स्थिति देखें"}).click();
+    await expect(villagePanel).toContainText("वापसी केंद्र पर दर्ज");
+    await expect(villagePanel.locator("dt",{hasText:"कुल रकम"}).locator("+ dd")).toHaveText(amount(village.captured));
+  } finally {
+    await page.close();
+  }
+}
 
 async function verify(browser, width) {
   const context = await browser.newContext({ viewport: { width, height: 800 }, serviceWorkers: "block" });
@@ -68,6 +127,18 @@ async function verify(browser, width) {
     await expect(city.first()).toBeVisible();
     await expect(village).toBeVisible();
     await expect(entries.getByText("हिसाब मिला", { exact: true })).toHaveCount(2);
+    for (const [direction,scope] of Object.entries(matched)) {
+      const matchingOrder = rows.filter({has:page.getByText(scope.id,{exact:true})});
+      await expect(matchingOrder).toContainText("हिसाब मिला");
+      const title = direction === "CITY_FRANCHISE" ? "शहर फ़्रेंचाइज़ी" : "गाँव साथी";
+      await expect(matchingOrder.getByRole("heading",{name:title,exact:true})).toBeVisible();
+      for (const [label,minor] of [
+        ["दर्ज भुगतान",scope.captured],["लौटाई रकम",scope.refunded],
+        ["खाते में शेष रकम",scope.net],["स्टेटमेंट की रकम",scope.statement]
+      ]) {
+        await expect(matchingOrder.locator("dt",{hasText:label}).locator("+ dd")).toHaveText(amount(minor));
+      }
+    }
     const reviewed = rows.filter({ has: page.getByText(order, { exact: true }) });
     const label = name => reviewed.locator("dt", { hasText: name }).locator("+ dd");
     await expect(label("खाते में शेष रकम")).not.toHaveText("दर्ज नहीं");
@@ -105,6 +176,8 @@ async function verify(browser, width) {
       [read, 200, null], [history, 200, null], [read, 200, "GAON_SAATHI"], [read, 403, null],
     ]);
     console.log("PASS: " + width + "px restored Finance panel renders both directions and verified review history, filters scope, and clears on Operations denial");
+    await verifyBuyerOrders(context);
+    console.log("PASS: " + width + "px real buyer workspaces recover the same city and village returns matched in Finance");
   } finally {
     await context.close();
   }

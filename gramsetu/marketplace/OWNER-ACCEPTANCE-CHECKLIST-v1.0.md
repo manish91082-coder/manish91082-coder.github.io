@@ -2,6 +2,19 @@
 
 This walkthrough covers the owner-controlled portion of FE-G13 and FE-G14 after automated release checks are green.
 
+## Minimum operator run for the current release
+
+Use the SHA-matched protected Preview and isolated synthetic accounts supplied by QA. Record the commit, deployment, device/OS/browser, assistive technology and first blocked step. A disabled or missing route is a failed or blocked check for that step. Keep the detailed cases below for reproducing failures.
+
+| Who | Do and record |
+| --- | --- |
+| Android operator with TalkBack, iPhone operator with VoiceOver | On each physical device, find a product, review quantity, total and pickup, and reach confirmation by following the spoken controls. Repeat with larger system text and one offline/reconnect cycle. Record clipped actions, focus loss and any need for a workaround. |
+| First-time Hindi user and local facilitator | Observe a buyer trying the same task without reading, coaching or mandatory microphone use. Ask the buyer to explain the full price, pickup and any critical safety warning in their own words. Use a separate assisted attempt at the counter and check the local pronunciation of the status and warning. |
+| City counter and Gaon Saathi lead | Rehearse one approved synthetic example per direction from order reference to handover, partial return and receipt. For Gaon Saathi, include one rent or repair quote and a changed-cost confirmation. Check the staff handoff, absent partner fallback and who owns the invoice, refund and exception. Record actual capacity and any unavailable step. |
+| Tech and Operations approvers | Separately sign the exact candidate and eligible pilot scope after desk checks and field evidence are complete. Use independent written approval for public release. |
+
+Record only synthetic order references and redacted evidence. The city and village run remain open wherever a production-like step has no approved staging endpoint.
+
 Use the protected Marketplace Preview tied to the current candidate in [Project Master Status](../PROJECT-MASTER-STATUS.json). The coordinator verifies the deployment mapping and provides the link. Record the exact Preview hostname, deployment ID and commit SHA before beginning.
 
 Use only fictional, non-sensitive information in the frontend preview. Real approvals, orders, payments, stock and delivery remain outside this walkthrough.
