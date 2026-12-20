@@ -5060,6 +5060,7 @@ def main():
         exercise_public_catalogue_current_seller_compliance(db)
         exercise_public_catalogue_current_price(db)
         db.execute((DB_FILES / "proposed" / "0073_wholesale_rfq_quote_scope.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0074_wholesale_rfq_buyer_intake.sql").read_text(encoding="utf-8"))
         exercise_wholesale_rfq_quote_scope(db, connect)
 
 

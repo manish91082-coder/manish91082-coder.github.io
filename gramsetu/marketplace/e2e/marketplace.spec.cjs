@@ -6673,3 +6673,53 @@ test("wholesale RFQ keeps seller quotes private and compares them for the buyer"
   await expect(panel.getByRole("status")).toContainText("इस खाते से अनुरोध उपलब्ध नहीं है");
   await expect(panel.getByRole("listitem")).toHaveCount(0);
 });
+
+test("wholesale RFQ buyer records and recovers an inquiry without inviting sellers", async ({ page }) => {
+  const request = "aa4b2551-6831-49df-8fd2-a1f748206612";
+  const sku = "aa5b2551-6831-49df-8fd2-a1f748206612";
+  const area = {code:"525",name:"उज्जैन"};
+  const linkName = "RFQ-SKU-1 · मात्रा 12 · उज्जैन · 2027-01-09";
+  const detail = {id:request,sku_id:sku,quantity:12,delivery_area:area.name,needed_on:"2027-01-09",quotes:[]};
+  let saved = false;
+  const calls = [];
+
+  await page.route("**/__wholesale_rfq_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    const args = route.request().postDataJSON();
+    if (name === "read_my_wholesale_intake") {
+      const requests = saved ? [{id:request,sku_code:"RFQ-SKU-1",quantity:12,delivery_area:area.name,needed_on:detail.needed_on}] : [];
+      return route.fulfill({json:{districts:[area],requests}});
+    }
+    if (name === "read_my_wholesale_rfq") {
+      expect(args).toEqual({p_rfq_id:request});
+      return route.fulfill({json:detail});
+    }
+    expect(name).toBe("create_my_wholesale_rfq");
+    expect(args).toMatchObject({p_sku_code:"RFQ-SKU-1",p_quantity:12,p_lgd_district_code:area.code,p_needed_on:detail.needed_on});
+    calls.push(args);
+    saved = true;
+    if (calls.length === 1) return route.fulfill({status:503,json:{}});
+    return route.fulfill({json:request});
+  });
+
+  await page.goto("./?gs_wholesale_rfq=fixture#/workspace/customer/orders");
+  const panel = page.locator("[data-gs-wholesale-rfq-fixture]");
+  await panel.getByLabel("सटीक SKU कोड").fill("RFQ-SKU-1");
+  await panel.getByLabel("मात्रा").fill("12");
+  await panel.getByLabel("मध्य प्रदेश का जिला").selectOption(area.code);
+  await panel.getByLabel("ज़रूरत की तारीख").fill(detail.needed_on);
+  const submit = panel.getByRole("button",{name:"थोक अनुरोध दर्ज करें"});
+  await submit.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("अनुरोध दर्ज होने की पुष्टि नहीं मिली");
+  await submit.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("विक्रेता चयन बाकी है");
+  expect(calls).toHaveLength(2);
+  expect(calls[0]).toEqual(calls[1]);
+  await panel.getByRole("link",{name:"दर्ज थोक अनुरोध देखें"}).click();
+  await expect(panel).toContainText("मात्रा 12");
+  await expect(panel.getByRole("status")).toContainText("अभी कोई लिखित भाव दर्ज नहीं है");
+  await panel.getByRole("link",{name:"मेरे थोक अनुरोध"}).click();
+  await expect(panel.getByRole("link",{name:linkName})).toBeVisible();
+  await page.reload();
+  await expect(panel.getByRole("link",{name:linkName})).toBeVisible();
+});

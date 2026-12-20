@@ -1,5 +1,11 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Buyer RFQ intake
+
+The [buyer intake proposal](db/proposed/0074_wholesale_rfq_buyer_intake.sql) uses the existing Orders workspace, canonical product SKU and MP LGD district reference. A submitted inquiry is recoverable from the buyer's recent requests. The same request ID returns the saved inquiry after a lost response, subject to the current account and membership checks. A changed request with the same ID is rejected. Browser coverage permits exact retry within the same form and uses the saved request list to recover after reload. Six focused Chromium tests passed across desktop and mobile emulation, including account denial, retry, saved-request recovery and offline shell behavior. Seller selection, quality terms, business-level independence and hosted acceptance remain open. The current scope audit has 28 decisions without passing requirement-specific evidence and 89 with related or partial evidence.
+
+The pinned PostgreSQL and restored PostgREST workflow passed. It verified missing identity, another buyer, invalid SKU, district, quantity and date, changed replay, recovery of a saved inquiry after SKU suspension, and denial of list, comparison and replay during an active seller-membership conflict. Buyer intake created no seller invitation, quote, stock hold, order, payment or outbound event.
+
 ### RFQ active membership conflicts
 
 The [RFQ proposal](db/proposed/0073_wholesale_rfq_quote_scope.sql) checks active memberships among sellers invited to the same request, including memberships without quote permission. A buyer with an active membership in an invited seller cannot compare quotes, and the request owner cannot act on a seller invitation. An actor affiliated with multiple invited sellers cannot use either seller's read, submit or replay path. Three originally quoted amounts remain intact and accessible to eligible actors after the conflict is removed. Disposable PostgreSQL and restored PostgREST passed the overlapping-role and recovery regressions. Four focused desktop/mobile Chromium checks passed, including clearing the open quote form on an authorization denial, denying reload, and retaining offline shell navigation. Business-level seller independence, historical changes and hosted role provisioning remain separate acceptance work.

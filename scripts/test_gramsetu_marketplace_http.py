@@ -952,6 +952,74 @@ def exercise_wholesale_quote_privacy(db, rpc, secret):
     print("PASS: restored PostgREST rechecks shared RFQ memberships for comparison, seller reads and replay")
 
 
+def exercise_wholesale_buyer_intake(db, rpc, secret):
+    owner, = db.execute("""SELECT customer.user_id FROM marketplace.wholesale_rfqs request
+      JOIN marketplace.customer_profiles customer ON customer.id=request.customer_profile_id""").fetchone()
+    other, = db.execute("SELECT user_id FROM marketplace.customer_profiles WHERE user_id<>%s LIMIT 1", (owner,)).fetchone()
+    interface = "read_my_wholesale_intake"
+    create = "create_my_wholesale_rfq"
+    buyer_token, other_token = (access_token(actor, secret) for actor in (owner,other))
+    assert rpc(interface, {}, expected_status=401)["code"] == "42501"
+    assert rpc(interface, {}, access_token(uuid4(),secret), expected_status=403)["code"] == "42501"
+    initial = rpc(interface, {}, buyer_token)
+    assert initial["requests"] == [] and initial["districts"]
+    district = initial["districts"][0]
+    sku, sku_code = db.execute("""SELECT id,sku_code FROM marketplace.product_skus
+      WHERE product_status='ACTIVE' ORDER BY sku_code LIMIT 1""").fetchone()
+    needed, = db.execute("SELECT ((clock_timestamp() AT TIME ZONE 'Asia/Kolkata')::date+3)::text").fetchone()
+    terms = {"p_request_id":str(uuid4()),"p_sku_code":sku_code,"p_quantity":12,
+             "p_lgd_district_code":district["code"],"p_needed_on":needed}
+    side_effect_counts = """SELECT (SELECT count(*) FROM marketplace.wholesale_rfq_invitations),
+      (SELECT count(*) FROM marketplace.wholesale_rfq_quotes), (SELECT count(*) FROM marketplace.orders),
+      (SELECT count(*) FROM marketplace.stock_reservations), (SELECT count(*) FROM marketplace.payments),
+      (SELECT count(*) FROM marketplace.outbox_events)"""
+    before = db.execute(side_effect_counts).fetchone()
+    assert rpc(create, terms, expected_status=401)["code"] == "42501"
+    assert rpc(create, {**terms,"p_lgd_district_code":"0"}, buyer_token, expected_status=400)["message"] == "wholesale_rfq_district_unavailable"
+    assert rpc(create, {**terms,"p_sku_code":"UNKNOWN-RFQ-SKU"}, buyer_token, expected_status=400)["message"] == "wholesale_rfq_sku_unavailable"
+    assert rpc(create, {**terms,"p_quantity":0}, buyer_token, expected_status=400)["message"] == "wholesale_rfq_intake_invalid"
+    assert rpc(create, {**terms,"p_needed_on":"2000-01-01"}, buyer_token, expected_status=400)["message"] == "wholesale_rfq_intake_invalid"
+    assert rpc(interface, {}, buyer_token) == initial
+
+    order_request = rpc(create, terms, buyer_token)
+    assert rpc(create, terms, buyer_token) == order_request
+    assert rpc(create, {**terms,"p_quantity":13}, buyer_token, expected_status=400)["message"] == "wholesale_rfq_intake_conflicting_replay"
+    db.execute("UPDATE marketplace.product_skus SET product_status='SUSPENDED' WHERE id=%s", (sku,))
+    try:
+        assert rpc(create, terms, buyer_token) == order_request
+        assert rpc(create, {**terms,"p_request_id":str(uuid4())}, buyer_token, expected_status=400)["message"] == "wholesale_rfq_sku_unavailable"
+    finally:
+        db.execute("UPDATE marketplace.product_skus SET product_status='ACTIVE' WHERE id=%s", (sku,))
+    scope = {"p_rfq_id":order_request}
+    readback = rpc("read_my_wholesale_rfq", scope, buyer_token)
+    assert readback == {"id":order_request,"sku_id":str(sku),"quantity":12,"delivery_area":district["name"],
+                        "needed_on":needed,"quotes":[]}
+    assert rpc(interface, {}, buyer_token)["requests"] == [
+        {"id":order_request,"sku_code":sku_code,"quantity":12,"delivery_area":district["name"],"needed_on":needed}]
+    assert rpc(interface, {}, other_token)["requests"] == []
+    assert rpc("read_my_wholesale_rfq", scope, other_token, expected_status=403)["code"] == "42501"
+    seller, = db.execute("""SELECT organisation_id FROM marketplace.seller_profiles seller
+      WHERE NOT EXISTS (SELECT 1 FROM marketplace.organisation_members member
+        WHERE member.organisation_id=seller.organisation_id AND member.user_id=%s)
+      ORDER BY organisation_id LIMIT 1""", (owner,)).fetchone()
+    db.execute("INSERT INTO marketplace.wholesale_rfq_invitations VALUES (%s,%s,1)", (order_request,seller))
+    db.execute("""INSERT INTO marketplace.organisation_members
+      (organisation_id,user_id,member_role,membership_status) VALUES (%s,%s,'SELLER_OPERATOR','ACTIVE')""",
+               (seller,owner))
+    try:
+        assert rpc(interface, {}, buyer_token)["requests"] == []
+        assert rpc("read_my_wholesale_rfq", scope, buyer_token, expected_status=403)["code"] == "42501"
+        assert rpc(create, terms, buyer_token, expected_status=403)["code"] == "42501"
+        assert rpc(create, {**terms,"p_quantity":13}, buyer_token, expected_status=403)["code"] == "42501"
+    finally:
+        db.execute("DELETE FROM marketplace.wholesale_rfq_invitations WHERE rfq_id=%s", (order_request,))
+        db.execute("DELETE FROM marketplace.organisation_members WHERE organisation_id=%s AND user_id=%s",
+                   (seller,owner))
+    assert rpc(create, terms, buyer_token) == order_request
+    assert db.execute(side_effect_counts).fetchone() == before
+    print("PASS: restored PostgREST wholesale buyer intake validates SKU, district, date and quantity; exact retry and owner-only recovery have no commercial side effects")
+
+
 def exercise_franchise_pickup_lifecycle(db, rpc, secret):
     order, buyer, counter, proof, handover, payment, unrelated = db.execute("""
         SELECT o.id,customer.user_id,event.operator_user_id,plan.proof_sha256,event.handover_id,p.id,
@@ -1367,6 +1435,7 @@ def main():
         exercise_franchise_pickup_quote(db, rpc, secret)
         exercise_franchise_pickup_lifecycle(db, rpc, secret)
         exercise_wholesale_quote_privacy(db, rpc, secret)
+        exercise_wholesale_buyer_intake(db, rpc, secret)
         exercise_franchise_pickup_return(db, rpc, secret)
         exercise_franchise_return_work(db, rpc, secret)
         exercise_franchise_pickup_submission(db, rpc, secret)
