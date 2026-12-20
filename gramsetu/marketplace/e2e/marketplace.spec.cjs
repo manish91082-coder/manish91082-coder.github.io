@@ -3140,8 +3140,31 @@ test("staging reviewer queue retries a missing SDK session with a fresh read", a
   await page.evaluate(() => { window.qaReviewerSignedOut = true; });
   await queue.getByRole("button", { name: "Queue refresh" }).click();
   await expect(queue).toContainText("AUTH_REQUIRED");
+  await expect(queue).not.toContainText("REVIEW_QUEUE_AUTH_REQUIRED");
   const signedOutCounts = await page.evaluate(() => [window.qaFreshReviewerSessions, window.qaFreshReviewerQueueReads]);
   expect(signedOutCounts).toEqual([counts[0] + 1, counts[1]]);
+});
+
+test("staging reviewer queue distinguishes a denied Data API session from sign-out", async ({ page, baseURL }) => {
+  await mockMarketplaceStagingSdk(page, baseURL, `
+    export function createClient() {
+      return {
+        auth: { getSession: async () => ({ data: {
+          user: { id: "synthetic-reviewer" }, session: { id: "synthetic-session" }
+        } }) },
+        from: () => ({ select: () => ({ order: () => ({ range: async () => ({ data: [] }) }) }) }),
+        async rpc(name) {
+          if (name !== "list_registration_review_queue") throw new Error("Unexpected reviewer action");
+          return { error: { code: "28000", message: "AUTH_REQUIRED" } };
+        }
+      };
+    }
+  `);
+  await page.goto("./?gs_backend=staging#/workspace/ops/verification");
+  const queue = page.getByTestId("staging-review-queue");
+  await expect(queue).toContainText("REVIEW_QUEUE_AUTH_REQUIRED");
+  await expect(queue).not.toContainText("पहले staging account से sign in करें।");
+  await expect(queue.getByRole("button", { name: "Review शुरू करें" })).toHaveCount(0);
 });
 
 test("staging reviewer queue discards a different session and waits for refresh", async ({ page, baseURL }) => {

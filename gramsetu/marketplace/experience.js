@@ -2225,12 +2225,14 @@ function renderRoleDemo(role,sub,district,region,recs) {
       var message = state.stagingReviewError;
       var denied = /REVIEWER_REQUIRED|permission denied|42501/i.test(message);
       var authRequired = /AUTH_REQUIRED|session|not authenticated/i.test(message);
+      var queueAuthRequired = message === "REVIEW_QUEUE_AUTH_REQUIRED";
       var sessionChanged = message === "REVIEWER_SESSION_CHANGED";
       var decisionConflict = message === "REVIEW_IDEMPOTENCY_KEY_CONFLICT";
       html += '<div class="gs-image-warning" role="status">' +
         (denied ? '<b>इस account को reviewer role नहीं दिया गया है।</b><p>Queue access default-deny है। केवल project owner द्वारा अधिकृत reviewer account ही इसे खोल सकता है।</p>' :
          sessionChanged ? '<b>समीक्षक सत्र बदल गया।</b><p>सही खाता जाँचकर Queue refresh करें।</p>' :
          decisionConflict ? '<b>पिछला निर्णय अलग जानकारी के साथ दर्ज है।</b><p>नया निर्णय लेने से पहले Queue refresh करें।</p>' :
+         queueAuthRequired ? '<b>Staging सत्र मिला, लेकिन कतार ने अनुरोध स्वीकार नहीं किया।</b><p>Queue refresh करें। आवेदन की जानकारी तब तक नहीं दिखाई जाएगी।</p>' :
          authRequired ? '<b>पहले staging account से sign in करें।</b><p>Credentials और OTP केवल browser में दर्ज करें।</p>' :
          '<b>Reviewer queue अभी लोड नहीं हुई।</b><p>Neon connection, migration और access configuration जाँचें।</p>') +
         '<small>'+esc(message)+'</small></div>';

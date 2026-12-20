@@ -199,6 +199,13 @@ export async function listRegistrationReviewQueueStaging(limit = 50) {
   const result = await client.rpc("list_registration_review_queue", {
     p_limit: safeLimit
   });
+  if (result?.error?.code === "28000" || result?.error?.message === "AUTH_REQUIRED") {
+    // The Auth SDK returned a session, but the queue request was not authenticated.
+    // A role denial remains distinct and the queue still fails closed.
+    const error = new Error("REVIEW_QUEUE_AUTH_REQUIRED");
+    error.code = "REVIEW_QUEUE_AUTH_REQUIRED";
+    throw error;
+  }
   const rows = throwIfError(result);
   if (!Array.isArray(rows)) throw new Error("NEON_REVIEW_QUEUE_INVALID_RESPONSE");
   return { userId: String(session.user.id), rows };
