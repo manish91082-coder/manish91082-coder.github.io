@@ -240,6 +240,8 @@
       "hosted_services_scope": "SYNTHETIC_REPAIR_BOOKING_OUTCOME_INTERNAL_SUPPORT_AND_RENTAL_CUSTODY",
       "dual_journey_candidate_status": "SAME_PROTECTED_SHA_CITY_FRESH_CHECKOUT_GAON_GOODS_REPLAY_AND_SERVICES",
       "dual_journey_gaon_goods": "SAME_PROTECTED_SHA_EXISTING_BUYER_RECEIPT_RELOAD_ROLE_DENIAL_AND_FRESH_SESSION_SIGN_OUT",
+      "hosted_goods_returns_schema_preflight": "READY_IN_BOTH_ISOLATED_DATABASES_NO_MIGRATION_REQUIRED",
+      "hosted_goods_returns": "PENDING_APPROVAL_AND_EXACT_PREVIEW_REHEARSAL",
       "rental_finance_rehearsal": "DISPOSABLE_POSTGRESQL_AND_RESTORED_CHROMIUM_ONLY",
       "next": "Carry the verified synthetic baselines into the integrated operator rehearsal. Field/device acceptance, live payment reconciliation and release remain separate."
     },

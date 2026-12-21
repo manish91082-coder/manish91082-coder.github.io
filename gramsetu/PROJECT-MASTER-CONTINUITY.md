@@ -22,6 +22,8 @@ The isolated Free project passed synthetic repair, rental and internal Support b
 
 The approved exact origin was added to Auth and Data API on the isolated City backend. Both previous origins and the rest of the configuration passed readback. The earlier hosted City baseline `bfcf03b` remains available for rollback. Local code commit `0dcfa4d` passed the combined restore, PostgREST and Chromium suite. The rehearsal ties a fresh Gaon Saathi centre replacement and partial return to the buyer receipt and matched Finance row, and the restore ties both directions to their original order, quarantine and exact net amount. [Evidence](marketplace/QA-REPORT.md#v22-m8-synthetic-database-recovery-rehearsal)
 
+Both isolated backends already have the goods return and quarantine contract. The pending hosted rehearsal can use each existing role-scoped API with no migration. Return controls on a new protected build require a separate full-SHA setting per direction. Use new delivered fixtures to protect the verified orders. Refund and settlement remain separate. [Preflight](marketplace/QA-REPORT.md#isolated-hosted-goods-returns-preflight)
+
 ### Ready-first pickup portions
 
 Rule #97 has a disposable city pickup plan whose ready and pending portions are reviewed separately. A customer confirms just one currently eligible part at its exact existing pack, slot and total. It then uses the standard P0 seller decision, stock hold and handover path while a pending part stays untouched. Hosted multi-parcel scheduling, shared fees and the village delivery direction remain open. [Evidence](marketplace/QA-REPORT.md#ready-first-pickup-portions)

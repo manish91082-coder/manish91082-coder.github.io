@@ -49,6 +49,12 @@ The read-only City audit matched the delivered order to one reserved unit, one c
 
 The Preview is a synthetic demonstration. Physical-device and Hindi owner acceptance, durable hosted returns, commercial release checks and owner release approval remain open. The preceding protected build is the rollback baseline. The Preview-only endpoint settings and the isolated tender/proof RPCs can be removed separately with the test project retained for audit.
 
+### Isolated hosted goods returns preflight
+
+A read-only inventory of the two isolated databases found the existing return approval columns, append-only receipts and quarantine function. The assigned actor can use the role-scoped City buyer, seller and counter functions, or the corresponding Gaon Saathi functions. The low-level receipt function and direct table writes are unavailable to client roles. Each database had zero recorded returns, receipts, refunds, non-sandbox payments and outbound events at the preflight. The refund journal and settlement functions remain absent.
+
+The next Preview can enable return actions separately for City and Gaon Saathi. Each setting must match the full current Git SHA, and the build must be the existing marketplace project's protected feature-branch Preview. The City customer view and staff queue reuse their existing controls. Gaon Saathi retains its lookup, pickup and document actions when returns are disabled. The proposed browser test uses a fresh two-unit synthetic delivery per direction, returns one unit through the buyer, seller and assigned counter, and checks the original dispatch link, zero sellable quarantine quantity, buyer reload, repeat receipt and unrelated account denial. The verified `e80ab90` orders are preserved. The rehearsal does not initiate refunds, settlement, restocking or outbound notifications.
+
 ## Post-v2.2 Phase 2 contracts
 
 ### Ready-first pickup portions
