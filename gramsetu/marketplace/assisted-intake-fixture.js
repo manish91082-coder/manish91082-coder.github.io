@@ -263,7 +263,8 @@ export function mountAssistedIntakeFixture(host, role, districtCode, districtNam
 
   rpc("session", {}).then(session => {
     if (!host.isConnected) return;
-    if (!session?.user_id || session.role !== (isOperator ? "operator" : "customer")) {
+    const roles = session?.roles ?? [session?.role];
+    if (!session?.user_id || !Array.isArray(roles) || !roles.includes(isOperator ? "operator" : "customer")) {
       status.textContent = "इस परीक्षण स्क्रीन के लिए सही भूमिका का खाता चाहिए।";
       return;
     }

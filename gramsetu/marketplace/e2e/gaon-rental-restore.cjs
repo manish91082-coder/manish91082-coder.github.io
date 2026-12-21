@@ -24,16 +24,22 @@ async function open(context, actor, role, routeName, requestId = fixture.request
     if (url.origin !== base.origin) return route.abort();
     const prefix = base.pathname + "__assisted_intake_fixture__/";
     if (!url.pathname.startsWith(prefix)) return route.continue();
-    const name = url.pathname.slice(prefix.length);
-    if (name === "session") return route.fulfill({json:{user_id:actor.id,role}});
-    assert.ok(allowed.includes(name));
+    const action = url.pathname.slice(prefix.length);
+    const name = action === "session" ? "read_my_gaon_saathi_workspace_roles" : action;
     const args = route.request().postDataJSON();
-    assert.equal(args.p_request_id ?? args.p_draft_id,requestId);
+    if (action !== "session") {
+      assert.ok(allowed.includes(name));
+      assert.equal(args.p_request_id ?? args.p_draft_id,requestId);
+    }
     const response = await fetch(new URL("rpc/" + name,gateway),{
       method:"POST",headers:{"Content-Profile":"marketplace","Content-Type":"application/json",Authorization:"Bearer "+actor.token},
       body:JSON.stringify(args),redirect:"error",signal:AbortSignal.timeout(10000)
     });
-    return route.fulfill({status:response.status,contentType:"application/json",body:await response.text()});
+    const body = await response.text();
+    if (action === "session" && response.ok) {
+      return route.fulfill({json:{user_id:actor.id,roles:JSON.parse(body)}});
+    }
+    return route.fulfill({status:response.status,contentType:"application/json",body});
   });
   await page.goto(new URL("?gs_assisted_intake=fixture#" + routeName,base).href);
   return page.locator("[data-gs-assisted-intake-fixture]");

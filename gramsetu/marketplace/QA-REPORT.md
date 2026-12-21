@@ -4,6 +4,10 @@ Proposed [workspace role lookup](db/proposed/0114_gaon_saathi_workspace_roles.sq
 
 Restored PostgREST supplies the account roles to the existing Gaon Saathi Orders panel. The Chromium case denies the buyer on seller Orders and centre Deliveries and then exercises the authorized buyer journey. The separate browser regression checks role-specific actions and clearing old order details on account switch at desktop and mobile widths. This evidence is local. The proposal has not been applied to a hosted database and the city-pickup Preview remains the verified hosted P0 baseline.
 
+### Assisted intake, repair and rental
+
+The restored repair and rental browser journeys use the same authenticated role lookup before opening the existing assisted intake panels. The application accepts the returned role list for the active account. These disposable tests exercise repair pricing and revised consent, buyer outcome and Support escalation as well as booking one identified rental unit, custody at both handovers, replacement without added cost and disputed-return clearance. Neither the role probe nor the browser test authorizes hosted activation.
+
 ## Protected hosted village-to-city P0
 
 Commit `52873eb57452870dc6c425d9ae68872a09c34af5` ran on the exact SSO-protected Vercel deployment `dpl_GwFBGcKP2WL6VCkaTzf7hAeKveJ3`. The hosted P0 switch uses a dedicated Neon Free project with synthetic accounts, native Auth, and an isolated checkout database. The corresponding [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50720940704) passed 328 Chromium and six WebKit tests. [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50720940678) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50720940758) passed separately.
