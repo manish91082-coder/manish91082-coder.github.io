@@ -262,6 +262,8 @@
       "reviewer_idle_repeat_result": "EXISTING_SUBMITTED_VISIBLE_AFTER_IDLE_AND_TWO_RELOADS",
       "reviewer_natural_expiry_verified": false,
       "open_rule_ids": [85, 90],
+      "rules_85_90_disposable_verified_sha": "b3f05bcb11a737ad9c28c91a2d8af636727273f6",
+      "rules_85_90_hosted_acceptance": false,
       "m6_hosted_data_api": "BLOCKED_PROVIDER_TRACE_REQUIRED"
     },
     "franchise_reviewed_listing_handoff": {
@@ -277,7 +279,7 @@
       "proposal": "gramsetu/marketplace/db/proposed/0080_franchise_alternate_pickup_quotes.sql",
       "replacement_proposal": "gramsetu/marketplace/db/proposed/0081_franchise_alternate_pickup_replacement.sql",
       "hosted_acceptance": false,
-      "next": "Verify exact-build evidence and extend the original-booking preservation contract to village centre and address changes"
+      "next": "Verify City replacement on a separately approved hosted target. Gaon Saathi centre replacement has its own disposable evidence. Address changes remain open."
     },
     "gaon_saathi_alternate_pickup": {
       "rule": 90,

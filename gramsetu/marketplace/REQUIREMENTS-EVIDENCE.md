@@ -4,6 +4,15 @@ Companion to the existing [master milestone ledger](../PROJECT-MASTER-CONTINUITY
 
 The historical evidence keys begin at `a5625e2`. Current evidence is recorded against the tested SHA on draft PR #47. Local/browser CI, disposable DB, hosted acceptance and field proof are separate. A related test does not close the entire approved condition. A dash means no owning implementation was identified in this pass.
 
+### Priority rule evidence
+
+The disposable PostgreSQL, restored PostgREST and Chromium run at `b3f05bcb11a737ad9c28c91a2d8af636727273f6` recorded the cases below. The protected `e80ab90` checkout and goods receipt checks did not exercise these rule changes.
+
+| Rule | Verified in the disposable run | Remaining acceptance |
+| --- | --- | --- |
+| [#85](QA-REPORT.md#rfq-active-membership-conflicts) | Up to three written quotes for the RFQ buyer, one private quote per invited seller, exact submission replay, and denial of reads and replay when seller memberships overlap. | Independently verify the invited businesses and exercise buyer comparison and seller isolation with eligible roles on a separately approved hosted target. |
+| [#90](db/proposed/0083_gaon_saathi_alternate_pickup_replacement.sql) | City stale-option rejection left the original hold intact. Gaon Saathi browser confirmation required explicit destination consent, retained the original booking on late rollback, and moved capacity once on success. | Verify both directions on an approved hosted target. Address changes remain open. |
+
 ## Milestone mapping and dependencies
 
 The lead milestone on each approved decision identifies the first accountable workstream. Dependencies in this table still apply. The 57 benchmark suggestions remain a separate backlog even when a suggestion points to an approved decision.
