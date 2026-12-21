@@ -202,7 +202,7 @@ async function main() {
     });
     await finance.goto(new URL("?gs_pickup_finance=fixture#/workspace/ops/finance",base).href);
     const financePanel = finance.locator("[data-gs-pickup-finance]");
-    await expect(financePanel.getByRole("status")).toHaveText(/परीक्षण हिसाब खुला|कोई परीक्षण हिसाब नहीं मिला/);
+    await expect(financePanel.locator(":scope > p[role=status]")).toHaveText(/परीक्षण हिसाब खुला|कोई परीक्षण हिसाब नहीं मिला/);
     const review = financePanel.locator("[data-repair-finance-lookup]");
     await review.getByLabel("मरम्मत बुकिंग कोड").fill(fixture.pastBooking);
     const lookup = review.getByRole("button",{name:"मरम्मत का हिसाब देखें"});
