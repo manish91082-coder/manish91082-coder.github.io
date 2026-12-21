@@ -1,3 +1,14 @@
+## Protected hosted village-to-city P0
+
+Commit `52873eb57452870dc6c425d9ae68872a09c34af5` ran on the exact SSO-protected Vercel deployment `dpl_GwFBGcKP2WL6VCkaTzf7hAeKveJ3`. The hosted P0 switch uses a dedicated Neon Free project with synthetic accounts, native Auth, and an isolated checkout database. The corresponding [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50720940704) passed 328 Chromium and six WebKit tests. [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50720940678) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50720940758) passed separately.
+
+- Deployed Chromium at 1365px and 320px checked the four large routes, four permanent shortcuts, catalogue, three proposed collections, pack and unit prices, pickup availability, add-to-bag, Easy Mode and the Gaon Saathi entry after reload. Native signup on a fresh synthetic account survived reload and signed out. A separate fresh marketplace buyer accepted terms, received a card and placed an order against real isolated stock.
+- A distinct seller approved and packed the order. The assigned counter completed handover once. The buyer reopened the delivered receipt after reload. A different buyer could not see the order. A wrong seller and wrong counter received access denials. Fresh seller, franchise and distributor applications, seller agreement, dashboards and synthetic documents opened and survived reload.
+- The protected run recorded one synthetic ₹40 capture, one assigned counter handover and no real or outbound activity. Seller decline and eligible buyer cancellation restored stock and pickup capacity. A controlled pair of browser requests overlapped by about 292 ms. One order succeeded, and the other returned SQLSTATE `55000` with a recoverable availability message. Duplicate click produced one request. An independent rollback-only test of the same request identifier returned the original order and proved that an expired hold rolls back capture and journal writes.
+- A managed Data API cache refresh exposed the new tender and proof RPCs after the reviewed migration. The initial counter reload also exposed a panel replacement during Auth restoration. The follow-up code distinguishes initial session restoration from a real account change. Its exact deployed build needs its own regression acceptance.
+
+The Preview is a synthetic demonstration. Physical-device and Hindi owner acceptance, the hosted market-to-village journey, commercial release checks and owner release approval remain open. To roll back, use the preceding protected build. The Preview-only endpoint settings and the isolated tender/proof RPCs can be removed separately with the test project retained for audit.
+
 ## Post-v2.2 Phase 2 contracts
 
 ### Ready-first pickup portions

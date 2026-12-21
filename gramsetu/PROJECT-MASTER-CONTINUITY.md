@@ -4,6 +4,10 @@ The v2.2 scope extends the specialist image and marketplace staging work into a 
 
 Reconciled baseline: draft [PR #47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) at `31e8070e4020a15d93f54d708ed1894b3b28f6c7`, main at `1839676b3c22fd730c07df63256f8748e64b4bed`. Exact-head [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874841) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874834) succeeded. [Vercel Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/7PndjpSXJVqKh9CTSkAKcs4WogCQ) was READY for that SHA. These checks establish the prior baseline. Subsequent changes require verification against the new build.
 
+### Protected hosted village-to-city P0
+
+The isolated Neon Free backend and protected Preview proved city pickup from buyer terms and card through seller approval, stock reservation, assigned counter handover and receipt reload. Separate synthetic applications and documents, stock restoration, competing last-unit orders and access denials passed on `52873eb57452870dc6c425d9ae68872a09c34af5`. The counter Auth hydration follow-up needs exact-build verification. The market-to-village journey remains a separate hosted gate. [P0 QA evidence](marketplace/QA-REPORT.md#protected-hosted-village-to-city-p0)
+
 ### Ready-first pickup portions
 
 Rule #97 has a disposable city pickup plan whose ready and pending portions are reviewed separately. A customer confirms just one currently eligible part at its exact existing pack, slot and total. It then uses the standard P0 seller decision, stock hold and handover path while a pending part stays untouched. Hosted multi-parcel scheduling, shared fees and the village delivery direction remain open. [Evidence](marketplace/QA-REPORT.md#ready-first-pickup-portions)

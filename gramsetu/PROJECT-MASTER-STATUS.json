@@ -1,6 +1,6 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.240",
+  "status_version": "0.5.241",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
     "active_milestone": "M8 synthetic read load baseline and rollback rehearsal; M7 authenticated operations pending; M6 staging acceptance pending; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
@@ -175,14 +175,21 @@
     },
     "village_to_city_p0": {
       "priority": "Village-to-city P0 within the existing v2.2 Goal",
-      "scope": "Disposable PostgreSQL and Chromium through loopback; protected Preview for exact build smoke",
+      "scope": "Village-to-city protected Preview on dedicated synthetic-only Neon Free backend",
       "proposals": [
         "0093_franchise_p0_mvp.sql",
         "0094_franchise_p0_intake_documents.sql",
         "0095_franchise_p0_workspaces.sql"
       ],
       "production_ready": false,
-      "hosted_city_order_acceptance": false,
+      "hosted_city_order_acceptance": true,
+      "verified_hosted_sha": "52873eb57452870dc6c425d9ae68872a09c34af5",
+      "verified_hosted_deployment": "dpl_GwFBGcKP2WL6VCkaTzf7hAeKveJ3",
+      "verified_hosted_browser_run": 50720940704,
+      "verified_hosted_database_run": 50720940678,
+      "verified_hosted_image_run": 50720940758,
+      "dedicated_hosted_p0_project": "round-math-08217263",
+      "dedicated_hosted_p0_branch": "br-nameless-art-bixdm17i",
       "verified_disposable_sha": "591073bd25879312f2f9536c590cc1a7449b16ba",
       "verified_browser_run": 50664157644,
       "verified_database_run": 50664157653,
@@ -198,7 +205,7 @@
       "hosted_schema_check_branch": "br-fancy-credit-bitdm3xt",
       "hosted_schema_check_result": "MISSING_22_RPCS_6_TABLES_AND_PAYMENT_APPROVAL_TRIGGER",
       "qa": "gramsetu/marketplace/QA-REPORT.md#p0-village-to-city-evidence",
-      "next": "Establish a dedicated protected hosted test database and controlled test identities. Reconcile P0 schemas, role grants and environment guards before protected-origin browser acceptance, then verify full order and recovery flows."
+      "next": "Verify direct counter reload with delayed Auth on the follow-up build. Then prepare the Gaon Saathi market-to-village hosted schema and app acceptance."
     },
     "post_v22_phase_1": {
       "requirements_evidence": "gramsetu/marketplace/REQUIREMENTS-EVIDENCE.md",

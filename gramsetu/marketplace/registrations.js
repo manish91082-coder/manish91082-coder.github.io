@@ -1361,7 +1361,7 @@ function setStagingSessionText(message) {
     node.textContent = message;
   });
 }
-async function refreshStagingSession(){
+async function refreshStagingSession(initial = false){
   const hostedP0 = isHostedP0Enabled();
   if(!hostedP0 && !isBackendStagingEnabled())return null;
   const version = ++sessionRefreshVersion;
@@ -1379,7 +1379,11 @@ async function refreshStagingSession(){
     }
     setStagingSessionText(session&&session.user?"साइन-इन: "+(session.user.email||"verified staging account"):"अभी sign in नहीं है");
     if(!hostedP0)restoreAllStagingDrafts(document);
-    if(!hostedP0 || previousUserId!==nextUserId)window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
+    // Hosted pickup panels read the current session when they mount. An initial
+    // restore must not tear them down while the operator is looking up an order.
+    if (!hostedP0 || (!initial && previousUserId !== nextUserId)) {
+      window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
+    }
     return session;
   }
   catch(error){
@@ -1453,7 +1457,7 @@ export function initRegistrationInteractions() {
 
   if (hostedP0 || isBackendStagingEnabled()) {
     let authPending = false;
-    refreshStagingSession();
+    refreshStagingSession(true);
     document.querySelectorAll('form[data-gs-registration] textarea[name="site_address_summary"]').forEach(function(field){
       field.value="STAGING TEST: precise street address is not collected.";
       field.readOnly=true;
