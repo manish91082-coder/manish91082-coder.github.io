@@ -169,18 +169,23 @@ try {
   assert(!serviceGuard(exact("hosted-gaon").replace(hostname,"manish91082-coder.github.io"),"areHostedGaonServicesEnabled"));
   assert(!serviceGuard(exact("hosted-gaon"),"areHostedGaonReturnsEnabled"));
 
+  const candidateCommit = "a".repeat(40);
   for (const [flag,mode,guard,otherMode,otherGuard] of [
-    ["GRAMSETU_HOSTED_P0_RETURNS","hosted-p0","areHostedP0ReturnsEnabled","hosted-gaon","areHostedGaonReturnsEnabled"],
-    ["GRAMSETU_HOSTED_GAON_RETURNS","hosted-gaon","areHostedGaonReturnsEnabled","hosted-p0","areHostedP0ReturnsEnabled"]
+    ["GRAMSETU_HOSTED_P0_RETURNS_SHA","hosted-p0","areHostedP0ReturnsEnabled","hosted-gaon","areHostedGaonReturnsEnabled"],
+    ["GRAMSETU_HOSTED_GAON_RETURNS_SHA","hosted-gaon","areHostedGaonReturnsEnabled","hosted-p0","areHostedP0ReturnsEnabled"]
   ]) {
     await copyFile(source,backend);
-    const configured = build({...env,[flag]:"true"});
+    const configured = build({...env,VERCEL_GIT_COMMIT_SHA:candidateCommit,[flag]:candidateCommit});
     assert.equal(configured.status,0,configured.stderr);
     const enabled = await readGuard();
     assert(enabled(exact(mode),guard));
     assert(!enabled(exact(otherMode),guard));
     assert(!enabled(exact(otherMode),otherGuard));
     assert(!enabled(exact(mode).replace(hostname,"manish91082-coder.github.io"),guard));
+    await copyFile(source,backend);
+    const otherCommit = build({...env,VERCEL_GIT_COMMIT_SHA:"b".repeat(40),[flag]:candidateCommit});
+    assert.equal(otherCommit.status,0,otherCommit.stderr);
+    assert(!(await readGuard())(exact(mode),guard));
   }
   await verifyGaonWorkspaceSession();
   console.log("Verified exact Preview origin, isolated hosted modes and return flags, and same-actor Gaon role revalidation.");

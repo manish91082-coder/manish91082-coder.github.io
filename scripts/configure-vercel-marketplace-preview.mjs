@@ -29,8 +29,11 @@ if (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_PROJECT_ID === pr
   }
 
   if (process.env.GRAMSETU_HOSTED_GAON_SERVICES === "true" && gaon) gaon.services = true;
-  if (process.env.GRAMSETU_HOSTED_P0_RETURNS === "true" && p0) p0.returns = true;
-  if (process.env.GRAMSETU_HOSTED_GAON_RETURNS === "true" && gaon) gaon.returns = true;
+  const commit = process.env.VERCEL_GIT_COMMIT_SHA ?? "";
+  if (/^[0-9a-f]{40}$/.test(commit)) {
+    if (p0 && process.env.GRAMSETU_HOSTED_P0_RETURNS_SHA === commit) p0.returns = true;
+    if (gaon && process.env.GRAMSETU_HOSTED_GAON_RETURNS_SHA === commit) gaon.returns = true;
+  }
 
   const declarations = {
     DEPLOYED_STAGING_ORIGIN: `https://${deployment}`,
