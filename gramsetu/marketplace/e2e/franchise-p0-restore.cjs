@@ -44,6 +44,7 @@ async function open(context,view,token,allowed,actorId = fixture.buyerId) {
     fixture.phase === "offer-funding" ? "gs_offer_funding=fixture" :
     ["campaign-calendar","campaign-outcomes"].includes(fixture.phase) ? "gs_campaign_calendar=fixture" :
     fixture.phase === "workspace-suggestions" ? "gs_workspace_suggestions=fixture" :
+    fixture.phase === "gaon-walkin" ? "gs_gaon_walkin=fixture" :
       "gs_franchise_pickup=fixture&gs_p0_city=fixture&gs_offer_preview=fixture&gs_pickup_notice=fixture&gs_customer_data_requests=fixture";
   url.hash = view?.startsWith("/") ? view : view ? "/workspace/"+view : "/";
   await page.goto(url.href);
@@ -63,6 +64,35 @@ function orderCard(page) {
 }
 
 async function run(context) {
+  if (fixture.phase === "gaon-walkin") {
+    let token = fixture.operatorToken;
+    const page = await open(context,"partner/tasks",()=>token,
+      ["list_my_gaon_test_walkin_slots","confirm_my_gaon_test_walkin_visit"]);
+    await page.waitForLoadState("networkidle");
+    const panel = page.getByRole("region",{name:"सीधे केंद्र आने वालों के परीक्षण स्लॉट"});
+    const read = panel.getByRole("button",{name:"मेरे केंद्र के स्लॉट देखें"});
+    const items = panel.getByRole("listitem");
+    await read.press("Enter");
+    await expect(panel).toContainText("कुल खाली 1 · केंद्र आने वालों के लिए 1 · सभी के लिए 0");
+    await expect(panel).toContainText("कुल खाली 1 · केंद्र आने वालों के लिए 0 · सभी के लिए 1");
+    await panel.getByLabel("केंद्र और समय").selectOption(fixture.walkinSlot);
+    await expect(panel.getByLabel("ग्राहक ने केंद्र का यह समय मंज़ूर किया है।")).not.toBeChecked();
+    await panel.getByLabel("ग्राहक ने केंद्र का यह समय मंज़ूर किया है।").check();
+    await panel.getByRole("button",{name:"परीक्षण केंद्र-भेंट दर्ज करें"}).click();
+    await expect(panel.getByRole("status")).toContainText("परीक्षण केंद्र-भेंट दर्ज हुई");
+    await expect(panel).not.toContainText("कुल खाली 1 · केंद्र आने वालों के लिए 1");
+    await page.reload();
+    await page.waitForLoadState("networkidle");
+    await read.click();
+    await expect(items).toHaveCount(3);
+    token = fixture.buyerToken;
+    await page.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(items).toHaveCount(0);
+    await read.click();
+    await expect(panel.getByRole("status")).toContainText("खाते की अनुमति फिर जाँचें");
+    console.log("PASS: assigned centre operator confirms a walk-in visit, shared capacity survives reload and buyer access is denied");
+    return;
+  }
   if (fixture.phase === "campaign-outcomes") {
     let token = fixture.opsToken;
     const page = await open(context,"ops/orders",()=>token,["list_ops_test_campaign_outcomes"],fixture.opsId);

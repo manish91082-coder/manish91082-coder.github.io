@@ -62,7 +62,7 @@ BEGIN
     AND pickup.approval_status='VERIFIED' AND partner.partner_type='LOCAL_STORE' AND partner.capability_status='ACTIVE'
     AND franchise.organisation_type='FRANCHISE_OPERATOR' AND franchise.organisation_status IN ('ACTIVE','VERIFIED')
     AND franchise.id<>seller.id AND site.location_status='ACTIVE'
-    AND slot.slot_status='OPEN' AND slot.remaining_capacity>0
+    AND slot.slot_status='OPEN' AND marketplace.pickup_public_remaining(slot)>0
     AND GREATEST(slot.opens_at,v_now)<LEAST(slot.closes_at,v_now+interval '10 minutes')
     AND listing.unit_price*p_quantity+terms.tax_total+terms.pickup_fee<=9999999999.99
     AND EXISTS (

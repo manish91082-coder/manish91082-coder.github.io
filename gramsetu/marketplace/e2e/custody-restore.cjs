@@ -74,6 +74,7 @@ async function verify(browser, width) {
         [["read_assigned_return_custody_context", 200]]);
     } else {
       await page.goto(new URL("?gs_return_custody=fixture#/workspace/ops/orders", base).href);
+      await page.waitForLoadState("networkidle");
       const panel = page.locator("[data-gs-return-custody-fixture]");
       const form = panel.locator("[data-gs-custody-closed-search]");
       const detail = form.locator("[aria-live]");

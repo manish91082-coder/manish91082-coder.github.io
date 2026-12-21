@@ -1,10 +1,20 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Gaon Saathi shared walk-in capacity
+
+Rule #96 has a [disposable shared-capacity fixture](db/proposed/0111_gaon_saathi_walkin_capacity.sql). An explicit slot policy protects a bounded number of places before a cutoff. The assigned centre operator records a test visit only after attesting customer confirmation. Both online allocation and centre visits use the same canonical remaining-capacity counter. Online quotes, availability, reschedules and waitlist checks use the public remainder. A database guard prevents a generic allocation from taking a protected place. After the cutoff, online reads automatically include any unused places while previously confirmed capacity remains consumed.
+
+Restored PostgREST tests online visibility, a canonical online booking on a shared slot, concurrent centre requests, exact replay, wrong account, a missing confirmation, cutoff and unchanged original booking, stock, payment and outbox records. Restored Chromium exercises the assigned operator, customer confirmation, shared capacity after reload and buyer denial. This slice records a centre visit on a disposable supplies pickup slot. Live demand-based limits, visit cancellation, equipment and repair scheduling, checkout linkage and hosted acceptance remain open.
+
+An initial local run reached a hidden input in the existing closed-custody test after a catalogue render. The harness now waits for the initial requests before opening that form. The custody and centre-visit cases passed on the retry.
+
 ### Gaon Saathi preferred-time waitlist
 
 Rule #94 adds [owner-only preferences](db/proposed/0110_gaon_saathi_pickup_waitlist.sql) to the existing unpaid Gaon Saathi supplies order. The buyer can follow a full or suspended slot at the original verified centre if the same hold, stock expiry and pickup proof still cover that time. A visible waitlist view rechecks while waiting and directs the buyer to the existing explicit time change flow if the slot opens. Other verified centres with time and total remain in the existing comparison. The preference can be removed, and a revision check rejects an older tab's edit. Following a slot does not hold its remaining capacity or change an order, payment, consent or outbox record.
 
 Restored PostgREST covers owner, anonymous and operator scope, other-centre and current-slot denial, concurrent-edit protection, a real synthetic slot opening, removal and unchanged original booking. Restored Chromium covers alternate centre visibility, following the preference, reload and removal, plus a simulated timed in-app availability update. Pre-booking preferences, rental and repair, deployed staging and approved off-screen alerts remain open.
+
+Commit `9cb9108bbabd110db1a947236edc1aebd971e64c` passed [Database QA including the waitlist regressions](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50715020430), [Browser QA with 328 Chromium and 6 WebKit passes](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50715020424), and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50715020427).
 
 ### Category-specific campaign outcomes
 

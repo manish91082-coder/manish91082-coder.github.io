@@ -70,7 +70,7 @@ BEGIN
       FROM marketplace.assisted_pickup_slots candidate
       JOIN marketplace.gaon_saathi_sandbox_checkout_fees fee ON fee.offer_id=v_checkout.offer_id AND fee.enabled
      WHERE candidate.pickup_location_id=(v_checkout.terms->>'pickup_location_id')::uuid
-       AND candidate.slot_status='OPEN' AND candidate.remaining_capacity>0
+       AND candidate.slot_status='OPEN' AND marketplace.pickup_public_remaining(candidate)>0
        AND GREATEST(candidate.opens_at,v_now)<LEAST(candidate.closes_at,v_now+interval '10 minutes')
        AND (v_parent_order IS NULL OR (
          v_deadline>v_now+interval '1 minute' AND candidate.closes_at<=v_deadline-interval '1 minute'

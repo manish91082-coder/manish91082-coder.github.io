@@ -63,9 +63,9 @@ BEGIN
   END IF;
 
   -- Capacity is locked before stock so competing orders and releases use one lock order.
-  SELECT * INTO v_slot FROM marketplace.assisted_pickup_slots
-   WHERE id = p_slot_id AND pickup_location_id = p_pickup_location_id AND slot_status = 'OPEN'
-     AND remaining_capacity > 0 AND closes_at > clock_timestamp() FOR UPDATE;
+  SELECT slot.* INTO v_slot FROM marketplace.assisted_pickup_slots slot
+   WHERE slot.id = p_slot_id AND slot.pickup_location_id = p_pickup_location_id AND slot.slot_status = 'OPEN'
+     AND marketplace.pickup_public_remaining(slot) > 0 AND slot.closes_at > clock_timestamp() FOR UPDATE;
   IF NOT FOUND THEN
     RAISE EXCEPTION 'partner_pickup_slot_unavailable' USING ERRCODE = '55000';
   END IF;

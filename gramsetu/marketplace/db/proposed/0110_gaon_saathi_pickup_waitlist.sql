@@ -20,7 +20,7 @@ REVOKE ALL ON marketplace.gaon_saathi_test_pickup_waitlist FROM PUBLIC,anonymous
 CREATE FUNCTION marketplace.gaon_test_waitlist_choices(p_stock_id uuid)
 RETURNS TABLE (slot_id uuid,opens_at timestamptz,closes_at timestamptz,available boolean)
 LANGUAGE sql STABLE SET search_path=pg_catalog,marketplace,pg_temp AS $$
-  SELECT slot.id,slot.opens_at,slot.closes_at,slot.slot_status='OPEN' AND slot.remaining_capacity>0
+  SELECT slot.id,slot.opens_at,slot.closes_at,slot.slot_status='OPEN' AND marketplace.pickup_public_remaining(slot)>0
   FROM marketplace.stock_reservations stock
   JOIN marketplace.inventory_lots lot ON lot.id=stock.inventory_lot_id
   JOIN marketplace.assisted_pickup_plans plan ON plan.stock_reservation_id=stock.id

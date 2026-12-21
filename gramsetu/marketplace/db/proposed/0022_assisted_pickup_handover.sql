@@ -59,6 +59,12 @@ CREATE TABLE marketplace.assisted_pickup_slots (
   UNIQUE (pickup_location_id,opens_at,closes_at)
 );
 
+-- Later disposable policies may restrict the remainder without creating additional capacity.
+CREATE FUNCTION marketplace.pickup_public_remaining(p_slot marketplace.assisted_pickup_slots)
+RETURNS integer LANGUAGE sql STABLE SET search_path=pg_catalog,marketplace AS $$
+  SELECT p_slot.remaining_capacity;
+$$;
+
 CREATE TABLE marketplace.assisted_pickup_slot_holds (
   stock_reservation_id uuid PRIMARY KEY REFERENCES marketplace.assisted_pickup_plans(stock_reservation_id),
   slot_id uuid NOT NULL REFERENCES marketplace.assisted_pickup_slots(id)

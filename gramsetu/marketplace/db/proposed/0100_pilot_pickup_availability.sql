@@ -60,7 +60,7 @@ BEGIN
       SELECT EXISTS (
         SELECT 1 FROM marketplace.assisted_pickup_slots slot
          WHERE slot.pickup_location_id=v_handoff.pickup_site_id AND slot.slot_status='OPEN'
-           AND slot.opens_at<=v_now AND slot.closes_at>v_now AND slot.remaining_capacity>0
+           AND slot.opens_at<=v_now AND slot.closes_at>v_now AND marketplace.pickup_public_remaining(slot)>0
            AND (slot.opens_at AT TIME ZONE 'Asia/Kolkata')::date=(v_now AT TIME ZONE 'Asia/Kolkata')::date
            AND marketplace.pilot_has_pickup_capacity(slot.pickup_location_id,v_now,v_scope.reviewed_daily_limit)
            AND EXISTS (
@@ -81,7 +81,7 @@ BEGIN
         JOIN marketplace.service_areas area ON area.id=approval.service_area_id
         JOIN marketplace.assisted_pickup_slots slot ON slot.pickup_location_id=approval.site_location_id
         WHERE offer.id=v_scope.village_offer_id AND approval.request_kind='supplies'
-          AND slot.slot_status='OPEN' AND slot.opens_at<=v_now AND slot.closes_at>v_now AND slot.remaining_capacity>0
+          AND slot.slot_status='OPEN' AND slot.opens_at<=v_now AND slot.closes_at>v_now AND marketplace.pickup_public_remaining(slot)>0
           AND (slot.opens_at AT TIME ZONE 'Asia/Kolkata')::date=(v_now AT TIME ZONE 'Asia/Kolkata')::date
           AND marketplace.pilot_has_pickup_capacity(slot.pickup_location_id,v_now,least(v_scope.reviewed_daily_limit,area.daily_capacity))
           AND EXISTS (

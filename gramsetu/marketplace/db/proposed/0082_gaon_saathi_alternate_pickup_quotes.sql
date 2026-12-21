@@ -97,7 +97,7 @@ BEGIN
         ) terms
        WHERE approval.lgd_district_code=v_origin.lgd_district_code AND approval.request_kind=v_origin.request_kind
          AND approval.item_code=v_origin.item_code AND approval.site_location_id<>v_order.pickup_location_id
-         AND slot.slot_status='OPEN' AND slot.remaining_capacity>0
+         AND slot.slot_status='OPEN' AND marketplace.pickup_public_remaining(slot)>0
          AND slot.closes_at>v_checked_at AND v_deadline>v_checked_at+interval '1 minute'
          AND slot.closes_at<=v_deadline-interval '1 minute'
          AND terms.offer->>'listing_id'=v_line.seller_listing_id::text

@@ -1147,13 +1147,71 @@ def exercise_gaon_saathi_alternate_pickup(db, rpc, secret, http_port, frontend):
     order_draft = rpc("create_my_gaon_saathi_order_draft",{**checkout_scope,"p_customer_requested":True},owner_token)
     slot, = db.execute("""INSERT INTO marketplace.assisted_pickup_slots
       (pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
-      VALUES (%s,clock_timestamp()-interval '10 seconds',clock_timestamp()+interval '5 minutes',1,1) RETURNING id
+      VALUES (%s,clock_timestamp()-interval '10 seconds',clock_timestamp()+interval '5 minutes',2,2) RETURNING id
     """, (site,)).fetchone()
+    protected_slot, released_slot = (row[0] for row in db.execute("""INSERT INTO marketplace.assisted_pickup_slots
+      (pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
+      VALUES (%s,now()+interval '1 minute',now()+interval '5 minutes',1,1),
+             (%s,now()-interval '1 minute',now()+interval '5 minutes',1,1) RETURNING id""",(site,site)).fetchall())
+    db.execute("""INSERT INTO marketplace.gaon_test_walkin_policies VALUES
+      (%s,1,now()+interval '4 minutes'),(%s,1,now()+interval '4 minutes'),(%s,1,now()-interval '10 seconds')""",
+      (slot,protected_slot,released_slot))
+    options = rpc("read_my_gaon_saathi_sandbox_order_options",{"p_order_draft_id":order_draft},owner_token)
+    listed = {item["pickup_slot_id"] for item in options["slots"]}
+    assert str(slot) in listed and str(released_slot) in listed and str(protected_slot) not in listed
+    assert rpc("read_my_gaon_saathi_sandbox_order_quote",{"p_order_draft_id":order_draft,"p_slot_id":str(protected_slot)},
+               owner_token,expected_status=500)["message"] == "gaon_saathi_sandbox_quote_unavailable"
     request = {"p_order_draft_id":order_draft,"p_slot_id":str(slot)}
     review = rpc("read_my_gaon_saathi_sandbox_order_quote",request,owner_token)
     order = rpc("submit_my_gaon_saathi_sandbox_order", {
         **request,"p_reviewed_quote":json.loads(json.dumps(review,default=float)),"p_customer_confirmed":True
     }, owner_token)
+    assert rpc("read_my_gaon_saathi_sandbox_order_quote",request,owner_token,
+               expected_status=500)["message"] == "gaon_saathi_sandbox_quote_unavailable"
+    walkin = "confirm_my_gaon_test_walkin_visit"
+    roster = "list_my_gaon_test_walkin_slots"
+    counts = """SELECT (SELECT count(*) FROM marketplace.orders),(SELECT count(*) FROM marketplace.payments),
+        (SELECT count(*) FROM marketplace.stock_reservations),(SELECT count(*) FROM marketplace.outbox_events)"""
+    before_walkin = db.execute(counts).fetchone()
+    assert rpc(roster,{},expected_status=401)["code"] == "42501"
+    assert rpc(roster,{},owner_token,expected_status=403)["code"] == "42501"
+    initial_capacity = {item["slot_id"]:item for item in rpc(roster,{},original_operator_token)}
+    assert (initial_capacity[str(slot)]["public_remaining"],initial_capacity[str(slot)]["walkin_remaining"]) == (0,1)
+    assert (initial_capacity[str(released_slot)]["public_remaining"],initial_capacity[str(released_slot)]["walkin_remaining"]) == (1,0)
+    def visit(slot_id,request_id,token=original_operator_token,confirmed=True,status=200):
+        return rpc(walkin,{"p_slot_id":str(slot_id),"p_request_id":str(request_id),"p_customer_confirmed":confirmed},
+                   token,expected_status=status)
+    assert visit(released_slot,uuid4(),status=500)["message"] == "walkin_protected_place_unavailable"
+    assert visit(slot,uuid4(),token=owner_token,status=403)["code"] == "42501"
+    assert visit(slot,uuid4(),confirmed=False,status=400)["code"] == "22023"
+    try:
+        with db.transaction():
+            db.execute("UPDATE marketplace.assisted_pickup_slots SET remaining_capacity=0 WHERE id=%s",(protected_slot,))
+    except psycopg.errors.ObjectNotInPrerequisiteState as error:
+        assert "walkin_capacity_protected_until_release" in str(error)
+    else:
+        raise AssertionError("A generic capacity writer could consume a protected place")
+    requests = [str(uuid4()),str(uuid4())]
+    def race(request_id):
+        return visit(protected_slot,request_id,status=(200,500))
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        raced = list(workers.map(race,requests))
+    winner, = [item for item in raced if isinstance(item,str)]
+    assert winner in requests and next(item for item in raced if isinstance(item,dict))["message"] == "walkin_protected_place_unavailable"
+    assert visit(protected_slot,winner) == winner
+    if frontend:
+        env = dict(os.environ,GRAMSETU_BROWSER_FRONTEND=frontend,
+                   GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
+                   GRAMSETU_P0_CITY_FIXTURE=json.dumps({"phase":"gaon-walkin","buyerId":str(owner),
+                      "operatorToken":original_operator_token,"buyerToken":owner_token,"walkinSlot":str(slot)}))
+        env.pop("PGRST_JWT_SECRET",None)
+        script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/franchise-p0-restore.cjs"
+        subprocess.run(["node",str(script)],env=env,check=True,timeout=90)
+    else:
+        visit(slot,uuid4())
+    assert db.execute("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",(slot,)).fetchone() == (0,)
+    assert db.execute(counts).fetchone() == before_walkin
+    print("PASS: walk-in and online booking share one capacity, cutoff opens unused places, and the original order stays booked")
     scope = {"p_order_id":order}
     compare = "list_my_gaon_saathi_alternate_pickup_quotes"
     assert rpc(compare,scope,expected_status=401)["code"] == "42501"

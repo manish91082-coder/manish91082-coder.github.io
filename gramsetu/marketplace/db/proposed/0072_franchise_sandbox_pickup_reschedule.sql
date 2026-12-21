@@ -40,8 +40,8 @@ FOR EACH ROW EXECUTE FUNCTION marketplace.guard_pickup_hold_replacement();
 CREATE FUNCTION marketplace.apply_sandbox_pickup_slot_change()
 RETURNS trigger LANGUAGE plpgsql SET search_path = pg_catalog, marketplace AS $$
 BEGIN
-  UPDATE marketplace.assisted_pickup_slots SET remaining_capacity=remaining_capacity-1
-   WHERE id=NEW.new_slot_id AND slot_status='OPEN' AND remaining_capacity>0;
+  UPDATE marketplace.assisted_pickup_slots slot SET remaining_capacity=remaining_capacity-1
+   WHERE slot.id=NEW.new_slot_id AND slot.slot_status='OPEN' AND marketplace.pickup_public_remaining(slot)>0;
   IF NOT FOUND THEN
     RAISE EXCEPTION 'franchise_pickup_slot_unavailable' USING ERRCODE='55000';
   END IF;
@@ -86,7 +86,7 @@ RETURNS jsonb LANGUAGE sql SET search_path = pg_catalog, marketplace AS $$
         JOIN marketplace.assisted_pickup_slot_holds hold ON hold.stock_reservation_id=stock.id
         JOIN marketplace.assisted_pickup_slots current_slot ON current_slot.id=hold.slot_id
         JOIN marketplace.assisted_pickup_slots slot ON slot.pickup_location_id=plan.pickup_location_id
-       WHERE o.id=p_order_id AND slot.id<>hold.slot_id AND slot.slot_status='OPEN' AND slot.remaining_capacity>0
+       WHERE o.id=p_order_id AND slot.id<>hold.slot_id AND slot.slot_status='OPEN' AND marketplace.pickup_public_remaining(slot)>0
          AND slot.closes_at>clock_timestamp()
          AND slot.closes_at<=LEAST(stock.held_until,plan.proof_expires_at)
          AND (lot.expires_on IS NULL OR lot.expires_on>

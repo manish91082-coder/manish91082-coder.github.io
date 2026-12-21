@@ -63,7 +63,7 @@ BEGIN
     JOIN marketplace.assisted_pickup_slots slot ON slot.id=p_slot_id
    WHERE fee.offer_id=p_checkout.offer_id AND fee.enabled
      AND slot.pickup_location_id=(p_checkout.terms->>'pickup_location_id')::uuid
-     AND slot.slot_status='OPEN' AND slot.remaining_capacity>0
+     AND slot.slot_status='OPEN' AND marketplace.pickup_public_remaining(slot)>0
      AND GREATEST(slot.opens_at,clock_timestamp()) < LEAST(slot.closes_at,clock_timestamp()+interval '10 minutes')
      AND v_subtotal+fee.tax_total+fee.pickup_fee<=9999999999.99
    FOR SHARE OF fee,slot;
