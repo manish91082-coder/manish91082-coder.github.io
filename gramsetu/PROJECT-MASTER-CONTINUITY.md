@@ -14,7 +14,7 @@ A proposed sandbox RPC returns the signed-in account's Gaon Saathi workspace rol
 
 ### Gaon Saathi supplies protected rehearsal
 
-The buyer can prepare a supplies request through the existing Hindi customer and operator surfaces, consent to the reviewed item, reopen the private order draft and confirm an eligible slot. Restored PostgREST and mobile Chromium verified one reservation, exact replay and order reload. The owner approved a separate Free synthetic backend for supplies only. Hosted tender, proof and receipt have exact-database guards. The existing city Preview and production boundary remain in place. [Evidence](marketplace/QA-REPORT.md#gaon-saathi-supplies-browser-acceptance)
+The buyer can prepare a supplies request through the existing Hindi customer and operator surfaces, consent to the reviewed item, reopen the private order draft and confirm an eligible slot. Restored PostgREST and mobile Chromium verified one reservation, exact replay and order reload. The approved separate Free synthetic backend passed protected Preview acceptance on `6b9027e884d64ac2ebdc0d555afdc07bd3a74b93`. Distinct buyer, seller and counter accounts completed simulated tender, packing, handover and receipt reload. One initial role read returned HTTP 403 and recovered on the same reload. Hosted tender, proof and receipt have exact-database guards. The existing city Preview and production boundary remain in place. [Evidence](marketplace/QA-REPORT.md#gaon-saathi-supplies-browser-acceptance)
 
 ### Ready-first pickup portions
 

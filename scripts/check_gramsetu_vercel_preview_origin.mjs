@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { copyFile, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const scratch = await mkdtemp(join(tmpdir(), "gramsetu-preview-origin-"));
 const script = join(scratch, "scripts", "configure-vercel-marketplace-preview.mjs");
@@ -30,6 +31,73 @@ async function readGuard() {
     globalThis.window = { location: new URL(url) };
     return guards[check]();
   };
+}
+
+
+async function verifyGaonWorkspaceSession() {
+  const client = join(scratch,"client");
+  await mkdir(client);
+  await writeFile(join(client,"package.json"),'{"type":"module"}');
+  await copyFile(new URL("../gramsetu/marketplace/gaon-supplies-transport.js",import.meta.url),
+    join(client,"gaon-supplies-transport.js"));
+  await writeFile(join(client,"fixture-api.js"),`
+    export function fixtureEnabled() { return false; }
+    export function callFixtureRpc() { throw new Error("Unexpected fixture request"); }`);
+  await writeFile(join(client,"backend.js"),`
+    export function isHostedGaonEnabled() { return true; }
+    export async function getStagingSession(fresh = false) {
+      return globalThis.readGaonTestSession(fresh);
+    }
+    export async function callHostedGaonRpc(name,args) {
+      return globalThis.callGaonTestRpc(name,args);
+    }`);
+  const { callGaonSuppliesRpc } = await import(pathToFileURL(join(client,"gaon-supplies-transport.js")));
+  const readSession = () => callGaonSuppliesRpc("flag","namespace","session");
+  const session = id => id ? {user:{id}} : null;
+  const actor = "signed-in-buyer";
+  const expected = {user_id:actor,roles:["customer","buyer"]};
+
+  function setup(refreshedActor, codes) {
+    const requests = [];
+    globalThis.readGaonTestSession = fresh => {
+      requests.push(fresh ? "refresh" : "session");
+      return session(fresh ? refreshedActor : actor);
+    };
+    globalThis.callGaonTestRpc = name => {
+      requests.push(name);
+      const code = codes.shift();
+      if (code) throw Object.assign(new Error("test response"),{code});
+      return expected.roles;
+    };
+    return requests;
+  }
+
+  const roles = "read_my_gaon_saathi_workspace_roles";
+  let requests = setup(actor,[]);
+  assert.deepEqual(await readSession(),expected);
+  assert.deepEqual(requests,["session",roles]);
+
+  requests = setup(actor,["28000"]);
+  assert.deepEqual(await readSession(),expected);
+  assert.deepEqual(requests,["session",roles,"refresh",roles]);
+
+  for (const refreshedActor of [null,"different-buyer"]) {
+    requests = setup(refreshedActor,["28000"]);
+    assert.equal(await readSession(),null);
+    assert.deepEqual(requests,["session",roles,"refresh"]);
+  }
+
+  requests = setup(actor,["42501"]);
+  await assert.rejects(readSession,{code:"42501"});
+  assert.deepEqual(requests,["session",roles]);
+
+  requests = setup(actor,["28000","28000"]);
+  await assert.rejects(readSession,{code:"28000"});
+  assert.deepEqual(requests,["session",roles,"refresh",roles]);
+
+  requests = setup(actor,["28000"]);
+  await assert.rejects(callGaonSuppliesRpc("flag","namespace","submit_my_gaon_saathi_sandbox_order"),{code:"28000"});
+  assert.deepEqual(requests,["submit_my_gaon_saathi_sandbox_order"]);
 }
 
 try {
@@ -88,7 +156,8 @@ try {
   assert(hosted(exact("hosted-gaon"),"isHostedGaonEnabled"));
   assert(!hosted(exact("hosted-gaon"),"isHostedP0Enabled"));
   assert(!hosted(exact("hosted-gaon").replace(hostname,"manish91082-coder.github.io"),"isHostedGaonEnabled"));
-  console.log("Verified exact Preview origin and isolated city and Gaon Saathi backing modes.");
+  await verifyGaonWorkspaceSession();
+  console.log("Verified exact Preview origin, isolated hosted modes, and same-actor Gaon role revalidation.");
 } finally {
   await rm(scratch, { recursive: true, force: true });
 }

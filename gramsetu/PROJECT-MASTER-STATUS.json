@@ -1,6 +1,6 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.244",
+  "status_version": "0.5.245",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
     "active_milestone": "M8 synthetic read load baseline and rollback rehearsal; M7 authenticated operations pending; M6 staging acceptance pending; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
@@ -212,13 +212,21 @@
       "status": "DISPOSABLE_POSTGRESQL_AND_BROWSER_VERIFIED",
       "proposal": "gramsetu/marketplace/db/proposed/0114_gaon_saathi_workspace_roles.sql",
       "qa": "gramsetu/marketplace/QA-REPORT.md#gaon-saathi-account-scoped-workspace-roles",
-      "hosted_migration_applied": false,
+      "hosted_migration_applied": true,
       "assisted_intake": "DISPOSABLE_ROLE_LOOKUP_WITH_RESTORED_REPAIR_AND_RENTAL_BROWSER",
       "supplies_order": "RESTORED_POSTGREST_MOBILE_BROWSER_CONSENT_RESERVATION_RELOAD",
       "hosted_supplies_project": "dark-cherry-15265806",
       "hosted_supplies_branch": "br-dark-frost-bi31w3yw",
-      "hosted_supplies_acceptance": false,
-      "next": "Verify supplies payment rehearsal, separate packing and counter handover, and buyer receipt on the exact isolated protected Preview."
+      "hosted_supplies_acceptance": true,
+      "hosted_supplies_verified_sha": "6b9027e884d64ac2ebdc0d555afdc07bd3a74b93",
+      "hosted_supplies_verified_deployment": "dpl_AwcjKC3DmfYBKrHfjMencCqUEkiu",
+      "hosted_supplies_viewport_px": 390,
+      "hosted_supplies_source_browser_run": 50727376027,
+      "hosted_supplies_source_database_run": 50727376063,
+      "hosted_supplies_source_image_run": 50727375969,
+      "hosted_supplies_initial_role_read": "ONE_403_28000_RECOVERED_ON_SAME_RELOAD",
+      "hosted_supplies_role_revalidation": "SAME_ACTOR_BOUNDED_RETRY_LOCALLY_VERIFIED",
+      "next": "Prepare independent repair and rental hosted acceptance, synthetic return reconciliation, and separately approved actual-device checks."
     },
     "post_v22_phase_1": {
       "requirements_evidence": "gramsetu/marketplace/REQUIREMENTS-EVIDENCE.md",
