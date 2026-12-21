@@ -1,3 +1,9 @@
+## Managed City pilot preflight
+
+Protected deployment `dpl_94PzqdkRQd5cP5Mi32MrzkJAqfUf` built `a244d37e11a47c52b8cb0bb001a11aedc21acdfe` for the exact pilot hostname. The independently built 21-file City package passed Chromium smoke with mocked network data for catalogue, existing-account login only, and the guest staff-route gate. The real, isolated hosted API returned the three listed packs to anonymous clients and rejected a direct email signup from the exact trusted origin with HTTP 400 `EMAIL_PASSWORD_SIGN_UP_DISABLED`. The identity count stayed at 12 synthetic accounts. The hosted order, payment, customer and registration tables denied both unauthenticated and anonymous-token reads. A separate signed-in buyer was denied seller and counter work lookups. There were no pilot orders or payments at preflight.
+
+The fresh pilot's default shared Google provider has no documented disable flag and is still an admission path pending exact removal approval. Vercel remains protected, so a browser reaching the catalogue without Vercel login and the full fresh buyer checkout are outstanding. The existing City tester and shared protected evidence remain separate, with no repeated checkout on their prior orders.
+
 ## Gaon Saathi account-scoped workspace roles
 
 Proposed [workspace role lookup](db/proposed/0114_gaon_saathi_workspace_roles.sql) derives the current account's permitted workspace roles from customer profiles, active centre assignments, approved services and seller ownership of Gaon Saathi orders. It returns only role names. Order, draft and fulfilment RPCs retain their individual permissions. The disposable database rejects anonymous and missing subjects, separates buyer, seller and counter, and removes centre permissions when an assignment is revoked.
