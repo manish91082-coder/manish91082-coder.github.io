@@ -1,5 +1,5 @@
 // GramSetu isolated Neon development backend. This module is inert unless the
-// explicit ?gs_backend=staging switch is present on the published marketplace URL.
+// the marketplace URL explicitly selects an approved staging or hosted P0 backend.
 const AUTH_URL = "https://ep-plain-forest-bi4kdxxc.neonauth.c-5.ap-southeast-1.aws.neon.tech/neondb/auth";
 const DATA_API_URL = "https://ep-plain-forest-bi4kdxxc.apirest.c-5.ap-southeast-1.aws.neon.tech/neondb/rest/v1";
 const SDK_URL = "https://esm.sh/@neon/neon-js@0.10.3";
@@ -8,10 +8,18 @@ const DISCOVERY_PAGE_SIZE = 100;
 
 // The isolated Vercel Preview build can inject its exact deployment origin.
 const DEPLOYED_STAGING_ORIGIN = null;
+const HOSTED_P0_CONFIG = null;
 let clientPromise = null;
 let reviewerMustRevalidate = false;
 
+export function isHostedP0Enabled() {
+  return Boolean(HOSTED_P0_CONFIG && window.location.origin === DEPLOYED_STAGING_ORIGIN &&
+    window.location.pathname.startsWith("/gramsetu/marketplace/") &&
+    new URLSearchParams(window.location.search).get("gs_backend") === "hosted-p0");
+}
+
 export function isBackendStagingEnabled() {
+  if (isHostedP0Enabled()) return true;
   try {
     const url = new URL(window.location.href);
     const approvedMarketplacePath = url.pathname.startsWith("/gramsetu/marketplace/");
@@ -37,9 +45,10 @@ async function requireClient() {
   if (!clientPromise) {
     clientPromise = import(SDK_URL).then(({ createClient }) => {
       if (typeof createClient !== "function") throw new Error("NEON_SDK_UNAVAILABLE");
+      const hosted = isHostedP0Enabled() ? HOSTED_P0_CONFIG : null;
       return createClient({
         auth: {
-          url: AUTH_URL,
+          url: hosted?.authUrl ?? AUTH_URL,
           // Permit unauthenticated reads only where database RLS and explicit
           // anonymous grants allow them. Private intake tables remain inaccessible.
           allowAnonymous: true,
@@ -47,7 +56,7 @@ async function requireClient() {
           // Session handling remains in memory/cookies managed by Neon Auth.
         },
         dataApi: {
-          url: DATA_API_URL,
+          url: hosted?.dataApiUrl ?? DATA_API_URL,
           options: { db: { schema: "marketplace" } }
         }
       });
@@ -63,9 +72,16 @@ function throwIfError(result) {
   if (result && result.error) {
     const error = new Error(result.error.message || "Neon request failed");
     error.code = result.error.code || "NEON_REQUEST_FAILED";
+    error.status = result.status;
     throw error;
   }
   return result ? result.data : null;
+}
+
+export async function callHostedP0Rpc(name, args = {}) {
+  if (!isHostedP0Enabled()) throw new Error("HOSTED_P0_DISABLED");
+  const client = await requireClient();
+  return throwIfError(await client.rpc(name, args));
 }
 
 export async function getStagingSession(fresh = false) {

@@ -1,4 +1,5 @@
-import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
+import { isHostedP0Enabled } from "./backend.js";
+import { callP0PickupRpc, p0PickupEnabled } from "./p0-pickup-transport.js";
 import { p0BuyerTerms } from "./franchise-pickup-fixture.js";
 import { mountP0TestDocuments } from "./p0-test-documents.js";
 import { formatPickupWindow, mountPickupCentreReview, mountPickupWindowReview } from "./pickup-window-review.js";
@@ -14,15 +15,16 @@ const money = new Intl.NumberFormat("hi-IN", { style: "currency", currency: "INR
 
 
 export function franchiseOrdersFixtureEnabled(role, tab) {
-  return role === "customer" && tab === "orders" && fixtureEnabled(flag);
+  return role === "customer" && tab === "orders" && p0PickupEnabled(flag);
 }
 
 export function mountFranchiseOrdersFixture(panel) {
-  if (!fixtureEnabled(flag)) return;
-  const p0 = fixtureEnabled("gs_p0_city");
-  const rpc = (name, args = {}) => callFixtureRpc(flag, "__franchise_pickup_fixture__", name, args);
+  if (!p0PickupEnabled(flag)) return;
+  const p0 = p0PickupEnabled("gs_p0_city");
+  const rpc = (name, args = {}) => callP0PickupRpc(flag, name, args);
   panel.innerHTML = `
     <h3>शहर से लेने वाले परीक्षण ऑर्डर</h3>
+    ${isHostedP0Enabled() ? '<a class="gs-action" href="#/apply/producer">परीक्षण खाते में साइन इन करें</a>' : ""}
     <p role="status"></p>
     <div data-order-list></div>
     <section data-p0-order-documents hidden></section>`;
@@ -68,10 +70,11 @@ export function mountFranchiseOrdersFixture(panel) {
         approval.textContent = "विक्रेता की पुष्टि बाकी है।";
         card.append(approval);
       }
+      if (isHostedP0Enabled() && row.status === "PACKED") addHostedPickupProof(card,row);
       if (p0 && row.can_cancel === true) addP0Cancellation(card,row);
       if (["DELIVERED", "RETURN_REQUESTED"].includes(row.status)) {
         if (p0) addP0Receipt(card,row);
-        addReturnReview(card,row);
+        if (!isHostedP0Enabled()) addReturnReview(card,row);
       }
       if (row.status === "ORDER_CREATED" && row.can_start_payment) {
         if (!p0) mountPickupWindowReview(card,{
@@ -95,13 +98,15 @@ export function mountFranchiseOrdersFixture(panel) {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "gs-action";
-        button.textContent = "परीक्षण भुगतान शुरू करें";
+        button.textContent = isHostedP0Enabled() ? "नकली परीक्षण भुगतान दर्ज करें" : "परीक्षण भुगतान शुरू करें";
         button.addEventListener("click", () => run(async () => {
-          const payment = await rpc("start_my_franchise_sandbox_payment", {p_order_id: row.order_id});
+          const method = isHostedP0Enabled() ? "record_my_p0_hosted_test_tender" : "start_my_franchise_sandbox_payment";
+          const payment = await rpc(method, {p_order_id: row.order_id});
           if (!panel.isConnected) return "";
           if (!uuid.test(payment)) throw new Error("Invalid payment reference");
           await showOrders();
-          return "परीक्षण भुगतान शुरू हुआ। कोई रकम नहीं कटी।";
+          return isHostedP0Enabled() ? "नकली परीक्षण भुगतान दर्ज हुआ। कोई रकम नहीं कटी।" :
+            "परीक्षण भुगतान शुरू हुआ। कोई रकम नहीं कटी।";
         }));
         card.append(button);
       }
@@ -109,6 +114,24 @@ export function mountFranchiseOrdersFixture(panel) {
     }
     list.replaceChildren(entries);
     if (!rows.length) status.textContent = "इस खाते में कोई परीक्षण ऑर्डर नहीं है।";
+  }
+
+  function addHostedPickupProof(card,row) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "gs-action";
+    button.textContent = "परीक्षण पिकअप प्रमाण देखें";
+    const proof = document.createElement("code");
+    proof.dataset.hostedPickupProof = "";
+    proof.style.overflowWrap = "anywhere";
+    button.addEventListener("click", () => run(async () => {
+      const value = await rpc("read_my_p0_hosted_pickup_proof",{p_order_id:row.order_id});
+      if (!panel.isConnected) return "";
+      if (!/^[0-9a-f]{64}$/.test(value)) throw new Error("Invalid pickup proof");
+      proof.textContent = value;
+      return "यह परीक्षण प्रमाण केवल अपने तय पिकअप काउंटर को दें।";
+    }));
+    card.append(button,proof);
   }
 
   function addP0Cancellation(card,row) {

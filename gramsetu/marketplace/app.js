@@ -12,8 +12,10 @@ import { campaignCalendarEnabled, mountCampaignCalendar, mountCampaignOutcomes, 
 import { mountWorkspaceSuggestions, renderWorkspaceSuggestions, workspaceSuggestionsEnabled } from "./workspace-suggestions-fixture.js";
 import { gaonWalkinEnabled, mountGaonWalkin, renderGaonWalkin } from "./gaon-walkin-fixture.js";
 import { mountSplitPickup, renderSplitPickup, splitPickupEnabled } from "./p0-split-pickup.js";
-import { p0IntakeEnabled, renderP0RoleIntake } from "./p0-role-intake.js";
+import { configureP0HostedRoleIntake, p0IntakeEnabled, renderP0RoleIntake } from "./p0-role-intake.js";
 import { readP0Bag, renderP0CityCatalogue } from "./p0-city-catalogue.js";
+import { callHostedP0Rpc, getStagingSession, isHostedP0Enabled } from "./backend.js";
+if (isHostedP0Enabled()) configureP0HostedRoleIntake({getSession:getStagingSession,callRpc:callHostedP0Rpc});
 const $ = id => document.getElementById(id);
 const root = $("app-root");
 const S = {records:[],cats:[],districts:[],district:localStorage.getItem("gs-district")||"Ujjain",voiceAttempt:null,submissions:0,catalogueError:null};
@@ -503,7 +505,8 @@ function simpleForm(k,title,desc){
 function applyPage(r){
  const k=r.path.split("/")[2]||"producer";
  const cfg={
-  producer:["उत्पादक / निर्माता पंजीकरण","किसान, पशुपालक, SHG, FPO, कारीगर, बुनकर और स्थानीय निर्माता के लिए विस्तृत आवेदन।"],
+  producer:isHostedP0Enabled() ? ["Setu Market का परीक्षण खाता","नमूना खरीदारी या अपनी परीक्षण भूमिका के लिए साइन इन करें।"] :
+   ["उत्पादक / निर्माता पंजीकरण","किसान, पशुपालक, SHG, FPO, कारीगर, बुनकर और स्थानीय निर्माता के लिए विस्तृत आवेदन।"],
   seller:["विक्रेता / व्यवसाय पंजीकरण","दुकान, निर्माता, वितरक, reseller और अपने उत्पाद बेचने वाले व्यवसाय के लिए।"],
   partner:["स्थानीय सेवा पार्टनर पंजीकरण","कलेक्शन, स्थानीय स्टोर, packing, fulfilment और क्षेत्रीय सेवाओं के लिए।"],
   delivery:["डिलीवरी पार्टनर पंजीकरण","Rider, bicycle / EV / वाहन और last-mile delivery fleet के लिए।"],

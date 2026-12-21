@@ -1,7 +1,10 @@
-import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
+import { isHostedP0Enabled } from "./backend.js";
+import { callP0PickupRpc, p0PickupEnabled } from "./p0-pickup-transport.js";
 
 const flag = "gs_p0_city";
-const bagKey = "gramsetu.p0.test-bag";
+function bagKey() {
+  return isHostedP0Enabled() ? "gramsetu.p0.hosted-bag" : "gramsetu.p0.test-bag";
+}
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const money = new Intl.NumberFormat("hi-IN",{style:"currency",currency:"INR"});
 const maxQuantity = 2147483647;
@@ -12,9 +15,9 @@ const divisions = {
 };
 
 export function readP0Bag() {
-  if (!fixtureEnabled(flag)) return null;
+  if (!p0PickupEnabled(flag)) return null;
   try {
-    const stored = sessionStorage.getItem(bagKey);
+    const stored = sessionStorage.getItem(bagKey());
     if (uuid.test(stored)) return {handoff:stored,quantity:1};
     const entry = JSON.parse(stored);
     return uuid.test(entry?.handoff) && validQuantity(entry.quantity) ? entry : null;
@@ -26,7 +29,7 @@ export function readP0Bag() {
 export function clearP0Bag(handoff) {
   if (readP0Bag()?.handoff === handoff) {
     try {
-      sessionStorage.removeItem(bagKey);
+      sessionStorage.removeItem(bagKey());
       document.dispatchEvent(new Event("gramsetu:cart-updated"));
     } catch {}
   }
@@ -37,9 +40,9 @@ function validQuantity(quantity) {
 }
 
 export function setP0Bag(handoff,quantity) {
-  if (!fixtureEnabled(flag) || !uuid.test(handoff) || !validQuantity(quantity)) return false;
+  if (!p0PickupEnabled(flag) || !uuid.test(handoff) || !validQuantity(quantity)) return false;
   try {
-    sessionStorage.setItem(bagKey,JSON.stringify({handoff,quantity}));
+    sessionStorage.setItem(bagKey(),JSON.stringify({handoff,quantity}));
     document.dispatchEvent(new Event("gramsetu:cart-updated"));
     return true;
   } catch {
@@ -129,7 +132,7 @@ function mountPackChooser(card,item,status) {
 }
 
 export async function renderP0CityCatalogue(path) {
-  if (!fixtureEnabled(flag)) return;
+  if (!p0PickupEnabled(flag)) return;
   const division = path.split("/")[2];
   const target = path === "/" ? document.querySelector(".home-product-discovery") :
     path.startsWith("/browse/") ? document.querySelector(".page-shell") : null;
@@ -155,7 +158,7 @@ export async function renderP0CityCatalogue(path) {
   panel.append(heading,status,list,actions);
   target.append(panel);
   try {
-    const items = await callFixtureRpc(flag,"__franchise_pickup_fixture__","list_franchise_p0_catalogue",{});
+    const items = await callP0PickupRpc(flag,"list_franchise_p0_catalogue");
     if (!panel.isConnected) return;
     if (!Array.isArray(items) || items.length > 3) throw new Error("Invalid catalogue");
     for (const item of items.filter(item => path === "/" || item.division === division)) {

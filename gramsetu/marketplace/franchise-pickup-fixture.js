@@ -1,6 +1,8 @@
 import { clearP0Bag, readP0Bag } from "./p0-city-catalogue.js";
 import { mountP0OfferPreview } from "./p0-offer-preview.js";
-import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
+import { isHostedP0Enabled } from "./backend.js";
+import { callP0PickupRpc, p0PickupEnabled } from "./p0-pickup-transport.js";
+import { fixtureEnabled } from "./fixture-api.js";
 
 const flag = "gs_franchise_pickup";
 export const p0BuyerTerms = Object.freeze({
@@ -14,7 +16,7 @@ const time = new Intl.DateTimeFormat("hi-IN", {
 });
 
 export function franchisePickupFixtureEnabled(role, tab) {
-  return role === "customer" && tab === "cart" && fixtureEnabled(flag);
+  return role === "customer" && tab === "cart" && p0PickupEnabled(flag);
 }
 
 function validQuote(quote, quantity) {
@@ -38,12 +40,13 @@ function windowText(quote) {
 }
 
 export function mountFranchisePickupFixture(panel) {
-  if (!fixtureEnabled(flag)) return;
-  const p0 = fixtureEnabled("gs_p0_city");
-  const rpc = (name, args = {}) => callFixtureRpc(flag, "__franchise_pickup_fixture__", name, args);
+  if (!p0PickupEnabled(flag)) return;
+  const p0 = p0PickupEnabled("gs_p0_city");
+  const rpc = (name, args = {}) => callP0PickupRpc(flag, name, args);
   panel.innerHTML = `
     <h3>शहर के फ्रेंचाइज़ केंद्र से सामान लें</h3>
-    <p>स्थानीय परीक्षण। इससे कोई भुगतान नहीं होगा।</p>
+    <p>${isHostedP0Enabled() ? "अलग परीक्षण वातावरण। इससे कोई वास्तविक भुगतान नहीं होगा।" : "स्थानीय परीक्षण। इससे कोई भुगतान नहीं होगा।"}</p>
+    ${isHostedP0Enabled() ? '<a class="gs-action" href="#/apply/producer">परीक्षण खाते में साइन इन करें</a>' : ""}
     <p role="status"></p>
     <form data-p0-buyer hidden>
       <h4>परीक्षण खरीदार पंजीकरण</h4>
@@ -97,7 +100,7 @@ export function mountFranchisePickupFixture(panel) {
   let handoff = "";
   let reviewed = null;
   let pending = false;
-  const offerPreview = p0 && fixtureEnabled("gs_offer_preview") &&
+  const offerPreview = p0 && !isHostedP0Enabled() && fixtureEnabled("gs_offer_preview") &&
     mountP0OfferPreview(review.querySelector("[data-p0-offer-preview]"),rpc,run,active => {
       if (!reviewed) return;
       reviewed.offerPreviewActive = active;

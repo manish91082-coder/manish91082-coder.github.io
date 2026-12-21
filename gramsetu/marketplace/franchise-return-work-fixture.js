@@ -1,4 +1,5 @@
-import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
+import { isHostedP0Enabled } from "./backend.js";
+import { callP0PickupRpc, p0PickupEnabled } from "./p0-pickup-transport.js";
 
 const flag = "gs_franchise_pickup";
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
@@ -6,19 +7,20 @@ const digest = /^[0-9a-f]{64}$/i;
 const returnStates = { REQUESTED:"अनुरोध दर्ज", APPROVED:"वापसी स्वीकृत", RECEIVED:"केंद्र पर वापसी दर्ज" };
 
 export function franchiseReturnWorkFixtureEnabled(role, tab) {
-  return fixtureEnabled(flag) &&
+  return p0PickupEnabled(flag) &&
     ((role === "seller" && tab === "orders") || (role === "franchise" && tab === "operations"));
 }
 
 export function mountFranchiseReturnWorkFixture(panel, role) {
   const workspace = role === "seller" ? "SELLER" : "COUNTER";
   const seller = workspace === "SELLER";
-  const p0Seller = seller && fixtureEnabled("gs_p0_city");
-  const rpc = (name, args = {}) => callFixtureRpc(flag, "__franchise_pickup_fixture__", name, args);
+  const p0Seller = seller && p0PickupEnabled("gs_p0_city");
+  const rpc = (name, args = {}) => callP0PickupRpc(flag, name, args);
   panel.innerHTML = `
-    <h3>${seller ? "शहर के केंद्र से वापसी की समीक्षा" : "शहर के केंद्र पर वापसी दर्ज करें"}</h3>
+    <h3>${isHostedP0Enabled() ? "शहर के पिकअप ऑर्डर" : seller ? "शहर के केंद्र से वापसी की समीक्षा" : "शहर के केंद्र पर वापसी दर्ज करें"}</h3>
+    ${isHostedP0Enabled() ? '<a class="gs-action" href="#/apply/producer">परीक्षण खाते में साइन इन करें</a>' : ""}
     <p role="status"></p>
-    <button class="gs-action" type="button" data-refresh>वापसी सूची फिर देखें</button>
+    <button class="gs-action" type="button" data-refresh ${isHostedP0Enabled() ? "hidden" : ""}>वापसी सूची फिर देखें</button>
     <div data-return-list></div>
     <section data-franchise-pickup-work>
       <h4>${seller ? "शहर पिकअप का काम" : "शहर पिकअप पर सामान सौंपें"}</h4>
@@ -276,6 +278,6 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
   });
 
   panel.querySelector("[data-refresh]").addEventListener("click", () => run(refresh));
-  run(refresh);
+  if (!isHostedP0Enabled()) run(refresh);
   void refreshSellerQueue();
 }

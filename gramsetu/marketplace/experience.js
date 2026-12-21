@@ -17,10 +17,14 @@ import { listingQueueFixtureEnabled, mountListingQueueFixture } from "./listing-
 import { wholesaleRfqFixtureEnabled, mountWholesaleRfqFixture } from "./wholesale-rfq-fixture.js";
 import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministrativeMaster, initializeRegistrationDefaults,
   isRegistrationDraftMode, stagingDraftUserId, renderProductSpecificationsAssist } from "./registrations.js";
-import { isBackendStagingEnabled, listMyRegistrationIntakes, listPublicDiscoveryCatalogue, listRegistrationReviewQueueStaging, reviewRegistrationStaging } from "./backend.js";
+import { isBackendStagingEnabled, isHostedP0Enabled, listMyRegistrationIntakes, listPublicDiscoveryCatalogue, listRegistrationReviewQueueStaging, reviewRegistrationStaging } from "./backend.js";
 
 (function () {
   "use strict";
+
+  function legacyStagingEnabled() {
+    return isBackendStagingEnabled() && !isHostedP0Enabled();
+  }
 
   var root = document.getElementById("app-root");
   var state = { catalogue: null, mpMaster: null, mediaManifest: null, productImageManifest: null, productImageBySku: Object.create(null), images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), dataWarnings: [], legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null, activeProductDraftId: null, producerSourceQuery: "", producerSourceLimit: 48, producerSourceMatchCount: 0, stagingApplications: [], stagingApplicationsUserId: "", stagingApplicationsLoading: false, stagingApplicationsLoaded: false, stagingApplicationsError: "", stagingApplicationsRequestToken: 0, stagingReviewQueue: [], stagingReviewUserId: "", stagingReviewLoading: false, stagingReviewLoaded: false, stagingReviewError: "", stagingReviewDiagnostic: null, stagingReviewRequestToken: 0, stagingReviewBusyId: "" };
@@ -303,7 +307,7 @@ import { isBackendStagingEnabled, listMyRegistrationIntakes, listPublicDiscovery
       ].map(x=>'<a class="gs-card gs-ops-quick-link" href="#/workspace/ops/'+x[2]+'"><p class="gs-kicker">OPS MODULE</p><h3>'+x[0]+'</h3><p>'+x[1]+'</p><span>खोलें →</span></a>').join("")+'</div>';
       html+='<div class="gs-card"><h3>Release guardrails</h3>'+checks([{title:"Public marketplace pages",note:"Catalogue/source information only",done:true},{title:"Seller and origin verification",note:"Server-side evidence and reviewer decision required",done:false},{title:"Media rights and exact-SKU match",note:"All existing images remain preview-only until cleared",done:false},{title:"Price, stock and serviceability",note:"No checkout before authorised data is connected",done:false},{title:"Authenticated intake and RBAC/RLS",note:"Backend release gate, not a browser-only control",done:false}])+'</div>';
     } else if(sub==="verification") {
-      if (isBackendStagingEnabled()) {
+      if (legacyStagingEnabled()) {
         loadStagingReviewQueue(false);
         html += renderStagingReviewPanel();
       }
@@ -2095,7 +2099,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     return date.toLocaleString("hi-IN",{dateStyle:"medium",timeStyle:"short"});
   }
   function loadStagingApplications(force) {
-    if (!isBackendStagingEnabled()) return Promise.resolve([]);
+    if (!legacyStagingEnabled()) return Promise.resolve([]);
     var requestedUserId = String(window.__gsStagingUserId || "");
     if (!requestedUserId) {
       state.stagingApplications = [];
@@ -2154,7 +2158,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     });
   }
   function renderStagingApplicationsPanel(role) {
-    if (!isBackendStagingEnabled() || !stagingApplicationKindsForRole(role).length) return "";
+    if (!legacyStagingEnabled() || !stagingApplicationKindsForRole(role).length) return "";
     var rows = stagingApplicationsForRole(role);
     var target = role === "producer" ? "#/apply/producer" : role === "seller" ? "#/apply/seller" : role === "partner" ? "#/apply/partner" : "#/apply/franchise";
     var html = '<section class="gs-card gs-staging-applications" data-testid="staging-applications-panel" aria-live="polite">' +
@@ -2178,7 +2182,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
   }
 
   function loadStagingReviewQueue(force) {
-    if (!isBackendStagingEnabled()) return Promise.resolve([]);
+    if (!legacyStagingEnabled()) return Promise.resolve([]);
     if (state.stagingReviewLoading) return Promise.resolve(state.stagingReviewQueue || []);
     if (!force && state.stagingReviewLoaded) return Promise.resolve(state.stagingReviewQueue || []);
     state.stagingReviewLoading = true;
@@ -2223,7 +2227,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
   }
 
   function renderStagingReviewPanel() {
-    if (!isBackendStagingEnabled()) return "";
+    if (!legacyStagingEnabled()) return "";
     var rows = Array.isArray(state.stagingReviewQueue) ? state.stagingReviewQueue : [];
     var html = '<section class="gs-card gs-staging-applications" data-testid="staging-review-queue" aria-live="polite">' +
       '<div class="gs-staging-applications-head"><div><p class="gs-kicker">NEON STAGING · ROLE-GATED REVIEW</p><h3>वास्तविक staging आवेदन कतार</h3><p class="gs-muted">यह panel केवल authenticated VERIFIER / OPERATIONS_ADMIN / SUPER_ADMIN role को RPC से उपलब्ध होगा। कोई public listing या seller activation नहीं होता।</p></div>' +
@@ -2304,7 +2308,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       "ops-review-approved-in-principle": { eventType:"APPROVED_IN_PRINCIPLE", decisionCode:"PRELIMINARY_REVIEW_PASSED" }
     };
     var action = mapping[key];
-    if (!action || !intakeId || !isBackendStagingEnabled()) {
+    if (!action || !intakeId || !legacyStagingEnabled()) {
       showToast("यह reviewer action केवल authenticated Neon staging पर उपलब्ध है।");
       return;
     }
@@ -3241,7 +3245,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     state.stagingReviewError = "";
     state.stagingReviewDiagnostic = null;
     state.stagingReviewBusyId = "";
-    if (isBackendStagingEnabled() && hashPath().indexOf("workspace/") === 0) {
+    if (legacyStagingEnabled() && hashPath().indexOf("workspace/") === 0) {
       if (hashPath().indexOf("workspace/ops/verification") === 0) loadStagingReviewQueue(true);
       else loadStagingApplications(true);
     }
@@ -3249,7 +3253,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
   });
   window.addEventListener("gramsetu:registration-submitted", function(){
     state.stagingApplicationsLoaded = false;
-    if (isBackendStagingEnabled() && hashPath().indexOf("workspace/") === 0) loadStagingApplications(true);
+    if (legacyStagingEnabled() && hashPath().indexOf("workspace/") === 0) loadStagingApplications(true);
   });
   document.addEventListener("click", function(event){
     var refresh = event.target.closest("[data-gs-staging-applications-refresh]");
@@ -3625,7 +3629,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     // The normal public site remains on the static GitHub catalogue. Only the
     // trusted staging Preview may overlay it with the read-only Neon discovery
     // projection. Any error or incomplete page set fails back to the static file.
-    if (isBackendStagingEnabled()) {
+    if (legacyStagingEnabled()) {
       listPublicDiscoveryCatalogue().then(function (databaseRows) {
         var sourceById = new Map((state.catalogue.records || []).map(function (record) {
           return [String(record.id), record];
