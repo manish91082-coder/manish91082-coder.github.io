@@ -16,6 +16,9 @@ import { configureP0HostedRoleIntake, p0IntakeEnabled, renderP0RoleIntake } from
 import { readP0Bag, renderP0CityCatalogue } from "./p0-city-catalogue.js";
 import { callHostedP0Rpc, getStagingSession, isCityTesterBuild, isHostedMarketplaceEnabled, isHostedP0Enabled } from "./backend.js";
 if (isHostedP0Enabled()) configureP0HostedRoleIntake({getSession:getStagingSession,callRpc:callHostedP0Rpc});
+const cityTesterStaffRoute = /^\/workspace\/(seller|franchise|distributor)(\/|$)/;
+let testerStaffSession;
+let testerStaffSessionPending = false;
 const $ = id => document.getElementById(id);
 const root = $("app-root");
 const S = {records:[],cats:[],districts:[],district:localStorage.getItem("gs-district")||"Ujjain",voiceAttempt:null,submissions:0,catalogueError:null};
@@ -554,6 +557,18 @@ function render(){
   shell('<div class="page-shell"><h1>यह कार्यक्षेत्र इस परीक्षण में उपलब्ध नहीं है</h1><a href="#/workspaces">परीक्षण कार्यक्षेत्र देखें</a></div>',p);
   return;
  }
+ if(isCityTesterBuild() && cityTesterStaffRoute.test(p) && !testerStaffSession){
+  shell('<div class="page-shell"><h1>परीक्षण कार्यक्षेत्र</h1><p>अपना आवंटित काम देखने के लिए परीक्षण खाते में साइन इन करें।</p><a href="#/apply/producer">परीक्षण खाते में साइन इन करें</a></div>',p);
+  if(testerStaffSession===undefined && !testerStaffSessionPending){
+   testerStaffSessionPending=true;
+   getStagingSession().then(session=>{
+    if(testerStaffSession!==undefined)return;
+    testerStaffSession=Boolean(session?.user?.id);
+    if(testerStaffSession && cityTesterStaffRoute.test(route().path))render();
+   }).catch(()=>{}).finally(()=>{testerStaffSessionPending=false});
+  }
+  return;
+ }
  const guide=homeGuides.find(item=>`/${item.route}`===p);
  if(p==="/easy")c=easyMode(r.params);
  else if(guide)c=readHomeGuide(guide);
@@ -727,6 +742,10 @@ function init(){
   stopPageSpeech();
   if($("voice-transcript"))$("voice-transcript").textContent="";
   const path=route().path;
+  if(isCityTesterBuild()){
+   testerStaffSession=Boolean(window.__gsStagingUserId);
+   if(cityTesterStaffRoute.test(path))render();
+  }
   if(["/notification-privacy","/my-data-requests","/box-suggestions"].includes(path) || demandSignalsEnabled(path) ||
      offerFundingEnabled(path) || campaignCalendarEnabled(path) || workspaceSuggestionsEnabled(path) || gaonWalkinEnabled(path) || splitPickupEnabled(path) ||
      (offerHubEnabled() && ["/offers","/workspace/customer","/workspace/customer/overview"].includes(path)))render();

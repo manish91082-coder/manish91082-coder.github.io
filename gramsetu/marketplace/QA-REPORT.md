@@ -36,6 +36,12 @@ PostgreSQL tests verify the original terms after equivalent replacement, complet
 
 ## Protected hosted village-to-city P0
 
+### City MVP buyer recovery incident
+
+The exact protected `bfcf03b` Preview reproduced the blank listing with a fresh synthetic buyer at 390×844. The buyer chose the Village pack from the catalogue, used the ordinary signup and terms, then reopened the bag. The registration write returned HTTP 200, the same actor could reopen the server-issued card and terms, and the database recorded the acceptance at 06:35:13 UTC. The original tab also retained the pack and had a valid pickup-options response. An independent tab retained the same signed-in account and buyer card but lost the tab-scoped bag, which left checkout without a listing. The repeated registration prompt did not reproduce. The incident witness submitted no order or payment.
+
+The revised app saves only the synthetic pack, its label and quantity in the browser's same-origin storage. Checkout uses the selected pack with no manual listing ID. Registration checks the current actor and confirms the server card and terms through an independent read before reporting success. If a write response is lost, it checks for the saved card without retrying the write. A City-only tester build excludes non-runtime and image assets, pins the isolated City backend, and keeps authenticated records, staff roles and order operations behind the app's normal server checks.
+
 Commit `52873eb57452870dc6c425d9ae68872a09c34af5` ran on the exact SSO-protected Vercel deployment `dpl_GwFBGcKP2WL6VCkaTzf7hAeKveJ3`. The hosted P0 switch uses a dedicated Neon Free project with synthetic accounts, native Auth, and an isolated checkout database. The corresponding [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50720940704) passed 328 Chromium and six WebKit tests. [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50720940678) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50720940758) passed separately.
 
 - Deployed Chromium at 1365px and 320px checked the four large routes, four permanent shortcuts, catalogue, three proposed collections, pack and unit prices, pickup availability, add-to-bag, Easy Mode and the Gaon Saathi entry after reload. Native signup on a fresh synthetic account survived reload and signed out. A separate fresh marketplace buyer accepted terms, received a card and placed an order against real isolated stock.
