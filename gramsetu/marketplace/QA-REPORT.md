@@ -55,6 +55,8 @@ A read-only inventory of the two isolated databases found the existing return ap
 
 The next Preview can enable return actions separately for City and Gaon Saathi. Each setting must match the full current Git SHA, and the build must be the existing marketplace project's protected feature-branch Preview. The City customer view and staff queue reuse their existing controls. Gaon Saathi retains its lookup, pickup and document actions when returns are disabled. The proposed browser test uses a fresh two-unit synthetic delivery per direction, returns one unit through the buyer, seller and assigned counter, and checks the original dispatch link, zero sellable quarantine quantity, buyer reload, repeat receipt and unrelated account denial. The verified `e80ab90` orders are preserved. The rehearsal does not initiate refunds, settlement, restocking or outbound notifications.
 
+The local PostgreSQL 17.12 restore, loopback PostgREST and Chromium suite passed on app commit `b3f05bc`. The build-only follow-up `59dfc51` passed the Preview configuration check for both exact-SHA flags, a different SHA, the wrong hosted route and the public GitHub Pages origin.
+
 ## Post-v2.2 Phase 2 contracts
 
 ### Ready-first pickup portions
