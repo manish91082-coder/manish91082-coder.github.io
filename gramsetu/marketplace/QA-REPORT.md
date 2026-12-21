@@ -1,5 +1,11 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Ready-first pickup portions
+
+Rule #97 has an owner-only [disposable city pickup plan](db/proposed/0112_p0_split_pickup_review.sql). Each part shows its exact quantity, pickup window, centre and amount when quoted. The pending estimate is identified as provisional and has no confirmation control. Explicit confirmation of one part compares the current reviewed pack and pickup quote. It invokes the existing P0 order path and records that part's order reference without submitting other parts. Seller approval and sandbox payment still gate packing and handover. There is no automatic sale, payment or new fee allocation.
+
+Restored PostgREST checks owner scope, changed pickup fees, denial of pending-part confirmation, exact replay, one canonical hold and delivery of the ready synthetic portion while the unready portion remains unchanged. Restored Chromium checks separate totals, explicit consent and receipt navigation after reload. Hosted multi-line basket assembly, real multiple payments or parcels, shared fee rules and village-to-home delivery remain open.
+
 ### Gaon Saathi shared walk-in capacity
 
 Rule #96 has a [disposable shared-capacity fixture](db/proposed/0111_gaon_saathi_walkin_capacity.sql). An explicit slot policy protects a bounded number of places before a cutoff. The assigned centre operator records a test visit only after attesting customer confirmation. Both online allocation and centre visits use the same canonical remaining-capacity counter. Online quotes, availability, reschedules and waitlist checks use the public remainder. A database guard prevents a generic allocation from taking a protected place. After the cutoff, online reads automatically include any unused places while previously confirmed capacity remains consumed.
@@ -7,6 +13,8 @@ Rule #96 has a [disposable shared-capacity fixture](db/proposed/0111_gaon_saathi
 Restored PostgREST tests online visibility, a canonical online booking on a shared slot, concurrent centre requests, exact replay, wrong account, a missing confirmation, cutoff and unchanged original booking, stock, payment and outbox records. Restored Chromium exercises the assigned operator, customer confirmation, shared capacity after reload and buyer denial. This slice records a centre visit on a disposable supplies pickup slot. Live demand-based limits, visit cancellation, equipment and repair scheduling, checkout linkage and hosted acceptance remain open.
 
 An initial local run reached a hidden input in the existing closed-custody test after a catalogue render. The harness now waits for the initial requests before opening that form. The custody and centre-visit cases passed on the retry.
+
+Commit `0e6a5957b74d5525c6147731126b2b1bd18f577f` passed [Database QA including shared capacity and cutoff evidence](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50717689769), [Browser QA with 328 Chromium and 6 WebKit passes](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50717689666), and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50717689726).
 
 ### Gaon Saathi preferred-time waitlist
 

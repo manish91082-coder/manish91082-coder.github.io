@@ -45,6 +45,7 @@ async function open(context,view,token,allowed,actorId = fixture.buyerId) {
     ["campaign-calendar","campaign-outcomes"].includes(fixture.phase) ? "gs_campaign_calendar=fixture" :
     fixture.phase === "workspace-suggestions" ? "gs_workspace_suggestions=fixture" :
     fixture.phase === "gaon-walkin" ? "gs_gaon_walkin=fixture" :
+    fixture.phase === "split-pickup" ? "gs_split_pickup=fixture" :
       "gs_franchise_pickup=fixture&gs_p0_city=fixture&gs_offer_preview=fixture&gs_pickup_notice=fixture&gs_customer_data_requests=fixture";
   url.hash = view?.startsWith("/") ? view : view ? "/workspace/"+view : "/";
   await page.goto(url.href);
@@ -64,6 +65,36 @@ function orderCard(page) {
 }
 
 async function run(context) {
+  if (fixture.phase === "split-pickup") {
+    const page = await open(context,"customer/cart",fixture.splitToken,
+      ["read_my_franchise_p0_split_pickup","submit_my_franchise_p0_split_part"]);
+    await page.waitForLoadState("networkidle");
+    const panel = page.getByRole("region",{name:"सामान के हिस्सों की अलग समीक्षा"});
+    const input = panel.getByLabel("पिकअप योजना का परीक्षण कोड");
+    const read = panel.getByRole("button",{name:"हिस्से देखें"});
+    const parts = panel.getByRole("article");
+    await input.fill(fixture.splitPlan);
+    await read.press("Enter");
+    await expect(parts).toHaveCount(2);
+    await expect(parts.first()).toContainText("समीक्षा के लिए तैयार");
+    await expect(parts.first()).toContainText("देय ₹40.00");
+    await expect(parts.nth(1)).toContainText("अनुमानित देय ₹95.00");
+    await expect(parts.nth(1).getByRole("button")).toHaveCount(0);
+    const accept = parts.first().getByLabel("मैंने इस हिस्से का समय, जगह और पूरी रकम देख ली है।");
+    await expect(accept).not.toBeChecked();
+    await accept.check();
+    await parts.first().getByRole("button",{name:"केवल यह परीक्षण हिस्सा दर्ज करें"}).press("Enter");
+    await expect(parts.first()).toContainText("परीक्षण ऑर्डर दर्ज");
+    await expect(parts.nth(1)).toContainText("लंबित");
+    await page.reload();
+    await page.waitForLoadState("networkidle");
+    await input.fill(fixture.splitPlan);
+    await read.click();
+    await expect(parts.first().getByRole("link",{name:"मेरे ऑर्डर देखें"})).toBeVisible();
+    await expect(parts.nth(1)).toContainText("लंबित");
+    console.log("PASS: one confirmed pickup portion becomes an order while the other quote stays pending after reload");
+    return;
+  }
   if (fixture.phase === "gaon-walkin") {
     let token = fixture.operatorToken;
     const page = await open(context,"partner/tasks",()=>token,

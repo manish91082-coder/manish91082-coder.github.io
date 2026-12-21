@@ -3021,6 +3021,73 @@ def exercise_franchise_p0_boxes(db,rpc,offer_buyer,unenrolled_buyer,test_browser
     print("PASS: eligible pickup boxes use verified packs, quantity, exact prices and independent-brand review with no business writes")
 
 
+def exercise_p0_split_pickup(db,rpc,buyer_id,buyer_token,unrelated_token,seller_token,counter_token,site,test_browser):
+    plan,ready,pending = (str(uuid4()) for _ in range(3))
+    db.execute("""INSERT INTO marketplace.franchise_p0_split_pickup_plans
+      SELECT %s,customer.id FROM marketplace.customer_profiles customer WHERE customer.user_id=%s""",(plan,buyer_id))
+    slots = [row[0] for row in db.execute("""INSERT INTO marketplace.assisted_pickup_slots
+      (pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
+      VALUES (%s,now()-interval '12 seconds',now()+interval '4 minutes',2,2),
+             (%s,now()+interval '1 minute',now()+interval '6 minutes',2,2) RETURNING id""",(site,site)).fetchall()]
+    for pos,part,sku in ((1,ready,"P0-VILLAGE-BAG"),(2,pending,"P0-LARGE-WEAVE")):
+        db.execute("""INSERT INTO marketplace.franchise_p0_split_pickup_parts(id,plan_id,position,handoff_id,slot_id,quantity)
+          SELECT %s,%s,%s,handoff.id,%s,1 FROM marketplace.franchise_reviewed_listing_handoffs handoff
+           WHERE handoff.sku_snapshot->>'sku_code'=%s""",(part,plan,pos,slots[pos-1],sku))
+    pending_lot, = db.execute("""UPDATE marketplace.inventory_lots SET quantity_available=0
+        WHERE inventory_location_id=%s AND lot_code='P0-LARGE-WEAVE' RETURNING id""",(site,)).fetchone()
+    charges, = db.execute("""SELECT handoff.listing_id FROM marketplace.franchise_p0_split_pickup_parts part
+        JOIN marketplace.franchise_reviewed_listing_handoffs handoff ON handoff.id=part.handoff_id WHERE part.id=%s""",(ready,)).fetchone()
+    read,submit = "read_my_franchise_p0_split_pickup","submit_my_franchise_p0_split_part"
+    scope = {"p_plan_id":plan}
+    assert rpc(read,scope,expected_status=401)["code"] == "42501"
+    assert rpc(read,scope,unrelated_token,expected_status=403)["code"] == "42501"
+    before_ready,pending_view = rpc(read,scope,buyer_token)
+    assert before_ready["status"] == "READY" and before_ready["quote"]["grand_total"] == 40
+    assert pending_view["status"] == "PENDING" and pending_view["estimate"]["total"] == 95
+    counts = """SELECT (SELECT count(*) FROM marketplace.orders),(SELECT count(*) FROM marketplace.payments),
+      (SELECT count(*) FROM marketplace.stock_reservations),(SELECT count(*) FROM marketplace.outbox_events),
+      (SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s)"""
+    before = db.execute(counts,(slots[1],)).fetchone()
+    review = json.loads(json.dumps(before_ready,default=float))
+    command = dict(scope,p_part_id=ready,p_reviewed=review,p_confirmed=True)
+    assert rpc(submit,command,unrelated_token,expected_status=403)["code"] == "42501"
+    assert rpc(submit,dict(command,p_confirmed=False),buyer_token,expected_status=400)["code"] == "22023"
+    assert rpc(submit,dict(command,p_part_id=pending),buyer_token,expected_status=500)["message"] == "split_pickup_terms_changed"
+    db.execute("UPDATE marketplace.franchise_sandbox_pickup_terms SET pickup_fee=pickup_fee+1 WHERE listing_id=%s",(charges,))
+    assert rpc(submit,command,buyer_token,expected_status=500)["message"] == "split_pickup_terms_changed"
+    assert rpc(read,scope,buyer_token)[0]["quote"]["grand_total"] == 41
+    assert db.execute(counts,(slots[1],)).fetchone() == before
+    db.execute("UPDATE marketplace.franchise_sandbox_pickup_terms SET pickup_fee=pickup_fee-1 WHERE listing_id=%s",(charges,))
+    if test_browser:
+        test_browser(plan)
+    order = rpc(submit,command,buyer_token)
+    assert rpc(submit,command,buyer_token) == order
+    assert rpc(submit,dict(command,p_reviewed={}),buyer_token,expected_status=400)["message"] == "split_pickup_conflicting_confirmation"
+    assert rpc(read,scope,buyer_token)[1] == pending_view
+    assert db.execute(counts,(slots[1],)).fetchone() == (before[0]+1,before[1],before[2]+1,before[3],before[4])
+    targeted = {"p_order_id":order}
+    assert rpc("start_my_franchise_sandbox_payment",targeted,buyer_token,expected_status=500)["message"] == "franchise_p0_seller_approval_required"
+    assert rpc("decide_franchise_p0_order",dict(targeted,p_decision="ACCEPT"),seller_token) == order
+    rpc("start_my_franchise_sandbox_payment",targeted,buyer_token)
+    payment,reference,amount,proof = db.execute("""SELECT payment.id,payment.provider_payment_reference,payment.amount,plan.proof_sha256
+      FROM marketplace.payments payment JOIN marketplace.order_lines line ON line.order_id=payment.order_id
+      JOIN marketplace.stock_reservations hold ON hold.order_line_id=line.id
+      JOIN marketplace.assisted_pickup_plans plan ON plan.stock_reservation_id=hold.id
+      WHERE payment.order_id=%s""",(order,)).fetchone()
+    event,outcome = db.execute("""SELECT payment_event_id,disposition FROM marketplace.record_verified_sandbox_payment_event(
+      %s,%s,%s,'CAPTURED',clock_timestamp(),%s,'INR',%s)""",
+      (payment,reference,f"p0-split-capture-{order}",int(amount*100),"c"*64)).fetchone()
+    assert outcome == "CAPTURE_WITH_ACTIVE_HOLDS"
+    db.execute("SELECT * FROM marketplace.post_sandbox_capture_journal(%s)",(event,))
+    assert rpc("pack_franchise_sandbox_pickup",targeted,seller_token) == order
+    handover = str(uuid4())
+    assert rpc("handover_franchise_sandbox_pickup",dict(targeted,p_handover_id=handover,p_proof_sha256=proof),counter_token) == handover
+    assert rpc("read_my_franchise_p0_receipt",targeted,buyer_token)["status"] == "DELIVERED"
+    assert rpc(read,scope,buyer_token)[1] == pending_view
+    assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s",(pending_lot,)).fetchone() == (0,)
+    print("PASS: one ready pickup portion reaches handover through canonical approval and payment while the other remains pending")
+
+
 def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,site,approval,seller_token,counter_token,reviewer_token):
     check_p0_checkout_schema(db)
     buyer,other = uuid4(),uuid4()
@@ -3218,6 +3285,8 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
     assert proof_row["grand_total"] == amount and "proof_sha256" not in proof_row and "operator_user_id" not in proof_row
     assert rpc(receipt,ref,other_token) is None
     assert rpc(receipt,ref,counter_token) is None
+    exercise_p0_split_pickup(db,rpc,other,other_token,buyer_token,seller_token,counter_token,site,
+        (lambda split: browser_pass("split-pickup",splitPlan=split,splitToken=other_token)) if frontend else None)
     print("PASS: P0 new buyer terms, seller approval, one-unit race, decline/cancel restoration, and owner-only city receipt")
     print(f"P0 disposable evidence: handed-over order {complete_order}; declined order {order}; cancelled order {results[winner]}")
 

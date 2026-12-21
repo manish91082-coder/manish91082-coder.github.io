@@ -4,6 +4,10 @@ The v2.2 scope extends the specialist image and marketplace staging work into a 
 
 Reconciled baseline: draft [PR #47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) at `31e8070e4020a15d93f54d708ed1894b3b28f6c7`, main at `1839676b3c22fd730c07df63256f8748e64b4bed`. Exact-head [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874841) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874834) succeeded. [Vercel Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/7PndjpSXJVqKh9CTSkAKcs4WogCQ) was READY for that SHA. These checks establish the prior baseline. Subsequent changes require verification against the new build.
 
+### Ready-first pickup portions
+
+Rule #97 has a disposable city pickup plan whose ready and pending portions are reviewed separately. A customer confirms just one currently eligible part at its exact existing pack, slot and total. It then uses the standard P0 seller decision, stock hold and handover path while a pending part stays untouched. Hosted multi-parcel scheduling, shared fees and the village delivery direction remain open. [Evidence](marketplace/QA-REPORT.md#ready-first-pickup-portions)
+
 ### Gaon Saathi shared walk-in capacity
 
 Rule #96 has a disposable centre-visit fixture with a protected portion of existing pickup slots. A site-scoped operator attests customer confirmation and uses the same remaining capacity as online booking. Unused protection ends at the recorded cutoff. Existing holds stay intact. Real policy thresholds, cancellation and a linked commercial checkout remain open. [Evidence](marketplace/QA-REPORT.md#gaon-saathi-shared-walk-in-capacity)

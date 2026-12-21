@@ -5206,6 +5206,7 @@ def main():
         db.execute((DB_FILES / "proposed" / "0109_test_campaign_outcomes.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0110_gaon_saathi_pickup_waitlist.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0111_gaon_saathi_walkin_capacity.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0112_p0_split_pickup_review.sql").read_text(encoding="utf-8"))
         exercise_submitted_gaon_saathi_order_journey(db, connect)
         exercise_franchise_quote(db, connect)
         exercise_franchise_pickup_submission(db, connect)

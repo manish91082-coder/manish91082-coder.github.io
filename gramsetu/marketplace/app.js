@@ -11,6 +11,7 @@ import { mountOfferFunding, offerFundingEnabled, renderOfferFunding } from "./p0
 import { campaignCalendarEnabled, mountCampaignCalendar, mountCampaignOutcomes, renderCampaignCalendar } from "./p0-campaign-calendar.js";
 import { mountWorkspaceSuggestions, renderWorkspaceSuggestions, workspaceSuggestionsEnabled } from "./workspace-suggestions-fixture.js";
 import { gaonWalkinEnabled, mountGaonWalkin, renderGaonWalkin } from "./gaon-walkin-fixture.js";
+import { mountSplitPickup, renderSplitPickup, splitPickupEnabled } from "./p0-split-pickup.js";
 import { p0IntakeEnabled, renderP0RoleIntake } from "./p0-role-intake.js";
 import { readP0Bag, renderP0CityCatalogue } from "./p0-city-catalogue.js";
 const $ = id => document.getElementById(id);
@@ -602,6 +603,10 @@ function render(){
   $("app-main").insertAdjacentHTML("beforeend",renderGaonWalkin());
   mountGaonWalkin(root.querySelector("[data-gaon-walkin]"));
  }
+ if(splitPickupEnabled(p)) {
+  $("app-main").insertAdjacentHTML("beforeend",renderSplitPickup());
+  mountSplitPickup(root.querySelector("[data-split-pickup]"));
+ }
  if(demandSignalsEnabled(p)) {
   $("app-main").insertAdjacentHTML("beforeend",renderDemandSignals());
   mountDemandSignals(root.querySelector("[data-demand-signals]"));
@@ -712,7 +717,7 @@ function init(){
   if($("voice-transcript"))$("voice-transcript").textContent="";
   const path=route().path;
   if(["/notification-privacy","/my-data-requests","/box-suggestions"].includes(path) || demandSignalsEnabled(path) ||
-     offerFundingEnabled(path) || campaignCalendarEnabled(path) || workspaceSuggestionsEnabled(path) || gaonWalkinEnabled(path) ||
+     offerFundingEnabled(path) || campaignCalendarEnabled(path) || workspaceSuggestionsEnabled(path) || gaonWalkinEnabled(path) || splitPickupEnabled(path) ||
      (offerHubEnabled() && ["/offers","/workspace/customer","/workspace/customer/overview"].includes(path)))render();
  });
  window.addEventListener("pagehide",stopPageSpeech);
