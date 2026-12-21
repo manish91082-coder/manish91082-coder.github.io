@@ -1503,6 +1503,91 @@ def exercise_gaon_saathi_alternate_pickup(db, rpc, secret, http_port, frontend):
     assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s",(alternate_lot,)).fetchone() == (1,)
     print("PASS: restored Gaon Saathi replacement requires destination consent, blocks independent submission, and preserves the original on late rollback")
 
+    # Carry the actual replacement order through returns and reconciliation instead of selecting a pre-matched fixture.
+    buyer_token, counter_token, original_operator_token = (
+        access_token(user, secret) for user in (owner, actor, original_operator)
+    )
+    seller, = db.execute("""
+        SELECT member.user_id FROM marketplace.inventory_lots lot
+        JOIN marketplace.organisation_members member ON member.organisation_id=lot.organisation_id
+        WHERE lot.id=%s AND member.member_role IN ('OWNER','ADMIN')
+          AND member.membership_status='ACTIVE' ORDER BY member.id LIMIT 1
+    """, (alternate_lot,)).fetchone()
+    seller_token = access_token(seller, secret)
+    scope = {"p_order_id":replacement}
+    payment = rpc("start_my_gaon_saathi_sandbox_payment", scope, buyer_token)
+    reference, amount, unit_price, proof = db.execute("""
+        SELECT payment.provider_payment_reference,payment.amount,line.unit_price_snapshot,plan.proof_sha256
+          FROM marketplace.payments payment
+          JOIN marketplace.order_lines line ON line.order_id=payment.order_id
+          JOIN marketplace.stock_reservations hold ON hold.order_line_id=line.id
+          JOIN marketplace.assisted_pickup_plans plan ON plan.stock_reservation_id=hold.id
+         WHERE payment.id=%s
+    """, (payment,)).fetchone()
+    captured, refunded = int(amount*100), int(unit_price*100)
+    net = captured-refunded
+    event, outcome = db.execute("""
+        SELECT payment_event_id,disposition FROM marketplace.record_verified_sandbox_payment_event(
+            %s,%s,%s,'CAPTURED',clock_timestamp(),%s,'INR',%s)
+    """, (payment,reference,f"gaon-replacement-capture-{replacement}",captured,"d"*64)).fetchone()
+    assert outcome == "CAPTURE_WITH_ACTIVE_HOLDS"
+    db.execute("SELECT * FROM marketplace.post_sandbox_capture_journal(%s)", (event,))
+    assert rpc("pack_gaon_saathi_sandbox_order", scope, seller_token) == replacement
+    handover = str(uuid4())
+    handover_args = dict(scope,p_handover_id=handover,p_proof_sha256=proof)
+    assert rpc("handover_gaon_saathi_sandbox_order",handover_args,original_operator_token,expected_status=403)["code"] == "42501"
+    assert rpc("handover_gaon_saathi_sandbox_order",handover_args,counter_token) == handover
+
+    return_id = str(uuid4())
+    return_scope = dict(scope,p_return_id=return_id)
+    assert rpc("request_my_gaon_saathi_sandbox_return",dict(return_scope,p_quantity=1,
+               p_reason="Synthetic partial return on the replacement booking"),buyer_token) == return_id
+    assert rpc("approve_gaon_saathi_sandbox_return",return_scope,seller_token) == return_id
+    receive = dict(return_scope,p_quantity=1,p_evidence_sha256="e"*64)
+    assert rpc("receive_gaon_saathi_sandbox_return",receive,original_operator_token,expected_status=403)["code"] == "42501"
+    assert rpc("receive_gaon_saathi_sandbox_return",receive,counter_token) == return_id
+    assert rpc("receive_gaon_saathi_sandbox_return",receive,counter_token) == return_id
+    assert db.execute("""
+        SELECT receipt.quantity,lot.lot_status,lot.quantity_available FROM marketplace.return_receipts receipt
+        JOIN marketplace.inventory_lots lot ON lot.id=receipt.quarantine_lot_id WHERE receipt.return_id=%s
+    """, (return_id,)).fetchall() == [(1,"QUARANTINE",0)]
+
+    refund_ref = f"GRAMSETU_SANDBOX:gaon-replacement-refund-{replacement}"
+    refund, = db.execute("""
+        INSERT INTO marketplace.refunds(payment_id,order_id,amount,refund_status,provider_refund_reference,idempotency_key)
+        VALUES (%s,%s,%s,'PROCESSING',%s,%s) RETURNING id
+    """, (payment,replacement,unit_price,refund_ref,refund_ref)).fetchone()
+    refund_args = (refund,refund_ref,f"{refund_ref}-event","c"*64,refunded)
+    refund_query = "SELECT capture_event_id,amount_minor FROM marketplace.record_verified_sandbox_refund(%s,%s,%s,%s,%s,'INR')"
+    assert db.execute(refund_query,refund_args).fetchone() == (event,refunded)
+    assert db.execute(refund_query,refund_args).fetchone() == (event,refunded)
+    assert db.execute("""
+        SELECT result FROM marketplace.reconcile_sandbox_settlement_line(
+            %s,%s,%s,clock_timestamp(),%s,%s,%s,%s,'INR')
+    """, (payment,reference,f"GRAMSETU_SANDBOX:gaon-replacement-statement-{replacement}",
+          "a"*64,captured,refunded,net)).fetchone() == ("MATCHED",)
+    finance, = db.execute("""
+        SELECT user_id FROM marketplace.platform_roles WHERE platform_role='FINANCE' AND revoked_at IS NULL LIMIT 1
+    """).fetchone()
+    finance_scope = {"p_direction":"GAON_SAATHI","p_limit":10}
+    finance_rpc = "list_sandbox_pickup_finance_review"
+    assert rpc(finance_rpc,finance_scope,buyer_token,expected_status=403)["code"] == "42501"
+    matched, = (row for row in rpc(finance_rpc,finance_scope,access_token(finance,secret)) if row["order_id"] == replacement)
+    assert (matched["captured_minor"], matched["refunded_minor"], matched["ledger_net_minor"],
+            matched["statement_net_minor"], matched["reconciliation_status"]) == (captured,refunded,net,net,"MATCHED")
+    returned = rpc("read_gaon_saathi_sandbox_lifecycle",dict(scope,p_workspace_role="buyer"),buyer_token)
+    assert (returned["previous_order_id"],returned["return_status"],returned["received_quantity"]) == (order,"RECEIVED",1)
+    if frontend:
+        env = dict(os.environ, GRAMSETU_BROWSER_FRONTEND=frontend,
+                   GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
+                   GRAMSETU_GAON_BROWSER_TOKEN=buyer_token, GRAMSETU_GAON_BROWSER_FIXTURE=json.dumps({
+                       "phase":"received", "owner":str(owner), "order":replacement, "captured":captured,
+                   }))
+        env.pop("PGRST_JWT_SECRET",None)
+        script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/gaon-centre-restore.cjs"
+        subprocess.run(["node",str(script)],env=env,check=True,timeout=90)
+    print("PASS: fresh Gaon Saathi replacement retains buyer receipt, quarantine and matched refund on the same order")
+
 
 
 def exercise_checkout_current_price(db, rpc, secret):

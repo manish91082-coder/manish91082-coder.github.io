@@ -68,6 +68,19 @@ async function main() {
       await expect(panel.getByLabel("परीक्षण ऑर्डर कोड")).toBeHidden();
     }
     await page.goto(new URL(`${query}#/workspace/customer/orders`,base).href);
+    if (fixture.phase === "received") {
+      const openReceipt = async () => {
+        await panel.getByLabel("परीक्षण ऑर्डर कोड").fill(fixture.order);
+        await panel.getByRole("button",{name:"स्थिति देखें"}).click();
+        await expect(panel).toContainText("वापसी केंद्र पर दर्ज");
+        const total = new Intl.NumberFormat("hi-IN",{style:"currency",currency:"INR"}).format(fixture.captured/100);
+        await expect(panel.locator("dt",{hasText:"कुल रकम"}).locator("+ dd")).toHaveText(total);
+      };
+      await openReceipt();
+      await page.reload();
+      await openReceipt();
+      return;
+    }
     await panel.getByLabel("परीक्षण ऑर्डर कोड").fill(fixture.order);
     await panel.getByRole("button",{name:"स्थिति देखें"}).click();
     await panel.getByRole("button",{name:"दूसरे केंद्र के विकल्प देखें"}).click();
