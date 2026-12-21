@@ -1,4 +1,4 @@
-import { isBackendStagingEnabled, getStagingSession, signUpStaging, signInStaging, verifyEmailOtpStaging, signOutStaging, submitRegistrationStaging } from "./backend.js";
+import { isBackendStagingEnabled, isHostedP0Enabled, getStagingSession, signUpStaging, signInStaging, verifyEmailOtpStaging, signOutStaging, submitRegistrationStaging } from "./backend.js";
 import { createLocalHindiRecognition, localHindiRecognitionAPI } from "./local-hindi-speech.js";
 const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
 
@@ -15,11 +15,12 @@ function isLocalDraftTestHarness() {
   }
 }
 export function isRegistrationDraftMode() {
-  return isBackendStagingEnabled() || isLocalDraftTestHarness();
+  return !isHostedP0Enabled() && (isBackendStagingEnabled() || isLocalDraftTestHarness());
 }
 
 let MP_ADMIN_MASTER = null;
 let stagingSessionText = "Neon staging session जाँची जा रही है…";
+let sessionRefreshVersion = 0;
 
 export function setMpAdministrativeMaster(master) {
   MP_ADMIN_MASTER = master && master.schema_version === "gramsetu-mp-administrative-master/1.0" ? master : null;
@@ -653,20 +654,33 @@ function buildStepFields(kind, districts) {
   ];
 }
 
+function renderStagingAccountPanel(hostedP0) {
+  const notice = hostedP0
+    ? '<b>सेतु मार्केट परीक्षण खाता</b><p>इस Preview में काल्पनिक नाम और ईमेल से खाता बनाएँ। असली पहचान, निजी दस्तावेज़ या भुगतान जानकारी दर्ज न करें।</p>'
+    : '<b>NEON DEV BACKEND · STAGING ONLY</b><p>केवल काल्पनिक test data इस्तेमाल करें। वास्तविक फोन, पता, Aadhaar, PAN, बैंक विवरण या कोई दस्तावेज़ जमा न करें। यह production या public registration नहीं है।</p>';
+  const otp = hostedP0 ? '' : '<form data-gs-staging-verify><b>Email OTP सत्यापन</b><label>ईमेल<input name="email" type="email" required></label><label>OTP<input name="token" inputmode="numeric" autocomplete="one-time-code" required maxlength="12"></label><button type="submit" class="gs-action">OTP verify करें</button></form>';
+  const journeyLinks = hostedP0 ? '<nav aria-label="परीक्षण के रास्ते">' +
+    '<a class="gs-action" href="#/workspace/customer/cart">मेरा थैला</a> ' +
+    '<a class="gs-action" href="#/apply/seller">विक्रेता आवेदन</a> ' +
+    '<a class="gs-action" href="#/apply/franchise">शहर फ़्रेंचाइज़ आवेदन</a> ' +
+    '<a class="gs-action" href="#/apply/distributor">वितरक आवेदन</a></nav>' : '';
+  return '<section class="gs-staging-backend-panel" data-gs-staging-panel><div class="gs-staging-heading"><div>' + notice + '</div><span>DEVELOPMENT BRANCH</span></div>' +
+    '<div class="gs-staging-auth-grid"><form data-gs-staging-signup><b>नया test account</b><label>नाम<input name="name" required maxlength="120"></label><label>ईमेल<input name="email" type="email" required></label><label>पासवर्ड<input name="password" type="password" required minlength="10"></label><button type="submit" class="gs-action primary">Test account बनाएँ</button></form>' +
+    '<form data-gs-staging-login><b>Test account login</b><label>ईमेल<input name="email" type="email" required></label><label>पासवर्ड<input name="password" type="password" required></label><button type="submit" class="gs-action primary">Login</button></form>' + otp + '</div>' +
+    '<div class="gs-staging-session-row"><span data-gs-staging-session role="status" aria-live="polite">' + esc(stagingSessionText) + '</span><button type="button" class="gs-action" data-gs-staging-signout>Sign out</button></div><div class="gs-staging-message" data-gs-staging-message role="status" aria-live="polite"></div>' + journeyLinks + '</section>';
+}
+
 export function renderRegistrationWizard(kind, districts, mode, productContext) {
+  const hostedP0 = isHostedP0Enabled();
+  if (hostedP0 && kind === "producer" && mode === "public") return renderStagingAccountPanel(true);
+  if (hostedP0 && ["producer","seller","franchise","distributor"].includes(kind)) return "";
   var config = CONFIG[kind] || CONFIG.producer;
   var id = "gs-registration-" + kind;
-  var stagingMode = isBackendStagingEnabled();
+  var stagingMode = !hostedP0 && isBackendStagingEnabled();
   var productContextMarkup = productContext && productContext.id
     ? '<section class="gs-reg-product-context" data-gs-product-context><div><p class="gs-kicker">SELECTED CATALOGUE REFERENCE</p><h3>' + esc(productContext.name) + '</h3><p><b>' + esc(productContext.id) + '</b> · ' + esc(productContext.division || "विभाग दर्ज नहीं") + ' · ' + esc(productContext.locality || "स्थान दर्ज नहीं") + '</p></div><div><span class="gs-reg-demo-tag">REFERENCE ONLY</span><p class="gs-reg-note">यह केवल चुना हुआ catalogue संदर्भ है। इससे आपका ownership, production, seller authority, origin, verification या listing सिद्ध नहीं होता। आवेदन में केवल वही जानकारी दें जो आपकी वास्तविक भूमिका और प्रमाणों से मेल खाती हो।</p><a class="gs-action" href="#/product/' + encodeURIComponent(productContext.id) + '">उत्पाद संदर्भ फिर देखें ↗</a></div></section>'
     : "";
-  var stagingPanel = stagingMode
-    ? '<section class="gs-staging-backend-panel" data-gs-staging-panel><div class="gs-staging-heading"><div><b>NEON DEV BACKEND · STAGING ONLY</b><p>केवल काल्पनिक test data इस्तेमाल करें। वास्तविक फोन, पता, Aadhaar, PAN, बैंक विवरण या कोई दस्तावेज़ जमा न करें। यह production या public registration नहीं है।</p></div><span>DEVELOPMENT BRANCH</span></div>' +
-      '<div class="gs-staging-auth-grid"><form data-gs-staging-signup><b>नया test account</b><label>नाम<input name="name" required maxlength="120"></label><label>ईमेल<input name="email" type="email" required></label><label>पासवर्ड<input name="password" type="password" required minlength="10"></label><button type="submit" class="gs-action primary">Test account बनाएँ</button></form>' +
-      '<form data-gs-staging-login><b>Test account login</b><label>ईमेल<input name="email" type="email" required></label><label>पासवर्ड<input name="password" type="password" required></label><button type="submit" class="gs-action primary">Login</button></form>' +
-      '<form data-gs-staging-verify><b>Email OTP सत्यापन</b><label>ईमेल<input name="email" type="email" required></label><label>OTP<input name="token" inputmode="numeric" autocomplete="one-time-code" required maxlength="12"></label><button type="submit" class="gs-action">OTP verify करें</button></form></div>' +
-      '<div class="gs-staging-session-row"><span data-gs-staging-session role="status" aria-live="polite">' + esc(stagingSessionText) + '</span><button type="button" class="gs-action" data-gs-staging-signout>Sign out</button></div><div class="gs-staging-message" data-gs-staging-message role="status" aria-live="polite"></div></section>'
-    : "";
+  var stagingPanel = stagingMode ? renderStagingAccountPanel(false) : "";
   var stagingDraftTools = (stagingMode || isLocalDraftTestHarness())
     ? '<section class="gs-staging-test-tools" data-gs-staging-test-tools><div class="gs-staging-test-tools-copy"><b>' + (stagingMode ? 'TEST DATA TOOLKIT · केवल STAGING' : 'LOCAL DRAFT TEST HARNESS') + '</b><small>' + (stagingMode ? 'काल्पनिक जानकारी भरें। यह कोई आवेदन जमा नहीं करता; consent आपको स्वयं देना होगा।' : 'Playwright local draft QA only. Neon Auth, RPC और server writes disabled हैं।') + '</small></div><div class="gs-staging-test-tools-actions"><button type="button" class="gs-action" data-gs-demo-fill-step>इस चरण में Demo भरें</button><button type="button" class="gs-action primary" data-gs-demo-fill-all>सभी 5 चरण Auto-fill</button><button type="button" class="gs-action" data-gs-draft-clear>Draft साफ़ करें</button></div><small class="gs-staging-draft-status" data-gs-draft-status role="status" aria-live="polite">इस browser में draft changes अपने-आप save होंगे। Password, OTP, email, phone, address और consent save नहीं होंगे।</small></section>'
     : "";
@@ -1348,12 +1362,15 @@ function setStagingSessionText(message) {
   });
 }
 async function refreshStagingSession(){
-  if(!isBackendStagingEnabled())return null;
+  const hostedP0 = isHostedP0Enabled();
+  if(!hostedP0 && !isBackendStagingEnabled())return null;
+  const version = ++sessionRefreshVersion;
   try{
     var session=await getStagingSession();
-    var testScope=String(window.__gsRegistrationDraftTestScope||"");
+    if(hostedP0 && version !== sessionRefreshVersion)return null;
+    var testScope=hostedP0?"":String(window.__gsRegistrationDraftTestScope||"");
     var nextUserId=session&&session.user&&session.user.id?String(session.user.id):testScope;
-    var nextEmail=session&&session.user&&session.user.email?String(session.user.email):String(window.__gsRegistrationDraftTestEmail||"");
+    var nextEmail=session&&session.user&&session.user.email?String(session.user.email):(hostedP0?"":String(window.__gsRegistrationDraftTestEmail||""));
     var previousUserId=window.__gsStagingUserId||"";
     window.__gsStagingUserId=nextUserId||"";
     window.__gsStagingUserEmail=nextEmail||"";
@@ -1361,12 +1378,12 @@ async function refreshStagingSession(){
       document.querySelectorAll("form[data-gs-registration]").forEach(clearVisibleStagingForm);
     }
     setStagingSessionText(session&&session.user?"साइन-इन: "+(session.user.email||"verified staging account"):"अभी sign in नहीं है");
-    restoreAllStagingDrafts(document);
-    window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
+    if(!hostedP0)restoreAllStagingDrafts(document);
+    if(!hostedP0 || previousUserId!==nextUserId)window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
     return session;
   }
   catch(error){
-    setStagingSessionText("Neon staging backend उपलब्ध नहीं: "+String(error.message||error));
+    if(!hostedP0 || version === sessionRefreshVersion)setStagingSessionText("Neon staging backend उपलब्ध नहीं: "+String(error.message||error));
     // A temporary auth/network read failure must not erase a locally saved draft or user scope.
     return null;
   }
@@ -1375,6 +1392,7 @@ async function refreshStagingSession(){
 export function initRegistrationInteractions() {
   if (window.__gsRegistrationEventsBound) return;
   window.__gsRegistrationEventsBound = true;
+  const hostedP0 = isHostedP0Enabled();
 
   if (isRegistrationDraftMode()) {
     observeStagingRegistrationForms();
@@ -1433,7 +1451,8 @@ export function initRegistrationInteractions() {
     });
   }
 
-  if (isBackendStagingEnabled()) {
+  if (hostedP0 || isBackendStagingEnabled()) {
+    let authPending = false;
     refreshStagingSession();
     document.querySelectorAll('form[data-gs-registration] textarea[name="site_address_summary"]').forEach(function(field){
       field.value="STAGING TEST: precise street address is not collected.";
@@ -1446,34 +1465,41 @@ export function initRegistrationInteractions() {
       var verify=event.target.closest("form[data-gs-staging-verify]");
       if(!signup&&!signin&&!verify)return;
       event.preventDefault();
+      if(hostedP0 && (verify || authPending))return;
+      authPending=true;
       var data={};new FormData(event.target).forEach(function(value,key){data[key]=String(value);});
       var button=event.target.querySelector('button[type="submit"]');if(button)button.disabled=true;
       try {
-        if(signup){await signUpStaging(data.email,data.password,data.name);stagingMessage("Test account request पूरी हुई। Email OTP आने पर verify करें।");}
+        if(signup){await signUpStaging(data.email,data.password,data.name);stagingMessage(hostedP0?"परीक्षण खाता बन गया।":"Test account request पूरी हुई। Email OTP आने पर verify करें।");}
         else if(signin){await signInStaging(data.email,data.password);stagingMessage("Staging login सफल।");}
         else {await verifyEmailOtpStaging(data.email,data.token);stagingMessage("Email OTP verify हुआ। अब login करें।");}
         event.target.reset();
         await refreshStagingSession();
       } catch(error){stagingMessage("Auth error: "+String(error.message||error),true);}
-      finally{if(button)button.disabled=false;}
+      finally{if(button)button.disabled=false;authPending=false;}
     });
     document.addEventListener("click", async function(event){
       var button=event.target.closest("[data-gs-staging-signout]");if(!button)return;
+      if(hostedP0 && authPending)return;
+      authPending=true;
       button.disabled=true;
       try{
         await signOutStaging();
+        sessionRefreshVersion++;
         window.__gsStagingUserId="";
         window.__gsStagingUserEmail="";
         window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
         document.querySelectorAll("form[data-gs-registration]").forEach(clearVisibleStagingForm);
         document.querySelectorAll("form[data-gs-staging-signup], form[data-gs-staging-login], form[data-gs-staging-verify]").forEach(function(form){form.reset();});
         await refreshStagingSession();
-        stagingMessage("Staging session बंद हुई। आपका account-scoped draft इस browser में सुरक्षित है; sign-in करने पर वापस मिलेगा।");
+        stagingMessage(hostedP0?"परीक्षण खाते से साइन आउट हो गया।":"Staging session बंद हुई। आपका account-scoped draft इस browser में सुरक्षित है; sign-in करने पर वापस मिलेगा।");
       }
       catch(error){stagingMessage("Sign out error: "+String(error.message||error),true);}
-      finally{button.disabled=false;}
+      finally{button.disabled=false;authPending=false;}
     });
-    // Intercept only the explicit staging mode; ordinary public mode remains demo-only.
+  }
+
+  if (!hostedP0 && isBackendStagingEnabled()) {
     document.addEventListener("submit", async function(event){
       var form=event.target.closest("form[data-gs-registration]");if(!form)return;
       event.preventDefault();event.stopImmediatePropagation();
