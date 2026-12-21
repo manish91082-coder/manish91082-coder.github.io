@@ -2196,3 +2196,7 @@ Corrections committed to the test suite:
 - These changes are in the E2E harness only; no production application code, database row, access policy, user session, application status or image asset is mutated by this correction.
 
 The MP master data remains 55 districts, 313 blocks and 445 sub-districts; Ujjain's six block options remain Badnagar, Ghatiya, Khacharod, Mahidpur, Tarana and Ujjain. Browser rerun is pending on the new exact feature head. Image normalizer run `50132986166` succeeded. Production remains untouched; PR #47 remains draft/unmerged and `production_ready=false`.
+
+### Rule #85 concurrent seller isolation
+
+On source `662982cfb9b0bac8074932d89da767d21574273f`, network-isolated PostgreSQL 17.12 (container digest `sha256:d37cf83f425854e3332fe14def56d7f1562ee512fe7b7888b9754e3b62d32a85`) verified an unquoted invited seller sees only its invitation after another seller writes a quote. Both inbox and detail hid the other seller and quote. A conflicting membership committed while the second seller waited on the RFQ lock. Submission and subsequent reads were denied and the prior quote stayed visible to the buyer. With exclusive membership restored, a competing quote with changed terms lost, exact replay preserved one quote per seller, and the buyer saw both eligible quotes. Orders, stock holds and payments were unchanged. Hosted acceptance and independent seller verification remain open.

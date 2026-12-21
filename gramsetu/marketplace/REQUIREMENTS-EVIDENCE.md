@@ -12,7 +12,7 @@ The disposable PostgreSQL, restored PostgREST and Chromium run at `b3f05bcb11a73
 
 | Rule | Verified in the disposable run | Remaining acceptance |
 | --- | --- | --- |
-| [#85](QA-REPORT.md#rfq-active-membership-conflicts) | Up to three written quotes for the RFQ buyer, one private quote per invited seller, exact submission replay, and denial of reads and replay when seller memberships overlap. | Independently verify the invited businesses and exercise buyer comparison and seller isolation with eligible roles on a separately approved hosted target. |
+| [#85](QA-REPORT.md#rfq-active-membership-conflicts) | Up to three written quotes for the RFQ buyer, one private quote per invited seller, exact submission replay, and denial of reads and replay when seller memberships overlap. [Concurrent isolation proof on `662982c`](QA-REPORT.md#rule-85-concurrent-seller-isolation). | Independently verify the invited businesses and exercise buyer comparison and seller isolation with eligible roles on a separately approved hosted target. |
 | [#90](db/proposed/0083_gaon_saathi_alternate_pickup_replacement.sql) | City stale-option rejection left the original hold intact. Gaon Saathi browser confirmation required explicit destination consent, retained the original booking on late rollback, and moved capacity once on success. | A read-only probe confirmed all six slot and centre replacement RPCs are absent from the shared synthetic database. The hosted test needs a target with the replacement migrations and an eligible unpaid booking per direction. Address changes remain open. |
 
 ## Milestone mapping and dependencies
