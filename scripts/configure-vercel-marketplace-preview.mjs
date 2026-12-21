@@ -62,4 +62,5 @@ if (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_PROJECT_ID === pr
     configured = configured.replace(marker,`const ${name} = ${JSON.stringify(value)};`);
   }
   await writeFile(backendModule, configured);
+  if (shared) console.log(`GramSetu protected shared-commerce configuration built for ${commit}.`);
 }
