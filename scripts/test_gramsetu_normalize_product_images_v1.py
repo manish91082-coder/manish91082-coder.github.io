@@ -24,7 +24,25 @@ def main():
     candidate_count = len(exact) + len(held)
     assert candidate_count == data["summary"].get("exact_sku_source_candidates", 133)
     assert data["summary"]["exact_sku_image_sources"] == len(exact)
-    assert data["summary"]["ai_generated_concepts"] == 1
+    concepts = [row for row in data["records"] if row["image_kind"] == "AI_CONCEPT"]
+    assert data["summary"]["ai_generated_concepts"] == len(concepts)
+    assert len(exact) + len(concepts) + data["summary"]["image_pending"] == len(data["records"])
+    digests = set()
+    for row in concepts:
+        image = row["image"]
+        sku = row["product_id"]
+        asset = ROOT / image["repository_path"]
+        assert image["source_product_id"] == sku
+        assert image["url"] == f"./product-images/{sku}-concept.webp"
+        assert image["product_match_status"] == "CONCEPT_ONLY"
+        assert image["provenance"] == "AI_GENERATED_CONCEPT"
+        assert image["visible_text_or_brand"] is False
+        assert image["commercial_use_allowed"] is False
+        digest = sha256(asset.read_bytes()).hexdigest()
+        assert digest == image["sha256"] and digest not in digests
+        digests.add(digest)
+        with Image.open(asset) as decoded:
+            assert decoded.size == (720,540) and decoded.format == "WEBP"
     assert data["summary"]["image_pending"] == sum(1 for row in data["records"] if row["image_kind"] == "NONE")
     assert data["summary"]["unique_exact_source_paths"] == len(exact)
     assert len({(row.get("image") or row.get("image_candidate"))["repository_path"] for row in exact + held}) == candidate_count
@@ -53,7 +71,7 @@ def main():
         row["image"].get("source_product_id") != row["product_id"]
         for row in data["records"]
     )
-    assert next(row for row in data["records"] if row["product_id"] == "MP-0001")["image_kind"] == "NONE"
+    assert next(row for row in data["records"] if row["product_id"] == "MP-0001")["image_kind"] == "AI_CONCEPT"
     assert next(row for row in data["records"] if row["product_id"] == "MP-0054")["image_kind"] in {"EXACT_SKU_PHOTO_PREVIEW", "NONE"}
 
     tree = ast.parse(WORKER.read_text(encoding="utf-8"))

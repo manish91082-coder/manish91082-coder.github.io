@@ -1349,7 +1349,12 @@ test("Neon media manifest maps the stored concept only to its exact product ID",
   await expect(image).toHaveAttribute("data-image-current-type", "AI_CONCEPT");
   await expect(image).toHaveAttribute("data-image-provenance", "AI_GENERATED_CONCEPT");
   const src = await image.getAttribute("src");
-  expect(src).toBe(populated[0].image.url);
+  const storefront = await page.evaluate(async () =>
+    (await fetch("./product-image-manifest-v2.json",{cache:"no-store"}).then(r=>r.json())).records
+      .find(row=>row.product_id==="MP-0005").image);
+  expect(storefront.source_url).toBe(populated[0].image.url);
+  expect(storefront.sha256).toBe(populated[0].image.sha256);
+  expect(src).toBe("./product-images/MP-0005-concept.webp");
   await image.evaluate(element => element.decode());
 });
 

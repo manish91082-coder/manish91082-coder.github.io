@@ -98,7 +98,6 @@ jobs:
             if (image.source_product_id !== sku || image.provenance !== "AI_GENERATED_CONCEPT" || image.product_match_status !== "CONCEPT_ONLY") {
               fail("Missing concept-only provenance: " + sku);
             }
-            if (sku === "MP-0005" && !image.repository_path) continue;
             if (!/^MP-[0-9]{4}$/.test(sku) || image.url !== "./product-images/" + sku + "-concept.webp" ||
                 image.visible_text_or_brand !== false || image.commercial_use_allowed !== false ||
                 image.width !== 720 || image.height !== 540 || image.mime_type !== "image/webp") fail("Invalid concept asset: " + sku);
