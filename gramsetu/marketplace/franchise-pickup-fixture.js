@@ -16,8 +16,8 @@ const time = new Intl.DateTimeFormat("hi-IN", {
 });
 
 export function isSavedP0Buyer(buyer,userId) {
-  return buyer?.owner_id === userId && uuid.test(buyer.profile_id) && uuid.test(buyer.card_id) &&
-    buyer.version === p0BuyerTerms.version && Number.isFinite(Date.parse(buyer.accepted_at));
+  return Boolean(buyer && buyer.owner_id === userId && uuid.test(buyer.profile_id) && uuid.test(buyer.card_id) &&
+    buyer.version === p0BuyerTerms.version && Number.isFinite(Date.parse(buyer.accepted_at)));
 }
 
 export function franchisePickupFixtureEnabled(role, tab) {

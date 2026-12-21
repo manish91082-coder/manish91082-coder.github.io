@@ -19,11 +19,18 @@ export function readP0Bag() {
   try {
     // A bag contains only a synthetic pack reference, label and quantity. A
     // guest can carry it to the same-origin sign-in page in another tab.
-    const local = isHostedP0Enabled() ? localStorage.getItem(bagKey()) : null;
+    const hosted = isHostedP0Enabled();
+    const local = hosted ? localStorage.getItem(bagKey()) : null;
     const stored = local ?? sessionStorage.getItem(bagKey());
-    if (uuid.test(stored)) return {handoff:stored,quantity:1};
-    const entry = JSON.parse(stored);
-    return uuid.test(entry?.handoff) && validQuantity(entry.quantity) ? entry : null;
+    const entry = uuid.test(stored) ? {handoff:stored,quantity:1} : JSON.parse(stored);
+    if (!uuid.test(entry?.handoff) || !validQuantity(entry.quantity)) return null;
+    if (hosted && local === null) {
+      try {
+        localStorage.setItem(bagKey(),JSON.stringify(entry));
+        sessionStorage.removeItem(bagKey());
+      } catch {}
+    }
+    return entry;
   } catch {
     return null;
   }

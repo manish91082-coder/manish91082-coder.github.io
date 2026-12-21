@@ -100,6 +100,60 @@ async function verifyGaonWorkspaceSession() {
   assert.deepEqual(requests,["submit_my_gaon_saathi_sandbox_order"]);
 }
 
+async function verifyCityBuyerRead() {
+  const sdk = join(scratch,"city-neon.mjs");
+  await writeFile(sdk,`export function createClient() {
+    return {
+      auth: { getSession: options => globalThis.cityBuyerSession(options) },
+      rpc: name => globalThis.cityBuyerRpc(name)
+    };
+  }`);
+  const origin = `https://${hostname}`;
+  const tester = (await readFile(source,"utf8"))
+    .replace(/const SDK_URL = ".+";/,`const SDK_URL = ${JSON.stringify(pathToFileURL(sdk).href)};`)
+    .replace("const HOSTED_P0_CONFIG = null;","const HOSTED_P0_CONFIG = {authUrl:'test',dataApiUrl:'test'};")
+    .replace("const CITY_TESTER_BUILD = null;",`const CITY_TESTER_BUILD = {origin:${JSON.stringify(origin)}};`);
+  const api = await import(`data:text/javascript;base64,${Buffer.from(tester).toString("base64")}`);
+  globalThis.window = {location:new URL(origin + "/gramsetu/marketplace/?gs_backend=staging")};
+  assert(api.isHostedP0Enabled());
+  assert(!api.isHostedGaonEnabled());
+  assert(!api.isBackendStagingEnabled());
+  await assert.rejects(api.listRegistrationReviewQueueStaging(),/CITY_TESTER_RPC_UNAVAILABLE/);
+  await assert.rejects(api.callHostedP0Rpc("list_registration_review_queue"),/CITY_TESTER_RPC_UNAVAILABLE/);
+  await assert.rejects(api.signUpStaging("person@realcompany.com","test-only","test"),/काल्पनिक ईमेल/);
+  const buyer = {owner_id:"test-buyer",card_id:"test-card"};
+  const read = "read_my_franchise_p0_buyer";
+  function setup(actor,replies) {
+    const calls = [];
+    globalThis.cityBuyerRpc = name => { calls.push(name); return replies.shift(); };
+    globalThis.cityBuyerSession = options => {
+      assert.equal(options.query.disableCookieCache,true);
+      calls.push("refresh");
+      return {data:{user:{id:actor},session:{}}};
+    };
+    return calls;
+  }
+  let calls = setup("test-buyer",[{data:buyer}]);
+  assert.deepEqual(await api.readHostedP0Buyer("test-buyer"),buyer);
+  assert.deepEqual(calls,[read]);
+
+  for (const first of [{data:null},{status:403,error:{code:"28000"}}]) {
+    calls = setup("test-buyer",[first,{data:buyer}]);
+    assert.deepEqual(await api.readHostedP0Buyer("test-buyer"),buyer);
+    assert.deepEqual(calls,[read,"refresh",read]);
+  }
+  calls = setup("different-buyer",[{data:null}]);
+  await assert.rejects(api.readHostedP0Buyer("test-buyer"),/P0_BUYER_SESSION_CHANGED/);
+  assert.deepEqual(calls,[read,"refresh"]);
+
+  calls = setup("test-buyer",[{status:403,error:{code:"42501"}}]);
+  await assert.rejects(api.readHostedP0Buyer("test-buyer"),{code:"42501"});
+  assert.deepEqual(calls,[read]);
+  globalThis.window = {location:new URL("https://manish91082-coder.github.io/gramsetu/marketplace/?gs_backend=staging")};
+  assert(!api.isHostedP0Enabled());
+  assert(!api.isBackendStagingEnabled());
+}
+
 try {
   await mkdir(join(scratch, "scripts"));
   await mkdir(join(scratch, "gramsetu", "marketplace"), { recursive: true });
@@ -188,7 +242,8 @@ try {
     assert(!(await readGuard())(exact(mode),guard));
   }
   await verifyGaonWorkspaceSession();
-  console.log("Verified exact Preview origin, isolated hosted modes and return flags, and same-actor Gaon role revalidation.");
+  await verifyCityBuyerRead();
+  console.log("Verified exact Preview origin, isolated return flags, tester boundaries and same-actor read recovery.");
 } finally {
   await rm(scratch, { recursive: true, force: true });
 }

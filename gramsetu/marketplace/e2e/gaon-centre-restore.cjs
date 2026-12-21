@@ -97,7 +97,7 @@ async function main() {
       await panel.getByRole("button",{name:"स्थिति देखें"}).click();
       await page.clock.install();
       const response = page.waitForResponse(url => url.url().endsWith("read_my_gaon_test_pickup_waitlist"));
-      await read.press("Enter");
+      await read.click();
       await expect(wait.getByLabel("किस समय का इंतज़ार करें")).toHaveValue(fixture.preferred);
       const waitState = await (await response).json();
       await page.route("**/read_my_gaon_test_pickup_waitlist",route=>route.fulfill({json:{...waitState,status:"AVAILABLE",
