@@ -20,6 +20,8 @@ The buyer can prepare a supplies request through the existing Hindi customer and
 
 The isolated Free project passed synthetic repair, rental and internal Support browser acceptance on protected commit `e80ab907dcb06a597908e236b5a9ecddd2b600fa`. A new repair booking preserved the buyer-approved quote after reload. Separate historical repair appointments covered completed-work acceptance and an internal ticket assigned to Support. One fresh rental passed the operator and renter checks at handover and return. The next operator rehearsal can reuse this candidate. Rental Finance terms and custody review passed separately in the disposable rehearsal. [Evidence](marketplace/QA-REPORT.md#gaon-saathi-repair-and-rental-protected-rehearsal)
 
+City checkout on that same candidate awaits exact-origin approval for the isolated City Auth and Data API. The distinct hosted City baseline remains `bfcf03b`. The local rehearsal now ties a fresh Gaon Saathi centre replacement and partial return to the buyer receipt and matched Finance row. A separate disposable restore ties both directions to their original order, quarantine and exact net amount. [Evidence](marketplace/QA-REPORT.md#v22-m8-synthetic-database-recovery-rehearsal)
+
 ### Ready-first pickup portions
 
 Rule #97 has a disposable city pickup plan whose ready and pending portions are reviewed separately. A customer confirms just one currently eligible part at its exact existing pack, slot and total. It then uses the standard P0 seller decision, stock hold and handover path while a pending part stays untouched. Hosted multi-parcel scheduling, shared fees and the village delivery direction remain open. [Evidence](marketplace/QA-REPORT.md#ready-first-pickup-portions)
