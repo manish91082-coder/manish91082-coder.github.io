@@ -235,6 +235,8 @@ The source-browser test opens `#/easy` from Setu Market using the keyboard. It c
 
 The existing staging VERIFIER tab remained signed in on the Vercel branch alias mapped to `591073bd25879312f2f9536c590cc1a7449b16ba`. The settled queue showed the existing SUBMITTED Producer intake after the idle reload at 18:52:00 UTC and two subsequent reloads at 18:52:13 and 18:52:14 UTC on 20 December 2026. The read-only check retained the signed-in session and the existing SUBMITTED state. Natural expiry and recovery remain open.
 
+On 21 December 2026 the shared browser opened the reviewer route on the protected branch alias mapped to `e80ab907dcb06a597908e236b5a9ecddd2b600fa`, deployment `dpl_DHgVD9Huhwy3GXRwuK5XGvtcRghc`. The initial settled view reported a recognized staging session and `REVIEW_QUEUE_AUTH_REQUIRED`, with HTTP 403 after two queue attempts at 05:25:36 UTC. The real role-gated queue showed a `SUBMITTED` row after each of two full reloads, observed at 05:26:07 and 05:26:11 UTC. Demo rows were excluded from the observation. The test left the shared session signed in and made no review writes. The first-open denial remains intermittent. Natural expiry was not observed.
+
 The dedicated M6 Data API control plane reports active. An exact request-ID search and a narrowly scoped Neon mail search found no accessible ticket thread. The existing private report still requires a provider-side trace for the recorded authenticated HTTP 500.
 
 ### P0 village-to-city evidence

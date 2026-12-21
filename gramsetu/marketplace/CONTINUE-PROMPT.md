@@ -8,7 +8,7 @@ Use the [protected City route](https://gramsetu-marketplace-preview-2r6fkkk1n-ma
 
 ## Current verified reviewer checkpoint
 
-The exact `1062715` Preview passed signed-in reviewer queue access on two full reloads after an initial `AUTH_REQUIRED`. Sign-out persisted across reload and denied queue access. The existing application was preserved. See the [QA report](QA-REPORT.md#v22-authenticated-reviewer-preview-check). Continue physical-device and Hindi acceptance and independent synthetic Operations work. Keep the monitored Neon issues open and require separate approval for production.
+On the protected alias for `e80ab90`, the shared staging session received an initial `REVIEW_QUEUE_AUTH_REQUIRED` with HTTP 403 and then showed the real `SUBMITTED` row on two separate full reloads. The shared session was left signed in. The earlier `1062715` exercise verified separate sign-out and denial. Preserve the existing application, and use a separate synthetic session for sign-out or expiry tests. [Reviewer evidence](QA-REPORT.md#reviewer-cold-reload-and-idle-recovery)
 
 ---
 
