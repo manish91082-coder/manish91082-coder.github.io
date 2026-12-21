@@ -42,6 +42,7 @@ async function open(context,view,token,allowed,actorId = fixture.buyerId) {
     fixture.phase === "demand-signals" ? "gs_demand_signals=fixture" :
     fixture.phase === "suggested-boxes" ? "gs_p0_boxes=fixture&gs_p0_city=fixture&gs_franchise_pickup=fixture" :
     fixture.phase === "offer-funding" ? "gs_offer_funding=fixture" :
+    fixture.phase === "campaign-calendar" ? "gs_campaign_calendar=fixture" :
       "gs_franchise_pickup=fixture&gs_p0_city=fixture&gs_offer_preview=fixture&gs_pickup_notice=fixture&gs_customer_data_requests=fixture";
   url.hash = view?.startsWith("/") ? view : view ? "/workspace/"+view : "/";
   await page.goto(url.href);
@@ -61,6 +62,32 @@ function orderCard(page) {
 }
 
 async function run(context) {
+  if (fixture.phase === "campaign-calendar") {
+    let token = fixture.opsToken;
+    const page = await open(context,"ops/orders",()=>token,["list_franchise_p0_test_campaigns"],fixture.opsId);
+    await page.waitForLoadState("networkidle");
+    const panel = page.getByRole("region",{name:"परीक्षण अभियान कैलेंडर"});
+    const refresh = panel.getByRole("button",{name:"अभियान की स्थिति देखें"});
+    const status = panel.getByRole("status");
+    await refresh.press("Enter");
+    await expect(panel.getByRole("listitem")).toHaveCount(4);
+    await expect(panel.getByRole("listitem").filter({hasText:"परीक्षण त्योहार अभियान"})).toContainText("परीक्षण में पात्र");
+    await expect(panel.getByRole("listitem").filter({hasText:"परीक्षण वीकेंड अभियान"})).toContainText("शुरू होने का समय बाकी");
+    await expect(panel.getByRole("listitem").filter({hasText:"परीक्षण मासिक अभियान"})).toContainText("मंज़ूरी बाकी");
+    await expect(panel.getByRole("listitem").filter({hasText:"परीक्षण सालाना अभियान"})).toContainText("समाप्त");
+    await page.reload();
+    await page.waitForLoadState("networkidle");
+    await refresh.click();
+    await expect(panel.getByRole("listitem")).toHaveCount(4);
+    token = fixture.buyerToken;
+    await page.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(panel.getByRole("listitem")).toHaveCount(0);
+    await refresh.click();
+    await expect(status).toContainText("संचालन की अनुमति चाहिए");
+    await expect(panel.getByRole("listitem")).toHaveCount(0);
+    console.log("PASS: Operations reads four campaign calendars; reload is read-only and the buyer session clears protected entries");
+    return;
+  }
   if (fixture.phase === "offer-funding") {
     const read = "read_franchise_p0_offer_funding";
     const set = "set_my_franchise_p0_seller_funding";

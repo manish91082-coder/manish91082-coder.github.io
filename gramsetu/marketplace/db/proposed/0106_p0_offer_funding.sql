@@ -46,7 +46,7 @@ FOR EACH ROW EXECUTE FUNCTION marketplace.version_p0_offer_funding_terms();
 
 CREATE FUNCTION marketplace.p0_offer_funding_terms(p_offer marketplace.franchise_p0_test_offers)
 RETURNS jsonb LANGUAGE sql STABLE SET TimeZone='UTC' SET search_path=pg_catalog,marketplace,pg_temp AS $$
-  SELECT to_jsonb(p_offer)-'review_status'-'position' || jsonb_build_object(
+  SELECT to_jsonb(p_offer)-'review_status'-'position'-'campaign_managed' || jsonb_build_object(
     'gramsetu_contribution_minor',p_offer.discount_minor-p_offer.seller_contribution_minor,'currency','INR');
 $$;
 
@@ -134,6 +134,14 @@ REVOKE ALL ON FUNCTION marketplace.version_p0_offer_funding_terms(),
 GRANT EXECUTE ON FUNCTION marketplace.read_franchise_p0_offer_funding(uuid),
   marketplace.set_my_franchise_p0_seller_funding(uuid,jsonb,boolean) TO authenticated;
 
+CREATE FUNCTION marketplace.p0_offer_review_until(
+  p_offer marketplace.franchise_p0_test_offers,p_seller_id uuid,p_quantity integer
+) RETURNS timestamptz LANGUAGE sql STABLE SET search_path=pg_catalog,marketplace,pg_temp AS $$
+  SELECT CASE WHEN marketplace.p0_offer_funding_approval(p_offer,p_seller_id) THEN p_offer.ends_at END;
+$$;
+REVOKE ALL ON FUNCTION marketplace.p0_offer_review_until(marketplace.franchise_p0_test_offers,uuid,integer)
+  FROM PUBLIC,anonymous,authenticated;
+
 CREATE OR REPLACE FUNCTION marketplace.review_my_franchise_p0_offers(
   p_handoff_id uuid,p_slot_id uuid,p_quantity integer,p_reviewed_quote jsonb,p_selected_offer jsonb DEFAULT NULL
 ) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,marketplace,pg_temp
@@ -159,16 +167,18 @@ BEGIN
   SELECT coalesce(jsonb_agg(jsonb_build_object(
       'id',offer.id,'title',offer.title,'minimum_quantity',offer.minimum_quantity,
       'discount_minor',offer.discount_minor,'payable_minor',v_base_minor-offer.discount_minor,
-      'valid_until',offer.ends_at,'combinable',false,'funding_revision',offer.funding_revision,
+      'valid_until',eligibility.until_at,'combinable',false,'funding_revision',offer.funding_revision,
       'gramsetu_contribution_minor',offer.discount_minor-offer.seller_contribution_minor,
       'seller_contribution_minor',offer.seller_contribution_minor
     ) ORDER BY offer.discount_minor DESC,offer.id),'[]'::jsonb)
     INTO v_offers FROM marketplace.franchise_p0_test_offers offer
+   CROSS JOIN LATERAL (SELECT marketplace.p0_offer_review_until(offer,(v_quote->>'seller_id')::uuid,p_quantity) AS until_at
+     OFFSET 0) eligibility
    WHERE offer.handoff_id=p_handoff_id AND (offer.slot_id IS NULL OR offer.slot_id=p_slot_id)
      AND offer.review_status='APPROVED' AND offer.minimum_quantity<=p_quantity
      AND offer.starts_at<=statement_timestamp() AND offer.ends_at>statement_timestamp()
      AND offer.discount_minor<=v_subtotal_minor AND offer.discount_minor<v_base_minor
-     AND marketplace.p0_offer_funding_approval(offer,(v_quote->>'seller_id')::uuid);
+     AND eligibility.until_at>statement_timestamp();
   IF p_selected_offer IS NOT NULL AND NOT EXISTS (
     SELECT 1 FROM jsonb_array_elements(v_offers) AS available(snapshot) WHERE snapshot=p_selected_offer
   ) THEN

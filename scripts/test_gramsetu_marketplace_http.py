@@ -2663,6 +2663,79 @@ def exercise_pilot_pickup_availability(db,rpc,secret,customer_token,handoff,city
     print("PASS: anonymous pilot availability respects exact PIN, city stock, daily capacity, village slots and pause without order or payment writes")
 
 
+def exercise_p0_campaign_calendar(db,rpc,secret,handoff,slot,lot,buyer_token,test_browser):
+    operator = uuid4()
+    db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s)',(operator,))
+    db.execute("INSERT INTO marketplace.platform_roles(user_id,platform_role) VALUES (%s,'OPERATIONS_ADMIN')",(operator,))
+    ops_token = access_token(operator,secret)
+    anchor, = db.execute("""INSERT INTO marketplace.franchise_p0_test_offers
+        (handoff_id,slot_id,position,title,minimum_quantity,discount_minor,starts_at,ends_at,review_status,campaign_managed)
+        VALUES (%s,%s,8,'परीक्षण त्योहार अभियान',1,200,now()-interval '2 hours',now()+interval '2 hours','APPROVED',true)
+        RETURNING id""",(handoff,slot)).fetchone()
+    ends, = db.execute("""INSERT INTO marketplace.franchise_p0_test_campaigns
+        (offer_id,calendar,lot_id,funding_revision,starts_at,ends_at,approved,budget_minor)
+        VALUES (%s,'FESTIVAL',%s,1,now()-interval '2 minutes',now()+interval '3 minutes',true,2000)
+        RETURNING ends_at""",(anchor,lot)).fetchone()
+    for calendar,title,code,start_hour,end_hour,approved in (
+        ("WEEKEND","परीक्षण वीकेंड अभियान","P0-VILLAGE-BAG",1,2,True),
+        ("MONTHLY","परीक्षण मासिक अभियान","P0-MP-DECOR",-1,1,False),
+        ("CLEARANCE","परीक्षण सालाना अभियान","P0-LARGE-WEAVE",-2,-1,True),
+    ):
+        other, = db.execute("""INSERT INTO marketplace.franchise_p0_test_offers
+            (handoff_id,position,title,minimum_quantity,discount_minor,starts_at,ends_at,review_status,campaign_managed)
+            SELECT h.id,8,%s,1,200,now()-interval '3 hours',now()+interval '3 hours','APPROVED',true
+            FROM marketplace.franchise_reviewed_listing_handoffs h WHERE h.sku_snapshot->>'sku_code'=%s RETURNING id""",
+           (title,code)).fetchone()
+        db.execute("""INSERT INTO marketplace.franchise_p0_test_campaigns
+            (offer_id,calendar,lot_id,funding_revision,starts_at,ends_at,approved,budget_minor)
+            SELECT %s,%s,lot.id,1,now()+%s*interval '1 hour',now()+%s*interval '1 hour',%s,2000
+            FROM marketplace.inventory_lots lot WHERE lot.lot_code=%s""",
+           (other,calendar,start_hour,end_hour,approved,code))
+    calendar_rpc = "list_franchise_p0_test_campaigns"
+    offer_rpc = "review_my_franchise_p0_offers"
+    quote_args = {"p_handoff_id":handoff,"p_slot_id":slot,"p_quantity":1}
+    quote = rpc("read_my_reviewed_franchise_pickup",quote_args,buyer_token)
+    review_args = dict(quote_args,p_reviewed_quote={k:float(v) if isinstance(v,Decimal) else v for k,v in quote.items()})
+    counts = """SELECT (SELECT count(*) FROM marketplace.orders),(SELECT count(*) FROM marketplace.payments),
+                       (SELECT count(*) FROM marketplace.stock_reservations),(SELECT count(*) FROM marketplace.outbox_events)"""
+    before = db.execute(counts).fetchone()
+    assert rpc(calendar_rpc,{},expected_status=401)["code"] == "42501"
+    assert rpc(calendar_rpc,{},buyer_token,expected_status=403)["code"] == "42501"
+    def statuses():
+        return {entry["calendar"]:(entry["status"],entry["reason"]) for entry in rpc(calendar_rpc,{},ops_token)}
+    def available():
+        return [item for item in rpc(offer_rpc,review_args,buyer_token)["offers"] if item["id"]==str(anchor)]
+
+    assert statuses() == {"FESTIVAL":("ACTIVE",None),"WEEKEND":("UPCOMING",None),
+                          "MONTHLY":("STOPPED","REVIEW"),"CLEARANCE":("ENDED",None)}
+    active, = available()
+    assert datetime.fromisoformat(active["valid_until"]) == ends
+    db.execute("UPDATE marketplace.franchise_p0_test_campaigns SET rehearsal_spent_minor=1850 WHERE offer_id=%s",(anchor,))
+    assert not available() and statuses()["FESTIVAL"] == ("STOPPED","BUDGET")
+    assert rpc(offer_rpc,dict(review_args,p_selected_offer=active),buyer_token,
+               expected_status=500)["message"] == "franchise_p0_offer_changed"
+    other_lot, = db.execute("SELECT id FROM marketplace.inventory_lots WHERE lot_code='P0-LARGE-WEAVE'").fetchone()
+    db.execute("UPDATE marketplace.franchise_p0_test_campaigns SET rehearsal_spent_minor=0,lot_id=%s WHERE offer_id=%s",
+               (other_lot,anchor))
+    assert not available() and statuses()["FESTIVAL"] == ("STOPPED","LOT")
+    db.execute("UPDATE marketplace.franchise_p0_test_campaigns SET lot_id=%s,funding_revision=2 WHERE offer_id=%s",(lot,anchor))
+    assert not available() and statuses()["FESTIVAL"] == ("STOPPED","TERMS")
+    db.execute("UPDATE marketplace.franchise_p0_test_campaigns SET funding_revision=1 WHERE offer_id=%s",(anchor,))
+    assert available() == [active]
+    if test_browser:
+        test_browser(ops_token,str(operator))
+    revision, = db.execute("UPDATE marketplace.franchise_p0_test_offers SET seller_contribution_minor=100 WHERE id=%s "
+                           "RETURNING funding_revision",(anchor,)).fetchone()
+    db.execute("UPDATE marketplace.franchise_p0_test_campaigns SET funding_revision=%s WHERE offer_id=%s",(revision,anchor))
+    assert not available() and statuses()["FESTIVAL"] == ("STOPPED","FUNDING")
+    db.execute("UPDATE marketplace.franchise_p0_test_campaigns SET ends_at=now()-interval '10 seconds' WHERE offer_id=%s",(anchor,))
+    assert not available() and statuses()["FESTIVAL"] == ("ENDED",None)
+    db.execute("DELETE FROM marketplace.franchise_p0_test_campaigns WHERE offer_id=%s",(anchor,))
+    assert not available()
+    assert db.execute(counts).fetchone() == before
+    print("PASS: campaigns respect reviewed windows, lot, budget and funding revision; stale selection and missing plans fail closed")
+
+
 def exercise_franchise_p0_boxes(db,rpc,offer_buyer,unenrolled_buyer,test_browser):
     db.execute("""
         INSERT INTO marketplace.franchise_p0_box_candidates
@@ -2800,6 +2873,8 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
     def offer_hub_browser():
         browser_pass("offer-hub",offerToken=other_token)
     exercise_franchise_p0_offer_hub(db,rpc,lot,slots[0],other_token,buyer_token,offer_hub_browser if frontend else None)
+    exercise_p0_campaign_calendar(db,rpc,secret,handoff,slots[0],lot,other_token,
+        (lambda token,actor: browser_pass("campaign-calendar",opsToken=token,opsId=actor)) if frontend else None)
 
     if frontend:
         slot_options = rpc("list_my_reviewed_franchise_pickups",args,other_token)

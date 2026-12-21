@@ -1,10 +1,18 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Approved campaign calendar
+
+Rule #83 has an Operations-only test calendar for festival, weekend, monthly and annual clearance campaigns. The [disposable SQL proposal](db/proposed/0107_p0_campaign_calendar.sql) evaluates status at read time. An approved campaign must match the current offer's funding revision, have a budget balance for the full discount, use the eligible exact SKU batch at the reviewed pickup site, and meet the existing seller contribution rule. A campaign-managed offer with no plan is ineligible. Each buyer still needs a current pickup quote and offer review. The campaign end or an earlier batch or offer boundary controls the preview deadline.
+
+Restored PostgREST checks upcoming, active, ended and stopped status, unapproved plans, depleted budget, a mismatched batch, changed terms, missing seller funding consent, missing plans, and stale offer selection. Restored Chromium checks the four calendars, reload and removal of results after a switch to a buyer session. The budget is a rehearsal balance and campaign state is computed on read. Commercial budgets, atomic redemptions and debits, calendar authoring and approval tools, hosted acceptance and any outbound activation remain open.
+
 ### Offer funding approval and audit
 
 Rule #77 has a [disposable contribution contract](db/proposed/0106_p0_offer_funding.sql). A GramSetu-only test offer attributes the full discount to GramSetu. A seller-funded share requires an explicit approval by the offer seller's active owner or admin for the current exact offer terms. The remaining discount is attributed to GramSetu. Material changes and offer withdrawal advance the funding revision. Revocation keeps the original approval record with the revocation actor and time. Finance can inspect the split and approval status. The checkout preview shows both shares and uses the same existing quote eligibility and explicit buyer review. There are no new settlement entries, stock holds, payments, orders or sends from this contract.
 
 Restored tests cover lack of consent, Finance and buyer approval denial, exact approval replay, changed or reverted terms, and revoked approval. Browser QA covers the seller billing panel and Finance read-only reload on the same synthetic offer. Approved commercial rates, actual debits, budget and ledger integration, and hosted acceptance remain open.
+
+Commit `5ca37f1b50c7472ffe2900d49f68f7a44d3aa3bb` passed [Database QA including seller and Finance scope](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50705268715), [Browser QA with 328 Chromium and 6 WebKit passes](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50705268731), and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50705268740).
 
 ### Reviewed pickup box suggestions
 
