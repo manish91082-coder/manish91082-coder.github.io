@@ -112,7 +112,7 @@ async function verifyCityBuyerRead() {
   const tester = (await readFile(source,"utf8"))
     .replace(/const SDK_URL = ".+";/,`const SDK_URL = ${JSON.stringify(pathToFileURL(sdk).href)};`)
     .replace("const HOSTED_P0_CONFIG = null;","const HOSTED_P0_CONFIG = {authUrl:'test',dataApiUrl:'test'};")
-    .replace("const CITY_TESTER_BUILD = null;",`const CITY_TESTER_BUILD = {origin:${JSON.stringify(origin)}};`);
+    .replace("const CITY_TESTER_BUILD = null;",`const CITY_TESTER_BUILD = ${JSON.stringify({origin})};`);
   const api = await import(`data:text/javascript;base64,${Buffer.from(tester).toString("base64")}`);
   globalThis.window = {location:new URL(origin + "/gramsetu/marketplace/?gs_backend=staging")};
   assert(api.isHostedP0Enabled());
@@ -121,6 +121,14 @@ async function verifyCityBuyerRead() {
   await assert.rejects(api.listRegistrationReviewQueueStaging(),/CITY_TESTER_RPC_UNAVAILABLE/);
   await assert.rejects(api.callHostedP0Rpc("list_registration_review_queue"),/CITY_TESTER_RPC_UNAVAILABLE/);
   await assert.rejects(api.signUpStaging("person@realcompany.com","test-only","test"),/काल्पनिक ईमेल/);
+  const pilot = tester.replace(
+    `const CITY_TESTER_BUILD = ${JSON.stringify({origin})};`,
+    `const CITY_TESTER_BUILD = ${JSON.stringify({origin,enrolment:"managed"})};`
+  );
+  assert.notEqual(pilot,tester);
+  const pilotApi = await import(`data:text/javascript;base64,${Buffer.from(pilot).toString("base64")}`);
+  assert(pilotApi.isCityPilotEnrolmentManaged());
+  await assert.rejects(pilotApi.signUpStaging("person@example.test","test-only","test"),/पहले से जारी खाते/);
   const buyer = {owner_id:"test-buyer",card_id:"test-card"};
   const read = "read_my_franchise_p0_buyer";
   function setup(actor,replies) {
@@ -224,6 +232,35 @@ try {
   assert(!serviceGuard(exact("hosted-gaon"),"areHostedGaonReturnsEnabled"));
 
   const candidateCommit = "a".repeat(40);
+  const sharedAuth = "https://ep-jolly-tooth-bihkf8an.neonauth.c-5.ap-southeast-1.aws.neon.tech/gramsetu_stock_test_143d0a8f91f2/auth";
+  const sharedApi = "https://ep-jolly-tooth-bihkf8an.apirest.c-5.ap-southeast-1.aws.neon.tech/gramsetu_stock_test_143d0a8f91f2/rest/v1";
+  const sharedEnv = {
+    ...env,
+    VERCEL_GIT_COMMIT_SHA: candidateCommit,
+    GRAMSETU_SHARED_COMMERCE_SHA: candidateCommit
+  };
+  for (const overrides of [
+    {VERCEL_GIT_COMMIT_SHA:"b".repeat(40)},
+    {VERCEL_GIT_COMMIT_REF:"main"}
+  ]) {
+    await copyFile(source,backend);
+    assert.notEqual(build({...sharedEnv,...overrides}).status,0);
+    assert.equal(await readFile(backend,"utf8"),original);
+  }
+  const sharedBuild = build(sharedEnv);
+  assert.equal(sharedBuild.status,0,sharedBuild.stderr);
+  const sharedSource = await readFile(backend, "utf8");
+  for (const target of [sharedAuth, sharedApi]) {
+    assert.equal(sharedSource.split(target).length, 3);
+  }
+  assert(!sharedSource.includes(cityAuth));
+  assert(!sharedSource.includes(gaonAuth));
+  const shared = await readGuard();
+  assert(shared(exact("hosted-p0"),"isHostedP0Enabled"));
+  assert(shared(exact("hosted-gaon"),"isHostedGaonEnabled"));
+  assert(!shared(`https://${hostname}${allowedRoute}`));
+  assert(!shared(`https://manish91082-coder.github.io${allowedRoute}`));
+
   for (const [flag,mode,guard,otherMode,otherGuard] of [
     ["GRAMSETU_HOSTED_P0_RETURNS_SHA","hosted-p0","areHostedP0ReturnsEnabled","hosted-gaon","areHostedGaonReturnsEnabled"],
     ["GRAMSETU_HOSTED_GAON_RETURNS_SHA","hosted-gaon","areHostedGaonReturnsEnabled","hosted-p0","areHostedP0ReturnsEnabled"]

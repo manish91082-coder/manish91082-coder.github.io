@@ -11,6 +11,8 @@ const testerBranch = "gramsetu-city-tester-20261221";
 const cityDatabase = "gramsetu_stock_test_92a4ce0738fd";
 const cityEndpoint = "ep-orange-bonus-bir238oz";
 const cityRegion = "c-5.ap-southeast-1.aws.neon.tech";
+const pilotDatabase = "gramsetu_stock_test_72fa50c13be8";
+const pilotEndpoint = "ep-fragrant-pond-bibg9a5j";
 const marketplaceAssets = [
   "index.html", "styles.css", "experience.css", "icon.svg", "manifest.webmanifest",
   "catalogue-v0.5.json", "mp-administrative-master-v1.json",
@@ -117,19 +119,26 @@ function backendConfig(env, sourceSha) {
     throw new Error("Expected the City Tester Git branch, verified Marketplace Preview project and exact generated deployment hostname.");
   }
   const origin = `https://${hostname}`;
-  const authUrl = env.GRAMSETU_HOSTED_P0_AUTH_URL ?? `https://${cityEndpoint}.neonauth.${cityRegion}/${cityDatabase}/auth`;
-  const dataApiUrl = env.GRAMSETU_HOSTED_P0_DATA_API_URL ?? `https://${cityEndpoint}.apirest.${cityRegion}/${cityDatabase}/rest/v1`;
+  const managedPilot = env.GRAMSETU_CITY_PUBLIC_PILOT === "true";
+  const authUrl = managedPilot
+    ? `https://${pilotEndpoint}.neonauth.${cityRegion}/${pilotDatabase}/auth`
+    : env.GRAMSETU_HOSTED_P0_AUTH_URL ?? `https://${cityEndpoint}.neonauth.${cityRegion}/${cityDatabase}/auth`;
+  const dataApiUrl = managedPilot
+    ? `https://${pilotEndpoint}.apirest.${cityRegion}/${pilotDatabase}/rest/v1`
+    : env.GRAMSETU_HOSTED_P0_DATA_API_URL ?? `https://${cityEndpoint}.apirest.${cityRegion}/${cityDatabase}/rest/v1`;
   const auth = /^https:\/\/(ep-[a-z0-9-]+)\.neonauth\.([a-z0-9.-]+)\.neon\.tech\/(gramsetu_stock_test_[a-f0-9]{12})\/auth$/.exec(authUrl ?? "");
   const api = /^https:\/\/(ep-[a-z0-9-]+)\.apirest\.([a-z0-9.-]+)\.neon\.tech\/(gramsetu_stock_test_[a-f0-9]{12})\/rest\/v1$/.exec(dataApiUrl ?? "");
-  if (!auth || !api || auth[3] !== cityDatabase || auth.slice(1).some((part, index) => part !== api[index + 1])) {
+  if (!auth || !api || auth[3] !== (managedPilot ? pilotDatabase : cityDatabase) ||
+      auth.slice(1).some((part, index) => part !== api[index + 1])) {
     throw new Error("Expected matching isolated City Tester Auth and Data API endpoints.");
   }
+  const metadata = {sourceSha, origin, ...(managedPilot && {enrolment:"managed"})};
   return {
-    metadata: {sourceSha, origin},
+    metadata,
     declarations: {
-      CITY_TESTER_BUILD: {sourceSha, origin},
+      CITY_TESTER_BUILD: metadata,
       DEPLOYED_STAGING_ORIGIN: origin,
-      HOSTED_P0_CONFIG: {authUrl, dataApiUrl, ...(env.GRAMSETU_CITY_TESTER_RETURNS === "true" && {returns:true})}
+      HOSTED_P0_CONFIG: {authUrl, dataApiUrl, ...(!managedPilot && env.GRAMSETU_CITY_TESTER_RETURNS === "true" && {returns:true})}
     }
   };
 }

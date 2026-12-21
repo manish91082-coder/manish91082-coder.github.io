@@ -1,5 +1,5 @@
 {
-  "buildCommand": "GRAMSETU_CITY_TESTER_RETURNS=true node scripts/package-gramsetu-city-tester.mjs",
+  "buildCommand": "GRAMSETU_CITY_PUBLIC_PILOT=true node scripts/package-gramsetu-city-tester.mjs",
   "outputDirectory": ".gramsetu-city-tester",
   "headers": [
     {

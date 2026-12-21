@@ -1,4 +1,4 @@
-import { isBackendStagingEnabled, isHostedMarketplaceEnabled, areHostedGaonServicesEnabled, isHostedGaonEnabled, getStagingSession, signUpStaging, signInStaging, verifyEmailOtpStaging, signOutStaging, submitRegistrationStaging } from "./backend.js";
+import { isBackendStagingEnabled, isHostedMarketplaceEnabled, areHostedGaonServicesEnabled, isHostedGaonEnabled, isCityPilotEnrolmentManaged, getStagingSession, signUpStaging, signInStaging, verifyEmailOtpStaging, signOutStaging, submitRegistrationStaging } from "./backend.js";
 import { createLocalHindiRecognition, localHindiRecognitionAPI } from "./local-hindi-speech.js";
 const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
 
@@ -655,10 +655,14 @@ function buildStepFields(kind, districts) {
 }
 
 function renderStagingAccountPanel(hostedTest) {
-  const notice = hostedTest
+  const managedEnrolment = isCityPilotEnrolmentManaged();
+  const notice = managedEnrolment
+    ? '<b>सेतु मार्केट परीक्षण खाता</b><p>सामान देखने के लिए साइन इन की ज़रूरत नहीं। ऑर्डर जाँचने के लिए पहले से जारी परीक्षण खाते से साइन इन करें। असली पहचान, दस्तावेज़ या भुगतान जानकारी दर्ज न करें।</p>'
+    : hostedTest
     ? '<b>सेतु मार्केट परीक्षण खाता</b><p>इस Preview में काल्पनिक नाम और ईमेल से खाता बनाएँ। असली पहचान, निजी दस्तावेज़ या भुगतान जानकारी दर्ज न करें।</p>'
     : '<b>NEON DEV BACKEND · STAGING ONLY</b><p>केवल काल्पनिक test data इस्तेमाल करें। वास्तविक फोन, पता, Aadhaar, PAN, बैंक विवरण या कोई दस्तावेज़ जमा न करें। यह production या public registration नहीं है।</p>';
   const otp = hostedTest ? '' : '<form data-gs-staging-verify><b>Email OTP सत्यापन</b><label>ईमेल<input name="email" type="email" required></label><label>OTP<input name="token" inputmode="numeric" autocomplete="one-time-code" required maxlength="12"></label><button type="submit" class="gs-action">OTP verify करें</button></form>';
+  const signup = managedEnrolment ? '' : '<form data-gs-staging-signup><b>नया test account</b><label>नाम<input name="name" required maxlength="120"></label><label>ईमेल<input name="email" type="email" required></label><label>पासवर्ड<input name="password" type="password" required minlength="10"></label><button type="submit" class="gs-action primary">Test account बनाएँ</button></form>';
   let journeyLinks = '';
   if (isHostedGaonEnabled()) {
     journeyLinks = '<nav aria-label="परीक्षण के रास्ते">' +
@@ -677,7 +681,7 @@ function renderStagingAccountPanel(hostedTest) {
       '<a class="gs-action" href="#/apply/distributor">वितरक आवेदन</a></nav>';
   }
   return '<section class="gs-staging-backend-panel" data-gs-staging-panel><div class="gs-staging-heading"><div>' + notice + '</div><span>DEVELOPMENT BRANCH</span></div>' +
-    '<div class="gs-staging-auth-grid"><form data-gs-staging-signup><b>नया test account</b><label>नाम<input name="name" required maxlength="120"></label><label>ईमेल<input name="email" type="email" required></label><label>पासवर्ड<input name="password" type="password" required minlength="10"></label><button type="submit" class="gs-action primary">Test account बनाएँ</button></form>' +
+    '<div class="gs-staging-auth-grid">' + signup +
     '<form data-gs-staging-login><b>Test account login</b><label>ईमेल<input name="email" type="email" required></label><label>पासवर्ड<input name="password" type="password" required></label><button type="submit" class="gs-action primary">Login</button></form>' + otp + '</div>' +
     '<div class="gs-staging-session-row"><span data-gs-staging-session role="status" aria-live="polite">' + esc(stagingSessionText) + '</span><button type="button" class="gs-action" data-gs-staging-signout>Sign out</button></div><div class="gs-staging-message" data-gs-staging-message role="status" aria-live="polite"></div>' + journeyLinks + '</section>';
 }

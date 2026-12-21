@@ -10,6 +10,7 @@ const DISCOVERY_PAGE_SIZE = 100;
 const DEPLOYED_STAGING_ORIGIN = null;
 const HOSTED_P0_CONFIG = null;
 const HOSTED_GAON_CONFIG = null;
+const SHARED_HOSTED_BUILD = null;
 const CITY_TESTER_BUILD = null;
 const cityTesterRpc = new Set([
   "list_franchise_p0_catalogue", "read_franchise_p0_pack",
@@ -44,6 +45,10 @@ export function isCityTesterBuild() {
   return Boolean(CITY_TESTER_BUILD);
 }
 
+export function isCityPilotEnrolmentManaged() {
+  return CITY_TESTER_BUILD?.enrolment === "managed";
+}
+
 export function isHostedGaonEnabled() {
   if (CITY_TESTER_BUILD) return false;
   return matchesHostedPreview("hosted-gaon",HOSTED_GAON_CONFIG);
@@ -68,6 +73,7 @@ export function isHostedMarketplaceEnabled() {
 export function isBackendStagingEnabled() {
   if (CITY_TESTER_BUILD) return false;
   if (isHostedMarketplaceEnabled()) return true;
+  if (SHARED_HOSTED_BUILD) return false;
   try {
     const url = new URL(window.location.href);
     const approvedMarketplacePath = url.pathname.startsWith("/gramsetu/marketplace/");
@@ -173,6 +179,9 @@ export async function getStagingSession(fresh = false) {
 }
 
 export async function signUpStaging(email, password, name) {
+  if (isCityPilotEnrolmentManaged()) {
+    throw new Error("इस परीक्षण में पहले से जारी खाते से साइन इन करें।");
+  }
   if (CITY_TESTER_BUILD && !/^[^@\s]+@(?:[a-z0-9-]+\.)*(?:example\.test|example\.invalid|example\.com)$/i.test(String(email).trim())) {
     throw new Error("परीक्षण के लिए example.test जैसा काल्पनिक ईमेल इस्तेमाल करें।");
   }
