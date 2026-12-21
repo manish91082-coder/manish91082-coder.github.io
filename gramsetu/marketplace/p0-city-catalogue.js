@@ -137,7 +137,7 @@ function mountPackChooser(card,item,status) {
     const pack = packs.find(pack => pack.handoff_id === select.value);
     if (!pack || !validQuantity(quantity)) return;
     if (setP0Bag(pack.handoff_id,quantity,pack.product_name)) {
-      status.textContent = `${pack.product_name} · ${quantity} पैक इस ब्राउज़र के परीक्षण थैले में रखे गए।`;
+      status.textContent = `${pack.product_name} · ${quantity} पैक ${isHostedP0Enabled() ? "इस ब्राउज़र के " : ""}परीक्षण थैले में रखे गए।`;
       close();
     } else {
       status.textContent = "इस ब्राउज़र में परीक्षण थैला नहीं खुला।";
