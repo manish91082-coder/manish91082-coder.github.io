@@ -2822,6 +2822,65 @@ def exercise_p0_campaign_calendar(db,rpc,secret,handoff,slot,lot,buyer_token,tes
     print("PASS: campaigns respect reviewed windows, lot, budget and funding revision; stale selection and missing plans fail closed")
 
 
+def exercise_p0_campaign_outcomes(db,rpc,secret,buyer_token,test_browser):
+    operator = uuid4()
+    db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s)',(operator,))
+    db.execute("INSERT INTO marketplace.platform_roles(user_id,platform_role) VALUES (%s,'OPERATIONS_ADMIN')",(operator,))
+    ops_token = access_token(operator,secret)
+    checks = (True,True,True,True,True)
+    cases = [
+        (7,"नई खरीद का लक्ष्य","FESTIVAL","NEW_BUYERS",8,10,checks,"TARGET_MET"),
+        (6,"दोबारा खरीद का लक्ष्य","WEEKEND","REPEAT_BUYERS",8,5,checks,"TARGET_BELOW"),
+        (5,"सुरक्षित निकासी का लक्ष्य","CLEARANCE","SAFE_UNITS_ROTATED",8,20,(True,True,False,True,False),"SAFETY_BLOCKED"),
+        (4,"कोटेशन का लक्ष्य","MONTHLY","SUCCESSFUL_QUOTES",8,12,(True,None,True,True,True),"EVIDENCE_MISSING"),
+    ]
+    plans = {}
+    for position,title,calendar,metric,target,actual,gates,status in cases:
+        offer, = db.execute("""INSERT INTO marketplace.franchise_p0_test_offers
+            (handoff_id,position,title,minimum_quantity,discount_minor,starts_at,ends_at,review_status,campaign_managed)
+            SELECT h.id,%s,%s,1,200,now()-interval '3 hours',now()+interval '3 hours','APPROVED',true
+            FROM marketplace.franchise_reviewed_listing_handoffs h WHERE h.sku_snapshot->>'sku_code'='P0-VILLAGE-BAG' RETURNING id""",
+           (position,title)).fetchone()
+        plans[title] = offer
+        db.execute("""INSERT INTO marketplace.franchise_p0_test_campaigns
+            (offer_id,calendar,lot_id,funding_revision,starts_at,ends_at,approved,budget_minor)
+            SELECT %s,%s,lot.id,1,now()-interval '2 hours',now()-interval '1 hour',true,2000
+            FROM marketplace.inventory_lots lot WHERE lot.lot_code='P0-VILLAGE-BAG'""",(offer,calendar))
+        db.execute("""INSERT INTO marketplace.test_campaign_outcome_plans
+            SELECT c.offer_id,to_jsonb(c)-'rehearsal_spent_minor',%s,%s,c.starts_at-interval '1 hour',c.starts_at,c.ends_at
+            FROM marketplace.franchise_p0_test_campaigns c WHERE c.offer_id=%s""",(metric,target,offer))
+        db.execute("""INSERT INTO marketplace.test_campaign_outcome_observations
+            VALUES (%s,now()-interval '20 minutes',%s,%s,%s,%s,%s,%s)""",(offer,actual,*gates))
+    name = "list_ops_test_campaign_outcomes"
+    assert rpc(name,{},expected_status=401)["code"] == "42501"
+    assert rpc(name,{},buyer_token,expected_status=403)["code"] == "42501"
+    before = db.execute("""SELECT (SELECT count(*) FROM marketplace.orders),(SELECT count(*) FROM marketplace.payments),
+                       (SELECT count(*) FROM marketplace.stock_reservations),(SELECT count(*) FROM marketplace.outbox_events)""").fetchone()
+    results = {entry["title"]:entry for entry in rpc(name,{},ops_token)}
+    assert len(results) == len(cases)
+    for _,title,_,metric,target,actual,_,status in cases:
+        entry = results[title]
+        assert (entry["metric"],entry["target_count"],entry["actual_count"],entry["status"]) == (metric,target,actual,status)
+        assert datetime.fromisoformat(entry["approved_at"]) < datetime.fromisoformat(entry["ends_at"])
+    assert results["सुरक्षित निकासी का लक्ष्य"]["failed_checks"] == ["FOOD","SELLER_ACCOUNTING"]
+    try:
+        with db.transaction():
+            db.execute("UPDATE marketplace.test_campaign_outcome_plans SET target_count=1 WHERE offer_id=%s",
+                       (plans["दोबारा खरीद का लक्ष्य"],))
+    except psycopg.errors.ObjectNotInPrerequisiteState as error:
+        assert "test_campaign_outcome_plans_is_append_only" in str(error)
+    else:
+        raise AssertionError("The approved campaign target could be overwritten")
+    if test_browser:
+        test_browser(ops_token,str(operator))
+    db.execute("UPDATE marketplace.franchise_p0_test_campaigns SET budget_minor=2200 WHERE offer_id=%s",
+               (plans["नई खरीद का लक्ष्य"],))
+    assert next(entry for entry in rpc(name,{},ops_token) if entry["title"]=="नई खरीद का लक्ष्य")["status"] == "PLAN_CHANGED"
+    assert db.execute("""SELECT (SELECT count(*) FROM marketplace.orders),(SELECT count(*) FROM marketplace.payments),
+                       (SELECT count(*) FROM marketplace.stock_reservations),(SELECT count(*) FROM marketplace.outbox_events)""").fetchone() == before
+    print("PASS: campaign outcomes separate metrics, require complete evidence and block safety failures even above target")
+
+
 def exercise_franchise_p0_boxes(db,rpc,offer_buyer,unenrolled_buyer,test_browser):
     db.execute("""
         INSERT INTO marketplace.franchise_p0_box_candidates
@@ -2961,6 +3020,8 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
     exercise_franchise_p0_offer_hub(db,rpc,lot,slots[0],other_token,buyer_token,offer_hub_browser if frontend else None)
     exercise_p0_campaign_calendar(db,rpc,secret,handoff,slots[0],lot,other_token,
         (lambda token,actor: browser_pass("campaign-calendar",opsToken=token,opsId=actor)) if frontend else None)
+    exercise_p0_campaign_outcomes(db,rpc,secret,other_token,
+        (lambda token,actor: browser_pass("campaign-outcomes",opsToken=token,opsId=actor)) if frontend else None)
 
     if frontend:
         slot_options = rpc("list_my_reviewed_franchise_pickups",args,other_token)

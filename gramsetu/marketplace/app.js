@@ -8,7 +8,7 @@ import { mountOfferHub, offerHubEnabled, renderOfferHub } from "./p0-offer-hub.j
 import { demandSignalsEnabled, mountDemandSignals, renderDemandSignals } from "./demand-signals-fixture.js";
 import { boxSuggestionsEnabled, mountBoxSuggestions, renderBoxSuggestions } from "./p0-box-suggestions.js";
 import { mountOfferFunding, offerFundingEnabled, renderOfferFunding } from "./p0-offer-funding.js";
-import { campaignCalendarEnabled, mountCampaignCalendar, renderCampaignCalendar } from "./p0-campaign-calendar.js";
+import { campaignCalendarEnabled, mountCampaignCalendar, mountCampaignOutcomes, renderCampaignCalendar } from "./p0-campaign-calendar.js";
 import { mountWorkspaceSuggestions, renderWorkspaceSuggestions, workspaceSuggestionsEnabled } from "./workspace-suggestions-fixture.js";
 import { p0IntakeEnabled, renderP0RoleIntake } from "./p0-role-intake.js";
 import { readP0Bag, renderP0CityCatalogue } from "./p0-city-catalogue.js";
@@ -590,6 +590,7 @@ function render(){
  if(campaignCalendarEnabled(p)) {
   $("app-main").insertAdjacentHTML("beforeend",renderCampaignCalendar());
   mountCampaignCalendar(root.querySelector("[data-campaign-calendar]"));
+  mountCampaignOutcomes(root.querySelector("[data-campaign-outcomes]"));
  }
  if(workspaceSuggestionsEnabled(p)) {
   const seller=p==="/workspace/seller/overview";

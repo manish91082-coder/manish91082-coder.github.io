@@ -42,7 +42,7 @@ async function open(context,view,token,allowed,actorId = fixture.buyerId) {
     fixture.phase === "demand-signals" ? "gs_demand_signals=fixture" :
     fixture.phase === "suggested-boxes" ? "gs_p0_boxes=fixture&gs_p0_city=fixture&gs_franchise_pickup=fixture" :
     fixture.phase === "offer-funding" ? "gs_offer_funding=fixture" :
-    fixture.phase === "campaign-calendar" ? "gs_campaign_calendar=fixture" :
+    ["campaign-calendar","campaign-outcomes"].includes(fixture.phase) ? "gs_campaign_calendar=fixture" :
     fixture.phase === "workspace-suggestions" ? "gs_workspace_suggestions=fixture" :
       "gs_franchise_pickup=fixture&gs_p0_city=fixture&gs_offer_preview=fixture&gs_pickup_notice=fixture&gs_customer_data_requests=fixture";
   url.hash = view?.startsWith("/") ? view : view ? "/workspace/"+view : "/";
@@ -63,6 +63,31 @@ function orderCard(page) {
 }
 
 async function run(context) {
+  if (fixture.phase === "campaign-outcomes") {
+    let token = fixture.opsToken;
+    const page = await open(context,"ops/orders",()=>token,["list_ops_test_campaign_outcomes"],fixture.opsId);
+    await page.waitForLoadState("networkidle");
+    const panel = page.getByRole("region",{name:"परीक्षण अभियानों के नतीजे"});
+    const refresh = panel.getByRole("button",{name:"लक्ष्य और नतीजे देखें"});
+    const items = panel.getByRole("listitem");
+    await refresh.press("Enter");
+    await expect(items).toHaveCount(4);
+    await expect(items.filter({hasText:"नई खरीद का लक्ष्य"})).toContainText("लक्ष्य और सुरक्षा जाँच पूरी");
+    await expect(items.filter({hasText:"दोबारा खरीद का लक्ष्य"})).toContainText("लक्ष्य से कम");
+    await expect(items.filter({hasText:"सुरक्षित निकासी का लक्ष्य"})).toContainText("खाद्य सुरक्षा, विक्रेता का हिसाब");
+    await expect(items.filter({hasText:"कोटेशन का लक्ष्य"})).toContainText("साक्ष्य अधूरे");
+    await page.reload();
+    await page.waitForLoadState("networkidle");
+    await refresh.click();
+    await expect(items).toHaveCount(4);
+    token = fixture.buyerToken;
+    await page.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(items).toHaveCount(0);
+    await refresh.click();
+    await expect(panel.getByRole("status")).toContainText("संचालन की अनुमति चाहिए");
+    console.log("PASS: campaign outcomes separate categories, show failed safety checks and clear on account change");
+    return;
+  }
   if (fixture.phase === "workspace-suggestions") {
     let token = fixture.sellerToken;
     const page = await open(context,"seller/overview",()=>token,

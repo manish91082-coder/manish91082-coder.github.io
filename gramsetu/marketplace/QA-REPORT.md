@@ -1,5 +1,11 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Category-specific campaign outcomes
+
+Rule #87 has an Operations-only test result panel using [immutable approved targets and synthetic observations](db/proposed/0109_test_campaign_outcomes.sql). The target is bound to the reviewed campaign terms, metric, time window and approval before the start. The fixture distinguishes first purchase, repeat purchase, safe stock rotation and successful quotes. It reports results separately from a campaign's current eligibility. Commercial measures and success thresholds are test inputs.
+
+A count above target still fails when price, fees, food safety, complaint handling or seller accounting evidence fails. Missing checks or a result observed before the campaign ends cannot establish success. A changed campaign plan or withdrawn offer or funding approval invalidates the conclusion. Restored PostgREST verifies the four distinct outcomes, immutable targets and no resulting business writes. Restored Chromium verifies the Operations panel, reload and denial after account switch. Live evidence collection, agreed threshold values and both journeys' field and live outcome acceptance remain open.
+
 ### Scoped workspace suggestions
 
 Rule #86 has [separate disposable read contracts](db/proposed/0108_scoped_workspace_suggestions.sql) for verified seller owners and admins and for active Operations members with an unexpired district assignment. The seller sees their own published-SKU stock checks, open order counts, and delivered orders created in the previous 30 days. Stock missing from available lots is shown separately from observed low stock. Operations sees the next 24 hours of recorded pickup capacity in explicitly mapped and assigned districts. It reuses the #79 demand read, including the fixed previous week and small-group suppression. A district with no qualifying slots shows missing schedule evidence instead of reporting zero capacity. The panels display observation time, explain the reasons from recorded counts, and require no external model, automatic business change or spend.
