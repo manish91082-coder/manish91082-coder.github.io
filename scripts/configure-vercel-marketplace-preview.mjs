@@ -29,6 +29,8 @@ if (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_PROJECT_ID === pr
   }
 
   if (process.env.GRAMSETU_HOSTED_GAON_SERVICES === "true" && gaon) gaon.services = true;
+  if (process.env.GRAMSETU_HOSTED_P0_RETURNS === "true" && p0) p0.returns = true;
+  if (process.env.GRAMSETU_HOSTED_GAON_RETURNS === "true" && gaon) gaon.returns = true;
 
   const declarations = {
     DEPLOYED_STAGING_ORIGIN: `https://${deployment}`,

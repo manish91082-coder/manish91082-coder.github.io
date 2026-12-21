@@ -1,4 +1,4 @@
-import { isHostedP0Enabled } from "./backend.js";
+import { areHostedP0ReturnsEnabled, isHostedP0Enabled } from "./backend.js";
 import { callP0PickupRpc, p0PickupEnabled } from "./p0-pickup-transport.js";
 
 const flag = "gs_franchise_pickup";
@@ -15,12 +15,14 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
   const workspace = role === "seller" ? "SELLER" : "COUNTER";
   const seller = workspace === "SELLER";
   const p0Seller = seller && p0PickupEnabled("gs_p0_city");
+  const hosted = isHostedP0Enabled();
+  const returnsEnabled = !hosted || areHostedP0ReturnsEnabled();
   const rpc = (name, args = {}) => callP0PickupRpc(flag, name, args);
   panel.innerHTML = `
-    <h3>${isHostedP0Enabled() ? "शहर के पिकअप ऑर्डर" : seller ? "शहर के केंद्र से वापसी की समीक्षा" : "शहर के केंद्र पर वापसी दर्ज करें"}</h3>
-    ${isHostedP0Enabled() ? '<a class="gs-action" href="#/apply/producer">परीक्षण खाते में साइन इन करें</a>' : ""}
+    <h3>${hosted ? "शहर के पिकअप ऑर्डर" : seller ? "शहर के केंद्र से वापसी की समीक्षा" : "शहर के केंद्र पर वापसी दर्ज करें"}</h3>
+    ${hosted ? '<a class="gs-action" href="#/apply/producer">परीक्षण खाते में साइन इन करें</a>' : ""}
     <p role="status"></p>
-    <button class="gs-action" type="button" data-refresh ${isHostedP0Enabled() ? "hidden" : ""}>वापसी सूची फिर देखें</button>
+    ${returnsEnabled ? '<button class="gs-action" type="button" data-refresh>वापसी सूची फिर देखें</button>' : ""}
     <div data-return-list></div>
     <section data-franchise-pickup-work>
       <h4>${seller ? "शहर पिकअप का काम" : "शहर पिकअप पर सामान सौंपें"}</h4>
@@ -277,7 +279,9 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
     }
   });
 
-  panel.querySelector("[data-refresh]").addEventListener("click", () => run(refresh));
-  if (!isHostedP0Enabled()) run(refresh);
+  if (returnsEnabled) {
+    panel.querySelector("[data-refresh]").addEventListener("click", () => run(refresh));
+    run(refresh);
+  }
   void refreshSellerQueue();
 }

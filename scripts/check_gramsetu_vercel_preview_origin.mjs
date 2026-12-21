@@ -157,6 +157,8 @@ try {
   assert(!hosted(exact("hosted-gaon"),"isHostedP0Enabled"));
   assert(!hosted(exact("hosted-gaon").replace(hostname,"manish91082-coder.github.io"),"isHostedGaonEnabled"));
   assert(!hosted(exact("hosted-gaon"),"areHostedGaonServicesEnabled"));
+  assert(!hosted(exact("hosted-p0"),"areHostedP0ReturnsEnabled"));
+  assert(!hosted(exact("hosted-gaon"),"areHostedGaonReturnsEnabled"));
 
   await copyFile(source,backend);
   const services = build({...env,GRAMSETU_HOSTED_GAON_SERVICES:"true"});
@@ -165,8 +167,23 @@ try {
   assert(serviceGuard(exact("hosted-gaon"),"areHostedGaonServicesEnabled"));
   assert(!serviceGuard(exact("hosted-p0"),"areHostedGaonServicesEnabled"));
   assert(!serviceGuard(exact("hosted-gaon").replace(hostname,"manish91082-coder.github.io"),"areHostedGaonServicesEnabled"));
+  assert(!serviceGuard(exact("hosted-gaon"),"areHostedGaonReturnsEnabled"));
+
+  for (const [flag,mode,guard,otherMode,otherGuard] of [
+    ["GRAMSETU_HOSTED_P0_RETURNS","hosted-p0","areHostedP0ReturnsEnabled","hosted-gaon","areHostedGaonReturnsEnabled"],
+    ["GRAMSETU_HOSTED_GAON_RETURNS","hosted-gaon","areHostedGaonReturnsEnabled","hosted-p0","areHostedP0ReturnsEnabled"]
+  ]) {
+    await copyFile(source,backend);
+    const configured = build({...env,[flag]:"true"});
+    assert.equal(configured.status,0,configured.stderr);
+    const enabled = await readGuard();
+    assert(enabled(exact(mode),guard));
+    assert(!enabled(exact(otherMode),guard));
+    assert(!enabled(exact(otherMode),otherGuard));
+    assert(!enabled(exact(mode).replace(hostname,"manish91082-coder.github.io"),guard));
+  }
   await verifyGaonWorkspaceSession();
-  console.log("Verified exact Preview origin, isolated hosted modes, and same-actor Gaon role revalidation.");
+  console.log("Verified exact Preview origin, isolated hosted modes and return flags, and same-actor Gaon role revalidation.");
 } finally {
   await rm(scratch, { recursive: true, force: true });
 }

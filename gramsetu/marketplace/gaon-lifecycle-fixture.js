@@ -1,5 +1,5 @@
 import { mountAssistedSandboxOrderFixture } from "./assisted-sandbox-order-fixture.js";
-import { isHostedGaonEnabled } from "./backend.js";
+import { areHostedGaonReturnsEnabled, isHostedGaonEnabled } from "./backend.js";
 import { callGaonSuppliesRpc, gaonSuppliesEnabled } from "./gaon-supplies-transport.js";
 import { formatPickupWindow, mountPickupCentreReview, mountPickupWindowReview } from "./pickup-window-review.js";
 import { mountGaonPickupWaitlist } from "./gaon-pickup-waitlist.js";
@@ -44,6 +44,8 @@ function rpc(endpoint, args = {}) {
 export function mountGaonLifecycleFixture(host, role) {
   const workspace = workspaces[role];
   const hosted = isHostedGaonEnabled();
+  const returnsEnabled = !hosted || areHostedGaonReturnsEnabled();
+  const enabledAction = row => row?.actions.find(name => returnsEnabled || !name.endsWith("_return"));
   host.classList.add("gs-card", "gs-assisted-request");
   host.dataset.fixtureRole = role;
   host.innerHTML = `
@@ -158,7 +160,7 @@ export function mountGaonLifecycleFixture(host, role) {
     if (hosted && workspace.role === "buyer" && ["PACKED","DELIVERED","RETURN_REQUESTED"].includes(row.order_status)) {
       offerHostedPickupDocument(row);
     }
-    const name = row.actions[0];
+    const name = enabledAction(row);
     if (workspace.role === "buyer" && name === "start_payment" && row.pickup_opens_at && row.pickup_closes_at) {
       mountPickupWindowReview(change,{
         orderId:row.order_id,total:row.grand_total,rpc,run,
@@ -287,7 +289,7 @@ export function mountGaonLifecycleFixture(host, role) {
   action.addEventListener("submit", event => {
     event.preventDefault();
     const snapshot = record;
-    const name = snapshot?.actions[0];
+    const name = enabledAction(snapshot);
     if (!name) return;
     const args = { p_order_id: snapshot.order_id };
     const fields = new FormData(action);

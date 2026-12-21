@@ -1,4 +1,4 @@
-import { isHostedP0Enabled } from "./backend.js";
+import { areHostedP0ReturnsEnabled, isHostedP0Enabled } from "./backend.js";
 import { callP0PickupRpc, p0PickupEnabled } from "./p0-pickup-transport.js";
 import { p0BuyerTerms } from "./franchise-pickup-fixture.js";
 import { mountP0TestDocuments } from "./p0-test-documents.js";
@@ -21,6 +21,7 @@ export function franchiseOrdersFixtureEnabled(role, tab) {
 export function mountFranchiseOrdersFixture(panel) {
   if (!p0PickupEnabled(flag)) return;
   const p0 = p0PickupEnabled("gs_p0_city");
+  const returnsEnabled = !isHostedP0Enabled() || areHostedP0ReturnsEnabled();
   const rpc = (name, args = {}) => callP0PickupRpc(flag, name, args);
   panel.innerHTML = `
     <h3>शहर से लेने वाले परीक्षण ऑर्डर</h3>
@@ -74,7 +75,7 @@ export function mountFranchiseOrdersFixture(panel) {
       if (p0 && row.can_cancel === true) addP0Cancellation(card,row);
       if (["DELIVERED", "RETURN_REQUESTED"].includes(row.status)) {
         if (p0) addP0Receipt(card,row);
-        if (!isHostedP0Enabled()) addReturnReview(card,row);
+        if (returnsEnabled) addReturnReview(card,row);
       }
       if (row.status === "ORDER_CREATED" && row.can_start_payment) {
         if (!p0) mountPickupWindowReview(card,{
