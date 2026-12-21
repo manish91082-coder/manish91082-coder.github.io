@@ -21,6 +21,10 @@ const cityTesterRpc = new Set([
   "read_franchise_sandbox_pickup_work", "pack_franchise_sandbox_pickup", "handover_franchise_sandbox_pickup",
   "read_my_franchise_p0_intake", "submit_my_franchise_p0_intake", "accept_my_franchise_p0_seller_agreement",
 ]);
+const cityTesterReturnRpc = new Set([
+  "request_my_franchise_sandbox_return", "read_my_franchise_sandbox_return",
+  "list_franchise_sandbox_return_work", "approve_franchise_sandbox_return", "receive_franchise_sandbox_return",
+]);
 let clientPromise = null;
 let reviewerMustRevalidate = false;
 
@@ -125,7 +129,10 @@ function throwIfError(result) {
 
 export async function callHostedP0Rpc(name, args = {}) {
   if (!isHostedP0Enabled()) throw new Error("HOSTED_P0_DISABLED");
-  if (CITY_TESTER_BUILD && !cityTesterRpc.has(name)) throw new Error("CITY_TESTER_RPC_UNAVAILABLE");
+  if (CITY_TESTER_BUILD && !cityTesterRpc.has(name) &&
+      !(areHostedP0ReturnsEnabled() && cityTesterReturnRpc.has(name))) {
+    throw new Error("CITY_TESTER_RPC_UNAVAILABLE");
+  }
   const client = await requireClient();
   return throwIfError(await client.rpc(name, args));
 }

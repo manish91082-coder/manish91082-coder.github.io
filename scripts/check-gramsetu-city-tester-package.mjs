@@ -14,7 +14,7 @@ const fixtureMarket = join(fixture, marketplace);
 const serverHost = "gramsetu-marketplace-preview-abc123xyz-manish91082-1603.vercel.app";
 const authOrigin = "https://ep-tester.neonauth.us-east-2.aws.neon.tech";
 const apiOrigin = "https://ep-tester.apirest.us-east-2.aws.neon.tech";
-const database = "gramsetu_stock_test_001122aabbcc";
+const database = "gramsetu_stock_test_92a4ce0738fd";
 const outfile = join(fixture, ".gramsetu-city-tester", marketplace);
 const env = {
   ...process.env,
@@ -52,7 +52,11 @@ try {
     [{VERCEL_ENV: "production"}, /City Tester Git branch/],
     [{VERCEL_URL: "gramsetu-marketplace-preview-manish91082-1603.vercel.app"}, /exact generated deployment hostname/],
     [{VERCEL_PROJECT_ID: "prj_wrong"}, /verified Marketplace Preview project/],
-    [{GRAMSETU_HOSTED_P0_DATA_API_URL: env.GRAMSETU_HOSTED_P0_DATA_API_URL.replace("ep-tester", "ep-wrong")}, /matching isolated City Tester/]
+    [{GRAMSETU_HOSTED_P0_DATA_API_URL: env.GRAMSETU_HOSTED_P0_DATA_API_URL.replace("ep-tester", "ep-wrong")}, /matching isolated City Tester/],
+    [{
+      GRAMSETU_HOSTED_P0_AUTH_URL: env.GRAMSETU_HOSTED_P0_AUTH_URL.replace(database, "gramsetu_stock_test_001122aabbcc"),
+      GRAMSETU_HOSTED_P0_DATA_API_URL: env.GRAMSETU_HOSTED_P0_DATA_API_URL.replace(database, "gramsetu_stock_test_001122aabbcc")
+    }, /matching isolated City Tester/]
   ]) {
     const rejected = build(overrides);
     assert.equal(rejected.status, 1);

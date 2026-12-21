@@ -317,7 +317,12 @@ export function mountFranchisePickupFixture(panel) {
     buyerUserId = session.user_id;
     if (hosted) panel.querySelector("[data-p0-sign-in]").textContent = "परीक्षण खाता देखें";
     if (p0) {
-      const buyer = await readP0Buyer(flag,buyerUserId);
+      let buyer;
+      try {
+        buyer = await readP0Buyer(flag,buyerUserId);
+      } catch {
+        return "सर्वर से खरीदार कार्ड की स्थिति नहीं मिली। ब्राउज़र के थैले में रखा सामान सुरक्षित है। पेज फिर खोलें।";
+      }
       if (!panel.isConnected) return "";
       if (!buyer) {
         enrollment.hidden = false;
