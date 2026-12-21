@@ -281,7 +281,8 @@ export function mountGaonLifecycleFixture(host, role) {
 
   rpc("session").then(session => {
     if (!host.isConnected) return;
-    if (!session?.user_id || session.role !== workspace.role) {
+    const roles = session?.roles ?? [session?.role];
+    if (!uuid.test(session?.user_id) || !Array.isArray(roles) || !roles.includes(workspace.role)) {
       status.textContent = "इस स्क्रीन के लिए सही परीक्षण भूमिका का खाता चाहिए।";
       return;
     }

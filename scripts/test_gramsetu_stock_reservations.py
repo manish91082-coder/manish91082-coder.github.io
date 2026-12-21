@@ -3595,6 +3595,16 @@ def exercise_submitted_gaon_saathi_order_journey(db, connect):
             connection.execute("SET ROLE authenticated")
             connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(actor),))
 
+        workspace_roles = "SELECT marketplace.read_my_gaon_saathi_workspace_roles()"
+        assert buyer_db.execute(workspace_roles).fetchone() == (["customer", "buyer"],)
+        assert seller_db.execute(workspace_roles).fetchone() == (["customer", "seller"],)
+        assert counter_db.execute(workspace_roles).fetchone() == (["customer", "operator", "counter"],)
+        with connect(autocommit=True) as anonymous:
+            anonymous.execute("SET ROLE anonymous")
+            assert_rejected(anonymous, workspace_roles, (), "42501")
+            anonymous.execute("SET ROLE authenticated")
+            assert_rejected(anonymous, workspace_roles, (), "28000", "gaon_saathi_auth_required")
+
         lifecycle = "SELECT marketplace.read_gaon_saathi_sandbox_lifecycle(%s,%s)"
         buyer_status, = buyer_db.execute(lifecycle,(order,"buyer")).fetchone()
         assert buyer_status["actions"] == ["start_payment"] and buyer_status["grand_total"] == 42.75
@@ -3634,6 +3644,7 @@ def exercise_submitted_gaon_saathi_order_journey(db, connect):
           SET revoked_at=clock_timestamp() WHERE site_location_id=%s AND revoked_at IS NULL
           RETURNING organisation_member_id""",(site,)).fetchall()
         try:
+            assert counter_db.execute(workspace_roles).fetchone() == (["customer"],)
             assert_rejected(buyer_db,replace_sql,replace_args,"55000","gaon_saathi_pickup_operator_unavailable")
             assert db.execute(hold_slot,(hold,)).fetchone() == (original,)
             assert db.execute(slot_capacity,(original,)).fetchone() == (original_capacity,)
@@ -5207,6 +5218,7 @@ def main():
         db.execute((DB_FILES / "proposed" / "0110_gaon_saathi_pickup_waitlist.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0111_gaon_saathi_walkin_capacity.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0112_p0_split_pickup_review.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0114_gaon_saathi_workspace_roles.sql").read_text(encoding="utf-8"))
         exercise_submitted_gaon_saathi_order_journey(db, connect)
         exercise_franchise_quote(db, connect)
         exercise_franchise_pickup_submission(db, connect)

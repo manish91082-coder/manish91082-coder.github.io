@@ -6,7 +6,11 @@ Reconciled baseline: draft [PR #47](https://github.com/manish91082-coder/manish9
 
 ### Protected hosted village-to-city P0
 
-The isolated Neon Free backend and protected Preview proved city pickup from buyer terms and card through seller approval, stock reservation, assigned counter handover and receipt reload. Separate synthetic applications and documents, stock restoration, competing last-unit orders and access denials passed on `52873eb57452870dc6c425d9ae68872a09c34af5`. The counter Auth hydration follow-up needs exact-build verification. The market-to-village journey remains a separate hosted gate. [P0 QA evidence](marketplace/QA-REPORT.md#protected-hosted-village-to-city-p0)
+The isolated Neon Free backend and protected Preview proved city pickup from buyer terms and card through seller approval, stock reservation, assigned counter handover and receipt reload. Separate synthetic applications and documents, stock restoration, competing last-unit orders and access denials passed on `52873eb57452870dc6c425d9ae68872a09c34af5`. Exact protected build `bfcf03b7af31d3720cdbda8299126617c4d8d094` passed delayed Auth and direct counter reload, and a fresh buyer completed the hosted journey through receipt reload. The market-to-village journey remains a separate hosted gate. [P0 QA evidence](marketplace/QA-REPORT.md#protected-hosted-village-to-city-p0)
+
+### Gaon Saathi workspace role wiring
+
+A proposed sandbox RPC returns the signed-in account's Gaon Saathi workspace roles. Disposable PostgreSQL and restored PostgREST verify the same buyer cannot open seller or centre work. The existing Orders panel consumes that authorization in the local browser rehearsal. The next increment is to use the same account-scoped contract for assisted intake, then verify the two authenticated sides of the market-to-village journey on an approved hosted target. [Evidence](marketplace/QA-REPORT.md#gaon-saathi-account-scoped-workspace-roles)
 
 ### Ready-first pickup portions
 

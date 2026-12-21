@@ -14,6 +14,7 @@ assert.equal(gateway.pathname, "/");
 const fixture = JSON.parse(process.env.GRAMSETU_GAON_BROWSER_FIXTURE);
 const token = process.env.GRAMSETU_GAON_BROWSER_TOKEN;
 const endpoints = new Set([
+  "read_my_gaon_saathi_workspace_roles",
   "read_gaon_saathi_sandbox_lifecycle",
   "list_my_gaon_saathi_alternate_pickup_quotes",
   "read_my_gaon_test_pickup_waitlist",
@@ -37,8 +38,8 @@ async function main() {
       if (url.origin !== base.origin) return route.abort();
       const prefix = base.pathname + "__gaon_lifecycle_fixture__/";
       if (!url.pathname.startsWith(prefix)) return route.continue();
-      const endpoint = url.pathname.slice(prefix.length);
-      if (endpoint === "session") return route.fulfill({json:{user_id:fixture.owner,role:"buyer"}});
+      const action = url.pathname.slice(prefix.length);
+      const endpoint = action === "session" ? "read_my_gaon_saathi_workspace_roles" : action;
       assert.ok(endpoints.has(endpoint));
       const args = route.request().postDataJSON();
       if (args.p_order_id) assert.equal(args.p_order_id,
@@ -50,6 +51,9 @@ async function main() {
         body:JSON.stringify(args),redirect:"error",signal:AbortSignal.timeout(10000)
       });
       const body = await response.text();
+      if (action === "session" && response.ok) {
+        return route.fulfill({json:{user_id:fixture.owner,roles:JSON.parse(body)}});
+      }
       if (endpoint === "replace_my_gaon_saathi_pickup_centre" && response.ok) {
         assert.equal(move,undefined);
         move = {args,order:JSON.parse(body)};
@@ -57,8 +61,13 @@ async function main() {
       return route.fulfill({status:response.status,contentType:"application/json",body});
     });
     const query = fixture.phase === "waitlist" ? "?gs_gaon_lifecycle=fixture&gs_gaon_waitlist=fixture" : "?gs_gaon_lifecycle=fixture";
-    await page.goto(new URL(`${query}#/workspace/customer/orders`,base).href);
     const panel = page.locator("[data-gs-gaon-lifecycle-fixture]");
+    for (const workspace of ["seller/orders", "partner/deliveries"]) {
+      await page.goto(new URL(`${query}#/workspace/${workspace}`,base).href);
+      await expect(panel.getByRole("status")).toContainText("सही परीक्षण भूमिका");
+      await expect(panel.getByLabel("परीक्षण ऑर्डर कोड")).toBeHidden();
+    }
+    await page.goto(new URL(`${query}#/workspace/customer/orders`,base).href);
     await panel.getByLabel("परीक्षण ऑर्डर कोड").fill(fixture.order);
     await panel.getByRole("button",{name:"स्थिति देखें"}).click();
     await panel.getByRole("button",{name:"दूसरे केंद्र के विकल्प देखें"}).click();

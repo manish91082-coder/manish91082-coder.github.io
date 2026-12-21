@@ -6422,7 +6422,14 @@ test("Gaon Saathi lifecycle shows role-scoped actions and clears order details o
   await page.route("**/__gaon_lifecycle_fixture__/*", async route => {
     const name = new URL(route.request().url()).pathname.split("/").at(-1);
     const args = route.request().postDataJSON();
-    if (name === "session") return route.fulfill({ json: { user_id: role, role } });
+    if (name === "session") {
+      const identities = {
+        buyer: "bb1b2551-6831-49df-8fd2-a1f748206612",
+        seller: "bb1b2551-6831-49df-8fd2-a1f748206613",
+        counter: "bb1b2551-6831-49df-8fd2-a1f748206614"
+      };
+      return route.fulfill({ json: { user_id: identities[role], roles: ["customer", role] } });
+    }
     expect(args.p_order_id).toBe(orderId);
     if (name === "read_gaon_saathi_sandbox_lifecycle") {
       expect(args.p_workspace_role).toBe(role);

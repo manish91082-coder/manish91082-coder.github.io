@@ -1,6 +1,6 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.241",
+  "status_version": "0.5.242",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
     "active_milestone": "M8 synthetic read load baseline and rollback rehearsal; M7 authenticated operations pending; M6 staging acceptance pending; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
@@ -183,11 +183,12 @@
       ],
       "production_ready": false,
       "hosted_city_order_acceptance": true,
-      "verified_hosted_sha": "52873eb57452870dc6c425d9ae68872a09c34af5",
-      "verified_hosted_deployment": "dpl_GwFBGcKP2WL6VCkaTzf7hAeKveJ3",
-      "verified_hosted_browser_run": 50720940704,
-      "verified_hosted_database_run": 50720940678,
-      "verified_hosted_image_run": 50720940758,
+      "verified_hosted_sha": "bfcf03b7af31d3720cdbda8299126617c4d8d094",
+      "hosted_last_unit_race_sha": "52873eb57452870dc6c425d9ae68872a09c34af5",
+      "verified_hosted_deployment": "dpl_3yP45kBV5nTBQGJmFJf5TQ2gp8V8",
+      "verified_hosted_browser_run": 50722594178,
+      "verified_hosted_database_run": 50722594161,
+      "verified_hosted_image_run": 50722594220,
       "dedicated_hosted_p0_project": "round-math-08217263",
       "dedicated_hosted_p0_branch": "br-nameless-art-bixdm17i",
       "verified_disposable_sha": "591073bd25879312f2f9536c590cc1a7449b16ba",
@@ -205,7 +206,14 @@
       "hosted_schema_check_branch": "br-fancy-credit-bitdm3xt",
       "hosted_schema_check_result": "MISSING_22_RPCS_6_TABLES_AND_PAYMENT_APPROVAL_TRIGGER",
       "qa": "gramsetu/marketplace/QA-REPORT.md#p0-village-to-city-evidence",
-      "next": "Verify direct counter reload with delayed Auth on the follow-up build. Then prepare the Gaon Saathi market-to-village hosted schema and app acceptance."
+      "next": "Keep the verified city-pickup Preview as rollback baseline while preparing the separate Gaon Saathi hosted acceptance."
+    },
+    "gaon_saathi_workspace_roles": {
+      "status": "DISPOSABLE_POSTGRESQL_AND_BROWSER_VERIFIED",
+      "proposal": "gramsetu/marketplace/db/proposed/0114_gaon_saathi_workspace_roles.sql",
+      "qa": "gramsetu/marketplace/QA-REPORT.md#gaon-saathi-account-scoped-workspace-roles",
+      "hosted_migration_applied": false,
+      "next": "Use the verified actor-role response in assisted intake and rehearse supplies before seeking separate hosted scope approval."
     },
     "post_v22_phase_1": {
       "requirements_evidence": "gramsetu/marketplace/REQUIREMENTS-EVIDENCE.md",
