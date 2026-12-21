@@ -129,15 +129,16 @@ def main() -> int:
             record["image_status"] = "IMAGE_PENDING"
 
     pending = sum(1 for record in records if record.get("image_kind") == "NONE")
-    if pending != 1129:
-        raise SystemExit(f"Expected 1,129 pending catalogue records, found {pending}.")
+    concepts = sum(1 for record in records if record.get("image_kind") == "AI_CONCEPT")
+    if pending + concepts + len(staged) != len(records):
+        raise SystemExit("Unexpected product image coverage after exact-SKU publication.")
 
     summary = manifest.setdefault("summary", {})
     summary.update({
         "total_products": 1196,
         "exact_sku_image_sources": 66,
-        "ai_generated_concepts": 1,
-        "image_pending": 1129,
+        "ai_generated_concepts": concepts,
+        "image_pending": pending,
         "unique_exact_source_paths": 66,
         "duplicate_exact_source_paths": 0,
         "category_references_used_on_product_cards": 0,

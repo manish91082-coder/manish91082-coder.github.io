@@ -2810,7 +2810,9 @@ function renderRoleDemo(role,sub,district,region,recs) {
         if (record.image_kind === "AI_CONCEPT") {
           image.setAttribute("data-image-provenance","AI_GENERATED_CONCEPT");
           node.classList.add("gs-generated-concept");
+          image.alt = (record.name_hi || record.product_name || productId) + " का AI-निर्मित उदाहरण";
           statusText = "AI-निर्मित अवधारणा · वास्तविक विक्रेता या lot की तस्वीर नहीं";
+          if (media.concept_scope_hi) statusText += " · " + media.concept_scope_hi;
         }
         image.onerror = function () {
           node.innerHTML = "";

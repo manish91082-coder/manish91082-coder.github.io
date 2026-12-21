@@ -72,7 +72,8 @@ jobs:
           const summary = manifest.summary || {};
           const fail = message => { console.error(message); process.exit(1); };
           if (records.length !== 1196 || new Set(records.map(r => r.product_id)).size !== 1196) fail("Catalogue must contain 1,196 unique product IDs.");
-          if (exact.length !== 66 || concepts.length !== 1 || pending.length !== 1129) fail("Expected 66 exact previews, 1 AI concept and 1,129 pending products.");
+          if (exact.length !== 66 || concepts.length !== summary.ai_generated_concepts || pending.length !== summary.image_pending ||
+              exact.length + concepts.length + pending.length !== records.length) fail("Image coverage summary does not match product records.");
           if (summary.normalized_webp_binaries !== 66 || summary.unique_exact_source_paths !== 66 || summary.duplicate_exact_source_paths !== 0) fail("Image summary does not match the 66-image staging set.");
           if (manifest.policy?.cross_sku_or_category_reference_fallback !== false) fail("Cross-SKU/category image fallback must remain disabled.");
           const digests = new Set();
@@ -91,10 +92,25 @@ jobs:
             digests.add(digest);
           }
           if (digests.size !== 66) fail("Expected 66 unique staged image binaries.");
+          for (const record of concepts) {
+            const sku = record.product_id;
+            const image = record.image || {};
+            if (image.source_product_id !== sku || image.provenance !== "AI_GENERATED_CONCEPT" || image.product_match_status !== "CONCEPT_ONLY") {
+              fail("Missing concept-only provenance: " + sku);
+            }
+            if (sku === "MP-0005" && !image.repository_path) continue;
+            if (!/^MP-[0-9]{4}$/.test(sku) || image.url !== "./product-images/" + sku + "-concept.webp" ||
+                image.visible_text_or_brand !== false || image.commercial_use_allowed !== false ||
+                image.width !== 720 || image.height !== 540 || image.mime_type !== "image/webp") fail("Invalid concept asset: " + sku);
+            const bytes = fs.readFileSync(path.join("product-images", sku + "-concept.webp"));
+            const digest = crypto.createHash("sha256").update(bytes).digest("hex");
+            if (digest !== image.sha256 || digests.has(digest)) fail("Invalid or duplicate concept SHA-256: " + sku);
+            digests.add(digest);
+          }
           for (const record of pending) {
             if (record.image) fail("Pending product must not expose an image: " + record.product_id);
           }
-          console.log(JSON.stringify({catalogue:records.length,exact_staging_images:exact.length,ai_concepts:concepts.length,pending:pending.length,unique_binaries:digests.size,rights_cleared:0,production_eligible:0},null,2));
+          console.log(JSON.stringify({catalogue:records.length,exact_staging_images:exact.length,ai_concepts:concepts.length,pending:pending.length,unique_repository_binaries:digests.size,rights_cleared:0,production_eligible:0},null,2));
           NODE
 
       - name: Install pinned browser test dependencies

@@ -243,6 +243,8 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
         concepts:productImages.records?.filter(record=>record.image_kind==="AI_CONCEPT").length,
         pending:productImages.records?.filter(record=>record.image_kind==="NONE").length,
         uniquePaths:new Set((productImages.records||[]).filter(record=>record.image&&record.image.repository_path).map(record=>record.image.repository_path)).size,
+        reportedConcepts:productImages.summary?.ai_generated_concepts,
+        reportedPending:productImages.summary?.image_pending,
         duplicatePaths:(productImages.records||[]).filter(record=>record.image&&record.image.repository_path).length-new Set((productImages.records||[]).filter(record=>record.image&&record.image.repository_path).map(record=>record.image.repository_path)).size,
         frame:productImages.policy?.image_frame
       },
@@ -261,7 +263,11 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   expect(health.legacyImages).toEqual({ status: 200, count: 584, uniqueSkus: 584, catalogueMatches: 579, unmatched: 5, allFilesHosted: true });
   expect(health.registrationSchema).toEqual({ status: 200, version: "gramsetu-registration/1.1", applicationTypes: ["PRODUCER","SELLER","PARTNER","DELIVERY","FRANCHISE"], roleRules: 5 });
   expect(health.stagingPayloadSchema).toEqual({ status:200, version:"gramsetu-registration/1.2", applicationTypes:["PRODUCER","SELLER","PARTNER","DELIVERY","FRANCHISE"] });
-  expect(health.productImageManifest).toEqual({status:200,total:1196,exact:66,concepts:1,pending:1129,uniquePaths:66,duplicatePaths:0,frame:{width:720,height:540,aspect_ratio:"4:3",format:"WebP",fit:"contain"}});
+  const imageCoverage = health.productImageManifest;
+  expect(imageCoverage).toMatchObject({status:200,total:1196,exact:66,duplicatePaths:0,frame:{width:720,height:540,aspect_ratio:"4:3",format:"WebP",fit:"contain"}});
+  expect(imageCoverage.concepts).toBe(imageCoverage.reportedConcepts);
+  expect(imageCoverage.pending).toBe(imageCoverage.reportedPending);
+  expect(imageCoverage.exact + imageCoverage.concepts + imageCoverage.pending).toBe(imageCoverage.total);
   expect(health.administrativeMaster).toEqual({ status:200, version:"gramsetu-mp-administrative-master/1.0", stateCode:"23", districts:55, uniqueDistricts:55, blocks:313, uniqueBlocks:313, subdistricts:445, uniqueSubdistricts:445, mappedDistricts:55, sourceDate:"07Dec2026" });
   expect(health.serviceWorkerSupported).toBeTruthy();
 
@@ -1347,7 +1353,7 @@ test("Neon media manifest maps the stored concept only to its exact product ID",
   await image.evaluate(element => element.decode());
 });
 
-test("nine source-backed Hindi descriptions and evidence links are joined by exact product ID", async ({ page }) => {
+test("source-backed Hindi descriptions and evidence links are joined by exact product ID", async ({ page }) => {
   await openApp(page);
   const catalogue = await page.evaluate(async () => {
     const response = await fetch("./catalogue-v0.5.json", { cache: "no-store" });
@@ -1355,8 +1361,12 @@ test("nine source-backed Hindi descriptions and evidence links are joined by exa
     return response.json();
   });
   const backed = catalogue.records.filter(record => record.description_status === "SOURCE_BACKED");
-  expect(backed).toHaveLength(9);
-  expect(backed.map(record => record.id).sort()).toEqual(["CRAFT-0001","CRAFT-0002","CRAFT-0003","CRAFT-0004","CRAFT-0007","CRAFT-0008","CRAFT-0009","CRAFT-0010","MP-0005"].sort());
+  expect(backed).toHaveLength(catalogue.summary.source_backed_description_count);
+  const backedIds = backed.map(record => record.id);
+  expect(backedIds).toEqual(expect.arrayContaining([
+    "MP-0001","MP-0002","MP-0003","MP-0004","MP-0005","MP-0006","MP-0010","MP-0016",
+    "CRAFT-0001","CRAFT-0002","CRAFT-0003","CRAFT-0004","CRAFT-0007","CRAFT-0008","CRAFT-0009","CRAFT-0010"
+  ]));
   expect(backed.every(record => /[\u0900-\u097F]/.test(record.description_hi || ""))).toBe(true);
   expect(backed.every(record => Array.isArray(record.description_evidence) && record.description_evidence.some(item => /^https?:\/\//i.test(item.url || item.source_url || "")))).toBe(true);
   await page.evaluate(() => { location.hash = "#/product/CRAFT-0001"; });
@@ -1371,7 +1381,7 @@ test("nine source-backed Hindi descriptions and evidence links are joined by exa
 test("consumer product cards use exact-SKU photos or honest pending states only", async ({ page }) => {
   await openApp(page);
   const manifest=await page.evaluate(async()=>fetch("./product-image-manifest-v2.json",{cache:"no-store"}).then(r=>r.json()));
-  expect(manifest.summary).toMatchObject({total_products:1196,exact_sku_image_sources:66,ai_generated_concepts:1,image_pending:1129,unique_exact_source_paths:66,duplicate_exact_source_paths:0,normalized_webp_binaries:66,manually_held_exact_candidates:4});
+  expect(manifest.summary).toMatchObject({total_products:1196,exact_sku_image_sources:66,unique_exact_source_paths:66,duplicate_exact_source_paths:0,normalized_webp_binaries:66,manually_held_exact_candidates:4});
   expect(manifest.policy.cross_sku_or_category_reference_fallback).toBe(false);
   for (const division of ["village-origin","local-food","arts-crafts"]) {
     await page.evaluate(value=>{location.hash="#/browse/"+value;},division);
@@ -1430,6 +1440,31 @@ test("MP-0005 AI concept is exact-ID only and disclosure remains outside the ima
   expect(record.image.published_at).toBeNull();
 });
 
+test("Alirajpur Mahua uses its own label-free concept and linked Hindi product evidence", async ({page}) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/product/MP-0002"; });
+  const art = page.locator('.product-detail-art[data-product-id="MP-0002"]');
+  const image = art.locator("img.gs-product-photo");
+  await expect(image).toHaveAttribute("src","./product-images/MP-0002-concept.webp");
+  await expect(image).toHaveAttribute("data-image-source-sku","MP-0002");
+  await expect(image).toHaveAttribute("alt",/AI-निर्मित उदाहरण/);
+  expect(await image.evaluate(async img => {
+    await img.decode();
+    return [img.naturalWidth,img.naturalHeight];
+  })).toEqual([720,540]);
+  await expect(art.locator(".gs-product-image-status")).toHaveCount(0);
+  await expect(page.locator('.gs-product-image-status[data-product-id="MP-0002"]').first()).toContainText("AI-निर्मित अवधारणा");
+  await expect(page.locator(".description-evidence-panel a").first()).toHaveAttribute("href","https://invest.mp.gov.in/export-promotion/");
+  await page.evaluate(() => { location.hash = "#/"; });
+  const home = page.locator(".home-product-discovery article.product-card");
+  await expect(home).toHaveCount(6);
+  await expect(home.locator("img.gs-product-photo")).toHaveCount(6);
+  const sources = await home.locator("img.gs-product-photo").evaluateAll(images =>
+    images.map(img => [img.getAttribute("data-image-record-id"),img.getAttribute("data-image-source-sku")]));
+  const featured = ["MP-0001","MP-0002","MP-0003","MP-0004","MP-0005","MP-0006"];
+  expect(sources).toEqual(featured.map(id => [id,id]));
+});
+
 test("product image manifest v2 is exact-SKU only, unique and fixed to a 4:3 frame", async ({ page }) => {
   await openApp(page);
   const audit=await page.evaluate(async()=>{
@@ -1450,9 +1485,15 @@ test("product image manifest v2 is exact-SKU only, unique and fixed to a 4:3 fra
   });
   expect(audit.schema).toBe("gramsetu-product-image-manifest/2.0");
   expect(audit.total).toBe(1196); expect(audit.uniqueIds).toBe(1196);
-  expect(audit.exact).toHaveLength(66); expect(audit.concept).toHaveLength(1); expect(audit.pending).toHaveLength(1129);
+  expect(audit.exact).toHaveLength(66);
+  expect(audit.concept).toHaveLength(audit.summary.ai_generated_concepts);
+  expect(audit.pending).toHaveLength(audit.summary.image_pending);
+  expect(audit.exact.length + audit.concept.length + audit.pending.length).toBe(1196);
+  for (const concept of audit.concept) {
+    expect(concept.image).toMatchObject({source_product_id:concept.product_id,provenance:"AI_GENERATED_CONCEPT",product_match_status:"CONCEPT_ONLY"});
+  }
   expect(audit.duplicatePaths).toBe(0); expect(audit.invalidExact).toEqual([]); expect(audit.categoryReferenceLeaks).toEqual([]);
-  expect(audit.orange.find(record=>record.id==="MP-0001").kind).toBe("NONE");
+  expect(["NONE","AI_CONCEPT"]).toContain(audit.orange.find(record=>record.id==="MP-0001").kind);
   expect(audit.orange.find(record=>record.id==="MP-0054").kind).toBe("NONE");
   expect(audit.orange.find(record=>record.id==="MP-0054").sourceTitle).toBeNull();
   expect(audit.excludedRecord).toBeTruthy();

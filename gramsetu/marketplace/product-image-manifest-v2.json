@@ -35,8 +35,8 @@
   "summary": {
     "total_products": 1196,
     "exact_sku_image_sources": 66,
-    "ai_generated_concepts": 1,
-    "image_pending": 1129,
+    "ai_generated_concepts": 6,
+    "image_pending": 1124,
     "unique_exact_source_paths": 66,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
@@ -24562,12 +24562,35 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“आगर मालवा संतरा” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "description_hi": "आगर मालवा संतरा मध्य प्रदेश की Invest MP सूची में जिले का एक जिला एक उत्पाद (ODOP) संदर्भ है। यह प्रविष्टि साबुत संतरे के लिए है। खरीद से पहले किस्म, फल का आकार या ग्रेड, शुद्ध वजन और विक्रेता से प्राप्त स्रोत की जानकारी देखें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Agarmalwa Orange in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0001-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0001-concept.webp",
+        "source_product_id": "MP-0001",
+        "sha256": "7bb282fa0690598b69bb36a13c2bf5e05c340385e24441ff538f3145ff943d5d",
+        "mime_type": "image/webp",
+        "byte_size": 16130,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "साबुत और कटा संतरा · किस्म या जिले का प्रमाण नहीं",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -24588,12 +24611,35 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“अलीराजपुर महुआ” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "description_hi": "अलीराजपुर के लिए Invest MP महुआ को एक जिला एक उत्पाद (ODOP) में सूचीबद्ध करता है। महुआ के फूल, बीज और उनसे बनी वस्तुएँ अलग रूप हैं। इस संदर्भ से बेचने वाला रूप तय नहीं होता। उत्पाद का हिस्सा, ताज़ा या सूखा रूप और उपयोग पैक पर जाँचें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Alirajpur Mahua in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0002-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0002-concept.webp",
+        "source_product_id": "MP-0002",
+        "sha256": "e49859c89d85d134a05a22cffe4c6fb273700b623cd16b457a7276824e89bf10",
+        "mime_type": "image/webp",
+        "byte_size": 63726,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "सूखे महुआ फूलों का उदाहरण · बिक्री का रूप अलग से देखें",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -24614,12 +24660,35 @@
       "category": "मिलेट्स एवं अनाज",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“अनूपपुर कोदो कुटकी” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "description_hi": "अनूपपुर का एक जिला एक उत्पाद (ODOP) संदर्भ कोदो-कुटकी है। कोदो और कुटकी अलग अनाज हैं। पैक में कौन-सा अनाज है, उसमें दाना या आटा है, और उसकी शुद्ध मात्रा कितनी है, इसकी पुष्टि करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Anuppur Kodu Kutki in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0003-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0003-concept.webp",
+        "source_product_id": "MP-0003",
+        "sha256": "68c14e71166f4d26d6f73efd4d0ac57c1f4383b528507a0d9076eb8e3b52efd6",
+        "mime_type": "image/webp",
+        "byte_size": 19806,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "दो अनाजों का उदाहरण · किस्म या पैक की पुष्टि नहीं",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -24640,12 +24709,41 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“अशोकनगर चंदेरी हथकरघा कारीगर संग्रह” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "description_hi": "Invest MP ने अशोकनगर के लिए चंदेरी हथकरघा को एक जिला एक उत्पाद (ODOP) में सूचीबद्ध किया है। चंदेरी साड़ियों का नाम GI रजिस्ट्री में आवेदन संख्या 7 पर दर्ज है। इस संग्रह की किसी वस्तु के लिए कपड़े की सामग्री, बुनाई, आकार और कारीगर की जानकारी अलग से देखें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Ashoknagar Chanderi Handloom in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        },
+        {
+          "claim": "Geographical Indications Chanderi Sarees Status Registered",
+          "source_url": "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/7",
+          "source_title": "Intellectual Property India — Chanderi Sarees GI no. 7",
+          "evidence_type": "OFFICIAL_REGISTRY"
+        }
+      ],
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0004-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0004-concept.webp",
+        "source_product_id": "MP-0004",
+        "sha256": "d46413b04bc770bde6ffd2467516189a090a206f06d71f916db9b4f502f60bfc",
+        "mime_type": "image/webp",
+        "byte_size": 12514,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "हथकरघा शैली का उदाहरण · चंदेरी मूल या बुनाई का प्रमाण नहीं",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -24721,12 +24819,35 @@
       "category": "मसाले एवं कृषि उपज",
       "category_group": "spices",
       "division": null,
-      "description_hi": "“बड़वानी अदरक” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "description_hi": "Invest MP की एक जिला एक उत्पाद (ODOP) सूची में बड़वानी की पहचान अदरक है। ताज़ी गाँठ, सूखी सोंठ और अदरक पाउडर अलग रूप हैं। खरीद से पहले विक्रेता से उत्पाद का रूप, शुद्ध वजन और पैकिंग की जानकारी लें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Barwani Ginger in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0006-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0006-concept.webp",
+        "source_product_id": "MP-0006",
+        "sha256": "f66dea1e796c3d65299288624c320c64bf8c2f37e11bd191c7b0e49ede1dd668",
+        "mime_type": "image/webp",
+        "byte_size": 16888,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "ताज़ी अदरक गाँठ का उदाहरण · उत्पाद का बिक्री रूप अलग से देखें",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -24747,9 +24868,16 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“बैतूल सागौन कारीगर संग्रह” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "बैतूल के लिए Invest MP की एक जिला एक उत्पाद (ODOP) सूची में सागौन दर्ज है। यह प्रविष्टि सागौन से जुड़े कारीगर उत्पादों की है। किसी वस्तु में इस्तेमाल हुई लकड़ी, आकार, फिनिश और लकड़ी के स्रोत की जानकारी निर्माता से जाँचें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Betul Teak in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -24773,9 +24901,16 @@
       "category": "तेलहन एवं खाद्य प्रसंस्करण",
       "category_group": "pantry",
       "division": null,
-      "description_hi": "“भिंड सरसों” यह खाद्य सामग्री या प्रसंस्कृत खाद्य उत्पाद का संदर्भ है। मुख्य सामग्री, उत्पाद का वास्तविक रूप, शुद्ध मात्रा, पैक, तैयारी, भंडारण और उपयोग की जानकारी निर्माता के विनिर्देश के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "भिंड की सरसों Invest MP की एक जिला एक उत्पाद (ODOP) सूची में दर्ज है। सरसों के दाने और सरसों का तेल अलग उत्पाद हैं। इस प्रविष्टि में बिक्री का रूप, किस्म और शुद्ध मात्रा विक्रेता की पुष्टि पर निर्भर हैं।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Bhind Mustard in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
       "image_status": "EXACT_SKU_SOURCE",
       "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
@@ -24819,9 +24954,16 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“भोपाल जरी जरदोज़ी कारीगर संग्रह” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "भोपाल की ज़री-ज़रदोज़ी Invest MP की एक जिला एक उत्पाद (ODOP) सूची में दर्ज कारीगरी है। ज़रदोज़ी कपड़े पर कढ़ाई का काम है। खरीद से पहले आधार कपड़ा, धागा, आकार और देखभाल के निर्देश कारीगर से लें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Bhopal Zari Jardozi in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -24858,9 +25000,22 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“बुरहानपुर केला” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "बुरहानपुर जिला प्रशासन केले को जिले का एक जिला एक उत्पाद (ODOP) बताता है। यह प्रविष्टि ताज़े केले के लिए है। विक्रेता से किस्म, पकने की अवस्था, आकार, वजन और लेने के समय की जानकारी देखें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Burhanpur Banana in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        },
+        {
+          "claim": "Banana crop has been selected in Burhanpur district",
+          "source_url": "https://burhanpur.nic.in/en/odop/",
+          "source_title": "District Burhanpur, Government of Madhya Pradesh — ODOP",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -24884,9 +25039,16 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“छतरपुर लकड़ी का फर्नीचर कारीगर संग्रह” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "छतरपुर के लिए Invest MP लकड़ी का फर्नीचर एक जिला एक उत्पाद (ODOP) के रूप में दर्ज करता है। किसी खास वस्तु की लकड़ी, माप, फिनिश और उसे जोड़कर देने या अलग हिस्सों में भेजने की शर्त निर्माता से जाँचें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Chhatarpur Wooden Furniture in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -24910,9 +25072,16 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“छिंदवाड़ा संतरा” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "छिंदवाड़ा का संतरा Invest MP की एक जिला एक उत्पाद (ODOP) सूची में दर्ज है। इस संदर्भ में फल की किस्म, आकार, तुड़ाई और विक्रेता का बैच अलग से स्थापित करना होगा। विक्रेता की सूची में वजन और उपलब्धता देखें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Chhindwara Orange in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -24936,9 +25105,16 @@
       "category": "दालें एवं दलहन",
       "category_group": "pulses",
       "division": null,
-      "description_hi": "“दमोह चना” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "दमोह के लिए Invest MP चने को एक जिला एक उत्पाद (ODOP) में सूचीबद्ध करता है। साबुत चना, चना दाल और बेसन अलग रूप हैं। खरीद से पहले दाने का रूप, शुद्ध वजन और पैकिंग की तारीख देखें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Damoh Gram in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -24962,9 +25138,16 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "pantry",
       "division": null,
-      "description_hi": "“दतिया गुड़” यह खाद्य सामग्री या प्रसंस्कृत खाद्य उत्पाद का संदर्भ है। मुख्य सामग्री, उत्पाद का वास्तविक रूप, शुद्ध मात्रा, पैक, तैयारी, भंडारण और उपयोग की जानकारी निर्माता के विनिर्देश के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "दतिया का गुड़ Invest MP की एक जिला एक उत्पाद (ODOP) सूची में दर्ज है। यह संदर्भ गुड़ की किसी खास टिकिया, डली या चूर्ण का प्रमाण नहीं है। विक्रेता से रूप, सामग्री, शुद्ध वजन और भंडारण के निर्देश देखें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Datia Jaggery in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -24988,9 +25171,16 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“देवास बाँस कारीगर संग्रह” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "देवास के लिए Invest MP एक जिला एक उत्पाद (ODOP) सूची में बाँस दर्ज करता है। यह बाँस से जुड़ी कारीगरी का संदर्भ है। किसी तैयार वस्तु के लिए उसका उपयोग, आकार, सतह की फिनिश और रखरखाव की जानकारी कारीगर से लें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Dewas Bamboo in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -25014,9 +25204,22 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“धार बाघ प्रिंट कारीगर संग्रह” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "धार जिला प्रशासन बाघ प्रिंट को जिले का एक जिला एक उत्पाद (ODOP) बताता है। यह छपाई से जुड़ा वस्त्र-संदर्भ है। किसी तैयार कपड़े के लिए उसकी सामग्री, छपाई का तरीका, नाप और धुलाई के निर्देश कारीगर से जाँचें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Dhar Bagh Print in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        },
+        {
+          "claim": "BAGH PRINT",
+          "source_url": "https://dhar.nic.in/en/odop/",
+          "source_title": "District Dhar, Government of Madhya Pradesh — Bagh Print ODOP",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -25040,9 +25243,16 @@
       "category": "मिलेट्स एवं अनाज",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“डिंडौरी कोदो कुटकी” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "डिंडौरी के लिए Invest MP कोदो-कुटकी को एक जिला एक उत्पाद (ODOP) में सूचीबद्ध करता है। दाना, मिश्रित अनाज और आटा अलग बिक्री रूप हैं। पैक पर कोदो या कुटकी की पहचान, रूप और शुद्ध वजन देखें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Dindori Kodu Kutki in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -25066,9 +25276,16 @@
       "category": "मसाले एवं कृषि उपज",
       "category_group": "spices",
       "division": null,
-      "description_hi": "“गुना धनिया” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "गुना के लिए धनिया Invest MP की एक जिला एक उत्पाद (ODOP) सूची में दर्ज है। साबुत धनिया और पिसा धनिया अलग बिक्री रूप हैं। विक्रेता से रूप, सामग्री और पैकिंग की तारीख की पुष्टि करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Guna Coriander in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -25092,9 +25309,16 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“ग्वालियर बलुआ पत्थर की टाइलें कारीगर संग्रह” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "ग्वालियर के लिए Invest MP बलुआ पत्थर की टाइलें दर्ज करता है। किसी टाइल का माप, मोटाई, सतह और अंदर या बाहर लगाने की उपयुक्तता उसके विनिर्देश से तय होगी। खरीद से पहले समान बैच और नमूना देखें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Gwalior Sandstone Tiles in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -25118,9 +25342,16 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“हरदा बाँस कारीगर संग्रह” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "हरदा के लिए Invest MP की एक जिला एक उत्पाद (ODOP) सूची में बाँस दर्ज है। यह बाँस से बने उत्पादों की खोज का संदर्भ है। तैयार वस्तु का आकार, जोड़, फिनिश और इस्तेमाल की सीमा निर्माता से पूछें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Harda Bamboo in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -25144,9 +25375,16 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“इंदौर आलू” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "इंदौर का आलू Invest MP की एक जिला एक उत्पाद (ODOP) सूची में दर्ज है। खरीद से पहले उपयोग के लिए उपयुक्त किस्म, कंद का आकार, वजन और बिक्री योग्य ग्रेड की पुष्टि करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Indore Potato in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -25170,9 +25408,16 @@
       "category": "दालें एवं दलहन",
       "category_group": "pulses",
       "division": null,
-      "description_hi": "“जबलपुर मटर” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "जबलपुर के लिए Invest MP मटर को एक जिला एक उत्पाद (ODOP) बताता है। फली सहित मटर, छीली हरी मटर और सूखी मटर अलग बिक्री रूप हैं। सूची में वास्तविक रूप और शुद्ध मात्रा जाँचें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Jabalpur Pea in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -25196,9 +25441,16 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "rural-enterprise",
       "division": null,
-      "description_hi": "“झाबुआ कड़कनाथ मुर्गा” यह कुक्कुट उत्पाद का संदर्भ है। मांस या अंडे का वास्तविक प्रकार, प्रसंस्करण, ताज़गी, शीत-श्रृंखला, पैक, शुद्ध मात्रा, खेप और खाद्य-सुरक्षा संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "झाबुआ के लिए Invest MP कड़कनाथ मुर्गे को एक जिला एक उत्पाद (ODOP) में सूचीबद्ध करता है। विशिष्ट नस्ल, विक्रेता, खाद्य अनुपालन और बिक्री रूप की अलग पुष्टि आवश्यक है। यह संदर्भ किसी खेप की पहचान या खाद्य-सुरक्षा प्रमाण नहीं देता।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Jhabua Kadaknath Chicken in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -25222,9 +25474,16 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“कटनी कटनी पत्थर कारीगर संग्रह” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "कटनी पत्थर Invest MP की एक जिला एक उत्पाद (ODOP) सूची में दर्ज है। तैयार वस्तु के लिए पत्थर का प्रकार, माप, सतह और इस्तेमाल की जगह निर्माता के विनिर्देश में देखें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Katni Katni Stone in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -25248,9 +25507,16 @@
       "category": "ताज़ी उपज एवं सब्ज़ियाँ",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“खंडवा प्याज़” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "खंडवा के लिए Invest MP प्याज़ को एक जिला एक उत्पाद (ODOP) में सूचीबद्ध करता है। इस संदर्भ में साबुत प्याज़ की बिक्री से पहले किस्म, गांठ का आकार, शुद्ध वजन और भंडारण या पैकिंग की शर्त विक्रेता से लें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Khandwa Onion in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -25274,9 +25540,16 @@
       "category": "मसाले एवं कृषि उपज",
       "category_group": "spices",
       "division": null,
-      "description_hi": "“खरगोन मिर्च” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "खरगोन की मिर्च Invest MP की एक जिला एक उत्पाद (ODOP) सूची में दर्ज है। ताज़ी मिर्च, साबुत सूखी मिर्च और पाउडर अलग रूप हैं। वास्तविक रूप, सामग्री और पैक की मात्रा सूची में देखें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Khargone Chilli in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -25300,9 +25573,16 @@
       "category": "मिलेट्स एवं अनाज",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“मंडला कोदो कुटकी” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मंडला का कोदो-कुटकी Invest MP की एक जिला एक उत्पाद (ODOP) सूची में दर्ज है। पैक की पहचान कोदो, कुटकी या मिश्रण के रूप में अलग से पढ़ें। दाने या आटे की पुष्टि और शुद्ध मात्रा के लिए उत्पाद का लेबल देखें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Mandla Kodu Kutki in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -25326,9 +25606,16 @@
       "category": "मसाले एवं कृषि उपज",
       "category_group": "spices",
       "division": null,
-      "description_hi": "“मंदसौर लहसुन” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मंदसौर का लहसुन Invest MP की एक जिला एक उत्पाद (ODOP) सूची में दर्ज है। साबुत गांठ, छिली कलियाँ और सूखे लहसुन के उत्पाद अलग रूप हैं। विक्रेता से रूप, आकार, वजन और पैकिंग की जानकारी लें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Mandsaur Garlic in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -25352,9 +25639,16 @@
       "category": "तेलहन एवं खाद्य प्रसंस्करण",
       "category_group": "pantry",
       "division": null,
-      "description_hi": "“मुरैना सरसों” यह खाद्य सामग्री या प्रसंस्कृत खाद्य उत्पाद का संदर्भ है। मुख्य सामग्री, उत्पाद का वास्तविक रूप, शुद्ध मात्रा, पैक, तैयारी, भंडारण और उपयोग की जानकारी निर्माता के विनिर्देश के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मुरैना की सरसों Invest MP की एक जिला एक उत्पाद (ODOP) सूची में दर्ज है। सरसों के बीज और तेल की पहचान अलग रखें। किसी पैक की किस्म, सामग्री, शुद्ध मात्रा और उत्पादन विवरण का प्रमाण विक्रेता से लें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Invest MP lists Morena Mustard in the district-level One District One Product table.",
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "evidence_type": "OFFICIAL_STATE_SOURCE"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
