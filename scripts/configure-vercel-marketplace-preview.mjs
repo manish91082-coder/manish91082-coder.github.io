@@ -1,6 +1,9 @@
 import { readFile, writeFile } from "node:fs/promises";
 
 const hostedBranch = "gramsetu-parallel-delivery-20261217";
+const sharedDatabase = "gramsetu_stock_test_143d0a8f91f2";
+const sharedEndpoint = "ep-jolly-tooth-bihkf8an";
+const sharedRegion = "c-5.ap-southeast-1.aws.neon.tech";
 
 function hostedConfig(authUrl, dataApiUrl) {
   if (process.env.VERCEL_GIT_COMMIT_REF !== hostedBranch || (!authUrl && !dataApiUrl)) return null;
@@ -22,14 +25,23 @@ if (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_PROJECT_ID === pr
 
   const backendModule = new URL("../gramsetu/marketplace/backend.js", import.meta.url);
   const source = await readFile(backendModule, "utf8");
-  const p0 = hostedConfig(process.env.GRAMSETU_HOSTED_P0_AUTH_URL,process.env.GRAMSETU_HOSTED_P0_DATA_API_URL);
-  const gaon = hostedConfig(process.env.GRAMSETU_HOSTED_GAON_AUTH_URL,process.env.GRAMSETU_HOSTED_GAON_DATA_API_URL);
-  if (p0 && gaon && (p0.authUrl === gaon.authUrl || p0.dataApiUrl === gaon.dataApiUrl)) {
+  const commit = process.env.VERCEL_GIT_COMMIT_SHA ?? "";
+  const sharedSha = process.env.GRAMSETU_SHARED_COMMERCE_SHA;
+  if (sharedSha && (!/^[0-9a-f]{40}$/.test(commit) || sharedSha !== commit ||
+    process.env.VERCEL_GIT_COMMIT_REF !== hostedBranch)) {
+    throw new Error("Expected the exact GramSetu feature-branch SHA for the shared synthetic backend.");
+  }
+  const shared = sharedSha ? {
+    authUrl: `https://${sharedEndpoint}.neonauth.${sharedRegion}/${sharedDatabase}/auth`,
+    dataApiUrl: `https://${sharedEndpoint}.apirest.${sharedRegion}/${sharedDatabase}/rest/v1`
+  } : null;
+  const p0 = shared ? {...shared} : hostedConfig(process.env.GRAMSETU_HOSTED_P0_AUTH_URL,process.env.GRAMSETU_HOSTED_P0_DATA_API_URL);
+  const gaon = shared ? {...shared} : hostedConfig(process.env.GRAMSETU_HOSTED_GAON_AUTH_URL,process.env.GRAMSETU_HOSTED_GAON_DATA_API_URL);
+  if (!shared && p0 && gaon && p0.authUrl === gaon.authUrl && p0.dataApiUrl === gaon.dataApiUrl) {
     throw new Error("Expected separate city pickup and Gaon Saathi test backends.");
   }
 
   if (process.env.GRAMSETU_HOSTED_GAON_SERVICES === "true" && gaon) gaon.services = true;
-  const commit = process.env.VERCEL_GIT_COMMIT_SHA ?? "";
   if (/^[0-9a-f]{40}$/.test(commit)) {
     if (p0 && process.env.GRAMSETU_HOSTED_P0_RETURNS_SHA === commit) p0.returns = true;
     if (gaon && process.env.GRAMSETU_HOSTED_GAON_RETURNS_SHA === commit) gaon.returns = true;
@@ -38,7 +50,8 @@ if (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_PROJECT_ID === pr
   const declarations = {
     DEPLOYED_STAGING_ORIGIN: `https://${deployment}`,
     HOSTED_P0_CONFIG: p0,
-    HOSTED_GAON_CONFIG: gaon
+    HOSTED_GAON_CONFIG: gaon,
+    SHARED_HOSTED_BUILD: shared ? true : null
   };
   let configured = source;
   for (const [name, value] of Object.entries(declarations)) {

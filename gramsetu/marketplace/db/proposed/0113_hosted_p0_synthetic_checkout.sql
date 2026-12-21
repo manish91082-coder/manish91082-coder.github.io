@@ -1,10 +1,10 @@
--- Apply only to the dedicated hosted P0 test database. This extension is not part
--- of the shared staging or release migrations. Remove the two RPCs to roll back.
+-- Apply only to the dedicated hosted P0 or shared-commerce synthetic database.
+-- Excluded from shared staging and release migrations. Remove the two RPCs to roll back.
 BEGIN;
 
 DO $$
 BEGIN
-  IF current_database() <> 'gramsetu_stock_test_92a4ce0738fd' THEN
+  IF current_database() NOT IN ('gramsetu_stock_test_92a4ce0738fd', 'gramsetu_stock_test_143d0a8f91f2') THEN
     RAISE EXCEPTION 'hosted_p0_database_required' USING ERRCODE='42501';
   END IF;
 END;
@@ -21,7 +21,7 @@ DECLARE
   v_posting marketplace.sandbox_capture_journal;
   v_event_id text := 'hosted-p0-' || p_order_id;
 BEGIN
-  IF current_database() <> 'gramsetu_stock_test_92a4ce0738fd' OR auth.uid() IS NULL THEN
+  IF current_database() NOT IN ('gramsetu_stock_test_92a4ce0738fd', 'gramsetu_stock_test_143d0a8f91f2') OR auth.uid() IS NULL THEN
     RAISE EXCEPTION 'hosted_p0_database_required' USING ERRCODE='42501';
   END IF;
   SELECT * INTO STRICT v_order FROM marketplace.lock_franchise_sandbox_pickup_context(p_order_id);
@@ -59,7 +59,7 @@ RETURNS text LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog
 AS $$
 DECLARE v_proof text;
 BEGIN
-  IF current_database() <> 'gramsetu_stock_test_92a4ce0738fd' OR auth.uid() IS NULL THEN
+  IF current_database() NOT IN ('gramsetu_stock_test_92a4ce0738fd', 'gramsetu_stock_test_143d0a8f91f2') OR auth.uid() IS NULL THEN
     RAISE EXCEPTION 'hosted_p0_database_required' USING ERRCODE='42501';
   END IF;
   SELECT plan.proof_sha256 INTO v_proof

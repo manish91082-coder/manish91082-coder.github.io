@@ -10,6 +10,7 @@ const DISCOVERY_PAGE_SIZE = 100;
 const DEPLOYED_STAGING_ORIGIN = null;
 const HOSTED_P0_CONFIG = null;
 const HOSTED_GAON_CONFIG = null;
+const SHARED_HOSTED_BUILD = null;
 const CITY_TESTER_BUILD = null;
 const cityTesterRpc = new Set([
   "list_franchise_p0_catalogue", "read_franchise_p0_pack",
@@ -68,6 +69,7 @@ export function isHostedMarketplaceEnabled() {
 export function isBackendStagingEnabled() {
   if (CITY_TESTER_BUILD) return false;
   if (isHostedMarketplaceEnabled()) return true;
+  if (SHARED_HOSTED_BUILD) return false;
   try {
     const url = new URL(window.location.href);
     const approvedMarketplacePath = url.pathname.startsWith("/gramsetu/marketplace/");

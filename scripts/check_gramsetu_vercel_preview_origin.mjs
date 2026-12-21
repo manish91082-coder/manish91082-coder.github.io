@@ -224,6 +224,35 @@ try {
   assert(!serviceGuard(exact("hosted-gaon"),"areHostedGaonReturnsEnabled"));
 
   const candidateCommit = "a".repeat(40);
+  const sharedAuth = "https://ep-jolly-tooth-bihkf8an.neonauth.c-5.ap-southeast-1.aws.neon.tech/gramsetu_stock_test_143d0a8f91f2/auth";
+  const sharedApi = "https://ep-jolly-tooth-bihkf8an.apirest.c-5.ap-southeast-1.aws.neon.tech/gramsetu_stock_test_143d0a8f91f2/rest/v1";
+  const sharedEnv = {
+    ...env,
+    VERCEL_GIT_COMMIT_SHA: candidateCommit,
+    GRAMSETU_SHARED_COMMERCE_SHA: candidateCommit
+  };
+  for (const overrides of [
+    {VERCEL_GIT_COMMIT_SHA:"b".repeat(40)},
+    {VERCEL_GIT_COMMIT_REF:"main"}
+  ]) {
+    await copyFile(source,backend);
+    assert.notEqual(build({...sharedEnv,...overrides}).status,0);
+    assert.equal(await readFile(backend,"utf8"),original);
+  }
+  const sharedBuild = build(sharedEnv);
+  assert.equal(sharedBuild.status,0,sharedBuild.stderr);
+  const sharedSource = await readFile(backend, "utf8");
+  for (const target of [sharedAuth, sharedApi]) {
+    assert.equal(sharedSource.split(target).length, 3);
+  }
+  assert(!sharedSource.includes(cityAuth));
+  assert(!sharedSource.includes(gaonAuth));
+  const shared = await readGuard();
+  assert(shared(exact("hosted-p0"),"isHostedP0Enabled"));
+  assert(shared(exact("hosted-gaon"),"isHostedGaonEnabled"));
+  assert(!shared(`https://${hostname}${allowedRoute}`));
+  assert(!shared(`https://manish91082-coder.github.io${allowedRoute}`));
+
   for (const [flag,mode,guard,otherMode,otherGuard] of [
     ["GRAMSETU_HOSTED_P0_RETURNS_SHA","hosted-p0","areHostedP0ReturnsEnabled","hosted-gaon","areHostedGaonReturnsEnabled"],
     ["GRAMSETU_HOSTED_GAON_RETURNS_SHA","hosted-gaon","areHostedGaonReturnsEnabled","hosted-p0","areHostedP0ReturnsEnabled"]
