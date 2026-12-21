@@ -45,6 +45,7 @@ if (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_PROJECT_ID === pr
   if (/^[0-9a-f]{40}$/.test(commit)) {
     if (p0 && process.env.GRAMSETU_HOSTED_P0_RETURNS_SHA === commit) p0.returns = true;
     if (gaon && process.env.GRAMSETU_HOSTED_GAON_RETURNS_SHA === commit) gaon.returns = true;
+    if (!shared && gaon && process.env.GRAMSETU_HOSTED_GAON_COLLECTIVE_QUOTES_SHA === commit) gaon.collectiveQuotes = true;
   }
 
   const declarations = {

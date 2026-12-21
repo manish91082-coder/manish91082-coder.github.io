@@ -4479,6 +4479,37 @@ def exercise_cod_shift_close(db, rpc, secret, http_port, frontend):
     print("PASS: restored COD shift keeps the source receipts immutable, isolates partner and Finance access, and leaves the variance in review")
 
 
+def exercise_gaon_collective_quote_http(db, rpc, read, secret):
+    quote, farmer_a, farmer_b, operator = db.execute("""
+        SELECT quote.id,a.customer_user_id,b.customer_user_id,a.operator_user_id
+        FROM marketplace.gaon_collective_quotes quote
+        JOIN marketplace.gaon_saathi_assisted_drafts a ON a.id=quote.draft_a
+        JOIN marketplace.gaon_saathi_assisted_drafts b ON b.id=quote.draft_b
+        WHERE quote.written_reference='Synthetic revised pickup' AND quote.revision=3
+    """).fetchone()
+    name = "list_my_gaon_collective_quotes"
+    assert rpc(name, {}, expected_status=401)["code"] == "42501"
+    assert rpc(name, {}, access_token(operator,secret)) == []
+    assert rpc(name, {}, access_token(uuid4(),secret)) == []
+    buyer_token = access_token(farmer_a,secret)
+    a, = rpc(name, {}, buyer_token)
+    b, = rpc(name, {}, access_token(farmer_b,secret))
+    assert set(a) == set(b) == {"quote_id","draft_id","item_code","quantity","total_minor",
+        "pickup_at","valid_until","revision","status","pickup_site"}
+    assert a["quote_id"] == b["quote_id"] == str(quote)
+    assert (a["quantity"],a["total_minor"],a["status"]) == (2,2300,"EXPIRED")
+    assert (b["quantity"],b["total_minor"],b["status"]) == (3,3000,"EXPIRED")
+    assert a["pickup_at"] != b["pickup_at"] and a["pickup_site"] == b["pickup_site"] and a["pickup_site"]
+    assert read("gaon_collective_quotes?select=*",buyer_token,expected_status=403)["code"] == "42501"
+    for own, status, code in ((a,400,"22023"),(b,403,"42501")):
+        result = rpc("accept_my_gaon_collective_quote",{
+            "p_quote_id":own["quote_id"],"p_draft_id":own["draft_id"],"p_total_minor":own["total_minor"],
+            "p_pickup_at":own["pickup_at"],"p_valid_until":own["valid_until"]
+        },buyer_token,expected_status=status)
+        assert result["code"] == code
+    print("PASS #29 HTTP: private per-farmer fields, expired consent denial, guest and cross-farmer isolation")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--http-port", type=int, required=True)
@@ -4526,6 +4557,7 @@ def main():
         exercise_registration_http(db, rpc, read, secret)
         exercise_transfer_reconciliation(db, rpc, secret)
         exercise_assisted_intake(db, rpc, secret)
+        exercise_gaon_collective_quote_http(db, rpc, read, secret)
         exercise_gaon_saathi_checkout(db, rpc, secret)
         exercise_gaon_saathi_sandbox_submission(db, rpc, secret)
         exercise_checkout_current_price(db, rpc, secret)

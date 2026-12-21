@@ -232,6 +232,17 @@ try {
   assert(!serviceGuard(exact("hosted-gaon"),"areHostedGaonReturnsEnabled"));
 
   const candidateCommit = "a".repeat(40);
+  assert(!serviceGuard(exact("hosted-gaon"),"areHostedGaonCollectiveQuotesEnabled"));
+  await copyFile(source,backend);
+  const collective = build({...env,VERCEL_GIT_COMMIT_SHA:candidateCommit,
+    GRAMSETU_HOSTED_GAON_COLLECTIVE_QUOTES_SHA:candidateCommit});
+  assert.equal(collective.status,0,collective.stderr);
+  const collectiveGuard = await readGuard();
+  assert(collectiveGuard(exact("hosted-gaon"),"areHostedGaonCollectiveQuotesEnabled"));
+  assert(!collectiveGuard(exact("hosted-p0"),"areHostedGaonCollectiveQuotesEnabled"));
+  assert(!collectiveGuard(exact("hosted-gaon").replace(hostname,"manish91082-coder.github.io"),"areHostedGaonCollectiveQuotesEnabled"));
+  await copyFile(source,backend);
+
   const sharedAuth = "https://ep-jolly-tooth-bihkf8an.neonauth.c-5.ap-southeast-1.aws.neon.tech/gramsetu_stock_test_143d0a8f91f2/auth";
   const sharedApi = "https://ep-jolly-tooth-bihkf8an.apirest.c-5.ap-southeast-1.aws.neon.tech/gramsetu_stock_test_143d0a8f91f2/rest/v1";
   const sharedEnv = {

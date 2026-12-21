@@ -23,6 +23,110 @@ async function openApp(page) {
   });
 }
 
+test("Gaon Saathi collective written quote shows each farmer only their current terms", async ({browser,baseURL},testInfo) => {
+  test.skip(!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(baseURL), "Collective quote fixtures require loopback.");
+  const draftA = "00000000-0000-4000-8000-000000000029";
+  const draftB = "00000000-0000-4000-8000-000000000030";
+  const supplier = "00000000-0000-4000-8000-000000000031";
+  const pickupA = "2035-05-10T04:30:00.000Z";
+  const pickupB = "2035-05-10T05:30:00.000Z";
+  const validUntil = "2035-05-09T12:30:00.000Z";
+  const state = {quote:null,accepted:new Set(),writes:[],expired:false};
+  const contexts = [];
+
+  async function open(actor) {
+    const {viewport,deviceScaleFactor,isMobile,hasTouch} = testInfo.project.use;
+    const context = await browser.newContext({baseURL,serviceWorkers:"block",viewport,deviceScaleFactor,isMobile,hasTouch});
+    contexts.push(context);
+    const page = await context.newPage();
+    await page.route("**/__gaon_collective_quotes_fixture__/*", async route => {
+      const name = new URL(route.request().url()).pathname.split("/").pop();
+      const args = route.request().postDataJSON();
+      function reply(json, status = 200) { return route.fulfill({status,json}); }
+      if (name === "session") return reply({user_id:actor});
+      if (name === "list_gaon_collective_centre_inputs" && actor === "centre") {
+        return reply({drafts:[
+          {id:draftA,item_code:"school-notebooks",quantity:2,pickup_site:"परीक्षण गाँव साथी केंद्र"},
+          {id:draftB,item_code:"school-notebooks",quantity:3,pickup_site:"परीक्षण गाँव साथी केंद्र"}
+        ],suppliers:[{id:supplier,legal_name:"परीक्षण सप्लायर"}],quotes:state.quote ? [{
+          id:state.quote.id,draft_a:draftA,draft_b:draftB,revision:state.quote.revision
+        }] : []});
+      }
+      if (name === "write_gaon_collective_quote" && actor === "centre") {
+        expect(args.p_previous_quote).toBe(state.quote?.id ?? null);
+        const revision = (state.quote?.revision ?? 0) + 1;
+        state.quote = {...args,id:"written-" + revision,revision};
+        state.writes.push(name);
+        return reply(state.quote.id);
+      }
+      if (actor === "centre") return reply({code:"42501"},403);
+      const draft = actor === "farmer-a" ? draftA : draftB;
+      const q = state.quote;
+      const own = draft === draftA ? "a" : "b";
+      const total = q?.["p_total_" + own];
+      const pickup = q?.["p_pickup_" + own];
+      if (name === "list_my_gaon_collective_quotes") return reply(q ? [{
+        quote_id:q.id,draft_id:draft,item_code:"school-notebooks",quantity:own === "a" ? 2 : 3,
+        total_minor:total,pickup_at:pickup,pickup_site:"परीक्षण गाँव साथी केंद्र",valid_until:q.p_valid_until,revision:q.revision,
+        status:state.expired ? "EXPIRED" : state.accepted.has(q.id + draft) ? "ACCEPTED" : "OFFERED"
+      }] : []);
+      if (name === "accept_my_gaon_collective_quote") {
+        if (state.expired || args.p_quote_id !== q.id) return reply({code:"22023"},400);
+        expect(args).toEqual({p_quote_id:q.id,p_draft_id:draft,p_total_minor:total,p_pickup_at:pickup,
+          p_valid_until:q.p_valid_until});
+        state.accepted.add(q.id + draft);
+        state.writes.push(name);
+        return reply(q.id);
+      }
+      throw new Error("Unexpected collective quote endpoint " + name);
+    });
+    await page.goto("./?gs_gaon_collective_quotes=fixture#/workspace/" +
+      (actor === "centre" ? "partner/tasks" : "customer/support"));
+    return page.locator("[data-gaon-collective-quotes]");
+  }
+
+  async function write(panel, price) {
+    await panel.getByLabel("पहली माँग",{exact:true}).selectOption(draftA);
+    await panel.getByLabel("पहली माँग का पूरा भाव (₹)").fill(price);
+    await panel.getByLabel("पहली माँग का पिकअप (IST)").fill("2035-05-10T10:00");
+    await panel.getByLabel("दूसरी माँग",{exact:true}).selectOption(draftB);
+    await panel.getByLabel("दूसरी माँग का पूरा भाव (₹)").fill("30");
+    await panel.getByLabel("दूसरी माँग का पिकअप (IST)").fill("2035-05-10T11:00");
+    await panel.getByLabel("सत्यापित सप्लायर").selectOption(supplier);
+    await panel.getByLabel("सप्लायर के लिखित भाव का संदर्भ").fill("Test written offer");
+    await panel.getByLabel("भाव कब तक मान्य है (IST)").fill("2035-05-09T18:00");
+    await panel.getByRole("button",{name:"लिखित भाव दर्ज करें"}).click();
+    await expect(panel.getByRole("status")).toContainText("लिखित भाव दर्ज हुआ");
+    expect(state.quote).toMatchObject({p_pickup_a:pickupA,p_pickup_b:pickupB,p_valid_until:validUntil});
+  }
+
+  try {
+    const centre = await open("centre");
+    await write(centre,"20");
+    const farmerA = await open("farmer-a");
+    const farmerB = await open("farmer-b");
+    await expect(farmerA).toContainText(/मात्रा 2 · पूरा भाव ₹20/);
+    await expect(farmerA).toContainText("पिकअप परीक्षण गाँव साथी केंद्र");
+    await expect(farmerA).not.toContainText("₹30");
+    await expect(farmerB).toContainText(/मात्रा 3 · पूरा भाव ₹30/);
+    await expect(farmerB).not.toContainText("₹20");
+    await farmerA.getByRole("button",{name:"अपने भाव और पिकअप की पुष्टि करें"}).click();
+    await expect(farmerA).toContainText("आपकी मंज़ूरी दर्ज है");
+    await expect(farmerB).toContainText("आपकी मंज़ूरी बाकी है");
+    await write(centre,"23");
+    await farmerA.getByRole("button",{name:"भाव फिर देखें"}).click();
+    await expect(farmerA).toContainText("₹23");
+    await expect(farmerA).toContainText("आपकी मंज़ूरी बाकी है");
+    state.expired = true;
+    await farmerA.getByRole("button",{name:"अपने भाव और पिकअप की पुष्टि करें"}).click();
+    await expect(farmerA).toContainText("भाव की वैधता खत्म हो गई");
+    await expect(farmerA.getByRole("button",{name:"अपने भाव और पिकअप की पुष्टि करें"})).toHaveCount(0);
+    expect(state.writes).toEqual(["write_gaon_collective_quote","accept_my_gaon_collective_quote","write_gaon_collective_quote"]);
+  } finally {
+    await Promise.all(contexts.map(context => context.close()));
+  }
+});
+
 test.describe("launch catalogue placement", () => {
   test.use({ serviceWorkers: "block" });
 
@@ -1681,6 +1785,44 @@ test("offline workspace reload and navigation keep cached catalogue and MP refer
   } finally {
     await page.context().setOffline(false);
   }
+});
+
+test("rule 05 offline reference draft survives reconnect without an automatic commerce write", async ({page}) => {
+  const writes = [];
+  page.on("request", request => {
+    const pathname = new URL(request.url()).pathname;
+    const method = request.method();
+    if (["POST","PATCH","PUT","DELETE"].includes(method) && /\/(?:rpc|__[^/]*fixture__)\//.test(pathname)
+        && /(?:submit|reserve|payment|publish)/i.test(pathname)) writes.push(pathname);
+  });
+  await openApp(page);
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker?.controller));
+  await page.evaluate(() => { location.hash = "#/product/MP-0008"; });
+  const add = page.locator('[data-gs-action="cart-add-reference"]');
+  await add.click();
+  await add.click();
+  await page.evaluate(() => { location.hash = "#/workspace/customer/cart"; });
+  const cart = page.getByTestId("customer-cart");
+  const line = cart.locator('[data-cart-line][data-product-id="MP-0008"]');
+  await expect(line.locator("[data-cart-quantity]")).toHaveText("2");
+  await page.locator('[data-gs-action="cart-review-open"]').click();
+  const review = page.getByTestId("demo-order-review");
+  const check = async () => {
+    await expect(line.locator("[data-cart-quantity]")).toHaveText("2");
+    await expect(review).toContainText("NOT SUBMITTED");
+    await expect(review).toContainText("NOT VERIFIED");
+    await expect(review.locator("button:disabled")).toBeDisabled();
+  };
+  try {
+    await page.context().setOffline(true);
+    await page.reload({waitUntil:"domcontentloaded"});
+    await check();
+  } finally {
+    await page.context().setOffline(false);
+  }
+  await page.reload({waitUntil:"domcontentloaded"});
+  await check();
+  expect(writes).toEqual([]);
 });
 
 test("slow first-load network keeps navigation and a clear loading state visible", async ({ browser }, testInfo) => {

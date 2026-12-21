@@ -2208,3 +2208,13 @@ Desktop and mobile-emulated Chromium exercised the source app at `9c172c3` with 
 ### Rule #29 collective demand and individual consent
 
 The Phase 2 contract suite on disposable PostgreSQL 17.12 used one test centre and two farmers with demands for two and three units. A fixture-designated verified supplier wrote one five-unit quote, and an unverified actor was denied. Farmers saw and accepted only their own total and pickup. The first acceptance did not accept for the second farmer. A price-only revision and a later pickup-time-only revision each cleared current acceptance while preserving the audit records. Stale revisions and mismatched displayed terms were rejected. Retrying acceptance did not create another consent. The fixture uses no commerce or outbound services. The group workflow still needs integration into the Gaon Saathi app and hosted acceptance with eligible suppliers.
+
+### Rule #29 Gaon Saathi centre and farmer screens
+
+The existing Centre Tasks and customer Support routes now show an isolated collective quote flow. An assigned operator records one supplier's written reference for two different already-consented supplies drafts on the same centre approval. Each farmer sees only their quantity, total, centre, pickup time and validity. New revisions supersede previous acceptance. Expiry makes even previously accepted terms inactive. The hosted UI feature is off by default and requires the matching Preview SHA and a dedicated Gaon backend.
+
+Desktop and mobile-emulated Chromium verified the Hindi workflow using loopback responses. Disposable PostgreSQL independently verified the real RPCs: operator and farmer scope, exact replay, changed terms, expiry, and unchanged counts for orders, reservations, payments, capture journal and outbox. The loopback PostgREST check covers per-farmer projections and denies anonymous access, cross-farmer confirmation and expired terms. Hosted acceptance and supplier operations remain open.
+
+### Rule #05 reference draft after reconnection
+
+Desktop and mobile-emulated Chromium took the reference cart offline, reloaded it, restored network access and reloaded again. Quantity remained two. The review continued to show the unverified, unsubmitted state, the action stayed disabled, and the browser made no automatic commerce mutation request. This covers the reference-draft path. Hosted stock and price rechecks and recovery after an interrupted payment remain open.

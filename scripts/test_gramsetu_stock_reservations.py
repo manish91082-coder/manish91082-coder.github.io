@@ -1923,6 +1923,99 @@ def exercise_gaon_saathi_consented_draft(db, connect):
     print("PASS: authenticated operator and customer separation; approved draft review; changed policy denied; one consent on replay")
 
 
+def exercise_collective_gaon_quotes(db, connect):
+    approval, district, policy, operator = db.execute("""
+        SELECT approval.id,approval.lgd_district_code,approval.policy_version,member.user_id
+        FROM marketplace.gaon_saathi_request_approvals approval
+        JOIN marketplace.gaon_saathi_operator_site_assignments assignment
+          ON assignment.site_location_id=approval.site_location_id AND assignment.revoked_at IS NULL
+        JOIN marketplace.organisation_members member ON member.id=assignment.organisation_member_id
+        WHERE approval.item_code='school-notebooks' AND approval.approval_status='VERIFIED'
+        LIMIT 1
+    """).fetchone()
+    supplier, = db.execute("""
+        SELECT organisation_id FROM marketplace.seller_profiles WHERE verification_status='VERIFIED' LIMIT 1
+    """).fetchone()
+    actors = [uuid4(), uuid4(), uuid4()]
+    draft_a, draft_b = sorted([uuid4(), uuid4()])
+    for actor in actors:
+        db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s)', (actor,))
+
+    commerce = ("orders", "stock_reservations", "payments", "sandbox_capture_journal", "outbox_events")
+
+    def counts():
+        return tuple(db.execute(sql.SQL("SELECT count(*) FROM marketplace.{}").format(sql.Identifier(table)))
+                     .fetchone()[0] for table in commerce)
+
+    def auth(connection, actor):
+        connection.execute("SET ROLE authenticated")
+        connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(actor),))
+
+    def shown(connection):
+        return connection.execute("SELECT * FROM marketplace.list_my_gaon_collective_quotes()").fetchall()
+
+    def accept_args(row):
+        return row[0], row[1], row[4], row[5], row[6]
+
+    write = "SELECT marketplace.write_gaon_collective_quote(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)"
+    accept = "SELECT marketplace.accept_my_gaon_collective_quote(%s,%s,%s,%s,%s)"
+    before = counts()
+    with (connect(autocommit=True) as a, connect(autocommit=True) as b,
+          connect(autocommit=True) as centre, connect(autocommit=True) as outsider):
+        for connection, actor in zip((a,b,centre,outsider), (*actors[:2],operator,actors[2])):
+            auth(connection,actor)
+        for farmer, draft, quantity in ((a,draft_a,2),(b,draft_b,3)):
+            farmer.execute("SELECT marketplace.start_my_gaon_saathi_draft(%s,%s,%s,'supplies','school-notebooks')",
+                           (draft,approval,district))
+            centre.execute("SELECT marketplace.prepare_gaon_saathi_draft(%s,%s)", (draft,quantity))
+            farmer.execute("SELECT marketplace.consent_to_my_gaon_saathi_draft(%s,%s,%s,%s,true)",
+                           (draft,quantity,policy,"GRAMSETU-GAON-SAATHI-DRAFT-PRIVACY-1.0"))
+        inputs, = centre.execute("SELECT marketplace.list_gaon_collective_centre_inputs()").fetchone()
+        assert {str(draft_a), str(draft_b)} <= {row["id"] for row in inputs["drafts"]}
+        assert str(supplier) in {row["id"] for row in inputs["suppliers"]}
+        assert outsider.execute("SELECT marketplace.list_gaon_collective_centre_inputs()").fetchone()[0]["drafts"] == []
+        now = datetime.now(timezone.utc)
+        pickup = now + timedelta(days=1)
+        valid = now + timedelta(hours=1)
+        args = (draft_a,draft_b,None,supplier,"Synthetic written offer",2000,3000,pickup,
+                pickup + timedelta(hours=1),valid)
+        assert_rejected(outsider,write,args,"42501","gaon_collective_unavailable")
+        first, = centre.execute(write,args).fetchone()
+        assert shown(outsider) == []
+        row_a, = shown(a)
+        row_b, = shown(b)
+        assert row_a[1:9] == (draft_a,"school-notebooks",2,2000,pickup,valid,1,"OFFERED")
+        assert row_b[1:9] == (draft_b,"school-notebooks",3,3000,pickup + timedelta(hours=1),valid,1,"OFFERED")
+        assert row_a[-1] == row_b[-1] and row_a[-1]
+        assert_rejected(a,accept,accept_args(row_b),"42501","gaon_collective_unavailable")
+        assert a.execute(accept,accept_args(row_a)).fetchone() == (first,)
+        assert a.execute(accept,accept_args(row_a)).fetchone() == (first,)
+        assert shown(a)[0][-2] == "ACCEPTED" and shown(b)[0][-2] == "OFFERED"
+        assert b.execute(accept,accept_args(row_b)).fetchone() == (first,)
+        price_change = (draft_a,draft_b,first,supplier,"Synthetic revised price",2300,*args[6:])
+        second, = centre.execute(write,price_change).fetchone()
+        assert shown(a)[0][-2] == shown(b)[0][-2] == "OFFERED"
+        assert_rejected(a,accept,accept_args(row_a),"22023","gaon_collective_terms_changed")
+        assert_rejected(centre,write,price_change,"22023","gaon_collective_terms_changed")
+        a.execute(accept,accept_args(shown(a)[0]))
+        new_pickup = pickup + timedelta(minutes=30)
+        short_valid = datetime.now(timezone.utc) + timedelta(seconds=2)
+        third_args = (draft_a,draft_b,second,supplier,"Synthetic revised pickup",2300,3000,
+                      new_pickup,args[8],short_valid)
+        third, = centre.execute(write,third_args).fetchone()
+        assert shown(a)[0][-2] == "OFFERED"
+        reviewed = accept_args(shown(a)[0])
+        assert a.execute(accept,reviewed).fetchone() == (third,)
+        db.execute("SELECT pg_sleep(2.1)")
+        assert shown(a)[0][-2] == shown(b)[0][-2] == "EXPIRED"
+        assert_rejected(a,accept,reviewed,"22023","gaon_collective_terms_changed")
+        assert_rejected(b,accept,accept_args(shown(b)[0]),"22023","gaon_collective_terms_changed")
+        assert_rejected(a,"SELECT * FROM marketplace.gaon_collective_quotes",(),"42501")
+    assert counts() == before
+    assert db.execute("SELECT count(*) FROM marketplace.gaon_collective_acceptances").fetchone() == (4,)
+    print("PASS #29 RPC: consented centre drafts, scoped terms and replay, revision and expiry, zero commerce/outbox writes")
+
+
 def exercise_support_triage(db, connect):
     triage = "SELECT * FROM marketplace.record_support_triage_action(%s,%s,%s,%s,%s,%s)"
     queue = "SELECT * FROM marketplace.support_triage_queue(%s)"
@@ -5139,6 +5232,8 @@ def main():
         exercise_gaon_saathi_eligibility(db)
         db.execute((DB_FILES / "proposed" / "0026_gaon_saathi_consented_draft.sql").read_text(encoding="utf-8"))
         exercise_gaon_saathi_consented_draft(db, connect)
+        db.execute((DB_FILES / "proposed" / "0118_gaon_saathi_collective_quotes.sql").read_text(encoding="utf-8"))
+        exercise_collective_gaon_quotes(db, connect)
         db.execute((DB_FILES / "proposed" / "0027_support_ticket_triage.sql").read_text(encoding="utf-8"))
         exercise_support_triage(db, connect)
         db.execute((DB_FILES / "proposed" / "0028_support_notification_dry_run.sql").read_text(encoding="utf-8"))
