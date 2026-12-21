@@ -1,5 +1,5 @@
 {
-  "buildCommand": "GRAMSETU_CITY_TESTER_RETURNS=true GRAMSETU_HOSTED_P0_AUTH_URL=https://ep-orange-bonus-bir238oz.neonauth.c-5.ap-southeast-1.aws.neon.tech/gramsetu_stock_test_92a4ce0738fd/auth GRAMSETU_HOSTED_P0_DATA_API_URL=https://ep-orange-bonus-bir238oz.apirest.c-5.ap-southeast-1.aws.neon.tech/gramsetu_stock_test_92a4ce0738fd/rest/v1 node scripts/package-gramsetu-city-tester.mjs",
+  "buildCommand": "GRAMSETU_CITY_TESTER_RETURNS=true node scripts/package-gramsetu-city-tester.mjs",
   "outputDirectory": ".gramsetu-city-tester",
   "headers": [
     {
