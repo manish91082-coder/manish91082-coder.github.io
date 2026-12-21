@@ -1710,6 +1710,7 @@ test("catalogue images are precached and remain available offline outside the ma
       catalogueUrl:new URL("./catalogue-v0.5.json",location.href).href
     };
   }, cacheName);
+  expect(await page.evaluate(async () => (await navigator.serviceWorker.ready).updateViaCache)).toBe("none");
   expect(audit.total).toBeGreaterThan(0);
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
   const reviewCacheCheck=await page.evaluate(async cacheName=>{
@@ -1729,22 +1730,15 @@ test("catalogue images are precached and remain available offline outside the ma
      const cache=await caches.open(cacheName);
      const missing=[];
      for(const url of urls)if(!await cache.match(url))missing.push(url);
-     return {total:urls.length,missing};
+     return {total:urls.length,missing,featured:records.filter(record=>record.image_kind==="AI_CONCEPT").map(record=>record.image.url),
+       exact:records.filter(record=>record.image_kind==="EXACT_SKU_PHOTO_PREVIEW").length};
    }, cacheName);
-   expect(productImageCacheCheck.total).toBe(66);
+   expect(productImageCacheCheck.exact).toBe(66);
+   expect(productImageCacheCheck.featured.length).toBeGreaterThanOrEqual(6);
+   expect(productImageCacheCheck.total).toBe(productImageCacheCheck.exact + productImageCacheCheck.featured.length);
    expect(productImageCacheCheck.missing).toEqual([]);
-   const mediaCacheCheck=await page.evaluate(async cacheName=>{
-    const manifest=await fetch("./product-media-manifest-v1.json",{cache:"no-store"}).then(response=>response.json());
-    const records=(manifest.records||[]).filter(record=>record.image&&record.image.url);
-    const cache=await caches.open(cacheName);
-    const missing=[];
-    for(const record of records)if(!await cache.match(record.image.url))missing.push(record.product_id);
-    return {total:records.length,missing,first:records[0]||null};
-  }, cacheName);
-  expect(mediaCacheCheck.total).toBe(1);
-  expect(mediaCacheCheck.missing).toEqual([]);
   await page.context().setOffline(true);
-  let offline, neonOffline;
+  let offline, featuredOffline;
   try {
     offline=await page.evaluate(async urls=>{
       const results=await Promise.all(urls.map(async url=>{
@@ -1753,16 +1747,16 @@ test("catalogue images are precached and remain available offline outside the ma
       }));
       return results;
     },[audit.probe,audit.catalogueUrl]);
-    neonOffline=await page.evaluate(async url=>{
+    featuredOffline=await page.evaluate(async urls=>Promise.all(urls.map(async url=>{
       const image=new Image(); image.src=url;
-      try{await image.decode();return {ok:image.naturalWidth===720&&image.naturalHeight===540,width:image.naturalWidth,height:image.naturalHeight};}
-      catch(error){return {ok:false,error:String(error)};}
-    },mediaCacheCheck.first.image.url);
+      try{await image.decode();return {url,ok:image.naturalWidth===720&&image.naturalHeight===540};}
+      catch(error){return {url,ok:false,error:String(error)};}
+    })),productImageCacheCheck.featured);
   } finally {
     await page.context().setOffline(false);
   }
   expect(offline.every(result=>result.ok), "catalogue image and latest cached catalogue must remain available offline: "+JSON.stringify(offline)).toBe(true);
-  expect(neonOffline.ok,"Neon concept image must decode from service-worker cache offline: "+JSON.stringify(neonOffline)).toBe(true);
+  expect(featuredOffline.filter(image=>!image.ok),"Featured concept images must decode offline").toEqual([]);
 });
 
 test("all five public registration journeys use mobile-readable inputs and 44px choice targets", async ({ page }, testInfo) => {
@@ -4283,9 +4277,12 @@ test("product detail exposes honest source provenance and its catalogue image", 
   await expect(panel).toContainText("उपलब्ध");
   await expect(panel).toContainText("कैटलॉग दृश्य संदर्भ");
   const productFrame = page.locator(".product-detail-art");
-  await expect(productFrame).toHaveClass(/gs-product-image-pending/);
-  await expect(productFrame.locator("img.gs-product-photo")).toHaveCount(0);
-  await expect(productFrame.locator("xpath=following-sibling::*[1]")).toContainText("सही तस्वीर");
+  await expect(productFrame).toHaveAttribute("data-image-kind", "AI_CONCEPT");
+  const productImage = productFrame.locator("img.gs-product-photo");
+  await expect(productImage).toHaveAttribute("data-image-source-sku", "MP-0001");
+  await expect(productImage).toHaveAttribute("src", "./product-images/MP-0001-concept.webp");
+  await expect(productFrame.locator("xpath=following-sibling::*[1]")).toContainText("AI-निर्मित अवधारणा");
+  await expect(page.locator(".description-evidence-panel")).toContainText("स्रोत-आधारित संदर्भ उपलब्ध");
   await expect(panel).toContainText("GI दावा");
   await expect(panel.locator('a[href="https://invest.mp.gov.in/export-promotion/"]')).toHaveCount(1);
   await expect(panel.locator('a[href="https://invest.mp.gov.in/export-promotion/"]')).toHaveAttribute("rel", "noopener noreferrer");
@@ -5392,7 +5389,18 @@ test("Producer product-family draft and Seller review share one stable catalogue
   await expect(page.locator('[data-testid="shared-product-draft-summary"]')).toContainText(draftId);
 
   // A Producer edit after Seller review invalidates the Seller disposition and rewinds Operations.
-  await producerEditor.locator("#gs-producer-draft-specifications").fill("Updated proposed grade and handling specification; review must be repeated.");
+  const revisedSpecifications = "Updated proposed grade and handling specification; review must be repeated.";
+  const specifications = producerEditor.locator("#gs-producer-draft-specifications");
+  await specifications.fill(revisedSpecifications);
+  await page.evaluate(async () => {
+    const catalogue = await fetch("./catalogue-v0.5.json").then(response => response.json());
+    const editor = document.querySelector('[data-testid="producer-shared-draft-editor"]');
+    document.dispatchEvent(new CustomEvent("gramsetu:catalogue-ready", {detail:{catalogue}}));
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    if (editor.isConnected) throw new Error("Expected catalogue hydration to rebuild the editor.");
+  });
+  await expect(specifications).toHaveValue(revisedSpecifications);
+  await expect(specifications).toBeFocused();
   await producerEditor.locator('[data-gs-action="ws-shared-draft-save"]').click();
   await expect.poll(async () => page.evaluate(() => {
     const journey = JSON.parse(sessionStorage.getItem("gramsetu.cross-role-demo-journey.v1") || "null");

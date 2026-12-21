@@ -449,3 +449,19 @@ Latest tested application head `c276ce059918eeab1673abce6067f5f25b2aabed`; PR #4
 ## 2026-12-17 backend behavioural test checkpoint
 
 Neon development branch `br-fancy-credit-bitdm3xt` passed a rollback-only synthetic registration test: RPC submission, idempotency replay, applicant read isolation, verifier access to intake/review events, append-only review event enforcement, direct-write denial and anonymous-read denial. All temporary test identities, role assignments, intake, event and audit rows were rolled back and independently counted as zero. This does not complete genuine Neon Auth email OTP; an authorised QA mailbox and real browser session remain required. Keep production disabled.
+
+## Current protected Marketplace rollout
+
+The historical active-grid metrics above describe the specialist gallery. The current Marketplace storefront uses the exact-ID image manifest and has 1,196 products plus one service reference outside the product count. This checkpoint contains 66 exact-product photo previews, 10 separate SKU-bound AI concepts and 1,120 products awaiting any image. It still needs 1,130 exact-product photographs. The 66 preview photos require separate commercial-rights review. The Hindi catalogue has 59 source-backed descriptions, 1,135 pending research and two under review. Source-backed descriptions identify the documented product reference. Seller, batch, price and stock verification remain separate.
+
+### Repeatable batches
+
+1. Run the local planner against the exact reviewed commit. The file is an offline review queue and stays outside Git.
+   ```sh
+   python -B scripts/gramsetu_plan_image_coverage.py --commit HEAD --output /workspace/work/gramsetu-image-coverage-next.json
+   ```
+2. In parallel, prepare form rules for unresolved SKUs, look for source evidence for the form-ready cohort, obtain commercial evidence for existing exact previews, and verify Hindi descriptions against official or manufacturer sources. Each workstream can prepare separate rows while the release owner updates the manifests from one reviewed batch.
+3. Prioritize initial storefront cards and real MVP stock before the wider catalogue. Keep each discovery cohort at up to ten unique SKUs, pinned to the exact current main preflight and required source credentials. Preserve the existing specialist retry pause.
+4. For each new photo, record the original URL or owner-approved file, photo rights, source SKU, product form and visual-review evidence. Exclude overlays, brands and uncertain or wrong product forms. Run the existing multipass OCR and WebP normalization. No category or cross-SKU fallback.
+5. When no verified reusable photograph is available, a distinct SKU-bound AI illustration may appear as a clearly identified concept in allowed protected QA. Keep concept coverage out of photo and commercial approval counts.
+6. Verify the resulting protected deployment SHA, exact SKU links, Hindi sources, unbroken desktop/mobile images and offline cache checks. The same hostname revalidates its catalogue when reopened or reloaded. A new Vercel deployment has its own immutable URL and cache. Leave a working page open until a safe reload rather than forcing a refresh during checkout.

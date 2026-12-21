@@ -1371,7 +1371,7 @@ import { isBackendStagingEnabled, isHostedMarketplaceEnabled, listMyRegistration
       var p = selectedDraft.product_family || {};
       var e = selectedDraft.producer_evidence_references || {};
       editor =
-        '<section class="gs-shared-draft-editor" data-testid="producer-shared-draft-editor" data-draft-id="' + esc(selectedDraft.id) + '">' +
+        '<section class="gs-shared-draft-editor" data-testid="producer-shared-draft-editor" data-draft-id="' + esc(selectedDraft.id) + '" data-draft-revision="' + esc(selectedDraft.producer_revision || 0) + '">' +
           '<div class="gs-shared-draft-heading"><div><p class="gs-kicker">PRODUCER · SESSION DRAFT</p><h4>' + esc(selectedDraft.id) + '</h4><small>Source reference: ' + esc(selectedDraft.source_reference.product_id) + ' · ' + esc(selectedDraft.source_reference.name) + '</small></div>' + chip(selectedDraft.producer_draft_status || "DRAFT_INCOMPLETE_PREVIEW", "warn") + '</div>' +
           '<p class="gs-form-note">Catalogue reference केवल discovery/source context है। यह producer ownership, maker identity, product origin या exact sellable SKU प्रमाणित नहीं करता।</p>' +
           '<div class="gs-form-grid">' +
@@ -3010,6 +3010,8 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var content = document.querySelector(".workspace-content");
     if (!content) return;
     var existing = document.getElementById("gs-workspace-experience");
+    var existingProducerEditor = existing?.querySelector('[data-testid="producer-shared-draft-editor"]');
+    var focusedProducerField = existingProducerEditor?.contains(document.activeElement) ? document.activeElement.id : "";
     var existingAssistedRequest = existing && existing.querySelector("[data-gs-assisted-request]");
     var existingCollectiveQuotes = existing && existing.querySelector("[data-gaon-collective-quotes]");
     var existingGaonLifecycleFixture = existing && existing.querySelector("[data-gs-gaon-lifecycle-fixture]");
@@ -3123,7 +3125,20 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var preserveListing = listingFixture &&
       existingListingFixture?.dataset.gsListingQueueFixture === listingFixture.dataset.gsListingQueueFixture;
     if (preserveListing) listingFixture.replaceWith(existingListingFixture);
+    var producerEditor = host.querySelector('[data-testid="producer-shared-draft-editor"]');
+    if (existingProducerEditor && producerEditor?.dataset.draftId === existingProducerEditor.dataset.draftId
+      && producerEditor.dataset.draftRevision === existingProducerEditor.dataset.draftRevision) {
+      // Catalogue hydration can rerender this workspace while the user is editing.
+      // Carry the inputs only while the committed draft and its revision are identical.
+      for (var field of producerEditor.querySelectorAll("input[id], textarea[id], select[id]")) {
+        var previous = existingProducerEditor.querySelector("#" + field.id);
+        if (previous) field.value = previous.value;
+      }
+    } else {
+      focusedProducerField = "";
+    }
     content.appendChild(host);
+    if (focusedProducerField) producerEditor.querySelector("#" + focusedProducerField)?.focus({preventScroll:true});
     if (existing?.dataset.gsRole === role && existing.dataset.gsTab === sub) {
       existing.querySelectorAll("[data-p0-intake-queue], [data-p0-role-intake]").forEach(panel => host.append(panel));
     }

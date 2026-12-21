@@ -1,4 +1,4 @@
-const CACHE="gramsetu-ui-v22-catalogue-evidence-2";
+const CACHE="gramsetu-ui-v22-catalogue-evidence-3";
 const CORE=["./","./index.html","./styles.css","./experience.css","./app.js","./local-hindi-speech.js","./experience.js","./backend.js","./assisted-request.js","./assisted-intake-fixture.js","./repair-quote-fixture.js","./rental-fixture.js","./assisted-checkout-fixture.js","./assisted-sandbox-order-fixture.js","./gaon-lifecycle-fixture.js","./gaon-supplies-transport.js","./gaon-collective-quotes.js","./gaon-pickup-waitlist.js","./gaon-walkin-fixture.js","./franchise-pickup-fixture.js","./franchise-orders-fixture.js","./p0-test-documents.js","./p0-city-catalogue.js","./p0-pickup-transport.js","./p0-split-pickup.js","./p0-offer-preview.js","./p0-offer-funding.js","./p0-campaign-calendar.js","./p0-offer-hub.js","./p0-box-suggestions.js","./p0-role-intake.js","./p0-intake-queue.js","./pickup-window-review.js","./franchise-return-work-fixture.js","./pickup-finance-fixture.js","./cod-shift-fixture.js","./pickup-operations-fixture.js","./fixture-api.js","./demand-signals-fixture.js","./workspace-suggestions-fixture.js","./pilot-pickup-fixture.js","./customer-data-request-fixture.js","./pickup-notice-fixture.js","./local-discovery-fixture.js","./support-triage-fixture.js","./return-custody-fixture.js","./transfer-reconciliation-fixture.js","./listing-queue-fixture.js","./wholesale-rfq-fixture.js","./registrations.js","./registration-payload.schema.json","./catalogue-v0.5.json","./mp-administrative-master-v1.json","./image-review-manifest.json","./legacy-hosted-image-manifest.json","./catalogue-image-index-v1.json","./v26-image-candidates.json","./product-media-manifest-v1.json","./product-image-manifest-v2.json","./manifest.webmanifest","./icon.svg"];
 
 async function cacheCatalogueImages(cache){
@@ -26,11 +26,22 @@ async function cacheCatalogueImages(cache){
       }catch(error){}
     });
   }
+  const productManifestResponse=await cache.match("./product-image-manifest-v2.json");
+  const productManifest=productManifestResponse&&productManifestResponse.ok
+    ? await productManifestResponse.json() : null;
+  const mirroredOrigins=new Set();
+  for(const record of productManifest?.records||[]){
+    const image=record?.image;
+    if(!image?.repository_path||!image.source_url||!image.url)continue;
+    try{
+      if(new URL(image.url,self.location.href).origin===self.location.origin)mirroredOrigins.add(image.source_url);
+    }catch(error){}
+  }
   const mediaResponse=await cache.match("./product-media-manifest-v1.json");
   if(mediaResponse&&mediaResponse.ok){
     const media=await mediaResponse.json();
     (media.records||[]).forEach(record=>{
-      if(!record||!record.image||!record.image.url)return;
+      if(!record?.image?.url||mirroredOrigins.has(record.image.url))return;
       try{
         const url=new URL(record.image.url,self.location.href);
         // Same-origin images are safe to cache on HTTPS Pages and the local HTTP test mirror.
@@ -39,9 +50,7 @@ async function cacheCatalogueImages(cache){
       }catch(error){}
     });
   }
-  const productManifestResponse=await cache.match("./product-image-manifest-v2.json");
-  if(productManifestResponse&&productManifestResponse.ok){
-    const productManifest=await productManifestResponse.json();
+  if(productManifest){
     (productManifest.records||[]).forEach(record=>{
       if(!record||!record.image||!record.image.url)return;
       try{
