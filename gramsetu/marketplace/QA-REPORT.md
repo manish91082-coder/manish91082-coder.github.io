@@ -1,10 +1,18 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Offer funding approval and audit
+
+Rule #77 has a [disposable contribution contract](db/proposed/0106_p0_offer_funding.sql). A GramSetu-only test offer attributes the full discount to GramSetu. A seller-funded share requires an explicit approval by the offer seller's active owner or admin for the current exact offer terms. The remaining discount is attributed to GramSetu. Material changes and offer withdrawal advance the funding revision. Revocation keeps the original approval record with the revocation actor and time. Finance can inspect the split and approval status. The checkout preview shows both shares and uses the same existing quote eligibility and explicit buyer review. There are no new settlement entries, stock holds, payments, orders or sends from this contract.
+
+Restored tests cover lack of consent, Finance and buyer approval denial, exact approval replay, changed or reverted terms, and revoked approval. Browser QA covers the seller billing panel and Finance read-only reload on the same synthetic offer. Approved commercial rates, actual debits, budget and ledger integration, and hosted acceptance remain open.
+
 ### Reviewed pickup box suggestions
 
 Rule #82 has a loopback-only `#/box-suggestions` fixture. Its [read-only proposal](db/proposed/0105_p0_suggested_boxes.sql) checks the enrolled buyer, exact pilot PIN, reviewed independent-brand candidates, current city site, available quantity, published price, approved pack specification and staffed pickup slot. It can return the least expensive option, a distinct reviewed local speciality and a different option with an early pickup. The result is capped at three distinct SKUs. Each box is one SKU with an editable pack count. The screen shows current totals, exact quantities, safety labels, known allergens and pickup times and reads them with an available on-device Hindi voice. It uses the regular quote totals. No new discounts, reservations or orders result from a suggestion.
 
 Restored PostgREST checks quantity and PIN bounds, buyer enrollment, insufficient stock, fewer than three valid choices, exclusion of a candidate without independent-brand review and unchanged order, payment and outbox counts. Restored Chromium checks the displayed warnings and totals, simulated local Hindi speech output, quantity changes, stale terms, an explicit bag update, reload and the existing checkout prefill. Multi-SKU boxes, reviewed alternatives within a box, legal brand review for actual stock, a real Hindi voice device and hosted acceptance remain open.
+
+Commit `8e11c1aded33d158f1132add0778b8ec9e752f56` passed [Database QA including the box tests](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50702844328), [Browser QA with 328 Chromium and 6 WebKit passes](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50702844270) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50702844255).
 
 ### Current-context catalogue references
 

@@ -9,6 +9,9 @@ function validOffer(offer, base, quantity) {
     Number.isSafeInteger(offer.minimum_quantity) && offer.minimum_quantity > 0 &&
     offer.minimum_quantity <= quantity && Number.isSafeInteger(offer.discount_minor) &&
     offer.discount_minor > 0 && offer.payable_minor === base-offer.discount_minor &&
+    Number.isSafeInteger(offer.funding_revision) && offer.funding_revision>0 &&
+    [offer.gramsetu_contribution_minor,offer.seller_contribution_minor].every(amount=>Number.isSafeInteger(amount) && amount>=0) &&
+    offer.discount_minor===offer.gramsetu_contribution_minor+offer.seller_contribution_minor &&
     offer.payable_minor > 0 && offer.combinable === false && Number.isFinite(Date.parse(offer.valid_until));
 }
 
@@ -53,7 +56,7 @@ export function mountP0OfferPreview(panel, rpc, run, setSelection) {
       const title = document.createElement("h5");
       title.textContent = offer.title;
       const terms = document.createElement("p");
-      terms.textContent = `छूट ${formatMinor(offer.discount_minor)} · कम-से-कम ${offer.minimum_quantity} बिक्री इकाई · अकेले लागू · ${deadline.format(new Date(offer.valid_until))} तक`;
+      terms.textContent = `छूट ${formatMinor(offer.discount_minor)} · GramSetu का हिस्सा ${formatMinor(offer.gramsetu_contribution_minor)} · विक्रेता का हिस्सा ${formatMinor(offer.seller_contribution_minor)} · कम-से-कम ${offer.minimum_quantity} बिक्री इकाई · अकेले लागू · ${deadline.format(new Date(offer.valid_until))} तक`;
       const total = document.createElement("p");
       total.textContent = `ऑफ़र के बाद कुल देय ${formatMinor(offer.payable_minor)}` +
         (offer.payable_minor === lowest ? " · सबसे कम परीक्षण रकम" : "");

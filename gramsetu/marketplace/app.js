@@ -7,6 +7,7 @@ import { mountPilotPickupAvailability, pilotPickupEnabled, renderPilotPickupAvai
 import { mountOfferHub, offerHubEnabled, renderOfferHub } from "./p0-offer-hub.js";
 import { demandSignalsEnabled, mountDemandSignals, renderDemandSignals } from "./demand-signals-fixture.js";
 import { boxSuggestionsEnabled, mountBoxSuggestions, renderBoxSuggestions } from "./p0-box-suggestions.js";
+import { mountOfferFunding, offerFundingEnabled, renderOfferFunding } from "./p0-offer-funding.js";
 import { p0IntakeEnabled, renderP0RoleIntake } from "./p0-role-intake.js";
 import { readP0Bag, renderP0CityCatalogue } from "./p0-city-catalogue.js";
 const $ = id => document.getElementById(id);
@@ -580,6 +581,10 @@ function render(){
  }
  if(offerHubEnabled())mountOfferHub(root.querySelector("[data-offer-hub]"));
  if(p==="/box-suggestions")mountBoxSuggestions(root.querySelector("[data-p0-boxes]"));
+ if(offerFundingEnabled(p)) {
+  $("app-main").insertAdjacentHTML("beforeend",renderOfferFunding(p==="/workspace/seller/billing"));
+  mountOfferFunding(root.querySelector("[data-offer-funding]"));
+ }
  if(demandSignalsEnabled(p)) {
   $("app-main").insertAdjacentHTML("beforeend",renderDemandSignals());
   mountDemandSignals(root.querySelector("[data-demand-signals]"));
@@ -689,7 +694,7 @@ function init(){
   stopPageSpeech();
   if($("voice-transcript"))$("voice-transcript").textContent="";
   const path=route().path;
-  if(["/notification-privacy","/my-data-requests","/box-suggestions"].includes(path) || demandSignalsEnabled(path) ||
+  if(["/notification-privacy","/my-data-requests","/box-suggestions"].includes(path) || demandSignalsEnabled(path) || offerFundingEnabled(path) ||
      (offerHubEnabled() && ["/offers","/workspace/customer","/workspace/customer/overview"].includes(path)))render();
  });
  window.addEventListener("pagehide",stopPageSpeech);

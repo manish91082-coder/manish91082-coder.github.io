@@ -5200,6 +5200,7 @@ def main():
         db.execute((DB_FILES / "proposed" / "0103_p0_offer_hub.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0104_ops_unmet_demand.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0105_p0_suggested_boxes.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0106_p0_offer_funding.sql").read_text(encoding="utf-8"))
         exercise_submitted_gaon_saathi_order_journey(db, connect)
         exercise_franchise_quote(db, connect)
         exercise_franchise_pickup_submission(db, connect)

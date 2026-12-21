@@ -2329,6 +2329,7 @@ def exercise_franchise_p0_offer_review(db,rpc,handoff,slot,offer_buyer,unenrolle
     assert [offer["discount_minor"] for offer in result["offers"]] == [250,125]
     for item in result["offers"]:
         assert item["payable_minor"] == result["base_total_minor"]-item["discount_minor"]
+        assert item["gramsetu_contribution_minor"] == item["discount_minor"] and item["seller_contribution_minor"] == 0
         assert item["combinable"] is False
     explicit = result["offers"][1]
     assert rpc(review,dict(args,p_selected_offer=explicit),offer_buyer)["selected"] == explicit
@@ -2347,6 +2348,67 @@ def exercise_franchise_p0_offer_review(db,rpc,handoff,slot,offer_buyer,unenrolle
         db.execute("UPDATE marketplace.franchise_p0_test_offers SET review_status='APPROVED' WHERE id=%s",(explicit["id"],))
     assert db.execute(counts).fetchone() == before
     print("PASS: eligible P0 offers require explicit selection, reject stale terms and leave order, payment and stock unchanged")
+
+
+def exercise_p0_offer_funding(db,rpc,secret,handoff,slot,seller_token,buyer_token,test_browser):
+    finance, = db.execute("SELECT user_id FROM marketplace.platform_roles WHERE platform_role='FINANCE' "
+                          "AND revoked_at IS NULL LIMIT 1").fetchone()
+    finance_token = access_token(finance,secret)
+    offer, = db.execute("""INSERT INTO marketplace.franchise_p0_test_offers
+        (handoff_id,slot_id,position,title,minimum_quantity,discount_minor,seller_contribution_minor,starts_at,ends_at,review_status)
+        VALUES (%s,%s,7,'परीक्षण साझा छूट',1,500,150,now()-interval '1 hour',now()+interval '1 hour','APPROVED') RETURNING id""",
+        (handoff,slot)).fetchone()
+    read = "read_franchise_p0_offer_funding"
+    set_funding = "set_my_franchise_p0_seller_funding"
+    review = "review_my_franchise_p0_offers"
+    lookup = {"p_offer_id":str(offer)}
+    quote_args = {"p_handoff_id":handoff,"p_slot_id":slot,"p_quantity":1}
+    quote = rpc("read_my_reviewed_franchise_pickup",quote_args,buyer_token)
+    args = dict(quote_args,p_reviewed_quote={k:float(v) if isinstance(v,Decimal) else v for k,v in quote.items()})
+    counts = """SELECT (SELECT count(*) FROM marketplace.orders),(SELECT count(*) FROM marketplace.payments),
+                       (SELECT count(*) FROM marketplace.stock_reservations),(SELECT count(*) FROM marketplace.outbox_events)"""
+    before = db.execute(counts).fetchone()
+    readback = rpc(read,lookup,finance_token)
+    terms = readback["terms"]
+    approval = dict(lookup,p_reviewed_terms=terms,p_approved=True)
+    assert readback["funding_status"] == "SELLER_CONSENT_REQUIRED"
+    assert terms["gramsetu_contribution_minor"] == 350 and terms["seller_contribution_minor"] == 150
+    assert rpc(read,lookup,expected_status=401)["code"] == "42501"
+    assert rpc(read,lookup,buyer_token,expected_status=403)["code"] == "42501"
+    for no_authority in (finance_token,buyer_token):
+        assert rpc(set_funding,approval,no_authority,expected_status=403)["code"] == "42501"
+    assert rpc(set_funding,dict(approval,p_approved=None),seller_token,expected_status=500)["message"] == "offer_funding_terms_changed"
+    assert str(offer) not in {item["id"] for item in rpc(review,args,buyer_token)["offers"]}
+    approved = rpc(set_funding,approval,seller_token)
+    assert approved["funding_status"] == "SELLER_APPROVED"
+    assert rpc(set_funding,approval,seller_token) == approved
+    selected, = [item for item in rpc(review,args,buyer_token)["offers"] if item["id"]==str(offer)]
+    assert selected["discount_minor"] == selected["gramsetu_contribution_minor"]+selected["seller_contribution_minor"]
+    assert rpc(review,dict(args,p_selected_offer=selected),buyer_token)["selected"] == selected
+
+    db.execute("UPDATE marketplace.franchise_p0_test_offers SET seller_contribution_minor=200 WHERE id=%s",(offer,))
+    assert rpc(set_funding,approval,seller_token,expected_status=500)["message"] == "offer_funding_terms_changed"
+    assert rpc(review,dict(args,p_selected_offer=selected),buyer_token,expected_status=500)["message"] == "franchise_p0_offer_changed"
+    new_terms = rpc(read,lookup,finance_token)["terms"]
+    assert new_terms["funding_revision"] == terms["funding_revision"]+1
+    assert new_terms["seller_contribution_minor"] == 200 and new_terms["gramsetu_contribution_minor"] == 300
+    if test_browser:
+        test_browser(str(offer),finance_token)
+    else:
+        rpc(set_funding,dict(lookup,p_reviewed_terms=new_terms,p_approved=True),seller_token)
+        rpc(set_funding,dict(lookup,p_reviewed_terms=new_terms,p_approved=False),seller_token)
+    assert rpc(read,lookup,finance_token)["funding_status"] == "SELLER_REVOKED"
+    assert rpc(set_funding,dict(lookup,p_reviewed_terms=new_terms,p_approved=True),seller_token,
+               expected_status=500)["message"] == "offer_funding_approval_revoked"
+    assert str(offer) not in {item["id"] for item in rpc(review,args,buyer_token)["offers"]}
+    db.execute("UPDATE marketplace.franchise_p0_test_offers SET seller_contribution_minor=150 WHERE id=%s",(offer,))
+    assert rpc(read,lookup,finance_token)["funding_status"] == "SELLER_CONSENT_REQUIRED"
+    assert rpc(set_funding,approval,seller_token,expected_status=500)["message"] == "offer_funding_terms_changed"
+    assert str(offer) not in {item["id"] for item in rpc(review,args,buyer_token)["offers"]}
+    assert db.execute("SELECT count(*), count(revoked_at) FROM marketplace.franchise_p0_offer_seller_approvals "
+                      "WHERE offer_id=%s",(offer,)).fetchone() == (2,1)
+    assert db.execute(counts).fetchone() == before
+    print("PASS: seller-only exact offer contribution, Finance split, stale and revoked denial, unchanged business records")
 
 
 def exercise_franchise_p0_offer_hub(db,rpc,lot,slot,offer_buyer,unenrolled_buyer,test_browser):
@@ -2733,6 +2795,8 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
         browser_pass("admin",reviewerToken=reviewer_token,intake=seller_document["intake_id"])
 
     exercise_franchise_p0_offer_review(db,rpc,handoff,slots[0],other_token,buyer_token)
+    exercise_p0_offer_funding(db,rpc,secret,handoff,slots[0],seller_token,other_token,
+        (lambda offer,finance: browser_pass("offer-funding",fundingOffer=offer,financeToken=finance)) if frontend else None)
     def offer_hub_browser():
         browser_pass("offer-hub",offerToken=other_token)
     exercise_franchise_p0_offer_hub(db,rpc,lot,slots[0],other_token,buyer_token,offer_hub_browser if frontend else None)

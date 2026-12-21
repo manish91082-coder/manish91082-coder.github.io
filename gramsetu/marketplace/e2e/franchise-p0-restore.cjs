@@ -41,6 +41,7 @@ async function open(context,view,token,allowed,actorId = fixture.buyerId) {
     fixture.phase === "offer-hub" ? "gs_offer_hub=fixture" :
     fixture.phase === "demand-signals" ? "gs_demand_signals=fixture" :
     fixture.phase === "suggested-boxes" ? "gs_p0_boxes=fixture&gs_p0_city=fixture&gs_franchise_pickup=fixture" :
+    fixture.phase === "offer-funding" ? "gs_offer_funding=fixture" :
       "gs_franchise_pickup=fixture&gs_p0_city=fixture&gs_offer_preview=fixture&gs_pickup_notice=fixture&gs_customer_data_requests=fixture";
   url.hash = view?.startsWith("/") ? view : view ? "/workspace/"+view : "/";
   await page.goto(url.href);
@@ -60,6 +61,35 @@ function orderCard(page) {
 }
 
 async function run(context) {
+  if (fixture.phase === "offer-funding") {
+    const read = "read_franchise_p0_offer_funding";
+    const set = "set_my_franchise_p0_seller_funding";
+    const seller = await open(context,"seller/billing",fixture.sellerToken,[read,set]);
+    const finance = await open(context,"ops/finance",fixture.financeToken,[read]);
+    async function funding(page) {
+      await page.waitForLoadState("networkidle");
+      const panel = page.getByRole("region",{name:"परीक्षण ऑफ़र की छूट का हिसाब"});
+      await panel.getByLabel("ऑफ़र का परीक्षण कोड").fill(fixture.fundingOffer);
+      await panel.getByRole("button",{name:"छूट का हिसाब देखें"}).press("Enter");
+      await expect(panel).toContainText("GramSetu का हिस्सा ₹3.00");
+      await expect(panel).toContainText("विक्रेता का हिस्सा ₹2.00");
+      return panel;
+    }
+    const review = await funding(seller);
+    await expect(review.getByRole("status")).toHaveText("विक्रेता की मंज़ूरी चाहिए");
+    await review.getByRole("button",{name:"इस ऑफ़र में अपना हिस्सा मंज़ूर करें"}).press("Enter");
+    await expect(review.getByRole("status")).toHaveText("विक्रेता की मंज़ूरी दर्ज है");
+    await finance.reload();
+    const audit = await funding(finance);
+    await expect(audit.getByRole("status")).toHaveText("विक्रेता की मंज़ूरी दर्ज है");
+    await expect(audit.getByRole("button",{name:/अपना हिस्सा मंज़ूर/})).toHaveCount(0);
+    await review.getByRole("button",{name:"इस ऑफ़र की मंज़ूरी वापस लें"}).click();
+    await expect(review.getByRole("status")).toHaveText("विक्रेता की मंज़ूरी वापस ली गई है");
+    await finance.reload();
+    await expect((await funding(finance)).getByRole("status")).toHaveText("विक्रेता की मंज़ूरी वापस ली गई है");
+    console.log("PASS: seller approves exact offer funding and Finance sees the split and revocation after reload");
+    return;
+  }
   if (fixture.phase === "suggested-boxes") {
     const rpcName = "list_my_franchise_p0_boxes";
     const page = await open(context,"/box-suggestions",fixture.offerToken,[rpcName,"read_my_franchise_p0_buyer"],fixture.boxBuyerId);

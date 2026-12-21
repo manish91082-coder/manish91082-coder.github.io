@@ -4,6 +4,10 @@ The v2.2 scope extends the specialist image and marketplace staging work into a 
 
 Reconciled baseline: draft [PR #47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) at `31e8070e4020a15d93f54d708ed1894b3b28f6c7`, main at `1839676b3c22fd730c07df63256f8748e64b4bed`. Exact-head [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874841) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874834) succeeded. [Vercel Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/7PndjpSXJVqKh9CTSkAKcs4WogCQ) was READY for that SHA. These checks establish the prior baseline. Subsequent changes require verification against the new build.
 
+### Offer funding approval and audit
+
+Rule #77 rehearses GramSetu-only discounts and discounts with a seller share. The seller's active owner or admin approves an exact offer revision, and Finance has a read-only view of both amounts and seller consent. A changed contribution or withdrawn approval removes the offer from buyer review. Commercial funding terms, approved settlements and hosted acceptance remain open. [Evidence](marketplace/QA-REPORT.md#offer-funding-approval-and-audit)
+
 ### Reviewed pickup box suggestions
 
 Rule #82 has a disposable city-pickup box page with up to three distinct reviewed single-SKU options. The customer changes the pack count, reads or listens to the exact pack, price, warnings and pickup window, and explicitly chooses a box after a fresh quote. The existing checkout still requires its own review. Multi-SKU boxes, actual-device voice and hosted acceptance remain open. [Evidence](marketplace/QA-REPORT.md#reviewed-pickup-box-suggestions)
