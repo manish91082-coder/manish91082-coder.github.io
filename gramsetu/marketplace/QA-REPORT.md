@@ -6,6 +6,10 @@ Rule #86 has [separate disposable read contracts](db/proposed/0108_scoped_worksp
 
 Restored PostgREST checks two sellers sharing a SKU, own-order counts, district isolation, no-slot and zero-capacity cases, demand isolation, access denial and loss of permissions. Restored Chromium checks account switching, denial across roles and Operations reload. Hosted scope mapping, real sales and settlement summaries, additional role policies and useful suggestion thresholds remain open.
 
+The first [Image QA run on `54ba25c`](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50710044269) stopped before normalization when an unrelated Microsoft APT source returned HTTP 403 on the Ubuntu runner. The OCR install now reads the runner's Ubuntu source list for its existing Tesseract packages.
+
+Commit `8c115c0553335c0fda31b72a8388996f3ea3cf72` passed [Image QA with staging images and manifest already current](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50710472798), [Database QA including the role-scoped suggestion regressions](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50710472811) and [Browser QA with 328 Chromium and 6 WebKit passes](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50710472806).
+
 ### Approved campaign calendar
 
 Rule #83 has an Operations-only test calendar for festival, weekend, monthly and annual clearance campaigns. The [disposable SQL proposal](db/proposed/0107_p0_campaign_calendar.sql) evaluates status at read time. An approved campaign must match the current offer's funding revision, have a budget balance for the full discount, use the eligible exact SKU batch at the reviewed pickup site, and meet the existing seller contribution rule. A campaign-managed offer with no plan is ineligible. Each buyer still needs a current pickup quote and offer review. The campaign end or an earlier batch or offer boundary controls the preview deadline.
