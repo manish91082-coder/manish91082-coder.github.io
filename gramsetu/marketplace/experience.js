@@ -17,13 +17,13 @@ import { listingQueueFixtureEnabled, mountListingQueueFixture } from "./listing-
 import { wholesaleRfqFixtureEnabled, mountWholesaleRfqFixture } from "./wholesale-rfq-fixture.js";
 import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministrativeMaster, initializeRegistrationDefaults,
   isRegistrationDraftMode, stagingDraftUserId, renderProductSpecificationsAssist } from "./registrations.js";
-import { isBackendStagingEnabled, isHostedP0Enabled, listMyRegistrationIntakes, listPublicDiscoveryCatalogue, listRegistrationReviewQueueStaging, reviewRegistrationStaging } from "./backend.js";
+import { isBackendStagingEnabled, isHostedMarketplaceEnabled, listMyRegistrationIntakes, listPublicDiscoveryCatalogue, listRegistrationReviewQueueStaging, reviewRegistrationStaging } from "./backend.js";
 
 (function () {
   "use strict";
 
   function legacyStagingEnabled() {
-    return isBackendStagingEnabled() && !isHostedP0Enabled();
+    return isBackendStagingEnabled() && !isHostedMarketplaceEnabled();
   }
 
   var root = document.getElementById("app-root");

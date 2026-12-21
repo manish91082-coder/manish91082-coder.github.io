@@ -1,6 +1,6 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.243",
+  "status_version": "0.5.244",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
     "active_milestone": "M8 synthetic read load baseline and rollback rehearsal; M7 authenticated operations pending; M6 staging acceptance pending; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
@@ -214,7 +214,11 @@
       "qa": "gramsetu/marketplace/QA-REPORT.md#gaon-saathi-account-scoped-workspace-roles",
       "hosted_migration_applied": false,
       "assisted_intake": "DISPOSABLE_ROLE_LOOKUP_WITH_RESTORED_REPAIR_AND_RENTAL_BROWSER",
-      "next": "Rehearse the complete supplies onboarding path before seeking separate hosted scope approval."
+      "supplies_order": "RESTORED_POSTGREST_MOBILE_BROWSER_CONSENT_RESERVATION_RELOAD",
+      "hosted_supplies_project": "dark-cherry-15265806",
+      "hosted_supplies_branch": "br-dark-frost-bi31w3yw",
+      "hosted_supplies_acceptance": false,
+      "next": "Verify supplies payment rehearsal, separate packing and counter handover, and buyer receipt on the exact isolated protected Preview."
     },
     "post_v22_phase_1": {
       "requirements_evidence": "gramsetu/marketplace/REQUIREMENTS-EVIDENCE.md",

@@ -12,6 +12,10 @@ The isolated Neon Free backend and protected Preview proved city pickup from buy
 
 A proposed sandbox RPC returns the signed-in account's Gaon Saathi workspace roles. Disposable PostgreSQL and restored PostgREST verify the same buyer cannot open seller or centre work. The existing Orders panel consumes that authorization in the local browser rehearsal. The next increment is to use the same account-scoped contract for assisted intake, then verify the two authenticated sides of the market-to-village journey on an approved hosted target. [Evidence](marketplace/QA-REPORT.md#gaon-saathi-account-scoped-workspace-roles)
 
+### Gaon Saathi supplies protected rehearsal
+
+The buyer can prepare a supplies request through the existing Hindi customer and operator surfaces, consent to the reviewed item, reopen the private order draft and confirm an eligible slot. Restored PostgREST and mobile Chromium verified one reservation, exact replay and order reload. The owner approved a separate Free synthetic backend for supplies only. Hosted tender, proof and receipt have exact-database guards. The existing city Preview and production boundary remain in place. [Evidence](marketplace/QA-REPORT.md#gaon-saathi-supplies-browser-acceptance)
+
 ### Ready-first pickup portions
 
 Rule #97 has a disposable city pickup plan whose ready and pending portions are reviewed separately. A customer confirms just one currently eligible part at its exact existing pack, slot and total. It then uses the standard P0 seller decision, stock hold and handover path while a pending part stays untouched. Hosted multi-parcel scheduling, shared fees and the village delivery direction remain open. [Evidence](marketplace/QA-REPORT.md#ready-first-pickup-portions)

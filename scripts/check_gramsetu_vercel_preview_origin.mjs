@@ -25,10 +25,10 @@ function build(overrides) {
 
 async function readGuard() {
   const moduleText = await readFile(backend);
-  const { isBackendStagingEnabled } = await import(`data:text/javascript;base64,${moduleText.toString("base64")}`);
-  return url => {
-    globalThis.window = { location: { href: url } };
-    return isBackendStagingEnabled();
+  const guards = await import(`data:text/javascript;base64,${moduleText.toString("base64")}`);
+  return (url, check = "isBackendStagingEnabled") => {
+    globalThis.window = { location: new URL(url) };
+    return guards[check]();
   };
 }
 
@@ -59,7 +59,36 @@ try {
   assert(!allow(`https://${hostname}/gramsetu/marketplace/`));
   assert(!allow(`https://${hostname}/?gs_backend=staging`));
   assert(!allow(`http://${hostname}${allowedRoute}`));
-  console.log("Verified exact Preview origin and staging route guards.");
+  await copyFile(source,backend);
+  const cityAuth = "https://ep-city.neonauth.c-5.ap-southeast-1.aws.neon.tech/gramsetu_stock_test_aaaaaaaaaaaa/auth";
+  const cityApi = "https://ep-city.apirest.c-5.ap-southeast-1.aws.neon.tech/gramsetu_stock_test_aaaaaaaaaaaa/rest/v1";
+  const gaonAuth = "https://ep-gaon.neonauth.c-5.ap-southeast-1.aws.neon.tech/gramsetu_stock_test_bbbbbbbbbbbb/auth";
+  const gaonApi = "https://ep-gaon.apirest.c-5.ap-southeast-1.aws.neon.tech/gramsetu_stock_test_bbbbbbbbbbbb/rest/v1";
+  const env = {
+    VERCEL_GIT_COMMIT_REF: "gramsetu-parallel-delivery-20261217",
+    GRAMSETU_HOSTED_P0_AUTH_URL: cityAuth,
+    GRAMSETU_HOSTED_P0_DATA_API_URL: cityApi,
+    GRAMSETU_HOSTED_GAON_AUTH_URL: gaonAuth,
+    GRAMSETU_HOSTED_GAON_DATA_API_URL: gaonApi
+  };
+  for (const overrides of [
+    {GRAMSETU_HOSTED_GAON_DATA_API_URL:""},
+    {GRAMSETU_HOSTED_GAON_AUTH_URL:cityAuth,GRAMSETU_HOSTED_GAON_DATA_API_URL:cityApi}
+  ]) {
+    const result = build({...env,...overrides});
+    assert.notEqual(result.status,0);
+    assert.equal(await readFile(backend,"utf8"),original);
+  }
+  const isolated = build(env);
+  assert.equal(isolated.status,0,isolated.stderr);
+  const hosted = await readGuard();
+  const exact = mode => `https://${hostname}/gramsetu/marketplace/?gs_backend=${mode}`;
+  assert(hosted(exact("hosted-p0"),"isHostedP0Enabled"));
+  assert(!hosted(exact("hosted-p0"),"isHostedGaonEnabled"));
+  assert(hosted(exact("hosted-gaon"),"isHostedGaonEnabled"));
+  assert(!hosted(exact("hosted-gaon"),"isHostedP0Enabled"));
+  assert(!hosted(exact("hosted-gaon").replace(hostname,"manish91082-coder.github.io"),"isHostedGaonEnabled"));
+  console.log("Verified exact Preview origin and isolated city and Gaon Saathi backing modes.");
 } finally {
   await rm(scratch, { recursive: true, force: true });
 }

@@ -2,14 +2,12 @@ import { readFile, writeFile } from "node:fs/promises";
 
 const hostedBranch = "gramsetu-parallel-delivery-20261217";
 
-function hostedConfig() {
-  const { GRAMSETU_HOSTED_P0_AUTH_URL: authUrl, GRAMSETU_HOSTED_P0_DATA_API_URL: dataApiUrl,
-    VERCEL_GIT_COMMIT_REF: branch } = process.env;
-  if (branch !== hostedBranch || (!authUrl && !dataApiUrl)) return null;
+function hostedConfig(authUrl, dataApiUrl) {
+  if (process.env.VERCEL_GIT_COMMIT_REF !== hostedBranch || (!authUrl && !dataApiUrl)) return null;
   const auth = /^https:\/\/(ep-[a-z0-9-]+)\.neonauth\.([a-z0-9.-]+)\.neon\.tech\/(gramsetu_stock_test_[a-f0-9]{12})\/auth$/.exec(authUrl ?? "");
   const api = /^https:\/\/(ep-[a-z0-9-]+)\.apirest\.([a-z0-9.-]+)\.neon\.tech\/(gramsetu_stock_test_[a-f0-9]{12})\/rest\/v1$/.exec(dataApiUrl ?? "");
   if (!auth || !api || auth.slice(1).some((part, index) => part !== api[index + 1])) {
-    throw new Error("Expected matching isolated GramSetu hosted P0 Auth and Data API endpoints.");
+    throw new Error("Expected matching isolated GramSetu hosted Auth and Data API endpoints.");
   }
   return {authUrl, dataApiUrl};
 }
@@ -24,17 +22,24 @@ if (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_PROJECT_ID === pr
 
   const backendModule = new URL("../gramsetu/marketplace/backend.js", import.meta.url);
   const source = await readFile(backendModule, "utf8");
-  const marker = "const DEPLOYED_STAGING_ORIGIN = null;";
-  if (source.split(marker).length !== 2) {
-    throw new Error("Expected one staging deployment origin declaration.");
+  const p0 = hostedConfig(process.env.GRAMSETU_HOSTED_P0_AUTH_URL,process.env.GRAMSETU_HOSTED_P0_DATA_API_URL);
+  const gaon = hostedConfig(process.env.GRAMSETU_HOSTED_GAON_AUTH_URL,process.env.GRAMSETU_HOSTED_GAON_DATA_API_URL);
+  if (p0 && gaon && (p0.authUrl === gaon.authUrl || p0.dataApiUrl === gaon.dataApiUrl)) {
+    throw new Error("Expected separate city pickup and Gaon Saathi test backends.");
   }
-  const origin = JSON.stringify(`https://${deployment}`);
-  const configMarker = "const HOSTED_P0_CONFIG = null;";
-  if (source.split(configMarker).length !== 2) {
-    throw new Error("Expected one hosted P0 configuration declaration.");
+
+  const declarations = {
+    DEPLOYED_STAGING_ORIGIN: `https://${deployment}`,
+    HOSTED_P0_CONFIG: p0,
+    HOSTED_GAON_CONFIG: gaon
+  };
+  let configured = source;
+  for (const [name, value] of Object.entries(declarations)) {
+    const marker = `const ${name} = null;`;
+    if (configured.split(marker).length !== 2) {
+      throw new Error(`Expected one GramSetu Preview declaration for ${name}.`);
+    }
+    configured = configured.replace(marker,`const ${name} = ${JSON.stringify(value)};`);
   }
-  const config = JSON.stringify(hostedConfig());
-  await writeFile(backendModule, source
-    .replace(marker, `const DEPLOYED_STAGING_ORIGIN = ${origin};`)
-    .replace(configMarker, `const HOSTED_P0_CONFIG = ${config};`));
+  await writeFile(backendModule, configured);
 }

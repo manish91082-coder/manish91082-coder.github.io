@@ -1,5 +1,5 @@
 // GramSetu isolated Neon development backend. This module is inert unless the
-// the marketplace URL explicitly selects an approved staging or hosted P0 backend.
+// marketplace URL explicitly selects an approved test backend.
 const AUTH_URL = "https://ep-plain-forest-bi4kdxxc.neonauth.c-5.ap-southeast-1.aws.neon.tech/neondb/auth";
 const DATA_API_URL = "https://ep-plain-forest-bi4kdxxc.apirest.c-5.ap-southeast-1.aws.neon.tech/neondb/rest/v1";
 const SDK_URL = "https://esm.sh/@neon/neon-js@0.10.3";
@@ -9,17 +9,30 @@ const DISCOVERY_PAGE_SIZE = 100;
 // The isolated Vercel Preview build can inject its exact deployment origin.
 const DEPLOYED_STAGING_ORIGIN = null;
 const HOSTED_P0_CONFIG = null;
+const HOSTED_GAON_CONFIG = null;
 let clientPromise = null;
 let reviewerMustRevalidate = false;
 
-export function isHostedP0Enabled() {
-  return Boolean(HOSTED_P0_CONFIG && window.location.origin === DEPLOYED_STAGING_ORIGIN &&
+function matchesHostedPreview(mode, config) {
+  return Boolean(config && window.location.origin === DEPLOYED_STAGING_ORIGIN &&
     window.location.pathname.startsWith("/gramsetu/marketplace/") &&
-    new URLSearchParams(window.location.search).get("gs_backend") === "hosted-p0");
+    new URLSearchParams(window.location.search).get("gs_backend") === mode);
+}
+
+export function isHostedP0Enabled() {
+  return matchesHostedPreview("hosted-p0",HOSTED_P0_CONFIG);
+}
+
+export function isHostedGaonEnabled() {
+  return matchesHostedPreview("hosted-gaon",HOSTED_GAON_CONFIG);
+}
+
+export function isHostedMarketplaceEnabled() {
+  return isHostedP0Enabled() || isHostedGaonEnabled();
 }
 
 export function isBackendStagingEnabled() {
-  if (isHostedP0Enabled()) return true;
+  if (isHostedMarketplaceEnabled()) return true;
   try {
     const url = new URL(window.location.href);
     const approvedMarketplacePath = url.pathname.startsWith("/gramsetu/marketplace/");
@@ -45,7 +58,8 @@ async function requireClient() {
   if (!clientPromise) {
     clientPromise = import(SDK_URL).then(({ createClient }) => {
       if (typeof createClient !== "function") throw new Error("NEON_SDK_UNAVAILABLE");
-      const hosted = isHostedP0Enabled() ? HOSTED_P0_CONFIG : null;
+      const hosted = isHostedGaonEnabled() ? HOSTED_GAON_CONFIG :
+        isHostedP0Enabled() ? HOSTED_P0_CONFIG : null;
       return createClient({
         auth: {
           url: hosted?.authUrl ?? AUTH_URL,
@@ -82,6 +96,11 @@ export async function callHostedP0Rpc(name, args = {}) {
   if (!isHostedP0Enabled()) throw new Error("HOSTED_P0_DISABLED");
   const client = await requireClient();
   return throwIfError(await client.rpc(name, args));
+}
+
+export async function callHostedGaonRpc(name, args = {}) {
+  if (!isHostedGaonEnabled()) throw new Error("HOSTED_GAON_DISABLED");
+  return throwIfError(await (await requireClient()).rpc(name,args));
 }
 
 export async function getStagingSession(fresh = false) {

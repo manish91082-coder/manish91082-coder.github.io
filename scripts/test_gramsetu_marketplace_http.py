@@ -1125,26 +1125,55 @@ def exercise_gaon_saathi_alternate_pickup(db, rpc, secret, http_port, frontend):
         FROM marketplace.gaon_saathi_checkout_offers offer
         JOIN marketplace.seller_listings listing ON listing.id=offer.listing_id WHERE offer.id=%s
     """, (site,offer))
-    draft, checkout = str(uuid4()), str(uuid4())
-    draft_scope = {"p_draft_id":draft}
-    checkout_scope = {"p_checkout_id":checkout}
-    assert rpc("start_my_gaon_saathi_draft", {
-        **draft_scope,"p_approval_id":str(approval),"p_lgd_district_code":district,
-        "p_request_kind":"supplies","p_item_code":"school-notebooks"
-    }, owner_token) == draft
-    assert rpc("prepare_gaon_saathi_draft",{**draft_scope,"p_quantity":2},original_operator_token) == draft
-    consent = rpc("consent_to_my_gaon_saathi_draft",{
-        **draft_scope,"p_reviewed_quantity":2,"p_reviewed_site_policy_version":policy,
-        "p_notice_version":"GRAMSETU-GAON-SAATHI-DRAFT-PRIVACY-1.0","p_customer_confirmed":True
-    }, owner_token)
-    assert rpc("prepare_my_gaon_saathi_checkout", {
-        **checkout_scope,"p_request_id":draft,"p_offer_id":str(offer)
-    }, owner_token) == checkout
-    quote, = rpc("read_my_gaon_saathi_checkout",checkout_scope,owner_token)
-    assert rpc("confirm_my_gaon_saathi_checkout", {
-        **checkout_scope,"p_reviewed_terms":json.loads(json.dumps(quote["terms"],default=float)),"p_customer_confirmed":True
-    }, owner_token) == checkout
-    order_draft = rpc("create_my_gaon_saathi_order_draft",{**checkout_scope,"p_customer_requested":True},owner_token)
+    if frontend:
+        district_name, = db.execute("""SELECT district_name FROM marketplace.gaon_saathi_district_reference
+            WHERE lgd_district_code=%s""", (district,)).fetchone()
+        commerce_counts = """SELECT
+          (SELECT count(*) FROM marketplace.orders), (SELECT count(*) FROM marketplace.stock_reservations),
+          (SELECT count(*) FROM marketplace.payments), (SELECT count(*) FROM marketplace.outbox_events)"""
+        before_checkout = db.execute(commerce_counts).fetchone()
+        supplies_fixture = {
+            "district":district_name, "approval":str(approval), "offer":str(offer),
+            "buyer":{"id":str(owner),"token":owner_token},
+            "operator":{"id":str(original_operator),"token":original_operator_token}
+        }
+        env = dict(os.environ, GRAMSETU_BROWSER_FRONTEND=frontend,
+                   GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
+                   GRAMSETU_GAON_SUPPLIES_FIXTURE=json.dumps(supplies_fixture))
+        env.pop("PGRST_JWT_SECRET",None)
+        script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/gaon-supplies-restore.cjs"
+        draft = subprocess.check_output(["node",str(script)],env=env,text=True,timeout=90).strip()
+        consent, order_draft = db.execute("""
+          SELECT request.consent_record_id,handoff.id
+            FROM marketplace.gaon_saathi_assisted_drafts request
+            JOIN marketplace.gaon_saathi_checkout_confirmations confirmation ON confirmation.request_id=request.id
+            JOIN marketplace.gaon_saathi_order_drafts handoff ON handoff.checkout_id=confirmation.checkout_id
+           WHERE request.id=%s AND request.customer_user_id=%s AND request.operator_user_id=%s
+        """,(draft,owner,original_operator)).fetchone()
+        assert db.execute(commerce_counts).fetchone() == before_checkout
+        consent, order_draft = str(consent), str(order_draft)
+        print("PASS: restored mobile supplies intake checks the assigned centre, explicit consent, owner-only draft and checkout recovery")
+    else:
+        draft, checkout = str(uuid4()), str(uuid4())
+        draft_scope = {"p_draft_id":draft}
+        checkout_scope = {"p_checkout_id":checkout}
+        assert rpc("start_my_gaon_saathi_draft", {
+            **draft_scope,"p_approval_id":str(approval),"p_lgd_district_code":district,
+            "p_request_kind":"supplies","p_item_code":"school-notebooks"
+        }, owner_token) == draft
+        assert rpc("prepare_gaon_saathi_draft",{**draft_scope,"p_quantity":2},original_operator_token) == draft
+        consent = rpc("consent_to_my_gaon_saathi_draft",{
+            **draft_scope,"p_reviewed_quantity":2,"p_reviewed_site_policy_version":policy,
+            "p_notice_version":"GRAMSETU-GAON-SAATHI-DRAFT-PRIVACY-1.0","p_customer_confirmed":True
+        }, owner_token)
+        assert rpc("prepare_my_gaon_saathi_checkout", {
+            **checkout_scope,"p_request_id":draft,"p_offer_id":str(offer)
+        }, owner_token) == checkout
+        quote, = rpc("read_my_gaon_saathi_checkout",checkout_scope,owner_token)
+        assert rpc("confirm_my_gaon_saathi_checkout", {
+            **checkout_scope,"p_reviewed_terms":json.loads(json.dumps(quote["terms"],default=float)),"p_customer_confirmed":True
+        }, owner_token) == checkout
+        order_draft = rpc("create_my_gaon_saathi_order_draft",{**checkout_scope,"p_customer_requested":True},owner_token)
     slot, = db.execute("""INSERT INTO marketplace.assisted_pickup_slots
       (pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
       VALUES (%s,clock_timestamp()-interval '10 seconds',clock_timestamp()+interval '5 minutes',2,2) RETURNING id
@@ -1163,9 +1192,20 @@ def exercise_gaon_saathi_alternate_pickup(db, rpc, secret, http_port, frontend):
                owner_token,expected_status=500)["message"] == "gaon_saathi_sandbox_quote_unavailable"
     request = {"p_order_draft_id":order_draft,"p_slot_id":str(slot)}
     review = rpc("read_my_gaon_saathi_sandbox_order_quote",request,owner_token)
-    order = rpc("submit_my_gaon_saathi_sandbox_order", {
-        **request,"p_reviewed_quote":json.loads(json.dumps(review,default=float)),"p_customer_confirmed":True
-    }, owner_token)
+    submit_args = {**request, "p_reviewed_quote":json.loads(json.dumps(review,default=float)),
+                   "p_customer_confirmed":True}
+    if frontend:
+        supplies_fixture.update(draft=draft, slot=str(slot), protectedSlot=str(protected_slot),
+                                releasedSlot=str(released_slot))
+        env["GRAMSETU_GAON_SUPPLIES_FIXTURE"] = json.dumps(supplies_fixture)
+        order = subprocess.check_output(["node",str(script)],env=env,text=True,timeout=90).strip()
+        after_submission = db.execute(commerce_counts).fetchone()
+        assert after_submission == (before_checkout[0] + 1, before_checkout[1] + 1, *before_checkout[2:])
+        assert rpc("submit_my_gaon_saathi_sandbox_order",submit_args,owner_token) == order
+        assert db.execute(commerce_counts).fetchone() == after_submission
+        print("PASS: restored mobile supplies order uses an eligible slot, reserves once, and reopens on reload")
+    else:
+        order = rpc("submit_my_gaon_saathi_sandbox_order",submit_args,owner_token)
     assert rpc("read_my_gaon_saathi_sandbox_order_quote",request,owner_token,
                expected_status=500)["message"] == "gaon_saathi_sandbox_quote_unavailable"
     walkin = "confirm_my_gaon_test_walkin_visit"

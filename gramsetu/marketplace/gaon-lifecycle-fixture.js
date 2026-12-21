@@ -1,5 +1,6 @@
 import { mountAssistedSandboxOrderFixture } from "./assisted-sandbox-order-fixture.js";
-import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
+import { isHostedGaonEnabled } from "./backend.js";
+import { callGaonSuppliesRpc, gaonSuppliesEnabled } from "./gaon-supplies-transport.js";
 import { formatPickupWindow, mountPickupCentreReview, mountPickupWindowReview } from "./pickup-window-review.js";
 import { mountGaonPickupWaitlist } from "./gaon-pickup-waitlist.js";
 
@@ -33,20 +34,22 @@ const roleActions = {
 };
 
 export function gaonLifecycleFixtureEnabled(role, tab) {
-  return fixtureEnabled(flag) && workspaces[role]?.tab === tab;
+  return gaonSuppliesEnabled(flag) && workspaces[role]?.tab === tab;
 }
 
 function rpc(endpoint, args = {}) {
-  return callFixtureRpc(flag, "__gaon_lifecycle_fixture__", endpoint, args);
+  return callGaonSuppliesRpc(flag, "__gaon_lifecycle_fixture__", endpoint, args);
 }
 
 export function mountGaonLifecycleFixture(host, role) {
   const workspace = workspaces[role];
+  const hosted = isHostedGaonEnabled();
   host.classList.add("gs-card", "gs-assisted-request");
   host.dataset.fixtureRole = role;
   host.innerHTML = `
     <h3>${workspace.heading}</h3>
-    <p class="gs-form-note">स्थानीय परीक्षण। केवल परीक्षण ऑर्डर कोड और प्रमाण इस्तेमाल करें।</p>
+    <p class="gs-form-note">${hosted ? "इस Preview में केवल परीक्षण ऑर्डर और प्रमाण इस्तेमाल करें।" : "स्थानीय परीक्षण। केवल परीक्षण ऑर्डर कोड और प्रमाण इस्तेमाल करें।"}</p>
+    ${hosted ? '<a class="gs-action" href="#/apply/producer">परीक्षण खाते में साइन इन करें</a>' : ""}
     <p role="status">परीक्षण खाता जाँचा जा रहा है…</p>
     <form data-gs-lifecycle-lookup hidden>
       <div class="gs-form-field">
@@ -91,6 +94,34 @@ export function mountGaonLifecycleFixture(host, role) {
     action.append(fieldLabel);
   }
 
+  function offerHostedPickupDocument(row) {
+    const packed = row.order_status === "PACKED";
+    const method = packed ? "read_my_gaon_hosted_pickup_proof" : "read_my_gaon_hosted_receipt";
+    const button = document.createElement("button");
+    button.className = "gs-action";
+    button.type = "button";
+    button.textContent = packed ? "परीक्षण पिकअप प्रमाण देखें" : "परीक्षण रसीद देखें";
+    const output = document.createElement(packed ? "code" : "p");
+    output.setAttribute(packed ? "data-hosted-gaon-proof" : "data-hosted-gaon-receipt","");
+    output.style.overflowWrap = "anywhere";
+    button.addEventListener("click", () => run(async () => {
+      const value = await rpc(method,{p_order_id:row.order_id});
+      if (!output.isConnected || record !== row) return "";
+      if (packed) {
+        if (!digest.test(value)) throw new Error("Invalid pickup proof");
+        output.textContent = value;
+        return "यह परीक्षण प्रमाण अपने तय पिकअप केंद्र को दें।";
+      }
+      if (value?.order_id !== row.order_id || value.currency !== "INR" || value.grand_total !== row.grand_total ||
+          !Number.isFinite(Date.parse(value.handed_over_at))) throw new Error("Invalid pickup receipt");
+      const timestamp = new Intl.DateTimeFormat("hi-IN",{timeZone:"Asia/Kolkata",dateStyle:"medium",timeStyle:"short"});
+      output.textContent = [value.order_id,row.product_name,row.pickup_location,money.format(value.grand_total),
+        timestamp.format(new Date(value.handed_over_at))].join(" · ");
+      return "सामान सौंपने की परीक्षण रसीद खुली।";
+    }));
+    change.append(button,output);
+  }
+
   function render(row) {
     const display = [
       ["सामान", row.product_name],
@@ -123,6 +154,9 @@ export function mountGaonLifecycleFixture(host, role) {
         run(() => read(row.replacement_order_id));
       });
       change.append(latest);
+    }
+    if (hosted && workspace.role === "buyer" && ["PACKED","DELIVERED","RETURN_REQUESTED"].includes(row.order_status)) {
+      offerHostedPickupDocument(row);
     }
     const name = row.actions[0];
     if (workspace.role === "buyer" && name === "start_payment" && row.pickup_opens_at && row.pickup_closes_at) {
@@ -198,7 +232,7 @@ export function mountGaonLifecycleFixture(host, role) {
       const button = document.createElement("button");
       button.type = "submit";
       button.className = "gs-action primary";
-      button.textContent = actions[name][0];
+      button.textContent = hosted && name === "start_payment" ? "नकली परीक्षण भुगतान दर्ज करें" : actions[name][0];
       action.append(button);
       action.hidden = false;
     }
@@ -271,7 +305,8 @@ export function mountGaonLifecycleFixture(host, role) {
       args[name === "request_return" ? "p_return_id" : "p_handover_id"] = attempts.get(key);
     }
     run(async () => {
-      await rpc(actions[name][1],args);
+      const method = hosted && name === "start_payment" ? "record_my_gaon_hosted_test_tender" : actions[name][1];
+      await rpc(method,args);
       if (!host.isConnected || record !== snapshot) return "";
       attempts.clear();
       await read(snapshot.order_id);
@@ -289,6 +324,6 @@ export function mountGaonLifecycleFixture(host, role) {
     status.textContent = "";
     lookup.hidden = false;
   }).catch(() => {
-    if (host.isConnected) status.textContent = "स्थानीय परीक्षण API उपलब्ध नहीं है।";
+    if (host.isConnected) status.textContent = "परीक्षण API उपलब्ध नहीं है।";
   });
 }
