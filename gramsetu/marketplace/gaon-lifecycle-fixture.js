@@ -1,6 +1,7 @@
 import { mountAssistedSandboxOrderFixture } from "./assisted-sandbox-order-fixture.js";
 import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
 import { formatPickupWindow, mountPickupCentreReview, mountPickupWindowReview } from "./pickup-window-review.js";
+import { mountGaonPickupWaitlist } from "./gaon-pickup-waitlist.js";
 
 const flag = "gs_gaon_lifecycle";
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
@@ -130,6 +131,7 @@ export function mountGaonLifecycleFixture(host, role) {
         listRpc:"list_my_gaon_saathi_pickup_slot_changes",replaceRpc:"replace_my_gaon_saathi_pickup_slot",
         refresh:() => read(row.order_id)
       });
+      mountGaonPickupWaitlist(change,{orderId:row.order_id,rpc,run});
       const checkoutForm = document.createElement("form");
       const destinationOrder = document.createElement("section");
       checkoutForm.hidden = true;

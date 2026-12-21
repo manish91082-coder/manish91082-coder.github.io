@@ -1264,6 +1264,47 @@ def exercise_gaon_saathi_alternate_pickup(db, rpc, secret, http_port, frontend):
     assert state["order_status"] == "ORDER_CREATED" and state["pickup_location"] == initial["current"]["site"]
     print("PASS: restored Gaon Saathi alternate centre comparison rechecks owner consent, source policy, destination capability, operator, stock and capacity without writes")
 
+    preferred, = db.execute("""INSERT INTO marketplace.assisted_pickup_slots
+      (pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
+      VALUES (%s,clock_timestamp()+interval '20 seconds',clock_timestamp()+interval '3 minutes',1,0) RETURNING id""",
+      (site,)).fetchone()
+    read_wait = "read_my_gaon_test_pickup_waitlist"
+    set_wait = "set_my_gaon_test_pickup_waitlist"
+    args = {**scope,"p_slot_id":str(preferred),"p_expected_revision":0}
+    counts = """SELECT (SELECT count(*) FROM marketplace.orders),(SELECT count(*) FROM marketplace.payments),
+        (SELECT count(*) FROM marketplace.stock_reservations),(SELECT count(*) FROM marketplace.outbox_events),
+        (SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s)"""
+    before_wait = db.execute(counts,(slot,)).fetchone()
+    assert rpc(read_wait,scope,expected_status=401)["code"] == "42501"
+    assert rpc(read_wait,scope,original_operator_token,expected_status=403)["code"] == "42501"
+    assert rpc(set_wait,args,original_operator_token,expected_status=403)["code"] == "42501"
+    assert rpc(set_wait,dict(args,p_slot_id=str(alternate_slot)),owner_token,expected_status=500)["message"] == "gaon_waitlist_slot_not_eligible"
+    assert rpc(set_wait,dict(args,p_slot_id=str(slot)),owner_token,expected_status=500)["message"] == "gaon_waitlist_slot_not_eligible"
+    assert rpc(set_wait,args,owner_token) == {"revision":1}
+    assert rpc(set_wait,dict(args,p_expected_revision=1),owner_token) == {"revision":1}
+    assert rpc(set_wait,dict(args,p_slot_id=None),owner_token,expected_status=500)["message"] == "gaon_waitlist_preference_changed"
+    waiting = rpc(read_wait,scope,owner_token)
+    assert waiting["status"] == "WAITING" and waiting["slot_id"] == str(preferred)
+    assert waiting["preferred"]["available"] is False
+    db.execute("UPDATE marketplace.assisted_pickup_slots SET remaining_capacity=1 WHERE id=%s",(preferred,))
+    assert rpc(read_wait,scope,owner_token)["status"] == "AVAILABLE"
+    assert rpc(compare,scope,owner_token) == result
+    assert rpc(set_wait,dict(args,p_expected_revision=1,p_slot_id=None),owner_token) == {"revision":2}
+    assert rpc(read_wait,scope,owner_token)["status"] == "NONE"
+    assert rpc(set_wait,dict(args,p_expected_revision=2),owner_token,expected_status=500)["message"] == "gaon_waitlist_slot_not_eligible"
+    db.execute("UPDATE marketplace.assisted_pickup_slots SET remaining_capacity=0 WHERE id=%s",(preferred,))
+    if frontend:
+        env = dict(os.environ,GRAMSETU_BROWSER_FRONTEND=frontend,GRAMSETU_GAON_BROWSER_TOKEN=owner_token,
+                   GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
+                   GRAMSETU_GAON_BROWSER_FIXTURE=json.dumps({"phase":"waitlist","owner":str(owner),"order":order,
+                     "preferred":str(preferred)}))
+        env.pop("PGRST_JWT_SECRET",None)
+        script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/gaon-centre-restore.cjs"
+        subprocess.run(["node",str(script)],env=env,check=True,timeout=90)
+    assert db.execute(counts,(slot,)).fetchone() == before_wait
+    assert rpc(compare,scope,owner_token) == result
+    print("PASS: owner-only pickup waitlist detects an opening and stale updates without changing holds, orders or payment")
+
     alternate_request, alternate_checkout = str(uuid4()), str(uuid4())
     alternate_request_scope = {"p_draft_id":alternate_request}
     alternate_checkout_scope = {"p_checkout_id":alternate_checkout}

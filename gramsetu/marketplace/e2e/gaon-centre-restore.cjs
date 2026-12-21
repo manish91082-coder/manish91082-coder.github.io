@@ -16,6 +16,8 @@ const token = process.env.GRAMSETU_GAON_BROWSER_TOKEN;
 const endpoints = new Set([
   "read_gaon_saathi_sandbox_lifecycle",
   "list_my_gaon_saathi_alternate_pickup_quotes",
+  "read_my_gaon_test_pickup_waitlist",
+  "set_my_gaon_test_pickup_waitlist",
   "read_my_gaon_saathi_checkout",
   "create_my_gaon_saathi_replacement_draft",
   "read_my_gaon_saathi_sandbox_order_options",
@@ -54,11 +56,38 @@ async function main() {
       }
       return route.fulfill({status:response.status,contentType:"application/json",body});
     });
-    await page.goto(new URL("?gs_gaon_lifecycle=fixture#/workspace/customer/orders",base).href);
+    const query = fixture.phase === "waitlist" ? "?gs_gaon_lifecycle=fixture&gs_gaon_waitlist=fixture" : "?gs_gaon_lifecycle=fixture";
+    await page.goto(new URL(`${query}#/workspace/customer/orders`,base).href);
     const panel = page.locator("[data-gs-gaon-lifecycle-fixture]");
     await panel.getByLabel("परीक्षण ऑर्डर कोड").fill(fixture.order);
     await panel.getByRole("button",{name:"स्थिति देखें"}).click();
     await panel.getByRole("button",{name:"दूसरे केंद्र के विकल्प देखें"}).click();
+    if (fixture.phase === "waitlist") {
+      await expect(panel).toContainText("Synthetic alternate village centre");
+      const wait = page.getByRole("region",{name:"पसंदीदा समय की परीक्षण प्रतीक्षा सूची"});
+      const read = wait.getByRole("button",{name:"प्रतीक्षा सूची की स्थिति देखें"});
+      await read.click();
+      await wait.getByLabel("किस समय का इंतज़ार करें").selectOption(fixture.preferred);
+      await wait.getByRole("button",{name:"प्रतीक्षा सूची में रखें"}).press("Enter");
+      await expect(wait.getByRole("status")).toContainText("पसंदीदा समय अभी नहीं खुला है");
+      await page.reload();
+      await panel.getByLabel("परीक्षण ऑर्डर कोड").fill(fixture.order);
+      await panel.getByRole("button",{name:"स्थिति देखें"}).click();
+      await page.clock.install();
+      const response = page.waitForResponse(url => url.url().endsWith("read_my_gaon_test_pickup_waitlist"));
+      await read.press("Enter");
+      await expect(wait.getByLabel("किस समय का इंतज़ार करें")).toHaveValue(fixture.preferred);
+      const waitState = await (await response).json();
+      await page.route("**/read_my_gaon_test_pickup_waitlist",route=>route.fulfill({json:{...waitState,status:"AVAILABLE",
+        options:[],preferred:{...waitState.preferred,available:true}}}),{times:1});
+      await page.clock.fastForward(31000);
+      await expect(wait.getByRole("status")).toContainText("पसंदीदा समय अब उपलब्ध है");
+      await wait.getByRole("button",{name:"प्रतीक्षा सूची से हटाएँ"}).click();
+      await expect(wait.getByRole("status")).toContainText("अभी कोई समय प्रतीक्षा सूची में नहीं है");
+      assert.equal(move,undefined);
+      console.log("PASS: Gaon Saathi shows an eligible alternate centre and keeps the requested time separate through waitlist reload and removal");
+      return;
+    }
     await panel.getByLabel("नए केंद्र का पुष्ट चेकआउट कोड").fill(fixture.checkout);
     await panel.getByRole("button",{name:"नए केंद्र की अंतिम समीक्षा खोलें"}).click();
     await panel.getByRole("button",{name:"परीक्षण ऑर्डर के विकल्प देखें"}).click();

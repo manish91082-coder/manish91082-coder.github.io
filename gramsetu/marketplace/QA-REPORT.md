@@ -1,10 +1,18 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Gaon Saathi preferred-time waitlist
+
+Rule #94 adds [owner-only preferences](db/proposed/0110_gaon_saathi_pickup_waitlist.sql) to the existing unpaid Gaon Saathi supplies order. The buyer can follow a full or suspended slot at the original verified centre if the same hold, stock expiry and pickup proof still cover that time. A visible waitlist view rechecks while waiting and directs the buyer to the existing explicit time change flow if the slot opens. Other verified centres with time and total remain in the existing comparison. The preference can be removed, and a revision check rejects an older tab's edit. Following a slot does not hold its remaining capacity or change an order, payment, consent or outbox record.
+
+Restored PostgREST covers owner, anonymous and operator scope, other-centre and current-slot denial, concurrent-edit protection, a real synthetic slot opening, removal and unchanged original booking. Restored Chromium covers alternate centre visibility, following the preference, reload and removal, plus a simulated timed in-app availability update. Pre-booking preferences, rental and repair, deployed staging and approved off-screen alerts remain open.
+
 ### Category-specific campaign outcomes
 
 Rule #87 has an Operations-only test result panel using [immutable approved targets and synthetic observations](db/proposed/0109_test_campaign_outcomes.sql). The target is bound to the reviewed campaign terms, metric, time window and approval before the start. The fixture distinguishes first purchase, repeat purchase, safe stock rotation and successful quotes. It reports results separately from a campaign's current eligibility. Commercial measures and success thresholds are test inputs.
 
 A count above target still fails when price, fees, food safety, complaint handling or seller accounting evidence fails. Missing checks or a result observed before the campaign ends cannot establish success. A changed campaign plan or withdrawn offer or funding approval invalidates the conclusion. Restored PostgREST verifies the four distinct outcomes, immutable targets and no resulting business writes. Restored Chromium verifies the Operations panel, reload and denial after account switch. Live evidence collection, agreed threshold values and both journeys' field and live outcome acceptance remain open.
+
+Commit `6a360c0641ea822f4841eff56cbdfbaecb1b346e` passed [Database QA including the outcome and safety checks](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50712880187), [Browser QA with 328 Chromium and 6 WebKit passes](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50712880247), and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50712880186).
 
 ### Scoped workspace suggestions
 
