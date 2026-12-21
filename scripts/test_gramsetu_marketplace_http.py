@@ -2254,6 +2254,9 @@ def exercise_reviewed_franchise_handoff(db, rpc, secret, fixture, http_port, fro
             FROM marketplace.product_skus WHERE id=%s RETURNING id""",(code,label,unit,sku)).fetchone()
         db.execute("""INSERT INTO marketplace.product_specifications(product_sku_id,ingredients_or_materials,reviewed_status)
                     VALUES (%s,'Synthetic non-food sample','APPROVED')""",(sample_sku,))
+        if code == "P0-VILLAGE-BAG":
+            db.execute("UPDATE marketplace.product_specifications SET allergens=ARRAY['परीक्षण चेतावनी'] "
+                       "WHERE product_sku_id=%s", (sample_sku,))
         origin, = db.execute("""INSERT INTO marketplace.origin_claims
           (organisation_id,producer_site_id,product_sku_id,activity_claim,village,district,claim_status)
           SELECT origin.organisation_id,origin.producer_site_id,%s,'MADE',origin.village,origin.district,'VERIFIED'
@@ -2598,6 +2601,47 @@ def exercise_pilot_pickup_availability(db,rpc,secret,customer_token,handoff,city
     print("PASS: anonymous pilot availability respects exact PIN, city stock, daily capacity, village slots and pause without order or payment writes")
 
 
+def exercise_franchise_p0_boxes(db,rpc,offer_buyer,unenrolled_buyer,test_browser):
+    db.execute("""
+        INSERT INTO marketplace.franchise_p0_box_candidates
+          (pincode,position,handoff_id,independent_brand_reviewed,local_speciality_reviewed,safety_label)
+        SELECT '456001',selection.position,h.id,selection.independent,selection.local,selection.warning
+        FROM (VALUES ('P0-VILLAGE-BAG',1,true,false,'पैक को सूखा रखें।'),
+                     ('P0-MP-DECOR',2,true,true,'नाज़ुक सजावट।'),
+                     ('P0-LARGE-WEAVE',3,true,false,'नमी से बचाएँ।')) selection(code,position,independent,local,warning)
+        JOIN marketplace.franchise_reviewed_listing_handoffs h ON h.sku_snapshot->>'sku_code'=selection.code
+    """)
+    db.execute("""INSERT INTO marketplace.franchise_p0_box_candidates(pincode,position,handoff_id,safety_label)
+        SELECT '456001',4,city_handoff_id,'स्वतंत्र ब्रांड समीक्षा बाकी।' FROM marketplace.pilot_pickup_scopes
+        WHERE pincode='456001' AND journey='CITY'""")
+    rpc_name = "list_my_franchise_p0_boxes"
+    args = {"p_pincode":"456001","p_quantity":1}
+    counts = """SELECT (SELECT count(*) FROM marketplace.orders), (SELECT count(*) FROM marketplace.payments),
+                          (SELECT count(*) FROM marketplace.stock_reservations), (SELECT count(*) FROM marketplace.outbox_events)"""
+    before = db.execute(counts).fetchone()
+    assert rpc(rpc_name,args,expected_status=401)["code"] == "42501"
+    assert rpc(rpc_name,args,unenrolled_buyer,expected_status=403)["code"] == "42501"
+    assert rpc(rpc_name,dict(args,p_quantity=100),offer_buyer,expected_status=400)["code"] == "22023"
+    assert rpc(rpc_name,dict(args,p_pincode="462001"),offer_buyer)["boxes"] == []
+    assert rpc(rpc_name,dict(args,p_quantity=99),offer_buyer)["boxes"] == []
+    boxes = rpc(rpc_name,args,offer_buyer)["boxes"]
+    assert [(item["kind"],item["sku_code"],item["total"]) for item in boxes] == [
+        ("BUDGET","P0-VILLAGE-BAG",40),("LOCAL","P0-MP-DECOR",60),("EARLY","P0-LARGE-WEAVE",95)]
+    assert boxes[0]["allergens"] == ["परीक्षण चेतावनी"] and boxes[0]["pack_size"] == 1
+    assert boxes[0]["safety_label"] == "पैक को सूखा रखें।" and boxes[0]["pack_unit"] == "पीस"
+    assert all(box["pickup_site"] and box["opens_at"] and box["closes_at"] for box in boxes)
+    disabled, = db.execute("""UPDATE marketplace.inventory_lots SET quantity_available=0
+      WHERE lot_code='P0-LARGE-WEAVE' RETURNING id""").fetchone()
+    try:
+        assert [box["kind"] for box in rpc(rpc_name,args,offer_buyer)["boxes"]] == ["BUDGET","LOCAL"]
+    finally:
+        db.execute("UPDATE marketplace.inventory_lots SET quantity_available=2 WHERE id=%s",(disabled,))
+    if test_browser:
+        test_browser(boxes[0]["handoff_id"])
+    assert db.execute(counts).fetchone() == before
+    print("PASS: eligible pickup boxes use verified packs, quantity, exact prices and independent-brand review with no business writes")
+
+
 def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,site,approval,seller_token,counter_token,reviewer_token):
     check_p0_checkout_schema(db)
     buyer,other = uuid4(),uuid4()
@@ -2652,6 +2696,8 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
     exercise_pilot_pickup_availability(db,rpc,secret,other_token,handoff,site,slots[0],lot)
     if frontend:
         browser_pass("pilot-availability")
+    exercise_franchise_p0_boxes(db,rpc,other_token,buyer_token,
+        (lambda box: browser_pass("suggested-boxes",offerToken=other_token,box=box,boxBuyerId=str(other))) if frontend else None)
 
     applicants = {role:uuid4() for role in ("SELLER","FRANCHISE","DISTRIBUTOR")}
     db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s),(%s)',tuple(applicants.values()))

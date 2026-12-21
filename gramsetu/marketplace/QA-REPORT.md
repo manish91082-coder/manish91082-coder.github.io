@@ -1,5 +1,11 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Reviewed pickup box suggestions
+
+Rule #82 has a loopback-only `#/box-suggestions` fixture. Its [read-only proposal](db/proposed/0105_p0_suggested_boxes.sql) checks the enrolled buyer, exact pilot PIN, reviewed independent-brand candidates, current city site, available quantity, published price, approved pack specification and staffed pickup slot. It can return the least expensive option, a distinct reviewed local speciality and a different option with an early pickup. The result is capped at three distinct SKUs. Each box is one SKU with an editable pack count. The screen shows current totals, exact quantities, safety labels, known allergens and pickup times and reads them with an available on-device Hindi voice. It uses the regular quote totals. No new discounts, reservations or orders result from a suggestion.
+
+Restored PostgREST checks quantity and PIN bounds, buyer enrollment, insufficient stock, fewer than three valid choices, exclusion of a candidate without independent-brand review and unchanged order, payment and outbox counts. Restored Chromium checks the displayed warnings and totals, simulated local Hindi speech output, quantity changes, stale terms, an explicit bag update, reload and the existing checkout prefill. Multi-SKU boxes, reviewed alternatives within a box, legal brand review for actual stock, a real Hindi voice device and hosted acceptance remain open.
+
 ### Current-context catalogue references
 
 Rules #80 and #81 now have a separate “ये भी देखें” section for guests. On search, exact results and pagination appear first. The section only appears for a non-empty query with exact results and shows other references from the matching categories and selected district. An explicit search district takes precedence over the existing district preference. On product details, the current product supplies the category and stays out of the suggestions. Each section has up to three reference links in catalogue order. It does not read account history or purchase data, collect new personal data or use seller payments for ranking. The references have no price, availability or purchase action.
@@ -7,6 +13,8 @@ Rules #80 and #81 now have a separate “ये भी देखें” sectio
 The desktop and mobile Chromium regression covers separation from exact results, district and division scope, product navigation with keyboard, reload, an empty exact search, catalogue pagination and an unchanged bag. Combined offer and box eligibility, complementary and re-buy lists, history permissions, and real listing verification remain open. Reverting the static app and service worker removes the section without data migration.
 
 The first [Database QA run on `39b158e`](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50700178179) stopped in the existing rental browser test when Chromium normalized an IST `datetime-local` value at a whole minute. The rental and COD harnesses now share the canonical input format. A focused Chromium probe passed for both whole-minute and nonzero-second values across the India date boundary.
+
+Commit `44fc187fc14779558e1102e02cce544dff6156e9` passed [Browser QA with 328 Chromium and 6 WebKit passes](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50700582146), [Database QA including rental and COD](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50700582059), and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50700582052).
 
 ### Scoped unmet-demand signals
 

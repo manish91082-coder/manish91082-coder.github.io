@@ -6,6 +6,7 @@ import { customerDataRequestEnabled, mountCustomerDataRequests, renderCustomerDa
 import { mountPilotPickupAvailability, pilotPickupEnabled, renderPilotPickupAvailability } from "./pilot-pickup-fixture.js";
 import { mountOfferHub, offerHubEnabled, renderOfferHub } from "./p0-offer-hub.js";
 import { demandSignalsEnabled, mountDemandSignals, renderDemandSignals } from "./demand-signals-fixture.js";
+import { boxSuggestionsEnabled, mountBoxSuggestions, renderBoxSuggestions } from "./p0-box-suggestions.js";
 import { p0IntakeEnabled, renderP0RoleIntake } from "./p0-role-intake.js";
 import { readP0Bag, renderP0CityCatalogue } from "./p0-city-catalogue.js";
 const $ = id => document.getElementById(id);
@@ -275,6 +276,7 @@ function browse(r){
  ${localDiscoveryEnabled()?nav("local-discovery","नई स्थानीय खोज","secondary-button"):""}
  ${pilotPickupEnabled()?nav("pilot-pickup","पिकअप क्षेत्र की जाँच","secondary-button"):""}
  ${offerHubEnabled()?nav("offers","परीक्षण ऑफ़र","secondary-button"):""}
+ ${boxSuggestionsEnabled()?nav("box-suggestions","परीक्षण बॉक्स","secondary-button"):""}
  <div class="category-grid">${cats.map(tile).join("")}</div>
  <div class="product-toolbar"><div><p class="eyebrow ${meta.tone}">CATALOGUE DISCOVERY</p><h2>${cat?esc(GROUP[cat]?.[0]||cat):"उत्पाद और स्थानीय संदर्भ"}</h2><p>${fmt(list.length)} खोज-संदर्भ · लाइव ऑफर नहीं</p></div><div class="filter-tools"><form id="browse-search" class="search-field"><input class="field" name="q" value="${esc(q)}" placeholder="नाम, उत्पाद या जगह खोजें…"><button>⌕</button></form><select class="field filter-select" id="division-district" aria-label="जिला फ़िल्टर"><option value="">सभी जिले</option>${S.districts.map(d=>`<option value="${esc(d)}" ${dist===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div></div>
  <div class="result-line"><span>${fmt(list.length)} उत्पाद-संदर्भ मिले</span><a href="#/browse/${id}">फ़िल्टर साफ़ करें</a></div><p class="locality-coverage-note">जिला फ़िल्टर केवल जिले के नाम से exact-match वाले रिकॉर्ड दिखाता है। क्लस्टर, क्षेत्रीय, बहु-स्थान और स्थान-पुष्टि लंबित रिकॉर्ड स्वतः किसी जिले में नहीं जोड़े जाते।</p>${catalogueResults(list,"browse/"+id,r.params)}
@@ -540,6 +542,7 @@ function render(){
  if(p==="/easy")c=easyMode(r.params);
  else if(guide)c=readHomeGuide(guide);
  else if(p==="/offers" && offerHubEnabled())c=`<div class="page-shell">${renderOfferHub(false)}</div>`;
+ else if(p==="/box-suggestions" && boxSuggestionsEnabled())c=renderBoxSuggestions();
  else if(p==="/pilot-pickup" && pilotPickupEnabled())c=renderPilotPickupAvailability();
  else if(p==="/notification-privacy" && pickupNoticeEnabled())c=renderPickupNotice();
  else if((p==="/my-data-requests" || p==="/centre-data-request-help") && customerDataRequestEnabled())c=renderCustomerDataRequests(p==="/centre-data-request-help");
@@ -576,6 +579,7 @@ function render(){
   $("app-main").insertAdjacentHTML("beforeend",renderOfferHub(true));
  }
  if(offerHubEnabled())mountOfferHub(root.querySelector("[data-offer-hub]"));
+ if(p==="/box-suggestions")mountBoxSuggestions(root.querySelector("[data-p0-boxes]"));
  if(demandSignalsEnabled(p)) {
   $("app-main").insertAdjacentHTML("beforeend",renderDemandSignals());
   mountDemandSignals(root.querySelector("[data-demand-signals]"));
@@ -685,7 +689,7 @@ function init(){
   stopPageSpeech();
   if($("voice-transcript"))$("voice-transcript").textContent="";
   const path=route().path;
-  if(["/notification-privacy","/my-data-requests"].includes(path) || demandSignalsEnabled(path) ||
+  if(["/notification-privacy","/my-data-requests","/box-suggestions"].includes(path) || demandSignalsEnabled(path) ||
      (offerHubEnabled() && ["/offers","/workspace/customer","/workspace/customer/overview"].includes(path)))render();
  });
  window.addEventListener("pagehide",stopPageSpeech);

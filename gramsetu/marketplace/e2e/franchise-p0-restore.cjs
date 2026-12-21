@@ -40,6 +40,7 @@ async function open(context,view,token,allowed,actorId = fixture.buyerId) {
   url.search = fixture.phase === "pilot-availability" ? "gs_pilot_pickup=fixture" :
     fixture.phase === "offer-hub" ? "gs_offer_hub=fixture" :
     fixture.phase === "demand-signals" ? "gs_demand_signals=fixture" :
+    fixture.phase === "suggested-boxes" ? "gs_p0_boxes=fixture&gs_p0_city=fixture&gs_franchise_pickup=fixture" :
       "gs_franchise_pickup=fixture&gs_p0_city=fixture&gs_offer_preview=fixture&gs_pickup_notice=fixture&gs_customer_data_requests=fixture";
   url.hash = view?.startsWith("/") ? view : view ? "/workspace/"+view : "/";
   await page.goto(url.href);
@@ -59,6 +60,66 @@ function orderCard(page) {
 }
 
 async function run(context) {
+  if (fixture.phase === "suggested-boxes") {
+    const rpcName = "list_my_franchise_p0_boxes";
+    const page = await open(context,"/box-suggestions",fixture.offerToken,[rpcName,"read_my_franchise_p0_buyer"],fixture.boxBuyerId);
+    await page.waitForLoadState("networkidle");
+    const panel = page.getByRole("region",{name:"शहर पिकअप के सुझाए गए परीक्षण बॉक्स"});
+    const status = panel.getByRole("status");
+    const cards = panel.getByRole("article");
+    const quantity = panel.getByLabel("पैकों की संख्या");
+    const check = panel.getByRole("button",{name:"पात्र बॉक्स देखें"});
+    const bag = () => page.evaluate(() => JSON.parse(sessionStorage.getItem("gramsetu.p0.test-bag")));
+    await panel.getByLabel("पिन कोड").fill("456001");
+    await check.press("Enter");
+    await expect(cards).toHaveCount(3);
+    await expect(cards.first()).toContainText("परीक्षण चेतावनी");
+    await expect(cards.first()).toContainText("कुल ₹40.00");
+    await expect(cards.nth(1)).toContainText("स्थानीय खासियत");
+    await page.evaluate(() => {
+      Object.defineProperty(window,"speechSynthesis",{configurable:true,value:{
+        getVoices:()=>[{lang:"hi-IN",localService:true}],cancel:()=>{},
+        speak:utterance=>{ window.boxSpoken = utterance.text; }
+      }});
+      window.SpeechSynthesisUtterance = function (text) { this.text = text; };
+    });
+    await cards.first().getByRole("button",{name:"पैक की जानकारी सुनें"}).click();
+    assert.match(await page.evaluate(() => window.boxSpoken), /परीक्षण चेतावनी.*₹40\.00/);
+    assert.equal(await bag(),null);
+    await quantity.fill("99");
+    await expect(cards).toHaveCount(0);
+    await check.click();
+    await expect(status).toContainText("पात्र परीक्षण बॉक्स नहीं हैं");
+    await quantity.fill("2");
+    const response = page.waitForResponse(url=>url.url().endsWith(rpcName));
+    await check.click();
+    const current = await (await response).json();
+    await expect(cards).toHaveCount(3);
+    await expect(cards.first()).toContainText("कुल ₹75.00");
+    const choose = cards.first().getByRole("button",{name:"इस पैक से परीक्षण थैला बदलें"});
+    const rpcPath = `**/${rpcName}`;
+    const changed = route => route.fulfill({json:{...current,boxes:current.boxes.map((box,index)=>
+      index===0 ? {...box,total:box.total+1} : box)}});
+    await page.route(rpcPath,changed,{times:1});
+    await choose.press("Enter");
+    await expect(status).toContainText("बॉक्स की शर्तें बदल गई हैं");
+    await expect(cards).toHaveCount(0);
+    assert.equal(await bag(),null);
+    await check.click();
+    await choose.click();
+    await expect(status).toHaveText("चुना हुआ पैक परीक्षण थैले में रखा गया।");
+    assert.deepEqual(await bag(),{handoff:fixture.box,quantity:2});
+    await page.reload();
+    await expect(page.locator("#gs-cart-count")).toHaveText("2");
+    await expect(cards).toHaveCount(0);
+    await panel.getByRole("link",{name:"परीक्षण थैला खोलें"}).click();
+    const checkout = page.locator("[data-gs-franchise-pickup-fixture]");
+    await expect(checkout.getByLabel("स्वीकृत परीक्षण लिस्टिंग का कोड")).toHaveValue(fixture.box);
+    await expect(checkout.getByLabel("कितने चाहिए")).toHaveValue("2");
+    await expect(checkout.getByRole("button",{name:"परीक्षण ऑर्डर दर्ज करें"})).toBeHidden();
+    console.log("PASS: editable pickup boxes show reviewed warnings and totals, reject changed terms and update only the explicitly chosen test bag");
+    return;
+  }
   if (fixture.phase === "demand-signals") {
     let token = fixture.operatorToken;
     const page = await open(context,"ops/overview",()=>token,["list_ops_test_demand_signals"]);

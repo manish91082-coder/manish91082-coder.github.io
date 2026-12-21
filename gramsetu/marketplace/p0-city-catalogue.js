@@ -36,6 +36,17 @@ function validQuantity(quantity) {
   return Number.isInteger(quantity) && quantity>=1 && quantity<=maxQuantity;
 }
 
+export function setP0Bag(handoff,quantity) {
+  if (!fixtureEnabled(flag) || !uuid.test(handoff) || !validQuantity(quantity)) return false;
+  try {
+    sessionStorage.setItem(bagKey,JSON.stringify({handoff,quantity}));
+    document.dispatchEvent(new Event("gramsetu:cart-updated"));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function validPack(item) {
   return uuid.test(item?.handoff_id) && [item.sku_code,item.product_name]
     .every(value => typeof value === "string" && value.trim());
@@ -107,12 +118,10 @@ function mountPackChooser(card,item,status) {
     const quantity = form.elements.quantity.valueAsNumber;
     const pack = packs.find(pack => pack.handoff_id === select.value);
     if (!pack || !validQuantity(quantity)) return;
-    try {
-      sessionStorage.setItem(bagKey,JSON.stringify({handoff:pack.handoff_id,quantity}));
-      document.dispatchEvent(new Event("gramsetu:cart-updated"));
+    if (setP0Bag(pack.handoff_id,quantity)) {
       status.textContent = `${pack.product_name} · ${quantity} पैक परीक्षण थैले में रखे गए।`;
       close();
-    } catch {
+    } else {
       status.textContent = "इस ब्राउज़र में परीक्षण थैला नहीं खुला।";
     }
   });
