@@ -91,6 +91,92 @@ def exercise_ops_demand_signals(db, rpc, read, secret, http_port, frontend):
     print("PASS: demand signals band distinct synthetic households, suppress small and out-of-scope groups, and enforce role and revocation")
 
 
+def exercise_workspace_suggestions(db, rpc, read, secret, http_port, frontend):
+    seller, other, ops, buyer = (uuid4() for _ in range(4))
+    db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s),(%s),(%s)',(seller,other,ops,buyer))
+    db.execute("INSERT INTO marketplace.platform_roles(user_id,platform_role) VALUES (%s,'OPERATIONS_ADMIN')",(ops,))
+    db.execute("INSERT INTO marketplace.demand_signal_test_districts VALUES ('bhopal','भोपाल')")
+    db.execute("INSERT INTO marketplace.demand_signal_test_scopes VALUES "
+               "(%s,'ujjain',now()+interval '2 days'),(%s,'bhopal',now()+interval '2 days')",(ops,ops))
+    customer, = db.execute("INSERT INTO marketplace.customer_profiles(user_id,display_name) VALUES (%s,'Private QA buyer') RETURNING id",
+                           (buyer,)).fetchone()
+    sku, = db.execute("""INSERT INTO marketplace.product_skus(sku_code,product_name,category_code,product_status)
+                         VALUES ('QA-SUGGESTIONS-86','परीक्षण साझा SKU','ART','ACTIVE') RETURNING id""").fetchone()
+    organisations = []
+    for actor,name,district,stock,capacity in (
+        (seller,"पहला परीक्षण विक्रेता","ujjain",2,0), (other,"दूसरा परीक्षण विक्रेता","indore",20,7)
+    ):
+        org, = db.execute("""INSERT INTO marketplace.organisations(organisation_type,public_name,organisation_status,created_by)
+            VALUES ('SELLER',%s,'VERIFIED',%s) RETURNING id""",(name,actor)).fetchone()
+        organisations.append(org)
+        db.execute("INSERT INTO marketplace.seller_profiles(organisation_id,verification_status) VALUES (%s,'VERIFIED')",(org,))
+        db.execute("INSERT INTO marketplace.organisation_members(organisation_id,user_id,member_role,membership_status) "
+                   "VALUES (%s,%s,'OWNER','ACTIVE')",(org,actor))
+        source, = db.execute("INSERT INTO marketplace.producer_sites(organisation_id,village,district) "
+                             "VALUES (%s,'Synthetic circle',%s) RETURNING id",(org,district)).fetchone()
+        origin, = db.execute("""INSERT INTO marketplace.origin_claims
+            (organisation_id,producer_site_id,product_sku_id,activity_claim,village,district)
+            VALUES (%s,%s,%s,'MADE','Synthetic circle',%s) RETURNING id""",(org,source,sku,district)).fetchone()
+        db.execute("""INSERT INTO marketplace.seller_listings(organisation_id,product_sku_id,origin_claim_id,unit_price,listing_status)
+            VALUES (%s,%s,%s,50,'PUBLISHED')""",(org,sku,origin))
+        site, = db.execute("""INSERT INTO marketplace.inventory_locations(organisation_id,location_name,district,location_status)
+            VALUES (%s,%s,%s,'ACTIVE') RETURNING id""",(org,name,district)).fetchone()
+        db.execute("""INSERT INTO marketplace.inventory_lots(organisation_id,product_sku_id,inventory_location_id,lot_code,
+            quantity_received,quantity_available,lot_status) VALUES (%s,%s,%s,'QA-SUGGESTIONS-86',%s,%s,'AVAILABLE')""",
+                   (org,sku,site,stock,stock))
+        db.execute("INSERT INTO marketplace.suggestion_test_pickup_districts VALUES (%s,%s)",(site,district))
+        db.execute("""INSERT INTO marketplace.assisted_pickup_slots(pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
+            VALUES (%s,now()+interval '15 minutes',now()+interval '40 minutes',8,%s)""",(site,capacity))
+        for order_state in (["ORDER_CREATED","DELIVERED"] if actor==seller else ["PAYMENT_PENDING"] * 2):
+            reference = str(uuid4())
+            db.execute("""INSERT INTO marketplace.orders(order_number,customer_profile_id,seller_organisation_id,
+                delivery_address_snapshot,subtotal,grand_total,order_status,idempotency_key)
+                VALUES (%s,%s,%s,'{"test_private":"private-address"}',50,50,%s,%s)""",
+                (reference,customer,org,order_state,reference))
+    seller_token, other_token, ops_token, buyer_token = (access_token(person,secret) for person in (seller,other,ops,buyer))
+    seller_read = "list_my_seller_test_suggestions"
+    ops_read = "list_ops_test_workspace_suggestions"
+    for method in (seller_read,ops_read):
+        assert rpc(method,{},expected_status=401)["code"] == "42501"
+        assert rpc(method,{},buyer_token,expected_status=403)["code"] == "42501"
+    assert rpc(ops_read,{},seller_token,expected_status=403)["code"] == "42501"
+    assert rpc("list_ops_test_demand_signals",{},seller_token,expected_status=403)["code"] == "42501"
+    assert rpc(seller_read,{},ops_token,expected_status=403)["code"] == "42501"
+    assert read("suggestion_test_pickup_districts?select=*",ops_token,expected_status=403)["code"] == "42501"
+    own = rpc(seller_read,{},seller_token)
+    assert own["sellers"] == [{"seller":"पहला परीक्षण विक्रेता","listed":1,"low_stock":1,"stock_unknown":0,
+                              "awaiting":1,"delivered":1,"basis":"RECORDED_TEST_DATA"}]
+    assert rpc(seller_read,{},other_token)["sellers"] == [{"seller":"दूसरा परीक्षण विक्रेता","listed":1,"low_stock":0,
+        "stock_unknown":0,"awaiting":2,"delivered":0,"basis":"RECORDED_TEST_DATA"}]
+    db.execute("UPDATE marketplace.inventory_lots SET lot_status='QUARANTINE' WHERE organisation_id=%s AND product_sku_id=%s",
+               (organisations[0],sku))
+    try:
+        missing, = rpc(seller_read,{},seller_token)["sellers"]
+        assert (missing["low_stock"],missing["stock_unknown"]) == (0,1)
+    finally:
+        db.execute("UPDATE marketplace.inventory_lots SET lot_status='AVAILABLE' WHERE organisation_id=%s AND product_sku_id=%s",
+                   (organisations[0],sku))
+    view = rpc(ops_read,{},ops_token)
+    assert view["districts"] == [{"district":"भोपाल","open_slots":0,"remaining":None,"basis":"NO_RECORDED_SLOTS"},
+          {"district":"उज्जैन","open_slots":1,"remaining":0,"basis":"RECORDED_TEST_DATA"}]
+    assert view["demand"] == rpc("list_ops_test_demand_signals",{},ops_token)
+    assert {signal["district"] for signal in view["demand"]["signals"]} == {"उज्जैन"}
+    if frontend:
+        env = dict(os.environ,GRAMSETU_BROWSER_FRONTEND=frontend,
+                   GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
+                   GRAMSETU_P0_CITY_FIXTURE=json.dumps({"phase":"workspace-suggestions","buyerId":str(buyer),
+                      "opsToken":ops_token,"sellerToken":seller_token,"otherToken":other_token}))
+        env.pop("PGRST_JWT_SECRET",None)
+        script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/franchise-p0-restore.cjs"
+        subprocess.run(["node",str(script)],env=env,check=True,timeout=90)
+    db.execute("UPDATE marketplace.organisation_members SET membership_status='SUSPENDED' WHERE user_id=%s AND organisation_id=%s",
+               (seller,organisations[0]))
+    assert rpc(seller_read,{},seller_token,expected_status=403)["code"] == "42501"
+    db.execute("UPDATE marketplace.demand_signal_test_scopes SET valid_until=now() WHERE operator_id=%s",(ops,))
+    assert rpc(ops_read,{},ops_token,expected_status=403)["code"] == "42501"
+    print("PASS: workspace suggestions distinguish shared-SKU seller ownership, permitted districts, absence and revocation")
+
+
 def exercise_registration_http(db, rpc, read, secret):
     applicant, unrelated, reviewer = uuid4(), uuid4(), uuid4()
     db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s), (%s), (%s)', (applicant, unrelated, reviewer))
@@ -4059,6 +4145,7 @@ def main():
         assert rpc("list_new_local_discovery", {"p_pincode":"456001","p_limit":6}) == []
         assert rpc("list_new_local_discovery", {"p_pincode":"000001"}, expected_status=400)["code"] == "22023"
         exercise_ops_demand_signals(db, rpc, read, secret, args.http_port, args.browser_frontend)
+        exercise_workspace_suggestions(db, rpc, read, secret, args.http_port, args.browser_frontend)
         exercise_registration_http(db, rpc, read, secret)
         exercise_transfer_reconciliation(db, rpc, secret)
         exercise_assisted_intake(db, rpc, secret)

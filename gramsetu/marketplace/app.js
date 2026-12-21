@@ -9,6 +9,7 @@ import { demandSignalsEnabled, mountDemandSignals, renderDemandSignals } from ".
 import { boxSuggestionsEnabled, mountBoxSuggestions, renderBoxSuggestions } from "./p0-box-suggestions.js";
 import { mountOfferFunding, offerFundingEnabled, renderOfferFunding } from "./p0-offer-funding.js";
 import { campaignCalendarEnabled, mountCampaignCalendar, renderCampaignCalendar } from "./p0-campaign-calendar.js";
+import { mountWorkspaceSuggestions, renderWorkspaceSuggestions, workspaceSuggestionsEnabled } from "./workspace-suggestions-fixture.js";
 import { p0IntakeEnabled, renderP0RoleIntake } from "./p0-role-intake.js";
 import { readP0Bag, renderP0CityCatalogue } from "./p0-city-catalogue.js";
 const $ = id => document.getElementById(id);
@@ -590,6 +591,11 @@ function render(){
   $("app-main").insertAdjacentHTML("beforeend",renderCampaignCalendar());
   mountCampaignCalendar(root.querySelector("[data-campaign-calendar]"));
  }
+ if(workspaceSuggestionsEnabled(p)) {
+  const seller=p==="/workspace/seller/overview";
+  $("app-main").insertAdjacentHTML("beforeend",renderWorkspaceSuggestions(seller));
+  mountWorkspaceSuggestions(root.querySelector("[data-workspace-suggestions]"),seller);
+ }
  if(demandSignalsEnabled(p)) {
   $("app-main").insertAdjacentHTML("beforeend",renderDemandSignals());
   mountDemandSignals(root.querySelector("[data-demand-signals]"));
@@ -700,7 +706,7 @@ function init(){
   if($("voice-transcript"))$("voice-transcript").textContent="";
   const path=route().path;
   if(["/notification-privacy","/my-data-requests","/box-suggestions"].includes(path) || demandSignalsEnabled(path) ||
-     offerFundingEnabled(path) || campaignCalendarEnabled(path) ||
+     offerFundingEnabled(path) || campaignCalendarEnabled(path) || workspaceSuggestionsEnabled(path) ||
      (offerHubEnabled() && ["/offers","/workspace/customer","/workspace/customer/overview"].includes(path)))render();
  });
  window.addEventListener("pagehide",stopPageSpeech);

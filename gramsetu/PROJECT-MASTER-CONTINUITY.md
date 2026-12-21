@@ -4,6 +4,10 @@ The v2.2 scope extends the specialist image and marketplace staging work into a 
 
 Reconciled baseline: draft [PR #47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) at `31e8070e4020a15d93f54d708ed1894b3b28f6c7`, main at `1839676b3c22fd730c07df63256f8748e64b4bed`. Exact-head [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874841) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874834) succeeded. [Vercel Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/7PndjpSXJVqKh9CTSkAKcs4WogCQ) was READY for that SHA. These checks establish the prior baseline. Subsequent changes require verification against the new build.
 
+### Scoped workspace suggestions
+
+Rule #86 has two disposable read-only panels. Verified seller owners and admins get counts for their own listed stock and orders. Operations gets 24-hour capacity for permitted districts and the existing #79 group-level demand signals. Each screen shows when data was read and flags missing evidence. Verified sales and settlement, live roster and hosted acceptance remain open. [Evidence](marketplace/QA-REPORT.md#scoped-workspace-suggestions)
+
 ### Approved campaign calendar
 
 Rule #83 now has four campaign calendars in the disposable Operations orders workspace. Approval, funding revision, exact batch stock, budget and the approved time window determine campaign state. The current buyer offer uses the same gate and stops displaying a campaign when it expires or fails. Live campaigns, debits, scheduled delivery and outbound channels remain open. [Evidence](marketplace/QA-REPORT.md#approved-campaign-calendar)

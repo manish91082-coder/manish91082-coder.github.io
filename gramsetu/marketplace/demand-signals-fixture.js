@@ -11,6 +11,19 @@ const bands = new Set(["5–9", "10–19", "20+"]);
 const dateFormat = new Intl.DateTimeFormat("hi-IN",{dateStyle:"medium",timeZone:"UTC"});
 const isDate = value => typeof value==="string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value));
 
+export function validDemandSummary(data) {
+  return isDate(data?.week_start) && isDate(data.week_end) && Array.isArray(data.signals) && data.signals.every(group=>
+    typeof group?.district==="string" && reasons.has(group.reason) && bands.has(group.band));
+}
+
+export function formatDemandSignal(group) {
+  return `${group.district} · ${reasons.get(group.reason)} · ${group.band} परिवारों के संकेत`;
+}
+
+export function formatDemandPeriod(data) {
+  return dateFormat.formatRange(new Date(data.week_start),new Date(data.week_end));
+}
+
 export function demandSignalsEnabled(path) {
   return fixtureEnabled(flag) && opsOverview.includes(path);
 }
@@ -38,14 +51,13 @@ export function mountDemandSignals(panel) {
     try {
       const data = await callFixtureRpc(flag,"__franchise_pickup_fixture__","list_ops_test_demand_signals",{});
       if (!panel.isConnected) return;
-      if (!isDate(data?.week_start) || !isDate(data.week_end) || !Array.isArray(data.signals) || !data.signals.every(group=>
-        typeof group?.district==="string" && reasons.has(group.reason) && bands.has(group.band))) {
+      if (!validDemandSummary(data)) {
         throw new Error("Invalid demand signal summary");
       }
-      const period = dateFormat.formatRange(new Date(data.week_start),new Date(data.week_end));
+      const period = formatDemandPeriod(data);
       results.replaceChildren(...data.signals.map(group=>{
         const item = document.createElement("li");
-        item.textContent = `${group.district} · ${reasons.get(group.reason)} · ${group.band} परिवारों के संकेत`;
+        item.textContent = formatDemandSignal(group);
         return item;
       }));
       status.textContent = data.signals.length ? `${period} के परीक्षण संकेत।` : `${period} में दिखाने योग्य परीक्षण संकेत नहीं हैं।`;

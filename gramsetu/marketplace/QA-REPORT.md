@@ -1,10 +1,18 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Scoped workspace suggestions
+
+Rule #86 has [separate disposable read contracts](db/proposed/0108_scoped_workspace_suggestions.sql) for verified seller owners and admins and for active Operations members with an unexpired district assignment. The seller sees their own published-SKU stock checks, open order counts, and delivered orders created in the previous 30 days. Stock missing from available lots is shown separately from observed low stock. Operations sees the next 24 hours of recorded pickup capacity in explicitly mapped and assigned districts. It reuses the #79 demand read, including the fixed previous week and small-group suppression. A district with no qualifying slots shows missing schedule evidence instead of reporting zero capacity. The panels display observation time, explain the reasons from recorded counts, and require no external model, automatic business change or spend.
+
+Restored PostgREST checks two sellers sharing a SKU, own-order counts, district isolation, no-slot and zero-capacity cases, demand isolation, access denial and loss of permissions. Restored Chromium checks account switching, denial across roles and Operations reload. Hosted scope mapping, real sales and settlement summaries, additional role policies and useful suggestion thresholds remain open.
+
 ### Approved campaign calendar
 
 Rule #83 has an Operations-only test calendar for festival, weekend, monthly and annual clearance campaigns. The [disposable SQL proposal](db/proposed/0107_p0_campaign_calendar.sql) evaluates status at read time. An approved campaign must match the current offer's funding revision, have a budget balance for the full discount, use the eligible exact SKU batch at the reviewed pickup site, and meet the existing seller contribution rule. A campaign-managed offer with no plan is ineligible. Each buyer still needs a current pickup quote and offer review. The campaign end or an earlier batch or offer boundary controls the preview deadline.
 
 Restored PostgREST checks upcoming, active, ended and stopped status, unapproved plans, depleted budget, a mismatched batch, changed terms, missing seller funding consent, missing plans, and stale offer selection. Restored Chromium checks the four calendars, reload and removal of results after a switch to a buyer session. The budget is a rehearsal balance and campaign state is computed on read. Commercial budgets, atomic redemptions and debits, calendar authoring and approval tools, hosted acceptance and any outbound activation remain open.
+
+Commit `99eb9cea056005d14ec8e8077c0e9f09ae2bdfff` passed [Database QA including the campaign and stale-selection checks](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50707709531), [Browser QA with 328 Chromium and 6 WebKit passes](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50707709519), and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50707709527).
 
 ### Offer funding approval and audit
 

@@ -43,6 +43,7 @@ async function open(context,view,token,allowed,actorId = fixture.buyerId) {
     fixture.phase === "suggested-boxes" ? "gs_p0_boxes=fixture&gs_p0_city=fixture&gs_franchise_pickup=fixture" :
     fixture.phase === "offer-funding" ? "gs_offer_funding=fixture" :
     fixture.phase === "campaign-calendar" ? "gs_campaign_calendar=fixture" :
+    fixture.phase === "workspace-suggestions" ? "gs_workspace_suggestions=fixture" :
       "gs_franchise_pickup=fixture&gs_p0_city=fixture&gs_offer_preview=fixture&gs_pickup_notice=fixture&gs_customer_data_requests=fixture";
   url.hash = view?.startsWith("/") ? view : view ? "/workspace/"+view : "/";
   await page.goto(url.href);
@@ -62,6 +63,44 @@ function orderCard(page) {
 }
 
 async function run(context) {
+  if (fixture.phase === "workspace-suggestions") {
+    let token = fixture.sellerToken;
+    const page = await open(context,"seller/overview",()=>token,
+      ["list_my_seller_test_suggestions","list_ops_test_workspace_suggestions"]);
+    await page.waitForLoadState("networkidle");
+    const seller = page.getByRole("region",{name:"विक्रेता के परीक्षण सुझाव"});
+    const ops = page.getByRole("region",{name:"संचालन के परीक्षण सुझाव"});
+    const button = panel => panel.getByRole("button",{name:"रिकॉर्ड से सुझाव देखें"});
+    const switchSession = () => page.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await button(seller).press("Enter");
+    await expect(seller.getByRole("heading",{name:"पहला परीक्षण विक्रेता"})).toBeVisible();
+    await expect(seller).toContainText("तीन से कम इकाई वाला स्टॉक: 1 उत्पाद");
+    await expect(seller).not.toContainText("दूसरा परीक्षण विक्रेता");
+    await expect(seller).not.toContainText("अधूरी माँग");
+    token = fixture.otherToken;
+    await switchSession();
+    await expect(seller.getByRole("heading",{name:"पहला परीक्षण विक्रेता"})).toHaveCount(0);
+    await button(seller).click();
+    await expect(seller.getByRole("heading",{name:"दूसरा परीक्षण विक्रेता"})).toBeVisible();
+    await expect(seller).toContainText("कार्रवाई के लिए देखें: 2 ऑर्डर");
+    await page.evaluate(()=>{ location.hash = "#/workspace/ops/ai"; });
+    await button(ops).click();
+    await expect(ops.getByRole("status")).toContainText("इस खाते को अनुमति नहीं है");
+    token = fixture.opsToken;
+    await switchSession();
+    await button(ops).click();
+    await expect(ops).toContainText("उज्जैन · 1 खुले पिकअप स्लॉट · 0 जगह बाकी");
+    await expect(ops).toContainText("भोपाल · अगले 24 घंटों के स्लॉट दर्ज नहीं हैं");
+    await expect(ops).toContainText("परिवारों के संकेत");
+    await expect(ops).not.toContainText("इंदौर");
+    await expect(ops).not.toContainText("परीक्षण विक्रेता");
+    await page.reload();
+    await page.waitForLoadState("networkidle");
+    await button(ops).press("Enter");
+    await expect(ops).toContainText("उज्जैन");
+    console.log("PASS: seller account switch clears old suggestions; Operations sees assigned capacity and aggregate demand only");
+    return;
+  }
   if (fixture.phase === "campaign-calendar") {
     let token = fixture.opsToken;
     const page = await open(context,"ops/orders",()=>token,["list_franchise_p0_test_campaigns"],fixture.opsId);
