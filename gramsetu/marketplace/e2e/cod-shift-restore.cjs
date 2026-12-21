@@ -12,7 +12,7 @@ for (const endpoint of [base,gateway]) {
 assert.equal(base.pathname,"/gramsetu/marketplace/");
 assert.equal(gateway.pathname,"/");
 const fixture = JSON.parse(process.env.GRAMSETU_COD_SHIFT_BROWSER_FIXTURE);
-const indiaTime = value => new Date(Date.parse(value)+330*60*1000).toISOString().slice(0,19).replace(/:00$/, "");
+const { indiaDatetimeInput } = require("./india-datetime-input.cjs");
 
 async function open(browser, actor, view, allowed) {
   const context = await browser.newContext({serviceWorkers:"block",viewport:{width:390,height:844}});
@@ -51,8 +51,8 @@ async function run() {
     const operator = await open(browser,fixture.operator,"partner/tasks",
       ["preview_sandbox_cod_shift","close_sandbox_cod_shift","read_sandbox_cod_shift"]);
     await operator.getByLabel("डिलीवरी पार्टनर कोड").fill(fixture.partner);
-    await operator.getByLabel("शिफ्ट शुरू (भारत का समय)").fill(indiaTime(fixture.starts));
-    await operator.getByLabel("शिफ्ट खत्म (भारत का समय)").fill(indiaTime(fixture.ends));
+    await operator.getByLabel("शिफ्ट शुरू (भारत का समय)").fill(indiaDatetimeInput(Date.parse(fixture.starts)));
+    await operator.getByLabel("शिफ्ट खत्म (भारत का समय)").fill(indiaDatetimeInput(Date.parse(fixture.ends)));
     await operator.getByRole("button",{name:"दर्ज रसीदों का हिसाब देखें"}).press("Enter");
     await expect(operator.locator("[data-cod-shift-totals]")).toContainText("₹48.00");
     await expect(operator.locator("[data-cod-shift-totals]")).toContainText("₹37.00");

@@ -12,7 +12,7 @@ for (const url of [base,gateway]) {
 assert.equal(base.pathname,"/gramsetu/marketplace/");
 assert.equal(gateway.pathname,"/");
 const fixture = JSON.parse(process.env.GRAMSETU_RENTAL_BROWSER_FIXTURE);
-const indiaInput = epoch => new Date(epoch+330*60*1000).toISOString().slice(0,19);
+const { indiaDatetimeInput } = require("./india-datetime-input.cjs");
 
 async function open(context, actor, role, routeName, requestId = fixture.request) {
   const page = await context.newPage();
@@ -154,8 +154,8 @@ async function run() {
     const rent = operator.locator("[data-gs-rental]");
     await rent.getByLabel("उपकरण चुनें").selectOption(fixture.unit);
     const starts = Date.now()+22_000;
-    await rent.getByLabel("लेने का समय · भारत").fill(indiaInput(starts));
-    await rent.getByLabel("लौटाने का समय · भारत").fill(indiaInput(starts+120_000));
+    await rent.getByLabel("लेने का समय · भारत").fill(indiaDatetimeInput(starts));
+    await rent.getByLabel("लौटाने का समय · भारत").fill(indiaDatetimeInput(starts+120_000));
     await rent.getByLabel("किराया (₹)",{exact:true}).fill("40");
     await rent.getByLabel("अलग जमा (₹)").fill("120");
     await rent.getByRole("button",{name:"किराये का भाव दर्ज करें"}).press("Enter");

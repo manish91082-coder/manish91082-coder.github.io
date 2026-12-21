@@ -6,6 +6,8 @@ Rules #80 and #81 now have a separate “ये भी देखें” sectio
 
 The desktop and mobile Chromium regression covers separation from exact results, district and division scope, product navigation with keyboard, reload, an empty exact search, catalogue pagination and an unchanged bag. Combined offer and box eligibility, complementary and re-buy lists, history permissions, and real listing verification remain open. Reverting the static app and service worker removes the section without data migration.
 
+The first [Database QA run on `39b158e`](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50700178179) stopped in the existing rental browser test when Chromium normalized an IST `datetime-local` value at a whole minute. The rental and COD harnesses now share the canonical input format. A focused Chromium probe passed for both whole-minute and nonzero-second values across the India date boundary.
+
 ### Scoped unmet-demand signals
 
 Rule #79 has an Operations overview panel on the loopback fixture. The [read-only SQL proposal](db/proposed/0104_ops_unmet_demand.sql) checks the active Operations role and an unexpired district assignment, and returns coarse district and reason groups for the previous completed MP week. Up to four households are suppressed. Each synthetic household counts once per district, reason and week. Results use 5–9, 10–19 and 20+ bands. The RPC accepts no filters and returns no totals that would reveal the suppressed groups. The private source tables have no authenticated read grant. The panel labels the output as test signals and has no seller route.
