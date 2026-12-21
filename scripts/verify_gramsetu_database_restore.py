@@ -183,6 +183,47 @@ def read_sandbox_pickup_contract(connection, platform_role, query):
         return result
 
 
+def pickup_finance_evidence(connection, rows):
+    # Bind each Finance row to the actual synthetic checkout and its returned item.
+    # These two fixtures refund just the returned units, excluding tax and pickup fees.
+    orders = connection.execute("""
+        WITH submitted AS (
+            SELECT 'CITY_FRANCHISE' AS direction, order_id,
+                   'GS-FRANCHISE-QA-' || customer_profile_id || '-' || request_id AS fixture_number
+              FROM marketplace.franchise_sandbox_pickup_submissions
+            UNION ALL
+            SELECT 'GAON_SAATHI', order_id, 'GS-SANDBOX-' || order_draft_id
+              FROM marketplace.gaon_saathi_sandbox_order_submissions
+        )
+        SELECT submitted.direction, o.id::text, o.grand_total * 100, line.unit_price_snapshot * receipt.quantity * 100
+          FROM submitted
+          JOIN marketplace.orders o ON o.id=submitted.order_id AND o.order_number=submitted.fixture_number
+          JOIN marketplace.order_lines line ON line.order_id=o.id
+          JOIN marketplace.stock_reservations stock ON stock.order_line_id=line.id
+          JOIN marketplace.assisted_pickup_handovers handover ON handover.stock_reservation_id=stock.id
+          JOIN marketplace.return_receipts receipt ON receipt.order_line_id=line.id
+          JOIN marketplace.inventory_lots lot ON lot.id=receipt.quarantine_lot_id
+          JOIN marketplace.payments payment ON payment.order_id=o.id
+         WHERE payment.payment_provider='GRAMSETU_SANDBOX' AND payment.currency='INR' AND o.currency='INR'
+           AND stock.consumed_at IS NOT NULL AND stock.released_at IS NULL
+           AND lot.lot_status='QUARANTINE' AND lot.quantity_available=0
+         ORDER BY submitted.direction
+    """).fetchall()
+    assert [item[0] for item in orders] == ["CITY_FRANCHISE", "GAON_SAATHI"], "Missing or duplicate synthetic return"
+    assert orders[0][1] != orders[1][1], "Pickup journeys must use distinct orders"
+    evidence = []
+    for (direction, order_id, total, refund), row in zip(orders, sorted(rows, key=lambda r: r["direction"]), strict=True):
+        assert (row["direction"], row["order_id"]) == (direction, order_id), "Finance order does not match pickup"
+        assert row["reconciliation_status"] == "MATCHED" and row["currency"] == row["statement_currency"] == "INR"
+        amounts = {key: row[key] for key in ("captured_minor", "refunded_minor", "ledger_net_minor", "statement_net_minor")}
+        assert all(type(value) is int for value in amounts.values()), "Expected integer paise"
+        assert (amounts["captured_minor"], amounts["refunded_minor"]) == (total, refund) and 0 < refund <= total
+        assert total - refund == amounts["ledger_net_minor"] == amounts["statement_net_minor"], "Pickup amount mismatch"
+        evidence.append({"direction": direction, "order_id": order_id, "currency": "INR",
+                         "reconciliation_status": "MATCHED", **amounts})
+    return evidence
+
+
 def compare_pickup_recovery_contract(source, target):
     operations_query = "SELECT marketplace.read_sandbox_pickup_operations_health()"
     finance_query = "SELECT marketplace.list_sandbox_pickup_finance_review(NULL,20)"
@@ -197,9 +238,9 @@ def compare_pickup_recovery_contract(source, target):
     original_finance = read_sandbox_pickup_contract(source, "FINANCE", finance_query)
     restored_finance = read_sandbox_pickup_contract(target, "FINANCE", finance_query)
     assert original_finance == restored_finance, "Pickup Finance result changed after restore"
-    assert {row["direction"] for row in restored_finance} == {"CITY_FRANCHISE", "GAON_SAATHI"}
-    assert all(row["reconciliation_status"] == "MATCHED" for row in restored_finance)
-    assert all(row["ledger_net_minor"] == row["statement_net_minor"] for row in restored_finance)
+    original_orders = pickup_finance_evidence(source, original_finance)
+    restored_orders = pickup_finance_evidence(target, restored_finance)
+    assert original_orders == restored_orders, "Pickup return or payment evidence changed after restore"
 
     for role, query in (("OPERATIONS_ADMIN", finance_query), ("FINANCE", operations_query)):
         try:
@@ -214,13 +255,7 @@ def compare_pickup_recovery_contract(source, target):
         "source_observed_at": source_operations["observed_at"],
         "restored_observed_at": restored_operations["observed_at"],
         "directions": summarize_pickup_directions(directions),
-        "finance_statuses": [
-            {
-                "direction": row["direction"],
-                "reconciliation_status": row["reconciliation_status"],
-            }
-            for row in sorted(restored_finance, key=lambda row:row["direction"])
-        ],
+        "finance_statuses": restored_orders,
         "operations_finance_role_separation": "PASS",
     }
 
