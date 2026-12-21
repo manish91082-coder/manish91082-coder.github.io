@@ -2204,3 +2204,7 @@ On source `662982cfb9b0bac8074932d89da767d21574273f`, network-isolated PostgreSQ
 ### Rule #65 paid placement metadata
 
 Desktop and mobile-emulated Chromium exercised the source app at `9c172c3` with the targeted regression added. The test compared two catalogue responses with the same products. The second added paid-placement fields to a matching product and to an unrelated product. Home catalogue and search-result ordering matched the baseline, the unrelated product stayed out of the results, and the paid label was absent. Two cases passed. This is checked-out source-browser evidence of placement neutrality, with launch-wide advertising and commercial ranking acceptance still open.
+
+### Rule #29 collective demand and individual consent
+
+The Phase 2 contract suite on disposable PostgreSQL 17.12 used one test centre and two farmers with demands for two and three units. A fixture-designated verified supplier wrote one five-unit quote, and an unverified actor was denied. Farmers saw and accepted only their own total and pickup. The first acceptance did not accept for the second farmer. A price-only revision and a later pickup-time-only revision each cleared current acceptance while preserving the audit records. Stale revisions and mismatched displayed terms were rejected. Retrying acceptance did not create another consent. The fixture uses no commerce or outbound services. The group workflow still needs integration into the Gaon Saathi app and hosted acceptance with eligible suppliers.
