@@ -140,6 +140,43 @@ async function verifyRecovery(context) {
 
 }
 
+async function verifyRentalFinance(context, booking) {
+  const page = await context.newPage();
+  let token = fixture.financeToken;
+  await page.route("**/*",async route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== base.origin) return route.abort();
+    const prefix = base.pathname + "__pickup_finance_fixture__/";
+    if (!url.pathname.startsWith(prefix)) return route.continue();
+    const endpoint = url.pathname.slice(prefix.length);
+    const args = route.request().postDataJSON();
+    if (endpoint === "review_sandbox_gaon_rental_finance") assert.equal(args.p_booking_id,booking);
+    else assert.equal(endpoint,"list_sandbox_pickup_finance_review");
+    const response = await fetch(new URL("rpc/" + endpoint,gateway),{
+      method:"POST",headers:{"Content-Profile":"marketplace","Content-Type":"application/json",Authorization:"Bearer "+token},
+      body:JSON.stringify(args),redirect:"error",signal:AbortSignal.timeout(10000)
+    });
+    return route.fulfill({status:response.status,contentType:"application/json",body:await response.text()});
+  });
+  await page.goto(new URL("?gs_pickup_finance=fixture#/workspace/ops/finance",base).href);
+  const form = page.locator("[data-rental-finance-lookup]");
+  const result = form.locator("[aria-live=polite]");
+  async function lookup() {
+    await form.getByLabel("किराया बुकिंग कोड").fill(booking);
+    await form.getByRole("button",{name:"किराये का हिसाब देखें"}).press("Enter");
+  }
+  await lookup();
+  await expect(result).toContainText("वापसी की दोनों पुष्टियाँ दर्ज हैं");
+  await expect(result).toContainText("भुगतान का रिकॉर्ड उपलब्ध नहीं है। मिलान बाकी है।");
+  await page.reload();
+  await lookup();
+  await expect(result).toContainText("वापसी की दोनों पुष्टियाँ दर्ज हैं");
+  token = fixture.buyer.token;
+  await lookup();
+  await expect(result).toHaveText("इस हिसाब को देखने के लिए फ़ाइनेंस की अनुमति चाहिए।");
+  await page.close();
+}
+
 async function run() {
   const executablePath = process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE;
   const browser = await chromium.launch(executablePath ? {executablePath} : {});
@@ -202,6 +239,8 @@ async function run() {
     await expect(review.locator("[data-rental-status]")).toContainText(booking);
     await expect(review.locator("[data-rental-checks] li")).toHaveCount(4);
     console.log("PASS: restored Chromium books one identified rental asset and records both parties' handover and return checks");
+    await verifyRentalFinance(context,booking);
+    console.log("PASS: restored Chromium rental Finance reload separates confirmed custody from unrecorded payment and denies the buyer");
   } finally {
     await browser.close();
   }

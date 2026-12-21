@@ -2,6 +2,10 @@
 
 Start with the [v2.2 milestone ledger](../PROJECT-MASTER-CONTINUITY.md#gramsetu-v22-execution-ledger), read the [project rules](../AGENTS.md), and reconcile the tracked baseline with live SHA, CI and Preview. Historical checkpoints below preserve earlier evidence. Use the newest applicable decision for the current build. Preserve the existing Producer intake and continue the next open v2.2 milestone. Keep the release gates enforced throughout.
 
+## Current protected Gaon Saathi checkpoint
+
+Use the [protected Gaon Saathi Preview](https://gramsetu-marketplace-preview-2r6fkkk1n-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=hosted-gaon#/workspace/partner/tasks) for services on commit `e80ab907dcb06a597908e236b5a9ecddd2b600fa`. Synthetic repair booking, outcomes and internal Support, and rental booking and custody passed there. The same independent audit preserved the completed supplies sandbox order. Keep the previously verified city-pickup deployment as its rollback baseline. Use [recorded evidence](QA-REPORT.md#gaon-saathi-repair-and-rental-protected-rehearsal) and the [minimum operator checks](OWNER-ACCEPTANCE-CHECKLIST-v1.0.md#minimum-operator-run-for-the-current-release) to prepare the integrated rehearsal. Field, physical-device, live finance and release gates remain open. The rental Finance lookup was exercised in the disposable database and browser only.
+
 ## Current verified reviewer checkpoint
 
 The exact `1062715` Preview passed signed-in reviewer queue access on two full reloads after an initial `AUTH_REQUIRED`. Sign-out persisted across reload and denied queue access. The existing application was preserved. See the [QA report](QA-REPORT.md#v22-authenticated-reviewer-preview-check). Continue physical-device and Hindi acceptance and independent synthetic Operations work. Keep the monitored Neon issues open and require separate approval for production.

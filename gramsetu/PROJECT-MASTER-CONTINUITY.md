@@ -18,7 +18,7 @@ The buyer can prepare a supplies request through the existing Hindi customer and
 
 ### Gaon Saathi services isolated Preview
 
-The owner separately approved hosted repair, rental and internal Support tests on the isolated Free project. The approved Preview build can expose those routes while goods pickup and legacy staging remain separate. Role, quote, booking, custody and support checks remain server-scoped. The repair Finance lookup regression now waits for the initialized queue and asserts its actual response. [Evidence](marketplace/QA-REPORT.md#gaon-saathi-repair-and-rental-protected-rehearsal)
+The isolated Free project passed synthetic repair, rental and internal Support browser acceptance on protected commit `e80ab907dcb06a597908e236b5a9ecddd2b600fa`. A new repair booking preserved the buyer-approved quote after reload. Separate historical repair appointments covered completed-work acceptance and an internal ticket assigned to Support. One fresh rental passed the operator and renter checks at handover and return. The next operator rehearsal can reuse this candidate. Rental Finance terms and custody review passed separately in the disposable rehearsal. [Evidence](marketplace/QA-REPORT.md#gaon-saathi-repair-and-rental-protected-rehearsal)
 
 ### Ready-first pickup portions
 

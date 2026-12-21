@@ -40,6 +40,12 @@ export function mountPickupFinanceFixture(panel) {
       <label>मरम्मत बुकिंग कोड <input name="booking" type="text" required maxlength="36"></label>
       <button class="gs-action" type="submit">मरम्मत का हिसाब देखें</button>
       <p aria-live="polite"></p>
+    </form>
+    <form data-rental-finance-lookup>
+      <h4>परीक्षण किराये का हिसाब</h4>
+      <label>किराया बुकिंग कोड <input name="booking" type="text" required maxlength="36"></label>
+      <button class="gs-action" type="submit">किराये का हिसाब देखें</button>
+      <p aria-live="polite"></p>
     </form>`;
   const status = panel.querySelector("[role=status]");
   const select = panel.querySelector("select");
@@ -202,46 +208,73 @@ export function mountPickupFinanceFixture(panel) {
     });
   }
 
-  const repairLookup = panel.querySelector("[data-repair-finance-lookup]");
-  const repairCode = repairLookup.elements.booking;
-  const repairResult = repairLookup.querySelector("p");
+  function bindServiceFinanceLookup(selector, endpoint, labels, report) {
+    const form = panel.querySelector(selector);
+    const field = form.elements.booking;
+    const result = form.querySelector("p");
+    let requestVersion = 0;
+
+    field.addEventListener("input", () => {
+      requestVersion++;
+      result.textContent = "";
+    });
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      const current = ++requestVersion;
+      const code = field.value.trim().toLowerCase();
+      if (!uuid.test(code)) {
+        result.textContent = labels.invalid;
+        return;
+      }
+      result.textContent = labels.pending;
+      try {
+        const row = await rpc(endpoint,{p_booking_id:code});
+        if (!panel.isConnected || current !== requestVersion) return;
+        if (row === null) {
+          result.textContent = "इस कोड का रिकॉर्ड नहीं मिला।";
+          return;
+        }
+        if (row.booking_id !== code || row.currency !== "INR" ||
+            row.reconciliation_status !== "PAYMENT_INTEGRATION_REQUIRED" || row.ledger_net_minor !== null) {
+          throw new Error("Invalid service reconciliation data");
+        }
+        result.textContent = report(row) + "। भुगतान का रिकॉर्ड उपलब्ध नहीं है। मिलान बाकी है।";
+      } catch (error) {
+        if (!panel.isConnected || current !== requestVersion) return;
+        result.textContent = error.status === 401 || error.status === 403
+          ? "इस हिसाब को देखने के लिए फ़ाइनेंस की अनुमति चाहिए।" : labels.failed;
+      }
+    });
+  }
+
   const repairState = {
     BOOKED:"समय पक्का है",AWAITING_CUSTOMER:"ग्राहक का जवाब बाकी है",
     CUSTOMER_ACCEPTED:"ग्राहक ने काम स्वीकार किया",ISSUE_REVIEW_REQUIRED:"समस्या की जाँच बाकी है"
   };
-  let repairRequest = 0;
-
-  repairCode.addEventListener("input", () => {
-    repairRequest++;
-    repairResult.textContent = "";
+  bindServiceFinanceLookup("[data-repair-finance-lookup]","review_sandbox_repair_finance",{
+    invalid:"मरम्मत का सही बुकिंग कोड डालें।",pending:"मरम्मत का रिकॉर्ड देखा जा रहा है।",
+    failed:"मरम्मत का हिसाब नहीं खुला।"
+  },row => {
+    if (!Number.isSafeInteger(row.quoted_minor) || row.quoted_minor < 0 ||
+        !Object.hasOwn(repairState,row.service_status)) throw new Error("Invalid repair reconciliation data");
+    return `${repairState[row.service_status]}। मंज़ूर भाव ${formatAmount(row.quoted_minor)}`;
   });
-  repairLookup.addEventListener("submit", async event => {
-    event.preventDefault();
-    const current = ++repairRequest;
-    const code = repairCode.value.trim().toLowerCase();
-    if (!uuid.test(code)) {
-      repairResult.textContent = "मरम्मत का सही बुकिंग कोड डालें।";
-      return;
-    }
-    repairResult.textContent = "मरम्मत का रिकॉर्ड देखा जा रहा है।";
-    try {
-      const row = await rpc("review_sandbox_repair_finance",{p_booking_id:code});
-      if (!panel.isConnected || current !== repairRequest) return;
-      if (row === null) {
-        repairResult.textContent = "इस कोड का रिकॉर्ड नहीं मिला।";
-        return;
-      }
-      if (row.booking_id !== code || row.currency !== "INR" || !Number.isSafeInteger(row.quoted_minor) ||
-          row.quoted_minor < 0 || row.reconciliation_status !== "PAYMENT_INTEGRATION_REQUIRED" ||
-          row.ledger_net_minor !== null || !Object.hasOwn(repairState,row.service_status)) {
-        throw new Error("Invalid repair reconciliation data");
-      }
-      repairResult.textContent = `${repairState[row.service_status]}। मंज़ूर भाव ${formatAmount(row.quoted_minor)}। भुगतान का रिकॉर्ड उपलब्ध नहीं है। मिलान बाकी है।`;
-    } catch (error) {
-      if (!panel.isConnected || current !== repairRequest) return;
-      repairResult.textContent = error.status === 401 || error.status === 403
-        ? "इस हिसाब को देखने के लिए फ़ाइनेंस की अनुमति चाहिए।" : "मरम्मत का हिसाब नहीं खुला।";
-    }
+
+  const rentalState = {
+    BOOKED:"किराये का समय पक्का है",HANDOVER_CONFIRMATION_REQUIRED:"सौंपने की पुष्टि बाकी है",
+    IN_CUSTODY:"सामान किराये पर दिया गया है",RETURN_CONFIRMATION_REQUIRED:"वापसी की पुष्टि बाकी है",
+    RETURNED:"वापसी की दोनों पुष्टियाँ दर्ज हैं",CUSTODY_REVIEW_REQUIRED:"सामान की स्थिति की जाँच बाकी है",
+    CUSTODY_REVIEWED:"सामान की स्थिति की जाँच दर्ज है",RECOVERY_DECISION_REQUIRED:"बदलाव पर ग्राहक का फैसला बाकी है",
+    CANCELLED:"बुकिंग रद्द हुई"
+  };
+  bindServiceFinanceLookup("[data-rental-finance-lookup]","review_sandbox_gaon_rental_finance",{
+    invalid:"किराये का सही बुकिंग कोड डालें।",pending:"किराये का रिकॉर्ड देखा जा रहा है।",
+    failed:"किराये का हिसाब नहीं खुला।"
+  },row => {
+    if (!Number.isSafeInteger(row.quoted_rental_minor) || row.quoted_rental_minor <= 0 ||
+        !Number.isSafeInteger(row.quoted_deposit_minor) || row.quoted_deposit_minor < 0 ||
+        !Object.hasOwn(rentalState,row.custody_status)) throw new Error("Invalid rental reconciliation data");
+    return `${rentalState[row.custody_status]}। मंज़ूर किराया ${formatAmount(row.quoted_rental_minor)} और तय जमा ${formatAmount(row.quoted_deposit_minor)}`;
   });
 
   select.addEventListener("change", load);

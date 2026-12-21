@@ -1868,7 +1868,8 @@ def exercise_franchise_pickup_submission(db, rpc, secret):
     change_options = "list_my_franchise_pickup_slot_changes"
     change = "replace_my_franchise_pickup_slot"
     scope = {"p_order_id": order_id}
-    unrelated = access_token(uuid4(), secret)
+    unrelated_actor = uuid4()
+    unrelated = access_token(unrelated_actor, secret)
     assert rpc(change_options, scope, unrelated, expected_status=403)["code"] == "42501"
     selected, = rpc(change_options, scope, buyer_token)
     assert selected["slot_id"] == str(alternative) and selected["current_slot_id"] == str(slot)
@@ -1887,7 +1888,7 @@ def exercise_franchise_pickup_submission(db, rpc, secret):
     assert updated["grand_total"] == selected["total"] and updated["opens_at"] == selected["opens_at"].split("+")[0]
     print("PASS: restored PostgREST city pickup replacement is owner-scoped and retains the original slot on a stale option")
 
-    return order_id,approval,listing,lot,alternative,buyer_token,unrelated,counts
+    return order_id,approval,listing,lot,alternative,buyer,unrelated_actor,counts
 
 
 
@@ -1913,6 +1914,11 @@ def exercise_gaon_saathi_rental(db, rpc, secret, http_port, frontend):
     buyer,other = uuid4(),uuid4()
     db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s),(%s)',(buyer,other))
     buyer_token,other_token,operator_token = (access_token(actor,secret) for actor in (buyer,other,operator))
+    finance = uuid4()
+    db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s)',(finance,))
+    db.execute("INSERT INTO marketplace.platform_roles(user_id,platform_role) VALUES (%s,'FINANCE')",(finance,))
+    finance_token = access_token(finance,secret)
+    finance_read = "review_sandbox_gaon_rental_finance"
     commercial_counts = """SELECT (SELECT count(*) FROM marketplace.orders),(SELECT count(*) FROM marketplace.payments),
       (SELECT count(*) FROM marketplace.refunds),(SELECT count(*) FROM marketplace.outbox_events),
       (SELECT count(*) FROM marketplace.stock_reservations)"""
@@ -1941,7 +1947,8 @@ def exercise_gaon_saathi_rental(db, rpc, secret, http_port, frontend):
                    GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
                    GRAMSETU_RENTAL_BROWSER_FIXTURE=json.dumps({
                      "request":request,"unit":browser_unit,"buyer":{"id":str(buyer),"token":buyer_token},
-                     "operator":{"id":str(operator),"token":operator_token}
+                     "operator":{"id":str(operator),"token":operator_token},
+                     "financeToken":finance_token
                    }))
         env.pop("PGRST_JWT_SECRET",None)
         script = Path(__file__).resolve().parents[1] / "gramsetu" / "marketplace" / "e2e" / "gaon-rental-restore.cjs"
@@ -2231,13 +2238,28 @@ def exercise_gaon_saathi_rental(db, rpc, secret, http_port, frontend):
     assert rpc(lookup,{"p_request_id":stale_request},buyer_token)["exception"]["choice"] == "CANCELLED"
     assert db.execute("SELECT count(*) FROM marketplace.gaon_saathi_rental_allocations WHERE booking_id=%s",
                       (stale_booking,)).fetchone() == (0,)
+    booking_scope = {"p_booking_id":recovery_booking}
+    assert rpc(finance_read,booking_scope,expected_status=401)["code"] == "42501"
+    for token in (buyer_token,operator_token,ops_token):
+        assert rpc(finance_read,booking_scope,token,expected_status=403)["code"] == "42501"
+    assert rpc(finance_read,{"p_booking_id":str(uuid4())},finance_token) is None
+    expected_finance = {"booking_id":recovery_booking,"currency":"INR","quoted_rental_minor":4000,
+                        "quoted_deposit_minor":12000,"custody_status":"BOOKED",
+                        "reconciliation_status":"PAYMENT_INTEGRATION_REQUIRED","ledger_net_minor":None}
+    assert rpc(finance_read,booking_scope,finance_token) == expected_finance
+    assert rpc(finance_read,{"p_booking_id":stale_booking},finance_token)["custody_status"] == "CANCELLED"
+    assert rpc(finance_read,{"p_booking_id":handover_booking},finance_token)["custody_status"] == "CUSTODY_REVIEWED"
+    db.execute("UPDATE marketplace.platform_roles SET revoked_at=clock_timestamp() WHERE user_id=%s",(finance,))
+    assert rpc(finance_read,booking_scope,finance_token,expected_status=403)["code"] == "42501"
     assert db.execute(commercial_counts).fetchone() == before
+    print("PASS: Finance reads immutable rental terms and custody separately, denies other or revoked roles, and makes no commerce writes")
     print("PASS: restored rental preserves booked due time and amounts after-start, and independently closes disputed handover custody")
 
 
 
 def exercise_reviewed_franchise_handoff(db, rpc, secret, fixture, http_port, frontend):
-    _,approval,listing,_,_,buyer_token,unrelated,counts = fixture
+    _,approval,listing,_,_,buyer,unrelated_actor,counts = fixture
+    buyer_token,unrelated = (access_token(actor,secret) for actor in (buyer,unrelated_actor))
     seller,sku,family,site = db.execute("""
        SELECT listing.organisation_id,sku.id,sku.catalogue_family_id,pickup.pickup_location_id
          FROM marketplace.seller_listings listing
@@ -3334,7 +3356,8 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
 
 
 def exercise_franchise_centre_replacement(db, rpc, secret, fixture):
-    order_id,approval,listing,lot,alternative,buyer_token,unrelated,counts = fixture
+    order_id,approval,listing,lot,alternative,buyer,unrelated_actor,counts = fixture
+    buyer_token,unrelated = (access_token(actor,secret) for actor in (buyer,unrelated_actor))
     scope = {"p_order_id":order_id}
     orders = "list_my_franchise_sandbox_pickup_orders"
     buyer_orders = rpc(orders, {}, buyer_token)
