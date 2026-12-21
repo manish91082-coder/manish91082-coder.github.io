@@ -16,15 +16,35 @@ const sellerTerms = {
   version:"P0-SELLER-1",
   text:"यह परीक्षण समझौता है। इससे दुकान, बिक्री, वसूली, भुगतान या कानूनी अधिकार सक्रिय नहीं होता। परीक्षण ऑर्डर से पहले मात्रा और पिकअप समय जाँचें।"
 };
-const rpc = (name,args = {}) => callFixtureRpc(flag,"__franchise_pickup_fixture__",name,args);
+const fixtureTransport = {
+  async getUserId() {
+    return (await callFixtureRpc(flag,"__franchise_pickup_fixture__","session"))?.user_id;
+  },
+  callRpc: (name,args) => callFixtureRpc(flag,"__franchise_pickup_fixture__",name,args)
+};
 const routes = { SELLER:"#/workspace/seller/orders",FRANCHISE:"#/workspace/franchise/operations",DISTRIBUTOR:"#/workspace/distributor/overview" };
+const refreshHostedPanels = new WeakMap();
+let hostedTransport;
+
+export function configureP0HostedRoleIntake({getSession,callRpc}) {
+  if (!hostedTransport) {
+    window.addEventListener("gramsetu:staging-session-changed",() => {
+      for (const panel of document.querySelectorAll("[data-p0-role-intake]")) {
+        void refreshHostedPanels.get(panel)?.();
+      }
+    });
+  }
+  hostedTransport = {async getUserId() { return (await getSession())?.user?.id; },callRpc};
+}
 
 export function p0IntakeEnabled(path) {
-  return fixtureEnabled(flag) && Object.hasOwn(roles,path);
+  return Object.hasOwn(roles,path) && (Boolean(hostedTransport) || fixtureEnabled(flag));
 }
 
 export async function renderP0RoleIntake(path, target = document.querySelector(".page-shell")) {
   if (!p0IntakeEnabled(path)) return;
+  const transport = hostedTransport ?? fixtureTransport;
+  const hosted = transport === hostedTransport;
   const role = roles[path];
   if (!target || target.querySelector("[data-p0-role-intake]")) return;
   const panel = document.createElement("section");
@@ -40,10 +60,17 @@ export async function renderP0RoleIntake(path, target = document.querySelector("
   const docs = panel.querySelector("[data-p0-role-documents]");
   const apply = panel.querySelector("[data-p0-application]");
   const agreement = panel.querySelector("[data-p0-agreement]");
+  const login = document.createElement("a");
+  login.className = "gs-action";
+  login.href = "#/apply/producer";
+  login.textContent = "परीक्षण खाते में साइन इन करें";
+  login.hidden = true;
+  if (hosted) status.after(login);
   agreement.querySelector("p").textContent = sellerTerms.text;
-  const requestId = crypto.randomUUID();
+  let requestId;
   let userId;
   let intakeId;
+  let sessionVersion = 0;
   let busy = false;
   if (role === "DISTRIBUTOR" && path.startsWith("/workspace/")) {
     const work = document.createElement("p");
@@ -59,7 +86,6 @@ export async function renderP0RoleIntake(path, target = document.querySelector("
   target.append(panel);
 
   function show(data) {
-    if (!panel.isConnected) return;
     apply.hidden = Boolean(data) || !path.startsWith("/apply/");
     agreement.hidden = true;
     docs.replaceChildren();
@@ -81,38 +107,72 @@ export async function renderP0RoleIntake(path, target = document.querySelector("
     status.textContent = "परीक्षण आवेदन का रिकॉर्ड उपलब्ध है।";
   }
 
-  async function run(operation) {
-    if (busy) return;
+  async function run(operation, {checkSession = false} = {}) {
+    if (busy || !userId) return;
+    const version = sessionVersion;
+    const owner = userId;
+    const isCurrent = () => panel.isConnected && version === sessionVersion;
     busy = true;
     apply.inert = agreement.inert = true;
-    try { show(await operation()); }
-    catch { if (panel.isConnected) status.textContent = "परीक्षण रिकॉर्ड नहीं खुला। खाता जाँचकर फिर कोशिश करें।"; }
+    try {
+      if (checkSession && hosted && await transport.getUserId() !== owner) {
+        if (isCurrent()) await restoreSession();
+        return;
+      }
+      if (!isCurrent()) return;
+      const data = await operation();
+      if (isCurrent()) show(data);
+    }
+    catch { if (isCurrent()) status.textContent = "परीक्षण रिकॉर्ड नहीं खुला। खाता जाँचकर फिर कोशिश करें।"; }
     finally {
-      apply.inert = agreement.inert = false;
-      busy = false;
+      if (isCurrent()) {
+        apply.inert = agreement.inert = false;
+        busy = false;
+      }
     }
   }
 
   apply.addEventListener("submit",event => {
     event.preventDefault();
-    void run(() => rpc("submit_my_franchise_p0_intake",{p_role:role,p_request_id:requestId,p_confirmed:true}));
+    if (apply.hidden || !apply.reportValidity()) return;
+    void run(() => transport.callRpc("submit_my_franchise_p0_intake",{
+      p_role:role,p_request_id:requestId,p_confirmed:true
+    }),{checkSession:true});
   });
   agreement.addEventListener("submit",event => {
     event.preventDefault();
-    void run(() => rpc("accept_my_franchise_p0_seller_agreement",{
+    if (agreement.hidden || !agreement.reportValidity() || !intakeId) return;
+    void run(() => transport.callRpc("accept_my_franchise_p0_seller_agreement",{
       p_intake_id:intakeId,p_version:sellerTerms.version,p_confirmed:true
-    }));
+    }),{checkSession:true});
   });
-  try {
-    const session = await rpc("session");
-    if (!panel.isConnected) return;
-    if (!uuid.test(session?.user_id)) {
-      status.textContent = "अधिकृत परीक्षण खाते से साइन इन करें।";
-      return;
+
+  async function restoreSession() {
+    const version = ++sessionVersion;
+    userId = intakeId = undefined;
+    busy = false;
+    apply.hidden = agreement.hidden = true;
+    login.hidden = true;
+    apply.reset();
+    agreement.reset();
+    docs.replaceChildren();
+    status.textContent = "परीक्षण खाते की जाँच जारी है…";
+    try {
+      const id = await transport.getUserId();
+      if (!panel.isConnected || version !== sessionVersion) return;
+      if (!uuid.test(id)) {
+        status.textContent = "अधिकृत परीक्षण खाते से साइन इन करें।";
+        login.hidden = false;
+        return;
+      }
+      userId = id;
+      requestId = crypto.randomUUID();
+      await run(() => transport.callRpc("read_my_franchise_p0_intake",{p_role:role}));
+    } catch {
+      if (panel.isConnected && version === sessionVersion) status.textContent = "परीक्षण खाता उपलब्ध नहीं है।";
     }
-    userId = session.user_id;
-    await run(() => rpc("read_my_franchise_p0_intake",{p_role:role}));
-  } catch {
-    if (panel.isConnected) status.textContent = "परीक्षण खाता उपलब्ध नहीं है।";
   }
+
+  if (hosted) refreshHostedPanels.set(panel,restoreSession);
+  await restoreSession();
 }
