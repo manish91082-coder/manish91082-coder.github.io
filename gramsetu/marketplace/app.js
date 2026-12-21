@@ -14,7 +14,7 @@ import { gaonWalkinEnabled, mountGaonWalkin, renderGaonWalkin } from "./gaon-wal
 import { mountSplitPickup, renderSplitPickup, splitPickupEnabled } from "./p0-split-pickup.js";
 import { configureP0HostedRoleIntake, p0IntakeEnabled, renderP0RoleIntake } from "./p0-role-intake.js";
 import { readP0Bag, renderP0CityCatalogue } from "./p0-city-catalogue.js";
-import { callHostedP0Rpc, getStagingSession, isHostedMarketplaceEnabled, isHostedP0Enabled } from "./backend.js";
+import { callHostedP0Rpc, getStagingSession, isCityTesterBuild, isHostedMarketplaceEnabled, isHostedP0Enabled } from "./backend.js";
 if (isHostedP0Enabled()) configureP0HostedRoleIntake({getSession:getStagingSession,callRpc:callHostedP0Rpc});
 const $ = id => document.getElementById(id);
 const root = $("app-root");
@@ -88,6 +88,7 @@ function renderTaskShortcuts(path, className){
 
 function shell(content,path){
  root.innerHTML=`<header class="site-header">
+  ${isCityTesterBuild() ? '<p class="gs-form-note" role="note">सेतु मार्केट परीक्षण · केवल काल्पनिक खाते, सामान और भुगतान</p>' : ""}
   <div class="header-main">
    <a class="brand" href="#/" aria-label="GramSetu होम"><span class="brand-emblem"><img class="brand-logo-image" src="./icon.svg" alt="" width="48" height="48"></span><span class="brand-copy"><strong>Gram<span>Setu</span></strong><small>मध्य प्रदेश का अपना बाज़ार</small></span></a>
    <form class="header-search" id="top-search"><label class="sr-only" for="global-search">उत्पाद या जगह खोजें</label><input id="global-search" name="q" type="search" placeholder="क्या ढूँढना है? जैसे रतलामी सेव…"><button aria-label="खोजें">⌕</button></form>
@@ -546,6 +547,13 @@ function catalogueRecoveryPage(){
 }
 function render(){
  const r=route(),p=r.path;let c="";
+ if(isCityTesterBuild() && (
+  (p.startsWith("/workspace/") && !/^\/workspace\/(customer|seller|franchise|distributor)(\/|$)/.test(p)) ||
+  (p.startsWith("/apply/") && !["/apply/producer","/apply/seller","/apply/franchise","/apply/distributor"].includes(p))
+ )){
+  shell('<div class="page-shell"><h1>यह कार्यक्षेत्र इस परीक्षण में उपलब्ध नहीं है</h1><a href="#/workspaces">परीक्षण कार्यक्षेत्र देखें</a></div>',p);
+  return;
+ }
  const guide=homeGuides.find(item=>`/${item.route}`===p);
  if(p==="/easy")c=easyMode(r.params);
  else if(guide)c=readHomeGuide(guide);

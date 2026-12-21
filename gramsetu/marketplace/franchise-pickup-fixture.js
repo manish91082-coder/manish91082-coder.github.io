@@ -1,7 +1,7 @@
-import { clearP0Bag, readP0Bag } from "./p0-city-catalogue.js";
+import { clearP0Bag, readP0Bag, setP0Bag } from "./p0-city-catalogue.js";
 import { mountP0OfferPreview } from "./p0-offer-preview.js";
 import { isHostedP0Enabled } from "./backend.js";
-import { callP0PickupRpc, p0PickupEnabled } from "./p0-pickup-transport.js";
+import { callP0PickupRpc, p0PickupEnabled, readP0Buyer } from "./p0-pickup-transport.js";
 import { fixtureEnabled } from "./fixture-api.js";
 
 const flag = "gs_franchise_pickup";
@@ -14,6 +14,11 @@ const money = new Intl.NumberFormat("hi-IN", { style: "currency", currency: "INR
 const time = new Intl.DateTimeFormat("hi-IN", {
   timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short"
 });
+
+export function isSavedP0Buyer(buyer,userId) {
+  return buyer?.owner_id === userId && uuid.test(buyer.profile_id) && uuid.test(buyer.card_id) &&
+    buyer.version === p0BuyerTerms.version && Number.isFinite(Date.parse(buyer.accepted_at));
+}
 
 export function franchisePickupFixtureEnabled(role, tab) {
   return role === "customer" && tab === "cart" && p0PickupEnabled(flag);
@@ -41,12 +46,13 @@ function windowText(quote) {
 
 export function mountFranchisePickupFixture(panel) {
   if (!p0PickupEnabled(flag)) return;
+  const hosted = isHostedP0Enabled();
   const p0 = p0PickupEnabled("gs_p0_city");
   const rpc = (name, args = {}) => callP0PickupRpc(flag, name, args);
   panel.innerHTML = `
     <h3>शहर के फ्रेंचाइज़ केंद्र से सामान लें</h3>
-    <p>${isHostedP0Enabled() ? "अलग परीक्षण वातावरण। इससे कोई वास्तविक भुगतान नहीं होगा।" : "स्थानीय परीक्षण। इससे कोई भुगतान नहीं होगा।"}</p>
-    ${isHostedP0Enabled() ? '<a class="gs-action" href="#/apply/producer">परीक्षण खाते में साइन इन करें</a>' : ""}
+    <p>${hosted ? "अलग परीक्षण वातावरण। इससे कोई वास्तविक भुगतान नहीं होगा।" : "स्थानीय परीक्षण। इससे कोई भुगतान नहीं होगा।"}</p>
+    ${hosted ? '<p data-p0-local-bag></p><a class="gs-action" data-p0-sign-in href="#/apply/producer">परीक्षण खाते में साइन इन करें</a> <a class="gs-action" href="#/browse/village-origin">परीक्षण सामान चुनें</a>' : ""}
     <p role="status"></p>
     <form data-p0-buyer hidden>
       <h4>परीक्षण खरीदार पंजीकरण</h4>
@@ -55,7 +61,7 @@ export function mountFranchisePickupFixture(panel) {
       <button class="gs-action" type="submit">परीक्षण खरीदार पंजीकरण करें</button>
     </form>
     <form data-quantity hidden>
-      <label>स्वीकृत लिस्टिंग का कोड (वैकल्पिक) <input name="handoff" maxlength="36"></label>
+      ${hosted ? '<input name="handoff" type="hidden">' : '<label>स्वीकृत लिस्टिंग का कोड (वैकल्पिक) <input name="handoff" maxlength="36"></label>'}
       <label>कितने चाहिए <input name="quantity" type="number" min="1" step="1" value="1" required></label>
       <button class="gs-action" type="submit">केंद्र और समय देखें</button>
     </form>
@@ -83,7 +89,7 @@ export function mountFranchisePickupFixture(panel) {
   enrollment.querySelector("p").textContent = p0BuyerTerms.text;
   const quantity = panel.querySelector("[data-quantity]");
   quantity.elements.handoff.required = p0;
-  if (p0) {
+  if (p0 && !hosted) {
     quantity.querySelector("label").firstChild.textContent = "स्वीकृत परीक्षण लिस्टिंग का कोड ";
     const bag = readP0Bag();
     if (bag) {
@@ -100,6 +106,8 @@ export function mountFranchisePickupFixture(panel) {
   let handoff = "";
   let reviewed = null;
   let pending = false;
+  let buyerUserId = "";
+  let savedBuyer = false;
   const offerPreview = p0 && !isHostedP0Enabled() && fixtureEnabled("gs_offer_preview") &&
     mountP0OfferPreview(review.querySelector("[data-p0-offer-preview]"),rpc,run,active => {
       if (!reviewed) return;
@@ -107,6 +115,19 @@ export function mountFranchisePickupFixture(panel) {
       confirm.reset();
       confirm.hidden = active;
     });
+
+  function applyHostedBag() {
+    const bag = readP0Bag();
+    quantity.elements.handoff.value = bag?.handoff ?? "";
+    quantity.elements.quantity.value = bag?.quantity ?? 1;
+    quantity.hidden = !savedBuyer || !bag;
+    const bagNotice = panel.querySelector("[data-p0-local-bag]");
+    bagNotice.textContent = bag
+      ? `${bag.productName || "चुना हुआ सामान"} · ${bag.quantity} पैक इस ब्राउज़र के थैले में हैं।`
+      : "परीक्षण थैला खाली है। कैटलॉग से सामान और मात्रा चुनें।";
+  }
+
+  if (hosted) applyHostedBag();
 
   function clearReview() {
     reviewed = null;
@@ -142,6 +163,13 @@ export function mountFranchisePickupFixture(panel) {
   }
 
   quantity.elements.quantity.addEventListener("input", clearOptions);
+  if (hosted) quantity.elements.quantity.addEventListener("change", () => {
+    const bag = readP0Bag();
+    if (!bag || !setP0Bag(bag.handoff,quantity.elements.quantity.valueAsNumber,bag.productName)) {
+      status.textContent = "नई मात्रा इस ब्राउज़र में नहीं सहेजी गई। पहले की मात्रा फिर दिख रही है।";
+    }
+    applyHostedBag();
+  });
   quantity.elements.handoff.addEventListener("input", clearOptions);
   quantity.addEventListener("submit", event => {
     event.preventDefault();
@@ -150,7 +178,7 @@ export function mountFranchisePickupFixture(panel) {
     if (!Number.isInteger(count) || count < 1) return;
     run(async () => {
       clearOptions();
-      if ((p0 || code) && !uuid.test(code)) return "स्वीकृत लिस्टिंग का सही कोड डालें।";
+      if ((p0 || code) && !uuid.test(code)) return hosted ? "कैटलॉग से परीक्षण सामान थैले में रखें।" : "स्वीकृत लिस्टिंग का सही कोड डालें।";
       const choices = code ? await rpc("list_my_reviewed_franchise_pickups",{p_handoff_id:code,p_quantity:count}) :
         await rpc("list_my_franchise_sandbox_pickup_options",{p_quantity:count});
       if (!panel.isConnected) return "";
@@ -233,9 +261,10 @@ export function mountFranchisePickupFixture(panel) {
         });
         if (!panel.isConnected) return "";
         if (!uuid.test(order)) throw new Error("Invalid order reference");
-        if (p0) clearP0Bag(current.handoff);
+        if (p0) clearP0Bag(current.handoff,current.quote.quantity);
         clearOptions();
         quantity.hidden = true;
+        if (hosted) applyHostedBag();
         return p0 ? "परीक्षण ऑर्डर दर्ज हुआ। विक्रेता की पुष्टि बाकी है। कोड "+order :
           "परीक्षण ऑर्डर दर्ज हुआ। कोड "+order;
       } catch (error) {
@@ -251,15 +280,33 @@ export function mountFranchisePickupFixture(panel) {
 
   enrollment.addEventListener("submit", event => {
     event.preventDefault();
-    if (!p0 || !enrollment.elements.accepted.checked) return;
+    if (!p0 || !buyerUserId || !enrollment.elements.accepted.checked) return;
     run(async () => {
-      const buyer = await rpc("register_my_franchise_p0_buyer",{p_version:p0BuyerTerms.version,p_confirmed:true});
+      let written;
+      try {
+        if ((await rpc("session",{fresh:true}))?.user_id !== buyerUserId) return "खाता बदल गया है। दोबारा साइन इन करके खरीदार की स्थिति देखें।";
+        written = await rpc("register_my_franchise_p0_buyer",{p_version:p0BuyerTerms.version,p_confirmed:true});
+      } catch {
+        // The server may already have saved the row if its response was lost.
+      }
       if (!panel.isConnected) return "";
-      if (!uuid.test(buyer?.profile_id) || buyer.version !== p0BuyerTerms.version) throw new Error("Invalid buyer registration");
+      let saved;
+      try {
+        saved = await readP0Buyer(flag,buyerUserId);
+      } catch {
+        return "सर्वर पर पंजीकरण की पुष्टि नहीं हो सकी। थैला सुरक्षित है। पेज फिर खोलकर खरीदार की स्थिति देखें।";
+      }
+      if (!panel.isConnected) return "";
+      if (!saved) return "खरीदार पंजीकरण सर्वर पर दर्ज नहीं मिला। थैला सुरक्षित है। फिर कोशिश करें।";
+      if (!isSavedP0Buyer(saved,buyerUserId) || (written && (
+        !isSavedP0Buyer(written,buyerUserId) || written.profile_id !== saved.profile_id || written.card_id !== saved.card_id
+      ))) return "इस खाते का खरीदार कार्ड सत्यापित नहीं हुआ। थैला सुरक्षित है। फिर से साइन इन करें।";
       enrollment.hidden = true;
-      quantity.hidden = false;
-      quantity.elements.handoff.focus();
-      return "परीक्षण खरीदार पंजीकरण दर्ज हुआ।";
+      savedBuyer = true;
+      if (hosted) applyHostedBag();
+      else quantity.hidden = false;
+      if (!quantity.hidden) quantity.elements.quantity.focus();
+      return "परीक्षण खरीदार पंजीकरण दर्ज हुआ। खरीदार कार्ड सर्वर पर मिल गया।";
     });
   });
 
@@ -267,16 +314,20 @@ export function mountFranchisePickupFixture(panel) {
     const session = await rpc("session");
     if (!panel.isConnected) return "";
     if (!uuid.test(session?.user_id)) return "परीक्षण ग्राहक खाते से साइन इन करें।";
+    buyerUserId = session.user_id;
+    if (hosted) panel.querySelector("[data-p0-sign-in]").textContent = "परीक्षण खाता देखें";
     if (p0) {
-      const buyer = await rpc("read_my_franchise_p0_buyer");
+      const buyer = await readP0Buyer(flag,buyerUserId);
       if (!panel.isConnected) return "";
       if (!buyer) {
         enrollment.hidden = false;
         return "परीक्षण शर्तें देखकर अपना खरीदार पंजीकरण करें।";
       }
-      if (buyer.owner_id !== session.user_id || buyer.version !== p0BuyerTerms.version) throw new Error("Invalid buyer scope");
+      if (!isSavedP0Buyer(buyer,buyerUserId)) return "इस खाते का खरीदार कार्ड सत्यापित नहीं हुआ। फिर से साइन इन करें।";
     }
-    quantity.hidden = false;
-    return "";
+    savedBuyer = true;
+    if (hosted) applyHostedBag();
+    else quantity.hidden = false;
+    return hosted ? "आपका परीक्षण खरीदार पंजीकरण सर्वर पर सहेजा हुआ है।" : "";
   });
 }

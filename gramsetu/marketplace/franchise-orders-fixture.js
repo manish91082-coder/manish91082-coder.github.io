@@ -1,6 +1,6 @@
 import { areHostedP0ReturnsEnabled, isHostedP0Enabled } from "./backend.js";
-import { callP0PickupRpc, p0PickupEnabled } from "./p0-pickup-transport.js";
-import { p0BuyerTerms } from "./franchise-pickup-fixture.js";
+import { callP0PickupRpc, p0PickupEnabled, readP0Buyer } from "./p0-pickup-transport.js";
+import { isSavedP0Buyer, p0BuyerTerms } from "./franchise-pickup-fixture.js";
 import { mountP0TestDocuments } from "./p0-test-documents.js";
 import { formatPickupWindow, mountPickupCentreReview, mountPickupWindowReview } from "./pickup-window-review.js";
 
@@ -270,11 +270,10 @@ export function mountFranchiseOrdersFixture(panel) {
     if (!panel.isConnected) return "";
     if (!uuid.test(session?.user_id)) return "परीक्षण ग्राहक खाते से साइन इन करें।";
     if (p0) {
-      const buyer = await rpc("read_my_franchise_p0_buyer");
+      const buyer = await readP0Buyer(flag,session.user_id);
       if (!panel.isConnected) return "";
       if (!buyer) return "थैले में जाकर पहले परीक्षण खरीदार पंजीकरण करें।";
-      if (buyer.owner_id !== session.user_id || !uuid.test(buyer.card_id) || buyer.version !== p0BuyerTerms.version ||
-          !Number.isFinite(Date.parse(buyer.accepted_at))) throw new Error("Invalid buyer documents");
+      if (!isSavedP0Buyer(buyer,session.user_id)) throw new Error("Invalid buyer documents");
       const host = panel.querySelector("[data-p0-order-documents]");
       host.hidden = false;
       const scope = {synthetic:true,ownerId:buyer.owner_id,role:"BUYER",issuedAt:buyer.accepted_at,version:buyer.version};

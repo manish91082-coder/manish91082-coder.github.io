@@ -17,7 +17,10 @@ const divisions = {
 export function readP0Bag() {
   if (!p0PickupEnabled(flag)) return null;
   try {
-    const stored = sessionStorage.getItem(bagKey());
+    // A bag contains only a synthetic pack reference, label and quantity. A
+    // guest can carry it to the same-origin sign-in page in another tab.
+    const local = isHostedP0Enabled() ? localStorage.getItem(bagKey()) : null;
+    const stored = local ?? sessionStorage.getItem(bagKey());
     if (uuid.test(stored)) return {handoff:stored,quantity:1};
     const entry = JSON.parse(stored);
     return uuid.test(entry?.handoff) && validQuantity(entry.quantity) ? entry : null;
@@ -26,9 +29,11 @@ export function readP0Bag() {
   }
 }
 
-export function clearP0Bag(handoff) {
-  if (readP0Bag()?.handoff === handoff) {
+export function clearP0Bag(handoff,quantity) {
+  const bag = readP0Bag();
+  if (bag?.handoff === handoff && bag.quantity === quantity) {
     try {
+      if (isHostedP0Enabled()) localStorage.removeItem(bagKey());
       sessionStorage.removeItem(bagKey());
       document.dispatchEvent(new Event("gramsetu:cart-updated"));
     } catch {}
@@ -39,10 +44,13 @@ function validQuantity(quantity) {
   return Number.isInteger(quantity) && quantity>=1 && quantity<=maxQuantity;
 }
 
-export function setP0Bag(handoff,quantity) {
+export function setP0Bag(handoff,quantity,productName) {
   if (!p0PickupEnabled(flag) || !uuid.test(handoff) || !validQuantity(quantity)) return false;
   try {
-    sessionStorage.setItem(bagKey(),JSON.stringify({handoff,quantity}));
+    const storage = isHostedP0Enabled() ? localStorage : sessionStorage;
+    const entry = {handoff,quantity};
+    if (typeof productName === "string" && productName.trim()) entry.productName = productName.trim().slice(0,160);
+    storage.setItem(bagKey(),JSON.stringify(entry));
     document.dispatchEvent(new Event("gramsetu:cart-updated"));
     return true;
   } catch {
@@ -121,8 +129,8 @@ function mountPackChooser(card,item,status) {
     const quantity = form.elements.quantity.valueAsNumber;
     const pack = packs.find(pack => pack.handoff_id === select.value);
     if (!pack || !validQuantity(quantity)) return;
-    if (setP0Bag(pack.handoff_id,quantity)) {
-      status.textContent = `${pack.product_name} · ${quantity} पैक परीक्षण थैले में रखे गए।`;
+    if (setP0Bag(pack.handoff_id,quantity,pack.product_name)) {
+      status.textContent = `${pack.product_name} · ${quantity} पैक इस ब्राउज़र के परीक्षण थैले में रखे गए।`;
       close();
     } else {
       status.textContent = "इस ब्राउज़र में परीक्षण थैला नहीं खुला।";

@@ -10,6 +10,17 @@ const DISCOVERY_PAGE_SIZE = 100;
 const DEPLOYED_STAGING_ORIGIN = null;
 const HOSTED_P0_CONFIG = null;
 const HOSTED_GAON_CONFIG = null;
+const CITY_TESTER_BUILD = null;
+const cityTesterRpc = new Set([
+  "list_franchise_p0_catalogue", "read_franchise_p0_pack",
+  "register_my_franchise_p0_buyer", "read_my_franchise_p0_buyer",
+  "list_my_reviewed_franchise_pickups", "read_my_reviewed_franchise_pickup",
+  "submit_my_franchise_p0_pickup", "list_my_franchise_p0_orders", "read_my_franchise_p0_receipt",
+  "list_franchise_p0_seller_queue", "read_franchise_p0_seller_work", "decide_franchise_p0_order",
+  "record_my_p0_hosted_test_tender", "read_my_p0_hosted_pickup_proof",
+  "read_franchise_sandbox_pickup_work", "pack_franchise_sandbox_pickup", "handover_franchise_sandbox_pickup",
+  "read_my_franchise_p0_intake", "submit_my_franchise_p0_intake", "accept_my_franchise_p0_seller_agreement",
+]);
 let clientPromise = null;
 let reviewerMustRevalidate = false;
 
@@ -20,10 +31,17 @@ function matchesHostedPreview(mode, config) {
 }
 
 export function isHostedP0Enabled() {
+  if (CITY_TESTER_BUILD) return Boolean(HOSTED_P0_CONFIG && window.location.origin === CITY_TESTER_BUILD.origin &&
+    window.location.pathname.startsWith("/gramsetu/marketplace/"));
   return matchesHostedPreview("hosted-p0",HOSTED_P0_CONFIG);
 }
 
+export function isCityTesterBuild() {
+  return Boolean(CITY_TESTER_BUILD);
+}
+
 export function isHostedGaonEnabled() {
+  if (CITY_TESTER_BUILD) return false;
   return matchesHostedPreview("hosted-gaon",HOSTED_GAON_CONFIG);
 }
 
@@ -44,6 +62,7 @@ export function isHostedMarketplaceEnabled() {
 }
 
 export function isBackendStagingEnabled() {
+  if (CITY_TESTER_BUILD) return false;
   if (isHostedMarketplaceEnabled()) return true;
   try {
     const url = new URL(window.location.href);
@@ -64,7 +83,7 @@ export function isBackendStagingEnabled() {
 }
 
 async function requireClient() {
-  if (!isBackendStagingEnabled()) {
+  if (!isBackendStagingEnabled() && !isHostedMarketplaceEnabled()) {
     throw new Error("STAGING_BACKEND_DISABLED");
   }
   if (!clientPromise) {
@@ -106,8 +125,24 @@ function throwIfError(result) {
 
 export async function callHostedP0Rpc(name, args = {}) {
   if (!isHostedP0Enabled()) throw new Error("HOSTED_P0_DISABLED");
+  if (CITY_TESTER_BUILD && !cityTesterRpc.has(name)) throw new Error("CITY_TESTER_RPC_UNAVAILABLE");
   const client = await requireClient();
   return throwIfError(await client.rpc(name, args));
+}
+
+export async function readHostedP0Buyer(userId) {
+  const read = () => callHostedP0Rpc("read_my_franchise_p0_buyer");
+  try {
+    const saved = await read();
+    if (saved) return saved;
+  } catch (error) {
+    if (error.code !== "28000") throw error;
+  }
+  // An absent record can also be an out-of-date auth token. Never replay a write.
+  if ((await getStagingSession(true))?.user.id !== userId) {
+    throw new Error("P0_BUYER_SESSION_CHANGED");
+  }
+  return read();
 }
 
 export async function callHostedGaonRpc(name, args = {}) {
@@ -131,6 +166,9 @@ export async function getStagingSession(fresh = false) {
 }
 
 export async function signUpStaging(email, password, name) {
+  if (CITY_TESTER_BUILD && !/^[^@\s]+@(?:[a-z0-9-]+\.)*(?:example\.test|example\.invalid|example\.com)$/i.test(String(email).trim())) {
+    throw new Error("परीक्षण के लिए example.test जैसा काल्पनिक ईमेल इस्तेमाल करें।");
+  }
   const client = await requireClient();
   // Native Better Auth returns the verification-pending result without requiring
   // an authenticated session. The Supabase compatibility adapter incorrectly
@@ -153,6 +191,7 @@ export async function signInStaging(email, password) {
 }
 
 export async function verifyEmailOtpStaging(email, token) {
+  if (CITY_TESTER_BUILD) throw new Error("CITY_TESTER_RPC_UNAVAILABLE");
   const client = await requireClient();
   // This is signup email verification, not passwordless email-OTP sign-in.
   const response = await client.auth.emailOtp.verifyEmail({
@@ -169,6 +208,7 @@ export async function signOutStaging() {
 }
 
 export async function submitRegistrationStaging(payload, consentSnapshot, idempotencyKey) {
+  if (CITY_TESTER_BUILD) throw new Error("CITY_TESTER_RPC_UNAVAILABLE");
   const client = await requireClient();
   const result = await client.rpc("submit_registration", {
     p_application_type: payload.application_type,
@@ -186,6 +226,7 @@ export async function submitRegistrationStaging(payload, consentSnapshot, idempo
  * private registration intake, seller identity, prices, stock or orders.
  */
 export async function listPublicDiscoveryCatalogue() {
+  if (CITY_TESTER_BUILD) throw new Error("CITY_TESTER_RPC_UNAVAILABLE");
   const client = await requireClient();
   const columns = [
     "source_record_id", "family_name", "category_code", "category_group",
@@ -238,6 +279,7 @@ export async function listPublicDiscoveryCatalogue() {
  * No direct application or review-event table read is exposed to this module.
  */
 export async function listRegistrationReviewQueueStaging(limit = 50) {
+  if (CITY_TESTER_BUILD) throw new Error("CITY_TESTER_RPC_UNAVAILABLE");
   // A verified missing session can leave the SDK's previous cached value intact.
   // Require revalidation again until the session endpoint confirms a user.
   async function revalidateReviewer() {
@@ -313,6 +355,7 @@ export async function reviewRegistrationStaging(
   idempotencyKey,
   eventPayload = {}
 ) {
+  if (CITY_TESTER_BUILD) throw new Error("CITY_TESTER_RPC_UNAVAILABLE");
   const session = await getStagingSession();
   if (!session || !session.user || !session.user.id) {
     const error = new Error("AUTH_REQUIRED");
@@ -348,6 +391,7 @@ export async function reviewRegistrationStaging(
 
 /** Read the signed-in applicant's own minimal application status projection. */
 export async function listMyRegistrationIntakes() {
+  if (CITY_TESTER_BUILD) return [];
   const session = await getStagingSession();
   if (!session || !session.user || !session.user.id) return { userId: null, rows: [] };
   const client = await requireClient();
