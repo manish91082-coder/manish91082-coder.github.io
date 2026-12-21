@@ -15,6 +15,21 @@ Use the SHA-matched protected Preview and isolated synthetic accounts supplied b
 
 Record only synthetic order references and redacted evidence. The city and village run remain open wherever a production-like step has no approved staging endpoint.
 
+### Short script for the two protected journeys
+
+Use separate synthetic buyer and staff accounts supplied by QA. The verified reference build is `e80ab907dcb06a597908e236b5a9ecddd2b600fa`, deployment `dpl_DHgVD9Huhwy3GXRwuK5XGvtcRghc`. Use the [City buyer route](https://gramsetu-marketplace-preview-2r6fkkk1n-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=hosted-p0) and the [Gaon Saathi services route](https://gramsetu-marketplace-preview-2r6fkkk1n-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=hosted-gaon#/workspace/partner/tasks) to practice the script. For release evidence, repeat it on the exact candidate listed in the release packet.
+
+1. **Physical Android and iPhone.** On each device, turn on TalkBack or VoiceOver and increase the system text size. From the City home, find a test product, choose the pack, check the price and pickup window, and open the confirmation screen. Disconnect and reconnect once. Record the announcement at confirmation and where focus lands after reconnect. Capture the first control the tester cannot reach, read or hear.
+2. **First-time Hindi buyer.** Give the buyer a task and let them choose a route. Ask them to describe the item, total and pickup time in their own words. For Gaon Saathi, show the two written repair quotes and ask which amount they approved. Record where a hint or an explanation was needed. Count the independent and assisted attempts separately.
+3. **City counter and Gaon Saathi lead.** Open only the assigned synthetic receipt for each journey. Confirm the centre, quantity and status, reload, and check the same details again. Name who handles a missing receipt or centre closure. Run partial return only when QA provides a new approved test order on a return-enabled candidate. On the reference build, record the hosted return step as pending.
+
+Record one row per journey and run in the private acceptance log.
+
+| Journey and run | SHA and deployment | Device, OS, browser and assistive technology | First failed or assisted step | Result and redacted evidence reference |
+| --- | --- | --- | --- | --- |
+| City on physical Android / iPhone or at counter |  |  |  | PASS / FAIL / BLOCKED |
+| Gaon Saathi Hindi task or at centre |  |  |  | PASS / FAIL / BLOCKED |
+
 ### First release packet
 
 Keep the packet and trusted reviewer roster in the approved private release records. Independently verify the full commit SHA and protected Vercel deployment ID before checking the packet. Use stable person identifiers in the roster, mapped to the person's approved name and `TECH` or `OPERATIONS` role. Use one identifier per person across roles and environments.
