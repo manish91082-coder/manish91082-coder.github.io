@@ -2200,3 +2200,7 @@ The MP master data remains 55 districts, 313 blocks and 445 sub-districts; Ujjai
 ### Rule #85 concurrent seller isolation
 
 On source `662982cfb9b0bac8074932d89da767d21574273f`, network-isolated PostgreSQL 17.12 (container digest `sha256:d37cf83f425854e3332fe14def56d7f1562ee512fe7b7888b9754e3b62d32a85`) verified an unquoted invited seller sees only its invitation after another seller writes a quote. Both inbox and detail hid the other seller and quote. A conflicting membership committed while the second seller waited on the RFQ lock. Submission and subsequent reads were denied and the prior quote stayed visible to the buyer. With exclusive membership restored, a competing quote with changed terms lost, exact replay preserved one quote per seller, and the buyer saw both eligible quotes. Orders, stock holds and payments were unchanged. Hosted acceptance and independent seller verification remain open.
+
+### Rule #65 paid placement metadata
+
+Desktop and mobile-emulated Chromium exercised the source app at `9c172c3` with the targeted regression added. The test compared two catalogue responses with the same products. The second added paid-placement fields to a matching product and to an unrelated product. Home catalogue and search-result ordering matched the baseline, the unrelated product stayed out of the results, and the paid label was absent. Two cases passed. This is checked-out source-browser evidence of placement neutrality, with launch-wide advertising and commercial ranking acceptance still open.

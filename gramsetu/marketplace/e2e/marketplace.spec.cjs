@@ -23,6 +23,56 @@ async function openApp(page) {
   });
 }
 
+test.describe("launch catalogue placement", () => {
+  test.use({ serviceWorkers: "block" });
+
+  test("rule 65 paid-placement metadata does not change catalogue or search", async ({ page }) => {
+    const match = "rule65 example product";
+    const paidLabel = "paid-placement test";
+    let paidMetadata = false;
+    const servedVariants = new Set();
+    await page.route("**/catalogue-v0.5.json", async route => {
+      const response = await route.fetch();
+      const catalogue = await response.json();
+      const relevant = ["MP-0001", "MP-0003"];
+      for (const record of catalogue.records) {
+        if (relevant.includes(record.id)) {
+          record.name = match;
+        }
+        if (paidMetadata && ["MP-0002", "MP-0003"].includes(record.id)) {
+          record.sponsored = true;
+          record.paid_placement = { priority: 100, label: paidLabel };
+        }
+      }
+      servedVariants.add(paidMetadata);
+      await route.fulfill({ response, json: catalogue });
+    });
+
+    async function readCatalogueAndSearch() {
+      await page.goto(paidMetadata ? "./?qa=paid-placement" : "./");
+      const home = page.locator(".home-product-discovery article[data-product-id]");
+      await expect(home).toHaveCount(6);
+      const homeOrder = await home.evaluateAll(cards => cards.map(card => card.dataset.productId));
+      const search = page.locator("#global-search");
+      await search.fill(match);
+      await search.press("Enter");
+      const results = page.locator("#app-main .product-grid").first().locator("article[data-product-id]");
+      await expect(results).toHaveCount(2);
+      await expect(page.locator("#app-main")).not.toContainText(paidLabel);
+      return {
+        homeOrder,
+        searchOrder: await results.evaluateAll(cards => cards.map(card => card.dataset.productId))
+      };
+    }
+
+    const baseline = await readCatalogueAndSearch();
+    expect(baseline.searchOrder).toEqual(["MP-0001", "MP-0003"]);
+    paidMetadata = true;
+    expect(await readCatalogueAndSearch()).toEqual(baseline);
+    expect(servedVariants).toEqual(new Set([false, true]));
+  });
+});
+
 test("public shell, stylesheet, app, catalogue, manifest and service worker load", async ({ page }) => {
   const responses = new Map();
   page.on("response", response => {
