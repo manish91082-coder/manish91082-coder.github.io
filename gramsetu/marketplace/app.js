@@ -122,6 +122,20 @@ function card(p){
  return `<article class="product-card" data-product-id="${esc(p.id)}" data-division="${d}"><a class="product-art ${tone}" data-product-id="${esc(p.id)}" href="#/product/${encodeURIComponent(p.id)}" aria-label="${esc(title)} की उत्पाद-छवि और विवरण खोलें"></a><div class="product-info"><div class="product-meta"><span>${esc(p.id)}</span>${localityMarkup(p.district,true)}</div><h3>${esc(title)}</h3><p>${esc(description.slice(0,220))}</p>${descriptionStatus}<span class="status-pending">विक्रेता पुष्टि बाकी</span><div class="product-actions"><small>कीमत और स्टॉक<br>पुष्टि बाकी</small><a href="#/product/${encodeURIComponent(p.id)}">विवरण देखें →</a></div></div></article>`;
 }
 function cards(rows,limit=48){return rows.length?`<div class="product-grid">${rows.slice(0,limit).map(card).join("")}</div>`:`<div class="empty-state">🔎<br><b>अभी इस खोज में कोई रिकॉर्ड नहीं मिला।</b><p>दूसरा नाम या जिला चुनें। इससे यह साबित नहीं होता कि वहाँ उत्पादक नहीं हैं।</p></div>`}
+function relatedCatalogueReferences(matches,district){
+ if(!matches.length || !S.districts.includes(district))return "";
+ const matchedIds=new Set(matches.map(product=>product.id));
+ const categoryKey=product=>`${divFor(product)}:${product.category_group}`;
+ const categories=new Set(matches.filter(product=>product.category_group).map(categoryKey));
+ const suggestions=productRecords().filter(product=>product.district===district &&
+  !matchedIds.has(product.id) && categories.has(categoryKey(product))).slice(0,3);
+ if(!suggestions.length)return "";
+ return `<section class="panel" aria-labelledby="related-catalogue-title">
+  <h2 id="related-catalogue-title">ये भी देखें</h2>
+  <p>इसी श्रेणी के ${esc(district)} जिले के कैटलॉग संदर्भ। कीमत और उपलब्धता की पुष्टि बाकी है।</p>
+  <ul>${suggestions.map(product=>`<li>${nav(`product/${encodeURIComponent(product.id)}`,esc(product.name_hi||product.name))}</li>`).join("")}</ul>
+ </section>`;
+}
 function catalogueResults(rows,routePath,params,pageSize=48){
  const total=rows.length,totalPages=Math.max(1,Math.ceil(total/pageSize));
  const requested=Number.parseInt(params.get("page")||"1",10);
@@ -319,6 +333,7 @@ function product(id){
   <div class="provenance-links">${sourceLinkMarkup}</div>
  </section>
  <section class="panel provenance-boundary"><h3>क्या अभी सत्यापित नहीं है?</h3><p>वर्तमान विक्रेता, वास्तविक SKU/बैच, उत्पादक का स्थान, origin evidence, लागू खाद्य/उत्पाद अनुपालन, कीमत, stock और delivery coverage की अलग जाँच आवश्यक है। यह catalogue reference बिक्री प्रस्ताव, GI प्रमाणपत्र या seller approval नहीं है।</p></section>
+ ${relatedCatalogueReferences([p],S.district)}
  </div>`;
 }
 function searchPage(r){
@@ -340,7 +355,7 @@ function searchPage(r){
   <a class="secondary-button" href="#/search">फ़िल्टर साफ़ करें</a>
  </form>
  <div class="result-line"><span>${fmt(list.length)} उत्पाद-संदर्भ मिले</span><span>दिखाए गए परिणाम पृष्ठों में बाँटे गए हैं</span></div><p class="locality-coverage-note">जिला फ़िल्टर केवल जिले के नाम से exact-match वाले रिकॉर्ड दिखाता है। क्षेत्र/क्लस्टर/बहु-स्थान references raw location search से मिलेंगे, लेकिन किसी एक जिले में नहीं जोड़े जाते।</p>
- ${catalogueResults(list,"search",r.params)}</div>`;
+ ${catalogueResults(list,"search",r.params)}${q?relatedCatalogueReferences(list,districtName||S.district):""}</div>`;
 }
 function districts(){
  const products=productRecords();

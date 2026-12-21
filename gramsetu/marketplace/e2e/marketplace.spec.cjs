@@ -3915,6 +3915,53 @@ test("global catalogue search supports division and district filters with result
   await expect(page.locator(".catalogue-range")).toContainText("दिखाए जा रहे 1–7 / 7");
 });
 
+test("guest contextual references stay separate from exact search and do not change the bag", async ({ page }, testInfo) => {
+  if (testInfo.project.name === "mobile-chromium") {
+    await page.setViewportSize({width:320,height:740});
+  }
+  await openApp(page);
+  const related = page.getByRole("region", {name:"ये भी देखें",exact:true});
+  const links = related.getByRole("link");
+  const exact = page.locator(".product-card");
+  const bag = page.locator("#gs-cart-count");
+  const getLinks = () => links.evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute("href")));
+  const originalBag = await bag.innerText();
+
+  await page.goto("./#/search?q=LOCAL-0013");
+  await expect(exact).toHaveCount(1);
+  await expect(exact.first()).toHaveAttribute("data-product-id","LOCAL-0013");
+  await expect(links).toHaveCount(3);
+  const ujjain = ["#/product/LOCAL-0014","#/product/LOCAL-0015","#/product/LOCAL-0016"];
+  expect(await getLinks()).toEqual(ujjain);
+  expect(await exact.first().evaluate(node => Boolean(node.compareDocumentPosition(
+    document.querySelector("[aria-labelledby=related-catalogue-title]")) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  await expect(related.locator("button, input, form")).toHaveCount(0);
+
+  await links.first().focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#\/product\/LOCAL-0014$/);
+  await expect(page.locator(".provenance-panel")).toBeVisible();
+  await expect(links).toHaveCount(3);
+  expect(await getLinks()).toEqual(["#/product/LOCAL-0013","#/product/LOCAL-0015","#/product/LOCAL-0016"]);
+  await page.reload();
+  await expect(links).toHaveCount(3);
+  await expect(bag).toHaveText(originalBag);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+
+  await page.goto("./#/search?q=LOCAL-0007&division=local-food&district=Indore");
+  await expect(exact.first()).toHaveAttribute("data-product-id","LOCAL-0007");
+  expect(await getLinks()).toEqual(["#/product/LOCAL-0008","#/product/LOCAL-0009","#/product/LOCAL-0010"]);
+  await expect(related).toContainText("Indore जिले");
+  await expect(bag).toHaveText(originalBag);
+
+  await page.goto("./#/search?q=LOCAL-0007&division=local-food&district=Ujjain");
+  await expect(page.locator(".empty-state")).toBeVisible();
+  await expect(related).toHaveCount(0);
+  await page.goto("./#/search?division=local-food");
+  await expect(exact).toHaveCount(48);
+  await expect(related).toHaveCount(0);
+});
+
 test("service-only catalogue records never appear as product search or district listings", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => {

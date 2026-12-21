@@ -1,10 +1,18 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Current-context catalogue references
+
+Rules #80 and #81 now have a separate “ये भी देखें” section for guests. On search, exact results and pagination appear first. The section only appears for a non-empty query with exact results and shows other references from the matching categories and selected district. An explicit search district takes precedence over the existing district preference. On product details, the current product supplies the category and stays out of the suggestions. Each section has up to three reference links in catalogue order. It does not read account history or purchase data, collect new personal data or use seller payments for ranking. The references have no price, availability or purchase action.
+
+The desktop and mobile Chromium regression covers separation from exact results, district and division scope, product navigation with keyboard, reload, an empty exact search, catalogue pagination and an unchanged bag. Combined offer and box eligibility, complementary and re-buy lists, history permissions, and real listing verification remain open. Reverting the static app and service worker removes the section without data migration.
+
 ### Scoped unmet-demand signals
 
 Rule #79 has an Operations overview panel on the loopback fixture. The [read-only SQL proposal](db/proposed/0104_ops_unmet_demand.sql) checks the active Operations role and an unexpired district assignment, and returns coarse district and reason groups for the previous completed MP week. Up to four households are suppressed. Each synthetic household counts once per district, reason and week. Results use 5–9, 10–19 and 20+ bands. The RPC accepts no filters and returns no totals that would reveal the suppressed groups. The private source tables have no authenticated read grant. The panel labels the output as test signals and has no seller route.
 
 Restored PostgREST covers an unauthenticated caller, unassigned and expired operators, a caller with a district assignment without the Operations role, role revocation, raw-table denial and rejection of arbitrary district filters. It also checks repeated household observations, small groups, out-of-scope districts and other weeks. Restored Chromium checks named controls, exact bands, reload, clearing on account change and denial in the same tab. The threshold of five and count bands are rehearsal values. Live collection, retention, privacy review for small populations and hosted roster acceptance are open. Rollback removes the fixture exposure with the previous application build and drops the disposable database.
+
+Commit `ca940b502e8f89a8c2eb1ca05be1f8f30482763c` passed [Database QA with both demand-signal tests](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50698580390), [Browser QA with 326 Chromium and 6 WebKit passes](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50698580386), and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50698580399).
 
 ### Home editorial guides
 

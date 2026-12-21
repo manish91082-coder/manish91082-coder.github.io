@@ -4,6 +4,10 @@ The v2.2 scope extends the specialist image and marketplace staging work into a 
 
 Reconciled baseline: draft [PR #47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) at `31e8070e4020a15d93f54d708ed1894b3b28f6c7`, main at `1839676b3c22fd730c07df63256f8748e64b4bed`. Exact-head [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874841) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874834) succeeded. [Vercel Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/7PndjpSXJVqKh9CTSkAKcs4WogCQ) was READY for that SHA. These checks establish the prior baseline. Subsequent changes require verification against the new build.
 
+### Current-context catalogue references
+
+Rules #80 and #81 have a guest-readable “ये भी देखें” section below exact catalogue search and product details. The section uses the current category and selected district, with up to three other product references. Exact matches stay first and the existing bag is independent. Complementary items, combined offers and box eligibility, and account-history suggestions remain open. [Evidence](marketplace/QA-REPORT.md#current-context-catalogue-references)
+
 ### Scoped unmet-demand signals
 
 Rule #79 has a disposable Operations overview panel for previous-week district summaries. It requires the Operations role and an unexpired district assignment. The RPC releases only a district, broad reason and household count band after suppressing groups below five distinct synthetic households. Data collection, approved assignment roster and hosted privacy acceptance remain pending. [Evidence](marketplace/QA-REPORT.md#scoped-unmet-demand-signals)
