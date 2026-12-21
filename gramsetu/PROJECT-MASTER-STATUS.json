@@ -218,8 +218,20 @@
         "authenticated_browser_receipts": "PENDING",
         "orders": {"city": "dd932906", "gaon": "313d7a0a"},
         "capture_minor_units": {"city": 4000, "gaon": 1675},
-        "public_city_pilot": "OWNER_APPROVED_EXACT_TESTER_HOST_PUBLICATION_HELD_FOR_SIGNUP_CONTROLS",
+        "public_city_pilot": "SEE_MANAGED_CITY_PILOT_HOSTNAME_SCOPE_GATE",
         "qa": "gramsetu/marketplace/QA-REPORT.md#shared-hosted-synthetic-database-and-preview"
+      },
+      "managed_city_pilot": {
+        "sha": "a244d37e11a47c52b8cb0bb001a11aedc21acdfe",
+        "deployment": "dpl_94PzqdkRQd5cP5Mi32MrzkJAqfUf",
+        "hostname": "gramsetu-marketplace-preview-mk3dddcsq-manish91082-1603.vercel.app",
+        "auth": "GOOGLE_REMOVED_EMAIL_SIGNUP_DENIED_ISSUED_SIGN_IN_PASSED",
+        "role_isolation": "PASSED_ROLLBACK_ONLY_EXISTING_ORDER_AND_HOSTED_SIGNED_OUT_PROBES",
+        "guest_catalogue": "PASSED_DESKTOP_AND_MOBILE_EMULATION_DURING_ROLLED_BACK_WINDOW",
+        "publication": "PROTECTED_AFTER_LINKED_ALIAS_EXPOSURE",
+        "checkout": "BLOCKED_BEFORE_ORDER_OR_PAYMENT",
+        "rule_90_disposable_evidence_sha": "b99a15da5ffd1fed0dc0b13a9eaba54b6b23771f",
+        "qa": "gramsetu/marketplace/QA-REPORT.md#city-pilot-exception-and-rollback"
       },
       "dedicated_hosted_p0_project": "round-math-08217263",
       "dedicated_hosted_p0_branch": "br-nameless-art-bixdm17i",
