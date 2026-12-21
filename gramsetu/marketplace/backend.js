@@ -27,6 +27,10 @@ export function isHostedGaonEnabled() {
   return matchesHostedPreview("hosted-gaon",HOSTED_GAON_CONFIG);
 }
 
+export function areHostedGaonServicesEnabled() {
+  return isHostedGaonEnabled() && HOSTED_GAON_CONFIG.services === true;
+}
+
 export function isHostedMarketplaceEnabled() {
   return isHostedP0Enabled() || isHostedGaonEnabled();
 }

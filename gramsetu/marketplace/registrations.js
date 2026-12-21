@@ -1,4 +1,4 @@
-import { isBackendStagingEnabled, isHostedMarketplaceEnabled, isHostedGaonEnabled, getStagingSession, signUpStaging, signInStaging, verifyEmailOtpStaging, signOutStaging, submitRegistrationStaging } from "./backend.js";
+import { isBackendStagingEnabled, isHostedMarketplaceEnabled, areHostedGaonServicesEnabled, isHostedGaonEnabled, getStagingSession, signUpStaging, signInStaging, verifyEmailOtpStaging, signOutStaging, submitRegistrationStaging } from "./backend.js";
 import { createLocalHindiRecognition, localHindiRecognitionAPI } from "./local-hindi-speech.js";
 const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
 
@@ -666,7 +666,9 @@ function renderStagingAccountPanel(hostedTest) {
       '<a class="gs-action" href="#/workspace/customer/orders">मेरे ऑर्डर</a> ' +
       '<a class="gs-action" href="#/workspace/partner/tasks">केंद्र के अनुरोध</a> ' +
       '<a class="gs-action" href="#/workspace/seller/orders">विक्रेता के ऑर्डर</a> ' +
-      '<a class="gs-action" href="#/workspace/partner/deliveries">केंद्र पर पिकअप</a></nav>';
+      '<a class="gs-action" href="#/workspace/partner/deliveries">केंद्र पर पिकअप</a>' +
+      (areHostedGaonServicesEnabled() ? ' <a class="gs-action" href="#/workspace/ops/orders">सेवा सहायता</a>' : '') +
+      '</nav>';
   } else if (hostedTest) {
     journeyLinks = '<nav aria-label="परीक्षण के रास्ते">' +
       '<a class="gs-action" href="#/workspace/customer/cart">मेरा थैला</a> ' +

@@ -201,10 +201,14 @@ async function main() {
       return route.fulfill({status:response.status,contentType:"application/json",body:await response.text()});
     });
     await finance.goto(new URL("?gs_pickup_finance=fixture#/workspace/ops/finance",base).href);
-    const review = finance.locator("[data-repair-finance-lookup]");
+    const financePanel = finance.locator("[data-gs-pickup-finance]");
+    await expect(financePanel.getByRole("status")).toHaveText(/परीक्षण हिसाब खुला|कोई परीक्षण हिसाब नहीं मिला/);
+    const review = financePanel.locator("[data-repair-finance-lookup]");
     await review.getByLabel("मरम्मत बुकिंग कोड").fill(fixture.pastBooking);
     const lookup = review.getByRole("button",{name:"मरम्मत का हिसाब देखें"});
+    const financeRead = finance.waitForResponse(response => response.url().endsWith("/review_sandbox_repair_finance"));
     await lookup.press("Enter");
+    expect((await financeRead).status()).toBe(200);
     await expect(review.getByText(/ग्राहक ने काम स्वीकार किया.*₹250.00.*मिलान बाकी है/)).toBeVisible();
     financeToken = fixture.buyer.token;
     await lookup.press("Enter");

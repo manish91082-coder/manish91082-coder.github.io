@@ -16,6 +16,10 @@ A proposed sandbox RPC returns the signed-in account's Gaon Saathi workspace rol
 
 The buyer can prepare a supplies request through the existing Hindi customer and operator surfaces, consent to the reviewed item, reopen the private order draft and confirm an eligible slot. Restored PostgREST and mobile Chromium verified one reservation, exact replay and order reload. The approved separate Free synthetic backend passed protected Preview acceptance on `6b9027e884d64ac2ebdc0d555afdc07bd3a74b93`. Distinct buyer, seller and counter accounts completed simulated tender, packing, handover and receipt reload. One initial role read returned HTTP 403 and recovered on the same reload. Hosted tender, proof and receipt have exact-database guards. The existing city Preview and production boundary remain in place. [Evidence](marketplace/QA-REPORT.md#gaon-saathi-supplies-browser-acceptance)
 
+### Gaon Saathi services isolated Preview
+
+The owner separately approved hosted repair, rental and internal Support tests on the isolated Free project. The approved Preview build can expose those routes while goods pickup and legacy staging remain separate. Role, quote, booking, custody and support checks remain server-scoped. The repair Finance lookup regression now waits for the initialized queue and asserts its actual response. [Evidence](marketplace/QA-REPORT.md#gaon-saathi-repair-and-rental-protected-rehearsal)
+
 ### Ready-first pickup portions
 
 Rule #97 has a disposable city pickup plan whose ready and pending portions are reviewed separately. A customer confirms just one currently eligible part at its exact existing pack, slot and total. It then uses the standard P0 seller decision, stock hold and handover path while a pending part stays untouched. Hosted multi-parcel scheduling, shared fees and the village delivery direction remain open. [Evidence](marketplace/QA-REPORT.md#ready-first-pickup-portions)

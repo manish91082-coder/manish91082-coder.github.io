@@ -1,6 +1,6 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.245",
+  "status_version": "0.5.246",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
     "active_milestone": "M8 synthetic read load baseline and rollback rehearsal; M7 authenticated operations pending; M6 staging acceptance pending; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
@@ -226,7 +226,9 @@
       "hosted_supplies_source_image_run": 50727375969,
       "hosted_supplies_initial_role_read": "ONE_403_28000_RECOVERED_ON_SAME_RELOAD",
       "hosted_supplies_role_revalidation": "SAME_ACTOR_BOUNDED_RETRY_LOCALLY_VERIFIED",
-      "next": "Prepare independent repair and rental hosted acceptance, synthetic return reconciliation, and separately approved actual-device checks."
+      "hosted_services_scope_approved": true,
+      "hosted_services_acceptance": false,
+      "next": "Verify protected repair and rental booking, custody and internal Support before recording hosted service acceptance."
     },
     "post_v22_phase_1": {
       "requirements_evidence": "gramsetu/marketplace/REQUIREMENTS-EVIDENCE.md",

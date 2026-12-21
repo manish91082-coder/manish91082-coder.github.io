@@ -8,6 +8,12 @@ Restored PostgREST supplies the account roles to the existing Gaon Saathi Orders
 
 The restored repair and rental browser journeys use the same authenticated role lookup before opening the existing assisted intake panels. The application accepts the returned role list for the active account. These disposable tests exercise repair pricing and revised consent, buyer outcome and Support escalation as well as booking one identified rental unit, custody at both handovers, replacement without added cost and disputed-return clearance. Neither the role probe nor the browser test authorizes hosted activation.
 
+### Gaon Saathi repair and rental protected rehearsal
+
+Reviewed service migrations are isolated to the approved Free Gaon Saathi test database. The `hosted-gaon` mode exposes repair and rental only when the protected build explicitly enables the services scope. The support section uses an [exact-database role lookup](db/proposed/0117_hosted_gaon_service_workspace.sql) that returns the signed-in account's own active Support or Operations role. Queue, assignment, issue and rental custody RPCs still enforce their individual scope. Notification review stays disabled on the hosted services route.
+
+The repair Finance browser regression waits for the initial queue to finish before entering the booking code, then verifies a successful scoped lookup and subsequent buyer denial. Hosted service evidence must be tied to the exact protected commit. Preview workflows use synthetic prices and custody checks. Provider charges, deposits, refunds, outbound delivery and commercial rollout are outside this scope.
+
 ### Gaon Saathi supplies browser acceptance
 
 Restored PostgreSQL and the 390 px browser exercise the same synthetic buyer from a new supplies request through the assigned centre's preparation, explicit privacy consent, buyer-reviewed offer, and private order-draft recovery. The centre operator cannot open the buyer's private draft from a different account. The buyer selects a currently eligible slot, reviews and submits once, then reopens the resulting order after reload. The database check confirms one order and one reservation, an idempotent retry, and unchanged payment and outbox counts. The protected walk-in slot remains absent until its ordinary eligibility rules permit it.

@@ -156,6 +156,15 @@ try {
   assert(hosted(exact("hosted-gaon"),"isHostedGaonEnabled"));
   assert(!hosted(exact("hosted-gaon"),"isHostedP0Enabled"));
   assert(!hosted(exact("hosted-gaon").replace(hostname,"manish91082-coder.github.io"),"isHostedGaonEnabled"));
+  assert(!hosted(exact("hosted-gaon"),"areHostedGaonServicesEnabled"));
+
+  await copyFile(source,backend);
+  const services = build({...env,GRAMSETU_HOSTED_GAON_SERVICES:"true"});
+  assert.equal(services.status,0,services.stderr);
+  const serviceGuard = await readGuard();
+  assert(serviceGuard(exact("hosted-gaon"),"areHostedGaonServicesEnabled"));
+  assert(!serviceGuard(exact("hosted-p0"),"areHostedGaonServicesEnabled"));
+  assert(!serviceGuard(exact("hosted-gaon").replace(hostname,"manish91082-coder.github.io"),"areHostedGaonServicesEnabled"));
   await verifyGaonWorkspaceSession();
   console.log("Verified exact Preview origin, isolated hosted modes, and same-actor Gaon role revalidation.");
 } finally {

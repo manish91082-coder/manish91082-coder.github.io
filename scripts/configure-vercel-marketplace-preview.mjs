@@ -28,6 +28,8 @@ if (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_PROJECT_ID === pr
     throw new Error("Expected separate city pickup and Gaon Saathi test backends.");
   }
 
+  if (process.env.GRAMSETU_HOSTED_GAON_SERVICES === "true" && gaon) gaon.services = true;
+
   const declarations = {
     DEPLOYED_STAGING_ORIGIN: `https://${deployment}`,
     HOSTED_P0_CONFIG: p0,

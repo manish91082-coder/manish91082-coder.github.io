@@ -1,3 +1,4 @@
+import { areHostedGaonServicesEnabled, callHostedGaonRpc, getStagingSession } from "./backend.js";
 import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
 
 const fixtureFlag = "gs_support_triage";
@@ -14,11 +15,17 @@ const transitions = {
 };
 
 export function supportTriageFixtureEnabled() {
-  return fixtureEnabled(fixtureFlag);
+  return areHostedGaonServicesEnabled() || fixtureEnabled(fixtureFlag);
 }
 
-function rpc(name, args = {}) {
-  return callFixtureRpc(fixtureFlag, "__support_triage_fixture__", name, args);
+async function rpc(name, args = {}) {
+  if (!areHostedGaonServicesEnabled()) return callFixtureRpc(fixtureFlag,"__support_triage_fixture__",name,args);
+  if (name !== "session") return callHostedGaonRpc(name,args);
+
+  const session = await getStagingSession();
+  if (!session) return null;
+  const role = await callHostedGaonRpc("read_my_gaon_hosted_service_role");
+  return {user_id:session.user.id,role};
 }
 
 const notificationReasons = {
@@ -168,10 +175,12 @@ function mountRentalCustodyReview(host) {
 }
 
 export function mountSupportTriageFixture(host) {
+  const hosted = areHostedGaonServicesEnabled();
   host.classList.add("gs-card", "gs-assisted-request");
   host.innerHTML = `
     <h3>सहायता टिकटों की कतार</h3>
-    <p class="gs-form-note">स्थानीय परीक्षण के टिकट। ग्राहक को कोई संदेश नहीं भेजा जाएगा।</p>
+    <p class="gs-form-note">${hosted ? "काल्पनिक सेवा टिकट।" : "स्थानीय परीक्षण के टिकट।"} ग्राहक को कोई संदेश नहीं भेजा जाएगा।</p>
+    ${hosted ? '<a class="gs-action" href="#/apply/producer">परीक्षण खाते में साइन इन करें</a>' : ""}
     <p role="status" tabindex="-1" data-gs-support-status>परीक्षण खाता जाँचा जा रहा है…</p>
     <div data-gs-support-controls hidden>
       <button class="gs-action" type="button" data-action="support-triage-refresh">कतार फिर लोड करें</button>
@@ -190,7 +199,7 @@ export function mountSupportTriageFixture(host) {
           <button type="submit" class="gs-action">वापसी की समीक्षा दर्ज करें</button>
         </form>
       </section>
-      <details class="gs-card" data-gs-notification-review>
+      <details class="gs-card" data-gs-notification-review ${hosted ? "hidden" : ""}>
         <summary>परीक्षण सूचनाओं की समीक्षा</summary>
         <p class="gs-form-note">सिर्फ़ समीक्षा के लिए दर्ज परीक्षण नतीजे।</p>
         <button class="gs-action" type="button" data-action="support-notification-review-refresh">समीक्षा सूची फिर लोड करें</button>
@@ -336,7 +345,7 @@ export function mountSupportTriageFixture(host) {
       actionButton("SET_PRIORITY", "प्राथमिकता सहेजें", () => select.value);
     }
     if (account.role === "SUPPORT" && ticket.assigned_to === account.user_id) {
-      addReturnCustodyDetails(article, actions, ticket);
+      if (!hosted) addReturnCustodyDetails(article, actions, ticket);
       addRepairIssueDetails(article, actions, ticket);
     }
     if (canManage) {
@@ -429,11 +438,11 @@ export function mountSupportTriageFixture(host) {
       return;
     }
     account = session;
-    mountNotificationReview(host);
+    if (!hosted) mountNotificationReview(host);
     if (account.role === "OPERATIONS_ADMIN") mountRentalCustodyReview(host);
     controls.hidden = false;
     refresh.click();
   }).catch(() => {
-    if (host.isConnected) status.textContent = "स्थानीय परीक्षण API उपलब्ध नहीं है।";
+    if (host.isConnected) status.textContent = "परीक्षण API उपलब्ध नहीं है।";
   });
 }

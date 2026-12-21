@@ -2,7 +2,7 @@ import { mountRentalFixture } from "./rental-fixture.js";
 import { mountRepairQuoteFixture } from "./repair-quote-fixture.js";
 import { mountAssistedCheckoutFixture } from "./assisted-checkout-fixture.js";
 import { requestOptions } from "./assisted-request.js";
-import { isHostedGaonEnabled } from "./backend.js";
+import { areHostedGaonServicesEnabled, isHostedGaonEnabled } from "./backend.js";
 import { callGaonSuppliesRpc, gaonSuppliesEnabled } from "./gaon-supplies-transport.js";
 
 const noticeVersion = "GRAMSETU-GAON-SAATHI-DRAFT-PRIVACY-1.0";
@@ -21,11 +21,12 @@ function rpc(name, args) {
 export function mountAssistedIntakeFixture(host, role, districtCode, districtName) {
   const isOperator = role === "partner";
   const hosted = isHostedGaonEnabled();
+  const suppliesOnly = hosted && !areHostedGaonServicesEnabled();
   host.classList.add("gs-card", "gs-assisted-request");
   host.dataset.fixtureContext = `${role}:${districtCode}`;
   host.innerHTML = `
     <h3>${isOperator ? "गाँव साथी · मसौदा तैयार करें" : "गाँव साथी · अपना मसौदा देखें"}</h3>
-    <p class="gs-form-note">${hosted ? "इस Preview में केवल काल्पनिक सामान का अनुरोध करें।" : "स्थानीय परीक्षण। केवल नमूना खाते और परीक्षण कोड इस्तेमाल करें।"}</p>
+    <p class="gs-form-note">${hosted ? "इस Preview में केवल काल्पनिक अनुरोध करें।" : "स्थानीय परीक्षण। केवल नमूना खाते और परीक्षण कोड इस्तेमाल करें।"}</p>
     ${hosted ? '<a class="gs-action" href="#/apply/producer">परीक्षण खाते में साइन इन करें</a>' : ""}
     <p role="status" data-gs-intake-status>नमूना खाता जाँचा जा रहा है…</p>
     <div data-gs-intake-controls hidden></div>`;
@@ -67,7 +68,7 @@ export function mountAssistedIntakeFixture(host, role, districtCode, districtNam
       for (const [value, label] of options) item.add(new Option(label, value));
     };
     for (const [value, config] of Object.entries(requestOptions)) {
-      if (!hosted || value === "supplies") kind.add(new Option(config.label,value));
+      if (!suppliesOnly || value === "supplies") kind.add(new Option(config.label,value));
     }
     kind.addEventListener("change", refresh);
     refresh();
@@ -96,9 +97,9 @@ export function mountAssistedIntakeFixture(host, role, districtCode, districtNam
         </div>
         <div class="gs-action-row"><button class="gs-action primary" type="submit">ग्राहक की समीक्षा के लिए रखें</button></div>
       </form>
-      <button class="gs-action" type="button" data-gs-open-repair ${hosted ? "hidden" : ""}>मरम्मत का भाव खोलें</button>
+      <button class="gs-action" type="button" data-gs-open-repair ${suppliesOnly ? "hidden" : ""}>मरम्मत का भाव खोलें</button>
       <section data-gs-repair hidden></section>
-      <button class="gs-action" type="button" data-gs-open-rental ${hosted ? "hidden" : ""}>उपकरण का किराया खोलें</button>
+      <button class="gs-action" type="button" data-gs-open-rental ${suppliesOnly ? "hidden" : ""}>उपकरण का किराया खोलें</button>
       <section data-gs-rental hidden></section>`;
     bindItemOptions();
     const approvalResult = controls.querySelector("[data-gs-approval-result]");
