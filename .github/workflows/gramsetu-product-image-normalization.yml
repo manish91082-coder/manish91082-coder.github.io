@@ -34,8 +34,9 @@ jobs:
 
       - name: Install image decoder and OCR engines
         run: |
-          sudo apt-get update
-          sudo apt-get install -y tesseract-ocr tesseract-ocr-eng tesseract-ocr-hin
+          apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y tesseract-ocr tesseract-ocr-eng tesseract-ocr-hin
           python -m pip install --upgrade pip
           python -m pip install Pillow pytesseract
 
