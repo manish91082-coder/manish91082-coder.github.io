@@ -4,6 +4,10 @@ The v2.2 scope extends the specialist image and marketplace staging work into a 
 
 Reconciled baseline: draft [PR #47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) at `31e8070e4020a15d93f54d708ed1894b3b28f6c7`, main at `1839676b3c22fd730c07df63256f8748e64b4bed`. Exact-head [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874841) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50307874834) succeeded. [Vercel Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/7PndjpSXJVqKh9CTSkAKcs4WogCQ) was READY for that SHA. These checks establish the prior baseline. Subsequent changes require verification against the new build.
 
+### Scoped unmet-demand signals
+
+Rule #79 has a disposable Operations overview panel for previous-week district summaries. It requires the Operations role and an unexpired district assignment. The RPC releases only a district, broad reason and household count band after suppressing groups below five distinct synthetic households. Data collection, approved assignment roster and hosted privacy acceptance remain pending. [Evidence](marketplace/QA-REPORT.md#scoped-unmet-demand-signals)
+
 ### Home editorial guides
 
 Rule #78 has short Hindi guides for reading kitchen pack labels and preparing a Gaon Saathi request. Home shows two previews after the catalogue and each opens a standalone public page. Product-specific nutrition and allergen evidence for verified packs remains open. [Evidence](marketplace/QA-REPORT.md#home-editorial-guides)

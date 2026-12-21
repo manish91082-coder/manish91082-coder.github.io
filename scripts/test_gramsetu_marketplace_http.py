@@ -37,6 +37,60 @@ def access_token(subject, secret):
     return (message + b"." + signature).decode()
 
 
+def exercise_ops_demand_signals(db, rpc, read, secret, http_port, frontend):
+    operator, unassigned, seller, expired = (uuid4() for _ in range(4))
+    db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s),(%s),(%s)',
+               (operator, unassigned, seller, expired))
+    db.execute("INSERT INTO marketplace.platform_roles(user_id,platform_role) VALUES "
+               "(%s,'OPERATIONS_ADMIN'),(%s,'OPERATIONS_ADMIN'),(%s,'OPERATIONS_ADMIN')",
+               (operator, unassigned, expired))
+    db.execute("INSERT INTO marketplace.demand_signal_test_districts VALUES "
+               "('ujjain','उज्जैन'),('indore','इंदौर')")
+    db.execute("INSERT INTO marketplace.demand_signal_test_scopes VALUES "
+               "(%s,'ujjain',now()+interval '2 days'),(%s,'indore',now()-interval '1 second'),"
+               "(%s,'ujjain',now()+interval '2 days'),(%s,'ujjain',now()-interval '1 second')",
+               (operator, operator, seller, expired))
+    week, = db.execute("SELECT date_trunc('week',now() AT TIME ZONE 'Asia/Kolkata')::date").fetchone()
+    db.execute("""
+        INSERT INTO marketplace.demand_signal_test_observations
+        SELECT district, %s::date+offset_days, reason, gen_random_uuid()
+        FROM (VALUES ('ujjain',-7,'STOCK',5),('ujjain',-7,'PICKUP',4),('ujjain',-7,'SERVICE',12),
+                     ('ujjain',0,'PICKUP',22),('ujjain',-14,'PICKUP',25),('indore',-7,'STOCK',29))
+             groups(district,offset_days,reason,households)
+        CROSS JOIN LATERAL generate_series(1,households)
+    """, (week,))
+    db.execute("""
+        INSERT INTO marketplace.demand_signal_test_observations
+        SELECT * FROM marketplace.demand_signal_test_observations WHERE reason='PICKUP'
+        ON CONFLICT DO NOTHING
+    """)
+    operator_token, unassigned_token, seller_token, expired_token = (
+        access_token(actor, secret) for actor in (operator, unassigned, seller, expired))
+    name = "list_ops_test_demand_signals"
+    assert rpc(name, {}, expected_status=401)["code"] == "42501"
+    for denied in (unassigned_token, seller_token, expired_token):
+        assert rpc(name, {}, denied, expected_status=403)["message"] == "demand_signals_operations_scope_required"
+    for table in ("districts", "scopes", "observations"):
+        assert read(f"demand_signal_test_{table}?select=*", operator_token, expected_status=403)["code"] == "42501"
+    assert rpc(name, {"p_district":"indore"}, operator_token, expected_status=404)["code"] == "PGRST202"
+    expected = [{"band":"10–19", "reason":"SERVICE", "district":"उज्जैन"},
+                {"band":"5–9", "reason":"STOCK", "district":"उज्जैन"}]
+    result = rpc(name, {}, operator_token)
+    assert set(result) == {"week_start", "week_end", "signals"} and result["signals"] == expected
+    assert rpc(name, {}, operator_token) == result
+    if frontend:
+        env = dict(os.environ, GRAMSETU_BROWSER_FRONTEND=frontend,
+                   GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
+                   GRAMSETU_P0_CITY_FIXTURE=json.dumps({"phase":"demand-signals", "buyerId":str(operator),
+                     "operatorToken":operator_token, "sellerToken":seller_token}))
+        env.pop("PGRST_JWT_SECRET", None)
+        script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/franchise-p0-restore.cjs"
+        subprocess.run(["node", str(script)], env=env, check=True, timeout=90)
+    db.execute("UPDATE marketplace.platform_roles SET revoked_at=now() WHERE user_id=%s", (operator,))
+    assert rpc(name, {}, operator_token, expected_status=403)["message"] == "demand_signals_operations_scope_required"
+    print("PASS: demand signals band distinct synthetic households, suppress small and out-of-scope groups, and enforce role and revocation")
+
+
 def exercise_registration_http(db, rpc, read, secret):
     applicant, unrelated, reviewer = uuid4(), uuid4(), uuid4()
     db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s), (%s), (%s)', (applicant, unrelated, reviewer))
@@ -3819,6 +3873,7 @@ def main():
                          user="gramsetu_test", autocommit=True) as db:
         assert rpc("list_new_local_discovery", {"p_pincode":"456001","p_limit":6}) == []
         assert rpc("list_new_local_discovery", {"p_pincode":"000001"}, expected_status=400)["code"] == "22023"
+        exercise_ops_demand_signals(db, rpc, read, secret, args.http_port, args.browser_frontend)
         exercise_registration_http(db, rpc, read, secret)
         exercise_transfer_reconciliation(db, rpc, secret)
         exercise_assisted_intake(db, rpc, secret)

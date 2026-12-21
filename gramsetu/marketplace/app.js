@@ -5,6 +5,7 @@ import { createLocalHindiRecognition, localHindiRecognitionAPI, readWithLocalHin
 import { customerDataRequestEnabled, mountCustomerDataRequests, renderCustomerDataRequests } from "./customer-data-request-fixture.js";
 import { mountPilotPickupAvailability, pilotPickupEnabled, renderPilotPickupAvailability } from "./pilot-pickup-fixture.js";
 import { mountOfferHub, offerHubEnabled, renderOfferHub } from "./p0-offer-hub.js";
+import { demandSignalsEnabled, mountDemandSignals, renderDemandSignals } from "./demand-signals-fixture.js";
 import { p0IntakeEnabled, renderP0RoleIntake } from "./p0-role-intake.js";
 import { readP0Bag, renderP0CityCatalogue } from "./p0-city-catalogue.js";
 const $ = id => document.getElementById(id);
@@ -560,6 +561,10 @@ function render(){
   $("app-main").insertAdjacentHTML("beforeend",renderOfferHub(true));
  }
  if(offerHubEnabled())mountOfferHub(root.querySelector("[data-offer-hub]"));
+ if(demandSignalsEnabled(p)) {
+  $("app-main").insertAdjacentHTML("beforeend",renderDemandSignals());
+  mountDemandSignals(root.querySelector("[data-demand-signals]"));
+ }
 }
 function setDistrict(v){if(!v)return;S.district=v;localStorage.setItem("gs-district",v);render();toast(v+" का visual theme चुना गया। यह delivery availability नहीं है।")}
 function stopVoiceSearch(abort = true){
@@ -665,7 +670,7 @@ function init(){
   stopPageSpeech();
   if($("voice-transcript"))$("voice-transcript").textContent="";
   const path=route().path;
-  if(["/notification-privacy","/my-data-requests"].includes(path) ||
+  if(["/notification-privacy","/my-data-requests"].includes(path) || demandSignalsEnabled(path) ||
      (offerHubEnabled() && ["/offers","/workspace/customer","/workspace/customer/overview"].includes(path)))render();
  });
  window.addEventListener("pagehide",stopPageSpeech);

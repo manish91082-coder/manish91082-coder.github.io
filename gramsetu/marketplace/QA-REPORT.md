@@ -1,10 +1,18 @@
 ## Post-v2.2 Phase 2 contracts
 
+### Scoped unmet-demand signals
+
+Rule #79 has an Operations overview panel on the loopback fixture. The [read-only SQL proposal](db/proposed/0104_ops_unmet_demand.sql) checks the active Operations role and an unexpired district assignment, and returns coarse district and reason groups for the previous completed MP week. Up to four households are suppressed. Each synthetic household counts once per district, reason and week. Results use 5–9, 10–19 and 20+ bands. The RPC accepts no filters and returns no totals that would reveal the suppressed groups. The private source tables have no authenticated read grant. The panel labels the output as test signals and has no seller route.
+
+Restored PostgREST covers an unauthenticated caller, unassigned and expired operators, a caller with a district assignment without the Operations role, role revocation, raw-table denial and rejection of arbitrary district filters. It also checks repeated household observations, small groups, out-of-scope districts and other weeks. Restored Chromium checks named controls, exact bands, reload, clearing on account change and denial in the same tab. The threshold of five and count bands are rehearsal values. Live collection, retention, privacy review for small populations and hosted roster acceptance are open. Rollback removes the fixture exposure with the previous application build and drops the disposable database.
+
 ### Home editorial guides
 
 Rule #78 adds two guest-readable previews after the Setu Market catalogue. Each opens its own Hindi page. The kitchen guide explains which parts of the physical pack label to read and the village guide helps people prepare details for supply, hire or repair requests. The guides contain no SKU-specific nutrition or allergy statements. Verified pack-label evidence, reviewed consumer content and actual-device acceptance remain open.
 
 The browser test `guest home guides follow the catalogue and open separate read-only Hindi pages` checks position, keyboard activation and focus, reload, navigation back, mobile overflow and WCAG A/AA with axe for both pages. It verifies that the home tasks, persistent shortcuts and product provenance remain available. The existing home acceptance also covers Easy Mode and the separate Gaon Saathi workspace route.
+
+Commit `2ae456aa8801f3c0091c9da8c19eee14a7f9d90d` passed [Browser QA with 326 Chromium and 6 WebKit passes](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50696960258), [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50696960242), and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50696960240).
 
 ### Buyer offer hub and dashboard
 

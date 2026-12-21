@@ -39,6 +39,7 @@ async function open(context,view,token,allowed,actorId = fixture.buyerId) {
   const url = new URL(base);
   url.search = fixture.phase === "pilot-availability" ? "gs_pilot_pickup=fixture" :
     fixture.phase === "offer-hub" ? "gs_offer_hub=fixture" :
+    fixture.phase === "demand-signals" ? "gs_demand_signals=fixture" :
       "gs_franchise_pickup=fixture&gs_p0_city=fixture&gs_offer_preview=fixture&gs_pickup_notice=fixture&gs_customer_data_requests=fixture";
   url.hash = view?.startsWith("/") ? view : view ? "/workspace/"+view : "/";
   await page.goto(url.href);
@@ -58,6 +59,40 @@ function orderCard(page) {
 }
 
 async function run(context) {
+  if (fixture.phase === "demand-signals") {
+    let token = fixture.operatorToken;
+    const page = await open(context,"ops/overview",()=>token,["list_ops_test_demand_signals"]);
+    await page.waitForLoadState("networkidle");
+    const panel = page.getByRole("region",{name:"अधूरी माँग के परीक्षण संकेत"});
+    const read = panel.getByRole("button",{name:"मेरे संचालन क्षेत्र के संकेत देखें"});
+    const rows = panel.getByRole("listitem");
+    const status = panel.getByRole("status");
+    await read.click();
+    await expect(rows).toHaveText([
+      "उज्जैन · सेवा उपलब्ध नहीं थी · 10–19 परिवारों के संकेत",
+      "उज्जैन · सामान उपलब्ध नहीं था · 5–9 परिवारों के संकेत"
+    ]);
+    await page.reload();
+    await page.waitForLoadState("networkidle");
+    await expect(rows).toHaveCount(0);
+    await read.press("Enter");
+    await expect(rows).toHaveCount(2);
+    token = fixture.sellerToken;
+    await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(rows).toHaveCount(0);
+    await read.click();
+    await expect(status).toHaveText("इन संकेतों के लिए संचालन की अनुमति चाहिए।");
+    await expect(rows).toHaveCount(0);
+    await page.evaluate(() => { location.hash = "#/workspace/seller/overview"; });
+    await expect(panel).toHaveCount(0);
+    token = null;
+    await page.evaluate(() => { location.hash = "#/workspace/ops/overview"; });
+    await read.click();
+    await expect(status).toHaveText("इन संकेतों के लिए संचालन की अनुमति चाहिए।");
+    await expect(rows).toHaveCount(0);
+    console.log("PASS: operations demand panel reloads scoped bands and clears them on account change; seller and guest are denied");
+    return;
+  }
   if (fixture.phase === "offer-hub") {
     let token = fixture.offerToken;
     const page = await open(context,"/browse/arts-crafts",()=>token,["list_my_franchise_p0_offer_hub"]);
