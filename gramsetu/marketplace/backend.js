@@ -45,6 +45,10 @@ export function isCityTesterBuild() {
   return Boolean(CITY_TESTER_BUILD);
 }
 
+export function isCityPilotEnrolmentManaged() {
+  return CITY_TESTER_BUILD?.enrolment === "managed";
+}
+
 export function isHostedGaonEnabled() {
   if (CITY_TESTER_BUILD) return false;
   return matchesHostedPreview("hosted-gaon",HOSTED_GAON_CONFIG);
@@ -175,6 +179,9 @@ export async function getStagingSession(fresh = false) {
 }
 
 export async function signUpStaging(email, password, name) {
+  if (isCityPilotEnrolmentManaged()) {
+    throw new Error("इस परीक्षण में पहले से जारी खाते से साइन इन करें।");
+  }
   if (CITY_TESTER_BUILD && !/^[^@\s]+@(?:[a-z0-9-]+\.)*(?:example\.test|example\.invalid|example\.com)$/i.test(String(email).trim())) {
     throw new Error("परीक्षण के लिए example.test जैसा काल्पनिक ईमेल इस्तेमाल करें।");
   }

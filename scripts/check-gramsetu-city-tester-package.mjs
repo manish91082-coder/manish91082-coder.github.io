@@ -105,6 +105,17 @@ try {
     assert.equal(checked.status, 0, `${file}: ${checked.stderr}`);
   }
   assert.equal(git("status", "--porcelain=v1", "--untracked-files=no"), "");
+  await rm(join(fixture, ".gramsetu-city-tester"), {recursive: true, force: true});
+  const pilot = build({GRAMSETU_CITY_PUBLIC_PILOT:"true",GRAMSETU_CITY_TESTER_RETURNS:"true"});
+  assert.equal(pilot.status, 0, pilot.stderr);
+  assert.deepEqual(JSON.parse(await read("city-tester-build.json")), {
+    sourceSha:env.VERCEL_GIT_COMMIT_SHA, origin, enrolment:"managed"
+  });
+  const pilotBackend = await read("backend.js");
+  const pilotDatabase = "gramsetu_stock_test_72fa50c13be8";
+  assert.match(pilotBackend, new RegExp(`ep-fragrant-pond-bibg9a5j\\.neonauth\\.[^/]+/${pilotDatabase}/auth`));
+  assert.match(pilotBackend, new RegExp(`ep-fragrant-pond-bibg9a5j\\.apirest\\.[^/]+/${pilotDatabase}/rest/v1`));
+  assert.doesNotMatch(pilotBackend, new RegExp(`(?:ep-tester|${database}|"returns":true)`));
   console.log("PASS City Tester package: exact Git SHA/branch/project/origin, 21 allowlisted files, no fixture or image assets, isolated CSP, clean immutable source");
 } finally {
   await rm(fixture, {recursive: true, force: true});

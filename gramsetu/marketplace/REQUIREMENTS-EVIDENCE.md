@@ -4,6 +4,8 @@ Companion to the existing [master milestone ledger](../PROJECT-MASTER-CONTINUITY
 
 The historical evidence keys begin at `a5625e2`. Current evidence is recorded against the tested SHA on draft PR #47. Local/browser CI, disposable DB, hosted acceptance and field proof are separate. A related test does not close the entire approved condition. A dash means no owning implementation was identified in this pass.
 
+The original Source Pack comparison passed for all 117 decision rows, 57 benchmark titles, and 47 dashboard options. The protected shared run at `9f28a02` supplies hosted API and database evidence for two delivered orders under one test buyer and one ledger. Browser checks on that SHA include the City catalogue, the private Orders sign-in gates in both modes, and no signed-out exposure of the test orders. Authenticated browser receipt evidence remains a separate check.
+
 ### Priority rule evidence
 
 The disposable PostgreSQL, restored PostgREST and Chromium run at `b3f05bcb11a737ad9c28c91a2d8af636727273f6` recorded the cases below. The protected `e80ab90` checkout and goods receipt checks did not exercise these rule changes.
