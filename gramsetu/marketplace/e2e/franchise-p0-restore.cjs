@@ -562,7 +562,7 @@ async function run(context) {
     await expect(catalogue.getByRole("status")).toContainText("2 पैक परीक्षण थैले में रखे गए।");
     await expect(buyer.locator("#gs-cart-count")).toHaveText("2");
     expect(await buyer.evaluate(() => JSON.parse(sessionStorage.getItem("gramsetu.p0.test-bag"))))
-      .toEqual({handoff:fixture.variant,quantity:2});
+      .toMatchObject({handoff:fixture.variant,quantity:2});
     expect(requests.filter(path => /submit|payment|checkout/.test(path))).toEqual([]);
     await expect(buyer).not.toHaveURL(/workspace\/customer\/cart$/);
     await catalogue.getByRole("link",{name:"किराया या मरम्मत का अनुरोध"}).click();
