@@ -1,5 +1,13 @@
 ## GramSetu v2.2 execution ledger
 
+### Catalogue source verification and repair consent
+
+The catalogue and image manifest have 23 more source-backed Hindi product descriptions, all checked on the exact detail routes in desktop and mobile Chromium. The catalogue has 652 source-backed descriptions, 542 pending research and two pending review. The five newly displayed examples bring staging coverage to 61 photos and 200 disclosed AI examples. Another 935 products await an image. Commercial approvals remain zero.
+
+Rule #53 reads the previous and revised repair quote values, inspection fee and change reason in on-device Hindi. A stale quote stops playback and moves focus to the refreshed terms. The combined source browser suite passed eight tests across desktop and mobile for repair consent, booking replacement, exact-SKU description evidence and offline image caching. City package isolation checks passed. Six more source checks passed for the four homepage actions, catalogue visibility and persistent shortcuts. The 117/57/47 tracker check and all seven release-packet validator tests passed. The actual City hosted checkout still needs the scoped synthetic actor binding. M6 provider trace, hosted repair acceptance and physical-device checks remain open. Keep PR #47 draft and `production_ready=false`.
+
+Exact-main image-factory V7 preflight [50255975995](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50255975995) is green at `1839676b3c22fd730c07df63256f8748e64b4bed`. Historical V31 run [49988791608](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49988791608) already consumed its ten frozen discovery attempts and retained one candidate for review. The historical dispatcher remains paused. No old cohort was rerun.
+
 ### Five additional disclosed catalogue examples
 
 Five exact-SKU food-form examples passed visual review, Hindi and English OCR, and decoding and disclosure checks at both viewport widths. The ambiguous split pulse remained off the manifest. There are 61 staging photos, 200 disclosed AI examples and 935 products awaiting an image. Commercial approvals remain zero. The description inventory is 629 source-backed, 565 pending research and two pending review.
