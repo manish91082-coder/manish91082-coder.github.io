@@ -2576,3 +2576,7 @@ Nine AI-disclosed form illustrations cover separate tile, carved panel, baskets,
 ### Pantry and farm form illustrations
 
 Eight reviewed AI examples show orange peel candy and powder, dried ginger and powder, ginger pickle and paste, mustard press cake, dried potato flakes, frozen peas, whole coriander seed and amla candy or preserve. Visual inspection kept alternate forms separate and bilingual OCR passed. The millet breakfast illustration remained held because the sample grains were ambiguous. The examples do not establish pack ingredients, preparation requirements, grade, origin or rights.
+
+### Crop nutrient catalogue sources
+
+Seven Hindi product-category references now link to primary documentation on liquid micronutrient, greenhouse, hydroponic and crop nutrient forms. Each of the seven exact routes showed its evidence link at 390px and 1365px. Commercial availability, formulation, agricultural directions and certification remain separate.
