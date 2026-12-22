@@ -8648,6 +8648,77 @@ test("city pickup return recovers after reload without exposing another buyer's 
   await expect(panel.getByText(order, { exact: true })).toHaveCount(0);
 });
 
+test("buyer offer hub reads current pickup terms in local Hindi without selecting an offer", async ({page,baseURL}) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL),"Synthetic offer hub is loopback-only");
+  await page.addInitScript(()=>{
+    window.offerVoices = [{lang:"hi-IN",localService:false}];
+    window.offerReadouts = [];
+    window.offerReadoutCancels = 0;
+    Object.defineProperty(window,"speechSynthesis",{value:{
+      getVoices:()=>window.offerVoices,cancel:()=>{window.offerReadoutCancels++;},
+      speak:utterance=>window.offerReadouts.push({text:utterance.text,lang:utterance.lang})
+    }});
+    window.SpeechSynthesisUtterance = class {constructor(text) {this.text=text;}};
+  });
+  await page.clock.install({time:new Date("2027-01-04T09:00:00Z")});
+  const shortOffer = {title:"गुड़ का परीक्षण ऑफ़र",product_name:"गुड़",pickup_site:"परीक्षण शहर केंद्र",minimum_quantity:2,
+    discount_minor:300,payable_minor:2700,visible_until:"2027-01-04T09:01:00Z"};
+  const longOffer = {...shortOffer,title:"कॉपियों का परीक्षण ऑफ़र",product_name:"कॉपियाँ",minimum_quantity:1,
+    discount_minor:150,payable_minor:1850,visible_until:"2027-01-04T10:00:00Z"};
+  const reads = [];
+  let eligibleBuyer = true;
+  await page.route("**/__franchise_pickup_fixture__/*",route=>{
+    expect(new URL(route.request().url()).pathname.split("/").at(-1)).toBe("list_my_franchise_p0_offer_hub");
+    const args = route.request().postDataJSON();
+    reads.push(args);
+    return route.fulfill({status:eligibleBuyer ? 200 : 403,json:{pincode:args.p_pincode,quantity:args.p_quantity,
+      currency:"INR",offers:[shortOffer,longOffer]}});
+  });
+  await page.goto("./?gs_offer_hub=fixture#/offers",{waitUntil:"networkidle"});
+  const hub = page.locator("[data-offer-hub]");
+  const voiceStatus = hub.locator("[data-offer-voice-status]");
+  const card = title=>hub.getByRole("listitem").filter({hasText:title});
+  const open = async quantity=>{
+    await hub.getByLabel("पिन कोड").fill("456010");
+    await hub.getByLabel("पैक की संख्या").fill(String(quantity));
+    await hub.getByRole("button",{name:"पात्र ऑफ़र देखें"}).press("Enter");
+  };
+  const listen = title=>card(title).getByRole("button",{name:`${title} की शर्तें सुनें`});
+  await open(2);
+  await expect(card(shortOffer.title)).toContainText("₹27.00");
+  await listen(shortOffer.title).press("Enter",{timeout:2000});
+  await expect(voiceStatus).toContainText("शर्तें ऊपर लिखी हैं");
+  expect(await page.evaluate(()=>window.offerReadouts)).toEqual([]);
+  await page.evaluate(()=>window.offerVoices.push({lang:"hi-IN",localService:true}));
+  await listen(shortOffer.title).press("Enter");
+  const spoken = await page.evaluate(()=>window.offerReadouts);
+  expect(spoken).toEqual([{lang:"hi-IN",text:expect.stringMatching(/गुड़ का परीक्षण ऑफ़र।.*परीक्षण शहर केंद्र.*कम-से-कम 2 पैक.*तक।.*छूट ₹3\.00.*चुनी मात्रा पर परीक्षण देय ₹27\.00/)}]);
+  expect(reads).toEqual([{p_pincode:"456010",p_quantity:2}]);
+
+  const cancellations = await page.evaluate(()=>window.offerReadoutCancels);
+  await hub.getByLabel("पैक की संख्या").fill("3");
+  await expect(card(shortOffer.title)).toHaveCount(0);
+  expect(await page.evaluate(()=>window.offerReadoutCancels)).toBeGreaterThan(cancellations);
+  await open(3);
+  await listen(shortOffer.title).press("Enter");
+  const beforeExpiry = await page.evaluate(()=>window.offerReadoutCancels);
+  await page.clock.fastForward(61000);
+  await expect(card(shortOffer.title)).toHaveCount(0);
+  await expect(card(longOffer.title)).toBeVisible();
+  expect(await page.evaluate(()=>window.offerReadoutCancels)).toBeGreaterThan(beforeExpiry);
+  expect(reads).toEqual([{p_pincode:"456010",p_quantity:2},{p_pincode:"456010",p_quantity:3}]);
+
+  await page.evaluate(()=>{location.hash="#/workspace/customer/overview";});
+  await open(2);
+  await listen(longOffer.title).press("Enter");
+  const beforeSwitch = await page.evaluate(()=>window.offerReadoutCancels);
+  eligibleBuyer = false;
+  await page.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(card(longOffer.title)).toHaveCount(0);
+  expect(await page.evaluate(()=>window.offerReadoutCancels)).toBeGreaterThan(beforeSwitch);
+  expect(reads).toHaveLength(3);
+});
+
 test("City seller Orders groups pending work by next action and opens the reviewed detail by keyboard", async ({page,baseURL}) => {
   test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL),"Synthetic seller queue is loopback-only");
   const defaults = {quantity:2,held_quantity:2,available_quantity:5};

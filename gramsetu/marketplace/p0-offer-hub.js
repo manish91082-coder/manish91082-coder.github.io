@@ -1,4 +1,5 @@
 import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
+import { readWithLocalHindiVoice } from "./local-hindi-speech.js";
 
 const flag = "gs_offer_hub";
 const categories = [
@@ -27,6 +28,7 @@ export function renderOfferHub(dashboard) {
       <div class="gs-action-row"><button type="submit" class="gs-action primary">पात्र ऑफ़र देखें</button></div>
     </form>
     <p role="status"></p>
+    <p data-offer-voice-status aria-live="polite"></p>
     <div data-offer-hub-results></div>
     ${dashboard ? '<a href="#/offers">अलग ऑफ़र पेज खोलें</a>' : ''}
   </section>`;
@@ -39,7 +41,7 @@ function offerIsValid(offer,quantity) {
     Number.isSafeInteger(offer.payable_minor) && offer.payable_minor>0 && Number.isFinite(Date.parse(offer.visible_until));
 }
 
-function makeOffer(offer) {
+function makeOffer(offer, read) {
   const item = document.createElement("li");
   const name = document.createElement("strong");
   name.textContent = offer.title;
@@ -47,7 +49,13 @@ function makeOffer(offer) {
   terms.textContent = `${offer.product_name} · ${offer.pickup_site} · कम-से-कम ${offer.minimum_quantity} पैक · ${deadline.format(new Date(offer.visible_until))} तक`;
   const amounts = document.createElement("p");
   amounts.textContent = `छूट ${money.format(offer.discount_minor/100)} · चुनी मात्रा पर परीक्षण देय ${money.format(offer.payable_minor/100)}`;
-  item.append(name,terms,amounts);
+  const listen = document.createElement("button");
+  listen.type = "button";
+  listen.className = "gs-action";
+  listen.textContent = "शर्तें सुनें";
+  listen.setAttribute("aria-label",`${offer.title} की शर्तें सुनें`);
+  listen.addEventListener("click",()=>read([name.textContent,terms.textContent,amounts.textContent].join("। ").replaceAll(" · ","। ")));
+  item.append(name,terms,amounts,listen);
   return item;
 }
 
@@ -55,21 +63,55 @@ export function mountOfferHub(panel) {
   if (!panel || !offerHubEnabled()) return;
   const form = panel.querySelector("form");
   const status = panel.querySelector("[role=status]");
+  const voiceStatus = panel.querySelector("[data-offer-voice-status]");
   const results = panel.querySelector("[data-offer-hub-results]");
   let generation = 0;
   let expiration;
+  let readout;
+
+  function stopReadout() {
+    const spoken = readout;
+    if (!spoken) return;
+    readout = null;
+    spoken.listeners.abort();
+    window.speechSynthesis?.cancel();
+  }
+
+  function readOffer(offer,text,request) {
+    if (!panel.isConnected || request!==generation || Date.parse(offer.visible_until)<=Date.now()) return;
+    stopReadout();
+    const spoken = {offer,listeners:new AbortController()};
+    readout = spoken;
+    const finish = () => {
+      if (readout !== spoken) return;
+      readout = null;
+      spoken.listeners.abort();
+    };
+    if (!readWithLocalHindiVoice(text,finish)) {
+      finish();
+      voiceStatus.textContent = "इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। शर्तें ऊपर लिखी हैं।";
+      return;
+    }
+    voiceStatus.textContent = "";
+    for (const event of ["gramsetu:staging-session-changed","hashchange","pagehide"]) {
+      window.addEventListener(event,stopReadout,{signal:spoken.listeners.signal});
+    }
+  }
 
   function invalidate() {
     generation++;
     clearTimeout(expiration);
+    stopReadout();
     results.replaceChildren();
     status.textContent = "";
+    voiceStatus.textContent = "";
   }
 
   function show(offers, request) {
     if (!panel.isConnected || request!==generation) return;
     const now = Date.now();
     const active = offers.filter(offer=>Date.parse(offer.visible_until)>now);
+    if (readout && !active.includes(readout.offer)) stopReadout();
     const sections = categories.flatMap(category=>{
       const matches = active.filter(category.includes);
       if (!matches.length) return [];
@@ -77,7 +119,7 @@ export function mountOfferHub(panel) {
       const heading = document.createElement("h3");
       heading.textContent = category.name;
       const list = document.createElement("ul");
-      list.append(...matches.map(makeOffer));
+      list.append(...matches.map(offer=>makeOffer(offer,text=>readOffer(offer,text,request))));
       section.append(heading,list);
       return [section];
     });

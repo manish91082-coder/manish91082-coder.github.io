@@ -14,7 +14,7 @@ export async function createLocalHindiRecognition(Speech) {
   return recognizer.processLocally === true ? recognizer : null;
 }
 
-export function readWithLocalHindiVoice(text) {
+export function readWithLocalHindiVoice(text, onFinish) {
   const synthesis = window.speechSynthesis;
   if (!synthesis || typeof window.SpeechSynthesisUtterance !== "function") return false;
   const voice = synthesis.getVoices().find(candidate => candidate.localService === true && /^hi(?:[-_]|$)/i.test(candidate.lang));
@@ -24,6 +24,10 @@ export function readWithLocalHindiVoice(text) {
   if (utterance.voice !== voice) return false;
   utterance.lang = voice.lang;
   utterance.rate = .92;
+  if (onFinish) {
+    utterance.onend = onFinish;
+    utterance.onerror = onFinish;
+  }
   synthesis.cancel();
   synthesis.speak(utterance);
   return true;

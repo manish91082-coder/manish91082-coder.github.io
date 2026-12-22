@@ -383,6 +383,10 @@ Commit `2ae456aa8801f3c0091c9da8c19eee14a7f9d90d` passed [Browser QA with 326 Ch
 
 Rule #84 has a dedicated `#/offers` test page and an inline panel in the buyer overview. The [disposable RPC](db/proposed/0103_p0_offer_hub.sql) checks the enrolled buyer, exact pilot PIN, requested quantity and current city pickup scope, then reuses the current quote and approved-offer rules. It groups eligible offers for one pack or a larger minimum quantity, with the product, pickup site, discount, projected total and expiry. An offer disappears on the screen by the earlier of the slot, offer or pilot expiry. Changing the form or signed-in account clears the previous results. The panels do not select an offer or add an overlay, and the existing checkout review remains separate.
 
+### Local Hindi offer terms
+
+The offer page and buyer overview now let a buyer hear an offer's displayed pickup site, minimum quantity, deadline, discount and payable amount using an on-device Hindi voice. The written terms remain available when the voice is missing. The readout stops when the active offer expires, eligibility inputs change or the route or account changes. Desktop and mobile-emulated Chromium verified those limits using synthetic offers and mock voices. The new readout makes no selection or checkout calls. Hosted and real-device speech remain open.
+
 Restored PostgREST covers unavailable PINs, no stock at the requested quantity, a closed offer slot, minimum quantity, expired and unapproved offers, signed-out access and lack of buyer terms. The browser checks the dedicated page and dashboard, category changes, wrong-PIN empty state and sign-out. No outbound message, order, payment or stock reservation is created. Hosted catalogue acceptance and additional offer types remain open.
 
 The first GitHub Database QA for this checkpoint stopped in the existing COD shift harness when Chromium normalized a shift start ending in `:00` to minute precision. The fixture now uses the browser's canonical minute format for those values and retains nonzero seconds.
