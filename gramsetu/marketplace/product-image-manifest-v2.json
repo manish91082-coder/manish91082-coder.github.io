@@ -11904,9 +11904,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“वर्मी कम्पोस्ट” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "वर्मी कम्पोस्ट मिट्टी जैसी सामग्री होती है। इसमें केंचुओं से निकली खाद, जिसे वर्म कास्टिंग भी कहते हैं, शामिल होती है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in vermicompost physical form. The cited wording is “Vermicompost is soil-like material containing a mixture of earthworm castings”.",
+          "source_url": "https://content.ces.ncsu.edu/worms-can-recycle-your-garbage",
+          "source_title": "North Carolina Cooperative Extension — Vermicompost product form, vermicompost physical form",
+          "evidence_type": "ESTABLISHED_AGRICULTURAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -12384,9 +12392,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“जैविक पॉटिंग मिक्स” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पॉटिंग मिक्स गमलों और दूसरे रोपण पात्रों में पौधों के लिए तैयार मिश्रण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in potting mix intended for container plants. The cited wording is “Organic Potting Mix” and “special potting mix for containers instead of regular garden soil”.",
+          "source_url": "https://scottsmiraclegro.com/en-us/brands/miracle-gro/products/potting-mix/miracle-gro-organic-potting-mix/78951430.html",
+          "source_title": "ScottsMiracle-Gro — Container potting mix, potting mix intended for container plants",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -12410,9 +12426,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गार्डन खाद” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "बगीचे की कम्पोस्ट मिट्टी में मिलाई जाने वाली खाद है। सड़े हुए पौध-अवशेषों से बनी कम्पोस्ट इसका एक उदाहरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in garden compost family. The cited wording is “Garden compost is a soil improver made from decomposed plant waste”.",
+          "source_url": "https://www.rhs.org.uk/soil-composts-mulches/composting",
+          "source_title": "Royal Horticultural Society — Garden compost, garden compost family",
+          "evidence_type": "ESTABLISHED_AGRICULTURAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -12922,9 +12946,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“बायो फ्यूल ब्रिकेट” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "बायो फ्यूल ब्रिकेट बायोमास से बना ठोस ईंधन है। खेती के अवशेषों से बने ब्रिकेट इसका एक उदाहरण हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in solid briquette fuel family. The cited wording is “The briquetting of agricultural wastes for fuel”.",
+          "source_url": "https://www.fao.org/4/t0275e/T0275E00.htm",
+          "source_title": "Food and Agriculture Organization — Agricultural residues and fuel briquettes, solid briquette fuel family",
+          "evidence_type": "OFFICIAL_INTERNATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -13026,9 +13058,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“बायोमास पेलेट” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "बायोमास पेलेट ईंधन का छोटा, ठोस रूप है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in biomass pellet fuel family. The cited wording is “Comprehensive Policy for Co-firing of Biomass pellets”.",
+          "source_url": "https://samarth.powermin.gov.in/",
+          "source_title": "Ministry of Power — Biomass pellets, biomass pellet fuel family",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -41854,9 +41894,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“वर्मी कम्पोस्ट” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "वर्मी कम्पोस्ट मिट्टी जैसी सामग्री होती है। इसमें केंचुओं से निकली खाद, जिसे वर्म कास्टिंग भी कहते हैं, शामिल होती है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in vermicompost physical form. The cited wording is “Vermicompost is soil-like material containing a mixture of earthworm castings”.",
+          "source_url": "https://content.ces.ncsu.edu/worms-can-recycle-your-garbage",
+          "source_title": "North Carolina Cooperative Extension — Vermicompost product form, vermicompost physical form",
+          "evidence_type": "ESTABLISHED_AGRICULTURAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,

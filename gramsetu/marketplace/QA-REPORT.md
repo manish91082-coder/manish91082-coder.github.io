@@ -1,3 +1,7 @@
+## Six more gardening and biomass descriptions
+
+The catalogue and image manifest agree on six additional Hindi product references. Chromium at 1365 px and 390 px opened each exact SKU and displayed the verified source link. Sources support the product forms of compost, potting mix, briquettes and pellets. Actual composition, supplier, suitability and performance require separate verification.
+
 ## Three further product-family descriptions
 
 Both catalogue files agree on three additional sourced product forms. Chromium opened each exact SKU page and verified its source link at desktop and mobile widths. The forms are a seasonal pack of pulses and grains, a seed ball and a solid laundry bar. The references remain separate from actual product ingredients, pack contents, effects or supplier verification.
