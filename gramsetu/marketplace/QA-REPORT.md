@@ -1,3 +1,7 @@
+## Six additional disclosed pantry examples
+
+OPP-0012, OPP-0022, OPP-0047, OPP-0044, OPP-0081 and OPP-0041 passed visual review, Hindi and English OCR, and exact-SKU image decoding and AI disclosure on both Chromium viewport sizes. Amla candy, khoya and mangodi remained pending for uncertain visual form. All previews require independent identity and commercial-use review.
+
 ## Twenty-three additional catalogue descriptions
 
 Both catalogue files agree on the same 23 updated entries. Chromium at 1365 px and 390 px opened every exact SKU detail page and checked the visible source links. The sources support the documented decorative craft and food product forms. Actual makers, origins, ingredients and commercial claims require separate evidence.
