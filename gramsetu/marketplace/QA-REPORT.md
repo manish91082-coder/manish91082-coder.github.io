@@ -2674,3 +2674,7 @@ Eight staged illustrations follow the catalogued traditional forms and are discl
 ### Whole-frame paneer and ghee originals
 
 The staging references for `KBR-01-015` and `FRD-047` use verified intact originals from Ian Brown (CC BY 2.0) and Phadke09 (CC BY-SA 4.0). Source metadata, declared size and SHA-1 match the downloaded originals; SHA-256 was recorded separately. Their 720×540 normalized copies passed whole-frame English/Hindi OCR and visual review. Alternate paneer and ghee sources with OCR findings remain held. The cooked papad candidate was excluded pending a match to the listed product form. The photographs represent the generic forms established by the SKU descriptions and do not verify a particular seller, dairy species, production method, pack or stock. Commercial image approval stays separate.
+
+### Eight stationery, home and educational form illustrations
+
+Eight exact SKU routes decoded the staged 720×540 artwork at 390 and 1365 CSS pixels. Each example carries an AI disclosure in the app. OCR across two scales returned no repeated text findings. The illustrations document form only, while material, production method, seller identity and commercial approval remain separate. Four more descriptions cite source product forms without relying on the artwork to establish material claims.
