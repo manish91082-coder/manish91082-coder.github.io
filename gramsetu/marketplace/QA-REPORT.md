@@ -445,6 +445,10 @@ Rule #112 has a loopback-only Hindi screen at `#/notification-privacy` and [a di
 
 The choice uses the customer's existing consent ledger. The disposable RPC locks the enrolled buyer's profile and checks both the reviewed revision and customer identity before accepting a change. The screen keeps its choice in the current render only. A session change clears it and reads the new customer's settings. Restored PostgREST covers default private text, separate choices, withdrawal, stale choice rejection, cross-customer denial, anonymous and reviewer denial. The restored browser checks the same flow when two synthetic customers use the same browser. Live delivery, provider and operating-system notification behavior, and physical shared-centre acceptance remain open.
 
+#### Preview of an unsaved notification choice
+
+Desktop and mobile Chromium now verify that changing the checkbox previews the selected channel’s fixed Hindi message before saving. The checkbox is associated with that sample and the app labels the change as unsaved. Switching channels discards the draft. Only pressing Save sends the consent change, and the screen confirms the saved choice after checking the returned buyer, channel and text. Switching buyers also discards the draft. [Synthetic browser regression](e2e/marketplace.spec.cjs)
+
 ### Limited Easy Mode screen comparison
 
 Rule #111 has a loopback-only comparison at `?gs_home_screen_pilot=fixture#/`. It enlarges and outlines the existing Easy Mode link on the existing home screen. The default presentation is selected without the exact loopback fixture flag. The visible test exit opens the standard home without clearing the cart. Both appearances reuse the same home, Easy Mode, global search, warning, cart, eligibility and checkout code. The comparison collects no analytics and activates no AI service.

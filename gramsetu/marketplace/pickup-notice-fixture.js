@@ -1,6 +1,8 @@
 import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
 
 const flag = "gs_pickup_notice";
+const sampleFor = ready => ready ? "GramSetu: पिकअप तैयार है। विवरण ऐप में देखें।"
+  : "GramSetu: नया अपडेट है। विवरण ऐप में देखें।";
 export const pickupNoticeEnabled = () => fixtureEnabled(flag);
 
 export function renderPickupNotice() {
@@ -18,12 +20,12 @@ export function renderPickupNotice() {
       </div>
       <form>
         <fieldset disabled>
-          <label><input type="checkbox" name="detail"> इस जगह पिकअप तैयार होने की स्थिति दिखाएँ</label>
+          <label><input type="checkbox" name="detail" aria-describedby="pickup-notice-sample"> इस जगह पिकअप तैयार होने की स्थिति दिखाएँ</label>
           <button class="gs-action primary" type="submit">इस जगह का चुनाव सहेजें</button>
         </fieldset>
       </form>
       <h2>बाहर दिखने वाला नमूना</h2>
-      <p data-notice-sample></p>
+      <p id="pickup-notice-sample" data-notice-sample></p>
       <p role="status"></p>
       <p>यह परीक्षण है। कोई संदेश नहीं भेजा जाएगा।</p>
     </section>
@@ -52,8 +54,10 @@ export function mountPickupNotice(panel) {
     try {
       const result = await callFixtureRpc(flag,"__franchise_pickup_fixture__","preview_my_pickup_notice",args);
       if (!panel.isConnected || request !== generation) return;
-      if (result?.channel !== args.p_channel || typeof result.actor_id !== "string" ||
-          typeof result.share_pickup_ready !== "boolean" || typeof result.sample_text !== "string") {
+      if (result?.channel !== args.p_channel || typeof result.actor_id !== "string" || !result.actor_id ||
+          typeof result.share_pickup_ready !== "boolean" || result.sample_text !== sampleFor(result.share_pickup_ready) ||
+          (choice && (result.actor_id !== choice.p_expected_actor ||
+            result.share_pickup_ready !== choice.p_share_pickup_ready))) {
         throw new Error("Invalid pickup notice preview");
       }
       current = result;
@@ -69,6 +73,11 @@ export function mountPickupNotice(panel) {
   }
 
   channel.addEventListener("change", () => void refresh());
+  detail.addEventListener("change", () => {
+    if (!current) return;
+    sample.textContent = sampleFor(detail.checked);
+    status.textContent = detail.checked === current.share_pickup_ready ? "" : "यह चुनाव अभी सहेजा नहीं गया है।";
+  });
   form.addEventListener("submit", event => {
     event.preventDefault();
     if (!current) return;

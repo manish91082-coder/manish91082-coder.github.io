@@ -509,12 +509,14 @@ async function run(context) {
     const detail = page.getByLabel("इस जगह पिकअप तैयार होने की स्थिति दिखाएँ");
     const save = page.getByRole("button",{name:"इस जगह का चुनाव सहेजें"});
     const sample = page.locator("[data-notice-sample]");
+    const status = page.locator("[data-pickup-notice]").getByRole("status");
     const generic = "GramSetu: नया अपडेट है। विवरण ऐप में देखें।";
     const pickupReady = "GramSetu: पिकअप तैयार है। विवरण ऐप में देखें।";
 
     await expect(sample).toHaveText(generic);
     await detail.check();
     await save.press("Enter");
+    await expect(status).toContainText("इस जगह का चुनाव सहेजा गया");
     await expect(sample).toHaveText(pickupReady);
     await channel.selectOption("WHATSAPP");
     await expect(sample).toHaveText(generic);
@@ -540,6 +542,7 @@ async function run(context) {
     await expect(sample).toHaveText(pickupReady);
     await detail.uncheck();
     await save.press("Enter");
+    await expect(status).toContainText("इस जगह का चुनाव सहेजा गया");
     await expect(sample).toHaveText(generic);
     await page.reload();
     await expect(sample).toHaveText(generic);
