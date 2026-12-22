@@ -1,5 +1,14 @@
 ## GramSetu v2.2 execution ledger
 
+### Repair support receipt recovery and catalogue forms
+
+The Gaon Saathi repair complaint flow #103 reads the saved ticket for the same booking when a test create response is interrupted. A repeat status check is read-only. Desktop and mobile Chromium and a focused actual restored PostgREST browser test verified one ticket, the same reference after reload and scoped staff access. The screen separates a saved ticket from live assistance and says when the next update time is unavailable. General goods complaints, staffed hours, next-update timing and hosted operations remain open.
+
+The catalogue has 854 Hindi descriptions with cited sources, 340 awaiting research and two in review. It shows 66 original staging photographs and 444 disclosed AI forms, with 686 awaiting a displayed image. All nine added forms passed visual review, two-scale English/Hindi OCR and exact SKU decoding on both Chromium widths. A low-resolution original moth-bean candidate stays held. No commercial image clearance.
+
+The preceding `2d49103` full local disposable replay ended successfully with 221 PASS lines, including the enrolled buyer's exact City interest save, reload, alternate buyer/sign-out isolation and withdrawal. A local 390/1365 Chromium rollback rehearsal on `c5a0afe` and `35ef6e7` separately restored the earlier asset set using version-appropriate HTTP validation. Native hosted City checkout, scoped receipts, M6 and field/physical-device checks remain separate release gates. PR #47 stays draft and `production_ready=false`.
+
+
 ### Buyer stock-interest test and catalogue forms
 
 The isolated City pickup test now lets an enrolled buyer opt in or withdraw for the exact reviewed PIN and SKU. The app requires a fresh choice, reads the saved revision back and clears the previous buyer's selection on account switch or sign-out. The stock-interest path passed a focused browser rehearsal against a restored local PostgREST endpoint. A Gaon supplies browser phase timed out during the first full rehearsal. It passed on a fresh isolated restore of the same source, including order submit, reload and the original single hold. The timeout did not recur, and the focused runs remain separate from full browser evidence. Ordinary catalogue discovery and the protected City tester package exclude the test controls. Receipt gating, sold stock and outbound notification release remain separate.
