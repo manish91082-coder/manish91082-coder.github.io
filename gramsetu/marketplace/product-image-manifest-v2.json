@@ -21139,9 +21139,17 @@
       "category": "पंचगव्य उत्पाद",
       "category_group": "panchagavya",
       "division": null,
-      "description_hi": "“पंचगव्य स्नान जेल” यह पंचगव्य-आधारित उत्पाद है। वास्तविक घटक, निर्माण-विधि, तरल या ठोस रूप, पैक, भंडारण, उपयोग-विधि और सावधानियाँ उपलब्ध उत्पाद-विनिर्देश के अनुसार दर्ज की जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "स्नान जेल नहाने और शरीर की सफाई के लिए जेल रूप में सूचीबद्ध उत्पाद है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in bath and shower gel. The cited wording is “Himalayan Flowers Shower Gel” and “PANCHAGAVYA SHOWER GEL”.",
+          "source_url": "https://cowpathy.com/products/panchagavya-shower-gel",
+          "source_title": "Cowpathy — Bath gel product form, bath and shower gel",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -21165,9 +21173,17 @@
       "category": "पंचगव्य उत्पाद",
       "category_group": "panchagavya",
       "division": null,
-      "description_hi": "“पंचगव्य फेस वॉश” यह पंचगव्य-आधारित उत्पाद है। वास्तविक घटक, निर्माण-विधि, तरल या ठोस रूप, पैक, भंडारण, उपयोग-विधि और सावधानियाँ उपलब्ध उत्पाद-विनिर्देश के अनुसार दर्ज की जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "फेस वॉश चेहरा धोने के लिए बनाया जाता है। इस तरह के उत्पाद तरल रूप में भी मिलते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in liquid facial wash. The cited wording is “Saffron & Peach Panchagavya Face Wash” and “Liquid Face Wash”.",
+          "source_url": "https://cowpathy.com/products/panchagavya-face-wash-saffron-peech",
+          "source_title": "Cowpathy — Facial wash product form, liquid facial wash",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -21217,9 +21233,17 @@
       "category": "पंचगव्य उत्पाद",
       "category_group": "panchagavya",
       "division": null,
-      "description_hi": "“पंचगव्य हर्बल शैम्पू” यह पंचगव्य-आधारित उत्पाद है। वास्तविक घटक, निर्माण-विधि, तरल या ठोस रूप, पैक, भंडारण, उपयोग-विधि और सावधानियाँ उपलब्ध उत्पाद-विनिर्देश के अनुसार दर्ज की जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "शैम्पू बाल धोने की देखभाल श्रेणी का उत्पाद है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in shampoo. The cited wording is “Panchagavya Herbal Shampoo”.",
+          "source_url": "https://cowpathy.com/products/panchagavya-shampoo-200ml",
+          "source_title": "Cowpathy — Shampoo product form, shampoo",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -21269,9 +21293,17 @@
       "category": "पंचगव्य उत्पाद",
       "category_group": "panchagavya",
       "division": null,
-      "description_hi": "“पंचगव्य हेयर ऑयल” यह पंचगव्य-आधारित उत्पाद है। वास्तविक घटक, निर्माण-विधि, तरल या ठोस रूप, पैक, भंडारण, उपयोग-विधि और सावधानियाँ उपलब्ध उत्पाद-विनिर्देश के अनुसार दर्ज की जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "बालों का तेल बालों की देखभाल के लिए इस्तेमाल होने वाला तेल है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in hair oil. The cited wording is “Panchagavya Hair Oil”.",
+          "source_url": "https://cowpathy.com/products/panchagavya-hair-oil",
+          "source_title": "Cowpathy — Hair oil product form, hair oil",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -21321,9 +21353,17 @@
       "category": "पंचगव्य उत्पाद",
       "category_group": "panchagavya",
       "division": null,
-      "description_hi": "“पंचगव्य स्किन क्रीम” यह पंचगव्य-आधारित उत्पाद है। वास्तविक घटक, निर्माण-विधि, तरल या ठोस रूप, पैक, भंडारण, उपयोग-विधि और सावधानियाँ उपलब्ध उत्पाद-विनिर्देश के अनुसार दर्ज की जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "त्वचा की देखभाल के लिए मॉइस्चराइज़र क्रीम रूप में भी मिलते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in skin moisturiser in cream form. The cited wording is “Panchagavya Moisturising Cream”.",
+          "source_url": "https://cowpathy.com/products/panchagavya-moisturising-cream",
+          "source_title": "Cowpathy — Moisturising cream product form, skin moisturiser in cream form",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -21347,9 +21387,17 @@
       "category": "पंचगव्य उत्पाद",
       "category_group": "panchagavya",
       "division": null,
-      "description_hi": "“पंचगव्य मॉइस्चराइज़र” यह पंचगव्य-आधारित उत्पाद है। वास्तविक घटक, निर्माण-विधि, तरल या ठोस रूप, पैक, भंडारण, उपयोग-विधि और सावधानियाँ उपलब्ध उत्पाद-विनिर्देश के अनुसार दर्ज की जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "त्वचा की देखभाल के लिए मॉइस्चराइज़र क्रीम रूप में भी मिलते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in skin moisturiser in cream form. The cited wording is “Panchagavya Moisturising Cream”.",
+          "source_url": "https://cowpathy.com/products/panchagavya-moisturising-cream",
+          "source_title": "Cowpathy — Moisturising cream product form, skin moisturiser in cream form",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -21425,9 +21473,17 @@
       "category": "पंचगव्य उत्पाद",
       "category_group": "panchagavya",
       "division": null,
-      "description_hi": "“पंचगव्य लिप बाम” यह पंचगव्य-आधारित उत्पाद है। वास्तविक घटक, निर्माण-विधि, तरल या ठोस रूप, पैक, भंडारण, उपयोग-विधि और सावधानियाँ उपलब्ध उत्पाद-विनिर्देश के अनुसार दर्ज की जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "लिप बाम होंठों की देखभाल के लिए बना उत्पाद है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in lip balm. The cited wording is “Panchagavya Lip Balm Wild Berries & Hibiscus”.",
+          "source_url": "https://cowpathy.com/products/panchagavya-lip-balm-wild-berries-hibiscus",
+          "source_title": "Cowpathy — Lip balm product form, lip balm",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,

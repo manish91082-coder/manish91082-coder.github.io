@@ -1,3 +1,7 @@
+## Seven ordinary personal-care product references
+
+Both catalogue files agree on these seven descriptions. Desktop and mobile Chromium verified the displayed source link on every exact product route. Product pages document the relevant physical personal-care forms. The new descriptions make no formulation, therapeutic, efficacy, safety or actual supplier claim.
+
 ## Eight reviewed craft-form illustrations
 
 MP-0114, MP-0115, OPP-0123, OPP-0124, OPP-0126, OPP-0130, OPP-0131 and OPP-0132 passed visual review, Hindi and English OCR, and image decoding with AI disclosure on the exact SKU pages in Chromium at 1365 px and 390 px. The banana-fibre basket remained held because the weave could be read as another plant fibre. The accepted examples do not verify artisan, region, production method or reuse rights.
