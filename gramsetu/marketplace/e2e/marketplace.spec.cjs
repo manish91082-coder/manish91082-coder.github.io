@@ -7511,6 +7511,74 @@ test("Gaon Saathi lifecycle shows role-scoped actions and clears order details o
   await expect(panel.getByText("वापसी केंद्र पर दर्ज", { exact: true })).toBeHidden();
 });
 
+test("City role application documents clear immediately on a shared-browser account change", async ({page,baseURL}) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Synthetic role applications are loopback-only");
+  const first = "bb1b2551-6831-49df-8fd2-a1f748206612";
+  const second = "bb2b2551-6831-49df-8fd2-a1f748206612";
+  const firstDocument = "aa1b2551-6831-49df-8fd2-a1f748206612";
+  const secondDocument = "aa2b2551-6831-49df-8fd2-a1f748206612";
+  let actor = first;
+  let delayRead = false;
+  let releaseRead;
+  const heldRead = new Promise(resolve => { releaseRead = resolve; });
+  let secondReadStarted = false;
+
+  await page.route("**/__franchise_pickup_fixture__/*", async route => {
+    const method = new URL(route.request().url()).pathname.split("/").at(-1);
+    const owner = actor;
+    if (method === "session") return route.fulfill({json:{user_id:owner}});
+    expect(method).toBe("read_my_franchise_p0_intake");
+    const role = route.request().postDataJSON().p_role;
+    if (owner===second && delayRead) {
+      secondReadStarted = true;
+      await heldRead;
+    }
+    return route.fulfill({json:owner ? {
+      owner_id:owner,role,intake_id:owner===first ? firstDocument : secondDocument,
+      version:"QA-INTAKE-1",status:"SUBMITTED",submitted_at:"2026-01-05T09:00:00Z"
+    } : null});
+  });
+
+  const changedSession = () => page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await page.goto("./?gs_p0_city=fixture#/apply/seller",{waitUntil:"networkidle"});
+  const panel = page.locator("[data-p0-role-intake]");
+  const documents = panel.locator("[data-p0-role-documents]");
+  await expect(documents.getByText(firstDocument,{exact:true})).toBeVisible();
+  delayRead = true;
+  actor = second;
+  await changedSession();
+  let lateResponse;
+  try {
+    await expect(documents.getByText(firstDocument,{exact:true})).toHaveCount(0,{timeout:1500});
+    await expect.poll(() => secondReadStarted).toBe(true);
+    actor = null;
+    await changedSession();
+    await expect(panel.getByRole("status")).toContainText("अधिकृत परीक्षण खाते से साइन इन करें");
+    lateResponse = page.waitForResponse(response => response.url().endsWith("/read_my_franchise_p0_intake"));
+  } finally {
+    releaseRead();
+  }
+  await lateResponse;
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  await expect(documents.getByText(secondDocument,{exact:true})).toHaveCount(0);
+  await expect(panel.getByRole("status")).toContainText("अधिकृत परीक्षण खाते से साइन इन करें");
+  delayRead = false;
+
+  for (const [path,title] of [
+    ["apply/franchise","शहर फ़्रेंचाइज़ आवेदन की पावती"],
+    ["workspace/distributor/overview","वितरक आवेदन की पावती"]
+  ]) {
+    actor = first;
+    await page.goto(`./?gs_p0_city=fixture#/${path}`,{waitUntil:"networkidle"});
+    await expect(documents.getByRole("heading",{name:title})).toBeVisible();
+    await expect(documents.getByText(firstDocument,{exact:true})).toBeVisible();
+    actor = second;
+    await changedSession();
+    await expect(documents.getByText(firstDocument,{exact:true})).toHaveCount(0);
+    await expect(documents.getByText(secondDocument,{exact:true})).toBeVisible();
+  }
+});
+
 test("City checkout uses the catalogue comparison unit with the current quote price", async ({page,baseURL}) => {
   test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "City comparison is loopback-only");
   const buyer = "bb1b2551-6831-49df-8fd2-a1f748206612";

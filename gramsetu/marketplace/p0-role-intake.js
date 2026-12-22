@@ -23,17 +23,16 @@ const fixtureTransport = {
   callRpc: (name,args) => callFixtureRpc(flag,"__franchise_pickup_fixture__",name,args)
 };
 const routes = { SELLER:"#/workspace/seller/orders",FRANCHISE:"#/workspace/franchise/operations",DISTRIBUTOR:"#/workspace/distributor/overview" };
-const refreshHostedPanels = new WeakMap();
+const refreshPanels = new WeakMap();
 let hostedTransport;
 
-export function configureP0HostedRoleIntake({getSession,callRpc}) {
-  if (!hostedTransport) {
-    window.addEventListener("gramsetu:staging-session-changed",() => {
-      for (const panel of document.querySelectorAll("[data-p0-role-intake]")) {
-        void refreshHostedPanels.get(panel)?.();
-      }
-    });
+window.addEventListener("gramsetu:staging-session-changed",() => {
+  for (const panel of document.querySelectorAll("[data-p0-role-intake]")) {
+    void refreshPanels.get(panel)?.();
   }
+});
+
+export function configureP0HostedRoleIntake({getSession,callRpc}) {
   hostedTransport = {async getUserId() { return (await getSession())?.user?.id; },callRpc};
 }
 
@@ -173,6 +172,6 @@ export async function renderP0RoleIntake(path, target = document.querySelector("
     }
   }
 
-  if (hosted) refreshHostedPanels.set(panel,restoreSession);
+  refreshPanels.set(panel,restoreSession);
   await restoreSession();
 }
