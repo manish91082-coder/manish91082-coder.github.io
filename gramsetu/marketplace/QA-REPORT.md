@@ -1,3 +1,7 @@
+## Three additional craft-form sources
+
+Both catalogue files agree on three craft descriptions. Chromium checked every evidence link on the exact SKU route at 1365 px and 390 px. Two current Gaatha product records and one Victoria and Albert Museum object support the documented types. The entries retain independent maker, material and provenance checks. Regional revdi and seasonal dal and grain sets remain research-pending.
+
 ## Eight more reviewed grain and craft forms
 
 OPP-0002, OPP-0003, OPP-0014, OPP-0037, OPP-0072, OPP-0127, OPP-0128 and OPP-0134 passed visual review and multipass Hindi and English OCR. Chromium verified decoding and the AI-example disclosure on the corresponding SKU URL at 1365 px and 390 px. The chhena render remains held because its rounded shapes could be read as finished sweets. The examples document distinct forms without certifying actual origin, maker or reuse rights.

@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 706,
-    "description_research_pending_count": 488,
+    "source_backed_description_count": 709,
+    "description_research_pending_count": 485,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 200,
+    "description_evidence_url_count": 203,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -40502,8 +40502,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "बाँस का बिर्द फ़ीदेर / बगीचा उत्पाद",
-      "description_hi": "“बाँस का बिर्द फ़ीदेर / बगीचा उत्पाद” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "यह बाँस से हाथ से बनाए जाने वाले पक्षी-दाना पात्र की कारीगरी का उदाहरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in bamboo bird feeder product. The cited wording is “Handmade From Bamboo | Bird Feeder”.",
+          "source_url": "https://shop.gaatha.com/bamboo-miniature-hut-house-1-2",
+          "source_title": "Gaatha craft catalogue — Handcrafted bamboo bird feeder, bamboo bird feeder product",
+          "evidence_type": "ESTABLISHED_CRAFT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0050",
@@ -41417,8 +41426,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "हाथ की एम्ब्रोइदेर्य काप / सहायक वस्तु",
-      "description_hi": "“हाथ की एम्ब्रोइदेर्य काप / सहायक वस्तु” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "कढ़ाई वाली टोपी पर सजावटी टाँके होते हैं। इस तरह की टोपी में चेन और सैटिन टाँकों के उदाहरण मिलते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in embroidered headwear example. The cited wording is “Cap of embroidered silk in chain and satin stitch”.",
+          "source_url": "https://collections.vam.ac.uk/item/O476877/cap/",
+          "source_title": "Victoria and Albert Museum — Embroidered cap, object O476877, embroidered headwear example",
+          "evidence_type": "ESTABLISHED_CRAFT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0071",
@@ -41892,8 +41910,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "हस्तनिर्मित उपहार उपहार-पैक म्प क्राफ़्त्स मिश्रित संग्रह",
-      "description_hi": "“हस्तनिर्मित उपहार उपहार-पैक म्प क्राफ़्त्स मिश्रित संग्रह” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "इस तरह के उपहार पैक में हस्तनिर्मित शिल्प वस्तुएँ एक सेट के रूप में दी जाती हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in handmade craft assortment gift format. The cited wording is “Handmade From Bamboo ~ Tribal House Set / Gift Hamper”.",
+          "source_url": "https://shop.gaatha.com/bamboo-miniature-tribal-house-set",
+          "source_title": "Gaatha craft catalogue — Handcrafted bamboo gift hamper, handmade craft assortment gift format",
+          "evidence_type": "ESTABLISHED_CRAFT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0082",
