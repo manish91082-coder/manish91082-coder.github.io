@@ -1,3 +1,7 @@
+## Six more disclosed traditional food examples
+
+LOCAL-0048, LOCAL-0054, LOCAL-0055, LOCAL-0056, LOCAL-0080 and LOCAL-0084 passed visual review, Hindi and English OCR, exact SKU decoding and AI disclosure in desktop and mobile Chromium. The amadi greens, poppy thandai and maize dhokla renders were held over ambiguous visible ingredients or accompaniments. The accepted examples visualize documented food forms. Actual vendor, ingredients and commercial permissions still require independent evidence.
+
 ## Six more gardening and biomass descriptions
 
 The catalogue and image manifest agree on six additional Hindi product references. Chromium at 1365 px and 390 px opened each exact SKU and displayed the verified source link. Sources support the product forms of compost, potting mix, briquettes and pellets. Actual composition, supplier, suitability and performance require separate verification.
