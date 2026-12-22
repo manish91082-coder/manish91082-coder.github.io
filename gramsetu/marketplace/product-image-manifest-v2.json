@@ -35,8 +35,8 @@
   "summary": {
     "total_products": 1196,
     "exact_sku_image_sources": 66,
-    "ai_generated_concepts": 29,
-    "image_pending": 1101,
+    "ai_generated_concepts": 39,
+    "image_pending": 1091,
     "unique_exact_source_paths": 66,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
@@ -72,9 +72,25 @@
           "publisher": "Press Information Bureau, Government of India"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/CRAFT-0001-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/CRAFT-0001-concept.webp",
+        "source_product_id": "CRAFT-0001",
+        "sha256": "ee86fb728722b91e086e1a7a739ef80f166c05d0d333075447d99ccaae7393d3",
+        "mime_type": "image/webp",
+        "byte_size": 70788,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "कैनवास पर लोक शैली की चित्रकला का उदाहरण · किसी गोंड कलाकार या मूल कलाकृति की तस्वीर नहीं",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -121,9 +137,25 @@
           "publisher": "Madhya Pradesh Tourism"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/CRAFT-0002-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/CRAFT-0002-concept.webp",
+        "source_product_id": "CRAFT-0002",
+        "sha256": "c820fcfaa6edf7826ef6bbecc10746b2512fc6ea4d29135c7838e98b04f18e4f",
+        "mime_type": "image/webp",
+        "byte_size": 72398,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "लकड़ी के रंगे हुए दीवार पैनल का उदाहरण · निर्माण स्थल और कारीगर की पुष्टि अलग",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -177,9 +209,25 @@
           "publisher": "GramSetu catalogue taxonomy"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/CRAFT-0003-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/CRAFT-0003-concept.webp",
+        "source_product_id": "CRAFT-0003",
+        "sha256": "8f0f274ab38060da388157d94da38cb681ac9a7cdba12f7dc1c921c9e1d622ad",
+        "mime_type": "image/webp",
+        "byte_size": 46494,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "हाथ से चित्रित दिखने वाली लकड़ी की ट्रे का उदाहरण · खाने के सीधे संपर्क की उपयुक्तता की पुष्टि अलग",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -348,9 +396,25 @@
           "publisher": "Office of the Development Commissioner (Handicrafts), Government of India"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/CRAFT-0007-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/CRAFT-0007-concept.webp",
+        "source_product_id": "CRAFT-0007",
+        "sha256": "f32e3eb3ca7ce991582588a7f2b79dabe586d63a7e641f463a3f1e6dfabdd54a",
+        "mime_type": "image/webp",
+        "byte_size": 88322,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "मीटर से बिकने वाले छपे सूती कपड़े का उदाहरण · बाघ की वास्तविक छपाई या कपड़े की पुष्टि अलग",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -391,9 +455,25 @@
           "publisher": "Incredible India, Ministry of Tourism"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/CRAFT-0008-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/CRAFT-0008-concept.webp",
+        "source_product_id": "CRAFT-0008",
+        "sha256": "26badac3fd169af17cc5993a919b1c9d37db1978551c9fa2a3f3e7b522068522",
+        "mime_type": "image/webp",
+        "byte_size": 45406,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "छपे स्टोल का उदाहरण · बाघ मूल, रेशा और माप का प्रमाण नहीं",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -434,9 +514,25 @@
           "publisher": "Office of the Development Commissioner (Handicrafts), Government of India"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/CRAFT-0009-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/CRAFT-0009-concept.webp",
+        "source_product_id": "CRAFT-0009",
+        "sha256": "6221d9a56383fa2a9fcfe52e188e74feda2330fccefe438eac621a37033968ff",
+        "mime_type": "image/webp",
+        "byte_size": 66068,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "छपे टेबल रनर के आकार का उदाहरण · बाघ मूल, माप और छपाई विधि की पुष्टि अलग",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -477,9 +573,25 @@
           "publisher": "District Dhar, Government of Madhya Pradesh"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/CRAFT-0010-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/CRAFT-0010-concept.webp",
+        "source_product_id": "CRAFT-0010",
+        "sha256": "d50909f4213c086eb8b703e96196cefc64f8396ab9d14b484ddb43775c583d2b",
+        "mime_type": "image/webp",
+        "byte_size": 77568,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "दो छपे कुशन कवर का उदाहरण · भराव, बाघ मूल और वास्तविक माप की पुष्टि अलग",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -26589,9 +26701,25 @@
           "evidence_type": "OFFICIAL_STATE_SOURCE"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0046-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0046-concept.webp",
+        "source_product_id": "MP-0046",
+        "sha256": "15a98e1d0bf9bed18f1f3b982519349b3cae12d7bd10632908be9b85129f9d47",
+        "mime_type": "image/webp",
+        "byte_size": 44644,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "कपड़े की जैकेट का उदाहरण · शिवपुरी निर्माण, रेशा और माप का प्रमाण नहीं",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -26694,9 +26822,25 @@
           "evidence_type": "OFFICIAL_STATE_SOURCE"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0049-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0049-concept.webp",
+        "source_product_id": "MP-0049",
+        "sha256": "835eeff33eb5e2e20a0727d2f328e18cf682c4db503553d4ec11889ccf9407d7",
+        "mime_type": "image/webp",
+        "byte_size": 39762,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "ताज़ी अदरक की गाँठ का उदाहरण · टीकमगढ़ मूल, किस्म या वास्तविक खेप की पुष्टि अलग",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -26727,9 +26871,25 @@
           "evidence_type": "OFFICIAL_STATE_SOURCE"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0050-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0050-concept.webp",
+        "source_product_id": "MP-0050",
+        "sha256": "d866aca649f580ca0e7b5852769faf3e5b4ab41e45aefbb78ad3a87896aa3609",
+        "mime_type": "image/webp",
+        "byte_size": 83134,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "बाटिक शैली के कपड़े का उदाहरण · उज्जैन मूल, कारीगर और छपाई की असली विधि की पुष्टि अलग",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,

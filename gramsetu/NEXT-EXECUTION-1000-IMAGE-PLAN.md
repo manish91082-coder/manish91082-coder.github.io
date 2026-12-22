@@ -452,7 +452,7 @@ Neon development branch `br-fancy-credit-bitdm3xt` passed a rollback-only synthe
 
 ## Current protected Marketplace rollout
 
-The historical active-grid metrics above describe the specialist gallery. The current Marketplace storefront uses the exact-ID image manifest and has 1,196 products plus one service reference outside the product count. This checkpoint contains 66 exact-product photo previews, 29 separate SKU-bound AI concepts and 1,101 products awaiting any image. It still needs 1,130 exact-product photographs. The 66 preview photos require separate commercial-rights review. The Hindi catalogue has 60 source-backed descriptions, 1,134 pending research and two under review. Source-backed descriptions identify the documented product reference. Seller, batch, price and stock verification remain separate.
+The historical active-grid metrics above describe the specialist gallery. The current Marketplace storefront uses the exact-ID image manifest and has 1,196 products plus one service reference outside the product count. This checkpoint contains 66 exact-product photo previews, 39 separate SKU-bound AI concepts and 1,091 products awaiting any image. It still needs 1,130 exact-product photographs. The 66 preview photos require separate commercial-rights review. The Hindi catalogue has 60 source-backed descriptions, 1,134 pending research and two under review. Source-backed descriptions identify the documented product reference. Seller, batch, price and stock verification remain separate.
 
 ### Repeatable batches
 

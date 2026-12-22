@@ -7630,7 +7630,9 @@ test("wholesale RFQ seller inbox opens scoped details and clears a late page aft
   const result = {invitations:[item],next_cursor:{approved_at:"2026-12-20T11:44:00.123456+00:00",rfq_id:request}};
   let switchAccount = false;
   let delayNext = false;
+  let markPageHeld;
   let releasePage;
+  const pageIsHeld = new Promise(resolve => { markPageHeld = resolve; });
   const heldPage = new Promise(resolve => { releasePage = resolve; });
 
   await page.route("**/__wholesale_rfq_fixture__/*", async route => {
@@ -7645,7 +7647,10 @@ test("wholesale RFQ seller inbox opens scoped details and clears a late page aft
     if (switchAccount) return route.fulfill({json:{invitations:[],next_cursor:null}});
     if (!args.p_before_rfq_id) return route.fulfill({json:result});
     expect(args).toEqual({p_before_approved_at:result.next_cursor.approved_at,p_before_rfq_id:request});
-    if (delayNext) await heldPage;
+    if (delayNext) {
+      markPageHeld();
+      await heldPage;
+    }
     return route.fulfill({json:{invitations:[{...item,rfq_id:other,product_name:"दूसरा परीक्षण पैक",status:"CLOSED"}],next_cursor:null}});
   });
 
@@ -7661,18 +7666,20 @@ test("wholesale RFQ seller inbox opens scoped details and clears a late page aft
   await panel.getByRole("link",{name:"मेरे थोक निमंत्रण"}).click();
   await expect(next).toBeVisible();
   delayNext = true;
-  const pending = page.waitForRequest(request => request.url().includes("__wholesale_rfq_fixture__/list_my_wholesale_invitations")
-    && request.postDataJSON()?.p_before_rfq_id !== undefined);
   await next.press("Enter");
-  await pending;
-  switchAccount = true;
-  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
-  await expect(panel.getByRole("status")).toContainText("अभी कोई थोक निमंत्रण उपलब्ध नहीं है");
-  const response = page.waitForResponse(response => response.url().includes("__wholesale_rfq_fixture__/list_my_wholesale_invitations")
-    && response.request().postDataJSON()?.p_before_rfq_id !== undefined);
-  releasePage();
-  await response;
-  await expect(panel.getByRole("listitem")).toHaveCount(0);
+  await pageIsHeld;
+  try {
+    switchAccount = true;
+    await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(panel.getByRole("status")).toContainText("अभी कोई थोक निमंत्रण उपलब्ध नहीं है");
+    const response = page.waitForResponse(response => response.url().includes("__wholesale_rfq_fixture__/list_my_wholesale_invitations")
+      && response.request().postDataJSON()?.p_before_rfq_id !== undefined);
+    releasePage();
+    await response;
+    await expect(panel.getByRole("listitem")).toHaveCount(0);
+  } finally {
+    releasePage();
+  }
 });
 
 test("Gaon Saathi pickup window changes only after buyer confirmation", async ({ page }) => {
