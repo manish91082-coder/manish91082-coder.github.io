@@ -35,8 +35,8 @@
   "summary": {
     "total_products": 1196,
     "exact_sku_image_sources": 60,
-    "ai_generated_concepts": 236,
-    "image_pending": 900,
+    "ai_generated_concepts": 243,
+    "image_pending": 893,
     "unique_exact_source_paths": 60,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
@@ -26880,9 +26880,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0018-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0018-concept.webp",
+        "source_product_id": "LOCAL-0018",
+        "sha256": "dbf4b2e420c94a0d3a4cc6cb0c2f83cf162e2bf5a4c6d9b5c997dbf036b9f0dd",
+        "mime_type": "image/webp",
+        "byte_size": 56654,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "दाल के साथ परोसे गेहूँ के बाफले का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -26977,9 +26993,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0020-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0020-concept.webp",
+        "source_product_id": "LOCAL-0020",
+        "sha256": "c8af1f1d71190038dbb2d47b7dbeb51a14f4249c1c20a0b9982e318b37e7947d",
+        "mime_type": "image/webp",
+        "byte_size": 86302,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "तिल और गुड़ की परतदार गजक का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -27213,9 +27245,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0026-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0026-concept.webp",
+        "source_product_id": "LOCAL-0026",
+        "sha256": "c121925cb719f0496c28a43160f07c354773afff33fbcb864de9860dcc8ca9d7",
+        "mime_type": "image/webp",
+        "byte_size": 46270,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "कलाकंद के दानेदार टुकड़ों का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -27417,9 +27465,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0030-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0030-concept.webp",
+        "source_product_id": "LOCAL-0030",
+        "sha256": "be306ab6d3ae44cd884df468007dd72957ca5f7cf77c7ee89045e5433b75d29c",
+        "mime_type": "image/webp",
+        "byte_size": 51150,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "दानेदार बूंदी के लड्डू का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -27780,9 +27844,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0038-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0038-concept.webp",
+        "source_product_id": "LOCAL-0038",
+        "sha256": "3664136d9b0e172e85b1598b281dfe59fd7057ec053e7f3a0d5c4be36888addc",
+        "mime_type": "image/webp",
+        "byte_size": 29650,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "ऊपर मलाई वाली सुलेमानी चाय के परोसे जाने का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -28202,9 +28282,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0049-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0049-concept.webp",
+        "source_product_id": "LOCAL-0049",
+        "sha256": "2a39ffe825d1d6ffa7c58f486a531479a361a21dafbe2833a27b0b97acf00956",
+        "mime_type": "image/webp",
+        "byte_size": 69892,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "पिसे तिल वाली चटनी के परोसे जाने का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -29102,9 +29198,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0071-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0071-concept.webp",
+        "source_product_id": "LOCAL-0071",
+        "sha256": "52a97d39b06f84fef550c46960f7381bc8f81dff797a6351f63e6e6bc81421ff",
+        "mime_type": "image/webp",
+        "byte_size": 73904,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "रबड़ी के साथ परोसी मावा जलेबी का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,

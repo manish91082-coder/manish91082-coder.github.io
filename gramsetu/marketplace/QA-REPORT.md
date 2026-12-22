@@ -1,3 +1,7 @@
+## Seven disclosed traditional food examples
+
+LOCAL-0018, LOCAL-0020, LOCAL-0026, LOCAL-0030, LOCAL-0038, LOCAL-0049 and LOCAL-0071 passed visual review, multipass Hindi and English OCR, exact SKU image decoding and AI disclosure at both Chromium viewports. The khopra patties and grated-corn kees were held for ambiguous filling or texture. The examples show foods described in the catalogue sources. Verified vendor preparations, regional sourcing and commercial rights remain independent.
+
 ## Six grounded craft descriptions
 
 Both catalogue files agree on six newly sourced craft rows. Chromium at 1365 px and 390 px verified the links on the corresponding SKU routes. The references describe a cow-dung paper utility tray and a gift assortment format with craft items. Specific pack contents, maker, material identity and regional details still need independent evidence.
