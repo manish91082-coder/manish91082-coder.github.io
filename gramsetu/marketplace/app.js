@@ -282,7 +282,18 @@ function placeHomeCollections() {
  else hero.nextElementSibling.after(collections);
  focused?.focus({preventScroll:true});
 }
-function localDiscovery(){
+function localDiscoveryCatalogueParams(params){
+ const filters=new URLSearchParams();
+ for(const field of ["category","district","q","page"]){
+  if(params.has(field))filters.set(field,params.get(field));
+ }
+ return filters;
+}
+function localDiscovery(r){
+ const division=r.params.get("division");
+ const fromCatalogue=Object.hasOwn(DIV,division);
+ const filters=fromCatalogue?localDiscoveryCatalogueParams(r.params).toString():"";
+ const back="browse/"+(fromCatalogue?division:"village-origin")+(filters?"?"+filters:"");
  return `<div class="page-shell">
   ${header("परीक्षण","नई स्थानीय खोज","अपने पिन कोड में पात्र नए विक्रेताओं के उत्पाद देखें।")}
   <section class="gs-card" data-local-discovery>
@@ -295,6 +306,7 @@ function localDiscovery(){
     </fieldset>
    </form>
    <p id="local-discovery-status" role="status"></p>
+   ${nav(back,"कैटलॉग पर लौटें","secondary-button")}
    <div class="gs-grid" data-local-results></div>
   </section>
  </div>`;
@@ -306,9 +318,11 @@ function browse(r){
  let list=records(id);if(cat)list=list.filter(p=>p.category_group===cat);if(dist)list=list.filter(p=>p.district===dist);
  if(q)list=list.filter(p=>[p.name,p.district,p.category,p.description,p.id].join(" ").toLowerCase().includes(q.toLowerCase()));
  const cats=S.cats.filter(c=>c.id!=="women"&&GROUP[c.group||c.id]?.[2]===id);
+ const discovery=localDiscoveryCatalogueParams(r.params);
+ discovery.set("division",id);
  return `<div class="page-shell">${header(meta.short||meta.name,meta.name,meta.desc,`<a class="secondary-button" href="#/districts">📍 जिला चुनें</a>`)}
  <div class="region-theme-card region-${theme()}"><b>${meta.icon} ${meta.short}</b><p>${fmt(records(id).length)} source references · verified sellers नहीं</p><div class="local-theme-note">आपका चुना क्षेत्र: ${esc(S.district)} · ${esc(RNAME[theme()]||RNAME.other)}</div></div>
- ${localDiscoveryEnabled()?nav("local-discovery","नई स्थानीय खोज","secondary-button"):""}
+ ${localDiscoveryEnabled()?nav("local-discovery?"+discovery,"नई स्थानीय खोज","secondary-button"):""}
  ${pilotPickupEnabled()?nav("pilot-pickup","पिकअप क्षेत्र की जाँच","secondary-button"):""}
  ${offerHubEnabled()?nav("offers","परीक्षण ऑफ़र","secondary-button"):""}
  ${boxSuggestionsEnabled()?nav("box-suggestions","परीक्षण बॉक्स","secondary-button"):""}
@@ -618,7 +632,7 @@ function render(){
  else if((p==="/my-data-requests" || p==="/centre-data-request-help") && customerDataRequestEnabled())c=renderCustomerDataRequests(p==="/centre-data-request-help");
  else if(S.catalogueError && !S.records.length && p!=="/help")c=catalogueRecoveryPage();
  else if(p==="/")c=home();
- else if(p==="/local-discovery" && localDiscoveryEnabled())c=localDiscovery();
+ else if(p==="/local-discovery" && localDiscoveryEnabled())c=localDiscovery(r);
  else if(p.startsWith("/browse/"))c=browse(r);
  else if(p==="/search")c=searchPage(r);
  else if(p==="/districts")c=districts();

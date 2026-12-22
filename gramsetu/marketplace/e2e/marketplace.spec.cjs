@@ -1631,7 +1631,7 @@ test("new local discovery stays separate from catalogue and shows only scoped se
   await expect(page.getByRole("link",{name:"नई स्थानीय खोज"})).toHaveCount(0);
   await page.goto("./?gs_local_discovery=fixture"+browsePath);
   await page.getByRole("link",{name:"नई स्थानीय खोज"}).click();
-  await expect(page).toHaveURL(/#\/local-discovery$/);
+  await expect(page).toHaveURL(/#\/local-discovery\?division=village-origin$/);
   const pane = page.locator("[data-local-discovery]");
   const pincode = pane.getByLabel("पिन कोड");
   const show = pane.getByRole("button",{name:"उत्पाद देखें"});
@@ -1683,6 +1683,51 @@ test("new local discovery stays separate from catalogue and shows only scoped se
   await expect(page).toHaveURL(url=>url.hash===browsePath);
   await expect(page.locator(".product-card").first()).toBeVisible();
   expect(await page.locator(".product-card").evaluateAll(cards=>cards.slice(0,3).map(card=>card.innerText))).toEqual(firstProducts);
+});
+
+test("Local Discovery returns to the same filtered catalogue without mixing results", async ({page,baseURL}) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL),"Synthetic local discovery is loopback-only");
+  const filter = new URLSearchParams({category:"grains",district:"Balaghat",q:"MP-0062",page:"1"});
+  const scans = [];
+  let requested;
+  let release;
+  const arrived = new Promise(resolve=>{requested=resolve;});
+  const proceed = new Promise(resolve=>{release=resolve;});
+  await page.route("**/__local_discovery_fixture__/list_new_local_discovery",async route=>{
+    scans.push(route.request().postDataJSON());
+    requested();
+    await proceed;
+    await route.fulfill({json:[{sku_code:"SYNTHETIC-LOCAL-109",product_name:"परीक्षण स्थानीय खोज",
+      seller_name:"परीक्षण स्वतंत्र विक्रेता",origin_district:"Ujjain",unit_price:55,currency:"INR"}]});
+  });
+  await page.goto(`./?gs_local_discovery=fixture#/browse/village-origin?${filter}`,{waitUntil:"networkidle"});
+  const cards = page.locator(".product-card");
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toHaveAttribute("data-product-id","MP-0062");
+  await page.getByRole("link",{name:"नई स्थानीय खोज"}).press("Enter");
+  await expect(page.getByRole("heading",{name:"नई स्थानीय खोज"})).toBeVisible();
+  const pane = page.locator("[data-local-discovery]");
+  const back = pane.getByRole("link",{name:"कैटलॉग पर लौटें"});
+  await expect(back).toHaveAttribute("href",`#/browse/village-origin?${filter}`,{timeout:1600});
+  await pane.getByLabel("पिन कोड").fill("४५६००१");
+  await pane.getByRole("button",{name:"उत्पाद देखें"}).press("Enter");
+  await arrived;
+  const delayed = page.waitForResponse(value=>value.url().endsWith("/list_new_local_discovery"));
+  try {
+    await back.press("Enter");
+    await expect(page).toHaveURL(url=>url.hash===`#/browse/village-origin?${filter}`);
+    await expect(cards).toHaveCount(1);
+    await expect(cards.first()).toHaveAttribute("data-product-id","MP-0062");
+  } finally {
+    release();
+  }
+  await (await delayed).finished();
+  await expect(page.getByPlaceholder("नाम, उत्पाद या जगह खोजें…")).toHaveValue("MP-0062");
+  await expect(page.getByLabel("जिला फ़िल्टर")).toHaveValue("Balaghat");
+  await expect(page.getByText("परीक्षण स्थानीय खोज",{exact:true})).toHaveCount(0);
+  expect(scans).toEqual([{p_pincode:"456001",p_limit:6}]);
+  await page.goto("./?gs_local_discovery=fixture#/local-discovery?division=unknown");
+  await expect(back).toHaveAttribute("href","#/browse/village-origin");
 });
 
 test("pickup notice shows the selected channel preview before saving the buyer's choice", async ({page,baseURL}) => {
