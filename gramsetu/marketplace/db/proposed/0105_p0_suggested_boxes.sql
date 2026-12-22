@@ -73,6 +73,10 @@ BEGIN
         SELECT price_valid_until INTO v_price_until FROM marketplace.seller_listings WHERE id=v_review.listing_id;
         v_candidates := v_candidates || jsonb_build_array(jsonb_build_object(
           'handoff_id',v_review.id,'sku_code',v_quote->'sku_code','product_name',v_quote->'product_name',
+          'brand_review','INDEPENDENT_REVIEWED','seller_name',v_quote->'seller_name',
+          'origin_activity',v_quote->'origin_activity','origin_village',v_quote->'origin_village',
+          'origin_district',v_quote->'origin_district',
+          'materials',nullif(btrim(v_review.specification_snapshot->>'ingredients_or_materials'),''),
           'pack_size',v_review.sku_snapshot->'net_quantity','pack_unit',v_review.sku_snapshot->'quantity_unit',
           'safety_label',v_candidate.safety_label,'allergens',v_review.specification_snapshot->'allergens',
           'total',v_quote->'grand_total','pickup_site',v_quote->'pickup_site_name','slot_id',v_quote->'pickup_slot_id',

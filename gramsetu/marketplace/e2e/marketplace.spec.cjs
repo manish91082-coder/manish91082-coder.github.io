@@ -815,16 +815,19 @@ test("reviewed pickup suggestions use only the current date, budget and preferen
   });
   const quote = {
     pack_size:200, pack_unit:"ग्राम", pickup_site:"परीक्षण केंद्र", safety_label:"सूखा रखें।",
-    allergens:[], expires_at:new Date(Date.now()+120000).toISOString()
+    allergens:[], expires_at:new Date(Date.now()+120000).toISOString(),
+    brand_review:"INDEPENDENT_REVIEWED",seller_name:"परीक्षण विक्रेता",origin_activity:"PACKED",
+    origin_village:"परीक्षण गाँव",origin_district:"उज्जैन",materials:"परीक्षण सामग्री"
   };
   const nextDay = {opens_at:"2030-02-07T19:00:00Z",closes_at:"2030-02-07T20:00:00Z"};
   const previousDay = {opens_at:"2030-02-07T14:00:00Z",closes_at:"2030-02-07T15:00:00Z"};
   const calls = [];
+  let brandReview = "INDEPENDENT_REVIEWED";
   await page.route("**/__franchise_pickup_fixture__/*", route => {
     calls.push({name:new URL(route.request().url()).pathname.split("/").at(-1),body:route.request().postDataJSON()});
     return route.fulfill({json:{pincode:"456001",quantity:2,boxes:[
       {...quote,...nextDay,kind:"BUDGET",handoff_id:"budget",sku_code:"QA-BUDGET",product_name:"परीक्षण अनाज",slot_id:"a",total:35},
-      {...quote,...nextDay,kind:"LOCAL",handoff_id:"local",sku_code:"QA-LOCAL",product_name:"परीक्षण दाल",slot_id:"b",total:50},
+      {...quote,...nextDay,kind:"LOCAL",handoff_id:"local",sku_code:"QA-LOCAL",product_name:"परीक्षण दाल",slot_id:"b",total:50,brand_review:brandReview},
       {...quote,...previousDay,kind:"EARLY",handoff_id:"early",sku_code:"QA-EARLY",product_name:"परीक्षण नमकीन",slot_id:"c",total:30}
     ]}});
   });
@@ -849,9 +852,15 @@ test("reviewed pickup suggestions use only the current date, budget and preferen
   await expect(result).toContainText("स्थानीय खासियत · परीक्षण दाल");
   await expect(result).toContainText("कुल रकम चुनी सीमा ₹50.00 के भीतर है");
   await expect(result).toContainText("पिकअप आपकी चुनी तारीख को है");
+  await expect(result).toContainText("स्वतंत्र ब्रांड की समीक्षा हुई है");
+  await expect(result).toContainText("विक्रेता: परीक्षण विक्रेता");
+  await expect(result).toContainText("जाँची गतिविधि: पैक किया · परीक्षण गाँव, उज्जैन");
+  await expect(result).toContainText("सामग्री: परीक्षण सामग्री");
+  await expect(result).toContainText("बिल जारी करने वाले की पुष्टि बाकी है");
   await result.getByRole("button",{name:"पैक की जानकारी सुनें"}).click();
   const speeches = await page.evaluate(() => window.boxSuggestionSpeech);
   expect(speeches).toEqual([expect.stringContaining("यह आपका चुना सुझाव प्रकार है")]);
+  expect(speeches[0]).toContain("जाँची गतिविधि: पैक किया");
 
   await budget.fill("49.99");
   await expect(result).toHaveCount(0);
@@ -861,7 +870,12 @@ test("reviewed pickup suggestions use only the current date, budget and preferen
   await preference.selectOption("EARLY");
   await find.click();
   await expect(panel.getByRole("status")).toContainText("कोई पात्र परीक्षण बॉक्स नहीं मिला");
-  expect(calls).toEqual(Array.from({length:4}, () => ({
+  brandReview = "UNAPPROVED";
+  await preference.selectOption("LOCAL");
+  await find.click();
+  await expect(panel.getByRole("status")).toContainText("परीक्षण बॉक्स नहीं खुले");
+  await expect(result).toHaveCount(0);
+  expect(calls).toEqual(Array.from({length:5}, () => ({
     name:"list_my_franchise_p0_boxes",body:{p_pincode:"456001",p_quantity:2}
   })));
   expect(await page.evaluate(() => sessionStorage.getItem("gramsetu.p0.test-bag"))).toBeNull();

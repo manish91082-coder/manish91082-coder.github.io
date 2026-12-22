@@ -3156,6 +3156,13 @@ def exercise_franchise_p0_boxes(db,rpc,offer_buyer,unenrolled_buyer,test_browser
     assert boxes[0]["allergens"] == ["परीक्षण चेतावनी"] and boxes[0]["pack_size"] == 1
     assert boxes[0]["safety_label"] == "पैक को सूखा रखें।" and boxes[0]["pack_unit"] == "पीस"
     assert all(box["pickup_site"] and box["opens_at"] and box["closes_at"] for box in boxes)
+    for box in boxes:
+        review, = (option for option in rpc("list_my_reviewed_franchise_pickups",
+                   {"p_handoff_id":box["handoff_id"],"p_quantity":1},offer_buyer)
+                   if option["pickup_slot_id"] == box["slot_id"])
+        assert box["brand_review"] == "INDEPENDENT_REVIEWED"
+        assert box["materials"] == "Synthetic non-food sample"
+        assert all(box[key] == review[key] for key in ("seller_name","origin_activity","origin_village","origin_district"))
     disabled, = db.execute("""UPDATE marketplace.inventory_lots SET quantity_available=0
       WHERE lot_code='P0-LARGE-WEAVE' RETURNING id""").fetchone()
     try:

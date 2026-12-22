@@ -4,6 +4,10 @@ import { readWithLocalHindiVoice } from "./local-hindi-speech.js";
 
 const flag = "gs_p0_boxes";
 const kinds = new Map([["BUDGET","कम खर्च"],["LOCAL","स्थानीय खासियत"],["EARLY","दूसरा जल्द पिकअप विकल्प"]]);
+const originActivities = new Map([
+  ["GROWN","उगाया"],["HARVESTED","कटाई हुई"],["MADE","बनाया"],
+  ["PROCESSED","प्रसंस्करण हुआ"],["PACKED","पैक किया"],["ASSEMBLED","जोड़कर तैयार किया"]
+]);
 const money = new Intl.NumberFormat("hi-IN",{style:"currency",currency:"INR"});
 const time = new Intl.DateTimeFormat("hi-IN",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kolkata"});
 const pickupDay = new Intl.DateTimeFormat("en-GB",{
@@ -38,8 +42,10 @@ export function renderBoxSuggestions() {
 }
 
 function validBox(box) {
-  return kinds.has(box?.kind) && [box.handoff_id,box.sku_code,box.product_name,box.pack_unit,
-    box.pickup_site,box.slot_id,box.safety_label].every(value=>typeof value==="string" && value.trim()) &&
+  return kinds.has(box?.kind) && box.brand_review==="INDEPENDENT_REVIEWED" && originActivities.has(box.origin_activity) &&
+    [box.handoff_id,box.sku_code,box.product_name,box.pack_unit,box.pickup_site,box.slot_id,box.safety_label,
+      box.seller_name,box.origin_village,box.origin_district].every(value=>typeof value==="string" && value.trim()) &&
+    (box.materials===null || (typeof box.materials==="string" && box.materials.trim())) &&
     [box.pack_size,box.total].every(value=>Number.isFinite(value) && value>0) &&
     [box.opens_at,box.closes_at,box.expires_at].every(value=>Number.isFinite(Date.parse(value))) &&
     Date.parse(box.opens_at)<Date.parse(box.closes_at) &&
@@ -118,6 +124,14 @@ export function mountBoxSuggestions(panel) {
         card.className = "gs-card";
         const name = document.createElement("h2");
         name.textContent = `${kinds.get(box.kind)} · ${box.product_name}`;
+        const source = document.createElement("p");
+        source.textContent = [
+          "GramSetu का परीक्षण सुझाव। स्वतंत्र ब्रांड की समीक्षा हुई है।",
+          `विक्रेता: ${box.seller_name}।`,
+          `जाँची गतिविधि: ${originActivities.get(box.origin_activity)} · ${box.origin_village}, ${box.origin_district}।`,
+          box.materials ? `सामग्री: ${box.materials}।` : "सामग्री की पुष्टि बाकी है।",
+          "बिल जारी करने वाले की पुष्टि बाकी है।"
+        ].join(" ");
         const detail = document.createElement("p");
         const allergens = box.allergens.length ? `पैक की एलर्जी चेतावनी: ${box.allergens.join(", ")}।` : "इस टेस्ट पैक में एलर्जी सूची दर्ज नहीं है।";
         detail.textContent = `${quantity} पैक · हर पैक ${box.pack_size} ${box.pack_unit}। ${box.safety_label} ${allergens} कुल ${money.format(box.total)}। ${box.pickup_site} पर ${time.formatRange(new Date(box.opens_at),new Date(box.closes_at))}।${matches ? " "+matches : ""}`;
@@ -126,7 +140,7 @@ export function mountBoxSuggestions(panel) {
         listen.className = "gs-action";
         listen.textContent = "पैक की जानकारी सुनें";
         listen.addEventListener("click",()=>{
-          if (!readWithLocalHindiVoice(`${name.textContent}। ${detail.textContent}`)) {
+          if (!readWithLocalHindiVoice(`${name.textContent}। ${source.textContent} ${detail.textContent}`)) {
             status.textContent = "इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। ऊपर पैक की जानकारी पढ़ें।";
           }
         });
@@ -153,7 +167,7 @@ export function mountBoxSuggestions(panel) {
             if (current()) for (const button of results.querySelectorAll("button")) button.disabled = false;
           }
         });
-        card.append(name,detail,listen,choose);
+        card.append(name,source,detail,listen,choose);
         results.append(card);
       }
     } catch {
