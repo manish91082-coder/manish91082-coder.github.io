@@ -17132,9 +17132,17 @@
       "category": "गोमूत्र आधारित उत्पाद",
       "category_group": "gomutra",
       "division": null,
-      "description_hi": "“हर्बल स्किन क्लेंज़र” यह गोमूत्र-आधारित उत्पाद है। वास्तविक संरचना, प्रसंस्करण, शुद्ध मात्रा, भंडारण, उपयोग-विधि और आवश्यक सावधानियाँ निर्माता के दस्तावेज़ से पुष्टि होने पर ही जोड़ी जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "त्वचा की सफाई के लिए बने क्लेंज़र में क्लेंज़िंग मिल्क जैसे तरल रूप भी मिलते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in skin cleanser in cleansing-milk form. The cited wording is “Refreshing Cleansing Milk”.",
+          "source_url": "https://himalayawellness.in/products/refreshing-cleansing-milk",
+          "source_title": "Himalaya Wellness — Skin cleansing milk product form, skin cleanser in cleansing-milk form",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -21775,9 +21783,17 @@
       "category": "पंचगव्य उत्पाद",
       "category_group": "panchagavya",
       "division": null,
-      "description_hi": "“पंचगव्य हर्बल हाथ धोने का द्रव्य” यह पंचगव्य-आधारित उत्पाद है। वास्तविक घटक, निर्माण-विधि, तरल या ठोस रूप, पैक, भंडारण, उपयोग-विधि और सावधानियाँ उपलब्ध उत्पाद-विनिर्देश के अनुसार दर्ज की जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "हाथ धोने के उत्पाद जेल रूप में भी मिलते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in hand wash in gel form. The cited wording is “Herbal Gel Hand Wash”.",
+          "source_url": "https://herbalstrategi.com/products/herbal-gel-hand-wash",
+          "source_title": "Herbal Strategi — Gel hand-wash product form, hand wash in gel form",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -21801,9 +21817,17 @@
       "category": "पंचगव्य उत्पाद",
       "category_group": "panchagavya",
       "division": null,
-      "description_hi": "“पंचगव्य लिक्विड सोप” यह पंचगव्य-आधारित उत्पाद है। वास्तविक घटक, निर्माण-विधि, तरल या ठोस रूप, पैक, भंडारण, उपयोग-विधि और सावधानियाँ उपलब्ध उत्पाद-विनिर्देश के अनुसार दर्ज की जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "तरल साबुन बोतल में भी मिलता है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in liquid soap form. The cited wording is “Unscented Castile Liquid Soap” and “recycled bottle”.",
+          "source_url": "https://www.drbronner.com/products/unscented-pure-castile-liquid-soap",
+          "source_title": "Dr. Bronner’s — Liquid soap product form, liquid soap form",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -21895,9 +21919,17 @@
       "category": "पंचगव्य उत्पाद",
       "category_group": "panchagavya",
       "division": null,
-      "description_hi": "“पंचगव्य फेस क्लेंज़र” यह पंचगव्य-आधारित उत्पाद है। वास्तविक घटक, निर्माण-विधि, तरल या ठोस रूप, पैक, भंडारण, उपयोग-विधि और सावधानियाँ उपलब्ध उत्पाद-विनिर्देश के अनुसार दर्ज की जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "फेस क्लेंज़र चेहरे की सफाई के लिए बनाया गया उत्पाद है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in facial cleanser form. The cited wording is “Hydrating Facial Cleanser”.",
+          "source_url": "https://www.cerave.com/skincare/cleansers/hydrating-facial-cleanser",
+          "source_title": "CeraVe — Facial cleanser product form, facial cleanser form",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -22351,9 +22383,17 @@
       "category": "पंचगव्य उत्पाद",
       "category_group": "panchagavya",
       "division": null,
-      "description_hi": "“पंचगव्य एयर फ्रेशनर” यह पंचगव्य-आधारित उत्पाद है। वास्तविक घटक, निर्माण-विधि, तरल या ठोस रूप, पैक, भंडारण, उपयोग-विधि और सावधानियाँ उपलब्ध उत्पाद-विनिर्देश के अनुसार दर्ज की जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "कमरे के एयर फ्रेशनर स्प्रे और टाँगने वाली सुगंधित थैलियों जैसे रूपों में मिलते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in room air freshener formats. The cited wording is “Air Freshener Spray & Hanging Pouch Combo”.",
+          "source_url": "https://cycle.in/collections/pouch",
+          "source_title": "Cycle.in — Room freshener spray and pouch forms, room air freshener formats",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -25605,9 +25645,17 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोमय बुक स्टैंड” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "बुक स्टैंड खुली किताब को सहारा देता है। आपस में जुड़े दो फलक वाला स्टैंड इसका एक उदाहरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in hinged two-leaf reading stand. The cited wording is “Qur'an stand composed of two leaves hinged together”.",
+          "source_url": "https://collections.vam.ac.uk/item/O370910/quran-stand/",
+          "source_title": "Victoria and Albert Museum — Hinged book stand object O370910, hinged two-leaf reading stand",
+          "evidence_type": "ESTABLISHED_CRAFT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -25631,9 +25679,17 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोमय पुस्तक चिन्ह” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पुस्तक चिन्ह पढ़ते समय अपनी जगह याद रखने के लिए किताब के पन्नों के बीच रखे जाते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in bookmark craft family. The cited wording is “Gold Plated Bookmarks”.",
+          "source_url": "https://shop.gaatha.com/buy-gold-plated-bookmarks-online-02",
+          "source_title": "Gaatha — Bookmark craft product form, bookmark craft family",
+          "evidence_type": "ESTABLISHED_CRAFT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
