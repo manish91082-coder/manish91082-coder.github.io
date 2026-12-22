@@ -88,9 +88,13 @@ async function checkPreview() {
   console.log(`PASS: ${sourceSha}, protected browser access, three guest collections, managed login. No checkout ran.`);
 }
 
-checkPreview().catch(error => {
-  // Network/Playwright exceptions may contain request metadata. Print only controlled failure text.
-  const safe = /^(?:This check requires|Unexpected GitHub|GitHub OIDC request|GitHub did not|Exact City Preview|The hosted City build|City guest catalogue|The managed City Preview)/;
-  console.error(safe.test(error.message) ? error.message : "Protected City browser check did not complete.");
-  process.exitCode = 1;
-});
+if (require.main === module) {
+  checkPreview().catch(error => {
+    // Network/Playwright exceptions may contain request metadata. Print only controlled failure text.
+    const safe = /^(?:This check requires|Unexpected GitHub|GitHub OIDC request|GitHub did not|Exact City Preview|The hosted City build|City guest catalogue|The managed City Preview)/;
+    console.error(safe.test(error.message) ? error.message : "Protected City browser check did not complete.");
+    process.exitCode = 1;
+  });
+}
+
+module.exports = { getJobIdentity, origin, sourceSha, marketplace };

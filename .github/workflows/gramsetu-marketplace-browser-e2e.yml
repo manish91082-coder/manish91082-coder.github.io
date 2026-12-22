@@ -33,20 +33,25 @@ on:
         description: "Read-only City Preview check with the approved GitHub Trusted Source"
         type: boolean
         default: false
+      city_receipt_replay:
+        description: "Reopen the existing synthetic City receipt with protected QA credentials"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
   actions: read
 
 concurrency:
-  group: gramsetu-marketplace-browser-qa-${{ github.ref }}-${{ inputs.city_preview_access || 'regular' }}
-  cancel-in-progress: true
+  group: gramsetu-marketplace-browser-qa-${{ github.ref }}-${{ inputs.city_receipt_replay && 'city-receipt' || inputs.city_preview_access || 'regular' }}
+  cancel-in-progress: ${{ !inputs.city_receipt_replay }}
 
 jobs:
   city-preview-access:
     if: >-
       github.event_name == 'workflow_dispatch' &&
       inputs.city_preview_access &&
+      !inputs.city_receipt_replay &&
       github.repository == 'manish91082-coder/manish91082-coder.github.io' &&
       github.ref == 'refs/heads/gramsetu-parallel-delivery-20261217'
     name: Protected City Preview access
@@ -72,8 +77,46 @@ jobs:
       - name: Verify exact isolated City Preview, guest catalogue and login gate
         run: node city-preview-oidc-smoke.cjs
 
+  city-receipt-replay:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      inputs.city_receipt_replay &&
+      !inputs.city_preview_access &&
+      github.repository == 'manish91082-coder/manish91082-coder.github.io' &&
+      github.ref == 'refs/heads/gramsetu-parallel-delivery-20261217'
+    name: Protected City receipt replay
+    environment: gramsetu-city-preview-qa
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: gramsetu/marketplace/e2e
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - name: Install browser dependencies
+        run: |
+          npm install --no-package-lock --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Reopen the existing synthetic receipt and verify private access
+        env:
+          CITY_QA_AUTH_URL: ${{ secrets.CITY_QA_AUTH_URL }}
+          CITY_QA_DATA_URL: ${{ secrets.CITY_QA_DATA_URL }}
+          CITY_QA_BUYER_EMAIL: ${{ secrets.CITY_QA_BUYER_EMAIL }}
+          CITY_QA_BUYER_PASSWORD: ${{ secrets.CITY_QA_BUYER_PASSWORD }}
+          CITY_QA_OTHER_BUYER_EMAIL: ${{ secrets.CITY_QA_OTHER_BUYER_EMAIL }}
+          CITY_QA_OTHER_BUYER_PASSWORD: ${{ secrets.CITY_QA_OTHER_BUYER_PASSWORD }}
+        run: node city-preview-receipt-replay.cjs
+
   browser-e2e:
-    if: github.event_name != 'workflow_dispatch' || !inputs.city_preview_access
+    if: github.event_name != 'workflow_dispatch' || (!inputs.city_preview_access && !inputs.city_receipt_replay)
     name: Chromium desktop + mobile acceptance
     runs-on: ubuntu-latest
     env:
