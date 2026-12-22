@@ -12972,9 +12972,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोबर राख” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "गोबर के जलने के बाद बची राख को गोबर राख कहते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced product form in Published abstract and terminology. The cited wording is “cow dung ash (CDA)”.",
+          "source_url": "https://ujetmoua.com/journal_paper.aspx?PID=320",
+          "source_title": "Umudike Journal of Engineering and Technology — Cow Dung Ash, Published abstract and terminology",
+          "evidence_type": "UNIVERSITY_RESEARCH_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -14594,9 +14602,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोबर पशु बिछावन” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पशु बिछावन पशुओं के बैठने या लेटने के लिए बिछाई जाने वाली सामग्री है। पुनर्प्राप्त गोबर के ठोस अंश से बना बिछावन इस रूप का एक उदाहरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced product form in Recycled manure solids as bedding. The cited wording is “Recycled manure solids as a bedding material”.",
+          "source_url": "https://journal.fi/afs/article/view/95603",
+          "source_title": "Agricultural and Food Science — Recycled Manure Solids as Bedding, Recycled manure solids as bedding",
+          "evidence_type": "JOURNAL_PRIMARY_RESEARCH_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
