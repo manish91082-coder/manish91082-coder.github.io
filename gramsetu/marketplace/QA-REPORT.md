@@ -119,7 +119,7 @@ Rule #10 adds a keyboard-accessible local Hindi readout for each portion's displ
 
 ### Pack price comparison
 
-Rule #34 aligns measured test packs to a comparison rate per 100 grams or 100 millilitres. Desktop and mobile-emulated Chromium verified ₹40 for 200 grams equals ₹20 per 100 grams, and the selected ₹80 half-kilo pack equals ₹16 on the same basis. Unknown units and missing quantities keep only the declared pack price. Mock speech APIs verified the written fallback and on-device Hindi readout for the card and explicitly selected variant. Listening performed zero bag writes or checkout calls. Verified commercial measurements, actual-device speech and delivery-inclusive checkout remain separate acceptance.
+Rule #34 aligns measured test packs to a comparison rate per 100 grams or 100 millilitres. Desktop and mobile-emulated Chromium verified ₹40 for 200 grams equals ₹20 per 100 grams, and the selected ₹80 half-kilo pack equals ₹16 on the same basis. Unknown units and missing quantities keep only the declared pack price. Mock speech APIs verified the written fallback and on-device Hindi readout for the card and explicitly selected variant. Listening performed zero bag writes or checkout calls. Changing the selected pack cancels the previous price readout before the next one can start. Verified commercial measurements, actual-device speech and delivery-inclusive checkout remain separate acceptance.
 
 ### Gaon Saathi shared walk-in capacity
 

@@ -35,8 +35,8 @@
   "summary": {
     "total_products": 1196,
     "exact_sku_image_sources": 61,
-    "ai_generated_concepts": 156,
-    "image_pending": 979,
+    "ai_generated_concepts": 160,
+    "image_pending": 975,
     "unique_exact_source_paths": 61,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
@@ -713,9 +713,17 @@
       "category": "ब्लॉक प्रिंट एवं रंगाई",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“उज्जैन बाटिक छपा हुआ घरेलू वस्त्र” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश की वस्त्र पुस्तिका उज्जैन में बाटिक और छपे घरेलू वस्त्र के उदाहरण दर्ज करती है। तय गृह-वस्त्र का रेशा और छपाई का तरीका देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in B4 Textiles and apparel, clusters and row 630221. The cited wording is “Batik (Ujjain)” and “Printed cotton bedlinen Dhar, Ujjain, Indore”.",
+          "source_url": "https://sws.invest.mp.gov.in/strapi/uploads/Madhya_Pradesh_FTA_Handbook_for_Exporters_04_Nov2026_v17_print_bb35d705b7.pdf",
+          "source_title": "Madhya Pradesh FTA Handbook for Exporters, B4 Textiles and apparel, clusters and row 630221",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -752,9 +760,17 @@
       "category": "ब्लॉक प्रिंट एवं रंगाई",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“बाटिक छपा हुआ स्कार्फ़ / स्टोल” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "भारतीय भौगोलिक संकेत रजिस्ट्री में उज्जैन बाटिक प्रिंट नाम दर्ज है। तय बाटिक वस्त्र की छपाई, रेशा और माप अलग से जाँचें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Madhya Pradesh handicrafts. The cited wording is “Ujjain Batik Print”.",
+          "source_url": "https://ipindia.gov.in/storage/uploads/docs-operator/d15963f9-69c6-4e66-8f8f-3004991c6db8.pdf",
+          "source_title": "Geographical Indications Registry — State-wise list, Madhya Pradesh handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -791,9 +807,17 @@
       "category": "ब्लॉक प्रिंट एवं रंगाई",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“हैंड ब्लॉक प्रिंट गृह सज्जा कपड़ा” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश के शिल्प मानचित्र में ब्लॉक छपाई का उल्लेख है। यह गृह-सज्जा के लिए छपे कपड़े का संदर्भ है। ठप्पे की छपाई, कपड़े की चौड़ाई और रेशा देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Madhya Pradesh Craft Map. The cited wording is “Block Printing”.",
+          "source_url": "https://mospi.gov.in/sites/default/files/economic-census/sixth_economic_census/handicraft/Madhya%20Pradesh.pdf",
+          "source_title": "Ministry of Statistics and Programme Implementation — Madhya Pradesh Craft Map, Madhya Pradesh Craft Map",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "AI_GENERATED_CONCEPT",
       "image_kind": "AI_CONCEPT",
       "image": {
@@ -883,9 +907,17 @@
       "category": "हैंडलूम एवं बुने वस्त्र",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“चंदेरी दुपट्टा / स्टोल” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश की वस्त्र पुस्तिका चंदेरी में स्टोल और स्कार्फ़ के उदाहरण देती है। तय दुपट्टे या स्टोल का रेशा और लंबाई देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in B4 Textiles and apparel, source row 621490. The cited wording is “Shawls, scarves & stoles Ashoknagar (Chanderi), Khargone (Maheshwar)”.",
+          "source_url": "https://sws.invest.mp.gov.in/strapi/uploads/Madhya_Pradesh_FTA_Handbook_for_Exporters_04_Nov2026_v17_print_bb35d705b7.pdf",
+          "source_title": "Madhya Pradesh FTA Handbook for Exporters, B4 Textiles and apparel, source row 621490",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -922,9 +954,17 @@
       "category": "हैंडलूम एवं बुने वस्त्र",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“चंदेरी कपड़ा / उन्स्तित्चेद सुइत मातेरिअल” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश की वस्त्र पुस्तिका अशोकनगर की चंदेरी हथकरघा बुनाई का उल्लेख करती है। तय कपड़े का रेशा, लंबाई और सिला या बिना सिला रूप देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in B4 Textiles and apparel, clusters. The cited wording is “handloom from Ashoknagar (Chanderi)”.",
+          "source_url": "https://sws.invest.mp.gov.in/strapi/uploads/Madhya_Pradesh_FTA_Handbook_for_Exporters_04_Nov2026_v17_print_bb35d705b7.pdf",
+          "source_title": "Madhya Pradesh FTA Handbook for Exporters, B4 Textiles and apparel, clusters",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "EXACT_SKU_SOURCE",
       "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
@@ -968,9 +1008,17 @@
       "category": "हैंडलूम एवं बुने वस्त्र",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“महेश्वरी हथकरघा साड़ी” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पत्र सूचना कार्यालय महेश्वरी साड़ियों में हल्के रेशम-सूती मिश्रण और दोनों तरफ दिखने वाले किनारे के उदाहरण देता है। तय वस्त्र का रेशा, किनारा और माप देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Handlooms and Handicrafts, Maheshwari Sarees. The cited wording is “lightweight silk-cotton blend, subtle colours and distinctive reversible borders”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts, Handlooms and Handicrafts, Maheshwari Sarees",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -1335,9 +1383,17 @@
       "category": "लकड़ी के खिलौने एवं नक्काशी",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“हाथ से रंगी लकड़ी की गुड़िया” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पत्र सूचना कार्यालय पारंपरिक लकड़ी के खिलौनों की रंगाई और अंतिम सज्जा का उल्लेख करता है। तय खिलौने में लकड़ी, रंग और सतह की जानकारी देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Tribal and Folk Crafts, Wooden Lac Toys. The cited wording is “women contributing significantly in painting and finishing”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts, Tribal and Folk Crafts, Wooden Lac Toys",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "AI_GENERATED_CONCEPT",
       "image_kind": "AI_CONCEPT",
       "image": {
@@ -1540,9 +1596,17 @@
       "category": "लकड़ी के खिलौने एवं नक्काशी",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“इंदौर हस्तनिर्मित चमड़ा खिलौना” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "भारतीय भौगोलिक संकेत रजिस्ट्री में इंदौर के चमड़े के खिलौनों का नाम दर्ज है। तय वस्तु की सामग्री, माप और सजावट का विवरण देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Madhya Pradesh handicrafts. The cited wording is “Leather Toys of Indore”.",
+          "source_url": "https://ipindia.gov.in/storage/uploads/docs-operator/d15963f9-69c6-4e66-8f8f-3004991c6db8.pdf",
+          "source_title": "Geographical Indications Registry — State-wise list, Madhya Pradesh handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -1621,9 +1685,17 @@
       "category": "धातु, धोकरा एवं लौह शिल्प",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“धोकरा / घंटी धातु अनिमाल मूर्तिका” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पत्र सूचना कार्यालय धोकरा कला में मोम के साँचे से ढली आकृतियों और सजावटी वस्तुओं का उदाहरण देता है। तय शिल्प में धातु और आकृति का विवरण देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Tribal and Folk Crafts, Bell Metal and Dokra Craft. The cited wording is “traditional lost-wax casting method to produce idols, figurines, jewellery and décor”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts, Tribal and Folk Crafts, Bell Metal and Dokra Craft",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -1670,9 +1742,17 @@
       "category": "धातु, धोकरा एवं लौह शिल्प",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“धोकरा जनजातीय मुसिसिअन / दान्सेर स्कुल्प्तुरे” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पत्र सूचना कार्यालय धोकरा कला में मोम के साँचे से ढली आकृतियों और सजावटी वस्तुओं का उदाहरण देता है। तय शिल्प में धातु और आकृति का विवरण देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Tribal and Folk Crafts, Bell Metal and Dokra Craft. The cited wording is “traditional lost-wax casting method to produce idols, figurines, jewellery and décor”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts, Tribal and Folk Crafts, Bell Metal and Dokra Craft",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "EXACT_SKU_SOURCE",
       "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
@@ -2107,9 +2187,17 @@
       "category": "मिट्टी, pottery एवं terracotta",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“टेराकोटा पशु / लोक खिलौने” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश पर्यटन मिट्टी से बनाई गई आकृतियों और लोक खिलौनों का वर्णन करता है। तय टेराकोटा वस्तु की आकृति, आकार और सतह देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Terracotta craft in Madhya Pradesh. The cited wording is “artisans moulded clay into figurines, toys, idols, and everyday objects”.",
+          "source_url": "https://www.mptourism.com/terracotta-art-of-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Terracotta art, Terracotta craft in Madhya Pradesh",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "EXACT_SKU_SOURCE",
       "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
@@ -2153,9 +2241,17 @@
       "category": "मिट्टी, pottery एवं terracotta",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“मिट्टी के पौध गमला, वासे और गृह सज्जा” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश पर्यटन टेराकोटा में पारंपरिक मिट्टी के बर्तन और सजावटी आकृतियाँ दर्ज करता है। तय बर्तन या सजावट में मिट्टी, आकार और सतह देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Terracotta craft in Madhya Pradesh. The cited wording is “delicate animal figurines to traditional pottery and elaborate sculptures”.",
+          "source_url": "https://www.mptourism.com/terracotta-art-of-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Terracotta art, Terracotta craft in Madhya Pradesh",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -2640,9 +2736,17 @@
       "category": "पत्थर शिल्प एवं स्मारक miniature",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“ग्वालियर पत्थर तराशा हुआ दीवार पैनल” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "भारतीय भौगोलिक संकेत रजिस्ट्री में ग्वालियर का पत्थर शिल्प दर्ज है। यह तराशे हुए दीवार पैनल का कैटलॉग संदर्भ है। तय माप, वजन और लगाने का तरीका देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Madhya Pradesh handicrafts. The cited wording is “Gwalior Stone Craft”.",
+          "source_url": "https://ipindia.gov.in/storage/uploads/docs-operator/d15963f9-69c6-4e66-8f8f-3004991c6db8.pdf",
+          "source_title": "Geographical Indications Registry — State-wise list, Madhya Pradesh handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "EXACT_SKU_SOURCE",
       "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
@@ -2886,9 +2990,17 @@
       "category": "पत्थर शिल्प एवं स्मारक miniature",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“पत्थर की जाली / तराशा हुआ स्क्रीन पैनल” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश के शिल्प मानचित्र में पत्थर की नक्काशी और जाली दोनों दर्ज हैं। तय जाली या पैनल में पत्थर, मोटाई और माप देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Madhya Pradesh Craft Map. The cited wording is “Stone: Carvings & Jalli”.",
+          "source_url": "https://mospi.gov.in/sites/default/files/economic-census/sixth_economic_census/handicraft/Madhya%20Pradesh.pdf",
+          "source_title": "Ministry of Statistics and Programme Implementation — Madhya Pradesh Craft Map, Madhya Pradesh Craft Map",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "AI_GENERATED_CONCEPT",
       "image_kind": "AI_CONCEPT",
       "image": {
@@ -3138,9 +3250,17 @@
       "category": "कालीन, दरी एवं गलीचे",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“सीधी सूती दरी / गलीचा” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश की वस्त्र पुस्तिका सीधी में हाथ से गाँठ वाले कालीन और फर्श के अन्य वस्त्र दर्ज करती है। तय दरी या कालीन में रेशा, लंबाई और बुनावट देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in B4 Textiles and apparel, source rows 570110 and 570500. The cited wording is “Hand-knotted wool carpets Sidhi” and “Other textile floor coverings Sidhi”.",
+          "source_url": "https://sws.invest.mp.gov.in/strapi/uploads/Madhya_Pradesh_FTA_Handbook_for_Exporters_04_Nov2026_v17_print_bb35d705b7.pdf",
+          "source_title": "Madhya Pradesh FTA Handbook for Exporters, B4 Textiles and apparel, source rows 570110 and 570500",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "EXACT_SKU_SOURCE",
       "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
@@ -3234,9 +3354,17 @@
       "category": "ज़री, कढ़ाई, आभूषण एवं bead craft",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“भोपाली जरी ज़रदोज़ी पोत्लि बाग” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "भारतीय भौगोलिक संकेत रजिस्ट्री में भोपाली बटुआ और ज़री शिल्प दर्ज है। तय बटुए या सहायक वस्तु के कपड़े, कढ़ाई, माप और बंद देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Madhya Pradesh handicrafts. The cited wording is “Bhopali Batua & Zari Craft of Madhya”.",
+          "source_url": "https://ipindia.gov.in/storage/uploads/docs-operator/d15963f9-69c6-4e66-8f8f-3004991c6db8.pdf",
+          "source_title": "Geographical Indications Registry — State-wise list, Madhya Pradesh handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "AI_GENERATED_CONCEPT",
       "image_kind": "AI_CONCEPT",
       "image": {
@@ -27323,9 +27451,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0066-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0066-concept.webp",
+        "source_product_id": "LOCAL-0066",
+        "sha256": "9ed88efe3299a15f9637d50686e13fdfb9fc4eb3e30bc78643083cdf05d680a5",
+        "mime_type": "image/webp",
+        "byte_size": 45244,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "कटोरी में विदिशा सेव नमकीन परोसने का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, पैक, सामग्री या एलर्जी की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -28015,9 +28159,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0085-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0085-concept.webp",
+        "source_product_id": "LOCAL-0085",
+        "sha256": "c6e50c3503caea7bcc97c4955f4b5206b0359ea341c6577ba49b93d4029f6ee1",
+        "mime_type": "image/webp",
+        "byte_size": 44350,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "लौंग से बंद निमाड़ी लवंग लतिका परोसने का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, पैक, सामग्री या एलर्जी की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -28049,9 +28209,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0086-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0086-concept.webp",
+        "source_product_id": "LOCAL-0086",
+        "sha256": "0aff45a72e9de02cd469c18bd2444b4e0a3d0cd6dab0ee1371f7034488250218",
+        "mime_type": "image/webp",
+        "byte_size": 55450,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "तरी में पापड़ के टुकड़ों वाली मालवा सब्जी परोसने का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, पैक, सामग्री या एलर्जी की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -28133,9 +28309,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0088-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0088-concept.webp",
+        "source_product_id": "LOCAL-0088",
+        "sha256": "210a0f9b9d221607e9510e175787b06e37fc5668a3f918c2b63f53f0543bdf84",
+        "mime_type": "image/webp",
+        "byte_size": 60152,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "हरी पालक पूरी और आलू की सब्जी परोसने का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, पैक, सामग्री या एलर्जी की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -31909,9 +32101,17 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“बाँस की टोकरियाँ / थालियाँ” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पत्र सूचना कार्यालय बाँस और बेंत की बुनाई में टोकरियों का उदाहरण देता है। यह बाँस की टोकरी या ट्रे का संदर्भ है। तय वस्तु की सामग्री, बुनावट और माप देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Bamboo and Cane Handicrafts. The cited wording is “weaving baskets, mats, furniture and decorative items from bamboo and cane”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts, Bamboo and Cane Handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -31994,9 +32194,17 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“बाँस के भंडारण उत्पाद उत्पाद” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पत्र सूचना कार्यालय टोकरियों सहित बाँस और बेंत से बुनी वस्तुओं का उल्लेख करता है। यह भंडारण के लिए बाँस की वस्तु का संदर्भ है। तय माप और ढक्कन का रूप देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Bamboo and Cane Handicrafts. The cited wording is “weaving baskets, mats, furniture and decorative items from bamboo and cane”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts, Bamboo and Cane Handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "EXACT_SKU_SOURCE",
       "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
@@ -32040,9 +32248,17 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“बाघ प्रिंट स्टोल और दुपट्टे” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश के शिल्प मानचित्र में बाघ की ब्लॉक छपाई दर्ज है। यह उसी शैली वाले स्टोल, दुपट्टे या स्कार्फ़ का संदर्भ है। तय वस्त्र का रेशा और माप देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Madhya Pradesh Craft Map. The cited wording is “Block printing of Bagh”.",
+          "source_url": "https://mospi.gov.in/sites/default/files/economic-census/sixth_economic_census/handicraft/Madhya%20Pradesh.pdf",
+          "source_title": "Ministry of Statistics and Programme Implementation — Madhya Pradesh Craft Map, Madhya Pradesh Craft Map",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -32066,9 +32282,17 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“बाघ प्रिंट परिधान कपड़ा” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश की वस्त्र पुस्तिका बाघ छपाई में बुने सूती कपड़े का उदाहरण देती है। तय कपड़े का रेशा और लंबाई विक्रेता से जाँचें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in B4 Textiles and apparel, source row 520851. The cited wording is “Printed woven cotton (Bagh)” and “Dhar (Bagh print)”.",
+          "source_url": "https://sws.invest.mp.gov.in/strapi/uploads/Madhya_Pradesh_FTA_Handbook_for_Exporters_04_Nov2026_v17_print_bb35d705b7.pdf",
+          "source_title": "Madhya Pradesh FTA Handbook for Exporters, B4 Textiles and apparel, source row 520851",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -32105,9 +32329,17 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“बाघ प्रिंट कुशन कवर” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश की वस्त्र पुस्तिका में बाघ का छपा सूती कपड़ा और सूती गृह-सज्जा वस्त्र दर्ज हैं। यह कुशन कवर का संदर्भ है। कवर का माप, बंद और धुलाई निर्देश देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in B4 Textiles and apparel, rows 520851 and 630492. The cited wording is “Printed woven cotton (Bagh)” and “Cotton interior furnishings”.",
+          "source_url": "https://sws.invest.mp.gov.in/strapi/uploads/Madhya_Pradesh_FTA_Handbook_for_Exporters_04_Nov2026_v17_print_bb35d705b7.pdf",
+          "source_title": "Madhya Pradesh FTA Handbook for Exporters, B4 Textiles and apparel, rows 520851 and 630492",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "EXACT_SKU_SOURCE",
       "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
@@ -32434,9 +32666,17 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“बाँस की टोकरियाँ / थालियाँ” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पत्र सूचना कार्यालय बाँस और बेंत की बुनाई में टोकरियों का उदाहरण देता है। यह बाँस की टोकरी या ट्रे का संदर्भ है। तय वस्तु की सामग्री, बुनावट और माप देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Bamboo and Cane Handicrafts. The cited wording is “weaving baskets, mats, furniture and decorative items from bamboo and cane”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts, Bamboo and Cane Handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -32486,9 +32726,17 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“बाँस के भंडारण उत्पाद उत्पाद” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पत्र सूचना कार्यालय टोकरियों सहित बाँस और बेंत से बुनी वस्तुओं का उल्लेख करता है। यह भंडारण के लिए बाँस की वस्तु का संदर्भ है। तय माप और ढक्कन का रूप देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Bamboo and Cane Handicrafts. The cited wording is “weaving baskets, mats, furniture and decorative items from bamboo and cane”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts, Bamboo and Cane Handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -34085,9 +34333,17 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“बाँस की टोकरियाँ / थालियाँ” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पत्र सूचना कार्यालय बाँस और बेंत की बुनाई में टोकरियों का उदाहरण देता है। यह बाँस की टोकरी या ट्रे का संदर्भ है। तय वस्तु की सामग्री, बुनावट और माप देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Bamboo and Cane Handicrafts. The cited wording is “weaving baskets, mats, furniture and decorative items from bamboo and cane”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts, Bamboo and Cane Handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -34150,9 +34406,17 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“बाँस के भंडारण उत्पाद उत्पाद” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पत्र सूचना कार्यालय टोकरियों सहित बाँस और बेंत से बुनी वस्तुओं का उल्लेख करता है। यह भंडारण के लिए बाँस की वस्तु का संदर्भ है। तय माप और ढक्कन का रूप देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Bamboo and Cane Handicrafts. The cited wording is “weaving baskets, mats, furniture and decorative items from bamboo and cane”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts, Bamboo and Cane Handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "EXACT_SKU_SOURCE",
       "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
@@ -34922,9 +35186,17 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“हान्द्वोवेन कालीन / दरी” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश की वस्त्र पुस्तिका सीधी में हाथ से गाँठ वाले कालीन और फर्श के अन्य वस्त्र दर्ज करती है। तय दरी या कालीन में रेशा, लंबाई और बुनावट देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in B4 Textiles and apparel, source rows 570110 and 570500. The cited wording is “Hand-knotted wool carpets Sidhi” and “Other textile floor coverings Sidhi”.",
+          "source_url": "https://sws.invest.mp.gov.in/strapi/uploads/Madhya_Pradesh_FTA_Handbook_for_Exporters_04_Nov2026_v17_print_bb35d705b7.pdf",
+          "source_title": "Madhya Pradesh FTA Handbook for Exporters, B4 Textiles and apparel, source rows 570110 and 570500",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -34948,9 +35220,17 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“छोटी कालीनें / रनर” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश की वस्त्र पुस्तिका सीधी में हाथ से गाँठ वाले कालीन और फर्श के अन्य वस्त्र दर्ज करती है। तय दरी या कालीन में रेशा, लंबाई और बुनावट देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in B4 Textiles and apparel, source rows 570110 and 570500. The cited wording is “Hand-knotted wool carpets Sidhi” and “Other textile floor coverings Sidhi”.",
+          "source_url": "https://sws.invest.mp.gov.in/strapi/uploads/Madhya_Pradesh_FTA_Handbook_for_Exporters_04_Nov2026_v17_print_bb35d705b7.pdf",
+          "source_title": "Madhya Pradesh FTA Handbook for Exporters, B4 Textiles and apparel, source rows 570110 and 570500",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35377,9 +35657,17 @@
       "category": "हस्तशिल्प, कला एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“गोंड शैली मौलिक कलाकार पैन्तिङ्स” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पत्र सूचना कार्यालय गोंड चित्रकला में स्थानीय पेड़-पौधे, पशु-पक्षी और लोककथाओं के चित्रण का उल्लेख करता है। तय चित्र का माध्यम, माप और कलाकार देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Tribal and Folk Crafts, Gond Paintings. The cited wording is “the paintings portray local flora, fauna and legends”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts, Tribal and Folk Crafts, Gond Paintings",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35403,9 +35691,17 @@
       "category": "हस्तशिल्प, कला एवं टेक्सटाइल",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“बघ प्रिंट स्टोल / स्कार्फ़” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश के शिल्प मानचित्र में बाघ की ब्लॉक छपाई दर्ज है। यह उसी शैली वाले स्टोल, दुपट्टे या स्कार्फ़ का संदर्भ है। तय वस्त्र का रेशा और माप देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Madhya Pradesh Craft Map. The cited wording is “Block printing of Bagh”.",
+          "source_url": "https://mospi.gov.in/sites/default/files/economic-census/sixth_economic_census/handicraft/Madhya%20Pradesh.pdf",
+          "source_title": "Ministry of Statistics and Programme Implementation — Madhya Pradesh Craft Map, Madhya Pradesh Craft Map",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35429,9 +35725,17 @@
       "category": "हस्तशिल्प, कला एवं टेक्सटाइल",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“उज्जैन बाटिक घरेलू वस्त्र” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश की वस्त्र पुस्तिका उज्जैन में बाटिक और छपे घरेलू वस्त्र के उदाहरण दर्ज करती है। तय गृह-वस्त्र का रेशा और छपाई का तरीका देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in B4 Textiles and apparel, clusters and row 630221. The cited wording is “Batik (Ujjain)” and “Printed cotton bedlinen Dhar, Ujjain, Indore”.",
+          "source_url": "https://sws.invest.mp.gov.in/strapi/uploads/Madhya_Pradesh_FTA_Handbook_for_Exporters_04_Nov2026_v17_print_bb35d705b7.pdf",
+          "source_title": "Madhya Pradesh FTA Handbook for Exporters, B4 Textiles and apparel, clusters and row 630221",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35455,9 +35759,17 @@
       "category": "हस्तशिल्प, कला एवं टेक्सटाइल",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“महेश्वरी साड़ी / दुपट्टा” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पत्र सूचना कार्यालय महेश्वरी साड़ियों में हल्के रेशम-सूती मिश्रण और दोनों तरफ दिखने वाले किनारे के उदाहरण देता है। तय वस्त्र का रेशा, किनारा और माप देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Handlooms and Handicrafts, Maheshwari Sarees. The cited wording is “lightweight silk-cotton blend, subtle colours and distinctive reversible borders”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts, Handlooms and Handicrafts, Maheshwari Sarees",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35481,9 +35793,17 @@
       "category": "हस्तशिल्प, कला एवं टेक्सटाइल",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“चंदेरी साड़ी / स्टोल” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "भारतीय भौगोलिक संकेत रजिस्ट्री में चंदेरी साड़ियों का नाम दर्ज है। इस चंदेरी वस्त्र का साड़ी या स्टोल रूप, रेशा और माप देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Madhya Pradesh handicrafts. The cited wording is “Chanderi Sarees”.",
+          "source_url": "https://ipindia.gov.in/storage/uploads/docs-operator/d15963f9-69c6-4e66-8f8f-3004991c6db8.pdf",
+          "source_title": "Geographical Indications Registry — State-wise list, Madhya Pradesh handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35507,9 +35827,17 @@
       "category": "हस्तशिल्प, कला एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“बुधनी लाख वारे खिलौने” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पत्र सूचना कार्यालय बुधनी के लकड़ी के लाख-शिल्प खिलौनों में पारंपरिक खराद का उपयोग दर्ज करता है। तय खिलौने की माप, सतह और सामग्री देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Tribal and Folk Crafts, Wooden Lac Toys. The cited wording is “Produced mainly in Budhni (Sehore), Ujjain and Gwalior” and “Made on traditional hand-turned lathes”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts, Tribal and Folk Crafts, Wooden Lac Toys",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35533,9 +35861,17 @@
       "category": "हस्तशिल्प, कला एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“डिंडोरी गढ़ा हुआ लोहा वाल्ल कला” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "डिंडोरी जिला प्रशासन गढ़े हुए लोहे की स्थानीय कारीगरी दर्ज करता है। यह दीवार पर लगाने वाले लोहे के शिल्प का संदर्भ है। तय वस्तु की धातु, माप और लगाने का तरीका देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Metal Craft and Bamboo Work. The cited wording is “making products from wrought iron is still prevalent in Dindori”.",
+          "source_url": "https://dindori.nic.in/en/culture-heritage/",
+          "source_title": "Dindori District Administration — Culture and heritage, Metal Craft and Bamboo Work",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35559,9 +35895,17 @@
       "category": "हस्तशिल्प, कला एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“बैतूल भरेवा धातु शिल्प” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "भारतीय भौगोलिक संकेत रजिस्ट्री में बैतूल का भरेवा धातु शिल्प दर्ज है। तय सजावटी वस्तु में धातु, सतह और कारीगर का विवरण देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Madhya Pradesh handicrafts. The cited wording is “Betul Bharewa Metal Craft”.",
+          "source_url": "https://ipindia.gov.in/storage/uploads/docs-operator/d15963f9-69c6-4e66-8f8f-3004991c6db8.pdf",
+          "source_title": "Geographical Indications Registry — State-wise list, Madhya Pradesh handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35585,9 +35929,17 @@
       "category": "हस्तशिल्प, कला एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“ग्वालियर कागज़ मâचé सजावट” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "भारतीय भौगोलिक संकेत रजिस्ट्री ग्वालियर के कागज़-माशे शिल्प का नाम दर्ज करती है। तय सजावटी वस्तु की सामग्री, माप और सतह देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Madhya Pradesh handicrafts. The cited wording is “Gwalior Papier Mache Craft”.",
+          "source_url": "https://ipindia.gov.in/storage/uploads/docs-operator/d15963f9-69c6-4e66-8f8f-3004991c6db8.pdf",
+          "source_title": "Geographical Indications Registry — State-wise list, Madhya Pradesh handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35611,9 +35963,17 @@
       "category": "हस्तशिल्प, कला एवं टेक्सटाइल",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“ग्वालियर हस्तनिर्मित कालीन / रुग्स” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "भारतीय भौगोलिक संकेत रजिस्ट्री ग्वालियर के हस्तनिर्मित कालीन दर्ज करती है। तय कालीन का रेशा, माप और बुनावट का प्रकार अलग से देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Madhya Pradesh handicrafts. The cited wording is “Gwalior Handmade Carpet”.",
+          "source_url": "https://ipindia.gov.in/storage/uploads/docs-operator/d15963f9-69c6-4e66-8f8f-3004991c6db8.pdf",
+          "source_title": "Geographical Indications Registry — State-wise list, Madhya Pradesh handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35637,9 +35997,17 @@
       "category": "हस्तशिल्प, कला एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“जबलपुर पत्थर शिल्प / सजावट” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "भारतीय भौगोलिक संकेत रजिस्ट्री जबलपुर के पत्थर शिल्प का नाम दर्ज करती है। तय सजावटी वस्तु के पत्थर और तराशे हुए भागों की जानकारी देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Madhya Pradesh handicrafts. The cited wording is “Jabalpur Stone Craft”.",
+          "source_url": "https://ipindia.gov.in/storage/uploads/docs-operator/d15963f9-69c6-4e66-8f8f-3004991c6db8.pdf",
+          "source_title": "Geographical Indications Registry — State-wise list, Madhya Pradesh handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35663,9 +36031,17 @@
       "category": "हस्तशिल्प, कला एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“खजुराहो पत्थर / धातु शिल्प” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "भारतीय भौगोलिक संकेत रजिस्ट्री खजुराहो के पत्थर और धातु शिल्प को अलग दर्ज करती है। तय वस्तु किस सामग्री की है और उसका माप क्या है, देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Madhya Pradesh handicrafts. The cited wording is “Khajuraho Stone Craft Of Madhya Pradesh” and “Khajuraho Metal Craft of Madhya Pradesh”.",
+          "source_url": "https://ipindia.gov.in/storage/uploads/docs-operator/d15963f9-69c6-4e66-8f8f-3004991c6db8.pdf",
+          "source_title": "Geographical Indications Registry — State-wise list, Madhya Pradesh handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35715,9 +36091,17 @@
       "category": "हस्तशिल्प, कला एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“भोपाली बटुआ एवं ज़री सहायक वस्तुएँ” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "भारतीय भौगोलिक संकेत रजिस्ट्री में भोपाली बटुआ और ज़री शिल्प दर्ज है। तय बटुए या सहायक वस्तु के कपड़े, कढ़ाई, माप और बंद देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Madhya Pradesh handicrafts. The cited wording is “Bhopali Batua & Zari Craft of Madhya”.",
+          "source_url": "https://ipindia.gov.in/storage/uploads/docs-operator/d15963f9-69c6-4e66-8f8f-3004991c6db8.pdf",
+          "source_title": "Geographical Indications Registry — State-wise list, Madhya Pradesh handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35741,9 +36125,17 @@
       "category": "हस्तशिल्प, कला एवं टेक्सटाइल",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“सारंगपुर हथकरघा कपड़ा” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "भारतीय भौगोलिक संकेत रजिस्ट्री में सारंगपुर की हथकरघा साड़ी और कपड़े का संदर्भ दर्ज है। तय कपड़े का रेशा, बुनाई और माप अलग से देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Madhya Pradesh handicrafts. The cited wording is “Sarangpur Handloom Saree and Fabrics of”.",
+          "source_url": "https://ipindia.gov.in/storage/uploads/docs-operator/d15963f9-69c6-4e66-8f8f-3004991c6db8.pdf",
+          "source_title": "Geographical Indications Registry — State-wise list, Madhya Pradesh handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35767,9 +36159,17 @@
       "category": "हस्तशिल्प, कला एवं टेक्सटाइल",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“वारासिवनी हथकरघा साड़ी / कपड़ा” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश पर्यटन वारासिवनी के हथकरघे में सूती, रेशमी और सूती-रेशमी मिश्रित बुनाई के रूप दर्ज करता है। तय साड़ी या कपड़े की बुनावट और रेशा देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in History of Handloom Weaving in Waraseoni. The cited wording is “weavers work with cotton, silk and silk-cotton blends”.",
+          "source_url": "https://www.mptourism.com/waraseoni-sarees-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Waraseoni sarees, History of Handloom Weaving in Waraseoni",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35793,9 +36193,17 @@
       "category": "हस्तशिल्प, कला एवं टेक्सटाइल",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“सीधी हस्तनिर्मित कार्पेत्स / धुर्रीस” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश की वस्त्र पुस्तिका सीधी में हाथ से गाँठ वाले कालीन और फर्श के अन्य वस्त्र दर्ज करती है। तय दरी या कालीन में रेशा, लंबाई और बुनावट देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in B4 Textiles and apparel, source rows 570110 and 570500. The cited wording is “Hand-knotted wool carpets Sidhi” and “Other textile floor coverings Sidhi”.",
+          "source_url": "https://sws.invest.mp.gov.in/strapi/uploads/Madhya_Pradesh_FTA_Handbook_for_Exporters_04_Nov2026_v17_print_bb35d705b7.pdf",
+          "source_title": "Madhya Pradesh FTA Handbook for Exporters, B4 Textiles and apparel, source rows 570110 and 570500",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35819,9 +36227,17 @@
       "category": "हस्तशिल्प, कला एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“मिट्टी के बर्तन एवं टेराकोटा सजावट” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश पर्यटन टेराकोटा में पारंपरिक मिट्टी के बर्तन और सजावटी आकृतियाँ दर्ज करता है। तय बर्तन या सजावट में मिट्टी, आकार और सतह देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Terracotta craft in Madhya Pradesh. The cited wording is “delicate animal figurines to traditional pottery and elaborate sculptures”.",
+          "source_url": "https://www.mptourism.com/terracotta-art-of-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Terracotta art, Terracotta craft in Madhya Pradesh",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35871,9 +36287,17 @@
       "category": "हस्तशिल्प, कला एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“दतिया टीकमगढ़ घंटी धातु सजावट” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "भारतीय भौगोलिक संकेत रजिस्ट्री में दतिया और टीकमगढ़ के घंटी-धातु शिल्प का नाम दर्ज है। तय सजावटी वस्तु की धातु और माप देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Madhya Pradesh handicrafts. The cited wording is “Bell Metal Ware of Datia and Tikamgarh”.",
+          "source_url": "https://ipindia.gov.in/storage/uploads/docs-operator/d15963f9-69c6-4e66-8f8f-3004991c6db8.pdf",
+          "source_title": "Geographical Indications Registry — State-wise list, Madhya Pradesh handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -38800,9 +39224,17 @@
       "category": "कला, हस्तशिल्प एवं handmade",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“गोंड मौलिक पैन्तिङ्स” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पत्र सूचना कार्यालय गोंड चित्रकला में स्थानीय पेड़-पौधे, पशु-पक्षी और लोककथाओं के चित्रण का उल्लेख करता है। तय चित्र का माध्यम, माप और कलाकार देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Tribal and Folk Crafts, Gond Paintings. The cited wording is “the paintings portray local flora, fauna and legends”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts, Tribal and Folk Crafts, Gond Paintings",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -38852,9 +39284,17 @@
       "category": "कला, हस्तशिल्प एवं handmade",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“बघ प्रिंट वस्त्र” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश की वस्त्र पुस्तिका बाघ छपाई में बुने सूती कपड़े का उदाहरण देती है। तय कपड़े का रेशा और लंबाई विक्रेता से जाँचें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in B4 Textiles and apparel, source row 520851. The cited wording is “Printed woven cotton (Bagh)” and “Dhar (Bagh print)”.",
+          "source_url": "https://sws.invest.mp.gov.in/strapi/uploads/Madhya_Pradesh_FTA_Handbook_for_Exporters_04_Nov2026_v17_print_bb35d705b7.pdf",
+          "source_title": "Madhya Pradesh FTA Handbook for Exporters, B4 Textiles and apparel, source row 520851",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -38904,9 +39344,17 @@
       "category": "कला, हस्तशिल्प एवं handmade",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“चंदेरी हथकरघा वस्त्र” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश की वस्त्र पुस्तिका अशोकनगर की चंदेरी हथकरघा बुनाई का उल्लेख करती है। तय कपड़े का रेशा, लंबाई और सिला या बिना सिला रूप देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in B4 Textiles and apparel, clusters. The cited wording is “handloom from Ashoknagar (Chanderi)”.",
+          "source_url": "https://sws.invest.mp.gov.in/strapi/uploads/Madhya_Pradesh_FTA_Handbook_for_Exporters_04_Nov2026_v17_print_bb35d705b7.pdf",
+          "source_title": "Madhya Pradesh FTA Handbook for Exporters, B4 Textiles and apparel, clusters",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -38930,9 +39378,17 @@
       "category": "कला, हस्तशिल्प एवं handmade",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“महेश्वरी हथकरघा वस्त्र” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पत्र सूचना कार्यालय महेश्वरी साड़ियों में हल्के रेशम-सूती मिश्रण और दोनों तरफ दिखने वाले किनारे के उदाहरण देता है। तय वस्त्र का रेशा, किनारा और माप देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Handlooms and Handicrafts, Maheshwari Sarees. The cited wording is “lightweight silk-cotton blend, subtle colours and distinctive reversible borders”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts, Handlooms and Handicrafts, Maheshwari Sarees",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -38956,9 +39412,17 @@
       "category": "कला, हस्तशिल्प एवं handmade",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“उज्जैन बाटिक प्रिंट” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "भारतीय भौगोलिक संकेत रजिस्ट्री में उज्जैन बाटिक प्रिंट नाम दर्ज है। तय बाटिक वस्त्र की छपाई, रेशा और माप अलग से जाँचें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Madhya Pradesh handicrafts. The cited wording is “Ujjain Batik Print”.",
+          "source_url": "https://ipindia.gov.in/storage/uploads/docs-operator/d15963f9-69c6-4e66-8f8f-3004991c6db8.pdf",
+          "source_title": "Geographical Indications Registry — State-wise list, Madhya Pradesh handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -38982,9 +39446,17 @@
       "category": "कला, हस्तशिल्प एवं handmade",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“वारासिवनी हथकरघा” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश पर्यटन वारासिवनी के हथकरघे में सूती, रेशमी और सूती-रेशमी मिश्रित बुनाई के रूप दर्ज करता है। तय साड़ी या कपड़े की बुनावट और रेशा देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in History of Handloom Weaving in Waraseoni. The cited wording is “weavers work with cotton, silk and silk-cotton blends”.",
+          "source_url": "https://www.mptourism.com/waraseoni-sarees-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Waraseoni sarees, History of Handloom Weaving in Waraseoni",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -39008,9 +39480,17 @@
       "category": "कला, हस्तशिल्प एवं handmade",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“धोकरा / घंटी धातु कला” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पत्र सूचना कार्यालय धोकरा कला में मोम के साँचे से ढली आकृतियों और सजावटी वस्तुओं का उदाहरण देता है। तय शिल्प में धातु और आकृति का विवरण देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Tribal and Folk Crafts, Bell Metal and Dokra Craft. The cited wording is “traditional lost-wax casting method to produce idols, figurines, jewellery and décor”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts, Tribal and Folk Crafts, Bell Metal and Dokra Craft",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -39034,9 +39514,17 @@
       "category": "कला, हस्तशिल्प एवं handmade",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“बुधनी लाख खिलौने” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पत्र सूचना कार्यालय बुधनी के लकड़ी के लाख-शिल्प खिलौनों में पारंपरिक खराद का उपयोग दर्ज करता है। तय खिलौने की माप, सतह और सामग्री देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Tribal and Folk Crafts, Wooden Lac Toys. The cited wording is “Produced mainly in Budhni (Sehore), Ujjain and Gwalior” and “Made on traditional hand-turned lathes”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts, Tribal and Folk Crafts, Wooden Lac Toys",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -39060,9 +39548,17 @@
       "category": "कला, हस्तशिल्प एवं handmade",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“बाँस की टोकरी / ट्रे” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पत्र सूचना कार्यालय बाँस और बेंत की बुनाई में टोकरियों का उदाहरण देता है। यह बाँस की टोकरी या ट्रे का संदर्भ है। तय वस्तु की सामग्री, बुनावट और माप देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Bamboo and Cane Handicrafts. The cited wording is “weaving baskets, mats, furniture and decorative items from bamboo and cane”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts, Bamboo and Cane Handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -39112,9 +39608,17 @@
       "category": "कला, हस्तशिल्प एवं handmade",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“मिट्टी / टेराकोटा सजावट” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश पर्यटन टेराकोटा में पारंपरिक मिट्टी के बर्तन और सजावटी आकृतियाँ दर्ज करता है। तय बर्तन या सजावट में मिट्टी, आकार और सतह देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Terracotta craft in Madhya Pradesh. The cited wording is “delicate animal figurines to traditional pottery and elaborate sculptures”.",
+          "source_url": "https://www.mptourism.com/terracotta-art-of-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Terracotta art, Terracotta craft in Madhya Pradesh",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -39138,9 +39642,17 @@
       "category": "कला, हस्तशिल्प एवं handmade",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“लकड़ी के खिलौने” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पत्र सूचना कार्यालय पारंपरिक लकड़ी के खिलौनों की रंगाई और अंतिम सज्जा का उल्लेख करता है। तय खिलौने में लकड़ी, रंग और सतह की जानकारी देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Tribal and Folk Crafts, Wooden Lac Toys. The cited wording is “women contributing significantly in painting and finishing”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts, Tribal and Folk Crafts, Wooden Lac Toys",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -39164,9 +39676,17 @@
       "category": "कला, हस्तशिल्प एवं handmade",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“जबलपुर पत्थर शिल्प” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "भारतीय भौगोलिक संकेत रजिस्ट्री जबलपुर के पत्थर शिल्प का नाम दर्ज करती है। तय सजावटी वस्तु के पत्थर और तराशे हुए भागों की जानकारी देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Madhya Pradesh handicrafts. The cited wording is “Jabalpur Stone Craft”.",
+          "source_url": "https://ipindia.gov.in/storage/uploads/docs-operator/d15963f9-69c6-4e66-8f8f-3004991c6db8.pdf",
+          "source_title": "Geographical Indications Registry — State-wise list, Madhya Pradesh handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -39190,9 +39710,17 @@
       "category": "कला, हस्तशिल्प एवं handmade",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“ग्वालियर हस्तनिर्मित कालीन” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "भारतीय भौगोलिक संकेत रजिस्ट्री ग्वालियर के हस्तनिर्मित कालीन दर्ज करती है। तय कालीन का रेशा, माप और बुनावट का प्रकार अलग से देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Madhya Pradesh handicrafts. The cited wording is “Gwalior Handmade Carpet”.",
+          "source_url": "https://ipindia.gov.in/storage/uploads/docs-operator/d15963f9-69c6-4e66-8f8f-3004991c6db8.pdf",
+          "source_title": "Geographical Indications Registry — State-wise list, Madhya Pradesh handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -39216,9 +39744,17 @@
       "category": "कला, हस्तशिल्प एवं handmade",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“सीधी हस्तनिर्मित कालीन / दरी” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश की वस्त्र पुस्तिका सीधी में हाथ से गाँठ वाले कालीन और फर्श के अन्य वस्त्र दर्ज करती है। तय दरी या कालीन में रेशा, लंबाई और बुनावट देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in B4 Textiles and apparel, source rows 570110 and 570500. The cited wording is “Hand-knotted wool carpets Sidhi” and “Other textile floor coverings Sidhi”.",
+          "source_url": "https://sws.invest.mp.gov.in/strapi/uploads/Madhya_Pradesh_FTA_Handbook_for_Exporters_04_Nov2026_v17_print_bb35d705b7.pdf",
+          "source_title": "Madhya Pradesh FTA Handbook for Exporters, B4 Textiles and apparel, source rows 570110 and 570500",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -39242,9 +39778,17 @@
       "category": "कला, हस्तशिल्प एवं handmade",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“भोपाली ज़री सहायक वस्तुएँ” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "भारतीय भौगोलिक संकेत रजिस्ट्री में भोपाली बटुआ और ज़री शिल्प दर्ज है। तय बटुए या सहायक वस्तु के कपड़े, कढ़ाई, माप और बंद देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Madhya Pradesh handicrafts. The cited wording is “Bhopali Batua & Zari Craft of Madhya”.",
+          "source_url": "https://ipindia.gov.in/storage/uploads/docs-operator/d15963f9-69c6-4e66-8f8f-3004991c6db8.pdf",
+          "source_title": "Geographical Indications Registry — State-wise list, Madhya Pradesh handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -39294,9 +39838,17 @@
       "category": "कला, हस्तशिल्प एवं handmade",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“पेपर माशे सजावट” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "भारतीय भौगोलिक संकेत रजिस्ट्री ग्वालियर के कागज़-माशे शिल्प का नाम दर्ज करती है। तय सजावटी वस्तु की सामग्री, माप और सतह देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Madhya Pradesh handicrafts. The cited wording is “Gwalior Papier Mache Craft”.",
+          "source_url": "https://ipindia.gov.in/storage/uploads/docs-operator/d15963f9-69c6-4e66-8f8f-3004991c6db8.pdf",
+          "source_title": "Geographical Indications Registry — State-wise list, Madhya Pradesh handicrafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -39346,9 +39898,17 @@
       "category": "कला, हस्तशिल्प एवं handmade",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“पत्थर की जाली / नक्काशी” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश के शिल्प मानचित्र में पत्थर की नक्काशी और जाली दोनों दर्ज हैं। तय जाली या पैनल में पत्थर, मोटाई और माप देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft or product family in Madhya Pradesh Craft Map. The cited wording is “Stone: Carvings & Jalli”.",
+          "source_url": "https://mospi.gov.in/sites/default/files/economic-census/sixth_economic_census/handicraft/Madhya%20Pradesh.pdf",
+          "source_title": "Ministry of Statistics and Programme Implementation — Madhya Pradesh Craft Map, Madhya Pradesh Craft Map",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,

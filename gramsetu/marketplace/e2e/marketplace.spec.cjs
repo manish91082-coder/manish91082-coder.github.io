@@ -719,10 +719,11 @@ test("test catalogue compares known pack units and reads the selected pack price
   test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Pack pricing fixture is loopback-only");
   await page.addInitScript(() => {
     window.packPriceSpeech = [];
+    window.packPriceSpeechCancelled = 0;
     window.packPriceVoices = [{name:"Remote Hindi",lang:"hi-IN",localService:false}];
     Object.defineProperty(window,"speechSynthesis",{value:{
       getVoices:() => window.packPriceVoices,
-      cancel:() => {},
+      cancel:() => { window.packPriceSpeechCancelled++; },
       speak:utterance => window.packPriceSpeech.push({voice:utterance.voice.name,text:utterance.text})
     }});
     window.SpeechSynthesisUtterance = class {
@@ -771,7 +772,9 @@ test("test catalogue compares known pack units and reads the selected pack price
   await expect(readSelected).toHaveCount(0);
   await select.selectOption(packs[0].variants[0].handoff_id);
   await readSelected.click();
+  const cancellations = await page.evaluate(() => window.packPriceSpeechCancelled);
   await select.selectOption(packs[0].variants[1].handoff_id);
+  expect(await page.evaluate(() => window.packPriceSpeechCancelled)).toBeGreaterThan(cancellations);
   await readSelected.click();
   const spoken = await page.evaluate(() => window.packPriceSpeech);
   expect(spoken).toEqual([

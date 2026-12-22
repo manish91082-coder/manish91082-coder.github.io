@@ -177,6 +177,7 @@ function mountPackChooser(card,item,status) {
   warning.after(listen, priceStatus);
 
   function close() {
+    window.speechSynthesis?.cancel();
     form.hidden = true;
     form.reset();
     warning.textContent = "";
@@ -195,6 +196,7 @@ function mountPackChooser(card,item,status) {
   form.querySelector("[data-cancel-pack]").addEventListener("click",close);
   form.addEventListener("keydown",event => { if (event.key === "Escape") close(); });
   select.addEventListener("change",() => {
+    window.speechSynthesis?.cancel();
     const pack = currentPack();
     warning.textContent = pack?.safety_label && pack.safety_label!==item.safety_label ? pack.safety_label : "";
     priceStatus.textContent = "";
