@@ -3,6 +3,11 @@ import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
 const flag = "gs_customer_data_requests";
 const version = "GRAMSETU-DATA-REQUEST-1.0";
 const kinds = {COPY:"डेटा की कॉपी",CORRECTION:"डेटा में सुधार",DELETION:"डेटा हटाने का अनुरोध"};
+const meanings = {
+  COPY:"आप अपने खाते के डेटा की कॉपी माँग रहे हैं। कॉपी इस कदम पर जारी नहीं होगी।",
+  CORRECTION:"आप अपने खाते की जानकारी में सुधार माँग रहे हैं। अभी कोई जानकारी नहीं बदलेगी।",
+  DELETION:"आप अपने खाते का डेटा हटाने का अनुरोध कर रहे हैं। इससे अभी कोई डेटा नहीं हटेगा।"
+};
 export const customerDataRequestEnabled = () => fixtureEnabled(flag);
 
 export function renderCustomerDataRequests(guidanceOnly) {
@@ -24,7 +29,8 @@ export function renderCustomerDataRequests(guidanceOnly) {
               ${Object.entries(kinds).map(([code,label]) => `<option value="${code}">${label}</option>`).join("")}
             </select>
           </div>
-          <label><input type="checkbox" name="confirmed" required> मैं अपने खाते से यह अनुरोध भेज रहा/रही हूँ।</label>
+          <p id="customer-data-request-review">${meanings.COPY}</p>
+          <label><input type="checkbox" name="confirmed" aria-describedby="customer-data-request-review" required> मैं अपने खाते से यह अनुरोध भेज रहा/रही हूँ।</label>
           <button type="submit" class="gs-action primary">परीक्षण अनुरोध भेजें</button>
         </fieldset>
       </form>
@@ -41,12 +47,22 @@ export function mountCustomerDataRequests(panel) {
   const fields = form.querySelector("fieldset");
   const status = panel.querySelector("[role=status]");
   const receipts = panel.querySelector("[data-request-receipts]");
+  const selection = form.elements.kind;
+  const confirmation = form.elements.confirmed;
+  const review = panel.querySelector("#customer-data-request-review");
   let customer;
+  let confirmedKind = null;
+
+  function clearConfirmation() {
+    confirmedKind = null;
+    confirmation.checked = false;
+  }
 
   async function request(kind) {
     const expected = customer;
     customer = null;
     fields.disabled = true;
+    clearConfirmation();
     receipts.replaceChildren();
     status.textContent = "आपके अनुरोध देख रहे हैं।";
     try {
@@ -55,9 +71,10 @@ export function mountCustomerDataRequests(panel) {
         p_kind:kind,p_notice_version:version,p_confirmed:true,p_expected_actor:expected
       } : {});
       if (!panel.isConnected) return;
-      if (typeof result?.actor_id !== "string" || (expected && expected !== result.actor_id) ||
+      if (typeof result?.actor_id !== "string" || !result.actor_id.trim() ||
+          (expected && expected !== result.actor_id) ||
           !Array.isArray(result.receipts) || result.receipts.some(item => !Object.hasOwn(kinds,item.kind) ||
-            item.status !== "SUBMITTED" || typeof item.id !== "string")) {
+            item.status !== "SUBMITTED" || typeof item.id !== "string" || !item.id.trim())) {
         throw new Error("Invalid customer data request receipts");
       }
       receipts.replaceChildren(...result.receipts.map(item => {
@@ -65,8 +82,11 @@ export function mountCustomerDataRequests(panel) {
         row.textContent = `${kinds[item.kind]} · अनुरोध मिला · ${item.id}`;
         return row;
       }));
+      if (kind && !result.receipts.some(item => item.kind === kind)) {
+        status.textContent = "इस अनुरोध की प्राप्ति अभी सत्यापित नहीं हुई। पेज फिर खोलकर स्थिति देखें।";
+        return;
+      }
       customer = result.actor_id;
-      form.elements.confirmed.checked = false;
       fields.disabled = false;
       status.textContent = kind ? "आपका अनुरोध दर्ज है।" : result.receipts.length ? "" : "आपका कोई अनुरोध दर्ज नहीं है।";
     } catch {
@@ -74,9 +94,19 @@ export function mountCustomerDataRequests(panel) {
     }
   }
 
+  selection.addEventListener("change",() => {
+    clearConfirmation();
+    review.textContent = Object.hasOwn(meanings,selection.value) ? meanings[selection.value] : "";
+  });
+  confirmation.addEventListener("change",() => {
+    confirmedKind = confirmation.checked ? selection.value : null;
+  });
   form.addEventListener("submit",event => {
     event.preventDefault();
-    if (customer && form.elements.confirmed.checked) void request(form.elements.kind.value);
+    const kind = selection.value;
+    if (customer && confirmation.checked && confirmedKind === kind && Object.hasOwn(kinds,kind)) {
+      void request(kind);
+    }
   });
   void request();
 }

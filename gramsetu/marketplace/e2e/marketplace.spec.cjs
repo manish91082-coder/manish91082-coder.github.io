@@ -1591,6 +1591,74 @@ test("new local discovery stays separate from catalogue and shows only scoped se
   expect(await page.locator(".product-card").evaluateAll(cards=>cards.slice(0,3).map(card=>card.innerText))).toEqual(firstProducts);
 });
 
+test("customer data requests require separate confirmation for the selected type and its owner receipt", async ({page,baseURL}) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL),"Synthetic privacy requests are loopback-only");
+  const first = "10000000-0000-4000-8000-000000000114";
+  const successor = "20000000-0000-4000-8000-000000000114";
+  const receipt = "30000000-0000-4000-8000-000000000114";
+  let actor = first;
+  let copySubmitted = false;
+  const writes = [];
+  await page.route("**/__franchise_pickup_fixture__/*",route=>{
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (name !== "list_my_customer_data_requests") {
+      expect(name).toBe("submit_my_customer_data_request");
+      const args = route.request().postDataJSON();
+      expect(args).toEqual({p_kind:args.p_kind,p_notice_version:"GRAMSETU-DATA-REQUEST-1.0",
+        p_confirmed:true,p_expected_actor:first});
+      writes.push(args.p_kind);
+      if (args.p_kind === "COPY") copySubmitted = true;
+    }
+    return route.fulfill({json:{actor_id:actor,receipts:actor===first && copySubmitted
+      ? [{id:receipt,kind:"COPY",status:"SUBMITTED"}] : []}});
+  });
+
+  await page.goto("./?gs_customer_data_requests=fixture#/help",{waitUntil:"networkidle"});
+  await page.getByRole("link",{name:"केंद्र पर डेटा अनुरोध की मदद"}).press("Enter");
+  await expect(page.getByRole("heading",{name:"साझा केंद्र पर सुरक्षित मदद"})).toBeVisible();
+  await expect(page.getByRole("button",{name:"परीक्षण अनुरोध भेजें"})).toHaveCount(0);
+  await page.getByRole("link",{name:"सहायता केंद्र खोलें"}).press("Enter");
+  await page.getByRole("link",{name:"मेरे डेटा के अनुरोध"}).press("Enter");
+  const panel = page.getByRole("region",{name:"मेरे परीक्षण डेटा अनुरोध"});
+  const kind = panel.getByLabel("अनुरोध का प्रकार");
+  const confirmed = panel.getByRole("checkbox");
+  const submit = panel.getByRole("button",{name:"परीक्षण अनुरोध भेजें"});
+  const status = panel.getByRole("status");
+
+  await expect(kind).toHaveValue("COPY");
+  await confirmed.check();
+  await kind.selectOption("DELETION");
+  await expect(confirmed).not.toBeChecked({timeout:1500});
+  await expect(confirmed).toHaveAccessibleDescription(/इससे अभी कोई डेटा नहीं हटेगा/);
+  await submit.press("Enter");
+  expect(writes).toEqual([]);
+  await confirmed.check();
+  await kind.selectOption("CORRECTION");
+  await expect(confirmed).not.toBeChecked();
+  await expect(confirmed).toHaveAccessibleDescription(/आप अपने खाते की जानकारी में सुधार माँग रहे हैं/);
+  await kind.selectOption("COPY");
+  await expect(confirmed).toHaveAccessibleDescription(/आप अपने खाते के डेटा की कॉपी माँग रहे हैं/);
+  await confirmed.check();
+  await submit.press("Enter");
+  await expect(status).toContainText("आपका अनुरोध दर्ज है");
+  await expect(panel.getByRole("listitem")).toContainText(receipt);
+  expect(writes).toEqual(["COPY"]);
+
+  await kind.selectOption("DELETION");
+  await confirmed.check();
+  await submit.press("Enter");
+  await expect(status).toContainText("इस अनुरोध की प्राप्ति अभी सत्यापित नहीं हुई");
+  await expect(submit).toBeDisabled();
+  expect(writes).toEqual(["COPY","DELETION"]);
+
+  actor = successor;
+  await page.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(status).toContainText("आपका कोई अनुरोध दर्ज नहीं है");
+  await expect(panel.getByRole("listitem")).toHaveCount(0);
+  await expect(confirmed).not.toBeChecked();
+  expect(writes).toHaveLength(2);
+});
+
 test("guest pickup area checks accept Hindi and mixed PIN digits without an account", async ({page,baseURL}) => {
   test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL),"Synthetic pickup is loopback-only");
   const reads = [];

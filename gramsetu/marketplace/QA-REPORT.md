@@ -427,6 +427,10 @@ Rule #114 has a [disposable intake](db/proposed/0099_customer_data_requests.sql)
 
 Restored PostgREST verifies anonymous and operator denial, account binding, notice and confirmation, cross-customer isolation, concurrent duplicate prevention and all three receipt types. The restored browser submits all three through Help, reloads the receipts, clears them on account change and sign-out, and verifies that the centre route has no controls. Record fulfilment, verified recovery without a phone, retention decisions and a protected hosted acceptance pass remain open.
 
+#### Confirmation for the selected customer data request
+
+The loopback browser regression on desktop and mobile Chromium opens the request from Hindi Help and verifies read-only centre guidance. The selected type has a plain Hindi explanation associated with its checkbox. Changing type clears confirmation and requires a fresh check. The synthetic response for a deletion request deliberately contains only a copy receipt. The form waits for a fresh read and shows that the deletion request receipt is unverified. When the browser switches accounts, the first customer’s receipt and confirmation clear. [Browser regression](e2e/marketplace.spec.cjs)
+
 ### On-device Hindi speech boundary
 
 Rule #113 has a verified boundary for marketplace search, read-aloud and the existing registration voice input. The shared speech module requires an installed Hindi pack and explicitly sets and verifies `processLocally` before it starts recording. Read-aloud selects only a browser-reported `localService` Hindi voice. A missing local capability leaves typed search, keyboard navigation and visible text available. A route or account change discards a pending voice search and cancels ongoing speech. This work retains the existing same-origin registration OCR assets and requires a user's review before recognized text is put into the draft.
