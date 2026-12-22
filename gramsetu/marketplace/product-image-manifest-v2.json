@@ -4466,9 +4466,17 @@
       "category": "अनाज एवं साबुत कृषि उपज",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“गेहूँ” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI के अनाज मानक में गेहूँ को पके, सूखे दाने की श्रेणी में रखा गया है। यह साबुत गेहूँ का कैटलॉग संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(2). Quoted product term or definition: Wheat shall be the dried mature grains.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(2)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -4505,9 +4513,17 @@
       "category": "अनाज एवं साबुत कृषि उपज",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“मक्का” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI मक्का को मक्के के पौधे के पके, सूखे दानों की श्रेणी में दर्ज करता है। यह मक्का दाने का कैटलॉग संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(3). Quoted product term or definition: Maize shall be the dried mature grains of Zea mays Linn..",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(3)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -4531,9 +4547,17 @@
       "category": "अनाज एवं साबुत कृषि उपज",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“ज्वार” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI ज्वार के दानों में साबुत और बाहरी परत हटाए हुए दोनों रूपों को दर्ज करता है। तय दाने का रूप अलग से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(4). Quoted product term or definition: Sorghum grains are whole or decorticated.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(4)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -4557,9 +4581,17 @@
       "category": "अनाज एवं साबुत कृषि उपज",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“बाजरा” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI के मोटे अनाज मानक में बाजरा पर्ल मिलेट के नाम से दर्ज है। यह बाजरे के दाने का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(23). Quoted product term or definition: Pearl Millet (Bajra).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(23)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -4583,9 +4615,17 @@
       "category": "अनाज एवं साबुत कृषि उपज",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“रागी / मंडुआ” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI रागी और मंडुआ को फिंगर मिलेट के नाम के रूप में दर्ज करता है। यह साबुत अनाज का कैटलॉग संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(20, 23). Quoted product term or definition: Finger Millet (Ragi or Mandua).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(20, 23)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -4648,9 +4688,17 @@
       "category": "अनाज एवं साबुत कृषि उपज",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“धान / चावल” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI के चावल मानक में धान से भूसी हटाकर बनने वाले चावल और मिल में आगे साफ किए गए चावल के अलग रूप हैं। तय वस्तु धान है या चावल, अलग से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(24). Quoted product term or definition: Brown Rice (De- Husked) is obtained from paddy by removing husk.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(24)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -4674,9 +4722,17 @@
       "category": "अनाज एवं साबुत कृषि उपज",
       "category_group": "pulses",
       "division": null,
-      "description_hi": "“चना साबुत” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI चने को दलहन में दर्ज करता है। यह चने का कैटलॉग संदर्भ है। साबुत दाना, छिलका और काली या दूसरी किस्म की पहचान अलग से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(22). Quoted product term or definition: Bengal gram (Chana or Chick pea).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(22)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -4700,9 +4756,17 @@
       "category": "आटा एवं मिलिंग उत्पाद",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“चक्की फ्रेश गेहूँ आटा” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI गेहूँ का आटा गेहूँ पीसने वाली श्रेणी में रखता है। यह चक्की आटे का संदर्भ है। पिसाई का तरीका और तारीख निर्माता से पूछें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.1. Quoted product term or definition: Wheat Flour (Atta).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.1",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -4739,9 +4803,17 @@
       "category": "आटा एवं मिलिंग उत्पाद",
       "category_group": "flours",
       "division": null,
-      "description_hi": "“मल्टीग्रेन आटा” यह आटा या पिसे खाद्य पदार्थ का संदर्भ है। प्रयुक्त अनाज, पिसाई का प्रकार, महीनपन, शुद्ध वजन, पैक और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI मल्टीग्रेन आटे को साबुत गेहूँ और दूसरी अनुमत सामग्री पीसकर या उनके आटे मिलाकर बनाया गया आटा बताता है। पैक में शामिल अनाज और उनका अनुपात जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.37. Quoted product term or definition: milling/grinding blend of clean whole wheat and other permitted ingredients.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.37",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -4765,9 +4837,17 @@
       "category": "आटा एवं मिलिंग उत्पाद",
       "category_group": "flours",
       "division": null,
-      "description_hi": "“मक्का आटा” यह आटा या पिसे खाद्य पदार्थ का संदर्भ है। प्रयुक्त अनाज, पिसाई का प्रकार, महीनपन, शुद्ध वजन, पैक और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI का साबुत मक्का आटा मानक मक्के के पूरे दाने पीसने का वर्णन करता है। यह मक्के के आटे का संदर्भ है। तय पैक पर आटा और मक्का स्टार्च का नाम अलग से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.21, 2.4.7. Quoted product term or definition: Whole Maize (Corn) Flour is prepared from fully mature.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.21, 2.4.7",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -4804,9 +4884,17 @@
       "category": "आटा एवं मिलिंग उत्पाद",
       "category_group": "flours",
       "division": null,
-      "description_hi": "“ज्वार आटा” यह आटा या पिसे खाद्य पदार्थ का संदर्भ है। प्रयुक्त अनाज, पिसाई का प्रकार, महीनपन, शुद्ध वजन, पैक और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI ज्वार आटे को ज्वार के दाने पीसकर बनाया गया आटा बताता है। तय पैक की पिसाई और सामग्री देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.18. Quoted product term or definition: Jowar Flour (Sorghum Flour) means the product obtained.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.18",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -4830,9 +4918,17 @@
       "category": "आटा एवं मिलिंग उत्पाद",
       "category_group": "flours",
       "division": null,
-      "description_hi": "“बाजरा आटा” यह आटा या पिसे खाद्य पदार्थ का संदर्भ है। प्रयुक्त अनाज, पिसाई का प्रकार, महीनपन, शुद्ध वजन, पैक और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI बाजरे के आटे में बाजरे के दाने पीसने का वर्णन करता है। यह बाजरा आटा का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.17. Quoted product term or definition: means the product obtained from pearl millet grains.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.17",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -4856,9 +4952,17 @@
       "category": "आटा एवं मिलिंग उत्पाद",
       "category_group": "flours",
       "division": null,
-      "description_hi": "“रागी आटा” यह आटा या पिसे खाद्य पदार्थ का संदर्भ है। प्रयुक्त अनाज, पिसाई का प्रकार, महीनपन, शुद्ध वजन, पैक और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI रागी के आटे को सूखे, पके रागी दाने पीसकर बनाया गया आटा बताता है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.34. Quoted product term or definition: Ragi flour is the product obtained from dried mature grains.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.34",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -4882,9 +4986,17 @@
       "category": "आटा एवं मिलिंग उत्पाद",
       "category_group": "flours",
       "division": null,
-      "description_hi": "“बेसन” यह आटा या पिसे खाद्य पदार्थ का संदर्भ है। प्रयुक्त अनाज, पिसाई का प्रकार, महीनपन, शुद्ध वजन, पैक और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI बेसन को छिलका हटाए हुए चने को पीसकर बनाया गया आटा बताता है। तय पैक की सामग्री अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.4. Quoted product term or definition: Besan means the product obtained by grinding dehusked Bengal gram.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.4",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "EXACT_SKU_SOURCE",
       "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
@@ -4933,9 +5045,17 @@
       "category": "आटा एवं मिलिंग उत्पाद",
       "category_group": "flours",
       "division": null,
-      "description_hi": "“सत्तू” यह आटा या पिसे खाद्य पदार्थ का संदर्भ है। प्रयुक्त अनाज, पिसाई का प्रकार, महीनपन, शुद्ध वजन, पैक और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI चना सत्तू को भुने चने को पीसकर बनाया गया आटा बताता है। यदि प्रविष्टि में भुना चना भी लिखा है, तय वस्तु साबुत है या पिसी, स्पष्ट करें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.33. Quoted product term or definition: Roasted Bengal Gram Flour (Chana Sattu).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.33",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -4985,9 +5105,17 @@
       "category": "आटा एवं मिलिंग उत्पाद",
       "category_group": "flours",
       "division": null,
-      "description_hi": "“सूजी” यह आटा या पिसे खाद्य पदार्थ का संदर्भ है। प्रयुक्त अनाज, पिसाई का प्रकार, महीनपन, शुद्ध वजन, पैक और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI सूजी या रवा को गेहूँ की पिसाई से बनने वाला उत्पाद बताता है। मानक में भूसी और अंकुर का कुछ या पूरा हिस्सा हटाने का वर्णन है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.3. Quoted product term or definition: Semolina (suji or rawa) means the product obtained from clean grains of wheat.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.3",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -5011,9 +5139,17 @@
       "category": "आटा एवं मिलिंग उत्पाद",
       "category_group": "flours",
       "division": null,
-      "description_hi": "“मैदा” यह आटा या पिसे खाद्य पदार्थ का संदर्भ है। प्रयुक्त अनाज, पिसाई का प्रकार, महीनपन, शुद्ध वजन, पैक और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI मैदे को परिष्कृत गेहूँ के आटे की श्रेणी में दर्ज करता है। तय पैक का प्रकार और इस्तेमाल देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.2. Quoted product term or definition: Maida (Refined Wheat flour).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.2",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -5037,9 +5173,17 @@
       "category": "दालें एवं दलहन",
       "category_group": "pulses",
       "division": null,
-      "description_hi": "“अरहर दाल” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI अरहर को दलहन में दर्ज करता है। यह अरहर या तुअर दाल का कैटलॉग संदर्भ है। तय दाल की छँटाई और उसका रूप विक्रेता से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(22). Quoted product term or definition: Red gram (Arhar).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(22)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -5063,9 +5207,17 @@
       "category": "दालें एवं दलहन",
       "category_group": "pulses",
       "division": null,
-      "description_hi": "“मूंग दाल” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI मूंग को दलहन में दर्ज करता है। तय वस्तु साबुत मूंग है या छिलके वाली या धुली मूंग दाल, अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(22). Quoted product term or definition: Green gram (Moong).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(22)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -5089,9 +5241,17 @@
       "category": "दालें एवं दलहन",
       "category_group": "pulses",
       "division": null,
-      "description_hi": "“मूंग साबुत” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI मूंग को दलहन में दर्ज करता है। तय वस्तु साबुत मूंग है या छिलके वाली या धुली मूंग दाल, अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(22). Quoted product term or definition: Green gram (Moong).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(22)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -5115,9 +5275,17 @@
       "category": "दालें एवं दलहन",
       "category_group": "pulses",
       "division": null,
-      "description_hi": "“मसूर दाल” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI मसूर को दलहन में दर्ज करता है। यह मसूर दाल का संदर्भ है। तय पैक में दाने का रूप और छिलका देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(22). Quoted product term or definition: Lentil (Masur).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(22)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -5141,9 +5309,17 @@
       "category": "दालें एवं दलहन",
       "category_group": "pulses",
       "division": null,
-      "description_hi": "“चना दाल” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI के दलहन मानक में चना और दलहन के साबुत, छिलका हटाए हुए और टूटे रूप दर्ज हैं। यह चना दाल का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(22). Quoted product term or definition: whole or shelled (de-husked) or split pulses.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(22)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -5167,9 +5343,17 @@
       "category": "दालें एवं दलहन",
       "category_group": "pulses",
       "division": null,
-      "description_hi": "“उड़द दाल” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI उड़द को दलहन में दर्ज करता है। तय पैक के लिए साबुत उड़द, छिलके वाली उड़द दाल और धुली दाल का भेद देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(22). Quoted product term or definition: Black gram (Urd).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(22)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -5193,9 +5377,17 @@
       "category": "दालें एवं दलहन",
       "category_group": "pulses",
       "division": null,
-      "description_hi": "“उड़द साबुत” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI उड़द को दलहन में दर्ज करता है। तय पैक के लिए साबुत उड़द, छिलके वाली उड़द दाल और धुली दाल का भेद देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(22). Quoted product term or definition: Black gram (Urd).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(22)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -5219,9 +5411,17 @@
       "category": "दालें एवं दलहन",
       "category_group": "pulses",
       "division": null,
-      "description_hi": "“राजमा” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI राजमा को दलहन में दर्ज करता है। यह सूखे राजमा दाने का कैटलॉग संदर्भ है। तय रंग, आकार और किस्म अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(22). Quoted product term or definition: Rajmah or Double beans.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(22)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -5245,9 +5445,17 @@
       "category": "दालें एवं दलहन",
       "category_group": "pulses",
       "division": null,
-      "description_hi": "“काला चना” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI चने को दलहन में दर्ज करता है। यह चने का कैटलॉग संदर्भ है। साबुत दाना, छिलका और काली या दूसरी किस्म की पहचान अलग से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(22). Quoted product term or definition: Bengal gram (Chana or Chick pea).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(22)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -5271,9 +5479,17 @@
       "category": "दालें एवं दलहन",
       "category_group": "pulses",
       "division": null,
-      "description_hi": "“सफेद चना” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI दलहन की सूची में काबुली चना या छोला दर्ज करता है। तय सफेद चना दाने की किस्म और आकार विक्रेता से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(22). Quoted product term or definition: Kabuli chana or Chhole.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(22)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -5662,9 +5878,17 @@
       "category": "खाद्य तेल एवं घी",
       "category_group": "dairy",
       "division": null,
-      "description_hi": "“सरसों तेल” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI सरसों तेल को सरसों के बीज से निकाला गया तेल बताता है। तय तेल निकालने की विधि, जैसे कोल्ड-प्रेस्ड होने का दावा, निर्माता से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.2.1(6). Quoted product term or definition: or mustard oil (sarson ka tel) means the oil expressed from clean and sound mustard seeds.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_2%20(Fats,%20oils%20and%20fat%20emulsions).pdf",
+          "source_title": "FSSAI — Fats, oils and fat emulsions, section 2.2.1(6)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -5688,9 +5912,17 @@
       "category": "खाद्य तेल एवं घी",
       "category_group": "dairy",
       "division": null,
-      "description_hi": "“मूँगफली तेल” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI मूंगफली के तेल को मूंगफली से निकाला गया तेल बताता है। तय पैक की निष्कर्षण विधि और एलर्जी संबंधी जानकारी पढ़ें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.2.1(3). Quoted product term or definition: Groundnut oil (moongh-phali-ka tel) means the oil expressed from.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_2%20(Fats,%20oils%20and%20fat%20emulsions).pdf",
+          "source_title": "FSSAI — Fats, oils and fat emulsions, section 2.2.1(3)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -5714,9 +5946,17 @@
       "category": "खाद्य तेल एवं घी",
       "category_group": "pantry",
       "division": null,
-      "description_hi": "तिल के तेल का यह उत्पाद तिल के बीज से निकाले गए खाद्य तेल की श्रेणी में आता है। इसकी शुद्ध मात्रा, निष्कर्षण विधि (कोल्ड-प्रेस्ड या अन्य), तेल की शुद्धता, पैक, निर्माण तिथि, उपयोग-अवधि और भंडारण संबंधी विवरण निर्माता के वास्तविक विनिर्देश मिलने पर दर्ज किए जाएंगे। वर्तमान निर्माता, विनिर्देश, मूल्य और उपलब्धता की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI तिल के तेल को तिल के बीज से निकाला जाने वाला खाद्य तेल बताता है। तय उत्पाद में तिल की किस्म और तेल निकालने की विधि जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.2.1(12). Quoted product term or definition: TIL OIL (Gingelly or sesame oil) means the oil expressed from.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_2%20(Fats,%20oils%20and%20fat%20emulsions).pdf",
+          "source_title": "FSSAI — Fats, oils and fat emulsions, section 2.2.1(12)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -5740,9 +5980,17 @@
       "category": "खाद्य तेल एवं घी",
       "category_group": "dairy",
       "division": null,
-      "description_hi": "“सोयाबीन तेल” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI सोयाबीन तेल को सोयाबीन से निकाला जाने वाला तेल बताता है। तय लेबल पर प्रसंस्करण और भंडारण की जानकारी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.2.1(14). Quoted product term or definition: Soyabean oil means the oil expressed from clean and sound.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_2%20(Fats,%20oils%20and%20fat%20emulsions).pdf",
+          "source_title": "FSSAI — Fats, oils and fat emulsions, section 2.2.1(14)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -5766,9 +6014,17 @@
       "category": "खाद्य तेल एवं घी",
       "category_group": "dairy",
       "division": null,
-      "description_hi": "“सूरजमुखी तेल” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI सूरजमुखी तेल को सूरजमुखी के बीज से प्राप्त तेल बताता है। तय पैक की श्रेणी और प्रसंस्करण लेबल से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.2.1(22). Quoted product term or definition: Sun flower seed oil means the oil obtained from clean and sound.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_2%20(Fats,%20oils%20and%20fat%20emulsions).pdf",
+          "source_title": "FSSAI — Fats, oils and fat emulsions, section 2.2.1(22)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -6291,9 +6547,17 @@
       "category": "ग्रामीण कृषि विस्तार (प्रस्तावित)",
       "category_group": "pulses",
       "division": null,
-      "description_hi": "“चना” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI चने को दलहन में दर्ज करता है। यह चने का कैटलॉग संदर्भ है। साबुत दाना, छिलका और काली या दूसरी किस्म की पहचान अलग से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(22). Quoted product term or definition: Bengal gram (Chana or Chick pea).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(22)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -30059,9 +30323,17 @@
       "category": "मिलेट्स, अनाज एवं वैल्यू-एडेड फूड",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“कोदो कुटकी आटा” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI मिश्रित मोटे अनाज के आटे का वर्णन अनाज साथ पीसने या उनके अलग आटे मिलाने के रूप में करता है। सूची में कोदो और कुटकी हैं। तय आटे में दोनों हैं या कोई एक, लेबल से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.38. Quoted product term or definition: Mixed millet flour means the product obtained by milling /grinding blend.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.38",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -30379,9 +30651,17 @@
       "category": "मसाले, तेल एवं मसाला उत्पाद",
       "category_group": "spices",
       "division": null,
-      "description_hi": "“कोल्ड प्रेस्ड सरसों का तेल” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI सरसों तेल को सरसों के बीज से निकाला गया तेल बताता है। तय तेल निकालने की विधि, जैसे कोल्ड-प्रेस्ड होने का दावा, निर्माता से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.2.1(6). Quoted product term or definition: or mustard oil (sarson ka tel) means the oil expressed from clean and sound mustard seeds.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_2%20(Fats,%20oils%20and%20fat%20emulsions).pdf",
+          "source_title": "FSSAI — Fats, oils and fat emulsions, section 2.2.1(6)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -30633,9 +30913,17 @@
       "category": "मिलेट्स, अनाज एवं वैल्यू-एडेड फूड",
       "category_group": "pulses",
       "division": null,
-      "description_hi": "“बेसन / चना आटा” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI बेसन को छिलका हटाए हुए चने को पीसकर बनाया गया आटा बताता है। तय पैक की सामग्री अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.4. Quoted product term or definition: Besan means the product obtained by grinding dehusked Bengal gram.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.4",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -30659,9 +30947,17 @@
       "category": "मिलेट्स, अनाज एवं वैल्यू-एडेड फूड",
       "category_group": "pulses",
       "division": null,
-      "description_hi": "“भुना चना / सत्तू” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI चना सत्तू को भुने चने को पीसकर बनाया गया आटा बताता है। यदि प्रविष्टि में भुना चना भी लिखा है, तय वस्तु साबुत है या पिसी, स्पष्ट करें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.33. Quoted product term or definition: Roasted Bengal Gram Flour (Chana Sattu).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.33",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -31031,9 +31327,17 @@
       "category": "मिलेट्स, अनाज एवं वैल्यू-एडेड फूड",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“कोदो कुटकी आटा” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI मिश्रित मोटे अनाज के आटे का वर्णन अनाज साथ पीसने या उनके अलग आटे मिलाने के रूप में करता है। सूची में कोदो और कुटकी हैं। तय आटे में दोनों हैं या कोई एक, लेबल से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.38. Quoted product term or definition: Mixed millet flour means the product obtained by milling /grinding blend.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.38",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -31506,9 +31810,17 @@
       "category": "मिलेट्स, अनाज एवं वैल्यू-एडेड फूड",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“सूखा मटर / स्प्लित मटर” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI सूखे मटर को दलहन में रखता है। तय वस्तु साबुत सूखा मटर है या फूटी मटर दाल, इसका रूप देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(22). Quoted product term or definition: Peas dry (Matra).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(22)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -31883,9 +32195,17 @@
       "category": "मिलेट्स, अनाज एवं वैल्यू-एडेड फूड",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“कोदो कुटकी आटा” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI मिश्रित मोटे अनाज के आटे का वर्णन अनाज साथ पीसने या उनके अलग आटे मिलाने के रूप में करता है। सूची में कोदो और कुटकी हैं। तय आटे में दोनों हैं या कोई एक, लेबल से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.38. Quoted product term or definition: Mixed millet flour means the product obtained by milling /grinding blend.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.38",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -32059,9 +32379,17 @@
       "category": "मसाले, तेल एवं मसाला उत्पाद",
       "category_group": "spices",
       "division": null,
-      "description_hi": "“कोल्ड प्रेस्ड सरसों का तेल” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI सरसों तेल को सरसों के बीज से निकाला गया तेल बताता है। तय तेल निकालने की विधि, जैसे कोल्ड-प्रेस्ड होने का दावा, निर्माता से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.2.1(6). Quoted product term or definition: or mustard oil (sarson ka tel) means the oil expressed from clean and sound mustard seeds.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_2%20(Fats,%20oils%20and%20fat%20emulsions).pdf",
+          "source_title": "FSSAI — Fats, oils and fat emulsions, section 2.2.1(6)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -32137,9 +32465,17 @@
       "category": "मिलेट्स, अनाज एवं वैल्यू-एडेड फूड",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“क्लीनेद / छँटा हुआ तूर दाल” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI अरहर को दलहन में दर्ज करता है। यह अरहर या तुअर दाल का कैटलॉग संदर्भ है। तय दाल की छँटाई और उसका रूप विक्रेता से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(22). Quoted product term or definition: Red gram (Arhar).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(22)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -32515,9 +32851,17 @@
       "category": "मिलेट्स, अनाज एवं वैल्यू-एडेड फूड",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“छँटा हुआ बासमती चावल पैक” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI के बासमती मानक में मान्यता प्राप्त बासमती किस्मों के पके दाने और उनके अलग प्रसंस्कृत रूप दर्ज हैं। तय पैक की किस्म, ग्रेड और दाने का रूप देखना बाकी है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(26). Quoted product term or definition: Basmati Rice shall be mature kernels of the varieties.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(26)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -33544,9 +33888,17 @@
       "category": "मिलेट्स, अनाज एवं वैल्यू-एडेड फूड",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“कोदो कुटकी आटा” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI मिश्रित मोटे अनाज के आटे का वर्णन अनाज साथ पीसने या उनके अलग आटे मिलाने के रूप में करता है। सूची में कोदो और कुटकी हैं। तय आटे में दोनों हैं या कोई एक, लेबल से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.38. Quoted product term or definition: Mixed millet flour means the product obtained by milling /grinding blend.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.38",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -34687,9 +35039,17 @@
       "category": "अनाज एवं मिलेट्स",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“साबुत गेहूँ” यह घरेलू सफाई या देखभाल का उत्पाद है। संरचना, उपयोग की सतह, शुद्ध मात्रा, घोलने का अनुपात, प्रयोग-विधि, भंडारण और सुरक्षा निर्देश निर्माता से पुष्टि के बाद दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI के अनाज मानक में गेहूँ को पके, सूखे दाने की श्रेणी में रखा गया है। यह साबुत गेहूँ का कैटलॉग संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(2). Quoted product term or definition: Wheat shall be the dried mature grains.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(2)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -34713,9 +35073,17 @@
       "category": "अनाज एवं मिलेट्स",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“स्थानीय धान / चावल” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI के चावल मानक में धान से भूसी हटाकर बनने वाले चावल और मिल में आगे साफ किए गए चावल के अलग रूप हैं। तय वस्तु धान है या चावल, अलग से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(24). Quoted product term or definition: Brown Rice (De- Husked) is obtained from paddy by removing husk.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(24)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -34739,9 +35107,17 @@
       "category": "अनाज एवं मिलेट्स",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“मक्का दाना” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI मक्का को मक्के के पौधे के पके, सूखे दानों की श्रेणी में दर्ज करता है। यह मक्का दाने का कैटलॉग संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(3). Quoted product term or definition: Maize shall be the dried mature grains of Zea mays Linn..",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(3)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -34765,9 +35141,17 @@
       "category": "अनाज एवं मिलेट्स",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“कोदो” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI कोदो को मोटे अनाजों में अलग नाम से दर्ज करता है। तय कोदो में दाने का साबुत या छिलका हटाया हुआ रूप देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(23). Quoted product term or definition: Kodo Millet (Kodo).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(23)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -34791,9 +35175,17 @@
       "category": "अनाज एवं मिलेट्स",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“कुटकी” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI कुटकी को लिटिल मिलेट के नाम से दर्ज करता है। यह कुटकी के दाने का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(23). Quoted product term or definition: Little Millet (Kutki).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(23)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -34817,9 +35209,17 @@
       "category": "अनाज एवं मिलेट्स",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“सांवा / सामक” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI सांवा, सामक चावल और झंगोरा को बार्नयार्ड मिलेट के नामों में दर्ज करता है। यह दाने का कैटलॉग संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(23). Quoted product term or definition: Barnyard Millet (Samakechawal or Sanwa or Jhangora).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(23)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -34843,9 +35243,17 @@
       "category": "अनाज एवं मिलेट्स",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“कंगनी / काकुन” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI कंगनी और काकुन को फॉक्सटेल मिलेट के नामों में दर्ज करता है। तय पैक पर उत्पाद का नाम और दाने का रूप देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(23). Quoted product term or definition: Foxtail Millet (Kangni or Kakun).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(23)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -34947,9 +35355,17 @@
       "category": "दालें एवं प्रोटीन",
       "category_group": "pulses",
       "division": null,
-      "description_hi": "“काबुली चना” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI दलहन की सूची में काबुली चना या छोला दर्ज करता है। तय सफेद चना दाने की किस्म और आकार विक्रेता से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(22). Quoted product term or definition: Kabuli chana or Chhole.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(22)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -34973,9 +35389,17 @@
       "category": "दालें एवं प्रोटीन",
       "category_group": "pulses",
       "division": null,
-      "description_hi": "“अरहर / तुअर दाल” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI अरहर को दलहन में दर्ज करता है। यह अरहर या तुअर दाल का कैटलॉग संदर्भ है। तय दाल की छँटाई और उसका रूप विक्रेता से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(22). Quoted product term or definition: Red gram (Arhar).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(22)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -34999,9 +35423,17 @@
       "category": "दालें एवं प्रोटीन",
       "category_group": "pulses",
       "division": null,
-      "description_hi": "“मटर दाल” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI सूखे मटर को दलहन में रखता है। तय वस्तु साबुत सूखा मटर है या फूटी मटर दाल, इसका रूप देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(22). Quoted product term or definition: Peas dry (Matra).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(22)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35025,9 +35457,17 @@
       "category": "दालें एवं प्रोटीन",
       "category_group": "pulses",
       "division": null,
-      "description_hi": "“लोबिया” यह घरेलू सफाई या देखभाल का उत्पाद है। संरचना, उपयोग की सतह, शुद्ध मात्रा, घोलने का अनुपात, प्रयोग-विधि, भंडारण और सुरक्षा निर्देश निर्माता से पुष्टि के बाद दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI लोबिया को दलहन में दर्ज करता है। यह लोबिया के दाने का कैटलॉग संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(22). Quoted product term or definition: Lobia or black eyed beans.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(22)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35051,9 +35491,17 @@
       "category": "दालें एवं प्रोटीन",
       "category_group": "pulses",
       "division": null,
-      "description_hi": "“मटकी / मोठ” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI मोठ को मटकी नाम के साथ दलहन की सूची में दर्ज करता है। यह मोठ दाने का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.6(22). Quoted product term or definition: Moth bean (matki).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.6(22)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35116,9 +35564,17 @@
       "category": "दालें एवं प्रोटीन",
       "category_group": "pulses",
       "division": null,
-      "description_hi": "“दाल पापड़” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI पापड़ की श्रेणी में दाल के आटे से बनने वाले रूपों को शामिल करता है। इस दाल पापड़ में किस दाल का आटा और कौन-से मसाले हैं, लेबल से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.40. Quoted product term or definition: Papad or papadam.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.40",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35168,9 +35624,17 @@
       "category": "आटा एवं मिलिंग उत्पाद",
       "category_group": "flours",
       "division": null,
-      "description_hi": "“कोदो कुटकी आटा” यह घरेलू सफाई या देखभाल का उत्पाद है। संरचना, उपयोग की सतह, शुद्ध मात्रा, घोलने का अनुपात, प्रयोग-विधि, भंडारण और सुरक्षा निर्देश निर्माता से पुष्टि के बाद दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI मिश्रित मोटे अनाज के आटे का वर्णन अनाज साथ पीसने या उनके अलग आटे मिलाने के रूप में करता है। सूची में कोदो और कुटकी हैं। तय आटे में दोनों हैं या कोई एक, लेबल से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.4.38. Quoted product term or definition: Mixed millet flour means the product obtained by milling /grinding blend.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, section 2.4.38",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35506,9 +35970,17 @@
       "category": "मसाले, तेल एवं pantry",
       "category_group": "pantry",
       "division": null,
-      "description_hi": "“मूंगफली तेल” यह खाद्य सामग्री या प्रसंस्कृत खाद्य उत्पाद का संदर्भ है। मुख्य सामग्री, उत्पाद का वास्तविक रूप, शुद्ध मात्रा, पैक, तैयारी, भंडारण और उपयोग की जानकारी निर्माता के विनिर्देश के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI मूंगफली के तेल को मूंगफली से निकाला गया तेल बताता है। तय पैक की निष्कर्षण विधि और एलर्जी संबंधी जानकारी पढ़ें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.2.1(3). Quoted product term or definition: Groundnut oil (moongh-phali-ka tel) means the oil expressed from.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_2%20(Fats,%20oils%20and%20fat%20emulsions).pdf",
+          "source_title": "FSSAI — Fats, oils and fat emulsions, section 2.2.1(3)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35532,9 +36004,17 @@
       "category": "मसाले, तेल एवं pantry",
       "category_group": "pantry",
       "division": null,
-      "description_hi": "“अलसी तेल” यह खाद्य सामग्री या प्रसंस्कृत खाद्य उत्पाद का संदर्भ है। मुख्य सामग्री, उत्पाद का वास्तविक रूप, शुद्ध मात्रा, पैक, तैयारी, भंडारण और उपयोग की जानकारी निर्माता के विनिर्देश के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI अलसी के तेल को अलसी के बीज से निकाला गया तेल बताता है। तय पैक का खाद्य उपयोग और भंडारण निर्माता के लेबल से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI compendium documents the referenced product family in section 2.2.1(4). Quoted product term or definition: Flaxseed or Linseed oil (tisi ka tel).",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_2%20(Fats,%20oils%20and%20fat%20emulsions).pdf",
+          "source_title": "FSSAI — Fats, oils and fat emulsions, section 2.2.1(4)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
