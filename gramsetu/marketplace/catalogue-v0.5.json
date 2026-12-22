@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 874,
-    "description_research_pending_count": 320,
+    "source_backed_description_count": 876,
+    "description_research_pending_count": 318,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 331,
+    "description_evidence_url_count": 333,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -19499,8 +19499,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर यज्ञ वेदी",
-      "description_hi": "“गोबर यज्ञ वेदी” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "यज्ञ वेदी यज्ञ के अनुष्ठान के लिए निर्धारित स्थान या आधार है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced product form in Yajna altar terminology. The cited wording is “एक उत्तरवेदी तथा दूसरी दक्षिणवेदी” and “उत्तरवेदीपर अनुष्ठान”.",
+          "source_url": "https://vedicheritage.gov.in/rituals/",
+          "source_title": "IGNCA Vedic Heritage Portal — Vedic Rituals, Yajna altar terminology",
+          "evidence_type": "GOVERNMENT_HERITAGE_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-02-092",
@@ -20207,8 +20216,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर प्रीमियम हवन किट",
-      "description_hi": "“गोबर प्रीमियम हवन किट” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "हवन किट में हवन से जुड़ी वस्तुएँ एक साथ रखी जाती हैं। हवन कुंड और हवन सामग्री का सेट इसका एक उदाहरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced product form in Hawan kund and havan samagri set. The cited wording is “Hawan Kund with Pure Havan Samagri for Home Puja”.",
+          "source_url": "https://cycle.in/products/cycle-hawan-kund-with-hawan-samagri",
+          "source_title": "Cycle — Hawan Kund with Havan Samagri, Hawan kund and havan samagri set",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-02-113",
