@@ -6,6 +6,9 @@ const flag = "gs_p0_boxes";
 const kinds = new Map([["BUDGET","कम खर्च"],["LOCAL","स्थानीय खासियत"],["EARLY","दूसरा जल्द पिकअप विकल्प"]]);
 const money = new Intl.NumberFormat("hi-IN",{style:"currency",currency:"INR"});
 const time = new Intl.DateTimeFormat("hi-IN",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kolkata"});
+const pickupDay = new Intl.DateTimeFormat("en-GB",{
+  year:"numeric",month:"2-digit",day:"2-digit",timeZone:"Asia/Kolkata"
+});
 
 export const boxSuggestionsEnabled = () => fixtureEnabled(flag) && fixtureEnabled("gs_p0_city") && fixtureEnabled("gs_franchise_pickup");
 
@@ -18,6 +21,15 @@ export function renderBoxSuggestions() {
        <input class="gs-field" id="p0-box-pin" name="pincode" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" required></div>
       <div class="gs-form-field"><label for="p0-box-quantity">पैकों की संख्या</label>
        <input class="gs-field" id="p0-box-quantity" name="quantity" type="number" min="1" max="99" step="1" value="1" required></div>
+      <div class="gs-form-field"><label for="p0-box-budget">अधिकतम कुल रकम (₹)</label>
+       <input class="gs-field" id="p0-box-budget" name="budget" type="number" inputmode="decimal" min="0" max="9999999999.99" step="0.01"></div>
+      <div class="gs-form-field"><label for="p0-box-date">पिकअप की तारीख</label>
+       <input class="gs-field" id="p0-box-date" name="pickupDate" type="date"></div>
+      <div class="gs-form-field"><label for="p0-box-preference">इस बार किस तरह का सुझाव चाहिए?</label>
+       <select class="gs-field" id="p0-box-preference" name="preference">
+        <option value="">सभी पात्र प्रकार</option>
+        ${Array.from(kinds, ([code,label]) => `<option value="${code}">${label}</option>`).join("")}
+       </select></div>
       <div class="gs-action-row"><button class="gs-action primary" type="submit">पात्र बॉक्स देखें</button></div>
     </form>
     <p role="status"></p><div class="gs-grid three" data-box-results></div>
@@ -44,6 +56,11 @@ async function readBoxes(pincode,quantity) {
   return data.boxes.filter(box=>Date.parse(box.expires_at)>Date.now());
 }
 
+function localPickupDate(value) {
+  const parts = pickupDay.formatToParts(new Date(value));
+  return ["year","month","day"].map(type => parts.find(part => part.type===type).value).join("-");
+}
+
 export function mountBoxSuggestions(panel) {
   if (!panel) return;
   const form = panel.querySelector("form");
@@ -67,18 +84,34 @@ export function mountBoxSuggestions(panel) {
     const request = version;
     const pincode = form.elements.pincode.value;
     const quantity = form.elements.quantity.valueAsNumber;
+    const budget = form.elements.budget.valueAsNumber;
+    const pickupDate = form.elements.pickupDate.value;
+    const preference = form.elements.preference.value;
+    const hasBudget = Number.isFinite(budget);
+    const constrained = hasBudget || pickupDate || preference;
     const current = () => panel.isConnected && request===version;
     status.textContent = "पात्र टेस्ट बॉक्स देख रहे हैं।";
     try {
-      const boxes = await readBoxes(pincode,quantity);
+      const candidates = await readBoxes(pincode,quantity);
       if (!current()) return;
-      status.textContent = boxes.length ? "चुनने से पहले पैक, चेतावनी और पिकअप समय देखें।" : "इस पिन और मात्रा के लिए पात्र परीक्षण बॉक्स नहीं हैं।";
+      const boxes = candidates.filter(box =>
+        (!hasBudget || Math.round(box.total*100)<=Math.round(budget*100)) &&
+        (!pickupDate || localPickupDate(box.opens_at)===pickupDate) &&
+        (!preference || box.kind===preference));
+      status.textContent = boxes.length ? "चुनने से पहले पैक, चेतावनी और पिकअप समय देखें।" :
+        constrained ? "लौटे सुझावों में आपकी शर्तों के लिए कोई पात्र परीक्षण बॉक्स नहीं मिला।" :
+          "इस पिन और मात्रा के लिए पात्र परीक्षण बॉक्स नहीं हैं।";
       if (!boxes.length) return;
       expiry = setTimeout(()=>{
         if (!current()) return;
         clear();
         status.textContent = "पिकअप की जानकारी की अवधि पूरी हुई। फिर जाँचें।";
       },Math.max(0,Math.min(...boxes.map(box=>Date.parse(box.expires_at)))-Date.now()));
+      const matches = [
+        hasBudget ? `कुल रकम चुनी सीमा ${money.format(budget)} के भीतर है।` : "",
+        pickupDate ? "पिकअप आपकी चुनी तारीख को है।" : "",
+        preference ? "यह आपका चुना सुझाव प्रकार है।" : ""
+      ].filter(Boolean).join(" ");
 
       for (const box of boxes) {
         const card = document.createElement("article");
@@ -87,7 +120,7 @@ export function mountBoxSuggestions(panel) {
         name.textContent = `${kinds.get(box.kind)} · ${box.product_name}`;
         const detail = document.createElement("p");
         const allergens = box.allergens.length ? `पैक की एलर्जी चेतावनी: ${box.allergens.join(", ")}।` : "इस टेस्ट पैक में एलर्जी सूची दर्ज नहीं है।";
-        detail.textContent = `${quantity} पैक · हर पैक ${box.pack_size} ${box.pack_unit}। ${box.safety_label} ${allergens} कुल ${money.format(box.total)}। ${box.pickup_site} पर ${time.formatRange(new Date(box.opens_at),new Date(box.closes_at))}।`;
+        detail.textContent = `${quantity} पैक · हर पैक ${box.pack_size} ${box.pack_unit}। ${box.safety_label} ${allergens} कुल ${money.format(box.total)}। ${box.pickup_site} पर ${time.formatRange(new Date(box.opens_at),new Date(box.closes_at))}।${matches ? " "+matches : ""}`;
         const listen = document.createElement("button");
         listen.type = "button";
         listen.className = "gs-action";

@@ -187,6 +187,10 @@ Restored tests cover lack of consent, Finance and buyer approval denial, exact a
 
 Commit `5ca37f1b50c7472ffe2900d49f68f7a44d3aa3bb` passed [Database QA including seller and Finance scope](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50705268715), [Browser QA with 328 Chromium and 6 WebKit passes](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50705268731), and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50705268740).
 
+### Current needs for reviewed pickup boxes
+
+Rule #74 narrows the eligible test-pickup suggestions to the buyer's current PIN, quantity, exact pickup date, total budget and chosen suggestion type. Desktop and mobile-emulated Chromium with synthetic quotes verified the Indian calendar date across a UTC date boundary, the exact budget at the last paise, an empty result, and spoken match reasons using a simulated local Hindi voice. The existing quote lookup still receives only PIN and quantity. Viewing and listening performed no bag, order, stock or payment write. Future-date eligibility, broader recommendations, home delivery totals and physical-device acceptance remain open.
+
 ### Reviewed pickup box suggestions
 
 Rule #82 has a loopback-only `#/box-suggestions` fixture. Its [read-only proposal](db/proposed/0105_p0_suggested_boxes.sql) checks the enrolled buyer, exact pilot PIN, reviewed independent-brand candidates, current city site, available quantity, published price, approved pack specification and staffed pickup slot. It can return the least expensive option, a distinct reviewed local speciality and a different option with an early pickup. The result is capped at three distinct SKUs. Each box is one SKU with an editable pack count. The screen shows current totals, exact quantities, safety labels, known allergens and pickup times and reads them with an available on-device Hindi voice. It uses the regular quote totals. No new discounts, reservations or orders result from a suggestion.

@@ -800,6 +800,73 @@ test("local Hindi voice opens buyer routes and editable Gaon Saathi drafts", asy
   expect(writes).toEqual([]);
 });
 
+test("reviewed pickup suggestions use only the current date, budget and preference", async ({ page, baseURL }) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Pickup suggestions are loopback-only");
+  await page.addInitScript(() => {
+    window.boxSuggestionSpeech = [];
+    Object.defineProperty(window,"speechSynthesis",{value:{
+      getVoices:() => [{name:"Local Hindi",lang:"hi-IN",localService:true}],
+      cancel:() => {},
+      speak:utterance => window.boxSuggestionSpeech.push(utterance.text)
+    }});
+    window.SpeechSynthesisUtterance = class {
+      constructor(text) { this.text = text; }
+    };
+  });
+  const quote = {
+    pack_size:200, pack_unit:"ग्राम", pickup_site:"परीक्षण केंद्र", safety_label:"सूखा रखें।",
+    allergens:[], expires_at:new Date(Date.now()+120000).toISOString()
+  };
+  const nextDay = {opens_at:"2030-02-07T19:00:00Z",closes_at:"2030-02-07T20:00:00Z"};
+  const previousDay = {opens_at:"2030-02-07T14:00:00Z",closes_at:"2030-02-07T15:00:00Z"};
+  const calls = [];
+  await page.route("**/__franchise_pickup_fixture__/*", route => {
+    calls.push({name:new URL(route.request().url()).pathname.split("/").at(-1),body:route.request().postDataJSON()});
+    return route.fulfill({json:{pincode:"456001",quantity:2,boxes:[
+      {...quote,...nextDay,kind:"BUDGET",handoff_id:"budget",sku_code:"QA-BUDGET",product_name:"परीक्षण अनाज",slot_id:"a",total:35},
+      {...quote,...nextDay,kind:"LOCAL",handoff_id:"local",sku_code:"QA-LOCAL",product_name:"परीक्षण दाल",slot_id:"b",total:50},
+      {...quote,...previousDay,kind:"EARLY",handoff_id:"early",sku_code:"QA-EARLY",product_name:"परीक्षण नमकीन",slot_id:"c",total:30}
+    ]}});
+  });
+  await page.goto("./?gs_p0_boxes=fixture&gs_p0_city=fixture&gs_franchise_pickup=fixture#/box-suggestions",
+    {waitUntil:"networkidle"});
+  const panel = page.getByRole("region",{name:"शहर पिकअप के सुझाए गए परीक्षण बॉक्स"});
+  await panel.getByLabel("पिन कोड").fill("456001");
+  await panel.getByLabel("पैकों की संख्या").fill("2");
+  const budget = panel.getByLabel("अधिकतम कुल रकम (₹)");
+  const date = panel.getByLabel("पिकअप की तारीख");
+  const preference = panel.getByLabel("इस बार किस तरह का सुझाव चाहिए?");
+  const find = panel.getByRole("button",{name:"पात्र बॉक्स देखें"});
+  await find.click();
+  await expect(panel.getByRole("article")).toHaveCount(3);
+
+  await date.fill("2030-02-08");
+  await budget.fill("50.00");
+  await preference.selectOption("LOCAL");
+  await find.click();
+  const result = panel.getByRole("article");
+  await expect(result).toHaveCount(1);
+  await expect(result).toContainText("स्थानीय खासियत · परीक्षण दाल");
+  await expect(result).toContainText("कुल रकम चुनी सीमा ₹50.00 के भीतर है");
+  await expect(result).toContainText("पिकअप आपकी चुनी तारीख को है");
+  await result.getByRole("button",{name:"पैक की जानकारी सुनें"}).click();
+  const speeches = await page.evaluate(() => window.boxSuggestionSpeech);
+  expect(speeches).toEqual([expect.stringContaining("यह आपका चुना सुझाव प्रकार है")]);
+
+  await budget.fill("49.99");
+  await expect(result).toHaveCount(0);
+  await find.click();
+  await expect(panel.getByRole("status")).toContainText("कोई पात्र परीक्षण बॉक्स नहीं मिला");
+  await budget.fill("50.00");
+  await preference.selectOption("EARLY");
+  await find.click();
+  await expect(panel.getByRole("status")).toContainText("कोई पात्र परीक्षण बॉक्स नहीं मिला");
+  expect(calls).toEqual(Array.from({length:4}, () => ({
+    name:"list_my_franchise_p0_boxes",body:{p_pincode:"456001",p_quantity:2}
+  })));
+  expect(await page.evaluate(() => sessionStorage.getItem("gramsetu.p0.test-bag"))).toBeNull();
+});
+
 test("test catalogue compares known pack units and reads the selected pack price locally", async ({ page, baseURL }) => {
   test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Pack pricing fixture is loopback-only");
   await page.addInitScript(() => {
