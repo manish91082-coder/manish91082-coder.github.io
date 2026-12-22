@@ -1,5 +1,13 @@
 ## GramSetu v2.2 execution ledger
 
+### Return from Local Discovery to the filtered catalogue
+
+The local discovery screen gives the buyer a visible return to their previous catalogue division, category, district, query and page. A direct visit returns to the Village catalogue. The browser regression keeps a delayed discovery response out of the normal catalogue and preserves the independent eligibility rules. The isolated cohort still needs hosted approval and acceptance.
+
+Three product forms with cited descriptions bring the catalogue to 874 sourced Hindi descriptions, 320 pending research and two in review. The reference pages cover a ritual vessel, a platform and a kit. Actual contents, supplier, maker and commercial rights require separate evidence.
+
+The exact preceding `aebf427` disposable database restore, HTTP scenarios and Chromium journeys finished with 222 passing results. The Gaon waitlist reloaded, and both synthetic commerce directions, Finance read-back, private scope, City last-unit race, decline/cancel and eligible partial returns passed in that local replay. Hosted City, M6, field and real-device checks remain separate release gates.
+
 ### Unavailable image disclosure and cited product forms
 
 When an image cannot decode, the exact product page now replaces its displayed image classification with an unavailable notice. Keyboard focus follows the notice only if it was on that image's disclosure. Errors from an earlier detached image do not affect the active product. Focused source-browser tests cover both Chromium widths.
