@@ -1360,17 +1360,32 @@ test("Neon media manifest maps the stored concept only to its exact product ID",
 
 test("source-backed Hindi descriptions and evidence links are joined by exact product ID", async ({ page }) => {
   await openApp(page);
-  const catalogue = await page.evaluate(async () => {
-    const response = await fetch("./catalogue-v0.5.json", { cache: "no-store" });
-    if (!response.ok) throw new Error("Catalogue HTTP " + response.status);
-    return response.json();
-  });
+  const [catalogue, manifest] = await page.evaluate(() => Promise.all(
+    ["./catalogue-v0.5.json", "./product-image-manifest-v2.json"].map(async path => {
+      const response = await fetch(path, { cache: "no-store" });
+      if (!response.ok) throw new Error(path + " HTTP " + response.status);
+      return response.json();
+    })
+  ));
+  const productRows = catalogue.records.filter(record => record.id !== "MP-0030");
+  const mediaById = new Map(manifest.records.map(record => [record.product_id, record]));
+  expect([...mediaById.keys()].sort()).toEqual(productRows.map(record => record.id).sort());
+  expect(mediaById.size).toBe(manifest.records.length);
+  for (const record of productRows) {
+    const media = mediaById.get(record.id);
+    expect(media.description_status, record.id).toBe(record.description_status);
+    if (record.description_status === "SOURCE_BACKED") {
+      expect(media.description_hi, record.id).toBe(record.description_hi);
+      expect(media.description_evidence, record.id).toEqual(record.description_evidence);
+    }
+  }
   const backed = catalogue.records.filter(record => record.description_status === "SOURCE_BACKED");
   expect(backed).toHaveLength(catalogue.summary.source_backed_description_count);
   const backedIds = backed.map(record => record.id);
   expect(backedIds).toEqual(expect.arrayContaining([
     "MP-0001","MP-0002","MP-0003","MP-0004","MP-0005","MP-0006","MP-0010","MP-0016",
-    "CRAFT-0001","CRAFT-0002","CRAFT-0003","CRAFT-0004","CRAFT-0007","CRAFT-0008","CRAFT-0009","CRAFT-0010"
+    "CRAFT-0001","CRAFT-0002","CRAFT-0003","CRAFT-0004","CRAFT-0007","CRAFT-0008","CRAFT-0009","CRAFT-0010",
+    "CRAFT-0061","CRAFT-0062","CRAFT-0065","CRAFT-0067","CRAFT-0071","CRAFT-0072","CRAFT-0073","CRAFT-0079"
   ]));
   expect(backed.every(record => /[\u0900-\u097F]/.test(record.description_hi || ""))).toBe(true);
   expect(backed.every(record => Array.isArray(record.description_evidence) && record.description_evidence.some(item => /^https?:\/\//i.test(item.url || item.source_url || "")))).toBe(true);
@@ -4310,6 +4325,11 @@ test("dated research evidence does not turn a product reference into a sellable 
   await expect(page.locator('.hero-actions [data-gs-action="cart-add-reference"]')).toContainText("कार्ट preview");
   await page.reload();
   await expect(evidence.locator("time")).toHaveText("2026-12-22");
+  await page.evaluate(() => { location.hash = "#/product/CRAFT-0061"; });
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("ग्वालियर");
+  await expect(evidence.getByRole("link")).toHaveAttribute("href", "https://www.mptourism.com/gwalior-handwoven-carpet.html");
+  await expect(evidence.locator("time")).toHaveText("2026-12-22");
+  await expect(page.getByText("यह खरीदने योग्य listing नहीं है।", {exact: false})).toBeVisible();
   await page.evaluate(() => { location.hash = "#/product/MP-0063"; });
   await expect(page.locator(".description-status-note")).toContainText("विवरण पर शोध जारी");
   await expect(evidence).toHaveCount(0);

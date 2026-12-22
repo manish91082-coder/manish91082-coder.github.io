@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 60,
-    "description_research_pending_count": 1134,
+    "source_backed_description_count": 68,
+    "description_research_pending_count": 1126,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 18,
+    "description_evidence_url_count": 21,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -33382,6 +33382,13 @@
           ],
           "accessed": "2026-12-16",
           "publisher": "Office of the Development Commissioner (Handicrafts), Government of India"
+        },
+        {
+          "claim": "The government craft map records Pithora painting under Jhabua with Alirajpur in its location column. This historical map does not verify the seller or support all motif details.",
+          "source_url": "https://mospi.gov.in/sites/default/files/economic-census/sixth_economic_census/handicraft/Madhya%20Pradesh.pdf",
+          "source_title": "MoSPI — Madhya Pradesh Craft Map",
+          "evidence_type": "OFFICIAL_CRAFT_MAP",
+          "checked_on": "2026-12-22"
         }
       ]
     },
@@ -35461,8 +35468,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "ग्वालियर हान्द क्नोत्तेद कालीन",
-      "description_hi": "“ग्वालियर हान्द क्नोत्तेद कालीन” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन ग्वालियर में हाथ से गाँठ लगाकर कालीन बनाने की परंपरा का वर्णन करता है। यह प्रविष्टि उसी तरह के कालीन का कैटलॉग संदर्भ है। किसी खास कालीन की बुनाई, रेशा, माप, देखभाल और उसे बनाने वाले कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "MP Tourism describes a tradition of hand-knotted carpets in Gwalior.",
+          "source_url": "https://www.mptourism.com/gwalior-handwoven-carpet.html",
+          "source_title": "Madhya Pradesh Tourism — Gwalior Handwoven Carpets",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0062",
@@ -35496,8 +35512,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "ग्वालियर हस्तनिर्मित गलीचा / रुन्नेर",
-      "description_hi": "“ग्वालियर हस्तनिर्मित गलीचा / रुन्नेर” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन ग्वालियर के हाथ से बने गलीचों का उल्लेख करता है। यह गलीचे या लंबे रनर का संदर्भ है। तय वस्तु की लंबाई, चौड़ाई, रेशा और बुनाई की विधि कारीगर से पूछें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "MP Tourism discusses handmade rugs as part of Gwalior's carpet craft; it does not confirm the size or shape of a particular runner.",
+          "source_url": "https://www.mptourism.com/gwalior-handwoven-carpet.html",
+          "source_title": "Madhya Pradesh Tourism — Gwalior Handwoven Carpets",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0063",
@@ -35601,8 +35626,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "शहडोल दारि / कालीन",
-      "description_hi": "“शहडोल दारि / कालीन” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन शहडोल के छतवाई में दरी और कालीन की बुनाई का उल्लेख करता है। इस प्रविष्टि में दोनों रूपों का संदर्भ है। खास वस्तु चुनते समय देखें कि वह दरी है या कालीन और उसका माप, रेशा, बुनाई और बनाने की जगह क्या है।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "MP Tourism identifies dari and kaleen weaving at Chhatwai, Shahdol, in its account of Taru Shilp.",
+          "source_url": "https://www.mptourism.com/taru-shilp-shahdol-tribal-crafts-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Taru Shilp, Shahdol",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0066",
@@ -35671,8 +35705,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "जरी ज़रदोज़ी दुपट्टा / परिधान एम्बेल्लिश्मेन्त",
-      "description_hi": "“जरी ज़रदोज़ी दुपट्टा / परिधान एम्बेल्लिश्मेन्त” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "सांख्यिकी मंत्रालय के शिल्प मानचित्र में इंदौर और ग्वालियर में ज़रदोज़ी कढ़ाई दर्ज है। यह प्रविष्टि कढ़ाई वाले दुपट्टे या परिधान की सजावट का संदर्भ है। खास दुपट्टे का कपड़ा, धागा, माप, देखभाल और बनाने की जगह अलग से जाँचें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The government craft map lists zardosi gold embroidery for Indore and Gwalior, without specifying this dupatta or its maker.",
+          "source_url": "https://mospi.gov.in/sites/default/files/economic-census/sixth_economic_census/handicraft/Madhya%20Pradesh.pdf",
+          "source_title": "MoSPI — Madhya Pradesh Craft Map",
+          "evidence_type": "OFFICIAL_CRAFT_MAP",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0068",
@@ -35811,8 +35854,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "उज्जैन कागज़ मâचé सजावटी कला",
-      "description_hi": "“उज्जैन कागज़ मâचé सजावटी कला” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "सांख्यिकी मंत्रालय के शिल्प मानचित्र में उज्जैन की कागज़ की लुगदी वाली कारीगरी दर्ज है। यहाँ सजावटी वस्तु का संदर्भ है। तैयार वस्तु का आकार, रंग, सतह और देखभाल की जानकारी कारीगर से लें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The government craft map lists papier-mâché in Ujjain; it does not identify this item's form or maker.",
+          "source_url": "https://mospi.gov.in/sites/default/files/economic-census/sixth_economic_census/handicraft/Madhya%20Pradesh.pdf",
+          "source_title": "MoSPI — Madhya Pradesh Craft Map",
+          "evidence_type": "OFFICIAL_CRAFT_MAP",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0072",
@@ -35846,8 +35898,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "कागज़ मâचé मुखौटा / मूर्तिका",
-      "description_hi": "“कागज़ मâचé मुखौटा / मूर्तिका” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "कागज़ की लुगदी से बनी सजावटी चीज़ों की यह प्रविष्टि मुखौटे या मूर्ति का संदर्भ देती है। सांख्यिकी मंत्रालय का शिल्प मानचित्र उज्जैन में इस कारीगरी को दर्ज करता है। वस्तु का प्रकार, आकार, सजावटी इस्तेमाल और बनाने की जगह तय वस्तु के लिए पूछें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The government map records the papier-mâché craft family in Ujjain; it does not verify this mask or figurine.",
+          "source_url": "https://mospi.gov.in/sites/default/files/economic-census/sixth_economic_census/handicraft/Madhya%20Pradesh.pdf",
+          "source_title": "MoSPI — Madhya Pradesh Craft Map",
+          "evidence_type": "OFFICIAL_CRAFT_MAP",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0073",
@@ -35881,8 +35942,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "इंदौर चमड़ा खिलौना / पुप्पेत",
-      "description_hi": "“इंदौर चमड़ा खिलौना / पुप्पेत” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "सांख्यिकी मंत्रालय के शिल्प मानचित्र में इंदौर के चमड़े के खिलौनों का उल्लेख है। यह खिलौने या कठपुतली का कैटलॉग संदर्भ है। तय वस्तु की सामग्री, माप और कारीगर की जानकारी लें। बच्चों के लिए इस्तेमाल से पहले आयु और सुरक्षा संबंधी सूचना जाँचें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The government craft map records leather toys in Indore. It does not verify the material or child safety of individual items.",
+          "source_url": "https://mospi.gov.in/sites/default/files/economic-census/sixth_economic_census/handicraft/Madhya%20Pradesh.pdf",
+          "source_title": "MoSPI — Madhya Pradesh Craft Map",
+          "evidence_type": "OFFICIAL_CRAFT_MAP",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0074",
@@ -36091,8 +36161,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "हस्तनिर्मित टोकरी / पौध गमला / भंडारण सेत",
-      "description_hi": "“हस्तनिर्मित टोकरी / पौध गमला / भंडारण सेत” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "डिंडोरी जिला प्रशासन घर की सजावट में इस्तेमाल होने वाले बाँस के शिल्प का उल्लेख करता है। यहाँ टोकरी या भंडारण सेट का संदर्भ है। सेट में वस्तुओं की संख्या, माप, रेशा, भीतर की परत और बनाने की जगह विक्रेता से पूछें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Dindori district documents bamboo craft used in interior decoration. It does not confirm the material or origin of this particular basket set.",
+          "source_url": "https://dindori.nic.in/en/culture-heritage/",
+          "source_title": "District Dindori — Culture and Heritage",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0080",

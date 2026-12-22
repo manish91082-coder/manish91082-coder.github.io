@@ -1,5 +1,11 @@
 ## GramSetu v2.2 execution ledger
 
+### Craft reference and catalogue source alignment checkpoint
+
+Twelve original craft concepts passed visual inspection and English/Hindi OCR review. They are labeled on their exact SKU records and do not certify the maker, material, origin or suitability of an actual product. The protected catalogue has 69 concepts, 66 exact-product photo previews and 1,061 of 1,196 products still awaiting an image. Rights-cleared images remain zero. Eight craft reference descriptions now cite dated MP Tourism, national craft-map or district records, and the Pithora reference also cites the reachable historical craft map. The catalogue has 68 source-backed references, 1,126 research-pending and two requiring review. The strengthened Chromium checks align exact SKU, status, copy and evidence across both catalogue files and verify the dated craft detail remains nonorderable. This advances #08. Internal research draft approval, verified offers and seller-specific claims remain open.
+
+The isolated City hostname still redirects a clean request to Vercel sign-in. The Vercel access group lookup for the project returned HTTP 403. That permission denial leaves project-runner access unverified. Exact-build authenticated browser acceptance stays open; existing hosted API and sandbox records remain the baseline. The current main SHA still matches the successful V7 preflight. Specialist Neon sync scope, M6 hosted acceptance and physical Hindi device checks remain open. Keep draft PR #47 and `production_ready=false`.
+
 ### Household illustration and food-label disclosure checkpoint
 
 The protected Marketplace adds 18 original household and craft concepts that passed visual and OCR review. Each identifies its exact catalogue reference, carries a separate Hindi AI disclosure and makes no commercial-rights, maker or origin claim. The manifest now contains 57 concepts, 66 photo previews and 1,073 of 1,196 products without an image. A current project check did not identify an approved unattended Vercel QA identity. The City candidate remains on the same protected build and the delivered sandbox order remains the reference for checkout. The specialist photo workflow remains gated on confirmed Neon sync scope.
