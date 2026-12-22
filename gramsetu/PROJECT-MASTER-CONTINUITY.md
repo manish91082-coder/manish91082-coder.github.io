@@ -1,5 +1,13 @@
 ## GramSetu v2.2 execution ledger
 
+### City regression, regional catalogue and spoken Home guidance
+
+The scoped GitHub OIDC run [51031407325](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/51031407325) remains the read-only exact-host evidence for protected City source `b45067c`. The job has no approved synthetic app credential binding, and the repository integration returns 403 for the Actions secret metadata. Existing synthetic app credentials remain in their approved Cloud workspace. The same source tree completed 215 passing checks with disposable PostgreSQL, loopback PostgREST and Chromium, including stock, sandbox lifecycle and receipt recovery. Keep these results separate from hosted browser acceptance. The existing hosted sandbox order remains the baseline. The next hosted step requires a project-scoped runner with a protected credential binding for the isolated synthetic actors. No public exception was applied.
+
+Seventeen new SKU-specific food concepts passed visual and bilingual OCR review. The catalogue has 61 staged photos, 126 labelled concepts and 1,009 records without any displayed image. The held pani puri source remains excluded, along with its generated alternative. A further 103 dated descriptions use district or tourism sources and the FSSAI dairy compendium. There are 253 source-backed references, 941 research-pending records and two needing review. These references describe product families. Actual packs, sellers, stock, allergens and commercial rights require separate evidence.
+
+Decision #03 adds on-device Hindi reading for the four existing Home actions and the selected Easy Mode step. Desktop and mobile browser tests cover the four routes, persistent shortcuts, written fallback and cancellation on navigation. Actual-device speech, first-screen fit and field comprehension remain open. The Source Pack structure remains 117 approved decisions, 57 benchmarks and 47 dashboard options. Keep the Saved Goal, draft PR #47 and `production_ready=false`.
+
 ### City identity readback, local food references and on-device rating drafts
 
 The owner corrected the GitHub Workflow claim to `GramSetu Marketplace Browser QA` and confirmed the Preview rule change. The next dispatch reached the pinned City build metadata and entered the Chromium stage, establishing that the exact Preview accepted the scoped identity. Its browser teardown failed while a routed icon request was still in flight. The follow-up drains routes before closing the browser, and the workflow continues to attach the OIDC identity only on the exact City origin. Keep the City run read-only pending separate authenticated checkout evidence and public release approval.

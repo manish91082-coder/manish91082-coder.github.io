@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 150,
-    "description_research_pending_count": 1044,
+    "source_backed_description_count": 253,
+    "description_research_pending_count": 941,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 88,
+    "description_evidence_url_count": 94,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -7012,8 +7012,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "ताज़ा पाश्चुरीकृत दूध",
-      "description_hi": "“ताज़ा पाश्चुरीकृत दूध” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भारतीय खाद्य सुरक्षा और मानक प्राधिकरण (FSSAI) के डेयरी मानक में पाश्चुरीकरण दूध के लिए एक ताप-उपचार है। यह पाश्चुरीकृत दूध का कैटलॉग संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.1–2.1.2.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.1–2.1.2, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0263",
@@ -7096,8 +7105,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "छाछ / मसाला छाछ",
-      "description_hi": "“छाछ / मसाला छाछ” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI छाछ को किण्वित दूध से बने पेयों में गिनता है। तय छाछ में नमक, मसाले या अन्य स्वाद की सामग्री लेबल पर देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.13.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.13, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0266",
@@ -7124,8 +7142,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "देसी घी",
-      "description_hi": "“देसी घी” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI घी को दूध या दूध के उत्पादों से बना वसा उत्पाद बताता है। मानक में इसे बनाने में पानी और वसा के अलावा दूध के ठोस पदार्थों को लगभग पूरी तरह हटाने का उल्लेख है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.8.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.8, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0267",
@@ -7683,8 +7710,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "सराफा खाद्य स्त्रीत मिश्रित संग्रह",
-      "description_hi": "“सराफा खाद्य स्त्रीत मिश्रित संग्रह” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "इंदौर जिला प्रशासन सराफा के रात के खाने-पीने में भुट्टे का कीस, गराडू, रबड़ी और गुलाब जामुन जैसे उदाहरण दर्ज करता है। यह उस बाज़ार के व्यंजनों का समूह-संदर्भ है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. where one finds lot of delicacies.",
+          "source_url": "https://indore.nic.in/en/culinary-delight/indore-culinary-delights/",
+          "source_title": "Indore district — Culinary delights",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0013",
@@ -8966,8 +9002,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "निमाड़ी पूरन पोली",
-      "description_hi": "“निमाड़ी पूरन पोली” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "खरगोन जिला प्रशासन पूरन पोली को निमाड़ के प्रमुख व्यंजनों में गिनता है। स्रोत क्षेत्रीय पहचान बताता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. main dishes of Nimad are Amadi bhaji, dal-baati, puran poli.",
+          "source_url": "https://khargone.nic.in/en/culinary-delight/amadi-bhaji/",
+          "source_title": "Khargone district — Amadi Bhaji",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0047",
@@ -8995,8 +9040,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "निमाड़ी गट्टे की सब्जी",
-      "description_hi": "“निमाड़ी गट्टे की सब्जी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन निमाड़ी गट्टे की सब्जी में बेसन के गट्टे और खट्टी दही की तरी का वर्णन करता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. soft dumplings prepared from gram flour.",
+          "source_url": "https://www.mptourism.com/nimari-cuisine-southwestern-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Nimari cuisine",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0048",
@@ -9024,8 +9078,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "अमली री कढ़ी",
-      "description_hi": "“अमली री कढ़ी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन अमली री कढ़ी में इमली और गुड़ का खट्टा-मीठा मेल बताता है। दर्ज निमाड़ी रूप में दही की जगह इमली पड़ती है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. tamarind and jaggery-based curry.",
+          "source_url": "https://www.mptourism.com/nimari-cuisine-southwestern-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Nimari cuisine",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0049",
@@ -9053,8 +9116,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "तिल की चटनी",
-      "description_hi": "“तिल की चटनी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन निमाड़ी भोजन के साथ परोसी जाने वाली तिल की चटनी में भुने तिल, मिर्च और लहसुन का उल्लेख करता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. Prepared with roasted sesame seeds.",
+          "source_url": "https://www.mptourism.com/nimari-cuisine-southwestern-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Nimari cuisine",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0050",
@@ -10023,8 +10095,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "निमाड़ी अमली री कढ़ी",
-      "description_hi": "“निमाड़ी अमली री कढ़ी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन के निमाड़ी पाक-संदर्भ में अमली री कढ़ी इमली और गुड़ से बनती है। स्रोत में जीरे, मेथी और कड़ी पत्ते के तड़के का उल्लेख है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. using tamarind in place of yoghurt.",
+          "source_url": "https://www.mptourism.com/nimari-cuisine-southwestern-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Nimari cuisine",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0077",
@@ -10052,8 +10133,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "निमाड़ी तिल की चटनी",
-      "description_hi": "“निमाड़ी तिल की चटनी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन के अनुसार निमाड़ी तिल की चटनी के दर्ज रूप में भुने तिल को मिर्च, लहसुन और मसालों के साथ पीसा जाता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. blended or ground with ingredients such as green or red chillies.",
+          "source_url": "https://www.mptourism.com/nimari-cuisine-southwestern-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Nimari cuisine",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0078",
@@ -10081,8 +10171,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "निमाड़ी बाफला",
-      "description_hi": "“निमाड़ी बाफला” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन निमाड़ी बाफले के लिए गेहूँ के आटे की गोलियाँ पहले उबालने और फिर सेंकने का वर्णन करता है। दर्ज परोसने के रूप में दाल और घी हैं। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. first cooked in boiling water and then baked or roasted.",
+          "source_url": "https://www.mptourism.com/nimari-cuisine-southwestern-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Nimari cuisine",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0079",
@@ -10110,8 +10209,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "बुरहानपुरी बिरयानी",
-      "description_hi": "“बुरहानपुरी बिरयानी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन के अनुसार बुरहानपुरी बिरयानी के एक पारंपरिक रूप में लंबे दाने वाले चावल की परतें मसालेदार मांस के साथ धीमी आँच पर पकती हैं। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. long-grained rice and tender, spiced meat.",
+          "source_url": "https://www.mptourism.com/nimari-cuisine-southwestern-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Nimari cuisine",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0080",
@@ -10139,8 +10247,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "निमाड़ी तवा फिश",
-      "description_hi": "“निमाड़ी तवा फिश” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन निमाड़ी तवा फिश के दर्ज रूप में मसाले और नींबू लगी मछली को गरम तवे पर सेंकने का वर्णन करता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. pan-seared on a hot tawa.",
+          "source_url": "https://www.mptourism.com/nimari-cuisine-southwestern-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Nimari cuisine",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0081",
@@ -10168,8 +10285,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "निमाड़ी सुलेमानी चिकन",
-      "description_hi": "“निमाड़ी सुलेमानी चिकन” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन निमाड़ी सुलेमानी चिकन में प्याज, अदरक, लहसुन और साबुत मसालों के साथ चिकन को धीरे पकाने की परंपरा बताता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. chicken are marinated and cooked with onions, ginger, garlic.",
+          "source_url": "https://www.mptourism.com/nimari-cuisine-southwestern-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Nimari cuisine",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0082",
@@ -10197,8 +10323,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "झाबुआ कड़कनाथ व्यंजन",
-      "description_hi": "“झाबुआ कड़कनाथ व्यंजन” यह कुक्कुट उत्पाद का संदर्भ है। मांस या अंडे का वास्तविक प्रकार, प्रसंस्करण, ताज़गी, शीत-श्रृंखला, पैक, शुद्ध मात्रा, खेप और खाद्य-सुरक्षा संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "झाबुआ जिला प्रशासन स्थानीय कड़कनाथ व्यंजन के संदर्भ में मिट्टी के बर्तन में लकड़ी की आँच पर चिकन पकाने और मक्के की रोटी के साथ परोसने का उल्लेख करता है। किसी आपूर्तिकर्ता की नस्ल या मूल स्थान की पुष्टि अलग से करें। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. Chicken is prepared in vessels of mud over firewood.",
+          "source_url": "https://jhabua.nic.in/en/tourism/",
+          "source_title": "Jhabua district — Tourism",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0083",
@@ -10226,8 +10361,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "निमाड़ी दराबा",
-      "description_hi": "“निमाड़ी दराबा” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "बुरहानपुर जिला प्रशासन दराबा को स्थानीय हलवा बताता है और सूजी तथा सिंघाड़े के आटे वाले अलग रूप दर्ज करता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. water chestnut flour (singhade ka atta ) instead of semolina.",
+          "source_url": "https://burhanpur.nic.in/en/culinary-delight/daraba/",
+          "source_title": "Burhanpur district — Daraba",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0084",
@@ -10255,8 +10399,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "निमाड़ी कुसली",
-      "description_hi": "“निमाड़ी कुसली” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन की निमाड़ी पाक-सूची में कुसली गेहूँ के आटे की कुरकुरी मिठाई है। दर्ज रूप में चीनी और कटे सूखे मेवों की भरावन है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. filled with a sweet mixture of sugar and finely chopped dry fruits.",
+          "source_url": "https://www.mptourism.com/nimari-cuisine-southwestern-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Nimari cuisine",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0085",
@@ -10284,8 +10437,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "निमाड़ी लवंग लतिका",
-      "description_hi": "“निमाड़ी लवंग लतिका” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन निमाड़ी लवंग लतिका को भरी हुई तली मिठाई के रूप में दर्ज करता है। दर्ज रूप में मैदे की परत को लौंग से बंद कर चाशनी में डुबोया जाता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. a clove (lavang) placed at the centre.",
+          "source_url": "https://www.mptourism.com/nimari-cuisine-southwestern-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Nimari cuisine",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0086",
@@ -10313,8 +10475,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मालवा पापड़ की सब्जी",
-      "description_hi": "“मालवा पापड़ की सब्जी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन पापड़ की सब्जी को मालवा के व्यंजनों की सूची में रखता है। यह स्थानीय पकवान का कैटलॉग संदर्भ है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. Papad ki Sabji.",
+          "source_url": "https://www.mptourism.com/malwa-cuisines-tinge-rich-flavours.html",
+          "source_title": "Madhya Pradesh Tourism — Malwa cuisine",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0087",
@@ -10342,8 +10513,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मालवा साबूदाना खिचड़ी",
-      "description_hi": "“मालवा साबूदाना खिचड़ी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन साबूदाना खिचड़ी का उल्लेख मालवा के पाक-संदर्भ में करता है। किसी विक्रेता का व्यंजन उपवास के अनुकूल है या नहीं, उसकी सामग्री से तय होगा। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. Sabudana Khichdi.",
+          "source_url": "https://www.mptourism.com/malwa-cuisines-tinge-rich-flavours.html",
+          "source_title": "Madhya Pradesh Tourism — Malwa cuisine",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0088",
@@ -10371,8 +10551,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मालवा पालक पूरी एवं आलू सब्जी",
-      "description_hi": "“मालवा पालक पूरी एवं आलू सब्जी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन मालवा के व्यंजनों की सूची में पालक पूरी और आलू की सब्जी की जोड़ी दर्ज करता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. Palak Poori & Aloo Sabji.",
+          "source_url": "https://www.mptourism.com/malwa-cuisines-tinge-rich-flavours.html",
+          "source_title": "Madhya Pradesh Tourism — Malwa cuisine",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0089",
@@ -10400,8 +10589,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मालवा मटर पुलाव",
-      "description_hi": "“मालवा मटर पुलाव” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन मटर पुलाव को मालवा की पाक-सूची में दर्ज करता है। यह उसी व्यंजन का संदर्भ है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. Matar Pulao.",
+          "source_url": "https://www.mptourism.com/malwa-cuisines-tinge-rich-flavours.html",
+          "source_title": "Madhya Pradesh Tourism — Malwa cuisine",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0090",
@@ -10429,8 +10627,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मालवा चक्की की शाक",
-      "description_hi": "“मालवा चक्की की शाक” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन चक्की की शाक को मालवा का व्यंजन बताता है और उसकी तुलना राजस्थान की गट्टे की सब्जी से करता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. Chakki Ki Shak (similar to Rajasthan's Gatte ki Sabzi).",
+          "source_url": "https://www.mptourism.com/malwa-cuisines-tinge-rich-flavours.html",
+          "source_title": "Madhya Pradesh Tourism — Malwa cuisine",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0091",
@@ -10458,8 +10665,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मालवा पानिया",
-      "description_hi": "“मालवा पानिया” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन मालवा के पानिया को मक्के के आटे से बना दाल-बाटी का स्थानीय रूप बताता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. Paniya consists of maize flour cakes.",
+          "source_url": "https://www.mptourism.com/malwa-cuisines-tinge-rich-flavours.html",
+          "source_title": "Madhya Pradesh Tourism — Malwa cuisine",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0092",
@@ -10487,8 +10703,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मांडू भट्टा भरता",
-      "description_hi": "“मांडू भट्टा भरता” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन मांडू के स्थानीय व्यंजनों में भट्टा भरता, यानी बैंगन का भरता, दर्ज करता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. Venture to Mandu for specialities like Malwa ka Bhatta Bharta.",
+          "source_url": "https://www.mptourism.com/malwa-cuisines-tinge-rich-flavours.html",
+          "source_title": "Madhya Pradesh Tourism — Malwa cuisine",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0098",
@@ -10549,8 +10774,17 @@
         "source_page": "https://commons.wikimedia.org/wiki/File:Milk-bottle.jpg"
       },
       "name_hi": "ताज़ा दूध",
-      "description_hi": "“ताज़ा दूध” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI के दूध मानक में पशु की प्रजाति की पहचान और दूध का ताप-उपचार अलग बातें हैं। यह ताज़े दूध का संदर्भ है। तय दूध की प्रजाति और ताप-उपचार पूछें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.2.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.2, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-002",
@@ -10578,8 +10812,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "फुल क्रीम दूध",
-      "description_hi": "“फुल क्रीम दूध” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI फुल क्रीम दूध को दूध की अलग श्रेणी मानता है। यह पहचान दूध की वसा और वसा के अलावा दूध के ठोस पदार्थों के मानक से जुड़ी है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.2.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.2, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-003",
@@ -10607,8 +10850,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "टोन्ड दूध",
-      "description_hi": "“टोन्ड दूध” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI की टोंड दूध श्रेणी में वसा और वसा के अलावा दूध के ठोस पदार्थों के अलग मानक हैं। पैक पर टोंड दूध की श्रेणी और ताप-उपचार देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.2.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.2, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-004",
@@ -10636,8 +10888,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "डबल टोन्ड दूध",
-      "description_hi": "“डबल टोन्ड दूध” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI डबल टोंड दूध को टोंड दूध से अलग श्रेणी में दर्ज करता है। पहचान के लिए पैक पर दूध की श्रेणी और ताप-उपचार जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.2.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.2, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-005",
@@ -10665,8 +10926,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "स्किम्ड दूध",
-      "description_hi": "“स्किम्ड दूध” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI स्किम्ड दूध को दूध की कम वसा वाली मानक श्रेणी में दर्ज करता है। तय पैक में वसा की घोषित मात्रा देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.2.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.2, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-006",
@@ -10694,8 +10964,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "दही",
-      "description_hi": "“दही” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI दही को किण्वित दूध की श्रेणी में रखता है। दही के मानक में अम्ल बनाने वाले लैक्टिक अम्ल बैक्टीरिया का उल्लेख है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.13.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.13, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-007",
@@ -10810,8 +11089,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "लस्सी",
-      "description_hi": "“लस्सी” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI लस्सी को किण्वित दूध से बने पेय की श्रेणी में रखता है। लस्सी का मीठा, नमकीन या अन्य रूप पैक से तय होगा। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.13.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.13, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-011",
@@ -10839,8 +11127,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मीठी लस्सी",
-      "description_hi": "“मीठी लस्सी” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI में लस्सी किण्वित दूध से बना पेय है। यह मीठी लस्सी का संदर्भ है। मिठास के लिए क्या मिलाया गया है, लेबल पर देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.13.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.13, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-012",
@@ -10868,8 +11165,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "नमकीन लस्सी",
-      "description_hi": "“नमकीन लस्सी” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI लस्सी को किण्वित दूध का पेय बताता है। यह नमकीन लस्सी का संदर्भ है। नमक और मसालों की जानकारी लेबल से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.13.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.13, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-013",
@@ -10897,8 +11203,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "छाछ",
-      "description_hi": "“छाछ” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI छाछ को किण्वित दूध से बने पेयों में गिनता है। तय छाछ में नमक, मसाले या अन्य स्वाद की सामग्री लेबल पर देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.13.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.13, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-014",
@@ -10926,8 +11241,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "फ्लेवर्ड छाछ",
-      "description_hi": "“फ्लेवर्ड छाछ” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI छाछ को किण्वित दूध से बने पेयों में गिनता है। तय छाछ में नमक, मसाले या अन्य स्वाद की सामग्री लेबल पर देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.13.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.13, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-015",
@@ -10959,8 +11283,17 @@
         "source_page": "https://commons.wikimedia.org/wiki/File:Homemade_Paneer_cottage_cheese_cut_into_cubes.JPG"
       },
       "name_hi": "पनीर",
-      "description_hi": "“पनीर” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI के मानक में पनीर गर्म किए गए दूध को अनुमत अम्लकारक की मदद से जमा कर बनने वाला दूध का उत्पाद है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.16.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.16, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-016",
@@ -11017,8 +11350,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "लो फैट पनीर",
-      "description_hi": "“लो फैट पनीर” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI पनीर के मानक में कम वसा वाले पनीर की अलग श्रेणी है। इस संदर्भ का दावा जाँचने के लिए तय पैक की घोषित वसा देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.16.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.16, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-018",
@@ -11075,8 +11417,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "ताज़ी मलाई",
-      "description_hi": "“ताज़ी मलाई” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI के मानक में मलाई दूध गर्म करने और ठंडा करने पर बनने वाली दूध की वसा से भरपूर परत है। तय मलाई के भंडारण की जानकारी लेबल से लें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.7.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.7, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-020",
@@ -11104,8 +11455,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "व्हिपिंग क्रीम",
-      "description_hi": "“व्हिपिंग क्रीम” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI व्हिपिंग क्रीम को फेंटने के लिए बने तरल क्रीम के रूप में परिभाषित करता है। तय पैक पर व्हिपिंग क्रीम का नाम और उपयोग निर्देश देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.7.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.7, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-021",
@@ -11133,8 +11493,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मक्खन",
-      "description_hi": "“मक्खन” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI मक्खन को दूध या दूध के उत्पादों से बनी वसा-प्रधान श्रेणी में रखता है। तय पैक में नमक और भंडारण की जानकारी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.9.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.9, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-022",
@@ -11162,8 +11531,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "सफेद मक्खन",
-      "description_hi": "“सफेद मक्खन” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI सफेद या पकाने वाले मक्खन को मक्खन की एक श्रेणी में दर्ज करता है। पैक पर दर्ज प्रकार और इस्तेमाल की जानकारी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.9.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.9, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-023",
@@ -11191,8 +11569,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "नमकीन मक्खन",
-      "description_hi": "“नमकीन मक्खन” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI के मक्खन मानक में टेबल मक्खन में खाने योग्य नमक शामिल करने का प्रावधान है। यह नमकीन मक्खन का संदर्भ है। घोषित नमक का विवरण लेबल से लें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.9.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.9, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-024",
@@ -11220,8 +11607,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "अनसाल्टेड मक्खन",
-      "description_hi": "“अनसाल्टेड मक्खन” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI का मक्खन मानक अलग-अलग प्रकारों को दर्ज करता है। यह बिना नमक वाले मक्खन का संदर्भ है। तय पैक पर नमक की घोषणा देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.9.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.9, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-025",
@@ -11249,8 +11645,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "देसी घी",
-      "description_hi": "“देसी घी” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI घी को दूध या दूध के उत्पादों से बना वसा उत्पाद बताता है। मानक में इसे बनाने में पानी और वसा के अलावा दूध के ठोस पदार्थों को लगभग पूरी तरह हटाने का उल्लेख है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.8.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.8, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-026",
@@ -11278,8 +11683,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गाय का घी",
-      "description_hi": "“गाय का घी” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI घी को दूध से प्राप्त वसा उत्पाद की श्रेणी में रखता है। यह गाय के दूध से बने घी का कैटलॉग संदर्भ है। पशु की प्रजाति का प्रमाण तय उत्पाद से माँगें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.8.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.8, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-027",
@@ -11307,8 +11721,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "बिलौना घी",
-      "description_hi": "“बिलौना घी” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI घी को दूध से प्राप्त वसा उत्पाद बताता है। यह बिलौना घी का संदर्भ है। मथने और घी बनाने की वास्तविक विधि उत्पादक से सत्यापित करें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.8.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.8, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-028",
@@ -11336,8 +11759,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "खोया / मावा",
-      "description_hi": "“खोया / मावा” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI खोया या मावा को दूध गरम करके उसका कुछ पानी कम करने से बना उत्पाद बताता है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.6.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.6, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-029",
@@ -11365,8 +11797,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "चना",
-      "description_hi": "“चना” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI छेना को गर्म दूध में अनुमत अम्लकारक से जमाकर बनने वाला दूध का उत्पाद बताता है। यह दूध के छेने का कैटलॉग संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.16.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.16, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-030",
@@ -11452,8 +11893,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "श्रीखंड",
-      "description_hi": "“श्रीखंड” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI श्रीखंड को छने हुए दही के गाढ़े आधार, यानी चक्का, से बने मीठे दूध उत्पाद की श्रेणी में रखता है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.13.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.13, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-033",
@@ -11481,8 +11931,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "आम श्रीखंड",
-      "description_hi": "“आम श्रीखंड” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI श्रीखंड की पहचान चक्का से बने गाढ़े दूध उत्पाद के रूप में करता है। यह आम वाले श्रीखंड का संदर्भ है। आम की सामग्री तय पैक पर देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.13.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.13, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-034",
@@ -11510,8 +11969,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "फ्लेवर योगर्ट",
-      "description_hi": "“फ्लेवर योगर्ट” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI स्वाद वाले किण्वित दूध उत्पादों की अलग श्रेणी बताता है। यह स्वाद वाले योगर्ट का संदर्भ है। तय योगर्ट में मिलाए स्वाद और मीठे पदार्थ देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.13.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.13, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-035",
@@ -11597,8 +12065,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "फ्लेवर मिल्क",
-      "description_hi": "“फ्लेवर मिल्क” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI स्वाद वाले दूध को दूध या दूध से बने उत्पाद और खाने योग्य स्वाद की सामग्री से बनने वाला उत्पाद बताता है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.3.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.3, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-038",
@@ -11626,8 +12103,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "चॉकलेट मिल्क",
-      "description_hi": "“चॉकलेट मिल्क” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI स्वाद वाले दूध को दूध या दूध के उत्पादों के आधार वाला पेय बताता है। यह चॉकलेट स्वाद का संदर्भ है। तय पैक में स्वाद और मिठास की सामग्री देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.3.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.3, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-039",
@@ -11655,8 +12141,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "कॉफी मिल्क",
-      "description_hi": "“कॉफी मिल्क” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI स्वाद वाले दूध में दूध और खाने योग्य स्वाद की सामग्री की श्रेणी बताता है। यह कॉफी स्वाद का संदर्भ है। लेबल पर सामग्री जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.3.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.3, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-040",
@@ -11684,8 +12179,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "केसर दूध",
-      "description_hi": "“केसर दूध” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI स्वाद वाले दूध की श्रेणी को परिभाषित करता है। यह केसर दूध का संदर्भ है। तय पैक के लेबल में देखें कि वास्तविक केसर या कौन-सी स्वाद सामग्री शामिल है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.3.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.3, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-041",
@@ -11713,8 +12217,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मोज़रेला चीज़",
-      "description_hi": "“मोज़रेला चीज़” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI मोज़रेला में दूध के गरम थक्के को गूँथकर खींचने की प्रक्रिया बताता है। तय चीज़ का रूप और भंडारण उसके पैक से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.17.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.17, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-042",
@@ -11742,8 +12255,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "चेडर चीज़",
-      "description_hi": "“चेडर चीज़” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI चेडर को परिपक्व किया गया सख्त चीज़ बताता है। तैयार चेडर के पैक पर उसका रूप और भंडारण जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.17.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.17, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-043",
@@ -11771,8 +12293,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "प्रोसेस्ड चीज़",
-      "description_hi": "“प्रोसेस्ड चीज़” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI प्रोसेस्ड चीज़ बनाने में चीज़ की किस्मों को मिलाने, गरम करके पिघलाने और एकसार करने का वर्णन करता है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.17.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.17, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-044",
@@ -11829,8 +12360,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "चीज़ स्प्रेड",
-      "description_hi": "“चीज़ स्प्रेड” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI प्रोसेस्ड चीज़ स्प्रेड को चीज़ की किस्मों को गरम करके मिलाने वाली श्रेणी में दर्ज करता है। तय स्प्रेड की सामग्री और बनावट लेबल पर देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.17.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.17, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-046",
@@ -11887,8 +12427,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "व्हे प्रोटीन बेस",
-      "description_hi": "“व्हे प्रोटीन बेस” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI तरल व्हे को दूध जमने के बाद जमे हिस्से से अलग होने वाला तरल दूध उत्पाद बताता है। तय तरल के उपयोग और ठंडे भंडारण की पुष्टि करें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.12.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.12, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-048",
@@ -12003,8 +12552,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "इवैपोरेटेड मिल्क",
-      "description_hi": "“इवैपोरेटेड मिल्क” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI इवैपोरेटेड मिल्क को दूध से कुछ पानी हटाकर गाढ़ा किया गया उत्पाद बताता है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.4.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.4, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-052",
@@ -12061,8 +12619,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मिल्क पाउडर बेस*",
-      "description_hi": "“मिल्क पाउडर बेस*” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI दूध पाउडर में दूध से पानी निकालने की प्रक्रिया दर्ज करता है। यह पूरे दूध के पाउडर का संदर्भ है। तय पैक में दूध की घोषित श्रेणी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.10.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.10, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-054",
@@ -12090,8 +12657,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "स्किम्ड मिल्क पाउडर*",
-      "description_hi": "“स्किम्ड मिल्क पाउडर*” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI स्किम्ड मिल्क पाउडर को दूध पाउडर की एक अलग श्रेणी में दर्ज करता है। तय लेबल पर श्रेणी और घोषित वसा देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.10.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.10, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-055",
@@ -12119,8 +12695,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "डेयरी व्हाइटनर*",
-      "description_hi": "“डेयरी व्हाइटनर*” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI डेयरी व्हाइटनर को दूध से बने उत्पाद के रूप में दर्ज करता है जिसमें सुक्रोज़ जैसे कार्बोहाइड्रेट मिलाए जा सकते हैं। तय पैक की सामग्री और इस्तेमाल जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.11.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.11, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-056",
@@ -12148,8 +12733,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "आइसक्रीम",
-      "description_hi": "“आइसक्रीम” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI आइसक्रीम की श्रेणी में पाश्चुरीकृत दूध के मिश्रण को जमाकर तैयार किया जाने वाला उत्पाद बताता है। ठंडे भंडारण के लिए तय लेबल देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.14.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.14, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-057",
@@ -12177,8 +12771,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "वनीला आइसक्रीम",
-      "description_hi": "“वनीला आइसक्रीम” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI की आइसक्रीम श्रेणी दूध के आधार पर जमे उत्पाद का वर्णन करती है। यह वनीला स्वाद का संदर्भ है। तय पैक पर स्वाद की सामग्री और भंडारण जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.14.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.14, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-058",
@@ -12206,8 +12809,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "चॉकलेट आइसक्रीम",
-      "description_hi": "“चॉकलेट आइसक्रीम” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI चॉकलेट आइसक्रीम को जमे दूध उत्पाद की श्रेणी में शामिल करता है। तय पैक पर चॉकलेट या कोको की सामग्री और भंडारण देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.14.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.14, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-059",
@@ -12235,8 +12847,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "स्ट्रॉबेरी आइसक्रीम",
-      "description_hi": "“स्ट्रॉबेरी आइसक्रीम” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI आइसक्रीम में पाश्चुरीकृत दूध के मिश्रण को जमाने का उल्लेख करता है। यह स्ट्रॉबेरी स्वाद का संदर्भ है। फल या स्वाद सामग्री का विवरण पैक से लें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.14.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.14, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-060",
@@ -12264,8 +12885,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "आम आइसक्रीम",
-      "description_hi": "“आम आइसक्रीम” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI आइसक्रीम को दूध से बनने वाले जमे उत्पाद की श्रेणी में रखता है। यह आम के स्वाद का संदर्भ है। तय पैक पर आम या स्वाद सामग्री का विवरण जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.14.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.14, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-061",
@@ -12293,8 +12923,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "कुल्फी",
-      "description_hi": "“कुल्फी” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI कुल्फी को पाश्चुरीकृत दूध के मिश्रण से बना जमा उत्पाद बताता है। पैक के ठंडे भंडारण और इस्तेमाल की जानकारी अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.14.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.14, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-062",
@@ -12322,8 +12961,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मटका कुल्फी",
-      "description_hi": "“मटका कुल्फी” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI के डेयरी मानक में कुल्फी जमे दूध उत्पाद की श्रेणी है। यह मटके में परोसी जाने वाली कुल्फी का संदर्भ है। तय बर्तन और ठंडे भंडारण की पुष्टि करें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.14.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.14, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-065",
@@ -12409,8 +13057,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "चॉकलेट दूध",
-      "description_hi": "“चॉकलेट दूध” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI स्वाद वाले दूध को दूध या दूध के उत्पादों के आधार वाला पेय बताता है। यह चॉकलेट स्वाद का संदर्भ है। तय पैक में स्वाद और मिठास की सामग्री देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.3.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.3, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-068",
@@ -12438,8 +13095,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "कॉफी दूध",
-      "description_hi": "“कॉफी दूध” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI स्वाद वाले दूध में दूध और खाने योग्य स्वाद की सामग्री की श्रेणी बताता है। यह कॉफी स्वाद का संदर्भ है। लेबल पर सामग्री जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.3.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.3, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-069",
@@ -13426,8 +14092,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "लैक्टोज पाउडर",
-      "description_hi": "“लैक्टोज पाउडर” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI लैक्टोज़ को दूध में मिलने वाली शर्करा के रूप में दर्ज करता है। यह खाने योग्य लैक्टोज़ पाउडर का संदर्भ है। वास्तविक ग्रेड और इस्तेमाल का प्रमाण जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.20.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.20, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-104",
@@ -29985,8 +30660,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "देसी घी",
-      "description_hi": "“देसी घी” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI घी को दूध या दूध के उत्पादों से बना वसा उत्पाद बताता है। मानक में इसे बनाने में पानी और वसा के अलावा दूध के ठोस पदार्थों को लगभग पूरी तरह हटाने का उल्लेख है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.8.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.8, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-048",
@@ -30014,8 +30698,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गाय का घी",
-      "description_hi": "“गाय का घी” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI घी को दूध से प्राप्त वसा उत्पाद की श्रेणी में रखता है। यह गाय के दूध से बने घी का कैटलॉग संदर्भ है। पशु की प्रजाति का प्रमाण तय उत्पाद से माँगें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.8.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.8, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-049",
@@ -30043,8 +30736,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "बिलौना घी",
-      "description_hi": "“बिलौना घी” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI घी को दूध से प्राप्त वसा उत्पाद बताता है। यह बिलौना घी का संदर्भ है। मथने और घी बनाने की वास्तविक विधि उत्पादक से सत्यापित करें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.8.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.8, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-050",
@@ -32131,8 +32833,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "ताज़ा दूध",
-      "description_hi": "“ताज़ा दूध” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI के दूध मानक में पशु की प्रजाति की पहचान और दूध का ताप-उपचार अलग बातें हैं। यह ताज़े दूध का संदर्भ है। तय दूध की प्रजाति और ताप-उपचार पूछें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.2.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.2, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0079",
@@ -32160,8 +32871,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "दही",
-      "description_hi": "“दही” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI दही को किण्वित दूध की श्रेणी में रखता है। दही के मानक में अम्ल बनाने वाले लैक्टिक अम्ल बैक्टीरिया का उल्लेख है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.13.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.13, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0080",
@@ -32189,8 +32909,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "छाछ / मसाला छाछ",
-      "description_hi": "“छाछ / मसाला छाछ” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI छाछ को किण्वित दूध से बने पेयों में गिनता है। तय छाछ में नमक, मसाले या अन्य स्वाद की सामग्री लेबल पर देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.13.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.13, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0081",
@@ -32218,8 +32947,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "पनीर",
-      "description_hi": "“पनीर” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI के मानक में पनीर गर्म किए गए दूध को अनुमत अम्लकारक की मदद से जमा कर बनने वाला दूध का उत्पाद है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.16.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.16, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0083",
@@ -32247,8 +32985,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मक्खन / सफेद मक्खन",
-      "description_hi": "“मक्खन / सफेद मक्खन” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI सफेद या पकाने वाले मक्खन को मक्खन की एक श्रेणी में दर्ज करता है। पैक पर दर्ज प्रकार और इस्तेमाल की जानकारी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.9.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.9, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0084",
@@ -32276,8 +33023,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "खोया / मावा",
-      "description_hi": "“खोया / मावा” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI खोया या मावा को दूध गरम करके उसका कुछ पानी कम करने से बना उत्पाद बताता है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published FSSAI dairy standards compendium documents the referenced dairy product family in section 2.1.6.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, section 2.1.6, 1 September 2023 edition",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0085",
@@ -33737,8 +34493,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "झाबुआ दाल पानिया",
-      "description_hi": "“झाबुआ दाल पानिया” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "झाबुआ जिला प्रशासन दाल पानिया को त्योहारों में बनने वाला व्यंजन बताता है। स्थानीय वर्णन में पानिया मक्के के आटे से बनता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. Paniya is a bread prepared from corn flour.",
+          "source_url": "https://jhabua.nic.in/en/tourism/",
+          "source_title": "Jhabua district — Tourism",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0100",
@@ -33804,8 +34569,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "निमाड़ी दाल पिठी",
-      "description_hi": "“निमाड़ी दाल पिठी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन के अनुसार निमाड़ी दाल पिठी में गेहूँ के आटे के छोटे टुकड़े सीधे मसालेदार दाल में पकते हैं। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. wheat-flour dough are shaped into bite-sized dumplings and cooked directly in a gently spiced dal.",
+          "source_url": "https://www.mptourism.com/nimari-cuisine-southwestern-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Nimari cuisine",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0001",
@@ -34701,8 +35475,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "वारासिवनी हथकरघा साड़ी",
-      "description_hi": "“वारासिवनी हथकरघा साड़ी” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन बालाघाट के वारासिवनी को साड़ी बुनाई का केंद्र बताता है और कोष्टी व सालेवार बुनकर समुदायों का उल्लेख करता है। साड़ी का रेशा, माप और बुनकर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. Traditional Weaver Communities of Waraseoni, Balaghat.",
+          "source_url": "https://www.mptourism.com/waraseoni-sarees-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Waraseoni sarees",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0022",
@@ -34736,8 +35519,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "वारासिवनी सूती / रेशम सूती कपड़ा",
-      "description_hi": "“वारासिवनी सूती / रेशम सूती कपड़ा” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन वारासिवनी की बुनाई में सूती, रेशमी और मिश्रित कपड़े दर्ज करता है। तय कपड़े का रेशा, बुनावट और देखभाल विक्रेता से जाँचें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. weavers work with cotton, silk and silk-cotton blends.",
+          "source_url": "https://www.mptourism.com/waraseoni-sarees-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Waraseoni sarees",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0023",
@@ -34842,8 +35634,17 @@
         "visual_scope": "AI-generated product-family concept visual; not an actual seller/SKU photograph."
       },
       "name_hi": "बुधनी लाख घुमाकर निर्मित लकड़ी का खिलौना",
-      "description_hi": "“बुधनी लाख घुमाकर निर्मित लकड़ी का खिलौना” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पत्र सूचना कार्यालय बुधनी में खराद पर लकड़ी के लाख-शिल्प खिलौने बनाने की परंपरा दर्ज करता है। खास खिलौने का आकार, रंग और बच्चों के लिए उचित आयु अलग से देखें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. Produced mainly in Budhni (Sehore), Ujjain and Gwalior.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0026",
@@ -34878,8 +35679,17 @@
         "visual_scope": "AI-generated product-family concept visual; not an actual seller/SKU photograph."
       },
       "name_hi": "बुधनी लाख स्पिन्निङ तोप / लट्टू",
-      "description_hi": "“बुधनी लाख स्पिन्निङ तोप / लट्टू” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पत्र सूचना कार्यालय बुधनी के लकड़ी के खिलौनों में हाथ की खराद का उल्लेख करता है। यह लट्टू का कैटलॉग संदर्भ है। तय लट्टू की बनावट, माप और रंग अलग से जाँचें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. Made on traditional hand-turned lathes.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0027",
@@ -34948,8 +35758,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "लकड़ी की जनजातीय घर का लघु मॉडल",
-      "description_hi": "“लकड़ी की जनजातीय घर का लघु मॉडल” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन शहडोल के तारू शिल्प में लकड़ी की हस्तकला दर्ज करता है। यह छोटी लकड़ी की घर-आकृति का संदर्भ है। उसकी लकड़ी, नाप और कारीगर अलग से जाँचें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. The collection includes: Wooden handicrafts and sculptures.",
+          "source_url": "https://www.mptourism.com/taru-shilp-shahdol-tribal-crafts-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Taru Shilp, Shahdol",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0029",
@@ -34983,8 +35802,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "हाथ से तराशी लकड़ी की मूर्ति",
-      "description_hi": "“हाथ से तराशी लकड़ी की मूर्ति” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन शहडोल के तारू शिल्प में छेनी से लकड़ी की मूर्तियाँ तराशने और बाद में उनकी सतह सँवारने का वर्णन करता है। तय मूर्ति के आकार, लकड़ी और सतह की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. Finer chisels are then used to carve intricate details.",
+          "source_url": "https://www.mptourism.com/taru-shilp-shahdol-tribal-crafts-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Taru Shilp, Shahdol",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0030",
@@ -35228,8 +36056,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "डिंडोरी गढ़ा हुआ लोहा वाल्ल कला",
-      "description_hi": "“डिंडोरी गढ़ा हुआ लोहा वाल्ल कला” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "डिंडोरी जिला प्रशासन क्षेत्र में गढ़े हुए लोहे की कारीगरी का उल्लेख करता है। तय दीवार सजावट की धातु, वज़न और टाँगने के तरीके की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. making products from wrought iron is still prevalent in Dindori.",
+          "source_url": "https://dindori.nic.in/en/culture-heritage/",
+          "source_title": "Dindori district — Culture and heritage",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0037",
@@ -35342,8 +36179,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "छतरपुर टेराकोटा मूर्तिका",
-      "description_hi": "“छतरपुर टेराकोटा मूर्तिका” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन छतरपुर में टेराकोटा शिल्प का उल्लेख करता है। यह छोटी मिट्टी की आकृति का संदर्भ है। तय आकृति की मिट्टी, रंग और बनाने की जगह अलग से जाँचें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. Chhatarpur, Sagar and Chhindwara are particularly well-known.",
+          "source_url": "https://www.mptourism.com/terracotta-art-of-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Terracotta art of Madhya Pradesh",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0040",
@@ -35377,8 +36223,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "सागर टेराकोटा पौध गमला / गमला",
-      "description_hi": "“सागर टेराकोटा पौध गमला / गमला” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन सागर को टेराकोटा शिल्प के क्षेत्रों में गिनता है। यह मिट्टी के गमले का संदर्भ है। आकार, जल निकास और बाहरी उपयोग की पुष्टि तय गमले के लिए करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. Chhatarpur, Sagar and Chhindwara are particularly well-known.",
+          "source_url": "https://www.mptourism.com/terracotta-art-of-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Terracotta art of Madhya Pradesh",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0041",
@@ -35600,8 +36455,17 @@
         "source_page": "https://commons.wikimedia.org/wiki/File:Bamboo_-basket.jpg"
       },
       "name_hi": "डिंडोरी बाँस टोकरी / उपयोगी धारक",
-      "description_hi": "“डिंडोरी बाँस टोकरी / उपयोगी धारक” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "डिंडोरी जिला प्रशासन बाँस की स्थानीय कारीगरी का उल्लेख करता है। यह बाँस की टोकरी या सामान रखने वाले पात्र का संदर्भ है। बुनावट, आकार और भार की सीमा अलग से जाँचें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. Products made of bamboo by tribal people.",
+          "source_url": "https://dindori.nic.in/en/culture-heritage/",
+          "source_title": "Dindori district — Culture and heritage",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0047",
@@ -35670,8 +36534,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "बाँस की सर्विंग ट्रे / ताब्लेवारे",
-      "description_hi": "“बाँस की सर्विंग ट्रे / ताब्लेवारे” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "डिंडोरी जिला प्रशासन क्षेत्र की बाँस-कला दर्ज करता है। यह बाँस की ट्रे का कैटलॉग संदर्भ है। तय ट्रे के माप, फ़िनिश और खाद्य चीज़ें रखने की उपयुक्तता अलग से पूछें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. The Bamboo art work of Dindori.",
+          "source_url": "https://dindori.nic.in/en/culture-heritage/",
+          "source_title": "Dindori district — Culture and heritage",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0049",
@@ -37021,8 +37894,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "बैतूल हस्तनिर्मित टेराकोटा सजावट",
-      "description_hi": "“बैतूल हस्तनिर्मित टेराकोटा सजावट” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पत्र सूचना कार्यालय बैतूल में मिट्टी की सजावटी कारीगरी दर्ज करता है। तय सजावटी वस्तु की मिट्टी, माप, सतह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. Mandla, Betul, Ujjain and Tikamgarh are known for terracotta toys, idols and décor.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0084",
@@ -37188,8 +38070,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "टीकमगढ़ लाख शिल्प घुमाकर निर्मित सजावट / खिलौना",
-      "description_hi": "“टीकमगढ़ लाख शिल्प घुमाकर निर्मित सजावट / खिलौना” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पत्र सूचना कार्यालय टीकमगढ़ को लाख-शिल्प समूहों में बताता है। यह खराद वाले सजावटी सामान या खिलौने का संदर्भ है। तय वस्तु का रंग, माप और उपयोग अलग से जाँचें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. Clusters in Tikamgarh, Jhabua and Alirajpur produce lacquerware.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0088",
@@ -37223,8 +38114,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "झाबुआ लाख शिल्प / रितुअल सजावट ओब्जेक्त",
-      "description_hi": "“झाबुआ लाख शिल्प / रितुअल सजावट ओब्जेक्त” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पत्र सूचना कार्यालय झाबुआ की लाख-शिल्प परंपरा का उल्लेख करता है। तय सजावटी वस्तु की सामग्री, उपयोग और बनाने की जगह अलग से पूछें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. Clusters in Tikamgarh, Jhabua and Alirajpur produce lacquerware.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0089",
@@ -37258,8 +38158,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "अलीराजपुर लाख शिल्प हान्द क्राफ़्तेद ओब्जेक्त",
-      "description_hi": "“अलीराजपुर लाख शिल्प हान्द क्राफ़्तेद ओब्जेक्त” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पत्र सूचना कार्यालय अलीराजपुर में लाख-शिल्प दर्ज करता है। तय हस्तशिल्प की सतह, रंग, माप और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. Clusters in Tikamgarh, Jhabua and Alirajpur produce lacquerware.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0090",
@@ -37293,8 +38202,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "उज्जैन लकड़ी का लाख घुमाकर निर्मित खिलौना",
-      "description_hi": "“उज्जैन लकड़ी का लाख घुमाकर निर्मित खिलौना” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पत्र सूचना कार्यालय उज्जैन को लकड़ी के लाख-शिल्प खिलौनों के केंद्रों में रखता है। तय खिलौने की माप, सतह और बच्चों के लिए उचित आयु अलग से देखें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. Produced mainly in Budhni (Sehore), Ujjain and Gwalior.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0091",
@@ -37328,8 +38246,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "ग्वालियर लकड़ी का लाख घुमाकर निर्मित खिलौना",
-      "description_hi": "“ग्वालियर लकड़ी का लाख घुमाकर निर्मित खिलौना” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पत्र सूचना कार्यालय ग्वालियर में लकड़ी के लाख-शिल्प खिलौनों की परंपरा दर्ज करता है। तय सामग्री, रंग, आकार और उम्र के अनुसार उपयोग अलग से जाँचें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the related regional food or craft. Produced mainly in Budhni (Sehore), Ujjain and Gwalior.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     }
   ],
   "description_language": "hi",
