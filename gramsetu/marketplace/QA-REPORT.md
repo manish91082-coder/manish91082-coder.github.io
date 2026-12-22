@@ -2608,3 +2608,7 @@ Three Commons originals matched their published byte counts and SHA-1 values. Th
 ### Textile, craft and dairy catalogue media
 
 Nine separately disclosed examples illustrate jacket and textile accessories, paper decorative forms, stone carving, a drawstring purse, pottery, a fibre tote, buttermilk and white butter. Product-form and independent bilingual OCR review passed. The artwork does not establish a geographic indication, supplier, cultivation or process, actual ingredients, lot, stock or image rights.
+
+### Gift, tabletop and packaging examples
+
+Nine additional, distinctly shaped illustrations passed visual and Hindi and English OCR review. The references cover a hamper, coaster set, desk tray, relief wall art, pencil stand, key ring, fridge magnet, rakhi and loose packaging filler. Their AI disclosure identifies the depicted form only. Material, environmental claims, supplier and commercial rights remain separate.

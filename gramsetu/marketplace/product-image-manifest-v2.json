@@ -35,8 +35,8 @@
   "summary": {
     "total_products": 1196,
     "exact_sku_image_sources": 60,
-    "ai_generated_concepts": 381,
-    "image_pending": 755,
+    "ai_generated_concepts": 390,
+    "image_pending": 746,
     "unique_exact_source_paths": 60,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
@@ -14391,9 +14391,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-061-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-061-concept.webp",
+        "source_product_id": "KBR-02-061",
+        "sha256": "936512577e7ede1e2684e79c2d33c6205e1cf3daa1290d1ae1457e5c23a0906b",
+        "mime_type": "image/webp",
+        "byte_size": 37090,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "दो खानों वाले चौकोर कलमदान का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -14545,9 +14561,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-066-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-066-concept.webp",
+        "source_product_id": "KBR-02-066",
+        "sha256": "aaa44fa79423b3b73e4d835a21452b1c8cecd11500c438110a1806a129f4bae8",
+        "mime_type": "image/webp",
+        "byte_size": 42740,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "अलग धातु छल्ले वाले सजावटी चाबी-छल्ले का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -14579,9 +14611,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-067-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-067-concept.webp",
+        "source_product_id": "KBR-02-067",
+        "sha256": "c3753f9035b9bc41913d8dd1cfc78055889c0f3b9ef453d2c18aad1fc196c1da",
+        "mime_type": "image/webp",
+        "byte_size": 25014,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "फ्रिज पर कागज़ पकड़ने वाले सजावटी चुंबक का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -14715,9 +14763,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-071-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-071-concept.webp",
+        "source_product_id": "KBR-02-071",
+        "sha256": "1294cba23a7a6ad9edcf5fc44bc3a2134c14a1307ca93f541e22dfeec25cd968",
+        "mime_type": "image/webp",
+        "byte_size": 23516,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "दोनों ओर धागे वाली गोल सजावटी राखी का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -15593,9 +15657,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-098-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-098-concept.webp",
+        "source_product_id": "KBR-02-098",
+        "sha256": "451b71a88e5c26e2bf03333040951aefcfb0216a63dc11fca9b68d77195ddbb9",
+        "mime_type": "image/webp",
+        "byte_size": 41650,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "डिब्बे में वस्तु के आसपास रखे ढीले पैकेजिंग फिलर का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -26086,9 +26166,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-06-037-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-06-037-concept.webp",
+        "source_product_id": "KBR-06-037",
+        "sha256": "2183659405897a6502c047cc2d5bbd5948bc6b8edfa6f19b4ae41c34540216ab",
+        "mime_type": "image/webp",
+        "byte_size": 51558,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "खानों वाले डिब्बे में दीयों और दूसरी वस्तुओं का उपहार सेट दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -26224,9 +26320,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-06-042-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-06-042-concept.webp",
+        "source_product_id": "KBR-06-042",
+        "sha256": "bc59953801843649469eb55919307577639f5910c71a2c0a526e98264b84ccd2",
+        "mime_type": "image/webp",
+        "byte_size": 30458,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "कोनों वाली छोटी कोस्टर टिकियों का सेट दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -26284,9 +26396,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-06-044-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-06-044-concept.webp",
+        "source_product_id": "KBR-06-044",
+        "sha256": "54aa5e5d7daecfc65c9f08d0d6f2e7c73f84bf96b9f00b193a5803a6a2be9b34",
+        "mime_type": "image/webp",
+        "byte_size": 41094,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "कलम और छोटी चीज़ों के लिए अलग खानों वाली मेज़ ट्रे दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -26782,9 +26910,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-06-061-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-06-061-concept.webp",
+        "source_product_id": "KBR-06-061",
+        "sha256": "cfffe0877f2bef9e59a3f1a04e347a16790026eda68305c1927663c58ebbe85c",
+        "mime_type": "image/webp",
+        "byte_size": 62592,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "दीवार पर लगाने वाली उभरी पत्तियों की गोल सजावटी आकृति दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
