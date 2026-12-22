@@ -3065,6 +3065,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var existingFranchiseReturnWork = existing && existing.querySelector("[data-gs-franchise-return-work]");
     var existingFranchiseOrdersFixture = existing && existing.querySelector("[data-gs-franchise-orders-fixture]");
     var existingPickupRatings = existing && existing.querySelector("[data-gs-pickup-ratings]");
+    var pickupRatingFocus = existingPickupRatings?.contains(document.activeElement) ? document.activeElement : null;
     var existingWholesaleRfqFixture = existing && existing.querySelector("[data-gs-wholesale-rfq-fixture]");
     var existingFranchisePickupFixture = existing && existing.querySelector("[data-gs-franchise-pickup-fixture]");
     var existingAssistedFixture = existing && existing.querySelector("[data-gs-assisted-intake-fixture]");
@@ -3186,6 +3187,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     }
     content.appendChild(host);
     if (focusedProducerField) producerEditor.querySelector("#" + focusedProducerField)?.focus({preventScroll:true});
+    if (pickupRatingFocus?.isConnected) pickupRatingFocus.focus({preventScroll:true});
     if (existing?.dataset.gsRole === role && existing.dataset.gsTab === sub) {
       existing.querySelectorAll("[data-p0-intake-queue], [data-p0-role-intake]").forEach(panel => host.append(panel));
     }

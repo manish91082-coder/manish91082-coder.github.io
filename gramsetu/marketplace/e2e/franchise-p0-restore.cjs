@@ -78,7 +78,11 @@ async function run(context) {
     const status = panel.getByRole("status");
     async function show() {
       await code.fill(fixture.order);
-      await read.press("Enter");
+      const [response] = await Promise.all([
+        page.waitForResponse(value => value.url().endsWith("/read_my_verified_pickup_rating_panel"), {timeout:10000}),
+        read.click()
+      ]);
+      expect(response.status()).toBe(200);
     }
     await show();
     await product.getByLabel("अंक").selectOption("1");
