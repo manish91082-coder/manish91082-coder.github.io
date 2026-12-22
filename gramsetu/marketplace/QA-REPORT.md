@@ -2688,3 +2688,7 @@ Eight exact SKU routes decoded the staged 720×540 artwork at 390 and 1365 CSS p
 The normalized original on `OPP-0021` depicts split yellow peas and passed intact frame, source hash, source byte count and text/brand review. The CC0 reference credit is Bean appreciator. It represents one form covered by this SKU description. The original seller, pack, stock and botanical identity remain separate. The candidate retains a closed commercial publication gate.
 
 A local returning-browser rehearsal at 390 and 1365 CSS pixels loaded the previous 485 cached SKU assets, updated the worker from the same local origin, observed 494 cached SKU assets, and decoded the new labelled concept and source links after going offline. The exact raw split pea reference and five earlier credited photos also decoded at both widths.
+
+### Seven craft and gift form references
+
+Seven individually assigned illustrations at 720×540 passed full panel visual checks, two-scale Hindi and English OCR, and app rendering with visible AI disclosure at 390 and 1365 CSS pixels. The clock surround was held because the illustration alone could also represent a different decorative frame. The checked references establish form and make no material, seller, brand, availability or commercial rights claim.
