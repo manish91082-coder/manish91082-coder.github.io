@@ -1,5 +1,15 @@
 ## GramSetu v2.2 execution ledger
 
+### Hosted acceptance endpoints
+
+The three exact historical deployment lookups on 22 December returned Vercel 404 for City tester `b45067c`, services `e80ab90` and shared receipt Preview `9f28a02`. Direct requests to the old City and services hostnames returned 410. Previous test results stay attached to those exact SHAs. Restore a candidate or verify an approved protected replacement before collecting new hosted evidence. The shared receipt replay reuses the two existing synthetic orders once the matching backend and scoped actors are available.
+
+### Keyboard review of an explicitly selected offer
+
+City pickup returns keyboard focus to the explicit offer choice when a replacement is rejected. The previously selected offer stays in effect. A successful selection focuses the action to return to the original amount. Removing it returns focus to its choice and clears confirmation of the total. Focused tests in both Chromium widths verified the intentional steps through the regular catalogue, bag and pickup quote. Checkout and settlement require their separate evidence.
+
+Two additional cited catalogue forms bring the totals to 876 sourced Hindi descriptions, 318 awaiting research and two in review. At exact `812caaf`, the prior full disposable replay completed with 222 passing results. The prior SHA also passed 16 focused desktop/mobile Chromium tests, eight exact catalogue citations on each width and all 525 same-SKU cache entries. City pilot, hosted receipts and field evidence remain open.
+
 ### Return from Local Discovery to the filtered catalogue
 
 The local discovery screen gives the buyer a visible return to their previous catalogue division, category, district, query and page. A direct visit returns to the Village catalogue. The browser regression keeps a delayed discovery response out of the normal catalogue and preserves the independent eligibility rules. The isolated cohort still needs hosted approval and acceptance.
