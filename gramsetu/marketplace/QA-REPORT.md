@@ -2498,3 +2498,7 @@ The four exact catalogue pages KBR-02-081, KBR-02-082, KBR-02-083 and KBR-06-021
 ### Dairy reference media review
 
 Seven AI-labelled product-form illustrations were reviewed for KBR-01-032, KBR-01-060, KBR-01-062, KBR-01-075, KBR-01-076, KBR-01-093 and KBR-01-094. Visual inspection and multi-resolution Hindi and English OCR found no visible trade or text labels. The two coarse-textured dairy sweets remain held for uncertain form. The example artwork does not verify an actual pack, exact recipe, ingredients, supplier or independent commercial rights.
+
+### Original grain photo recheck
+
+The Commons originals for the OPP-0007 kodo, OPP-0008 kutki and OPP-0024 moth-bean candidates reopened after the earlier rate limit. Original byte counts, dimensions and published SHA-1 matched. The kodo and kutki files show documented husk-on examples. The moth-bean source is only 400 by 312 pixels and contains two visually distinct piles under one general caption. The existing independent OCR pass flagged repeated tokens on each original, and all three remain on hold. No original was retouched or published. [Kodo original](https://commons.wikimedia.org/wiki/File:A_closeup_of_Varagu_millet_with_husk..JPG) · [Kutki original](https://commons.wikimedia.org/wiki/File:A_closeup_fo_Samai_millet_with_husk.JPG) · [Moth-bean original](https://commons.wikimedia.org/wiki/File:Matki.JPG)
