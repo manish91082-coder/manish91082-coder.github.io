@@ -18796,9 +18796,17 @@
       "category": "बायोगैस एवं बायो-स्लरी",
       "category_group": "biogas",
       "division": null,
-      "description_hi": "“कच्ची बायोगैस” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "कच्ची बायोगैस शुद्धिकरण से पहले की गैस है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in biogas before purification. The cited wording is “Biogas can also be purified”.",
+          "source_url": "https://www.epa.gov/agstar/how-does-anaerobic-digestion-work",
+          "source_title": "US Environmental Protection Agency — Biogas and digestate product forms, biogas before purification",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -18822,9 +18830,17 @@
       "category": "बायोगैस एवं बायो-स्लरी",
       "category_group": "biogas",
       "division": null,
-      "description_hi": "“रसोई ईंधन बायोगैस” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "रसोई ईंधन की इस श्रेणी में खाना पकाने के लिए इस्तेमाल होने वाली बायोगैस आती है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in biogas in the cooking-energy category. The cited wording is “as an energy source for cooking”.",
+          "source_url": "https://www.iea.org/reports/outlook-for-biogas-and-biomethane-prospects-for-organic-growth/an-introduction-to-biogas-and-biomethane",
+          "source_title": "International Energy Agency — Biogas and biomethane energy uses, biogas in the cooking-energy category",
+          "evidence_type": "OFFICIAL_INTERNATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -18848,9 +18864,17 @@
       "category": "बायोगैस एवं बायो-स्लरी",
       "category_group": "biogas",
       "division": null,
-      "description_hi": "“बायोगैस बिजली” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "बायोगैस बिजली का मतलब बायोगैस से पैदा की गई विद्युत ऊर्जा है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in electricity generated using biogas. The cited wording is “Biogas can be used directly to produce electricity and heat”.",
+          "source_url": "https://www.iea.org/reports/outlook-for-biogas-and-biomethane-prospects-for-organic-growth/an-introduction-to-biogas-and-biomethane",
+          "source_title": "International Energy Agency — Biogas and biomethane energy uses, electricity generated using biogas",
+          "evidence_type": "OFFICIAL_INTERNATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -18874,9 +18898,17 @@
       "category": "बायोगैस एवं बायो-स्लरी",
       "category_group": "biogas",
       "division": null,
-      "description_hi": "“बायोगैस हीट एनर्जी” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "बायोगैस ऊष्मा ऊर्जा का मतलब बायोगैस से पैदा की गई गर्मी है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in heat produced using biogas. The cited wording is “Biogas can be used directly to produce electricity and heat”.",
+          "source_url": "https://www.iea.org/reports/outlook-for-biogas-and-biomethane-prospects-for-organic-growth/an-introduction-to-biogas-and-biomethane",
+          "source_title": "International Energy Agency — Biogas and biomethane energy uses, heat produced using biogas",
+          "evidence_type": "OFFICIAL_INTERNATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -18900,9 +18932,17 @@
       "category": "बायोगैस एवं बायो-स्लरी",
       "category_group": "biogas",
       "division": null,
-      "description_hi": "“संपीड़ित बायोगैस” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "संपीड़ित बायोगैस बायोगैस का दबाव में रखा गैसीय रूप है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in compressed biogas fuel form. The cited wording is “new compressed biogas plants”.",
+          "source_url": "https://www.iea.org/reports/outlook-for-biogas-and-biomethane-prospects-for-organic-growth/an-introduction-to-biogas-and-biomethane",
+          "source_title": "International Energy Agency — Biogas and biomethane energy uses, compressed biogas fuel form",
+          "evidence_type": "OFFICIAL_INTERNATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -18926,9 +18966,17 @@
       "category": "बायोगैस एवं बायो-स्लरी",
       "category_group": "biogas",
       "division": null,
-      "description_hi": "“बायो सीएनजी” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "बायो-सीएनजी ईंधन गैस की श्रेणी है। भारत के गोबरधन पोर्टल में इसका नाम संपीड़ित बायोगैस के साथ दर्ज है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in CBG and Bio-CNG terminology. The cited wording is “CBG/ Bio-CNG plant coverage”.",
+          "source_url": "https://gobardhan.sbm.gov.in/",
+          "source_title": "Government of India GOBARdhan — CBG and Bio-CNG names, CBG and Bio-CNG terminology",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -18952,9 +19000,17 @@
       "category": "बायोगैस एवं बायो-स्लरी",
       "category_group": "biogas",
       "division": null,
-      "description_hi": "“वाहन ईंधन जैव सीएनजी” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "वाहन ईंधन वाली श्रेणी परिवहन के लिए दर्ज बायोमीथेन या बायो-सीएनजी का संदर्भ है। तय ईंधन ग्रेड की पुष्टि अलग से करें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in biomethane in transport. The cited wording is “biomethane is considered suitable for use in the transport sector”.",
+          "source_url": "https://www.iea.org/reports/outlook-for-biogas-and-biomethane-prospects-for-organic-growth/an-introduction-to-biogas-and-biomethane",
+          "source_title": "International Energy Agency — Biogas and biomethane energy uses, biomethane in transport",
+          "evidence_type": "OFFICIAL_INTERNATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -43846,9 +43902,17 @@
       "category": "बायोगैस एवं bio-slurry",
       "category_group": "biogas",
       "division": null,
-      "description_hi": "“गोबर बायो स्लरी” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "बायो-स्लरी बायोगैस प्रक्रिया में बची घोल जैसी सामग्री है। गोबर से जुड़ी बायोगैस परियोजनाओं में भी यह एक अलग उत्पाद रूप है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in bio-slurry as a biogas system output. The cited wording is “cattle dung, kitchen leftovers etc. into biogas and bio-slurry”.",
+          "source_url": "https://gobardhan.sbm.gov.in/about-us",
+          "source_title": "Government of India GOBARdhan — Biogas and bio-slurry categories, bio-slurry as a biogas system output",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -43872,9 +43936,17 @@
       "category": "बायोगैस एवं bio-slurry",
       "category_group": "biogas",
       "division": null,
-      "description_hi": "“गोबर से बायोगैस” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "गोबर आधारित बायोगैस गैस रूप वाला ऊर्जा उत्पाद है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in cattle-dung biogas family. The cited wording is “cattle dung, kitchen leftovers etc. into biogas and bio-slurry”.",
+          "source_url": "https://gobardhan.sbm.gov.in/about-us",
+          "source_title": "Government of India GOBARdhan — Biogas and bio-slurry categories, cattle-dung biogas family",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
