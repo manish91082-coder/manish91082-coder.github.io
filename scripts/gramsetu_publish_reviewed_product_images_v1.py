@@ -109,7 +109,7 @@ def main() -> int:
             "normalization_height": 540,
             "normalization_format": "WEBP",
             "normalization_bytes": len(raw),
-            "visual_review_status": "ASSISTANT_VISUAL_REVIEW_PASS_2026-12-17",
+            "visual_review_status": prior.get("visual_review_status") or f"ASSISTANT_VISUAL_REVIEW_PASS_{allow['reviewed_on']}",
             "rights_status": "REVIEW_PENDING",
             "commercial_use_allowed": False,
             "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
@@ -151,7 +151,7 @@ def main() -> int:
         "generic_category_illustrations_used_on_product_cards": 0,
         "fixed_display_frame": "720x540 / 4:3",
         "normalized_webp_binaries": len(staged),
-        "exact_sku_source_candidates": 133,
+        "exact_sku_source_candidates": len(staged) + sum(bool(record.get("image_candidate")) for record in records),
         "normalization_rejected_or_failed": 63,
         "manually_held_exact_candidates": len(held_notes),
         "staging_preview_images_rights_review_pending": len(staged),

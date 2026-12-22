@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 68,
-    "description_research_pending_count": 1126,
+    "source_backed_description_count": 81,
+    "description_research_pending_count": 1113,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 21,
+    "description_evidence_url_count": 27,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -33884,8 +33884,17 @@
         "visual_scope": "AI-generated product-family concept visual; not an actual seller/SKU photograph."
       },
       "name_hi": "चंदेरी हथकरघा साड़ी",
-      "description_hi": "“चंदेरी हथकरघा साड़ी” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "अशोकनगर जिला प्रशासन चंदेरी में हथकरघे से साड़ियाँ और कपड़े बुनने की परंपरा का वर्णन करता है। यह चंदेरी साड़ी का कैटलॉग संदर्भ है। किसी खास साड़ी के धागे, बुनाई, लंबाई और बुनकर की जानकारी विक्रेता से पुष्टि करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The district handloom page documents Chanderi sarees and textile weaving.",
+          "source_url": "https://ashoknagar.nic.in/en/chanderi-handloom/",
+          "source_title": "District Ashoknagar — Chanderi Handloom",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0017",
@@ -34027,8 +34036,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "महेश्वरी स्टोल / दुपट्टा",
-      "description_hi": "“महेश्वरी स्टोल / दुपट्टा” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "खरगोन जिला प्रशासन महेश्वर की महेश्वरी साड़ियों का उल्लेख करता है। यह प्रविष्टि दुपट्टे या स्टोल का कैटलॉग संदर्भ देती है। तैयार दुपट्टे की लंबाई, किनारी, रेशा और बुनकर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The district tourism page identifies Maheshwari saris with Maheshwar. It does not verify a particular stole or dupatta.",
+          "source_url": "https://khargone.nic.in/en/tourist-place/maheshwar/",
+          "source_title": "District Khargone — Maheshwar",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0021",
@@ -34624,8 +34642,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गढ़ा हुआ लोहा बगीचा / बाल्कोञ सजावट",
-      "description_hi": "“गढ़ा हुआ लोहा बगीचा / बाल्कोञ सजावट” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "डिंडोरी जिला प्रशासन वहाँ लोहे से सजावटी वस्तुएँ बनाने की कारीगरी का वर्णन करता है। यहाँ बगीचे या बालकनी की सजावट का संदर्भ है। तैयार वस्तु की धातु, माप, सतह और बाहर रखने की उपयुक्तता पूछें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Dindori district documents wrought-iron craft. It does not identify a particular garden or balcony product.",
+          "source_url": "https://dindori.nic.in/en/culture-heritage/",
+          "source_title": "District Dindori — Culture and Heritage",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0038",
@@ -34764,8 +34791,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "छिंदवाड़ा टेराकोटा सजावट",
-      "description_hi": "“छिंदवाड़ा टेराकोटा सजावट” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन छिंदवाड़ा को टेराकोटा शिल्प वाले क्षेत्रों में गिनता है। यह मिट्टी की सजावटी वस्तु का संदर्भ है। तैयार चीज़ की मिट्टी, आकार, सतह और बनाने वाले कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "MP Tourism identifies Chhindwara among areas known for terracotta work.",
+          "source_url": "https://www.mptourism.com/terracotta-art-of-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Terracotta Art",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0042",
@@ -35083,8 +35119,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "बाँस का लघु सान्चि स्तुपा",
-      "description_hi": "“बाँस का लघु सान्चि स्तुपा” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन साँची के स्तूपों का परिचय देता है। यहाँ साँची से प्रेरित बाँस के छोटे मॉडल का संदर्भ है। तैयार मॉडल का माप, सामग्री और निर्माता अलग से पूछें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "MP Tourism documents the Sanchi stupas as monuments. The source does not certify miniature replicas or their material.",
+          "source_url": "https://www.mptourism.com/destination-sanchi.php",
+          "source_title": "Madhya Pradesh Tourism — Sanchi",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0051",
@@ -35258,8 +35303,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "जबलपुर पत्थर नक्काशी सजावट",
-      "description_hi": "“जबलपुर पत्थर नक्काशी सजावट” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "सांख्यिकी मंत्रालय के शिल्प मानचित्र में जबलपुर और भेड़ाघाट में पत्थर की नक्काशी दर्ज है। यह सजावटी वस्तु का संदर्भ है। पत्थर का प्रकार, आकार, वज़न और कारीगर की पुष्टि खास वस्तु के लिए करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "MoSPI's craft map lists stone carving in Jabalpur and Bhedaghat.",
+          "source_url": "https://mospi.gov.in/sites/default/files/economic-census/sixth_economic_census/handicraft/Madhya%20Pradesh.pdf",
+          "source_title": "MoSPI — Madhya Pradesh Craft Map",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0056",
@@ -35293,8 +35347,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "सांची स्तूप लघु पत्थर / मिट्टी शिल्प",
-      "description_hi": "“सांची स्तूप लघु पत्थर / मिट्टी शिल्प” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन साँची के महान स्तूप और उसकी स्थापत्य रचना का वर्णन करता है। यहाँ पत्थर या मिट्टी के छोटे सजावटी मॉडल का संदर्भ है। इसकी सामग्री, माप और बनाने की जगह कारीगर से पूछें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "MP Tourism describes the Great Stupa of Sanchi and its architectural features. The listed craft is a themed reference.",
+          "source_url": "https://www.mptourism.com/destination-sanchi.php",
+          "source_title": "Madhya Pradesh Tourism — Sanchi",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0057",
@@ -35328,8 +35391,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "खजुराहो मंदिर लघु / अर्चितेक्तुराल मॉडल",
-      "description_hi": "“खजुराहो मंदिर लघु / अर्चितेक्तुराल मॉडल” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन खजुराहो के मंदिरों का परिचय देता है। यह प्रविष्टि उस स्थापत्य से प्रेरित छोटे मॉडल का संदर्भ है। तय मॉडल किस मंदिर से प्रेरित है, किस सामग्री का है और उसे किसने बनाया, इसकी पुष्टि करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "MP Tourism documents the Khajuraho temples. The source covers the monuments and makes no claim about this model.",
+          "source_url": "https://www.mptourism.com/destination-khajuraho.php",
+          "source_title": "Madhya Pradesh Tourism — Khajuraho",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0058",
@@ -35363,8 +35435,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "ग्वालियर किला लघु सजावट मॉडल",
-      "description_hi": "“ग्वालियर किला लघु सजावट मॉडल” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन ग्वालियर किले का परिचय देता है। यह प्रविष्टि किले से प्रेरित सजावटी मॉडल का संदर्भ है। मॉडल के माप, सामग्री, उसके आधार और बनाने वाले कारीगर की जानकारी लें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "MP Tourism describes Gwalior Fort. It does not certify the manufacture of a miniature.",
+          "source_url": "https://www.mptourism.com/destination-gwalior.php",
+          "source_title": "Madhya Pradesh Tourism — Gwalior",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0059",
@@ -36275,8 +36356,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मंडला टेराकोटा लोक खिलौना / सजावटी प्रतिमा",
-      "description_hi": "“मंडला टेराकोटा लोक खिलौना / सजावटी प्रतिमा” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पत्र सूचना कार्यालय मंडला को मिट्टी के खिलौनों, प्रतिमाओं और सजावटी शिल्प से जुड़े क्षेत्रों में गिनता है। यहाँ लोक खिलौने या सजावटी प्रतिमा का संदर्भ है। आकार, रंग और इस्तेमाल की सूचना कारीगर से पुष्टि करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "PIB identifies Mandla among the centres associated with terracotta toys, idols and decor.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0083",
@@ -36345,8 +36435,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "उज्जैन टेराकोटा खिलौने / गृह सज्जा",
-      "description_hi": "“उज्जैन टेराकोटा खिलौने / गृह सज्जा” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पत्र सूचना कार्यालय उज्जैन में टेराकोटा के खिलौनों और सजावटी काम का उल्लेख करता है। यह एक कैटलॉग संदर्भ है। तय वस्तु का आकार, रंग, कारीगर और उपयोग की सूचना अलग से जाँचें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "PIB mentions Ujjain among locations known for terracotta toys, idols and decor.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0085",
@@ -36380,8 +36479,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "टीकमगढ़ टेराकोटा खिलौने / रितुअल सजावट",
-      "description_hi": "“टीकमगढ़ टेराकोटा खिलौने / रितुअल सजावट” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पत्र सूचना कार्यालय टीकमगढ़ के टेराकोटा शिल्प का उल्लेख करता है। इस प्रविष्टि में मिट्टी के खिलौने और सजावटी वस्तु के रूप दिए गए हैं। तैयारी, सामग्री, आकार और उपयोग तय वस्तु के अनुसार कारीगर से पूछें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "PIB includes Tikamgarh among the centres known for terracotta toys, idols and decor.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0086",
@@ -36415,8 +36523,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "बालाघाट ढोकरा लोस्त वाक्स मूर्तिका",
-      "description_hi": "“बालाघाट ढोकरा लोस्त वाक्स मूर्तिका” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पत्र सूचना कार्यालय बालाघाट और बैतूल में ढोकरा धातु शिल्प का उल्लेख करता है। यह छोटी धातु आकृति का संदर्भ है। तय प्रतिमा की धातु, ढलाई का तरीका, वज़न और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "PIB identifies Balaghat and Betul in its account of the Dhokra and bell-metal craft belt.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2172363&lang=2&reg=48",
+          "source_title": "Press Information Bureau — Madhya Pradesh crafts",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0087",

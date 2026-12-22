@@ -1386,7 +1386,9 @@ test("source-backed Hindi descriptions and evidence links are joined by exact pr
   expect(backedIds).toEqual(expect.arrayContaining([
     "MP-0001","MP-0002","MP-0003","MP-0004","MP-0005","MP-0006","MP-0010","MP-0016",
     "CRAFT-0001","CRAFT-0002","CRAFT-0003","CRAFT-0004","CRAFT-0007","CRAFT-0008","CRAFT-0009","CRAFT-0010",
-    "CRAFT-0061","CRAFT-0062","CRAFT-0065","CRAFT-0067","CRAFT-0071","CRAFT-0072","CRAFT-0073","CRAFT-0079"
+    "CRAFT-0016","CRAFT-0020","CRAFT-0037","CRAFT-0041","CRAFT-0050","CRAFT-0055","CRAFT-0056",
+    "CRAFT-0057","CRAFT-0058","CRAFT-0061","CRAFT-0062","CRAFT-0065","CRAFT-0067","CRAFT-0071","CRAFT-0072",
+    "CRAFT-0073","CRAFT-0079","CRAFT-0082","CRAFT-0084","CRAFT-0085","CRAFT-0086"
   ]));
   expect(backed.every(record => /[\u0900-\u097F]/.test(record.description_hi || ""))).toBe(true);
   expect(backed.every(record => Array.isArray(record.description_evidence) && record.description_evidence.some(item => /^https?:\/\//i.test(item.url || item.source_url || "")))).toBe(true);
@@ -1533,6 +1535,14 @@ test("product image manifest v2 is exact-SKU only, unique and fixed to a 4:3 fra
     failures.push(...results.filter(result=>!result.ok));
   }
   expect(failures,JSON.stringify(failures.slice(0,30),null,2)).toEqual([]);
+  await page.evaluate(() => { location.hash = "#/product/FRD-015"; });
+  const besanPhoto = page.locator('.product-detail-art[data-product-id="FRD-015"]');
+  const photoCredit = besanPhoto.locator('xpath=following-sibling::*[1]');
+  await expect(besanPhoto.locator('img')).toHaveAttribute("src", "./product-images/FRD-015.webp");
+  await expect(photoCredit).toHaveAttribute("data-image-status", "PHOTO_SOURCE_CREDIT");
+  await expect(photoCredit).toContainText("Miansari66");
+  await expect(photoCredit).toContainText("Public domain");
+  await expect(photoCredit.getByRole("link", { name: "मूल फोटो" })).toHaveAttribute("href", "https://commons.wikimedia.org/wiki/File:Besan.JPG");
   for (const sku of ["CRAFT-0033", "LOCAL-0027", "KBR-01-020"]) {
     await page.evaluate(id => { location.hash = "#/product/" + id; }, sku);
     await expect(page.locator(`.product-detail-art[data-product-id="${sku}"]`)).toHaveAttribute("data-image-kind", "NONE");

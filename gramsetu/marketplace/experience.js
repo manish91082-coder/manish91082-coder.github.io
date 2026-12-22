@@ -2786,6 +2786,9 @@ function renderRoleDemo(role,sub,district,region,recs) {
       node.setAttribute("data-image-kind", record.image_kind || "NONE");
       node.setAttribute("data-image-status", record.image_status || "IMAGE_PENDING");
       var media = record.image && record.image.url ? record.image : null;
+      var credit = media && media.source_credit;
+      var showCredit = record.image_kind === "EXACT_SKU_PHOTO_PREVIEW" && credit &&
+        credit.author && credit.license && /^https:\/\//i.test(credit.page_url);
       var statusText = "";
       if (!media) {
         node.classList.remove("gs-has-product-photo");
@@ -2830,12 +2833,34 @@ function renderRoleDemo(role,sub,district,region,recs) {
           label.setAttribute("data-image-status","SOURCE_UNAVAILABLE");
         };
       }
-      if (statusText) {
+      if (statusText || showCredit) {
         var status = document.createElement("small");
         status.className = "gs-product-image-status";
         status.setAttribute("data-product-id", productId);
-        status.setAttribute("data-image-status", record.image_kind === "AI_CONCEPT" ? "AI_CONCEPT_DISCLOSURE" : "IMAGE_PENDING");
-        status.textContent = statusText;
+        if (showCredit) {
+          status.setAttribute("data-image-status", "PHOTO_SOURCE_CREDIT");
+          status.textContent = "संदर्भ फोटो · " + credit.author + " · ";
+          var original = document.createElement("a");
+          original.href = credit.page_url;
+          original.textContent = "मूल फोटो";
+          original.target = "_blank";
+          original.rel = "noopener noreferrer";
+          status.append(original, " · ");
+          if (/^https:\/\//i.test(credit.license_url)) {
+            var license = document.createElement("a");
+            license.href = credit.license_url;
+            license.textContent = credit.license;
+            license.target = "_blank";
+            license.rel = "noopener noreferrer";
+            status.appendChild(license);
+          } else {
+            status.append(credit.license);
+          }
+          status.append(" · आकार और फ़ॉर्मेट बदले गए");
+        } else {
+          status.setAttribute("data-image-status", record.image_kind === "AI_CONCEPT" ? "AI_CONCEPT_DISCLOSURE" : "IMAGE_PENDING");
+          status.textContent = statusText;
+        }
         node.insertAdjacentElement("afterend", status);
       }
       return;
