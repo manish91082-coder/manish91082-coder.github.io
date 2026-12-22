@@ -1,4 +1,5 @@
 import { localDiscoveryEnabled, mountLocalDiscovery } from "./local-discovery-fixture.js";
+import { mountAssistedRequest } from "./assisted-request.js";
 import { fixtureEnabled } from "./fixture-api.js";
 import { mountPickupNotice, pickupNoticeEnabled, renderPickupNotice } from "./pickup-notice-fixture.js";
 import { createLocalHindiRecognition, localHindiRecognitionAPI, readWithLocalHindiVoice } from "./local-hindi-speech.js";
@@ -225,6 +226,10 @@ function homeGuidePreviews(){
 }
 
 function readHomeGuide(guide){
+ const usesLocalDraft=guide.route==="guides/village-help" && !isCityTesterBuild() && !isHostedMarketplaceEnabled();
+ const draft=usesLocalDraft
+  ? (S.districts.length ? '<section data-public-assisted-request></section>' : '<p role="status">जिला सूची अभी तैयार नहीं है।</p>')
+  : "";
  return `<div class="page-shell">
   <a href="#/">← शुरुआत पर लौटें</a>
   <article class="panel" aria-labelledby="home-guide-title">
@@ -232,7 +237,7 @@ function readHomeGuide(guide){
    <p>${guide.summary}</p>
    <ul>${guide.steps.map(step=>`<li>${step}</li>`).join("")}</ul>
    ${nav(guide.next.route,guide.next.label,"secondary-button")}
-  </article>
+  </article>${draft}
  </div>`;
 }
 
@@ -623,6 +628,8 @@ function render(){
  else if(p==="/policies")c=infoPage("policies");
  else c=notFound();
  shell(c,p);
+ const assistedDraft=root.querySelector("[data-public-assisted-request]");
+ if(assistedDraft)mountAssistedRequest(assistedDraft,"",{districts:S.districts,initialKind:r.params.get("task")});
  if(p==="/")placeHomeCollections();
  if(p==="/local-discovery")mountLocalDiscovery(root.querySelector("[data-local-discovery]"));void renderP0CityCatalogue(p);if(p.startsWith("/apply/") || p==="/workspace/distributor/overview")void renderP0RoleIntake(p);window.scrollTo({top:0,behavior:"instant"});
  if(p==="/notification-privacy")mountPickupNotice(root.querySelector("[data-pickup-notice]"));
@@ -718,6 +725,19 @@ function stopPageSpeech(){
  window.speechSynthesis?.cancel();
 }
 function voiceCommand(q){
+ if(!isCityTesterBuild() && !isHostedMarketplaceEnabled()){
+  const rent=/किरा(?:या|ए|ये)/u.test(q),repair=/मरम्मत/u.test(q);
+  if(/शिकायत/u.test(q)){go("workspace/customer/support");toast("मदद और शिकायत खोल दी।");return}
+  if(rent||repair){
+   const task=rent&&repair?"":rent?"rent":"quote";
+   go("guides/village-help"+(task?"?task="+task:""));
+   toast("गाँव साथी मदद खोली। अपना जिला और ज़रूरत की तारीख चुनें।");
+   return
+  }
+  if(/(?:मेरे|मेरा|मेरी|अपना|अपने)\s+(?:ऑर्डर|आर्डर)|(?:ऑर्डर|आर्डर)\s+(?:की स्थिति|कहाँ|दिखा|देख)/u.test(q)){
+   go("workspace/customer/orders");toast("मेरे ऑर्डर खोल दिए।");return
+  }
+ }
  const t=q.toLowerCase(),cmd=[
  [/फ्रेंचाइज़|फ्रेंचाइजी|franchise/,"franchise"],[/उत्पादक|किसान|एसएचजी|shg|उत्पाद जोड़/,"apply/producer"],[/कारीगर|हैंडलूम|हस्तशिल्प|कला/,"browse/arts-crafts"],[/सेव|नमकीन|खाना|खाद्य|स्वाद|food/,"browse/local-food"],[/गाँव|गांव|खेती|अनाज|grain/,"browse/village-origin"],[/एडमिन|प्रशासन|admin|ऑपरेशन/,"workspace/ops"],[/मदद|सहायता|help/,"help"],[/डैशबोर्ड|कार्य क्षेत्र/,"workspaces"]
  ].find(x=>x[0].test(t));

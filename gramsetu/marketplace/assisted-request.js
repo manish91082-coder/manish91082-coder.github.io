@@ -17,7 +17,7 @@ export const requestOptions = {
   }
 };
 
-export function mountAssistedRequest(host, district) {
+export function mountAssistedRequest(host, district, { districts, initialKind } = {}) {
   host.classList.add("gs-card", "gs-assisted-request");
   host.dataset.district = district;
   host.innerHTML = `
@@ -25,6 +25,14 @@ export function mountAssistedRequest(host, district) {
     <p class="gs-form-note">नीचे दिए उदाहरण समीक्षा के लिए हैं। इससे सामान, भाव या सेवा की उपलब्धता तय नहीं होती।</p>
     <form data-gs-assisted-request-form novalidate>
       <div class="gs-form-grid">
+        ${districts ? `<div class="gs-form-field">
+          <label for="gs-assisted-district">अपना जिला चुनें</label>
+          <select id="gs-assisted-district" name="districtChoice" required></select>
+        </div>
+        <div class="gs-form-field">
+          <label for="gs-assisted-needed-date">किस तारीख को चाहिए</label>
+          <input id="gs-assisted-needed-date" name="neededDate" type="date" required>
+        </div>` : ""}
         <div class="gs-form-field">
           <label for="gs-assisted-kind">अनुरोध का प्रकार</label>
           <select id="gs-assisted-kind" name="kind" required></select>
@@ -47,6 +55,7 @@ export function mountAssistedRequest(host, district) {
       <h4 id="gs-assisted-review-title" tabindex="-1">मसौदे की समीक्षा</h4>
       <dl>
         <dt>चुना जिला</dt><dd data-gs-assisted-district></dd>
+        ${districts ? '<dt>माँगी तारीख</dt><dd data-gs-assisted-date></dd>' : ""}
         <dt>अनुरोध</dt><dd data-gs-assisted-summary></dd>
         <dt>केंद्र की पात्रता</dt><dd>चुने जिले में स्वीकृत केंद्र की जाँच बाकी है।</dd>
       </dl>
@@ -62,6 +71,8 @@ export function mountAssistedRequest(host, district) {
   const kind = form.elements.namedItem("kind");
   const item = form.elements.namedItem("item");
   const quantity = form.elements.namedItem("quantity");
+  const districtChoice = form.elements.namedItem("districtChoice");
+  const neededDate = form.elements.namedItem("neededDate");
   const quantityField = host.querySelector("[data-gs-assisted-quantity]");
   const error = host.querySelector("[data-gs-assisted-error]");
   const review = host.querySelector("[data-gs-assisted-review]");
@@ -76,6 +87,11 @@ export function mountAssistedRequest(host, district) {
   kind.add(new Option("चुनें", ""));
   for (const [code, option] of Object.entries(requestOptions)) {
     kind.add(new Option(option.label, code));
+  }
+  if (districtChoice) {
+    districtChoice.add(new Option("जिला चुनें", ""));
+    for (const name of districts) districtChoice.add(new Option(name, name));
+    if (Object.hasOwn(requestOptions, initialKind)) kind.value = initialKind;
   }
 
   function clearDraftError() {
@@ -119,6 +135,14 @@ export function mountAssistedRequest(host, district) {
     const count = quantity.valueAsNumber;
     const hasQuantity = kind.value === "supplies";
     clearDraftError();
+    if (districtChoice && !districts.includes(districtChoice.value)) {
+      showDraftError(districtChoice, "अनुरोध के लिए अपना जिला चुनें।");
+      return;
+    }
+    if (neededDate && !neededDate.validity.valid) {
+      showDraftError(neededDate, "बताएँ कि किस तारीख को चाहिए।");
+      return;
+    }
     if (!options) {
       showDraftError(kind, "अनुरोध का प्रकार चुनें।");
       return;
@@ -132,7 +156,12 @@ export function mountAssistedRequest(host, district) {
       return;
     }
 
-    host.querySelector("[data-gs-assisted-district]").textContent = district;
+    host.querySelector("[data-gs-assisted-district]").textContent = districtChoice?.value || district;
+    if (neededDate) {
+      host.querySelector("[data-gs-assisted-date]").textContent = neededDate.valueAsDate.toLocaleDateString("hi-IN", {
+        day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
+      });
+    }
     host.querySelector("[data-gs-assisted-summary]").textContent =
       hasQuantity ? `${selected[1]} · ${count.toLocaleString("hi-IN")} इकाई` :
         `${selected[1]} का ${kind.value === "rent" ? "किराया" : "भाव"}`;
@@ -151,6 +180,8 @@ export function mountAssistedRequest(host, district) {
     form.reset();
     updateItems();
     host.querySelector("[data-gs-assisted-summary]").textContent = "";
+    host.querySelector("[data-gs-assisted-district]").textContent = "";
+    if (neededDate) host.querySelector("[data-gs-assisted-date]").textContent = "";
     form.hidden = false;
     status.textContent = "मसौदा हटा दिया गया।";
     focusDraftStep(kind);

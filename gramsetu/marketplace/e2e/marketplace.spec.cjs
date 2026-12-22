@@ -715,6 +715,89 @@ test("global voice search starts only with on-device Hindi and discards the prev
   await expect(page.locator('.product-card a[href="#/product/MP-0002"]').first()).toBeVisible();
 });
 
+test("local Hindi voice opens buyer routes and editable Gaon Saathi drafts", async ({ page }) => {
+  const writes = [];
+  page.on("request", request => {
+    if (!["GET","HEAD","OPTIONS"].includes(request.method())) writes.push(request.method());
+  });
+  await page.addInitScript(() => {
+    window.taskVoiceStarts = [];
+    window.SpeechRecognition = class {
+      static async available() { return "available"; }
+      get processLocally() { return this.local; }
+      set processLocally(value) { this.local = value; }
+      start() { window.taskVoiceStarts.push(this); }
+      abort() {}
+    };
+  });
+  await openApp(page);
+  const mic = page.getByRole("button", {name:"बोलकर खोजें",exact:true});
+  let attempts = 0;
+  async function speak(text) {
+    attempts++;
+    await mic.click();
+    await expect.poll(() => page.evaluate(() => window.taskVoiceStarts.length)).toBe(attempts);
+    await page.evaluate(transcript => {
+      window.taskVoiceStarts.at(-1).onresult({resultIndex:0,results:[{0:{transcript},isFinal:true}]});
+    }, text);
+  }
+  await speak("मेरा ऑर्डर दिखाओ");
+  await expect(page).toHaveURL(/#\/workspace\/customer\/orders$/);
+  await speak("मेरे ऑर्डर की शिकायत");
+  await expect(page).toHaveURL(/#\/workspace\/customer\/support$/);
+  await speak("किराया या मरम्मत");
+  await expect(page).toHaveURL(/#\/guides\/village-help$/);
+  const panel = page.locator("[data-public-assisted-request]");
+  const kind = panel.getByLabel("अनुरोध का प्रकार");
+  await expect(kind).toHaveValue("");
+
+  await speak("कल गाँव में हाथ ठेला किराये पर चाहिए");
+  await expect(page).toHaveURL(/#\/guides\/village-help\?task=rent$/);
+  await expect(kind).toHaveValue("rent");
+  const item = panel.getByLabel("सामान या सेवा");
+  const district = panel.getByLabel("अपना जिला चुनें");
+  const date = panel.getByLabel("किस तारीख को चाहिए");
+  const review = panel.getByRole("heading", {name:"मसौदे की समीक्षा"});
+  const next = panel.getByRole("button", {name:"मसौदा देखें"});
+  await expect(item).toHaveValue("");
+  await expect(district).toHaveValue("");
+  await expect(date).toHaveValue("");
+  await expect(review).toBeHidden();
+  await next.click();
+  await expect(district).toBeFocused();
+  await expect(panel.getByRole("alert")).toContainText("अपना जिला चुनें");
+  await district.selectOption("Ujjain");
+  await next.click();
+  await expect(date).toBeFocused();
+  await expect(panel.getByRole("alert")).toContainText("किस तारीख को चाहिए");
+  await date.fill("2030-02-18");
+  await item.selectOption("handcart-rental");
+  await next.click();
+  await expect(review).toBeFocused();
+  await expect(panel).toContainText("हाथ ठेला का किराया");
+  await expect(panel.locator("[data-gs-assisted-date]")).toContainText("2030");
+  await expect(panel).toContainText("अनुरोध भेजा नहीं गया है");
+  await panel.getByRole("button", {name:"मसौदा हटाएँ"}).click();
+  await expect(panel.locator("[data-gs-assisted-date]")).toBeEmpty();
+  await expect(panel.locator("[data-gs-assisted-district]")).toBeEmpty();
+
+  await speak("मशीन की मरम्मत चाहिए");
+  await expect(page).toHaveURL(/#\/guides\/village-help\?task=quote$/);
+  await expect(kind).toHaveValue("quote");
+  await expect(district).toHaveValue("");
+  await expect(date).toHaveValue("");
+  await expect(review).toBeHidden();
+  await page.reload();
+  await expect(kind).toHaveValue("quote");
+  await expect(district).toHaveValue("");
+  await expect(date).toHaveValue("");
+  await page.goto("./#/");
+  await page.getByRole("link", {name:"खेती और गाँव साथी मदद की पूरी जानकारी पढ़ें"}).click();
+  await expect(page).toHaveURL(/#\/guides\/village-help$/);
+  await expect(kind).toHaveValue("");
+  expect(writes).toEqual([]);
+});
+
 test("test catalogue compares known pack units and reads the selected pack price locally", async ({ page, baseURL }) => {
   test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Pack pricing fixture is loopback-only");
   await page.addInitScript(() => {
