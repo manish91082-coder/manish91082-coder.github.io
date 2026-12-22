@@ -2632,3 +2632,7 @@ OPP-0084 uses the public-domain Khoya.JPG by Miansari66, showing milk solids. OP
 ### Additional pantry illustration forms
 
 Nine separate AI examples show the reviewed forms of orange juice or squash, amla pickle or chutney, onion powder and paste, jaggery, packaged long-grain rice, red chilli, garlic and roasted chickpeas or sattu. Visual review and bilingual OCR passed. The illustrations do not establish the actual variety, formulation, supplier or pack contents.
+
+### Primary-source care, garden and building descriptions
+
+Seventeen additional Hindi descriptions link to direct manufacturer, trade or institutional sources. The evidence establishes the relevant garden-input, building or decorative product form. Exact links passed on every revised product route at 390px and 1365px. No product is presented as having verified formulation, material, installation conditions, building performance, commercial availability, supplier approval or lot provenance.
