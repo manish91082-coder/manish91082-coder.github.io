@@ -1,5 +1,14 @@
 ## GramSetu v2.2 execution ledger
 
+### Pickup PIN hydration and private repair detail
+
+If catalogue data arrived after a user entered a PIN on the standalone pickup page, initialization could replace the form before submit. The delayed-catalogue regression reproduced the cleared Hindi PIN on both Chromium widths. Initialization now leaves the existing pickup form mounted. The normalized lookup still runs once and account changes still clear separate private stock-interest selections.
+
+An assigned Support worker now sees one private repair note at a time (#104). Switching cases, dismissing with the keyboard or refreshing the queue removes the old detail. A late response cannot reopen it. Focused Chromium and a restored local PostgREST rehearsal verified assigned versus unassigned controls and kept the earlier same-ticket recovery intact. No new reporting surface or staffing commitment was added.
+
+There are 857 Hindi descriptions with cited sources, 337 awaiting research and two in review. The staged 66 source references and 444 AI forms remain distinct, with 686 images pending and zero commercially cleared. Native hosted checkout and field approval still need separate evidence.
+
+
 ### Repair support receipt recovery and catalogue forms
 
 The Gaon Saathi repair complaint flow #103 reads the saved ticket for the same booking when a test create response is interrupted. A repeat status check is read-only. Desktop and mobile Chromium and a focused actual restored PostgREST browser test verified one ticket, the same reference after reload and scoped staff access. The screen separates a saved ticket from live assistance and says when the next update time is unavailable. General goods complaints, staffed hours, next-update timing and hosted operations remain open.
