@@ -745,6 +745,8 @@ test("local Hindi voice opens buyer routes and editable Gaon Saathi drafts", asy
   await expect(page).toHaveURL(/#\/workspace\/customer\/orders$/);
   await speak("मेरे ऑर्डर की शिकायत");
   await expect(page).toHaveURL(/#\/workspace\/customer\/support$/);
+  await speak("किराये के ऑर्डर की स्थिति");
+  await expect(page).toHaveURL(/#\/workspace\/customer\/orders$/);
   await speak("किराया या मरम्मत");
   await expect(page).toHaveURL(/#\/guides\/village-help$/);
   const panel = page.locator("[data-public-assisted-request]");

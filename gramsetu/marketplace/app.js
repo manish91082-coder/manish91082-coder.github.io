@@ -726,16 +726,16 @@ function stopPageSpeech(){
 }
 function voiceCommand(q){
  if(!isCityTesterBuild() && !isHostedMarketplaceEnabled()){
-  const rent=/किरा(?:या|ए|ये)/u.test(q),repair=/मरम्मत/u.test(q);
   if(/शिकायत/u.test(q)){go("workspace/customer/support");toast("मदद और शिकायत खोल दी।");return}
+  if(/(?:मेरे|मेरा|मेरी|अपना|अपने)\s+(?:ऑर्डर|आर्डर)|(?:ऑर्डर|आर्डर)\s+(?:की स्थिति|कहाँ|दिखा|देख)/u.test(q)){
+   go("workspace/customer/orders");toast("मेरे ऑर्डर खोल दिए।");return
+  }
+  const rent=/किरा(?:या|ए|ये)/u.test(q),repair=/मरम्मत/u.test(q);
   if(rent||repair){
    const task=rent&&repair?"":rent?"rent":"quote";
    go("guides/village-help"+(task?"?task="+task:""));
    toast("गाँव साथी मदद खोली। अपना जिला और ज़रूरत की तारीख चुनें।");
    return
-  }
-  if(/(?:मेरे|मेरा|मेरी|अपना|अपने)\s+(?:ऑर्डर|आर्डर)|(?:ऑर्डर|आर्डर)\s+(?:की स्थिति|कहाँ|दिखा|देख)/u.test(q)){
-   go("workspace/customer/orders");toast("मेरे ऑर्डर खोल दिए।");return
   }
  }
  const t=q.toLowerCase(),cmd=[
