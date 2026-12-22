@@ -2526,3 +2526,7 @@ The retrieved homemade garam masala original matched the Commons byte count and 
 ### Traditional dish illustration review
 
 The protected catalogue has five further AI examples for LOCAL-0022, LOCAL-0031, LOCAL-0045, LOCAL-0053 and LOCAL-0077. The dish forms were checked against the existing district or tourism descriptions. Multi-resolution Hindi and English OCR returned no text candidates. The LOCAL-0027 manual hold is unchanged. Distinct identity for the chironji sweet, bafla and Kadaknath depictions could not be confirmed from the artwork, so those examples remain held.
+
+### Household care, bookstand and bookmark sources
+
+Seven additional references KBR-03-045, KBR-05-021, KBR-05-022, KBR-05-025, KBR-05-039, KBR-06-046 and KBR-06-047 carry direct source evidence in their Hindi descriptions. Each reference showed its expected source at 390px and 1365px. Source review pertains to the physical form. The actual Gomay or Panchgavya material, formulation, efficacy, approval, lot and vendor remain separate checks.
