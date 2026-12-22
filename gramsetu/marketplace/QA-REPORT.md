@@ -1,3 +1,11 @@
+## City stale pickup quote rehearsal
+
+The exact managed HTML and assets from City package `b45067c` ran in Chromium at 390 × 844 against synthetic provider responses. Both the HTTP 500 / SQLSTATE 55000 path and an alternate HTTP 409 path rejected a stale ₹75 quote. Each case preserved both packs through reload. After the revised slot and ₹77 total arrived, consent started unchecked and an attempted click before confirmation sent no checkout request. Explicit consent sent the revised fee and slot using a fresh request ID. Each run sent two checkout requests, produced one fixture order and invoked no payment. The protected provider browser acceptance is still pending the synthetic actor credential binding.
+
+## Catalogue concept review
+
+Twelve reviewed SKU-specific concept WebPs decoded to 720 × 540 at desktop (1365 px) and mobile (390 px) widths. Visual review and English/Hindi OCR found no brand or wording to publish with the selected renders. Product detail exposed the disclosed AI example label on both widths. These generated examples represent the named product form; authenticated product photo identity and commercial rights are separate checks.
+
 ## Rule #03 spoken home guidance
 
 The Home control reads the four action names and their descriptions. Easy Mode reads only the current step. The actions, persistent shortcuts and catalogue links retain their normal destinations. The controls only use an on-device Hindi voice. When only a remote Hindi or a local non-Hindi voice is available, the app points to the written text in Easy Mode. Changing routes cancels the previous reading.

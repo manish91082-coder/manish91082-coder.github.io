@@ -35,8 +35,8 @@
   "summary": {
     "total_products": 1196,
     "exact_sku_image_sources": 61,
-    "ai_generated_concepts": 160,
-    "image_pending": 975,
+    "ai_generated_concepts": 172,
+    "image_pending": 963,
     "unique_exact_source_paths": 61,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
@@ -724,9 +724,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/CRAFT-0013-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/CRAFT-0013-concept.webp",
+        "source_product_id": "CRAFT-0013",
+        "sha256": "886c8fc1ba09324d159a4c04a8014ee377c761f1cb37dd357d66ed02cb30f7a5",
+        "mime_type": "image/webp",
+        "byte_size": 69852,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "फूलों की छपाई वाले कुशन कवर का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -5794,9 +5810,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/FRD-031-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/FRD-031-concept.webp",
+        "source_product_id": "FRD-031",
+        "sha256": "31d1adf27e5a3d4d0534057d6a48cb88fea897cd67923ec546bd783de7f90220",
+        "mime_type": "image/webp",
+        "byte_size": 48786,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "पिसी लाल मिर्च दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -5854,9 +5886,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/FRD-033-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/FRD-033-concept.webp",
+        "source_product_id": "FRD-033",
+        "sha256": "26297c1a74d569024a16e4c1a05b38bbaed339c162b221fef52f78dce150d1ad",
+        "mime_type": "image/webp",
+        "byte_size": 50014,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "साबुत जीरा दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -31468,9 +31516,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0066-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0066-concept.webp",
+        "source_product_id": "MP-0066",
+        "sha256": "8a6c709abda6467623a209162fc633c113bd89bf2f4ad2df3417310b94fa67fe",
+        "mime_type": "image/webp",
+        "byte_size": 41118,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "चीनी की परत वाले अदरक कैंडी के टुकड़े दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -32112,9 +32176,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0086-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0086-concept.webp",
+        "source_product_id": "MP-0086",
+        "sha256": "cda6805526e853107d88a3dee996fb16c00d2a65bb7d3bdfc0b9e23299bb89e0",
+        "mime_type": "image/webp",
+        "byte_size": 28006,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "बाँस की बुनाई वाली टोकरी और ट्रे का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -32293,9 +32373,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0090-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0090-concept.webp",
+        "source_product_id": "MP-0090",
+        "sha256": "0a7b9fc1a4123933e6346c2e279b2f7234b27eec0cd6fc11c56f9fc7b07d3a89",
+        "mime_type": "image/webp",
+        "byte_size": 77844,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "बाग शैली की छपाई वाले कपड़े का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -32737,9 +32833,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0103-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0103-concept.webp",
+        "source_product_id": "MP-0103",
+        "sha256": "93ae053a9afcdbd3e2b96a3092dc4a616a6d30ea057e0e35729513671746ac5f",
+        "mime_type": "image/webp",
+        "byte_size": 49390,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "ढक्कन वाले बुने भंडारण पात्र का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -33235,9 +33347,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0119-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0119-concept.webp",
+        "source_product_id": "MP-0119",
+        "sha256": "cbaaa40c529a8ef1ffec35c74f4236ff3f586734c7da7f4735f0d9fdf93f9671",
+        "mime_type": "image/webp",
+        "byte_size": 51014,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "साबुत सूखी लाल मिर्च दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -33592,9 +33720,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0129-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0129-concept.webp",
+        "source_product_id": "MP-0129",
+        "sha256": "2c4e0e688b9dadfd37b3d7dcd0810d4b3e10f8d1135d3f8bda4102904a319c60",
+        "mime_type": "image/webp",
+        "byte_size": 46082,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "साबुत राई के दाने दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -34709,9 +34853,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0161-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0161-concept.webp",
+        "source_product_id": "MP-0161",
+        "sha256": "19803960ec9c95462801026a7e05466225b031b2922ef37b4e9df26f458a96cc",
+        "mime_type": "image/webp",
+        "byte_size": 55064,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "साबुत सूखी हल्दी दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -35838,9 +35998,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0247-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0247-concept.webp",
+        "source_product_id": "MP-0247",
+        "sha256": "656b06577a0de3fbf6087633c381407727da77efcbfc2fae45afcfb67eaf7401",
+        "mime_type": "image/webp",
+        "byte_size": 22430,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "रंगीन लाख-लेप वाले खिलौनों का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -39909,9 +40085,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/OPP-0136-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/OPP-0136-concept.webp",
+        "source_product_id": "OPP-0136",
+        "sha256": "48f35053d93654a7f65b5e61b2e8b5d694849e10ad702bc914444bae7dc4af34",
+        "mime_type": "image/webp",
+        "byte_size": 46864,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "पत्थर की नक्काशी वाली खुली जाली का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,

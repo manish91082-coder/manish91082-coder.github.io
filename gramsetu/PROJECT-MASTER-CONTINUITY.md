@@ -1,5 +1,11 @@
 ## GramSetu v2.2 execution ledger
 
+### City quote recovery and catalogue image review
+
+The exact managed City package `b45067c` passed two offline mobile Chromium cases for a rejected pickup quote. Mocked HTTP 500 with SQLSTATE 55000 and HTTP 409 each preserved the two-pack bag across reload and required new consent for a different slot and ₹77 total. The application sent a fresh request ID only after the new consent and accepted one fixture order. No sandbox tender was invoked. Rehearsal evidence remains separate from the read-only OIDC run and hosted checkout. The current GitHub environment inventory still has only `github-pages`. The scoped `gramsetu-city-preview-qa` identity binding remains open.
+
+Twelve further exact-SKU AI examples passed manual visual review and English/Hindi OCR, followed by image decoding and disclosure checks in 1365 px and 390 px Chromium. The catalogue has 61 staging photos, 172 disclosed AI examples and 963 products with no displayed image. Commercially approved images remain at zero. Hold authentic-pack, seller and commercial-use claims until independently verified. Keep draft PR #47, the Saved Goal and `production_ready=false`.
+
 ### Comparable pack prices and next craft references
 
 Rule #34 now shows the declared pack price and compares compatible test-pack measures on a common 100-gram or 100-millilitre basis. Missing or unknown measurements produce no calculated rate. The user can ask the local Hindi voice to read the displayed or explicitly selected pack. Changing the selection cancels the old price readout. Browser checks verify ₹40 for 200 grams and ₹80 for 500 grams compare as ₹20 and ₹16 per 100 grams, and that listening itself leaves the bag and checkout unchanged. Verified commercial pack measurements, actual-device speech and delivery-inclusive checkout remain separate.
