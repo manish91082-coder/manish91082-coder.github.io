@@ -36,6 +36,12 @@ An authorized repository administrator binds the existing approved synthetic buy
 
 On that branch, the QA operator runs Browser QA with `city_receipt_replay=true`. Record the exact Vercel deployment, source SHA, owner receipt reload, separate synthetic buyer denial and signed-out results. Keep Preview protection active. This run only reopens an existing synthetic receipt. Record a separate native hosted checkout and sandbox ledger run for ordering, payment, inventory and handover before requesting approval to open the exact pilot URL.
 
+### Native City checkout readiness
+
+Use separate issued synthetic buyer, seller, assigned counter and unrelated buyer identities in the isolated backend. Before creating a test order, match the exact protected deployment and backend, and read the current eligible SKU, stock, pickup capacity, terms and permissions. Keep existing order IDs excluded. The normal Hindi app must provide the quote, completion actions and fresh-login receipt.
+
+Record the new order and capture in redacted evidence, then reconcile stock and pickup capacity, the sandbox journal and the assigned handover against the order. An uncertain write needs a scoped read-back before any further action. Keep a previous protected deployment, the read-only receipt replay and a new native checkout as separate evidence.
+
 ### First release packet
 
 Keep the packet and trusted reviewer roster in the approved private release records. Independently verify the full commit SHA and protected Vercel deployment ID before checking the packet. Use stable person identifiers in the roster, mapped to the person's approved name and `TECH` or `OPERATIONS` role. Use one identifier per person across roles and environments.
