@@ -1,5 +1,14 @@
 ## GramSetu v2.2 execution ledger
 
+### Buyer review after a rental outage
+
+The buyer's existing rental booking shows separate Hindi review terms for an eligible equivalent replacement or cancellation (#95). Editing the decision clears the previous confirmation. The app only reports a saved decision when its updated read matches the booking and choice. An unresolved response keeps the booking and original terms in view. This is synthetic source evidence. The refund, field equipment equivalence and hosted acceptance gates remain open.
+
+The next protected catalogue batch adds eight clearly labelled, SKU-bound AI illustrations of recorded regional food forms. Credited whole-frame paneer and ghee originals replace two reference illustrations. The feature-branch media inventory is 65 staging photographs, 420 labelled AI examples and 711 products awaiting a displayed image. The alternate paneer and ghee originals with OCR findings and a papad image of a different preparation remain held. Commercial image approvals remain zero.
+
+The preceding exact Preview `7fedfc7` is READY, protected and passed Database QA 51177262736 and Image QA 51177262549. Local scoped browser, offline images and restored checks are tracked separately from native City hosted replay. Continue the exact City restoration, both hosted receipt reads, M6 provider trace and actual-device/field evidence when available. Keep draft PR #47 and `production_ready=false`.
+
+
 ### Private notice drafts, waitlist read-back and catalogue source review
 
 The same Hindi app now requires a matching customer data request type before displaying a private receipt (#114). Gaon Saathi confirms a pickup waitlist change or removal only after the exact scoped state is read back (#94). Buyers can preview fixed Hindi notification wording before saving their choice (#112); switching channel or account discards the unsaved draft. These flows were exercised in source-browser tests. Real notifications were not sent.

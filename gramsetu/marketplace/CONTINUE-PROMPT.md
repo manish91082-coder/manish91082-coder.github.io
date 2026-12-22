@@ -2,7 +2,13 @@
 
 Start with the [v2.2 milestone ledger](../PROJECT-MASTER-CONTINUITY.md#gramsetu-v22-execution-ledger), read the [project rules](../AGENTS.md), and reconcile the tracked baseline with live SHA, CI and Preview. Historical checkpoints below preserve earlier evidence. Use the newest applicable decision for the current build. Preserve the existing Producer intake and continue the next open v2.2 milestone. Keep the release gates enforced throughout.
 
-## Current protected City and Gaon Saathi checkpoint
+## Current branch handoff
+
+Start with live draft PR #47, its current exact-head checks and the newest entry in the [master continuity ledger](../PROJECT-MASTER-CONTINUITY.md#gramsetu-v22-execution-ledger). Earlier links below document earlier acceptance evidence. Verify each deployment's SHA and protection before using any hosted route.
+
+The exact City tester candidate `b45067c` is unavailable in the provider scope. Restore the exact deployment or verify an approved protected replacement and bind the scoped synthetic runner before native checkout. The generic marketplace Preview has catalogue and app changes and remains protected. Reuse the existing two hosted receipts when approved access is available. Keep M6 provider trace, Android/iOS accessibility, field acceptance and commercial image clearance open separately. Continue source and disposable work while hosted evidence is gated.
+
+## Earlier protected City and Gaon Saathi checkpoint
 
 Use the [protected City route](https://gramsetu-marketplace-preview-2r6fkkk1n-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=hosted-p0) or [protected Gaon Saathi route](https://gramsetu-marketplace-preview-2r6fkkk1n-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=hosted-gaon#/workspace/partner/tasks) on `e80ab907dcb06a597908e236b5a9ecddd2b600fa`. A fresh synthetic City checkout passed through buyer receipt reload. Gaon Saathi passed existing goods receipt reload and role denial, plus repair booking, outcomes and internal Support, and rental booking and custody. Keep the preceding City deployment as a rollback baseline. The local combined suite `0dcfa4d` covers durable synthetic returns and reconciliation. Use [recorded evidence](QA-REPORT.md#scope-coverage-and-two-direction-acceptance) and the [minimum operator checks](OWNER-ACCEPTANCE-CHECKLIST-v1.0.md#minimum-operator-run-for-the-current-release) for the field and device rehearsal. Real finance, public release and pilot approvals remain open.
 
