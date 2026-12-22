@@ -1691,9 +1691,17 @@
       "category": "लकड़ी के खिलौने एवं नक्काशी",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“लकड़ी का पुज़्ज़्ले / एदुकातिओनाल खिलौना” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "शैक्षिक खेल सामग्री की सूची में लकड़ी के पहेली-खिलौनों का उदाहरण है। तय पहेली का रूप, टुकड़ों की गिनती और घोषित आयु सीमा देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Wooden learning puzzle examples. The cited wording is “Kids’ Wooden Puzzles | Preschool Learning Puzzles”.",
+          "source_url": "https://www.lakeshorelearning.com/products/puzzles/wooden-puzzles/N/4008807224/",
+          "source_title": "Lakeshore Learning — Wooden puzzles, Wooden learning puzzle examples",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "AI_GENERATED_CONCEPT",
       "image_kind": "AI_CONCEPT",
       "image": {
@@ -2744,9 +2752,17 @@
       "category": "बाँस, बेंत, जूट एवं प्राकृतिक रेशा",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“जूट / प्राकृतिक रेशा टोकरियाँ और भंडारण” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "जूट के रेशों को बुनकर बनी टोकरी का दस्तावेज़ी उदाहरण है। तय टोकरी या सामान रखने वाले पात्र में जूट या दूसरे रेशे, बुनावट और माप देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Product details, braided jute. The cited wording is “handwoven from braided jute fibres”.",
+          "source_url": "https://www.ikea.com/us/en/p/kaelken-basket-jute-60624038/",
+          "source_title": "IKEA product documentation — Handwoven jute basket, Product details, braided jute",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "EXACT_SKU_SOURCE",
       "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
@@ -3863,9 +3879,17 @@
       "category": "पेपर माशे, चमड़ा एवं अन्य शिल्प",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“हस्तनिर्मित चमड़ा बटुआ / उपयोगी सहायक वस्तु” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "चमड़े के उत्पाद दस्तावेज़ में मोड़कर रखने वाले बटुए का उदाहरण है। तय हस्तनिर्मित बटुए का चमड़ा, सिलाई, माप और खानों की जानकारी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Product heading and leather example. The cited wording is “Leather Bi-Fold Wallet”.",
+          "source_url": "https://bellroy.com/products/slim-sleeve-wallet",
+          "source_title": "Bellroy product documentation — Leather wallet, Product heading and leather example",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "AI_GENERATED_CONCEPT",
       "image_kind": "AI_CONCEPT",
       "image": {
@@ -4155,9 +4179,17 @@
       "category": "हस्तनिर्मित home, kitchen एवं lifestyle",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“लघु विरासत स्मृति-चिह्न / अर्चितेक्तुरे मॉडल” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "स्थापत्य मॉडल के एक प्रकाशित उदाहरण में विरासत इमारत का छोटा रूप दिखाया गया है। तय स्मृति-चिह्न किस इमारत पर आधारित है, उसकी सामग्री और माप देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Landmark miniature model form. The cited wording is “build-and-display model of the Taj Mahal”.",
+          "source_url": "https://www.lego.com/en-us/product/taj-mahal-21056",
+          "source_title": "LEGO Architecture product documentation — Landmark scale-model example, Landmark miniature model form",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "AI_GENERATED_CONCEPT",
       "image_kind": "AI_CONCEPT",
       "image": {
@@ -10867,9 +10899,17 @@
       "category": "दूध एवं डेयरी",
       "category_group": "dairy",
       "division": null,
-      "description_hi": "“मिल्क फज” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "खाद्य शोध में दूध से बनी बर्फी का वर्णन भारतीय फज के उदाहरण के रूप में है। यह मिल्क फज का संदर्भ है। तय मिठाई का स्वाद, सामग्री और बनावट देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Introduction, confectionery form. The cited wording is “Burfi is Indian fudge made by boiling milk”.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9579225/",
+          "source_title": "Enhanced functionality and shelf stability of burfi — Food Science & Nutrition, Introduction, confectionery form",
+          "evidence_type": "PEER_REVIEWED_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -31913,9 +31953,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "pantry",
       "division": null,
-      "description_hi": "“महुआ बीज तेल साबुन” यह घरेलू सफाई या देखभाल का उत्पाद है। संरचना, उपयोग की सतह, शुद्ध मात्रा, घोलने का अनुपात, प्रयोग-विधि, भंडारण और सुरक्षा निर्देश निर्माता से पुष्टि के बाद दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "महुआ पर प्रकाशित शोध बीज से मिली वसा के साबुन में उपयोग का उल्लेख करता है। यह महुआ बीज तेल वाले साबुन का संदर्भ है। तय साबुन में तेल और उपयोग की जानकारी लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Documented non-food use of mahua seed fat. The cited wording is “Mahua seed fat has emulsifying qualities and is utilized in the production of laundry soaps”.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13465332/",
+          "source_title": "Madhuca longifolia as a Translational Food Biomaterial — Documented non-food use, Documented non-food use of mahua seed fat",
+          "evidence_type": "PEER_REVIEWED_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -33480,9 +33528,17 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“बलुआ पत्थर की टाइलें” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "प्राकृतिक पत्थर के निर्माता की सूची में बलुआ पत्थर की फ़र्श-पट्टियों का उदाहरण है। यह बलुआ पत्थर की टाइल का संदर्भ है। तय पत्थर, मोटाई, माप और सतह अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Natural paving material and slab examples. The cited wording is “Quartzite & Sandstone Paving” and “paving slabs”.",
+          "source_url": "https://worldofstonesusa.com/products/silver-grey",
+          "source_title": "World of Stones product documentation — Stone paving slabs, Natural paving material and slab examples",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -34068,9 +34124,17 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“पत्थर टाइलें / पट्टियाँ” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पत्थर के उत्पाद दस्तावेज़ में फ़र्श के लिए कटी हुई पट्टियों का उदाहरण है। तय टाइल या पट्टी का पत्थर, आकार, मोटाई और सतह जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Paving slab form. The cited wording is “Quartzite & Sandstone Paving” and “paving slabs”.",
+          "source_url": "https://worldofstonesusa.com/products/silver-grey",
+          "source_title": "World of Stones product documentation — Stone paving slabs, Paving slab form",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -36332,9 +36396,17 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“स्थानीय वस्त्र जैकेट” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "परिधान निर्माता की सूची में कपड़े की जैकेट और कैनवस जैसे वस्त्रों के उदाहरण हैं। यह जैकेट श्रेणी का संदर्भ है। तय कपड़े का रेशा, माप और देखभाल निर्देश देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Product category and textile material examples. The cited wording is “Casual Jackets” and “Canvas”.",
+          "source_url": "https://www.patagonia.com/shop/mens/jackets-vests",
+          "source_title": "Patagonia product documentation — Fabric jackets, Product category and textile material examples",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -36358,9 +36430,17 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“जैकेट / उपयोगी कपड़े” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "परिधान निर्माता की सूची में कपड़े की जैकेट और कैनवस जैसे वस्त्रों के उदाहरण हैं। यह जैकेट श्रेणी का संदर्भ है। तय कपड़े का रेशा, माप और देखभाल निर्देश देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Product category and textile material examples. The cited wording is “Casual Jackets” and “Canvas”.",
+          "source_url": "https://www.patagonia.com/shop/mens/jackets-vests",
+          "source_title": "Patagonia product documentation — Fabric jackets, Product category and textile material examples",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -36478,9 +36558,17 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "textiles",
       "division": null,
-      "description_hi": "“अनुकूलित आकार वस्त्र सजावट” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य प्रदेश की वस्त्र पुस्तिका घर की सजावट के लिए सूती वस्त्रों का उदाहरण दर्ज करती है। तय वस्त्र का रेशा, सजावट का प्रकार और मँगाए गए आकार की पुष्टि करें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in B4 Textiles and apparel, row 630492. The cited wording is “Cotton interior furnishings”.",
+          "source_url": "https://sws.invest.mp.gov.in/strapi/uploads/Madhya_Pradesh_FTA_Handbook_for_Exporters_04_Nov2026_v17_print_bb35d705b7.pdf",
+          "source_title": "Madhya Pradesh FTA Handbook for Exporters, B4 Textiles and apparel, row 630492",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -36861,9 +36949,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "pantry",
       "division": null,
-      "description_hi": "“महुआ बीज तेल साबुन” यह घरेलू सफाई या देखभाल का उत्पाद है। संरचना, उपयोग की सतह, शुद्ध मात्रा, घोलने का अनुपात, प्रयोग-विधि, भंडारण और सुरक्षा निर्देश निर्माता से पुष्टि के बाद दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "महुआ पर प्रकाशित शोध बीज से मिली वसा के साबुन में उपयोग का उल्लेख करता है। यह महुआ बीज तेल वाले साबुन का संदर्भ है। तय साबुन में तेल और उपयोग की जानकारी लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Documented non-food use of mahua seed fat. The cited wording is “Mahua seed fat has emulsifying qualities and is utilized in the production of laundry soaps”.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13465332/",
+          "source_title": "Madhuca longifolia as a Translational Food Biomaterial — Documented non-food use, Documented non-food use of mahua seed fat",
+          "evidence_type": "PEER_REVIEWED_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
