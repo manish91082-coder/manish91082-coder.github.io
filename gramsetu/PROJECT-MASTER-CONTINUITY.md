@@ -1,5 +1,12 @@
 ## GramSetu v2.2 execution ledger
 
+### Easy Mode keyboard flow and added source links
+
+The active Easy Mode task keeps keyboard focus while catalogue data loads. Direct entry and reload focus that task's heading; after tabbing to a task action, the arriving catalogue no longer replaces it. Desktop and mobile Chromium opened the actual application route by keyboard and restored the selected task after browser Back. Shared cart and ordering rules stay the same. Physical-device and local voice acceptance remain separate.
+
+There are 866 Hindi descriptions with source links, 328 awaiting research and two in review. The distinctive credited set is 66 staging originals plus 451 disclosed AI forms, with 679 image-pending records. All 517 displayed files passed the local service-worker cache check. No commercial clearance was granted.
+
+
 ### Scoped Support resolution review
 
 The assigned Support workflow #105 now requires an explicit review of the original complaint before the status-only resolution request. Confirmation requires an audit event for the same actor, ticket and previous revision, and an authoritative queue read at the new resolved revision. A stale reread does not confirm resolution. The focused restored test has one matching resolution audit and the same customer-visible state after reload. Actual remedial service, compensation, provider action and staffed operation remain outside this evidence.
