@@ -35,8 +35,8 @@
   "summary": {
     "total_products": 1196,
     "exact_sku_image_sources": 60,
-    "ai_generated_concepts": 390,
-    "image_pending": 746,
+    "ai_generated_concepts": 399,
+    "image_pending": 737,
     "unique_exact_source_paths": 60,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
@@ -42377,9 +42377,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/OPP-0029-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/OPP-0029-concept.webp",
+        "source_product_id": "OPP-0029",
+        "sha256": "5656cc455fdd2279df1579bbda4146230395efb7085e3a762bff970e4a195c67",
+        "mime_type": "image/webp",
+        "byte_size": 61710,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "छोटी सूखी मूंग मंगोड़ियों का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -42545,9 +42561,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/OPP-0039-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/OPP-0039-concept.webp",
+        "source_product_id": "OPP-0039",
+        "sha256": "eba95971a6aaf6e5b844245f5c6c3a6a073fac488ddb29acbee40122c303bbeb",
+        "mime_type": "image/webp",
+        "byte_size": 71772,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "मसाला आटे और अलग रखी पकी थालीपीठ का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -42579,9 +42611,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/OPP-0040-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/OPP-0040-concept.webp",
+        "source_product_id": "OPP-0040",
+        "sha256": "48d4f21aedec248c9bc1a323bac66e471a757dc6cc6021df6ed27b8dc6179a8d",
+        "mime_type": "image/webp",
+        "byte_size": 58442,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "सूखे मिश्रण और अलग परोसे इडली व डोसे के रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -43247,9 +43295,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/OPP-0061-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/OPP-0061-concept.webp",
+        "source_product_id": "OPP-0061",
+        "sha256": "c040d4d1b79de9000125cb94df7041ec954bb157583b59e6a9174cefd0b434d2",
+        "mime_type": "image/webp",
+        "byte_size": 54884,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "सूखे पापड़ और अलग कटोरी में सूखी बड़ियों के रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -44283,9 +44347,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/OPP-0084-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/OPP-0084-concept.webp",
+        "source_product_id": "OPP-0084",
+        "sha256": "363c06d869a3024ccc95e26abb761705eef47e3626546556a6dbf49928016ad2",
+        "mime_type": "image/webp",
+        "byte_size": 38588,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "दूध से बने सघन खोये के ठोस टुकड़े का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -44687,9 +44767,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/OPP-0094-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/OPP-0094-concept.webp",
+        "source_product_id": "OPP-0094",
+        "sha256": "4c58a8ab1210b20114e13d901a67cf5d79dd2d69ac9b9602e8f138cb03a0aa09",
+        "mime_type": "image/webp",
+        "byte_size": 73952,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "ट्रे में रखी भुरभुरी कम्पोस्ट का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -44721,9 +44817,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/OPP-0095-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/OPP-0095-concept.webp",
+        "source_product_id": "OPP-0095",
+        "sha256": "c63968aff4c3e6491f525c480028f826494508ff3c5cc47c69a04632e7456191",
+        "mime_type": "image/webp",
+        "byte_size": 55542,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "कटोरी में रखे महीन दानेदार वर्मी कम्पोस्ट का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -45133,9 +45245,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/OPP-0112-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/OPP-0112-concept.webp",
+        "source_product_id": "OPP-0112",
+        "sha256": "46d8f79f8dca8dd9e5fc4c45251235ed077e7cb41d492c0b30ec9bb9a1d0b262",
+        "mime_type": "image/webp",
+        "byte_size": 13866,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "घरेलू द्रव्य के लिए ढक्कन वाले रीफ़िल पाउच का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -46083,9 +46211,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/OPP-0135-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/OPP-0135-concept.webp",
+        "source_product_id": "OPP-0135",
+        "sha256": "bee1abf96620061b23be5ef80b58cbd4bc78702a49f07797cf9714e1a481ce6d",
+        "mime_type": "image/webp",
+        "byte_size": 47298,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "सिले हुए चमड़े के छोटे खिलौनों के रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,

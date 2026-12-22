@@ -2616,3 +2616,7 @@ Nine separately disclosed examples illustrate jacket and textile accessories, pa
 ### Gift, tabletop and packaging examples
 
 Nine additional, distinctly shaped illustrations passed visual and Hindi and English OCR review. The references cover a hamper, coaster set, desk tray, relief wall art, pencil stand, key ring, fridge magnet, rakhi and loose packaging filler. Their AI disclosure identifies the depicted form only. Material, environmental claims, supplier and commercial rights remain separate.
+
+### Pantry, refill and gardening product form illustrations
+
+Nine distinct AI examples show dried mangodi, thalipeeth mix, millet idli/dosa mix, separate papad and badi forms, solid khoya, a refill pouch, stitched toy figures, compost and vermicompost. Both product-form and bilingual OCR review passed. The illustrations provide examples of appearance. Recipes, species, composition, material authenticity, precautions, lot and supplier remain separate.
