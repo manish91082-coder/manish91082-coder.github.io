@@ -1,3 +1,7 @@
+## Four more household craft references
+
+Both catalogue files agree on the four source descriptions. Chromium displayed the exact SKU source links at desktop and mobile widths. The primary references support incense-powder, sachet, tealight holder and ash-catcher forms. Actual ingredients, material, supplier and performance require separate checks.
+
 ## Seven more pantry examples
 
 FRD-025, FRD-064, MP-0095, OPP-0053, OPP-0056, FRD-044 and FRD-045 passed visual review, Hindi and English OCR, exact SKU decoding and AI disclosure on both Chromium widths. The chironji example remains held because the size and shape resembled another nut. Split-moong original-photo evidence remains separate. Actual grade, ingredients, seller and reuse rights require independent evidence.
