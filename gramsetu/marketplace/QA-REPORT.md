@@ -1,3 +1,7 @@
+## Ten additional catalogue references
+
+Ten exact SKU pages showed their new source links in Chromium at 1365 px and 390 px. Both catalogue files agree on the changes. The references document physical forms of cow-dung craft and ritual materials and a woven coaster. They do not verify the actual supplier, formulation, manufacturing location or performance. The Havan Kund entry remains pending because the available page identifies a different vessel.
+
 ## Ten additional materials and craft references
 
 Both catalogue files agree on ten newly sourced descriptions. Chromium at 1365 px and 390 px opened the exact SKU pages and verified every visible source link. The sources support product-family definitions such as moulded pot and tray forms, physical log forms and carved utility or decorative objects. Actual item performance, maker and regional assignment need independent evidence.
