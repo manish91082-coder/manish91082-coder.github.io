@@ -2,7 +2,7 @@
 
 ### Food forms and protected City readback
 
-Four more exact-SKU AI examples passed visual review, English and Hindi OCR, and decoding and label checks in desktop and mobile Chromium. The tomato-flake render remained outside the manifest because its form was ambiguous. The leather toy render lacked the evidence needed for the Indore craft reference. The catalogue has 61 staging photos, 191 clearly disclosed AI examples and 944 products without a displayed image. Commercial image approvals remain zero.
+Four more exact-SKU AI examples passed visual review, English and Hindi OCR, and decoding and label checks in desktop and mobile Chromium. The tomato-flake render remained outside the manifest because its form was ambiguous. The leather toy render lacked the evidence needed for the Indore craft reference. The catalogue has 61 staging photos, 191 clearly disclosed AI examples and 944 products without a displayed image. Commercial image approvals remain zero. Eighteen Hindi descriptions now cite documented product forms from eight sources. There are 594 sourced descriptions, 600 still being researched and two awaiting review.
 
 GitHub still lists only the `github-pages` Actions environment. The exact managed City host continues to respond with Vercel sign-in for signed-out traffic. Hosted order evidence and public release remain open. Keep PR #47 draft and `production_ready=false`.
 

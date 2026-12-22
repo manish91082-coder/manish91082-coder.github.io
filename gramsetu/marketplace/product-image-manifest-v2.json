@@ -2477,9 +2477,17 @@
       "category": "बाँस, बेंत, जूट एवं प्राकृतिक रेशा",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“बाँस का हस्तनिर्मित लैंप / लाम्प्शादे” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "बुने बाँस का लैंपशेड एक दस्तावेज़ी शिल्प रूप है। यह बाँस के हस्तनिर्मित लैंप या लैंपशेड का संदर्भ है। तय वस्तु की बुनाई, माप और साथ दिए जाने वाले हिस्से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Product details, bamboo lattice shade. The cited wording is “lamp shade made of bamboo lattice”.",
+          "source_url": "https://www.ikea.com/us/en/p/sinnerlig-pendant-lamp-bamboo-handmade-70315030/",
+          "source_title": "IKEA product documentation — Handwoven bamboo pendant lamp and shade, Product details, bamboo lattice shade",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "EXACT_SKU_SOURCE",
       "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
@@ -2782,9 +2790,17 @@
       "category": "बाँस, बेंत, जूट एवं प्राकृतिक रेशा",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“हाथ से बुनी काने / प्राकृतिक रेशा लैंप सजावट” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "प्राकृतिक रेशे की बुनावट वाले लैंपशेड में बाँस का एक दस्तावेज़ी उदाहरण है। तय लैंप सजावट में बेंत, बाँस या अन्य रेशा, बुनावट और माप जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Product details, woven bamboo lampshade example. The cited wording is “lamp shade made of bamboo lattice. The woven material”.",
+          "source_url": "https://www.ikea.com/us/en/p/sinnerlig-pendant-lamp-bamboo-handmade-70315030/",
+          "source_title": "IKEA product documentation — Handwoven bamboo pendant lamp and shade, Product details, woven bamboo lampshade example",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "AI_GENERATED_CONCEPT",
       "image_kind": "AI_CONCEPT",
       "image": {
@@ -6372,9 +6388,17 @@
       "category": "मसाले एवं मसाला मिश्रण",
       "category_group": "spices",
       "division": null,
-      "description_hi": "“गरम मसाला” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "गरम मसाला पकाने में इस्तेमाल होने वाला सुगंधित मसाला मिश्रण है। तय पैक में मसालों की सूची अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in What is Garam Masala. The cited wording is “Garam Masala is a traditional aromatic spice blend used in Indian”.",
+          "source_url": "https://www.indianhealthyrecipes.com/punjabi-garam-masala-powder-recipe/",
+          "source_title": "Swasthi's Recipes — Garam Masala Recipe, What is Garam Masala",
+          "evidence_type": "ESTABLISHED_CULINARY_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -7715,9 +7739,17 @@
       "category": "दूध एवं डेयरी",
       "category_group": "dairy",
       "division": null,
-      "description_hi": "“ग्रीक योगर्ट” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "डेयरी शोध में ग्रीक शैली के छने योगर्ट और छानने में अलग हुए तरल व्हे का वर्णन है। यह गाढ़े छने योगर्ट का संदर्भ है। तय पैक का स्वाद और घोषित सामग्री देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Abstract and Introduction. The cited wording is “Greek strained yogurt is produced” and “leaves behind acid whey”.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9778196/",
+          "source_title": "Effect of Modified Manufacturing Conditions on the Composition of Greek Strained Yogurt — Dairy, Abstract and Introduction",
+          "evidence_type": "PEER_REVIEWED_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -10461,9 +10493,17 @@
       "category": "दूध एवं डेयरी",
       "category_group": "dairy",
       "division": null,
-      "description_hi": "“फिरनी” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "खाद्य विज्ञान के शोध में फिरनी को अनाज और दूध पर आधारित पारंपरिक मीठे पकवान के रूप में दर्ज किया गया है। तय फिरनी की सामग्री और तैयार या मिश्रण रूप देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Introduction. The cited wording is “Phirni is heat desiccated cereal based sweetened indigenous dairy product”.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4325059/",
+          "source_title": "Effect of varying level of dried milk proportion on formulation and reconstitution of Phirni mix powder — Journal of Food Science and Technology, Introduction",
+          "evidence_type": "PEER_REVIEWED_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -31789,9 +31829,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“छँटा हुआ सूखा महुआ फूल” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "खाद्य शोध में महुआ के सूखे फूलों का केक, सिरप, जैम और ब्रेड जैसे खाद्य रूपों में उपयोग दर्ज है। तय वस्तु में सूखे फूलों का रूप और उपयोग की जानकारी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Common culinary uses of dried mahua flowers. The cited wording is “Dried flowers are used to make cakes, syrups, jams, and bread”.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13465332/",
+          "source_title": "Madhuca longifolia as a Translational Food Biomaterial — Food product examples, Common culinary uses of dried mahua flowers",
+          "evidence_type": "PEER_REVIEWED_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -31815,9 +31863,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“महुआ फूल पाउडर / मिश्रण” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "खाद्य शोध में महुआ फूल के पाउडर का मिठाइयों और कुकी में उपयोग दर्ज है। यह महुआ फूल के पाउडर या मिश्रण का संदर्भ है। तय पैक की सामग्री जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Section 8.2, food use of mahua flower powder. The cited wording is “powdered mahua flowers”.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13465332/",
+          "source_title": "Madhuca longifolia as a Translational Food Biomaterial — Food product examples, Section 8.2, food use of mahua flower powder",
+          "evidence_type": "PEER_REVIEWED_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -32884,9 +32940,17 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“बाँस के लैंप / गृह सज्जा” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "निर्माता के उत्पाद दस्तावेज़ में बुनावट वाले बाँस के लैंपशेड से बने लटकने वाले लैंप का उदाहरण है। यह बाँस की गृह-सज्जा में लैंप का संदर्भ है। तय वस्तु में लैंपशेड, लैंप के हिस्से और माप अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Product details, bamboo lattice shade. The cited wording is “lamp shade made of bamboo lattice” and “The woven material”.",
+          "source_url": "https://www.ikea.com/us/en/p/sinnerlig-pendant-lamp-bamboo-handmade-70315030/",
+          "source_title": "IKEA product documentation — Handwoven bamboo pendant lamp and shade, Product details, bamboo lattice shade",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "EXACT_SKU_SOURCE",
       "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
@@ -33500,9 +33564,17 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“बाँस के लैंप / गृह सज्जा” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "निर्माता के उत्पाद दस्तावेज़ में बुनावट वाले बाँस के लैंपशेड से बने लटकने वाले लैंप का उदाहरण है। यह बाँस की गृह-सज्जा में लैंप का संदर्भ है। तय वस्तु में लैंपशेड, लैंप के हिस्से और माप अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Product details, bamboo lattice shade. The cited wording is “lamp shade made of bamboo lattice” and “The woven material”.",
+          "source_url": "https://www.ikea.com/us/en/p/sinnerlig-pendant-lamp-bamboo-handmade-70315030/",
+          "source_title": "IKEA product documentation — Handwoven bamboo pendant lamp and shade, Product details, bamboo lattice shade",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -33686,9 +33758,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“आलू आटा / स्टार्च” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "आलू का स्टार्च सॉस और सूप गाढ़ा करने में इस्तेमाल होने वाले रूप का एक दस्तावेज़ी उदाहरण है। तय वस्तु आलू का आटा है या स्टार्च, लेबल और इस्तेमाल के निर्देश देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Product description. The cited wording is “Potato Starch is used as a thickener for sauces, soups, and stews”.",
+          "source_url": "https://www.bobsredmill.com/product/potato-starch",
+          "source_title": "Bob's Red Mill ingredient documentation — Potato Starch, Product description",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -33814,9 +33894,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "rural-enterprise",
       "division": null,
-      "description_hi": "“ठंडा / जमा हुआ कड़कनाथ मांस” यह कुक्कुट उत्पाद का संदर्भ है। मांस या अंडे का वास्तविक प्रकार, प्रसंस्करण, ताज़गी, शीत-श्रृंखला, पैक, शुद्ध मात्रा, खेप और खाद्य-सुरक्षा संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "झाबुआ जिला प्रशासन कड़कनाथ को वहाँ कालीमासी नाम से दर्ज करता है। यह कड़कनाथ के मांस का संदर्भ है। तय वस्तु का ठंडा या जमा रूप, पैक और पता लगाने योग्य स्रोत का विवरण विक्रेता से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in District Produce, Kadaknath. The cited wording is “Locally known as ‘kalimasi’ or black meat in Jhabua district”.",
+          "source_url": "https://jhabua.nic.in/en/district-produce/kadaknath/",
+          "source_title": "Jhabua District Administration — Kadaknath, District Produce, Kadaknath",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -35364,9 +35452,17 @@
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“बाँस के लैंप / गृह सज्जा” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "निर्माता के उत्पाद दस्तावेज़ में बुनावट वाले बाँस के लैंपशेड से बने लटकने वाले लैंप का उदाहरण है। यह बाँस की गृह-सज्जा में लैंप का संदर्भ है। तय वस्तु में लैंपशेड, लैंप के हिस्से और माप अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Product details, bamboo lattice shade. The cited wording is “lamp shade made of bamboo lattice” and “The woven material”.",
+          "source_url": "https://www.ikea.com/us/en/p/sinnerlig-pendant-lamp-bamboo-handmade-70315030/",
+          "source_title": "IKEA product documentation — Handwoven bamboo pendant lamp and shade, Product details, bamboo lattice shade",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -36573,9 +36669,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“छँटा हुआ सूखा महुआ फूल” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "खाद्य शोध में महुआ के सूखे फूलों का केक, सिरप, जैम और ब्रेड जैसे खाद्य रूपों में उपयोग दर्ज है। तय वस्तु में सूखे फूलों का रूप और उपयोग की जानकारी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Common culinary uses of dried mahua flowers. The cited wording is “Dried flowers are used to make cakes, syrups, jams, and bread”.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13465332/",
+          "source_title": "Madhuca longifolia as a Translational Food Biomaterial — Food product examples, Common culinary uses of dried mahua flowers",
+          "evidence_type": "PEER_REVIEWED_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -36599,9 +36703,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“महुआ फूल पाउडर / मिश्रण” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "खाद्य शोध में महुआ फूल के पाउडर का मिठाइयों और कुकी में उपयोग दर्ज है। यह महुआ फूल के पाउडर या मिश्रण का संदर्भ है। तय पैक की सामग्री जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Section 8.2, food use of mahua flower powder. The cited wording is “powdered mahua flowers”.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13465332/",
+          "source_title": "Madhuca longifolia as a Translational Food Biomaterial — Food product examples, Section 8.2, food use of mahua flower powder",
+          "evidence_type": "PEER_REVIEWED_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "EXACT_SKU_SOURCE",
       "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
@@ -36671,9 +36783,17 @@
       "category": "स्थानीय स्वाद एवं मिठाइयाँ",
       "category_group": "local-food",
       "division": null,
-      "description_hi": "“महुआ फूल खाद्य ग्रेड उत्पाद” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "खाद्य शोध महुआ फूल को कुछ पकवानों और प्रसंस्कृत खाद्य रूपों की सामग्री के तौर पर दर्ज करता है। तय बैच का खाद्य उपयोग और उसके दस्तावेज़ विक्रेता से अलग से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food examples in literature. The cited wording is “Dried flowers are used to make cakes, syrups, jams, and bread”.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13465332/",
+          "source_title": "Madhuca longifolia as a Translational Food Biomaterial — Food product examples, Food examples in literature",
+          "evidence_type": "PEER_REVIEWED_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -39382,9 +39502,17 @@
       "category": "फल, सब्ज़ी एवं processing",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“महुआ फूल साफ सूखा खाद्य कान्दिदाते” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "खाद्य शोध में महुआ के सूखे फूलों का केक, सिरप, जैम और ब्रेड जैसे खाद्य रूपों में उपयोग दर्ज है। तय वस्तु में सूखे फूलों का रूप और उपयोग की जानकारी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Common culinary uses of dried mahua flowers. The cited wording is “Dried flowers are used to make cakes, syrups, jams, and bread”.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13465332/",
+          "source_title": "Madhuca longifolia as a Translational Food Biomaterial — Food product examples, Common culinary uses of dried mahua flowers",
+          "evidence_type": "PEER_REVIEWED_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -39408,9 +39536,17 @@
       "category": "फल, सब्ज़ी एवं processing",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“चिरौंजी केर्नेल्स” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मध्य भारत के खाद्य पौधों पर शोध में चिरौंजी के बीज की गिरी और मिठाइयों में उसका उपयोग दर्ज है। तय पैक में गिरी का साबुत या टूटा रूप देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Wild edible plants and culinary use. The cited wording is “char ( Buchanania lanzan Spreng.)” and “kernels extracted from seeds” and “mixed in sweet dishes”.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8307769/",
+          "source_title": "Use of Wild Edible Plants in Central India — Foods, Wild edible plants and culinary use",
+          "evidence_type": "PEER_REVIEWED_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -40766,9 +40902,17 @@
       "category": "कला, हस्तशिल्प एवं handmade",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "“बाँस लैंप / गृह सज्जा” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "निर्माता के उत्पाद दस्तावेज़ में बुनावट वाले बाँस के लैंपशेड से बने लटकने वाले लैंप का उदाहरण है। यह बाँस की गृह-सज्जा में लैंप का संदर्भ है। तय वस्तु में लैंपशेड, लैंप के हिस्से और माप अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Product details, bamboo lattice shade. The cited wording is “lamp shade made of bamboo lattice” and “The woven material”.",
+          "source_url": "https://www.ikea.com/us/en/p/sinnerlig-pendant-lamp-bamboo-handmade-70315030/",
+          "source_title": "IKEA product documentation — Handwoven bamboo pendant lamp and shade, Product details, bamboo lattice shade",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
