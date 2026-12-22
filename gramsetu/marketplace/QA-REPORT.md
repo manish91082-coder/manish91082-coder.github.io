@@ -2,6 +2,8 @@
 
 Desktop and mobile Chromium decoded the 720 × 540 WebPs for FRD-027, FRD-062, MP-0074, MP-0104 and MP-0116 and exposed the AI disclosure on the corresponding SKU page. Visual review and Hindi/English OCR found no wording, branding or watermark. The ambiguous dehydrated potato render remained outside the manifest. These are illustrated product forms. Seller, pack and commercial-use evidence remains separate.
 
+Eighteen more Hindi descriptions cite documented product forms from 13 sources. The catalogue and product-image manifest agree for the same 18 existing SKUs. The entries describe product-family evidence and leave producer identity, regulated claims and the actual pack for separate verification.
+
 ## Workspace catalogue hydration
 
 The restored buyer receipt lookup timed out after reload in the earlier Database QA. A controlled Chromium run held the primary catalogue request until the independent catalogue request mounted the workspace. Completing the primary request replaced the interactive shell and erased the selected order code. After switching both modules to a shared catalogue load and notifying the experience after the shell render, the test issued one catalogue request and one retained receipt lookup. The restored real loopback test now explicitly checks the receipt RPC and exact catalogue request count. The local pickup suggestion form also waits for catalogue preparation, so it cannot start a lookup before the shell is stable. A delayed catalogue test confirms the PIN control stays unavailable until then. Bare HTTP failure still exposes the normal retry action.

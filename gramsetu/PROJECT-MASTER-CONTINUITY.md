@@ -4,7 +4,7 @@
 
 The Saved Goal is active for hosted City MVP acceptance, catalogue image and description coverage, and the wider project tracker. GitHub readback at the resumption checkpoint `ed45203` showed the protected City QA environment was still absent. The exact managed City host redirected signed-out traffic to Vercel. The approved read-only OIDC result remains distinct from hosted checkout, receipts and public release.
 
-Five additional SKU-specific AI examples passed visual review, Hindi and English OCR and source Chromium decoding at 1365 and 390 pixels. The dehydrated potato render was held because it was insufficiently distinguishable from a crisp. The catalogue now has 61 staging photos, 187 labelled AI examples, and 948 SKUs without a displayed image. Commercial image approvals remain zero. Keep draft PR #47 and `production_ready=false`.
+Five additional SKU-specific AI examples passed visual review, Hindi and English OCR and source Chromium decoding at 1365 and 390 pixels. The dehydrated potato render was held because it was insufficiently distinguishable from a crisp. The catalogue now has 61 staging photos, 187 labelled AI examples, and 948 SKUs without a displayed image. Commercial image approvals remain zero. Eighteen Hindi descriptions now have product-family evidence from 13 sources, chiefly D’source, FSSAI and NIFTEM-T. There are 576 sourced descriptions, 618 still being researched and two awaiting review. Keep draft PR #47 and `production_ready=false`.
 
 ### Shared catalogue cart and inbound wholesale evidence
 
