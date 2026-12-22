@@ -1,5 +1,13 @@
 ## GramSetu v2.2 execution ledger
 
+### Hindi pickup input, offer readout and exact City recovery
+
+Guest Pickup Area and New Local Discovery accept Hindi or mixed PIN digits and use the same canonical six-digit lookup. Editing the PIN clears earlier results, and a delayed response cannot repaint a changed field. A malformed PIN gets a Hindi message and no lookup. The buyer offer view can read the displayed pickup terms, minimum quantity, expiry, discount and test total in local Hindi. The option never selects an offer or begins checkout. Written terms remain available.
+
+The protected catalogue has 801 source-backed Hindi descriptions, 393 awaiting research and two in review. It contains 60 staging source photos, 399 disclosed AI examples and 737 products awaiting an image. Authentic original samples remain held where the source form, visible text or committed normalization limits did not pass. Commercial clearances remain zero.
+
+The exact City test deployment for `b45067c` is now unavailable in the verified provider scope. A local reconstruction matched all 24 prior files. A protected replacement or restoration needs an exact host and SHA check, scoped isolated backend binding and the existing protected GitHub QA environment before native checkout. Independent test evidence remains separate. Keep M6 provider, actual device and field acceptance open, PR #47 draft and `production_ready=false`.
+
 ### Repair complaint voice drafts and City seller work
 
 Gaon Saathi buyers can use opt-in on-device Hindi speech to fill the existing repair complaint form. The recognized draft is editable. Typing remains available if local recognition is unavailable. Switching account or leaving the route stops capture and discards pending results. Submitting the reviewed repair outcome and creating a separate help ticket still require individual actions.
