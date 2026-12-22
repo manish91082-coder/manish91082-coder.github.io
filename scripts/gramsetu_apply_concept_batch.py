@@ -25,6 +25,9 @@ def main():
     manifest_path = repo / marketplace / "product-image-manifest-v2.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     records = {record["product_id"]: record for record in manifest["records"]}
+    review_path = repo / marketplace / "product-image-review-allowlist-v1.json"
+    review = json.loads(review_path.read_text(encoding="utf-8"))
+    held_ids = {entry["product_id"] for entry in review["held_product_ids"]}
     scopes = json.loads(args.reviewed_scopes.read_text(encoding="utf-8"))
     audit = json.loads(args.ocr_results.read_text(encoding="utf-8"))
     if not isinstance(scopes, dict) or not scopes or not isinstance(audit, dict):
@@ -41,6 +44,8 @@ def main():
     for sku, scope in scopes.items():
         if not re.fullmatch(r"[A-Z][A-Z0-9]*(?:-\d+)+", sku):
             parser.error(f"Invalid SKU: {sku}")
+        if sku in held_ids:
+            parser.error(f"{sku} is under an image review hold.")
         record = records.get(sku)
         if not record or record["image_kind"] != "NONE" or record.get("image"):
             parser.error(f"{sku} is unknown or already has an image.")

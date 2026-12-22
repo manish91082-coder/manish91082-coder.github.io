@@ -35,8 +35,8 @@
   "summary": {
     "total_products": 1196,
     "exact_sku_image_sources": 61,
-    "ai_generated_concepts": 126,
-    "image_pending": 1009,
+    "ai_generated_concepts": 141,
+    "image_pending": 994,
     "unique_exact_source_paths": 61,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
@@ -4477,9 +4477,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/FRD-001-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/FRD-001-concept.webp",
+        "source_product_id": "FRD-001",
+        "sha256": "2157cc6ef994dba23f4c270f86161593857820f4a817f88ecb145080214d16b4",
+        "mime_type": "image/webp",
+        "byte_size": 58730,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "कटोरी में साबुत गेहूँ के दानों का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, पैक, सामग्री या एलर्जी की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -4524,9 +4540,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/FRD-002-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/FRD-002-concept.webp",
+        "source_product_id": "FRD-002",
+        "sha256": "e92b355a011264c47410993eab35fe40bb9c58692731abf543c09490eb766f6c",
+        "mime_type": "image/webp",
+        "byte_size": 36278,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "कटोरी में सूखे मक्के के दानों का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, पैक, सामग्री या एलर्जी की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -4592,9 +4624,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/FRD-004-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/FRD-004-concept.webp",
+        "source_product_id": "FRD-004",
+        "sha256": "ed036e4080f379f23afb6cbca7f2dbd60db2ddcc135f54c7506ead930e494823",
+        "mime_type": "image/webp",
+        "byte_size": 60420,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "कटोरी में बाजरे के छोटे दानों का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, पैक, सामग्री या एलर्जी की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -5286,9 +5334,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/FRD-023-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/FRD-023-concept.webp",
+        "source_product_id": "FRD-023",
+        "sha256": "c06e56e21d220956044c2cafd5bf4298c4b42d8c16a992283ac484bc0582b5c9",
+        "mime_type": "image/webp",
+        "byte_size": 49398,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "कटोरी में लाल मसूर की दाल का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, पैक, सामग्री या एलर्जी की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -5490,9 +5554,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/FRD-029-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/FRD-029-concept.webp",
+        "source_product_id": "FRD-029",
+        "sha256": "c077525537beaffa80450748e280a1d161a099efdcc012d08c494f7d0cadc80e",
+        "mime_type": "image/webp",
+        "byte_size": 43722,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "कटोरी में सफेद चने का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, पैक, सामग्री या एलर्जी की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -6860,9 +6940,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-01-006-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-01-006-concept.webp",
+        "source_product_id": "KBR-01-006",
+        "sha256": "e8c955ea8cc3427a519580a8469bbbd0f3391c44dd11dfa846bb42be8e1d57e4",
+        "mime_type": "image/webp",
+        "byte_size": 22416,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "मिट्टी की कटोरी में दही परोसने का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, पैक, सामग्री या एलर्जी की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -7215,9 +7311,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-01-015-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-01-015-concept.webp",
+        "source_product_id": "KBR-01-015",
+        "sha256": "9b3b025a4e749ba07f2b30e5c970a820197a26c1fddcb7fc4449a5a6860ee3b0",
+        "mime_type": "image/webp",
+        "byte_size": 16700,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "सादे पनीर के चौकोर टुकड़ों का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, पैक, सामग्री या एलर्जी की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -8722,9 +8834,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-01-056-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-01-056-concept.webp",
+        "source_product_id": "KBR-01-056",
+        "sha256": "c26cc8969d6ca7f55b830922f90c96a07c91361b94645aed00fdf4b8554ed3c1",
+        "mime_type": "image/webp",
+        "byte_size": 22000,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "कटोरी में आइसक्रीम के स्कूप का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, पैक, सामग्री या एलर्जी की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -8810,9 +8938,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-01-058-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-01-058-concept.webp",
+        "source_product_id": "KBR-01-058",
+        "sha256": "a2007a8faba9002101c9268891cd3fa8e2fd35d3a3f29b6b57855ff92a3d0814",
+        "mime_type": "image/webp",
+        "byte_size": 51202,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "कटोरी में चॉकलेट आइसक्रीम का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, पैक, सामग्री या एलर्जी की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -25497,9 +25641,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0033-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0033-concept.webp",
+        "source_product_id": "LOCAL-0033",
+        "sha256": "2e1c4a4f5859cabcdd48d0ee631e59368679e60a0808a0f8397532d660507fad",
+        "mime_type": "image/webp",
+        "byte_size": 46092,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "अलग कटोरियों में बुरहानपुरी दाल और चावल परोसने का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, पैक, सामग्री या एलर्जी की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -25565,9 +25725,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0035-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0035-concept.webp",
+        "source_product_id": "LOCAL-0035",
+        "sha256": "0bf582bbf5b2b98a9d3edecc03f0bcfe6cc1e270f2185bccc50f81d16f09d733",
+        "mime_type": "image/webp",
+        "byte_size": 65320,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "गहरे रंग की मोटी घुमावदार मावा जलेबी परोसने का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, पैक, सामग्री या एलर्जी की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -26605,9 +26781,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0063-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0063-concept.webp",
+        "source_product_id": "LOCAL-0063",
+        "sha256": "e7150f1393b775c8cd865d0ce7f27e14c1cfc13530c6db046fbd727eb87cc45f",
+        "mime_type": "image/webp",
+        "byte_size": 58854,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "मूंग दाल की भरावन के साथ विदिशा कचौरी परोसने का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, पैक, सामग्री या एलर्जी की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -26857,9 +27049,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0069-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0069-concept.webp",
+        "source_product_id": "LOCAL-0069",
+        "sha256": "d4893b661e41711a39b0f4daf4c5adb4c05447a62437c2c9e7577140c6e10904",
+        "mime_type": "image/webp",
+        "byte_size": 31402,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "छोटे दानों वाली कोदो-कुटकी खीर परोसने का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, पैक, सामग्री या एलर्जी की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -26891,9 +27099,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0070-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0070-concept.webp",
+        "source_product_id": "LOCAL-0070",
+        "sha256": "28d64f0d4bfddc4dbd8734ff613bbfde2ec82432c39576c0115eb72095a81116",
+        "mime_type": "image/webp",
+        "byte_size": 50170,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "खोए की भरावन वाली बालाघाट गुझिया परोसने का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, पैक, सामग्री या एलर्जी की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -27027,9 +27251,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0074-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0074-concept.webp",
+        "source_product_id": "LOCAL-0074",
+        "sha256": "0281762d55967b9881d696688e1cb99aed54af5b1f68d04f1f57d1f6882854da",
+        "mime_type": "image/webp",
+        "byte_size": 36660,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "सिवनी के कुंडे के पेड़े परोसने का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, पैक, सामग्री या एलर्जी की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
