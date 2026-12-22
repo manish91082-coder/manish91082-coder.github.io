@@ -1,5 +1,13 @@
 ## GramSetu v2.2 execution ledger
 
+### Cancellation, stale returns and catalogue coverage
+
+The source browser verified City rule #88 on the buyer Orders page. The buyer sees all affected packs and the pickup impact, can hear the Hindi explanation on a supported device, and explicitly confirms the eligible unpaid cancellation. The displayed refund is zero. A stale eligibility response reloads the current state and removes the previous action. Gaon Saathi return actions also recover after a stale response, and revoked counter access clears cached order details. Temporary failures preserve the unchanged quantity and request ID for an exact retry. The Gaon buyer keeps the active checkout review after an empty or temporary handoff read and loses prior private information on explicit access denial.
+
+The exact `b9f3ecb` Database and Image QA passed. A separate disposable replay at that SHA recorded 224 passing checks. Browser QA recorded 362 passing Chromium checks and failed the dated research assertion in two viewports because its pending sample was restricted to the fully sourced MP group. The regression now exercises an isolated research-pending response on the normal product route while retaining the dated source link checks. The combined local Chromium run on `c64432a` passed 20 desktop/mobile cases after the correction and UI changes. The exact City package and 117/57/47 tracker checks passed.
+
+The new staging catalogue has 718 sourced Hindi descriptions, 476 awaiting research and two under review. It has 60 staging photos, 243 disclosed AI examples and 893 products awaiting an image. Twenty-nine images passed exact-SKU decoding, AI disclosure, visual review and Hindi/English OCR in this batch. Ambiguous dish and material variants were held. Commercial clearance remains zero. Hosted City needs the scoped synthetic CI binding. M6 provider trace, field and real-device proof remain open. Keep PR #47 draft and `production_ready=false`.
+
 ### City pack pricing, clean account changes and catalogue verification
 
 Rule #34 uses the fresh merchandise pack price in the same comparison unit on catalogue and checkout, with pickup fees and tax displayed separately. Rule #06 clears previous role application documents immediately on account change and ignores a delayed response after sign-out. The final merged Chromium suite passed ten desktop/mobile cases covering application privacy, price comparison, counter receipt quantity, provenance and catalogue descriptions.
