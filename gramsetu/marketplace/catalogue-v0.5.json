@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 751,
-    "description_research_pending_count": 443,
+    "source_backed_description_count": 758,
+    "description_research_pending_count": 436,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 235,
+    "description_evidence_url_count": 241,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -20932,8 +20932,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "प्राकृतिक फर्श क्लीनर",
-      "description_hi": "“प्राकृतिक फर्श क्लीनर” यह गोमूत्र-आधारित उत्पाद है। वास्तविक संरचना, प्रसंस्करण, शुद्ध मात्रा, भंडारण, उपयोग-विधि और आवश्यक सावधानियाँ निर्माता के दस्तावेज़ से पुष्टि होने पर ही जोड़ी जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "फर्श क्लीनर फर्श की सतह की सफाई के लिए होता है। यह तरल रूप में भी मिलता है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in liquid floor cleaner. The cited wording is “Natural Floor Cleaners – Surface cleaner” and “Floor Cleaner Liquid”.",
+          "source_url": "https://herbalstrategi.com/products/natural-floor-cleaner-insect-repellent",
+          "source_title": "Herbal Strategi — Liquid floor cleaner form, liquid floor cleaner",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-03-027",
@@ -20961,8 +20970,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "हर्बल मल्टीपर्पज़ क्लीनर",
-      "description_hi": "“हर्बल मल्टीपर्पज़ क्लीनर” यह गोमूत्र-आधारित उत्पाद है। वास्तविक संरचना, प्रसंस्करण, शुद्ध मात्रा, भंडारण, उपयोग-विधि और आवश्यक सावधानियाँ निर्माता के दस्तावेज़ से पुष्टि होने पर ही जोड़ी जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मल्टीपर्पज़ क्लीनर घरेलू सफाई उत्पाद की एक श्रेणी है। तय उत्पाद के लिए उपयुक्त सतह लेबल पर देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in all-purpose household cleaner. The cited wording is “French Lavender All-Purpose Cleaner”.",
+          "source_url": "https://methodproducts.com/products/all-purpose-cleaner-french-lavender-28-fl-oz",
+          "source_title": "Method — All-purpose household cleaner, all-purpose household cleaner",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-03-028",
@@ -20990,8 +21008,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "प्राकृतिक शौचालय स्वच्छक",
-      "description_hi": "“प्राकृतिक शौचालय स्वच्छक” यह गोमूत्र-आधारित उत्पाद है। वास्तविक संरचना, प्रसंस्करण, शुद्ध मात्रा, भंडारण, उपयोग-विधि और आवश्यक सावधानियाँ निर्माता के दस्तावेज़ से पुष्टि होने पर ही जोड़ी जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "टॉयलेट क्लीनर शौचालय की सफाई के लिए होता है। यह तरल रूप में भी मिलता है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in liquid toilet cleaner. The cited wording is “Herbal Toilet Cleaner Online” and “herbal toilet cleaner liquid”.",
+          "source_url": "https://herbalstrategi.com/products/herbal-toilet-cleaner",
+          "source_title": "Herbal Strategi — Liquid toilet cleaner, liquid toilet cleaner",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-03-029",
@@ -21048,8 +21075,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "एंटी ओडर स्प्रे",
-      "description_hi": "“एंटी ओडर स्प्रे” यह गोमूत्र-आधारित उत्पाद है। वास्तविक संरचना, प्रसंस्करण, शुद्ध मात्रा, भंडारण, उपयोग-विधि और आवश्यक सावधानियाँ निर्माता के दस्तावेज़ से पुष्टि होने पर ही जोड़ी जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "कमरे की गंध के लिए बनाए गए घरेलू उत्पाद स्प्रे रूप में भी मिलते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in room-freshening product in spray form. The cited wording is “Room Freshener Sprays”.",
+          "source_url": "https://www.febreze.com/en-us/products/products-by-type/air-mist",
+          "source_title": "Febreze — Household room-freshening sprays, room-freshening product in spray form",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-03-031",
@@ -21512,8 +21548,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "हर्बल बॉडी वॉश",
-      "description_hi": "“हर्बल बॉडी वॉश” यह गोमूत्र-आधारित उत्पाद है। वास्तविक संरचना, प्रसंस्करण, शुद्ध मात्रा, भंडारण, उपयोग-विधि और आवश्यक सावधानियाँ निर्माता के दस्तावेज़ से पुष्टि होने पर ही जोड़ी जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "नहाने के लिए बॉडी वॉश जेल रूप में भी मिलते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in body wash and bath gel. The cited wording is “Product Type: Bath Gel” and “herbal body wash”.",
+          "source_url": "https://cowpathy.com/products/ark-shower-gel",
+          "source_title": "Cowpathy — Body wash and bath gel product form, body wash and bath gel",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-03-047",
@@ -21541,8 +21586,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "हर्बल हैंड वॉश",
-      "description_hi": "“हर्बल हैंड वॉश” यह गोमूत्र-आधारित उत्पाद है। वास्तविक संरचना, प्रसंस्करण, शुद्ध मात्रा, भंडारण, उपयोग-विधि और आवश्यक सावधानियाँ निर्माता के दस्तावेज़ से पुष्टि होने पर ही जोड़ी जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "हाथ धोने के लिए हैंड वॉश जेल रूप में भी मिलता है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in gel hand wash. The cited wording is “Herbal Gel Hand Wash”.",
+          "source_url": "https://herbalstrategi.com/products/herbal-gel-hand-wash",
+          "source_title": "Herbal Strategi — Gel hand wash product form, gel hand wash",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-03-048",
@@ -21599,8 +21653,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "हर्बल बाथ जेल",
-      "description_hi": "“हर्बल बाथ जेल” यह गोमूत्र-आधारित उत्पाद है। वास्तविक संरचना, प्रसंस्करण, शुद्ध मात्रा, भंडारण, उपयोग-विधि और आवश्यक सावधानियाँ निर्माता के दस्तावेज़ से पुष्टि होने पर ही जोड़ी जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "नहाने के लिए बॉडी वॉश जेल रूप में भी मिलते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in body wash and bath gel. The cited wording is “Product Type: Bath Gel” and “herbal body wash”.",
+          "source_url": "https://cowpathy.com/products/ark-shower-gel",
+          "source_title": "Cowpathy — Body wash and bath gel product form, body wash and bath gel",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-03-050",
