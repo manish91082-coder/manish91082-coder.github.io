@@ -826,12 +826,15 @@ function init(){
   S.records=d.records;S.cats=d.categories;S.districts=d.district_directory.map(x=>typeof x==="string"?x:x.district).filter(Boolean).sort((a,b)=>a.localeCompare(b));
   return d;
  }).catch(err=>{S.catalogueError=err;console.error(err);toast("Catalogue data नहीं खुला। नीचे दिए Retry button से फिर कोशिश करें।");return null}).finally(()=>{
-  // The pickup lookup uses its own data and may already contain a PIN or an in-flight check.
-  if(route().path==="/pilot-pickup" && root.querySelector("[data-pilot-pickup]"))return;
+  // These pages can already be in use while catalogue data loads for other routes.
+  const path=route().path;
+  if((path==="/pilot-pickup" && root.querySelector("[data-pilot-pickup]")) ||
+     (path==="/easy" && root.querySelector("[data-easy-mode]")))return;
   render();
  });
  // Render the static navigation and shell immediately; catalogue-dependent content fills after the request resolves.
  render();
+ root.querySelector("#easy-task-title")?.focus();
  return catalogue.then(data=>{
   if(data)document.dispatchEvent(new CustomEvent("gramsetu:catalogue-ready",{detail:{catalogue:data}}));
   return data;

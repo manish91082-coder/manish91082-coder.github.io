@@ -491,6 +491,8 @@ The reload regression holds the catalogue response while the buyer types a Hindi
 
 The source-browser test opens `#/easy` from Setu Market using the keyboard. It covers the four Hindi tasks, focus on each task heading, previous/next, reload, browser Back and return to normal home. Desktop and 320px Chromium verify identical saved-cart data, price and availability labels, and checkout eligibility before and after switching. The same catalogue, Producer application, customer Orders and Help routes serve both entries. Actual-device assistive-technology and Hindi field walkthrough remain open.
 
+On a direct load or reload, the selected Easy Mode task now receives heading focus. If the catalogue is still loading, the buyer can tab to the task link and use it when the background response arrives. Both Chromium widths previously lost link focus at that moment. The regression holds the catalogue response until the link has focus, then verifies keyboard activation of the producer application and focus on the task again after browser Back.
+
 ### Reviewer idle reload on 591073b
 
 The existing staging VERIFIER tab remained signed in on the Vercel branch alias mapped to `591073bd25879312f2f9536c590cc1a7449b16ba`. The settled queue showed the existing SUBMITTED Producer intake after the idle reload at 18:52:00 UTC and two subsequent reloads at 18:52:13 and 18:52:14 UTC on 20 December 2026. The read-only check retained the signed-in session and the existing SUBMITTED state. Natural expiry and recovery remain open.

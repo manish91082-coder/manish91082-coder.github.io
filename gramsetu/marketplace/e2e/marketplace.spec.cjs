@@ -1506,6 +1506,50 @@ test("Easy Mode shows one task and shares the normal catalogue, cart and checkou
   expect(await page.evaluate(() => sessionStorage.getItem("gramsetu.cart-preview.v1"))).toEqual(before);
 });
 
+test.describe("Easy Mode while catalogue loads", () => {
+  test.use({serviceWorkers:"block"});
+
+  test("reloading an Easy Mode task keeps the keyboard on that task while the catalogue arrives", async ({page}) => {
+    await page.goto("./#/easy?task=sell",{waitUntil:"networkidle"});
+    let requested;
+    let release;
+    const pending = new Promise(resolve=>{requested=resolve;});
+    const proceed = new Promise(resolve=>{release=resolve;});
+    await page.route("**/catalogue-v0.5.json",async route=>{
+      requested();
+      await proceed;
+      await route.continue();
+    });
+    await page.reload({waitUntil:"domcontentloaded"});
+    await pending;
+    const easy = page.getByRole("region",{name:"अपना सामान बेचो"});
+    const heading = easy.getByRole("heading",{name:"अपना सामान बेचो"});
+    const action = easy.getByRole("link",{name:"यह काम खोलें"});
+    let startsFocused;
+    try {
+      startsFocused = await heading.evaluate(node=>node===document.activeElement);
+      await heading.focus();
+      await page.keyboard.press("Tab");
+      await expect(action).toBeFocused();
+      await page.evaluate(()=>{
+        document.addEventListener("gramsetu:catalogue-ready",()=>{
+          document.documentElement.dataset.testCatalogueReady = "true";
+        },{once:true});
+      });
+    } finally {
+      release();
+    }
+    await expect(page.locator("html")).toHaveAttribute("data-test-catalogue-ready","true");
+    await expect(action).toBeFocused({timeout:1600});
+    expect(startsFocused).toBe(true);
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#\/apply\/producer$/);
+    await page.goBack();
+    await expect(heading).toBeFocused();
+    await expect(action).toHaveAttribute("href","#/apply/producer");
+  });
+});
+
 test("new local discovery stays separate from catalogue and shows only scoped server offers", async ({ page }) => {
   const pin = "456001";
   const browsePath = "#/browse/village-origin";
