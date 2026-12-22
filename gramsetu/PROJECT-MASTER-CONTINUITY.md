@@ -1,5 +1,11 @@
 ## GramSetu v2.2 execution ledger
 
+### City parcel and catalogue batch checkpoint
+
+The isolated protected City candidate remains `b45067caeb18178c83efd836f06d9e6691b8314f` at `gramsetu-marketplace-preview-dhovkatxw-manish91082-1603.vercel.app`. Using this exact origin and its issued synthetic accounts, hosted Auth/Data API tests completed one new two-unit cotton-bag order `f7d97841…`. Independent SQL verified one active two-unit reservation, stock 4 → 2, one ₹75 sandbox capture, one assigned Ujjain counter handover, and a consumed hold. Replays did not duplicate the order, payment or handover, and there were zero refunds or outbound rows. The buyer reopened the receipt after fresh login. A second buyer could not read it or access seller/counter work. The full signed-in browser checkout on that exact protected deployment remains separate and open. Keep the deployment and other aliases protected until that acceptance and the release decision.
+
+The Marketplace image batch adds 12 original, visually and OCR-reviewed SKU concepts. There are now 29 concepts and 66 separate photo previews for 1,196 products. The batch installer validates unchanged and unique per-SKU WebP files and does not grant rights or release eligibility. Exact-current-main V7 preflight `50255975995` remains green. The V31 10-SKU cohort `49988791608` is closed, and GitHub Actions credential metadata access returned 403. No new specialist cohort was dispatched. Keep PR #47 draft, `production_ready=false`, and the overarching Goal active.
+
 ### City tester illustrations and dated catalogue sources
 
 The City home and collection cards include original test illustrations only for the exact seeded cotton bag, clay decoration and woven pack SKU/collection pairs. The isolated tester package allowlists those three local WebP files. It continues to omit the main catalogue's preview images and unrelated test assets. The broader protected catalogue adds seven separately labelled concepts and a source-backed description for the Balaghat Chinnor rice retail reference. Eight affected references now record the date of the official-source check. Catalogue research still leaves vendor, actual pack, stock and sale approval unverified. This is partial work toward #08. The internal AI draft approval workflow remains open.

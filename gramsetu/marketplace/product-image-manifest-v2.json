@@ -35,8 +35,8 @@
   "summary": {
     "total_products": 1196,
     "exact_sku_image_sources": 66,
-    "ai_generated_concepts": 17,
-    "image_pending": 1113,
+    "ai_generated_concepts": 29,
+    "image_pending": 1101,
     "unique_exact_source_paths": 66,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
@@ -25788,9 +25788,25 @@
           "evidence_type": "OFFICIAL_STATE_SOURCE"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0028-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0028-concept.webp",
+        "source_product_id": "MP-0028",
+        "sha256": "3ea9544c1699ef8a7a375b2a4d6553e941bc6f03d1fde2c67ef8e0f0ced566b2",
+        "mime_type": "image/webp",
+        "byte_size": 23718,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "साबुत लहसुन और छिली कलियों का उदाहरण · किस्म, गाँव या खेप की पुष्टि अलग",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -25821,9 +25837,25 @@
           "evidence_type": "OFFICIAL_STATE_SOURCE"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0029-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0029-concept.webp",
+        "source_product_id": "MP-0029",
+        "sha256": "826736cd0aec3bdd8ae0089f83fa20525bc9d45c26f994a0c5b007b5685abe16",
+        "mime_type": "image/webp",
+        "byte_size": 31048,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "साबुत सरसों के बीज का उदाहरण · तेल, किस्म या खेप का प्रमाण नहीं",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -25860,9 +25892,25 @@
           "evidence_type": "OFFICIAL_DISTRICT_SOURCE"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0031-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0031-concept.webp",
+        "source_product_id": "MP-0031",
+        "sha256": "02816213accb56821781d57b8675fcf9061a9126f61920ae0882290a674bdfde",
+        "mime_type": "image/webp",
+        "byte_size": 24510,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "पीली छिली तूर दाल का उदाहरण · किस्म, गाडरवारा मूल या पैक का प्रमाण नहीं",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -25893,9 +25941,25 @@
           "evidence_type": "OFFICIAL_STATE_SOURCE"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0032-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0032-concept.webp",
+        "source_product_id": "MP-0032",
+        "sha256": "64fe7ae59372056916d5086965c3ed2bb51b44d77e367a971eacaba52bebcb7b",
+        "mime_type": "image/webp",
+        "byte_size": 42936,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "सूखे साबुत धनिये का उदाहरण · खेत, विक्रेता या खेप का प्रमाण नहीं",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -25926,9 +25990,25 @@
           "evidence_type": "OFFICIAL_STATE_SOURCE"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0033-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0033-concept.webp",
+        "source_product_id": "MP-0033",
+        "sha256": "cd196c1e340562b93838ddcd9b6418688d2943b506286d81a4ad41273665e392",
+        "mime_type": "image/webp",
+        "byte_size": 37972,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "ताज़ी अदरक की गाँठ का उदाहरण · बिक्री का रूप और स्रोत अलग से जाँचें",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -25959,9 +26039,25 @@
           "evidence_type": "OFFICIAL_STATE_SOURCE"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0034-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0034-concept.webp",
+        "source_product_id": "MP-0034",
+        "sha256": "6330a7b4e43c55814e7075009a163eb0be94a727122c1e77e2d1351923e49a3d",
+        "mime_type": "image/webp",
+        "byte_size": 18084,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "साबुत आँवले का उदाहरण · आकार, स्थानीय मूल या खेप का प्रमाण नहीं",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -25992,9 +26088,25 @@
           "evidence_type": "OFFICIAL_STATE_SOURCE"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0035-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0035-concept.webp",
+        "source_product_id": "MP-0035",
+        "sha256": "58485c9e5028a012282c11b0cef307b97f6e1e744fe425b7e0826cfba222a0e2",
+        "mime_type": "image/webp",
+        "byte_size": 24710,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "साबुत लंबे दाने वाले चावल का उदाहरण · बासमती किस्म, पैक या स्रोत का प्रमाण नहीं",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -26025,9 +26137,25 @@
           "evidence_type": "OFFICIAL_STATE_SOURCE"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0036-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0036-concept.webp",
+        "source_product_id": "MP-0036",
+        "sha256": "1369006d64a5c330af43619ef3fbe64949ea714e21400a77c2129da86ede36c6",
+        "mime_type": "image/webp",
+        "byte_size": 38726,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "साबुत और कटा संतरा · किस्म, जिला या खेप का प्रमाण नहीं",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -26163,9 +26291,25 @@
           "evidence_type": "OFFICIAL_STATE_SOURCE"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0040-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0040-concept.webp",
+        "source_product_id": "MP-0040",
+        "sha256": "494af1a2c7307af5f228bf76395072c393d2267699bf128258d3497c2e13b778",
+        "mime_type": "image/webp",
+        "byte_size": 36280,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "साबुत और कटा टमाटर · किस्म, खेत या खेप का प्रमाण नहीं",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -26248,9 +26392,25 @@
           "evidence_type": "OFFICIAL_DISTRICT_SOURCE"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0042-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0042-concept.webp",
+        "source_product_id": "MP-0042",
+        "sha256": "4aa37edf747d1d146e004067cfa4f888381726595e06f7e79f70f78dca9a0c78",
+        "mime_type": "image/webp",
+        "byte_size": 46840,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "साबुत और खुला सीताफल · छपारा मूल, किस्म या खेप की पुष्टि अलग",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -26331,9 +26491,25 @@
           "evidence_type": "OFFICIAL_STATE_SOURCE"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0044-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0044-concept.webp",
+        "source_product_id": "MP-0044",
+        "sha256": "6e94f6ba965cc632f4b5ebb9dc3295976e97117e3e247502bdc80cea4cc1fd7d",
+        "mime_type": "image/webp",
+        "byte_size": 41500,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "साबुत और कटा लाल प्याज़ · किस्म, जिला या खेप का प्रमाण नहीं",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -26364,9 +26540,25 @@
           "evidence_type": "OFFICIAL_STATE_SOURCE"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0045-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0045-concept.webp",
+        "source_product_id": "MP-0045",
+        "sha256": "67bb5db916b63062d41d436f75cf7b32374b06bfdf2f8c6749ef64ee3dabbfdf",
+        "mime_type": "image/webp",
+        "byte_size": 35470,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "साबुत और कटा अमरूद · किस्म, पकने की अवस्था और उत्पत्ति की पुष्टि अलग",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
