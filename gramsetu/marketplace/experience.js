@@ -3302,6 +3302,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     document.querySelector("[data-gaon-collective-quotes]")?.remove();
     document.querySelector("[data-gs-gaon-lifecycle-fixture]")?.remove();
     document.querySelector("[data-gs-pickup-operations]")?.remove();
+    document.querySelector("[data-gs-cod-shift]")?.remove();
     document.querySelector("[data-gs-pickup-finance]")?.remove();
     document.querySelector("[data-gs-franchise-return-work]")?.remove();
     document.querySelector("[data-gs-franchise-orders-fixture]")?.remove();

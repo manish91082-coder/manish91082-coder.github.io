@@ -514,6 +514,10 @@ On the existing Hindi Partner Tasks route, an assigned delivery operator preview
 
 The restored PostgreSQL/PostgREST and mobile Chromium run verified a ₹48.00 expected total, ₹37.00 recorded receipts and ₹38.50 counted, with a ₹9.50 shortfall against expected receipts. Two concurrent exact requests saved one close, the browser recovered the reference after losing the response, and Finance recovered the same facts after reload. Altered replay, overlapping close, unassigned membership and suspended organisation were denied. The underlying receipt snapshot was unchanged.
 
+### COD shift details on a shared browser
+
+Rule #06 desktop and mobile-emulated Chromium checks reproduced the previous operator’s totals and unsaved count staying visible after an account switch on Partner Tasks. The workspace now drops that panel on session change so its amounts, notes, confirmation and lookup values start empty. A delayed closed-shift read from the old Finance account cannot repaint the new panel. The synthetic route checks make no shift close or receipt writes. Hosted role acceptance and physical shared-device acceptance remain open.
+
 ### Protected reviewer acceptance on 6efca49
 
 On 20 December 2026 UTC, the live staging queue showed the existing SUBMITTED entry on direct open and on both subsequent reloads in the same Cloud Chrome profile. Vercel's branch alias was matched to the exact deployment before and after the check. Neon Auth trusted domains and Data API CORS both allowed the alias. No review decision was made. Browser token expiry and recovery after expiry still need evidence, and the intermittent AUTH_REQUIRED history stays open. [Protected deployment](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/EQR2GzgZqRLxuvqyVbFjdT3n19zr)

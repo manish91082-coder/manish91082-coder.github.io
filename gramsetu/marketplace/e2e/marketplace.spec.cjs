@@ -8639,6 +8639,96 @@ test("city return workspace scopes the seller reason and recovers an exact count
   await expect(panel.getByText(row.return_id, { exact: true })).toHaveCount(0);
 });
 
+test("COD shift details and drafts clear when a different user opens the same workspace", async ({page,baseURL}) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL),"Synthetic COD shifts are loopback-only");
+  const partner = "bb1b2551-6831-49df-8fd2-a1f748206612";
+  const shift = "bb2b2551-6831-49df-8fd2-a1f748206612";
+  const first = "bb3b2551-6831-49df-8fd2-a1f748206612";
+  const second = "bb4b2551-6831-49df-8fd2-a1f748206612";
+  const preview = {expected_minor:4800,recorded_minor:3700,receipt_count:2,discrepant_receipts:1};
+  const saved = {...preview,id:shift,partner_id:partner,closed_by:first,starts_at:"2026-12-19T09:00:00Z",
+    ends_at:"2026-12-19T10:00:00Z",counted_minor:3850,difference_minor:-950,review_required:true,
+    reason:"काल्पनिक नकद अंतर का विवरण"};
+  let actor = first;
+  let waitForOldActor = false;
+  let markRead;
+  let releaseRead;
+  const readStarted = new Promise(resolve=>{markRead=resolve;});
+  const pendingRead = new Promise(resolve=>{releaseRead=resolve;});
+  const methods = [];
+  await page.route("**/__cod_shift_fixture__/*",async route=>{
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    const args = route.request().postDataJSON();
+    const requestActor = actor;
+    methods.push(name);
+    if (name === "preview_sandbox_cod_shift") {
+      expect(requestActor).toBe(first);
+      expect(args.p_partner_id).toBe(partner);
+      return route.fulfill({json:preview});
+    }
+    expect(name).toBe("read_sandbox_cod_shift");
+    expect(args.p_shift_id).toBe(shift);
+    if (waitForOldActor && requestActor === first) {
+      markRead();
+      await pendingRead;
+    }
+    return route.fulfill({json:requestActor===first ? saved : null});
+  });
+  const panel = page.locator("[data-gs-cod-shift]");
+  const totals = panel.locator("[data-cod-shift-totals]");
+  const switchUser = async id => {
+    actor = id;
+    await page.evaluate(user=>{
+      window.__gsStagingUserId = user;
+      window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
+    },id);
+  };
+
+  await page.goto("./?gs_cod_shift=fixture#/workspace/partner/tasks",{waitUntil:"networkidle"});
+  const partnerCode = panel.getByLabel("डिलीवरी पार्टनर कोड");
+  await partnerCode.fill(partner);
+  await panel.getByLabel("शिफ्ट शुरू (भारत का समय)").fill("2026-12-19T14:30");
+  await panel.getByLabel("शिफ्ट खत्म (भारत का समय)").fill("2026-12-19T15:30");
+  await panel.getByRole("button",{name:"दर्ज रसीदों का हिसाब देखें"}).press("Enter");
+  await expect(totals).toContainText("₹48.00");
+  await panel.getByLabel("गिना हुआ नकद (₹)").fill("38.50");
+  await panel.getByLabel("अंतर का कारण").fill("काल्पनिक अधूरा मसौदा");
+  await panel.getByRole("checkbox").check();
+  await switchUser(second);
+  await expect(totals).toBeEmpty();
+  await expect(partnerCode).toHaveValue("");
+  await expect(panel.getByLabel("गिना हुआ नकद (₹)")).toHaveValue("");
+  await expect(panel.getByLabel("अंतर का कारण")).toHaveValue("");
+  await expect(panel.locator("[data-cod-shift-close] input[name=confirm]")).not.toBeChecked();
+  await expect(panel.getByRole("button",{name:"शिफ्ट बंद करें"})).toBeHidden();
+
+  actor = first;
+  await page.goto("./?gs_cod_shift=fixture#/workspace/ops/finance",{waitUntil:"networkidle"});
+  const shiftCode = panel.getByLabel("बंद शिफ्ट कोड");
+  const lookup = panel.getByRole("button",{name:"बंद शिफ्ट देखें"});
+  await shiftCode.fill(shift);
+  await lookup.press("Enter");
+  await expect(totals).toContainText(saved.reason);
+  await expect(totals).toContainText("₹38.50");
+  waitForOldActor = true;
+  await lookup.press("Enter");
+  await readStarted;
+  const oldResponse = page.waitForResponse(response=>response.url().endsWith("/read_sandbox_cod_shift"));
+  try {
+    await switchUser(second);
+    await expect(shiftCode).toHaveValue("");
+  } finally {
+    releaseRead();
+  }
+  await (await oldResponse).finished();
+  await expect(totals).toBeEmpty();
+  await shiftCode.fill(shift);
+  await lookup.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("बंद शिफ्ट उपलब्ध नहीं है");
+  await expect(totals).toBeEmpty();
+  expect(methods).toEqual(["preview_sandbox_cod_shift","read_sandbox_cod_shift","read_sandbox_cod_shift","read_sandbox_cod_shift"]);
+});
+
 test("pickup Finance keeps both directions distinct and clears amounts on account change", async ({ page }) => {
   const city = {
     direction: "CITY_FRANCHISE", order_id: "bb1b2551-6831-49df-8fd2-a1f748206612",
