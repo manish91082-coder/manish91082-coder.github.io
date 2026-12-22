@@ -95,7 +95,9 @@ async function openReceipt(page, state, data) {
   const id = (await match.innerText()).trim();
   assert(orderPattern.test(id) && (!state.orderId || state.orderId === id));
   state.orderId = id;
-  const card = orders.locator("[data-order-list] > section").filter({ has: match });
+  const card = orders.locator("[data-order-list] > section").filter({
+    has: page.getByText(id, { exact: true })
+  });
   const control = card.getByRole("button", { name: "परीक्षण रसीद देखें", exact: true });
   const [response] = await Promise.all([waitRpc(page, data, receiptRead), control.click()]);
   assert(response.ok());
