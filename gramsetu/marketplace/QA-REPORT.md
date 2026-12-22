@@ -2482,3 +2482,7 @@ Desktop and mobile-emulated Chromium took the reference cart offline, reloaded i
 ### Rule #108 example image disclosure
 
 Desktop and mobile-emulated Chromium opened the MP-0005 reference, found the written example label outside the image, and activated its detail readout with the keyboard. Mock speech APIs confirmed that the app read exactly the written disclosure with a local Hindi voice and displayed the written fallback when only a remote Hindi voice was available. Reload restored the guidance, an image load error removed its listen control, and the reference remained unavailable for purchase. The same suite covered exact-ID MP-0002 and MP-0005 concepts and the separate unverified allergen and seller-photo states. Physical speech, verified visual variants for sale, and independent rights clearance remain open.
+
+### Kitchen-form examples and the held split-moong photo
+
+Six reviewed AI examples cover LOCAL-0058, LOCAL-0091, MP-0138, MP-0157, OPP-0070 and FRD-021 in the protected catalogue. They are disclosed in Hindi beside the artwork. Visual review, Hindi and English OCR and exact product-route decoding were required for inclusion. They do not establish vendor origin, actual packaging or commercial rights. Ambiguous khopra pattice, corn kees, orange preserve and paired papad/badi depictions were held. The FRD-021 Commons original was independently retrieved and remains held for a visible watermark. The illustrated example is separate artwork.
