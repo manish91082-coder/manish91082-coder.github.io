@@ -35,8 +35,8 @@
   "summary": {
     "total_products": 1196,
     "exact_sku_image_sources": 60,
-    "ai_generated_concepts": 316,
-    "image_pending": 820,
+    "ai_generated_concepts": 321,
+    "image_pending": 815,
     "unique_exact_source_paths": 60,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
@@ -28093,9 +28093,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0022-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0022-concept.webp",
+        "source_product_id": "LOCAL-0022",
+        "sha256": "766b663791099a1cf02668c9acd2ad89100913e134a88298919234169d4e683d",
+        "mime_type": "image/webp",
+        "byte_size": 60276,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "दाल भरी बेड़ई और अलग कटोरी में आलू की सब्ज़ी का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -28531,9 +28547,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0031-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0031-concept.webp",
+        "source_product_id": "LOCAL-0031",
+        "sha256": "07fc043ce0e5c05ebcd97865c690bf5a0184295efbc239a534e4d20f0686dd1d",
+        "mime_type": "image/webp",
+        "byte_size": 87686,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "तिल की पतली गजक के टुकड़ों का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -29146,9 +29178,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0045-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0045-concept.webp",
+        "source_product_id": "LOCAL-0045",
+        "sha256": "390c1b7a587056d9ace223030312420ab1651d7b373b17e70df4047460a9b49c",
+        "mime_type": "image/webp",
+        "byte_size": 64000,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "गोल सिकी हुई बाटी और अलग कटोरी में दाल का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -29498,9 +29546,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0053-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0053-concept.webp",
+        "source_product_id": "LOCAL-0053",
+        "sha256": "e5f39d0c8bd0374dab474bdcab13678a30f3229a6736aa0acbcefc538d463aee",
+        "mime_type": "image/webp",
+        "byte_size": 42860,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "गिलास में ठंडाई और अलग खसखस व गुलाब का परोसने का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -30544,9 +30608,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0077-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0077-concept.webp",
+        "source_product_id": "LOCAL-0077",
+        "sha256": "7b3395109857fc9ed0f18aa6cb9d4c6b5865f933ded303a33fb299e34058b775",
+        "mime_type": "image/webp",
+        "byte_size": 53362,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "पिसे तिल की चटनी का परोसा हुआ रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
