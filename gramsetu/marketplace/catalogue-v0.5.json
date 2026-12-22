@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 618,
-    "description_research_pending_count": 576,
+    "source_backed_description_count": 629,
+    "description_research_pending_count": 565,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 152,
+    "description_evidence_url_count": 160,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -33008,8 +33008,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "फर्श स्वच्छक",
-      "description_hi": "“फर्श स्वच्छक” यह घरेलू सफाई या देखभाल का उत्पाद है। संरचना, उपयोग की सतह, शुद्ध मात्रा, घोलने का अनुपात, प्रयोग-विधि, भंडारण और सुरक्षा निर्देश निर्माता से पुष्टि के बाद दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "फर्श की सामान्य सफाई के लिए फर्श क्लीनर की अलग उत्पाद श्रेणी है। तय वस्तु किस फर्श की सतह के लिए है और किस रूप में आती है, लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Product category list. The cited wording is “Floor Care Products : Floor Cleaners”.",
+          "source_url": "https://www.epa.gov/saferchoice/products",
+          "source_title": "U.S. Environmental Protection Agency — Cleaning product categories, Product category list",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-052",
@@ -33037,8 +33046,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "शौचालय स्वच्छक",
-      "description_hi": "“शौचालय स्वच्छक” यह घरेलू सफाई या देखभाल का उत्पाद है। संरचना, उपयोग की सतह, शुद्ध मात्रा, घोलने का अनुपात, प्रयोग-विधि, भंडारण और सुरक्षा निर्देश निर्माता से पुष्टि के बाद दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "टॉयलेट बाउल साफ करने के लिए अलग घरेलू क्लीनर की श्रेणी दर्ज है। तय वस्तु की सतह और लेबल पर दिया उपयोग देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Product category list. The cited wording is “Toilet Bowl Cleaners”.",
+          "source_url": "https://www.epa.gov/saferchoice/products",
+          "source_title": "U.S. Environmental Protection Agency — Cleaning product categories, Product category list",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-053",
@@ -33066,8 +33084,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "हाथ धोने का द्रव्य",
-      "description_hi": "“हाथ धोने का द्रव्य” यह घरेलू सफाई या देखभाल का उत्पाद है। संरचना, उपयोग की सतह, शुद्ध मात्रा, घोलने का अनुपात, प्रयोग-विधि, भंडारण और सुरक्षा निर्देश निर्माता से पुष्टि के बाद दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "यह हाथ धोने के लिए तरल साबुन का संदर्भ है। तय पैक में तरल साबुन की सामग्री, मात्रा और डिस्पेंसर या रीफिल का रूप देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Product category, liquid hand soap. The cited wording is “Liquid Hand Soap”.",
+          "source_url": "https://www.softsoap.com/en-us/products/hand-soap",
+          "source_title": "Colgate-Palmolive product documentation — Liquid hand soap, Product category, liquid hand soap",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-054",
@@ -33095,8 +33122,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "बर्तन धोने का द्रव्य",
-      "description_hi": "“बर्तन धोने का द्रव्य” यह घरेलू सफाई या देखभाल का उत्पाद है। संरचना, उपयोग की सतह, शुद्ध मात्रा, घोलने का अनुपात, प्रयोग-विधि, भंडारण और सुरक्षा निर्देश निर्माता से पुष्टि के बाद दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "यह हाथ से बर्तन धोने वाले तरल का संदर्भ है। तय पैक की सामग्री, मात्रा और उपयोग देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Dishwashing product category. The cited wording is “WASHING-UP LIQUID”.",
+          "source_url": "https://uk.ecover.com/ecover-products/dishwashing/",
+          "source_title": "Ecover product documentation — Dishwashing liquid, Dishwashing product category",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-055",
@@ -33124,8 +33160,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "लिक्विड डिटर्जेंट",
-      "description_hi": "“लिक्विड डिटर्जेंट” यह घरेलू सफाई या देखभाल का उत्पाद है। संरचना, उपयोग की सतह, शुद्ध मात्रा, घोलने का अनुपात, प्रयोग-विधि, भंडारण और सुरक्षा निर्देश निर्माता से पुष्टि के बाद दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "कपड़ों की धुलाई के लिए डिटर्जेंट का तरल रूप अलग श्रेणी है। तय पैक पर कपड़े या वॉशिंग मशीन का अनुकूल प्रकार, मात्रा और उपयोग देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Liquid laundry detergent category. The cited wording is “Liquid Laundry Detergent”.",
+          "source_url": "https://tide.com/en-us/shop/type/liquid",
+          "source_title": "Procter & Gamble product documentation — Liquid laundry detergent, Liquid laundry detergent category",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-056",
@@ -33153,8 +33198,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "डिटर्जेंट पाउडर",
-      "description_hi": "“डिटर्जेंट पाउडर” यह घरेलू सफाई या देखभाल का उत्पाद है। संरचना, उपयोग की सतह, शुद्ध मात्रा, घोलने का अनुपात, प्रयोग-विधि, भंडारण और सुरक्षा निर्देश निर्माता से पुष्टि के बाद दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "यह कपड़े धोने वाले पाउडर डिटर्जेंट का संदर्भ है। तय पैक की मात्रा और धुलाई की विधि की जानकारी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Powder laundry detergent category. The cited wording is “Powder Laundry Detergent”.",
+          "source_url": "https://tide.com/en-us/shop/type/powder",
+          "source_title": "Procter & Gamble product documentation — Powder laundry detergent, Powder laundry detergent category",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-057",
@@ -33182,8 +33236,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "ग्लास क्लीनर",
-      "description_hi": "“ग्लास क्लीनर” यह घरेलू सफाई या देखभाल का उत्पाद है। संरचना, उपयोग की सतह, शुद्ध मात्रा, घोलने का अनुपात, प्रयोग-विधि, भंडारण और सुरक्षा निर्देश निर्माता से पुष्टि के बाद दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "यह काँच की सफाई के लिए इस्तेमाल होने वाले क्लीनर का संदर्भ है। तय पैक पर काँच की सतह, पैक का रूप और बताए गए उपयोग की जानकारी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Glass-cleaner product category. The cited wording is “Glass Cleaner”.",
+          "source_url": "https://windex.com/en-us/products/glass/original-glass-cleaner",
+          "source_title": "SC Johnson product documentation — Glass cleaner, Glass-cleaner product category",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-058",
@@ -33211,8 +33274,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "किचन क्लीनर",
-      "description_hi": "“किचन क्लीनर” यह घरेलू सफाई या देखभाल का उत्पाद है। संरचना, उपयोग की सतह, शुद्ध मात्रा, घोलने का अनुपात, प्रयोग-विधि, भंडारण और सुरक्षा निर्देश निर्माता से पुष्टि के बाद दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "रसोई और काउंटर की सफाई के लिए घरेलू क्लीनर की अलग श्रेणी है। तय पैक पर लिखी उपयुक्त सतह और उपयोग की जानकारी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Product category list. The cited wording is “Kitchen/Countertop Cleaners”.",
+          "source_url": "https://www.epa.gov/saferchoice/products",
+          "source_title": "U.S. Environmental Protection Agency — Cleaning product categories, Product category list",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-059",
@@ -33240,8 +33312,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "बाथरूम क्लीनर",
-      "description_hi": "“बाथरूम क्लीनर” यह घरेलू सफाई या देखभाल का उत्पाद है। संरचना, उपयोग की सतह, शुद्ध मात्रा, घोलने का अनुपात, प्रयोग-विधि, भंडारण और सुरक्षा निर्देश निर्माता से पुष्टि के बाद दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "बाथरूम की सफाई के क्लीनर में टाइल जैसी सतहों के उत्पादों का उदाहरण मिलता है। तय वस्तु किस बाथरूम सतह के लिए है, लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Household cleaner forms. The cited wording is “Bathroom Cleaners” and “bathroom tile”.",
+          "source_url": "https://mrsmeyers.com/collections/household-cleaners/",
+          "source_title": "SC Johnson product documentation — Kitchen, bathroom and household cleaners, Household cleaner forms",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-060",
@@ -36424,8 +36505,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मल्टीपर्पज क्लीनर",
-      "description_hi": "“मल्टीपर्पज क्लीनर” यह घरेलू सफाई या देखभाल का उत्पाद है। संरचना, उपयोग की सतह, शुद्ध मात्रा, घोलने का अनुपात, प्रयोग-विधि, भंडारण और सुरक्षा निर्देश निर्माता से पुष्टि के बाद दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "एक से अधिक सतहों की सामान्य सफाई के लिए घरेलू क्लीनर की श्रेणी है। तय पैक पर दी गई सतहों की सूची और उत्पाद के रूप की जानकारी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Multi-surface cleaning product category. The cited wording is “Multi-Surface Everyday Cleaner”.",
+          "source_url": "https://mrsmeyers.com/collections/household-cleaners/",
+          "source_title": "SC Johnson product documentation — Kitchen, bathroom and household cleaners, Multi-surface cleaning product category",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0112",
@@ -36453,8 +36543,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "रीफिल पैक घरेलू देखभाल उत्पाद",
-      "description_hi": "“रीफिल पैक घरेलू देखभाल उत्पाद” यह घरेलू सफाई या देखभाल का उत्पाद है। संरचना, उपयोग की सतह, शुद्ध मात्रा, घोलने का अनुपात, प्रयोग-विधि, भंडारण और सुरक्षा निर्देश निर्माता से पुष्टि के बाद दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "घरेलू देखभाल के रीफिल उत्पाद इस्तेमाल किए जाने वाले डिस्पेंसर या कंटेनर को भरने के लिए अलग पैक रूप में आते हैं। तय रीफिल का उत्पाद प्रकार, मात्रा और उपयुक्त कंटेनर देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Refill product category. The cited wording is “Refills & Concentrates” and “refill bottles”.",
+          "source_url": "https://mrsmeyers.com/collections/refills-concentrates",
+          "source_title": "SC Johnson product documentation — Cleaning product refills, Refill product category",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0113",

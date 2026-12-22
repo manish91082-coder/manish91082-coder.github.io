@@ -1,5 +1,9 @@
 ## GramSetu v2.2 execution ledger
 
+### Household catalogue reference sources
+
+Eleven previously pending Hindi descriptions now cite documented household product categories and forms. Catalogue and image manifest checks identified the same eleven SKUs, and Chromium at desktop and mobile widths rendered each exact evidence link. There are 629 source-backed descriptions, 565 awaiting research and two due for review. Actual packaging, use instructions, supplier, efficacy and regulatory claims remain separate evidence.
+
 ### Catalogue food references and rollout readback
 
 Four more SKU-specific AI examples passed visual review, multipass Hindi and English OCR, and display verification on desktop and mobile Chromium. The maize render looked like cooked kernels and the kulfi render could not be reliably distinguished from an unfrozen dairy product. Both remain outside the manifest. The catalogue has 61 staging photos, 195 disclosed AI examples and 940 products without a displayed image. Commercial image approvals remain zero. Twelve additional Hindi catalogue entries cite documented product forms from nine sources. There are 618 source-backed descriptions, 576 awaiting research and two due for review.

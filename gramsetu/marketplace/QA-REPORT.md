@@ -1,3 +1,7 @@
+## Additional household catalogue sources
+
+The catalogue and product image manifest agree on eleven descriptions for general household product categories. Local Chromium at 1365 px and 390 px visited each exact SKU route and verified the displayed evidence link. The disclosed sources support catalogue forms such as ordinary cleaners, soaps and detergents. Product efficacy, certification and commercial facts need separate verification.
+
 ## Four additional disclosed food examples
 
 MP-0084, MP-0107, OPP-0057 and OPP-0025 received visually reviewed 720 × 540 WebPs. Hindi and English OCR found no visible wording or branding. At 1365 px and 390 px, Chromium decoded each image on its corresponding product route and displayed the AI disclosure. The maize and kulfi examples were held for uncertain visual form. These previews support the catalogue reference; actual product photography and commercial rights require separate evidence.
