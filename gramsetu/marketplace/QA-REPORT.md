@@ -2486,3 +2486,7 @@ Desktop and mobile-emulated Chromium opened the MP-0005 reference, found the wri
 ### Kitchen-form examples and the held split-moong photo
 
 Six reviewed AI examples cover LOCAL-0058, LOCAL-0091, MP-0138, MP-0157, OPP-0070 and FRD-021 in the protected catalogue. They are disclosed in Hindi beside the artwork. Visual review, Hindi and English OCR and exact product-route decoding were required for inclusion. They do not establish vendor origin, actual packaging or commercial rights. Ambiguous khopra pattice, corn kees, orange preserve and paired papad/badi depictions were held. The FRD-021 Commons original was independently retrieved and remains held for a visible watermark. The illustrated example is separate artwork.
+
+### Household product form sources
+
+The four exact catalogue pages KBR-02-081, KBR-02-082, KBR-02-083 and KBR-06-021 now show source-backed Hindi form descriptions and their public manufacturer evidence. The independent browser check opened each link at 1365px and 390px. The documented form does not establish material, efficacy, environmental claims, seller registration, lot or packaging approval.
