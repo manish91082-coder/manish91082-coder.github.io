@@ -2502,3 +2502,7 @@ Seven AI-labelled product-form illustrations were reviewed for KBR-01-032, KBR-0
 ### Original grain photo recheck
 
 The Commons originals for the OPP-0007 kodo, OPP-0008 kutki and OPP-0024 moth-bean candidates reopened after the earlier rate limit. Original byte counts, dimensions and published SHA-1 matched. The kodo and kutki files show documented husk-on examples. The moth-bean source is only 400 by 312 pixels and contains two visually distinct piles under one general caption. The existing independent OCR pass flagged repeated tokens on each original, and all three remain on hold. No original was retouched or published. [Kodo original](https://commons.wikimedia.org/wiki/File:A_closeup_of_Varagu_millet_with_husk..JPG) · [Kutki original](https://commons.wikimedia.org/wiki/File:A_closeup_fo_Samai_millet_with_husk.JPG) · [Moth-bean original](https://commons.wikimedia.org/wiki/File:Matki.JPG)
+
+### Household cleaning and toiletry reference forms
+
+Seven catalogue references KBR-03-026, KBR-03-027, KBR-03-028, KBR-03-030, KBR-03-046, KBR-03-047 and KBR-03-049 now show Hindi form descriptions linked to six checked primary sources. All seven product routes exposed the expected evidence at both 390px and 1365px. This verifies the documented product forms. Actual formulas, ingredients, efficacy, certification, lot, vendor and commercial rights remain separate.
