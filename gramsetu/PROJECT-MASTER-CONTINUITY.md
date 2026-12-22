@@ -1,5 +1,9 @@
 ## GramSetu v2.2 execution ledger
 
+### Source archive reconciliation
+
+The CRAFT-0028 photo has been moved to manual hold. Its source binary matches the rejected terracotta miniature, and the SKU specifies wood. This leaves 60 staging photos, 206 AI examples and 930 pending images. No commercial image clearance was recorded.
+
 ### Catalogue pantry forms and rental operator checklist
 
 The two latest catalogue batches verify 39 additional Hindi descriptions and 11 disclosed AI images at exact SKU detail routes. The 1,196-product catalogue now has 668 source-backed descriptions, 526 awaiting research and two pending review. Image coverage is 61 staging photos and 206 disclosed AI examples. Another 929 await a displayed image. Commercial approvals remain zero. The split peas, amla candy, khoya and mangodi examples were held for visual ambiguity.

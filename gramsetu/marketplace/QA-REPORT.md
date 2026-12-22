@@ -1,3 +1,7 @@
+## Archived craft photo source hold
+
+The archived source binary used for CRAFT-0028 has the same SHA-256 as the rejected Indoscraft terracotta house in the retry run. The catalogue specifies a wooden miniature. The image is excluded from the display allowlist and retained in the review history. Chromium verified that the SKU detail requests no display image on first visit or reload at 1365 px and 390 px. Four targeted manifest and offline cache checks passed. The audit matched the 60 investigated staging and archive binaries before this hold. Original-source checks verified [gulab jamun](https://commons.wikimedia.org/wiki/File:Gulab_jamun.jpg), [banana chips](https://commons.wikimedia.org/wiki/File:Banana_Chips_from_India.jpg) and [black mustard](https://commons.wikimedia.org/wiki/File:Mustard_Seeds.JPG) binaries and source licences. The assigned regional origin of each remains unverified. The [Vannella ricotta](https://shop.vannellacheese.com.au/products/ricotta) binary matches the archive and still needs photo-specific permission. Commercial approvals remain zero.
+
 ## Sixteen more craft and food descriptions
 
 Both catalogue files agree on 16 previously pending descriptions. Chromium at 1365 px and 390 px opened the exact SKU detail pages and verified each visible source link. These references document product families. Specific lot, region, materials and ingredients require distinct evidence.

@@ -5,7 +5,6 @@
   "status": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY",
   "approved_product_ids": [
     "CRAFT-0018",
-    "CRAFT-0028",
     "CRAFT-0029",
     "CRAFT-0034",
     "CRAFT-0040",
@@ -106,6 +105,10 @@
     {
       "product_id": "LOCAL-0027",
       "reason": "Original source and visual show dry ready-to-fry papad, not prepared Bhind pani puri."
+    },
+    {
+      "product_id": "CRAFT-0028",
+      "reason": "The archived source binary matches the rejected Indoscraft terracotta house. The SKU specifies a wooden miniature."
     }
   ],
   "gates": {

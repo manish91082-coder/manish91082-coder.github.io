@@ -34,19 +34,19 @@
   },
   "summary": {
     "total_products": 1196,
-    "exact_sku_image_sources": 61,
+    "exact_sku_image_sources": 60,
     "ai_generated_concepts": 206,
-    "image_pending": 929,
-    "unique_exact_source_paths": 61,
+    "image_pending": 930,
+    "unique_exact_source_paths": 60,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
     "generic_category_illustrations_used_on_product_cards": 0,
     "fixed_display_frame": "720x540 / 4:3",
-    "normalized_webp_binaries": 61,
+    "normalized_webp_binaries": 60,
     "exact_sku_source_candidates": 134,
     "normalization_rejected_or_failed": 63,
-    "manually_held_exact_candidates": 10,
-    "staging_preview_images_rights_review_pending": 61,
+    "manually_held_exact_candidates": 11,
+    "staging_preview_images_rights_review_pending": 60,
     "rights_cleared_images": 0,
     "production_eligible_images": 0,
     "publicly_published_images": 0
@@ -1484,9 +1484,22 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "EXACT_SKU_SOURCE",
-      "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
-      "image": {
+      "image_status": "IMAGE_PENDING",
+      "image_kind": "NONE",
+      "image": null,
+      "display": {
+        "width": 720,
+        "height": 540,
+        "aspect_ratio": "4:3",
+        "fit": "contain",
+        "background": "#ffffff"
+      },
+      "evidence": {
+        "catalogue_record_id": "CRAFT-0028",
+        "source_catalogue_sha": "f3999e44a5803a239b875715fd76c9ec878a5993",
+        "source_queue_manifest_sha": "37ba5aab7fb467c2efcf2cd94395961cba147fcc"
+      },
+      "image_candidate": {
         "url": "./product-images/CRAFT-0028.webp",
         "source_product_id": "CRAFT-0028",
         "source_title": "लकड़ी की miniature tribal house",
@@ -1507,18 +1520,8 @@
         "commercial_use_allowed": false,
         "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
       },
-      "display": {
-        "width": 720,
-        "height": 540,
-        "aspect_ratio": "4:3",
-        "fit": "contain",
-        "background": "#ffffff"
-      },
-      "evidence": {
-        "catalogue_record_id": "CRAFT-0028",
-        "source_catalogue_sha": "f3999e44a5803a239b875715fd76c9ec878a5993",
-        "source_queue_manifest_sha": "37ba5aab7fb467c2efcf2cd94395961cba147fcc"
-      }
+      "image_candidate_status": "ALREADY_NORMALIZED_REVIEW_ARTIFACT",
+      "image_review_note": "The archived source binary matches the rejected Indoscraft terracotta house. The SKU specifies a wooden miniature."
     },
     {
       "product_id": "CRAFT-0029",
@@ -42122,7 +42125,7 @@
     "allowlist": "product-image-review-allowlist-v1.json",
     "review_date": "2026-12-22",
     "published_to_feature_branch_only": true,
-    "approved_count": 61,
+    "approved_count": 60,
     "manual_holds": [
       {
         "product_id": "KBR-01-014",
@@ -42163,6 +42166,10 @@
       {
         "product_id": "LOCAL-0027",
         "reason": "Original source and visual show dry ready-to-fry papad, not prepared Bhind pani puri."
+      },
+      {
+        "product_id": "CRAFT-0028",
+        "reason": "The archived source binary matches the rejected Indoscraft terracotta house. The SKU specifies a wooden miniature."
       }
     ],
     "automatic_rejections": 63,
@@ -42172,10 +42179,6 @@
       "CRAFT-0018": {
         "sha256": "90f4069bf5851329d98802d0c957b27efd871259048839c773a0f1b773d520f7",
         "bytes": 24290
-      },
-      "CRAFT-0028": {
-        "sha256": "b8c259f2388454c51259c6d7c03de0b76f232dec1d9cf33d0c81ef1e96973437",
-        "bytes": 14894
       },
       "CRAFT-0029": {
         "sha256": "f9db4a77790274c9557c9dd4ddc5b605bc0b200fb86a0b79c7bdb89edc5e9c2c",
