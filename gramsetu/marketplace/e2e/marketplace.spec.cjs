@@ -7468,12 +7468,21 @@ test("Hindi franchise pickup rechecks changed fees and recovers a submitted orde
   };
   let session = buyer;
   const submits = [];
+  let holdOptions = false;
+  let releaseOptions;
+  const heldOptions = new Promise(resolve => { releaseOptions = resolve; });
+  let markOptionsRequested;
+  const optionsRequested = new Promise(resolve => { markOptionsRequested = resolve; });
   await page.route("**/__franchise_pickup_fixture__/*", async route => {
     const name = new URL(route.request().url()).pathname.split("/").at(-1);
     const body = route.request().postDataJSON();
     if (name === "session") return route.fulfill({ json: { user_id: session } });
     if (name === "list_my_franchise_sandbox_pickup_options") {
       expect(body).toEqual({ p_quantity: 1 });
+      if (holdOptions) {
+        markOptionsRequested();
+        await heldOptions;
+      }
       return route.fulfill({ json: [quote] });
     }
     if (name === "read_my_franchise_sandbox_pickup_quote") {
@@ -7500,12 +7509,28 @@ test("Hindi franchise pickup rechecks changed fees and recovers a submitted orde
   await page.goto("./#/workspace/customer/cart");
   await expect(page.locator("#gs-workspace-experience")).toBeVisible();
   await expect(panel).toHaveCount(0);
-  await page.goto("./?gs_franchise_pickup=fixture#/workspace/customer/cart");
+  await page.goto("./?gs_franchise_pickup=fixture#/workspace/customer/cart",{waitUntil:"networkidle"});
+  const quantityField = panel.getByLabel("कितने चाहिए");
+  const globalSearch = page.getByRole("searchbox",{name:"उत्पाद या जगह खोजें"});
+  holdOptions = true;
+  await expect(quantityField).toBeEnabled();
+  await quantityField.press("Enter");
+  await optionsRequested;
+  try {
+    await globalSearch.focus();
+  } finally {
+    holdOptions = false;
+    releaseOptions();
+  }
+  await expect(panel.getByLabel("सामान, केंद्र और समय")).toBeEnabled();
+  await expect(globalSearch).toBeFocused();
   const choose = async () => {
     const quantity = panel.getByLabel("कितने चाहिए");
     await expect(quantity).toBeEnabled();
     await quantity.press("Enter");
-    await panel.getByLabel("सामान, केंद्र और समय").selectOption("0");
+    const option = panel.getByLabel("सामान, केंद्र और समय");
+    await expect(option).toBeFocused({timeout:1500});
+    await option.selectOption("0");
     const review = panel.getByRole("button", { name: "पूरी रकम देखें" });
     await expect(review).toBeEnabled();
     await review.press("Enter");
@@ -7516,11 +7541,15 @@ test("Hindi franchise pickup rechecks changed fees and recovers a submitted orde
   const confirmation = panel.getByRole("checkbox");
   await choose();
   await expect(panel.getByText("₹27.00", { exact: true })).toBeVisible();
+  const audit = await new AxeBuilder({page}).include("[data-gs-franchise-pickup-fixture]")
+    .withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+  expect(audit.violations.map(({id}) => id)).toEqual([]);
   await submit.press("Enter");
   expect(submits).toHaveLength(0);
   await confirmation.press("Space");
   await submit.press("Enter");
   await expect(panel.getByRole("status")).toContainText("उपलब्धता बदल गई है।");
+  await expect(panel.getByLabel("कितने चाहिए")).toBeFocused();
 
   await choose();
   await expect(panel.getByText("₹28.00", { exact: true })).toBeVisible();

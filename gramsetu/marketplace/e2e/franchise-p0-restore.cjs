@@ -634,6 +634,7 @@ async function run(context) {
     await expect(panel.getByRole("status")).toContainText("पंजीकरण दर्ज हुआ");
     await expect(panel.getByLabel("स्वीकृत परीक्षण लिस्टिंग का कोड")).toHaveValue(fixture.variant);
     await expect(panel.getByLabel("कितने चाहिए")).toHaveValue("2");
+    await expect(panel.getByLabel("कितने चाहिए")).toBeFocused();
     await buyer.getByRole("navigation",{name:"मुख्य काम",exact:true}).getByRole("link",{name:"शुरुआत"}).click();
     await seed.getByRole("button",{name:"थैले में जोड़ें"}).click();
     await choicePack.selectOption(fixture.handoff);
@@ -646,6 +647,7 @@ async function run(context) {
     await panel.getByRole("button",{name:"केंद्र और समय देखें"}).press("Enter");
     const option = panel.getByLabel("सामान, केंद्र और समय");
     await expect(option.locator("option").nth(1)).toBeAttached();
+    await expect(option).toBeFocused();
     await option.selectOption({index:fixture.slotIndex+1});
     await panel.getByRole("button",{name:"पूरी रकम देखें"}).press("Enter");
     const review = panel.locator("[data-review]");

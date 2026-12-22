@@ -149,16 +149,21 @@ export function mountFranchisePickupFixture(panel) {
   async function run(task) {
     if (pending || !panel.isConnected) return;
     pending = true;
+    const startingFocus = document.activeElement;
+    let nextFocus;
     const fields = [...panel.querySelectorAll("button,input,select")];
     fields.forEach(field => { field.disabled = true; });
     try {
-      const message = await task();
+      const message = await task(target => { nextFocus = target; });
       if (panel.isConnected) status.textContent = message;
     } catch {
       if (panel.isConnected) status.textContent = "जवाब नहीं मिला। फिर कोशिश करें।";
     } finally {
       pending = false;
       fields.forEach(field => { field.disabled = false; });
+      if (nextFocus?.isConnected && (document.activeElement === document.body || document.activeElement === startingFocus)) {
+        nextFocus.focus();
+      }
     }
   }
 
@@ -176,7 +181,7 @@ export function mountFranchisePickupFixture(panel) {
     const count = quantity.elements.quantity.valueAsNumber;
     const code = quantity.elements.handoff.value.trim().toLowerCase();
     if (!Number.isInteger(count) || count < 1) return;
-    run(async () => {
+    run(async focusAfter => {
       clearOptions();
       if ((p0 || code) && !uuid.test(code)) return hosted ? "कैटलॉग से परीक्षण सामान थैले में रखें।" : "स्वीकृत लिस्टिंग का सही कोड डालें।";
       const choices = code ? await rpc("list_my_reviewed_franchise_pickups",{p_handoff_id:code,p_quantity:count}) :
@@ -192,6 +197,7 @@ export function mountFranchisePickupFixture(panel) {
       choices.forEach((quote, index) => select.add(new Option(
         `${quote.product_name} · ${quote.pickup_site_name} · ${windowText(quote)}`, String(index))));
       options.hidden = false;
+      focusAfter(select);
       return "केंद्र और समय चुनें।";
     });
   });
@@ -249,7 +255,7 @@ export function mountFranchisePickupFixture(panel) {
     event.preventDefault();
     const current = reviewed;
     if (!current || current.offerPreviewActive || !confirm.elements.accepted.checked) return;
-    run(async () => {
+    run(async focusAfter => {
       try {
         const method = p0 ? "submit_my_franchise_p0_pickup" :
           current.handoff ? "submit_my_reviewed_franchise_pickup" : "submit_my_franchise_sandbox_pickup";
@@ -271,6 +277,7 @@ export function mountFranchisePickupFixture(panel) {
         if (!panel.isConnected) return "";
         if (error.code === "55000" || error.status === 409) {
           clearOptions();
+          focusAfter(quantity.elements.quantity);
           return "समय, शुल्क या उपलब्धता बदल गई है। फिर से विकल्प देखकर पुष्टि करें।";
         }
         throw error;
@@ -281,7 +288,7 @@ export function mountFranchisePickupFixture(panel) {
   enrollment.addEventListener("submit", event => {
     event.preventDefault();
     if (!p0 || !buyerUserId || !enrollment.elements.accepted.checked) return;
-    run(async () => {
+    run(async focusAfter => {
       let written;
       try {
         if ((await rpc("session",{fresh:true}))?.user_id !== buyerUserId) return "खाता बदल गया है। दोबारा साइन इन करके खरीदार की स्थिति देखें।";
@@ -305,7 +312,7 @@ export function mountFranchisePickupFixture(panel) {
       savedBuyer = true;
       if (hosted) applyHostedBag();
       else quantity.hidden = false;
-      if (!quantity.hidden) quantity.elements.quantity.focus();
+      if (!quantity.hidden) focusAfter(quantity.elements.quantity);
       return "परीक्षण खरीदार पंजीकरण दर्ज हुआ। खरीदार कार्ड सर्वर पर मिल गया।";
     });
   });
