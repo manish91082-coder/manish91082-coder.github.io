@@ -7773,6 +7773,87 @@ test("Hindi franchise pickup rechecks changed fees and recovers a submitted orde
   await expect(panel.getByText(order, { exact: false })).toHaveCount(0);
 });
 
+test("City unpaid cancellation shows its impact and clears a stale action before retry", async ({page,baseURL}) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Synthetic cancellation is loopback-only");
+  await page.addInitScript(() => {
+    window.cancelSpeech = [];
+    window.cancelVoices = [{lang:"hi-IN",localService:false}];
+    Object.defineProperty(window,"speechSynthesis",{value:{
+      getVoices:() => window.cancelVoices,
+      cancel:() => {},
+      speak:utterance => window.cancelSpeech.push(utterance.text)
+    }});
+    window.SpeechSynthesisUtterance = class {
+      constructor(text) { this.text = text; }
+    };
+  });
+  const buyer = "bb1b2551-6831-49df-8fd2-a1f748206612";
+  const base = {status:"ORDER_CREATED",payment_status:"NOT_STARTED",approval:"PENDING",
+    can_cancel:true,can_start_payment:false,quantity:2,currency:"INR",grand_total:50,
+    pickup_site:"परीक्षण शहर केंद्र",opens_at:"2026-12-19T11:00:00",closes_at:"2026-12-19T11:20:00"};
+  const stale = {...base,order_id:"aa1b2551-6831-49df-8fd2-a1f748206612",product_name:"परीक्षण अनाज"};
+  const available = {...base,order_id:"aa2b2551-6831-49df-8fd2-a1f748206612",product_name:"परीक्षण दाल"};
+  const pending = {...base,order_id:"aa3b2551-6831-49df-8fd2-a1f748206612",product_name:"परीक्षण गुड़",
+    status:"PAYMENT_PENDING",payment_status:"PENDING"};
+  const decisions = [];
+  await page.route("**/__franchise_pickup_fixture__/*",route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    const json = data => route.fulfill({json:data});
+    if (name==="session") return json({user_id:buyer});
+    if (name==="read_my_franchise_p0_buyer") return json({owner_id:buyer,
+      profile_id:"cc1b2551-6831-49df-8fd2-a1f748206612",card_id:"dd1b2551-6831-49df-8fd2-a1f748206612",
+      version:"P0-BUYER-1",accepted_at:"2026-12-19T10:00:00Z"});
+    if (name==="list_my_franchise_p0_orders") return json([stale,available,pending]);
+    expect(name).toBe("decide_franchise_p0_order");
+    const data = route.request().postDataJSON();
+    expect(data.p_decision).toBe("CANCEL");
+    decisions.push(data.p_order_id);
+    if (data.p_order_id===stale.order_id) {
+      Object.assign(stale,{status:"PAYMENT_PENDING",payment_status:"PENDING",can_cancel:false});
+      return route.fulfill({status:409,json:{code:"55000"}});
+    }
+    expect(data.p_order_id).toBe(available.order_id);
+    Object.assign(available,{status:"CANCELLED",can_cancel:false});
+    return json(available.order_id);
+  });
+  await page.goto("./?gs_p0_city=fixture&gs_franchise_pickup=fixture#/workspace/customer/orders",{waitUntil:"networkidle"});
+  const panel = page.locator("[data-gs-franchise-orders-fixture]");
+  const card = id => panel.locator("[data-order-list] > section").filter({has:page.getByText(id,{exact:true})});
+  const staleCard = card(stale.order_id);
+  const currentCard = card(available.order_id);
+  const cancel = item => item.getByRole("button",{name:"परीक्षण ऑर्डर रद्द करें"});
+  const checkbox = panel => panel.getByRole("checkbox",{name:/बिना भुगतान वाला परीक्षण ऑर्डर/});
+  const listen = staleCard.getByRole("button",{name:"रद्द करने की शर्तें सुनें"});
+  await expect(staleCard).toContainText("वापस मिलने वाली रकम ₹0.00",{timeout:1500});
+  await expect(cancel(card(pending.order_id))).toHaveCount(0);
+  await expect(staleCard).toContainText("सभी 2 पैक रद्द होंगे");
+  await listen.focus();
+  await page.keyboard.press("Enter");
+  await expect(staleCard).toContainText("शर्तें ऊपर लिखी हैं");
+  expect(await page.evaluate(() => window.cancelSpeech)).toEqual([]);
+  await page.evaluate(() => window.cancelVoices.push({lang:"hi-IN",localService:true}));
+  await page.keyboard.press("Enter");
+  expect(await page.evaluate(() => window.cancelSpeech)).toEqual([expect.stringContaining("तय पिकअप समय रद्द होगा")]);
+  await expect(checkbox(staleCard)).not.toBeChecked();
+  const audit = await new AxeBuilder({page}).include("[data-order-list] form")
+    .withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+  expect(audit.violations.map(({id}) => id)).toEqual([]);
+  await cancel(staleCard).press("Enter");
+  expect(decisions).toEqual([]);
+  await checkbox(staleCard).check();
+  await cancel(staleCard).press("Enter");
+  await expect(staleCard).toContainText("परीक्षण भुगतान लंबित");
+  await expect(cancel(staleCard)).toHaveCount(0);
+  await expect(checkbox(currentCard)).not.toBeChecked();
+  await checkbox(currentCard).check();
+  await cancel(currentCard).press("Enter");
+  await expect(currentCard).toContainText("ऑर्डर रद्द");
+  expect(decisions).toEqual([stale.order_id,available.order_id]);
+  await page.reload();
+  await expect(currentCard).toContainText("ऑर्डर रद्द");
+  await expect(cancel(currentCard)).toHaveCount(0);
+});
+
 test("city pickup orders recover after reload and stay scoped to the signed-in buyer", async ({ page }) => {
   const buyer = "bb1b2551-6831-49df-8fd2-a1f748206612";
   const otherBuyer = "bb2b2551-6831-49df-8fd2-a1f748206612";

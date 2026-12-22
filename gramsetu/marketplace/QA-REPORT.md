@@ -395,6 +395,10 @@ On 21 December 2026 the shared browser opened the reviewer route on the protecte
 
 The dedicated M6 Data API control plane reports active. An exact request-ID search and a narrowly scoped Neon mail search found no accessible ticket thread. The existing private report still requires a provider-side trace for the recorded authenticated HTTP 500.
 
+### City unpaid order cancellation review
+
+Rule #88's Hindi buyer Orders page now displays and can read the number of packs being cancelled, the released pickup window and the zero refund for a server-eligible unpaid test order. The previous browser flow omitted these confirmation terms. Loopback desktop and mobile-emulated Chromium verified the written fallback, mock local Hindi playback without consent or a cancellation request, renewed eligibility after a stale response, and a separate explicit successful cancellation that remained visible after reload. Paid, split and assisted cancellation and actual-device speech remain open.
+
 ### P0 village-to-city evidence
 
 | Surface | Evidence |

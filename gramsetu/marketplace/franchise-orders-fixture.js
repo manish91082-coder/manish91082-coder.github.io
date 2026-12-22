@@ -1,6 +1,7 @@
 import { areHostedP0ReturnsEnabled, isHostedP0Enabled } from "./backend.js";
 import { callP0PickupRpc, p0PickupEnabled, readP0Buyer } from "./p0-pickup-transport.js";
 import { isSavedP0Buyer, p0BuyerTerms } from "./franchise-pickup-fixture.js";
+import { readWithLocalHindiVoice } from "./local-hindi-speech.js";
 import { mountP0TestDocuments } from "./p0-test-documents.js";
 import { formatPickupWindow, mountPickupCentreReview, mountPickupWindowReview } from "./pickup-window-review.js";
 
@@ -32,6 +33,12 @@ export function mountFranchiseOrdersFixture(panel) {
   const status = panel.querySelector("[role=status]");
   const list = panel.querySelector("[data-order-list]");
   let pending = false;
+  let cancellationSpeechStarted = false;
+
+  function stopCancellationSpeech() {
+    if (cancellationSpeechStarted) window.speechSynthesis?.cancel();
+    cancellationSpeechStarted = false;
+  }
 
   async function showOrders() {
     const method = p0 ? "list_my_franchise_p0_orders" : "list_my_franchise_sandbox_pickup_orders";
@@ -72,7 +79,9 @@ export function mountFranchiseOrdersFixture(panel) {
         card.append(approval);
       }
       if (isHostedP0Enabled() && row.status === "PACKED") addHostedPickupProof(card,row);
-      if (p0 && row.can_cancel === true) addP0Cancellation(card,row);
+      if (p0 && row.can_cancel === true && row.status === "ORDER_CREATED" && row.payment_status === "NOT_STARTED") {
+        addP0Cancellation(card,row);
+      }
       if (["DELIVERED", "RETURN_REQUESTED"].includes(row.status)) {
         if (p0) addP0Receipt(card,row);
         if (returnsEnabled) addReturnReview(card,row);
@@ -113,6 +122,7 @@ export function mountFranchiseOrdersFixture(panel) {
       }
       entries.append(card);
     }
+    stopCancellationSpeech();
     list.replaceChildren(entries);
     if (!rows.length) status.textContent = "इस खाते में कोई परीक्षण ऑर्डर नहीं है।";
   }
@@ -137,12 +147,37 @@ export function mountFranchiseOrdersFixture(panel) {
 
   function addP0Cancellation(card,row) {
     const form = document.createElement("form");
-    form.innerHTML = '<label><input type="checkbox" required> मैं यह बिना भुगतान वाला परीक्षण ऑर्डर रद्द करना चाहता/चाहती हूँ।</label>' +
-      '<button class="gs-action" type="submit">परीक्षण ऑर्डर रद्द करें</button>';
+    form.innerHTML = '<fieldset><legend>रद्द करने पर क्या बदलेगा</legend><p data-cancel-terms></p>' +
+      '<button class="gs-action" type="button" data-cancel-listen>रद्द करने की शर्तें सुनें</button>' +
+      '<p data-cancel-audio aria-live="polite"></p>' +
+      '<label><input type="checkbox" name="accepted" required> मैं यह बिना भुगतान वाला परीक्षण ऑर्डर रद्द करना चाहता/चाहती हूँ।</label>' +
+      '<button class="gs-action" type="submit">परीक्षण ऑर्डर रद्द करें</button></fieldset>';
+    const terms = form.querySelector("[data-cancel-terms]");
+    const audioStatus = form.querySelector("[data-cancel-audio]");
+    terms.textContent = `सभी ${row.quantity} पैक रद्द होंगे। तय पिकअप समय रद्द होगा। वापस मिलने वाली रकम ${money.format(0)} है। भुगतान शुरू नहीं हुआ है।`;
+    form.querySelector("[data-cancel-listen]").addEventListener("click", () => {
+      if (readWithLocalHindiVoice(terms.textContent)) {
+        cancellationSpeechStarted = true;
+        audioStatus.textContent = "";
+      } else {
+        audioStatus.textContent = "इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। रद्द करने की शर्तें ऊपर लिखी हैं।";
+      }
+    });
     form.addEventListener("submit",event => {
       event.preventDefault();
+      if (form.hidden || !form.elements.accepted.checked) return;
+      stopCancellationSpeech();
       run(async () => {
-        const saved = await rpc("decide_franchise_p0_order",{p_order_id:row.order_id,p_decision:"CANCEL"});
+        let saved;
+        try {
+          saved = await rpc("decide_franchise_p0_order",{p_order_id:row.order_id,p_decision:"CANCEL"});
+        } catch (error) {
+          if (error.code!=="55000" && error.status!==409) throw error;
+          if (!panel.isConnected) return "";
+          form.hidden = true;
+          await showOrders();
+          return "ऑर्डर की स्थिति बदल गई है। मौजूदा विकल्प देखें।";
+        }
         if (saved !== row.order_id) throw new Error("Invalid cancellation reference");
         await showOrders();
         return "परीक्षण ऑर्डर रद्द हुआ।";
