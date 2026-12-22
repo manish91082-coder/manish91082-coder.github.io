@@ -1,3 +1,7 @@
+## Eight more reviewed grain and craft forms
+
+OPP-0002, OPP-0003, OPP-0014, OPP-0037, OPP-0072, OPP-0127, OPP-0128 and OPP-0134 passed visual review and multipass Hindi and English OCR. Chromium verified decoding and the AI-example disclosure on the corresponding SKU URL at 1365 px and 390 px. The chhena render remains held because its rounded shapes could be read as finished sweets. The examples document distinct forms without certifying actual origin, maker or reuse rights.
+
 ## Six additional food and craft examples
 
 OPP-0001, OPP-0016, OPP-0063, OPP-0080, OPP-0125 and OPP-0133 passed visual inspection, multipass Hindi and English OCR, and image decoding and disclosure on their exact routes at 1365 px and 390 px. The split dal and moth bean images were held for ambiguous form. The table lamp was held because the available cited example is a pendant lamp. The reviewed AI examples remain separate from authentic photo and commercial rights evidence.
