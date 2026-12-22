@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 709,
-    "description_research_pending_count": 485,
+    "source_backed_description_count": 715,
+    "description_research_pending_count": 479,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 203,
+    "description_evidence_url_count": 205,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -18485,8 +18485,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर हस्तशिल्प सेट",
-      "description_hi": "“गोबर हस्तशिल्प सेट” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "हस्तशिल्प उपहार सेट में शिल्प की वस्तुएँ साथ रखी जाती हैं। पूजा के ऐसे सेट में गोबर के दीये एक उदाहरण हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in craft items in a ritual gift package. The cited wording is “ready-to-gift pooja basket” and “cowdung diyas”.",
+          "source_url": "https://organicmandya.com/products/divine-collection-hamper",
+          "source_title": "Organic Mandya — Pooja gift hamper with cow-dung diyas, craft items in a ritual gift package",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-02-071",
@@ -19920,8 +19929,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर प्रीमियम गिफ्ट हैम्पर",
-      "description_hi": "“गोबर प्रीमियम गिफ्ट हैम्पर” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "इस तरह के उपहार पैक में कई वस्तुएँ साथ रहती हैं। उदाहरण के लिए, किसी पूजा उपहार पैक में गोबर के दीये और दूसरी पूजा सामग्री साथ हो सकती है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in gift hamper with cow-dung craft items. The cited wording is “Gift Hamper | Cowdung Diyas” and “ready-to-gift pooja basket”.",
+          "source_url": "https://organicmandya.com/products/divine-collection-hamper",
+          "source_title": "Organic Mandya — Pooja gift hamper with cow-dung diyas, gift hamper with cow-dung craft items",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-02-118",
@@ -28839,8 +28857,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोमय डेस्क ऑर्गेनाइज़र",
-      "description_hi": "“गोमय डेस्क ऑर्गेनाइज़र” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "इस श्रेणी में मेज़ की छोटी चीज़ें साथ रखने के पात्र आते हैं। गोबर के कागज़ से बनी खुली ट्रे इसका एक उदाहरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in cow-dung paper desktop organizer tray. The cited wording is “Beautiful tray from Gaukriti made from Cow dung paper.” and “use this tray as a office table tray”.",
+          "source_url": "https://gaukriti.com/products/utility-tray",
+          "source_title": "Gaukriti — Cow-dung paper utility tray, cow-dung paper desktop organizer tray",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-06-007",
@@ -29297,8 +29324,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोमय इको गिफ्ट हैम्पर",
-      "description_hi": "“गोमय इको गिफ्ट हैम्पर” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "इस तरह के उपहार पैक में कई वस्तुएँ साथ रहती हैं। उदाहरण के लिए, किसी पूजा उपहार पैक में गोबर के दीये और दूसरी पूजा सामग्री साथ हो सकती है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in gift hamper with cow-dung craft items. The cited wording is “Gift Hamper | Cowdung Diyas” and “ready-to-gift pooja basket”.",
+          "source_url": "https://organicmandya.com/products/divine-collection-hamper",
+          "source_title": "Organic Mandya — Pooja gift hamper with cow-dung diyas, gift hamper with cow-dung craft items",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-06-020",
@@ -29828,8 +29864,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोमय लक्ज़री गिफ्ट हैम्पर",
-      "description_hi": "“गोमय लक्ज़री गिफ्ट हैम्पर” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "इस तरह के उपहार पैक में कई वस्तुएँ साथ रहती हैं। उदाहरण के लिए, किसी पूजा उपहार पैक में गोबर के दीये और दूसरी पूजा सामग्री साथ हो सकती है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in gift hamper with cow-dung craft items. The cited wording is “Gift Hamper | Cowdung Diyas” and “ready-to-gift pooja basket”.",
+          "source_url": "https://organicmandya.com/products/divine-collection-hamper",
+          "source_title": "Organic Mandya — Pooja gift hamper with cow-dung diyas, gift hamper with cow-dung craft items",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-06-038",
@@ -30040,8 +30085,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोमय टेबल ऑर्गेनाइज़र",
-      "description_hi": "“गोमय टेबल ऑर्गेनाइज़र” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "इस श्रेणी में मेज़ की छोटी चीज़ें साथ रखने के पात्र आते हैं। गोबर के कागज़ से बनी खुली ट्रे इसका एक उदाहरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in cow-dung paper desktop organizer tray. The cited wording is “Beautiful tray from Gaukriti made from Cow dung paper.” and “use this tray as a office table tray”.",
+          "source_url": "https://gaukriti.com/products/utility-tray",
+          "source_title": "Gaukriti — Cow-dung paper utility tray, cow-dung paper desktop organizer tray",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-06-045",

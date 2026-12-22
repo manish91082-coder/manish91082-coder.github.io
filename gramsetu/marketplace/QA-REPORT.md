@@ -1,3 +1,7 @@
+## Six grounded craft descriptions
+
+Both catalogue files agree on six newly sourced craft rows. Chromium at 1365 px and 390 px verified the links on the corresponding SKU routes. The references describe a cow-dung paper utility tray and a gift assortment format with craft items. Specific pack contents, maker, material identity and regional details still need independent evidence.
+
 ## Eight additional catalogue form illustrations
 
 OPP-0048, OPP-0049, OPP-0064, OPP-0065, OPP-0062, FRD-016, FRD-061 and CRAFT-0044 passed visual review, multipass Hindi and English OCR, and exact SKU image decoding and disclosure in Chromium at 1365 px and 390 px. The onion render remains held because its slices could be read as freshly cut rather than dried. Examples support the pictured product forms, independently of lot identity, maker and commercial permissions.
