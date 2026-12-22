@@ -35,8 +35,8 @@
   "summary": {
     "total_products": 1196,
     "exact_sku_image_sources": 66,
-    "ai_generated_concepts": 444,
-    "image_pending": 686,
+    "ai_generated_concepts": 451,
+    "image_pending": 679,
     "unique_exact_source_paths": 66,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
@@ -12933,9 +12933,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-015-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-015-concept.webp",
+        "source_product_id": "KBR-02-015",
+        "sha256": "6d2dfacedb386645e6c9b8bf13d1818030eb30d8442cc696c2d870c88e513faa",
+        "mime_type": "image/webp",
+        "byte_size": 30556,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "पौध रखने के लिए छोटे खुले बीज कपों का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -13543,9 +13559,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-032-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-032-concept.webp",
+        "source_product_id": "KBR-02-032",
+        "sha256": "02bb3825cd267763b2472e0f4cc1d3f194f04f8fd813675cea97907fb87fa08f",
+        "mime_type": "image/webp",
+        "byte_size": 32926,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "नीचे तश्तरी वाले गोल पौध गमले का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -13627,9 +13659,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-034-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-034-concept.webp",
+        "source_product_id": "KBR-02-034",
+        "sha256": "c85d862bb83871e6d521ba3e47383aeaa44e0b5a98c6969f329dbf0d11e2cc4b",
+        "mime_type": "image/webp",
+        "byte_size": 44402,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "अंदर बीज लिए छोटी गोलियों का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -14473,9 +14521,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-057-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-057-concept.webp",
+        "source_product_id": "KBR-02-057",
+        "sha256": "3ec7d1ba88a6475d8d8f7bd1dc0614884982cbfb8f9385549f6f72f9ef56010c",
+        "mime_type": "image/webp",
+        "byte_size": 42444,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "ग्रो बैग के अंदर भरे जाने वाले मिश्रण का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -14643,9 +14707,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-062-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-062-concept.webp",
+        "source_product_id": "KBR-02-062",
+        "sha256": "47dbba665254d9630bac5b45f6fa2e957ab031ddd5c93441f376393f14d63f85",
+        "mime_type": "image/webp",
+        "byte_size": 35704,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "मेज़ की छोटी वस्तुओं के लिए अलग खानों वाले पात्र का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -16313,9 +16393,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-105-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-105-concept.webp",
+        "source_product_id": "KBR-02-105",
+        "sha256": "a5097c92183dc4cbd34c33960c57346f291954ca22f3c3e6fefa866b1a62c1fc",
+        "mime_type": "image/webp",
+        "byte_size": 62094,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "सपाट मिश्रित सामग्री के बोर्ड और उनके किनारों का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -16697,9 +16793,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-117-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-117-concept.webp",
+        "source_product_id": "KBR-02-117",
+        "sha256": "52ecfa52b22de2933337ea783981b3b6bb71e0a512992c4fbbefec29914d2885",
+        "mime_type": "image/webp",
+        "byte_size": 53130,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "अलग वस्तुओं को साथ रखने वाली उपहार टोकरी का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
