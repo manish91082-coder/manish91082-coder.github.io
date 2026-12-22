@@ -2544,3 +2544,11 @@ Nine separate AI examples show the SKU-specific form for a book stand, bookmark,
 ### Energy and slurry description evidence
 
 Nine category references KBR-04-001 through KBR-04-007 and OPP-0101/0102 now display Hindi descriptions with IEA, EPA or GOBARdhan evidence. Direct source links were verified at both 390px and 1365px. The descriptions distinguish product or service types. They do not establish actual supplier capacity, grade, permits, commercial terms or safety approvals.
+
+### Authentic craft photo recheck
+
+The original files for the MP-0246 Chanderi sari and CRAFT-0033 Dhokra references matched the published byte counts and SHA-1 values. The sari is documented as a Pranpur photograph, but repeated OCR readings triggered the current quality gate. The Dhokra alternative depicts a deity panel and does not match the animal figurine. Both originals remain held and unretouched. [Chanderi source](https://commons.wikimedia.org/wiki/File:Chanderi_Silk_Sari_outside_a_village_home_in_Pranpur._(7045778685).jpg) · [Dhokra source](https://commons.wikimedia.org/wiki/File:Dhokra.jpg)
+
+### Protected City receipt precondition
+
+The read-only City receipt runner now reports only the names of missing or blank fields already required by the protected QA environment, before requesting identity or starting the browser. Three offline subprocess tests cover missing, blank and invalid values and reject network or browser startup on those paths. The local exact-package fixture recheck verified the owner's existing receipt twice and an unrelated buyer's denied result without commerce actions. The protected runner environment and native hosted receipt and checkout proof are still pending.
