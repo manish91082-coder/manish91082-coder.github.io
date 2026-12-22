@@ -715,6 +715,110 @@ test("global voice search starts only with on-device Hindi and discards the prev
   await expect(page.locator('.product-card a[href="#/product/MP-0002"]').first()).toBeVisible();
 });
 
+test("private pickup ratings use on-device Hindi as an editable draft and discard speech on account change",
+  async ({ page, baseURL }) => {
+    test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Ratings fixture is loopback-only");
+    const order = "00000000-0000-4000-8000-000000000054";
+    const line = "10000000-0000-4000-8000-000000000054";
+    const site = "20000000-0000-4000-8000-000000000054";
+    let owner = true;
+    const submitted = [];
+    await page.route("**/__franchise_pickup_fixture__/*", route => {
+      const name = new URL(route.request().url()).pathname.split("/").pop();
+      if (name === "read_my_verified_pickup_rating_panel") {
+        expect(route.request().postDataJSON()).toEqual({p_order_id:order});
+        return route.fulfill({json: owner ? {
+          order_id: order,
+          targets: [{order_line_id:line,product_name:"परीक्षण सामान",pickup_location_id:site,pickup_name:"परीक्षण केंद्र"}],
+          ratings: submitted.map(args => ({aspect:args.p_aspect,order_line_id:line,score:args.p_score,confirmed_text:args.p_text}))
+        } : null});
+      }
+      expect(name).toBe("record_my_verified_pickup_rating");
+      expect(owner).toBe(true);
+      submitted.push(route.request().postDataJSON());
+      return route.fulfill({json:"30000000-0000-4000-8000-000000000054"});
+    });
+    await page.addInitScript(() => {
+      window.ratingVoiceStarts = [];
+      window.SpeechRecognition = class {
+        static async available(options) {
+          window.ratingVoiceOptions = options;
+          return window.ratingVoicePack === true ? "available" : "downloadable";
+        }
+        get processLocally() { return this.local; }
+        set processLocally(value) { this.local = value; }
+        start() { window.ratingVoiceStarts.push(this); }
+        abort() { this.aborted = true; }
+      };
+    });
+    await page.goto("./?gs_pickup_ratings=fixture#/workspace/customer/orders");
+    const panel = page.getByRole("region",{name:"पिकअप पर निजी राय"});
+    const idField = panel.getByLabel("परीक्षण ऑर्डर कोड");
+    const lookup = panel.getByRole("button",{name:"राय देने के विकल्प देखें"});
+    await idField.fill(order);
+    await lookup.press("Enter");
+    const product = panel.getByRole("group",{name:/^सामान ·/});
+    const mic = product.getByRole("button",{name:"हिंदी में बोलकर लिखें"});
+    const review = product.getByLabel("लिखित राय (वैकल्पिक)");
+    const confirm = product.getByRole("checkbox");
+    const status = panel.getByRole("status");
+    const save = product.getByRole("button",{name:"निजी राय दर्ज करें"});
+    await product.getByLabel("अंक").selectOption("1");
+    await review.fill("मेरा लिखा पाठ");
+    await mic.click();
+    await expect(status).toContainText("ऑफ़लाइन हिंदी पहचान उपलब्ध नहीं है");
+    await expect(review).toBeFocused();
+    await expect(review).toHaveValue("मेरा लिखा पाठ");
+    expect(await page.evaluate(() => window.ratingVoiceStarts.length)).toBe(0);
+    expect(await page.evaluate(() => window.ratingVoiceOptions)).toEqual({langs:["hi-IN"],processLocally:true});
+
+    await page.evaluate(() => { window.ratingVoicePack = true; });
+    await confirm.check();
+    await mic.click();
+    await expect.poll(() => page.evaluate(() => window.ratingVoiceStarts.map(item => [item.lang,item.processLocally])))
+      .toEqual([["hi-IN",true]]);
+    await page.evaluate(() => {
+      const capture = window.ratingVoiceStarts[0];
+      capture.onresult({resultIndex:0,results:[{0:{transcript:"कुछ अधूरा"},isFinal:false}]});
+    });
+    await expect(review).toHaveValue("मेरा लिखा पाठ");
+    await page.evaluate(() => {
+      const capture = window.ratingVoiceStarts[0];
+      capture.onresult({resultIndex:0,results:[{0:{transcript:"बोली गई राय"},isFinal:true}]});
+      capture.onend();
+    });
+    await expect(review).toHaveValue("मेरा लिखा पाठ बोली गई राय");
+    await expect(confirm).not.toBeChecked();
+    await expect(status).toContainText("मसौदे में जुड़ी");
+    expect(submitted).toHaveLength(0);
+    await save.press("Enter");
+    await expect(status).toContainText("पुष्टि करें");
+    expect(submitted).toHaveLength(0);
+    await confirm.check();
+    await save.press("Enter");
+    await expect(panel).toContainText("1/5 · मेरा लिखा पाठ बोली गई राय");
+    expect(submitted).toEqual([{
+      p_order_line_id: line, p_aspect:"PRODUCT", p_score:1,
+      p_text:"मेरा लिखा पाठ बोली गई राय", p_text_confirmed:true
+    }]);
+
+    await panel.getByRole("group",{name:/^केंद्र की सेवा ·/}).getByRole("button",{name:"हिंदी में बोलकर लिखें"}).click();
+    await expect.poll(() => page.evaluate(() => window.ratingVoiceStarts.length)).toBe(2);
+    owner = false;
+    await page.evaluate(() => {
+      window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
+      window.ratingVoiceStarts[1].onresult({resultIndex:0,results:[{0:{transcript:"पुराने खाते की निजी राय"},isFinal:true}]});
+    });
+    expect(await page.evaluate(() => window.ratingVoiceStarts[1].aborted)).toBe(true);
+    await expect(idField).toHaveValue("");
+    await expect(panel).not.toContainText("पुराने खाते की निजी राय");
+    await expect(panel).not.toContainText("मेरा लिखा पाठ");
+    await idField.fill(order);
+    await lookup.press("Enter");
+    await expect(status).toContainText("इस खाते में राय देने के लिए पूरा पिकअप नहीं मिला।");
+    expect(submitted).toHaveLength(1);
+  });
+
 test("read aloud declines remote and non-Hindi voices and cancels after leaving the page", async ({ page }) => {
   await page.addInitScript(() => {
     window.readRequests = [];

@@ -1,4 +1,5 @@
 import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
+import { createLocalHindiRecognition, localHindiRecognitionAPI } from "./local-hindi-speech.js";
 
 const flag = "gs_pickup_ratings";
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
@@ -29,8 +30,10 @@ export function mountPickupRatingsFixture(panel) {
   const status = panel.querySelector("[role=status]");
   let current;
   let generation = 0;
+  let voiceCapture;
 
   function clear() {
+    cancelVoiceInput();
     current = null;
     selection.hidden = true;
     select.replaceChildren();
@@ -38,6 +41,7 @@ export function mountPickupRatingsFixture(panel) {
   }
 
   function renderForms() {
+    cancelVoiceInput();
     const target = current?.targets.find(item => item.order_line_id === select.value);
     forms.replaceChildren();
     if (!target) return;
@@ -53,6 +57,7 @@ export function mountPickupRatingsFixture(panel) {
           ${[1, 2, 3, 4, 5].map(value => `<option value="${value}">${value}</option>`).join("")}
         </select></label>
         <label>लिखित राय (वैकल्पिक) <textarea class="gs-field" name="review" maxlength="1000"></textarea></label>
+        <button type="button" class="gs-action" data-rating-voice>हिंदी में बोलकर लिखें</button>
         <label><input type="checkbox" name="confirmed"> मैंने यही लिखित राय मंज़ूर की है।</label>
         <button type="submit" class="gs-action primary">निजी राय दर्ज करें</button>
       </fieldset>`;
@@ -66,11 +71,83 @@ export function mountPickupRatingsFixture(panel) {
       }
       legend.textContent = `${label} · ${name}`;
       form.elements.review.addEventListener("input", () => { form.elements.confirmed.checked = false; });
+      const voiceButton = form.querySelector("[data-rating-voice]");
+      voiceButton.addEventListener("click", () => { void dictateReview(form, voiceButton); });
       form.addEventListener("submit", event => {
         event.preventDefault();
         void save(form, target, aspect);
       });
       forms.append(form);
+    }
+  }
+
+  function cancelVoiceInput() {
+    if (!voiceCapture) return;
+    const { button, listeners, recognizer } = voiceCapture;
+    voiceCapture = null;
+    listeners.abort();
+    button.textContent = "हिंदी में बोलकर लिखें";
+    recognizer?.abort();
+  }
+
+  async function dictateReview(form, button) {
+    if (voiceCapture?.button === button) {
+      cancelVoiceInput();
+      status.textContent = "बोलना रद्द हुआ। आप लिखकर राय दे सकते हैं।";
+      return;
+    }
+    cancelVoiceInput();
+    const fallback = "इस डिवाइस पर ऑफ़लाइन हिंदी पहचान उपलब्ध नहीं है। आप लिखकर राय दे सकते हैं।";
+    const Speech = localHindiRecognitionAPI();
+    if (!Speech) {
+      status.textContent = fallback;
+      form.elements.review.focus();
+      return;
+    }
+    const capture = { button, listeners: new AbortController(), recognizer: null };
+    voiceCapture = capture;
+    const isCurrent = () => voiceCapture === capture && form.isConnected;
+    for (const event of ["gramsetu:staging-session-changed", "hashchange", "pagehide"]) {
+      window.addEventListener(event, cancelVoiceInput, { signal: capture.listeners.signal });
+    }
+    button.textContent = "बोलना रद्द करें";
+    status.textContent = "ऑफ़लाइन हिंदी पहचान की उपलब्धता देख रहे हैं।";
+    const finish = message => {
+      if (!isCurrent()) return;
+      cancelVoiceInput();
+      status.textContent = message;
+      form.elements.review.focus();
+    };
+    try {
+      const recognizer = await createLocalHindiRecognition(Speech);
+      if (!isCurrent()) return;
+      if (!recognizer) {
+        finish(fallback);
+        return;
+      }
+      capture.recognizer = recognizer;
+      recognizer.onresult = event => {
+        if (!isCurrent()) return;
+        const result = event.results[event.resultIndex];
+        if (!result?.isFinal) return;
+        const text = result[0]?.transcript?.trim();
+        if (!text) return;
+        const review = form.elements.review;
+        const draft = [review.value.trimEnd(), text].filter(Boolean).join(" ");
+        if (draft.length > review.maxLength) {
+          finish("बोली हुई राय जोड़ने के लिए पहले लिखित मसौदा छोटा करें।");
+          return;
+        }
+        review.value = draft;
+        form.elements.confirmed.checked = false;
+        finish("बोली हुई राय मसौदे में जुड़ी। दर्ज करने से पहले लिखित पाठ की पुष्टि करें।");
+      };
+      recognizer.onerror = () => finish("बोली हुई राय नहीं ली जा सकी। आप लिखकर राय दे सकते हैं।");
+      recognizer.onend = () => finish("बोली हुई राय नहीं मिली। आप लिखकर राय दे सकते हैं।");
+      recognizer.start();
+      status.textContent = "अब बोलें। राय इसी डिवाइस पर लिखी जाएगी।";
+    } catch {
+      finish(fallback);
     }
   }
 
@@ -107,6 +184,11 @@ export function mountPickupRatingsFixture(panel) {
   }
 
   async function save(form, target, aspect) {
+    if (voiceCapture) {
+      status.textContent = "पहले बोलना पूरा करें या रद्द करें और लिखित मसौदा देखें।";
+      voiceCapture.button.focus();
+      return;
+    }
     const text = form.elements.review.value.trim();
     if (text && !form.elements.confirmed.checked) {
       status.textContent = "लिखित राय भेजने से पहले उसी लिखे हुए पाठ की पुष्टि करें।";
@@ -148,5 +230,8 @@ export function mountPickupRatingsFixture(panel) {
     if (uuid.test(order)) void load(order, "", "");
     else status.textContent = "पूरा परीक्षण ऑर्डर कोड दर्ज करें।";
   });
-  select.addEventListener("change", renderForms);
+  select.addEventListener("change", () => {
+    if (voiceCapture) status.textContent = "";
+    renderForms();
+  });
 }
