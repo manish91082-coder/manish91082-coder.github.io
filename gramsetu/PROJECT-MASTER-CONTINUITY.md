@@ -1,5 +1,12 @@
 ## GramSetu v2.2 execution ledger
 
+### Scoped Support resolution review
+
+The assigned Support workflow #105 now requires an explicit review of the original complaint before the status-only resolution request. Confirmation requires an audit event for the same actor, ticket and previous revision, and an authoritative queue read at the new resolved revision. A stale reread does not confirm resolution. The focused restored test has one matching resolution audit and the same customer-visible state after reload. Actual remedial service, compensation, provider action and staffed operation remain outside this evidence.
+
+The catalogue has 863 source-backed Hindi descriptions, 331 awaiting research and two in review. It has 66 credited source staging photos, 451 labelled AI forms and 679 awaiting displayed images. Seven added forms passed visual, OCR and exact-route browser checks. The powder, plate, split-dal and black-gram photos excluded by form or text-review gates remain held. No commercial image approval was granted.
+
+
 ### Pickup PIN hydration and private repair detail
 
 If catalogue data arrived after a user entered a PIN on the standalone pickup page, initialization could replace the form before submit. The delayed-catalogue regression reproduced the cleared Hindi PIN on both Chromium widths. Initialization now leaves the existing pickup form mounted. The normalized lookup still runs once and account changes still clear separate private stock-interest selections.
