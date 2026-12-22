@@ -838,18 +838,41 @@ test("read aloud declines remote and non-Hindi voices and cancels after leaving 
   });
   await openApp(page);
   const read = page.getByRole("button", {name:"पेज पढ़कर सुनाएँ"});
+  const homeRead = page.getByRole("button", {name:"चार काम सुनें"});
   await read.click();
   await expect(page.locator("#toast-region")).toContainText("डिवाइस पर हिंदी में पढ़कर सुनाने की सुविधा उपलब्ध नहीं है");
+  await homeRead.press("Enter");
+  await expect(page.locator("#toast-region")).toContainText("लिखित विवरण के लिए आसान मोड खोलें");
   expect(await page.evaluate(() => window.readRequests)).toEqual([]);
   await page.evaluate(() => { window.readVoices.push({name:"Local Hindi",lang:"hi-IN",localService:true}); });
   await read.click();
   expect(await page.evaluate(() => window.readRequests)).toEqual([
     {name:"Local Hindi",lang:"hi-IN",text:expect.stringContaining("अपने प्रदेश की चीज़ें")}
   ]);
+  const taskGuidance = [
+    "सामान लो। गाँव के उत्पाद और उनके विवरण देखें।",
+    "अपना सामान बेचो। अपना उत्पाद जोड़ने के लिए उत्पादक आवेदन खोलें।",
+    "मेरा ऑर्डर। अपने ऑर्डर और उनकी स्थिति देखें।",
+    "मदद चाहिए। जानें कि मदद और शिकायत का रास्ता कहाँ है।"
+  ];
+  await homeRead.press("Enter");
+  expect(await page.evaluate(() => window.readRequests.at(-1))).toEqual({
+    name:"Local Hindi",lang:"hi-IN",text:taskGuidance.join(" ")
+  });
+  await expect(page.locator(".home-product-discovery .product-card").first()).toBeVisible();
+  await expect(page).toHaveURL(url => url.hash === "" || url.hash === "#/");
   const cancels = await page.evaluate(() => window.readCancels);
-  await page.getByRole("navigation",{name:"मुख्य काम",exact:true}).getByRole("link",{name:"मदद",exact:true}).click();
-  await expect(page).toHaveURL(/#\/help$/);
+  await page.getByRole("link",{name:"आसान मोड खोलें"}).press("Enter");
+  await expect(page).toHaveURL(/#\/easy$/);
   await expect.poll(() => page.evaluate(() => window.readCancels)).toBeGreaterThan(cancels);
+  const easy = page.locator("[data-easy-mode]");
+  for (const [index,text] of taskGuidance.entries()) {
+    const onStep = page.url();
+    await easy.getByRole("button",{name:"इस काम को सुनें"}).press("Enter");
+    expect(await page.evaluate(() => window.readRequests.at(-1))).toEqual({name:"Local Hindi",lang:"hi-IN",text});
+    await expect(page).toHaveURL(onStep);
+    if (index < taskGuidance.length - 1) await easy.getByRole("link",{name:"अगला काम"}).press("Enter");
+  }
 });
 
 test("home task buttons coexist with persistent shortcuts on narrow and desktop layouts", async ({ page }, testInfo) => {

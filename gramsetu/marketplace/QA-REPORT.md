@@ -1,3 +1,9 @@
+## Rule #03 spoken home guidance
+
+The Home control reads the four action names and their descriptions. Easy Mode reads only the current step. The actions, persistent shortcuts and catalogue links retain their normal destinations. The controls only use an on-device Hindi voice. When only a remote Hindi or a local non-Hindi voice is available, the app points to the written text in Easy Mode. Changing routes cancels the previous reading.
+
+Desktop and mobile Chromium test the spoken text with a stubbed speech engine, navigating among all four Easy Mode steps and checking that listening keeps the current route. The normal Home navigation and catalogue click-through are tested on both widths. Physical-device voice checks, first-screen fit on the owner’s target devices and field comprehension remain open.
+
 ## Rule #54 private verified pickup ratings
 
 The [disposable migration](db/proposed/0119_verified_pickup_ratings.sql) accepts separate private scores for a purchased order line and its completed pickup site. The owner-scoped write checks the synthetic order route, consumed stock, recorded handover and captured sandbox payment. It records optional text only after explicit confirmation. Identical submissions return the original reference. Changed submissions cannot overwrite the recorded score or text.

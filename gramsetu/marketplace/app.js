@@ -188,7 +188,9 @@ function easyMode(params){
    <p>काम ${index+1} / ${homeTasks.length}</p>
    <h1 id="easy-task-title" tabindex="-1">${task.label}</h1>
    <p>${task.description}</p>
-   <div class="hero-actions">${nav(task.route,"यह काम खोलें","primary-button")}</div>
+   <div class="hero-actions">${nav(task.route,"यह काम खोलें","primary-button")}
+    <button type="button" class="secondary-button" data-action="read-home-task" data-task="${task.id}">इस काम को सुनें</button>
+   </div>
    <nav class="hero-actions" aria-label="आसान मोड में चलें">
     ${previous?nav(step(previous),"पिछला काम","secondary-button"):nav("","वापस सामान्य होम","secondary-button")}
     ${next?nav(step(next),"अगला काम","secondary-button"):nav("","सामान्य होम पर लौटें","secondary-button")}
@@ -242,7 +244,7 @@ function home(){
  const pilotExit=screenPilot?`<p class="home-screen-pilot"><a href="./#/">स्क्रीन परीक्षण बंद करें</a></p>`:"";
  return `<section class="hero hero-compact"><div class="hero-copy"><span class="hero-kicker">मध्य प्रदेश · अपने लोग · अपनी पहचान</span><h1>अपने प्रदेश की चीज़ें,<br><em>अपने लोगों के नाम।</em></h1><p class="hero-lead">गाँव की उपज, प्रदेश के खास स्वाद और स्थानीय कारीगरी। उत्पाद, स्रोत और जगह की जानकारी एक ही जगह खोजें।</p><nav class="hero-actions home-task-actions" aria-label="होम के बड़े काम">
  ${homeTasks.map(({route,icon,label},index)=>nav(route,`<span aria-hidden="true">${icon}</span> ${label}`,index===0?"primary-button":"secondary-button")).join("")}
- </nav><div class="hero-meta">${easyLink}<span><i>✓</i> स्रोत जानकारी</span><span><i>⌖</i> जगह की पहचान</span><span><i>🎙</i> बोलकर खोजें</span></div>${pilotExit}</div>
+ </nav><div class="hero-meta">${easyLink}<span><i>✓</i> स्रोत जानकारी</span><span><i>⌖</i> जगह की पहचान</span><button type="button" class="hero-easy-link" data-action="read-home-task">चार काम सुनें</button></div>${pilotExit}</div>
  <div class="marketplace-photo-stage" data-gs-home-photo-stage><div class="gs-photo-stage-placeholder"><div class="gs-stage-index"><span>01 / 02 / 03</span><b>MP · INDIA</b></div><div><p>एक प्रदेश · तीन पहचान</p><h3>उपज, स्वाद और शिल्प।</h3><small>सटीक उत्पाद संदर्भ और स्रोत की पारदर्शिता के साथ खोजें।</small></div><div class="gs-stage-loading" aria-hidden="true"><i></i><i></i><i></i></div><small class="gs-stage-footnote">उत्पाद चित्र संग्रह</small></div></div></section>
  <div class="trust-strip"><div class="trust-item"><span class="trust-icon">01</span><span><b>उत्पादक पहचान</b><small>जाँच के बाद ही verified</small></span></div><div class="trust-item"><span class="trust-icon">02</span><span><b>स्थान और उत्पत्ति</b><small>स्रोत व locality अलग-अलग</small></span></div><div class="trust-item"><span class="trust-icon">03</span><span><b>उत्पाद विवरण</b><small>वस्तु, पैक और सामग्री</small></span></div><div class="trust-item"><span class="trust-icon">04</span><span><b>सेवा उपलब्धता</b><small>क्षेत्र की पुष्टि के बाद</small></span></div></div>
  <section class="division-section"><div class="section-inner"><div class="section-head-row"><div><p class="section-kicker">तीन अलग पहचान · एक GramSetu</p><h2 class="section-title">आप क्या ढूँढ रहे हैं?</h2><p class="section-intro">एक साझा catalogue, हर product की सही category, locality और evidence state के साथ।</p></div><a class="secondary-button" href="#/districts">जिला चुनें →</a></div>
@@ -716,6 +718,16 @@ function action(key,el){
  if(key==="voice"){voice();return}
  if(key==="retry-catalogue"){location.reload();return}
  if(key==="close-modal"){$("modal-root").innerHTML="";return}
+ if(key==="read-home-task"){
+  const task=homeTasks.find(entry=>entry.id===el.dataset.task);
+  if(el.dataset.task&&!task)return;
+  const text=(task?[task]:homeTasks).map(entry=>`${entry.label}। ${entry.description}`).join(" ");
+  stopVoiceSearch();
+  if(!readWithLocalHindiVoice(text))toast(task
+   ?"इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। इस काम का विवरण ऊपर लिखा है।"
+   :"इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। लिखित विवरण के लिए आसान मोड खोलें।");
+  return
+ }
  if(key==="read-food-label-status"){
   const message=el.closest("[data-food-label-status]")?.querySelector("[data-food-label-message]")?.textContent;
   if(message&&!readWithLocalHindiVoice(message))toast("इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। एलर्जी की स्थिति ऊपर लिखी है।");
