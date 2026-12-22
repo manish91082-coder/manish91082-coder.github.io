@@ -520,6 +520,12 @@ The [Operations-only candidate review](db/proposed/0075_wholesale_rfq_candidate_
 
 The pinned PostgreSQL and restored PostgREST workflow passed. It exercised unauthorized and dual-role callers, the three-candidate cap, insufficient or invalid stock, wrong district or PIN, expired compliance, shared membership and no new candidates after an invitation exists. Buyer intake also rejected whitespace-only and overlong quality terms and a retry with changed terms. Neither preliminary review nor buyer intake created invitations, quotes, stock holds, orders, payments or outbound events.
 
+### Institutional source research drafts
+
+Rule #71's disposable Operations Orders panel saves a separate research draft with a reserved example URL, observed date, reason and draft state. It renders the URL as text and does not fetch it. Its data model has no contact, invitation, checkout or messaging fields.
+
+Disposable PostgreSQL and PostgREST verified active Operations role, separate operator records, revocation, exact replay, changed retry denial, rejected external URLs and future dates, and unchanged RFQ, invitation, order, stock, payment and outbox counts. Loopback desktop and mobile Chromium checked the mock gateway path, lost-response retry, reload and cleared data after scope denial. Actual institutional research, hosted acceptance and authorized external contact remain open.
+
 ### Buyer RFQ intake
 
 The [buyer intake proposal](db/proposed/0074_wholesale_rfq_buyer_intake.sql) uses the existing Orders workspace, canonical product SKU and MP LGD district reference. A submitted inquiry is recoverable from the buyer's recent requests. The same request ID returns the saved inquiry after a lost response, subject to the current account and membership checks. A changed request with the same ID is rejected. Browser coverage permits exact retry within the same form and uses the saved request list to recover after reload. Six focused Chromium tests passed across desktop and mobile emulation, including account denial, retry, saved-request recovery and offline shell behavior. Seller selection, quality terms, business-level independence and hosted acceptance remain open. The current scope audit has 28 decisions without passing requirement-specific evidence and 89 with related or partial evidence.

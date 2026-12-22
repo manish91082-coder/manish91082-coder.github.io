@@ -1,12 +1,16 @@
 import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
 
 const flag = "gs_wholesale_rfq";
+const researchFlag = "gs_institutional_research";
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const currency = new Intl.NumberFormat("hi-IN", {style:"currency",currency:"INR"});
 const rpc = (name, args) => callFixtureRpc(flag,"__wholesale_rfq_fixture__",name,args);
 
 export function wholesaleRfqFixtureEnabled(role, tab) {
-  return tab === "orders" && ["customer","seller","ops"].includes(role) && fixtureEnabled(flag);
+  return tab === "orders" && (
+    (["customer","seller","ops"].includes(role) && fixtureEnabled(flag)) ||
+    (role === "ops" && fixtureEnabled(researchFlag))
+  );
 }
 
 function quoteDetails(quote) {
@@ -22,7 +26,12 @@ function quoteDetails(quote) {
 export function mountWholesaleRfqFixture(panel, role) {
   if (!wholesaleRfqFixtureEnabled(role,"orders")) return;
   if (role === "ops") {
-    mountWholesaleCandidateReview(panel);
+    if (fixtureEnabled(flag)) mountWholesaleCandidateReview(panel);
+    if (fixtureEnabled(researchFlag)) {
+      const research = document.createElement("section");
+      panel.append(research);
+      mountInstitutionalResearch(research);
+    }
     return;
   }
   const buyer = role === "customer";
@@ -275,6 +284,97 @@ export function mountWholesaleRfqFixture(panel, role) {
     return;
   }
   load().catch(showUnavailable);
+}
+
+function mountInstitutionalResearch(panel) {
+  const reasons = {
+    PROCUREMENT_NOTICE:"सार्वजनिक खरीद सूचना",
+    SECTOR_PROGRAMME:"संस्था का प्रकाशित कार्यक्रम",
+    PUBLISHED_SUPPLY_NEED:"प्रकाशित आपूर्ति आवश्यकता"
+  };
+  const validSource = /^https:\/\/institutions[.]example(\/[a-z0-9-]+)+$/;
+  const researchRpc = (name,args) => callFixtureRpc(researchFlag,"__wholesale_rfq_fixture__",name,args);
+  panel.setAttribute("aria-labelledby","institutional-research-heading");
+  panel.innerHTML = `
+    <h3 id="institutional-research-heading">संस्थागत स्रोत के परीक्षण मसौदे</h3>
+    <p>सिर्फ़ institutions.example के उदाहरण इस्तेमाल करें। यह स्रोत की समीक्षा का मसौदा है।</p>
+    <form hidden>
+      <fieldset>
+        <label>परीक्षण स्रोत URL <input class="gs-field" name="source" type="url"
+          maxlength="240" autocomplete="off" placeholder="https://institutions.example/notices/example" required></label>
+        <label>स्रोत कब देखा <input class="gs-field" name="observed" type="date" required></label>
+        <label>मसौदे की वजह <select class="gs-field" name="reason" required>
+          <option value="">चुनें</option>
+          ${Object.entries(reasons).map(([code,label]) => `<option value="${code}">${label}</option>`).join("")}
+        </select></label>
+        <button class="gs-action primary" type="submit">स्रोत का मसौदा सहेजें</button>
+      </fieldset>
+    </form>
+    <p role="status"></p><ul data-institutional-drafts></ul>`;
+  const form = panel.querySelector("form");
+  const fields = form.querySelector("fieldset");
+  const status = panel.querySelector("[role=status]");
+  const list = panel.querySelector("[data-institutional-drafts]");
+  let pending;
+
+  async function refresh() {
+    const drafts = await researchRpc("list_my_institutional_research_drafts",{});
+    if (!panel.isConnected) return;
+    if (!Array.isArray(drafts) || drafts.length>10 || !drafts.every(draft => uuid.test(draft.id) &&
+        typeof draft.source_url==="string" && draft.source_url.length<=240 && validSource.test(draft.source_url) &&
+        typeof draft.observed_on==="string" && /^\d{4}-\d{2}-\d{2}$/.test(draft.observed_on) &&
+        Object.hasOwn(reasons,draft.reason) && draft.status==="DRAFT")) throw new Error("Invalid institutional drafts");
+    list.replaceChildren(...drafts.map(draft => {
+      const row = document.createElement("li");
+      row.textContent = `समीक्षा का मसौदा · ${draft.source_url} · देखा ${draft.observed_on} · ${reasons[draft.reason]}`;
+      return row;
+    }));
+    form.hidden = false;
+    status.textContent = drafts.length ? "आपके हाल के स्रोत मसौदे।" : "अभी कोई स्रोत मसौदा दर्ज नहीं है।";
+  }
+
+  function showError(error) {
+    if (!panel.isConnected) return;
+    if (error?.status===401 || error?.status===403) {
+      form.reset();
+      form.hidden = true;
+      list.replaceChildren();
+      pending = null;
+      status.textContent = "इस खाते से स्रोत मसौदे नहीं खोल सकते।";
+      return;
+    }
+    status.textContent = "स्रोत मसौदे की पुष्टि नहीं मिली। स्रोत और तारीख जाँचकर फिर कोशिश करें।";
+  }
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (fields.disabled || form.hidden) return;
+    const values = {p_source_url:form.elements.source.value,p_observed_on:form.elements.observed.value,
+      p_reason:form.elements.reason.value};
+    if (!validSource.test(values.p_source_url)) {
+      status.textContent = "institutions.example से शुरू होने वाला परीक्षण स्रोत URL दर्ज करें।";
+      form.elements.source.focus();
+      return;
+    }
+    const fingerprint = JSON.stringify(values);
+    if (pending?.fingerprint!==fingerprint) pending = {fingerprint,id:crypto.randomUUID()};
+    fields.disabled = true;
+    try {
+      const id = await researchRpc("save_my_institutional_research_draft",{p_id:pending.id,...values});
+      if (!panel.isConnected) return;
+      if (id!==pending.id) throw new Error("Invalid institutional draft receipt");
+      await refresh();
+      if (!panel.isConnected) return;
+      form.reset();
+      pending = null;
+      status.textContent = "स्रोत का परीक्षण मसौदा सहेजा गया।";
+    } catch (error) {
+      showError(error);
+    } finally {
+      fields.disabled = false;
+    }
+  });
+  refresh().catch(showError);
 }
 
 function mountWholesaleCandidateReview(panel) {

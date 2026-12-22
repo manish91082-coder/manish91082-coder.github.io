@@ -3645,6 +3645,43 @@ def exercise_franchise_centre_replacement(db, rpc, secret, fixture):
     print("PASS: restored PostgREST cross-centre booking checks consent, fresh terms, late rollback, concurrent replay, payment race and superseded-order exclusion")
 
 
+def exercise_institutional_research_drafts(db, rpc, read, secret):
+    operator, other_operator, buyer = (uuid4() for _ in range(3))
+    db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s),(%s)', (operator, other_operator, buyer))
+    db.execute("""INSERT INTO marketplace.platform_roles(user_id,platform_role)
+                  VALUES (%s,'OPERATIONS_ADMIN'),(%s,'OPERATIONS_ADMIN')""", (operator, other_operator))
+    owner_token, other_token, buyer_token = (access_token(actor, secret) for actor in (operator, other_operator, buyer))
+    save = "save_my_institutional_research_draft"
+    listing = "list_my_institutional_research_drafts"
+    source = "https://institutions.example/notices/school-supplies"
+    draft = {"p_id":str(uuid4()),"p_source_url":source,"p_observed_on":"2020-04-15","p_reason":"PROCUREMENT_NOTICE"}
+    counts = """SELECT (SELECT count(*) FROM marketplace.wholesale_rfqs),
+                       (SELECT count(*) FROM marketplace.wholesale_rfq_invitations),
+                       (SELECT count(*) FROM marketplace.orders),(SELECT count(*) FROM marketplace.stock_reservations),
+                       (SELECT count(*) FROM marketplace.payments),(SELECT count(*) FROM marketplace.outbox_events)"""
+    before = db.execute(counts).fetchone()
+    assert rpc(listing, {}, expected_status=401)["code"] == "42501"
+    assert rpc(save, draft, buyer_token, expected_status=403)["code"] == "42501"
+    assert rpc(listing, {}, buyer_token, expected_status=403)["code"] == "42501"
+    assert read("institutional_research_drafts?select=id", owner_token, expected_status=403)["code"] == "42501"
+    for invalid in (dict(draft,p_source_url="https://institute.gov.in/real"),
+                    dict(draft,p_source_url=source+"?recipient=contact"),
+                    dict(draft,p_observed_on="2999-02-28"),dict(draft,p_reason="SEND_MESSAGE")):
+        assert rpc(save, invalid, owner_token, expected_status=400)["code"] == "22023"
+    assert rpc(save, draft, owner_token) == draft["p_id"]
+    assert rpc(save, draft, owner_token) == draft["p_id"]
+    assert rpc(save, dict(draft,p_reason="SECTOR_PROGRAMME"), owner_token, expected_status=400)["code"] == "22023"
+    assert rpc(listing, {}, owner_token) == [{"id":draft["p_id"],"source_url":source,"observed_on":"2020-04-15",
+                                            "reason":"PROCUREMENT_NOTICE","status":"DRAFT"}]
+    assert rpc(listing, {}, other_token) == []
+    db.execute("UPDATE marketplace.platform_roles SET revoked_at=clock_timestamp() WHERE user_id=%s", (operator,))
+    assert rpc(listing, {}, owner_token, expected_status=403)["code"] == "42501"
+    assert rpc(save, draft, owner_token, expected_status=403)["code"] == "42501"
+    assert db.execute(counts).fetchone() == before
+    assert db.execute("SELECT count(*) FROM marketplace.institutional_research_drafts").fetchone() == (1,)
+    print("PASS: institutional research drafts are own-operator scoped, synthetic-only and separate from RFQ and commerce")
+
+
 def exercise_wholesale_quote_privacy(db, rpc, secret):
     request, buyer = db.execute("""SELECT rfq.id,customer.user_id
       FROM marketplace.wholesale_rfqs rfq
@@ -4575,6 +4612,7 @@ def main():
         exercise_checkout_current_compliance(db, rpc, secret)
         exercise_franchise_pickup_quote(db, rpc, secret)
         exercise_franchise_pickup_lifecycle(db, rpc, secret)
+        exercise_institutional_research_drafts(db, rpc, read, secret)
         exercise_wholesale_quote_privacy(db, rpc, secret)
         exercise_franchise_pickup_return(db, rpc, secret)
         exercise_franchise_return_work(db, rpc, secret)

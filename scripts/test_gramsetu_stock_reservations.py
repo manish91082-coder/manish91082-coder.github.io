@@ -5371,6 +5371,7 @@ def main():
         db.execute((DB_FILES / "proposed" / "0112_p0_split_pickup_review.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0114_gaon_saathi_workspace_roles.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0119_verified_pickup_ratings.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0120_institutional_research_drafts.sql").read_text(encoding="utf-8"))
         db.execute("SET ROLE anonymous")
         assert_rejected(db, LIST_PICKUP_RATINGS, (uuid4(),), "42501")
         assert_rejected(db, READ_PICKUP_RATING_PANEL, (uuid4(),), "42501")

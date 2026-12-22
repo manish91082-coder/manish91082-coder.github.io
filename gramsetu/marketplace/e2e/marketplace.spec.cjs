@@ -800,6 +800,60 @@ test("local Hindi voice opens buyer routes and editable Gaon Saathi drafts", asy
   expect(writes).toEqual([]);
 });
 
+test("institutional research drafts stay in the scoped Operations workspace", async ({ page, baseURL }) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Institutional research is loopback-only");
+  const saves = [];
+  const sourcesVisited = [];
+  let allowed = true;
+  let draft;
+  page.on("request", request => {
+    if (new URL(request.url()).hostname === "institutions.example") sourcesVisited.push(request.url());
+  });
+  await page.route("**/__wholesale_rfq_fixture__/*", route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (!allowed) return route.fulfill({status:403,json:{code:"42501"}});
+    if (name === "list_my_institutional_research_drafts") return route.fulfill({json:draft ? [draft] : []});
+    expect(name).toBe("save_my_institutional_research_draft");
+    const submitted = route.request().postDataJSON();
+    saves.push(submitted);
+    draft = {id:submitted.p_id,source_url:submitted.p_source_url,observed_on:submitted.p_observed_on,
+      reason:submitted.p_reason,status:"DRAFT"};
+    return saves.length === 1 ? route.fulfill({status:503,json:{code:"RETRY"}}) : route.fulfill({json:draft.id});
+  });
+  await page.goto("./?gs_institutional_research=fixture#/workspace/ops/orders",{waitUntil:"networkidle"});
+  const panel = page.getByRole("region",{name:"संस्थागत स्रोत के परीक्षण मसौदे"});
+  const source = panel.getByLabel("परीक्षण स्रोत URL");
+  const save = panel.getByRole("button",{name:"स्रोत का मसौदा सहेजें"});
+  await expect(source).toBeVisible();
+  await source.fill("https://other.example/notices/ignored");
+  await panel.getByLabel("स्रोत कब देखा").fill("2020-04-15");
+  await panel.getByLabel("मसौदे की वजह").selectOption("PROCUREMENT_NOTICE");
+  await save.click();
+  await expect(panel.getByRole("status")).toContainText("परीक्षण स्रोत URL दर्ज करें");
+  expect(saves).toEqual([]);
+  const approvedSource = "https://institutions.example/notices/school-supplies";
+  await source.fill(approvedSource);
+  await save.click();
+  await expect(panel.getByRole("status")).toContainText("पुष्टि नहीं मिली");
+  await save.click();
+  await expect(panel.getByRole("status")).toContainText("मसौदा सहेजा गया");
+  expect(saves).toHaveLength(2);
+  expect(saves[1]).toEqual(saves[0]);
+  await expect(panel.getByRole("listitem")).toContainText(approvedSource);
+  await expect(panel.getByRole("listitem")).toContainText("2020-04-15 · सार्वजनिक खरीद सूचना");
+  await page.reload();
+  await expect(panel.getByRole("listitem")).toContainText(approvedSource);
+
+  allowed = false;
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(panel.getByRole("status")).toContainText("स्रोत मसौदे नहीं खोल सकते");
+  await expect(source).toBeHidden();
+  await expect(panel.getByRole("listitem")).toHaveCount(0);
+  await page.evaluate(() => { location.hash = "#/workspace/customer/orders"; });
+  await expect(panel).toHaveCount(0);
+  expect(sourcesVisited).toEqual([]);
+});
+
 test("reviewed pickup suggestions use only the current date, budget and preference", async ({ page, baseURL }) => {
   test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Pickup suggestions are loopback-only");
   await page.addInitScript(() => {
