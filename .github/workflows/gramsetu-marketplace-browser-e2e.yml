@@ -50,7 +50,7 @@ jobs:
       github.repository == 'manish91082-coder/manish91082-coder.github.io' &&
       github.ref == 'refs/heads/gramsetu-parallel-delivery-20261217'
     name: Protected City Preview access
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:
       contents: read
