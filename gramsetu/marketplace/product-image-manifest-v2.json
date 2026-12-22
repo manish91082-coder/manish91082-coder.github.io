@@ -16756,9 +16756,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोबर इको आर्ट कैनवास” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "आर्ट कैनवास चित्र बनाने के लिए तैयार सतह है। बोर्ड या पैनल पर लगे कैनवास इस रूप के उदाहरण हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced product form in Art Canvases and Painting Surfaces. The cited wording is “Art Canvases and Painting Surfaces” and “Canvas Boards and Panels”.",
+          "source_url": "https://www.dickblick.com/categories/canvas/",
+          "source_title": "BLICK Art Materials — Art Canvases and Painting Surfaces, Art Canvases and Painting Surfaces",
+          "evidence_type": "RETAIL_FORM_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -27727,9 +27735,17 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोमय स्कूल एक्टिविटी किट” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "स्कूल एक्टिविटी किट में किसी गतिविधि के लिए काम आने वाली चीज़ें साथ रखी जाती हैं। रंग भरने के पन्नों वाला पैक इसकी एक मिसाल है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced product form in Activity Kit. The cited wording is “Color Wonder Mess Free PAW Patrol Dino Movie Activity Kit” and “coloring pages”.",
+          "source_url": "https://www.crayola.com/products/color-wonder/color-wonder-mess-free-paw-patrol-dino-movie-activity-kit-757034",
+          "source_title": "Crayola — Activity Kit, Activity Kit",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -28631,9 +28647,17 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोमय लक्ज़री आर्ट किट” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "आर्ट किट में चित्रकारी की कई चीज़ें साथ रखी जाती हैं। रंगीन पेंसिल, क्रेयॉन और चित्र बनाने के कागज़ का सेट इसका एक उदाहरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced product form in Inspiration Art Case. The cited wording is “Inspiration Art Case” and “crayons, pencils, markers, and sheets of drawing paper”.",
+          "source_url": "https://www.crayola.com/products/art-case/inspiration-art-case-040253",
+          "source_title": "Crayola — Inspiration Art Case, Inspiration Art Case",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
