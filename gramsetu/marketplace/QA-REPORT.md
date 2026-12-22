@@ -301,6 +301,8 @@ Restored PostgREST covers owner, anonymous and operator scope, other-centre and 
 
 Desktop and mobile-emulated Chromium reproduced the visible waitlist stopping when another order lookup held the panel busy. The synthetic regression now verifies read-only rechecks after that lookup and two temporary service failures, the availability message when the slot opens, and polling stopping when availability is known or read access is denied. The test makes no preference, booking or payment writes.
 
+The loopback browser regression also verifies a waitlist edit whose acknowledgement arrives before the selected preference appears in the read-back. The Hindi status asks the buyer to check again and leaves only the status check available while the result is uncertain. Reading the current preference allows the buyer to continue. Confirmed removal and rejoining each show their own message after the read-back confirms the reported revision and requested slot. The synthetic route records preference requests and makes no order, stock or payment changes. [Browser regression](e2e/marketplace.spec.cjs)
+
 Commit `9cb9108bbabd110db1a947236edc1aebd971e64c` passed [Database QA including the waitlist regressions](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50715020430), [Browser QA with 328 Chromium and 6 WebKit passes](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50715020424), and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50715020427).
 
 ### Category-specific campaign outcomes

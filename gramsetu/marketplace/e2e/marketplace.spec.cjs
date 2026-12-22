@@ -7709,6 +7709,73 @@ test("Gaon Saathi pickup waitlist resumes after a busy panel or temporary outage
   expect(reads).toBe(6);
 });
 
+test("Gaon Saathi confirms the waitlist change from the buyer's read-back", async ({page,baseURL}) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Synthetic waitlist is loopback-only");
+  const order = "10000000-0000-4000-8000-000000000094";
+  const preferred = {
+    slot_id:"20000000-0000-4000-8000-000000000094",opens_at:"2027-01-04T07:00:00Z",closes_at:"2027-01-04T08:00:00Z"
+  };
+  let saved = false;
+  let revision = 0;
+  const writes = [];
+  await page.route("**/__gaon_lifecycle_fixture__/*",route=>{
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (name === "session") return route.fulfill({json:{user_id:"30000000-0000-4000-8000-000000000094",role:"buyer"}});
+    const args = route.request().postDataJSON();
+    expect(args.p_order_id).toBe(order);
+    if (name === "read_gaon_saathi_sandbox_lifecycle") return route.fulfill({json:{
+      order_id:order,product_name:"परीक्षण कॉपियाँ",quantity:2,pickup_location:"परीक्षण गाँव साथी केंद्र",
+      pickup_opens_at:"2027-01-04T04:00:00Z",pickup_closes_at:"2027-01-04T05:00:00Z",
+      order_status:"ORDER_CREATED",grand_total:42,payment_status:"NOT_STARTED",actions:["start_payment"]
+    }});
+    if (name === "set_my_gaon_test_pickup_waitlist") {
+      expect(args.p_expected_revision).toBe(revision);
+      writes.push(args.p_slot_id);
+      if (args.p_slot_id === null) {
+        saved = false;
+        revision++;
+        return route.fulfill({json:{revision}});
+      }
+      if (revision>0) {
+        saved = true;
+        revision++;
+        return route.fulfill({json:{revision}});
+      }
+      return route.fulfill({json:{revision:revision+1}});
+    }
+    expect(name).toBe("read_my_gaon_test_pickup_waitlist");
+    return route.fulfill({json:{status:saved ? "WAITING" : "NONE",revision,slot_id:saved ? preferred.slot_id : null,
+      options:[preferred],preferred:saved ? preferred : null}});
+  });
+  await page.goto("./?gs_gaon_lifecycle=fixture&gs_gaon_waitlist=fixture#/workspace/customer/orders",{waitUntil:"networkidle"});
+  const panel = page.locator("[data-gs-gaon-lifecycle-fixture]");
+  await panel.getByLabel("परीक्षण ऑर्डर कोड").fill(order);
+  await panel.getByRole("button",{name:"स्थिति देखें"}).press("Enter");
+  const wait = panel.getByRole("region",{name:"पसंदीदा समय की परीक्षण प्रतीक्षा सूची"});
+  const status = wait.getByRole("status");
+  const read = wait.getByRole("button",{name:"प्रतीक्षा सूची की स्थिति देखें"});
+  const join = wait.getByRole("button",{name:"प्रतीक्षा सूची में रखें"});
+  const leave = wait.getByRole("button",{name:"प्रतीक्षा सूची से हटाएँ"});
+  await read.press("Enter");
+  await wait.getByLabel("किस समय का इंतज़ार करें").selectOption(preferred.slot_id);
+  await join.press("Enter");
+  await expect(status).toContainText("बदलाव की पुष्टि बाकी है",{timeout:1600});
+  await expect(join).toBeHidden();
+  await expect(leave).toBeHidden();
+  expect(writes).toEqual([preferred.slot_id]);
+  saved = true;
+  revision = 1;
+  await read.press("Enter");
+  await expect(status).toContainText("पसंदीदा समय अभी नहीं खुला है");
+  await leave.press("Enter");
+  await expect(status).toContainText("पसंदीदा समय प्रतीक्षा सूची से हट गया");
+  await expect(status).toContainText("मौजूदा बुकिंग या भुगतान नहीं बदलता");
+  await wait.getByLabel("किस समय का इंतज़ार करें").selectOption(preferred.slot_id);
+  await join.press("Enter");
+  await expect(status).toContainText("पसंदीदा समय प्रतीक्षा सूची में दर्ज है");
+  expect(writes).toEqual([preferred.slot_id,null,preferred.slot_id]);
+});
+
 test("Gaon Saathi clears stale buyer returns and revoked counter work", async ({page,baseURL}) => {
   test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Synthetic lifecycle is loopback-only");
   const order = "10000000-0000-4000-8000-000000000043";
