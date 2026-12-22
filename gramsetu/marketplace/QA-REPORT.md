@@ -2620,3 +2620,7 @@ Nine additional, distinctly shaped illustrations passed visual and Hindi and Eng
 ### Pantry, refill and gardening product form illustrations
 
 Nine distinct AI examples show dried mangodi, thalipeeth mix, millet idli/dosa mix, separate papad and badi forms, solid khoya, a refill pouch, stitched toy figures, compost and vermicompost. Both product-form and bilingual OCR review passed. The illustrations provide examples of appearance. Recipes, species, composition, material authenticity, precautions, lot and supplier remain separate.
+
+### Two new attributable staging photographs
+
+OPP-0084 uses the public-domain Khoya.JPG by Miansari66, showing milk solids. OPP-0085 uses image 9554 by Biswarup Ganguly under CC BY 3.0, showing chhena balls for rasgulla preparation. Their original dimensions, byte counts, SHA-1 and SHA-256, and provenance were checked. The 9554 original is a separate, smaller photograph than the earlier held file. Both whole-frame originals passed the existing bilingual OCR and normalization gates, without retouching, cropping or watermark removal. They replace the illustrated examples only for these two exact product references. Source credit is shown beside the photo. Each remains a staging photo with commercial approval pending. The alternative Khoya krish image refers to maize cob and was rejected for product mismatch. [Khoya source](https://commons.wikimedia.org/wiki/File:Khoya.JPG) · [Chhena source](https://commons.wikimedia.org/wiki/File:Chhena_Ball_-_Rasgulla_Preparation_-_Digha_-_East_Midnapore_-_2015-05-02_9554.JPG)

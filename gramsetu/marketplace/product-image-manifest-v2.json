@@ -34,19 +34,19 @@
   },
   "summary": {
     "total_products": 1196,
-    "exact_sku_image_sources": 60,
-    "ai_generated_concepts": 399,
+    "exact_sku_image_sources": 62,
+    "ai_generated_concepts": 397,
     "image_pending": 737,
-    "unique_exact_source_paths": 60,
+    "unique_exact_source_paths": 62,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
     "generic_category_illustrations_used_on_product_cards": 0,
     "fixed_display_frame": "720x540 / 4:3",
-    "normalized_webp_binaries": 60,
-    "exact_sku_source_candidates": 134,
+    "normalized_webp_binaries": 62,
+    "exact_sku_source_candidates": 136,
     "normalization_rejected_or_failed": 63,
     "manually_held_exact_candidates": 11,
-    "staging_preview_images_rights_review_pending": 60,
+    "staging_preview_images_rights_review_pending": 62,
     "rights_cleared_images": 0,
     "production_eligible_images": 0,
     "publicly_published_images": 0
@@ -44347,24 +44347,36 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "AI_GENERATED_CONCEPT",
-      "image_kind": "AI_CONCEPT",
+      "image_status": "EXACT_SKU_SOURCE",
+      "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
-        "url": "./product-images/OPP-0084-concept.webp",
-        "repository_path": "gramsetu/marketplace/product-images/OPP-0084-concept.webp",
+        "url": "./product-images/OPP-0084.webp",
+        "repository_path": "gramsetu/marketplace/product-images/OPP-0084.webp",
+        "source_repository_path": "gramsetu/marketplace/product-images/OPP-0084.webp",
         "source_product_id": "OPP-0084",
-        "sha256": "363c06d869a3024ccc95e26abb761705eef47e3626546556a6dbf49928016ad2",
-        "mime_type": "image/webp",
-        "byte_size": 38588,
-        "width": 720,
-        "height": 540,
-        "provenance": "AI_GENERATED_CONCEPT",
-        "product_match_status": "CONCEPT_ONLY",
-        "concept_scope_hi": "दूध से बने सघन खोये के ठोस टुकड़े का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "source_title": "Khoya.JPG",
+        "source_original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Khoya.JPG",
+        "source_original_sha1": "822980539275a325fdf2abcaf73716dcd235c38f",
+        "source_original_sha256": "1a8be982fb7996bccf2be42fa000236a5ec48db6722f75f6c6b3e4b82471316a",
+        "match_type": "INDEX_EXACT_SKU",
+        "brand_qa": "PASS",
+        "product_form_qa": "PASS",
         "visible_text_or_brand": false,
-        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "normalization_status": "NORMALIZED_720X540_WEBP",
+        "normalization_sha256": "fe5579373e8cb8f92a8070deb2e6d50a3a0c8faff673b19dc4ecba3b1aebc095",
+        "normalization_width": 720,
+        "normalization_height": 540,
+        "normalization_format": "WEBP",
+        "normalization_bytes": 46142,
+        "visual_review_status": "ASSISTANT_VISUAL_REVIEW_PASS_2026-12-22",
+        "rights_status": "REVIEW_PENDING",
         "commercial_use_allowed": false,
-        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY",
+        "source_credit": {
+          "author": "Miansari66",
+          "license": "Public domain",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Khoya.JPG"
+        }
       },
       "display": {
         "width": 720,
@@ -44397,24 +44409,36 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "AI_GENERATED_CONCEPT",
-      "image_kind": "AI_CONCEPT",
+      "image_status": "EXACT_SKU_SOURCE",
+      "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
-        "url": "./product-images/OPP-0085-concept.webp",
-        "repository_path": "gramsetu/marketplace/product-images/OPP-0085-concept.webp",
+        "url": "./product-images/OPP-0085.webp",
+        "repository_path": "gramsetu/marketplace/product-images/OPP-0085.webp",
+        "source_repository_path": "gramsetu/marketplace/product-images/OPP-0085.webp",
         "source_product_id": "OPP-0085",
-        "sha256": "2a27122a543db9a7a5b509dfa22dc5746223cd18fdd8f9fc1ccb7061c1d9fc52",
-        "mime_type": "image/webp",
-        "byte_size": 59890,
-        "width": 720,
-        "height": 540,
-        "provenance": "AI_GENERATED_CONCEPT",
-        "product_match_status": "CONCEPT_ONLY",
-        "concept_scope_hi": "कपड़े में रखे ताज़े छेना के दानों का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "source_title": "Chhena Ball – Rasgulla Preparation, 9554.JPG",
+        "source_original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Chhena_Ball_-_Rasgulla_Preparation_-_Digha_-_East_Midnapore_-_2015-05-02_9554.JPG",
+        "source_original_sha1": "355ed650905e449324e7fe0525a493f8c3f1419a",
+        "source_original_sha256": "796f0e4dfcad19c85356508d1f233542ff03d054b6982363750d94935ed79970",
+        "match_type": "INDEX_EXACT_SKU",
+        "brand_qa": "PASS",
+        "product_form_qa": "PASS",
         "visible_text_or_brand": false,
-        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "normalization_status": "NORMALIZED_720X540_WEBP",
+        "normalization_sha256": "4b706cebd746b09cda78a1a133d9b19e848f61ad5a0b81461d40ae652704e747",
+        "normalization_width": 720,
+        "normalization_height": 540,
+        "normalization_format": "WEBP",
+        "normalization_bytes": 20528,
+        "visual_review_status": "ASSISTANT_VISUAL_REVIEW_PASS_2026-12-22",
+        "rights_status": "REVIEW_PENDING",
         "commercial_use_allowed": false,
-        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY",
+        "source_credit": {
+          "author": "Biswarup Ganguly",
+          "license": "CC BY 3.0",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Chhena_Ball_-_Rasgulla_Preparation_-_Digha_-_East_Midnapore_-_2015-05-02_9554.JPG"
+        }
       },
       "display": {
         "width": 720,
@@ -46298,7 +46322,7 @@
     "allowlist": "product-image-review-allowlist-v1.json",
     "review_date": "2026-12-22",
     "published_to_feature_branch_only": true,
-    "approved_count": 60,
+    "approved_count": 62,
     "manual_holds": [
       {
         "product_id": "KBR-01-014",
@@ -46584,6 +46608,14 @@
       "MP-0264": {
         "sha256": "9a4a21c67191be6e6e3816f4f6996e3cd9a19dca4f5795b1d0c29a06604fdc74",
         "bytes": 16076
+      },
+      "OPP-0084": {
+        "sha256": "fe5579373e8cb8f92a8070deb2e6d50a3a0c8faff673b19dc4ecba3b1aebc095",
+        "bytes": 46142
+      },
+      "OPP-0085": {
+        "sha256": "4b706cebd746b09cda78a1a133d9b19e848f61ad5a0b81461d40ae652704e747",
+        "bytes": 20528
       },
       "OPP-0096": {
         "sha256": "5a539fa5c0a86519f2f1f7b845ca16f67fe61c0cf51fe757e3e95df5ec71f31c",
