@@ -2646,3 +2646,7 @@ Nine separate illustrations illustrate a tile, flat insulation board, particlebo
 ### Exact protected City runner recheck
 
 The prior exact protected City host and deployment ID still return 404, and the repository still has no protected City QA environment. In four offline tests, the pinned receipt runner rejected a wrong SHA, differing host, unmanaged build marker and redirect before launching a browser. The tests also verified redaction. No protected backend calls, credentials, access rule changes or deployment actions were used.
+
+### Additional desk and building form sources
+
+Nine KBR-02 and KBR-06 references link to checked primary documents for the documented physical forms. Each exact route displayed its evidence link at 390px and 1365px. The references give no assurance of actual material, performance, installation, lot, availability or supplier.
