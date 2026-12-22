@@ -2063,7 +2063,9 @@ test("product image manifest v2 is exact-SKU only, unique and fixed to a 4:3 fra
       duplicatePaths:urls.length-new Set(urls).size,
       invalidExact:records.filter(record=>record.image_kind==="EXACT_SKU_PHOTO_PREVIEW"&&(!record.image||record.image.source_product_id!==record.product_id||record.image.brand_qa!=="PASS"||record.image.product_form_qa!=="PASS"||record.image.visible_text_or_brand!==false||!record.image.repository_path)).map(record=>record.product_id),
       categoryReferenceLeaks:records.filter(record=>record.image&&String(record.image.match_type||"").includes("CATEGORY_REFERENCE")).map(record=>record.product_id),
-      orange:records.filter(record=>["MP-0001","MP-0054"].includes(record.product_id)).map(record=>({id:record.product_id,kind:record.image_kind,sourceTitle:record.image&&record.image.source_title})),
+      orange:records.filter(record=>["MP-0001","MP-0054"].includes(record.product_id)).map(record=>({
+        id:record.product_id,kind:record.image_kind,image:record.image,candidateStatus:record.image_candidate_status
+      })),
       excludedRecord:catalogue.records.find(record=>record.id==="MP-0030")
     };
   });
@@ -2086,8 +2088,12 @@ test("product image manifest v2 is exact-SKU only, unique and fixed to a 4:3 fra
   }
   expect(audit.duplicatePaths).toBe(0); expect(audit.invalidExact).toEqual([]); expect(audit.categoryReferenceLeaks).toEqual([]);
   expect(["NONE","AI_CONCEPT"]).toContain(audit.orange.find(record=>record.id==="MP-0001").kind);
-  expect(audit.orange.find(record=>record.id==="MP-0054").kind).toBe("NONE");
-  expect(audit.orange.find(record=>record.id==="MP-0054").sourceTitle).toBeNull();
+  const orangePreserve=audit.orange.find(record=>record.id==="MP-0054");
+  expect(orangePreserve).toMatchObject({
+    kind:"AI_CONCEPT",candidateStatus:"REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
+    image:{url:"./product-images/MP-0054-concept.webp",source_product_id:"MP-0054",commercial_use_allowed:false}
+  });
+  expect(orangePreserve.image.source_title).toBeUndefined();
   expect(audit.excludedRecord).toBeTruthy();
   const sources=audit.exact.map(record=>record.image.url), failures=[];
   for(let offset=0;offset<sources.length;offset+=20){
