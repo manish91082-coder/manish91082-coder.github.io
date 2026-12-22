@@ -1,5 +1,13 @@
 ## GramSetu v2.2 execution ledger
 
+### Workspace reload stability and reviewed pickup provenance
+
+A disposable GitHub Database QA run failed to reopen the Gaon Saathi buyer receipt after reload. Temporarily delaying the first catalogue fetch reproduced the reset in local Chromium. The second independent fetch mounted an interactive workspace and the primary shell then replaced it. The app and experience now share one catalogue load, and catalogue-ready notification follows the shell render. The controlled replay kept the entered code and issued one receipt request. The restored browser test verifies a single catalogue request and exact receipt readback after reload. Existing fail-closed catalogue recovery stays in place.
+
+Rules #73 and #76 now have partial evidence in the disposable pickup suggestion flow. The recognized independent-brand box projects the reviewed seller, materials and verified origin activity and location. A packer is identified as such and no issuer or maker is inferred. The tracker compares 117 decisions, 57 benchmarks and 47 dashboard options against the Source Pack. Five decisions have no requirement-specific passing evidence and 112 have related or partial evidence. Actual invoices, commercial box sale and owned-brand approval remain open. No hosted migration was applied.
+
+The exact photo queue now lists 1,135 products without authentic staged photos, including 953 with no displayed image at all. Ten private proposed form rules passed 40 accepted aliases, 127 same-SKU rejections and 180 cross-SKU rejections, while the frozen 101-rule registry and paused dispatcher were preserved. The exact-main V7 preflight remains green, and specialist discovery still requires the credential and bounded-cohort gate. PR #47 remains draft, the Saved Goal unchanged and `production_ready=false`.
+
 ### Safe City retry, legible catalogue names and pickup suggestions
 
 In offline mobile Chromium, the exact managed City package `b45067c` kept the confirmed ₹75 review when a synthetic checkout response was deliberately lost after the fixture recorded the order. Retry and double-click sent one further request with the same payload and UUID. The fixture returned the same order without another stock or slot reservation. Reload and sign-out passed and no tender was invoked. The scoped hosted actor binding and direct browser receipts are still open.

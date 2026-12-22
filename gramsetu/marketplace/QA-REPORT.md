@@ -1,3 +1,7 @@
+## Workspace catalogue hydration
+
+The restored buyer receipt lookup timed out after reload in the earlier Database QA. A controlled Chromium run held the primary catalogue request until the independent catalogue request mounted the workspace. Completing the primary request replaced the interactive shell and erased the selected order code. After switching both modules to a shared catalogue load and notifying the experience after the shell render, the test issued one catalogue request and one retained receipt lookup. The restored real loopback test now explicitly checks the receipt RPC and exact catalogue request count. Bare HTTP failure still exposes the normal retry action.
+
 ## City lost checkout response rehearsal
 
 The exact managed `b45067c` static build ran offline in a 390 × 844 Chromium viewport. The fixture committed one unpaid synthetic order, two units and one slot place, then dropped the response. The checkout displayed Hindi retry guidance and retained the confirmed ₹75 order review. Retry and a double-click emitted one additional request with the identical payload and UUID. The fixture replayed the same order with stock held at 2 from 4 and slot places held at 1 from 2. The one order reopened after reload. Sign-out completed and no tender was attempted. This verifies observable browser replay behavior against mocked responses. The hosted ledger remains a separate test.
