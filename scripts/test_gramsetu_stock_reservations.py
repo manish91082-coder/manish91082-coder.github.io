@@ -28,6 +28,7 @@ RESERVE = "SELECT id, held_until, released_at FROM marketplace.reserve_order_lin
 RELEASE = "SELECT id, released_at, release_reason FROM marketplace.release_order_line_stock(%s)"
 RECORD_PICKUP_RATING = "SELECT marketplace.record_my_verified_pickup_rating(%s,%s,%s,%s,%s)"
 LIST_PICKUP_RATINGS = "SELECT marketplace.list_my_verified_pickup_ratings(%s)"
+READ_PICKUP_RATING_PANEL = "SELECT marketplace.read_my_verified_pickup_rating_panel(%s)"
 
 
 def seed(db):
@@ -3661,6 +3662,10 @@ def exercise_verified_pickup_ratings(db, order, line, buyer, seller, counter, di
       (SELECT count(*) FROM marketplace.outbox_events)"""
     before = db.execute(commerce_counts).fetchone()
     assert buyer.execute(LIST_PICKUP_RATINGS, (order,)).fetchone() == ([],)
+    panel, = buyer.execute(READ_PICKUP_RATING_PANEL, (order,)).fetchone()
+    assert (panel["order_id"], panel["ratings"]) == (str(order), [])
+    target, = panel["targets"]
+    assert target["order_line_id"] == str(line) and target["product_name"] and target["pickup_name"]
     assert_rejected(buyer, RECORD_PICKUP_RATING, (line, "PRODUCT", 0, None, False), "22023")
     assert_rejected(buyer, RECORD_PICKUP_RATING, (line, "PRODUCT", 1, "Unconfirmed draft", False), "22023")
     assert_rejected(buyer, RECORD_PICKUP_RATING, (line, "PICKUP_SERVICE", 5, "x" * 1001, True), "22023")
@@ -3669,6 +3674,7 @@ def exercise_verified_pickup_ratings(db, order, line, buyer, seller, counter, di
     for other in (seller, counter):
         assert_rejected(other, RECORD_PICKUP_RATING, product, "42501", "pickup_rating_unavailable")
         assert other.execute(LIST_PICKUP_RATINGS, (order,)).fetchone() == ([],)
+        assert other.execute(READ_PICKUP_RATING_PANEL, (order,)).fetchone() == (None,)
     saved_product, = buyer.execute(RECORD_PICKUP_RATING, product).fetchone()
     saved_service, = buyer.execute(RECORD_PICKUP_RATING, service).fetchone()
     assert saved_product != saved_service
@@ -3677,6 +3683,7 @@ def exercise_verified_pickup_ratings(db, order, line, buyer, seller, counter, di
     assert_rejected(buyer, RECORD_PICKUP_RATING, (line, "PRODUCT", 2, product[3], True),
                     "22023", "pickup_rating_conflicting_submission")
     rows, = buyer.execute(LIST_PICKUP_RATINGS, (order,)).fetchone()
+    assert buyer.execute(READ_PICKUP_RATING_PANEL, (order,)).fetchone()[0]["ratings"] == rows
     assert rows[0] == {"aspect": "PICKUP_SERVICE", "order_line_id": None,
                        "pickup_location_id": str(db.execute("""
                          SELECT plan.pickup_location_id FROM marketplace.assisted_pickup_plans plan
@@ -3742,6 +3749,7 @@ def exercise_submitted_gaon_saathi_order_journey(db, connect):
         assert buyer_status["actions"] == ["start_payment"] and buyer_status["grand_total"] == 42.75
         assert_rejected(buyer_db, RECORD_PICKUP_RATING, (line, "PRODUCT", 1, None, False),
                         "42501", "pickup_rating_unavailable")
+        assert buyer_db.execute(READ_PICKUP_RATING_PANEL, (order,)).fetchone() == (None,)
         assert_rejected(buyer_db,lifecycle,(order,"seller"),"42501","gaon_saathi_sandbox_seller_required")
         assert_rejected(seller_db,lifecycle,(order,"buyer"),"42501","gaon_saathi_sandbox_order_unavailable")
         assert_rejected(seller_db,lifecycle,(order,"counter"),"42501","gaon_saathi_sandbox_counter_required")
@@ -4314,6 +4322,7 @@ def exercise_franchise_pickup_lifecycle(db, connect):
         assert_rejected(operator, start, (order,), "42501", "franchise_sandbox_order_unavailable")
         assert_rejected(customer, RECORD_PICKUP_RATING, (line, "PICKUP_SERVICE", 5, None, False),
                         "42501", "pickup_rating_unavailable")
+        assert customer.execute(READ_PICKUP_RATING_PANEL, (order,)).fetchone() == (None,)
         db.execute("""UPDATE marketplace.franchise_sandbox_pickup_counter_assignments
           SET revoked_at=clock_timestamp() WHERE pickup_approval_id=%s""", (approval,))
         try:
@@ -5364,6 +5373,7 @@ def main():
         db.execute((DB_FILES / "proposed" / "0119_verified_pickup_ratings.sql").read_text(encoding="utf-8"))
         db.execute("SET ROLE anonymous")
         assert_rejected(db, LIST_PICKUP_RATINGS, (uuid4(),), "42501")
+        assert_rejected(db, READ_PICKUP_RATING_PANEL, (uuid4(),), "42501")
         assert_rejected(db, RECORD_PICKUP_RATING, (uuid4(), "PRODUCT", 5, None, False), "42501")
         db.execute("RESET ROLE")
         exercise_submitted_gaon_saathi_order_journey(db, connect)

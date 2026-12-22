@@ -2,7 +2,9 @@
 
 The [disposable migration](db/proposed/0119_verified_pickup_ratings.sql) accepts separate private scores for a purchased order line and its completed pickup site. The owner-scoped write checks the synthetic order route, consumed stock, recorded handover and captured sandbox payment. It records optional text only after explicit confirmation. Identical submissions return the original reference. Changed submissions cannot overwrite the recorded score or text.
 
-The PostgreSQL stock suite exercises the normal City franchise and Gaon Saathi goods handovers. In each direction it rejects pre-handover ratings, denies other roles and direct table reads, accepts a one-star product score and separate five-star pickup score, and verifies exact replay and no payment, stock or outbox writes. The Gaon Saathi return leaves both scores present. Customer screens, voice transcription and confirmation, moderation and food-safety support escalation remain open. The migration has no hosted deployment or public rating projection.
+The PostgreSQL stock suite exercises the normal City franchise and Gaon Saathi goods handovers. In each direction it rejects pre-handover ratings, denies other roles and direct table reads, accepts a one-star product score and separate five-star pickup score, and verifies exact replay and no payment, stock or outbox writes. The Gaon Saathi return leaves both scores present.
+
+On loopback, the customer Orders panel opens the issued test order by code. The server returns eligible order lines and their pickup sites. The panel separates the two scores, clears text confirmation on edit, displays the saved result after a fresh lookup, and removes the previous buyer's form and results during an account change. Restored Chromium tests the normal completed City order and a second buyer in the same browser. The panel and its RPC routing stay isolated from protected City packages and hosted builds. Voice transcription and confirmation, public moderation and food-safety support escalation remain open.
 
 ## Managed City pilot preflight
 

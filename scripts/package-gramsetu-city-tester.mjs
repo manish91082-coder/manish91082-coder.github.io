@@ -35,7 +35,7 @@ const disabledModules = new Set([
   "./listing-queue-fixture.js", "./local-discovery-fixture.js", "./p0-box-suggestions.js",
   "./p0-campaign-calendar.js", "./p0-intake-queue.js", "./p0-offer-funding.js",
   "./p0-offer-hub.js", "./p0-offer-preview.js", "./p0-split-pickup.js", "./pickup-finance-fixture.js",
-  "./pickup-notice-fixture.js", "./pickup-operations-fixture.js", "./pilot-pickup-fixture.js",
+  "./pickup-notice-fixture.js", "./pickup-operations-fixture.js", "./pickup-ratings-fixture.js", "./pilot-pickup-fixture.js",
   "./return-custody-fixture.js", "./support-triage-fixture.js", "./transfer-reconciliation-fixture.js",
   "./wholesale-rfq-fixture.js", "./workspace-suggestions-fixture.js"
 ]);

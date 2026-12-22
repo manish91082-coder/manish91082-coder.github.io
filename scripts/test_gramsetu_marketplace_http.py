@@ -3432,6 +3432,10 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
     assert proof_row["grand_total"] == amount and "proof_sha256" not in proof_row and "operator_user_id" not in proof_row
     assert rpc(receipt,ref,other_token) is None
     assert rpc(receipt,ref,counter_token) is None
+    if frontend:
+        browser_pass("pickup-ratings",order=complete_order,otherBuyerToken=other_token)
+        saved = rpc("list_my_verified_pickup_ratings",ref,buyer_token)
+        assert [(row["aspect"],row["score"]) for row in saved] == [("PICKUP_SERVICE",5),("PRODUCT",1)]
     exercise_p0_split_pickup(db,rpc,other,other_token,buyer_token,seller_token,counter_token,site,
         (lambda split: browser_pass("split-pickup",splitPlan=split,splitToken=other_token)) if frontend else None)
     print("PASS: P0 new buyer terms, seller approval, one-unit race, decline/cancel restoration, and owner-only city receipt")

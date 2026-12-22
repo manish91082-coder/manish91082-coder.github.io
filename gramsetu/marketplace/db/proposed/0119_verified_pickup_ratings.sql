@@ -29,6 +29,32 @@ REVOKE ALL ON marketplace.verified_pickup_ratings FROM PUBLIC,anonymous,authenti
 CREATE TRIGGER verified_pickup_ratings_append_only BEFORE UPDATE OR DELETE OR TRUNCATE
 ON marketplace.verified_pickup_ratings FOR EACH STATEMENT EXECUTE FUNCTION marketplace.reject_sandbox_journal_rewrite();
 
+CREATE FUNCTION marketplace.my_verified_pickup_rating_targets(p_order_id uuid)
+RETURNS TABLE (order_line_id uuid,product_name text,pickup_location_id uuid,pickup_name text)
+LANGUAGE sql STABLE SET search_path=pg_catalog,marketplace,pg_temp
+AS $$
+  SELECT line.id,line.product_name_snapshot,plan.pickup_location_id,site.location_name
+    FROM marketplace.order_lines line
+    JOIN marketplace.orders purchase ON purchase.id=line.order_id
+    JOIN marketplace.customer_profiles buyer ON buyer.id=purchase.customer_profile_id
+    JOIN marketplace.stock_reservations hold ON hold.order_line_id=line.id
+    JOIN marketplace.assisted_pickup_plans plan ON plan.stock_reservation_id=hold.id
+    JOIN marketplace.assisted_pickup_handovers handover ON handover.stock_reservation_id=hold.id
+    JOIN marketplace.inventory_locations site ON site.id=plan.pickup_location_id
+   WHERE current_database() ~ '^gramsetu_stock_test_[0-9a-f]{12}$'
+     AND purchase.id=p_order_id AND buyer.user_id=auth.uid()
+     AND purchase.order_status IN ('DELIVERED','RETURN_REQUESTED','RETURNED','REFUND_PENDING','REFUNDED','DISPUTED')
+     AND hold.consumed_at IS NOT NULL AND hold.released_at IS NULL
+     AND (EXISTS (SELECT 1 FROM marketplace.franchise_sandbox_pickup_submissions city WHERE city.order_id=purchase.id)
+       OR EXISTS (SELECT 1 FROM marketplace.gaon_saathi_sandbox_order_submissions village WHERE village.order_id=purchase.id))
+     AND EXISTS (
+       SELECT 1 FROM marketplace.payments payment
+       JOIN marketplace.sandbox_capture_journal journal ON journal.payment_id=payment.id
+       WHERE payment.order_id=purchase.id AND payment.payment_provider='GRAMSETU_SANDBOX'
+         AND journal.credit_account='ORDER_FUNDS_PENDING_ALLOCATION'
+     );
+$$;
+
 CREATE FUNCTION marketplace.record_my_verified_pickup_rating(
   p_order_line_id uuid,p_aspect text,p_score integer,p_text text,p_text_confirmed boolean
 ) RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,marketplace,pg_temp
@@ -50,25 +76,15 @@ BEGIN
   END IF;
 
   BEGIN
-    SELECT purchase.id,plan.pickup_location_id INTO STRICT v_order_id,v_site_id
+    SELECT purchase.id INTO STRICT v_order_id
       FROM marketplace.order_lines line
       JOIN marketplace.orders purchase ON purchase.id=line.order_id
       JOIN marketplace.customer_profiles buyer ON buyer.id=purchase.customer_profile_id
-      JOIN marketplace.stock_reservations hold ON hold.order_line_id=line.id
-      JOIN marketplace.assisted_pickup_plans plan ON plan.stock_reservation_id=hold.id
-      JOIN marketplace.assisted_pickup_handovers handover ON handover.stock_reservation_id=hold.id
      WHERE line.id=p_order_line_id AND buyer.user_id=auth.uid()
-       AND purchase.order_status IN ('DELIVERED','RETURN_REQUESTED','RETURNED','REFUND_PENDING','REFUNDED','DISPUTED')
-       AND hold.consumed_at IS NOT NULL AND hold.released_at IS NULL
-       AND (EXISTS (SELECT 1 FROM marketplace.franchise_sandbox_pickup_submissions city WHERE city.order_id=purchase.id)
-         OR EXISTS (SELECT 1 FROM marketplace.gaon_saathi_sandbox_order_submissions village WHERE village.order_id=purchase.id))
-       AND EXISTS (
-         SELECT 1 FROM marketplace.payments payment
-         JOIN marketplace.sandbox_capture_journal journal ON journal.payment_id=payment.id
-         WHERE payment.order_id=purchase.id AND payment.payment_provider='GRAMSETU_SANDBOX'
-           AND journal.credit_account='ORDER_FUNDS_PENDING_ALLOCATION'
-       )
      FOR SHARE OF purchase;
+    SELECT target.pickup_location_id INTO STRICT v_site_id
+      FROM marketplace.my_verified_pickup_rating_targets(v_order_id) target
+     WHERE target.order_line_id=p_order_line_id;
   EXCEPTION WHEN no_data_found OR too_many_rows THEN
     RAISE EXCEPTION 'pickup_rating_unavailable' USING ERRCODE='42501';
   END;
@@ -108,9 +124,27 @@ AS $$
      AND purchase.id=p_order_id AND buyer.user_id=auth.uid();
 $$;
 
+CREATE FUNCTION marketplace.read_my_verified_pickup_rating_panel(p_order_id uuid)
+RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog,marketplace,pg_temp
+AS $$
+  SELECT jsonb_build_object('order_id',p_order_id,'targets',jsonb_agg(to_jsonb(target) ORDER BY target.order_line_id),
+    'ratings',marketplace.list_my_verified_pickup_ratings(p_order_id))
+  FROM (
+    SELECT source.order_line_id,source.product_name,source.pickup_location_id,source.pickup_name
+      FROM (
+        SELECT *,count(*) OVER (PARTITION BY order_line_id) AS handovers
+          FROM marketplace.my_verified_pickup_rating_targets(p_order_id)
+      ) source
+     WHERE source.handovers=1
+  ) target
+  HAVING count(*)>0;
+$$;
+
+REVOKE ALL ON FUNCTION marketplace.my_verified_pickup_rating_targets(uuid) FROM PUBLIC,anonymous,authenticated;
 REVOKE ALL ON FUNCTION marketplace.record_my_verified_pickup_rating(uuid,text,integer,text,boolean),
-  marketplace.list_my_verified_pickup_ratings(uuid) FROM PUBLIC,anonymous,authenticated;
+  marketplace.list_my_verified_pickup_ratings(uuid),marketplace.read_my_verified_pickup_rating_panel(uuid)
+  FROM PUBLIC,anonymous,authenticated;
 GRANT EXECUTE ON FUNCTION marketplace.record_my_verified_pickup_rating(uuid,text,integer,text,boolean),
-  marketplace.list_my_verified_pickup_ratings(uuid) TO authenticated;
+  marketplace.list_my_verified_pickup_ratings(uuid),marketplace.read_my_verified_pickup_rating_panel(uuid) TO authenticated;
 
 COMMIT;

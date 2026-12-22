@@ -5,6 +5,7 @@ import { pickupOperationsFixtureEnabled, mountPickupOperationsFixture } from "./
 import { pickupFinanceFixtureEnabled, mountPickupFinanceFixture } from "./pickup-finance-fixture.js";
 import { franchiseReturnWorkFixtureEnabled, mountFranchiseReturnWorkFixture } from "./franchise-return-work-fixture.js";
 import { franchiseOrdersFixtureEnabled, mountFranchiseOrdersFixture } from "./franchise-orders-fixture.js";
+import { pickupRatingsFixtureEnabled, mountPickupRatingsFixture } from "./pickup-ratings-fixture.js";
 import { franchisePickupFixtureEnabled, mountFranchisePickupFixture } from "./franchise-pickup-fixture.js";
 import { gaonLifecycleFixtureEnabled, mountGaonLifecycleFixture } from "./gaon-lifecycle-fixture.js";
 import "./app.js";
@@ -2385,6 +2386,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     if (pickupFinanceFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-pickup-finance></section>';
     if (franchiseReturnWorkFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-franchise-return-work></section>';
     if (franchiseOrdersFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-franchise-orders-fixture></section>';
+    if (pickupRatingsFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-pickup-ratings></section>';
     if (wholesaleRfqFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-wholesale-rfq-fixture></section>';
     if (franchisePickupFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-franchise-pickup-fixture></section>';
     if (transferReconciliationFixtureEnabled() &&
@@ -3045,6 +3047,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var existingPickupFinance = existing && existing.querySelector("[data-gs-pickup-finance]");
     var existingFranchiseReturnWork = existing && existing.querySelector("[data-gs-franchise-return-work]");
     var existingFranchiseOrdersFixture = existing && existing.querySelector("[data-gs-franchise-orders-fixture]");
+    var existingPickupRatings = existing && existing.querySelector("[data-gs-pickup-ratings]");
     var existingWholesaleRfqFixture = existing && existing.querySelector("[data-gs-wholesale-rfq-fixture]");
     var existingFranchisePickupFixture = existing && existing.querySelector("[data-gs-franchise-pickup-fixture]");
     var existingAssistedFixture = existing && existing.querySelector("[data-gs-assisted-intake-fixture]");
@@ -3134,6 +3137,8 @@ function renderRoleDemo(role,sub,district,region,recs) {
     if (preserveFranchiseReturnWork) franchiseReturnWork.replaceWith(existingFranchiseReturnWork);
     var franchiseOrdersFixture = host.querySelector("[data-gs-franchise-orders-fixture]");
     if (franchiseOrdersFixture && existingFranchiseOrdersFixture) franchiseOrdersFixture.replaceWith(existingFranchiseOrdersFixture);
+    var pickupRatings = host.querySelector("[data-gs-pickup-ratings]");
+    if (pickupRatings && existingPickupRatings) pickupRatings.replaceWith(existingPickupRatings);
     var wholesaleRfqFixture = host.querySelector("[data-gs-wholesale-rfq-fixture]");
     var preserveWholesaleRfq = wholesaleRfqFixture && existingWholesaleRfqFixture?.dataset.fixtureRole === role;
     if (preserveWholesaleRfq) wholesaleRfqFixture.replaceWith(existingWholesaleRfqFixture);
@@ -3178,6 +3183,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       mountFranchiseReturnWorkFixture(franchiseReturnWork, role);
     }
     if (franchiseOrdersFixture && !existingFranchiseOrdersFixture) mountFranchiseOrdersFixture(franchiseOrdersFixture);
+    if (pickupRatings && !existingPickupRatings) mountPickupRatingsFixture(pickupRatings);
     if (wholesaleRfqFixture && !preserveWholesaleRfq) {
       wholesaleRfqFixture.dataset.fixtureRole = role;
       mountWholesaleRfqFixture(wholesaleRfqFixture, role);
@@ -3279,6 +3285,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     document.querySelector("[data-gs-pickup-finance]")?.remove();
     document.querySelector("[data-gs-franchise-return-work]")?.remove();
     document.querySelector("[data-gs-franchise-orders-fixture]")?.remove();
+    document.querySelector("[data-gs-pickup-ratings]")?.remove();
     document.querySelector("[data-gs-wholesale-rfq-fixture]")?.remove();
     document.querySelector("[data-gs-franchise-pickup-fixture]")?.remove();
     document.querySelector("[data-gs-return-custody-fixture]")?.remove();

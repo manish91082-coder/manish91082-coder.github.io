@@ -46,6 +46,7 @@ async function open(context,view,token,allowed,actorId = fixture.buyerId) {
     fixture.phase === "workspace-suggestions" ? "gs_workspace_suggestions=fixture" :
     fixture.phase === "gaon-walkin" ? "gs_gaon_walkin=fixture" :
     fixture.phase === "split-pickup" ? "gs_split_pickup=fixture" :
+    fixture.phase === "pickup-ratings" ? "gs_pickup_ratings=fixture" :
       "gs_franchise_pickup=fixture&gs_p0_city=fixture&gs_offer_preview=fixture&gs_pickup_notice=fixture&gs_customer_data_requests=fixture";
   url.hash = view?.startsWith("/") ? view : view ? "/workspace/"+view : "/";
   await page.goto(url.href);
@@ -65,6 +66,57 @@ function orderCard(page) {
 }
 
 async function run(context) {
+  if (fixture.phase === "pickup-ratings") {
+    let token = fixture.buyerToken;
+    const page = await open(context,"customer/orders",()=>token,
+      ["read_my_verified_pickup_rating_panel","record_my_verified_pickup_rating"]);
+    const panel = page.getByRole("region",{name:"पिकअप पर निजी राय"});
+    const code = panel.getByLabel("परीक्षण ऑर्डर कोड");
+    const read = panel.getByRole("button",{name:"राय देने के विकल्प देखें"});
+    const product = panel.getByRole("group",{name:/^सामान ·/});
+    const service = panel.getByRole("group",{name:/^केंद्र की सेवा ·/});
+    const status = panel.getByRole("status");
+    async function show() {
+      await code.fill(fixture.order);
+      await read.press("Enter");
+    }
+    await show();
+    await product.getByLabel("अंक").selectOption("1");
+    await product.getByLabel("लिखित राय (वैकल्पिक)").fill("सामान के बारे में पहला पाठ");
+    const confirmed = product.getByRole("checkbox");
+    await confirmed.check();
+    const text = "सामान के बारे में मंज़ूर लिखित राय";
+    await product.getByLabel("लिखित राय (वैकल्पिक)").fill(text);
+    await expect(confirmed).not.toBeChecked();
+    await product.getByRole("button",{name:"निजी राय दर्ज करें"}).press("Enter");
+    await expect(status).toContainText("पुष्टि करें");
+    await confirmed.check();
+    await product.getByRole("button",{name:"निजी राय दर्ज करें"}).press("Enter");
+    await expect(panel).toContainText(`1/5 · ${text}`);
+    await expect(product).toHaveCount(0);
+    await service.getByLabel("अंक").selectOption("5");
+    await service.getByRole("button",{name:"निजी राय दर्ज करें"}).press("Enter");
+    await expect(panel).toContainText("5/5");
+    await page.reload();
+    await expect(code).toHaveValue("");
+    await show();
+    await expect(panel).toContainText(`1/5 · ${text}`);
+    await expect(panel).toContainText("5/5");
+    token = fixture.otherBuyerToken;
+    await page.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(code).toHaveValue("");
+    await expect(panel).not.toContainText(text);
+    await show();
+    await expect(status).toContainText("इस खाते में राय देने के लिए पूरा पिकअप नहीं मिला।");
+    await expect(panel.getByRole("group")).toHaveCount(0);
+    const standardWorkspace = new URL(page.url());
+    standardWorkspace.searchParams.delete("gs_pickup_ratings");
+    await page.goto(standardWorkspace.href);
+    await expect(page.locator("#gs-workspace-experience")).toBeVisible();
+    await expect(panel).toHaveCount(0);
+    console.log("PASS: restored Chromium separates private pickup ratings, confirms edited text and protects scores after a buyer switch");
+    return;
+  }
   if (fixture.phase === "split-pickup") {
     const page = await open(context,"customer/cart",fixture.splitToken,
       ["read_my_franchise_p0_split_pickup","submit_my_franchise_p0_split_part"]);
