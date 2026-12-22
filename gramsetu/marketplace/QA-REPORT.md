@@ -1,3 +1,7 @@
+## Five more local food-form examples
+
+LOCAL-0021, LOCAL-0034, LOCAL-0064, LOCAL-0073 and LOCAL-0081 passed visual review, Hindi and English OCR and decoding with AI disclosure on the exact product pages at both widths. The dal tikkad, indrahar, biryani and chakki-shaak renders remain held for ingredient, shape or variant ambiguity. These examples do not establish the ingredients, maker or origin of a specific product.
+
 ## Seven reviewed household and craft examples
 
 OPP-0093, OPP-0091, KBR-02-075, KBR-02-077, KBR-02-080, KBR-02-019 and OPP-0110 passed visual review, multipass Hindi and English OCR, and exact SKU decoding and disclosure on desktop and mobile Chromium. The seed-ball and vermicompost renders stayed held because their appearance does not distinguish their product types reliably. These examples support product forms while keeping actual composition and commercial-use evidence separate.
