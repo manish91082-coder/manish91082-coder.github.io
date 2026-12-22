@@ -2714,3 +2714,5 @@ The separately sourced `OPP-0024` moth-bean original matches the declared Common
 ### Garden and craft reference batch
 
 Seven independently assigned AI form illustrations passed visual review, exact SKU browser decoding and two-scale Hindi/English OCR. The incense powder illustration stays pending because the visible form could be confused with another ground product. The generated puja plate stays pending because its visible metallic finish could misrepresent the specific product form. The three added form descriptions use primary evidence and make no seller, availability, composition or certification promises.
+
+Two independently retrieved raw-reference candidates for split pigeon pea (`OPP-0017`) and split mung (`FRD-021`) matched their Commons original checksums. Both remain held after the whole-frame text/brand OCR gate reported hits. A second pigeon-pea image depicts the drying scene rather than the listed split-dal form. No original was retouched or assigned to a different SKU.
