@@ -1,3 +1,7 @@
+## Nine reviewed pantry form illustrations
+
+FRD-009, FRD-011, FRD-014, FRD-017, OPP-0038, OPP-0068, FRD-042, FRD-046 and FRD-047 passed visual review, Hindi and English OCR, and decoding and AI disclosure on the exact SKU pages in desktop and mobile Chromium. The images illustrate the named product forms. Pack contents, grade, supplier and reuse rights require separate evidence.
+
 ## Six sourced garden-product forms
 
 Both catalogue files agree on six additional Hindi descriptions. Chromium opened each product route at desktop and mobile widths and verified the displayed source link. The linked sources support physical categories of garden manure, mulch, soil amendment, growbag medium and compost. Actual material, performance, origin and supplier claims require independent evidence.
