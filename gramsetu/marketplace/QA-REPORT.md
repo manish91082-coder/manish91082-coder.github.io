@@ -2560,3 +2560,7 @@ The read-only City receipt runner now reports only the names of missing or blank
 ### Personal care and gift product illustrations
 
 Nine Hindi-disclosed AI examples show shampoo, hair oil, body lotion, skin cream, dry ubtan, lip balm, a decorative figurine, a gift hamper and a home décor collection. Review checked each separate form and found no visible text or brand. The examples give no evidence of actual ingredients, properties, source material, lot or seller.
+
+### Farm product description evidence
+
+Nine further KBR-04 entries link to direct manufacturer, EPA or university-extension documentation for energy and soil product types. Each exact product route showed its verified evidence at 390px and 1365px. The descriptions identify form or product type. Actual formulations, performance, stock, safety and vendor acceptance remain separate.
