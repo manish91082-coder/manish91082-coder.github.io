@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 871,
-    "description_research_pending_count": 323,
+    "source_backed_description_count": 874,
+    "description_research_pending_count": 320,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 329,
+    "description_evidence_url_count": 331,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -17327,8 +17327,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर हवन कुंड",
-      "description_hi": "“गोबर हवन कुंड” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "हवन कुंड हवन के लिए रखा जाने वाला पात्र है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced product form in Hawan kund vessel form. The cited wording is “Copper Hawan Kund” and “commonly used in religious ceremonies”.",
+          "source_url": "https://vedanshcraft.com/products/copper-hawan-kund",
+          "source_title": "Vedansh Craft — Hawan Kund, Hawan kund vessel form",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-02-032",
@@ -19452,8 +19461,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर पूजा वेदी",
-      "description_hi": "“गोबर पूजा वेदी” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पूजा वेदी पूजा की वस्तुएँ रखने के लिए बना आधार है। पूजा चौकी इसका एक रूप है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced product form in Puja seat and platform form. The cited wording is “Puja Asana (Pooja Chowki / Mane / Peeta)” and “1 Piece Plank”.",
+          "source_url": "https://cycle.in/products/puja-asana-pooja-chowki-mane-peeta",
+          "source_title": "Cycle — Puja Asana and Chowki, Puja seat and platform form",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-02-091",
@@ -28259,8 +28277,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "पंचगव्य पूजा किट",
-      "description_hi": "“पंचगव्य पूजा किट” यह पंचगव्य-आधारित उत्पाद है। वास्तविक घटक, निर्माण-विधि, तरल या ठोस रूप, पैक, भंडारण, उपयोग-विधि और सावधानियाँ उपलब्ध उत्पाद-विनिर्देश के अनुसार दर्ज की जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पूजा किट में पूजा से जुड़ी चीज़ें एक साथ होती हैं। कुंड और आसन जैसी चीज़ें साथ रखने वाला सेट इस रूप का एक उदाहरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced product form in Complete Poojan Kits. The cited wording is “Complete Poojan Kits” and “Hawan kund, aasan, chalisa”.",
+          "source_url": "https://gaukriti.com/",
+          "source_title": "Gaukriti — Complete Poojan Kits, Complete Poojan Kits",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-05-049",
