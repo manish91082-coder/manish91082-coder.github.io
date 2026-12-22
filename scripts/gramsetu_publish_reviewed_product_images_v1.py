@@ -39,14 +39,20 @@ def main() -> int:
         raise SystemExit("Normalization report does not match the current manifest SHA-256.")
 
     ids = allow.get("approved_product_ids", [])
-    if len(ids) != 66 or len(set(ids)) != 66:
-        raise SystemExit("The staging allowlist must contain exactly 66 unique SKUs.")
+    held = allow.get("held_product_ids", [])
+    held_notes = {item["product_id"]: item["reason"] for item in held}
+    if not ids or len(set(ids)) != len(ids):
+        raise SystemExit("The staging allowlist must contain unique approved SKUs.")
+    if len(held_notes) != len(held) or set(ids) & held_notes.keys():
+        raise SystemExit("Held SKUs must be unique and excluded from staging approval.")
 
     report_by_id = {str(row.get("product_id")): row for row in report.get("records", [])}
     records = manifest.get("records", [])
     manifest_by_id = {str(row.get("product_id")): row for row in records}
     if len(records) != 1196 or len(manifest_by_id) != 1196:
         raise SystemExit("Manifest must contain 1,196 unique catalogue products.")
+    if not held_notes.keys() <= manifest_by_id.keys():
+        raise SystemExit("An image hold points to an unknown catalogue SKU.")
 
     output_root = args.output_dir.resolve()
     target_root = repo_root / "gramsetu/marketplace/product-images"
@@ -115,7 +121,6 @@ def main() -> int:
         record.pop("image_review_note", None)
         staged[sku] = {"sha256": digest, "bytes": len(raw)}
 
-    held_notes = {item["product_id"]: item["reason"] for item in allow.get("held_product_ids", [])}
     for record in records:
         sku = str(record.get("product_id") or "")
         if sku in ids or record.get("image_kind") == "AI_CONCEPT":
@@ -137,19 +142,19 @@ def main() -> int:
     summary = manifest.setdefault("summary", {})
     summary.update({
         "total_products": 1196,
-        "exact_sku_image_sources": 66,
+        "exact_sku_image_sources": len(staged),
         "ai_generated_concepts": concepts,
         "image_pending": pending,
-        "unique_exact_source_paths": 66,
+        "unique_exact_source_paths": len(staged),
         "duplicate_exact_source_paths": 0,
         "category_references_used_on_product_cards": 0,
         "generic_category_illustrations_used_on_product_cards": 0,
         "fixed_display_frame": "720x540 / 4:3",
-        "normalized_webp_binaries": 66,
+        "normalized_webp_binaries": len(staged),
         "exact_sku_source_candidates": 133,
         "normalization_rejected_or_failed": 63,
-        "manually_held_exact_candidates": 4,
-        "staging_preview_images_rights_review_pending": 66,
+        "manually_held_exact_candidates": len(held_notes),
+        "staging_preview_images_rights_review_pending": len(staged),
         "rights_cleared_images": 0,
         "production_eligible_images": 0,
         "publicly_published_images": 0
@@ -166,8 +171,8 @@ def main() -> int:
         "allowlist": "product-image-review-allowlist-v1.json",
         "review_date": allow.get("reviewed_on"),
         "published_to_feature_branch_only": True,
-        "approved_count": 66,
-        "manual_holds": allow.get("held_product_ids", []),
+        "approved_count": len(staged),
+        "manual_holds": held,
         "automatic_rejections": 63,
         "rights_cleared": 0,
         "production_eligible": 0,

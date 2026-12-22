@@ -70,11 +70,19 @@ jobs:
           const concepts = records.filter(r => r.image_kind === "AI_CONCEPT");
           const pending = records.filter(r => r.image_kind === "NONE");
           const summary = manifest.summary || {};
+          const allowlist = JSON.parse(fs.readFileSync("product-image-review-allowlist-v1.json", "utf8"));
+          const approvedIds = new Set(allowlist.approved_product_ids);
+          const heldIds = new Set(allowlist.held_product_ids.map(item => item.product_id));
           const fail = message => { console.error(message); process.exit(1); };
           if (records.length !== 1196 || new Set(records.map(r => r.product_id)).size !== 1196) fail("Catalogue must contain 1,196 unique product IDs.");
-          if (exact.length !== 66 || concepts.length !== summary.ai_generated_concepts || pending.length !== summary.image_pending ||
+          if (!approvedIds.size || approvedIds.size !== allowlist.approved_product_ids.length ||
+              heldIds.size !== allowlist.held_product_ids.length || [...heldIds].some(id => approvedIds.has(id))) fail("Invalid image review allowlist.");
+          if (exact.length !== approvedIds.size || exact.some(r => !approvedIds.has(r.product_id)) ||
+              pending.filter(r => heldIds.has(r.product_id) && r.image_candidate).length !== heldIds.size ||
+              summary.manually_held_exact_candidates !== heldIds.size) fail("Staged previews and holds must match the reviewed SKU lists.");
+          if (exact.length !== summary.exact_sku_image_sources || concepts.length !== summary.ai_generated_concepts || pending.length !== summary.image_pending ||
               exact.length + concepts.length + pending.length !== records.length) fail("Image coverage summary does not match product records.");
-          if (summary.normalized_webp_binaries !== 66 || summary.unique_exact_source_paths !== 66 || summary.duplicate_exact_source_paths !== 0) fail("Image summary does not match the 66-image staging set.");
+          if (summary.normalized_webp_binaries !== approvedIds.size || summary.unique_exact_source_paths !== approvedIds.size || summary.duplicate_exact_source_paths !== 0) fail("Image summary does not match the reviewed staging set.");
           if (manifest.policy?.cross_sku_or_category_reference_fallback !== false) fail("Cross-SKU/category image fallback must remain disabled.");
           const digests = new Set();
           for (const record of exact) {
@@ -91,7 +99,7 @@ jobs:
             if (digests.has(digest)) fail("Duplicate staged image binary: " + sku);
             digests.add(digest);
           }
-          if (digests.size !== 66) fail("Expected 66 unique staged image binaries.");
+          if (digests.size !== approvedIds.size) fail("Expected one unique staged image binary per approved SKU.");
           for (const record of concepts) {
             const sku = record.product_id;
             const image = record.image || {};

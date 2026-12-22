@@ -65,7 +65,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Reviewed staging images and manifest are already current."
           else
-            git commit -m "publish 66 reviewed exact-SKU staging image previews"
+            git commit -m "publish reviewed exact-SKU staging image previews"
             git push origin "HEAD:refs/heads/gramsetu-parallel-delivery-20261217"
           fi
 

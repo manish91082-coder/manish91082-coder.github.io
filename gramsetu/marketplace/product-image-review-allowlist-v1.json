@@ -1,16 +1,13 @@
 {
   "schema_version": "gramsetu-product-image-review-allowlist/1.0",
-  "reviewed_on": "2026-12-17",
-  "review_method": "Visual inspection of all 70 normalized 720x540 WebP review images, after exact SKU matching and multi-pass English/Hindi OCR.",
+  "reviewed_on": "2026-12-22",
+  "review_method": "Visual inspection of all 70 normalized 720x540 WebP review images, after exact SKU matching and multi-pass English/Hindi OCR. A follow-up reconciled archived source page titles and reviewed the held binaries.",
   "status": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY",
   "approved_product_ids": [
     "CRAFT-0018",
     "CRAFT-0028",
     "CRAFT-0029",
-    "CRAFT-0033",
     "CRAFT-0034",
-    "CRAFT-0038",
-    "CRAFT-0039",
     "CRAFT-0040",
     "CRAFT-0043",
     "CRAFT-0045",
@@ -20,7 +17,6 @@
     "CRAFT-0052",
     "CRAFT-0054",
     "CRAFT-0064",
-    "CRAFT-0083",
     "FRD-030",
     "FRD-034",
     "FRD-050",
@@ -29,7 +25,6 @@
     "KBR-01-011",
     "KBR-01-012",
     "KBR-01-019",
-    "KBR-01-020",
     "KBR-01-036",
     "KBR-01-037",
     "KBR-01-038",
@@ -52,7 +47,6 @@
     "KBR-06-013",
     "KBR-06-022",
     "LOCAL-0017",
-    "LOCAL-0027",
     "LOCAL-0032",
     "MP-0008",
     "MP-0072",
@@ -87,6 +81,30 @@
     {
       "product_id": "MP-0181",
       "reason": "Image does not establish the exact paste ingredient/form sufficiently."
+    },
+    {
+      "product_id": "CRAFT-0033",
+      "reason": "Photograph is an auction collection of bells, not the Dhokra animal figurine."
+    },
+    {
+      "product_id": "CRAFT-0038",
+      "reason": "Original source identifies an antique ship bell; it does not match the listed handmade craft bell."
+    },
+    {
+      "product_id": "CRAFT-0039",
+      "reason": "Original source is a Tore Borg sculpture listing and does not establish Chhatarpur terracotta provenance."
+    },
+    {
+      "product_id": "CRAFT-0083",
+      "reason": "Original source identifies a Mauritius pottery vase, not Betul terracotta."
+    },
+    {
+      "product_id": "KBR-01-020",
+      "reason": "Photograph shows cream already whipped, not the liquid whipping cream SKU."
+    },
+    {
+      "product_id": "LOCAL-0027",
+      "reason": "Original source and visual show dry ready-to-fry papad, not prepared Bhind pani puri."
     }
   ],
   "gates": {
@@ -101,5 +119,5 @@
     "commercial_rights_cleared": false,
     "production_publication_allowed": false
   },
-  "decision": "Only the 66 approved IDs may be copied to the feature branch staging preview. Four additional visual holds and all automated OCR/duplicate/low-resolution rejects remain excluded. Rights review and production approval remain independent gates."
+  "decision": "Only allowlisted SKUs may be staged. Form, provenance and visual holds remain excluded from the catalogue. Commercial rights and production approval are independent gates."
 }

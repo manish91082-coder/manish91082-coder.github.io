@@ -3,6 +3,7 @@ const fs = require("node:fs");
 const { createServer } = require("node:http");
 const path = require("node:path");
 const AxeBuilder = require("@axe-core/playwright").default;
+const photoReview = require("../product-image-review-allowlist-v1.json");
 
 const DIVISIONS = [
   ["village-origin", "गाँव में उगा, बना या पैक हुआ"],
@@ -264,7 +265,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   expect(health.registrationSchema).toEqual({ status: 200, version: "gramsetu-registration/1.1", applicationTypes: ["PRODUCER","SELLER","PARTNER","DELIVERY","FRANCHISE"], roleRules: 5 });
   expect(health.stagingPayloadSchema).toEqual({ status:200, version:"gramsetu-registration/1.2", applicationTypes:["PRODUCER","SELLER","PARTNER","DELIVERY","FRANCHISE"] });
   const imageCoverage = health.productImageManifest;
-  expect(imageCoverage).toMatchObject({status:200,total:1196,exact:66,duplicatePaths:0,frame:{width:720,height:540,aspect_ratio:"4:3",format:"WebP",fit:"contain"}});
+  expect(imageCoverage).toMatchObject({status:200,total:1196,exact:photoReview.approved_product_ids.length,duplicatePaths:0,frame:{width:720,height:540,aspect_ratio:"4:3",format:"WebP",fit:"contain"}});
   expect(imageCoverage.concepts).toBe(imageCoverage.reportedConcepts);
   expect(imageCoverage.pending).toBe(imageCoverage.reportedPending);
   expect(imageCoverage.exact + imageCoverage.concepts + imageCoverage.pending).toBe(imageCoverage.total);
@@ -1401,7 +1402,8 @@ test("source-backed Hindi descriptions and evidence links are joined by exact pr
 test("consumer product cards use exact-SKU photos or honest pending states only", async ({ page }) => {
   await openApp(page);
   const manifest=await page.evaluate(async()=>fetch("./product-image-manifest-v2.json",{cache:"no-store"}).then(r=>r.json()));
-  expect(manifest.summary).toMatchObject({total_products:1196,exact_sku_image_sources:66,unique_exact_source_paths:66,duplicate_exact_source_paths:0,normalized_webp_binaries:66,manually_held_exact_candidates:4});
+  const stagedCount = photoReview.approved_product_ids.length;
+  expect(manifest.summary).toMatchObject({total_products:1196,exact_sku_image_sources:stagedCount,unique_exact_source_paths:stagedCount,duplicate_exact_source_paths:0,normalized_webp_binaries:stagedCount,manually_held_exact_candidates:photoReview.held_product_ids.length});
   expect(manifest.policy.cross_sku_or_category_reference_fallback).toBe(false);
   for (const division of ["village-origin","local-food","arts-crafts"]) {
     await page.evaluate(value=>{location.hash="#/browse/"+value;},division);
@@ -1505,7 +1507,15 @@ test("product image manifest v2 is exact-SKU only, unique and fixed to a 4:3 fra
   });
   expect(audit.schema).toBe("gramsetu-product-image-manifest/2.0");
   expect(audit.total).toBe(1196); expect(audit.uniqueIds).toBe(1196);
-  expect(audit.exact).toHaveLength(66);
+  expect(audit.exact.map(record => record.product_id).sort()).toEqual([...photoReview.approved_product_ids].sort());
+  for (const hold of photoReview.held_product_ids) {
+    const row = audit.pending.find(record => record.product_id === hold.product_id);
+    expect(row, hold.product_id).toMatchObject({
+      image: null,
+      image_candidate: { source_product_id: hold.product_id },
+      image_review_note: hold.reason
+    });
+  }
   expect(audit.concept).toHaveLength(audit.summary.ai_generated_concepts);
   expect(audit.pending).toHaveLength(audit.summary.image_pending);
   expect(audit.exact.length + audit.concept.length + audit.pending.length).toBe(1196);
@@ -1523,6 +1533,12 @@ test("product image manifest v2 is exact-SKU only, unique and fixed to a 4:3 fra
     failures.push(...results.filter(result=>!result.ok));
   }
   expect(failures,JSON.stringify(failures.slice(0,30),null,2)).toEqual([]);
+  for (const sku of ["CRAFT-0033", "LOCAL-0027", "KBR-01-020"]) {
+    await page.evaluate(id => { location.hash = "#/product/" + id; }, sku);
+    await expect(page.locator(`.product-detail-art[data-product-id="${sku}"]`)).toHaveAttribute("data-image-kind", "NONE");
+    await expect(page.locator(`.product-detail-art[data-product-id="${sku}"] img`)).toHaveCount(0);
+    await expect(page.getByText("इस उत्पाद की सही तस्वीर तैयार की जा रही है", { exact: true })).toBeVisible();
+  }
 });
 
 async function readMarketplaceWorkerCacheName(page) {
@@ -1748,7 +1764,7 @@ test("catalogue images are precached and remain available offline outside the ma
      return {total:urls.length,missing,featured:records.filter(record=>record.image_kind==="AI_CONCEPT").map(record=>record.image.url),
        exact:records.filter(record=>record.image_kind==="EXACT_SKU_PHOTO_PREVIEW").length};
    }, cacheName);
-   expect(productImageCacheCheck.exact).toBe(66);
+   expect(productImageCacheCheck.exact).toBe(photoReview.approved_product_ids.length);
    expect(productImageCacheCheck.featured.length).toBeGreaterThanOrEqual(6);
    expect(productImageCacheCheck.total).toBe(productImageCacheCheck.exact + productImageCacheCheck.featured.length);
    expect(productImageCacheCheck.missing).toEqual([]);
