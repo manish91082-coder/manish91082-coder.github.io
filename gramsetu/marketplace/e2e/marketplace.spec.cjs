@@ -7985,6 +7985,84 @@ test("Hindi franchise pickup rechecks changed fees and recovers a submitted orde
   await expect(panel.getByText(order, { exact: false })).toHaveCount(0);
 });
 
+test("City counter checks the assigned handover before retrying after a lost response", async ({page,baseURL}) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL),"Synthetic handover is loopback-only");
+  const order = "10000000-0000-4000-8000-000000000044";
+  const proofValue = "a".repeat(64);
+  const attempts = [];
+  let delivered = false;
+  let readFailure = 0;
+  let reads = 0;
+  await page.route("**/__franchise_pickup_fixture__/*",route=>{
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    const args = route.request().postDataJSON();
+    if (name === "list_franchise_sandbox_return_work") return route.fulfill({json:[]});
+    expect(args.p_order_id).toBe(order);
+    if (name === "read_franchise_sandbox_pickup_work") {
+      expect(args.p_workspace).toBe("COUNTER");
+      reads++;
+      if (readFailure) return route.fulfill({status:readFailure,json:{}});
+      return route.fulfill({json:{
+        order_id:order,status:delivered ? "DELIVERED" : "PACKED",quantity:2,product_name:"परीक्षण कॉपियाँ",
+        pickup_site:"परीक्षण शहर केंद्र",can_pack:false,can_handover:!delivered
+      }});
+    }
+    expect(name).toBe("handover_franchise_sandbox_pickup");
+    expect(args.p_proof_sha256).toBe(proofValue);
+    attempts.push(args);
+    if (attempts.length === 2) delivered = true;
+    if (attempts.length >= 3) readFailure = attempts.length === 3 ? 403 : 503;
+    return route.fulfill({status:503,json:{}});
+  });
+  await page.goto("./?gs_franchise_pickup=fixture#/workspace/franchise/operations",{waitUntil:"networkidle"});
+  const work = page.locator("[data-franchise-pickup-work]");
+  const summary = work.locator("[data-work-summary]");
+  const notice = work.locator("[data-work-notice]");
+  const proof = work.getByLabel("सामान सौंपने का परीक्षण प्रमाण");
+  const handover = work.getByRole("button",{name:"सामान सौंपना दर्ज करें"});
+  const lookup = async()=>{
+    await work.getByLabel("पिकअप ऑर्डर कोड").fill(order);
+    await work.getByRole("button",{name:"पिकअप ऑर्डर देखें"}).press("Enter");
+    await expect(handover).toBeVisible();
+  };
+  const submit = async()=>{
+    await proof.fill(proofValue);
+    await handover.press("Enter");
+  };
+  await lookup();
+  await submit();
+  await expect(notice).toContainText("सामान सौंपे जाने की पुष्टि बाकी है");
+  await expect(summary).toContainText("सामान तैयार");
+  await expect(proof).toHaveValue("");
+  expect(reads).toBe(2);
+  expect(attempts).toHaveLength(1);
+
+  await submit();
+  await expect(summary).toContainText("सामान सौंपा गया");
+  await expect(handover).toBeHidden();
+  expect(attempts).toHaveLength(2);
+  expect(attempts[1]).toEqual(attempts[0]);
+  expect(reads).toBe(3);
+
+  delivered = false;
+  await lookup();
+  await submit();
+  await expect(notice).toContainText("इस ऑर्डर की अनुमति");
+  await expect(handover).toBeHidden();
+  await expect(summary).toBeEmpty();
+  expect(reads).toBe(5);
+  expect(attempts).toHaveLength(3);
+
+  readFailure = 0;
+  await lookup();
+  await submit();
+  await expect(notice).toContainText("ऑर्डर फिर से खोलकर स्थिति देखें");
+  await expect(handover).toBeHidden();
+  await expect(summary).toBeEmpty();
+  expect(reads).toBe(7);
+  expect(attempts).toHaveLength(4);
+});
+
 test("City unpaid cancellation shows its impact and clears a stale action before retry", async ({page,baseURL}) => {
   test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Synthetic cancellation is loopback-only");
   await page.addInitScript(() => {

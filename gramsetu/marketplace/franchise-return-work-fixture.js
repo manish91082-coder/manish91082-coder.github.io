@@ -5,6 +5,7 @@ const flag = "gs_franchise_pickup";
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const digest = /^[0-9a-f]{64}$/i;
 const returnStates = { REQUESTED:"अनुरोध दर्ज", APPROVED:"वापसी स्वीकृत", RECEIVED:"केंद्र पर वापसी दर्ज" };
+const pickupAccessDenied = error => [401,403].includes(error.status) || ["28000","42501"].includes(error.code);
 
 export function franchiseReturnWorkFixtureEnabled(role, tab) {
   return p0PickupEnabled(flag) &&
@@ -209,13 +210,14 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
   }
 
 
-  async function readPickup(code,version) {
+  async function readPickup(code,version,{preserveHandover=false}={}) {
     const row = p0Seller ? await rpc("read_franchise_p0_seller_work",{p_order_id:code}) :
       await rpc("read_franchise_sandbox_pickup_work",{p_order_id:code,p_workspace:workspace});
     if (!panel.isConnected || version !== lookupVersion) return;
     if (row?.order_id !== code || !Object.hasOwn(pickupStatus,row.status) || !Number.isFinite(row.quantity) ||
         row.quantity <= 0 || ![row.product_name,row.pickup_site].every(value => typeof value === "string" && value.trim()) ||
         typeof row.can_pack !== "boolean" || typeof row.can_handover !== "boolean") throw new Error("Invalid pickup work");
+    if (preserveHandover && row.status === "PACKED" && row.can_handover) return row;
     notice.textContent = "";
     const text = document.createElement("p");
     const stage = row.can_pack ? "परीक्षण भुगतान दर्ज है। पैकिंग बाकी है।" :
@@ -262,6 +264,23 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
       });
       summary.append(handover);
     }
+    return row;
+  }
+
+  async function recheckHandover(code,version) {
+    notice.textContent = "सामान सौंपने की स्थिति जाँच रहे हैं…";
+    try {
+      const row = await readPickup(code,version,{preserveHandover:true});
+      if (!row || !panel.isConnected || version !== lookupVersion) return;
+      notice.textContent = row.status === "PACKED" && row.can_handover
+        ? "सामान सौंपे जाने की पुष्टि बाकी है। फिर कोशिश करने के लिए प्रमाण दोबारा भरें।"
+        : "ऑर्डर की मौजूदा पिकअप स्थिति देखें।";
+    } catch (error) {
+      if (!panel.isConnected || version !== lookupVersion) return;
+      summary.replaceChildren();
+      notice.textContent = pickupAccessDenied(error) ? "इस ऑर्डर की अनुमति चाहिए।" :
+        "सामान सौंपे जाने की पुष्टि बाकी है। ऑर्डर फिर से खोलकर स्थिति देखें।";
+    }
   }
 
   async function actPickup(code,version,name,args,expected) {
@@ -273,9 +292,12 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
       await refreshSellerQueue();
     } catch (error) {
       if (!panel.isConnected || version !== lookupVersion) return;
-      if ([401,403].includes(error.status)) {
+      if (pickupAccessDenied(error)) {
         summary.replaceChildren();
         notice.textContent = "इस ऑर्डर की अनुमति या परीक्षण प्रमाण जाँचें।";
+      } else if (name === "handover_franchise_sandbox_pickup" &&
+          (error instanceof TypeError || [0,409].includes(error.status) || error.status>=500 || error.code==="55000")) {
+        await recheckHandover(code,version);
       } else {
         notice.textContent = "पिकअप की कार्रवाई पूरी नहीं हुई। फिर देखें।";
       }
@@ -303,7 +325,7 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
       await readPickup(code,version);
     } catch (error) {
       if (!panel.isConnected || version !== lookupVersion) return;
-      notice.textContent = error.status === 403 ? "इस पिकअप ऑर्डर की अनुमति चाहिए।" : "पिकअप ऑर्डर नहीं खुला।";
+      notice.textContent = pickupAccessDenied(error) ? "इस पिकअप ऑर्डर की अनुमति चाहिए।" : "पिकअप ऑर्डर नहीं खुला।";
     }
   });
 

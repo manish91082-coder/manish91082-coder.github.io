@@ -526,6 +526,10 @@ Restored Chromium opened the ticket from the customer's existing complaint, with
 
 On preceding commit `196f919a7a17b3755cefdd6ee311e43753ce6627`, [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50644861090) passed 312 Chromium and six WebKit checks. [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50644861063) and [Image Normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50644861164) passed, and the [exact Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/E1HTSjtQHAZ4EQFsqT5tir49X1rL) was READY.
 
+### City counter handover after an interrupted response
+
+Rule #44's City counter screen checks the assigned order after an interrupted handover response. Desktop and mobile-emulated Chromium reproduced the old generic failure message with no status check. Reconciliation now displays the current pickup state. An order that still allows handover can be retried manually with a re-entered proof and the same attempt identifier. A delivered order removes the submit control. A prohibited or unavailable status read clears the previous actions. Browser assertions check that reconciliation sends only the scoped read and never replays the handover. Hosted evidence and physical counter acceptance remain open.
+
 ### Explicit quantity for City counter returns
 
 Rule #43's counter form requires the actual received quantity. The approved quantity stays visible as the maximum. Desktop and mobile-emulated Chromium first reproduced the full approved count being prefilled. The synthetic regression now verifies keyboard focus and Hindi errors for missing, excessive or over-precise quantities and invalid evidence. One received unit against two approved stays one unit on the exact retry after a lost response. The counter cannot see the seller's private reason. The scoped axe scan found no violations. Hosted and physical counter receipt acceptance remain separate.
