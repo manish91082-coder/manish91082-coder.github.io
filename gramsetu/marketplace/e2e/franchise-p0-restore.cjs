@@ -131,8 +131,8 @@ async function run(context) {
     await expect(parts.first()).toContainText("समीक्षा के लिए तैयार");
     await expect(parts.first()).toContainText("देय ₹40.00");
     await expect(parts.nth(1)).toContainText("अनुमानित देय ₹95.00");
-    await expect(parts.nth(1).getByRole("button")).toHaveCount(0);
-    const accept = parts.first().getByLabel("मैंने इस हिस्से का समय, जगह और पूरी रकम देख ली है।");
+    await expect(parts.nth(1).getByRole("button",{name:"केवल यह परीक्षण हिस्सा दर्ज करें"})).toHaveCount(0);
+    const accept = parts.first().getByLabel("मैंने इस हिस्से का समय, जगह और पूरी रकम समझ ली है।");
     await expect(accept).not.toBeChecked();
     await accept.check();
     await parts.first().getByRole("button",{name:"केवल यह परीक्षण हिस्सा दर्ज करें"}).press("Enter");

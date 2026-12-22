@@ -113,6 +113,10 @@ Rule #97 has an owner-only [disposable city pickup plan](db/proposed/0112_p0_spl
 
 Restored PostgREST checks owner scope, changed pickup fees, denial of pending-part confirmation, exact replay, one canonical hold and delivery of the ready synthetic portion while the unready portion remains unchanged. Restored Chromium checks separate totals, explicit consent and receipt navigation after reload. Hosted multi-line basket assembly, real multiple payments or parcels, shared fee rules and village-to-home delivery remain open.
 
+### Split pickup terms in Hindi
+
+Rule #10 adds a keyboard-accessible local Hindi readout for each portion's displayed pickup terms in the loopback cart. The ready portion shows the pickup fee and total. The unconfirmed portion identifies the time and amount as estimates. Desktop and mobile-emulated Chromium used synthetic responses and mock speech APIs to verify those states, the on-device voice requirement and the written fallback. Listening left the consent box unchecked and made no submission. Physical-device Hindi acceptance and the remaining delivery and payment cases still need evidence.
+
 ### Gaon Saathi shared walk-in capacity
 
 Rule #96 has a [disposable shared-capacity fixture](db/proposed/0111_gaon_saathi_walkin_capacity.sql). An explicit slot policy protects a bounded number of places before a cutoff. The assigned centre operator records a test visit only after attesting customer confirmation. Both online allocation and centre visits use the same canonical remaining-capacity counter. Online quotes, availability, reschedules and waitlist checks use the public remainder. A database guard prevents a generic allocation from taking a protected place. After the cutoff, online reads automatically include any unused places while previously confirmed capacity remains consumed.

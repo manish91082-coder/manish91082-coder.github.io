@@ -715,6 +715,60 @@ test("global voice search starts only with on-device Hindi and discards the prev
   await expect(page.locator('.product-card a[href="#/product/MP-0002"]').first()).toBeVisible();
 });
 
+test("split pickup reads each portion in local Hindi without confirming checkout", async ({ page, baseURL }) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Split pickup fixture is loopback-only");
+  const plan = "00000000-0000-4000-8000-000000000010";
+  let submitted = 0;
+  await page.addInitScript(() => {
+    window.splitPickupSpeech = [];
+    window.splitPickupVoices = [{name:"Remote Hindi",lang:"hi-IN",localService:false}];
+    Object.defineProperty(window,"speechSynthesis",{value:{
+      getVoices:() => window.splitPickupVoices,
+      cancel:() => {},
+      speak:utterance => window.splitPickupSpeech.push({voice:utterance.voice.name,text:utterance.text})
+    }});
+    window.SpeechSynthesisUtterance = class {
+      constructor(text) { this.text = text; }
+    };
+  });
+  await page.route("**/__franchise_pickup_fixture__/*", route => {
+    if (new URL(route.request().url()).pathname.endsWith("/submit_my_franchise_p0_split_part")) submitted++;
+    expect(route.request().postDataJSON()).toEqual({p_plan_id:plan});
+    return route.fulfill({json:[
+      {part_id:"00000000-0000-4000-8000-000000000011",status:"READY",quantity:2,product_name:"परीक्षण अनाज",
+        pack:{sku_code:"QA-GRAIN"},quote:{quantity:2,currency:"INR",pickup_site_name:"शहर परीक्षण केंद्र",
+          opens_at:"2030-01-01T02:00:00",closes_at:"2030-01-01T03:00:00",pickup_fee:5,grand_total:40}},
+      {part_id:"00000000-0000-4000-8000-000000000012",status:"PENDING",quantity:1,product_name:"परीक्षण दाल",
+        estimate:{currency:"INR",site:"गाँव परीक्षण केंद्र",opens_at:"2030-01-02T02:00:00Z",
+          closes_at:"2030-01-02T03:00:00Z",total:95}}
+    ]});
+  });
+  await page.goto("./?gs_split_pickup=fixture#/workspace/customer/cart", {waitUntil:"networkidle"});
+  const panel = page.getByRole("region", {name:"सामान के हिस्सों की अलग समीक्षा"});
+  await panel.getByLabel("पिकअप योजना का परीक्षण कोड").fill(plan);
+  await panel.getByRole("button", {name:"हिस्से देखें"}).click();
+  const [ready, pending] = [panel.getByRole("article").first(), panel.getByRole("article").nth(1)];
+  await expect(ready).toContainText("केंद्र शुल्क ₹5.00 · देय ₹40.00");
+  await expect(pending).toContainText("अनुमानित देय ₹95.00। पुष्टि बाकी है।");
+  const listen = ready.getByRole("button", {name:"हिस्सा 1 की शर्तें सुनें"});
+  await listen.focus();
+  await expect(listen).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(ready.getByRole("status")).toContainText("शर्तें ऊपर लिखी हैं");
+  expect(await page.evaluate(() => window.splitPickupSpeech)).toEqual([]);
+  await page.evaluate(() => { window.splitPickupVoices.push({name:"Local Hindi",lang:"hi-IN",localService:true}); });
+  await page.keyboard.press("Enter");
+  await pending.getByRole("button", {name:"हिस्सा 2 की शर्तें सुनें"}).click();
+  const spoken = await page.evaluate(() => window.splitPickupSpeech);
+  expect(spoken).toEqual([
+    {voice:"Local Hindi",text:`${await ready.getByRole("heading").textContent()}। ${await ready.locator("p").first().textContent()}`},
+    {voice:"Local Hindi",text:`${await pending.getByRole("heading").textContent()}। ${await pending.locator("p").first().textContent()}`}
+  ]);
+  await expect(ready.getByRole("checkbox")).not.toBeChecked();
+  await expect(pending.getByRole("button", {name:"केवल यह परीक्षण हिस्सा दर्ज करें"})).toHaveCount(0);
+  expect(submitted).toBe(0);
+});
+
 test("private pickup ratings use on-device Hindi as an editable draft and discard speech on account change",
   async ({ page, baseURL }) => {
     test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Ratings fixture is loopback-only");

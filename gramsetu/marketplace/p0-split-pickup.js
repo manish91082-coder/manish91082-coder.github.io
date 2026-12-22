@@ -1,4 +1,5 @@
 import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
+import { readWithLocalHindiVoice } from "./local-hindi-speech.js";
 import { formatPickupWindow } from "./pickup-window-review.js";
 
 const flag = "gs_split_pickup";
@@ -29,7 +30,9 @@ function validPart(part) {
   const quote = part.quote;
   return ["READY","SUBMITTED"].includes(part.status) && (part.status!=="SUBMITTED" || uuid.test(part.order_id)) &&
     quote?.currency==="INR" && quote.quantity===part.quantity && typeof quote.pickup_site_name==="string" &&
+    Number.isFinite(quote.pickup_fee) && quote.pickup_fee>=0 &&
     Number.isFinite(quote.grand_total) && quote.grand_total>0 &&
+    quote.pickup_fee<=quote.grand_total &&
     Date.parse(quote.opens_at+"Z")<Date.parse(quote.closes_at+"Z") && typeof part.pack?.sku_code==="string";
 }
 
@@ -63,9 +66,21 @@ export function mountSplitPickup(panel) {
         } else {
           const quote = part.quote;
           const time = formatPickupWindow(quote.opens_at+"Z",quote.closes_at+"Z");
-          details.textContent = `${part.status==="READY" ? "समीक्षा के लिए तैयार" : "परीक्षण ऑर्डर दर्ज"} · ${part.quantity} पैक · ${part.pack.sku_code} · केंद्र से लें: ${quote.pickup_site_name} · ${time} · देय ${money.format(quote.grand_total)}।`;
+          details.textContent = `${part.status==="READY" ? "समीक्षा के लिए तैयार" : "परीक्षण ऑर्डर दर्ज"} · ${part.quantity} पैक · ${part.pack.sku_code} · केंद्र से लें: ${quote.pickup_site_name} · ${time} · केंद्र शुल्क ${money.format(quote.pickup_fee)} · देय ${money.format(quote.grand_total)}।`;
         }
-        article.append(title,details);
+        const listen = document.createElement("button");
+        listen.type = "button";
+        listen.className = "gs-action";
+        listen.textContent = `हिस्सा ${index+1} की शर्तें सुनें`;
+        const audioStatus = document.createElement("p");
+        audioStatus.setAttribute("role", "status");
+        listen.addEventListener("click", () => {
+          if (!current()) return;
+          audioStatus.textContent = readWithLocalHindiVoice(`${title.textContent}। ${details.textContent}`)
+            ? ""
+            : "इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। इस हिस्से की शर्तें ऊपर लिखी हैं।";
+        });
+        article.append(title,details,listen,audioStatus);
         if (part.status==="SUBMITTED") {
           const receipt = document.createElement("a");
           receipt.href = "#/workspace/customer/orders";
@@ -74,7 +89,7 @@ export function mountSplitPickup(panel) {
         }
         if (part.status==="READY") {
           const confirm = document.createElement("form");
-          confirm.innerHTML = `<label><input name="accepted" type="checkbox" required> मैंने इस हिस्से का समय, जगह और पूरी रकम देख ली है।</label>
+          confirm.innerHTML = `<label><input name="accepted" type="checkbox" required> मैंने इस हिस्से का समय, जगह और पूरी रकम समझ ली है।</label>
             <button class="gs-action primary" type="submit">केवल यह परीक्षण हिस्सा दर्ज करें</button>`;
           confirm.addEventListener("submit",async event=>{
             event.preventDefault();
