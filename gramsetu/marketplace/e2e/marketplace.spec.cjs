@@ -7364,6 +7364,84 @@ test("Gaon Saathi sandbox order reviews latest fees and recovers its reference a
   await expect(order).not.toContainText(orderId);
 });
 
+test("Gaon Saathi clears stale buyer returns and revoked counter work", async ({page,baseURL}) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Synthetic lifecycle is loopback-only");
+  const order = "10000000-0000-4000-8000-000000000043";
+  const returnId = "20000000-0000-4000-8000-000000000043";
+  const actorId = "30000000-0000-4000-8000-000000000043";
+  let role = "buyer";
+  let alreadyReturned = false;
+  let initialAttemptId;
+  const reads = [];
+  const writes = [];
+  await page.route("**/__gaon_lifecycle_fixture__/*", route => {
+    const method = new URL(route.request().url()).pathname.split("/").at(-1);
+    const args = route.request().postDataJSON();
+    if (method==="session") return route.fulfill({json:{user_id:actorId,role}});
+    expect(args.p_order_id).toBe(order);
+    if (method==="read_gaon_saathi_sandbox_lifecycle") {
+      expect(args.p_workspace_role).toBe(role);
+      reads.push(role);
+      const latest = alreadyReturned || role==="counter";
+      return route.fulfill({json:{
+        order_id:order,product_name:"परीक्षण कॉपियाँ",quantity:2,pickup_location:"परीक्षण गाँव साथी केंद्र",
+        order_status:latest ? "RETURN_REQUESTED" : "DELIVERED",
+        payment_status:role==="buyer" ? "CAPTURED" : null,grand_total:role==="buyer" ? 42 : null,
+        return_id:latest ? returnId : null,return_status:latest ? "APPROVED" : null,
+        requested_quantity:latest ? 1 : null,approved_quantity:latest ? 1 : null,
+        actions:role==="counter" ? ["receive_return"] : latest ? [] : ["request_return"]
+      }});
+    }
+    writes.push(method);
+    if (role==="buyer") {
+      expect(method).toBe("request_my_gaon_saathi_sandbox_return");
+      expect(args.p_quantity).toBe(1);
+      if (initialAttemptId === undefined) {
+        initialAttemptId = args.p_return_id;
+        return route.fulfill({status:503,json:{}});
+      }
+      expect(args.p_return_id).toBe(initialAttemptId);
+      alreadyReturned = true;
+      return route.fulfill({status:409,json:{code:"55000"}});
+    }
+    expect(method).toBe("receive_gaon_saathi_sandbox_return");
+    expect(args.p_return_id).toBe(returnId);
+    return route.fulfill({status:403,json:{code:"42501"}});
+  });
+  const panel = page.locator("[data-gs-gaon-lifecycle-fixture]");
+  async function openOrder(view) {
+    await page.goto(`./?gs_gaon_lifecycle=fixture#/workspace/${view}`,{waitUntil:"networkidle"});
+    await panel.getByLabel("परीक्षण ऑर्डर कोड").fill(order);
+    await panel.getByRole("button",{name:"स्थिति देखें"}).press("Enter");
+    await expect(panel.getByText("परीक्षण कॉपियाँ",{exact:true})).toBeVisible();
+  }
+  await openOrder("customer/orders");
+  await panel.getByLabel("वापसी की मात्रा").fill("1");
+  await panel.getByLabel("वापसी का कारण").fill("परीक्षण में गलत पैक");
+  const requestReturn = panel.getByRole("button",{name:"वापसी का अनुरोध भेजें"});
+  await requestReturn.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("कार्रवाई पूरी नहीं हुई");
+  await expect(panel.getByLabel("वापसी की मात्रा")).toHaveValue("1");
+  await requestReturn.press("Enter");
+  await expect(panel.getByText("वापसी स्वीकृत",{exact:true})).toBeVisible();
+  await expect(panel.getByRole("status")).toContainText("ऑर्डर की स्थिति बदल गई है");
+  await expect(requestReturn).toHaveCount(0);
+
+  role = "counter";
+  await openOrder("partner/deliveries");
+  await panel.getByLabel("मिली मात्रा").fill("1");
+  await panel.getByLabel("परीक्षण वापसी प्रमाण").fill("a".repeat(64));
+  const receive = panel.getByRole("button",{name:"वापसी की प्राप्ति दर्ज करें"});
+  await receive.press("Enter");
+  await expect(panel.getByText("परीक्षण कॉपियाँ",{exact:true})).toHaveCount(0);
+  await expect(receive).toHaveCount(0);
+  await expect(panel.getByRole("status")).toContainText("इस खाते को इस परीक्षण ऑर्डर की अनुमति नहीं है");
+  expect(reads).toEqual(["buyer","buyer","counter"]);
+  expect(writes).toEqual([
+    "request_my_gaon_saathi_sandbox_return", "request_my_gaon_saathi_sandbox_return", "receive_gaon_saathi_sandbox_return"
+  ]);
+});
+
 test("Gaon Saathi lifecycle shows role-scoped actions and clears order details on account switch", async ({ page }) => {
   const orderId = "557fbf14-9b44-4404-8fc6-ae7758cd089f";
   const actionsByStage = {

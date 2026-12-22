@@ -308,7 +308,20 @@ export function mountGaonLifecycleFixture(host, role) {
     }
     run(async () => {
       const method = hosted && name === "start_payment" ? "record_my_gaon_hosted_test_tender" : actions[name][1];
-      await rpc(method,args);
+      try {
+        await rpc(method,args);
+      } catch (error) {
+        if (!host.isConnected || record !== snapshot) return "";
+        if ([401,403].includes(error.status) || ["28000","42501"].includes(error.code)) {
+          clear();
+          attempts.clear();
+          return "इस खाते को इस परीक्षण ऑर्डर की अनुमति नहीं है।";
+        }
+        if (error.status !== 409 && error.code !== "55000") throw error;
+        attempts.clear();
+        await read(snapshot.order_id);
+        return "ऑर्डर की स्थिति बदल गई है। मौजूदा विकल्प देखें।";
+      }
       if (!host.isConnected || record !== snapshot) return "";
       attempts.clear();
       await read(snapshot.order_id);

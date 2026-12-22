@@ -496,6 +496,10 @@ On preceding commit `196f919a7a17b3755cefdd6ee311e43753ce6627`, [Browser QA](htt
 
 Rule #43's counter form requires the actual received quantity. The approved quantity stays visible as the maximum. Desktop and mobile-emulated Chromium first reproduced the full approved count being prefilled. The synthetic regression now verifies keyboard focus and Hindi errors for missing, excessive or over-precise quantities and invalid evidence. One received unit against two approved stays one unit on the exact retry after a lost response. The counter cannot see the seller's private reason. The scoped axe scan found no violations. Hosted and physical counter receipt acceptance remain separate.
 
+### Refreshed Gaon Saathi return actions
+
+On the synthetic buyer Orders and counter Deliveries routes, desktop and mobile-emulated Chromium reproduced an outdated return action staying on screen after the server rejected it as stale. The new regression confirms a read of the current status without repeating the mutation. A loss of counter access clears the visible order details and receipt action. A temporary service error preserves the buyer's edited quantity and reuses the same request identifier on a manual retry. Hosted, physical counter and policy acceptance remain open.
+
 ### Reviewed city order through handover, return and Finance
 
 The [disposable staff lookup](db/proposed/0088_franchise_pickup_work_lookup.sql) adds separate seller packing and assigned counter handover controls to the existing city workspaces. It returns the order, product, quantity, centre and status to authorized staff. The lookup supplies no buyer identity, payment amount or handover proof. The customer Orders screen uses the existing return flow. Finance continues to use the existing capture, refund and statement ledger.
