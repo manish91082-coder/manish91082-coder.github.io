@@ -458,6 +458,10 @@ Restored PostgREST checked premature reporting, unauthorized and withdrawn conse
 
 The preceding commit `a0874acf009c196b1da8ce041182363c6f4ded17` passed 312 Chromium and six WebKit checks in [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50638054662), and passed [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50638054641) and [Image Normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50638054642). Its [exact Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/31FRMq7qnhGzuSZHpVXTfKbkQTNB) was READY.
 
+### Gaon Saathi repair revision readout
+
+Rule #53's loopback buyer Support panel reads the displayed repair quote on an available on-device Hindi voice. It reads the earlier quoted and approved values separately, the revised total, included inspection fee, dates and reason. A stale response stops the old readout and returns keyboard focus to the refreshed quote. Listening sends no consent and leaves the checkbox clear. Desktop and mobile-emulated Chromium with mock gateway and voices verified the written fallback, the renewed consent and the scoped axe scan. Physical-device Hindi, a protected build check of this readout and changed costs after booking remain open.
+
 ### Gaon Saathi repair booking
 
 The [disposable booking API](db/proposed/0085_gaon_saathi_repair_booking.sql) lists windows for the prepared site and date of the current accepted repair quote. The Hindi customer workspace asks separately for the centre, time and approved total. A confirmed appointment keeps fixed terms and a private reference. A conflicting or unavailable window creates no second booking and preserves the existing quote acceptance. Changes after booking, repair service execution, payment, reconciliation and hosted acceptance remain open.

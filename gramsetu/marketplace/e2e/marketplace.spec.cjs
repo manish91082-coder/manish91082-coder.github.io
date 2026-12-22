@@ -8576,12 +8576,25 @@ test("Gaon Saathi buyer only replaces a booking after reviewing a separately con
 });
 
 test("Gaon Saathi repair shows both amounts and asks for new consent after a stale quote", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.repairSpeech = [];
+    window.repairVoices = [{lang:"hi-IN",localService:false}];
+    window.repairSpeechCancellations = 0;
+    Object.defineProperty(window,"speechSynthesis",{value:{
+      getVoices:() => window.repairVoices,
+      cancel:() => { window.repairSpeechCancellations++; },
+      speak:utterance => window.repairSpeech.push(utterance.text)
+    }});
+    window.SpeechSynthesisUtterance = class {
+      constructor(text) { this.text = text; }
+    };
+  });
   const request = "aa1b2551-6831-49df-8fd2-a1f748206612";
   const first = "aa4b2551-6831-49df-8fd2-a1f748206612";
   const revised = "aa5b2551-6831-49df-8fd2-a1f748206612";
-  const quote = {id:first,revision:1,total_minor:25000,inspection_minor:5000,
+  const quote = {id:first,revision:2,total_minor:25000,inspection_minor:5000,
     service_on:"2026-12-20",valid_through:"2026-12-19",work_details:"साइकिल का ब्रेक ठीक करें",
-    revision_reason:"",previous_accepted_total_minor:null,previous_quoted_total_minor:null,accepted:false,can_accept:true};
+    revision_reason:"",previous_accepted_total_minor:22000,previous_quoted_total_minor:22000,accepted:false,can_accept:true};
   let buyer = true;
   const decisions = [];
   await page.route("**/__assisted_intake_fixture__/*", async route => {
@@ -8599,7 +8612,7 @@ test("Gaon Saathi repair shows both amounts and asks for new consent after a sta
     expect(body.p_confirmed).toBe(true);
     decisions.push(body);
     if (body.p_quote_id === first) {
-      Object.assign(quote,{id:revised,revision:2,total_minor:32500,previous_quoted_total_minor:25000,
+      Object.assign(quote,{id:revised,revision:3,total_minor:32500,previous_quoted_total_minor:25000,
         revision_reason:"ब्रेक के साथ केबल बदलना है"});
       return route.fulfill({status:409,json:{code:"55000"}});
     }
@@ -8614,17 +8627,42 @@ test("Gaon Saathi repair shows both amounts and asks for new consent after a sta
   const repair = panel.locator("[data-gs-repair]");
   await expect(repair.getByRole("heading")).toBeFocused();
   await expect(repair.getByText("₹250.00",{exact:true})).toBeVisible();
+  const listen = repair.getByRole("button",{name:"मरम्मत का भाव सुनें"});
+  await expect(listen).toBeVisible({timeout:1500});
   const checkbox = repair.getByLabel(/मैंने इस भाव/);
   const approve = repair.getByRole("button",{name:"इस भाव को मंज़ूरी दें"});
+  await page.keyboard.press("Tab");
+  await expect(listen).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(repair.locator("[data-gs-repair-audio]")).toContainText("भाव की जानकारी ऊपर लिखी है");
+  expect(await page.evaluate(() => window.repairSpeech)).toEqual([]);
+  await page.evaluate(() => window.repairVoices.push({lang:"hi-IN",localService:true}));
+  await page.keyboard.press("Enter");
+  expect(await page.evaluate(() => window.repairSpeech)).toEqual([
+    expect.stringMatching(/पहले मंज़ूर कुल ₹220\.00। इस भाव की कुल रकम ₹250\.00। कुल में निरीक्षण शुल्क ₹50\.00।/)
+  ]);
+  await expect(checkbox).not.toBeChecked();
   expect(decisions).toHaveLength(0);
+  const cancellations = await page.evaluate(() => window.repairSpeechCancellations);
   await checkbox.check();
   await approve.press("Enter");
   await expect(panel.getByRole("status")).toContainText("यह भाव बदल गया");
+  await expect(repair.getByRole("heading",{name:"मरम्मत का लिखित भाव"})).toBeFocused();
+  expect(await page.evaluate(() => window.repairSpeechCancellations)).toBeGreaterThan(cancellations);
   await expect(repair.getByText("₹250.00",{exact:true})).toBeVisible();
   await expect(repair.getByText("₹325.00",{exact:true})).toBeVisible();
   await expect(repair.getByText("ब्रेक के साथ केबल बदलना है")).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(listen).toBeFocused();
+  await page.keyboard.press("Enter");
+  const revisedSpeech = await page.evaluate(() => window.repairSpeech.at(-1));
+  expect(revisedSpeech).toMatch(/पिछला लिखित भाव ₹250\.00। पहले मंज़ूर कुल ₹220\.00। इस भाव की कुल रकम ₹325\.00।/);
+  expect(revisedSpeech).toContain("बदलाव की वजह ब्रेक के साथ केबल बदलना है");
   await expect(checkbox).not.toBeChecked();
   expect(decisions).toHaveLength(1);
+  const audit = await new AxeBuilder({page}).include("[data-gs-repair]")
+    .withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+  expect(audit.violations.map(({id}) => id)).toEqual([]);
   await checkbox.check();
   await approve.press("Enter");
   await expect(panel.getByRole("status")).toContainText("भाव की मंज़ूरी दर्ज हुई");

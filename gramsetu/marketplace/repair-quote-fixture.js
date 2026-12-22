@@ -1,3 +1,5 @@
+import { readWithLocalHindiVoice } from "./local-hindi-speech.js";
+
 const money = new Intl.NumberFormat("hi-IN", {style:"currency",currency:"INR"});
 const date = new Intl.DateTimeFormat("hi-IN", {dateStyle:"medium",timeZone:"UTC"});
 const slotTime = new Intl.DateTimeFormat("hi-IN", {
@@ -12,6 +14,8 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
     <h4 tabindex="-1">मरम्मत का लिखित भाव</h4>
     <p data-gs-repair-detail></p>
     <dl></dl>
+    <button class="gs-action" type="button" data-gs-repair-listen hidden>मरम्मत का भाव सुनें</button>
+    <p data-gs-repair-audio aria-live="polite"></p>
     <form data-gs-repair-offer hidden>
       <label>कुल रकम (₹) <input name="total" type="number" min="0" max="21474836.47" step="0.01" required></label>
       <label>कुल में शामिल निरीक्षण शुल्क (₹) <input name="inspection" type="number" min="0" max="21474836.47" step="0.01" value="0" required></label>
@@ -22,7 +26,7 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
       <button class="gs-action primary" type="submit">लिखित भाव दर्ज करें</button>
     </form>
     <form data-gs-repair-accept hidden>
-      <label><input name="confirmed" type="checkbox" required> मैंने इस भाव की पूरी रकम, निरीक्षण शुल्क और सेवा की तारीख देख ली है।</label>
+      <label><input name="confirmed" type="checkbox" required> मैंने इस भाव की पूरी रकम, निरीक्षण शुल्क और सेवा की तारीख समझ ली है।</label>
       <button class="gs-action primary" type="submit">इस भाव को मंज़ूरी दें</button>
     </form>
     <button type="button" class="gs-action" data-gs-repair-slots hidden>मरम्मत का समय देखें</button>
@@ -63,6 +67,8 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
   const heading = panel.querySelector("h4");
   const detail = panel.querySelector("[data-gs-repair-detail]");
   const rows = panel.querySelector("dl");
+  const listen = panel.querySelector("[data-gs-repair-listen]");
+  const audioStatus = panel.querySelector("[data-gs-repair-audio]");
   const offerForm = panel.querySelector("[data-gs-repair-offer]");
   const acceptForm = panel.querySelector("[data-gs-repair-accept]");
   const slotsButton = panel.querySelector("[data-gs-repair-slots]");
@@ -114,6 +120,14 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
     responseForm.elements.issueSummary.required = false;
   }
 
+  let speechStarted = false;
+  function clearQuoteSpeech() {
+    if (speechStarted) window.speechSynthesis?.cancel();
+    speechStarted = false;
+    listen.hidden = true;
+    audioStatus.textContent = "";
+  }
+
   function reset() {
     request = null;
     current = null;
@@ -125,6 +139,7 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
     clearBooking();
     detail.textContent = "";
     rows.replaceChildren();
+    clearQuoteSpeech();
     offerForm.hidden = true;
     offerForm.reset();
     acceptForm.hidden = true;
@@ -134,6 +149,7 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
   const validPriorTotal = amount => amount === null || (Number.isSafeInteger(amount) && amount >= 0);
 
   function render(response) {
+    clearQuoteSpeech();
     if (typeof response?.can_offer !== "boolean") throw new Error("Invalid repair response");
     current = response.quote;
     completionButton.hidden = true;
@@ -177,6 +193,7 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
     }
     detail.textContent = current.accepted ? "इस भाव की मंज़ूरी दर्ज है।" :
       "यह भाव समीक्षा के लिए है। बुकिंग और भुगतान शुरू नहीं हुए हैं।";
+    listen.hidden = isOperator;
     acceptForm.hidden = isOperator || current.accepted || !current.can_accept;
     slotsButton.hidden = isOperator || !current.accepted;
     completionButton.hidden = !current.accepted;
@@ -188,6 +205,18 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
     render(response);
     return true;
   }
+
+  listen.addEventListener("click", () => {
+    if (!current || listen.hidden) return;
+    const text = Array.from(rows.querySelectorAll("dt"), term =>
+      `${term.textContent} ${term.nextElementSibling.textContent}।`).join(" ");
+    if (readWithLocalHindiVoice(`${detail.textContent} ${text}`)) {
+      speechStarted = true;
+      audioStatus.textContent = "";
+    } else {
+      audioStatus.textContent = "इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। भाव की जानकारी ऊपर लिखी है।";
+    }
+  });
 
   offerForm.addEventListener("submit", event => {
     event.preventDefault();
@@ -219,6 +248,7 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
     const scope = request;
     const quote = current;
     if (isOperator || !scope || !quote?.can_accept || !acceptForm.elements.confirmed.checked) return;
+    const startingFocus = document.activeElement;
     run(async () => {
       let id;
       try {
@@ -228,6 +258,7 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
       } catch (error) {
         if (error.code !== "55000") throw error;
         if (!await read(scope)) return "";
+        if (document.activeElement === document.body || document.activeElement === startingFocus) heading.focus();
         return "यह भाव बदल गया या अब उपलब्ध नहीं है। मौजूदा शर्तें फिर देखें।";
       }
       if (id !== quote.id) throw new Error("Invalid accepted quote identifier");
