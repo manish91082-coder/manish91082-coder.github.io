@@ -2514,3 +2514,9 @@ Seven catalogue references KBR-03-026, KBR-03-027, KBR-03-028, KBR-03-030, KBR-0
 ### Household cleaning image examples
 
 Nine distinctly composed and Hindi-disclosed AI illustrations cover exact references FRD-051 through FRD-059. Review checked the physical form against each description, screened empty packaging for visible text or brands in Hindi and English, and separated liquid, powder and spray examples. These examples do not establish an actual supplier, pack appearance, formula or efficacy.
+
+### Craft form and care catalogue batch
+
+Nine KBR-06 craft forms, including the photo frame, key holder, pen stand, incense holder and divided tray, were reviewed as text-free illustrations and are disclosed in Hindi as AI examples. The pictures depict form only and preserve all existing authentic-image holds. Five KBR-02, KBR-03 and KBR-05 descriptions link to direct manufacturer evidence. The evidence establishes packaging or product form and does not verify the actual material, vendor, ingredients or environmental claims.
+
+The retrieved homemade garam masala original matched the Commons byte count and SHA-1, but the existing OCR gate flagged repeated tokens. The retrieved pigeon pea source also matched its original checksum and depicts fresh whole peas, while the intended reference is arhar dal. Both remain held. [Garam masala source](https://commons.wikimedia.org/wiki/File:Garammasalaphoto.jpg) · [Pigeon pea source](https://commons.wikimedia.org/wiki/File:Pigeon_peas.jpg)
