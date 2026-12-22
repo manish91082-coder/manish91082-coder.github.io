@@ -1,5 +1,11 @@
 ## GramSetu v2.2 execution ledger
 
+### Unavailable image disclosure and cited product forms
+
+When an image cannot decode, the exact product page now replaces its displayed image classification with an unavailable notice. Keyboard focus follows the notice only if it was on that image's disclosure. Errors from an earlier detached image do not affect the active product. Focused source-browser tests cover both Chromium widths.
+
+Five exact product pages were checked for their cited Hindi descriptions in the combined batch. The sources verify general product forms, including two household sprays and a UNESCO educational kit. There are 871 source-backed descriptions, 323 awaiting research, and two in review. The visual review batch remains at 66 credited staging originals and 459 disclosed AI forms, with 671 pending and zero commercial clearances.
+
 ### Easy Mode playback controls and catalogue form review
 
 The same keyboard button starts and stops Easy Mode task narration. After playback ends, the button returns to its Listen label. A prior speech callback cannot alter the active task or replacement playback; if the browser offers no local Hindi voice, the written task instructions remain visible with a persistent explanation. The focused tests exercised both Chromium widths with simulated speech events. Actual devices, local diction and field accessibility checks still need separate evidence.

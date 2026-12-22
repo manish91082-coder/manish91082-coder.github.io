@@ -1,5 +1,9 @@
 ## Four more household craft references
 
+## Product image decode failure and source citations
+
+An image decode failure clears the stale displayed image classification. Tests verify keyboard transfer to the unavailable notice when the image disclosure was focused and keep unrelated focus and newer product images intact. The focused browser checks exercised both desktop and mobile Chromium. An integrated source pass opened each of five exact product routes and checked the displayed source link at 390 px and 1365 px. The verified descriptions concern product form and retain separate supplier, material and reuse-rights gates.
+
 Both catalogue files agree on the four source descriptions. Chromium displayed the exact SKU source links at desktop and mobile widths. The primary references support incense-powder, sachet, tealight holder and ash-catcher forms. Actual ingredients, material, supplier and performance require separate checks.
 
 ## Seven more pantry examples
