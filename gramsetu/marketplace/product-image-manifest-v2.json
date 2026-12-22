@@ -6510,9 +6510,17 @@
       "category": "ग्रामीण कृषि विस्तार (प्रस्तावित)",
       "category_group": "pantry",
       "division": null,
-      "description_hi": "“गुड़” यह खाद्य सामग्री या प्रसंस्कृत खाद्य उत्पाद का संदर्भ है। मुख्य सामग्री, उत्पाद का वास्तविक रूप, शुद्ध मात्रा, पैक, तैयारी, भंडारण और उपयोग की जानकारी निर्माता के विनिर्देश के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI गुड़ में गन्ने और कुछ ताड़ के रस से बने रूप अलग दर्ज करता है। तय गुड़ का मूल रस और उसका टुकड़ा या पाउडर रूप देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.8.4. The cited wording is “extracted from palmyra palm, date palm or coconut palm” and “Cane Jaggery or Cane Gur means the product”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_8%20(Sweetening%20agents%20including%20Honey).pdf",
+          "source_title": "FSSAI — Sweetening agents including Honey, 2.8.4",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -6575,9 +6583,17 @@
       "category": "ग्रामीण कृषि विस्तार (प्रस्तावित)",
       "category_group": "pantry",
       "division": null,
-      "description_hi": "“शहद” यह खाद्य सामग्री या प्रसंस्कृत खाद्य उत्पाद का संदर्भ है। मुख्य सामग्री, उत्पाद का वास्तविक रूप, शुद्ध मात्रा, पैक, तैयारी, भंडारण और उपयोग की जानकारी निर्माता के विनिर्देश के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI शहद को मधुमक्खियों द्वारा तैयार मीठा पदार्थ बताता है। यह शहद का कैटलॉग संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.8.3. The cited wording is “Honey is the natural sweet substance produced by honey bees”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_8%20(Sweetening%20agents%20including%20Honey).pdf",
+          "source_title": "FSSAI — Sweetening agents including Honey, 2.8.3",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -6601,9 +6617,17 @@
       "category": "ग्रामीण कृषि विस्तार (प्रस्तावित)",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“मूँगफली” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI के फल-सब्जी अध्याय में छिलका हटाए हुए मूंगफली दानों की अलग श्रेणी दर्ज है। यह मूंगफली के दाने का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.47(1). The cited wording is “Groundnut kernel (deshelled) for direct human consumption”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.47(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -9299,9 +9323,17 @@
       "category": "दूध एवं डेयरी",
       "category_group": "dairy",
       "division": null,
-      "description_hi": "“रसगुल्ला” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI की पारंपरिक दूध उत्पाद मार्गदर्शिका रसगुल्ले को नरम, स्पंजी और चाशनी सोखने वाली मिठाई बताती है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Guidance for Consumers, Quality Check table. The cited wording is “sponginess, free from”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Guidance_Note_Milk_Products_24_02_2020.pdf",
+          "source_title": "FSSAI — Guidance Note on Milk Products, Guidance for Consumers, Quality Check table",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -9325,9 +9357,17 @@
       "category": "दूध एवं डेयरी",
       "category_group": "dairy",
       "division": null,
-      "description_hi": "“रसमलाई” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI की पारंपरिक दूध उत्पाद मार्गदर्शिका रसमलाई को दूध की मिठाइयों में दर्ज करती है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Introduction. The cited wording is “milk cake, gulab jamun, rasgulla, rasmalai”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Guidance_Note_Milk_Products_24_02_2020.pdf",
+          "source_title": "FSSAI — Guidance Note on Milk Products, Introduction",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -9377,9 +9417,17 @@
       "category": "दूध एवं डेयरी",
       "category_group": "dairy",
       "division": null,
-      "description_hi": "“मिल्क बर्फी” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI की पारंपरिक दूध उत्पाद मार्गदर्शिका दूध की बर्फी का अलग उदाहरण देती है। यह दूध की बर्फी का कैटलॉग संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Milk-product examples. The cited wording is “Burfi, Milk Burfi, Pista Burfi, Coconut Burfi”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Guidance_Note_Milk_Products_24_02_2020.pdf",
+          "source_title": "FSSAI — Guidance Note on Milk Products, Milk-product examples",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -9403,9 +9451,17 @@
       "category": "दूध एवं डेयरी",
       "category_group": "dairy",
       "division": null,
-      "description_hi": "“पेड़ा” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI की पारंपरिक दूध उत्पाद मार्गदर्शिका पेड़े को दूध आधारित मिठाई के रूप में सूचीबद्ध करती है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Introduction. The cited wording is “peda, burfi, milk cake, gulab jamun”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Guidance_Note_Milk_Products_24_02_2020.pdf",
+          "source_title": "FSSAI — Guidance Note on Milk Products, Introduction",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -9429,9 +9485,17 @@
       "category": "दूध एवं डेयरी",
       "category_group": "dairy",
       "division": null,
-      "description_hi": "“रबड़ी” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI की पारंपरिक दूध उत्पाद मार्गदर्शिका रबड़ी में गाढ़े मलाईदार आधार और मलाई की कई परतों का वर्णन करती है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Guidance for Consumers, Quality Check table. The cited wording is “several layers of clotted”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Guidance_Note_Milk_Products_24_02_2020.pdf",
+          "source_title": "FSSAI — Guidance Note on Milk Products, Guidance for Consumers, Quality Check table",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -9455,9 +9519,17 @@
       "category": "दूध एवं डेयरी",
       "category_group": "dairy",
       "division": null,
-      "description_hi": "“बासुंदी” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI की पारंपरिक दूध उत्पाद मार्गदर्शिका बासुंदी को गाढ़ी, मलाईदार मिठाई बताती है जिसमें नर्म परतें पूरे मिश्रण में बिखरी होती हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Guidance for Consumers, Quality Check table. The cited wording is “6 Basundi Pleasant”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Guidance_Note_Milk_Products_24_02_2020.pdf",
+          "source_title": "FSSAI — Guidance Note on Milk Products, Guidance for Consumers, Quality Check table",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -9507,9 +9579,17 @@
       "category": "दूध एवं डेयरी",
       "category_group": "dairy",
       "division": null,
-      "description_hi": "“खीर” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI की पारंपरिक दूध उत्पाद मार्गदर्शिका गाढ़ी खीर में बराबर फैले चावल का वर्णन करती है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Guidance for Consumers, Quality Check table. The cited wording is “uniformly distributed rice”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Guidance_Note_Milk_Products_24_02_2020.pdf",
+          "source_title": "FSSAI — Guidance Note on Milk Products, Guidance for Consumers, Quality Check table",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -9611,9 +9691,17 @@
       "category": "दूध एवं डेयरी",
       "category_group": "dairy",
       "division": null,
-      "description_hi": "“संदेश” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI की पारंपरिक दूध उत्पाद मार्गदर्शिका संदेश के नरम और सख्त रूपों की अलग बनावट बताती है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Guidance for Consumers, Quality Check table. The cited wording is “Soft grade is cohesive, smooth”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Guidance_Note_Milk_Products_24_02_2020.pdf",
+          "source_title": "FSSAI — Guidance Note on Milk Products, Guidance for Consumers, Quality Check table",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -9637,9 +9725,17 @@
       "category": "दूध एवं डेयरी",
       "category_group": "dairy",
       "division": null,
-      "description_hi": "“राजभोग” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI की पारंपरिक दूध उत्पाद मार्गदर्शिका राजभोग को बंगाली मिठाइयों की सूची में दर्ज करती है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Traditional product examples. The cited wording is “Shahi Toast, Rajbhog, Cham Cham”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Guidance_Note_Milk_Products_24_02_2020.pdf",
+          "source_title": "FSSAI — Guidance Note on Milk Products, Traditional product examples",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -9702,9 +9798,17 @@
       "category": "दूध एवं डेयरी",
       "category_group": "dairy",
       "division": null,
-      "description_hi": "“चमचम” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI की पारंपरिक दूध उत्पाद मार्गदर्शिका चमचम को बंगाली दूध आधारित मिठाइयों के उदाहरणों में गिनती है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Traditional product examples. The cited wording is “Shahi Toast, Rajbhog, Cham Cham”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Guidance_Note_Milk_Products_24_02_2020.pdf",
+          "source_title": "FSSAI — Guidance Note on Milk Products, Traditional product examples",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -9741,9 +9845,17 @@
       "category": "दूध एवं डेयरी",
       "category_group": "dairy",
       "division": null,
-      "description_hi": "“मलाई रोल” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI की पारंपरिक दूध उत्पाद मार्गदर्शिका मलाई रोल को पारंपरिक दूध आधारित मिठाइयों में दर्ज करती है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Traditional product examples. The cited wording is “Sandesh, Malai Roll, Bengali Rabri”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Guidance_Note_Milk_Products_24_02_2020.pdf",
+          "source_title": "FSSAI — Guidance Note on Milk Products, Traditional product examples",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -9767,9 +9879,17 @@
       "category": "दूध एवं डेयरी",
       "category_group": "dairy",
       "division": null,
-      "description_hi": "“मिल्क केक” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI की पारंपरिक दूध उत्पाद मार्गदर्शिका मिल्क केक को दूध आधारित मिठाइयों के उदाहरणों में शामिल करती है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Introduction. The cited wording is “peda, burfi, milk cake, gulab jamun”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Guidance_Note_Milk_Products_24_02_2020.pdf",
+          "source_title": "FSSAI — Guidance Note on Milk Products, Introduction",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -30394,9 +30514,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“संतरे का रस / स्क्वैश” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI फल के रस और स्क्वैश को अलग श्रेणियों में दर्ज करता है। स्क्वैश में फल के रस या उसके गाढ़े आधार के साथ पानी और मिठास मिलाने का वर्णन है। यह संतरे के रस या स्क्वैश का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.6 and 2.3.21. The cited wording is “FRUIT JUICES” and “fruit juice/puree or concentrate clear or cloudy”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.6 and 2.3.21",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -30420,9 +30548,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“संतरे का मुरब्बा / मुरब्बा” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI मुरब्बे में साबुत, कटे या कसे हुए फल के साथ मिठास मिलाने का वर्णन करता है। यह संतरे के मुरब्बे का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.25. The cited wording is “Murabba means the product, prepared from suitable, sound whole or cut grated fruits”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.25",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -30459,9 +30595,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“संतरे का छिलका कैंडी / सूखा छिलका पाउडर” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI फल के छिलके की कैंडी और सुखाए हुए फल उत्पादों की अलग श्रेणियाँ बताता है। तय संतरा उत्पाद मीठी कैंडी है या सूखा छिलका या उसका पाउडर, लेबल पर अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.26(1.1) and 2.3.35. The cited wording is “Candied Fruits / Vegetables/ Rhizome / Fruit Peel means the product” and “whole, sliced, quarters, pieces or powdered”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.26(1.1) and 2.3.35",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -30761,9 +30905,17 @@
       "category": "मसाले, तेल एवं मसाला उत्पाद",
       "category_group": "spices",
       "division": null,
-      "description_hi": "“अदरक कैंडी” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI कैंडी की श्रेणी में मिठास सोखकर तैयार किए गए खाद्य कंद और भूमिगत तने भी शामिल करता है। यह अदरक की मीठी कैंडी का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.26(1.1). The cited wording is “Candied Fruits / Vegetables/ Rhizome / Fruit Peel means the product”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.26(1.1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -30787,9 +30939,17 @@
       "category": "मसाले, तेल एवं मसाला उत्पाद",
       "category_group": "spices",
       "division": null,
-      "description_hi": "“अदरक का अचार / पेस्ट” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI अचार और पकाने की पेस्ट की अलग श्रेणियाँ बताता है। अचार मानक में अदरक का उल्लेख है। तय अदरक उत्पाद का नाम और रूप अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.28 and 2.3.43. The cited wording is “Culinary Pastes / Fruits and Vegetable Sauces Other Than Tomato” and “The pickle may contain onion, garlic, ginger”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.28 and 2.3.43",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -31075,9 +31235,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“संतरे का रस / स्क्वैश” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI फल के रस और स्क्वैश को अलग श्रेणियों में दर्ज करता है। स्क्वैश में फल के रस या उसके गाढ़े आधार के साथ पानी और मिठास मिलाने का वर्णन है। यह संतरे के रस या स्क्वैश का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.6 and 2.3.21. The cited wording is “FRUIT JUICES” and “fruit juice/puree or concentrate clear or cloudy”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.6 and 2.3.21",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -31101,9 +31269,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“संतरे का मुरब्बा / मुरब्बा” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI मुरब्बे में साबुत, कटे या कसे हुए फल के साथ मिठास मिलाने का वर्णन करता है। यह संतरे के मुरब्बे का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.25. The cited wording is “Murabba means the product, prepared from suitable, sound whole or cut grated fruits”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.25",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -31127,9 +31303,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“संतरे का छिलका कैंडी / सूखा छिलका पाउडर” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI फल के छिलके की कैंडी और सुखाए हुए फल उत्पादों की अलग श्रेणियाँ बताता है। तय संतरा उत्पाद मीठी कैंडी है या सूखा छिलका या उसका पाउडर, लेबल पर अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.26(1.1) and 2.3.35. The cited wording is “Candied Fruits / Vegetables/ Rhizome / Fruit Peel means the product” and “whole, sliced, quarters, pieces or powdered”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.26(1.1) and 2.3.35",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -31247,9 +31431,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "pantry",
       "division": null,
-      "description_hi": "“गुड़ टुकड़े / पाउडर” यह खाद्य सामग्री या प्रसंस्कृत खाद्य उत्पाद का संदर्भ है। मुख्य सामग्री, उत्पाद का वास्तविक रूप, शुद्ध मात्रा, पैक, तैयारी, भंडारण और उपयोग की जानकारी निर्माता के विनिर्देश के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI गुड़ में गन्ने और कुछ ताड़ के रस से बने रूप अलग दर्ज करता है। तय गुड़ का मूल रस और उसका टुकड़ा या पाउडर रूप देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.8.4. The cited wording is “extracted from palmyra palm, date palm or coconut palm” and “Cane Jaggery or Cane Gur means the product”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_8%20(Sweetening%20agents%20including%20Honey).pdf",
+          "source_title": "FSSAI — Sweetening agents including Honey, 2.8.4",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -31299,9 +31491,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "pantry",
       "division": null,
-      "description_hi": "“तिल गुड़ चिक्की” यह खाद्य सामग्री या प्रसंस्कृत खाद्य उत्पाद का संदर्भ है। मुख्य सामग्री, उत्पाद का वास्तविक रूप, शुद्ध मात्रा, पैक, तैयारी, भंडारण और उपयोग की जानकारी निर्माता के विनिर्देश के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI की पारंपरिक खाद्य मार्गदर्शिका चिक्की को मीठे नाश्तों में गिनती है। यह तिल और गुड़ वाली चिक्की का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Introduction. The cited wording is “chikki, gajak, murrunda, gudchana coated with jaggery”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Guidance_Note_Milk_Products_24_02_2020.pdf",
+          "source_title": "FSSAI — Guidance Note on Milk Products, Introduction",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -32084,9 +32284,17 @@
       "category": "मिलेट्स, अनाज एवं वैल्यू-एडेड फूड",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“जमा हुआ मटर” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI जमे हुए मटर को मटर के साबुत, कोमल दानों से तैयार उत्पाद बताता है। यह जमे मटर का कैटलॉग संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.38.C. The cited wording is “Frozen peas shall be prepared from fresh, clean, sound, whole, immature seeds”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.38.C",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -32266,9 +32474,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“निर्जलित प्याज़ फ्लेक्स” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI सूखी सब्जियों में फ्लेक्स और पाउडर जैसे अलग रूप दर्ज करता है। यह सुखाए हुए प्याज़ के चपटे टुकड़ों का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.36(2). The cited wording is “pieces, flakes, kibbled granules or powdered”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.36(2)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -32292,9 +32508,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“प्याज़ पाउडर” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI सूखी सब्जियों के पाउडर को अलग रूप के तौर पर दर्ज करता है। यह सूखे प्याज़ के पाउडर का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.36(2). The cited wording is “pieces, flakes, kibbled granules or powdered”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.36(2)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -32318,9 +32542,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“प्याज़ पेस्ट” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI पकाने की पेस्ट में सब्जी के खाने योग्य हिस्से से बन सकने वाले रूप दर्ज करता है। यह प्याज़ पेस्ट का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.28(1). The cited wording is “Culinary Pastes / Fruits and Vegetable Sauces Other Than Tomato” and “prepared from edible portion of any suitable fruit/vegetable”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.28(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -32409,9 +32641,17 @@
       "category": "मसाले, तेल एवं मसाला उत्पाद",
       "category_group": "spices",
       "division": null,
-      "description_hi": "“क्षेत्रीय मिर्च अचार” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI के अचार मानक में हरी और लाल मिर्च का उल्लेख है। यह मिर्च के अचार का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.43. The cited wording is “green or red chillies, spices”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.43",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -32521,9 +32761,17 @@
       "category": "मसाले, तेल एवं मसाला उत्पाद",
       "category_group": "spices",
       "division": null,
-      "description_hi": "“लहसुन फ्लेक्स / पाउडर” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI सूखी सब्जियों के फ्लेक्स और पाउडर को अलग रूपों में दर्ज करता है। यह सूखे लहसुन के दस्तावेज़ी रूपों का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.36(2). The cited wording is “pieces, flakes, kibbled granules or powdered”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.36(2)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "EXACT_SKU_SOURCE",
       "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
@@ -32567,9 +32815,17 @@
       "category": "मसाले, तेल एवं मसाला उत्पाद",
       "category_group": "spices",
       "division": null,
-      "description_hi": "“लहसुन पेस्ट / अचार” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI अचार में लहसुन का उपयोग दर्ज करता है और पकाने की पेस्ट को अलग श्रेणी बताता है। तय लहसुन उत्पाद का रूप अलग से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.28 and 2.3.43. The cited wording is “Culinary Pastes / Fruits and Vegetable Sauces Other Than Tomato” and “The pickle may contain onion, garlic, ginger”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.28 and 2.3.43",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -32908,9 +33164,17 @@
       "category": "मसाले, तेल एवं मसाला उत्पाद",
       "category_group": "spices",
       "division": null,
-      "description_hi": "“अदरक कैंडी” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI कैंडी की श्रेणी में मिठास सोखकर तैयार किए गए खाद्य कंद और भूमिगत तने भी शामिल करता है। यह अदरक की मीठी कैंडी का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.26(1.1). The cited wording is “Candied Fruits / Vegetables/ Rhizome / Fruit Peel means the product”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.26(1.1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -32947,9 +33211,17 @@
       "category": "मसाले, तेल एवं मसाला उत्पाद",
       "category_group": "spices",
       "division": null,
-      "description_hi": "“अदरक का अचार / पेस्ट” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI अचार और पकाने की पेस्ट की अलग श्रेणियाँ बताता है। अचार मानक में अदरक का उल्लेख है। तय अदरक उत्पाद का नाम और रूप अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.28 and 2.3.43. The cited wording is “Culinary Pastes / Fruits and Vegetable Sauces Other Than Tomato” and “The pickle may contain onion, garlic, ginger”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.28 and 2.3.43",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "EXACT_SKU_SOURCE",
       "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
@@ -32993,9 +33265,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“आंवला कैंडी / मुरब्बा” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI फलों में मिठास सोखकर तैयार की जाने वाली कैंडी की श्रेणी दर्ज करता है। यह आँवले की कैंडी या मीठे मुरब्बे का संदर्भ है। तय रूप अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.25 and 2.3.26(1.1). The cited wording is “Murabba means the product” and “prepared from sound and ripe fruits, vegetables, rhizomes or fruit peel”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.25 and 2.3.26(1.1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -33019,9 +33299,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“आंवला पाउडर” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI सूखे फल उत्पादों में पाउडर का रूप दर्ज करता है। यह सूखे आँवले से बने पाउडर का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.35. The cited wording is “whole, sliced, quarters, pieces or powdered”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.35",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "EXACT_SKU_SOURCE",
       "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
@@ -33065,9 +33353,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“आंवला अचार / चटनी” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI फल या सब्जी के अचार और चटनी को अलग श्रेणियों में दर्ज करता है। तय वस्तु अचार है या चटनी, लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.41 and 2.3.43. The cited wording is “Fruits and Vegetable Chutney means the product” and “Pickles means the preparation made from fruits or vegetables or other edible”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.41 and 2.3.43",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -33177,9 +33473,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“संतरे का रस / स्क्वैश” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI फल के रस और स्क्वैश को अलग श्रेणियों में दर्ज करता है। स्क्वैश में फल के रस या उसके गाढ़े आधार के साथ पानी और मिठास मिलाने का वर्णन है। यह संतरे के रस या स्क्वैश का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.6 and 2.3.21. The cited wording is “FRUIT JUICES” and “fruit juice/puree or concentrate clear or cloudy”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.6 and 2.3.21",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -33203,9 +33507,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“संतरे का मुरब्बा / मुरब्बा” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI मुरब्बे में साबुत, कटे या कसे हुए फल के साथ मिठास मिलाने का वर्णन करता है। यह संतरे के मुरब्बे का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.25. The cited wording is “Murabba means the product, prepared from suitable, sound whole or cut grated fruits”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.25",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -33229,9 +33541,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“संतरे का छिलका कैंडी / सूखा छिलका पाउडर” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI फल के छिलके की कैंडी और सुखाए हुए फल उत्पादों की अलग श्रेणियाँ बताता है। तय संतरा उत्पाद मीठी कैंडी है या सूखा छिलका या उसका पाउडर, लेबल पर अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.26(1.1) and 2.3.35. The cited wording is “Candied Fruits / Vegetables/ Rhizome / Fruit Peel means the product” and “whole, sliced, quarters, pieces or powdered”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.26(1.1) and 2.3.35",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -33444,9 +33764,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“टमाटर प्यूरी / गूदा” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI टमाटर की प्यूरी और पेस्ट में पके टमाटर के रस को गाढ़ा करने का वर्णन करता है। यह टमाटर प्यूरी या गूदे का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.14. The cited wording is “obtained by concentrating the juice of sound ripe tomatoes”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.14",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -33483,9 +33811,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“टमाटर सॉस / चटनी” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI टमाटर के सॉस और फल-सब्जी की चटनी को अलग श्रेणियों में दर्ज करता है। तय वस्तु सॉस है या चटनी, लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.27 and 2.3.41. The cited wording is “Tomato Ketchup and Tomato Sauce means the product prepared by” and “Fruits and Vegetable Chutney means the product”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.27 and 2.3.41",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -33509,9 +33845,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“निर्जलित टमाटर फ्लेक्स” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI सूखी सब्जियों में टुकड़े और फ्लेक्स का रूप दर्ज करता है। यह सुखाए टमाटर के फ्लेक्स का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.36(2). The cited wording is “pieces, flakes, kibbled granules or powdered”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.36(2)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -33548,9 +33892,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“सीताफल गूदा” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI फलों के गूदे और जमे फल उत्पादों की अलग श्रेणियाँ बताता है। यह सीताफल के गूदे का संदर्भ है। तय गूदा जमा है या दूसरे तरीके से तैयार है, अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.12 and 2.3.37. The cited wording is “Thermally Processed Fruit Pulp / Puree And Sweetened Fruit Pulp” and “Frozen Fruits/Fruit Products means the product frozen in blocks”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.12 and 2.3.37",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -33600,9 +33952,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“निर्जलित सीताफल” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI सूखे फल उत्पादों में फल के खाने योग्य हिस्से की नमी कम करने का वर्णन करता है। यह सुखाए सीताफल का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.35. The cited wording is “Dehydrated Fruits means the product, prepared from edible part”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.35",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -33737,9 +34097,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“निर्जलित प्याज़ फ्लेक्स” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI सूखी सब्जियों में फ्लेक्स और पाउडर जैसे अलग रूप दर्ज करता है। यह सुखाए हुए प्याज़ के चपटे टुकड़ों का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.36(2). The cited wording is “pieces, flakes, kibbled granules or powdered”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.36(2)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -33776,9 +34144,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“प्याज़ पाउडर” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI सूखी सब्जियों के पाउडर को अलग रूप के तौर पर दर्ज करता है। यह सूखे प्याज़ के पाउडर का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.36(2). The cited wording is “pieces, flakes, kibbled granules or powdered”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.36(2)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -33815,9 +34191,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“प्याज़ पेस्ट” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI पकाने की पेस्ट में सब्जी के खाने योग्य हिस्से से बन सकने वाले रूप दर्ज करता है। यह प्याज़ पेस्ट का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.28(1). The cited wording is “Culinary Pastes / Fruits and Vegetable Sauces Other Than Tomato” and “prepared from edible portion of any suitable fruit/vegetable”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.28(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -33854,9 +34238,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“अमरूद गूदा / रस” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI फलों के रस और गूदे को अलग श्रेणियों में दर्ज करता है। तय अमरूद उत्पाद का रूप देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.6 and 2.3.12. The cited wording is “FRUIT JUICES” and “Thermally Processed Fruit Pulp / Puree And Sweetened Fruit Pulp”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.6 and 2.3.12",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "EXACT_SKU_SOURCE",
       "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
@@ -33900,9 +34292,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“अमरूद चमड़ा / फल पट्टी” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI फ्रूट बार में फल के गूदे या प्यूरी के मिश्रण को सुखाकर काटने का वर्णन करता है। यह अमरूद के फ्रूट बार का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.19. The cited wording is “Fruit Bar/ Toffee means the product prepared by blending Pulp/Puree”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.19",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "EXACT_SKU_SOURCE",
       "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
@@ -33946,9 +34346,17 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“अमरूद मुरब्बा / मुरब्बा” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI मुरब्बे में तैयार फल में मिठास मिलाने की विधि दर्ज करता है। यह अमरूद के मुरब्बे का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.25. The cited wording is “Murabba means the product, prepared from suitable, sound whole or cut grated fruits”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.25",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -34279,9 +34687,17 @@
       "category": "मसाले, तेल एवं मसाला उत्पाद",
       "category_group": "spices",
       "division": null,
-      "description_hi": "“अदरक कैंडी” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI कैंडी की श्रेणी में मिठास सोखकर तैयार किए गए खाद्य कंद और भूमिगत तने भी शामिल करता है। यह अदरक की मीठी कैंडी का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.26(1.1). The cited wording is “Candied Fruits / Vegetables/ Rhizome / Fruit Peel means the product”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.26(1.1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -34318,9 +34734,17 @@
       "category": "मसाले, तेल एवं मसाला उत्पाद",
       "category_group": "spices",
       "division": null,
-      "description_hi": "“अदरक का अचार / पेस्ट” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI अचार और पकाने की पेस्ट की अलग श्रेणियाँ बताता है। अचार मानक में अदरक का उल्लेख है। तय अदरक उत्पाद का नाम और रूप अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.28 and 2.3.43. The cited wording is “Culinary Pastes / Fruits and Vegetable Sauces Other Than Tomato” and “The pickle may contain onion, garlic, ginger”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.28 and 2.3.43",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -36132,9 +36556,17 @@
       "category": "मसाले, तेल एवं pantry",
       "category_group": "pantry",
       "division": null,
-      "description_hi": "“लहसुन पाउडर” यह खाद्य सामग्री या प्रसंस्कृत खाद्य उत्पाद का संदर्भ है। मुख्य सामग्री, उत्पाद का वास्तविक रूप, शुद्ध मात्रा, पैक, तैयारी, भंडारण और उपयोग की जानकारी निर्माता के विनिर्देश के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI सूखी सब्जियों के फ्लेक्स और पाउडर को अलग रूपों में दर्ज करता है। यह सूखे लहसुन के दस्तावेज़ी रूपों का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.36(2). The cited wording is “pieces, flakes, kibbled granules or powdered”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.36(2)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -36278,9 +36710,17 @@
       "category": "मसाले, तेल एवं pantry",
       "category_group": "pantry",
       "division": null,
-      "description_hi": "“तिल गुड़ चिक्की” यह खाद्य सामग्री या प्रसंस्कृत खाद्य उत्पाद का संदर्भ है। मुख्य सामग्री, उत्पाद का वास्तविक रूप, शुद्ध मात्रा, पैक, तैयारी, भंडारण और उपयोग की जानकारी निर्माता के विनिर्देश के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI की पारंपरिक खाद्य मार्गदर्शिका चिक्की को मीठे नाश्तों में गिनती है। यह तिल और गुड़ वाली चिक्की का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Introduction. The cited wording is “chikki, gajak, murrunda, gudchana coated with jaggery”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Guidance_Note_Milk_Products_24_02_2020.pdf",
+          "source_title": "FSSAI — Guidance Note on Milk Products, Introduction",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -36304,9 +36744,17 @@
       "category": "मसाले, तेल एवं pantry",
       "category_group": "pantry",
       "division": null,
-      "description_hi": "“गुड़ के टुकड़े / पाउडर” यह खाद्य सामग्री या प्रसंस्कृत खाद्य उत्पाद का संदर्भ है। मुख्य सामग्री, उत्पाद का वास्तविक रूप, शुद्ध मात्रा, पैक, तैयारी, भंडारण और उपयोग की जानकारी निर्माता के विनिर्देश के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI गुड़ में गन्ने और कुछ ताड़ के रस से बने रूप अलग दर्ज करता है। तय गुड़ का मूल रस और उसका टुकड़ा या पाउडर रूप देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.8.4. The cited wording is “extracted from palmyra palm, date palm or coconut palm” and “Cane Jaggery or Cane Gur means the product”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_8%20(Sweetening%20agents%20including%20Honey).pdf",
+          "source_title": "FSSAI — Sweetening agents including Honey, 2.8.4",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -36330,9 +36778,17 @@
       "category": "मसाले, तेल एवं pantry",
       "category_group": "pantry",
       "division": null,
-      "description_hi": "“अचार / चटनी” यह खाद्य सामग्री या प्रसंस्कृत खाद्य उत्पाद का संदर्भ है। मुख्य सामग्री, उत्पाद का वास्तविक रूप, शुद्ध मात्रा, पैक, तैयारी, भंडारण और उपयोग की जानकारी निर्माता के विनिर्देश के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI फल या सब्जी के अचार और चटनी को अलग श्रेणियों में दर्ज करता है। तय वस्तु अचार है या चटनी, लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.41 and 2.3.43. The cited wording is “Fruits and Vegetable Chutney means the product” and “Pickles means the preparation made from fruits or vegetables or other edible”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.41 and 2.3.43",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -36382,9 +36838,17 @@
       "category": "फल, सब्ज़ी एवं processing",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“आँवला कैंडी / मुरब्बा” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI फलों में मिठास सोखकर तैयार की जाने वाली कैंडी की श्रेणी दर्ज करता है। यह आँवले की कैंडी या मीठे मुरब्बे का संदर्भ है। तय रूप अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.25 and 2.3.26(1.1). The cited wording is “Murabba means the product” and “prepared from sound and ripe fruits, vegetables, rhizomes or fruit peel”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.25 and 2.3.26(1.1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -36408,9 +36872,17 @@
       "category": "फल, सब्ज़ी एवं processing",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“संतरा जूस / स्क्वैश” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI फल के रस और स्क्वैश को अलग श्रेणियों में दर्ज करता है। स्क्वैश में फल के रस या उसके गाढ़े आधार के साथ पानी और मिठास मिलाने का वर्णन है। यह संतरे के रस या स्क्वैश का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.6 and 2.3.21. The cited wording is “FRUIT JUICES” and “fruit juice/puree or concentrate clear or cloudy”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.6 and 2.3.21",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -36434,9 +36906,17 @@
       "category": "फल, सब्ज़ी एवं processing",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“संतरा मुरब्बा / छिलका कैंडी” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI मुरब्बे और फल के छिलके की कैंडी को अलग श्रेणियों में दर्ज करता है। तय संतरा उत्पाद का रूप लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.25 and 2.3.26(1.1). The cited wording is “Murabba means the product” and “Candied Fruits / Vegetables/ Rhizome / Fruit Peel means the product”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.25 and 2.3.26(1.1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -36460,9 +36940,17 @@
       "category": "फल, सब्ज़ी एवं processing",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“अमरूद पल्प / जैम” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI फल के गूदे और जैम को अलग श्रेणियों में दर्ज करता है। जैम में फल के आधार और मिठास से गाढ़ी बनावट बनाई जाती है। तय अमरूद उत्पाद का रूप देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.12 and 2.3.31. The cited wording is “Thermally Processed Fruit Pulp / Puree And Sweetened Fruit Pulp” and “Jam means the product prepared from a suitable fruit ingredient”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.12 and 2.3.31",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -36486,9 +36974,17 @@
       "category": "फल, सब्ज़ी एवं processing",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“सीताफल पल्प” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI फलों के गूदे और जमे फल उत्पादों की अलग श्रेणियाँ बताता है। यह सीताफल के गूदे का संदर्भ है। तय गूदा जमा है या दूसरे तरीके से तैयार है, अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.12 and 2.3.37. The cited wording is “Thermally Processed Fruit Pulp / Puree And Sweetened Fruit Pulp” and “Frozen Fruits/Fruit Products means the product frozen in blocks”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.12 and 2.3.37",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -36564,9 +37060,17 @@
       "category": "फल, सब्ज़ी एवं processing",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“टमाटर प्यूरी / सॉस” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI टमाटर की प्यूरी और सॉस को अलग रूपों में दर्ज करता है। तय वस्तु का नाम और सामग्री लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.14 and 2.3.27. The cited wording is “Thermally Processed Tomato Puree and Paste” and “Tomato Ketchup and Tomato Sauce means the product prepared by”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.14 and 2.3.27",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -36590,9 +37094,17 @@
       "category": "फल, सब्ज़ी एवं processing",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“प्याज फ्लेक्स / पाउडर” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI सूखी सब्जियों में फ्लेक्स और पाउडर दोनों रूपों का उल्लेख करता है। तय प्याज़ उत्पाद टुकड़ों में है या पिसा हुआ, लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.36(2). The cited wording is “pieces, flakes, kibbled granules or powdered”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.36(2)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -36616,9 +37128,17 @@
       "category": "फल, सब्ज़ी एवं processing",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“लहसुन पेस्ट / फ्लेक्स” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI पकाने की पेस्ट और सुखाए टुकड़ों को अलग उत्पाद रूपों में दर्ज करता है। तय लहसुन उत्पाद पेस्ट है या फ्लेक्स, लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.28 and 2.3.36. The cited wording is “Culinary Pastes / Fruits and Vegetable Sauces Other Than Tomato” and “pieces, flakes, kibbled granules or powdered”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.28 and 2.3.36",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -36642,9 +37162,17 @@
       "category": "फल, सब्ज़ी एवं processing",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“मिर्च अचार / पेस्ट” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI अचार और पकाने की पेस्ट को अलग श्रेणियाँ बताता है। अचार मानक में हरी और लाल मिर्च का उल्लेख है। तय मिर्च उत्पाद का रूप लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.28 and 2.3.43. The cited wording is “Culinary Pastes / Fruits and Vegetable Sauces Other Than Tomato” and “green or red chillies, spices”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.28 and 2.3.43",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -36668,9 +37196,17 @@
       "category": "फल, सब्ज़ी एवं processing",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“इमली गूदा / सांद्र” यह घरेलू सफाई या देखभाल का उत्पाद है। संरचना, उपयोग की सतह, शुद्ध मात्रा, घोलने का अनुपात, प्रयोग-विधि, भंडारण और सुरक्षा निर्देश निर्माता से पुष्टि के बाद दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI इमली के गूदे और सांद्र रूप को अलग बताता है। सांद्र रूप में इमली के गूदे से कुछ पानी निकाला जाता है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.18. The cited wording is “The Tamarind Concentrate is the product obtained from tamarind pulp/”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.18",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -36746,9 +37282,17 @@
       "category": "फल, सब्ज़ी एवं processing",
       "category_group": "produce",
       "division": null,
-      "description_hi": "“आम पापड़ / आम्रास” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "FSSAI आम के गूदे और सूखे फ्रूट बार के अलग रूप दर्ज करता है। तय वस्तु आम पापड़ है या आमरस, उसकी सामग्री और बनावट देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.11 and 2.3.19. The cited wording is “Thermally Processed Mango Pulp / Puree” and “Fruit Bar/ Toffee means the product prepared by blending Pulp/Puree”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.11 and 2.3.19",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
