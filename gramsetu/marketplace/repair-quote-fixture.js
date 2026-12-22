@@ -1,4 +1,4 @@
-import { readWithLocalHindiVoice } from "./local-hindi-speech.js";
+import { createLocalHindiRecognition, localHindiRecognitionAPI, readWithLocalHindiVoice } from "./local-hindi-speech.js";
 
 const money = new Intl.NumberFormat("hi-IN", {style:"currency",currency:"INR"});
 const date = new Intl.DateTimeFormat("hi-IN", {dateStyle:"medium",timeZone:"UTC"});
@@ -60,7 +60,11 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
             <option value="ISSUE_REPORTED">समस्या दर्ज करें</option>
           </select>
         </label>
-        <label data-gs-issue-field hidden>समस्या का विवरण <textarea name="issueSummary" maxlength="240"></textarea></label>
+        <div data-gs-issue-field hidden>
+          <label>समस्या का विवरण <textarea name="issueSummary" maxlength="240"></textarea></label>
+          <button class="gs-action" type="button" data-gs-issue-voice>हिंदी में बोलकर लिखें</button>
+          <p data-gs-issue-voice-status aria-live="polite"></p>
+        </div>
         <button class="gs-action primary" type="submit">अपना जवाब दर्ज करें</button>
       </form>
     </section>`;
@@ -90,10 +94,15 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
   const reportForm = resultPanel.querySelector("[data-gs-repair-report]");
   const responseForm = resultPanel.querySelector("[data-gs-repair-response]");
   const issueField = responseForm.querySelector("[data-gs-issue-field]");
+  const issueInput = responseForm.elements.issueSummary;
+  const issueVoice = issueField.querySelector("[data-gs-issue-voice]");
+  const issueVoiceStatus = issueField.querySelector("[data-gs-issue-voice-status]");
+  const voiceLabel = issueVoice.textContent;
   let service = null;
   let request = null;
   let current = null;
   let attempt = null;
+  let issueVoiceCapture;
 
   function clearBooking() {
     bookingPanel.hidden = true;
@@ -104,6 +113,8 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
   }
 
   function clearService() {
+    stopIssueVoice();
+    issueVoiceStatus.textContent = "";
     service = null;
     resultPanel.hidden = true;
     resultNote.textContent = "";
@@ -455,16 +466,84 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
   responseForm.elements.outcome.addEventListener("change", () => {
     const issue = responseForm.elements.outcome.value === "ISSUE_REPORTED";
     issueField.hidden = !issue;
-    responseForm.elements.issueSummary.required = issue;
-    if (!issue) responseForm.elements.issueSummary.value = "";
+    issueInput.required = issue;
+    if (!issue) {
+      stopIssueVoice();
+      issueInput.value = "";
+      issueVoiceStatus.textContent = "";
+    }
+  });
+
+  function stopIssueVoice() {
+    const capture = issueVoiceCapture;
+    issueVoiceCapture = null;
+    capture?.listeners.abort();
+    capture?.recognizer?.abort();
+    issueVoice.textContent = voiceLabel;
+  }
+
+  issueVoice.addEventListener("click", async () => {
+    if (isOperator || !service?.can_respond || issueField.hidden) return;
+    if (issueVoiceCapture) {
+      stopIssueVoice();
+      issueVoiceStatus.textContent = "बोलना रद्द हुआ। आप लिखकर विवरण दे सकते हैं।";
+      issueInput.focus();
+      return;
+    }
+    const Speech = localHindiRecognitionAPI();
+    const unavailable = "इस डिवाइस पर स्थानीय हिंदी पहचान उपलब्ध नहीं है। आप लिखकर विवरण दे सकते हैं।";
+    if (!Speech) {
+      issueVoiceStatus.textContent = unavailable;
+      issueInput.focus();
+      return;
+    }
+    const capture = {scope:service,listeners:new AbortController(),recognizer:null};
+    issueVoiceCapture = capture;
+    const active = () => issueVoiceCapture === capture && panel.isConnected && service === capture.scope && !issueField.hidden;
+    const finish = message => {
+      if (!active()) return;
+      stopIssueVoice();
+      issueVoiceStatus.textContent = message;
+      issueInput.focus();
+    };
+    for (const event of ["gramsetu:staging-session-changed", "hashchange", "pagehide"]) {
+      window.addEventListener(event, () => {
+        stopIssueVoice();
+        issueInput.value = "";
+        issueVoiceStatus.textContent = "";
+      }, {signal:capture.listeners.signal});
+    }
+    issueVoice.textContent = "बोलना रद्द करें";
+    issueVoiceStatus.textContent = "स्थानीय हिंदी पहचान की जाँच कर रहे हैं।";
+    try {
+      const recognizer = await createLocalHindiRecognition(Speech);
+      if (!active()) return;
+      if (!recognizer) return finish(unavailable);
+      capture.recognizer = recognizer;
+      recognizer.onresult = event => {
+        if (!active()) return;
+        const result = event.results[event.resultIndex];
+        const transcript = result?.isFinal ? result[0]?.transcript?.trim() : "";
+        if (!transcript) return;
+        const description = [issueInput.value.trimEnd(),transcript].filter(Boolean).join(" ");
+        if (description.length > issueInput.maxLength) return finish("आवाज़ से जोड़ने के लिए विवरण छोटा करें।");
+        issueInput.value = description;
+        finish("बोला हुआ पाठ मसौदे में है। भेजने से पहले पढ़ें और ज़रूरत हो तो बदलें।");
+      };
+      recognizer.onerror = () => finish("आवाज़ नहीं पहचानी गई। आप लिखकर विवरण दे सकते हैं।");
+      recognizer.onend = () => finish("कोई पाठ नहीं मिला। आप लिखकर विवरण दे सकते हैं।");
+      recognizer.start();
+      if (active()) issueVoiceStatus.textContent = "अब बोलें।";
+    } catch { finish(unavailable); }
   });
 
   responseForm.addEventListener("submit", event => {
     event.preventDefault();
     if (isOperator || !service?.can_respond) return;
     const outcome = responseForm.elements.outcome.value;
-    const issue = responseForm.elements.issueSummary.value.trim();
+    const issue = issueInput.value.trim();
     if (outcome !== "ACCEPTED" && (outcome !== "ISSUE_REPORTED" || !issue)) return;
+    stopIssueVoice();
     const scope = request;
     const quote = current;
     const booking = service.booking_id;

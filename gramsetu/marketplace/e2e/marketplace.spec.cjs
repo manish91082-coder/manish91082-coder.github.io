@@ -9639,6 +9639,115 @@ test("Gaon Saathi operator gets Hindi rental inspection errors at handover and r
   await expect(rental.getByText(/वापसी · केंद्र · अंतर/)).toBeVisible();
 });
 
+test("Gaon Saathi buyer can dictate an editable repair complaint before submitting it", async ({page,baseURL}) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL),"Synthetic repair is loopback-only");
+  await page.addInitScript(()=>{
+    window.repairLocalOptions = [];
+    window.repairRecognitionAvailable = false;
+    window.repairVoiceCaptures = [];
+    window.SpeechRecognition = class {
+      static available(options) {
+        window.repairLocalOptions.push(options);
+        return Promise.resolve(window.repairRecognitionAvailable ? "available" : "unavailable");
+      }
+      get processLocally() { return this.local; }
+      set processLocally(value) { this.local = value; }
+      start() { window.repairVoiceCaptures.push(this); }
+      abort() { this.aborted = true; }
+    };
+  });
+  const request = "10000000-0000-4000-8000-000000000012";
+  const quoteId = "20000000-0000-4000-8000-000000000012";
+  const booking = "30000000-0000-4000-8000-000000000012";
+  const quote = {id:quoteId,revision:2,total_minor:25000,inspection_minor:5000,
+    service_on:"2026-12-20",valid_through:"2026-12-19",work_details:"साइकिल का ब्रेक ठीक करें",
+    revision_reason:"",previous_accepted_total_minor:null,previous_quoted_total_minor:null,accepted:true,can_accept:false};
+  let buyer = true;
+  const writes = [];
+  await page.route("**/__assisted_intake_fixture__/*",route=>{
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    const body = route.request().postDataJSON();
+    const respond = json => route.fulfill({json});
+    if (name === "session") return respond({user_id:buyer ? "repair-buyer" : "other-customer",role:"customer"});
+    if (name === "read_my_gaon_saathi_draft") return respond(buyer && body.p_draft_id===request ? [{
+      draft_id:request,lgd_district_code:"435",request_kind:"quote",item_code:"cycle-repair",
+      quantity:null,site_policy_version:"v1",draft_status:"CONSENT_RECORDED"
+    }] : []);
+    expect(buyer).toBe(true);
+    expect(body.p_request_id).toBe(request);
+    if (name === "read_my_gaon_saathi_repair_quote") return respond({can_offer:false,quote});
+    if (name === "read_my_gaon_saathi_repair_completion") return respond({
+      quote_id:quoteId,booking_id:booking,total_minor:25000,outcome:writes.length ? "ISSUE_REPORTED" : null,
+      work_summary:"ब्रेक बदला गया।",issue_summary:writes[0]?.p_issue_summary,can_report:false,can_respond:!writes.length
+    });
+    if (name === "read_my_gaon_saathi_repair_support") return respond(null);
+    expect(name).toBe("record_my_gaon_saathi_repair_outcome");
+    writes.push(body);
+    return respond(booking);
+  });
+  await page.goto("./?gs_assisted_intake=fixture#/workspace/customer/orders",{waitUntil:"networkidle"});
+  await page.getByRole("link",{name:"मदद और शिकायत",exact:true}).press("Enter");
+  const panel = page.locator("[data-gs-assisted-intake-fixture]");
+  const repair = panel.locator("[data-gs-repair]");
+  const open = panel.getByRole("button",{name:"अपना मसौदा खोलें"});
+  const note = repair.getByLabel("समस्या का विवरण");
+  const dictate = repair.getByRole("button",{name:"हिंदी में बोलकर लिखें"});
+  const voiceStatus = repair.locator("[data-gs-issue-voice-status]");
+  const openIssue = async()=>{
+    await panel.getByLabel("अपना मसौदा कोड").fill(request);
+    await open.press("Enter");
+    await repair.getByRole("button",{name:"मरम्मत की स्थिति देखें"}).press("Enter");
+    await repair.getByLabel("काम पर आपका जवाब").selectOption("ISSUE_REPORTED");
+  };
+  const emit = async text => page.evaluate(value=>{
+    const result = Object.assign([{transcript:value}],{isFinal:true});
+    window.repairVoiceCaptures.at(-1).onresult({results:[result],resultIndex:0});
+  },text);
+
+  await openIssue();
+  await expect(note).toBeVisible();
+  await dictate.press("Enter",{timeout:2000});
+  await expect(voiceStatus).toContainText("आप लिखकर");
+  await expect(note).toBeFocused();
+  await expect(note).toHaveValue("");
+  await note.fill("साइकिल के बारे में:");
+  await page.evaluate(()=>{window.repairRecognitionAvailable=true;});
+  await dictate.press("Enter");
+  await expect(voiceStatus).toContainText("अब बोलें");
+  expect(await page.evaluate(()=>window.repairLocalOptions)).toEqual([
+    {langs:["hi-IN"],processLocally:true},{langs:["hi-IN"],processLocally:true}
+  ]);
+  await emit("ब्रेक फिर ढीला है।");
+  await expect(note).toHaveValue("साइकिल के बारे में: ब्रेक फिर ढीला है।");
+  await expect(note).toBeFocused();
+  expect(writes).toHaveLength(0);
+  await dictate.press("Enter");
+  await expect(voiceStatus).toContainText("अब बोलें");
+  buyer = false;
+  await page.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(note).toBeHidden();
+  await expect.poll(()=>page.evaluate(()=>window.repairVoiceCaptures.at(-1).aborted)).toBe(true);
+  await emit("पुराने खाते का देर से आया पाठ");
+  await expect(panel.getByLabel("अपना मसौदा कोड")).toHaveValue("");
+  expect(writes).toHaveLength(0);
+
+  buyer = true;
+  await page.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await openIssue();
+  await expect(note).toHaveValue("");
+  await dictate.press("Enter");
+  await expect(voiceStatus).toContainText("अब बोलें");
+  await emit("ब्रेक दोबारा जाँचें।");
+  await expect(note).toHaveValue("ब्रेक दोबारा जाँचें।");
+  await note.fill("परीक्षण: पिछला ब्रेक दोबारा जाँचें।");
+  expect(writes).toHaveLength(0);
+  await repair.getByRole("button",{name:"अपना जवाब दर्ज करें"}).press("Enter");
+  await expect(repair.getByText("परीक्षण: पिछला ब्रेक दोबारा जाँचें।",{exact:true})).toBeVisible();
+  await expect(repair.getByRole("button",{name:"सहायता टिकट खोलें"})).toBeVisible();
+  expect(writes).toEqual([{p_request_id:request,p_booking_id:booking,p_reviewed_total_minor:25000,p_outcome:"ISSUE_REPORTED",
+    p_issue_summary:"परीक्षण: पिछला ब्रेक दोबारा जाँचें।"}]);
+});
+
 test("Gaon Saathi repair shows both amounts and asks for new consent after a stale quote", async ({ page }) => {
   await page.addInitScript(() => {
     window.repairSpeech = [];
