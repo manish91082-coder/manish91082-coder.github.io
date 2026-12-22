@@ -1,5 +1,9 @@
 ## GramSetu v2.2 execution ledger
 
+### Five additional disclosed catalogue examples
+
+Five exact-SKU food-form examples passed visual review, Hindi and English OCR, and decoding and disclosure checks at both viewport widths. The ambiguous split pulse remained off the manifest. There are 61 staging photos, 200 disclosed AI examples and 935 products awaiting an image. Commercial approvals remain zero. The description inventory is 629 source-backed, 565 pending research and two pending review.
+
 ### Household catalogue reference sources
 
 Eleven previously pending Hindi descriptions now cite documented household product categories and forms. Catalogue and image manifest checks identified the same eleven SKUs, and Chromium at desktop and mobile widths rendered each exact evidence link. There are 629 source-backed descriptions, 565 awaiting research and two due for review. Actual packaging, use instructions, supplier, efficacy and regulatory claims remain separate evidence.

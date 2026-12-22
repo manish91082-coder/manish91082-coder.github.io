@@ -1,13 +1,13 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.259",
+  "status_version": "0.5.260",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
     "current_catalogue_preview": {
       "products": 1196,
       "staging_photo_previews": 61,
-      "labelled_ai_concepts": 195,
-      "awaiting_displayed_image": 940,
+      "labelled_ai_concepts": 200,
+      "awaiting_displayed_image": 935,
       "commercially_approved_images": 0,
       "source_backed_descriptions": 629,
       "research_pending_descriptions": 565,

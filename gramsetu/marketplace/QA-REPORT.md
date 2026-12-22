@@ -1,3 +1,7 @@
+## Five additional disclosed catalogue examples
+
+Chromium at 1365 px and 390 px decoded the 720 × 540 WebP and displayed the AI disclosure on each product detail route for OPP-0013, OPP-0028, OPP-0042, OPP-0043 and OPP-0058. Visual review and multipass Hindi and English OCR found no visible wording, branding or watermark. The yellow pulse illustration was held because split field peas could not be distinguished reliably from other yellow pulses. Actual product photography and commercial rights require separate evidence.
+
 ## Additional household catalogue sources
 
 The catalogue and product image manifest agree on eleven descriptions for general household product categories. Local Chromium at 1365 px and 390 px visited each exact SKU route and verified the displayed evidence link. The disclosed sources support catalogue forms such as ordinary cleaners, soaps and detergents. Product efficacy, certification and commercial facts need separate verification.
