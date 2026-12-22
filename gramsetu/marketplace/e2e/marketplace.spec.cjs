@@ -7310,6 +7310,70 @@ test("assigned Support sees only return quantities and clears them on reassignme
   expect(reads).toBe(4);
 });
 
+test("Support shows only the selected private repair complaint and can dismiss it", async ({page,baseURL}) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL),"Synthetic queue is loopback-only");
+  const actor = "synthetic-repair-agent";
+  const first = "10000000-0000-4000-8000-000000000104";
+  const second = "20000000-0000-4000-8000-000000000104";
+  const rows = [first,second].map(ticket_id=>({ticket_id,ticket_status:"ASSIGNED",priority:"NORMAL",revision:1,assigned_to:actor}));
+  const textByTicket = {[first]:"पहले परीक्षण की निजी मरम्मत शिकायत",[second]:"दूसरे परीक्षण की निजी मरम्मत शिकायत"};
+  const reads = [];
+  let heldRead = false;
+  let release;
+  let signal;
+  const waiting = new Promise(resolve=>{release=resolve;});
+  const arrived = new Promise(resolve=>{signal=resolve;});
+  await page.route("**/__support_triage_fixture__/*",async route=>{
+    const action = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (action === "session") return route.fulfill({json:{user_id:actor,role:"SUPPORT"}});
+    if (action === "support_triage_queue") return route.fulfill({json:rows});
+    expect(action).toBe("read_assigned_gaon_saathi_repair_issue");
+    const {p_ticket_id:id} = route.request().postDataJSON();
+    expect([first,second]).toContain(id);
+    reads.push(id);
+    if (heldRead && id === first) {
+      signal();
+      await waiting;
+    }
+    return route.fulfill({json:{ticket_id:id,issue_summary:textByTicket[id]}});
+  });
+  await page.goto("./?gs_support_triage=fixture#/workspace/ops/orders",{waitUntil:"networkidle"});
+  const panel = page.locator("[data-gs-support-triage-fixture]");
+  const row = id => panel.locator(`[data-ticket-id="${id}"]`);
+  const show = id => row(id).getByRole("button",{name:"मरम्मत की शिकायत देखें"});
+  const hide = id => row(id).getByRole("button",{name:"मरम्मत की शिकायत छिपाएँ"});
+  const detail = id => row(id).locator("[data-gs-repair-support-detail]");
+  await show(first).press("Enter");
+  await expect(detail(first)).toHaveText(textByTicket[first]);
+  await show(second).press("Enter");
+  await expect(detail(second)).toHaveText(textByTicket[second]);
+  await expect(detail(first)).toBeHidden({timeout:1600});
+  await expect(detail(first)).toBeEmpty();
+  await expect(hide(second)).toHaveAttribute("aria-expanded","true");
+  await hide(second).press("Escape");
+  await expect(detail(second)).toBeHidden();
+  await expect(show(second)).toBeFocused();
+
+  heldRead = true;
+  const late = page.waitForResponse(response=>response.url().endsWith("/read_assigned_gaon_saathi_repair_issue") &&
+    response.request().postDataJSON().p_ticket_id===first);
+  await show(first).press("Enter");
+  await arrived;
+  try {
+    await show(second).press("Enter");
+    await expect(detail(second)).toHaveText(textByTicket[second]);
+    await expect(detail(first)).toBeHidden();
+  } finally {
+    release();
+  }
+  await (await late).finished();
+  await expect(detail(first)).toBeEmpty();
+  await hide(second).press("Enter");
+  await expect(detail(second)).toBeEmpty();
+  await expect(show(second)).toHaveAttribute("aria-expanded","false");
+  expect(reads).toEqual([first,second,first,second]);
+});
+
 test("Support clears other private ticket details on an explicit read denial", async ({page,baseURL}) => {
   test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL),"Synthetic queue is loopback-only");
   const actor = "testing-agent";

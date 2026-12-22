@@ -98,12 +98,19 @@ async function verifyRepairSupport(context) {
   await card.getByRole("button",{name:"टिकट अपने नाम लें"}).press("Enter");
   await details.press("Enter");
   await expect(card.locator("[data-gs-repair-support-detail]")).toHaveText("Synthetic reported wobble");
+  const dismiss = card.getByRole("button",{name:"मरम्मत की शिकायत छिपाएँ"});
+  await expect(dismiss).toHaveAttribute("aria-expanded","true");
+  await dismiss.press("Escape");
+  await expect(card.locator("[data-gs-repair-support-detail]")).toBeEmpty();
+  await expect(details).toBeFocused();
+  await details.press("Enter");
+  await expect(card.locator("[data-gs-repair-support-detail]")).toHaveText("Synthetic reported wobble");
   await staff.locator("[data-gs-support-triage-fixture]").getByRole("button",{name:"कतार फिर लोड करें"}).press("Enter");
   await expect(card.locator("[data-gs-repair-support-detail]")).toBeHidden();
   await buyer.page().reload();
   await showStatus();
   await expect(support.getByText(`सहायता टिकट ${ticket} · सौंपा गया।`,{exact:true})).toBeVisible();
-  console.log("PASS: restored Chromium recovers a repair ticket after its response is lost, scopes staff details and retains the buyer ticket on reload");
+  console.log("PASS: restored Chromium recovers a repair ticket after its response is lost, verifies assigned staff disclosure and retains the buyer ticket on reload");
 }
 
 async function main() {

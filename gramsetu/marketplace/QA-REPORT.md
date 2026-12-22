@@ -596,6 +596,10 @@ Restored Chromium opened the ticket from the customer's existing complaint, with
 
 Rule #103 now distinguishes complaint ticket intake from a live conversation on the Hindi repair screen. The buyer sees the saved ticket number only after reading its current record. The test workflow has no staffed hours or next-update timestamp, so the screen says the next update time is unavailable. Desktop and mobile Chromium simulate a saved ticket with an interrupted response and a failed read, then verify that a read-only check retrieves the same ticket without submitting another. A permission denial removes the private ticket. The restored browser also drops a real synthetic ticket response and checks the saved record after reload. Confirmed staffed hours, recorded next-update times and after-hours incident operations remain open.
 
+#### Assigned repair complaint disclosure
+
+Rule #104 has a focused local staff privacy check in the existing Support queue. The assigned agent can show and hide a repair note by keyboard. Opening another repair note, pressing Escape on its disclosure, or refreshing the queue clears the previous visible note. Desktop and mobile Chromium verify that a late reply for a dismissed note cannot reopen it. The restored browser verifies the assigned agent can dismiss and reopen the same private note while the unassigned state has no detail control. The public catalogue and public reporting are unchanged.
+
 On preceding commit `196f919a7a17b3755cefdd6ee311e43753ce6627`, [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50644861090) passed 312 Chromium and six WebKit checks. [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50644861063) and [Image Normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50644861164) passed, and the [exact Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/E1HTSjtQHAZ4EQFsqT5tir49X1rL) was READY.
 
 ### City seller Orders by next action

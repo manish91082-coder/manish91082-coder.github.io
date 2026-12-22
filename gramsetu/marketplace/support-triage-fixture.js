@@ -217,10 +217,12 @@ export function mountSupportTriageFixture(host) {
   let pending = false;
   let retry = null;
   let queueVersion = 0;
+  let closeRepairIssue = null;
 
   function clearDeniedQueue(message) {
     queueVersion += 1;
     retry = null;
+    closeRepairIssue?.();
     queue.replaceChildren();
     status.textContent = message;
     status.focus();
@@ -271,18 +273,47 @@ export function mountSupportTriageFixture(host) {
     const button = document.createElement("button");
     button.className = "gs-action";
     button.type = "button";
-    button.textContent = "मरम्मत की शिकायत देखें";
+    const browseLabel = "मरम्मत की शिकायत देखें";
+    button.textContent = browseLabel;
+    button.setAttribute("aria-expanded","false");
     const detail = document.createElement("p");
+    detail.id = `gs-repair-complaint-${ticket.ticket_id}`;
     detail.dataset.gsRepairSupportDetail = "";
     detail.setAttribute("aria-live","polite");
     detail.hidden = true;
+    button.setAttribute("aria-controls",detail.id);
     article.insertBefore(detail,actions);
     actions.append(button);
+    let detailVersion = 0;
+
+    function close() {
+      closeRepairIssue = null;
+      detailVersion++;
+      detail.hidden = true;
+      detail.textContent = "";
+      button.textContent = browseLabel;
+      button.setAttribute("aria-expanded","false");
+    }
+    button.addEventListener("keydown",event => {
+      if (event.key === "Escape" && closeRepairIssue === close) {
+        event.preventDefault();
+        close();
+      }
+    });
     button.addEventListener("click",async () => {
-      if (pending || button.disabled) return;
+      if (pending) return;
+      if (closeRepairIssue === close) {
+        close();
+        return;
+      }
+      closeRepairIssue?.();
+      closeRepairIssue = close;
       const version = queueVersion;
-      const current = () => article.isConnected && version === queueVersion;
-      button.disabled = true;
+      const request = ++detailVersion;
+      const current = () => article.isConnected && version === queueVersion &&
+        closeRepairIssue === close && request === detailVersion;
+      button.textContent = "मरम्मत की शिकायत छिपाएँ";
+      button.setAttribute("aria-expanded","true");
       detail.hidden = false;
       detail.textContent = "शिकायत लोड हो रही है…";
       try {
@@ -297,8 +328,6 @@ export function mountSupportTriageFixture(host) {
         if (!current()) return;
         if (supportAccessDenied(error)) clearDeniedQueue("शिकायत की अनुमति नहीं मिली। कतार फिर लोड करें।");
         else detail.textContent = "शिकायत लोड नहीं हुई। फिर कोशिश करें।";
-      } finally {
-        button.disabled = false;
       }
     });
   }
@@ -379,6 +408,7 @@ export function mountSupportTriageFixture(host) {
     if (pending) return;
     pending = true;
     queueVersion += 1;
+    closeRepairIssue?.();
     for (const detail of queue.querySelectorAll("[data-gs-custody-detail], [data-gs-repair-support-detail]")) {
       detail.textContent = "";
       detail.hidden = true;
