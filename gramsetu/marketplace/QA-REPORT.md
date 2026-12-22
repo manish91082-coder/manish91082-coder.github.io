@@ -1,3 +1,7 @@
+## Four additional disclosed food examples
+
+MP-0084, MP-0107, OPP-0057 and OPP-0025 received visually reviewed 720 × 540 WebPs. Hindi and English OCR found no visible wording or branding. At 1365 px and 390 px, Chromium decoded each image on its corresponding product route and displayed the AI disclosure. The maize and kulfi examples were held for uncertain visual form. These previews support the catalogue reference; actual product photography and commercial rights require separate evidence.
+
 ## Twelve additional catalogue description records
 
 The applied catalogue and image manifest agree for all twelve newly sourced entries. Local Chromium at 1365 px and 390 px visited each detail route and verified its exact evidence link. The references support product forms. Seller, brand, recipe, food quality and origin remain separate verification.

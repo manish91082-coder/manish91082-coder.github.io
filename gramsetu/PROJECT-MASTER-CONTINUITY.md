@@ -1,5 +1,11 @@
 ## GramSetu v2.2 execution ledger
 
+### Catalogue food references and rollout readback
+
+Four more SKU-specific AI examples passed visual review, multipass Hindi and English OCR, and display verification on desktop and mobile Chromium. The maize render looked like cooked kernels and the kulfi render could not be reliably distinguished from an unfrozen dairy product. Both remain outside the manifest. The catalogue has 61 staging photos, 195 disclosed AI examples and 940 products without a displayed image. Commercial image approvals remain zero.
+
+The live Actions environment inventory still contains only `github-pages`. Hosted City checkout and public release gates remain open. Keep PR #47 draft and `production_ready=false`.
+
 ### Further catalogue source verification
 
 Twelve previously pending Hindi catalogue entries now cite product-family evidence from ten sources. Both catalogue files match on the updated SKUs. Desktop and mobile Chromium opened all twelve product details and verified the displayed source links. There are 606 sourced descriptions, 588 pending research and two awaiting review. Seller, pack, regional identity and publication rights are separate from these references.
