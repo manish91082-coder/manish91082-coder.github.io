@@ -12,7 +12,7 @@ Twelve reviewed SKU-specific concept WebPs decoded to 720 × 540 at desktop (136
 
 Forty-one source-backed Hindi entries were updated in both catalogue files. Each corrected SKU has the same citation in the catalogue and image manifest. Evidence includes Spices Board, ICAR, FSSAI, National Horticulture Board and government craft publications. A product family source does not establish a particular seller's stock, origin, material or pack.
 
-The next review accepted ten grain, pulse and spice concepts after visual review and English/Hindi OCR. Two rendered forms were ambiguous and stayed out. Thirteen Hindi product titles were corrected in the catalogue and manifest. The existing SKU detail headings rendered the revised titles at 1365 px and 390 px. Previously recorded product and commercial-rights evidence was preserved.
+The next review accepted ten grain, pulse and spice concepts after visual review and English/Hindi OCR. Two rendered forms were ambiguous and stayed out. Thirteen Hindi product titles were corrected in the catalogue and manifest. The existing SKU detail headings rendered the revised titles at 1365 px and 390 px. A further 31 Hindi descriptions use FSSAI and Tamil Nadu Agricultural University product-family references. Previously recorded product and commercial-rights evidence was preserved.
 
 ## Rule #03 spoken home guidance
 

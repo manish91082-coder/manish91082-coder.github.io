@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 527,
-    "description_research_pending_count": 667,
+    "source_backed_description_count": 558,
+    "description_research_pending_count": 636,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 114,
+    "description_evidence_url_count": 116,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -3286,8 +3286,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "केला आटा / बेकिंग मिश्रण",
-      "description_hi": "“केला आटा / बेकिंग मिश्रण” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "तमिलनाडु कृषि विश्वविद्यालय केले के आटे को केले से बने प्रसंस्कृत रूपों में दर्ज करता है। तय वस्तु शुद्ध केले का आटा है या बेकिंग मिश्रण, सामग्री सूची से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Banana processing section 2. The cited wording is “PREPARATION OF BANANA FLOUR”.",
+          "source_url": "https://agritech.tnau.ac.in/postharvest/pht_fruits_banana.html",
+          "source_title": "Tamil Nadu Agricultural University Agritech Portal — Banana processing, Banana processing section 2",
+          "evidence_type": "OFFICIAL_EDUCATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0076",
@@ -4361,8 +4370,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "आलू चिप्स / वेफर्स",
-      "description_hi": "“आलू चिप्स / वेफर्स” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI आलू के चिप्स को नमकीन नाश्तों का उदाहरण देता है। यह आलू चिप्स या वेफर्स का संदर्भ है। तय पैक में आकार, स्वाद और सामग्री देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Category 15.1. The cited wording is “Example includes potato chips”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Category 15.1",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0105",
@@ -4454,8 +4472,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "छाँटे हुए हरे मटर",
-      "description_hi": "“छाँटे हुए हरे मटर” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI मटर के जमे हुए रूप में साबुत कोमल मटर दानों का उल्लेख करता है। यह छाँटे हुए हरे दानों का संदर्भ है। तय दाने ताज़े हैं या जमे हुए, विक्रेता से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in 2.3.38.C(1). The cited wording is “fresh, clean, sound, whole, immature seeds”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.38.C(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0108",
@@ -6444,8 +6471,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "हल्दी मसाला मिश्रण",
-      "description_hi": "“हल्दी मसाला मिश्रण” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI हल्दी को मसालों में और पाउडर या पेस्ट को मसाला मिश्रण के रूपों में दर्ज करता है। यह हल्दी वाले मिश्रण का संदर्भ है। तय सामग्री और उसका रूप देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Category 12.2.1. The cited wording is “Examples include chilli, turmeric, pepper” and “Spices may also be found as blends in powder or paste form”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Category 12.2.1",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0164",
@@ -12953,8 +12989,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "रसमलाई बेस",
-      "description_hi": "“रसमलाई बेस” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI पारंपरिक दूध की मिठाइयों में रसमलाई दर्ज करता है और छेना को दूध की मिठाइयों के एक आधार के रूप में बताता है। यह रसमलाई के आधार का संदर्भ है। तय आधार की सामग्री अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Category 1.7. The cited wording is “from khoya” and “or chhena” and “rasmalai, basundi”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Category 1.7",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-032",
@@ -13134,8 +13179,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मिल्क शेक",
-      "description_hi": "“मिल्क शेक” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI स्वाद वाले तैयार दूध पेय की श्रेणी दर्ज करता है। यह दूध के मिल्क शेक या स्मूदी का संदर्भ है। तय पेय में दूध, फल या दूसरा स्वाद अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Category 1.1.2. The cited wording is “ready-to-drink flavoured and aromatised milk-based fluid beverages”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Category 1.1.2",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-037",
@@ -13429,8 +13483,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "चीज़ स्लाइस",
-      "description_hi": "“चीज़ स्लाइस” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI चीज़ के स्लाइस को अलग कटाई रूप के तौर पर दर्ज करता है। तय स्लाइस का चीज़ प्रकार, मोटाई और सामग्री लेबल पर देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Categories 1.6.2.1 and 1.6.4. The cited wording is “cut, shredded, grated or sliced cheese” and “Product may be spreadable or cut into slices and pieces”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Categories 1.6.2.1 and 1.6.4",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-045",
@@ -13496,8 +13559,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "रिकोटा चीज़",
-      "description_hi": "“रिकोटा चीज़” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI रिकोटा को व्हे के प्रोटीन से बनने वाली चीज़ का उदाहरण देता है। तय रिकोटा में दूध की सामग्री, बनावट और पैक की जानकारी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Category 1.6.6. The cited wording is “products are principally made by coagulation of whey proteins. Example: ricotta cheese”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Category 1.6.6",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-047",
@@ -13563,8 +13635,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "व्हे पेय",
-      "description_hi": "“व्हे पेय” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI व्हे से बने पेयों को दूध आधारित पेयों में दर्ज करता है। तय पेय में व्हे, अन्य दूध घटक या स्वाद सामग्री की जानकारी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Category 1.1.2. The cited wording is “whey based drinks”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Category 1.1.2",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-049",
@@ -13630,8 +13711,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मिल्क कंसंट्रेट",
-      "description_hi": "“मिल्क कंसंट्रेट” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI गाढ़े दूध की एक श्रेणी में दूध का कुछ पानी हटाने का वर्णन करता है। यह मिल्क कंसंट्रेट का संदर्भ है। तय पैक का प्रकार और गाढ़ापन देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in 2.1.4(1). The cited wording is “Evaporated Milk means the product obtained by partial removal of water from milk”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, 2.1.4(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-051",
@@ -14267,8 +14357,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मिल्क स्मूदी",
-      "description_hi": "“मिल्क स्मूदी” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI स्वाद वाले तैयार दूध पेय की श्रेणी दर्ज करता है। यह दूध के मिल्क शेक या स्मूदी का संदर्भ है। तय पेय में दूध, फल या दूसरा स्वाद अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Category 1.1.2. The cited wording is “ready-to-drink flavoured and aromatised milk-based fluid beverages”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Category 1.1.2",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-071",
@@ -15004,8 +15103,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "कस्टर्ड बेस",
-      "description_hi": "“कस्टर्ड बेस” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI मक्का आधारित कस्टर्ड पाउडर का वर्णन करता है। यह कस्टर्ड बनाने के लिए इस्तेमाल होने वाले आधार का संदर्भ है। तय आधार पाउडर है या तरल, उसकी सामग्री और तैयारी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in 2.4.9(1). The cited wording is “CUSTARD POWDER means the product obtained from maize”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, 2.4.9(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-092",
@@ -15033,8 +15141,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "दूध पुडिंग",
-      "description_hi": "“दूध पुडिंग” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI दूध आधारित मिठाइयों में पुडिंग और मिठाई के मिश्रणों का उदाहरण देता है। तय पुडिंग का स्वाद, दूध के घटक और तैयार या मिश्रण रूप लेबल पर देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Category 1.7. The cited wording is “dairy dessert products and dessert mixes” and “butterscotch pudding”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Category 1.7",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-093",
@@ -15062,8 +15179,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "कारमेल पुडिंग",
-      "description_hi": "“कारमेल पुडिंग” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI दूध आधारित मिठाइयों में पुडिंग और मिठाई के मिश्रणों का उदाहरण देता है। तय पुडिंग का स्वाद, दूध के घटक और तैयार या मिश्रण रूप लेबल पर देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Category 1.7. The cited wording is “dairy dessert products and dessert mixes” and “butterscotch pudding”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Category 1.7",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-094",
@@ -15091,8 +15217,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "चॉकलेट पुडिंग",
-      "description_hi": "“चॉकलेट पुडिंग” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI दूध आधारित मिठाइयों में पुडिंग और मिठाई के मिश्रणों का उदाहरण देता है। तय पुडिंग का स्वाद, दूध के घटक और तैयार या मिश्रण रूप लेबल पर देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Category 1.7. The cited wording is “dairy dessert products and dessert mixes” and “butterscotch pudding”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Category 1.7",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-095",
@@ -15120,8 +15255,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "डेयरी डेज़र्ट",
-      "description_hi": "“डेयरी डेज़र्ट” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI दूध आधारित मिठाइयों में खाने के लिए तैयार मिठाई और बनाने वाले मिश्रण दोनों दर्ज करता है। तय पैक का स्वाद, सामग्री और उपयोग देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Category 1.7. The cited wording is “Dairy-based desserts” and “Includes ready-to-eat flavoured dairy dessert products and dessert mixes”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Category 1.7",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-096",
@@ -15149,8 +15293,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मूस बेस",
-      "description_hi": "“मूस बेस” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI दूध आधारित मिठाइयों में मूस का उदाहरण और मिठाई बनाने वाले मिश्रण दर्ज करता है। यह मूस के आधार का संदर्भ है। तय पैक का स्वाद और फेंटने या जमाने के निर्देश देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Category 1.7. The cited wording is “dessert products and dessert mixes” and “butterscotch pudding and chocolate mousse”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Category 1.7",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-097",
@@ -15178,8 +15331,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "चीज़केक फिलिंग",
-      "description_hi": "“चीज़केक फिलिंग” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI दूध आधारित भरावन और चीज़केक को खाद्य श्रेणियों में दर्ज करता है। यह चीज़केक की भरावन का संदर्भ है। तय मिश्रण में दूध या चीज़ की सामग्री और इस्तेमाल देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Categories 1.7 and 7.2. The cited wording is “dairy-based fillings” and “dessert such as butter cake, cheesecake”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Categories 1.7 and 7.2",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-098",
@@ -15207,8 +15369,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "डेयरी क्रीमर",
-      "description_hi": "“डेयरी क्रीमर” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI दूध आधारित डेयरी व्हाइटनर का उल्लेख करता है। यह डेयरी क्रीमर का संदर्भ है। तय उत्पाद का तरल या पाउडर रूप और दूध की सामग्री देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Category 1.5.1.1. The cited wording is “Dairy based dairy whitener”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Category 1.5.1.1",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-099",
@@ -15236,8 +15407,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "कॉफी क्रीमर",
-      "description_hi": "“कॉफी क्रीमर” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI दूध आधारित व्हाइटनर और कॉफी में मिलाए जाने वाले अन्य व्हाइटनर रूप दर्ज करता है। तय कॉफी क्रीमर किस आधार से बना है, उसकी सामग्री देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Categories 1.3.2.2 and 1.5.1.1. The cited wording is “Dairy based dairy whitener” and “vegetable proteins for use in beverages such as coffee and tea”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Categories 1.3.2.2 and 1.5.1.1",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-100",
@@ -15265,8 +15445,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "हॉट चॉकलेट डेयरी बेस",
-      "description_hi": "“हॉट चॉकलेट डेयरी बेस” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI गरम चॉकलेट पेय और उसे बनाने में इस्तेमाल होने वाले चॉकलेट सिरप का उल्लेख करता है। तय डेयरी बेस की सामग्री और तैयारी का तरीका देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Categories 1.1.2 and 5.1.2. The cited wording is “such as hot chocolate, chocolate malt drinks” and “chocolate syrup used to prepare chocolate milk or hot chocolate”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Categories 1.1.2 and 5.1.2",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-101",
@@ -15294,8 +15483,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "डेयरी प्रोटीन बेस",
-      "description_hi": "“डेयरी प्रोटीन बेस” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI दूध से बने प्रोटीन सांद्र को अलग डेयरी रूप में दर्ज करता है। यह डेयरी प्रोटीन वाले आधार का संदर्भ है। तय आधार में दूध प्रोटीन का प्रकार और उसके अन्य घटक देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in 2.1.21(1). The cited wording is “Milk Protein Concentrates are complex milk proteins”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, 2.1.21(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-102",
@@ -15323,8 +15521,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "व्हे कॉन्सन्ट्रेट",
-      "description_hi": "“व्हे कॉन्सन्ट्रेट” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI दूध से अलग हुए व्हे और उसके तरल तथा पाउडर वाले उत्पादों को दर्ज करता है। यह व्हे के सांद्र रूप का संदर्भ है। तय पैक में व्हे और उसके रूप की जानकारी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Categories 1.8 and 1.8.1. The cited wording is “whey-based products in liquid and powdered forms” and “Whey is the fluid separated from the curd”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Categories 1.8 and 1.8.1",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-103",
@@ -15390,8 +15597,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "केसीन बेस",
-      "description_hi": "“केसीन बेस” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI डेयरी सामग्री में केसीन और केसीनेट का उल्लेख करता है। यह केसीन वाले खाद्य आधार का संदर्भ है। तय आधार का रूप और दूध की सामग्री लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Category 1.5.1. The cited wording is “Includes casein and caseinates”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Category 1.5.1",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-105",
@@ -15477,8 +15693,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "डेयरी बेवरेज बेस",
-      "description_hi": "“डेयरी बेवरेज बेस” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI दूध आधारित पेय और पेय बनाने वाले मिश्रण दर्ज करता है। तय डेयरी पेय आधार तरल है या मिश्रण, उसकी सामग्री और उपयोग देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Category 1.1.2. The cited wording is “flavoured and aromatised milk-based fluid beverages and their mixes”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Category 1.1.2",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-108",
@@ -30776,8 +31001,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "जौ",
-      "description_hi": "“जौ” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI जौ के दाने और उनसे बने पर्ल बार्ली का उल्लेख करता है। तय जौ का साबुत, छिला या पॉलिश किया हुआ रूप अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in 2.4.5(1). The cited wording is “Pearl Barley (Jau) shall be the product obtained from sound and clean barley”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, 2.4.5(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-007",
@@ -32003,8 +32237,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "चना मसाला",
-      "description_hi": "“चना मसाला” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI मसालों के मिश्रित रूपों में छोले का मसाला दर्ज करता है। यह चना या छोले पकाने वाले मसाले का संदर्भ है। तय मिश्रण में कौन-से मसाले हैं, सामग्री सूची देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Category 12.2.1. The cited wording is “chhole masala”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Category 12.2.1",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-040",
@@ -32032,8 +32275,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "सांभर मसाला",
-      "description_hi": "“सांभर मसाला” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI सांभर मसाले को मिश्रित मसाले का उदाहरण देता है। तय मिश्रण में मसालों और नमक की जानकारी सामग्री सूची से लें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Category 12.2.1. The cited wording is “sambhar masala”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Category 12.2.1",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-041",
@@ -34083,8 +34335,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "स्थानीय नमकीन मसाला",
-      "description_hi": "“स्थानीय नमकीन मसाला” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI छिड़कने वाले मसाला मिश्रण और स्वाद वाले नमकीन नाश्ते का उल्लेख करता है। यह नमकीन के लिए मसाले का संदर्भ है। तय मिश्रण का स्वाद और सामग्री देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Categories 12.2.2 and 15.1. The cited wording is “Seasonings and condiments are spice mixes with other ingredients” and “Includes all savoury snacks, with or without added flavourings”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Categories 12.2.2 and 15.1",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0053",
@@ -34302,8 +34563,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "पापड़ / बड़ी",
-      "description_hi": "“पापड़ / बड़ी” यह खाद्य सामग्री या प्रसंस्कृत खाद्य उत्पाद का संदर्भ है। मुख्य सामग्री, उत्पाद का वास्तविक रूप, शुद्ध मात्रा, पैक, तैयारी, भंडारण और उपयोग की जानकारी निर्माता के विनिर्देश के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI पापड़ में इस्तेमाल होने वाले चावल, उड़द या लोबिया के आटे के उदाहरण देता है। तय वस्तु पापड़ है या बड़ी, उसके नाम, सामग्री और पकाने के निर्देश देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Food Category 15.1. The cited wording is “papads(prepared from soaked rice flour or from black gram or cow pea flour”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A.pdf",
+          "source_title": "FSSAI — Appendix A, Food Category System, Food Category 15.1",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0062",
@@ -34559,8 +34829,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "केला आटा",
-      "description_hi": "“केला आटा” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "तमिलनाडु कृषि विश्वविद्यालय केले के आटे को केले से बने प्रसंस्कृत रूपों में दर्ज करता है। तय वस्तु शुद्ध केले का आटा है या बेकिंग मिश्रण, सामग्री सूची से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Banana processing section 2. The cited wording is “PREPARATION OF BANANA FLOUR”.",
+          "source_url": "https://agritech.tnau.ac.in/postharvest/pht_fruits_banana.html",
+          "source_title": "Tamil Nadu Agricultural University Agritech Portal — Banana processing, Banana processing section 2",
+          "evidence_type": "OFFICIAL_EDUCATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0069",
