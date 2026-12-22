@@ -35,8 +35,8 @@
   "summary": {
     "total_products": 1196,
     "exact_sku_image_sources": 62,
-    "ai_generated_concepts": 406,
-    "image_pending": 728,
+    "ai_generated_concepts": 415,
+    "image_pending": 719,
     "unique_exact_source_paths": 62,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
@@ -13815,9 +13815,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-041-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-041-concept.webp",
+        "source_product_id": "KBR-02-041",
+        "sha256": "09f916346aa706471c0f454454656becdde4781f1544fd7f693092dd75645256",
+        "mime_type": "image/webp",
+        "byte_size": 44428,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "फ़र्श की चौकोर टाइलों के नमूने का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -13883,9 +13899,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-043-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-043-concept.webp",
+        "source_product_id": "KBR-02-043",
+        "sha256": "29823f1029c49788f56538ae7e972da83574f3f9fe19602bb15b5121a7665e01",
+        "mime_type": "image/webp",
+        "byte_size": 51936,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "मोटे सपाट इन्सुलेशन बोर्ड के नमूने का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -13917,9 +13949,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-044-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-044-concept.webp",
+        "source_product_id": "KBR-02-044",
+        "sha256": "c1a0f6cf90599a6710fb702be9cb319dfeff796de45bc7253d9303c16cf5d9e1",
+        "mime_type": "image/webp",
+        "byte_size": 55430,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "कटे हुए किनारों पर जुड़े कण दिखाने वाले पार्टिकल बोर्ड का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -13951,9 +13999,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-045-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-045-concept.webp",
+        "source_product_id": "KBR-02-045",
+        "sha256": "e12311e235c9bd7e79add174bfbd1c1cc784b0eefd414b6416e4ec983f96334d",
+        "mime_type": "image/webp",
+        "byte_size": 22196,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "कमरे के अंदर छत पर दिखने वाले चौकोर पैनलों का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -13985,9 +14049,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-046-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-046-concept.webp",
+        "source_product_id": "KBR-02-046",
+        "sha256": "7142faa1cfc8a25826e156a93fe583ec27045d133c46cde8f8a6ade2d72428eb",
+        "mime_type": "image/webp",
+        "byte_size": 39426,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "दीवार पर दिखने वाले लंबवत अकूस्टिक पैनलों का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -14045,9 +14125,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-048-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-048-concept.webp",
+        "source_product_id": "KBR-02-048",
+        "sha256": "ba5187fafa237d14a9e29db27cdb9b0d583e0207102392d595721f442a33f78a",
+        "mime_type": "image/webp",
+        "byte_size": 32648,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "छत ढकने की लहरदार शीट का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -15815,9 +15911,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-101-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-101-concept.webp",
+        "source_product_id": "KBR-02-101",
+        "sha256": "ffa0e5f0214f770649253007a00921ef34028108546dc52793a4e6c856134f33",
+        "mime_type": "image/webp",
+        "byte_size": 29724,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "लहरों की उभरी सजावट वाले इंटीरियर पैनल का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -15961,9 +16073,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-106-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-106-concept.webp",
+        "source_product_id": "KBR-02-106",
+        "sha256": "e8a57f8aee70a5e23f73b0802fcd9b2a4e27f4f9653136a405f84399aa08d458",
+        "mime_type": "image/webp",
+        "byte_size": 17330,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "मेज़ या शेल्फ़ के लिए सपाट फर्नीचर बोर्ड का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -27114,9 +27242,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-06-063-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-06-063-concept.webp",
+        "source_product_id": "KBR-06-063",
+        "sha256": "bbbdc20fc3e5cccab15e77dcc521b0e83648421e391712ee6fd1283ba715b70d",
+        "mime_type": "image/webp",
+        "byte_size": 30548,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "दीवार पर एक साथ लगे उभरी पत्तियों वाले तीन सजावटी पैनल दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,

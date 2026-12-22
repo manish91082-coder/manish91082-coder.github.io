@@ -2636,3 +2636,11 @@ Nine separate AI examples show the reviewed forms of orange juice or squash, aml
 ### Primary-source care, garden and building descriptions
 
 Seventeen additional Hindi descriptions link to direct manufacturer, trade or institutional sources. The evidence establishes the relevant garden-input, building or decorative product form. Exact links passed on every revised product route at 390px and 1365px. No product is presented as having verified formulation, material, installation conditions, building performance, commercial availability, supplier approval or lot provenance.
+
+### Building catalogue example forms
+
+Nine separate illustrations illustrate a tile, flat insulation board, particleboard, ceiling panel, acoustic panel, roof sheet, sculptural wall panel, furniture panel and decorative interior panel. The visual and bilingual OCR review checked the physical forms only. The disclosed art does not certify material, construction method, fire performance, acoustic performance or installation suitability.
+
+### Exact protected City runner recheck
+
+The prior exact protected City host and deployment ID still return 404, and the repository still has no protected City QA environment. In four offline tests, the pinned receipt runner rejected a wrong SHA, differing host, unmanaged build marker and redirect before launching a browser. The tests also verified redaction. No protected backend calls, credentials, access rule changes or deployment actions were used.
