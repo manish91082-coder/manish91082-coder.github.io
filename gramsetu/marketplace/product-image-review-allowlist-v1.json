@@ -1,7 +1,7 @@
 {
   "schema_version": "gramsetu-product-image-review-allowlist/1.0",
   "reviewed_on": "2026-12-22",
-  "review_method": "Visual inspection of all 70 normalized 720x540 WebP review images, after exact SKU matching and multi-pass English/Hindi OCR. A follow-up reconciled archived source page titles and reviewed the held binaries. The khoya and chhena originals were separately checked for exact form, source credit, checksum and whole-frame OCR.",
+  "review_method": "Visual inspection of all 70 normalized 720x540 WebP review images, after exact SKU matching and multi-pass English/Hindi OCR. A follow-up reconciled archived source page titles and reviewed the held binaries. The khoya and chhena originals were separately checked for exact form, source credit, checksum and whole-frame OCR. The split roasted chickpea original was checked using the same gates.",
   "status": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY",
   "approved_product_ids": [
     "CRAFT-0018",
@@ -63,6 +63,7 @@
     "MP-0168",
     "MP-0183",
     "MP-0264",
+    "OPP-0025",
     "OPP-0084",
     "OPP-0085",
     "OPP-0096"

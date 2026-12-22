@@ -2654,3 +2654,7 @@ The prior exact protected City host and deployment ID still return 404, and the 
 ### Additional desk and building form sources
 
 Nine KBR-02 and KBR-06 references link to checked primary documents for the documented physical forms. Each exact route displayed its evidence link at 390px and 1365px. The references give no assurance of actual material, performance, installation, lot, availability or supplier.
+
+### Split roasted chickpea staging reference
+
+`OPP-0025` shows the whole unbranded source frame for split roasted chickpeas. The original bytes match the source checksum. Whole-frame OCR returned zero tokens. Chromium at 390 and 1365 CSS pixels decoded the 720×540 image on the exact SKU route and showed Thamizhpparithi Maari, the original source, CC BY-SA 4.0 and the resize/format notice. The normalized copy retains the source license. The branded jaggery jar and a separate chickpea source with OCR findings are held. This staging reference does not verify the seller, pack or commercial clearance.

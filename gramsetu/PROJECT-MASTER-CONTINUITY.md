@@ -1,5 +1,14 @@
 ## GramSetu v2.2 execution ledger
 
+### Private notice drafts, waitlist read-back and catalogue source review
+
+The same Hindi app now requires a matching customer data request type before displaying a private receipt (#114). Gaon Saathi confirms a pickup waitlist change or removal only after the exact scoped state is read back (#94). Buyers can preview fixed Hindi notification wording before saving their choice (#112); switching channel or account discards the unsaved draft. These flows were exercised in source-browser tests. Real notifications were not sent.
+
+The feature-branch catalogue has 827 evidence-backed Hindi descriptions, 367 awaiting research and two in review. It has 63 original staging reference photos, 414 separately labelled AI examples and 719 products without a displayed image. New khoya, chhena and split roasted chickpea originals passed whole-frame checks and exact-route browser checks at 390 and 1365 CSS pixels with source and license credit. The branded jaggery jar and the alternate chickpea photo with OCR findings remain held. No image is commercially cleared.
+
+Browser QA at `eaff3d6` passed 386 Chromium and six WebKit checks (run 51174028734). Database QA 51174028828 and Image QA 51174028809 also passed on that SHA. The subsequent disposable PostgREST and browser run on `8875da7` ended successfully with 219 PASS lines, including the City one-unit race, decline/cancellation stock restoration and owner-only receipt. This is disposable evidence. The exact City hosted candidate is unavailable in the provider scope. Restore that candidate or match a separately approved protected replacement and bind the scoped QA environment before hosted acceptance. Public tester access, both existing hosted receipts, Neon M6 and actual-device/field acceptance remain open. PR #47 stays draft and `production_ready=false`.
+
+
 ### Hindi pickup input, offer readout and exact City recovery
 
 Guest Pickup Area and New Local Discovery accept Hindi or mixed PIN digits and use the same canonical six-digit lookup. Editing the PIN clears earlier results, and a delayed response cannot repaint a changed field. A malformed PIN gets a Hindi message and no lookup. The buyer offer view can read the displayed pickup terms, minimum quantity, expiry, discount and test total in local Hindi. The option never selects an offer or begins checkout. Written terms remain available.

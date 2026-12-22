@@ -34,19 +34,19 @@
   },
   "summary": {
     "total_products": 1196,
-    "exact_sku_image_sources": 62,
-    "ai_generated_concepts": 415,
+    "exact_sku_image_sources": 63,
+    "ai_generated_concepts": 414,
     "image_pending": 719,
-    "unique_exact_source_paths": 62,
+    "unique_exact_source_paths": 63,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
     "generic_category_illustrations_used_on_product_cards": 0,
     "fixed_display_frame": "720x540 / 4:3",
-    "normalized_webp_binaries": 62,
-    "exact_sku_source_candidates": 136,
+    "normalized_webp_binaries": 63,
+    "exact_sku_source_candidates": 137,
     "normalization_rejected_or_failed": 63,
     "manually_held_exact_candidates": 11,
-    "staging_preview_images_rights_review_pending": 62,
+    "staging_preview_images_rights_review_pending": 63,
     "rights_cleared_images": 0,
     "production_eligible_images": 0,
     "publicly_published_images": 0
@@ -42773,24 +42773,37 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "AI_GENERATED_CONCEPT",
-      "image_kind": "AI_CONCEPT",
+      "image_status": "EXACT_SKU_SOURCE",
+      "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
-        "url": "./product-images/OPP-0025-concept.webp",
-        "repository_path": "gramsetu/marketplace/product-images/OPP-0025-concept.webp",
+        "url": "./product-images/OPP-0025.webp",
+        "repository_path": "gramsetu/marketplace/product-images/OPP-0025.webp",
+        "source_repository_path": "gramsetu/marketplace/product-images/OPP-0025.webp",
         "source_product_id": "OPP-0025",
-        "sha256": "5393e0834ba8e989bfcc33057b1d6219a6315dc1fdc37846fdcae1b0b15e848e",
-        "mime_type": "image/webp",
-        "byte_size": 49926,
-        "width": 720,
-        "height": 540,
-        "provenance": "AI_GENERATED_CONCEPT",
-        "product_match_status": "CONCEPT_ONLY",
-        "concept_scope_hi": "भुने हुए साबुत चने दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "source_title": "Roasted Chickpea.jpg",
+        "source_original_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Roasted_Chickpea.jpg",
+        "source_original_sha1": "752b41a77e70d485a772562a90205db8ce13e23d",
+        "source_original_sha256": "e0a05cf8b8702c75b6ab79427d0d68dcd833ada4e0b1578f7216c221ab70abfd",
+        "match_type": "INDEX_EXACT_SKU",
+        "brand_qa": "PASS",
+        "product_form_qa": "PASS",
         "visible_text_or_brand": false,
-        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "normalization_status": "NORMALIZED_720X540_WEBP",
+        "normalization_sha256": "a3a378909a1d627bbc60af0fbdad68b139287a799f7def530568833bed1389f2",
+        "normalization_width": 720,
+        "normalization_height": 540,
+        "normalization_format": "WEBP",
+        "normalization_bytes": 47400,
+        "visual_review_status": "ASSISTANT_VISUAL_REVIEW_PASS_2026-12-22",
+        "rights_status": "REVIEW_PENDING",
         "commercial_use_allowed": false,
-        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY",
+        "source_credit": {
+          "author": "Thamizhpparithi Maari",
+          "license": "CC BY-SA 4.0",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Roasted_Chickpea.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
       },
       "display": {
         "width": 720,
@@ -46819,7 +46832,7 @@
     "allowlist": "product-image-review-allowlist-v1.json",
     "review_date": "2026-12-22",
     "published_to_feature_branch_only": true,
-    "approved_count": 62,
+    "approved_count": 63,
     "manual_holds": [
       {
         "product_id": "KBR-01-014",
@@ -47105,6 +47118,10 @@
       "MP-0264": {
         "sha256": "9a4a21c67191be6e6e3816f4f6996e3cd9a19dca4f5795b1d0c29a06604fdc74",
         "bytes": 16076
+      },
+      "OPP-0025": {
+        "sha256": "a3a378909a1d627bbc60af0fbdad68b139287a799f7def530568833bed1389f2",
+        "bytes": 47400
       },
       "OPP-0084": {
         "sha256": "fe5579373e8cb8f92a8070deb2e6d50a3a0c8faff673b19dc4ecba3b1aebc095",
