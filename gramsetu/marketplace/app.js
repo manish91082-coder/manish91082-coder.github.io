@@ -282,15 +282,15 @@ function localDiscovery(){
  return `<div class="page-shell">
   ${header("परीक्षण","नई स्थानीय खोज","अपने पिन कोड में पात्र नए विक्रेताओं के उत्पाद देखें।")}
   <section class="gs-card" data-local-discovery>
-   <form>
+   <form novalidate>
     <fieldset>
      <div class="gs-form-field"><label for="local-discovery-pin">पिन कोड</label>
       <input class="gs-field" id="local-discovery-pin" name="pincode" type="text" inputmode="numeric"
-        autocomplete="postal-code" pattern="[1-9][0-9]{5}" maxlength="6" required></div>
+        autocomplete="postal-code" maxlength="6" aria-describedby="local-discovery-status" required></div>
      <button class="gs-action primary" type="submit">उत्पाद देखें</button>
     </fieldset>
    </form>
-   <p role="status"></p>
+   <p id="local-discovery-status" role="status"></p>
    <div class="gs-grid" data-local-results></div>
   </section>
  </div>`;

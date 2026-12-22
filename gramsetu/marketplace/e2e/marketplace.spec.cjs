@@ -1512,11 +1512,19 @@ test("new local discovery stays separate from catalogue and shows only scoped se
   const results = [{sku_code:"P0-LOCAL-A",product_name:"परीक्षण सूती थैला",seller_name:"परीक्षण विक्रेता",
     origin_district:"Ujjain",unit_price:48,currency:"INR"}];
   const seen = [];
+  let markDelayed;
+  let releaseDelayed;
+  const delayedStarted = new Promise(resolve=>{markDelayed=resolve;});
+  const delayedRelease = new Promise(resolve=>{releaseDelayed=resolve;});
   await page.route("**/__local_discovery_fixture__/list_new_local_discovery", async route => {
     const body = route.request().postDataJSON();
     seen.push(body);
     if (body.p_pincode === "456003") {
       await route.fulfill({status:503,json:{code:"SERVICE_UNAVAILABLE"}});
+    } else if (body.p_pincode === "456004") {
+      markDelayed();
+      await delayedRelease;
+      await route.fulfill({json:results});
     } else {
       await route.fulfill({json:body.p_pincode === pin ? results : []});
     }
@@ -1534,12 +1542,20 @@ test("new local discovery stays separate from catalogue and shows only scoped se
   const pincode = pane.getByLabel("पिन कोड");
   const show = pane.getByRole("button",{name:"उत्पाद देखें"});
   const status = pane.getByRole("status");
-  await pincode.fill(pin);
+  await pincode.fill("४५६००१");
   await show.press("Enter");
   await expect(pane.getByRole("heading",{name:results[0].product_name})).toBeVisible();
   await expect(pane.locator("[data-local-results] article")).toHaveCount(1);
   await expect(pane.locator("[data-local-results]")).toContainText("₹48.00");
   expect(seen[0]).toEqual({p_pincode:pin,p_limit:6});
+
+  await pincode.fill("०५६००१");
+  await expect(pane.locator("[data-local-results] article")).toHaveCount(0);
+  await show.press("Enter");
+  await expect(status).toContainText("छह अंकों का सही पिन कोड डालें");
+  await expect(pincode).toHaveAttribute("aria-invalid","true");
+  await expect(pincode).toBeFocused();
+  expect(seen).toHaveLength(1);
 
   await pincode.fill("456002");
   await show.press("Enter");
@@ -1553,10 +1569,62 @@ test("new local discovery stays separate from catalogue and shows only scoped se
   await show.press("Enter");
   await expect(pane.getByRole("heading",{name:results[0].product_name})).toBeVisible();
 
+  await pincode.fill("४५६००४");
+  await show.press("Enter");
+  await delayedStarted;
+  const delayedResponse = page.waitForResponse(response=>response.url().endsWith("/list_new_local_discovery") &&
+    response.request().postDataJSON().p_pincode==="456004");
+  try {
+    await pincode.fill("४५६००५");
+    await show.press("Enter");
+    await expect(status).toContainText("कोई पात्र परीक्षण उत्पाद");
+  } finally {
+    releaseDelayed();
+  }
+  await (await delayedResponse).finished();
+  await expect(pane.locator("[data-local-results] article")).toHaveCount(0);
+  expect(seen.slice(-2)).toEqual([{p_pincode:"456004",p_limit:6},{p_pincode:"456005",p_limit:6}]);
+
   await page.goBack();
   await expect(page).toHaveURL(url=>url.hash===browsePath);
   await expect(page.locator(".product-card").first()).toBeVisible();
   expect(await page.locator(".product-card").evaluateAll(cards=>cards.slice(0,3).map(card=>card.innerText))).toEqual(firstProducts);
+});
+
+test("guest pickup area checks accept Hindi and mixed PIN digits without an account", async ({page,baseURL}) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL),"Synthetic pickup is loopback-only");
+  const reads = [];
+  await page.route("**/__franchise_pickup_fixture__/*",route=>{
+    expect(new URL(route.request().url()).pathname.split("/").at(-1)).toBe("check_pilot_pickup_availability");
+    const {p_pincode:pin} = route.request().postDataJSON();
+    reads.push(pin);
+    return route.fulfill({json:{pincode:pin,orders_open:false,city_pickup:pin==="456001",village_supplies:pin==="456002"}});
+  });
+  await page.goto("./?gs_pilot_pickup=fixture#/browse/village-origin");
+  await page.getByRole("link",{name:"पिकअप क्षेत्र की जाँच"}).press("Enter");
+  const panel = page.getByRole("region",{name:"पिकअप क्षेत्र की जाँच"});
+  const pin = panel.getByLabel("पिन कोड");
+  const check = panel.getByRole("button",{name:"क्षेत्र की जाँच करें"});
+  const status = panel.getByRole("status");
+  const results = panel.locator("[data-pilot-pickup-results]");
+  await pin.fill("४५६००१");
+  await check.press("Enter");
+  await expect(results.locator("[data-city]")).toHaveText("परीक्षण में पात्र",{timeout:2000});
+  await expect(results.locator("[data-village]")).toContainText("अभी ऑर्डर नहीं");
+  expect(reads).toEqual(["456001"]);
+  await pin.fill("०५६००१");
+  await expect(results).toBeHidden();
+  await check.press("Enter");
+  await expect(status).toContainText("छह अंकों का सही पिन कोड डालें");
+  await expect(pin).toHaveAttribute("aria-invalid","true");
+  await expect(pin).toBeFocused();
+  expect(reads).toEqual(["456001"]);
+  await pin.fill("4५6०0२");
+  await expect(pin).not.toHaveAttribute("aria-invalid","true");
+  await check.press("Enter");
+  await expect(results.locator("[data-city]")).toContainText("अभी ऑर्डर नहीं");
+  await expect(results.locator("[data-village]")).toHaveText("परीक्षण में पात्र");
+  expect(reads).toEqual(["456001","456002"]);
 });
 
 test("AI assistance, help, policy and verification pages render", async ({ page }) => {

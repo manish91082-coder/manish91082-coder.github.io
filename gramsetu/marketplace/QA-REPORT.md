@@ -461,6 +461,10 @@ Rule #109 is exposed through the separate `#/local-discovery` loopback route and
 
 Disposable PostgreSQL compares the original catalogue rows around discovery, verifies stable daily rotation and display bounds, and checks locality, slot capacity and stock eligibility, and price eligibility. Restored PostgREST exercises the empty cohort and invalid PIN boundary. Desktop and mobile Chromium exercise the distinct route, result scope, errors, retry and return to the same catalogue. Commercial activation, hosted serviceability and field acceptance remain open.
 
+### Hindi PIN entry for guest pickup and local discovery
+
+Desktop and mobile-emulated Chromium reproduced Hindi digits being rejected on both catalogue-linked guest routes. Hindi and mixed digits now reach the existing read-only checks as the same six-digit PIN. An invalid PIN gets a Hindi error on the field and triggers no request. Editing a PIN clears the previous results, and a delayed response for an earlier PIN cannot replace the current results. These synthetic checks verify neither purchase eligibility on a live origin nor actual-device text entry.
+
 ### Easy Mode and shared customer state
 
 The source-browser test opens `#/easy` from Setu Market using the keyboard. It covers the four Hindi tasks, focus on each task heading, previous/next, reload, browser Back and return to normal home. Desktop and 320px Chromium verify identical saved-cart data, price and availability labels, and checkout eligibility before and after switching. The same catalogue, Producer application, customer Orders and Help routes serve both entries. Actual-device assistive-technology and Hindi field walkthrough remain open.

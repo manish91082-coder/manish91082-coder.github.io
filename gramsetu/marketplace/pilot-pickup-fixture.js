@@ -1,4 +1,5 @@
 import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
+import { normalizePickupPincode } from "./pickup-pincode.js";
 
 const flag = "gs_pilot_pickup";
 export const pilotPickupEnabled = () => fixtureEnabled(flag);
@@ -8,14 +9,15 @@ export function renderPilotPickupAvailability() {
     <section class="gs-card" data-pilot-pickup aria-labelledby="pilot-pickup-title">
       <h1 id="pilot-pickup-title">पिकअप क्षेत्र की जाँच</h1>
       <p>यह उपलब्धता का परीक्षण है। यहाँ अभी असली ऑर्डर नहीं ले रहे।</p>
-      <form>
+      <form novalidate>
         <div class="gs-form-field">
           <label for="pilot-pickup-pin">पिन कोड</label>
-          <input class="gs-field" id="pilot-pickup-pin" name="pincode" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" required>
+          <input class="gs-field" id="pilot-pickup-pin" name="pincode" inputmode="numeric"
+            autocomplete="postal-code" maxlength="6" aria-describedby="pilot-pickup-status" required>
         </div>
         <button class="gs-action primary" type="submit">क्षेत्र की जाँच करें</button>
       </form>
-      <p role="status"></p>
+      <p id="pilot-pickup-status" role="status"></p>
       <ul data-pilot-pickup-results hidden>
         <li>शहर फ़्रेंचाइज़ पिकअप · <strong data-city></strong></li>
         <li>गाँव साथी सामान पिकअप · <strong data-village></strong></li>
@@ -38,12 +40,20 @@ export function mountPilotPickupAvailability(panel) {
   pincode.addEventListener("input", () => {
     version++;
     submit.disabled = false;
+    pincode.removeAttribute("aria-invalid");
     results.hidden = true;
     status.textContent = "";
   });
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    const pin = pincode.value;
+    if (submit.disabled) return;
+    const pin = normalizePickupPincode(pincode.value);
+    if (!pin) {
+      pincode.setAttribute("aria-invalid","true");
+      status.textContent = "छह अंकों का सही पिन कोड डालें।";
+      pincode.focus();
+      return;
+    }
     const request = ++version;
     results.hidden = true;
     submit.disabled = true;

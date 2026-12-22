@@ -1,17 +1,26 @@
 import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
+import { normalizePickupPincode } from "./pickup-pincode.js";
 
 const flag = "gs_local_discovery";
 const price = new Intl.NumberFormat("hi-IN", {style:"currency",currency:"INR"});
-const pincodePattern = /^[1-9][0-9]{5}$/;
-
 export const localDiscoveryEnabled = () => fixtureEnabled(flag);
 
 export function mountLocalDiscovery(panel) {
   if (!panel || !localDiscoveryEnabled()) return;
   const form = panel.querySelector("form");
-  const fields = form.querySelector("fieldset");
+  const pincode = form.elements.pincode;
+  const submit = form.querySelector("button");
   const status = panel.querySelector("[role=status]");
   const results = panel.querySelector("[data-local-results]");
+  let version = 0;
+
+  pincode.addEventListener("input", () => {
+    version++;
+    submit.disabled = false;
+    pincode.removeAttribute("aria-invalid");
+    results.replaceChildren();
+    status.textContent = "";
+  });
 
   function makeCard(row) {
     if (!row || ![row.product_name,row.seller_name,row.sku_code,row.origin_district].every(
@@ -33,29 +42,32 @@ export function mountLocalDiscovery(panel) {
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (fields.disabled) return;
-    const pincode = form.elements.pincode.value.trim();
-    if (!pincodePattern.test(pincode)) {
+    if (submit.disabled) return;
+    const pin = normalizePickupPincode(pincode.value);
+    if (!pin) {
+      pincode.setAttribute("aria-invalid","true");
       status.textContent = "छह अंकों का सही पिन कोड डालें।";
+      pincode.focus();
       return;
     }
-    fields.disabled = true;
+    const request = ++version;
+    submit.disabled = true;
     results.replaceChildren();
     status.textContent = "इस पिन कोड के लिए उत्पाद देख रहे हैं।";
     try {
       const rows = await callFixtureRpc(flag,"__local_discovery_fixture__","list_new_local_discovery",{
-        p_pincode:pincode,p_limit:6
+        p_pincode:pin,p_limit:6
       });
-      if (!panel.isConnected) return;
+      if (!panel.isConnected || version !== request) return;
       if (!Array.isArray(rows) || rows.length > 6) throw new Error("Invalid local discovery list");
       results.replaceChildren(...rows.map(makeCard));
       status.textContent = rows.length
         ? "इस पिन कोड के लिए पात्र परीक्षण उत्पाद।"
         : "इस पिन कोड के लिए अभी कोई पात्र परीक्षण उत्पाद उपलब्ध नहीं है।";
     } catch {
-      if (panel.isConnected) status.textContent = "उत्पादों की जाँच नहीं हो सकी। फिर से खोजें।";
+      if (panel.isConnected && version === request) status.textContent = "उत्पादों की जाँच नहीं हो सकी। फिर से खोजें।";
     } finally {
-      fields.disabled = false;
+      if (panel.isConnected && version === request) submit.disabled = false;
     }
   });
 }
