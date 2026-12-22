@@ -4315,6 +4315,38 @@ test("dated research evidence does not turn a product reference into a sellable 
   await expect(evidence).toHaveCount(0);
 });
 
+test("food references explain and read unverified allergen status without implying safety", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.allergenReadRequests = [];
+    window.allergenReadVoices = [{name:"Remote Hindi",lang:"hi-IN",localService:false}];
+    Object.defineProperty(window,"speechSynthesis",{value:{
+      getVoices:() => window.allergenReadVoices,
+      cancel:() => {},
+      speak:utterance => window.allergenReadRequests.push({voice:utterance.voice.name,text:utterance.text})
+    }});
+    window.SpeechSynthesisUtterance = class {
+      constructor(text) { this.text = text; }
+    };
+  });
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/product/MP-0062"; });
+  const panel = page.getByRole("region", {name:"पैक की सामग्री, पोषण और एलर्जी"});
+  const warning = panel.locator("[data-food-label-message]");
+  await expect(warning).toContainText("एलर्जी की स्थिति सत्यापित नहीं है");
+  await expect(warning).toContainText("इससे यह नहीं पता चलता कि पैक में कोई एलर्जी वाली सामग्री है या नहीं");
+  await expect(page.getByText("यह खरीदने योग्य listing नहीं है।", {exact:false})).toBeVisible();
+  const listen = panel.getByRole("button", {name:"एलर्जी की स्थिति सुनें"});
+  await listen.click();
+  await expect(page.locator("#toast-region")).toContainText("एलर्जी की स्थिति ऊपर लिखी है");
+  expect(await page.evaluate(() => window.allergenReadRequests)).toEqual([]);
+  await page.evaluate(() => { window.allergenReadVoices.push({name:"Local Hindi",lang:"hi-IN",localService:true}); });
+  const warningText = await warning.textContent();
+  await listen.click();
+  expect(await page.evaluate(() => window.allergenReadRequests)).toEqual([{voice:"Local Hindi",text:warningText}]);
+  await page.evaluate(() => { location.hash = "#/product/CRAFT-0007"; });
+  await expect(panel).toHaveCount(0);
+});
+
 test("catalogue image display has no rights-clearance or seller-photo gate", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/product/KBR-01-001"; });

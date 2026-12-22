@@ -30,6 +30,7 @@ const DIV = {
 const GROUP = {
  "local-food":["खास स्थानीय स्वाद","🍲","local-food"],"grains":["अनाज और मिलेट्स","🌾","village-origin"],"pulses":["दालें और प्रोटीन","🫘","village-origin"],"flours":["आटा और मिलिंग","🥣","village-origin"],"spices":["मसाले और तेल","🌶️","village-origin"],"pantry":["गुड़, शहद और pantry","🍯","village-origin"],"produce":["फल, सब्ज़ियाँ और उपज","🍊","village-origin"],"dairy":["दूध और डेयरी","🥛","village-origin"],"gobar":["गोबर आधारित उत्पाद","🌱","village-origin"],"gomutra":["कृषि उपयोग के उत्पाद","🌿","village-origin"],"panchagavya":["पंचगव्य","🪴","village-origin"],"biogas":["बायोगैस और जैव-संसाधन","♻️","village-origin"],"homecare":["होम केयर","🧼","village-origin"],"crafts":["कला और हस्तशिल्प","🏺","arts-crafts"],"textiles":["हैंडलूम और वस्त्र","🧵","arts-crafts"],"rural-enterprise":["ग्रामीण उद्यम","🏡","village-origin"]
 };
+const foodCatalogueGroups = new Set(["local-food", "grains", "pulses", "flours", "spices", "pantry", "produce", "dairy"]);
 const REGION = {"Agar Malwa":"malwa","Narsingpur":"mahakoshal","Maihar":"baghelkhand","Mauganj":"baghelkhand","Alirajpur":"nimar","Anuppur":"baghelkhand","Betul":"satpura","Harda":"narmada","Narmadapuram":"narmada","Pandhurna":"satpura","Shahdol":"baghelkhand","Umaria":"mahakoshal","Dewas":"malwa","Dhar":"malwa","Indore":"malwa","Jhabua":"malwa","Mandsaur":"malwa","Neemuch":"malwa","Ratlam":"malwa","Shajapur":"malwa","Ujjain":"malwa","Barwani":"nimar","Burhanpur":"nimar","Khargone":"nimar","Khandwa":"nimar","Chhatarpur":"bundelkhand","Damoh":"bundelkhand","Datia":"bundelkhand","Niwari":"bundelkhand","Panna":"bundelkhand","Sagar":"bundelkhand","Tikamgarh":"bundelkhand","Rewa":"baghelkhand","Satna":"baghelkhand","Sidhi":"baghelkhand","Singrauli":"baghelkhand","Jabalpur":"mahakoshal","Mandla":"mahakoshal","Dindori":"mahakoshal","Balaghat":"mahakoshal","Seoni":"mahakoshal","Chhindwara":"mahakoshal","Narsinghpur":"mahakoshal","Katni":"mahakoshal","Bhind":"chambal","Morena":"chambal","Gwalior":"chambal","Shivpuri":"chambal","Guna":"chambal","Ashoknagar":"chambal","Sheopur":"chambal","Bhopal":"bhopal","Raisen":"bhopal","Rajgarh":"bhopal","Sehore":"bhopal","Vidisha":"bhopal"};
 const RNAME={malwa:"मालवा की रंग-छटा",nimar:"निमाड़ की धरती और बुनावट",bundelkhand:"बुंदेलखंड की मिट्टी और शिल्प",baghelkhand:"बघेलखंड की लोक-छटा",mahakoshal:"महाकौशल की प्रकृति-प्रेरित छटा",chambal:"चंबल क्षेत्र की बनावट",bhopal:"भोपाल और मध्य क्षेत्र की छटा",other:"मध्य प्रदेश की साझा पहचान"};
 const ROLES={
@@ -330,6 +331,11 @@ function product(id){
  <div class="split-section product-detail-hero" style="align-items:start"><div class="product-art product-detail-art ${m.tone}" data-product-id="${esc(p.id)}"></div>
  <div><p class="eyebrow ${m.tone}">${m.name}</p><h1 style="color:var(--blue);font-size:34px;margin:8px 0 14px">${esc(p.name_hi||p.name)}</h1><div class="product-meta"><span>${esc(p.id)}</span>${localityMarkup(p.district,true)}</div><span class="status-pending" style="margin:14px 0">विक्रेता पुष्टि बाकी</span><p style="color:var(--muted)">${esc(p.description_hi||p.description||"इस रिकॉर्ड का विवरण उपलब्ध नहीं।")}</p>
  ${descriptionResearchMarkup}
+ ${foodCatalogueGroups.has(p.category_group) ? `<section class="notice-panel" data-food-label-status aria-labelledby="food-label-heading">
+  <strong id="food-label-heading">पैक की सामग्री, पोषण और एलर्जी</strong>
+  <p data-food-label-message>इस कैटलॉग संदर्भ से किसी खास पैक की सामग्री, पोषण या एलर्जी की स्थिति सत्यापित नहीं है। इससे यह नहीं पता चलता कि पैक में कोई एलर्जी वाली सामग्री है या नहीं। खरीदने से पहले उसी पैक का जाँचा हुआ लेबल देखें।</p>
+  <button class="secondary-button" type="button" data-action="read-food-label-status">एलर्जी की स्थिति सुनें</button>
+ </section>` : ""}
  ${notice("यह खरीदने योग्य listing नहीं है। seller, exact item, origin, अनुपालन, कीमत, stock और delivery की पुष्टि बाकी है।")}
  <div class="hero-actions"><a class="primary-button" href="#/apply/producer?product_id=${encodeURIComponent(p.id)}">मैं यह उत्पाद बनाता/बनाती हूँ</a><a class="secondary-button" href="#/apply/seller?product_id=${encodeURIComponent(p.id)}">मैं इसे बेचता/बेचती हूँ</a><button class="primary-button" type="button" data-gs-action="cart-add-reference" data-gs-product-id="${esc(p.id)}">🛒 कार्ट preview में जोड़ें</button><a class="secondary-button" href="#/workspace/customer/cart">कार्ट देखें</a><button class="secondary-button" type="button" data-gs-action="xj-start" data-gs-product-id="${esc(p.id)}">इस संदर्भ से DEMO journey शुरू करें</button><button class="secondary-button" data-action="interest">इसमें रुचि है</button></div></div></div>
  <section class="panel provenance-panel" aria-labelledby="provenance-heading" data-product-id="${esc(p.id)}">
@@ -710,6 +716,11 @@ function action(key,el){
  if(key==="voice"){voice();return}
  if(key==="retry-catalogue"){location.reload();return}
  if(key==="close-modal"){$("modal-root").innerHTML="";return}
+ if(key==="read-food-label-status"){
+  const message=el.closest("[data-food-label-status]")?.querySelector("[data-food-label-message]")?.textContent;
+  if(message&&!readWithLocalHindiVoice(message))toast("इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। एलर्जी की स्थिति ऊपर लिखी है।");
+  return
+ }
  if(key==="district"){setDistrict(el.value);return}
  if(key==="ai"){const q=$("ai-query")?.value.trim();if(!q){toast("पहले लिखें या बोलें।");return}if($("ai-result"))$("ai-result").textContent="आपका सवाल: "+q+"। यह demo assistant अभी page खोज/navigation करता है, business AI backend नहीं।";voiceCommand(q);return}
  if(key==="interest"){toast("रुचि का demo दिखाया गया। कोई server request नहीं हुई।");return} if(key==="shortcuts"){showShortcuts();return} if(key==="read-page"){speakPage();return} if(key==="install"){toast("Browser menu से Install app या Add to Home screen चुनें।");return}

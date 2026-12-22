@@ -1,5 +1,11 @@
 ## GramSetu v2.2 execution ledger
 
+### Household illustration and food-label disclosure checkpoint
+
+The protected Marketplace adds 18 original household and craft concepts that passed visual and OCR review. Each identifies its exact catalogue reference, carries a separate Hindi AI disclosure and makes no commercial-rights, maker or origin claim. The manifest now contains 57 concepts, 66 photo previews and 1,073 of 1,196 products without an image. A current project check did not identify an approved unattended Vercel QA identity. The City candidate remains on the same protected build and the delivered sandbox order remains the reference for checkout. The specialist photo workflow remains gated on confirmed Neon sync scope.
+
+Food catalogue details now state when exact-pack ingredients, nutrition and allergens are unverified. The dedicated button reads that status using an available on-device Hindi voice, with a visible text fallback. The listing remains a catalogue reference. This advances decisions #19 and #35 in the 117/57/47 tracker. Verified variant labels, a trusted source, pre-confirmation speech and physical Hindi acceptance are still required. Keep PR #47 draft, `production_ready=false` and the original Saved Goal scope.
+
 ### Craft catalogue and account-switch checkpoint
 
 The protected Marketplace adds 10 visually and OCR-reviewed SKU concepts, including the Gond canvas, wall panel and serving tray and four distinct Bagh textile forms. The concepts describe the represented form and carry no claim of artisan attribution, regional origin, GI status or commercial approval. Uncertain Ratlami sev and mahua illustrations were held. Marketplace coverage is 66 exact photo previews, 39 labelled concepts and 1,091 of 1,196 products without an image. The specialist gallery counts remain separate. Exact-current-main V7 preflight is green, but the GitHub integration still returns 403 for the scoped Neon sync secret metadata, so no fresh discovery wave was dispatched.
