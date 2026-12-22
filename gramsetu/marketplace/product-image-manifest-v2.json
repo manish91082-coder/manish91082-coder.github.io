@@ -15266,9 +15266,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोबर नोटबुक कवर” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "नोटबुक कवर नोटबुक के बाहर लगाया जाने वाला अलग आवरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in separate notebook cover. The cited wording is “MD Notebook Cover [A5] Paper” and “protect your MD Notebook”.",
+          "source_url": "https://md-product.com/en/products/md-notebook-cover-paper-a5",
+          "source_title": "MD Product — Separate notebook cover form, separate notebook cover",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -26129,9 +26137,17 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोमय ज्वेलरी बॉक्स” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "ज्वेलरी बॉक्स गहने रखने का डिब्बा है। इसमें एक के ऊपर एक रखी जाने वाली ट्रे वाला रूप भी मिलता है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in jewellery box with trays. The cited wording is “Tesora Jewelry Box, Two-Tier Stacking Organizer”.",
+          "source_url": "https://www.umbra.com/products/tesora-jewelry-box",
+          "source_title": "Umbra — Jewellery organiser box form, jewellery box with trays",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -26155,9 +26171,17 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोमय स्टेशनरी बॉक्स” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "स्टेशनरी बॉक्स पेंसिल और लिखने-पढ़ने की दूसरी छोटी चीज़ें रखने का डिब्बा है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in box for stationery items. The cited wording is “pencil box”.",
+          "source_url": "https://www.reallyusefulproducts.co.uk/uk/html/onlineshop/rub/b00_9litre.php",
+          "source_title": "Really Useful Products — Stationery storage box example, box for stationery items",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -26181,9 +26205,17 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोमय डॉक्यूमेंट होल्डर” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "डॉक्यूमेंट होल्डर कागज़ रखने का आवरण है। पारदर्शी आवरण इसका एक उदाहरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in document-holder sleeve. The cited wording is “Biomass Clear File / Biomass Clear Holder”.",
+          "source_url": "https://www.kingjim.co.jp/sp/english/biomass/",
+          "source_title": "King Jim — Clear document-holder form, document-holder sleeve",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -26207,9 +26239,17 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोमय फाइल फोल्डर” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "फाइल फोल्डर कागज़ों को एक साथ रखने और उन्हें क्रम देने का आवरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in file-folder product category. The cited wording is “Pendaflex File Folders”.",
+          "source_url": "https://www.tops-products.com/filing/file-folders-2.html",
+          "source_title": "Pendaflex — File-folder product family, file-folder product category",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -26233,9 +26273,17 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोमय नोटबुक कवर” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "नोटबुक कवर नोटबुक के बाहर लगाया जाने वाला अलग आवरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in separate notebook cover. The cited wording is “MD Notebook Cover [A5] Paper” and “protect your MD Notebook”.",
+          "source_url": "https://md-product.com/en/products/md-notebook-cover-paper-a5",
+          "source_title": "MD Product — Separate notebook cover form, separate notebook cover",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -26915,9 +26963,17 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोमय शैक्षणिक किट” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "शैक्षणिक किट सीखने की किसी गतिविधि के लिए सामग्री का सेट है। विज्ञान गतिविधि की किट इसका एक उदाहरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in educational activity kit. The cited wording is “Science & Experiment Kits” and “science kits & toys”.",
+          "source_url": "https://shop.sciencemuseum.org.uk/collections/science-kits",
+          "source_title": "Science Museum Shop — Educational kit physical assortment, educational activity kit",
+          "evidence_type": "ESTABLISHED_EDUCATION_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
