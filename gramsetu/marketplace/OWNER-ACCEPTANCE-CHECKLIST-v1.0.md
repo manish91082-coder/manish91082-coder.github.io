@@ -30,6 +30,12 @@ Record one row per journey and run in the private acceptance log.
 | City on physical Android / iPhone or at counter |  |  |  | PASS / FAIL / BLOCKED |
 | Gaon Saathi Hindi task or at centre |  |  |  | PASS / FAIL / BLOCKED |
 
+### City synthetic receipt access
+
+An authorized repository administrator binds the existing approved synthetic buyer accounts and isolated City Auth and Data endpoints to the protected GitHub environment `gramsetu-city-preview-qa`, scoped to `gramsetu-parallel-delivery-20261217`. Use the secret names defined in the [receipt replay job](../../.github/workflows/gramsetu-marketplace-browser-e2e.yml) and enter values only through the approved environment-secret controls.
+
+On that branch, the QA operator runs Browser QA with `city_receipt_replay=true`. Record the exact Vercel deployment, source SHA, owner receipt reload, separate synthetic buyer denial and signed-out results. Keep Preview protection active. This run only reopens an existing synthetic receipt. Record a separate native hosted checkout and sandbox ledger run for ordering, payment, inventory and handover before requesting approval to open the exact pilot URL.
+
 ### First release packet
 
 Keep the packet and trusted reviewer roster in the approved private release records. Independently verify the full commit SHA and protected Vercel deployment ID before checking the packet. Use stable person identifiers in the roster, mapped to the person's approved name and `TECH` or `OPERATIONS` role. Use one identifier per person across roles and environments.
