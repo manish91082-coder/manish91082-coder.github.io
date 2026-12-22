@@ -34,19 +34,19 @@
   },
   "summary": {
     "total_products": 1196,
-    "exact_sku_image_sources": 63,
-    "ai_generated_concepts": 422,
+    "exact_sku_image_sources": 65,
+    "ai_generated_concepts": 420,
     "image_pending": 711,
-    "unique_exact_source_paths": 63,
+    "unique_exact_source_paths": 65,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
     "generic_category_illustrations_used_on_product_cards": 0,
     "fixed_display_frame": "720x540 / 4:3",
-    "normalized_webp_binaries": 63,
-    "exact_sku_source_candidates": 137,
+    "normalized_webp_binaries": 65,
+    "exact_sku_source_candidates": 139,
     "normalization_rejected_or_failed": 63,
     "manually_held_exact_candidates": 11,
-    "staging_preview_images_rights_review_pending": 63,
+    "staging_preview_images_rights_review_pending": 65,
     "rights_cleared_images": 0,
     "production_eligible_images": 0,
     "publicly_published_images": 0
@@ -7110,24 +7110,37 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "AI_GENERATED_CONCEPT",
-      "image_kind": "AI_CONCEPT",
+      "image_status": "EXACT_SKU_SOURCE",
+      "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
-        "url": "./product-images/FRD-047-concept.webp",
-        "repository_path": "gramsetu/marketplace/product-images/FRD-047-concept.webp",
+        "url": "./product-images/FRD-047.webp",
+        "repository_path": "gramsetu/marketplace/product-images/FRD-047.webp",
+        "source_repository_path": "gramsetu/marketplace/product-images/FRD-047.webp",
         "source_product_id": "FRD-047",
-        "sha256": "3f01442e172d855dd6383420350232f619b58a7357e8135151025615bf060554",
-        "mime_type": "image/webp",
-        "byte_size": 39960,
-        "width": 720,
-        "height": 540,
-        "provenance": "AI_GENERATED_CONCEPT",
-        "product_match_status": "CONCEPT_ONLY",
-        "concept_scope_hi": "मुलायम और पिघले घी के परोसे हुए रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "source_title": "Pure Ghee-Homemade-Maharashtra.jpg",
+        "source_original_url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Pure_Ghee-Homemade-Maharashtra.jpg",
+        "source_original_sha1": "e12f20cee024ec210c48ec6f918c6d9eda28b7ed",
+        "source_original_sha256": "e0153c9510f83cef2126e2c2732c3cf55b23da71d127ea1f35d4878c5f521aec",
+        "match_type": "INDEX_EXACT_SKU",
+        "brand_qa": "PASS",
+        "product_form_qa": "PASS",
         "visible_text_or_brand": false,
-        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "normalization_status": "NORMALIZED_720X540_WEBP",
+        "normalization_sha256": "46d37089ff7e9531211bbe7681f63f871909716087d08c352b863f0801a269fa",
+        "normalization_width": 720,
+        "normalization_height": 540,
+        "normalization_format": "WEBP",
+        "normalization_bytes": 25526,
+        "visual_review_status": "ASSISTANT_VISUAL_REVIEW_PASS_2026-12-22",
+        "rights_status": "REVIEW_PENDING",
         "commercial_use_allowed": false,
-        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY",
+        "source_credit": {
+          "author": "Phadke09",
+          "license": "CC BY-SA 4.0",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Pure_Ghee-Homemade-Maharashtra.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
       },
       "display": {
         "width": 720,
@@ -8674,24 +8687,37 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "AI_GENERATED_CONCEPT",
-      "image_kind": "AI_CONCEPT",
+      "image_status": "EXACT_SKU_SOURCE",
+      "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
-        "url": "./product-images/KBR-01-015-concept.webp",
-        "repository_path": "gramsetu/marketplace/product-images/KBR-01-015-concept.webp",
+        "url": "./product-images/KBR-01-015.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-01-015.webp",
+        "source_repository_path": "gramsetu/marketplace/product-images/KBR-01-015.webp",
         "source_product_id": "KBR-01-015",
-        "sha256": "9b3b025a4e749ba07f2b30e5c970a820197a26c1fddcb7fc4449a5a6860ee3b0",
-        "mime_type": "image/webp",
-        "byte_size": 16700,
-        "width": 720,
-        "height": 540,
-        "provenance": "AI_GENERATED_CONCEPT",
-        "product_match_status": "CONCEPT_ONLY",
-        "concept_scope_hi": "सादे पनीर के चौकोर टुकड़ों का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, पैक, सामग्री या एलर्जी की जानकारी अलग से जाँचें।",
+        "source_title": "Homemade Paneer cut into pieces for cooking Cheese Fromage India.jpg",
+        "source_original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Homemade_Paneer_cut_into_pieces_for_cooking_Cheese_Fromage_India.jpg",
+        "source_original_sha1": "c0929408401a41dc526b2c8f7588b5960e7ad109",
+        "source_original_sha256": "d04fe9741bf756fb02eb42612ef6ad4d97d2e5a714f18d6f2ca3c834ed2770c1",
+        "match_type": "INDEX_EXACT_SKU",
+        "brand_qa": "PASS",
+        "product_form_qa": "PASS",
         "visible_text_or_brand": false,
-        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "normalization_status": "NORMALIZED_720X540_WEBP",
+        "normalization_sha256": "cb502109c585046be96e2a544ab7e6512a2a96ad8c3adb11329166c26f08f48f",
+        "normalization_width": 720,
+        "normalization_height": 540,
+        "normalization_format": "WEBP",
+        "normalization_bytes": 37386,
+        "visual_review_status": "ASSISTANT_VISUAL_REVIEW_PASS_2026-12-22",
+        "rights_status": "REVIEW_PENDING",
         "commercial_use_allowed": false,
-        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY",
+        "source_credit": {
+          "author": "Ian Brown",
+          "license": "CC BY 2.0",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Homemade_Paneer_cut_into_pieces_for_cooking_Cheese_Fromage_India.jpg",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/"
+        }
       },
       "display": {
         "width": 720,
@@ -46960,7 +46986,7 @@
     "allowlist": "product-image-review-allowlist-v1.json",
     "review_date": "2026-12-22",
     "published_to_feature_branch_only": true,
-    "approved_count": 63,
+    "approved_count": 65,
     "manual_holds": [
       {
         "product_id": "KBR-01-014",
@@ -47071,6 +47097,10 @@
         "sha256": "dd7f562f889a0195434980edd0d3576c8a70a118221c6eba4fd2cf573b77023a",
         "bytes": 55502
       },
+      "FRD-047": {
+        "sha256": "46d37089ff7e9531211bbe7681f63f871909716087d08c352b863f0801a269fa",
+        "bytes": 25526
+      },
       "FRD-050": {
         "sha256": "9d780bd4d0368a498ad6190a4e3634857a972da5f949ab2a2704a2ac48787ec6",
         "bytes": 2598
@@ -47090,6 +47120,10 @@
       "KBR-01-012": {
         "sha256": "b9f091237f9238b1152dae94da4904e7a3ca40652a3b4e3d8d7f281e0424daae",
         "bytes": 12428
+      },
+      "KBR-01-015": {
+        "sha256": "cb502109c585046be96e2a544ab7e6512a2a96ad8c3adb11329166c26f08f48f",
+        "bytes": 37386
       },
       "KBR-01-019": {
         "sha256": "a8797e3263b86ac0af399a9df54b23be8644b252f9b514191ecd37e0f19bb187",

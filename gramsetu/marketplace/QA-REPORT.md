@@ -2662,3 +2662,7 @@ Nine KBR-02 and KBR-06 references link to checked primary documents for the docu
 ### Eight regional food form references
 
 Eight staged illustrations follow the catalogued traditional forms and are disclosed as AI examples beside the product images. All eight exact SKU routes decoded their 720×540 asset in Chromium at 390 and 1365 CSS pixels, and English/Hindi OCR found no repeated tokens across two scales. The depicted chakki preparation was held for uncertain form. No seller or pack claims, commercial rights clearance, source-photo substitution or public publication resulted.
+
+### Whole-frame paneer and ghee originals
+
+The staging references for `KBR-01-015` and `FRD-047` use verified intact originals from Ian Brown (CC BY 2.0) and Phadke09 (CC BY-SA 4.0). Source metadata, declared size and SHA-1 match the downloaded originals; SHA-256 was recorded separately. Their 720×540 normalized copies passed whole-frame English/Hindi OCR and visual review. Alternate paneer and ghee sources with OCR findings remain held. The cooked papad candidate was excluded pending a match to the listed product form. The photographs represent the generic forms established by the SKU descriptions and do not verify a particular seller, dairy species, production method, pack or stock. Commercial image approval stays separate.
