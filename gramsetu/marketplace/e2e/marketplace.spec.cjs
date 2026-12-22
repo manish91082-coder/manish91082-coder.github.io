@@ -908,6 +908,40 @@ test("home task buttons coexist with persistent shortcuts on narrow and desktop 
   await expect(shortcuts.getByRole("link", { name: "मदद" })).toHaveAttribute("href", "#/help");
 });
 
+test("narrow Home starts the collections above the sticky shortcuts and keeps desktop order", async ({ page }) => {
+  await page.setViewportSize({width:320,height:740});
+  await openApp(page);
+  const collections = page.getByRole("region",{name:"आप क्या ढूँढ रहे हैं?"});
+  const cards = collections.locator("[data-division]");
+  const gallery = page.locator("[data-gs-home-photo-stage][data-gs-photo-ready=true]");
+  const actions = page.getByRole("navigation",{name:"होम के बड़े काम"});
+  await expect(gallery.locator("a")).toHaveCount(3);
+  await expect(actions.getByRole("link")).toHaveCount(4);
+  await expect(cards).toHaveCount(3);
+  expect(await cards.evaluateAll(links => links.map(link => link.getAttribute("href")))).toEqual([
+    "#/browse/village-origin","#/browse/local-food","#/browse/arts-crafts"
+  ]);
+  const startsAboveShortcuts = () => page.evaluate(() => {
+    const card = document.querySelector("[data-home-collections] [data-division]").getBoundingClientRect();
+    const title = document.querySelector("[data-home-collections] [data-division] h3").getBoundingClientRect();
+    const nav = document.querySelector(".mobile-bottom-nav").getBoundingClientRect();
+    const actions = document.querySelector(".home-task-actions").getBoundingClientRect();
+    return card.top >= actions.bottom && title.bottom <= nav.top;
+  });
+  for (const viewport of [{width:320,height:740},{width:390,height:844}]) {
+    await page.setViewportSize(viewport);
+    await expect.poll(startsAboveShortcuts).toBe(true);
+    await expect(page.locator("[data-home-hero] > [data-home-collections] + [data-gs-home-photo-stage]")).toHaveCount(1);
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+  }
+  await cards.first().focus();
+  await page.setViewportSize({width:1365,height:900});
+  await expect(page.locator("[data-home-hero] + .trust-strip + [data-home-collections]")).toHaveCount(1);
+  await expect(cards.first()).toBeFocused();
+  await expect(gallery.locator("a")).toHaveCount(3);
+  await expect(page.getByRole("link",{name:"आसान मोड खोलें"})).toBeVisible();
+});
+
 test("P0 home links and persistent shortcuts click through on desktop and mobile", async ({ page }) => {
   await openApp(page);
   const home = page.getByRole("navigation", {name:"होम के बड़े काम"});

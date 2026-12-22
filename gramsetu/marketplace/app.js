@@ -242,12 +242,12 @@ function home(){
  const screenPilot=fixtureEnabled("gs_home_screen_pilot");
  const easyLink=nav("easy","आसान मोड खोलें",screenPilot?"hero-easy-link hero-easy-link-pilot":"hero-easy-link");
  const pilotExit=screenPilot?`<p class="home-screen-pilot"><a href="./#/">स्क्रीन परीक्षण बंद करें</a></p>`:"";
- return `<section class="hero hero-compact"><div class="hero-copy"><span class="hero-kicker">मध्य प्रदेश · अपने लोग · अपनी पहचान</span><h1>अपने प्रदेश की चीज़ें,<br><em>अपने लोगों के नाम।</em></h1><p class="hero-lead">गाँव की उपज, प्रदेश के खास स्वाद और स्थानीय कारीगरी। उत्पाद, स्रोत और जगह की जानकारी एक ही जगह खोजें।</p><nav class="hero-actions home-task-actions" aria-label="होम के बड़े काम">
+ return `<section class="hero hero-compact" data-home-hero><div class="hero-copy"><span class="hero-kicker">मध्य प्रदेश · अपने लोग · अपनी पहचान</span><h1>अपने प्रदेश की चीज़ें,<br><em>अपने लोगों के नाम।</em></h1><p class="hero-lead">गाँव की उपज, प्रदेश के खास स्वाद और स्थानीय कारीगरी। उत्पाद, स्रोत और जगह की जानकारी एक ही जगह खोजें।</p><nav class="hero-actions home-task-actions" aria-label="होम के बड़े काम">
  ${homeTasks.map(({route,icon,label},index)=>nav(route,`<span aria-hidden="true">${icon}</span> ${label}`,index===0?"primary-button":"secondary-button")).join("")}
  </nav><div class="hero-meta">${easyLink}<span><i>✓</i> स्रोत जानकारी</span><span><i>⌖</i> जगह की पहचान</span><button type="button" class="hero-easy-link" data-action="read-home-task">चार काम सुनें</button></div>${pilotExit}</div>
  <div class="marketplace-photo-stage" data-gs-home-photo-stage><div class="gs-photo-stage-placeholder"><div class="gs-stage-index"><span>01 / 02 / 03</span><b>MP · INDIA</b></div><div><p>एक प्रदेश · तीन पहचान</p><h3>उपज, स्वाद और शिल्प।</h3><small>सटीक उत्पाद संदर्भ और स्रोत की पारदर्शिता के साथ खोजें।</small></div><div class="gs-stage-loading" aria-hidden="true"><i></i><i></i><i></i></div><small class="gs-stage-footnote">उत्पाद चित्र संग्रह</small></div></div></section>
  <div class="trust-strip"><div class="trust-item"><span class="trust-icon">01</span><span><b>उत्पादक पहचान</b><small>जाँच के बाद ही verified</small></span></div><div class="trust-item"><span class="trust-icon">02</span><span><b>स्थान और उत्पत्ति</b><small>स्रोत व locality अलग-अलग</small></span></div><div class="trust-item"><span class="trust-icon">03</span><span><b>उत्पाद विवरण</b><small>वस्तु, पैक और सामग्री</small></span></div><div class="trust-item"><span class="trust-icon">04</span><span><b>सेवा उपलब्धता</b><small>क्षेत्र की पुष्टि के बाद</small></span></div></div>
- <section class="division-section"><div class="section-inner"><div class="section-head-row"><div><p class="section-kicker">तीन अलग पहचान · एक GramSetu</p><h2 class="section-title">आप क्या ढूँढ रहे हैं?</h2><p class="section-intro">एक साझा catalogue, हर product की सही category, locality और evidence state के साथ।</p></div><a class="secondary-button" href="#/districts">जिला चुनें →</a></div>
+ <section class="division-section" data-home-collections aria-labelledby="home-collection-title"><div class="section-inner"><div class="section-head-row"><div><p class="section-kicker">तीन अलग पहचान · एक GramSetu</p><h2 class="section-title" id="home-collection-title">आप क्या ढूँढ रहे हैं?</h2><p class="section-intro">एक साझा catalogue, हर product की सही category, locality और evidence state के साथ।</p></div><a class="secondary-button" href="#/districts">जिला चुनें →</a></div>
  <div class="division-grid">
  <a class="division-card village" data-division="village-origin" href="#/browse/village-origin"><div class="division-top"><span class="division-symbol">01</span><span class="division-count">${fmt(c["village-origin"])} संदर्भ</span></div><div><h3>गाँव में उगा, बना या पैक हुआ</h3><p>किसान, महिला समूह, FPO और छोटे निर्माता।</p><div class="division-bottom"><span>गाँव के उत्पाद देखें</span><span>→</span></div></div></a>
  <a class="division-card food" data-division="local-food" href="#/browse/local-food"><div class="division-top"><span class="division-symbol">02</span><span class="division-count">${fmt(c["local-food"])} संदर्भ</span></div><div><h3>मध्य प्रदेश के खास स्वाद</h3><p>रतलामी सेव, इंदौरी नमकीन और स्थानीय खाद्य पहचान।</p><div class="division-bottom"><span>स्थानीय स्वाद देखें</span><span>→</span></div></div></a>
@@ -260,6 +260,18 @@ function home(){
  <section class="content-section"><div class="split-section"><div><p class="section-kicker">जो बनाते हैं, वे खुद जुड़ें</p><h2 class="section-title">आपके हाथ का काम, आपकी पहचान।</h2><p class="section-intro">किसान, महिला समूह, FPO, कारीगर, बुनकर, खाद्य निर्माता या व्यक्तिगत उद्यमी आवेदन कर सकते हैं।</p><div class="hero-actions"><a class="primary-button" href="#/apply/producer">उत्पादक के रूप में जुड़ें</a><a class="secondary-button" href="#/verification">जाँच कैसे होगी?</a></div></div><div class="split-visual"><span class="big-symbol">उपज · हुनर · स्वाद</span></div></div></section>
  <section class="content-section" style="padding-top:0"><div class="section-head-row"><div><p class="section-kicker">मध्य प्रदेश की अलग-अलग रंगत</p><h2 class="section-title">क्षेत्र बदले, अंदाज़ बदले।</h2><p class="section-intro">क्षेत्रीय दृश्य-भाषा design inspiration है, किसी प्रमाणित कला का दावा नहीं।</p></div></div><div class="culture-ribbon"><div class="culture-note malwa"><b>मालवा</b><p>मिट्टी के रंग और ज्यामितीय लोक-लय।</p></div><div class="culture-note nimar"><b>निमाड़</b><p>धरती, नदी और block-print से प्रेरित रंग।</p></div><div class="culture-note bundelkhand"><b>बुंदेलखंड</b><p>पत्थर, मिट्टी और किले की बनावट।</p></div><div class="culture-note mahakaushal"><b>महाकौशल</b><p>वन और प्रकृति से प्रेरित हल्की छटा।</p></div></div></section>
  <section class="content-section" style="padding-top:0"><div class="franchise-hero"><h2>अपने क्षेत्र में GramSetu का काम करना है?</h2><p>जिला, तहसील, गाँव/वार्ड, स्टोर, कलेक्शन और डिलीवरी के वास्तविक service model के लिए आवेदन करें।</p><div class="hero-actions"><a class="primary-button" href="#/franchise">फ्रेंचाइज़ मॉडल समझें</a><a class="secondary-button" href="#/apply/partner">स्थानीय पार्टनर</a></div></div></section>`;
+}
+const narrowHomeLayout=window.matchMedia("(max-width:760px)");
+function placeHomeCollections() {
+ if (isCityTesterBuild()) return;
+ const hero=root.querySelector("[data-home-hero]");
+ const collections=root.querySelector("[data-home-collections]");
+ if (!hero || !collections || narrowHomeLayout.matches === hero.contains(collections)) return;
+ // Move the section so keyboard order follows the visual order at each width.
+ const focused=collections.contains(document.activeElement) ? document.activeElement : null;
+ if (narrowHomeLayout.matches) hero.querySelector("[data-gs-home-photo-stage]").before(collections);
+ else hero.nextElementSibling.after(collections);
+ focused?.focus({preventScroll:true});
 }
 function localDiscovery(){
  return `<div class="page-shell">
@@ -610,7 +622,9 @@ function render(){
  else if(p==="/about")c=infoPage("about");
  else if(p==="/policies")c=infoPage("policies");
  else c=notFound();
- shell(c,p);if(p==="/local-discovery")mountLocalDiscovery(root.querySelector("[data-local-discovery]"));void renderP0CityCatalogue(p);if(p.startsWith("/apply/") || p==="/workspace/distributor/overview")void renderP0RoleIntake(p);window.scrollTo({top:0,behavior:"instant"});
+ shell(c,p);
+ if(p==="/")placeHomeCollections();
+ if(p==="/local-discovery")mountLocalDiscovery(root.querySelector("[data-local-discovery]"));void renderP0CityCatalogue(p);if(p.startsWith("/apply/") || p==="/workspace/distributor/overview")void renderP0RoleIntake(p);window.scrollTo({top:0,behavior:"instant"});
  if(p==="/notification-privacy")mountPickupNotice(root.querySelector("[data-pickup-notice]"));
  if(p==="/my-data-requests")mountCustomerDataRequests(root.querySelector("[data-customer-data-requests]"));
  if(p==="/pilot-pickup")mountPilotPickupAvailability(root.querySelector("[data-pilot-pickup]"));
@@ -739,6 +753,7 @@ function action(key,el){
 }
 document.addEventListener("gramsetu:cart-updated",()=>{const count=$("gs-cart-count");if(count)count.textContent=String(cartPreviewCount());});
 function init(){
+ narrowHomeLayout.addEventListener("change",placeHomeCollections);
  root.addEventListener("click",e=>{const a=e.target.closest("[data-action]");if(a)action(a.dataset.action,a)});
  root.addEventListener("submit",e=>{
   const form=e.target.closest("[data-demo-form]");if(form){e.preventDefault();S.submissions++;const n=[...form.querySelectorAll("input,select,textarea")].filter(x=>x.value).length;const r=form.querySelector(".demo-result");r.hidden=false;r.innerHTML=`<b>✓ Demo preview तैयार।</b><br>${n} field भरे गए। कोई जानकारी server पर नहीं भेजी गई। असली आवेदन के लिए सुरक्षित login/API जुड़ना बाकी है।`;toast("Form demo पूरा हुआ।");return}

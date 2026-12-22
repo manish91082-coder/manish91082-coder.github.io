@@ -928,6 +928,12 @@
 .hero.hero-compact .hero-actions .primary-button,.hero.hero-compact .hero-actions .secondary-button,.hero.hero-compact .hero-actions .soft-button{min-height:38px!important;padding:8px 12px!important;font-size:12px!important}
 .hero.hero-compact .hero-meta{gap:10px!important;margin-top:10px!important;font-size:11px!important}
 .hero.hero-compact .hero-meta i{width:19px!important;height:19px!important}
+@media(max-width:760px){
+ .hero.hero-compact > [data-home-collections]{padding:8px 0!important}
+ .hero.hero-compact > [data-home-collections] .section-head-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ .hero.hero-compact > [data-home-collections] :is(.section-kicker,.section-intro){display:none}
+ .hero.hero-compact > [data-home-collections] .section-head-row>a{padding-inline:10px}
+}
 .hero.hero-compact .gs-home-photo-stage{height:236px!important;min-height:0!important;padding:13px!important;gap:9px!important;border-radius:18px!important}
 .gs-home-photo-stage .gs-photo-stage-heading span{font-size:9.5px!important}
 .gs-home-photo-stage .gs-photo-stage-heading b{font-size:17px!important;line-height:1.25!important}

@@ -2,7 +2,7 @@
 
 The Home control reads the four action names and their descriptions. Easy Mode reads only the current step. The actions, persistent shortcuts and catalogue links retain their normal destinations. The controls only use an on-device Hindi voice. When only a remote Hindi or a local non-Hindi voice is available, the app points to the written text in Easy Mode. Changing routes cancels the previous reading.
 
-Desktop and mobile Chromium test the spoken text with a stubbed speech engine, navigating among all four Easy Mode steps and checking that listening keeps the current route. The normal Home navigation and catalogue click-through are tested on both widths. Physical-device voice checks, first-screen fit on the owner’s target devices and field comprehension remain open.
+Desktop and mobile Chromium test the spoken text with a stubbed speech engine, navigating among all four Easy Mode steps and checking that listening keeps the current route. At narrow widths the existing three catalogue collection cards move before the editorial gallery and trust strip. The first card starts at y=579 on 320 × 740 and y=533 on 390 × 844, down from y=976 and y=930 on the same local reference setup. Its title fits above the sticky shortcuts at both widths. The 768 × 1024 and 1365 × 900 reference geometry stays the same. The browser suite checks the four action links, single collection section, gallery, keyboard focus after resize and shared Easy Mode routes. Physical-device voice and field comprehension remain open.
 
 ## Rule #54 private verified pickup ratings
 
