@@ -2821,9 +2821,12 @@ function renderRoleDemo(role,sub,district,region,recs) {
           if (media.concept_scope_hi) statusText += " · " + media.concept_scope_hi;
         }
         image.onerror = function () {
+          if (!node.isConnected || image.parentElement !== node) return;
           node.innerHTML = "";
           node.classList.remove("gs-has-product-photo","gs-generated-concept");
           node.classList.add("gs-product-image-pending");
+          node.setAttribute("data-image-kind","NONE");
+          node.setAttribute("data-image-status","SOURCE_UNAVAILABLE");
           node.setAttribute("data-image-match-type","IMAGE_PENDING_SOURCE_UNAVAILABLE");
           var label = node.nextElementSibling;
           if (!label || !label.classList.contains("gs-product-image-status")) {
@@ -2832,8 +2835,13 @@ function renderRoleDemo(role,sub,district,region,recs) {
             label.setAttribute("data-product-id", productId);
             node.insertAdjacentElement("afterend", label);
           }
+          var hadDisclosureFocus = label.contains(document.activeElement);
           label.textContent = "तस्वीर उपलब्ध नहीं · सही स्रोत की प्रतीक्षा";
           label.setAttribute("data-image-status","SOURCE_UNAVAILABLE");
+          if (hadDisclosureFocus) {
+            label.tabIndex = -1;
+            label.focus({preventScroll:true});
+          }
         };
       }
       if (statusText || showCredit) {

@@ -2443,9 +2443,27 @@ test("example image disclosure supports keyboard and local Hindi without opening
   expect(await page.evaluate(() => window.imageDisclosureRequests)).toEqual([{voice:"Local Hindi",text:await message.textContent()}]);
   await page.reload();
   await expect(listen).toBeVisible();
-  await page.locator('.product-detail-art[data-product-id="MP-0005"] img.gs-product-photo').dispatchEvent("error");
+  const art = page.locator('.product-detail-art[data-product-id="MP-0005"]');
+  const image = art.locator("img.gs-product-photo");
+  await listen.focus();
+  await expect(listen).toBeFocused();
+  await image.evaluate(node=>{node.src="data:image/png;base64,not-a-valid-image";});
   await expect(disclosure).toContainText("तस्वीर उपलब्ध नहीं");
+  await expect(disclosure).toBeFocused({timeout:1600});
   await expect(listen).toHaveCount(0);
+  await expect(image).toHaveCount(0);
+  await expect(art).toHaveAttribute("data-image-kind","NONE");
+  await expect(art).toHaveAttribute("data-image-status","SOURCE_UNAVAILABLE");
+  await expect(page.getByText("यह खरीदने योग्य listing नहीं है।", {exact:false})).toBeVisible();
+
+  await page.reload();
+  const retired = await image.elementHandle();
+  await page.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect.poll(()=>retired.evaluate(node=>node.isConnected)).toBe(false);
+  await retired.evaluate(node=>node.dispatchEvent(new Event("error")));
+  await expect(art).toHaveAttribute("data-image-kind","AI_CONCEPT");
+  await expect(image).toHaveAttribute("data-image-source-sku","MP-0005");
+  await expect(disclosure).toContainText("AI-निर्मित अवधारणा");
   await page.evaluate(() => { location.hash = "#/"; });
   await expect(page.getByRole("button", {name:"चित्र की जानकारी सुनें"})).toHaveCount(0);
   await expect(page.locator(".home-product-discovery .gs-product-image-status").first()).toContainText("उदाहरण चित्र");

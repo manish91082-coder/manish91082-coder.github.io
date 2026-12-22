@@ -1987,7 +1987,8 @@
 .product-card .gs-product-image-status[data-image-status="AI_CONCEPT_DISCLOSURE"]{
   color:#355b78!important;
 }
-.product-detail-art + .gs-product-image-status[data-image-status="AI_CONCEPT_DISCLOSURE"]{
+.product-detail-art + .gs-product-image-status[data-image-status="AI_CONCEPT_DISCLOSURE"],
+.product-detail-art + .gs-product-image-status[data-image-status="SOURCE_UNAVAILABLE"]{
   color:#355b78!important;
   font-size:13px!important;
   margin-bottom:10px!important;
