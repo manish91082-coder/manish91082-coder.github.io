@@ -8575,6 +8575,78 @@ test("Gaon Saathi buyer only replaces a booking after reviewing a separately con
   expect(moves).toHaveLength(1);
 });
 
+test("Gaon Saathi operator gets Hindi rental inspection errors at handover and return", async ({ page, baseURL }) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Rental checklist is loopback-only");
+  const request = "10000000-0000-4000-8000-000000000052";
+  const booking = "20000000-0000-4000-8000-000000000052";
+  const terms = {id:"30000000-0000-4000-8000-000000000052",can_book:false,asset:"परीक्षण हाथ ठेला",
+    site:"परीक्षण केंद्र",parts:"दो पट्टे",starts_at:"2030-02-01T09:00:00Z",due_at:"2030-02-01T12:00:00Z",
+    rental_minor:4000,deposit_minor:10000};
+  const checks = [];
+  const writes = [];
+  await page.route("**/__assisted_intake_fixture__/*", route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    const args = route.request().postDataJSON();
+    if (name === "session") return route.fulfill({json:{user_id:"synthetic-operator",role:"operator"}});
+    if (name === "read_my_gaon_saathi_rental") {
+      expect(args).toEqual({p_request_id:request});
+      return route.fulfill({json:{terms,booking_id:booking,checks,units:[],recovery_units:[],
+        handover_in_window:true,handover_overdue:false,can_report_failure:false,custody_reviewed:false,
+        custody_phase:null,effective_start:null,exception:null}});
+    }
+    expect(name).toBe("record_gaon_saathi_rental_inspection");
+    writes.push(args);
+    checks.push({phase:args.p_phase,buyer:false,confirmed:args.p_confirmed,note:args.p_condition_note});
+    return route.fulfill({json:booking});
+  });
+  await page.goto("./?gs_assisted_intake=fixture#/workspace/partner/tasks",{waitUntil:"networkidle"});
+  const workspace = page.locator("[data-gs-assisted-intake-fixture]");
+  const open = workspace.getByRole("button",{name:"उपकरण का किराया खोलें"});
+  await workspace.getByLabel("ग्राहक का मसौदा कोड").fill(request);
+  await open.press("Enter");
+  const rental = workspace.locator("[data-gs-rental]");
+  const condition = rental.getByLabel("उपकरण और हिस्सों की स्थिति");
+  const note = rental.getByLabel("जाँच का विवरण");
+  const save = rental.getByRole("button",{name:"मेरी जाँच दर्ज करें"});
+
+  await expect(rental.getByText("सुपुर्दगी पर उपकरण और हिस्सों की जाँच")).toBeVisible();
+  await condition.selectOption("OK");
+  await note.fill("   ");
+  await save.press("Enter");
+  const error = rental.getByRole("alert");
+  await expect(error).toContainText("जाँच का विवरण लिखें",{timeout:1500});
+  await expect(note).toBeFocused();
+  await expect(note).toHaveAttribute("aria-invalid","true");
+  await expect(note).toHaveAccessibleDescription(/जाँच का विवरण लिखें/);
+  expect(writes).toEqual([]);
+  const audit = await new AxeBuilder({page}).include("[data-rental-inspection]")
+    .withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+  expect(audit.violations.map(({id}) => id)).toEqual([]);
+  await note.fill("  ठेला और दोनों पट्टे सही हैं।  ");
+  await expect(note).not.toHaveAttribute("aria-invalid","true");
+  await save.press("Enter");
+  await expect(workspace.getByRole("status")).toContainText("उपकरण की जाँच दर्ज हुई");
+  expect(writes).toEqual([{p_request_id:request,p_booking_id:booking,p_phase:"HANDOVER",p_confirmed:true,
+    p_condition_note:"ठेला और दोनों पट्टे सही हैं।"}]);
+  await expect(rental).toContainText("ग्राहक की जाँच बाकी है");
+
+  checks.push({phase:"HANDOVER",buyer:true,confirmed:true,note:"अलग ग्राहक जाँच"});
+  await open.press("Enter");
+  await expect(rental.getByText("वापसी पर उपकरण और हिस्सों की जाँच")).toBeVisible();
+  await save.press("Enter");
+  await expect(condition).toBeFocused();
+  await expect(condition).toHaveAccessibleDescription("उपकरण और हिस्सों की स्थिति चुनें।");
+  expect(writes).toHaveLength(1);
+  await condition.selectOption("ISSUE");
+  await expect(error).toBeHidden();
+  await note.fill("वापसी में एक पट्टा कम है।");
+  await save.press("Enter");
+  await expect(workspace.getByRole("status")).toContainText("उपकरण की जाँच दर्ज हुई");
+  expect(writes[1]).toEqual({p_request_id:request,p_booking_id:booking,p_phase:"RETURN",p_confirmed:false,
+    p_condition_note:"वापसी में एक पट्टा कम है।"});
+  await expect(rental.getByText(/वापसी · केंद्र · अंतर/)).toBeVisible();
+});
+
 test("Gaon Saathi repair shows both amounts and asks for new consent after a stale quote", async ({ page }) => {
   await page.addInitScript(() => {
     window.repairSpeech = [];

@@ -35,7 +35,7 @@ export function mountRentalFixture(panel,{isOperator,rpc,run,uuidPattern}) {
       <button class="gs-action primary" type="submit">किराये का फैसला दर्ज करें</button>
     </form>
     <ul data-rental-checks></ul>
-    <form data-rental-inspection hidden>
+    <form data-rental-inspection hidden novalidate>
       <h5 data-rental-phase></h5>
       <label>उपकरण और हिस्सों की स्थिति
         <select name="condition" required>
@@ -44,6 +44,7 @@ export function mountRentalFixture(panel,{isOperator,rpc,run,uuidPattern}) {
         </select>
       </label>
       <label>जाँच का विवरण <textarea name="note" maxlength="240" required></textarea></label>
+      <p id="gs-rental-inspection-error" role="alert" hidden></p>
       <button class="gs-action primary" type="submit">मेरी जाँच दर्ज करें</button>
     </form>`;
   const title = panel.querySelector("h4");
@@ -56,11 +57,29 @@ export function mountRentalFixture(panel,{isOperator,rpc,run,uuidPattern}) {
   const recovery = panel.querySelector("[data-rental-recovery-choice]");
   const recoveryStatus = panel.querySelector("[data-rental-recovery-status]");
   const inspection = panel.querySelector("[data-rental-inspection]");
+  const inspectionError = panel.querySelector("#gs-rental-inspection-error");
   const phaseLabel = panel.querySelector("[data-rental-phase]");
   let request = null;
   let snapshot = null;
   let phase = null;
   let attempt = null;
+
+  function clearInspectionError() {
+    const field = inspection.querySelector('[aria-invalid="true"]');
+    field?.removeAttribute("aria-invalid");
+    field?.removeAttribute("aria-describedby");
+    inspectionError.hidden = true;
+    inspectionError.textContent = "";
+  }
+
+  function showInspectionError(field, message) {
+    field.setAttribute("aria-invalid","true");
+    field.setAttribute("aria-describedby",inspectionError.id);
+    inspectionError.textContent = message;
+    inspectionError.hidden = false;
+    field.focus({preventScroll:true});
+    field.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"});
+  }
 
   function clear() {
     snapshot = null;
@@ -68,6 +87,7 @@ export function mountRentalFixture(panel,{isOperator,rpc,run,uuidPattern}) {
     panel.hidden = true;
     termsLine.textContent = "";
     status.textContent = "";
+    clearInspectionError();
     checksList.replaceChildren();
     recoveryStatus.textContent = "";
     failure.elements.replacement.replaceChildren();
@@ -289,13 +309,25 @@ export function mountRentalFixture(panel,{isOperator,rpc,run,uuidPattern}) {
     });
   });
 
+  inspection.addEventListener("input",event => {
+    if (event.target.getAttribute("aria-invalid")==="true") clearInspectionError();
+  });
   inspection.addEventListener("submit",event => {
     event.preventDefault();
     const scope = request;
     const booking = snapshot?.booking_id;
     const condition = inspection.elements.condition.value;
     const note = inspection.elements.note.value.trim();
-    if (!scope || !booking || !phase || !note || !["OK","ISSUE"].includes(condition)) return;
+    if (inspection.hidden || !scope || !booking || !phase) return;
+    clearInspectionError();
+    if (!["OK","ISSUE"].includes(condition)) {
+      showInspectionError(inspection.elements.condition,"उपकरण और हिस्सों की स्थिति चुनें।");
+      return;
+    }
+    if (!note || note.length>inspection.elements.note.maxLength) {
+      showInspectionError(inspection.elements.note,"जाँच का विवरण लिखें। अधिकतम 240 अक्षर रखें।");
+      return;
+    }
     const payload = {p_request_id:scope.id,p_booking_id:booking,p_phase:phase,
       p_confirmed:condition === "OK",p_condition_note:note};
     run(async () => {

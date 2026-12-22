@@ -426,6 +426,10 @@ Local verification on this change restored 810 synthetic rows across 131 tables.
 
 The preceding commit `0b9591876de969285c892605daf25fd0dbca1fd7` passed 312 Chromium and six WebKit checks in [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50652139406). [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50652139395) and [Image Normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50652139433) passed.
 
+### Gaon Saathi rental inspection validation
+
+Rule #52's operator checklist now explains a missing condition or a blank inspection description in Hindi and focuses that field. The alert is linked to the invalid control. Loopback desktop and mobile-emulated Chromium verified the whitespace-only handover failure before the fix, no inspection request for incomplete entries, and the separate valid handover and return submissions after correction. A valid handover still waits for the customer's check. The scoped axe scan found no violations. These checks used the synthetic operator workspace with mock responses. Actual equipment, custody and device acceptance are separate.
+
 ### Gaon Saathi equipment rental custody
 
 The [disposable rental workflow](db/proposed/0090_gaon_saathi_rental_custody.sql) uses the existing buyer consent and verified centre assignment. The Hindi assisted workspaces show the equipment identifier, included parts, the time window in India, the rental fee and deposit. The customer confirms those exact terms. Both parties record their own condition check at handover and again at return. A disputed return blocks later bookings of that equipment. The recovery checkpoint above covers disposable dispute and cancellation paths. Deposit accounting and hosted acceptance remain open.
