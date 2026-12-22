@@ -8148,31 +8148,43 @@ test("city pickup orders recover after reload and stay scoped to the signed-in b
   const buyer = "bb1b2551-6831-49df-8fd2-a1f748206612";
   const otherBuyer = "bb2b2551-6831-49df-8fd2-a1f748206612";
   const order = "aa1b2551-6831-49df-8fd2-a1f748206612";
-  const payment = "cc1b2551-6831-49df-8fd2-a1f748206612";
   const row = {
     order_id: order, status: "ORDER_CREATED", product_name: "स्कूल की कॉपियाँ", quantity: 1,
     pickup_site: "परीक्षण शहर केंद्र", opens_at: "2026-12-19T11:00:00",
     closes_at: "2026-12-19T11:20:00", grand_total: 27, currency: "INR",
     payment_status: "NOT_STARTED", can_start_payment: true
   };
+  const delivered = {...row,order_id:"dd1b2551-6831-49df-8fd2-a1f748206612",status:"DELIVERED",
+    payment_status:"CAPTURED",can_start_payment:false};
   let session = buyer;
   let paymentRequests = 0;
+  let orderReads = 0;
+  let failRead = false;
 
   await page.route("**/__franchise_pickup_fixture__/*", async route => {
     const name = new URL(route.request().url()).pathname.split("/").at(-1);
     if (name === "session") return route.fulfill({ json: { user_id: session } });
     if (name === "list_my_franchise_sandbox_pickup_orders") {
       expect(route.request().postDataJSON()).toEqual({ p_limit: 10 });
-      return route.fulfill({ json: session === buyer ? [row] : [] });
+      orderReads++;
+      if (failRead) return route.fulfill({status:503,json:{}});
+      return route.fulfill({ json: session === buyer ? [row,delivered] : [] });
+    }
+    if (name === "read_my_franchise_sandbox_return") {
+      expect(route.request().postDataJSON()).toEqual({p_order_id:delivered.order_id});
+      return route.fulfill({json:null});
     }
     expect(name).toBe("start_my_franchise_sandbox_payment");
     expect(session).toBe(buyer);
     expect(route.request().postDataJSON()).toEqual({ p_order_id: order });
     paymentRequests++;
+    if (paymentRequests === 1) return route.abort("failed");
+    if (paymentRequests === 3) return route.fulfill({status:403,json:{code:"42501"}});
     row.status = "PAYMENT_PENDING";
     row.payment_status = "PENDING";
     row.can_start_payment = false;
-    return route.fulfill({ json: payment });
+    failRead = true;
+    return route.fulfill({status:503,json:{}});
   });
 
   await page.goto("./?gs_franchise_pickup=fixture#/workspace/customer/orders");
@@ -8189,16 +8201,49 @@ test("city pickup orders recover after reload and stay scoped to the signed-in b
   row.can_start_payment = true;
   await page.reload();
   await expect(start).toBeEnabled();
+  await panel.getByRole("button",{name:"वापसी देखें"}).press("Enter");
+  const otherDraft = panel.getByLabel("वापसी का कारण");
+  await otherDraft.fill("दूसरे ऑर्डर का अधूरा मसौदा");
+  const readsBeforePayment = orderReads;
+  const status = panel.getByRole("status");
+  const recheck = panel.getByRole("button", {name:"भुगतान की स्थिति फिर देखें"});
   await start.press("Enter");
-  await expect(panel.getByRole("status")).toContainText("कोई रकम नहीं कटी");
-  await expect(panel.getByText("परीक्षण भुगतान लंबित", { exact: true })).toBeVisible();
-  await expect(start).toHaveCount(0);
+  await expect(status).toContainText("अभी परीक्षण भुगतान शुरू नहीं हुआ");
+  expect(orderReads).toBe(readsBeforePayment + 1);
   expect(paymentRequests).toBe(1);
+  await expect(start).toBeEnabled();
+  await start.press("Enter");
+  await expect(status).toContainText("परीक्षण भुगतान की पुष्टि बाकी है");
+  await expect(recheck).toBeEnabled();
+  await expect(start).toBeHidden();
+  expect(orderReads).toBe(readsBeforePayment + 2);
+  expect(paymentRequests).toBe(2);
+  failRead = false;
+  await recheck.press("Enter");
+  await expect(status).toContainText("परीक्षण भुगतान की प्रक्रिया शुरू हो चुकी है");
+  await expect(panel.getByText("परीक्षण भुगतान लंबित", { exact: true })).toBeVisible();
+  await expect(recheck).toBeHidden();
+  await expect(start).toHaveCount(0);
+  await expect(otherDraft).toHaveValue("दूसरे ऑर्डर का अधूरा मसौदा");
+  expect(orderReads).toBe(readsBeforePayment + 3);
+  expect(paymentRequests).toBe(2);
+
+  Object.assign(row,{status:"ORDER_CREATED",payment_status:"NOT_STARTED",can_start_payment:true});
+  await page.reload();
+  await expect(start).toBeEnabled();
+  const readsBeforeDenial = orderReads;
+  await start.press("Enter");
+  await expect(status).toContainText("परीक्षण ऑर्डर देखने की अनुमति चाहिए");
+  await expect(panel.getByText(order,{exact:true})).toHaveCount(0);
+  await expect(recheck).toBeHidden();
+  expect(orderReads).toBe(readsBeforeDenial);
+  expect(paymentRequests).toBe(3);
 
   session = otherBuyer;
   await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
   await expect(panel.getByRole("status")).toContainText("कोई परीक्षण ऑर्डर नहीं है");
   await expect(panel.getByText(order, { exact: true })).toHaveCount(0);
+  await expect(otherDraft).toHaveCount(0);
 });
 
 test("city pickup window changes only after customer confirmation", async ({ page }) => {
@@ -8281,7 +8326,7 @@ test("city alternate pickup quote requires confirmation and preserves booking on
         order_id: moved ? replacement : order, previous_order_id: moved ? order : undefined,
         status: "ORDER_CREATED", product_name: "स्कूल की कॉपियाँ", quantity: 1,
         pickup_site: shown.site, opens_at: shown.opens_at.split("+")[0], closes_at: shown.closes_at.split("+")[0],
-        grand_total: shown.total, currency: "INR", can_start_payment: true
+        grand_total: shown.total, currency: "INR", payment_status: "NOT_STARTED", can_start_payment: true
       }] });
     }
     const args = route.request().postDataJSON();

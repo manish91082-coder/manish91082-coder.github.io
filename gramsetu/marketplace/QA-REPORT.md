@@ -542,6 +542,10 @@ On preceding commit `196f919a7a17b3755cefdd6ee311e43753ce6627`, [Browser QA](htt
 
 Rule #44's City counter screen checks the assigned order after an interrupted handover response. Desktop and mobile-emulated Chromium reproduced the old generic failure message with no status check. Reconciliation now displays the current pickup state. An order that still allows handover can be retried manually with a re-entered proof and the same attempt identifier. A delivered order removes the submit control. A prohibited or unavailable status read clears the previous actions. Browser assertions check that reconciliation sends only the scoped read and never replays the handover. Hosted evidence and physical counter acceptance remain open.
 
+### City payment status after an interrupted response
+
+Rule #05's City buyer Orders screen checks the signed-in buyer's current order after an interrupted test payment response. Desktop and mobile-emulated Chromium reproduced the old generic error with no verification read. The new flow offers another manual payment attempt only when the order still permits it and reports that payment has not started. If the read is unavailable, the buyer can retry the status check alone. A pending payment removes the start button. An explicit access denial clears the old buyer view without a verification read. The local tests count writes and check that updating this order preserves the draft on another order. Hosted payment reconciliation and field acceptance remain open.
+
 ### City buyer return draft during a status check
 
 Desktop and mobile-emulated Chromium reproduced the City buyer losing the typed quantity and reason by checking for an existing return. The buyer's draft now stays in the current order view through an empty read or a temporary service failure. The status check never submits the draft. An explicit read denial removes any draft or displayed return details. After the test return is recorded, a reload restores its server status only for the authorized buyer. The local regression also checks an exact manual submission retry after a lost response. Hosted and field acceptance remain open.

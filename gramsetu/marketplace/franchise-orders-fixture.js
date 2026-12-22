@@ -13,6 +13,8 @@ const states = {
   CANCELLED: "ऑर्डर रद्द", SELLER_REJECTED: "विक्रेता ने अस्वीकार किया"
 };
 const money = new Intl.NumberFormat("hi-IN", { style: "currency", currency: "INR" });
+const canStartPayment = row => row.status === "ORDER_CREATED" && row.payment_status === "NOT_STARTED" && row.can_start_payment;
+const orderAccessDenied = error => [401,403].includes(error.status) || ["28000","42501"].includes(error.code);
 
 
 export function franchiseOrdersFixtureEnabled(role, tab) {
@@ -40,13 +42,14 @@ export function mountFranchiseOrdersFixture(panel) {
     cancellationSpeechStarted = false;
   }
 
-  async function showOrders() {
+  async function showOrders({cardToReplace,orderId}={}) {
     const method = p0 ? "list_my_franchise_p0_orders" : "list_my_franchise_sandbox_pickup_orders";
     const rows = await rpc(method, {p_limit: 10});
-    if (!panel.isConnected) return;
+    if (!panel.isConnected || (cardToReplace && !cardToReplace.isConnected)) return;
     if (!Array.isArray(rows) || rows.length > 10) throw new Error("Invalid order list");
     const entries = document.createDocumentFragment();
     for (const row of rows) {
+      if (cardToReplace && row.order_id !== orderId) continue;
       const opens = Date.parse(row.opens_at + "Z");
       const closes = Date.parse(row.closes_at + "Z");
       if (!uuid.test(row.order_id) || typeof row.status !== "string" || typeof row.can_start_payment !== "boolean" ||
@@ -86,7 +89,7 @@ export function mountFranchiseOrdersFixture(panel) {
         if (p0) addP0Receipt(card,row);
         if (returnsEnabled) addReturnReview(card,row);
       }
-      if (row.status === "ORDER_CREATED" && row.can_start_payment) {
+      if (canStartPayment(row)) {
         if (!p0) mountPickupWindowReview(card,{
           orderId:row.order_id,total:row.grand_total,rpc,run,
           listRpc:"list_my_franchise_pickup_slot_changes",replaceRpc:"replace_my_franchise_pickup_slot",
@@ -105,26 +108,73 @@ export function mountFranchiseOrdersFixture(panel) {
             status.focus();
           }
         });
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "gs-action";
-        button.textContent = isHostedP0Enabled() ? "नकली परीक्षण भुगतान दर्ज करें" : "परीक्षण भुगतान शुरू करें";
-        button.addEventListener("click", () => run(async () => {
-          const method = isHostedP0Enabled() ? "record_my_p0_hosted_test_tender" : "start_my_franchise_sandbox_payment";
-          const payment = await rpc(method, {p_order_id: row.order_id});
-          if (!panel.isConnected) return "";
-          if (!uuid.test(payment)) throw new Error("Invalid payment reference");
-          await showOrders();
-          return isHostedP0Enabled() ? "नकली परीक्षण भुगतान दर्ज हुआ। कोई रकम नहीं कटी।" :
-            "परीक्षण भुगतान शुरू हुआ। कोई रकम नहीं कटी।";
-        }));
-        card.append(button);
+        addPayment(card,row);
       }
       entries.append(card);
     }
     stopCancellationSpeech();
-    list.replaceChildren(entries);
+    if (cardToReplace) cardToReplace.replaceWith(entries);
+    else list.replaceChildren(entries);
     if (!rows.length) status.textContent = "इस खाते में कोई परीक्षण ऑर्डर नहीं है।";
+    return rows;
+  }
+
+  function addPayment(card,row) {
+    const start = document.createElement("button");
+    start.type = "button";
+    start.className = "gs-action";
+    start.textContent = isHostedP0Enabled() ? "नकली परीक्षण भुगतान दर्ज करें" : "परीक्षण भुगतान शुरू करें";
+    const recheck = document.createElement("button");
+    recheck.type = "button";
+    recheck.className = "gs-action";
+    recheck.textContent = "भुगतान की स्थिति फिर देखें";
+    recheck.hidden = true;
+
+    function clearBuyerOrders() {
+      stopCancellationSpeech();
+      list.replaceChildren();
+      panel.querySelector("[data-p0-order-documents]").replaceChildren();
+      return "इस खाते से परीक्षण ऑर्डर देखने की अनुमति चाहिए।";
+    }
+
+    async function checkPayment() {
+      start.hidden = true;
+      recheck.hidden = false;
+      try {
+        const orders = await showOrders({cardToReplace:card,orderId:row.order_id});
+        if (!panel.isConnected) return "";
+        const current = orders?.find(order => order.order_id === row.order_id);
+        status.tabIndex = -1;
+        status.focus();
+        if (!current) return "इस खाते में यह परीक्षण ऑर्डर नहीं मिला।";
+        if (canStartPayment(current)) return "अभी परीक्षण भुगतान शुरू नहीं हुआ। चाहें तो फिर कोशिश करें।";
+        if (current.payment_status === "CAPTURED") return "परीक्षण भुगतान दर्ज है। कोई रकम नहीं कटी।";
+        if (["PENDING","CAPTURE_REVIEW"].includes(current.payment_status)) {
+          return "परीक्षण भुगतान की प्रक्रिया शुरू हो चुकी है। इसकी पुष्टि बाकी है।";
+        }
+        return "ऑर्डर की मौजूदा स्थिति देखें।";
+      } catch (error) {
+        if (!card.isConnected) return "";
+        return orderAccessDenied(error) ? clearBuyerOrders() : "परीक्षण भुगतान की पुष्टि बाकी है। स्थिति फिर देखें।";
+      }
+    }
+
+    recheck.addEventListener("click", () => run(checkPayment));
+    start.addEventListener("click", () => run(async () => {
+      const method = isHostedP0Enabled() ? "record_my_p0_hosted_test_tender" : "start_my_franchise_sandbox_payment";
+      try {
+        await rpc(method,{p_order_id:row.order_id});
+      } catch (error) {
+        if (!card.isConnected) return "";
+        if (orderAccessDenied(error)) return clearBuyerOrders();
+        if (!(error instanceof TypeError || [0,409].includes(error.status) || error.status>=500 || error.code==="55000")) {
+          throw error;
+        }
+      }
+      if (!card.isConnected) return "";
+      return checkPayment();
+    }));
+    card.append(start,recheck);
   }
 
   function addHostedPickupProof(card,row) {
