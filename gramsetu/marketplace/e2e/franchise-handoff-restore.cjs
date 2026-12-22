@@ -206,11 +206,28 @@ async function main() {
     await expect(panel.getByRole("status")).toContainText("परीक्षण ऑर्डर दर्ज हुआ");
     orderId = (await panel.getByRole("status").innerText()).match(/[0-9a-f-]{36}/)?.[0];
     assert.ok(orderId);
+    let paymentStarts = 0;
+    let orderReads = 0;
     const orders = await buyerOrders(context,{
-      start_my_franchise_sandbox_payment: args => assert.equal(args.p_order_id,orderId)
+      list_my_franchise_sandbox_pickup_orders: args => {
+        assert.equal(args.p_limit,10);
+        orderReads++;
+      },
+      start_my_franchise_sandbox_payment: args => {
+        assert.equal(args.p_order_id,orderId);
+        paymentStarts++;
+      }
     });
-    await buyerOrderCard(orders,orderId).getByRole("button",{name:"परीक्षण भुगतान शुरू करें"}).press("Enter");
-    await expect(orders.locator("[data-gs-franchise-orders-fixture]").getByRole("status")).toContainText("परीक्षण भुगतान शुरू हुआ");
+    const orderCard = buyerOrderCard(orders,orderId);
+    const startPayment = orderCard.getByRole("button",{name:"परीक्षण भुगतान शुरू करें"});
+    await startPayment.press("Enter");
+    await expect(orders.locator("[data-gs-franchise-orders-fixture]").getByRole("status")).toContainText(
+      "परीक्षण भुगतान की प्रक्रिया शुरू हो चुकी है। इसकी पुष्टि बाकी है।"
+    );
+    await expect(orderCard.getByText("परीक्षण भुगतान लंबित",{exact:true})).toBeVisible();
+    await expect(startPayment).toHaveCount(0);
+    assert.equal(paymentStarts,1);
+    assert.equal(orderReads,2);
     console.log("PASS: restored Chromium follows the independently reviewed maker SKU to its exact city pickup order and initiates sandbox payment");
   } finally {
     await browser.close();
