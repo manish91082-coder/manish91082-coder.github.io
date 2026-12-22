@@ -8332,6 +8332,7 @@ test("city pickup return recovers after reload without exposing another buyer's 
   };
   let session = buyer;
   let savedReturn = null;
+  let readFailure = 0;
   const requests = [];
 
   await page.route("**/__franchise_pickup_fixture__/*", async route => {
@@ -8343,7 +8344,8 @@ test("city pickup return recovers after reload without exposing another buyer's 
     const args = route.request().postDataJSON();
     expect(session).toBe(buyer);
     expect(args.p_order_id).toBe(order);
-    if (name === "read_my_franchise_sandbox_return") return route.fulfill({ json: savedReturn });
+    if (name === "read_my_franchise_sandbox_return") return readFailure
+      ? route.fulfill({status:readFailure,json:{}}) : route.fulfill({json:savedReturn});
     expect(name).toBe("request_my_franchise_sandbox_return");
     expect(args.p_quantity).toBe(1);
     expect(args.p_reason).toBe("परीक्षण आंशिक वापसी");
@@ -8360,9 +8362,37 @@ test("city pickup return recovers after reload without exposing another buyer's 
   await page.goto("./?gs_franchise_pickup=fixture#/workspace/customer/orders");
   const panel = page.locator("[data-gs-franchise-orders-fixture]");
   const open = panel.getByRole("button", { name: "वापसी देखें" });
+  const reason = panel.getByLabel("वापसी का कारण");
+  const quantity = panel.getByLabel("वापसी की मात्रा");
+  const status = panel.getByRole("status");
   await expect(open).toBeEnabled();
   await open.press("Enter");
-  await panel.getByLabel("वापसी का कारण").fill("परीक्षण आंशिक वापसी");
+  await reason.fill("परीक्षण आंशिक वापसी");
+  await quantity.fill("2");
+  await open.press("Enter");
+  await expect(open).toBeEnabled();
+  await expect(reason).toHaveValue("परीक्षण आंशिक वापसी",{timeout:1500});
+  await expect(quantity).toHaveValue("2");
+  await expect(status).toContainText("आपकी भरी जानकारी नीचे है");
+
+  readFailure = 503;
+  await open.press("Enter");
+  await expect(status).toContainText("वापसी की स्थिति नहीं खुली");
+  await expect(reason).toHaveValue("परीक्षण आंशिक वापसी");
+  await expect(quantity).toHaveValue("2");
+  expect(requests).toHaveLength(0);
+
+  readFailure = 403;
+  await open.press("Enter");
+  await expect(status).toContainText("इस वापसी की जानकारी देखने की अनुमति चाहिए");
+  await expect(reason).toHaveCount(0);
+  expect(requests).toHaveLength(0);
+
+  readFailure = 0;
+  await open.press("Enter");
+  await expect(reason).toHaveValue("");
+  await expect(quantity).toHaveValue("1");
+  await reason.fill("परीक्षण आंशिक वापसी");
   const submit = panel.getByRole("button", { name: "परीक्षण वापसी माँगें" });
   await submit.press("Enter");
   await expect(panel.getByRole("status")).toContainText("फिर कोशिश करें");
@@ -8377,6 +8407,12 @@ test("city pickup return recovers after reload without exposing another buyer's 
   await open.press("Enter");
   await expect(panel.getByRole("heading", { name: "अनुरोध दर्ज", exact: true })).toBeFocused();
   await expect(panel.getByText("माँगी गई मात्रा 1", { exact: true })).toBeVisible();
+  readFailure = 403;
+  await open.press("Enter");
+  await expect(status).toContainText("इस वापसी की जानकारी देखने की अनुमति चाहिए");
+  await expect(panel.getByText("माँगी गई मात्रा 1", { exact: true })).toHaveCount(0);
+  expect(requests).toHaveLength(2);
+  readFailure = 0;
   session = otherBuyer;
   await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
   await expect(panel.getByRole("status")).toContainText("कोई परीक्षण ऑर्डर नहीं है");

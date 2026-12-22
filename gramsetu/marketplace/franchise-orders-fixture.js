@@ -226,10 +226,9 @@ export function mountFranchiseOrdersFixture(panel) {
     const params = { p_order_id: row.order_id };
 
     function showReturn(result) {
-      section.replaceChildren();
-      if (result) {
+      if (result !== null) {
         const names = { REQUESTED: "अनुरोध दर्ज", APPROVED: "वापसी स्वीकृत", RECEIVED: "केंद्र पर वापसी दर्ज" };
-        if (!uuid.test(result.return_id) || !Object.hasOwn(names, result.status) ||
+        if (!uuid.test(result?.return_id) || !Object.hasOwn(names, result.status) ||
             !Number.isFinite(result.requested_quantity) || result.requested_quantity <= 0) {
           throw new Error("Invalid return");
         }
@@ -239,11 +238,14 @@ export function mountFranchiseOrdersFixture(panel) {
         const details = document.createElement("p");
         details.textContent = `माँगी गई मात्रा ${result.requested_quantity}` +
           (Number.isFinite(result.received_quantity) ? ` · केंद्र पर मिली मात्रा ${result.received_quantity}` : "");
-        section.append(heading, details);
+        section.replaceChildren(heading, details);
         heading.focus();
         return;
       }
-      if (row.status !== "DELIVERED") return;
+      if (row.status !== "DELIVERED") {
+        section.replaceChildren();
+        return;
+      }
       const form = document.createElement("form");
       form.innerHTML = `
         <label>वापसी की मात्रा <input name="quantity" type="number" min="1" step="1" value="1" required></label>
@@ -272,16 +274,30 @@ export function mountFranchiseOrdersFixture(panel) {
           return "वापसी का अनुरोध दर्ज हुआ।";
         });
       });
-      section.append(form);
+      section.replaceChildren(form);
       form.elements.quantity.focus();
     }
 
     open.addEventListener("click", () => run(async () => {
-      const result = await rpc("read_my_franchise_sandbox_return", params);
-      if (!panel.isConnected) return "";
+      let result;
+      try {
+        result = await rpc("read_my_franchise_sandbox_return", params);
+      } catch (error) {
+        if (!card.isConnected) return "";
+        if (![401,403].includes(error.status) && !["28000","42501"].includes(error.code)) throw error;
+        section.replaceChildren();
+        attempt = null;
+        return "इस वापसी की जानकारी देखने की अनुमति चाहिए।";
+      }
+      if (!card.isConnected) return "";
+      if (result === null && section.querySelector("form")) {
+        return "अभी कोई वापसी दर्ज नहीं है। आपकी भरी जानकारी नीचे है।";
+      }
       showReturn(result);
-      return "";
-    }));
+      if (result === null) return "इस ऑर्डर के लिए दर्ज वापसी नहीं मिली।";
+      attempt = null;
+      return "वापसी की दर्ज स्थिति खुली।";
+    }, "वापसी की स्थिति नहीं खुली। फिर कोशिश करें।"));
     card.append(open, section);
   }
 

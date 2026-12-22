@@ -534,6 +534,10 @@ On preceding commit `196f919a7a17b3755cefdd6ee311e43753ce6627`, [Browser QA](htt
 
 Rule #44's City counter screen checks the assigned order after an interrupted handover response. Desktop and mobile-emulated Chromium reproduced the old generic failure message with no status check. Reconciliation now displays the current pickup state. An order that still allows handover can be retried manually with a re-entered proof and the same attempt identifier. A delivered order removes the submit control. A prohibited or unavailable status read clears the previous actions. Browser assertions check that reconciliation sends only the scoped read and never replays the handover. Hosted evidence and physical counter acceptance remain open.
 
+### City buyer return draft during a status check
+
+Desktop and mobile-emulated Chromium reproduced the City buyer losing the typed quantity and reason by checking for an existing return. The buyer's draft now stays in the current order view through an empty read or a temporary service failure. The status check never submits the draft. An explicit read denial removes any draft or displayed return details. After the test return is recorded, a reload restores its server status only for the authorized buyer. The local regression also checks an exact manual submission retry after a lost response. Hosted and field acceptance remain open.
+
 ### Explicit quantity for City counter returns
 
 Rule #43's counter form requires the actual received quantity. The approved quantity stays visible as the maximum. Desktop and mobile-emulated Chromium first reproduced the full approved count being prefilled. The synthetic regression now verifies keyboard focus and Hindi errors for missing, excessive or over-precise quantities and invalid evidence. One received unit against two approved stays one unit on the exact retry after a lost response. The counter cannot see the seller's private reason. The scoped axe scan found no violations. Hosted and physical counter receipt acceptance remain separate.
