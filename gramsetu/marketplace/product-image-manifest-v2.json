@@ -35,8 +35,8 @@
   "summary": {
     "total_products": 1196,
     "exact_sku_image_sources": 62,
-    "ai_generated_concepts": 397,
-    "image_pending": 737,
+    "ai_generated_concepts": 406,
+    "image_pending": 728,
     "unique_exact_source_paths": 62,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
@@ -35806,9 +35806,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0077-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0077-concept.webp",
+        "source_product_id": "MP-0077",
+        "sha256": "5930481a33edcf58ab831ae286b9a1423c360ae0702224ea3c5836b695ffb1d2",
+        "mime_type": "image/webp",
+        "byte_size": 38238,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "संतरे के रस और अलग रखे गाढ़े संतरा स्क्वैश का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -35942,9 +35958,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0081-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0081-concept.webp",
+        "source_product_id": "MP-0081",
+        "sha256": "d29fe7047c8e3cbfaefc573b8dfb28308bcde7f44314882238697c72ac4f5e8c",
+        "mime_type": "image/webp",
+        "byte_size": 72652,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "भुने चने के साबुत दानों और अलग रखे सत्तू का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -36010,9 +36042,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0083-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0083-concept.webp",
+        "source_product_id": "MP-0083",
+        "sha256": "1f5810e34b410386d44eecc591b5dd04c15b619d9bcd4f10a262c6eec9de1d41",
+        "mime_type": "image/webp",
+        "byte_size": 89010,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "गुड़ के ठोस टुकड़े और उसके पाउडर का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -37583,9 +37631,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0117-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0117-concept.webp",
+        "source_product_id": "MP-0117",
+        "sha256": "5f2a133345d6470a4391ebec5751149293570c87190ae9761299e9942b9b8725",
+        "mime_type": "image/webp",
+        "byte_size": 68276,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "सूखे प्याज़ के पाउडर का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -37617,9 +37681,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0118-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0118-concept.webp",
+        "source_product_id": "MP-0118",
+        "sha256": "ac5a53eb975d3d38e536fe546476c4a91774655198ec74389848ab219641f319",
+        "mime_type": "image/webp",
+        "byte_size": 58058,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "पिसे लाल प्याज़ की नम पेस्ट का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -37714,9 +37794,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0120-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0120-concept.webp",
+        "source_product_id": "MP-0120",
+        "sha256": "fe76d1f1063d2688956666d5319cfa7675ae9c5c325c2d0ad0882fa675185502",
+        "mime_type": "image/webp",
+        "byte_size": 74122,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "अलग कटोरियों में लाल मिर्च पाउडर और सूखे फ्लेक्स के रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -37938,9 +38034,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0126-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0126-concept.webp",
+        "source_product_id": "MP-0126",
+        "sha256": "2b4abda9ced0df0f44c7dc6ad8732ca6968b8c8032f76c08f149dc80f54c8722",
+        "mime_type": "image/webp",
+        "byte_size": 60592,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "लहसुन की कलियों के अचार और अलग पेस्ट के रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -38612,9 +38724,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0142-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0142-concept.webp",
+        "source_product_id": "MP-0142",
+        "sha256": "2ebb1a7a544059264795770a349bf065f7a6506a180f291d6cd4034ef1bc8751",
+        "mime_type": "image/webp",
+        "byte_size": 68848,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "आँवले के अचार और अलग रखी पिसी चटनी के रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -38646,9 +38774,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0143-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0143-concept.webp",
+        "source_product_id": "MP-0143",
+        "sha256": "819dce61d126194438cbcbfab7948e6e9d604cf91116793029620cf75e5bbf6f",
+        "mime_type": "image/webp",
+        "byte_size": 56190,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "बिना लेबल के पैक से निकले छँटे लंबे कच्चे चावल का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
