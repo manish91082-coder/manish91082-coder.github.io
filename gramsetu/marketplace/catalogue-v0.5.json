@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 779,
-    "description_research_pending_count": 415,
+    "source_backed_description_count": 788,
+    "description_research_pending_count": 406,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 255,
+    "description_evidence_url_count": 260,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -23713,8 +23713,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "बायोगैस जनरेटर फ्यूल",
-      "description_hi": "“बायोगैस जनरेटर फ्यूल” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "कुछ जनरेटरों के लिए बायोगैस ईंधन का एक रूप है। तय जनरेटर के लिए सही ईंधन की पुष्टि अलग से करें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in biogas generator fuel category. The cited wording is “Biogas Generator Sets” and “The use of biogas to fuel engines”.",
+          "source_url": "https://www.jenbacher.com/en/energy-solutions/energy-sources/biogas/",
+          "source_title": "Jenbacher — Biogas generator fuel use, biogas generator fuel category",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-04-017",
@@ -23858,8 +23867,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "तरल जैविक खाद",
-      "description_hi": "“तरल जैविक खाद” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "खाद और उर्वरक की इस श्रेणी में तरल रूप के उत्पाद आते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in liquid fertiliser form. The cited wording is “Liquid Fertilizers”.",
+          "source_url": "https://www.neptunesharvest.com/liquid-fertilizers.html",
+          "source_title": "Neptune’s Harvest — Liquid garden-input form examples, liquid fertiliser form",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-04-022",
@@ -23887,8 +23905,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गाढ़ा जैविक खाद",
-      "description_hi": "“गाढ़ा जैविक खाद” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "सघन तरल खाद ऐसे उत्पादों की श्रेणी है जो कॉन्सन्ट्रेट के रूप में मिलते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in concentrated liquid fertiliser form. The cited wording is “Liquid Seaweed Fertilizer concentrate”.",
+          "source_url": "https://www.neptunesharvest.com/liquid-fertilizers.html",
+          "source_title": "Neptune’s Harvest — Liquid garden-input form examples, concentrated liquid fertiliser form",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-04-023",
@@ -23945,8 +23972,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "जैविक कम्पोस्ट",
-      "description_hi": "“जैविक कम्पोस्ट” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पौधों और दूसरी जैविक सामग्री से बनी कम्पोस्ट बगीचे की खाद का एक रूप है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in finished compost family. The cited wording is “biological decomposition of organic materials” and “finished compost”.",
+          "source_url": "https://www.epa.gov/recycle/composting-home",
+          "source_title": "US Environmental Protection Agency — Compost family, finished compost family",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-04-025",
@@ -24003,8 +24039,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "ग्रैन्यूल जैविक खाद",
-      "description_hi": "“ग्रैन्यूल जैविक खाद” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "इस श्रेणी में खाद छोटे दानों के रूप में मिलती है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in granular garden fertiliser form. The cited wording is “Granular Fertilizer”.",
+          "source_url": "https://jobescompany.com/product/jobes-organics-vegetable-tomato-granular/",
+          "source_title": "Jobe’s — Granular garden fertiliser form, granular garden fertiliser form",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-04-027",
@@ -24032,8 +24077,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "पाउडर जैविक खाद",
-      "description_hi": "“पाउडर जैविक खाद” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पाउडर खाद का रूप महीन चूर्ण जैसा होता है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in powdered garden-input form. The cited wording is “Fish Powder” and “WETTABLE POWDER”.",
+          "source_url": "https://downtoearthfertilizer.com/products/",
+          "source_title": "Down to Earth — Powdered garden-input form, powdered garden-input form",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-04-028",
@@ -24061,8 +24115,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मिट्टी सुधारक",
-      "description_hi": "“मिट्टी सुधारक” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मिट्टी सुधारक मिट्टी में मिलाने के लिए बना उत्पाद है। बगीचे की खाद के कुछ रूप इस श्रेणी में आते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in garden soil amendment category. The cited wording is “Animal manure is a valuable fertilizer and soil amendment for home gardens”.",
+          "source_url": "https://hort.extension.wisc.edu/articles/using-manure-in-the-home-garden/",
+          "source_title": "University of Wisconsin–Madison Extension — Soil amendment category, garden soil amendment category",
+          "evidence_type": "ESTABLISHED_AGRICULTURAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-04-029",
@@ -24699,8 +24762,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "सीवीड मिश्रित जैव घोल",
-      "description_hi": "“सीवीड मिश्रित जैव घोल” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "समुद्री शैवाल वाले मिश्रण बागवानी के लिए तरल रूप में भी मिलते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in seaweed blend in liquid garden-input category. The cited wording is “Liquid Fertilizers” and “Fish-Seaweed Blend”.",
+          "source_url": "https://www.neptunesharvest.com/liquid-fertilizers.html",
+          "source_title": "Neptune’s Harvest — Liquid garden-input form examples, seaweed blend in liquid garden-input category",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-04-052",
@@ -24728,8 +24800,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "ह्यूमिक समृद्ध घोल",
-      "description_hi": "“ह्यूमिक समृद्ध घोल” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "ह्यूमेट वाले बागवानी उत्पाद तरल रूप में भी मिलते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in liquid humate product example. The cited wording is “Liquid Humate”.",
+          "source_url": "https://www.neptunesharvest.com/liquid-fertilizers.html",
+          "source_title": "Neptune’s Harvest — Liquid garden-input form examples, liquid humate product example",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-04-053",
