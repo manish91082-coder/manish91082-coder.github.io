@@ -356,7 +356,12 @@ function product(id){
   <button class="secondary-button" type="button" data-action="read-food-label-status">एलर्जी की स्थिति सुनें</button>
  </section>` : ""}
  ${notice("यह खरीदने योग्य listing नहीं है। seller, exact item, origin, अनुपालन, कीमत, stock और delivery की पुष्टि बाकी है।")}
- <div class="hero-actions"><a class="primary-button" href="#/apply/producer?product_id=${encodeURIComponent(p.id)}">मैं यह उत्पाद बनाता/बनाती हूँ</a><a class="secondary-button" href="#/apply/seller?product_id=${encodeURIComponent(p.id)}">मैं इसे बेचता/बेचती हूँ</a><button class="primary-button" type="button" data-gs-action="cart-add-reference" data-gs-product-id="${esc(p.id)}">🛒 कार्ट preview में जोड़ें</button><a class="secondary-button" href="#/workspace/customer/cart">कार्ट देखें</a><button class="secondary-button" type="button" data-gs-action="xj-start" data-gs-product-id="${esc(p.id)}">इस संदर्भ से DEMO journey शुरू करें</button><button class="secondary-button" data-action="interest">इसमें रुचि है</button></div></div></div>
+ <details class="accordion" data-stock-arrival-guidance>
+  <summary>स्टॉक आने की सूचना</summary>
+  <p>अभी इस संदर्भ पर स्टॉक की सूचना माँगने की सुविधा उपलब्ध नहीं है।</p>
+  <p>सूचना अलग से माँगनी होगी। खेप पहुँचने, जाँच होने और आपके क्षेत्र में बिक्री के लिए खुलने की पुष्टि ज़रूरी है। ऐसी सूचना अग्रिम बुकिंग, ऑर्डर या भुगतान नहीं है।</p>
+ </details>
+ <div class="hero-actions"><a class="primary-button" href="#/apply/producer?product_id=${encodeURIComponent(p.id)}">मैं यह उत्पाद बनाता/बनाती हूँ</a><a class="secondary-button" href="#/apply/seller?product_id=${encodeURIComponent(p.id)}">मैं इसे बेचता/बेचती हूँ</a><button class="primary-button" type="button" data-gs-action="cart-add-reference" data-gs-product-id="${esc(p.id)}">🛒 कार्ट preview में जोड़ें</button><a class="secondary-button" href="#/workspace/customer/cart">कार्ट देखें</a><button class="secondary-button" type="button" data-gs-action="xj-start" data-gs-product-id="${esc(p.id)}">इस संदर्भ से DEMO journey शुरू करें</button></div></div></div>
  <section class="panel provenance-panel" aria-labelledby="provenance-heading" data-product-id="${esc(p.id)}">
   <div class="panel-head"><h3 id="provenance-heading">स्रोत और प्रमाण की पारदर्शिता</h3><span class="pill pending">कैटलॉग स्रोत</span></div>
   <p class="provenance-intro">यह पैनल उपलब्ध catalogue metadata दिखाता है। किसी स्रोत का नाम या URL अपने-आप उत्पाद की वास्तविक उत्पत्ति, वर्तमान उपलब्धता, विक्रेता या प्रमाणित दावे को सिद्ध नहीं करता।</p>
@@ -773,7 +778,7 @@ function action(key,el){
  }
  if(key==="district"){setDistrict(el.value);return}
  if(key==="ai"){const q=$("ai-query")?.value.trim();if(!q){toast("पहले लिखें या बोलें।");return}if($("ai-result"))$("ai-result").textContent="आपका सवाल: "+q+"। यह demo assistant अभी page खोज/navigation करता है, business AI backend नहीं।";voiceCommand(q);return}
- if(key==="interest"){toast("रुचि का demo दिखाया गया। कोई server request नहीं हुई।");return} if(key==="shortcuts"){showShortcuts();return} if(key==="read-page"){speakPage();return} if(key==="install"){toast("Browser menu से Install app या Add to Home screen चुनें।");return}
+ if(key==="shortcuts"){showShortcuts();return} if(key==="read-page"){speakPage();return} if(key==="install"){toast("Browser menu से Install app या Add to Home screen चुनें।");return}
 }
 document.addEventListener("gramsetu:cart-updated",()=>{const count=$("gs-cart-count");if(count)count.textContent=String(cartPreviewCount());});
 function init(){

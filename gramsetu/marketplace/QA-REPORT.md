@@ -395,6 +395,10 @@ The first GitHub Database QA for this checkpoint stopped in the existing COD shi
 
 Commit `64c6a7da963f14ce1ab4796d0d08d72ed3f217c2` passed [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50695482206), [Browser QA with 324 Chromium and 6 WebKit passes](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50695482301), and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50695482196).
 
+### Stock arrival guidance for catalogue references
+
+Rule #99 replaces the product detail’s generic interest demo with Hindi guidance about stock arrival. The detail says stock alerts cannot be requested for that reference. It explains that a requested alert requires a received and checked lot available for sale in the customer’s area and gives no advance booking, order or payment. The existing reference cart remains a separate action. Desktop and mobile Chromium verify the keyboard disclosure, absence of a registration control or write, and repeat navigation after reload. The existing support notification migrations rehearse support-ticket delivery. Stock-specific consent, delivery eligibility and provider activation remain open.
+
 ### City catalogue card pack chooser
 
 Rule #69 has an inline chooser for eligible city pickup test cards. The [catalogue proposal](db/proposed/0102_p0_catalogue_packs.sql) lists independently reviewed alternatives for the same product family, seller and pickup site. Each eligible pack shows its price and applicable unit rate. The customer separately chooses the pack and quantity, and the base warning stays visible alongside the selected pack's warning. The choice stays on the card and updates only the browser's test bag. Orders, fees, pickup and payment stay in the existing separate checkout flow. Rental and repair use the existing Gaon Saathi request path.

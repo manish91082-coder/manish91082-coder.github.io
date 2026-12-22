@@ -5153,6 +5153,32 @@ test("dated research evidence does not turn a product reference into a sellable 
   await expect(page.getByText("यह खरीदने योग्य listing नहीं है।", {exact: false})).toBeVisible();
 });
 
+test("catalogue stock arrival guidance creates no alert, reservation or order", async ({page}) => {
+  await openApp(page);
+  await page.goto("./#/product/MP-0062");
+  const guidance = page.locator("[data-stock-arrival-guidance]");
+  const summary = guidance.locator("summary");
+  const cart = page.locator('.hero-actions [data-gs-action="cart-add-reference"]');
+  await expect(cart).toContainText("कार्ट preview");
+  const mutations = [];
+  page.on("request",request=>{
+    if (!["GET","HEAD","OPTIONS"].includes(request.method())) mutations.push(request.method());
+  });
+  await expect(summary).toHaveText("स्टॉक आने की सूचना",{timeout:1600});
+  await summary.press("Enter");
+  await expect(guidance).toHaveAttribute("open","");
+  await expect(guidance.getByText(/अभी इस संदर्भ पर स्टॉक की सूचना माँगने की सुविधा उपलब्ध नहीं/)).toBeVisible();
+  await expect(guidance.getByText(/खेप पहुँचने, जाँच होने और आपके क्षेत्र में बिक्री के लिए खुलने/)).toBeVisible();
+  await expect(guidance.getByText(/अग्रिम बुकिंग, ऑर्डर या भुगतान नहीं/)).toBeVisible();
+  await expect(guidance.getByRole("button")).toHaveCount(0);
+  await expect(guidance.getByRole("textbox")).toHaveCount(0);
+  await expect(cart).toBeEnabled();
+  await page.reload();
+  await expect(summary).toBeVisible();
+  await expect(guidance).not.toHaveAttribute("open");
+  expect(mutations).toEqual([]);
+});
+
 test.describe("pending catalogue description", () => {
   test.use({ serviceWorkers: "block" });
 
