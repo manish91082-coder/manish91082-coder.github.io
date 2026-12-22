@@ -1,3 +1,7 @@
+## Eight reviewed craft-form illustrations
+
+MP-0114, MP-0115, OPP-0123, OPP-0124, OPP-0126, OPP-0130, OPP-0131 and OPP-0132 passed visual review, Hindi and English OCR, and image decoding with AI disclosure on the exact SKU pages in Chromium at 1365 px and 390 px. The banana-fibre basket remained held because the weave could be read as another plant fibre. The accepted examples do not verify artisan, region, production method or reuse rights.
+
 ## Six more disclosed traditional food examples
 
 LOCAL-0048, LOCAL-0054, LOCAL-0055, LOCAL-0056, LOCAL-0080 and LOCAL-0084 passed visual review, Hindi and English OCR, exact SKU decoding and AI disclosure in desktop and mobile Chromium. The amadi greens, poppy thandai and maize dhokla renders were held over ambiguous visible ingredients or accompaniments. The accepted examples visualize documented food forms. Actual vendor, ingredients and commercial permissions still require independent evidence.
