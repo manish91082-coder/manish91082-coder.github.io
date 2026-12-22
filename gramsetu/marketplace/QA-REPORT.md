@@ -558,6 +558,10 @@ The [disposable recovery workflow](db/proposed/0091_gaon_saathi_rental_recovery.
 
 Local verification on this change restored 810 synthetic rows across 131 tables. Restored PostgREST preserved the original return deadline, fare and deposit on late replacement, rejected return before settled handover, accepted an exact inspection retry after cancellation, and allowed a later booking only after independent clearance. Chromium confirmed the late replacement after reload and closed both types of dispute. All 12 focused desktop and mobile-emulated Chromium cases passed. The #85 and #90 disposable regressions also passed.
 
+#### Separate review of rental outage choices
+
+The Hindi customer Support journey now links confirmation to the selected decision. An eligible replacement shows the offered unit and unchanged rental and deposit total. Cancellation states its effect on the original booking and explains that this test collected no money. Selecting a different decision clears confirmation. Desktop and mobile Chromium show that an acknowledged but unverified replacement keeps the visible original terms and booking, hides the decision form and asks the customer to reopen the draft. A fresh read disables the proposed unit when unavailable. Explicit cancellation of the same booking is shown after read-back. These browser responses are synthetic. No money, deposit or refund moved. [Browser regression](e2e/marketplace.spec.cjs)
+
 The preceding commit `0b9591876de969285c892605daf25fd0dbca1fd7` passed 312 Chromium and six WebKit checks in [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50652139406). [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50652139395) and [Image Normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50652139433) passed.
 
 ### Gaon Saathi rental inspection validation

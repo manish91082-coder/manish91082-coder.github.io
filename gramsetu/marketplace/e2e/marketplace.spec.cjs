@@ -9960,6 +9960,79 @@ test("Gaon Saathi buyer only replaces a booking after reviewing a separately con
   expect(moves[1]).toEqual(moves[2]);
 });
 
+test("Gaon Saathi buyer reviews rental outage replacement and cancellation separately", async ({page,baseURL}) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Rental recovery is loopback-only");
+  const request = "10000000-0000-4000-8000-000000000095";
+  const booking = "20000000-0000-4000-8000-000000000095";
+  const replacement = "30000000-0000-4000-8000-000000000095";
+  const terms = {id:"40000000-0000-4000-8000-000000000095",can_book:false,asset:"परीक्षण हाथ ठेला",
+    site:"परीक्षण केंद्र",parts:"दो पट्टे",starts_at:"2030-02-01T09:00:00Z",due_at:"2030-02-01T12:00:00Z",
+    rental_minor:4000,deposit_minor:10000};
+  let available = true;
+  let outcome = null;
+  const writes = [];
+  await page.route("**/__assisted_intake_fixture__/*",route=>{
+    const action = new URL(route.request().url()).pathname.split("/").at(-1);
+    const args = route.request().postDataJSON();
+    if (action === "session") return route.fulfill({json:{user_id:"synthetic-rental-buyer",role:"customer"}});
+    if (action === "read_my_gaon_saathi_draft") return route.fulfill({json:[{
+      draft_id:request,lgd_district_code:"435",request_kind:"rent",draft_status:"CONSENT_RECORDED"
+    }]});
+    if (action === "read_my_gaon_saathi_rental") {
+      expect(args).toEqual({p_request_id:request});
+      return route.fulfill({json:{terms,booking_id:booking,checks:[],units:[],recovery_units:[],
+        handover_in_window:true,handover_overdue:false,can_report_failure:false,custody_reviewed:false,
+        custody_phase:null,effective_start:null,exception:{reason:"धुरी खराब",choice:outcome,can_replace:available,
+          replacement_unit_id:replacement,replacement_asset:"दूसरा परीक्षण ठेला"}}});
+    }
+    expect(action).toBe("choose_my_gaon_saathi_rental_recovery");
+    writes.push(args);
+    if (args.p_choice === "CANCELLED") outcome = args.p_choice;
+    return route.fulfill({json:booking});
+  });
+  await page.goto("./?gs_assisted_intake=fixture#/workspace/customer/support",{waitUntil:"networkidle"});
+  const workspace = page.locator("[data-gs-assisted-intake-fixture]");
+  const open = workspace.getByRole("button",{name:"अपना मसौदा खोलें"});
+  const rental = workspace.locator("[data-gs-rental]");
+  const recovery = rental.locator("[data-rental-recovery-choice]");
+  const choice = recovery.getByLabel("आपका फैसला");
+  const confirmation = recovery.getByRole("checkbox");
+  const submit = recovery.getByRole("button",{name:"किराये का फैसला दर्ज करें"});
+  await workspace.getByLabel("अपना मसौदा कोड").fill(request);
+  await open.press("Enter");
+  await expect(rental.locator("[data-rental-terms]")).toContainText("कुल ₹140.00");
+  await expect(confirmation).toBeHidden({timeout:1600});
+  await choice.selectOption("REPLACED");
+  await expect(confirmation).toHaveAccessibleDescription(/दूसरा परीक्षण ठेला.*₹140.00.*अतिरिक्त शुल्क नहीं/);
+  await confirmation.check();
+  await choice.selectOption("CANCELLED");
+  await expect(confirmation).not.toBeChecked();
+  await expect(confirmation).toHaveAccessibleDescription(/मूल बुकिंग रद्द.*कोई राशि नहीं ली गई/);
+  await submit.press("Enter");
+  expect(writes).toEqual([]);
+
+  await choice.selectOption("REPLACED");
+  await confirmation.check();
+  await submit.press("Enter");
+  await expect(workspace.getByRole("status")).toContainText("फैसले की पुष्टि बाकी है");
+  await expect(recovery).toBeHidden();
+  await expect(rental.locator("[data-rental-status]")).toContainText(booking);
+  await expect(rental.locator("[data-rental-terms]")).toContainText("परीक्षण हाथ ठेला");
+  expect(writes).toEqual([{p_request_id:request,p_booking_id:booking,p_choice:"REPLACED",p_confirmed:true,
+    p_replacement_unit_id:replacement,p_rental_minor:4000,p_deposit_minor:10000}]);
+
+  available = false;
+  await open.press("Enter");
+  await expect(choice.locator("[value=REPLACED]")).toHaveJSProperty("disabled",true);
+  await choice.selectOption("CANCELLED");
+  await confirmation.check();
+  await submit.press("Enter");
+  await expect(workspace.getByRole("status")).toContainText("किराये का फैसला दर्ज हुआ");
+  await expect(rental.locator("[data-rental-status]")).toContainText("बुकिंग रद्द हुई");
+  expect(writes[1]).toEqual({...writes[0],p_choice:"CANCELLED",p_replacement_unit_id:null});
+  expect(writes).toHaveLength(2);
+});
+
 test("Gaon Saathi operator gets Hindi rental inspection errors at handover and return", async ({ page, baseURL }) => {
   test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Rental checklist is loopback-only");
   const request = "10000000-0000-4000-8000-000000000052";
