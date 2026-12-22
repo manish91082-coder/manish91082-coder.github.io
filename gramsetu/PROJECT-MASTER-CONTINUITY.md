@@ -1,5 +1,14 @@
 ## GramSetu v2.2 execution ledger
 
+### Easy Mode playback controls and catalogue form review
+
+The same keyboard button starts and stops Easy Mode task narration. After playback ends, the button returns to its Listen label. A prior speech callback cannot alter the active task or replacement playback; if the browser offers no local Hindi voice, the written task instructions remain visible with a persistent explanation. The focused tests exercised both Chromium widths with simulated speech events. Actual devices, local diction and field accessibility checks still need separate evidence.
+
+The catalogue contains 868 source-backed Hindi descriptions, 326 awaiting research and two in review. There are 66 credited original staging photos, 459 disclosed AI forms and 671 products awaiting displayed images. The latest eight forms passed visual and OCR review and both exact-route widths. The held bell and husk-on millet originals remain held. No commercial image clearance.
+
+The preceding exact `ee7d804` full disposable restore, HTTP and Chromium rehearsal passed with 222 PASS lines. The #105 status-only resolution review and previous local checkout/return journeys remain synthetic. Hosted City checkout, scoped receipts, M6 and owner field checks are separate and stay open.
+
+
 ### Easy Mode keyboard flow and added source links
 
 The active Easy Mode task keeps keyboard focus while catalogue data loads. Direct entry and reload focus that task's heading; after tabbing to a task action, the arriving catalogue no longer replaces it. Desktop and mobile Chromium opened the actual application route by keyboard and restored the selected task after browser Back. Shared cart and ordering rules stay the same. Physical-device and local voice acceptance remain separate.
