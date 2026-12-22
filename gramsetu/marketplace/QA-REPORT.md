@@ -2532,3 +2532,7 @@ The protected catalogue has five further AI examples for LOCAL-0022, LOCAL-0031,
 ### Household care, bookstand and bookmark sources
 
 Seven additional references KBR-03-045, KBR-05-021, KBR-05-022, KBR-05-025, KBR-05-039, KBR-06-046 and KBR-06-047 carry direct source evidence in their Hindi descriptions. Each reference showed its expected source at 390px and 1365px. Source review pertains to the physical form. The actual Gomay or Panchgavya material, formulation, efficacy, approval, lot and vendor remain separate checks.
+
+### Pantry and dairy product forms
+
+Eight further Hindi-disclosed AI examples cover the distinct paddy and milled rice forms, refined flour, split and whole pigeon pea presentation, ground spice blend, peanut oil, pickle and chutney, curdled milk solids and paneer whey. Visual review checked the appearance against the exact catalogue reference. OCR returned no text candidates. The alternate khoya illustration was held because its texture did not distinguish it from the adjacent dairy references. The art does not establish production method, pack ingredients or commercial rights.
