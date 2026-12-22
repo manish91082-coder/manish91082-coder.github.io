@@ -2592,3 +2592,11 @@ Eight new disclosed AI examples show an incense cone, havan cup, diya, planter, 
 ### Manure, compost and starter-kit product descriptions
 
 Six category references carry checked Hindi descriptions and links to the primary sources for fresh cattle manure, blends, starter kits or seed-starting container assortments. Exact source links passed on each of six product routes at 390px and 1365px. The descriptions establish the documented category. Actual suitability, use directions, suitability for a particular crop, formulation, lot and seller remain separate.
+
+### Exact protected City candidate availability
+
+Read-only Vercel queries for the approved City test deployment `b45067c` returned 404 by deployment ID, exact hostname and build-log lookup. The exact-SHA query within its reachable protected project returned no matching deployment. The earlier `662982c` deployment also returned 404 by ID. These observations establish unavailability in the current provider scope without identifying its cause. The general marketplace Preview at `b39c7d2` remains a separate build. GitHub still lists only the `github-pages` environment.
+
+The original `b45067c` local checkout was rebuilt using its existing managed packaging and binder. The 24 output files matched the prior local package byte for byte. An offline alternative-host bind changed only the host in the exact build marker and backend configuration. Independent offline receipt checks rejected malformed or unrelated receipt data without leaking values, performing a commerce write or leaving a mock session active.
+
+The next hosted step is owner confirmation of the deployment lifecycle, then verification of a recovered exact host or authorization for a protected replacement in the existing project. An alternative host needs its own exact SHA/deployment verification and scoped isolated backend binding before the trusted runner may use it. Retain signed-out Vercel protection and the separate GitHub synthetic-account gate. No hosted changes were made.
