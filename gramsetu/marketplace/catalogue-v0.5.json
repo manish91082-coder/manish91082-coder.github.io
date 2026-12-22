@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 106,
-    "description_research_pending_count": 1088,
+    "source_backed_description_count": 150,
+    "description_research_pending_count": 1044,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 52,
+    "description_evidence_url_count": 88,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -7712,8 +7712,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "उज्जैनी सेव",
-      "description_hi": "“उज्जैनी सेव” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "उज्जैन जिला प्रशासन सेव को बेसन, लौंग, काली मिर्च, हल्दी और अन्य मसालों से बना तला हुआ कुरकुरा नमकीन बताता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: gram flour (besan), cloves, black pepper, turmeric.",
+          "source_url": "https://ujjain.nic.in/en/culinary-delight/sev/",
+          "source_title": "Ujjain government culinary guide — Sev",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0014",
@@ -7741,8 +7750,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "उज्जैनी पोहा",
-      "description_hi": "“उज्जैनी पोहा” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "उज्जैन जिला प्रशासन के वर्णन में पोहा चपटे चावल से बनता है। दर्ज रूप में मिर्च, प्याज, राई, जीरा और कड़ी पत्ते का उल्लेख है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: processed flattened rice, roasted with chilies, onions.",
+          "source_url": "https://ujjain.nic.in/en/culinary-delight/poha/",
+          "source_title": "Ujjain government culinary guide — Poha",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0015",
@@ -7770,8 +7788,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "उज्जैन कचोरी",
-      "description_hi": "“उज्जैन कचोरी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "उज्जैन जिला प्रशासन मूंग दाल और मसालों की भरावन वाली गोल, तली हुई कचौरी का वर्णन करता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: stuffing of yellow moong dal.",
+          "source_url": "https://ujjain.nic.in/en/culinary-delight/kachori/",
+          "source_title": "Ujjain government culinary guide — Kachori",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0016",
@@ -7799,8 +7826,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "उज्जैन जलेबी",
-      "description_hi": "“उज्जैन जलेबी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "उज्जैन जिला प्रशासन स्थानीय जलेबी का वर्णन गोल घुमावदार मिठाई के रूप में करता है। जिला स्रोत इसे रबड़ी, कचौरी या पोहे के साथ खाने का उल्लेख करता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: Jalebi is eaten with sweet condensed milk, rabri, kachouri or poha.",
+          "source_url": "https://ujjain.nic.in/en/culinary-delight/jalebi/",
+          "source_title": "Ujjain government culinary guide — Jalebi",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0017",
@@ -7866,8 +7902,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "उज्जैन दाल बाफला",
-      "description_hi": "“उज्जैन दाल बाफला” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "उज्जैन जिला प्रशासन के दाल-बाफला संदर्भ में आटे की गोलियाँ पहले हल्दी वाले पानी में उबाली जाती हैं, फिर सेंकी जाती हैं। दर्ज परोसने के रूप में घी का उल्लेख है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: dough balls are first boiled in the turmeric water.",
+          "source_url": "https://ujjain.nic.in/en/culinary-delight/dal-bafla/",
+          "source_title": "Ujjain government culinary guide — Dal Bafla",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0019",
@@ -7895,8 +7940,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "आलू बड़ा",
-      "description_hi": "“आलू बड़ा” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "उज्जैन के सरकारी स्रोत में आलू बड़ा एक स्थानीय नाश्ता है। इसे हरी चटनी के साथ परोसने का उल्लेख है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: Green chutney is used along with Aalu bada.",
+          "source_url": "https://ujjain.nic.in/en/culinary-delight/aalu-bada/",
+          "source_title": "Ujjain government culinary guide — Aalu Bada",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0020",
@@ -7924,8 +7978,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मुरैना गजक",
-      "description_hi": "“मुरैना गजक” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मुरैना के सरकारी स्रोत में गजक तिल और गुड़ की मिठाई है। वर्णन में तिल का मिश्रण कूटकर तैयार करने का उल्लेख है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: Gajak is prepared with sesame seeds and jaggery.",
+          "source_url": "https://morena.nic.in/en/culinary-delight/gazak/",
+          "source_title": "Morena government culinary guide — Gazak",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0021",
@@ -7953,8 +8016,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मुरैना बेड़ई",
-      "description_hi": "“मुरैना बेड़ई” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मुरैना जिला प्रशासन स्थानीय बेड़ई को बेड़मी पूरी के नाम से भी दर्ज करता है। यह नाश्ते की कैटलॉग प्रविष्टि है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: Bedai or Bedmi puri.",
+          "source_url": "https://morena.nic.in/en/culinary-delight/bedai/",
+          "source_title": "Morena government culinary guide — Bedai",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0022",
@@ -7982,8 +8054,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "भिंड बेड़ई",
-      "description_hi": "“भिंड बेड़ई” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भिंड जिला प्रशासन के अनुसार बेड़ई गेहूँ के आटे में मसालेदार उड़द दाल भरकर बनाई जाने वाली तली पूरी है। इसे आलू की सब्जी या चटनी के साथ खाया जाता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: wheat flour dough stuffed with spiced urad dal paste.",
+          "source_url": "https://bhind.nic.in/en/culinary-delight/bedai/",
+          "source_title": "Bhind government culinary guide — Bedai",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0023",
@@ -8011,8 +8092,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "भिंड दाल टिक्कड़",
-      "description_hi": "“भिंड दाल टिक्कड़” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भिंड जिला प्रशासन दाल टिक्कड़ को मसालेदार दाल और मोटी रोटी का मेल बताता है। पारंपरिक टिक्कड़ में गेहूँ का आटा और बेसन इस्तेमाल होने का उल्लेख है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: spicy dal (lentil curry) paired with tikkad.",
+          "source_url": "https://bhind.nic.in/en/culinary-delight/daal-tikkad/",
+          "source_title": "Bhind government culinary guide — Daal Tikkad",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0024",
@@ -8040,8 +8130,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "भिंड पेड़ा",
-      "description_hi": "“भिंड पेड़ा” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भिंड जिला प्रशासन पेड़े को जिले में प्रचलित मिठाइयों में दर्ज करता है। यह प्रविष्टि उसी स्थानीय मिठाई का संदर्भ है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: Bhind is very famous for.",
+          "source_url": "https://bhind.nic.in/en/culinary-delight/peda-gujiya-kalakand/",
+          "source_title": "Bhind government culinary guide — Peda Gujiya Kalakand",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0025",
@@ -8069,8 +8168,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "भिंड गुझिया",
-      "description_hi": "“भिंड गुझिया” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भिंड जिला प्रशासन जिले की मिठाइयों में पारा की गुझिया का उल्लेख करता है। यह गुझिया का स्थानीय संदर्भ है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: Para ki Gujiya.",
+          "source_url": "https://bhind.nic.in/en/culinary-delight/peda-gujiya-kalakand/",
+          "source_title": "Bhind government culinary guide — Peda Gujiya Kalakand",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0026",
@@ -8098,8 +8206,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "भिंड कलाकंद",
-      "description_hi": "“भिंड कलाकंद” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भिंड के जिला स्रोत में मेहदा के कलाकंद का उल्लेख है। यह प्रविष्टि स्थानीय मिठाई परंपरा से जुड़ी है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: Kalakand of Mehada.",
+          "source_url": "https://bhind.nic.in/en/culinary-delight/peda-gujiya-kalakand/",
+          "source_title": "Bhind government culinary guide — Peda Gujiya Kalakand",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0027",
@@ -8127,8 +8244,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "भिंड पानीपुरी / गोलगप्पा",
-      "description_hi": "“भिंड पानीपुरी / गोलगप्पा” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भिंड जिला प्रशासन गोलगप्पे में छोटी कुरकुरी पूरी, भरावन और मसालेदार पानी का वर्णन करता है। स्रोत में पूरी बनाने के स्थानीय कुटीर उद्योग का भी उल्लेख है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: small crispy puri filled up with goodies and flavoured water.",
+          "source_url": "https://bhind.nic.in/en/culinary-delight/panipuri-golgappa/",
+          "source_title": "Bhind government culinary guide — Panipuri Golgappa",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0028",
@@ -8460,8 +8586,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "भोपाली पोहा जलेबी",
-      "description_hi": "“भोपाली पोहा जलेबी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भोपाल जिला प्रशासन पोहा-जलेबी को पुराने भोपाल के नाश्ते की एक जोड़ी के रूप में दर्ज करता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: Poha-Jalebi combination.",
+          "source_url": "https://bhopal.nic.in/en/culinary-delight/bhopal-culinary-delights/",
+          "source_title": "Bhopal government culinary guide — Bhopal Culinary Delights",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0037",
@@ -8489,8 +8624,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "भोपाली रबड़ी जलेबी",
-      "description_hi": "“भोपाली रबड़ी जलेबी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भोपाल के सरकारी पाक-संदर्भ में रबड़ी-जलेबी एक साथ परोसी जाने वाली मिठाइयों का रूप है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: Rabdi-Jalebi combination.",
+          "source_url": "https://bhopal.nic.in/en/culinary-delight/bhopal-culinary-delights/",
+          "source_title": "Bhopal government culinary guide — Bhopal Culinary Delights",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0038",
@@ -8518,8 +8662,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "सुलेमानी चाय",
-      "description_hi": "“सुलेमानी चाय” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भोपाल जिला प्रशासन भोपाली सुलेमानी चाय के एक रूप में मीठे और नमकीन स्वाद के साथ मलाई का उल्लेख करता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: a tea which is sweet and salty served with dollops of cream.",
+          "source_url": "https://bhopal.nic.in/en/culinary-delight/bhopal-culinary-delights/",
+          "source_title": "Bhopal government culinary guide — Bhopal Culinary Delights",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0039",
@@ -8547,8 +8700,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "भोपाली पान",
-      "description_hi": "“भोपाली पान” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भोपाल जिला प्रशासन भोपाली पान के अलग-अलग टॉपिंग वाले रूपों का वर्णन करता है। यह प्रविष्टि उसी स्थानीय परोसने की परंपरा का संदर्भ है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: This special paan has wide ranging toppings.",
+          "source_url": "https://bhopal.nic.in/en/culinary-delight/bhopal-culinary-delights/",
+          "source_title": "Bhopal government culinary guide — Bhopal Culinary Delights",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0040",
@@ -8576,8 +8738,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "भोपाली कबाब एवं करी मिश्रित संग्रह",
-      "description_hi": "“भोपाली कबाब एवं करी मिश्रित संग्रह” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भोपाल जिला प्रशासन शहर के पाक-संदर्भ में कबाब और करी के व्यंजनों का उल्लेख करता है। यह प्रविष्टि उन व्यंजनों का समूह-संदर्भ है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: the curries and kebabs are the most acknowledged and preferred dishes here.",
+          "source_url": "https://bhopal.nic.in/en/culinary-delight/bhopal-culinary-delights/",
+          "source_title": "Bhopal government culinary guide — Bhopal Culinary Delights",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0041",
@@ -8605,8 +8776,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "सुरखी की मंगोड़ी",
-      "description_hi": "“सुरखी की मंगोड़ी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "सागर जिला प्रशासन सुरखी में उड़द और मूंग की दाल से बने सादे और दही वाले बड़े का उल्लेख करता है। यह प्रविष्टि सुरखी के स्थानीय दाल-नाश्ते का संदर्भ है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: a mixture of urad and mung lentils.",
+          "source_url": "https://sagar.nic.in/en/culinary-delight/surkhi-ki-mangodi/",
+          "source_title": "Sagar government culinary guide — Surkhi Ki Mangodi",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0042",
@@ -8634,8 +8814,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "सागर गुजराती नमकीन",
-      "description_hi": "“सागर गुजराती नमकीन” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "सागर जिला प्रशासन शहर में मिलने वाले गुजराती नमकीनों की सूची में मसाला भुजिया और गुजराती मिक्स का उदाहरण देता है। यह नमकीन की स्थानीय संदर्भ-श्रेणी है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: These varieties are available Masala Bhujia, Gujarati Mix.",
+          "source_url": "https://sagar.nic.in/en/culinary-delight/gujrati-namkeen/",
+          "source_title": "Sagar government culinary guide — Gujrati Namkeen",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0043",
@@ -8663,8 +8852,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "चिरौंजी की बर्फी",
-      "description_hi": "“चिरौंजी की बर्फी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "सागर जिला प्रशासन चिरौंजी की बर्फी का उल्लेख स्थानीय मिठाई के रूप में करता है। जिला पृष्ठ चिरौंजी के हलवे का भी अलग उल्लेख करता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: Chironji Ki Barfi Sagar’s favourite sweet.",
+          "source_url": "https://sagar.nic.in/en/culinary-delight/chironji-ki-barfi/",
+          "source_title": "Sagar government culinary guide — Chironji Ki Barfi",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0044",
@@ -8692,8 +8890,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "निमाड़ी अमाड़ी भाजी",
-      "description_hi": "“निमाड़ी अमाड़ी भाजी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "खरगोन के जिला स्रोत में निमाड़ की खट्टी अमाड़ी भाजी का वर्णन है। एक दर्ज रूप में अमाड़ी के पत्तों को अरहर की दाल और तड़के के साथ मिलाया जाता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: the leaves of this plant are dried and used as Bhaji.",
+          "source_url": "https://khargone.nic.in/en/culinary-delight/amadi-bhaji/",
+          "source_title": "Khargone government culinary guide — Amadi Bhaji",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0045",
@@ -8721,8 +8928,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "निमाड़ी दाल बाती",
-      "description_hi": "“निमाड़ी दाल बाती” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "खरगोन जिला प्रशासन दाल-बाटी को निमाड़ के मुख्य व्यंजनों में रखता है। स्रोत में इसके पारंपरिक रूप में घी के इस्तेमाल का उल्लेख है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: Pure Desi ghee is used.",
+          "source_url": "https://khargone.nic.in/en/culinary-delight/daal-baati/",
+          "source_title": "Khargone government culinary guide — Daal Baati",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0046",
@@ -8942,8 +9158,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "नीमच कैरी का पानी",
-      "description_hi": "“नीमच कैरी का पानी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "नीमच जिला प्रशासन के अनुसार कैरी का पानी उबली कैरी के गूदे को पानी में मिलाकर बनाया जाने वाला मौसमी पेय है। दर्ज रूप में स्वाद के लिए काला नमक और मिठास का उल्लेख है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: its pulp is mixed in water.",
+          "source_url": "https://neemuch.nic.in/en/culinary-delight/kairi-water/",
+          "source_title": "Neemuch government culinary guide — Kairi Water",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0053",
@@ -8971,8 +9196,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "नीमच खसखस ठंडाई",
-      "description_hi": "“नीमच खसखस ठंडाई” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "नीमच जिला प्रशासन खसखस ठंडाई के स्थानीय रूप में खसखस, दूध, मिश्री और गुलाब की पंखुड़ियों का उल्लेख करता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: rose petals are mixed in the milk.",
+          "source_url": "https://neemuch.nic.in/en/culinary-delight/khaskhas-thandai/",
+          "source_title": "Neemuch government culinary guide — Khaskhas Thandai",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0054",
@@ -9000,8 +9234,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "नीमच चूरमा",
-      "description_hi": "“नीमच चूरमा” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "नीमच जिला प्रशासन मालवा के चूरमे में आटे की सिकी गोलियाँ चूरकर घी और चीनी या गुड़ मिलाने का वर्णन करता है। इसे दाल-बाटी के साथ परोसा जाता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: roasted on the fire of the fire and crushed into fine powder.",
+          "source_url": "https://neemuch.nic.in/en/culinary-delight/churma/",
+          "source_title": "Neemuch government culinary guide — Churma",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0055",
@@ -9029,8 +9272,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "नीमच गोंद पाक",
-      "description_hi": "“नीमच गोंद पाक” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "नीमच जिला प्रशासन गोंद पाक को घी में भूने गोंद और मावे से बनी बर्फी के रूप में दर्ज करता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: roasted gum is coarsely ground and mixed with the roasted mawa.",
+          "source_url": "https://neemuch.nic.in/en/culinary-delight/gond-pak/",
+          "source_title": "Neemuch government culinary guide — Gond Pak",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0056",
@@ -9058,8 +9310,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "नीमच आमपाक",
-      "description_hi": "“नीमच आमपाक” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "नीमच के सरकारी पाक-संदर्भ में आमपाक आम, मावा और चाशनी से जमाई जाने वाली बर्फी का रूप है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: mawa is added and fried again.",
+          "source_url": "https://neemuch.nic.in/en/culinary-delight/aampak/",
+          "source_title": "Neemuch government culinary guide — Aampak",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0057",
@@ -9087,8 +9348,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "नीमच मालपुआ",
-      "description_hi": "“नीमच मालपुआ” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "नीमच जिला प्रशासन मालपुए को त्योहार की मिठाई बताता है और रबड़ी के साथ परोसने का उल्लेख करता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: these sweet pancakes.",
+          "source_url": "https://neemuch.nic.in/en/culinary-delight/malpua/",
+          "source_title": "Neemuch government culinary guide — Malpua",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0058",
@@ -9116,8 +9386,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "नीमच मक्के की रबड़ी",
-      "description_hi": "“नीमच मक्के की रबड़ी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "नीमच जिला प्रशासन मक्के की रबड़ी को स्थानीय मिठाई के रूप में दर्ज करता है। यह मक्के वाली रबड़ी की संदर्भ प्रविष्टि है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: Maize Rabdi Type : Desserts.",
+          "source_url": "https://neemuch.nic.in/en/culinary-delight/maize-rabdi/",
+          "source_title": "Neemuch government culinary guide — Maize Rabdi",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0059",
@@ -9145,8 +9424,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "नीमच मक्की के ढोकले",
-      "description_hi": "“नीमच मक्की के ढोकले” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "नीमच जिला प्रशासन मक्के के आटे के ढोकले को सर्दियों के व्यंजन के रूप में दर्ज करता है। स्रोत में इसे उड़द-चना दाल या पंचमेल दाल के साथ परोसने का उल्लेख है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: Corn flour dhokla is usually served with Urad-Chana dal.",
+          "source_url": "https://neemuch.nic.in/en/culinary-delight/makki-ke-dhokle/",
+          "source_title": "Neemuch government culinary guide — Makki Ke Dhokle",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0060",
@@ -9174,8 +9462,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "नीमच हाजा / संजा",
-      "description_hi": "“नीमच हाजा / संजा” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "नीमच जिला प्रशासन हाजा या संजा को मक्के के आटे का सर्दियों का नाश्ता बताता है। जिला स्रोत में इसे तिल या मूंगफली के तेल के साथ खाने का उल्लेख है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: Haaja (Sanja) is made from maize flour.",
+          "source_url": "https://neemuch.nic.in/en/culinary-delight/haaja-sanja/",
+          "source_title": "Neemuch government culinary guide — Haaja Sanja",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0061",
@@ -9232,8 +9529,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "विदिशा प्याज कचौरी",
-      "description_hi": "“विदिशा प्याज कचौरी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "विदिशा जिला प्रशासन प्याज कचौरी को स्थानीय कचौरी के एक रूप में दर्ज करता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: Onion Kachouri.",
+          "source_url": "https://vidisha.nic.in/en/culinary-delight/kachouri/",
+          "source_title": "Vidisha government culinary guide — Kachouri",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0063",
@@ -9261,8 +9567,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "विदिशा मूंग दाल कचौरी",
-      "description_hi": "“विदिशा मूंग दाल कचौरी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "विदिशा जिला प्रशासन की स्थानीय कचौरियों की सूची में मूंग दाल कचौरी दर्ज है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: Moog Daal Kachouri.",
+          "source_url": "https://vidisha.nic.in/en/culinary-delight/kachouri/",
+          "source_title": "Vidisha government culinary guide — Kachouri",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0064",
@@ -9290,8 +9605,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "विदिशा मिक्स कचौरी",
-      "description_hi": "“विदिशा मिक्स कचौरी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "विदिशा के सरकारी पाक-संदर्भ में मिक्स कचौरी अलग प्रकार के रूप में दर्ज है। किसी विक्रेता की मिक्स भरावन उस सूची से तय नहीं होती। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: mix Kachouri is type of kachouri.",
+          "source_url": "https://vidisha.nic.in/en/culinary-delight/kachouri/",
+          "source_title": "Vidisha government culinary guide — Kachouri",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0065",
@@ -9319,8 +9643,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "विदिशा दही लस्सी",
-      "description_hi": "“विदिशा दही लस्सी” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "विदिशा जिला प्रशासन दही की लस्सी के अलग रूपों का उल्लेख करता है। स्रोत में सादी, मक्खन वाली और केसर वाली लस्सी के उदाहरण हैं। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: different places are made in different ways in Vidisha.",
+          "source_url": "https://vidisha.nic.in/en/culinary-delight/dahi-lasshi/",
+          "source_title": "Vidisha government culinary guide — Dahi Lasshi",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0066",
@@ -9348,8 +9681,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "विदिशा सेव नमकीन",
-      "description_hi": "“विदिशा सेव नमकीन” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "विदिशा जिला प्रशासन सेव को स्थानीय कुरकुरे नमकीन के रूप में दर्ज करता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: Crunchy and Crispy Sev Namkeen.",
+          "source_url": "https://vidisha.nic.in/en/culinary-delight/sev-namkeen/",
+          "source_title": "Vidisha government culinary guide — Sev Namkeen",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0067",
@@ -9377,8 +9719,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "जबलपुर पोहा जलेबी",
-      "description_hi": "“जबलपुर पोहा जलेबी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "जबलपुर संभाग का सरकारी पाक-संदर्भ पोहा-जलेबी को जबलपुर शहर के नाश्ते की जोड़ी के रूप में दर्ज करता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: Poha Jalebi – Jabalpur Type : Snacks.",
+          "source_url": "https://jabalpurdivisionmp.nic.in/en/culinary-delight/poha-jalebi-jabalpur/",
+          "source_title": "Jabalpur Division government culinary guide — Poha Jalebi Jabalpur",
+          "evidence_type": "OFFICIAL_DIVISION_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0068",
@@ -9406,8 +9757,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "कटनी स्वीट कॉर्न",
-      "description_hi": "“कटनी स्वीट कॉर्न” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "जबलपुर संभाग के सरकारी स्रोत में कटनी जिले के तेवरी गाँव के भुट्टों का उल्लेख है। यह मीठे मक्के का क्षेत्रीय संदर्भ है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: Tewari village.",
+          "source_url": "https://jabalpurdivisionmp.nic.in/en/culinary-delight/sweetcorns-katni/",
+          "source_title": "Jabalpur Division government culinary guide — Sweetcorns Katni",
+          "evidence_type": "OFFICIAL_DIVISION_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0069",
@@ -9473,8 +9833,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "बालाघाट गुझिया",
-      "description_hi": "“बालाघाट गुझिया” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "जबलपुर संभाग के सरकारी स्रोत में बालाघाट की गुझिया के संदर्भ में सूजी या मैदे की तली मिठाई और मीठे खोए व सूखे मेवों की भरावन का वर्णन है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: stuffed with a mixture of sweetened khoya.",
+          "source_url": "https://jabalpurdivisionmp.nic.in/en/culinary-delight/gujia-balaghat/",
+          "source_title": "Jabalpur Division government culinary guide — Gujia Balaghat",
+          "evidence_type": "OFFICIAL_DIVISION_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0071",
@@ -9578,8 +9947,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "नरसिंहपुर भरता बाटी",
-      "description_hi": "“नरसिंहपुर भरता बाटी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "जबलपुर संभाग के सरकारी पृष्ठ में नरसिंहपुर के भरता-बाटी के साथ भुने बैंगन का भरता, गेहूँ के आटे की बाटी और अरहर दाल का उल्लेख है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: Bharta aslo known as Baingan Bharta.",
+          "source_url": "https://jabalpurdivisionmp.nic.in/en/culinary-delight/bharta-bati-narsinghpur/",
+          "source_title": "Jabalpur Division government culinary guide — Bharta Bati Narsinghpur",
+          "evidence_type": "OFFICIAL_DIVISION_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0074",
@@ -9607,8 +9985,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "सिवनी कुंडे के पेड़े",
-      "description_hi": "“सिवनी कुंडे के पेड़े” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "जबलपुर संभाग का सरकारी पाक-संदर्भ कुंडे के पेड़े को सिवनी की स्थानीय मिठाई के रूप में दर्ज करता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: The kunde ke pede (sweets) is very famous in the district.",
+          "source_url": "https://jabalpurdivisionmp.nic.in/en/culinary-delight/dessert-kunde-ke-pede-seoni/",
+          "source_title": "Jabalpur Division government culinary guide — Dessert Kunde Ke Pede Seoni",
+          "evidence_type": "OFFICIAL_DIVISION_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0076",
@@ -33379,8 +33766,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "अलीराजपुर दाल पानिये",
-      "description_hi": "“अलीराजपुर दाल पानिये” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "अलीराजपुर जिला प्रशासन दाल-पानिये को स्थानीय भोजन बताता है। स्रोत के अनुसार पानिये मक्के के आटे से बनते हैं और साथ में मिश्रित दाल का रूप दर्ज है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: Paniye are made by corn flour.",
+          "source_url": "https://alirajpur.nic.in/en/culinary-delight/daal-paniye/",
+          "source_title": "Alirajpur government culinary guide — Daal Paniye",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0101",

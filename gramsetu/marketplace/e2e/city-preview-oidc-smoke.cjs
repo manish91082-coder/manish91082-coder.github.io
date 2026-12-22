@@ -40,21 +40,28 @@ async function checkPreview() {
   if (build.sourceSha !== sourceSha || build.origin !== origin || build.enrolment !== "managed") {
     throw new Error("The hosted City build differs from the pinned synthetic QA build.");
   }
+  console.log(`Vercel accepted the job identity and returned City build ${sourceSha}.`);
 
   const browser = await chromium.launch();
+  let context;
   try {
-    const context = await browser.newContext({ serviceWorkers: "block" });
+    context = await browser.newContext({ serviceWorkers: "block" });
     await context.route(url => url.origin === origin, async route => {
       if (!["GET", "HEAD"].includes(route.request().method())) {
         await route.abort();
         return;
       }
-      const response = await route.fetch({
-        headers: { ...route.request().headers(), ...headers },
-        maxRedirects: 0,
-        timeout: 15000
-      });
-      await route.fulfill({ response });
+      try {
+        const response = await route.fetch({
+          headers: { ...route.request().headers(), ...headers },
+          maxRedirects: 0,
+          timeout: 15000
+        });
+        await route.fulfill({ response });
+      } catch {
+        // Navigation can cancel a resource. Abort without logging private request headers.
+        await route.abort().catch(() => {});
+      }
     });
     const page = await context.newPage();
     await page.goto(origin + marketplace + "#/");
@@ -65,12 +72,18 @@ async function checkPreview() {
     }
     await page.goto(origin + marketplace + "#/apply/producer");
     await page.locator("[data-gs-staging-login]").waitFor({ timeout: 15000 });
-    if (await page.locator("[data-gs-staging-signup]").count()) {
+    if (new URL(page.url()).origin !== origin || await page.locator("[data-gs-staging-signup]").count()) {
       throw new Error("The managed City Preview is showing a self-signup form.");
     }
-    await context.close();
   } finally {
-    await browser.close();
+    try {
+      if (context) {
+        await context.unrouteAll({ behavior: "wait" });
+        await context.close();
+      }
+    } finally {
+      await browser.close();
+    }
   }
   console.log(`PASS: ${sourceSha}, protected browser access, three guest collections, managed login. No checkout ran.`);
 }
