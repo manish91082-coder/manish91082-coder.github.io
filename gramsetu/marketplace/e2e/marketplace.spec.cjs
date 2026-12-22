@@ -866,7 +866,9 @@ test("read aloud declines remote and non-Hindi voices and cancels after leaving 
   await expect(page).toHaveURL(/#\/easy$/);
   await expect.poll(() => page.evaluate(() => window.readCancels)).toBeGreaterThan(cancels);
   const easy = page.locator("[data-easy-mode]");
-  for (const [index,text] of taskGuidance.entries()) {
+  const taskNames = ["सामान लो", "अपना सामान बेचो", "मेरा ऑर्डर", "मदद चाहिए"];
+  for (const [index, text] of taskGuidance.entries()) {
+    await expect(easy.getByRole("heading", { level: 1 })).toHaveText(taskNames[index]);
     const onStep = page.url();
     await easy.getByRole("button",{name:"इस काम को सुनें"}).press("Enter");
     expect(await page.evaluate(() => window.readRequests.at(-1))).toEqual({name:"Local Hindi",lang:"hi-IN",text});
