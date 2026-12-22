@@ -1,3 +1,7 @@
+## Stable description boundary fixture
+
+Browser run 51150038505 on b9f3ecb passed 362 Chromium checks and failed the dated-evidence check on both viewports because its pending-record lookup was restricted to the MP group, whose descriptions were all sourced. The failure reproduced locally on desktop and mobile. The dated live metadata assertions now run independently. The pending-status scenario sets only the description status and evidence fields in the two intercepted catalogue responses, checks the real product detail route and asserts that neither citations nor a sale offer appear. The corrected cases and source-link neighboring checks passed six desktop/mobile Chromium instances.
+
 ## Seven disclosed traditional food examples
 
 LOCAL-0018, LOCAL-0020, LOCAL-0026, LOCAL-0030, LOCAL-0038, LOCAL-0049 and LOCAL-0071 passed visual review, multipass Hindi and English OCR, exact SKU image decoding and AI disclosure at both Chromium viewports. The khopra patties and grated-corn kees were held for ambiguous filling or texture. The examples show foods described in the catalogue sources. Verified vendor preparations, regional sourcing and commercial rights remain independent.

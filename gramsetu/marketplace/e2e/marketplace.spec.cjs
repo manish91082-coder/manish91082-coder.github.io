@@ -4955,15 +4955,33 @@ test("dated research evidence does not turn a product reference into a sellable 
   await expect(evidence.getByRole("link")).toHaveAttribute("href", "https://www.mptourism.com/gwalior-handwoven-carpet.html");
   await expect(evidence.locator("time")).toHaveText("2026-12-22");
   await expect(page.getByText("यह खरीदने योग्य listing नहीं है।", {exact: false})).toBeVisible();
-  const researching = await page.evaluate(async () => {
-    const response = await fetch("./product-image-manifest-v2.json");
-    const manifest = await response.json();
-    return manifest.records.find(record => record.product_id.startsWith("MP-") && record.description_status === "RESEARCH_PENDING")?.product_id;
+});
+
+test.describe("pending catalogue description", () => {
+  test.use({ serviceWorkers: "block" });
+
+  test("a research-pending reference shows no source evidence or sale offer", async ({ page }) => {
+    const sku = "MP-0063";
+    for (const [filename, idKey] of [
+      ["catalogue-v0.5.json", "id"],
+      ["product-image-manifest-v2.json", "product_id"]
+    ]) {
+      await page.route(`**/${filename}`, async route => {
+        const response = await route.fetch();
+        const data = await response.json();
+        const record = data.records.find(entry => entry[idKey] === sku);
+        expect(record).toBeTruthy();
+        record.description_status = "RESEARCH_PENDING";
+        record.description_evidence = [];
+        await route.fulfill({ response, json: data });
+      });
+    }
+    await openApp(page);
+    await page.evaluate(productId => { location.hash = "#/product/" + productId; }, sku);
+    await expect(page.locator(".description-status-note")).toContainText("विवरण पर शोध जारी");
+    await expect(page.locator(".description-evidence-panel")).toHaveCount(0);
+    await expect(page.getByText("यह खरीदने योग्य listing नहीं है।", {exact: false})).toBeVisible();
   });
-  expect(researching).toBeTruthy();
-  await page.evaluate(sku => { location.hash = "#/product/" + sku; }, researching);
-  await expect(page.locator(".description-status-note")).toContainText("विवरण पर शोध जारी");
-  await expect(evidence).toHaveCount(0);
 });
 
 test("food references explain and read unverified allergen status without implying safety", async ({ page }) => {
