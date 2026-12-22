@@ -1,5 +1,13 @@
 ## GramSetu v2.2 execution ledger
 
+### City pack pricing, clean account changes and catalogue verification
+
+Rule #34 uses the fresh merchandise pack price in the same comparison unit on catalogue and checkout, with pickup fees and tax displayed separately. Rule #06 clears previous role application documents immediately on account change and ignores a delayed response after sign-out. The final merged Chromium suite passed ten desktop/mobile cases covering application privacy, price comparison, counter receipt quantity, provenance and catalogue descriptions.
+
+The exact tested `aebde17` disposable workflow completed with 224 PASS lines. PostgreSQL and the restored PostgREST/browser run replayed 43 P0 migrations, recovered 828 synthetic rows across 164 tables, and exercised #90 atomic slot replacement, #85 seller isolation and #29 individual quote consent. Restored Chromium verified the native test buyer registration and reload, owner-scoped role documents, seller decline, buyer cancellation, assigned counter handover and the owner-only receipt. These are disposable results. The protected native host still needs its scoped synthetic credential binding.
+
+The two new description batches bring the catalogue to 696 source-backed Hindi descriptions, 498 awaiting research and two under review. Eight reviewed food-form AI examples are in the staging manifest, bringing it to 60 staging photos, 214 disclosed AI examples and 922 pending images. The onion flakes remain held for uncertain form. Commercial clearance, M6 provider trace, field and physical devices remain open. PR #47 remains draft and `production_ready=false`.
+
 ### City counter return count and photo source credits
 
 Rule #43 now requires operators to enter the quantity they actually received at the City counter. The synthetic browser route recorded one received unit against two approved units and reused the same request after a lost response. Validation focuses the field and explains the issue in Hindi. The seller's decision reason remains scoped. This is source-loopback acceptance.
