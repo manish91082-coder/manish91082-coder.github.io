@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 868,
-    "description_research_pending_count": 326,
+    "source_backed_description_count": 870,
+    "description_research_pending_count": 324,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 326,
+    "description_evidence_url_count": 328,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -22281,8 +22281,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "जैविक पालतू देखभाल स्प्रे",
-      "description_hi": "“जैविक पालतू देखभाल स्प्रे” यह गोमूत्र-आधारित उत्पाद है। वास्तविक संरचना, प्रसंस्करण, शुद्ध मात्रा, भंडारण, उपयोग-विधि और आवश्यक सावधानियाँ निर्माता के दस्तावेज़ से पुष्टि होने पर ही जोड़ी जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पालतू जानवरों के बालों की देखभाल के लिए बने स्प्रे इस उत्पाद-श्रेणी का एक उदाहरण हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced product form in Pet coat spray form. The cited wording is “3-in-1 Deodorizing Spray - Lavender” and “detangles coats”.",
+          "source_url": "https://earthbath.com/products/deodorizing-spray-lavender",
+          "source_title": "earthbath — Deodorizing Spray for Pets, Pet coat spray form",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-03-058",
@@ -22348,8 +22357,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "प्राकृतिक डियो स्प्रे",
-      "description_hi": "“प्राकृतिक डियो स्प्रे” यह गोमूत्र-आधारित उत्पाद है। वास्तविक संरचना, प्रसंस्करण, शुद्ध मात्रा, भंडारण, उपयोग-विधि और आवश्यक सावधानियाँ निर्माता के दस्तावेज़ से पुष्टि होने पर ही जोड़ी जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "डियो स्प्रे शरीर के लिए डियोडोरेंट का स्प्रे रूप है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced product form in Body deodorant spray form. The cited wording is “Whole Body Deodorant Spray”.",
+          "source_url": "https://www.dove.com/uk/p/dove-raspberry-&-rose-whole-body-deodorant-spray-150ml.html/08720181594953",
+          "source_title": "Dove — Whole Body Deodorant Spray, Body deodorant spray form",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-03-060",
