@@ -1,5 +1,11 @@
 ## GramSetu v2.2 execution ledger
 
+### Catalogue pantry forms and rental operator checklist
+
+The two latest catalogue batches verify 39 additional Hindi descriptions and 11 disclosed AI images at exact SKU detail routes. The 1,196-product catalogue now has 668 source-backed descriptions, 526 awaiting research and two pending review. Image coverage is 61 staging photos and 206 disclosed AI examples. Another 929 await a displayed image. Commercial approvals remain zero. The split peas, amla candy, khoya and mangodi examples were held for visual ambiguity.
+
+Rule #52 now reports missing rental inspection fields in Hindi, focuses the field and sends no incomplete checklist. The operator's valid handover still waits for the buyer to confirm separately. The return inspection submits only its own phase and note. The merged source suite passed 16 desktop/mobile Chromium checks covering the catalogue, prereview homepage, repair revision consent, rental inspections and booking replacement. The native City hosted actor binding, M6 provider trace and real-device/field evidence remain open. Keep PR #47 draft and `production_ready=false`.
+
 ### Catalogue source verification and repair consent
 
 The catalogue and image manifest have 23 more source-backed Hindi product descriptions, all checked on the exact detail routes in desktop and mobile Chromium. The catalogue has 652 source-backed descriptions, 542 pending research and two pending review. The five newly displayed examples bring staging coverage to 61 photos and 200 disclosed AI examples. Another 935 products await an image. Commercial approvals remain zero.
