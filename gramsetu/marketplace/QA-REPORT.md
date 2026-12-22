@@ -1,3 +1,9 @@
+## Rule #54 private verified pickup ratings
+
+The [disposable migration](db/proposed/0119_verified_pickup_ratings.sql) accepts separate private scores for a purchased order line and its completed pickup site. The owner-scoped write checks the synthetic order route, consumed stock, recorded handover and captured sandbox payment. It records optional text only after explicit confirmation. Identical submissions return the original reference. Changed submissions cannot overwrite the recorded score or text.
+
+The PostgreSQL stock suite exercises the normal City franchise and Gaon Saathi goods handovers. In each direction it rejects pre-handover ratings, denies other roles and direct table reads, accepts a one-star product score and separate five-star pickup score, and verifies exact replay and no payment, stock or outbox writes. The Gaon Saathi return leaves both scores present. Customer screens, voice transcription and confirmation, moderation and food-safety support escalation remain open. The migration has no hosted deployment or public rating projection.
+
 ## Managed City pilot preflight
 
 Protected deployment `dpl_94PzqdkRQd5cP5Mi32MrzkJAqfUf` built `a244d37e11a47c52b8cb0bb001a11aedc21acdfe` for the exact pilot hostname. The independently built 21-file City package passed Chromium smoke with mocked network data for catalogue, existing-account login only, and the guest staff-route gate. The real, isolated hosted API returned the three listed packs to anonymous clients and rejected a direct email signup from the exact trusted origin with HTTP 400 `EMAIL_PASSWORD_SIGN_UP_DISABLED`. The identity count stayed at 12 synthetic accounts. The hosted order, payment, customer and registration tables denied both unauthenticated and anonymous-token reads. A separate signed-in buyer was denied seller and counter work lookups. There were no pilot orders or payments at preflight.
