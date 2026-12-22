@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 629,
-    "description_research_pending_count": 565,
+    "source_backed_description_count": 652,
+    "description_research_pending_count": 542,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 160,
+    "description_evidence_url_count": 170,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -6521,8 +6521,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "सीताफल मिठाई आधार",
-      "description_hi": "“सीताफल मिठाई आधार” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "राष्ट्रीय खाद्य प्रौद्योगिकी संस्थान के प्रशिक्षण दस्तावेज़ में सीताफल के गूदे और उससे बने आइसक्रीम जैसे खाद्य रूपों का उल्लेख है। तय मिठाई आधार का गूदा, मिश्रण और उपयोग लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Custard apple value-added products and pulp. The cited wording is “Custard Apple Pulp/ Puree” and “ice cream, squash, and toffee”.",
+          "source_url": "https://niftem-t.ac.in/pmfme/cartscurmet.pdf",
+          "source_title": "NIFTEM-T — Custard Apple Processing training material, Custard apple value-added products and pulp",
+          "evidence_type": "OFFICIAL_EDUCATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0160",
@@ -14951,8 +14960,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "दूध पाक",
-      "description_hi": "“दूध पाक” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "दूध पाक की प्रकाशित रेसिपी में दूध और चावल वाली मिठाई का उदाहरण है। तय मिठाई में दूध, चावल, मेवा या अन्य सजावट की जानकारी अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Doodh Pak recipe, main ingredients. The cited wording is “Doodh Pak Rice kheer garnished with charoli, almonds and pistachios” and “Main Ingredients Milk, Basmati Rice”.",
+          "source_url": "https://www.sanjeevkapoor.com/Recipe/Doodh-Pak-Sanjeev-Kapoor-Kitchen-FoodFood.html",
+          "source_title": "Sanjeev Kapoor — Doodh Pak, Doodh Pak recipe, main ingredients",
+          "evidence_type": "ESTABLISHED_CULINARY_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-079",
@@ -15056,8 +15074,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "छेना पायस",
-      "description_hi": "“छेना पायस” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "प्रकाशित रेसिपी छेना पायस को छेना और दूध वाली मिठाई बताती है। तय पायस में दूध, छेना और मिठास की सामग्री देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Chanar Payesh recipe, introduction. The cited wording is “Chanar Payesh is a Bengali milk pudding made with chenna”.",
+          "source_url": "https://www.milkmaid.in/recipes/chanar-payesh",
+          "source_title": "Milkmaid recipe documentation — Chanar Payesh, Chanar Payesh recipe, introduction",
+          "evidence_type": "ESTABLISHED_CULINARY_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-082",
@@ -16414,8 +16441,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर दीया",
-      "description_hi": "“गोबर दीया” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पत्र सूचना कार्यालय के उत्सव शिल्प विवरण में गोबर से बने दीयों का उदाहरण है। तय दीये का आकार, माप और सतह अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Illustrative craft products. The cited wording is “Cow dung based Diyas, Candles”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1663766&reg=48&lang=2",
+          "source_title": "Press Information Bureau — Kamdhenu Deepawali campaign, decorative product examples, Illustrative craft products",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-02-012",
@@ -16849,8 +16885,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर गणेश प्रतिमा",
-      "description_hi": "“गोबर गणेश प्रतिमा” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पत्र सूचना कार्यालय गोबर आधारित उत्सव शिल्प में गणेश की आकृति का उदाहरण देता है। तय प्रतिमा की सामग्री, आकार और रूप कारीगर से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Illustrative craft products. The cited wording is “Cow dung based Diyas” and “Idols of Lord Ganesha and Goddess Lakshmi”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1663766&reg=48&lang=2",
+          "source_title": "Press Information Bureau — Kamdhenu Deepawali campaign, decorative product examples, Illustrative craft products",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-02-027",
@@ -16878,8 +16923,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर लक्ष्मी प्रतिमा",
-      "description_hi": "“गोबर लक्ष्मी प्रतिमा” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पत्र सूचना कार्यालय गोबर आधारित उत्सव शिल्प में लक्ष्मी की प्रतिमा का उदाहरण देता है। तय प्रतिमा का माप, रंग और सामग्री अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Illustrative craft products. The cited wording is “Cow dung based Diyas” and “Idols of Lord Ganesha and Goddess Lakshmi”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1663766&reg=48&lang=2",
+          "source_title": "Press Information Bureau — Kamdhenu Deepawali campaign, decorative product examples, Illustrative craft products",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-02-028",
@@ -17313,8 +17367,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर वॉल पैनल",
-      "description_hi": "“गोबर वॉल पैनल” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "शिल्प निर्माता के दस्तावेज़ में गोबर से बनी दीवार सजावट का उदाहरण है। यह सजावटी दीवार पैनल का संदर्भ है। तय पैनल की बनावट, वजन और लगाने की जगह देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Decorative wall-piece examples. The cited wording is “wall décor pieces are made using natural cow dung”.",
+          "source_url": "https://www.tribechatariindia.com/latest-update/cow-dung-wall-decor-from-madhya-pradesh/78",
+          "source_title": "Tribe Chatari craft catalogue — Cow dung wall décor, Decorative wall-piece examples",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-02-043",
@@ -17922,8 +17985,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर फोटो फ्रेम",
-      "description_hi": "“गोबर फोटो फ्रेम” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "निर्माता के उत्पाद दस्तावेज़ में गोबर आधारित फ़ोटो फ्रेम का उदाहरण है। तय फ्रेम में फ़ोटो की माप, फ्रेम की सामग्री और रखने या टाँगने का तरीका देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Decorative photo-frame example. The cited wording is “PHOTO FRAME MADE FROM COW DUNG / GOBAR”.",
+          "source_url": "https://swadeshimandir.net/products/PHOTO-FRAME-MADE-FROM-COW-DUNG-GOBAR-p223258406",
+          "source_title": "Swadeshi Mandir product documentation — Cow dung photo frame, Decorative photo-frame example",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-02-064",
@@ -18067,8 +18139,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर वॉल हैंगिंग",
-      "description_hi": "“गोबर वॉल हैंगिंग” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "गोबर आधारित दीवार सजावट का उदाहरण प्रकाशित शिल्प विवरण में मिलता है। तय लटकन में आकृति, माप और टाँगने का तरीका कारीगर से पूछें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Decorative wall-piece examples. The cited wording is “wall décor pieces are made using natural cow dung”.",
+          "source_url": "https://www.tribechatariindia.com/latest-update/cow-dung-wall-decor-from-madhya-pradesh/78",
+          "source_title": "Tribe Chatari craft catalogue — Cow dung wall décor, Decorative wall-piece examples",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-02-069",
@@ -18096,8 +18177,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर सजावटी मूर्ति",
-      "description_hi": "“गोबर सजावटी मूर्ति” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पत्र सूचना कार्यालय के उत्सव शिल्प विवरण में गोबर आधारित सजावटी प्रतिमाएँ दर्ज हैं। तय मूर्ति की आकृति, आकार और सतह देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Illustrative craft products. The cited wording is “Cow dung based Diyas” and “Idols of Lord Ganesha and Goddess Lakshmi”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1663766&reg=48&lang=2",
+          "source_title": "Press Information Bureau — Kamdhenu Deepawali campaign, decorative product examples, Illustrative craft products",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-02-070",
@@ -18154,8 +18244,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर राखी",
-      "description_hi": "“गोबर राखी” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "प्रकाशित शिल्प रिपोर्ट में गोबर आधारित राखी का उदाहरण है। तय राखी के सजावटी हिस्से, धागे और माप की जानकारी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Reported household craft example. The cited wording is “Cow dung rakhis”.",
+          "source_url": "https://timesofindia.indiatimes.com/city/raipur/cow-dung-rakhis-a-popular-choice-this-raksha-bandhan/articleshow/102817976.cms",
+          "source_title": "Times of India — Cow dung rakhi craft in a named workshop, Reported household craft example",
+          "evidence_type": "ESTABLISHED_REPORTING_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-02-072",
@@ -18183,8 +18282,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर शुभ लाभ सेट",
-      "description_hi": "“गोबर शुभ लाभ सेट” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पत्र सूचना कार्यालय के उत्सव शिल्प विवरण में गोबर आधारित शुभ-लाभ सजावट का उदाहरण है। तय सेट में आकृतियाँ, माप और लगाने का तरीका देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Illustrative craft products. The cited wording is “Cow dung based Diyas, Candles, Dhoop, Agarbatti, Shubh-Labh”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1663766&reg=48&lang=2",
+          "source_title": "Press Information Bureau — Kamdhenu Deepawali campaign, decorative product examples, Illustrative craft products",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-02-073",
@@ -18270,8 +18378,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर गिफ्ट बॉक्स",
-      "description_hi": "“गोबर गिफ्ट बॉक्स” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "एक निर्माता के दस्तावेज़ में गोबर आधारित कागज़ चढ़े उपहार डिब्बे का उदाहरण है। तय डिब्बे में आधार और आवरण की सामग्री, माप और बंद का रूप देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Gift box construction. The cited wording is “Hard board construction with Cow Dung paper over wrap”.",
+          "source_url": "https://gaukriti.com/products/small-gift-box",
+          "source_title": "Gaukriti product documentation — Gift box with cow dung paper, Gift box construction",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-02-076",
@@ -18328,8 +18445,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर हैंडमेड पेपर",
-      "description_hi": "“गोबर हैंडमेड पेपर” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "कारीगर की उत्पाद सूची में गोबर आधारित हस्तनिर्मित कागज़ का उदाहरण है। तय शीट का माप, मोटाई और सतह अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Paper product family. The cited wording is “Inventing Cowdung Paper” and “made from recycled cow dung paper”.",
+          "source_url": "https://gaukriti.com/",
+          "source_title": "Gaukriti maker catalogue — Cow dung paper, Paper product family",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-02-078",
@@ -28217,8 +28343,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोमय सजावटी दीवार पैनल",
-      "description_hi": "“गोमय सजावटी दीवार पैनल” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "शिल्प निर्माता के दस्तावेज़ में गोबर से बनी दीवार सजावट का उदाहरण है। यह सजावटी दीवार पैनल का संदर्भ है। तय पैनल की बनावट, वजन और लगाने की जगह देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Decorative wall-piece examples. The cited wording is “wall décor pieces are made using natural cow dung”.",
+          "source_url": "https://www.tribechatariindia.com/latest-update/cow-dung-wall-decor-from-madhya-pradesh/78",
+          "source_title": "Tribe Chatari craft catalogue — Cow dung wall décor, Decorative wall-piece examples",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-06-002",
@@ -28275,8 +28410,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोमय फोटो फ्रेम",
-      "description_hi": "“गोमय फोटो फ्रेम” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "निर्माता के उत्पाद दस्तावेज़ में गोबर आधारित फ़ोटो फ्रेम का उदाहरण है। तय फ्रेम में फ़ोटो की माप, फ्रेम की सामग्री और रखने या टाँगने का तरीका देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Decorative photo-frame example. The cited wording is “PHOTO FRAME MADE FROM COW DUNG / GOBAR”.",
+          "source_url": "https://swadeshimandir.net/products/PHOTO-FRAME-MADE-FROM-COW-DUNG-GOBAR-p223258406",
+          "source_title": "Swadeshi Mandir product documentation — Cow dung photo frame, Decorative photo-frame example",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-06-004",
@@ -28594,8 +28738,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोमय उपहार बॉक्स",
-      "description_hi": "“गोमय उपहार बॉक्स” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "एक निर्माता के दस्तावेज़ में गोबर आधारित कागज़ चढ़े उपहार डिब्बे का उदाहरण है। तय डिब्बे में आधार और आवरण की सामग्री, माप और बंद का रूप देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Gift box construction. The cited wording is “Hard board construction with Cow Dung paper over wrap”.",
+          "source_url": "https://gaukriti.com/products/small-gift-box",
+          "source_title": "Gaukriti product documentation — Gift box with cow dung paper, Gift box construction",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-06-015",
@@ -28623,8 +28776,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोमय वॉल हैंगिंग",
-      "description_hi": "“गोमय वॉल हैंगिंग” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "गोबर आधारित दीवार सजावट का उदाहरण प्रकाशित शिल्प विवरण में मिलता है। तय लटकन में आकृति, माप और टाँगने का तरीका कारीगर से पूछें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Decorative wall-piece examples. The cited wording is “wall décor pieces are made using natural cow dung”.",
+          "source_url": "https://www.tribechatariindia.com/latest-update/cow-dung-wall-decor-from-madhya-pradesh/78",
+          "source_title": "Tribe Chatari craft catalogue — Cow dung wall décor, Decorative wall-piece examples",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-06-016",
@@ -28652,8 +28814,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोमय सजावटी मूर्ति",
-      "description_hi": "“गोमय सजावटी मूर्ति” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पत्र सूचना कार्यालय के उत्सव शिल्प विवरण में गोबर आधारित सजावटी प्रतिमाएँ दर्ज हैं। तय मूर्ति की आकृति, आकार और सतह देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Illustrative craft products. The cited wording is “Cow dung based Diyas” and “Idols of Lord Ganesha and Goddess Lakshmi”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1663766&reg=48&lang=2",
+          "source_title": "Press Information Bureau — Kamdhenu Deepawali campaign, decorative product examples, Illustrative craft products",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-06-017",
@@ -28826,8 +28997,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोमय गिफ्ट पैकेजिंग बॉक्स",
-      "description_hi": "“गोमय गिफ्ट पैकेजिंग बॉक्स” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "एक निर्माता के दस्तावेज़ में गोबर आधारित कागज़ चढ़े उपहार डिब्बे का उदाहरण है। तय डिब्बे में आधार और आवरण की सामग्री, माप और बंद का रूप देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Gift box construction. The cited wording is “Hard board construction with Cow Dung paper over wrap”.",
+          "source_url": "https://gaukriti.com/products/small-gift-box",
+          "source_title": "Gaukriti product documentation — Gift box with cow dung paper, Gift box construction",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-06-023",
@@ -34291,8 +34471,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मूंग बड़ी / मंगोड़ी",
-      "description_hi": "“मूंग बड़ी / मंगोड़ी” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मूंग दाल मंगोड़ी की प्रकाशित रेसिपी में दाल की छोटी गोल बड़ियों का उदाहरण है। तय बड़ी में दाल, दानों का आकार और पकाने की जानकारी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Moong Dal Mangodi recipe, form. The cited wording is “small moong dal vadis” and “Make vadis on the plate giving the shape of small balls”.",
+          "source_url": "https://nishamadhulika.com/en/2297-moong_dal_mangodi_recipe.html",
+          "source_title": "Nisha Madhulika — Moong Dal Mangodi, Moong Dal Mangodi recipe, form",
+          "evidence_type": "ESTABLISHED_CULINARY_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0035",
@@ -36070,8 +36259,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर दीये",
-      "description_hi": "“गोबर दीये” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पत्र सूचना कार्यालय के उत्सव शिल्प विवरण में गोबर से बने दीयों का उदाहरण है। तय दीये का आकार, माप और सतह अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Illustrative craft products. The cited wording is “Cow dung based Diyas, Candles”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1663766&reg=48&lang=2",
+          "source_title": "Press Information Bureau — Kamdhenu Deepawali campaign, decorative product examples, Illustrative craft products",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0092",
@@ -36099,8 +36297,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर गणेश / सजावटी मूर्तियाँ",
-      "description_hi": "“गोबर गणेश / सजावटी मूर्तियाँ” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पत्र सूचना कार्यालय गोबर आधारित उत्सव शिल्प में गणेश की आकृति का उदाहरण देता है। तय प्रतिमा की सामग्री, आकार और रूप कारीगर से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Illustrative craft products. The cited wording is “Cow dung based Diyas” and “Idols of Lord Ganesha and Goddess Lakshmi”.",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1663766&reg=48&lang=2",
+          "source_title": "Press Information Bureau — Kamdhenu Deepawali campaign, decorative product examples, Illustrative craft products",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0093",

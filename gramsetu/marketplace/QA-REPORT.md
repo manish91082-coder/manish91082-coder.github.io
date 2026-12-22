@@ -1,3 +1,7 @@
+## Twenty-three additional catalogue descriptions
+
+Both catalogue files agree on the same 23 updated entries. Chromium at 1365 px and 390 px opened every exact SKU detail page and checked the visible source links. The sources support the documented decorative craft and food product forms. Actual makers, origins, ingredients and commercial claims require separate evidence.
+
 ## Five additional disclosed catalogue examples
 
 Chromium at 1365 px and 390 px decoded the 720 × 540 WebP and displayed the AI disclosure on each product detail route for OPP-0013, OPP-0028, OPP-0042, OPP-0043 and OPP-0058. Visual review and multipass Hindi and English OCR found no visible wording, branding or watermark. The yellow pulse illustration was held because split field peas could not be distinguished reliably from other yellow pulses. Actual product photography and commercial rights require separate evidence.
