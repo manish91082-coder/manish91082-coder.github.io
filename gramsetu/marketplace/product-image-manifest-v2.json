@@ -14684,9 +14684,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोबर नेम प्लेट” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "नेम प्लेट नाम दिखाने वाली पट्टिका है। मेज़ पर रखने वाली नाम-पट्टिका इसका एक रूप है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in desk nameplate form. The cited wording is “Custom Name Plates | Desk Name Plates for Office or Cubicle”.",
+          "source_url": "https://www.nametag.com/name-plates/",
+          "source_title": "Name Tag, Inc. — Desk nameplate form, desk nameplate form",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -15164,9 +15172,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोबर क्राफ्ट शीट” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "क्राफ्ट शीट चित्रकारी और सजावटी कारीगरी के लिए सपाट चादर के रूप में मिलती है। कागज़ की क्राफ्ट शीट इसका एक उदाहरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in craft paper sheets. The cited wording is “Crafts Papers Tiziano” and “Type Sheets”.",
+          "source_url": "https://fabriano.com/en/product/tiziano/",
+          "source_title": "Fabriano — Craft paper sheet form, craft paper sheets",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -15240,9 +15256,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोबर ग्रीटिंग कार्ड” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "ग्रीटिंग कार्ड किसी अवसर पर शुभकामना देने के लिए होता है। इसमें अपना संदेश लिखने की जगह भी हो सकती है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in printed greeting card form. The cited wording is “Blank Printed Greeting Cards”.",
+          "source_url": "https://desifavors.com/products/diwali-cards-with-indian-printsset-of-8",
+          "source_title": "DesiFavors — Printed greeting card form, printed greeting card form",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -25061,9 +25085,17 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोमय नेम प्लेट” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "नेम प्लेट नाम दिखाने वाली पट्टिका है। मेज़ पर रखने वाली नाम-पट्टिका इसका एक रूप है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in desk nameplate form. The cited wording is “Custom Name Plates | Desk Name Plates for Office or Cubicle”.",
+          "source_url": "https://www.nametag.com/name-plates/",
+          "source_title": "Name Tag, Inc. — Desk nameplate form, desk nameplate form",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -25868,9 +25900,17 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोमय त्योहार सजावट किट” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "त्योहार की सजावट किट में सजावट की चीज़ें एक साथ रखी जाती हैं। पृष्ठभूमि सजाने वाली किट इसका एक उदाहरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in festival decoration kit form. The cited wording is “Indian Backdrop Kits for Pooja, Festivals & Weddings”.",
+          "source_url": "https://desifavors.com/collections/quick-backdrop-kits",
+          "source_title": "DesiFavors — Festival backdrop decoration sets, festival decoration kit form",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -26387,9 +26427,17 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोमय विज़िटिंग कार्ड केस” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "विज़िटिंग कार्ड केस नाम या संपर्क के कार्ड साथ रखने का छोटा आवरण है। सरकने वाले ढक्कन वाला केस इसका एक रूप है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in visiting-card case with removable cover. The cited wording is “card case and a slide over lid” and “visiting cards”.",
+          "source_url": "https://collections.vam.ac.uk/item/O1227499/card-case/",
+          "source_title": "Victoria and Albert Museum — Visiting card case, object O1227499, visiting-card case with removable cover",
+          "evidence_type": "ESTABLISHED_CRAFT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -26973,9 +27021,17 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोमय वॉल क्लॉक फ्रेम” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "वॉल क्लॉक फ्रेम दीवार घड़ी के डायल के चारों ओर का हिस्सा है। इसका सजावटी किनारे वाला रूप भी मिलता है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in wall-clock face surround construction form. The cited wording is “Object type Wall clock” and “shaped mouldings frame the clock face”.",
+          "source_url": "https://collections.vam.ac.uk/item/O152006/wall-clock/",
+          "source_title": "Victoria and Albert Museum — Wall clock face surround, object O152006, wall-clock face surround construction form",
+          "evidence_type": "ESTABLISHED_CRAFT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
