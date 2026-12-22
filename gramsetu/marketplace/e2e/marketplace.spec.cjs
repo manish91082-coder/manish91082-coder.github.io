@@ -6891,6 +6891,47 @@ test("local Gaon Saathi fixture separates operator preparation from customer con
   await expect(fixture).toHaveCount(0);
 });
 
+test("Support requires explicit review and verifies the repair resolution read-back", async ({page,baseURL}) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL),"Synthetic Support is loopback-only");
+  const ticket = "10000000-0000-4000-8000-000000000105";
+  const assignee = "synthetic-support";
+  let state = "IN_PROGRESS";
+  const writes = [];
+  await page.route("**/__support_triage_fixture__/*",route=>{
+    const rpc = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (rpc === "session") return route.fulfill({json:{user_id:assignee,role:"SUPPORT"}});
+    if (rpc === "support_triage_queue") return route.fulfill({json:[{ticket_id:ticket,ticket_status:state,
+      revision:state==="IN_PROGRESS" ? 3 : 4,priority:"NORMAL",assigned_to:assignee}]});
+    expect(rpc).toBe("record_support_triage_action");
+    const args = route.request().postDataJSON();
+    expect(args).toEqual({p_event_id:args.p_event_id,p_ticket_id:ticket,p_expected_revision:3,
+      p_action:"RESOLVE",p_assignee_id:null,p_priority:null});
+    writes.push(args);
+    return route.fulfill({json:{event_id:args.p_event_id,support_ticket_id:ticket,actor_user_id:assignee,
+      expected_revision:3,action:"RESOLVE",previous_status:"IN_PROGRESS",next_status:"RESOLVED"}});
+  });
+  await page.goto("./?gs_support_triage=fixture#/workspace/ops/orders",{waitUntil:"networkidle"});
+  const host = page.locator("[data-gs-support-triage-fixture]");
+  const card = host.locator(`[data-ticket-id="${ticket}"]`);
+  const resolve = card.getByRole("button",{name:"समाधान दर्ज करें"});
+  const status = host.locator("[data-gs-support-status]");
+  await resolve.press("Enter");
+  expect(writes).toHaveLength(0);
+  const confirmation = card.getByLabel("मैंने मूल शिकायत का समाधान जाँच लिया है।");
+  await expect(confirmation).not.toBeChecked({timeout:1600});
+  await confirmation.check();
+  await resolve.press("Enter");
+  await expect(status).toContainText("समाधान की पुष्टि बाकी है");
+  await expect(resolve).toHaveCount(0);
+  expect(writes).toHaveLength(1);
+  state = "RESOLVED";
+  await host.getByRole("button",{name:"कतार फिर लोड करें"}).press("Enter");
+  await expect(card).toContainText("समाधान दर्ज");
+  await expect(resolve).toHaveCount(0);
+  await expect(card.getByRole("button",{name:"टिकट बंद करें"})).toBeVisible();
+  expect(writes).toHaveLength(1);
+});
+
 test("local Hindi support triage handles scoped claims, retries and a stale queue", async ({ page }) => {
   const agent = { user_id: "support-agent", role: "SUPPORT" };
   const requester = { user_id: "customer-account", role: "CUSTOMER" };
@@ -6927,6 +6968,7 @@ test("local Hindi support triage handles scoped claims, retries and a stale queu
     if (name !== "record_support_triage_action" || args.p_ticket_id !== ticket.ticket_id) return fail(403);
 
     actions.push(args);
+    const previous = ticket.ticket_status;
     if (args.p_expected_revision !== ticket.revision) return fail(409);
     if (args.p_action === "ASSIGN") {
       expect(args.p_assignee_id).toBe(agent.user_id);
@@ -6952,7 +6994,8 @@ test("local Hindi support triage handles scoped claims, retries and a stale queu
       return fail(403);
     }
     ticket.revision += 1;
-    return json({ event_id: args.p_event_id, next_status: ticket.ticket_status });
+    return json({event_id:args.p_event_id,support_ticket_id:ticket.ticket_id,expected_revision:args.p_expected_revision,
+      actor_user_id:agent.user_id,action:args.p_action,previous_status:previous,next_status:ticket.ticket_status});
   });
 
   await page.goto("./?gs_support_triage=fixture#/workspace/ops/orders");
@@ -6997,7 +7040,9 @@ test("local Hindi support triage handles scoped claims, retries and a stale queu
 
   account = agent;
   await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await row.getByLabel("मैंने मूल शिकायत का समाधान जाँच लिया है।").check();
   await row.getByRole("button", { name: "समाधान दर्ज करें" }).click();
+  await expect(status).toContainText("टिकट का समाधान दर्ज हुआ");
   await expect(row.getByText(/समाधान दर्ज.*आपके पास/)).toBeVisible();
   await row.getByRole("button", { name: "टिकट बंद करें" }).click();
   await expect(panel.getByText("इस खाते के लिए कोई सक्रिय टिकट नहीं है।")).toBeVisible();

@@ -73,25 +73,7 @@ async function verifyRepairSupport(context) {
   assert.ok(ticket);
   await expect(newTicket).toBeHidden();
 
-  const staff = await context.newPage();
-  await staff.route("**/*",async route => {
-    const url = new URL(route.request().url());
-    if (url.origin !== base.origin) return route.abort();
-    const prefix = base.pathname + "__support_triage_fixture__/";
-    if (!url.pathname.startsWith(prefix)) return route.continue();
-    const name = url.pathname.slice(prefix.length);
-    if (name === "session") return route.fulfill({json:{user_id:fixture.agent.id,role:"SUPPORT"}});
-    const args = route.request().postDataJSON();
-    assert.ok(["support_triage_queue","record_support_triage_action","read_assigned_gaon_saathi_repair_issue"].includes(name));
-    if (name !== "support_triage_queue") assert.equal(args.p_ticket_id,ticket);
-    const response = await fetch(new URL("rpc/" + name,gateway),{
-      method:"POST",headers:{"Content-Profile":"marketplace","Content-Type":"application/json",
-        Authorization:"Bearer "+fixture.agent.token},body:JSON.stringify(args),redirect:"error",signal:AbortSignal.timeout(10000)
-    });
-    return route.fulfill({status:response.status,contentType:"application/json",body:await response.text()});
-  });
-  await staff.goto(new URL("?gs_support_triage=fixture#/workspace/ops/orders",base).href);
-  const card = staff.locator("[data-gs-support-queue] article").filter({has:staff.getByRole("heading",{name:"टिकट "+ticket})});
+  const {staff,card} = await openSupport(context,ticket);
   const details = card.getByRole("button",{name:"मरम्मत की शिकायत देखें"});
   await expect(card.getByRole("button",{name:"टिकट अपने नाम लें"})).toBeVisible();
   await expect(details).toHaveCount(0);
@@ -113,12 +95,52 @@ async function verifyRepairSupport(context) {
   console.log("PASS: restored Chromium recovers a repair ticket after its response is lost, verifies assigned staff disclosure and retains the buyer ticket on reload");
 }
 
+async function openSupport(context,ticket) {
+  const staff = await context.newPage();
+  await staff.route("**/*",async route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== base.origin) return route.abort();
+    const prefix = base.pathname + "__support_triage_fixture__/";
+    if (!url.pathname.startsWith(prefix)) return route.continue();
+    const name = url.pathname.slice(prefix.length);
+    if (name === "session") return route.fulfill({json:{user_id:fixture.agent.id,role:"SUPPORT"}});
+    const args = route.request().postDataJSON();
+    assert.ok(["support_triage_queue","record_support_triage_action","read_assigned_gaon_saathi_repair_issue"].includes(name));
+    if (name !== "support_triage_queue") assert.equal(args.p_ticket_id,ticket);
+    const response = await fetch(new URL("rpc/" + name,gateway),{
+      method:"POST",headers:{"Content-Profile":"marketplace","Content-Type":"application/json",
+        Authorization:"Bearer "+fixture.agent.token},body:JSON.stringify(args),redirect:"error",signal:AbortSignal.timeout(10000)
+    });
+    return route.fulfill({status:response.status,contentType:"application/json",body:await response.text()});
+  });
+  await staff.goto(new URL("?gs_support_triage=fixture#/workspace/ops/orders",base).href);
+  const card = staff.locator("[data-gs-support-queue] article").filter({has:staff.getByRole("heading",{name:"टिकट "+ticket})});
+  return {staff,card};
+}
+
+async function verifyRepairResolution(context) {
+  const {staff,card} = await openSupport(context,fixture.ticket);
+  await card.getByRole("button",{name:"काम शुरू करें"}).press("Enter");
+  const checkbox = card.getByLabel("मैंने मूल शिकायत का समाधान जाँच लिया है।");
+  const resolve = card.getByRole("button",{name:"समाधान दर्ज करें"});
+  await resolve.press("Enter");
+  await expect(checkbox).not.toBeChecked();
+  await checkbox.check();
+  await resolve.press("Enter");
+  await expect(staff.locator("[data-gs-support-status]")).toContainText("टिकट का समाधान दर्ज हुआ");
+  await staff.reload();
+  await expect(card.getByText(/समाधान दर्ज.*आपके पास/)).toBeVisible();
+  await expect(card.getByRole("button",{name:"टिकट बंद करें"})).toBeVisible();
+  console.log("PASS: restored Chromium records an explicitly reviewed repair resolution, matches the ticket revision and reloads it");
+}
+
 async function main() {
   const executablePath = process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE;
   const browser = await chromium.launch(executablePath ? {executablePath} : {});
   try {
     const context = await browser.newContext({serviceWorkers:"block",viewport:{width:390,height:844}});
     if (fixture.phase === "support") return await verifyRepairSupport(context);
+    if (fixture.phase === "resolution") return await verifyRepairResolution(context);
     const partner = await open(context,fixture.operator,"operator","/workspace/partner/tasks");
     await partner.getByLabel("ग्राहक का मसौदा कोड").fill(fixture.request);
     await partner.getByRole("button",{name:"मरम्मत का भाव खोलें"}).press("Enter");

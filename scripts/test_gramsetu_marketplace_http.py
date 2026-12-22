@@ -770,9 +770,20 @@ def exercise_gaon_saathi_repair_quotes(db, rpc, secret, http_port, frontend):
     rpc(action,{**transfer,"p_event_id":str(uuid4()),"p_assignee_id":str(unassigned)},ops_token)
     assert rpc(read_issue,lookup,agent_token) is None
     assert rpc(read_issue,lookup,unassigned_token)["issue_summary"] == "Synthetic reported wobble"
-    for revision,change in ((2,"START"),(3,"RESOLVE"),(4,"CLOSE")):
-        rpc(action,{"p_event_id":str(uuid4()),"p_ticket_id":ticket_id,"p_expected_revision":revision,
-                    "p_action":change,"p_assignee_id":None,"p_priority":None},unassigned_token)
+    resolve_args = {"p_ticket_id":ticket_id,"p_assignee_id":None,"p_priority":None}
+    if frontend:
+        env["GRAMSETU_REPAIR_BROWSER_FIXTURE"] = json.dumps({"phase":"resolution","ticket":ticket_id,
+            "agent":{"id":str(unassigned),"token":unassigned_token}})
+        subprocess.run(["node",str(script)],env=env,check=True,timeout=90)
+    else:
+        for revision,change in ((2,"START"),(3,"RESOLVE")):
+            rpc(action,{**resolve_args,"p_event_id":str(uuid4()),"p_expected_revision":revision,"p_action":change},
+                unassigned_token)
+    assert rpc(read_ticket,support_args,other_token) == {"ticket_id":ticket_id,"status":"RESOLVED"}
+    assert db.execute("""SELECT action FROM marketplace.support_ticket_triage_events
+        WHERE support_ticket_id=%s AND expected_revision IN (2,3) ORDER BY expected_revision""",(ticket_id,)).fetchall() == [
+        ("START",),("RESOLVE",)]
+    rpc(action,{**resolve_args,"p_event_id":str(uuid4()),"p_expected_revision":4,"p_action":"CLOSE"},unassigned_token)
     assert rpc(read_issue,lookup,unassigned_token) is None
     assert rpc(read_ticket,support_args,other_token) == {"ticket_id":ticket_id,"status":"CLOSED"}
 

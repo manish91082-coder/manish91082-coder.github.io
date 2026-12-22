@@ -8,6 +8,7 @@ const statuses = {
   WAITING_CUSTOMER: "ग्राहक के उत्तर की प्रतीक्षा", RESOLVED: "समाधान दर्ज"
 };
 const supportAccessDenied = error => [401,403].includes(error.status) || ["28000","42501"].includes(error.code);
+const resolutionUnconfirmed = "समाधान की पुष्टि बाकी है। मौजूदा स्थिति देखने के लिए कतार फिर लोड करें।";
 const transitions = {
   ASSIGNED: [["START", "काम शुरू करें"]],
   IN_PROGRESS: [["WAIT_CUSTOMER", "ग्राहक के उत्तर की प्रतीक्षा दर्ज करें"], ["RESOLVE", "समाधान दर्ज करें"]],
@@ -382,7 +383,20 @@ export function mountSupportTriageFixture(host) {
       addRepairIssueDetails(article, actions, ticket);
     }
     if (canManage) {
-      for (const [action, label] of transitions[ticket.ticket_status] || []) actionButton(action, label);
+      for (const [action, label] of transitions[ticket.ticket_status] || []) {
+        if (action === "RESOLVE") {
+          const form = document.createElement("form");
+          form.innerHTML = `<label><input type="checkbox" name="reviewed" required> मैंने मूल शिकायत का समाधान जाँच लिया है।</label>
+            <button class="gs-action" type="submit">समाधान दर्ज करें</button>`;
+          form.addEventListener("submit",event => {
+            event.preventDefault();
+            if (form.elements.reviewed.checked) changeTicket(ticket,action,null);
+          });
+          actions.append(form);
+        } else {
+          actionButton(action,label);
+        }
+      }
     }
     return article;
   }
@@ -402,6 +416,7 @@ export function mountSupportTriageFixture(host) {
       empty.textContent = "इस खाते के लिए कोई सक्रिय टिकट नहीं है।";
       queue.append(empty);
     }
+    return tickets;
   }
 
   async function run(task, focusResult = false) {
@@ -436,24 +451,50 @@ export function mountSupportTriageFixture(host) {
       if (retry?.key !== key) {
         retry = { key, id: crypto.randomUUID(), ticket: ticket.ticket_id, revision: ticket.revision };
       }
+      const resolving = action === "RESOLVE";
+      const eventId = retry.id;
+      let receipt;
       try {
-        await rpc("record_support_triage_action", {
-          p_event_id: retry.id, p_ticket_id: ticket.ticket_id, p_expected_revision: ticket.revision,
+        receipt = await rpc("record_support_triage_action", {
+          p_event_id: eventId, p_ticket_id: ticket.ticket_id, p_expected_revision: ticket.revision,
           p_action: action, p_assignee_id: action === "ASSIGN" ? account.user_id : null, p_priority: priority
         });
       } catch (error) {
-        if (error.status !== 409 && error.code !== "55000") throw error;
+        if (error.status !== 409 && error.code !== "55000") {
+          if (!resolving || supportAccessDenied(error)) throw error;
+          queue.replaceChildren();
+          return resolutionUnconfirmed;
+        }
         retry = null;
         queue.replaceChildren();
         await loadQueue();
         return "टिकट बदल चुका है। नई स्थिति देखकर कार्रवाई चुनें।";
       }
 
+      if (!host.isConnected) return "";
+      if (resolving && (receipt?.event_id !== eventId || receipt.support_ticket_id !== ticket.ticket_id ||
+          receipt.expected_revision !== ticket.revision || receipt.actor_user_id !== account.user_id ||
+          receipt.action !== "RESOLVE" || receipt.previous_status !== ticket.ticket_status || receipt.next_status !== "RESOLVED")) {
+        queue.replaceChildren();
+        return resolutionUnconfirmed;
+      }
       retry = null;
       try {
-        await loadQueue();
-      } catch {
+        const tickets = await loadQueue();
+        if (resolving) {
+          const updated = tickets?.find(row => row.ticket_id === ticket.ticket_id);
+          if (updated?.ticket_status === "RESOLVED" && updated.revision === ticket.revision+1) {
+            return "टिकट का समाधान दर्ज हुआ।";
+          }
+          queue.replaceChildren();
+          return resolutionUnconfirmed;
+        }
+      } catch (error) {
         queue.replaceChildren();
+        if (resolving) {
+          if (supportAccessDenied(error)) throw error;
+          return resolutionUnconfirmed;
+        }
         return "कार्रवाई दर्ज हो गई। नई स्थिति के लिए कतार फिर लोड करें।";
       }
       return "टिकट की स्थिति सहेजी गई।";

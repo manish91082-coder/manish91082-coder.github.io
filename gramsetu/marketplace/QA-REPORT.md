@@ -602,6 +602,10 @@ Rule #103 now distinguishes complaint ticket intake from a live conversation on 
 
 Rule #104 has a focused local staff privacy check in the existing Support queue. The assigned agent can show and hide a repair note by keyboard. Opening another repair note, pressing Escape on its disclosure, or refreshing the queue clears the previous visible note. Desktop and mobile Chromium verify that a late reply for a dismissed note cannot reopen it. The restored browser verifies the assigned agent can dismiss and reopen the same private note while the unassigned state has no detail control. The public catalogue and public reporting are unchanged.
 
+#### Review and read-back for a complaint resolution
+
+For rule #105 the assigned Support agent confirms review of the original complaint’s solution before changing the ticket status. The screen verifies the recorded action for the same actor, ticket and revision, then checks the updated queue before showing confirmation. Both Chromium widths reproduce the original one-click action and exercise an acknowledged update whose queue read still shows the prior revision. The restored browser verifies a repair ticket’s single resolution event and the buyer’s read-back. This covers the status workflow. Corrective fulfilment, refunds, rework and field policy remain open.
+
 On preceding commit `196f919a7a17b3755cefdd6ee311e43753ce6627`, [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50644861090) passed 312 Chromium and six WebKit checks. [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50644861063) and [Image Normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50644861164) passed, and the [exact Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/E1HTSjtQHAZ4EQFsqT5tir49X1rL) was READY.
 
 ### City seller Orders by next action
