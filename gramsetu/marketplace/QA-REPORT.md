@@ -1,3 +1,7 @@
+## Ten additional materials and craft references
+
+Both catalogue files agree on ten newly sourced descriptions. Chromium at 1365 px and 390 px opened the exact SKU pages and verified every visible source link. The sources support product-family definitions such as moulded pot and tray forms, physical log forms and carved utility or decorative objects. Actual item performance, maker and regional assignment need independent evidence.
+
 ## Eight reviewed food reference examples
 
 OPP-0066, OPP-0067, OPP-0069, OPP-0071, OPP-0076, OPP-0078, OPP-0079 and OPP-0083 passed visual review and multipass Hindi and English OCR. Chromium at 1365 px and 390 px decoded the exact SKU images and verified their AI disclosure. The onion-flake illustration was held for uncertain form. Actual seller, ingredients and reuse rights still require separate proof.
