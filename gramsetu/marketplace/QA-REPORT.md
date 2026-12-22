@@ -1,3 +1,7 @@
+## Seven more pantry examples
+
+FRD-025, FRD-064, MP-0095, OPP-0053, OPP-0056, FRD-044 and FRD-045 passed visual review, Hindi and English OCR, exact SKU decoding and AI disclosure on both Chromium widths. The chironji example remains held because the size and shape resembled another nut. Split-moong original-photo evidence remains separate. Actual grade, ingredients, seller and reuse rights require independent evidence.
+
 ## Nine reviewed pantry form illustrations
 
 FRD-009, FRD-011, FRD-014, FRD-017, OPP-0038, OPP-0068, FRD-042, FRD-046 and FRD-047 passed visual review, Hindi and English OCR, and decoding and AI disclosure on the exact SKU pages in desktop and mobile Chromium. The images illustrate the named product forms. Pack contents, grade, supplier and reuse rights require separate evidence.
