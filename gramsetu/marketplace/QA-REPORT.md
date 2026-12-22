@@ -2710,3 +2710,7 @@ Seven individually assigned illustrations at 720×540 passed full panel visual c
 Nine separately assigned images show craft and household product forms, including oil-lamp decoration, craft gifts and a wardrobe sachet. Visual review, two-scale English and Hindi OCR and exact SKU decoding at 390 and 1365 CSS pixels passed. The AI disclosure remains next to the image in the app. These form references do not establish the seller, pack contents, price, stock, material or commercial rights.
 
 The separately sourced `OPP-0024` moth-bean original matches the declared Commons source checksum, but its 400×312 frame failed the existing minimum source resolution gate. No resized surrogate or other SKU is substituted. A local returning-browser rehearsal with content-based ETags tested upgrade and rollback from the preceding release, on 390 and 1365 CSS-pixel Chromium widths. The old cache and its original reference reappeared offline after rollback.
+
+### Garden and craft reference batch
+
+Seven independently assigned AI form illustrations passed visual review, exact SKU browser decoding and two-scale Hindi/English OCR. The incense powder illustration stays pending because the visible form could be confused with another ground product. The generated puja plate stays pending because its visible metallic finish could misrepresent the specific product form. The three added form descriptions use primary evidence and make no seller, availability, composition or certification promises.
