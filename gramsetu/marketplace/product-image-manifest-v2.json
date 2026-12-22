@@ -35,8 +35,8 @@
   "summary": {
     "total_products": 1196,
     "exact_sku_image_sources": 61,
-    "ai_generated_concepts": 172,
-    "image_pending": 963,
+    "ai_generated_concepts": 182,
+    "image_pending": 953,
     "unique_exact_source_paths": 61,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
@@ -4782,9 +4782,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/FRD-003-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/FRD-003-concept.webp",
+        "source_product_id": "FRD-003",
+        "sha256": "2a0c62e5bef5959bd758376409b7ec9c580ef41ac3bd4a9ac8b588f7e538d976",
+        "mime_type": "image/webp",
+        "byte_size": 53206,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "साबुत ज्वार के दाने दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -4866,9 +4882,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/FRD-005-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/FRD-005-concept.webp",
+        "source_product_id": "FRD-005",
+        "sha256": "0607aa95ecbd7e7ae3e451876cb88bcaf5b42850565aada932eae7e6dcec19e7",
+        "mime_type": "image/webp",
+        "byte_size": 80882,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "साबुत रागी के दाने दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -4973,9 +5005,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/FRD-008-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/FRD-008-concept.webp",
+        "source_product_id": "FRD-008",
+        "sha256": "390dc594c4ce6f4a8ec6c4276a62cd9bd3c1e8fa63cf32f91d0932d55b7e349c",
+        "mime_type": "image/webp",
+        "byte_size": 44366,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "हल्के रंग के साबुत चने दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -5364,9 +5412,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/FRD-018-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/FRD-018-concept.webp",
+        "source_product_id": "FRD-018",
+        "sha256": "ce33db78389dd1ef09a7e03616cce3dd63c2e9cf91a36282d01f657acce0636c",
+        "mime_type": "image/webp",
+        "byte_size": 48554,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "दानेदार कच्ची सूजी दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -5500,9 +5564,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/FRD-022-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/FRD-022-concept.webp",
+        "source_product_id": "FRD-022",
+        "sha256": "0326023ddebfc7c568a90b5db8f0fca92d276470b0f4564875c9a00bcf41d1d9",
+        "mime_type": "image/webp",
+        "byte_size": 46068,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "हरी छिलके वाली साबुत मूँग दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -5584,9 +5664,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/FRD-024-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/FRD-024-concept.webp",
+        "source_product_id": "FRD-024",
+        "sha256": "c5cc04ec26c5f07bf79f9e0b55e916f06ed47c749faf249374001cc89eb6086d",
+        "mime_type": "image/webp",
+        "byte_size": 43914,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "छिलके रहित चने की दाल दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -5652,9 +5748,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/FRD-026-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/FRD-026-concept.webp",
+        "source_product_id": "FRD-026",
+        "sha256": "33f68fd04f06b97892bf9a75d1e5ebf23087c1b0f770b38f55e2df91dba06a1d",
+        "mime_type": "image/webp",
+        "byte_size": 46898,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "काले छिलके वाली साबुत उड़द दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -5720,9 +5832,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/FRD-028-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/FRD-028-concept.webp",
+        "source_product_id": "FRD-028",
+        "sha256": "e2a5aa3ac5132a93f641af7d83d1771eedc9c1980294bfd26a9fffc90706ff9e",
+        "mime_type": "image/webp",
+        "byte_size": 53114,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "साबुत काले चने दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -5908,9 +6036,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/FRD-032-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/FRD-032-concept.webp",
+        "source_product_id": "FRD-032",
+        "sha256": "93c6acc12f148fae860e101c5fe85ed4f3e359519d4aaa1cc0cab8de8564a85c",
+        "mime_type": "image/webp",
+        "byte_size": 73702,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "पिसा हुआ धनिया दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -6059,9 +6203,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/FRD-035-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/FRD-035-concept.webp",
+        "source_product_id": "FRD-035",
+        "sha256": "ded98f3d99ff13e1b7ff34c85ae324088e57b5a30b42d6ff386802861c7e47b4",
+        "mime_type": "image/webp",
+        "byte_size": 47384,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "साबुत मेथी के दाने दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,

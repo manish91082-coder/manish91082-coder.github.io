@@ -1,3 +1,7 @@
+## City lost checkout response rehearsal
+
+The exact managed `b45067c` static build ran offline in a 390 × 844 Chromium viewport. The fixture committed one unpaid synthetic order, two units and one slot place, then dropped the response. The checkout displayed Hindi retry guidance and retained the confirmed ₹75 order review. Retry and a double-click emitted one additional request with the identical payload and UUID. The fixture replayed the same order with stock held at 2 from 4 and slot places held at 1 from 2. The one order reopened after reload. Sign-out completed and no tender was attempted. This verifies observable browser replay behavior against mocked responses. The hosted ledger remains a separate test.
+
 ## City stale pickup quote rehearsal
 
 The exact managed HTML and assets from City package `b45067c` ran in Chromium at 390 × 844 against synthetic provider responses. Both the HTTP 500 / SQLSTATE 55000 path and an alternate HTTP 409 path rejected a stale ₹75 quote. Each case preserved both packs through reload. After the revised slot and ₹77 total arrived, consent started unchecked and an attempted click before confirmation sent no checkout request. Explicit consent sent the revised fee and slot using a fresh request ID. Each run sent two checkout requests, produced one fixture order and invoked no payment. The protected provider browser acceptance is still pending the synthetic actor credential binding.
@@ -7,6 +11,8 @@ The exact managed HTML and assets from City package `b45067c` ran in Chromium at
 Twelve reviewed SKU-specific concept WebPs decoded to 720 × 540 at desktop (1365 px) and mobile (390 px) widths. Visual review and English/Hindi OCR found no brand or wording to publish with the selected renders. Product detail exposed the disclosed AI example label on both widths. These generated examples represent the named product form; authenticated product photo identity and commercial rights are separate checks.
 
 Forty-one source-backed Hindi entries were updated in both catalogue files. Each corrected SKU has the same citation in the catalogue and image manifest. Evidence includes Spices Board, ICAR, FSSAI, National Horticulture Board and government craft publications. A product family source does not establish a particular seller's stock, origin, material or pack.
+
+The next review accepted ten grain, pulse and spice concepts after visual review and English/Hindi OCR. Two rendered forms were ambiguous and stayed out. Thirteen Hindi product titles were corrected in the catalogue and manifest. The existing SKU detail headings rendered the revised titles at 1365 px and 390 px. Previously recorded product and commercial-rights evidence was preserved.
 
 ## Rule #03 spoken home guidance
 

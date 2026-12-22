@@ -1,5 +1,13 @@
 ## GramSetu v2.2 execution ledger
 
+### Safe City retry, legible catalogue names and pickup suggestions
+
+In offline mobile Chromium, the exact managed City package `b45067c` kept the confirmed ₹75 review when a synthetic checkout response was deliberately lost after the fixture recorded the order. Retry and double-click sent one further request with the same payload and UUID. The fixture returned the same order without another stock or slot reservation. Reload and sign-out passed and no tender was invoked. The scoped hosted actor binding and direct browser receipts are still open.
+
+The next image review accepted ten specifically matched grain, pulse and spice concepts after visual review, bilingual OCR and desktop and mobile decoding. Two renders stayed out because the form could not be reliably distinguished. Thirteen Hindi product titles were corrected in both catalogue files and opened on their original SKU routes at both widths. The catalogue has 61 staging photos and 182 labelled AI examples, with 953 products awaiting any displayed image. It has 527 sourced descriptions, 667 pending and two under review. An archival audit found 520 tracked binaries across 276 blank non-held SKUs, but none of five shortlisted renditions passed strict OCR and the available licence evidence is incomplete. Keep commercial readiness at zero.
+
+Decision #74 now filters the disposable reviewed pickup suggestions by the current PIN and quantity, with optional budget, date and preference. Written and spoken results explain matching and handle no results. Desktop/mobile Chromium verified exact paise comparison, local Indian date rollover and no order or bag writes. This is partial evidence. The 117/57/47 tracker has seven approved rows with no requirement-specific passing evidence and 110 with related or partial evidence. Hosted recommendations, the full assisted use case and field acceptance remain open. Keep PR #47 draft, the Saved Goal unchanged and `production_ready=false`.
+
 ### City quote recovery, catalogue evidence and Hindi task routing
 
 The exact managed City package `b45067c` passed two offline mobile Chromium cases for a rejected pickup quote. Mocked HTTP 500 with SQLSTATE 55000 and HTTP 409 each preserved the two-pack bag across reload and required new consent for a different slot and ₹77 total. The application sent a fresh request ID only after the new consent and accepted one fixture order. No sandbox tender was invoked. Rehearsal evidence remains separate from the read-only OIDC run and hosted checkout. The current GitHub environment inventory still has only `github-pages`. The scoped `gramsetu-city-preview-qa` identity binding remains open.
