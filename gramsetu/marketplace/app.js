@@ -825,7 +825,11 @@ function init(){
   if(!Array.isArray(d.records)||d.records.length!==1197||d.categories?.length!==16||d.district_directory?.length!==55)throw new Error("catalogue integrity");
   S.records=d.records;S.cats=d.categories;S.districts=d.district_directory.map(x=>typeof x==="string"?x:x.district).filter(Boolean).sort((a,b)=>a.localeCompare(b));
   return d;
- }).catch(err=>{S.catalogueError=err;console.error(err);toast("Catalogue data नहीं खुला। नीचे दिए Retry button से फिर कोशिश करें।");return null}).finally(render);
+ }).catch(err=>{S.catalogueError=err;console.error(err);toast("Catalogue data नहीं खुला। नीचे दिए Retry button से फिर कोशिश करें।");return null}).finally(()=>{
+  // The pickup lookup uses its own data and may already contain a PIN or an in-flight check.
+  if(route().path==="/pilot-pickup" && root.querySelector("[data-pilot-pickup]"))return;
+  render();
+ });
  // Render the static navigation and shell immediately; catalogue-dependent content fills after the request resolves.
  render();
  return catalogue.then(data=>{

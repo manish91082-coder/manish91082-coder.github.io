@@ -1812,6 +1812,50 @@ test("City stock interest uses the exact PIN mapping and current test buyer", as
   expect(writes).toEqual([true,true,false]);
 });
 
+test.describe("pilot pickup while catalogue loads", () => {
+  test.use({serviceWorkers:"block"});
+
+  test("a PIN typed after reload stays focused when the catalogue arrives", async ({page,baseURL}) => {
+    test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL),"Synthetic pickup is loopback-only");
+    await page.goto("./?gs_pilot_pickup=fixture#/pilot-pickup",{waitUntil:"networkidle"});
+    let requested;
+    let release;
+    const catalogueRequested = new Promise(resolve=>{requested=resolve;});
+    const proceed = new Promise(resolve=>{release=resolve;});
+    await page.route("**/catalogue-v0.5.json",async route=>{
+      requested();
+      await proceed;
+      await route.continue();
+    });
+    const pins = [];
+    await page.route("**/__franchise_pickup_fixture__/check_pilot_pickup_availability",route=>{
+      const {p_pincode:pin} = route.request().postDataJSON();
+      pins.push(pin);
+      return route.fulfill({json:{pincode:pin,orders_open:false,city_pickup:true,village_supplies:false}});
+    });
+    await page.reload({waitUntil:"domcontentloaded"});
+    await catalogueRequested;
+    const panel = page.getByRole("region",{name:"पिकअप क्षेत्र की जाँच"});
+    const pin = panel.getByLabel("पिन कोड");
+    try {
+      await pin.fill("४५६००१");
+      await page.evaluate(()=>{
+        document.addEventListener("gramsetu:catalogue-ready",()=>{
+          document.documentElement.dataset.testCatalogueReady = "true";
+        },{once:true});
+      });
+    } finally {
+      release();
+    }
+    await expect(page.locator("html")).toHaveAttribute("data-test-catalogue-ready","true");
+    await expect(pin).toHaveValue("४५६००१",{timeout:1600});
+    await expect(pin).toBeFocused();
+    await pin.press("Enter");
+    await expect(panel.getByRole("status")).toContainText("इस पिन कोड की परीक्षण जाँच पूरी हुई");
+    expect(pins).toEqual(["456001"]);
+  });
+});
+
 test("guest pickup area checks accept Hindi and mixed PIN digits without an account", async ({page,baseURL}) => {
   test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL),"Synthetic pickup is loopback-only");
   const reads = [];

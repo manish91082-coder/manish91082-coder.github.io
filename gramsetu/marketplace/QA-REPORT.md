@@ -485,6 +485,8 @@ Disposable PostgreSQL compares the original catalogue rows around discovery, ver
 
 Desktop and mobile-emulated Chromium reproduced Hindi digits being rejected on both catalogue-linked guest routes. Hindi and mixed digits now reach the existing read-only checks as the same six-digit PIN. An invalid PIN gets a Hindi error on the field and triggers no request. Editing a PIN clears the previous results, and a delayed response for an earlier PIN cannot replace the current results. These synthetic checks verify neither purchase eligibility on a live origin nor actual-device text entry.
 
+The reload regression holds the catalogue response while the buyer types a Hindi PIN into the pickup screen. Both Chromium widths reproduced the PIN being cleared as the catalogue loaded. The same test now retains the typed PIN and keyboard focus, then submits the normalized PIN once. The separate stock-interest regression covers reload and clearing account-specific choices on account switch and sign-out.
+
 ### Easy Mode and shared customer state
 
 The source-browser test opens `#/easy` from Setu Market using the keyboard. It covers the four Hindi tasks, focus on each task heading, previous/next, reload, browser Back and return to normal home. Desktop and 320px Chromium verify identical saved-cart data, price and availability labels, and checkout eligibility before and after switching. The same catalogue, Producer application, customer Orders and Help routes serve both entries. Actual-device assistive-technology and Hindi field walkthrough remain open.
