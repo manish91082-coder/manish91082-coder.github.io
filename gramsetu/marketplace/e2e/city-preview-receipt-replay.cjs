@@ -12,6 +12,11 @@ const receiptRead = "read_my_franchise_p0_receipt";
 const orderPattern = /^f7d97841(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/u;
 const loginRoute = "#/apply/producer";
 const ordersRoute = "#/workspace/customer/orders";
+const requiredBindings = [
+  "CITY_QA_AUTH_URL", "CITY_QA_DATA_URL",
+  "CITY_QA_BUYER_EMAIL", "CITY_QA_BUYER_PASSWORD",
+  "CITY_QA_OTHER_BUYER_EMAIL", "CITY_QA_OTHER_BUYER_PASSWORD"
+];
 
 function readActors(env) {
   const account = prefix => ({
@@ -224,6 +229,12 @@ async function checkActor(browser, actor, state, identity, endpoints, step) {
 }
 
 async function replay() {
+  const missing = requiredBindings.filter(name => !process.env[name]?.trim());
+  if (missing.length) {
+    console.error(`Missing protected City QA bindings: ${missing.join(", ")}.`);
+    process.exitCode = 1;
+    return;
+  }
   let stage = "protected QA environment credentials";
   let browser;
   try {
