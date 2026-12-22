@@ -1,5 +1,13 @@
 ## GramSetu v2.2 execution ledger
 
+### Private shared-device views and catalogue forms
+
+Rule #06 clears outgoing COD shift totals and incomplete cash counts on a change of account. Explicit denial also clears private Support tickets and invalidates concurrent reads. A normal reassignment clears only the affected ticket. The integrated source-browser batch passed 14 desktop and mobile-emulated Chromium cases spanning these routes, pickup replacements and catalogue evidence.
+
+The protected catalogue now tracks 758 source-backed Hindi descriptions, 436 pending research and two in review. It contains 60 reviewed staging photos and 307 AI-labelled form examples. 829 products await a displayed image. Rechecked authentic grain originals remain on hold after the independent OCR gate. Sixteen new illustrations and eleven descriptions passed exact SKU desktop/mobile checks. No image has commercial clearance.
+
+The preceding deployed `c795151` passed exact Database QA and Image QA. The restored database verified 828 synthetic rows in 164 tables, one City payment start followed by a fresh server read, the last-unit race and stock recovery after decline or cancellation. That result is disposable, while the exact native City hosted browser checkout remains gated by the scoped synthetic runner environment. Existing receipt replay and the separate release approval remain open. Keep `production_ready=false`.
+
 ### Payment and pickup recovery with the next catalogue batch
 
 City and Gaon buyers now see a read-only order recheck when the outcome of a sandbox payment start is uncertain. The app only offers another start when the same order is server-confirmed as eligible and unpaid. Rule #90 applies the same fresh-read principle to rejected same-centre pickup terms. Both customer routes keep the original reservation visible when an alternate slot is unavailable. A new slot needs a fresh choice and explicit consent.
