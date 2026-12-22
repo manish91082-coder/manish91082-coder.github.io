@@ -35,8 +35,8 @@
   "summary": {
     "total_products": 1196,
     "exact_sku_image_sources": 63,
-    "ai_generated_concepts": 414,
-    "image_pending": 719,
+    "ai_generated_concepts": 422,
+    "image_pending": 711,
     "unique_exact_source_paths": 63,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
@@ -29415,9 +29415,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0023-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0023-concept.webp",
+        "source_product_id": "LOCAL-0023",
+        "sha256": "7e1fffd696decfa7a5bc625c468a81616b11a133f8549c1f2e34179d10654d6b",
+        "mime_type": "image/webp",
+        "byte_size": 71642,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "मोटी सेंकी हुई रोटी और साथ रखी दाल का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -30314,9 +30330,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0041-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0041-concept.webp",
+        "source_product_id": "LOCAL-0041",
+        "sha256": "d1e5a574c005b09a4465d8b69784e52662b56c197a20a99220e759c8deb81017",
+        "mime_type": "image/webp",
+        "byte_size": 57178,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "सादे दाल बड़े और दही में परोसे बड़े का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -30348,9 +30380,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0042-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0042-concept.webp",
+        "source_product_id": "LOCAL-0042",
+        "sha256": "9ef4dde888bf8b6cfda2e8e90f4dd908e47e72c2d2cfb417968dfe7334daadd9",
+        "mime_type": "image/webp",
+        "byte_size": 67774,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "भुजिया और मिश्रित नमकीन के दो अलग रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -30416,9 +30464,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0044-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0044-concept.webp",
+        "source_product_id": "LOCAL-0044",
+        "sha256": "bd6d4fa31f24c2ddd68532032b26487f6cb7a67d466f5a98339d887b5b9de65e",
+        "mime_type": "image/webp",
+        "byte_size": 74372,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "दाल के साथ परोसी गई पत्तेदार भाजी का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -30734,9 +30798,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0051-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0051-concept.webp",
+        "source_product_id": "LOCAL-0051",
+        "sha256": "00b18abfaf7db81e1c86a8d5903982f25ee2b0b63eae5929867aa82f0e3d9256",
+        "mime_type": "image/webp",
+        "byte_size": 41494,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "कढ़ी के साथ परोसे गए दाल के टुकड़ों का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -31118,9 +31198,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0059-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0059-concept.webp",
+        "source_product_id": "LOCAL-0059",
+        "sha256": "067526b3b7281e9a72a8756504c58be72b8287676c5cdcc09951f975ff4ccc95",
+        "mime_type": "image/webp",
+        "byte_size": 59016,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "दाल के साथ परोसे गए मक्की के ढोकलों का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -31846,9 +31942,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0076-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0076-concept.webp",
+        "source_product_id": "LOCAL-0076",
+        "sha256": "9f4d7f06467efa541f62d5b6ce101a0ef94e3b8ff0fbbe1a2e6ecf4f7788e86e",
+        "mime_type": "image/webp",
+        "byte_size": 57806,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "इमली और गुड़ के साथ परोसी गई अमली कढ़ी का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -31964,9 +32076,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/LOCAL-0079-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/LOCAL-0079-concept.webp",
+        "source_product_id": "LOCAL-0079",
+        "sha256": "a1e90ed4da84a9af372a42d667462c9c4bd940e885bd3e611ba49f3c8346a084",
+        "mime_type": "image/webp",
+        "byte_size": 81226,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "लंबे चावल और मांस वाली बिरयानी का परोसा रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,

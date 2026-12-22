@@ -2658,3 +2658,7 @@ Nine KBR-02 and KBR-06 references link to checked primary documents for the docu
 ### Split roasted chickpea staging reference
 
 `OPP-0025` shows the whole unbranded source frame for split roasted chickpeas. The original bytes match the source checksum. Whole-frame OCR returned zero tokens. Chromium at 390 and 1365 CSS pixels decoded the 720×540 image on the exact SKU route and showed Thamizhpparithi Maari, the original source, CC BY-SA 4.0 and the resize/format notice. The normalized copy retains the source license. The branded jaggery jar and a separate chickpea source with OCR findings are held. This staging reference does not verify the seller, pack or commercial clearance.
+
+### Eight regional food form references
+
+Eight staged illustrations follow the catalogued traditional forms and are disclosed as AI examples beside the product images. All eight exact SKU routes decoded their 720×540 asset in Chromium at 390 and 1365 CSS pixels, and English/Hindi OCR found no repeated tokens across two scales. The depicted chakki preparation was held for uncertain form. No seller or pack claims, commercial rights clearance, source-photo substitution or public publication resulted.
