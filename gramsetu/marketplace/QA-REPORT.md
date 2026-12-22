@@ -2564,3 +2564,7 @@ Nine Hindi-disclosed AI examples show shampoo, hair oil, body lotion, skin cream
 ### Farm product description evidence
 
 Nine further KBR-04 entries link to direct manufacturer, EPA or university-extension documentation for energy and soil product types. Each exact product route showed its verified evidence at 390px and 1365px. The descriptions identify form or product type. Actual formulations, performance, stock, safety and vendor acceptance remain separate.
+
+### Stone, bamboo, wood and floor-covering illustrations
+
+Nine AI-disclosed form illustrations cover separate tile, carved panel, baskets, pendant lamp, chair, desk accessories, small carved figures, broad floor rug and narrow runner references. The artwork passed visual and bilingual OCR review. Each file is bound to its own product route. The stated source region, material authenticity and commercial rights remain independent of the example image.

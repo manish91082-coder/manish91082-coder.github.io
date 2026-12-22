@@ -35,8 +35,8 @@
   "summary": {
     "total_products": 1196,
     "exact_sku_image_sources": 60,
-    "ai_generated_concepts": 347,
-    "image_pending": 789,
+    "ai_generated_concepts": 356,
+    "image_pending": 780,
     "unique_exact_source_paths": 60,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
@@ -34984,9 +34984,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0068-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0068-concept.webp",
+        "source_product_id": "MP-0068",
+        "sha256": "500d6b9990871989aac8f819e713e9697916ffed45bb0ad397af6203d75d56f3",
+        "mime_type": "image/webp",
+        "byte_size": 48714,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "लकड़ी के ढाँचे और बुनी सीट वाली कुर्सी का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -35018,9 +35034,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0069-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0069-concept.webp",
+        "source_product_id": "MP-0069",
+        "sha256": "d154e95f309d0ebc7f4fb065bc985bbee9af70a67cf1af56def4183eb7c457b3",
+        "mime_type": "image/webp",
+        "byte_size": 28294,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "लकड़ी के डिब्बे, फ़्रेम और कलमदान के रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -35052,9 +35084,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0070-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0070-concept.webp",
+        "source_product_id": "MP-0070",
+        "sha256": "57464aee1e6480564ff038779fbff4f0f65f7fcdaf5edd7ccd238e467d7e6b33",
+        "mime_type": "image/webp",
+        "byte_size": 27274,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "तराशी हुई लकड़ी की छोटी पशु आकृतियों का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -36219,9 +36267,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0098-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0098-concept.webp",
+        "source_product_id": "MP-0098",
+        "sha256": "ddc8c22c402ad8859f2827f3e755464cfdfcc70dafb9f9a8a2cd3e6ecba48d89",
+        "mime_type": "image/webp",
+        "byte_size": 42260,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "चौकोर बलुआ पत्थर टाइल और उसके कटे हुए किनारे का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -36253,9 +36317,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0099-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0099-concept.webp",
+        "source_product_id": "MP-0099",
+        "sha256": "fc746f638ca841d7e929bb080c7b543b38edb3148fd2b9853c408ca5e573d7a9",
+        "mime_type": "image/webp",
+        "byte_size": 46090,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "पत्थर के आयताकार पैनल पर उभरी बेलों की सजावट का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -36341,9 +36421,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0101-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0101-concept.webp",
+        "source_product_id": "MP-0101",
+        "sha256": "73e7b9c6640c4f5a2da62fb368ba3697a5838f238b751f2a6ffffcf5f471adda",
+        "mime_type": "image/webp",
+        "byte_size": 46314,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "बुनी हुई बाँस की टोकरी और अलग उथली थाली का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -36375,9 +36471,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0102-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0102-concept.webp",
+        "source_product_id": "MP-0102",
+        "sha256": "638267104ee5de24d84cfc774a3e019512685c4e0f9473073b0a89e819c2f353",
+        "mime_type": "image/webp",
+        "byte_size": 40124,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "लटकने वाले बुनावटदार बाँस के लैंपशेड का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -39293,9 +39405,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0173-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0173-concept.webp",
+        "source_product_id": "MP-0173",
+        "sha256": "f574364cd33a1b2fcf15d326342923bc81c411278602b9c9535f54f28fdeafe0",
+        "mime_type": "image/webp",
+        "byte_size": 80092,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "फ़र्श पर बिछी चौड़ी आयताकार दरी का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -39327,9 +39455,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0174-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0174-concept.webp",
+        "source_product_id": "MP-0174",
+        "sha256": "22b0de6b39ede2067af5aecaac34f2f3919b4ddfdc342c4b57d88adf22ddda11",
+        "mime_type": "image/webp",
+        "byte_size": 56586,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "गलियारे में बिछे लंबे संकरे रनर का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
