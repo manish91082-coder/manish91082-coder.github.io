@@ -7200,6 +7200,19 @@ test("Gaon Saathi checkout reviews new terms, retries once and clears private de
 });
 
 test("Gaon Saathi sandbox order reviews latest fees and recovers its reference after reload", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.orderReviewSpeech = [];
+    window.orderReviewVoices = [{lang:"hi-IN",localService:false}];
+    window.orderReviewCancels = 0;
+    Object.defineProperty(window,"speechSynthesis",{value:{
+      getVoices:() => window.orderReviewVoices,
+      cancel:() => { window.orderReviewCancels++; },
+      speak:utterance => window.orderReviewSpeech.push(utterance.text)
+    }});
+    window.SpeechSynthesisUtterance = class {
+      constructor(text) { this.text = text; }
+    };
+  });
   const requestId = "da46af91-38ea-48ff-8358-78c99c5d46b0";
   const checkoutId = "75145ec9-251c-45c6-a664-c04dbecbc782";
   const draftId = "053d172b-e152-48d4-badb-1c1b2d6f4e8b";
@@ -7269,16 +7282,37 @@ test("Gaon Saathi sandbox order reviews latest fees and recovers its reference a
   await expect(order.getByRole("heading", { name: "परीक्षण ऑर्डर की अंतिम समीक्षा" })).toBeFocused();
   const accept = order.getByRole("checkbox");
   const submit = order.getByRole("button", { name: "परीक्षण ऑर्डर दर्ज करें" });
+  const listen = order.getByRole("button", {name:"लेने का समय और कुल रकम सुनें"});
+  await expect(listen).toBeVisible({timeout:1500});
+  await page.keyboard.press("Tab");
+  await expect(listen).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(order.locator("[data-gs-sandbox-audio]")).toContainText("समय और रकम ऊपर लिखी हैं");
+  expect(await page.evaluate(() => window.orderReviewSpeech)).toEqual([]);
+  await page.evaluate(() => window.orderReviewVoices.push({lang:"hi-IN",localService:true}));
+  await page.keyboard.press("Enter");
+  expect(await page.evaluate(() => window.orderReviewSpeech)).toEqual([
+    expect.stringMatching(/लेने का समय .+सामान का उप-योग ₹39\.00। कर ₹1\.25। केंद्र शुल्क ₹2\.50। कुल रकम ₹42\.75।/)
+  ]);
+  await expect(accept).not.toBeChecked();
+  const audit = await new AxeBuilder({page}).include("[data-gs-sandbox-quote]")
+    .withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+  expect(audit.violations.map(({id}) => id)).toEqual([]);
   await submit.click();
   expect(submissions).toHaveLength(0);
 
   fee = 3;
+  const cancellations = await page.evaluate(() => window.orderReviewCancels);
   await accept.check();
   await submit.click();
   await expect(status).toContainText("समय, शुल्क या उपलब्धता बदल गई है");
+  await expect(listen).toBeHidden();
+  expect(await page.evaluate(() => window.orderReviewCancels)).toBeGreaterThan(cancellations);
   await expect(order).not.toContainText("₹42.75");
   await review();
   await expect(order).toContainText("₹43.25");
+  await listen.click();
+  expect(await page.evaluate(() => window.orderReviewSpeech.at(-1))).toContain("कुल रकम ₹43.25।");
   await expect(accept).not.toBeChecked();
   expect(await order.evaluate(panel => panel.scrollWidth - panel.clientWidth)).toBeLessThanOrEqual(1);
   await accept.check();

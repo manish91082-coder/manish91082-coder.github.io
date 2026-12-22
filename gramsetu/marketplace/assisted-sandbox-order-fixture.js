@@ -1,4 +1,5 @@
 import { formatPickupWindow } from "./pickup-window-review.js";
+import { readWithLocalHindiVoice } from "./local-hindi-speech.js";
 
 const localTime = new Intl.DateTimeFormat("hi-IN", {
   timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short"
@@ -24,6 +25,8 @@ export function mountAssistedSandboxOrderFixture(panel, { rpc, run, money, uuidP
     <section data-gs-sandbox-quote hidden>
       <h5 tabindex="-1">परीक्षण ऑर्डर की अंतिम समीक्षा</h5>
       <dl></dl>
+      <button class="gs-action" type="button" data-gs-sandbox-listen>लेने का समय और कुल रकम सुनें</button>
+      <p data-gs-sandbox-audio aria-live="polite"></p>
       <form>
         <label><input name="confirm" type="checkbox" required> मैंने समय और पूरी रकम की जाँच की है।</label>
         <div class="gs-action-row"><button class="gs-action primary" type="submit">परीक्षण ऑर्डर दर्ज करें</button></div>
@@ -35,15 +38,21 @@ export function mountAssistedSandboxOrderFixture(panel, { rpc, run, money, uuidP
   const select = slots.querySelector("select");
   const review = panel.querySelector("[data-gs-sandbox-quote]");
   const details = review.querySelector("dl");
+  const listen = review.querySelector("[data-gs-sandbox-listen]");
+  const audioStatus = review.querySelector("[data-gs-sandbox-audio]");
   const submit = review.querySelector("form");
   const confirmButton = submit.querySelector("button");
   const result = panel.querySelector("[data-gs-sandbox-order-result]");
   let draft = null;
   let reviewed = null;
+  let quoteSpoken = false;
   function clearQuote() {
+    if (quoteSpoken) window.speechSynthesis?.cancel();
+    quoteSpoken = false;
     reviewed = null;
     review.hidden = true;
     details.replaceChildren();
+    audioStatus.textContent = "";
     submit.reset();
   }
 
@@ -93,6 +102,17 @@ export function mountAssistedSandboxOrderFixture(panel, { rpc, run, money, uuidP
 
   load.addEventListener("click", () => run(loadSlots));
   select.addEventListener("change", clearQuote);
+  listen.addEventListener("click", () => {
+    if (!reviewed || review.hidden) return;
+    const text = Array.from(details.querySelectorAll("dt"), term =>
+      `${term.textContent} ${term.nextElementSibling.textContent}।`).join(" ");
+    if (readWithLocalHindiVoice(text)) {
+      quoteSpoken = true;
+      audioStatus.textContent = "";
+    } else {
+      audioStatus.textContent = "इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। समय और रकम ऊपर लिखी हैं।";
+    }
+  });
   slots.addEventListener("submit", event => {
     event.preventDefault();
     const slot = select.value;
