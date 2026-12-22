@@ -6945,9 +6945,17 @@
       "category": "घरेलू सफाई एवं स्वच्छता",
       "category_group": "homecare",
       "division": null,
-      "description_hi": "“फिनाइल” यह घरेलू सफाई या देखभाल का उत्पाद है। संरचना, उपयोग की सतह, शुद्ध मात्रा, घोलने का अनुपात, प्रयोग-विधि, भंडारण और सुरक्षा निर्देश निर्माता से पुष्टि के बाद दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "फिनाइल घरेलू सतहों की सफाई के लिए बेचे जाने वाले तरल उत्पादों की एक श्रेणी है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in phenyle home-product category. The cited wording is “Pheneol [ BCPL's Brand Name for Phenyle]”.",
+          "source_url": "https://bengalchemicals.co.in/products/home-products/",
+          "source_title": "Bengal Chemicals and Pharmaceuticals — Phenyle home-product category, phenyle home-product category",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "EXACT_SKU_SOURCE",
       "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
@@ -21485,9 +21493,17 @@
       "category": "पंचगव्य उत्पाद",
       "category_group": "panchagavya",
       "division": null,
-      "description_hi": "“पंचगव्य फेस पैक” यह पंचगव्य-आधारित उत्पाद है। वास्तविक घटक, निर्माण-विधि, तरल या ठोस रूप, पैक, भंडारण, उपयोग-विधि और सावधानियाँ उपलब्ध उत्पाद-विनिर्देश के अनुसार दर्ज की जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "उबटन चेहरे की देखभाल की श्रेणी में फेस पैक के रूप में भी मिलता है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in ubtan face pack. The cited wording is “Ubtan - Red Sandal Face Pack”.",
+          "source_url": "https://cowpathy.com/products/ubtan-red-sandal-face-pack",
+          "source_title": "Cowpathy — Ubtan face pack product form, ubtan face pack",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -21511,9 +21527,17 @@
       "category": "पंचगव्य उत्पाद",
       "category_group": "panchagavya",
       "division": null,
-      "description_hi": "“पंचगव्य उबटन” यह पंचगव्य-आधारित उत्पाद है। वास्तविक घटक, निर्माण-विधि, तरल या ठोस रूप, पैक, भंडारण, उपयोग-विधि और सावधानियाँ उपलब्ध उत्पाद-विनिर्देश के अनुसार दर्ज की जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "उबटन चेहरे की देखभाल की श्रेणी में फेस पैक के रूप में भी मिलता है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in ubtan face pack. The cited wording is “Ubtan - Red Sandal Face Pack”.",
+          "source_url": "https://cowpathy.com/products/ubtan-red-sandal-face-pack",
+          "source_title": "Cowpathy — Ubtan face pack product form, ubtan face pack",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -21571,9 +21595,17 @@
       "category": "पंचगव्य उत्पाद",
       "category_group": "panchagavya",
       "division": null,
-      "description_hi": "“पंचगव्य हर्बल साबुन” यह पंचगव्य-आधारित उत्पाद है। वास्तविक घटक, निर्माण-विधि, तरल या ठोस रूप, पैक, भंडारण, उपयोग-विधि और सावधानियाँ उपलब्ध उत्पाद-विनिर्देश के अनुसार दर्ज की जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "स्नान का साबुन शरीर की सफाई के लिए इस्तेमाल होने वाली साबुन श्रेणी का उत्पाद है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in bath and body soap. The cited wording is “Category: Bath & Body Product Type: Panchagavya Soap”.",
+          "source_url": "https://cowpathy.com/products/pancha-gavya-honey-soap",
+          "source_title": "Cowpathy — Bath-soap product form, bath and body soap",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "EXACT_SKU_SOURCE",
       "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
       "image": {
@@ -42524,9 +42556,17 @@
       "category": "घरेलू सफाई एवं स्वच्छता",
       "category_group": "homecare",
       "division": null,
-      "description_hi": "“फिनाइल / फर्श कीटाणुनाशक” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "फर्श की सफाई के लिए फिनाइल तरल रूप में मिलता है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in phenyl floor cleaner. The cited wording is “Herbal Phenyl” and “Floor Cleaner”.",
+          "source_url": "https://cowpathy.com/products/herbal-phenyl-chemical-free-kids-safe",
+          "source_title": "Cowpathy — Phenyl floor-cleaner product form, phenyl floor cleaner",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -42668,9 +42708,17 @@
       "category": "घरेलू सफाई एवं स्वच्छता",
       "category_group": "homecare",
       "division": null,
-      "description_hi": "“रीठा / शिकाकाई आधारित लौन्द्र्य क्लीनर” यह घरेलू सफाई या देखभाल का उत्पाद है। संरचना, उपयोग की सतह, शुद्ध मात्रा, घोलने का अनुपात, प्रयोग-विधि, भंडारण और सुरक्षा निर्देश निर्माता से पुष्टि के बाद दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "रीठे वाले कपड़ा धुलाई उत्पाद तरल रूप में भी मिलते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in soapnut laundry liquid. The cited wording is “Laundry Liquid (Lemongrass)” and “Natural soapnut extract”.",
+          "source_url": "https://soapnutrepublic.com/products/laundry-liquid-lemongrass",
+          "source_title": "Soapnut Republic — Soapnut laundry-liquid product form, soapnut laundry liquid",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,

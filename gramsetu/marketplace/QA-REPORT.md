@@ -1,6 +1,10 @@
+## Six additional household and personal-care descriptions
+
+The catalogue and image manifest agree on the six sourced product descriptions. Desktop and mobile Chromium verified the source link on each route. The linked pages support specific ordinary cleaning or personal-care forms. Actual composition, performance, supplier and regulatory claims require independent evidence.
+
 ## Five more local food-form examples
 
-LOCAL-0021, LOCAL-0034, LOCAL-0064, LOCAL-0073 and LOCAL-0081 passed visual review, Hindi and English OCR and decoding with AI disclosure on the exact product pages at both widths. The dal tikkad, indrahar, biryani and chakki-shaak renders remain held for ingredient, shape or variant ambiguity. These examples do not establish the ingredients, maker or origin of a specific product.
+LOCAL-0021, LOCAL-0034, LOCAL-0064, LOCAL-0073 and LOCAL-0081 passed visual review, Hindi and English OCR and decoding with AI disclosure on the exact product pages at both widths. The dal tikkad, indrahar, biryani and chakki-shaak renders remain held for ingredient, shape or variant ambiguity. Actual ingredients, maker and origin require independent evidence.
 
 ## Seven reviewed household and craft examples
 
@@ -12,7 +16,7 @@ Both catalogue files agree on these seven descriptions. Desktop and mobile Chrom
 
 ## Eight reviewed craft-form illustrations
 
-MP-0114, MP-0115, OPP-0123, OPP-0124, OPP-0126, OPP-0130, OPP-0131 and OPP-0132 passed visual review, Hindi and English OCR, and image decoding with AI disclosure on the exact SKU pages in Chromium at 1365 px and 390 px. The banana-fibre basket remained held because the weave could be read as another plant fibre. The accepted examples do not verify artisan, region, production method or reuse rights.
+MP-0114, MP-0115, OPP-0123, OPP-0124, OPP-0126, OPP-0130, OPP-0131 and OPP-0132 passed visual review, Hindi and English OCR, and image decoding with AI disclosure on the exact SKU pages in Chromium at 1365 px and 390 px. The banana-fibre basket remained held because the weave could be read as another plant fibre. The artisan, region, production method and reuse rights require independent evidence.
 
 ## Six more disclosed traditional food examples
 
