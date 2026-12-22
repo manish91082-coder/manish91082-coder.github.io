@@ -1,5 +1,9 @@
 ## GramSetu v2.2 execution ledger
 
+### Further catalogue source verification
+
+Twelve previously pending Hindi catalogue entries now cite product-family evidence from ten sources. Both catalogue files match on the updated SKUs. Desktop and mobile Chromium opened all twelve product details and verified the displayed source links. There are 606 sourced descriptions, 588 pending research and two awaiting review. Seller, pack, regional identity and publication rights are separate from these references.
+
 ### Food forms and protected City readback
 
 Four more exact-SKU AI examples passed visual review, English and Hindi OCR, and decoding and label checks in desktop and mobile Chromium. The tomato-flake render remained outside the manifest because its form was ambiguous. The leather toy render lacked the evidence needed for the Indore craft reference. The catalogue has 61 staging photos, 191 clearly disclosed AI examples and 944 products without a displayed image. Commercial image approvals remain zero. Eighteen Hindi descriptions now cite documented product forms from eight sources. There are 594 sourced descriptions, 600 still being researched and two awaiting review.

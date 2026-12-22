@@ -1,3 +1,7 @@
+## Twelve additional catalogue description records
+
+The applied catalogue and image manifest agree for all twelve newly sourced entries. Local Chromium at 1365 px and 390 px visited each detail route and verified its exact evidence link. The references support product forms. Seller, brand, recipe, food quality and origin remain separate verification.
+
 ## Food-form concepts on four exact SKUs
 
 The catalogue now shows reviewed 720 × 540 WebP form examples on MP-0054, OPP-0073, MP-0158 and KBR-01-022. Visual review and multipass OCR examined visible writing, branding and watermarks. Chromium at 1365 px and 390 px decoded the images and showed the AI disclosure on the corresponding detail routes. The tomato flakes and leather-craft renders were held. Seller, pack and commercial rights remain separate evidence.
