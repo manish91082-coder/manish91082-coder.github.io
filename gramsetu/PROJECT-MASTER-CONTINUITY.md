@@ -1,5 +1,11 @@
 ## GramSetu v2.2 execution ledger
 
+### Food forms and protected City readback
+
+Four more exact-SKU AI examples passed visual review, English and Hindi OCR, and decoding and label checks in desktop and mobile Chromium. The tomato-flake render remained outside the manifest because its form was ambiguous. The leather toy render lacked the evidence needed for the Indore craft reference. The catalogue has 61 staging photos, 191 clearly disclosed AI examples and 944 products without a displayed image. Commercial image approvals remain zero.
+
+GitHub still lists only the `github-pages` Actions environment. The exact managed City host continues to respond with Vercel sign-in for signed-out traffic. Hosted order evidence and public release remain open. Keep PR #47 draft and `production_ready=false`.
+
 ### End-to-end delivery checkpoint
 
 The Saved Goal is active for hosted City MVP acceptance, catalogue image and description coverage, and the wider project tracker. GitHub readback at the resumption checkpoint `ed45203` showed the protected City QA environment was still absent. The exact managed City host redirected signed-out traffic to Vercel. The approved read-only OIDC result remains distinct from hosted checkout, receipts and public release.

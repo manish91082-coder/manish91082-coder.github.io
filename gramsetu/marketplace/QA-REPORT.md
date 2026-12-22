@@ -1,3 +1,7 @@
+## Food-form concepts on four exact SKUs
+
+The catalogue now shows reviewed 720 × 540 WebP form examples on MP-0054, OPP-0073, MP-0158 and KBR-01-022. Visual review and multipass OCR examined visible writing, branding and watermarks. Chromium at 1365 px and 390 px decoded the images and showed the AI disclosure on the corresponding detail routes. The tomato flakes and leather-craft renders were held. Seller, pack and commercial rights remain separate evidence.
+
 ## Additional food concept image verification
 
 Desktop and mobile Chromium decoded the 720 × 540 WebPs for FRD-027, FRD-062, MP-0074, MP-0104 and MP-0116 and exposed the AI disclosure on the corresponding SKU page. Visual review and Hindi/English OCR found no wording, branding or watermark. The ambiguous dehydrated potato render remained outside the manifest. These are illustrated product forms. Seller, pack and commercial-use evidence remains separate.
