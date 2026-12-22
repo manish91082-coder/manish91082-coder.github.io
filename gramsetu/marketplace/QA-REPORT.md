@@ -1,3 +1,7 @@
+## Eight reviewed food reference examples
+
+OPP-0066, OPP-0067, OPP-0069, OPP-0071, OPP-0076, OPP-0078, OPP-0079 and OPP-0083 passed visual review and multipass Hindi and English OCR. Chromium at 1365 px and 390 px decoded the exact SKU images and verified their AI disclosure. The onion-flake illustration was held for uncertain form. Actual seller, ingredients and reuse rights still require separate proof.
+
 ## Eighteen additional Hindi catalogue references
 
 Both catalogue files agree on the 18 newly sourced rows. Chromium at 1365 px and 390 px opened the exact SKU pages and checked the visible citation for every row. The sources support product families including decorative and ritual craft forms, foods and woven textiles. Actual composition, supplier and regional identity require separate evidence.
