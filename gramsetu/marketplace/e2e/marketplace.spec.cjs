@@ -6995,6 +6995,81 @@ test("assigned Support sees only return quantities and clears them on reassignme
   expect(reads).toBe(4);
 });
 
+test("Support clears other private ticket details on an explicit read denial", async ({page,baseURL}) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL),"Synthetic queue is loopback-only");
+  const actor = "testing-agent";
+  const first = "d43af173-dac7-4831-a985-2a9dee2952a5";
+  const second = "d53af173-dac7-4831-a985-2a9dee2952a5";
+  const rows = [first,second].map(ticket_id=>({ticket_id,ticket_status:"ASSIGNED",priority:"NORMAL",revision:1,assigned_to:actor}));
+  const quantities = (ticket_id,quantity)=>[{ticket_id,expected_quantity:quantity,received_quantity:quantity-2,
+    missing_quantity:2,damaged_quantity:0}];
+  let denied = false;
+  let holding = false;
+  let signal;
+  let release;
+  const arrived = new Promise(resolve=>{signal=resolve;});
+  const pending = new Promise(resolve=>{release=resolve;});
+  const reads = [];
+  await page.route("**/__support_triage_fixture__/*",async route=>{
+    const method = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (method === "session") return route.fulfill({json:{user_id:actor,role:"SUPPORT"}});
+    if (method === "support_triage_queue") return route.fulfill({status:denied ? 403 : 200,json:denied ? {} : rows});
+    expect(method).toBe("read_assigned_return_custody_context");
+    const {p_ticket_id:id} = route.request().postDataJSON();
+    expect([first,second]).toContain(id);
+    reads.push(id);
+    if (denied) return route.fulfill({status:403,json:{code:"42501"}});
+    if (holding && id===second) {
+      signal();
+      await pending;
+    }
+    return route.fulfill({json:quantities(id,id===first ? 12 : 34)});
+  });
+
+  await page.goto("./?gs_support_triage=fixture#/workspace/ops/orders",{waitUntil:"networkidle"});
+  const panel = page.locator("[data-gs-support-triage-fixture]");
+  const row = id => panel.locator(`[data-ticket-id="${id}"]`);
+  const show = id => row(id).getByRole("button",{name:"वापसी की मात्रा देखें"});
+  const detail = id => row(id).locator("[data-gs-custody-detail]");
+  await show(first).press("Enter");
+  await expect(detail(first)).toContainText("अपेक्षित 12");
+  await show(second).press("Enter");
+  await expect(detail(second)).toContainText("अपेक्षित 34");
+
+  const refresh = panel.getByRole("button",{name:"कतार फिर लोड करें"});
+  const status = panel.locator("[data-gs-support-status]");
+  denied = true;
+  await show(second).press("Enter");
+  await expect(status).toContainText("वापसी का विवरण देखने की अनुमति नहीं मिली");
+  await expect(status).toBeFocused();
+  await expect(row(first)).toHaveCount(0);
+  await expect(row(second)).toHaveCount(0);
+
+  denied = false;
+  await refresh.press("Enter");
+  await expect(show(second)).toBeEnabled();
+  holding = true;
+  await show(second).press("Enter");
+  await arrived;
+  const lateResponse = page.waitForResponse(response=>response.status()===200 &&
+    response.url().endsWith("/read_assigned_return_custody_context"));
+  denied = true;
+  try {
+    await show(first).press("Enter");
+    await expect(status).toContainText("वापसी का विवरण देखने की अनुमति नहीं मिली");
+    await expect(row(first)).toHaveCount(0);
+    await expect(row(second)).toHaveCount(0);
+  } finally {
+    release();
+  }
+  await (await lateResponse).finished();
+  await expect(panel.locator("[data-ticket-id]")).toHaveCount(0);
+  await refresh.press("Enter");
+  await expect(status).toContainText("कतार या कार्रवाई उपलब्ध नहीं है");
+  await expect(panel.locator("[data-ticket-id]")).toHaveCount(0);
+  expect(reads).toEqual([first,second,second,second,first]);
+});
+
 test("Operations looks up closed custody reconciliation by ticket and clears it on account switch", async ({ page }) => {
   const ticket = "d43af173-dac7-4831-a985-2a9dee2952a5";
   const returnId = "07bcb2d7-ebaa-48b7-9d52-d47027cf4d07";

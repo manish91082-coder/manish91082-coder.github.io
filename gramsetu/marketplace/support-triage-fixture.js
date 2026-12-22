@@ -7,6 +7,7 @@ const statuses = {
   OPEN: "खुला", ASSIGNED: "सौंपा गया", IN_PROGRESS: "काम जारी",
   WAITING_CUSTOMER: "ग्राहक के उत्तर की प्रतीक्षा", RESOLVED: "समाधान दर्ज"
 };
+const supportAccessDenied = error => [401,403].includes(error.status) || ["28000","42501"].includes(error.code);
 const transitions = {
   ASSIGNED: [["START", "काम शुरू करें"]],
   IN_PROGRESS: [["WAIT_CUSTOMER", "ग्राहक के उत्तर की प्रतीक्षा दर्ज करें"], ["RESOLVE", "समाधान दर्ज करें"]],
@@ -217,6 +218,14 @@ export function mountSupportTriageFixture(host) {
   let retry = null;
   let queueVersion = 0;
 
+  function clearDeniedQueue(message) {
+    queueVersion += 1;
+    retry = null;
+    queue.replaceChildren();
+    status.textContent = message;
+    status.focus();
+  }
+
   function addReturnCustodyDetails(article, actions, ticket) {
     const button = document.createElement("button");
     button.className = "gs-action";
@@ -249,9 +258,9 @@ export function mountSupportTriageFixture(host) {
         }
         detail.textContent = custodyQuantities.map(([key, label]) => `${label} ${row[key]}`).join(" · ");
       } catch (error) {
-        if (current()) detail.textContent = error.status === 401 || error.status === 403
-          ? "इस टिकट में वापसी की मात्रा उपलब्ध नहीं है।"
-          : "वापसी का विवरण लोड नहीं हुआ। फिर से प्रयास करें।";
+        if (!current()) return;
+        if (supportAccessDenied(error)) clearDeniedQueue("वापसी का विवरण देखने की अनुमति नहीं मिली। कतार फिर लोड करें।");
+        else detail.textContent = "वापसी का विवरण लोड नहीं हुआ। फिर से प्रयास करें।";
       } finally {
         button.disabled = false;
       }
@@ -286,13 +295,8 @@ export function mountSupportTriageFixture(host) {
         detail.textContent = issue === null ? "इस टिकट की मरम्मत शिकायत उपलब्ध नहीं है।" : issue.issue_summary;
       } catch (error) {
         if (!current()) return;
-        if ([401,403].includes(error.status)) {
-          queueVersion += 1;
-          queue.replaceChildren();
-          status.textContent = "शिकायत की अनुमति नहीं मिली। कतार फिर लोड करें।";
-        } else {
-          detail.textContent = "शिकायत लोड नहीं हुई। फिर कोशिश करें।";
-        }
+        if (supportAccessDenied(error)) clearDeniedQueue("शिकायत की अनुमति नहीं मिली। कतार फिर लोड करें।");
+        else detail.textContent = "शिकायत लोड नहीं हुई। फिर कोशिश करें।";
       } finally {
         button.disabled = false;
       }
