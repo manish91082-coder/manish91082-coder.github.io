@@ -831,9 +831,21 @@ test("reviewed pickup suggestions use only the current date, budget and preferen
       {...quote,...previousDay,kind:"EARLY",handoff_id:"early",sku_code:"QA-EARLY",product_name:"परीक्षण नमकीन",slot_id:"c",total:30}
     ]}});
   });
-  await page.goto("./?gs_p0_boxes=fixture&gs_p0_city=fixture&gs_franchise_pickup=fixture#/box-suggestions",
-    {waitUntil:"networkidle"});
   const panel = page.getByRole("region",{name:"शहर पिकअप के सुझाए गए परीक्षण बॉक्स"});
+  let finishCatalogue;
+  const waitForCatalogue = new Promise(resolve => { finishCatalogue = resolve; });
+  await page.route("**/catalogue-v0.5.json", async route => {
+    await waitForCatalogue;
+    await route.continue();
+  });
+  try {
+    await page.goto("./?gs_p0_boxes=fixture&gs_p0_city=fixture&gs_franchise_pickup=fixture#/box-suggestions",
+      {waitUntil:"domcontentloaded"});
+    await expect(page.getByRole("status",{name:""}).filter({hasText:"पिकअप सुझाव तैयार हो रहे हैं"})).toBeVisible();
+    await expect(panel.getByLabel("पिन कोड")).toHaveCount(0);
+  } finally {
+    finishCatalogue();
+  }
   await panel.getByLabel("पिन कोड").fill("456001");
   await panel.getByLabel("पैकों की संख्या").fill("2");
   const budget = panel.getByLabel("अधिकतम कुल रकम (₹)");

@@ -598,7 +598,11 @@ function render(){
  if(p==="/easy")c=easyMode(r.params);
  else if(guide)c=readHomeGuide(guide);
  else if(p==="/offers" && offerHubEnabled())c=`<div class="page-shell">${renderOfferHub(false)}</div>`;
- else if(p==="/box-suggestions" && boxSuggestionsEnabled())c=renderBoxSuggestions();
+ else if(p==="/box-suggestions" && boxSuggestionsEnabled()){
+  if(S.catalogueError)c=catalogueRecoveryPage();
+  else if(S.records.length)c=renderBoxSuggestions();
+  else c='<div class="page-shell"><p role="status">पिकअप सुझाव तैयार हो रहे हैं…</p></div>';
+ }
  else if(p==="/pilot-pickup" && pilotPickupEnabled())c=renderPilotPickupAvailability();
  else if(p==="/notification-privacy" && pickupNoticeEnabled())c=renderPickupNotice();
  else if((p==="/my-data-requests" || p==="/centre-data-request-help") && customerDataRequestEnabled())c=renderCustomerDataRequests(p==="/centre-data-request-help");
