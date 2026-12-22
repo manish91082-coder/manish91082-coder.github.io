@@ -11886,9 +11886,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“जैविक खाद” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "बगीचे के लिए खाद की इस श्रेणी में पशु खाद जैसे रूप आते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in animal manure product family. The cited wording is “Animal manure is a valuable fertilizer and soil amendment for home gardens”.",
+          "source_url": "https://hort.extension.wisc.edu/articles/using-manure-in-the-home-garden/",
+          "source_title": "University of Wisconsin–Madison Extension — Manure in home gardens, animal manure product family",
+          "evidence_type": "ESTABLISHED_AGRICULTURAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -13452,9 +13460,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोबर गार्डन मल्च” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "गार्डन मल्च मिट्टी की सतह ढकने वाली सामग्री है। कुछ मल्च अच्छी तरह सड़ी खाद से बने होते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in garden mulch made from manure or compost. The cited wording is “Mulch is a layer of material” and “Examples include well-rotted garden compost and manure”.",
+          "source_url": "https://www.rhs.org.uk/soil-composts-mulches/mulch",
+          "source_title": "Royal Horticultural Society — Garden mulch forms, garden mulch made from manure or compost",
+          "evidence_type": "ESTABLISHED_AGRICULTURAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -13478,9 +13494,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोबर मिट्टी सुधारक” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मिट्टी सुधारक मिट्टी में मिलाने वाली सामग्री की श्रेणी है। पशु खाद इसका एक उदाहरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in manure as a soil amendment. The cited wording is “Animal manure is a valuable fertilizer and soil amendment for home gardens” and “such as cows, sheep, chickens”.",
+          "source_url": "https://hort.extension.wisc.edu/articles/using-manure-in-the-home-garden/",
+          "source_title": "University of Wisconsin–Madison Extension — Manure in home gardens, manure as a soil amendment",
+          "evidence_type": "ESTABLISHED_AGRICULTURAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -13556,9 +13580,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोबर ग्रो बैग फिलिंग” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "ग्रो बैग फिलिंग पौधे लगाने की थैली के अंदर भरा जाने वाला मिश्रण है। कम्पोस्ट वाले मिश्रण इसका एक उदाहरण हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in compost filling for a growbag. The cited wording is “Westland Growbag” and “The growbag contains a specially formulated compost”.",
+          "source_url": "https://www.gardenhealth.com/westland-growbag",
+          "source_title": "Westland Garden Health — Compost-filled growbag, compost filling for a growbag",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -13582,9 +13614,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोबर मशरूम कम्पोस्ट” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मशरूम कम्पोस्ट की श्रेणी का एक रूप मशरूम उगाने के बाद बचा कम्पोस्ट है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in spent mushroom compost example. The cited wording is “Spent mushroom substrate” and “Sometimes this material is called spent mushroom compost”.",
+          "source_url": "https://extension.psu.edu/spent-mushroom-substrate",
+          "source_title": "Penn State Extension — Spent mushroom compost, spent mushroom compost example",
+          "evidence_type": "ESTABLISHED_AGRICULTURAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -42260,9 +42300,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोबर आधारित कम्पोस्ट” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "गोबर आधारित कम्पोस्ट गोबर से बनी खाद का कम्पोस्ट रूप है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in composted cow manure as a physical material. The cited wording is “composted cow manure”.",
+          "source_url": "https://cowpots.com/",
+          "source_title": "CowPots — Composted cow manure named as a material, composted cow manure as a physical material",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,

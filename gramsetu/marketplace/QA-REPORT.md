@@ -1,3 +1,7 @@
+## Six sourced garden-product forms
+
+Both catalogue files agree on six additional Hindi descriptions. Chromium opened each product route at desktop and mobile widths and verified the displayed source link. The linked sources support physical categories of garden manure, mulch, soil amendment, growbag medium and compost. Actual material, performance, origin and supplier claims require independent evidence.
+
 ## Six additional household and personal-care descriptions
 
 The catalogue and image manifest agree on the six sourced product descriptions. Desktop and mobile Chromium verified the source link on each route. The linked pages support specific ordinary cleaning or personal-care forms. Actual composition, performance, supplier and regulatory claims require independent evidence.
