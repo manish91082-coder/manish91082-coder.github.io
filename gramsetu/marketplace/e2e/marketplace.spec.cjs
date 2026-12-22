@@ -8648,6 +8648,65 @@ test("city pickup return recovers after reload without exposing another buyer's 
   await expect(panel.getByText(order, { exact: true })).toHaveCount(0);
 });
 
+test("City seller Orders groups pending work by next action and opens the reviewed detail by keyboard", async ({page,baseURL}) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL),"Synthetic seller queue is loopback-only");
+  const defaults = {quantity:2,held_quantity:2,available_quantity:5};
+  const packed = {...defaults,order_id:"20000000-0000-4000-8000-000000000013",product_name:"परीक्षण थैला",status:"PACKED",accepted:true};
+  const waiting = {...defaults,order_id:"30000000-0000-4000-8000-000000000013",product_name:"परीक्षण चटाई",status:"ORDER_CREATED",accepted:true};
+  const decision = {...defaults,order_id:"40000000-0000-4000-8000-000000000013",product_name:"परीक्षण दलिया",status:"ORDER_CREATED",accepted:false};
+  const packing = {...defaults,order_id:"50000000-0000-4000-8000-000000000013",product_name:"परीक्षण गुड़",status:"PAYMENT_PENDING",accepted:true};
+  const rows = [packed,waiting,decision,packing];
+  const reads = [];
+  let canPack = false;
+  await page.route("**/__franchise_pickup_fixture__/*",route=>{
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (name === "session") return route.fulfill({json:{user_id:"10000000-0000-4000-8000-000000000013"}});
+    if (name === "read_my_franchise_p0_intake") return route.fulfill({json:null});
+    if (name === "list_franchise_sandbox_return_work") return route.fulfill({json:[]});
+    if (name === "list_franchise_p0_seller_queue") return route.fulfill({json:rows});
+    expect(name).toBe("read_franchise_p0_seller_work");
+    const {p_order_id:id} = route.request().postDataJSON();
+    const row = rows.find(row=>row.order_id===id);
+    expect(row).toBeTruthy();
+    reads.push(id);
+    return route.fulfill({json:{...row,pickup_site:"परीक्षण केंद्र",can_decide:row===decision,
+      can_pack:row===packing && canPack,can_handover:false}});
+  });
+
+  await page.goto("./?gs_franchise_pickup=fixture&gs_p0_city=fixture#/workspace/seller/orders",{waitUntil:"networkidle"});
+  const panel = page.locator("[data-franchise-pickup-work]");
+  const queue = panel.locator("[data-p0-seller-queue]");
+  const summary = panel.locator("[data-work-summary] > p");
+  const headings = queue.getByRole("heading");
+  await expect(headings).toHaveText([
+    "मंज़ूरी के लिए", "भुगतान और पैकिंग की जाँच", "खरीदार के भुगतान का इंतज़ार", "पिकअप के लिए तैयार"
+  ],{timeout:2000});
+  await expect(queue.locator("section").nth(0)).toContainText("परीक्षण दलिया");
+  await expect(queue.locator("section").nth(1)).toContainText("परीक्षण गुड़");
+  await expect(queue.locator("section").nth(2)).toContainText("परीक्षण चटाई");
+  await expect(queue.locator("section").nth(3)).toContainText("परीक्षण थैला");
+  await expect(queue).toContainText("आरक्षित 2 · उपलब्ध 5");
+
+  await queue.getByRole("button",{name:/परीक्षण दलिया/}).press("Enter");
+  await expect(summary).toHaveText(/परीक्षण दलिया/);
+  await expect(summary).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(panel.getByRole("button",{name:"परीक्षण ऑर्डर स्वीकार करें"})).toBeFocused();
+
+  const packingOrder = queue.getByRole("button",{name:/परीक्षण गुड़/});
+  const pack = panel.getByRole("button",{name:"पैकिंग दर्ज करें"});
+  await packingOrder.press("Enter");
+  await expect(summary).toContainText("परीक्षण भुगतान या पिकअप की जाँच बाकी");
+  await expect(pack).toHaveCount(0);
+  canPack = true;
+  await packingOrder.press("Enter");
+  await expect(summary).toContainText("परीक्षण भुगतान दर्ज है। पैकिंग बाकी है।");
+  await expect(summary).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(pack).toBeFocused();
+  expect(reads).toEqual([decision.order_id,packing.order_id,packing.order_id]);
+});
+
 test("city return workspace scopes the seller reason and recovers an exact counter receipt", async ({ page }) => {
   const seller = "bb1b2551-6831-49df-8fd2-a1f748206612";
   const counter = "bb2b2551-6831-49df-8fd2-a1f748206612";

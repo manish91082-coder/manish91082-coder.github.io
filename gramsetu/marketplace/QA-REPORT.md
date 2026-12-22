@@ -562,6 +562,10 @@ Restored Chromium opened the ticket from the customer's existing complaint, with
 
 On preceding commit `196f919a7a17b3755cefdd6ee311e43753ce6627`, [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50644861090) passed 312 Chromium and six WebKit checks. [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50644861063) and [Image Normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50644861164) passed, and the [exact Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/E1HTSjtQHAZ4EQFsqT5tir49X1rL) was READY.
 
+### City seller Orders by next action
+
+Rule #13 desktop and mobile-emulated Chromium reproduced a single seller list mixing work in unrelated states. The City seller's bounded test queue now puts decisions first, then payment and packing checks, buyer payment, and orders ready for pickup. Opening a row moves keyboard focus to the scoped summary. A pending payment does not expose a pack button unless the seller detail read confirms packing eligibility. The source tests perform no decisions or packing writes. Seller balances, payouts, hosted acceptance and field use remain open.
+
 ### City counter handover after an interrupted response
 
 Rule #44's City counter screen checks the assigned order after an interrupted handover response. Desktop and mobile-emulated Chromium reproduced the old generic failure message with no status check. Reconciliation now displays the current pickup state. An order that still allows handover can be retried manually with a re-entered proof and the same attempt identifier. A delivered order removes the submit control. A prohibited or unavailable status read clears the previous actions. Browser assertions check that reconciliation sends only the scoped read and never replays the handover. Hosted evidence and physical counter acceptance remain open.

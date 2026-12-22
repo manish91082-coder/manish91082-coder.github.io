@@ -189,8 +189,15 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
         ![row.quantity,row.held_quantity,row.available_quantity].every(Number.isFinite))) {
         throw new Error("Invalid seller queue");
       }
-      const list = document.createElement("ul");
+      const groups = new Map([
+        ["NEEDS_DECISION","मंज़ूरी के लिए"],
+        ["PAYMENT_PENDING","भुगतान और पैकिंग की जाँच"],
+        ["ORDER_CREATED","खरीदार के भुगतान का इंतज़ार"],
+        ["PACKED","पिकअप के लिए तैयार"],
+        ["OTHER","बाकी परीक्षण ऑर्डर"]
+      ].map(([key,title]) => [key,{title,list:document.createElement("ul")}]));
       for (const row of rows) {
+        const group = row.status === "ORDER_CREATED" && !row.accepted ? "NEEDS_DECISION" : row.status;
         const item = document.createElement("li");
         const button = document.createElement("button");
         button.type = "button";
@@ -201,9 +208,18 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
           lookup.requestSubmit();
         });
         item.append(button);
-        list.append(item);
+        (groups.get(group) ?? groups.get("OTHER")).list.append(item);
       }
-      queue.replaceChildren(rows.length ? list : "इस विक्रेता के लिए कोई सक्रिय परीक्षण ऑर्डर नहीं है।");
+      const sections = [];
+      for (const {title,list} of groups.values()) {
+        if (!list.childElementCount) continue;
+        const section = document.createElement("section");
+        const heading = document.createElement("h5");
+        heading.textContent = title;
+        section.append(heading,list);
+        sections.push(section);
+      }
+      queue.replaceChildren(...(sections.length ? sections : ["इस विक्रेता के लिए कोई सक्रिय परीक्षण ऑर्डर नहीं है।"]));
     } catch {
       if (panel.isConnected) queue.replaceChildren("विक्रेता की परीक्षण सूची नहीं खुली।");
     }
@@ -263,6 +279,10 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
         },attempt);
       });
       summary.append(handover);
+    }
+    if (p0Seller) {
+      text.tabIndex = -1;
+      text.focus();
     }
     return row;
   }
