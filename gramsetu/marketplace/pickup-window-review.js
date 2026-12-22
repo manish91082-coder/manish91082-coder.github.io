@@ -3,6 +3,8 @@ const money = new Intl.NumberFormat("hi-IN", {style:"currency",currency:"INR"});
 const time = new Intl.DateTimeFormat("hi-IN", {
   timeZone:"Asia/Kolkata",dateStyle:"medium",timeStyle:"short"
 });
+const pickupAccessDenied = error => [401,403].includes(error.status) || ["28000","42501"].includes(error.code);
+const stalePickupReview = error => error.status === 409 || error.code === "55000";
 
 export function formatPickupWindow(opens,closes) {
   const start = new Date(opens);
@@ -68,11 +70,11 @@ export function mountPickupWindowReview(card,{orderId,total,rpc,listRpc,replaceR
           });
         } catch (error) {
           if (!form.isConnected) return "";
-          if ([401,403].includes(error.status) || ["28000","42501"].includes(error.code)) {
+          if (pickupAccessDenied(error)) {
             review.replaceChildren();
             return "इस बुकिंग का समय बदलने की अनुमति नहीं है।";
           }
-          if (error.status !== 409 && error.code !== "55000") throw error;
+          if (!stalePickupReview(error)) throw error;
           review.replaceChildren();
           await refresh();
           return "समय के विकल्प बदल गए हैं। मौजूदा बुकिंग और नए विकल्प देखें।";
@@ -135,14 +137,36 @@ export function mountPickupCentreReview(card,{orderId,rpc,run,listRpc,replaceRpc
       let requestId;
       confirm.addEventListener("click", () => run(async () => {
         requestId ??= crypto.randomUUID();
-        const replacement = await rpc(replaceRpc, {
-          p_order_id: orderId, p_request_id: requestId,
-          p_reviewed_current: terms.current, p_reviewed_option: term, p_confirmed: true
-        });
+        let replacement;
+        try {
+          replacement = await rpc(replaceRpc, {
+            p_order_id: orderId, p_request_id: requestId,
+            p_reviewed_current: terms.current, p_reviewed_option: term, p_confirmed: true
+          });
+        } catch (error) {
+          if (!option.isConnected) return "";
+          if (pickupAccessDenied(error)) {
+            section.replaceChildren();
+            return "इस बुकिंग का केंद्र बदलने की अनुमति नहीं है।";
+          }
+          if (!stalePickupReview(error)) throw error;
+          section.replaceChildren();
+          try {
+            await refresh();
+          } catch {
+            return "केंद्र के विकल्प या शुल्क बदल गए हैं। मौजूदा बुकिंग देखने के लिए ऑर्डर फिर खोलें।";
+          }
+          return "केंद्र के विकल्प या शुल्क बदल गए हैं। मौजूदा बुकिंग और नए विकल्प देखें।";
+        }
         if (!card.isConnected) return "";
         if (!uuid.test(replacement) || replacement === orderId) throw new Error("Invalid replacement");
-        await refresh();
-        return "बुकिंग नए केंद्र पर दर्ज हुई। नीचे उसकी मौजूदा स्थिति देखें।";
+        section.replaceChildren();
+        try {
+          if (await refresh(replacement)) return "बुकिंग नए केंद्र पर दर्ज हुई। नीचे उसकी मौजूदा स्थिति देखें।";
+        } catch {
+          // The confirmation came back, but the linked order still needs to be read.
+        }
+        return "नई बुकिंग की स्थिति अभी नहीं मिली। ऑर्डर फिर खोलें।";
       }, "केंद्र बदलने की पुष्टि नहीं मिली। इसी विकल्प से दोबारा कोशिश करें या ऑर्डर फिर खोलें।"));
       option.append(confirm);
       return option;

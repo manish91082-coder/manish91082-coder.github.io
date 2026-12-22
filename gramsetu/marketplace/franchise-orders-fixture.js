@@ -42,14 +42,14 @@ export function mountFranchiseOrdersFixture(panel) {
     cancellationSpeechStarted = false;
   }
 
-  async function showOrders({cardToReplace,orderId}={}) {
+  async function showOrders({cardToReplace,orderId,previousOrderId}={}) {
     const method = p0 ? "list_my_franchise_p0_orders" : "list_my_franchise_sandbox_pickup_orders";
     const rows = await rpc(method, {p_limit: 10});
     if (!panel.isConnected || (cardToReplace && !cardToReplace.isConnected)) return;
     if (!Array.isArray(rows) || rows.length > 10) throw new Error("Invalid order list");
     const entries = document.createDocumentFragment();
     for (const row of rows) {
-      if (cardToReplace && row.order_id !== orderId) continue;
+      if (cardToReplace && (row?.order_id !== orderId || (previousOrderId && row.previous_order_id !== previousOrderId))) continue;
       const opens = Date.parse(row.opens_at + "Z");
       const closes = Date.parse(row.closes_at + "Z");
       if (!uuid.test(row.order_id) || typeof row.status !== "string" || typeof row.can_start_payment !== "boolean" ||
@@ -102,10 +102,12 @@ export function mountFranchiseOrdersFixture(panel) {
         if (!p0) mountPickupCentreReview(card,{
           orderId:row.order_id,rpc,run,listRpc:"list_my_franchise_alternate_pickup_quotes",
           replaceRpc:"replace_my_franchise_pickup_centre",
-          refresh:async () => {
-            await showOrders();
+          refresh:async replacement => {
+            const rows = await showOrders({cardToReplace:card,orderId:replacement ?? row.order_id,
+              previousOrderId:replacement ? row.order_id : undefined});
             status.tabIndex = -1;
             status.focus();
+            return rows?.some(order => order?.order_id === replacement && order?.previous_order_id === row.order_id);
           }
         });
         addPayment(card,row);
