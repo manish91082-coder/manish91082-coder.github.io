@@ -27001,9 +27001,17 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोमय पर्यटन स्मृति चिन्ह” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पर्यटन स्मृति चिह्न किसी जगह की यात्रा की याद के लिए रखी जाने वाली वस्तु है। यादगार सिक्का इसका एक उदाहरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced product form in Museum gift and souvenir collection. The cited wording is “Gift and Souvenir Shop Online” and “Collectibles and souvenir coins”.",
+          "source_url": "https://www.britishmuseumshoponline.org/",
+          "source_title": "The British Museum — Gift and Souvenir Shop, Museum gift and souvenir collection",
+          "evidence_type": "MUSEUM_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -28063,9 +28071,17 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोमय लक्ज़री सेंटरपीस” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "सेंटरपीस मेज़ की सजावट के बीच में रखी जाने वाली वस्तु है। सजावटी कटोरा इस रूप का एक उदाहरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced product form in Decorative Centerpiece Bowl. The cited wording is “Bowls & Trays” and “Pompeii White Decorative Centerpiece Bowl”.",
+          "source_url": "https://www.crateandbarrel.com/pompeii-white-decorative-centerpiece-bowl/s675654",
+          "source_title": "Crate & Barrel — Decorative Centerpiece Bowl, Decorative Centerpiece Bowl",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -28321,9 +28337,17 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोमय स्मार्ट इको डेस्क सेट” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "डेस्क सेट मेज़ की चीज़ों को व्यवस्थित रखने वाली साथ इस्तेमाल की जाने वाली वस्तुओं का समूह है। ऐसे सेट में शेल्फ़ और ट्रे साथ इस्तेमाल की जा सकती हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced product form in Coordinated Desk Shelf System. The cited wording is “Desk Shelf & Organizer System” and “Desk Tray” and “designed to work best as a coordinated whole within the modern workspace”.",
+          "source_url": "https://grovemade.com/desk-collection/",
+          "source_title": "Grovemade — Desk Shelf and Organizer System, Coordinated Desk Shelf System",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
