@@ -1,5 +1,13 @@
 ## GramSetu v2.2 execution ledger
 
+### Renewed consent after pickup centre changes
+
+Rule #90 now refreshes the existing booking in both City and Gaon Saathi after a definitive stale alternate-centre quote. A replacement needs renewed consent. A lost response permits only an exact manual retry for the same submitted terms. Success is shown after a scoped read links the replacement to the original booking. Explicit permission denials clear the stale actions.
+
+The catalogue has 770 source-backed Hindi descriptions, 424 awaiting research and two in review. The protected media catalogue has 60 staging photos, 329 disclosed AI examples and 807 products awaiting an image. The verified original masala and pigeon-pea candidates remain held for OCR or physical-form mismatch. AI examples preserve those original-photo holds. Commercial approvals remain zero.
+
+The previous exact protected `d30fb96` Database and Image QA passed. The City readiness snapshot fixture checks are local and cover exact deployment binding, distinct issued synthetic actors, valid pickup and stock, and sandbox-only conditions. The missing protected GitHub testing environment and native browser checkout remain separate from those checks. M6 provider trace and actual-device/field evidence remain open. Keep draft PR #47 and `production_ready=false`.
+
 ### Private shared-device views and catalogue forms
 
 Rule #06 clears outgoing COD shift totals and incomplete cash counts on a change of account. Explicit denial also clears private Support tickets and invalidates concurrent reads. A normal reassignment clears only the affected ticket. The integrated source-browser batch passed 14 desktop and mobile-emulated Chromium cases spanning these routes, pickup replacements and catalogue evidence.
