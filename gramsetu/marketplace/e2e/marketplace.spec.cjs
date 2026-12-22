@@ -7089,6 +7089,7 @@ test("Gaon Saathi checkout reviews new terms, retries once and clears private de
   let drafted = false;
   let originalBooking = null;
   let draftAttempts = 0;
+  let handoffError = 0;
   let pauseList = false;
   let startList;
   let releaseList;
@@ -7122,6 +7123,7 @@ test("Gaon Saathi checkout reviews new terms, retries once and clears private de
     }
     if (method === "read_my_gaon_saathi_order_handoff") {
       expect(body).toEqual({ p_request_id: requestId });
+      if (handoffError) return route.fulfill({ status: handoffError, json: {} });
       return json(committed ? [{
         checkout_id: committed, terms: snapshots.get(committed), confirmed_at: "2026-12-19T08:00:00Z",
         order_draft_id: drafted ? orderDraft : null, replacement_for_order_id: originalBooking
@@ -7158,6 +7160,8 @@ test("Gaon Saathi checkout reviews new terms, retries once and clears private de
   const open = checkout.getByRole("button", { name: "खरीद की शर्तें देखें" });
   const accept = checkout.getByRole("checkbox");
   const confirm = checkout.getByRole("button", { name: "इन शर्तों की पुष्टि करें" });
+  const resume = checkout.getByRole("button", { name: "पुष्ट शर्तें खोलें" });
+  const reviewHeading = checkout.getByRole("heading", { name: "प्रस्ताव की समीक्षा" });
   const status = workspace.getByRole("status");
   const openRequest = async () => {
     await lookup.fill(requestId);
@@ -7173,9 +7177,34 @@ test("Gaon Saathi checkout reviews new terms, retries once and clears private de
   await expect(checkout).toContainText("₹36.00");
   await expect(checkout).toContainText("नमूना गाँव साथी केंद्र");
   expect(await checkout.evaluate(panel => panel.scrollWidth - panel.clientWidth)).toBeLessThanOrEqual(1);
-  await expect(checkout.getByRole("heading", { name: "प्रस्ताव की समीक्षा" })).toBeFocused();
+  await expect(reviewHeading).toBeFocused();
   await confirm.click();
   expect(confirmations).toHaveLength(0);
+
+  await accept.check();
+  await resume.press("Enter");
+  await expect(status).toContainText("शर्तें अभी पुष्ट नहीं हुई हैं");
+  await expect(reviewHeading).toBeVisible();
+  await expect(checkout).toContainText("₹36.00");
+  await expect(accept).toBeChecked();
+  await expect(select).toHaveValue(offerId);
+  handoffError = 503;
+  await resume.press("Enter");
+  await expect(status).toContainText("कार्रवाई पूरी नहीं हो सकी");
+  await expect(reviewHeading).toBeVisible();
+  await expect(accept).toBeChecked();
+  expect(confirmations).toHaveLength(0);
+  handoffError = 403;
+  await resume.press("Enter");
+  await expect(status).toContainText("इस खाते को इस ऑर्डर मसौदे की अनुमति नहीं है");
+  await expect(reviewHeading).toBeHidden();
+  await expect(checkout.locator("[data-gs-checkout-confirm] input[name=confirm]")).not.toBeChecked();
+  await expect(checkout).not.toContainText("नमूना गाँव साथी केंद्र");
+  handoffError = 0;
+  await openRequest();
+  await load.press("Enter");
+  await reviewOffer();
+  await expect(accept).not.toBeChecked();
 
   current = { ...terms, unit_price: 13, item_subtotal: 39 };
   await accept.check();
@@ -7196,10 +7225,10 @@ test("Gaon Saathi checkout reviews new terms, retries once and clears private de
   expect(confirmations[0].p_checkout_id).not.toBe(committed);
   expect(confirmations[1]).toEqual(confirmations[2]);
   await expect(confirm).toBeHidden();
+  await expect(reviewHeading).toBeFocused();
   await expect(checkout.locator("[data-gs-confirmed-checkout-code]")).toContainText(committed);
 
   const createDraft = checkout.getByRole("button", { name: "निजी ऑर्डर मसौदा बनाएँ" });
-  const resume = checkout.getByRole("button", { name: "पुष्ट शर्तें खोलें" });
   expect(draftAttempts).toBe(0);
   await createDraft.press("Enter");
   await expect(status).toContainText("मसौदा दर्ज नहीं हुआ");

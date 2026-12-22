@@ -100,6 +100,7 @@ export function mountAssistedCheckoutFixture(panel, { rpc, run, uuidPattern }) {
     load.hidden = true;
     resume.hidden = true;
     handoff.hidden = false;
+    review.querySelector("h5").focus();
   }
 
   function renderReview(id, terms, confirmed) {
@@ -119,7 +120,7 @@ export function mountAssistedCheckoutFixture(panel, { rpc, run, uuidPattern }) {
     confirmForm.hidden = confirmed;
     review.hidden = false;
     if (confirmed) showConfirmed();
-    review.querySelector("h5").focus();
+    else review.querySelector("h5").focus();
   }
 
   async function offers(append) {
@@ -154,21 +155,28 @@ export function mountAssistedCheckoutFixture(panel, { rpc, run, uuidPattern }) {
 
   load.addEventListener("click", () => run(() => offers(false)));
   resume.addEventListener("click", () => run(async () => {
-    clearReview();
-    offerForm.hidden = true;
     const current = request;
     if (!current) return "";
-    const rows = await rpc("read_my_gaon_saathi_order_handoff", { p_request_id: current.draft_id });
+    let rows;
+    try {
+      rows = await rpc("read_my_gaon_saathi_order_handoff", { p_request_id: current.draft_id });
+    } catch (error) {
+      if (!panel.isConnected || current !== request) return "";
+      if (![401,403].includes(error.status) && !["28000","42501"].includes(error.code)) throw error;
+      reset();
+      return "इस खाते को इस ऑर्डर मसौदे की अनुमति नहीं है।";
+    }
     if (!panel.isConnected || current !== request) return "";
     if (Array.isArray(rows) && rows.length === 0) return "इस अनुरोध की शर्तें अभी पुष्ट नहीं हुई हैं।";
     const row = Array.isArray(rows) && rows.length === 1 ? rows[0] : null;
     if (!uuidPattern.test(row?.checkout_id) || !row.confirmed_at || !validTerms(row.terms, current.quantity) ||
-        (row.order_draft_id !== null && !uuidPattern.test(row.order_draft_id))) {
+        (row.order_draft_id !== null && !uuidPattern.test(row.order_draft_id)) ||
+        (row.replacement_for_order_id && !uuidPattern.test(row.replacement_for_order_id))) {
       throw new Error("Invalid checkout handoff");
     }
+    clearReview();
     renderReview(row.checkout_id,row.terms,true);
     if (row.replacement_for_order_id) {
-      if (!uuidPattern.test(row.replacement_for_order_id)) throw new Error("Invalid replacement reference");
       createDraft.hidden = true;
       draftResult.hidden = false;
       draftResult.textContent = `केंद्र बदलने के लिए यह चेकआउट पुराने ऑर्डर ${row.replacement_for_order_id} में खोलें।`;

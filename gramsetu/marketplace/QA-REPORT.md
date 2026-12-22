@@ -736,6 +736,10 @@ Disposable PostgreSQL tested the exact confirmed checkout, customer-only reads a
 
 Desktop and mobile-emulated Chromium verified the Hindi customer fixture with keyboard review, fresh consent after a price change, replay after a lost response, and ignoring a late response after account switch. The browser sends the same reviewed terms it displays. The fixture is enabled only on loopback.
 
+### Recovering the Gaon Saathi checkout review
+
+Desktop and mobile-emulated Chromium reproduced the current review disappearing when the buyer checked for previously confirmed terms and the read returned empty. The checkout now keeps the same reviewed offer and the buyer's checkbox choice through an empty response or temporary service error. Access denial clears the offer and consent. A successful confirmation moves keyboard focus to the review heading. The browser assertions confirm the recovery read submits no consent or order. Hosted acceptance remains open.
+
 Disposable PostgreSQL tested owner-only offer listing, candidate relisting by cursor, pending offer and wrong request-kind denial, exact terms review, and rejection after price changes, consent withdrawal, pickup approval suspension and insufficient stock. Concurrent identical draft requests returned one draft, and competing confirmations allowed only one customer-confirmed checkout. Restored PostgREST verified privacy and exact confirmation replay. Order, stock reservation, movement, payment and outbox counts stayed unchanged.
 
 ---
