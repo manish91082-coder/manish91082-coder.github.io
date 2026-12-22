@@ -59,7 +59,10 @@ def main() -> int:
             raise SystemExit(f"Allowlisted SKU missing from manifest/report: {sku}")
         result = report_by_id[sku]
         record = manifest_by_id[sku]
-        prior = record.get("image") or record.get("image_candidate") or {}
+        prior = (record.get("image") if record.get("image_kind") == "EXACT_SKU_PHOTO_PREVIEW"
+                 else record.get("image_candidate")) or {}
+        if prior.get("source_product_id") != sku or prior.get("visible_text_or_brand") is not False:
+            raise SystemExit(f"Exact SKU or visible-text source gate failed: {sku}")
         already_normalized = result.get("status") == "ALREADY_NORMALIZED_REVIEW_ARTIFACT"
         if already_normalized:
             source = (repo_root / str(result.get("output_path") or "")).resolve()
@@ -88,8 +91,6 @@ def main() -> int:
         else:
             shutil.copyfile(source, target_root / f"{sku}.webp")
 
-        if prior.get("source_product_id") != sku or prior.get("visible_text_or_brand") is not False:
-            raise SystemExit(f"Exact SKU or visible-text source gate failed: {sku}")
         record["image"] = {
             **prior,
             "url": f"./product-images/{sku}.webp",

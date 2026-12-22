@@ -45,7 +45,8 @@ def main():
             assert decoded.size == (720,540) and decoded.format == "WEBP"
     assert data["summary"]["image_pending"] == sum(1 for row in data["records"] if row["image_kind"] == "NONE")
     assert data["summary"]["unique_exact_source_paths"] == len(exact)
-    assert len({(row.get("image") or row.get("image_candidate"))["repository_path"] for row in exact + held}) == candidate_count
+    exact_sources = [(row, row["image"]) for row in exact] + [(row, row["image_candidate"]) for row in held]
+    assert len({source["repository_path"] for _, source in exact_sources}) == candidate_count
     assert data["summary"]["duplicate_exact_source_paths"] == 0
     assert data["policy"]["image_frame"] == {
         "width": 720, "height": 540, "aspect_ratio": "4:3", "format": "WebP", "fit": "contain"
@@ -55,8 +56,7 @@ def main():
     assert data["policy"]["no_source_manipulation_to_hide_text_or_brand"] is True
 
     assert data["policy"]["cross_sku_or_category_reference_fallback"] is False
-    for row in exact + held:
-        image = row.get("image") or row.get("image_candidate")
+    for row, image in exact_sources:
         assert image["source_product_id"] == row["product_id"]
         assert image["brand_qa"] == "PASS"
         assert image["product_form_qa"] == "PASS"
@@ -114,6 +114,10 @@ def main():
         broken = {**row, "image": {**media, "normalization_sha256": "0" * 64}}
         rejected = module.normalize_one(broken, repo, repo / "artifacts")
         assert rejected["status"] == "REJECTED_ALREADY_NORMALIZED_SHA_MISMATCH", rejected
+        concept = {**row, "image_kind": "AI_CONCEPT", "image": {"provenance": "AI_GENERATED_CONCEPT"}}
+        assert module.normalize_one(concept, repo, repo / "artifacts")["status"] == "SKIPPED_NOT_EXACT_SKU"
+        with_candidate = {**concept, "image_candidate": media}
+        assert module.normalize_one(with_candidate, repo, repo / "artifacts")["output_sha256"] == published_sha
 
     # Product-only blank artwork must not become a false OCR rejection.
     clean = Image.new("RGB", (720, 540), (255, 255, 255))

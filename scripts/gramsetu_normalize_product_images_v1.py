@@ -115,9 +115,11 @@ def ocr_text_tokens(image: Image.Image) -> list[dict[str, Any]]:
 
 def normalize_one(record: dict[str, Any], repo_root: Path, output_dir: Path) -> dict[str, Any]:
     sku = str(record.get("product_id") or "").strip()
-    media = record.get("image") or record.get("image_candidate") or {}
+    exact_preview = record.get("image_kind") == "EXACT_SKU_PHOTO_PREVIEW"
+    # A displayed concept and an exact-photo candidate may coexist for one SKU.
+    media = (record.get("image") if exact_preview else record.get("image_candidate")) or {}
     path_text = str(media.get("repository_path") or "")
-    has_exact_candidate = record.get("image_kind") == "EXACT_SKU_PHOTO_PREVIEW" or bool(record.get("image_candidate"))
+    has_exact_candidate = exact_preview or bool(media)
     if not sku or not has_exact_candidate:
         return {"product_id": sku, "status": "SKIPPED_NOT_EXACT_SKU"}
     if media.get("source_product_id") != sku:
