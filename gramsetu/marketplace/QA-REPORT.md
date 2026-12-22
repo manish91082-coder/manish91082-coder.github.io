@@ -2494,3 +2494,7 @@ Six reviewed AI examples cover LOCAL-0058, LOCAL-0091, MP-0138, MP-0157, OPP-007
 ### Household product form sources
 
 The four exact catalogue pages KBR-02-081, KBR-02-082, KBR-02-083 and KBR-06-021 now show source-backed Hindi form descriptions and their public manufacturer evidence. The independent browser check opened each link at 1365px and 390px. The documented form does not establish material, efficacy, environmental claims, seller registration, lot or packaging approval.
+
+### Dairy reference media review
+
+Seven AI-labelled product-form illustrations were reviewed for KBR-01-032, KBR-01-060, KBR-01-062, KBR-01-075, KBR-01-076, KBR-01-093 and KBR-01-094. Visual inspection and multi-resolution Hindi and English OCR found no visible trade or text labels. The two coarse-textured dairy sweets remain held for uncertain form. The example artwork does not verify an actual pack, exact recipe, ingredients, supplier or independent commercial rights.
