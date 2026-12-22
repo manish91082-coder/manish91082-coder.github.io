@@ -672,6 +672,10 @@ Eight targeted desktop and mobile-emulated Chromium checks passed, including unc
 
 Disposable PostgreSQL and restored PostgREST passed buyer scope, operator revocation after option review, recorded authorization before an order-state transition, a full replacement slot, changed terms, explicit rollback, concurrent same-key replay and rejection after packing. Only one change moved capacity. The original Gaon Saathi order continued through capture, pickup, return and reconciliation using its existing stock and proof. Its changed window and latest state remained readable after restore.
 
+### Stale same-centre pickup time review
+
+Rule #90 buyer Orders tests in both directions reproduced a rejected time quote remaining actionable. The shared review now clears a definitively rejected choice and rereads the booking. When the server offers no replacement, the original time remains visible. A newly available time requires a fresh choice and confirmation. A lost response keeps the exact request identifier for a manual retry. Desktop and mobile-emulated Chromium exercise these cases against synthetic responses. They also verify that updating a City booking preserves an unfinished return on a different order. Hosted acceptance and the existing device gates remain open.
+
 ### Seller Orders discovers approved RFQ invitations
 
 The seller's [invitation inbox](db/proposed/0078_wholesale_seller_invitation_inbox.sql) opens the existing quote form directly from an approved invitation. It shares actor and seller scope with the detail and submission paths, and requires an approval covering that specific seller. The list exposes the request summary and whether it is open, quoted or closed. It does not include the buyer identity, other sellers or quote amounts. Ten targeted desktop and mobile-emulated Chromium checks passed, including next and first page, reopening the detail, and discarding a delayed result after an account switch.

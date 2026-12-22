@@ -61,9 +61,22 @@ export function mountPickupWindowReview(card,{orderId,total,rpc,listRpc,replaceR
       if (!option) return;
       if (!requests.has(option.slot_id)) requests.set(option.slot_id,crypto.randomUUID());
       run(async () => {
-        const slot = await rpc(replaceRpc,{
-          ...params,p_request_id: requests.get(option.slot_id),p_reviewed_option: option
-        });
+        let slot;
+        try {
+          slot = await rpc(replaceRpc,{
+            ...params,p_request_id: requests.get(option.slot_id),p_reviewed_option: option
+          });
+        } catch (error) {
+          if (!form.isConnected) return "";
+          if ([401,403].includes(error.status) || ["28000","42501"].includes(error.code)) {
+            review.replaceChildren();
+            return "इस बुकिंग का समय बदलने की अनुमति नहीं है।";
+          }
+          if (error.status !== 409 && error.code !== "55000") throw error;
+          review.replaceChildren();
+          await refresh();
+          return "समय के विकल्प बदल गए हैं। मौजूदा बुकिंग और नए विकल्प देखें।";
+        }
         if (!card.isConnected) return "";
         if (slot !== option.slot_id) throw new Error("Invalid pickup confirmation");
         await refresh();

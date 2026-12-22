@@ -8298,35 +8298,51 @@ test("city pickup window changes only after customer confirmation", async ({ pag
     opens_at: "2026-12-19T11:30:00Z", closes_at: "2026-12-19T11:45:00Z",
     pickup_fee: 2, total: 27, currency: "INR"
   };
+  const nextOption = {...option,slot_id:"aa6b2551-6831-49df-8fd2-a1f748206612",
+    opens_at:"2026-12-19T12:00:00Z",closes_at:"2026-12-19T12:15:00Z"};
+  let offered = option;
   const row = {
     order_id: order, status: "ORDER_CREATED", product_name: "स्कूल की कॉपियाँ", quantity: 1,
     pickup_site: "परीक्षण शहर केंद्र", opens_at: option.current_opens_at.slice(0,-1),
     closes_at: option.current_closes_at.slice(0,-1), grand_total: 27, currency: "INR",
     payment_status: "NOT_STARTED", can_start_payment: true
   };
+  const delivered = {...row,order_id:"aa7b2551-6831-49df-8fd2-a1f748206612",status:"DELIVERED",
+    payment_status:"CAPTURED",can_start_payment:false};
   const replacements = [];
   await page.route("**/__franchise_pickup_fixture__/*", async route => {
     const name = new URL(route.request().url()).pathname.split("/").at(-1);
     if (name === "session") return route.fulfill({ json: { user_id: "bb1b2551-6831-49df-8fd2-a1f748206612" } });
-    if (name === "list_my_franchise_sandbox_pickup_orders") return route.fulfill({ json: [row] });
+    if (name === "list_my_franchise_sandbox_pickup_orders") return route.fulfill({json:[row,delivered]});
+    if (name === "read_my_franchise_sandbox_return") {
+      expect(route.request().postDataJSON()).toEqual({p_order_id:delivered.order_id});
+      return route.fulfill({json:null});
+    }
     if (name === "list_my_franchise_pickup_slot_changes") {
       expect(route.request().postDataJSON()).toEqual({p_order_id: order});
-      return route.fulfill({ json: [option] });
+      return route.fulfill({ json: offered ? [offered] : [] });
     }
     expect(name).toBe("replace_my_franchise_pickup_slot");
     const payload = route.request().postDataJSON();
-    expect(payload).toMatchObject({p_order_id: order,p_reviewed_option: option});
+    expect(payload).toMatchObject({p_order_id: order,p_reviewed_option: offered});
     replacements.push(payload);
-    if (replacements.length === 1) return route.fulfill({ status: 409, json: {} });
-    row.opens_at = option.opens_at.slice(0,-1);
-    row.closes_at = option.closes_at.slice(0,-1);
-    return route.fulfill({ json: option.slot_id });
+    if (replacements.length === 1) {
+      offered = null;
+      return route.fulfill({status:409,json:{code:"55000"}});
+    }
+    if (replacements.length === 2) return route.abort("failed");
+    row.opens_at = offered.opens_at.slice(0,-1);
+    row.closes_at = offered.closes_at.slice(0,-1);
+    return route.fulfill({json:offered.slot_id});
   });
   await page.goto("./?gs_franchise_pickup=fixture#/workspace/customer/orders");
   const panel = page.locator("[data-gs-franchise-orders-fixture]");
   const currentTime = panel.locator("dl dd").nth(4);
   const change = panel.getByRole("button", { name: "सामान लेने का समय बदलें" });
   await expect(change).toBeEnabled();
+  await panel.getByRole("button",{name:"वापसी देखें"}).press("Enter");
+  const otherDraft = panel.getByLabel("वापसी का कारण");
+  await otherDraft.fill("दूसरे ऑर्डर का अधूरा मसौदा");
   const oldTime = await currentTime.innerText();
   await change.press("Enter");
   await expect(panel.getByLabel("नया समय चुनें")).toBeFocused();
@@ -8335,13 +8351,33 @@ test("city pickup window changes only after customer confirmation", async ({ pag
   expect(replacements).toHaveLength(0);
   const confirm = panel.getByRole("button", { name: "नए समय की पुष्टि करें" });
   await confirm.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("समय के विकल्प बदल गए");
+  await expect(confirm).toHaveCount(0);
+  await expect(currentTime).toHaveText(oldTime);
+  await expect(otherDraft).toHaveValue("दूसरे ऑर्डर का अधूरा मसौदा");
+  await change.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("मौजूदा बुकिंग बनी हुई है");
+  await expect(confirm).toHaveCount(0);
+  expect(replacements).toHaveLength(1);
+
+  offered = nextOption;
+  await change.press("Enter");
+  const freshChoice = panel.getByLabel("नया समय चुनें");
+  await expect(freshChoice).toBeFocused();
+  await expect(freshChoice).toHaveValue("");
+  await confirm.press("Enter");
+  expect(replacements).toHaveLength(1);
+  await freshChoice.selectOption("0");
+  await confirm.press("Enter");
   await expect(panel.getByRole("status")).toContainText("बदलाव की पुष्टि नहीं मिली");
   await expect(currentTime).toHaveText(oldTime);
   await confirm.press("Enter");
   await expect(panel.getByRole("status")).toContainText("बुकिंग की मौजूदा स्थिति दिखाई गई");
   await expect(currentTime).not.toHaveText(oldTime);
-  expect(replacements).toHaveLength(2);
-  expect(replacements[0]).toEqual(replacements[1]);
+  await expect(otherDraft).toHaveValue("दूसरे ऑर्डर का अधूरा मसौदा");
+  expect(replacements).toHaveLength(3);
+  expect(replacements[0].p_request_id).not.toBe(replacements[1].p_request_id);
+  expect(replacements[1]).toEqual(replacements[2]);
 });
 
 test("city alternate pickup quote requires confirmation and preserves booking on failed move", async ({ page }) => {
@@ -9094,6 +9130,9 @@ test("Gaon Saathi pickup window changes only after buyer confirmation", async ({
     opens_at:"2026-12-19T11:30:00Z",closes_at:"2026-12-19T11:45:00Z",
     pickup_fee:3.75,total:42.75,currency:"INR"
   };
+  const nextOption = {...option,slot_id:"aa6b2551-6831-49df-8fd2-a1f748206612",
+    opens_at:"2026-12-19T12:00:00Z",closes_at:"2026-12-19T12:15:00Z"};
+  let offered = option;
   const row = {
     order_id:order, order_status:"ORDER_CREATED", product_name:"परीक्षण कॉपी", quantity:3,
     pickup_location:"परीक्षण गाँव केंद्र", pickup_opens_at:option.current_opens_at,
@@ -9115,16 +9154,20 @@ test("Gaon Saathi pickup window changes only after buyer confirmation", async ({
     }
     if (name === "list_my_gaon_saathi_pickup_slot_changes") {
       expect(route.request().postDataJSON()).toEqual({p_order_id:order});
-      return route.fulfill({json:[option]});
+      return route.fulfill({json:offered ? [offered] : []});
     }
     expect(name).toBe("replace_my_gaon_saathi_pickup_slot");
     const args = route.request().postDataJSON();
-    expect(args).toMatchObject({p_order_id:order,p_reviewed_option:option});
+    expect(args).toMatchObject({p_order_id:order,p_reviewed_option:offered});
     replacements.push(args);
-    if (replacements.length === 1) return route.fulfill({status:409,json:{}});
-    row.pickup_opens_at = option.opens_at;
-    row.pickup_closes_at = option.closes_at;
-    return route.fulfill({json:option.slot_id});
+    if (replacements.length === 1) {
+      offered = null;
+      return route.fulfill({status:500,json:{code:"55000"}});
+    }
+    if (replacements.length === 2) return route.fulfill({status:503,json:{}});
+    row.pickup_opens_at = offered.opens_at;
+    row.pickup_closes_at = offered.closes_at;
+    return route.fulfill({json:offered.slot_id});
   });
 
   await page.goto("./?gs_gaon_lifecycle=fixture#/workspace/customer/orders");
@@ -9150,13 +9193,31 @@ test("Gaon Saathi pickup window changes only after buyer confirmation", async ({
   expect(replacements).toHaveLength(0);
   const confirm = panel.getByRole("button",{name:"नए समय की पुष्टि करें"});
   await confirm.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("समय के विकल्प बदल गए");
+  await expect(confirm).toHaveCount(0);
+  await expect(time).toHaveText(oldTime);
+  await change.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("मौजूदा बुकिंग बनी हुई है");
+  await expect(confirm).toHaveCount(0);
+  expect(replacements).toHaveLength(1);
+
+  offered = nextOption;
+  await change.press("Enter");
+  await expect(options).toBeFocused();
+  await expect(options).toHaveValue("");
+  await confirm.press("Enter");
+  expect(replacements).toHaveLength(1);
+  await options.selectOption("0");
+  await confirm.press("Enter");
   await expect(panel.getByRole("status")).toContainText("बदलाव की पुष्टि नहीं मिली");
   await expect(time).toHaveText(oldTime);
   await confirm.press("Enter");
   await expect(panel.getByRole("status")).toContainText("बुकिंग की मौजूदा स्थिति दिखाई गई");
   await expect(time).not.toHaveText(oldTime);
   await expect(panel.getByText("₹42.75",{exact:true})).toBeVisible();
-  expect(replacements[0]).toEqual(replacements[1]);
+  expect(replacements).toHaveLength(3);
+  expect(replacements[0].p_request_id).not.toBe(replacements[1].p_request_id);
+  expect(replacements[1]).toEqual(replacements[2]);
 });
 
 test("Gaon Saathi buyer opens a replacement booking from the older receipt", async ({ page }) => {

@@ -94,7 +94,7 @@ export function mountFranchiseOrdersFixture(panel) {
           orderId:row.order_id,total:row.grand_total,rpc,run,
           listRpc:"list_my_franchise_pickup_slot_changes",replaceRpc:"replace_my_franchise_pickup_slot",
           refresh:async () => {
-            await showOrders();
+            await showOrders({cardToReplace:card,orderId:row.order_id});
             status.tabIndex = -1;
             status.focus();
           }
