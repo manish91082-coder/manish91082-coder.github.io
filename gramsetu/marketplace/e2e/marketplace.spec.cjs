@@ -2430,7 +2430,7 @@ test("failed first catalogue load offers a persistent retry and recovers after r
   let catalogueRequests = 0;
   await page.route("**/catalogue-v0.5.json", async route => {
     catalogueRequests += 1;
-    if (catalogueRequests <= 2) {
+    if (catalogueRequests === 1) {
       await route.fulfill({
         status:503,
         contentType:"application/json",
@@ -2453,7 +2453,7 @@ test("failed first catalogue load offers a persistent retry and recovers after r
     await recovery.locator('[data-action="retry-catalogue"]').click();
     await expect(page.locator(".site-header")).toBeVisible();
     await expect.poll(async () => page.locator(".product-card").count(), { timeout:30000 }).toBeGreaterThan(0);
-    expect(catalogueRequests).toBeGreaterThanOrEqual(3);
+    expect(catalogueRequests).toBe(2);
   } finally {
     await context.close();
   }

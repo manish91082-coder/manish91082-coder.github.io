@@ -71,14 +71,23 @@ async function main() {
     if (fixture.phase === "received") {
       const openReceipt = async () => {
         await panel.getByLabel("परीक्षण ऑर्डर कोड").fill(fixture.order);
-        await panel.getByRole("button",{name:"स्थिति देखें"}).click();
+        const [response] = await Promise.all([
+          page.waitForResponse(value => value.url().endsWith("/read_gaon_saathi_sandbox_lifecycle"), {timeout:10000}),
+          panel.getByRole("button",{name:"स्थिति देखें"}).click()
+        ]);
+        expect(response.status()).toBe(200);
         await expect(panel).toContainText("वापसी केंद्र पर दर्ज");
         const total = new Intl.NumberFormat("hi-IN",{style:"currency",currency:"INR"}).format(fixture.captured/100);
         await expect(panel.locator("dt",{hasText:"कुल रकम"}).locator("+ dd")).toHaveText(total);
       };
       await openReceipt();
+      let catalogueReads = 0;
+      page.on("request", request => {
+        if (new URL(request.url()).pathname === base.pathname + "catalogue-v0.5.json") catalogueReads++;
+      });
       await page.reload();
       await openReceipt();
+      assert.equal(catalogueReads,1,"reload should fetch the shared catalogue once");
       return;
     }
     await panel.getByLabel("परीक्षण ऑर्डर कोड").fill(fixture.order);

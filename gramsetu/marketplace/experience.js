@@ -8,7 +8,7 @@ import { franchiseOrdersFixtureEnabled, mountFranchiseOrdersFixture } from "./fr
 import { pickupRatingsFixtureEnabled, mountPickupRatingsFixture } from "./pickup-ratings-fixture.js";
 import { franchisePickupFixtureEnabled, mountFranchisePickupFixture } from "./franchise-pickup-fixture.js";
 import { gaonLifecycleFixtureEnabled, mountGaonLifecycleFixture } from "./gaon-lifecycle-fixture.js";
-import "./app.js";
+import { catalogueReady } from "./app.js";
 import { gaonCollectiveQuotesEnabled, mountGaonCollectiveQuotes } from "./gaon-collective-quotes.js";
 import { mountAssistedRequest } from "./assisted-request.js";
 import { assistedIntakeFixtureEnabled, mountAssistedIntakeFixture } from "./assisted-intake-fixture.js";
@@ -3661,7 +3661,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     observer.observe(root, { childList: true });
   }
   Promise.all([
-    fetch("./catalogue-v0.5.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("catalogue " + r.status); return r.json(); }).then(function (catalogue) { state.catalogue = catalogue; return catalogue; }),
+    catalogueReady.then(function (catalogue) { if (!catalogue) throw new Error("catalogue unavailable"); return catalogue; }),
     fetch("./image-review-manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("image manifest " + r.status); return r.json(); }).catch(function (error) { console.warn("Image review manifest unavailable:", error); return { assets: [], __unavailable: true }; }),
     fetch("./legacy-hosted-image-manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("legacy image manifest " + r.status); return r.json(); }).catch(function (error) { console.warn("Legacy image manifest unavailable:", error); return { assets: [], __unavailable: true }; }),
     fetch("./mp-administrative-master-v1.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("MP administrative master " + r.status); return r.json(); }).catch(function (error) { console.warn("MP administrative master unavailable:", error); return null; }),
