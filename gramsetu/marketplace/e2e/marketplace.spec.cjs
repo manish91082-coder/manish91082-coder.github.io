@@ -2117,6 +2117,31 @@ test("product image manifest v2 is exact-SKU only, unique and fixed to a 4:3 fra
   }
 });
 
+test("regional reference photo credits show creator, source, licence and local identity gap", async ({ page }) => {
+  const references = [
+    ["LOCAL-0017", "Sharath Prasad", "Gulab_jamun.jpg", "CC BY-SA 4.0", "4.0", "उज्जैन"],
+    ["LOCAL-0032", "Barthateslisa", "Banana_Chips_from_India.jpg", "CC BY-SA 4.0", "4.0", "बुरहानपुर"],
+    ["MP-0008", "Damitr", "Mustard_Seeds.JPG", "CC BY-SA 3.0", "3.0", "भिंड"]
+  ];
+
+  await openApp(page);
+  for (const [sku, author, sourceFile, licence, version, region] of references) {
+    await page.evaluate(id => { location.hash = "#/product/" + id; }, sku);
+    const photo = page.locator(`.product-detail-art[data-product-id="${sku}"]`);
+    const credit = photo.locator("xpath=following-sibling::*[1]");
+    await expect(photo.locator("img")).toHaveAttribute("src", `./product-images/${sku}.webp`);
+    await expect(credit).toBeVisible();
+    await expect(credit).toHaveAttribute("data-image-status", "PHOTO_SOURCE_CREDIT");
+    await expect(credit).toContainText(author);
+    await expect(credit).toContainText("आकार और फ़ॉर्मेट बदले गए");
+    await expect(credit).toContainText(`यह फोटो केवल उत्पाद का रूप दिखाती है। ${region} से संबंध की पुष्टि बाकी है।`);
+    await expect(credit.getByRole("link", { name: "मूल फोटो", exact: true }))
+      .toHaveAttribute("href", `https://commons.wikimedia.org/wiki/File:${sourceFile}`);
+    await expect(credit.getByRole("link", { name: licence, exact: true }))
+      .toHaveAttribute("href", `https://creativecommons.org/licenses/by-sa/${version}`);
+  }
+});
+
 async function readMarketplaceWorkerCacheName(page) {
   const response = await page.request.get(new URL("./sw.js", page.url()).href);
   expect(response.ok()).toBe(true);

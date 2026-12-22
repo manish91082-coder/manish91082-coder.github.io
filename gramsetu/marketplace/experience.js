@@ -2860,6 +2860,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
             status.append(credit.license);
           }
           status.append(" · आकार और फ़ॉर्मेट बदले गए");
+          if (credit.scope_hi) status.append(" · " + credit.scope_hi);
         } else {
           status.setAttribute("data-image-status", record.image_kind === "AI_CONCEPT" ? "AI_CONCEPT_DISCLOSURE" : "IMAGE_PENDING");
           status.textContent = statusText;

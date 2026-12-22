@@ -26488,7 +26488,14 @@
         "visual_review_status": "ASSISTANT_VISUAL_REVIEW_PASS_2026-12-17",
         "rights_status": "REVIEW_PENDING",
         "commercial_use_allowed": false,
-        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY",
+        "source_credit": {
+          "author": "Sharath Prasad",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Gulab_jamun.jpg",
+          "scope_hi": "यह फोटो केवल उत्पाद का रूप दिखाती है। उज्जैन से संबंध की पुष्टि बाकी है।"
+        }
       },
       "display": {
         "width": 720,
@@ -27147,7 +27154,14 @@
         "visual_review_status": "ASSISTANT_VISUAL_REVIEW_PASS_2026-12-17",
         "rights_status": "REVIEW_PENDING",
         "commercial_use_allowed": false,
-        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY",
+        "source_credit": {
+          "author": "Barthateslisa",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Banana_Chips_from_India.jpg",
+          "scope_hi": "यह फोटो केवल उत्पाद का रूप दिखाती है। बुरहानपुर से संबंध की पुष्टि बाकी है।"
+        }
       },
       "display": {
         "width": 720,
@@ -30071,7 +30085,14 @@
         "visual_review_status": "ASSISTANT_VISUAL_REVIEW_PASS_2026-12-17",
         "rights_status": "REVIEW_PENDING",
         "commercial_use_allowed": false,
-        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY",
+        "source_credit": {
+          "author": "Damitr",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Mustard_Seeds.JPG",
+          "scope_hi": "यह फोटो केवल उत्पाद का रूप दिखाती है। भिंड से संबंध की पुष्टि बाकी है।"
+        }
       },
       "display": {
         "width": 720,
