@@ -1,5 +1,13 @@
 ## GramSetu v2.2 execution ledger
 
+### Repair complaint voice drafts and City seller work
+
+Gaon Saathi buyers can use opt-in on-device Hindi speech to fill the existing repair complaint form. The recognized draft is editable. Typing remains available if local recognition is unavailable. Switching account or leaving the route stops capture and discards pending results. Submitting the reviewed repair outcome and creating a separate help ticket still require individual actions.
+
+City Seller Orders now groups the scoped queue by the seller's next action and moves keyboard focus to the selected summary. The order detail remains authoritative for packing. Pending buyer payment does not grant a packing action. The City receipt runner also reports missing protected QA field names before starting any protected identity or browser work. Those diagnostics were tested offline. Native checkout remains pending the scoped synthetic bindings.
+
+The catalogue has 788 source-backed Hindi descriptions, 406 awaiting research and two in review. It has 60 source staging photos and 364 disclosed AI examples. 772 products still need a displayed image. Rechecked Chanderi and Dhokra originals remain held. Commercial rights are separate and none have cleared. Keep draft PR #47 and `production_ready=false`. Hosted acceptance for both journeys, M6 provider evidence and actual-device/field checks remain open.
+
 ### Renewed consent after pickup centre changes
 
 Rule #90 now refreshes the existing booking in both City and Gaon Saathi after a definitive stale alternate-centre quote. A replacement needs renewed consent. A lost response permits only an exact manual retry for the same submitted terms. Success is shown after a scoped read links the replacement to the original booking. Explicit permission denials clear the stale actions.
