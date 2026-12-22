@@ -1,3 +1,7 @@
+## Seven reviewed household and craft examples
+
+OPP-0093, OPP-0091, KBR-02-075, KBR-02-077, KBR-02-080, KBR-02-019 and OPP-0110 passed visual review, multipass Hindi and English OCR, and exact SKU decoding and disclosure on desktop and mobile Chromium. The seed-ball and vermicompost renders stayed held because their appearance does not distinguish their product types reliably. These examples support product forms while keeping actual composition and commercial-use evidence separate.
+
 ## Seven ordinary personal-care product references
 
 Both catalogue files agree on these seven descriptions. Desktop and mobile Chromium verified the displayed source link on every exact product route. Product pages document the relevant physical personal-care forms. The new descriptions make no formulation, therapeutic, efficacy, safety or actual supplier claim.
