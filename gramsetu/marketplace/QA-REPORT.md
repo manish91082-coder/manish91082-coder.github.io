@@ -1,3 +1,7 @@
+## Six additional food and craft examples
+
+OPP-0001, OPP-0016, OPP-0063, OPP-0080, OPP-0125 and OPP-0133 passed visual inspection, multipass Hindi and English OCR, and image decoding and disclosure on their exact routes at 1365 px and 390 px. The split dal and moth bean images were held for ambiguous form. The table lamp was held because the available cited example is a pendant lamp. The reviewed AI examples remain separate from authentic photo and commercial rights evidence.
+
 ## Ten additional catalogue references
 
 Ten exact SKU pages showed their new source links in Chromium at 1365 px and 390 px. Both catalogue files agree on the changes. The references document physical forms of cow-dung craft and ritual materials and a woven coaster. They do not verify the actual supplier, formulation, manufacturing location or performance. The Havan Kund entry remains pending because the available page identifies a different vessel.
