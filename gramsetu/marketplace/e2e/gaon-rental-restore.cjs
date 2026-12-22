@@ -159,20 +159,26 @@ async function verifyRentalFinance(context, booking) {
     return route.fulfill({status:response.status,contentType:"application/json",body:await response.text()});
   });
   await page.goto(new URL("?gs_pickup_finance=fixture#/workspace/ops/finance",base).href);
-  const form = page.locator("[data-rental-finance-lookup]");
+  const panel = page.locator("[data-gs-pickup-finance]");
+  const form = panel.locator("[data-rental-finance-lookup]");
   const result = form.locator("[aria-live=polite]");
-  async function lookup() {
+  async function lookup(expectedStatus) {
+    await expect(panel.locator(":scope > p[role=status]")).toHaveText(/परीक्षण हिसाब खुला|कोई परीक्षण हिसाब नहीं मिला/);
     await form.getByLabel("किराया बुकिंग कोड").fill(booking);
-    await form.getByRole("button",{name:"किराये का हिसाब देखें"}).press("Enter");
+    const [response] = await Promise.all([
+      page.waitForResponse(value => new URL(value.url()).pathname.endsWith("/review_sandbox_gaon_rental_finance"), {timeout:10000}),
+      form.getByRole("button",{name:"किराये का हिसाब देखें"}).press("Enter")
+    ]);
+    expect(response.status()).toBe(expectedStatus);
   }
-  await lookup();
+  await lookup(200);
   await expect(result).toContainText("वापसी की दोनों पुष्टियाँ दर्ज हैं");
   await expect(result).toContainText("भुगतान का रिकॉर्ड उपलब्ध नहीं है। मिलान बाकी है।");
   await page.reload();
-  await lookup();
+  await lookup(200);
   await expect(result).toContainText("वापसी की दोनों पुष्टियाँ दर्ज हैं");
   token = fixture.buyer.token;
-  await lookup();
+  await lookup(403);
   await expect(result).toHaveText("इस हिसाब को देखने के लिए फ़ाइनेंस की अनुमति चाहिए।");
   await page.close();
 }
