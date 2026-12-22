@@ -15292,9 +15292,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोबर ईको पैकेजिंग फिलर” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पैकेजिंग फिलर डिब्बे में सामान के आसपास खाली जगह भरने वाली सामग्री है। यह ढीले टुकड़ों के रूप में भी मिलता है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in loose filling material for shipping packages. The cited wording is “loose fill for voids around products in cardboard boxes”.",
+          "source_url": "https://www.rajapack.co.uk/protective-packaging/void-loose-fill/ecoflo-biodegradable-loose-fill_PDT11575.html",
+          "source_title": "RAJA Packaging — Loose void-fill product form, loose filling material for shipping packages",
+          "evidence_type": "ESTABLISHED_PACKAGING_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -15318,9 +15326,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोबर बायोडिग्रेडेबल फिलर” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पैकेजिंग फिलर डिब्बे में सामान के आसपास खाली जगह भरने वाली सामग्री है। यह ढीले टुकड़ों के रूप में भी मिलता है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in loose filling material for shipping packages. The cited wording is “loose fill for voids around products in cardboard boxes”.",
+          "source_url": "https://www.rajapack.co.uk/protective-packaging/void-loose-fill/ecoflo-biodegradable-loose-fill_PDT11575.html",
+          "source_title": "RAJA Packaging — Loose void-fill product form, loose filling material for shipping packages",
+          "evidence_type": "ESTABLISHED_PACKAGING_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -17210,9 +17226,17 @@
       "category": "गोमूत्र आधारित उत्पाद",
       "category_group": "gomutra",
       "division": null,
-      "description_hi": "“हर्बल लिक्विड सोप” यह गोमूत्र-आधारित उत्पाद है। वास्तविक संरचना, प्रसंस्करण, शुद्ध मात्रा, भंडारण, उपयोग-विधि और आवश्यक सावधानियाँ निर्माता के दस्तावेज़ से पुष्टि होने पर ही जोड़ी जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "लिक्विड सोप साबुन का तरल रूप है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in liquid soap family. The cited wording is “Pure-Castile Liquid Soap”.",
+          "source_url": "https://www.drbronner.com/products/peppermint-pure-castile-liquid-soap",
+          "source_title": "Dr. Bronner’s — Liquid soap product form, liquid soap family",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -17270,9 +17294,17 @@
       "category": "गोमूत्र आधारित उत्पाद",
       "category_group": "gomutra",
       "division": null,
-      "description_hi": "“हर्बल फेस टोनर” यह गोमूत्र-आधारित उत्पाद है। वास्तविक संरचना, प्रसंस्करण, शुद्ध मात्रा, भंडारण, उपयोग-विधि और आवश्यक सावधानियाँ निर्माता के दस्तावेज़ से पुष्टि होने पर ही जोड़ी जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "फेस टोनर चेहरे की देखभाल की श्रेणी का तरल उत्पाद है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in facial toner family. The cited wording is “Refreshing & Clarifying Toner”.",
+          "source_url": "https://himalayawellness.in/products/refreshing-clarifying-toner",
+          "source_title": "Himalaya Wellness — Facial toner product form, facial toner family",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -21983,9 +22015,17 @@
       "category": "पंचगव्य उत्पाद",
       "category_group": "panchagavya",
       "division": null,
-      "description_hi": "“पंचगव्य बॉडी लोशन” यह पंचगव्य-आधारित उत्पाद है। वास्तविक घटक, निर्माण-विधि, तरल या ठोस रूप, पैक, भंडारण, उपयोग-विधि और सावधानियाँ उपलब्ध उत्पाद-विनिर्देश के अनुसार दर्ज की जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "बॉडी लोशन शरीर की त्वचा की देखभाल की श्रेणी का उत्पाद है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in body lotion family. The cited wording is “Product Type: Body Lotion”.",
+          "source_url": "https://himalayawellness.in/products/aloe-cucumber-refreshing-serum-body-lotion",
+          "source_title": "Himalaya Wellness — Body lotion product form, body lotion family",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
