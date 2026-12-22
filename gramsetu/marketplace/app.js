@@ -882,6 +882,7 @@ function init(){
   // These pages can already be in use while catalogue data loads for other routes.
   const path=route().path;
   if((path==="/pilot-pickup" && root.querySelector("[data-pilot-pickup]")) ||
+     (path==="/notification-privacy" && root.querySelector("[data-pickup-notice]")) ||
      (path==="/easy" && root.querySelector("[data-easy-mode]")))return;
   render();
  });

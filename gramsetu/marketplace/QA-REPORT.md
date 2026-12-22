@@ -463,6 +463,8 @@ The choice uses the customer's existing consent ledger. The disposable RPC locks
 
 Desktop and mobile Chromium now verify that changing the checkbox previews the selected channel’s fixed Hindi message before saving. The checkbox is associated with that sample and the app labels the change as unsaved. Switching channels discards the draft. Only pressing Save sends the consent change, and the screen confirms the saved choice after checking the returned buyer, channel and text. Switching buyers also discards the draft. [Synthetic browser regression](e2e/marketplace.spec.cjs)
 
+The same test opens notification privacy from Help before the catalogue arrives and changes the SMS checkbox by keyboard. On both Chromium widths, the catalogue response previously reset the checkbox. It now leaves the unsaved choice, sample and focus in place without a second notice request. The test still switches channels and buyers to verify that their drafts stay separate.
+
 ### Limited Easy Mode screen comparison
 
 Rule #111 has a loopback-only comparison at `?gs_home_screen_pilot=fixture#/`. It enlarges and outlines the existing Easy Mode link on the existing home screen. The default presentation is selected without the exact loopback fixture flag. The visible test exit opens the standard home without clearing the cart. Both appearances reuse the same home, Easy Mode, global search, warning, cart, eligibility and checkout code. The comparison collects no analytics and activates no AI service.

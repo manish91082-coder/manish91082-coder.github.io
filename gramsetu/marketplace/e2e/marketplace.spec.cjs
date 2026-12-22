@@ -1740,6 +1740,13 @@ test("pickup notice shows the selected channel preview before saving the buyer's
   let actor = first;
   let sms = false;
   const writes = [];
+  const reads = [];
+  let releaseCatalogue;
+  const heldCatalogue = new Promise(resolve => { releaseCatalogue=resolve; });
+  await page.route("**/catalogue-v0.5.json", async route => {
+    await heldCatalogue;
+    await route.continue();
+  });
   await page.route("**/__franchise_pickup_fixture__/*",route=>{
     expect(new URL(route.request().url()).pathname.split("/").at(-1)).toBe("preview_my_pickup_notice");
     const args = route.request().postDataJSON();
@@ -1747,21 +1754,36 @@ test("pickup notice shows the selected channel preview before saving the buyer's
       expect(args).toEqual({p_channel:"SMS",p_share_pickup_ready:true,p_expected_revision:null,p_expected_actor:first});
       sms = true;
       writes.push(args.p_channel);
-    }
+    } else reads.push(args.p_channel);
     const saved = actor===first && args.p_channel==="SMS" && sms;
     return route.fulfill({json:{channel:args.p_channel,actor_id:actor,revision:saved ? revision : null,
       share_pickup_ready:saved,sample_text:saved ? ready : generic}});
   });
-  await page.goto("./?gs_pickup_notice=fixture#/help",{waitUntil:"networkidle"});
-  await page.getByRole("link",{name:"पिकअप सूचना की निजता"}).press("Enter");
   const panel = page.getByRole("region",{name:"पिकअप सूचना की निजता"});
   const channel = panel.getByLabel("सूचना कहाँ दिखेगी");
   const detail = panel.getByRole("checkbox");
   const sample = panel.locator("[data-notice-sample]");
   const status = panel.getByRole("status");
   const save = panel.getByRole("button",{name:"इस जगह का चुनाव सहेजें"});
-  await expect(sample).toHaveText(generic);
-  await detail.check();
+  try {
+    await page.goto("./?gs_pickup_notice=fixture#/help",{waitUntil:"domcontentloaded"});
+    await page.getByRole("link",{name:"पिकअप सूचना की निजता"}).press("Enter");
+    await expect(sample).toHaveText(generic);
+    await detail.focus();
+    await page.keyboard.press("Space");
+    await expect(detail).toBeChecked();
+    await page.evaluate(()=>{
+      document.addEventListener("gramsetu:catalogue-ready",()=>{
+        document.documentElement.dataset.testCatalogueReady = "true";
+      },{once:true});
+    });
+  } finally {
+    releaseCatalogue();
+  }
+  await expect(page.locator("html")).toHaveAttribute("data-test-catalogue-ready","true");
+  await expect(detail).toBeChecked({timeout:1600});
+  await expect(detail).toBeFocused();
+  expect(reads).toEqual(["SMS"]);
   await expect(sample).toHaveText(ready,{timeout:1600});
   await expect(detail).toHaveAccessibleDescription(ready);
   await expect(status).toContainText("अभी सहेजा नहीं गया");
