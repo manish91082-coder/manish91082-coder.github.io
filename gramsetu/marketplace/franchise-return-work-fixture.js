@@ -112,20 +112,48 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
 
     if (!seller && row.status === "APPROVED") {
       const form = document.createElement("form");
+      form.noValidate = true;
       form.innerHTML = `
-        <label>मिली मात्रा <input name="quantity" type="number" min="0.001" step="0.001" required></label>
+        <label>मिली मात्रा <input name="quantity" type="number" inputmode="decimal" min="0.001" step="0.001" required></label>
         <label>परीक्षण प्रमाण का हैश <input name="evidence" type="text" required maxlength="64" autocomplete="off"></label>
+        <p id="gs-return-receipt-error-${row.return_id}" role="alert" hidden></p>
         <button class="gs-action primary" type="submit">परीक्षण वापसी दर्ज करें</button>`;
-      form.elements.quantity.max = String(row.approved_quantity);
-      form.elements.quantity.value = String(row.approved_quantity);
+      const quantityField = form.elements.quantity;
+      const evidenceField = form.elements.evidence;
+      const receiptError = form.querySelector("[role=alert]");
+      quantityField.max = String(row.approved_quantity);
+
+      function clearReceiptError() {
+        const field = form.querySelector('[aria-invalid="true"]');
+        field?.removeAttribute("aria-invalid");
+        field?.removeAttribute("aria-describedby");
+        receiptError.hidden = true;
+        receiptError.textContent = "";
+      }
+
+      function showReceiptError(field, message) {
+        field.setAttribute("aria-invalid","true");
+        field.setAttribute("aria-describedby",receiptError.id);
+        receiptError.textContent = message;
+        receiptError.hidden = false;
+        field.focus({preventScroll:true});
+        field.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"});
+      }
+
+      form.addEventListener("input", event => {
+        if (event.target.getAttribute("aria-invalid")==="true") clearReceiptError();
+      });
       form.addEventListener("submit", event => {
         event.preventDefault();
-        const quantity = form.elements.quantity.valueAsNumber;
-        const evidence = form.elements.evidence.value.trim().toLowerCase();
-        if (!Number.isFinite(quantity) || quantity <= 0 || quantity > row.approved_quantity || !digest.test(evidence)) {
-          status.textContent = "मिली मात्रा और 64 अक्षरों वाला परीक्षण हैश जाँचें।";
-          return;
+        clearReceiptError();
+        const quantity = quantityField.valueAsNumber;
+        const evidence = evidenceField.value.trim().toLowerCase();
+        if (!Number.isFinite(quantity) || quantity<=0) return showReceiptError(quantityField,"वास्तव में मिली मात्रा लिखें।");
+        if (quantityField.validity.rangeOverflow) return showReceiptError(quantityField,"मिली मात्रा स्वीकृत मात्रा से अधिक नहीं हो सकती।");
+        if (quantityField.validity.stepMismatch || quantityField.validity.rangeUnderflow) {
+          return showReceiptError(quantityField,"दशमलव के बाद अधिकतम 3 अंक लिखें।");
         }
+        if (!digest.test(evidence)) return showReceiptError(evidenceField,"64 अक्षरों का परीक्षण प्रमाण लिखें। केवल 0–9 और a–f इस्तेमाल करें।");
         run(async () => {
           const result = await rpc("receive_franchise_sandbox_return", {
             ...args,p_quantity: quantity,p_evidence_sha256: evidence

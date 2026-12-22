@@ -450,6 +450,10 @@ Restored Chromium opened the ticket from the customer's existing complaint, with
 
 On preceding commit `196f919a7a17b3755cefdd6ee311e43753ce6627`, [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50644861090) passed 312 Chromium and six WebKit checks. [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50644861063) and [Image Normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50644861164) passed, and the [exact Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/E1HTSjtQHAZ4EQFsqT5tir49X1rL) was READY.
 
+### Explicit quantity for City counter returns
+
+Rule #43's counter form requires the actual received quantity. The approved quantity stays visible as the maximum. Desktop and mobile-emulated Chromium first reproduced the full approved count being prefilled. The synthetic regression now verifies keyboard focus and Hindi errors for missing, excessive or over-precise quantities and invalid evidence. One received unit against two approved stays one unit on the exact retry after a lost response. The counter cannot see the seller's private reason. The scoped axe scan found no violations. Hosted and physical counter receipt acceptance remain separate.
+
 ### Reviewed city order through handover, return and Finance
 
 The [disposable staff lookup](db/proposed/0088_franchise_pickup_work_lookup.sql) adds separate seller packing and assigned counter handover controls to the existing city workspaces. It returns the order, product, quantity, centre and status to authorized staff. The lookup supplies no buyer identity, payment amount or handover proof. The customer Orders screen uses the existing return flow. Finance continues to use the existing capture, refund and statement ledger.

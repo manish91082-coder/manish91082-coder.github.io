@@ -7852,7 +7852,7 @@ test("city return workspace scopes the seller reason and recovers an exact count
     return_id: "aa1b2551-6831-49df-8fd2-a1f748206612",
     order_id: "aa2b2551-6831-49df-8fd2-a1f748206612",
     status: "REQUESTED", product_name: "स्कूल की कॉपियाँ", pickup_site: "परीक्षण शहर केंद्र",
-    requested_quantity: 1, approved_quantity: null, received_quantity: null
+    requested_quantity: 2, approved_quantity: null, received_quantity: null
   };
   const reason = "Synthetic private reason";
   let actor = seller;
@@ -7872,14 +7872,14 @@ test("city return workspace scopes the seller reason and recovers an exact count
     if (name === "approve_franchise_sandbox_return") {
       expect(actor).toBe(seller);
       row.status = "APPROVED";
-      row.approved_quantity = 1;
+      row.approved_quantity = 2;
       return route.fulfill({ json: row.return_id });
     }
     expect(name).toBe("receive_franchise_sandbox_return");
     expect(actor).toBe(counter);
     receipts.push(params);
     row.status = "RECEIVED";
-    row.received_quantity = 1;
+    row.received_quantity = params.p_quantity;
     if (receipts.length === 1) return route.abort("failed");
     return route.fulfill({ json: row.return_id });
   });
@@ -7896,14 +7896,41 @@ test("city return workspace scopes the seller reason and recovers an exact count
   await page.goto("./?gs_franchise_pickup=fixture&qa_role=counter#/workspace/franchise/operations");
   await expect(panel.getByText("वापसी स्वीकृत", { exact: true })).toBeVisible();
   await expect(panel.getByText(reason, { exact: true })).toHaveCount(0);
-  await panel.getByLabel("परीक्षण प्रमाण का हैश").fill("a".repeat(64));
+  const quantity = panel.getByLabel("मिली मात्रा");
+  const evidence = panel.getByLabel("परीक्षण प्रमाण का हैश");
+  await expect(quantity).toHaveValue("",{timeout:1500});
+  await evidence.fill("a".repeat(64));
   const receive = panel.getByRole("button", { name: "परीक्षण वापसी दर्ज करें" });
+  await receive.press("Enter");
+  await expect(quantity).toBeFocused();
+  await expect(quantity).toHaveAccessibleDescription(/वास्तव में मिली मात्रा लिखें/);
+  expect(receipts).toEqual([]);
+  await quantity.fill("3");
+  await receive.press("Enter");
+  await expect(quantity).toHaveAccessibleDescription(/स्वीकृत मात्रा से अधिक नहीं/);
+  expect(receipts).toEqual([]);
+  await quantity.fill("1.0001");
+  await receive.press("Enter");
+  await expect(quantity).toHaveAccessibleDescription(/दशमलव के बाद अधिकतम 3 अंक/);
+  expect(receipts).toEqual([]);
+  await quantity.fill("1");
+  await evidence.fill("invalid");
+  await receive.press("Enter");
+  await expect(evidence).toBeFocused();
+  await expect(evidence).toHaveAccessibleDescription(/64 अक्षरों का परीक्षण प्रमाण/);
+  expect(receipts).toEqual([]);
+  await evidence.fill("a".repeat(64));
+  const audit = await new AxeBuilder({page}).include("[data-return-list]")
+    .withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+  expect(audit.violations.map(({id}) => id)).toEqual([]);
   await receive.press("Enter");
   await expect(panel.getByRole("status")).toContainText("कार्रवाई पूरी नहीं हुई");
   await expect(receive).toBeEnabled();
   await receive.press("Enter");
   await expect(panel.getByText("केंद्र पर वापसी दर्ज", { exact: true })).toBeVisible();
+  await expect(panel.locator("dt").filter({hasText:/^मिली मात्रा$/}).locator("+ dd")).toHaveText("1");
   expect(receipts).toHaveLength(2);
+  expect(receipts[0].p_quantity).toBe(1);
   expect(receipts[1]).toEqual(receipts[0]);
 
   actor = outsider;
