@@ -651,8 +651,8 @@ async function run(context) {
     await option.selectOption({index:fixture.slotIndex+1});
     await panel.getByRole("button",{name:"पूरी रकम देखें"}).press("Enter");
     const review = panel.locator("[data-review]");
-    await expect(review.locator("dt",{hasText:"प्रति-मात्रा भाव"}).locator("+ dd")).toBeVisible();
-    await expect(review.locator("dt").filter({hasText:/^पैक$/}).locator("+ dd")).toHaveText("0.5 kg");
+    await expect(review.locator("dt",{hasText:"प्रति-मात्रा भाव"}).locator("+ dd")).toHaveText(/^प्रति 100 ग्राम ₹/);
+    await expect(review.locator("dt").filter({hasText:/^पैक$/}).locator("+ dd")).toHaveText("0.5 किलोग्राम");
     const offerPanel = review.getByRole("region",{name:"पात्र परीक्षण ऑफ़र"});
     const offerA = offerPanel.locator("article").filter({hasText:"परीक्षण ऑफ़र A"});
     await expect(offerA).toContainText("ऑफ़र के बाद कुल देय");

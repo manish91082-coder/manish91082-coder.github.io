@@ -7511,6 +7511,82 @@ test("Gaon Saathi lifecycle shows role-scoped actions and clears order details o
   await expect(panel.getByText("वापसी केंद्र पर दर्ज", { exact: true })).toBeHidden();
 });
 
+test("City checkout uses the catalogue comparison unit with the current quote price", async ({page,baseURL}) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "City comparison is loopback-only");
+  const buyer = "bb1b2551-6831-49df-8fd2-a1f748206612";
+  const item = {handoff_id:"00000000-0000-4000-8000-000000000341",sku_code:"QA-GRAIN",product_name:"परीक्षण अनाज",
+    division:"village-origin",pickup_site:"शहर परीक्षण केंद्र",net_quantity:200,quantity_unit:"g",unit_price:40};
+  const variant = {handoff_id:"00000000-0000-4000-8000-000000000342",sku_code:"QA-VARIANT",product_name:"परीक्षण बंडल",
+    pickup_site:item.pickup_site,net_quantity:6,quantity_unit:"बंडल",unit_price:90};
+  const slot = "a31b2551-6831-49df-8fd2-a1f748206612";
+  const toQuote = pack => {
+    const amount = pack === item ? 42 : 90;
+    return {listing_id:"a11b2551-6831-49df-8fd2-a1f748206612",pickup_approval_id:"a21b2551-6831-49df-8fd2-a1f748206612",
+      pickup_slot_id:slot,product_name:pack.product_name,sku_code:pack.sku_code,seller_name:"परीक्षण विक्रेता",
+      origin_activity:"PACKED",origin_district:"उज्जैन",origin_village:"परीक्षण गाँव",
+      pickup_site_name:pack.pickup_site,pickup_operator_name:"परीक्षण केंद्र संचालक",
+      opens_at:"2026-12-19T11:00:00",closes_at:"2026-12-19T11:20:00",
+      quantity:2,currency:"INR",unit_price:amount,subtotal:amount*2,tax_total:1,pickup_fee:3,grand_total:amount*2+4};
+  };
+  await page.route("**/__franchise_pickup_fixture__/*", route => {
+    const method = new URL(route.request().url()).pathname.split("/").at(-1);
+    const body = route.request().postDataJSON();
+    const json = data => route.fulfill({json:data});
+    if (method==="list_franchise_p0_catalogue") return json([{...item,variants:[variant]}]);
+    if (method==="session") return json({user_id:buyer});
+    if (method==="read_my_franchise_p0_buyer") return json({owner_id:buyer,
+      profile_id:"cc1b2551-6831-49df-8fd2-a1f748206612",card_id:"dd1b2551-6831-49df-8fd2-a1f748206612",
+      version:"P0-BUYER-1",accepted_at:"2026-12-19T10:00:00Z"});
+    const pack = [item,variant].find(candidate => candidate.handoff_id===body.p_handoff_id);
+    expect(pack).toBeDefined();
+    if (method==="list_my_reviewed_franchise_pickups") {
+      expect(body.p_quantity).toBe(2);
+      return json([toQuote(pack)]);
+    }
+    if (method==="read_my_reviewed_franchise_pickup") {
+      expect(body.p_slot_id).toBe(slot);
+      expect(body.p_quantity).toBe(2);
+      return json(toQuote(pack));
+    }
+    expect(method).toBe("read_franchise_p0_pack");
+    return json({sku_code:pack.sku_code,name:pack.product_name,net_quantity:pack.net_quantity,quantity_unit:pack.quantity_unit});
+  });
+
+  const browse = "./?gs_franchise_pickup=fixture&gs_p0_city=fixture#/browse/village-origin";
+  const review = page.locator("[data-gs-franchise-pickup-fixture] [data-review]");
+  const term = name => review.locator("dt").filter({hasText:new RegExp(`^${name}$`)}).locator("+ dd");
+  async function reviewFromCatalogue(pack) {
+    await page.goto(browse,{waitUntil:"networkidle"});
+    const catalogue = page.locator("[data-p0-catalogue]");
+    await expect(catalogue).toContainText("प्रति 100 ग्राम ₹20.00");
+    await catalogue.getByRole("button",{name:"थैले में जोड़ें"}).click();
+    const chooser = catalogue.getByRole("group",{name:"पैक और मात्रा चुनें"});
+    await chooser.getByLabel("पैक",{exact:true}).selectOption(pack.handoff_id);
+    await chooser.getByLabel("कितने पैक").fill("2");
+    await chooser.getByRole("button",{name:"चुना पैक थैले में रखें"}).press("Enter");
+    await catalogue.getByRole("link",{name:"परीक्षण थैला खोलें"}).click();
+    const cart = page.locator("[data-gs-franchise-pickup-fixture]");
+    await cart.getByRole("button",{name:"केंद्र और समय देखें"}).press("Enter");
+    await cart.getByLabel("सामान, केंद्र और समय").selectOption("0");
+    await cart.getByRole("button",{name:"पूरी रकम देखें"}).press("Enter");
+    await expect(review).toBeVisible();
+  }
+
+  await reviewFromCatalogue(item);
+  await expect(term("प्रति-मात्रा भाव")).toHaveText("प्रति 100 ग्राम ₹21.00",{timeout:1500});
+  await expect(term("पैक")).toHaveText("200 ग्राम");
+  await expect(term("प्रति पैक")).toHaveText("₹42.00");
+  await expect(term("सामान की रकम")).toHaveText("₹84.00");
+  await expect(term("कुल रकम")).toHaveText("₹88.00");
+  await expect(review.getByRole("checkbox")).not.toBeChecked();
+  await reviewFromCatalogue(variant);
+  await expect(term("पैक")).toHaveText("6 बंडल");
+  await expect(term("प्रति पैक")).toHaveText("₹90.00");
+  await expect(term("प्रति-मात्रा भाव")).toHaveCount(0);
+  await expect(term("कुल रकम")).toHaveText("₹184.00");
+  await expect(review.getByRole("checkbox")).not.toBeChecked();
+});
+
 test("Hindi franchise pickup rechecks changed fees and recovers a submitted order on retry", async ({ page }) => {
   const buyer = "bb1b2551-6831-49df-8fd2-a1f748206612";
   const order = "aa1b2551-6831-49df-8fd2-a1f748206612";

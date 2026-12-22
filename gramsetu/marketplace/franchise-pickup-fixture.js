@@ -1,4 +1,4 @@
-import { clearP0Bag, readP0Bag, setP0Bag } from "./p0-city-catalogue.js";
+import { clearP0Bag, describeP0PackPrice, readP0Bag, setP0Bag } from "./p0-city-catalogue.js";
 import { mountP0OfferPreview } from "./p0-offer-preview.js";
 import { isHostedP0Enabled } from "./backend.js";
 import { callP0PickupRpc, p0PickupEnabled, readP0Buyer } from "./p0-pickup-transport.js";
@@ -226,13 +226,12 @@ export function mountFranchisePickupFixture(panel) {
         (pack.net_quantity !== null && (!Number.isFinite(pack.net_quantity) || pack.net_quantity <= 0)))) {
         throw new Error("Invalid product pack");
       }
-      const packLabel = pack?.net_quantity && pack.quantity_unit ? pack.net_quantity+" "+pack.quantity_unit : "एक बिक्री इकाई";
-      const unitRate = pack?.net_quantity && pack.quantity_unit ? money.format(quote.unit_price/pack.net_quantity)+" / "+pack.quantity_unit : "";
+      const packPrice = p0 ? describeP0PackPrice(pack,quote.unit_price) : null;
       const origin = {GROWN:"उगाया",HARVESTED:"काटा",MADE:"बनाया",PROCESSED:"प्रसंस्करण",PACKED:"पैक किया",ASSEMBLED:"जोड़ा"};
       for (const [label, value] of [
         ["सामान", quote.product_name], ["मात्रा", quote.quantity], ["विक्रेता", quote.seller_name],
-        ...(p0 ? [["SKU",pack.sku_code],["पैक",packLabel],["प्रति पैक",money.format(quote.unit_price)],
-          ...(unitRate ? [["प्रति-मात्रा भाव",unitRate]] : [])] : []),
+        ...(p0 ? [["SKU",pack.sku_code],["पैक",packPrice.size || "एक बिक्री इकाई"],["प्रति पैक",money.format(quote.unit_price)],
+          ...(packPrice.comparison ? [["प्रति-मात्रा भाव",packPrice.comparison]] : [])] : []),
         ["मध्य प्रदेश में सत्यापित स्थान", `${origin[quote.origin_activity] ?? "सत्यापित"} · ${quote.origin_village}, ${quote.origin_district}`],
         ["सामान लेने का केंद्र", quote.pickup_site_name], ["केंद्र संचालक", quote.pickup_operator_name],
         ["समय", windowText(quote)], ["सामान की रकम", money.format(quote.subtotal)], ["कर", money.format(quote.tax_total)],

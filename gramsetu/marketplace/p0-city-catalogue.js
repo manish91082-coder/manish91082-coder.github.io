@@ -109,21 +109,26 @@ function availablePack(item) {
     Number.isFinite(item.unit_price) && item.unit_price > 0;
 }
 
-function packLabel(item) {
+export function describeP0PackPrice(item, packPrice) {
   const declaredUnit = typeof item.quantity_unit === "string" ? item.quantity_unit.trim() : "";
   const measured = declaredUnit && Number.isFinite(item.net_quantity) && item.net_quantity>0;
   const unit = measured ? comparisonUnits.get(declaredUnit.toLowerCase()) : null;
-  const pack = measured ? `पैक ${item.net_quantity} ${unit?.[0] || declaredUnit}` : "एक बिक्री इकाई";
+  const size = measured ? `${item.net_quantity} ${unit?.[0] || declaredUnit}` : "";
+  if (!unit || (unit[2] === "पीस" && !Number.isSafeInteger(item.net_quantity)) ||
+      !Number.isFinite(packPrice) || packPrice<0) return {size,comparison:""};
+  const [, baseQuantity, baseLabel] = unit;
+  const amount = packPrice * (baseQuantity / item.net_quantity);
+  if (!Number.isFinite(amount)) return {size,comparison:""};
+  const price = amount>0 && amount<0.005 ? `${money.format(0.01)} से कम` : money.format(amount);
+  return {size,comparison:`प्रति ${baseLabel} ${price}`};
+}
+
+function packLabel(item) {
+  const {size,comparison} = describeP0PackPrice(item,item.unit_price);
+  const pack = size ? `पैक ${size}` : "एक बिक्री इकाई";
   if (!availablePack(item)) return `${pack} · अभी शहर पिकअप उपलब्ध नहीं है`;
   const terms = [pack, `पैक का भाव ${money.format(item.unit_price)}`];
-  if (unit && (unit[2] !== "पीस" || Number.isSafeInteger(item.net_quantity))) {
-    const [, baseQuantity, baseLabel] = unit;
-    const amount = item.unit_price * (baseQuantity / item.net_quantity);
-    if (Number.isFinite(amount)) {
-      const price = amount < 0.005 ? `${money.format(0.01)} से कम` : money.format(amount);
-      terms.push(`प्रति ${baseLabel} ${price}`);
-    }
-  }
+  if (comparison) terms.push(comparison);
   terms.push(`शहर पिकअप उपलब्ध · ${item.pickup_site}`);
   return terms.join(" · ");
 }
