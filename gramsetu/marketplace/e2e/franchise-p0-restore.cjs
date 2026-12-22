@@ -590,9 +590,10 @@ async function run(context) {
     const catalogue = buyer.locator("[data-p0-catalogue]");
     await expect(catalogue.getByRole("button",{name:"थैले में जोड़ें"})).toHaveCount(3);
     const seed = catalogue.locator("section").filter({has:buyer.getByRole("heading",{name:fixture.productName,exact:true})});
-    await expect(seed).toContainText("पैक 0.5 kg");
+    await expect(seed).toContainText("पैक 0.5 किलोग्राम");
+    await expect(seed).toContainText("पैक का भाव ₹13.00");
     await expect(seed).toContainText("शहर पिकअप उपलब्ध");
-    await expect(seed).toContainText(" / kg");
+    await expect(seed).toContainText("प्रति 100 ग्राम ₹2.60");
     await expect(seed).toContainText("सूखा रखें।");
     const requests = [];
     buyer.on("request",request => {
@@ -611,7 +612,7 @@ async function run(context) {
     await expect(seed).toContainText("सूखा रखें।");
     await choiceQuantity.fill("2");
     await keep.press("Enter");
-    await expect(catalogue.getByRole("status")).toContainText("2 पैक परीक्षण थैले में रखे गए।");
+    await expect(catalogue.locator(":scope > [role=status]")).toContainText("2 पैक परीक्षण थैले में रखे गए।");
     await expect(buyer.locator("#gs-cart-count")).toHaveText("2");
     expect(await buyer.evaluate(() => JSON.parse(sessionStorage.getItem("gramsetu.p0.test-bag"))))
       .toMatchObject({handoff:fixture.variant,quantity:2});
