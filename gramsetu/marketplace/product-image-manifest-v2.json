@@ -35,8 +35,8 @@
   "summary": {
     "total_products": 1196,
     "exact_sku_image_sources": 60,
-    "ai_generated_concepts": 372,
-    "image_pending": 764,
+    "ai_generated_concepts": 381,
+    "image_pending": 755,
     "unique_exact_source_paths": 60,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
@@ -39655,9 +39655,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0170-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0170-concept.webp",
+        "source_product_id": "MP-0170",
+        "sha256": "a93d6cf16c3ea757a8958f7ab5c9a7ccb932bbc096d8fb212653b01c8715cb54",
+        "mime_type": "image/webp",
+        "byte_size": 41784,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "बटन और जेब वाली कपड़े की जैकेट का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -39723,9 +39739,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0172-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0172-concept.webp",
+        "source_product_id": "MP-0172",
+        "sha256": "ce95242c54faf1817a24f1b7923c9ea33d4332145748396618573a666285436d",
+        "mime_type": "image/webp",
+        "byte_size": 71390,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "झालर वाले शॉल, स्कार्फ़ और स्टोल के रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -40604,9 +40636,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0250-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0250-concept.webp",
+        "source_product_id": "MP-0250",
+        "sha256": "11cbb246a080b328d0f44d50ab4e5402ec4b3a5ac1bdac8db86ffb226de30f77",
+        "mime_type": "image/webp",
+        "byte_size": 42698,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "हल्की उभरी सतह वाली रंगी हुई सजावटी वस्तुओं का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -40672,9 +40720,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0252-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0252-concept.webp",
+        "source_product_id": "MP-0252",
+        "sha256": "5cf2d73983e03bc47a1d487be84308380ad99ad2821d617e70f69208964e7a03",
+        "mime_type": "image/webp",
+        "byte_size": 37914,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "तराशे हुए पत्थर की छोटी सजावटी आकृति का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -40774,9 +40838,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0255-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0255-concept.webp",
+        "source_product_id": "MP-0255",
+        "sha256": "6f93de30fae2986c55a009a4e92961898935b1fae01b0d93be9f15d2b3c2ba05",
+        "mime_type": "image/webp",
+        "byte_size": 54700,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "सुनहरी कढ़ाई और डोरी वाले कपड़े के बटुए का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -40910,9 +40990,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0259-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0259-concept.webp",
+        "source_product_id": "MP-0259",
+        "sha256": "e58bf0e310ebdd8f8ed318b56c6138919ef980ebac4da43e77f06856c3b1b87f",
+        "mime_type": "image/webp",
+        "byte_size": 34140,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "बिना चमकदार परत वाले मिट्टी के बर्तनों का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -40944,9 +41040,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0260-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0260-concept.webp",
+        "source_product_id": "MP-0260",
+        "sha256": "54c4b5b8921bd35a509ab3a3b2a8464e741123e58519ba3c11e96cfafb64845c",
+        "mime_type": "image/webp",
+        "byte_size": 70328,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "बुनी हुई उपयोगी थैली और छोटे घरेलू पात्र का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -41134,9 +41246,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0265-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0265-concept.webp",
+        "source_product_id": "MP-0265",
+        "sha256": "839038918df6d7261590a9b9b013ce054972dfc09330048f84c786a79599f784",
+        "mime_type": "image/webp",
+        "byte_size": 24284,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "गिलास में छाछ और अलग मसाले की परोसने की झलक दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -41236,9 +41364,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0268-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0268-concept.webp",
+        "source_product_id": "MP-0268",
+        "sha256": "85d829cebcba1dac07e6a4fd66e1b3c8a4c712cddbe9997f4c81292246e40a89",
+        "mime_type": "image/webp",
+        "byte_size": 34692,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "परोसे गए सफेद मक्खन का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,

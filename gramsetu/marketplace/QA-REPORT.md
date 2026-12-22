@@ -2604,3 +2604,7 @@ The next hosted step is owner confirmation of the deployment lifecycle, then ver
 ### Dairy original source verification
 
 Three Commons originals matched their published byte counts and SHA-1 values. The khuwa stall photo triggered the bilingual OCR gate, and the alternate sweet-stall photo visibly contains a sign. The documented chhena preparation image has the relevant form and passed full-frame OCR, but its original exceeds the 15 MiB normalization limit. It remains held and the existing AI illustration stays disclosed. [Khuwa original](https://commons.wikimedia.org/wiki/File:Khuwa_vendor_nepal.JPG) · [Sweet-stall original](https://commons.wikimedia.org/wiki/File:Pal_Khovva_in_Krishnarajanagara,_Mysore.jpg) · [Chhena preparation original](https://commons.wikimedia.org/wiki/File:Chhena_Ball_-_Rasgulla_Preparation_-_Digha_-_East_Midnapore_-_2015-05-02_9555.JPG)
+
+### Textile, craft and dairy catalogue media
+
+Nine separately disclosed examples illustrate jacket and textile accessories, paper decorative forms, stone carving, a drawstring purse, pottery, a fibre tote, buttermilk and white butter. Product-form and independent bilingual OCR review passed. The artwork does not establish a geographic indication, supplier, cultivation or process, actual ingredients, lot, stock or image rights.
