@@ -558,6 +558,10 @@ Rule #05's City buyer Orders screen checks the signed-in buyer's current order a
 
 Desktop and mobile-emulated Chromium reproduced the City buyer losing the typed quantity and reason by checking for an existing return. The buyer's draft now stays in the current order view through an empty read or a temporary service failure. The status check never submits the draft. An explicit read denial removes any draft or displayed return details. After the test return is recorded, a reload restores its server status only for the authorized buyer. The local regression also checks an exact manual submission retry after a lost response. Hosted and field acceptance remain open.
 
+### Gaon Saathi payment status after an interrupted response
+
+The Gaon Saathi buyer Orders screen now uses the same authorized order read after a test payment response is interrupted. Desktop and mobile-emulated Chromium reproduced the old generic error with no verification read. The synthetic browser fixture checks a lost response before a recorded payment, an unavailable read after a pending payment, and recovery through the existing status lookup. A repeat payment remains unavailable until the buyer's current order allows a new attempt. An explicit access denial clears the order details without a verification read. The checks count payment requests to confirm that lookups never repeat a write. Hosted payment reconciliation and physical-device acceptance remain open.
+
 ### Explicit quantity for City counter returns
 
 Rule #43's counter form requires the actual received quantity. The approved quantity stays visible as the maximum. Desktop and mobile-emulated Chromium first reproduced the full approved count being prefilled. The synthetic regression now verifies keyboard focus and Hindi errors for missing, excessive or over-precise quantities and invalid evidence. One received unit against two approved stays one unit on the exact retry after a lost response. The counter cannot see the seller's private reason. The scoped axe scan found no violations. Hosted and physical counter receipt acceptance remain separate.

@@ -8,6 +8,8 @@ const flag = "gs_gaon_lifecycle";
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const digest = /^[0-9a-f]{64}$/;
 const money = new Intl.NumberFormat("hi-IN", { style: "currency", currency: "INR" });
+const deniedMessage = "इस खाते को इस परीक्षण ऑर्डर की अनुमति नहीं है।";
+const orderAccessDenied = error => [401,403].includes(error.status) || ["28000","42501"].includes(error.code);
 const workspaces = {
   customer: { tab: "orders", role: "buyer", heading: "गाँव साथी · मेरा परीक्षण ऑर्डर" },
   seller: { tab: "orders", role: "seller", heading: "गाँव साथी · विक्रेता के काम" },
@@ -45,7 +47,9 @@ export function mountGaonLifecycleFixture(host, role) {
   const workspace = workspaces[role];
   const hosted = isHostedGaonEnabled();
   const returnsEnabled = !hosted || areHostedGaonReturnsEnabled();
-  const enabledAction = row => row?.actions.find(name => returnsEnabled || !name.endsWith("_return"));
+  const enabledAction = row => row?.actions.find(name =>
+    (returnsEnabled || !name.endsWith("_return")) &&
+    (name !== "start_payment" || (row.order_status === "ORDER_CREATED" && row.payment_status === "NOT_STARTED")));
   host.classList.add("gs-card", "gs-assisted-request");
   host.dataset.fixtureRole = role;
   host.innerHTML = `
@@ -74,6 +78,7 @@ export function mountGaonLifecycleFixture(host, role) {
   const action = panel.querySelector("form");
   const change = panel.querySelector("[data-gs-lifecycle-pickup-change]");
   const attempts = new Map();
+  const currentLookup = id => host.isConnected && idField.value.trim().toLowerCase() === id;
   let record = null;
   let pending = false;
 
@@ -245,7 +250,7 @@ export function mountGaonLifecycleFixture(host, role) {
   async function read(id) {
     clear();
     const row = await rpc("read_gaon_saathi_sandbox_lifecycle", { p_order_id: id, p_workspace_role: workspace.role });
-    if (!host.isConnected || idField.value.trim().toLowerCase() !== id) return "";
+    if (!currentLookup(id)) return "";
     if (row?.order_id !== id || !Array.isArray(row.actions) || row.actions.length > 1 ||
         row.actions.some(name => !roleActions[workspace.role].includes(name))) {
       throw new Error("Invalid lifecycle response");
@@ -253,6 +258,22 @@ export function mountGaonLifecycleFixture(host, role) {
     record = row;
     render(row);
     return "ऑर्डर की स्थिति दिखाई गई।";
+  }
+
+  async function checkPayment(id) {
+    try {
+      if (!await read(id)) return "";
+    } catch (error) {
+      if (!currentLookup(id)) return "";
+      return orderAccessDenied(error) ? deniedMessage :
+        "परीक्षण भुगतान की पुष्टि बाकी है। ‘स्थिति देखें’ से जाँच दोहराएँ।";
+    }
+    if (enabledAction(record) === "start_payment") return "अभी परीक्षण भुगतान शुरू नहीं हुआ। चाहें तो फिर कोशिश करें।";
+    if (record.payment_status === "CAPTURED") return "परीक्षण भुगतान दर्ज है। कोई रकम नहीं कटी।";
+    if (["PENDING","CAPTURE_REVIEW"].includes(record.payment_status)) {
+      return "परीक्षण भुगतान की प्रक्रिया शुरू हो चुकी है। इसकी पुष्टि बाकी है।";
+    }
+    return "ऑर्डर की मौजूदा स्थिति देखें।";
   }
 
   async function run(task, failureMessage = "कार्रवाई पूरी नहीं हुई। कोड और अनुमति की जाँच करें या फिर से प्रयास करें।") {
@@ -312,11 +333,13 @@ export function mountGaonLifecycleFixture(host, role) {
         await rpc(method,args);
       } catch (error) {
         if (!host.isConnected || record !== snapshot) return "";
-        if ([401,403].includes(error.status) || ["28000","42501"].includes(error.code)) {
+        if (orderAccessDenied(error)) {
           clear();
           attempts.clear();
-          return "इस खाते को इस परीक्षण ऑर्डर की अनुमति नहीं है।";
+          return deniedMessage;
         }
+        if (name === "start_payment" && (error instanceof TypeError || [0,409].includes(error.status) ||
+            error.status>=500 || error.code==="55000")) return checkPayment(snapshot.order_id);
         if (error.status !== 409 && error.code !== "55000") throw error;
         attempts.clear();
         await read(snapshot.order_id);
@@ -324,6 +347,7 @@ export function mountGaonLifecycleFixture(host, role) {
       }
       if (!host.isConnected || record !== snapshot) return "";
       attempts.clear();
+      if (name === "start_payment") return checkPayment(snapshot.order_id);
       await read(snapshot.order_id);
       return "परीक्षण कार्रवाई दर्ज हुई।";
     });

@@ -7595,6 +7595,9 @@ test("Gaon Saathi lifecycle shows role-scoped actions and clears order details o
   let role = "buyer";
   let returnId = null;
   let pauseRead = false;
+  let paymentRequests = 0;
+  let lifecycleReads = 0;
+  let paymentReadFailure = false;
   let releaseRead;
   let signalRead;
   const readArrived = new Promise(resolve => { signalRead = resolve; });
@@ -7614,6 +7617,8 @@ test("Gaon Saathi lifecycle shows role-scoped actions and clears order details o
     expect(args.p_order_id).toBe(orderId);
     if (name === "read_gaon_saathi_sandbox_lifecycle") {
       expect(args.p_workspace_role).toBe(role);
+      lifecycleReads++;
+      if (paymentReadFailure) return route.fulfill({status:503,json:{}});
       const snapshot = {
         order_id: orderId, order_status: stage.startsWith("RETURN") || stage === "RECEIVED" ? "RETURN_REQUESTED" :
           stage === "PAID" ? "PAYMENT_PENDING" : stage,
@@ -7635,6 +7640,15 @@ test("Gaon Saathi lifecycle shows role-scoped actions and clears order details o
       return route.fulfill({ json: snapshot });
     }
     expect(methods[name]?.slice(0, 2)).toEqual([role, stage]);
+    if (name === "start_my_gaon_saathi_sandbox_payment") {
+      expect(args).toEqual({p_order_id:orderId});
+      paymentRequests++;
+      if (paymentRequests===1) return route.abort("failed");
+      if (paymentRequests===3) return route.fulfill({status:403,json:{code:"42501"}});
+      stage = "PAYMENT_PENDING";
+      paymentReadFailure = true;
+      return route.fulfill({status:503,json:{}});
+    }
     if (name === "handover_gaon_saathi_sandbox_order") expect(args.p_proof_sha256).toBe("a".repeat(64));
     if (name === "request_my_gaon_saathi_sandbox_return") {
       expect(args.p_quantity).toBe(1);
@@ -7672,8 +7686,25 @@ test("Gaon Saathi lifecycle shows role-scoped actions and clears order details o
   };
   await open();
   await expect(panel).toContainText("₹42.75");
+  const status = panel.getByRole("status");
+  const start = panel.getByRole("button",{name:"परीक्षण भुगतान शुरू करें"});
+  const beforePayment = lifecycleReads;
   await click("परीक्षण भुगतान शुरू करें");
+  await expect(status).toContainText("अभी परीक्षण भुगतान शुरू नहीं हुआ");
+  expect(lifecycleReads).toBe(beforePayment+1);
+  expect(paymentRequests).toBe(1);
+
+  await click("परीक्षण भुगतान शुरू करें");
+  await expect(status).toContainText("परीक्षण भुगतान की पुष्टि बाकी है");
+  await expect(start).toBeHidden();
+  expect(lifecycleReads).toBe(beforePayment+2);
+  expect(paymentRequests).toBe(2);
+  paymentReadFailure = false;
+  await click("स्थिति देखें");
   await expect(panel.getByText("परीक्षण में लंबित", { exact: true })).toBeVisible();
+  await expect(start).toBeHidden();
+  expect(lifecycleReads).toBe(beforePayment+3);
+  expect(paymentRequests).toBe(2);
 
   await switchRole("seller", "#/workspace/seller/orders");
   await open();
@@ -7721,6 +7752,18 @@ test("Gaon Saathi lifecycle shows role-scoped actions and clears order details o
     releaseRead();
   }
   await expect(panel.getByText("वापसी केंद्र पर दर्ज", { exact: true })).toBeHidden();
+
+  pauseRead = false;
+  stage = "ORDER_CREATED";
+  await open();
+  await expect(start).toBeEnabled();
+  const beforeDenial = lifecycleReads;
+  await click("परीक्षण भुगतान शुरू करें");
+  await expect(status).toContainText("इस खाते को इस परीक्षण ऑर्डर की अनुमति नहीं है");
+  await expect(start).toBeHidden();
+  await expect(panel.getByText("स्कूल की कॉपियाँ",{exact:true})).toHaveCount(0);
+  expect(lifecycleReads).toBe(beforeDenial);
+  expect(paymentRequests).toBe(3);
 });
 
 test("City role application documents clear immediately on a shared-browser account change", async ({page,baseURL}) => {
