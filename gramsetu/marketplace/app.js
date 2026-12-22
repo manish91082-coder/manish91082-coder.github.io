@@ -177,6 +177,8 @@ const homeTasks = [
  {id:"orders",route:"workspace/customer/orders",icon:"▤",label:"मेरा ऑर्डर",description:"अपने ऑर्डर और उनकी स्थिति देखें।"},
  {id:"help",route:"help",icon:"?",label:"मदद चाहिए",description:"जानें कि मदद और शिकायत का रास्ता कहाँ है।"}
 ];
+const easyReadLabel = "इस काम को सुनें";
+let easyTaskSpeech;
 
 function easyMode(params){
  const requested=params.get("task");
@@ -191,8 +193,9 @@ function easyMode(params){
    <h1 id="easy-task-title" tabindex="-1">${task.label}</h1>
    <p>${task.description}</p>
    <div class="hero-actions">${nav(task.route,"यह काम खोलें","primary-button")}
-    <button type="button" class="secondary-button" data-action="read-home-task" data-task="${task.id}">इस काम को सुनें</button>
+    <button type="button" class="secondary-button" data-action="read-home-task" data-task="${task.id}">${easyReadLabel}</button>
    </div>
+   <p data-easy-readout-status role="status"></p>
    <nav class="hero-actions" aria-label="आसान मोड में चलें">
     ${previous?nav(step(previous),"पिछला काम","secondary-button"):nav("","वापस सामान्य होम","secondary-button")}
     ${next?nav(step(next),"अगला काम","secondary-button"):nav("","सामान्य होम पर लौटें","secondary-button")}
@@ -580,6 +583,7 @@ function catalogueRecoveryPage(){
  </section></div>`;
 }
 function render(){
+ if(easyTaskSpeech)stopPageSpeech();
  const r=route(),p=r.path;let c="";
  if(isCityTesterBuild() && (
   (p.startsWith("/workspace/") && !/^\/workspace\/(customer|seller|franchise|distributor)(\/|$)/.test(p)) ||
@@ -727,12 +731,48 @@ async function voice(){
  }
 }
 function speakPage(){
+ if(easyTaskSpeech)stopPageSpeech();
  const text=$("app-main")?.innerText?.slice(0,3500)||"GramSetu";
  if(!readWithLocalHindiVoice(text))toast("डिवाइस पर हिंदी में पढ़कर सुनाने की सुविधा उपलब्ध नहीं है।");
 }
 function stopPageSpeech(){
  stopVoiceSearch();
+ clearEasyTaskSpeech();
  window.speechSynthesis?.cancel();
+}
+function clearEasyTaskSpeech(){
+ if(!easyTaskSpeech)return;
+ const {button,status}=easyTaskSpeech;
+ easyTaskSpeech=null;
+ button.textContent=easyReadLabel;
+ status.textContent="";
+}
+function speakEasyTask(button,text){
+ const status=button.closest("[data-easy-mode]")?.querySelector("[data-easy-readout-status]");
+ if(!status)return;
+ if(easyTaskSpeech?.button===button){
+  stopPageSpeech();
+  return;
+ }
+ const active={button,status};
+ easyTaskSpeech=active;
+ button.textContent="सुनना रोकें";
+ status.textContent="काम का विवरण सुनाया जा रहा है।";
+ const unavailable="इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। इस काम का विवरण ऊपर लिखा है।";
+ const finish=event=>{
+  if(easyTaskSpeech!==active)return;
+  clearEasyTaskSpeech();
+  if(event?.type==="error")status.textContent=unavailable;
+ };
+ stopVoiceSearch();
+ let started=false;
+ try { started=readWithLocalHindiVoice(text,finish); } catch {
+  // A failed playback leaves the written task instructions available.
+ }
+ if(!started){
+  clearEasyTaskSpeech();
+  status.textContent=unavailable;
+ }
 }
 function voiceCommand(q){
  if(!isCityTesterBuild() && !isHostedMarketplaceEnabled()){
@@ -759,17 +799,16 @@ function voiceCommand(q){
 function showShortcuts(){modal("कीबोर्ड से चलाएँ",["/ या Ctrl+K · Search खोलें","Alt+1 · Home","Alt+2 · गाँव के उत्पाद","Alt+3 · खास स्वाद","Alt+4 · कला और शिल्प","Alt+5 · Dashboard","Tab / Shift+Tab · आगे/पीछे चलें","Enter · Link या button खोलें"].map(x=>`<div class="workspace-row"><b>${esc(x)}</b><span>सहायता</span></div>`).join(""))}
 function modal(title,body){$("modal-root").innerHTML=`<div class="modal-backdrop"><section class="modal-card" role="dialog" aria-modal="true"><div class="modal-head"><div><p class="eyebrow">GRAMSETU</p><h2>${esc(title)}</h2></div><button class="modal-close" data-action="close-modal">×</button></div>${body}</section></div>`}
 function action(key,el){
- if(key==="voice"){voice();return}
+ if(key==="voice"){if(easyTaskSpeech)stopPageSpeech();voice();return}
  if(key==="retry-catalogue"){location.reload();return}
  if(key==="close-modal"){$("modal-root").innerHTML="";return}
  if(key==="read-home-task"){
   const task=homeTasks.find(entry=>entry.id===el.dataset.task);
   if(el.dataset.task&&!task)return;
   const text=(task?[task]:homeTasks).map(entry=>`${entry.label}। ${entry.description}`).join(" ");
+  if(task){speakEasyTask(el,text);return}
   stopVoiceSearch();
-  if(!readWithLocalHindiVoice(text))toast(task
-   ?"इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। इस काम का विवरण ऊपर लिखा है।"
-   :"इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। लिखित विवरण के लिए आसान मोड खोलें।");
+  if(!readWithLocalHindiVoice(text))toast("इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। लिखित विवरण के लिए आसान मोड खोलें।");
   return
  }
  if(key==="read-food-label-status"){

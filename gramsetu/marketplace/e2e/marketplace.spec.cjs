@@ -1235,6 +1235,56 @@ test("read aloud declines remote and non-Hindi voices and cancels after leaving 
   }
 });
 
+test("Easy Mode can stop local Hindi guidance and ignores an older speech callback", async ({page}) => {
+  await page.addInitScript(()=>{
+    window.taskSpeech = [];
+    window.taskSpeechCancels = 0;
+    window.taskVoices = [{name:"Local Hindi",lang:"hi-IN",localService:true}];
+    Object.defineProperty(window,"speechSynthesis",{value:{
+      getVoices:()=>window.taskVoices,
+      cancel:()=>{window.taskSpeechCancels++;},
+      speak:utterance=>window.taskSpeech.push(utterance)
+    }});
+    window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+  });
+  await page.goto("./#/easy?task=sell",{waitUntil:"networkidle"});
+  const easy = page.locator("[data-easy-mode]");
+  const listen = easy.getByRole("button",{name:"इस काम को सुनें"});
+  const stop = easy.getByRole("button",{name:"सुनना रोकें"});
+  const status = easy.getByRole("status");
+  await expect(easy.getByRole("heading",{name:"अपना सामान बेचो"})).toBeFocused();
+  await listen.press("Enter");
+  await expect(stop).toBeFocused({timeout:1600});
+  await expect(status).toContainText("काम का विवरण सुनाया जा रहा है");
+  const played = await page.evaluate(()=>window.taskSpeech.map(item=>({text:item.text,voice:item.voice.name})));
+  expect(played).toEqual([{text:"अपना सामान बेचो। अपना उत्पाद जोड़ने के लिए उत्पादक आवेदन खोलें।",voice:"Local Hindi"}]);
+  const beforeStop = await page.evaluate(()=>window.taskSpeechCancels);
+  await stop.press("Enter");
+  await expect(listen).toBeFocused();
+  expect(await page.evaluate(()=>window.taskSpeechCancels)).toBeGreaterThan(beforeStop);
+  expect(await page.evaluate(()=>window.taskSpeech.length)).toBe(1);
+
+  await listen.press("Enter");
+  await page.evaluate(()=>window.taskSpeech[0].onend({type:"end"}));
+  await expect(stop).toBeFocused();
+  await page.evaluate(()=>window.taskSpeech[1].onend({type:"end"}));
+  await expect(listen).toBeFocused();
+
+  await listen.press("Enter");
+  await easy.getByRole("link",{name:"अगला काम"}).press("Enter");
+  await expect(easy.getByRole("heading",{name:"मेरा ऑर्डर"})).toBeFocused();
+  await page.evaluate(()=>{
+    window.taskSpeech[2].onerror({type:"error"});
+    window.taskVoices = [{name:"Remote Hindi",lang:"hi-IN",localService:false}];
+  });
+  await expect(status).toBeEmpty();
+  await listen.press("Enter");
+  await expect(status).toContainText("इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है");
+  await expect(easy.getByText("अपने ऑर्डर और उनकी स्थिति देखें।",{exact:true})).toBeVisible();
+  await expect(easy.getByRole("link",{name:"यह काम खोलें"})).toHaveAttribute("href","#/workspace/customer/orders");
+  expect(await page.evaluate(()=>window.taskSpeech.length)).toBe(3);
+});
+
 test("home task buttons coexist with persistent shortcuts on narrow and desktop layouts", async ({ page }, testInfo) => {
   const mobile = testInfo.project.name === "mobile-chromium";
   if (mobile) await page.setViewportSize({ width: 320, height: 740 });
