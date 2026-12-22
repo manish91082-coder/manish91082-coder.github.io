@@ -13,6 +13,31 @@ const divisions = {
   "local-food":"मध्य प्रदेश की स्थानीय विशेषताएँ",
   "arts-crafts":"कला, हस्तशिल्प और हैंडलूम"
 };
+const sampleImages = {
+  "P0-VILLAGE-BAG": ["village-tote.webp", "village-origin", "बिना छपाई का सूती थैला"],
+  "P0-MP-DECOR": ["clay-decor.webp", "local-food", "मिट्टी की सजावट का नमूना"],
+  "P0-ARTS-WEAVE": ["woven-pack.webp", "arts-crafts", "मुड़ा हुआ बुना कपड़ा"]
+};
+
+function appendSampleImage(card, item) {
+  if (!isHostedP0Enabled() || !Object.hasOwn(sampleImages, item.sku_code)) return;
+  const [file, division, alt] = sampleImages[item.sku_code];
+  if (item.division !== division) return;
+
+  const figure = document.createElement("figure");
+  figure.className = "gs-p0-sample-image";
+  const image = document.createElement("img");
+  image.width = 720;
+  image.height = 540;
+  image.loading = "lazy";
+  image.alt = alt;
+  image.addEventListener("error", () => figure.remove(), {once: true});
+  image.src = `./city-sample-images/${file}`;
+  const caption = document.createElement("figcaption");
+  caption.textContent = "AI-निर्मित परीक्षण चित्र";
+  figure.append(image, caption);
+  card.append(figure);
+}
 
 export function readP0Bag() {
   if (!p0PickupEnabled(flag)) return null;
@@ -183,6 +208,7 @@ export async function renderP0CityCatalogue(path) {
       }
       const card = document.createElement("section");
       card.className = "gs-card";
+      appendSampleImage(card, item);
       const title = document.createElement("h4");
       title.textContent = item.product_name;
       const description = document.createElement("p");

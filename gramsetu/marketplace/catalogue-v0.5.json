@@ -51,8 +51,8 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 59,
-    "description_research_pending_count": 1135,
+    "source_backed_description_count": 60,
+    "description_research_pending_count": 1134,
     "description_needs_review_count": 2,
     "description_evidence_url_count": 18,
     "description_joined_from_neon_queue": 1196
@@ -931,7 +931,8 @@
           "claim": "Invest MP lists Chhindwara Orange in the district-level One District One Product table.",
           "source_url": "https://invest.mp.gov.in/export-promotion/",
           "source_title": "Invest MP — Export Promotion and One District One Product",
-          "evidence_type": "OFFICIAL_STATE_SOURCE"
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
         }
       ]
     },
@@ -1133,7 +1134,8 @@
           "claim": "Invest MP lists Dindori Kodu Kutki in the district-level One District One Product table.",
           "source_url": "https://invest.mp.gov.in/export-promotion/",
           "source_title": "Invest MP — Export Promotion and One District One Product",
-          "evidence_type": "OFFICIAL_STATE_SOURCE"
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
         }
       ]
     },
@@ -1173,7 +1175,8 @@
           "claim": "Invest MP lists Guna Coriander in the district-level One District One Product table.",
           "source_url": "https://invest.mp.gov.in/export-promotion/",
           "source_title": "Invest MP — Export Promotion and One District One Product",
-          "evidence_type": "OFFICIAL_STATE_SOURCE"
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
         }
       ]
     },
@@ -1287,7 +1290,8 @@
           "claim": "Invest MP lists Indore Potato in the district-level One District One Product table.",
           "source_url": "https://invest.mp.gov.in/export-promotion/",
           "source_title": "Invest MP — Export Promotion and One District One Product",
-          "evidence_type": "OFFICIAL_STATE_SOURCE"
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
         }
       ]
     },
@@ -1327,7 +1331,8 @@
           "claim": "Invest MP lists Jabalpur Pea in the district-level One District One Product table.",
           "source_url": "https://invest.mp.gov.in/export-promotion/",
           "source_title": "Invest MP — Export Promotion and One District One Product",
-          "evidence_type": "OFFICIAL_STATE_SOURCE"
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
         }
       ]
     },
@@ -1482,7 +1487,8 @@
           "claim": "Invest MP lists Khargone Chilli in the district-level One District One Product table.",
           "source_url": "https://invest.mp.gov.in/export-promotion/",
           "source_title": "Invest MP — Export Promotion and One District One Product",
-          "evidence_type": "OFFICIAL_STATE_SOURCE"
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
         }
       ]
     },
@@ -2137,7 +2143,8 @@
           "claim": "Invest MP lists Shahdol Turmeric in the district-level One District One Product table.",
           "source_url": "https://invest.mp.gov.in/export-promotion/",
           "source_title": "Invest MP — Export Promotion and One District One Product",
-          "evidence_type": "OFFICIAL_STATE_SOURCE"
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
         }
       ]
     },
@@ -2772,8 +2779,17 @@
         "visual_scope": "AI-generated product-family concept visual; not an actual seller/SKU photograph."
       },
       "name_hi": "चिन्नौर चावल खुदरा पैक",
-      "description_hi": "“चिन्नौर चावल खुदरा पैक” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "Invest MP की एक जिला एक उत्पाद सूची में बालाघाट का चिन्नौर चावल दर्ज है। खुदरा पैक के लेबल पर किस्म, शुद्ध वजन, पैक करने वाला और पैकिंग की तारीख देखें। इस सूची से किसी खास पैक का स्रोत या उपलब्धता तय नहीं होती।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "claim": "Invest MP lists Balaghat Chinnor Rice in the district-level One District One Product table.",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0063",

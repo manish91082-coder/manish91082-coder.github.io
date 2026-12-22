@@ -41,6 +41,12 @@ try {
   await writeFile(join(fixture, "INTERNAL.md"), "Internal test sentinel.");
   await mkdir(join(fixtureMarket, "product-images"));
   await writeFile(join(fixtureMarket, "product-images", "excluded.webp"), "Image test sentinel.");
+  const sampleImages = ["clay-decor.webp", "village-tote.webp", "woven-pack.webp"];
+  await mkdir(join(fixtureMarket, "city-sample-images"));
+  for (const name of sampleImages) {
+    await copyFile(join(repo, marketplace, "city-sample-images", name), join(fixtureMarket, "city-sample-images", name));
+  }
+  await writeFile(join(fixtureMarket, "city-sample-images", "excluded.webp"), "Unexpected sample sentinel.");
   git("init", "--quiet");
   git("add", ".");
   git("-c", "user.name=City Tester QA", "-c", "user.email=city-tester@example.invalid", "commit", "--quiet", "-m", "Packaging fixture");
@@ -73,11 +79,16 @@ try {
   const files = (await readdir(outfile)).sort();
   assert.deepEqual(files, [
     "app.js", "backend.js", "catalogue-v0.5.json", "city-checkout.js", "city-orders.js",
-    "city-pickup-work.js", "city-tester-build.json", "experience.css", "experience.js", "icon.svg",
+    "city-pickup-work.js", "city-sample-images", "city-tester-build.json", "experience.css", "experience.js", "icon.svg",
     "index.html", "local-hindi-speech.js", "manifest.webmanifest", "mp-administrative-master-v1.json",
     "p0-city-catalogue.js", "p0-pickup-transport.js", "p0-role-intake.js", "p0-test-documents.js",
     "pickup-window-review.js", "registrations.js", "styles.css"
   ]);
+  assert.deepEqual((await readdir(join(outfile, "city-sample-images"))).sort(), sampleImages);
+  for (const name of sampleImages) {
+    assert.deepEqual(await readFile(join(outfile, "city-sample-images", name)),
+      await readFile(join(fixtureMarket, "city-sample-images", name)));
+  }
   assert.deepEqual(await readdir(join(fixture, ".gramsetu-city-tester")), ["gramsetu"]);
   assert.deepEqual(await readdir(join(fixture, ".gramsetu-city-tester", "gramsetu")), ["marketplace"]);
   const origin = `https://${serverHost}`;
@@ -116,7 +127,7 @@ try {
   assert.match(pilotBackend, new RegExp(`ep-fragrant-pond-bibg9a5j\\.neonauth\\.[^/]+/${pilotDatabase}/auth`));
   assert.match(pilotBackend, new RegExp(`ep-fragrant-pond-bibg9a5j\\.apirest\\.[^/]+/${pilotDatabase}/rest/v1`));
   assert.doesNotMatch(pilotBackend, new RegExp(`(?:ep-tester|${database}|"returns":true)`));
-  console.log("PASS City Tester package: exact Git SHA/branch/project/origin, 21 allowlisted files, no fixture or image assets, isolated CSP, clean immutable source");
+  console.log("PASS City Tester package: exact Git SHA/branch/project/origin, three allowlisted synthetic illustrations, no fixtures or other image assets, isolated CSP, clean immutable source");
 } finally {
   await rm(fixture, {recursive: true, force: true});
 }

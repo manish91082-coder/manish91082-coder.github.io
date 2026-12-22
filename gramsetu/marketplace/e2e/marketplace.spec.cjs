@@ -4300,6 +4300,21 @@ test("product detail makes missing source URLs explicit without suppressing owne
   await expect(panel).toContainText("कैटलॉग दृश्य संदर्भ");
 });
 
+test("dated research evidence does not turn a product reference into a sellable listing", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/product/MP-0062"; });
+  const evidence = page.locator(".description-evidence-panel");
+  await expect(evidence.getByRole("link")).toHaveAttribute("href", "https://invest.mp.gov.in/export-promotion/");
+  await expect(evidence.locator("time")).toHaveAttribute("datetime", "2026-12-22");
+  await expect(page.getByText("यह खरीदने योग्य listing नहीं है।", {exact: false})).toBeVisible();
+  await expect(page.locator('.hero-actions [data-gs-action="cart-add-reference"]')).toContainText("कार्ट preview");
+  await page.reload();
+  await expect(evidence.locator("time")).toHaveText("2026-12-22");
+  await page.evaluate(() => { location.hash = "#/product/MP-0063"; });
+  await expect(page.locator(".description-status-note")).toContainText("विवरण पर शोध जारी");
+  await expect(evidence).toHaveCount(0);
+});
+
 test("catalogue image display has no rights-clearance or seller-photo gate", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/product/KBR-01-001"; });

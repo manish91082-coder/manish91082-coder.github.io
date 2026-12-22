@@ -35,8 +35,8 @@
   "summary": {
     "total_products": 1196,
     "exact_sku_image_sources": 66,
-    "ai_generated_concepts": 10,
-    "image_pending": 1120,
+    "ai_generated_concepts": 17,
+    "image_pending": 1113,
     "unique_exact_source_paths": 66,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
@@ -25101,12 +25101,29 @@
           "claim": "Invest MP lists Chhindwara Orange in the district-level One District One Product table.",
           "source_url": "https://invest.mp.gov.in/export-promotion/",
           "source_title": "Invest MP — Export Promotion and One District One Product",
-          "evidence_type": "OFFICIAL_STATE_SOURCE"
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0012-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0012-concept.webp",
+        "source_product_id": "MP-0012",
+        "sha256": "81987247904fc38c762cfebd37d2112e429993ea952ee4092e61c0064d3930a6",
+        "mime_type": "image/webp",
+        "byte_size": 49752,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "साबुत और कटा संतरा · किस्म, जिला या खेप का प्रमाण नहीं",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -25304,12 +25321,29 @@
           "claim": "Invest MP lists Dindori Kodu Kutki in the district-level One District One Product table.",
           "source_url": "https://invest.mp.gov.in/export-promotion/",
           "source_title": "Invest MP — Export Promotion and One District One Product",
-          "evidence_type": "OFFICIAL_STATE_SOURCE"
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0017-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0017-concept.webp",
+        "source_product_id": "MP-0017",
+        "sha256": "7b09920ba6d3bb25017732cfe362388db66db4837098d84b2861b8c38feaa4eb",
+        "mime_type": "image/webp",
+        "byte_size": 70554,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "दो साबुत अनाजों का उदाहरण · किस्म और बिक्री रूप की पुष्टि अलग",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -25337,12 +25371,29 @@
           "claim": "Invest MP lists Guna Coriander in the district-level One District One Product table.",
           "source_url": "https://invest.mp.gov.in/export-promotion/",
           "source_title": "Invest MP — Export Promotion and One District One Product",
-          "evidence_type": "OFFICIAL_STATE_SOURCE"
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0018-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0018-concept.webp",
+        "source_product_id": "MP-0018",
+        "sha256": "c482164170382f7478e3334ad71de7e08870e674e6e24ec73475b0702f37766b",
+        "mime_type": "image/webp",
+        "byte_size": 30842,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "साबुत सूखा धनिया · खेत, विक्रेता या खेप का प्रमाण नहीं",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -25436,12 +25487,29 @@
           "claim": "Invest MP lists Indore Potato in the district-level One District One Product table.",
           "source_url": "https://invest.mp.gov.in/export-promotion/",
           "source_title": "Invest MP — Export Promotion and One District One Product",
-          "evidence_type": "OFFICIAL_STATE_SOURCE"
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0021-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0021-concept.webp",
+        "source_product_id": "MP-0021",
+        "sha256": "6792851ad3eb8b025205430675c98ac71f708f3020198d476994b498fd1aff5b",
+        "mime_type": "image/webp",
+        "byte_size": 26628,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "साबुत और कटा आलू · किस्म, विक्रेता या खेप का प्रमाण नहीं",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -25469,12 +25537,29 @@
           "claim": "Invest MP lists Jabalpur Pea in the district-level One District One Product table.",
           "source_url": "https://invest.mp.gov.in/export-promotion/",
           "source_title": "Invest MP — Export Promotion and One District One Product",
-          "evidence_type": "OFFICIAL_STATE_SOURCE"
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0022-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0022-concept.webp",
+        "source_product_id": "MP-0022",
+        "sha256": "f828ec1b69b7b2c817c216869484b0e63146bc3a30cf154bdb78b3e8643b23dd",
+        "mime_type": "image/webp",
+        "byte_size": 21378,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "फलियों में ताज़ा मटर · परिपक्वता, विक्रेता या खेप का प्रमाण नहीं",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -25617,12 +25702,29 @@
           "claim": "Invest MP lists Khargone Chilli in the district-level One District One Product table.",
           "source_url": "https://invest.mp.gov.in/export-promotion/",
           "source_title": "Invest MP — Export Promotion and One District One Product",
-          "evidence_type": "OFFICIAL_STATE_SOURCE"
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0026-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0026-concept.webp",
+        "source_product_id": "MP-0026",
+        "sha256": "7c1ff4aac0626c3725251a9eb7c5262dcb21321f9bbfad357472dacee393e999",
+        "mime_type": "image/webp",
+        "byte_size": 33668,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "साबुत हरी मिर्च · तीखापन, किस्म या खेप की पुष्टि अलग",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -26176,12 +26278,29 @@
           "claim": "Invest MP lists Shahdol Turmeric in the district-level One District One Product table.",
           "source_url": "https://invest.mp.gov.in/export-promotion/",
           "source_title": "Invest MP — Export Promotion and One District One Product",
-          "evidence_type": "OFFICIAL_STATE_SOURCE"
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/MP-0043-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/MP-0043-concept.webp",
+        "source_product_id": "MP-0043",
+        "sha256": "0132ab0a6ef476355f64240a8049afcbef706c2651898bbf62a4a5b2ea7d4ac8",
+        "mime_type": "image/webp",
+        "byte_size": 59088,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "सूखी हल्दी की गाँठ और पाउडर · बिक्री का रूप और खेप अलग से जाँचें",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -26752,9 +26871,17 @@
       "category": "मिलेट्स, अनाज एवं वैल्यू-एडेड फूड",
       "category_group": "grains",
       "division": null,
-      "description_hi": "“चिन्नौर चावल खुदरा पैक” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "Invest MP की एक जिला एक उत्पाद सूची में बालाघाट का चिन्नौर चावल दर्ज है। खुदरा पैक के लेबल पर किस्म, शुद्ध वजन, पैक करने वाला और पैकिंग की तारीख देखें। इस सूची से किसी खास पैक का स्रोत या उपलब्धता तय नहीं होती।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "source_url": "https://invest.mp.gov.in/export-promotion/",
+          "source_title": "Invest MP — Export Promotion and One District One Product",
+          "claim": "Invest MP lists Balaghat Chinnor Rice in the district-level One District One Product table.",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,

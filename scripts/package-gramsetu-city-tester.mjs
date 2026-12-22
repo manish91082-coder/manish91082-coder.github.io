@@ -21,6 +21,7 @@ const marketplaceAssets = [
   "franchise-orders-fixture.js", "franchise-pickup-fixture.js", "franchise-return-work-fixture.js",
   "pickup-window-review.js"
 ];
+const citySampleImages = ["village-tote.webp", "clay-decor.webp", "woven-pack.webp"];
 const deployedAssets = {
   "franchise-orders-fixture.js": "city-orders.js",
   "franchise-pickup-fixture.js": "city-checkout.js",
@@ -205,6 +206,11 @@ try {
   for (const name of marketplaceAssets) {
     const source = runGit(root, "show", `${sourceSha}:${marketplace}/${name}`);
     await writeFile(join(target, deployedAssets[name] ?? name), transform(name, source, config.declarations), {flag: "wx"});
+  }
+  await mkdir(join(target, "city-sample-images"));
+  for (const name of citySampleImages) {
+    const source = execFileSync("git", ["show", `${sourceSha}:${marketplace}/city-sample-images/${name}`], {cwd: root});
+    await writeFile(join(target, "city-sample-images", name), source, {flag: "wx"});
   }
   await writeFile(join(target, "city-tester-build.json"), `${JSON.stringify(config.metadata)}\n`, {flag: "wx"});
   await rename(staging, join(buildRoot, outputName));

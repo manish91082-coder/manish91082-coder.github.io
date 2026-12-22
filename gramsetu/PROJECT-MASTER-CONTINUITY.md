@@ -1,5 +1,11 @@
 ## GramSetu v2.2 execution ledger
 
+### City tester illustrations and dated catalogue sources
+
+The City home and collection cards include original test illustrations only for the exact seeded cotton bag, clay decoration and woven pack SKU/collection pairs. The isolated tester package allowlists those three local WebP files. It continues to omit the main catalogue's preview images and unrelated test assets. The broader protected catalogue adds seven separately labelled concepts and a source-backed description for the Balaghat Chinnor rice retail reference. Eight affected references now record the date of the official-source check. Catalogue research still leaves vendor, actual pack, stock and sale approval unverified. This is partial work toward #08. The internal AI draft approval workflow remains open.
+
+The existing aliasless City pilot remains a separate protected deployment. Only anonymous reachability and owner-approved authenticated synthetic acceptance can justify opening its exact replacement candidate. The earlier Vercel exception that also opened a tester alias remains revoked. Keep the public route, shared receipt replay, M6 provider trace and real-device Hindi checks as separate open gates. Keep draft PR #47 and `production_ready=false`.
+
 ### Managed City pilot candidate
 
 - Protected Vercel candidate `a244d37e11a47c52b8cb0bb001a11aedc21acdfe`, deployment `dpl_94PzqdkRQd5cP5Mi32MrzkJAqfUf`, path `https://gramsetu-marketplace-preview-mk3dddcsq-manish91082-1603.vercel.app/gramsetu/marketplace/`. The provider build log matches the SHA and exact hostname. The bare URL still reaches Vercel sign-in. The City-only package pins its dedicated Free Neon project `soft-unit-80489373`, branch `br-dawn-poetry-bigd9jpd`, database `gramsetu_stock_test_72fa50c13be8` and omits self-enrolment and return actions. Local Chromium on the packaged build with a mocked SDK passed the three collections, issued-account-only login and workspace gates.
