@@ -23903,7 +23903,7 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "नवीकरणीय ऊर्जा प्रमाणपत्र",
-      "description_hi": "नवीकरणीय ऊर्जा प्रमाणपत्र, यानी आरईसी, नवीकरणीय स्रोत से पैदा हुई बिजली की उन विशेषताओं का रिकॉर्ड है जो बिजली की आपूर्ति से अलग दर्ज होती हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_hi": "नवीकरणीय ऊर्जा प्रमाणपत्र, यानी आरईसी, नवीकरणीय स्रोत से पैदा हुई बिजली की उन विशेषताओं का रिकॉर्ड है जो बिजली की आपूर्ति से अलग दर्ज होती हैं। यह प्रमाणपत्र की श्रेणी का संदर्भ है। किसी विशेष प्रमाणपत्र का जारीकर्ता, वैधता और पंजीकरण अलग से जाँचें।",
       "description_status": "SOURCE_BACKED",
       "description_evidence": [
         {
@@ -23970,7 +23970,7 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "समुदाय रसोई गैस सेवा",
-      "description_hi": "समुदाय की रसोई गैस सेवा में साझा स्तर पर पकाने का ईंधन उपलब्ध कराया जाता है। बायोगैस से खाना पकाना इस तरह की ऊर्जा सेवा का एक उदाहरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_hi": "समुदाय की रसोई गैस सेवा में साझा स्तर पर पकाने का ईंधन उपलब्ध कराया जाता है। बायोगैस से खाना पकाना इस तरह की ऊर्जा सेवा का एक उदाहरण है। यह ऊर्जा सेवा की श्रेणी का संदर्भ है। सेवा देने वाले संगठन और उपलब्ध क्षेत्र की पुष्टि अलग से करें।",
       "description_status": "SOURCE_BACKED",
       "description_evidence": [
         {
@@ -24008,7 +24008,7 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "ग्रीन कुकिंग फ्यूल",
-      "description_hi": "रसोई में खाना पकाने के लिए इस्तेमाल होने वाली बायोगैस इस ईंधन श्रेणी का एक उदाहरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_hi": "रसोई में खाना पकाने के लिए इस्तेमाल होने वाली बायोगैस इस ईंधन श्रेणी का एक उदाहरण है। यह ईंधन की श्रेणी का संदर्भ है। स्थानीय आपूर्ति और पात्र प्रदाता की पुष्टि अलग से करें।",
       "description_status": "SOURCE_BACKED",
       "description_evidence": [
         {
@@ -24084,7 +24084,7 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "ग्रीन माइक्रोग्रिड ऊर्जा",
-      "description_hi": "माइक्रोग्रिड एक सीमित क्षेत्र की बिजली व्यवस्था है, जिसमें स्थानीय ऊर्जा स्रोत और उनसे जुड़े बिजली के उपयोगकर्ता शामिल होते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_hi": "माइक्रोग्रिड एक सीमित क्षेत्र की बिजली व्यवस्था है, जिसमें स्थानीय ऊर्जा स्रोत और उनसे जुड़े बिजली के उपयोगकर्ता शामिल होते हैं। यह बिजली व्यवस्था की श्रेणी का संदर्भ है। किसी खास क्षेत्र में इसका संचालन और पहुँच अलग से जाँचें।",
       "description_status": "SOURCE_BACKED",
       "description_evidence": [
         {
