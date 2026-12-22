@@ -263,6 +263,8 @@ Rule #94 adds [owner-only preferences](db/proposed/0110_gaon_saathi_pickup_waitl
 
 Restored PostgREST covers owner, anonymous and operator scope, other-centre and current-slot denial, concurrent-edit protection, a real synthetic slot opening, removal and unchanged original booking. Restored Chromium covers alternate centre visibility, following the preference, reload and removal, plus a simulated timed in-app availability update. Pre-booking preferences, rental and repair, deployed staging and approved off-screen alerts remain open.
 
+Desktop and mobile-emulated Chromium reproduced the visible waitlist stopping when another order lookup held the panel busy. The synthetic regression now verifies read-only rechecks after that lookup and two temporary service failures, the availability message when the slot opens, and polling stopping when availability is known or read access is denied. The test makes no preference, booking or payment writes.
+
 Commit `9cb9108bbabd110db1a947236edc1aebd971e64c` passed [Database QA including the waitlist regressions](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50715020430), [Browser QA with 328 Chromium and 6 WebKit passes](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50715020424), and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50715020427).
 
 ### Category-specific campaign outcomes

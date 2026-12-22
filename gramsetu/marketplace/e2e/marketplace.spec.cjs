@@ -7411,6 +7411,93 @@ test("Gaon Saathi sandbox order reviews latest fees and recovers its reference a
   await expect(order).not.toContainText(orderId);
 });
 
+test("Gaon Saathi pickup waitlist resumes after a busy panel or temporary outage", async ({page,baseURL}) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Synthetic waitlist is loopback-only");
+  const order = "10000000-0000-4000-8000-000000000094";
+  const preferred = {
+    slot_id:"20000000-0000-4000-8000-000000000094",opens_at:"2027-01-04T07:00:00Z",closes_at:"2027-01-04T08:00:00Z"
+  };
+  let reads = 0;
+  let transportStatus = 200;
+  let available = false;
+  let comparisonArrived;
+  let releaseComparison;
+  const comparing = new Promise(resolve=>{comparisonArrived=resolve;});
+  const release = new Promise(resolve=>{releaseComparison=resolve;});
+  await page.route("**/__gaon_lifecycle_fixture__/*",async route=>{
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (name === "session") return route.fulfill({json:{user_id:"30000000-0000-4000-8000-000000000094",role:"buyer"}});
+    const args = route.request().postDataJSON();
+    expect(args.p_order_id).toBe(order);
+    if (name === "read_gaon_saathi_sandbox_lifecycle") return route.fulfill({json:{
+      order_id:order,product_name:"परीक्षण कॉपियाँ",quantity:2,pickup_location:"परीक्षण गाँव साथी केंद्र",
+      pickup_opens_at:"2027-01-04T04:00:00Z",pickup_closes_at:"2027-01-04T05:00:00Z",
+      order_status:"ORDER_CREATED",grand_total:42,payment_status:"NOT_STARTED",actions:["start_payment"]
+    }});
+    if (name === "list_my_gaon_saathi_alternate_pickup_quotes") {
+      comparisonArrived();
+      await release;
+      return route.fulfill({json:null});
+    }
+    expect(name).toBe("read_my_gaon_test_pickup_waitlist");
+    reads++;
+    return route.fulfill({status:transportStatus,json:transportStatus===200 ? {
+      status:available ? "AVAILABLE" : "WAITING",revision:1,slot_id:preferred.slot_id,
+      options:available ? [] : [preferred],preferred
+    } : {}});
+  });
+
+  await page.goto("./?gs_gaon_lifecycle=fixture&gs_gaon_waitlist=fixture#/workspace/customer/orders",{waitUntil:"networkidle"});
+  const panel = page.locator("[data-gs-gaon-lifecycle-fixture]");
+  const wait = panel.getByRole("region",{name:"पसंदीदा समय की परीक्षण प्रतीक्षा सूची"});
+  const status = wait.getByRole("status");
+  const read = wait.getByRole("button",{name:"प्रतीक्षा सूची की स्थिति देखें"});
+  await panel.getByLabel("परीक्षण ऑर्डर कोड").fill(order);
+  await panel.getByRole("button",{name:"स्थिति देखें"}).press("Enter");
+  await page.clock.install();
+  await read.press("Enter");
+  await expect(status).toContainText("पसंदीदा समय अभी नहीं खुला है");
+  await expect(wait.getByLabel("किस समय का इंतज़ार करें")).toHaveValue(preferred.slot_id);
+
+  await panel.getByRole("button",{name:"दूसरे केंद्र के विकल्प देखें"}).press("Enter");
+  await comparing;
+  try {
+    await page.clock.fastForward(31000);
+    expect(reads).toBe(1);
+  } finally {
+    releaseComparison();
+  }
+  await expect(panel.locator(":scope > [role=status]")).toContainText("दूसरे केंद्र के विकल्प अब उपलब्ध नहीं हैं");
+
+  transportStatus = 503;
+  await page.clock.fastForward(31000);
+  await expect(status).toContainText("फिर जाँचेंगे");
+  await expect(wait.getByRole("button",{name:"प्रतीक्षा सूची से हटाएँ"})).toBeHidden();
+  expect(reads).toBe(2);
+  await page.clock.fastForward(31000);
+  await expect.poll(()=>reads).toBe(3);
+  await expect(status).toContainText("फिर जाँचेंगे");
+
+  transportStatus = 200;
+  available = true;
+  await page.clock.fastForward(31000);
+  await expect(status).toContainText("पसंदीदा समय अब उपलब्ध है");
+  await expect(status).toContainText("मौजूदा बुकिंग या भुगतान नहीं बदलता");
+  expect(reads).toBe(4);
+  await page.clock.fastForward(31000);
+  expect(reads).toBe(4);
+
+  available = false;
+  await read.press("Enter");
+  await expect(status).toContainText("पसंदीदा समय अभी नहीं खुला है");
+  transportStatus = 403;
+  await page.clock.fastForward(31000);
+  await expect(status).toContainText("प्रतीक्षा सूची की जानकारी नहीं मिली");
+  await expect(wait.getByRole("button",{name:"प्रतीक्षा सूची से हटाएँ"})).toBeHidden();
+  await page.clock.fastForward(31000);
+  expect(reads).toBe(6);
+});
+
 test("Gaon Saathi clears stale buyer returns and revoked counter work", async ({page,baseURL}) => {
   test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Synthetic lifecycle is loopback-only");
   const order = "10000000-0000-4000-8000-000000000043";

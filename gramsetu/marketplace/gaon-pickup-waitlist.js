@@ -24,6 +24,7 @@ export function mountGaonPickupWaitlist(target,{orderId,rpc,run}) {
   const leave = section.querySelector("[data-leave-waitlist]");
   let state;
   let recheck;
+  let waiting = false;
 
   function time(slot) {
     if (!uuid.test(slot?.slot_id) || !Number.isFinite(Date.parse(slot.opens_at)) ||
@@ -31,6 +32,15 @@ export function mountGaonPickupWaitlist(target,{orderId,rpc,run}) {
       throw new Error("Invalid waitlist pickup time");
     }
     return formatPickupWindow(slot.opens_at,slot.closes_at);
+  }
+
+  function scheduleRecheck() {
+    recheck = setTimeout(()=>{
+      if (!section.isConnected) return;
+      // The order panel can be busy. If it accepts read(), that read owns the next timer.
+      scheduleRecheck();
+      run(read);
+    },30000);
   }
 
   async function read() {
@@ -55,11 +65,19 @@ export function mountGaonPickupWaitlist(target,{orderId,rpc,run}) {
       if (data.options.some(slot=>slot.slot_id===selected)) select.value = selected;
       else if (data.options.some(slot=>slot.slot_id===data.slot_id)) select.value = data.slot_id;
       state = data;
-      if (data.status==="WAITING") recheck = setTimeout(()=>{
-        if (section.isConnected) run(read);
-      },30000);
-    } catch {
-      if (section.isConnected) status.textContent = "प्रतीक्षा सूची की जानकारी नहीं मिली।";
+      waiting = data.status==="WAITING";
+      if (waiting) scheduleRecheck();
+    } catch (error) {
+      if (!section.isConnected) return "";
+      const temporary = error instanceof TypeError || [0,429].includes(error.status) || error.status>=500;
+      if (waiting && temporary) {
+        status.textContent = "अभी प्रतीक्षा सूची की जाँच नहीं हो सकी। थोड़ी देर में फिर जाँचेंगे।";
+        scheduleRecheck();
+      } else {
+        waiting = false;
+        select.replaceChildren();
+        status.textContent = "प्रतीक्षा सूची की जानकारी नहीं मिली।";
+      }
     }
     return "";
   }
