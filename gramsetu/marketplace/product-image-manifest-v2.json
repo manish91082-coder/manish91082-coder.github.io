@@ -1269,7 +1269,7 @@
     {
       "product_id": "CRAFT-0024",
       "product_name": "हाथकरघा lugda / पारंपरिक drape",
-      "name_hi": "हाथकरघा लुग्दा / पारंपरिक द्रापे",
+      "name_hi": "हाथकरघे का लुगड़ा / पारंपरिक ओढ़ावा",
       "category": "हैंडलूम एवं बुने वस्त्र",
       "category_group": "crafts",
       "division": null,
@@ -1882,7 +1882,7 @@
     {
       "product_id": "CRAFT-0036",
       "product_name": "डिंडोरी wrought-iron wall art",
-      "name_hi": "डिंडोरी गढ़ा हुआ लोहा वाल्ल कला",
+      "name_hi": "डिंडोरी की गढ़े लोहे की दीवार सजावट",
       "category": "धातु, धोकरा एवं लौह शिल्प",
       "category_group": "crafts",
       "division": null,
@@ -3092,7 +3092,7 @@
     {
       "product_id": "CRAFT-0060",
       "product_name": "sandstone coaster / table décor set",
-      "name_hi": "सान्द्स्तोने कोस्तेर / मेज़ सजावट सेत",
+      "name_hi": "बलुआ पत्थर के कोस्टर / मेज़ सजावट सेट",
       "category": "पत्थर शिल्प एवं स्मारक miniature",
       "category_group": "crafts",
       "division": null,
@@ -32382,7 +32382,7 @@
     {
       "product_id": "MP-0088",
       "product_name": "bamboo storage products",
-      "name_hi": "बाँस के भंडारण उत्पाद उत्पाद",
+      "name_hi": "बाँस की भंडारण वस्तुएँ",
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
@@ -32978,7 +32978,7 @@
     {
       "product_id": "MP-0103",
       "product_name": "bamboo storage products",
-      "name_hi": "बाँस के भंडारण उत्पाद उत्पाद",
+      "name_hi": "बाँस की भंडारण वस्तुएँ",
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
@@ -33813,7 +33813,7 @@
     {
       "product_id": "MP-0127",
       "product_name": "garlic seasoning blend",
-      "name_hi": "लहसुन सीसोनिङ मिश्रण",
+      "name_hi": "लहसुन वाला मसाला मिश्रण",
       "category": "मसाले, तेल एवं मसाला उत्पाद",
       "category_group": "spices",
       "division": null,
@@ -34786,7 +34786,7 @@
     {
       "product_id": "MP-0154",
       "product_name": "bamboo storage products",
-      "name_hi": "बाँस के भंडारण उत्पाद उत्पाद",
+      "name_hi": "बाँस की भंडारण वस्तुएँ",
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
@@ -35582,7 +35582,7 @@
     {
       "product_id": "MP-0173",
       "product_name": "handwoven carpet / dhurrie",
-      "name_hi": "हान्द्वोवेन कालीन / दरी",
+      "name_hi": "हाथ से बुनी कालीन / दरी",
       "category": "हस्तशिल्प एवं टेक्सटाइल",
       "category_group": "textiles",
       "division": null,
@@ -36069,7 +36069,7 @@
     {
       "product_id": "MP-0242",
       "product_name": "गोंड-शैली original artist paintings",
-      "name_hi": "गोंड शैली मौलिक कलाकार पैन्तिङ्स",
+      "name_hi": "गोंड शैली की मौलिक चित्रकारी",
       "category": "हस्तशिल्प, कला एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
@@ -36239,7 +36239,7 @@
     {
       "product_id": "MP-0247",
       "product_name": "बुधनी lacquer ware toys",
-      "name_hi": "बुधनी लाख वारे खिलौने",
+      "name_hi": "बुधनी के लाख-लेप वाले खिलौने",
       "category": "हस्तशिल्प, कला एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
@@ -36289,7 +36289,7 @@
     {
       "product_id": "MP-0248",
       "product_name": "डिंडोरी wrought-iron wall art",
-      "name_hi": "डिंडोरी गढ़ा हुआ लोहा वाल्ल कला",
+      "name_hi": "डिंडोरी की गढ़े लोहे की दीवार सजावट",
       "category": "हस्तशिल्प, कला एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
@@ -36357,7 +36357,7 @@
     {
       "product_id": "MP-0250",
       "product_name": "ग्वालियर papier-mâché décor",
-      "name_hi": "ग्वालियर कागज़ मâचé सजावट",
+      "name_hi": "ग्वालियर की पेपर माशे सजावट",
       "category": "हस्तशिल्प, कला एवं टेक्सटाइल",
       "category_group": "crafts",
       "division": null,
@@ -36621,7 +36621,7 @@
     {
       "product_id": "MP-0258",
       "product_name": "सीधी handmade carpets / dhurries",
-      "name_hi": "सीधी हस्तनिर्मित कार्पेत्स / धुर्रीस",
+      "name_hi": "सीधी की हस्तनिर्मित कालीन / दरियाँ",
       "category": "हस्तशिल्प, कला एवं टेक्सटाइल",
       "category_group": "textiles",
       "division": null,
