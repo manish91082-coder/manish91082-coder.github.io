@@ -2925,6 +2925,64 @@ def exercise_pilot_pickup_recovery(db,rpc,secret,customer_token,city_pin,village
     print("PASS: pilot recovery restores only prior capacity; evidence, concurrent and old-incident replay, legal hold and changed scope checked")
 
 
+def exercise_city_stock_interest(db,rpc,secret,buyer_token,other_token,handoff,city_pin,village_pin,city_slot,city_lot):
+    rpc_name = "review_my_city_stock_interest"
+    target = {"p_pincode":city_pin,"p_handoff_id":str(handoff)}
+    assert rpc(rpc_name,target,expected_status=401)["code"] == "42501"
+    non_buyer = uuid4()
+    db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s)',(non_buyer,))
+    db.execute("INSERT INTO marketplace.platform_roles(user_id,platform_role) VALUES (%s,'SUPPORT')",(non_buyer,))
+    assert rpc(rpc_name,target,access_token(non_buyer,secret),expected_status=403)["code"] == "42501"
+    assert rpc(rpc_name,dict(target,p_pincode=village_pin),buyer_token,expected_status=403)["code"] == "42501"
+    assert rpc(rpc_name,dict(target,p_handoff_id=str(uuid4())),buyer_token,expected_status=403)["code"] == "42501"
+    assert rpc(rpc_name,dict(target,p_pincode="000001"),buyer_token,expected_status=400)["code"] == "22023"
+
+    snapshot = """SELECT (SELECT to_jsonb(lot) FROM marketplace.inventory_lots lot WHERE id=%s),
+      (SELECT to_jsonb(slot) FROM marketplace.assisted_pickup_slots slot WHERE id=%s),
+      (SELECT count(*) FROM marketplace.orders),(SELECT count(*) FROM marketplace.payments),
+      (SELECT count(*) FROM marketplace.stock_reservations),(SELECT count(*) FROM marketplace.outbox_events)"""
+    before = db.execute(snapshot,(city_lot,city_slot)).fetchone()
+    reviewed = rpc(rpc_name,target,buyer_token)
+    assert reviewed == {"actor_id":reviewed["actor_id"],"handoff_id":str(handoff),"pincode":city_pin,
+        "notice_version":"GRAMSETU-CITY-STOCK-INTEREST-1.0","revision":None,"following":False,"can_follow":True}
+    assert rpc(rpc_name,dict(target,p_follow=True),buyer_token,expected_status=400)["code"] == "22023"
+    grant = dict(target,p_follow=True,p_notice_version=reviewed["notice_version"],
+                 p_expected_actor=reviewed["actor_id"],p_expected_revision=None)
+    assert rpc(rpc_name,grant,other_token,expected_status=403)["code"] == "42501"
+    # Requests start concurrently. Exactly one initial revision can be recorded.
+    barrier = Barrier(2)
+    def submit(_):
+        barrier.wait(timeout=5)
+        return rpc(rpc_name,grant,buyer_token,expected_status=(200,500))
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        outcomes = list(workers.map(submit,range(2)))
+    saved, = [row for row in outcomes if row.get("following")]
+    rejected, = [row for row in outcomes if row.get("code")]
+    assert rejected["code"] == "55000"
+    assert saved["following"] and saved["revision"]
+    assert rpc(rpc_name,grant,buyer_token,expected_status=500)["code"] == "55000"
+    assert rpc(rpc_name,dict(grant,p_expected_revision=saved["revision"]),buyer_token) == saved
+    assert not rpc(rpc_name,target,other_token)["following"]
+    assert db.execute("SELECT has_table_privilege('authenticated','marketplace.city_stock_interest_consents','SELECT, INSERT, UPDATE, DELETE')").fetchone() == (False,)
+
+    db.execute("UPDATE marketplace.pilot_pickup_scopes SET enabled=false WHERE pincode=%s AND journey='CITY'",(city_pin,))
+    try:
+        assert rpc(rpc_name,target,buyer_token) == dict(saved,can_follow=False)
+        assert rpc(rpc_name,target,other_token,expected_status=403)["code"] == "42501"
+        assert rpc(rpc_name,dict(grant,p_expected_revision=saved["revision"]),buyer_token,expected_status=403)["code"] == "42501"
+        withdrawn = rpc(rpc_name,dict(grant,p_follow=False,p_expected_revision=saved["revision"]),buyer_token)
+        assert not withdrawn["following"] and not withdrawn["can_follow"] and withdrawn["revision"] != saved["revision"]
+        assert rpc(rpc_name,target,buyer_token) == withdrawn
+    finally:
+        db.execute("UPDATE marketplace.pilot_pickup_scopes SET enabled=true WHERE pincode=%s AND journey='CITY'",(city_pin,))
+    assert rpc(rpc_name,target,buyer_token) == dict(withdrawn,can_follow=True)
+    assert db.execute("""SELECT consent.consent_state FROM marketplace.city_stock_interest_consents scope
+      JOIN marketplace.consent_records consent ON consent.id=scope.consent_id ORDER BY consent.recorded_at""").fetchall() == [
+        ("GRANTED",),("WITHDRAWN",)]
+    assert db.execute(snapshot,(city_lot,city_slot)).fetchone() == before
+    print("PASS: City stock interest binds reviewed buyer, PIN and SKU; stale choices and other buyers are denied; withdrawal never writes stock or commerce")
+
+
 def exercise_pilot_pickup_availability(db,rpc,secret,customer_token,handoff,city_site,city_slot,city_lot):
     village_offer,village_site = db.execute("""SELECT offer.id,approval.site_location_id
       FROM marketplace.gaon_saathi_checkout_offers offer
@@ -2993,6 +3051,7 @@ def exercise_pilot_pickup_availability(db,rpc,secret,customer_token,handoff,city
       (SELECT count(*) FROM marketplace.outbox_events)""").fetchone() == before
     assert db.execute("SELECT pickup_location_id FROM marketplace.assisted_pickup_slots WHERE id=%s",(city_slot,)).fetchone() == (city_site,)
     print("PASS: anonymous pilot availability respects exact PIN, city stock, daily capacity, village slots and pause without order or payment writes")
+    return city_pin,village_pin
 
 
 def exercise_p0_campaign_calendar(db,rpc,secret,handoff,slot,lot,buyer_token,test_browser):
@@ -3293,7 +3352,7 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
         script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/franchise-p0-restore.cjs"
         subprocess.run(["node",str(script)],env=env,check=True,timeout=90)
 
-    exercise_pilot_pickup_availability(db,rpc,secret,other_token,handoff,site,slots[0],lot)
+    city_pin,village_pin = exercise_pilot_pickup_availability(db,rpc,secret,other_token,handoff,site,slots[0],lot)
     if frontend:
         browser_pass("pilot-availability")
     exercise_franchise_p0_boxes(db,rpc,other_token,buyer_token,
@@ -3358,6 +3417,7 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
         order,request = rpc(submit,command_a,buyer_token),command_a["p_request_id"]
     assert rpc(register,enrollment,buyer_token) == rpc(read_buyer,{},buyer_token)
     assert rpc(read_buyer,{},buyer_token)["owner_id"] == str(buyer)
+    exercise_city_stock_interest(db,rpc,secret,buyer_token,other_token,handoff,city_pin,village_pin,slots[0],lot)
     exercise_private_pickup_notice(rpc,buyer,buyer_token,other_token,reviewer_token)
     if frontend:
         browser_pass("notice-privacy",noticeToken=buyer_token,nextNoticeToken=other_token)

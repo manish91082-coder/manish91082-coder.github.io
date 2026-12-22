@@ -397,7 +397,11 @@ Commit `64c6a7da963f14ce1ab4796d0d08d72ed3f217c2` passed [Database QA](https://g
 
 ### Stock arrival guidance for catalogue references
 
-Rule #99 replaces the product detail’s generic interest demo with Hindi guidance about stock arrival. The detail says stock alerts cannot be requested for that reference. It explains that a requested alert requires a received and checked lot available for sale in the customer’s area and gives no advance booking, order or payment. The existing reference cart remains a separate action. Desktop and mobile Chromium verify the keyboard disclosure, absence of a registration control or write, and repeat navigation after reload. The existing support notification migrations rehearse support-ticket delivery. Stock-specific consent, delivery eligibility and provider activation remain open.
+Rule #99 replaces the product detail’s generic interest demo with Hindi guidance about stock arrival. The detail says stock alerts cannot be requested for that reference. It explains that a requested alert requires a received and checked lot available for sale in the customer’s area and gives no advance booking, order or payment. The existing reference cart remains a separate action. Desktop and mobile Chromium verify the keyboard disclosure, absence of a registration control or write, and repeat navigation after reload. The existing support notification migrations rehearse support-ticket delivery.
+
+#### Disposable City stock-interest consent
+
+The [City stock-interest RPC](db/proposed/0121_city_stock_interest.sql) accepts the exact current reviewed City handoff and pickup PIN for an enrolled test buyer. Granting or withdrawing matches the reviewed actor, revision and notice version. A buyer can withdraw a saved choice after the scope closes. It records only the buyer’s consent and its reviewed scope. The generic catalogue has no consent form. The API does not evaluate a released lot, send an alert or reserve goods. The restored HTTP regression checks wrong actor, invalid PIN or handoff, simultaneous edits, isolated buyer state and withdrawal after pause. It checks the original lot, pickup capacity, orders, payments, reservations and outbound queue around the requests. A customer-facing opt-in for the reviewed City flow, released-lot delivery eligibility, channels and sending remain open.
 
 ### City catalogue card pack chooser
 
