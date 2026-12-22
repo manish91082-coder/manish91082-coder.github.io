@@ -2510,3 +2510,7 @@ The Commons originals for the OPP-0007 kodo, OPP-0008 kutki and OPP-0024 moth-be
 ### Household cleaning and toiletry reference forms
 
 Seven catalogue references KBR-03-026, KBR-03-027, KBR-03-028, KBR-03-030, KBR-03-046, KBR-03-047 and KBR-03-049 now show Hindi form descriptions linked to six checked primary sources. All seven product routes exposed the expected evidence at both 390px and 1365px. This verifies the documented product forms. Actual formulas, ingredients, efficacy, certification, lot, vendor and commercial rights remain separate.
+
+### Household cleaning image examples
+
+Nine distinctly composed and Hindi-disclosed AI illustrations cover exact references FRD-051 through FRD-059. Review checked the physical form against each description, screened empty packaging for visible text or brands in Hindi and English, and separated liquid, powder and spray examples. These examples do not establish an actual supplier, pack appearance, formula or efficacy.
