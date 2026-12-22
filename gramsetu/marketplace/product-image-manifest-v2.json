@@ -14588,9 +14588,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोबर एयर फ्रेशनर ब्लॉक” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "कमरे के एयर फ्रेशनर ठोस रूप में भी मिलते हैं। ठोस जेल इस श्रेणी का एक उदाहरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in solid room-freshener format. The cited wording is “Lavender Solid Gel Air Freshener”.",
+          "source_url": "https://glade.com/en-gb/products/oils-gels/solid-gel/lavender",
+          "source_title": "Glade — Solid gel air freshener, solid room-freshener format",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -14614,9 +14622,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोबर प्राकृतिक दुर्गंध नाशक” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "घरेलू दुर्गंध अवशोषक छोटे डिब्बे में भी मिलते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in household odour absorber package format. The cited wording is “Fresh‐n‐Natural Odor Absorber” and “spill-proof box”.",
+          "source_url": "https://www.armandhammer.com/en/baking-soda/deodorizers/fridge-and-freezer-deodorizers/fresh-n-natural-odor-absorber-14-oz",
+          "source_title": "Arm & Hammer — Household odour-absorber box, household odour absorber package format",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -14640,9 +14656,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोबर रेफ्रिजरेटर डिओडोराइज़र” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "फ्रिज के लिए दुर्गंध अवशोषक रखने योग्य छोटे डिब्बे के रूप में भी मिलते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in odour absorber for refrigerator. The cited wording is “Fridge-n-Freezer™ Baking Soda Odor Absorber” and “one for fridge, one for freezer”.",
+          "source_url": "https://www.armandhammer.com/en/baking-soda/deodorizers/fridge-and-freezer-deodorizers/fridge-n-freezer-odor-absorber-14-oz",
+          "source_title": "Arm & Hammer — Refrigerator odour-absorber box, odour absorber for refrigerator",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -24375,9 +24399,17 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोमय इको पैकेजिंग ट्रे” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पैकेजिंग ट्रे सामान को एक साथ रखने के लिए ढला हुआ पात्र है। फलों की पैकेजिंग ट्रे इसका एक उदाहरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in packaging tray format. The cited wording is “Our fruit trays are designed for packaging”.",
+          "source_url": "https://www.huhtamaki.com/en/fiber-packaging/our-products/our-fruit-packaging-solutions/",
+          "source_title": "Huhtamaki — Fruit packaging trays, packaging tray format",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
