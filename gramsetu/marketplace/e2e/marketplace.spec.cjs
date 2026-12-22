@@ -2294,11 +2294,19 @@ test("catalogue images are precached and remain available offline outside the ma
       }));
       return results;
     },[audit.probe,audit.catalogueUrl]);
-    featuredOffline=await page.evaluate(async urls=>Promise.all(urls.map(async url=>{
-      const image=new Image(); image.src=url;
-      try{await image.decode();return {url,ok:image.naturalWidth===720&&image.naturalHeight===540};}
-      catch(error){return {url,ok:false,error:String(error)};}
-    })),productImageCacheCheck.featured);
+    featuredOffline=await page.evaluate(async urls=>{
+      const decoded=[];
+      for(let start=0;start<urls.length;start+=8){
+        const results=await Promise.all(urls.slice(start,start+8).map(async url=>{
+          const image=new Image();
+          image.src=url;
+          try{await image.decode();return {url,ok:image.naturalWidth===720&&image.naturalHeight===540};}
+          catch(error){return {url,ok:false,error:String(error)};}
+        }));
+        decoded.push(...results);
+      }
+      return decoded;
+    },productImageCacheCheck.featured);
   } finally {
     await page.context().setOffline(false);
   }
@@ -4862,7 +4870,13 @@ test("dated research evidence does not turn a product reference into a sellable 
   await expect(evidence.getByRole("link")).toHaveAttribute("href", "https://www.mptourism.com/gwalior-handwoven-carpet.html");
   await expect(evidence.locator("time")).toHaveText("2026-12-22");
   await expect(page.getByText("यह खरीदने योग्य listing नहीं है।", {exact: false})).toBeVisible();
-  await page.evaluate(() => { location.hash = "#/product/MP-0063"; });
+  const researching = await page.evaluate(async () => {
+    const response = await fetch("./product-image-manifest-v2.json");
+    const manifest = await response.json();
+    return manifest.records.find(record => record.product_id.startsWith("MP-") && record.description_status === "RESEARCH_PENDING")?.product_id;
+  });
+  expect(researching).toBeTruthy();
+  await page.evaluate(sku => { location.hash = "#/product/" + sku; }, researching);
   await expect(page.locator(".description-status-note")).toContainText("विवरण पर शोध जारी");
   await expect(evidence).toHaveCount(0);
 });
