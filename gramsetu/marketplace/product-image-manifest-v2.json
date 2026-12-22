@@ -7612,9 +7612,17 @@
       "category": "ग्रामीण कृषि विस्तार (प्रस्तावित)",
       "category_group": "pulses",
       "division": null,
-      "description_hi": "“मौसमी दाल / अनाज कॉम्बो” यह दाल या दलहन उत्पाद का संदर्भ है। किस्म, साबुत या विभाजित दाना, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण की जानकारी उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "मौसमी दाल-अनाज कॉम्बो में दालें और अनाज एक पैक में दिए जाते हैं। उदाहरण के लिए, सर्दियों के एक कॉम्बो में दालें और बाजरा साथ हो सकते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in seasonal retail bundle with pulses and grains. The cited wording is “Winter Kitchen Essentials Family Pack – Mustard Oil, Pulses, Bajra & Multigrain Atta Combo”.",
+          "source_url": "https://organictattva.com/products/organic-tattva-winter-kitchen-essentials-family-pack-mustard-oil-pulses-bajra-multigrain-atta-combo-high-protein-organic",
+          "source_title": "Organic Tattva — Seasonal pulses and grains bundle, seasonal retail bundle with pulses and grains",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -12846,9 +12854,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“सीड बॉल” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "सीड बॉल बीजों को घेरे हुए एक छोटी गोली के रूप में मिलती है। फूलों के बीज वाली गोलियाँ इसका एक उदाहरण हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in retail garden seed ball form. The cited wording is “How it Works - Wildflower Seed Balls” and “the wildflower seeds are encased in clay and peat-free compost”.",
+          "source_url": "https://seedball.co.uk/how/",
+          "source_title": "Seedball — Enclosed wildflower seed form, retail garden seed ball form",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -42126,9 +42142,17 @@
       "category": "घरेलू सफाई एवं स्वच्छता",
       "category_group": "homecare",
       "division": null,
-      "description_hi": "“कपड़ा धुलाई बार” यह घरेलू सफाई या देखभाल का उत्पाद है। संरचना, उपयोग की सतह, शुद्ध मात्रा, घोलने का अनुपात, प्रयोग-विधि, भंडारण और सुरक्षा निर्देश निर्माता से पुष्टि के बाद दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "कपड़ा धुलाई बार कपड़े धोने के लिए टिकिया के रूप में आता है। कपड़ा धोने के उत्पाद पाउडर और तरल रूप में भी मिलते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in solid bar format for laundering clothes. The cited wording is “Rin helps make clothes” and “different formats of bars, powders and liquids”.",
+          "source_url": "https://www.hul.co.in/brands/home-care/rin/",
+          "source_title": "Hindustan Unilever — Laundry product formats, solid bar format for laundering clothes",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,

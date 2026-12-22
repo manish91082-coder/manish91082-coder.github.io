@@ -1,3 +1,7 @@
+## Three further product-family descriptions
+
+Both catalogue files agree on three additional sourced product forms. Chromium opened each exact SKU page and verified its source link at desktop and mobile widths. The forms are a seasonal pack of pulses and grains, a seed ball and a solid laundry bar. The references remain separate from actual product ingredients, pack contents, effects or supplier verification.
+
 ## Stable description boundary fixture
 
 Browser run 51150038505 on b9f3ecb passed 362 Chromium checks and failed the dated-evidence check on both viewports because its pending-record lookup was restricted to the MP group, whose descriptions were all sourced. The failure reproduced locally on desktop and mobile. The dated live metadata assertions now run independently. The pending-status scenario sets only the description status and evidence fields in the two intercepted catalogue responses, checks the real product detail route and asserts that neither citations nor a sale offer appear. The corrected cases and source-link neighboring checks passed six desktop/mobile Chromium instances.
