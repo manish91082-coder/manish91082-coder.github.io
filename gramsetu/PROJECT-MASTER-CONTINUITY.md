@@ -1,5 +1,15 @@
 ## GramSetu v2.2 execution ledger
 
+### Pickup waitlist, counter handover and catalogue review
+
+Gaon Saathi rule #94 now resumes read-only waitlist checks after a busy panel or temporary service error, and stops when a slot becomes available or access is denied. City rule #44 rechecks the assigned order after a lost counter handover response. Delivered orders lose the submit action and a still-eligible unchanged order keeps the same request ID for a deliberate retry with fresh masked proof. The buyer return draft keeps its quantity and reason during a temporary read issue and clears private details when its scope changes or access is denied.
+
+The exact `dfd6f5d` Browser, Database and Image QA passed. The Browser run passed 370 Chromium and 6 WebKit checks. A separate full disposable workflow at `d44b010` passed 224 checks, including a restored City receipt, one-unit race, stock restoration and scoped returns in both journeys. The integrated local browser checks passed 22 desktop/mobile cases including the revised counter, return, waitlist and catalogue tests. Native hosted acceptance still needs scoped synthetic CI access. The owner checklist now names the protected environment and separates the read-only receipt run from native checkout and public pilot approval.
+
+The catalogue has 737 sourced Hindi descriptions, 457 pending research and two under review. Reviewed Preview media includes 60 staging photos, 269 disclosed AI examples and 867 missing images. Twenty-six new AI illustrations passed visual review, Hindi and English OCR, exact SKU decoding and disclosure at both widths. Recent Commons barley and split-pea candidates remain held after the normalizer rejected repeated OCR tokens. The split-moong original remains pending after the canonical source rate limited the download. Photo credit and licence checks did not clear the exact image gates. Commercial clearance remains zero.
+
+M6 provider trace, field and physical-device evidence remain open. Keep PR #47 draft and `production_ready=false`.
+
 ### Cancellation, stale returns and catalogue coverage
 
 The source browser verified City rule #88 on the buyer Orders page. The buyer sees all affected packs and the pickup impact, can hear the Hindi explanation on a supported device, and explicitly confirms the eligible unpaid cancellation. The displayed refund is zero. A stale eligibility response reloads the current state and removes the previous action. Gaon Saathi return actions also recover after a stale response, and revoked counter access clears cached order details. Temporary failures preserve the unchanged quantity and request ID for an exact retry. The Gaon buyer keeps the active checkout review after an empty or temporary handoff read and loses prior private information on explicit access denial.
