@@ -8677,6 +8677,94 @@ test("City checkout uses the catalogue comparison unit with the current quote pr
   await expect(review.getByRole("checkbox")).not.toBeChecked();
 });
 
+test("City offer review keeps keyboard focus through an explicit choice and removal", async ({ page, baseURL }) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "City offer review is loopback-only");
+  const buyer = "bb1b2551-6831-49df-8fd2-a1f748206612";
+  const handoff = "00000000-0000-4000-8000-000000000341";
+  const pack = {handoff_id:handoff,sku_code:"QA-GRAIN",product_name:"परीक्षण अनाज",
+    division:"village-origin",pickup_site:"शहर परीक्षण केंद्र",net_quantity:200,quantity_unit:"g",unit_price:40};
+  const quote = {
+    listing_id:"a11b2551-6831-49df-8fd2-a1f748206612",pickup_approval_id:"a21b2551-6831-49df-8fd2-a1f748206612",
+    pickup_slot_id:"a31b2551-6831-49df-8fd2-a1f748206612",product_name:pack.product_name,sku_code:pack.sku_code,
+    seller_name:"परीक्षण विक्रेता",origin_activity:"PACKED",origin_district:"उज्जैन",origin_village:"परीक्षण गाँव",
+    pickup_site_name:pack.pickup_site,pickup_operator_name:"परीक्षण केंद्र संचालक",
+    opens_at:"2026-12-19T11:00:00",closes_at:"2026-12-19T11:20:00",
+    quantity:1,currency:"INR",unit_price:40,subtotal:40,tax_total:1,pickup_fee:3,grand_total:44
+  };
+  const first = {id:"a41b2551-6831-49df-8fd2-a1f748206612",title:"परीक्षण ऑफ़र A",minimum_quantity:1,
+    discount_minor:200,payable_minor:4200,gramsetu_contribution_minor:100,seller_contribution_minor:100,
+    funding_revision:1,combinable:false,valid_until:"2026-12-19T11:20:00Z"};
+  const cheapest = {...first,id:"a51b2551-6831-49df-8fd2-a1f748206612",title:"परीक्षण ऑफ़र B",
+    discount_minor:300,payable_minor:4100,seller_contribution_minor:200};
+  const reviews = [];
+  const writes = [];
+  await page.route("**/__franchise_pickup_fixture__/*", route => {
+    const method = new URL(route.request().url()).pathname.split("/").at(-1);
+    const json = data => route.fulfill({json:data});
+    if (method === "list_franchise_p0_catalogue") return json([{...pack,variants:[]}]);
+    if (method === "session") return json({user_id:buyer});
+    if (method === "read_my_franchise_p0_buyer") return json({owner_id:buyer,
+      profile_id:"cc1b2551-6831-49df-8fd2-a1f748206612",card_id:"dd1b2551-6831-49df-8fd2-a1f748206612",
+      version:"P0-BUYER-1",accepted_at:"2026-12-19T10:00:00Z"});
+    if (method === "list_my_reviewed_franchise_pickups") return json([quote]);
+    if (method === "read_my_reviewed_franchise_pickup") return json(quote);
+    if (method === "read_franchise_p0_pack") return json({sku_code:pack.sku_code,name:pack.product_name,
+      net_quantity:pack.net_quantity,quantity_unit:pack.quantity_unit});
+    if (method === "review_my_franchise_p0_offers") {
+      const selected = route.request().postDataJSON().p_selected_offer;
+      reviews.push(selected?.id ?? null);
+      if (selected?.id === cheapest.id) return route.fulfill({status:409,json:{code:"55000"}});
+      return json({currency:"INR",base_total_minor:4400,offers:[first,cheapest],selected:selected ? first : null});
+    }
+    writes.push(method);
+    return route.fulfill({status:403,json:{error:"No test writes"}});
+  });
+
+  await page.goto("./?gs_franchise_pickup=fixture&gs_p0_city=fixture&gs_offer_preview=fixture#/browse/village-origin",
+    {waitUntil:"networkidle"});
+  const catalogue = page.locator("[data-p0-catalogue]");
+  await catalogue.getByRole("button",{name:"थैले में जोड़ें"}).press("Enter");
+  const chooser = catalogue.getByRole("group",{name:"पैक और मात्रा चुनें"});
+  await chooser.getByLabel("पैक",{exact:true}).selectOption(handoff);
+  await chooser.getByLabel("कितने पैक").fill("1");
+  await chooser.getByRole("button",{name:"चुना पैक थैले में रखें"}).press("Enter");
+  await catalogue.getByRole("link",{name:"परीक्षण थैला खोलें"}).press("Enter");
+  const cart = page.locator("[data-gs-franchise-pickup-fixture]");
+  await cart.getByRole("button",{name:"केंद्र और समय देखें"}).press("Enter");
+  await cart.getByLabel("सामान, केंद्र और समय").selectOption("0");
+  await cart.getByRole("button",{name:"पूरी रकम देखें"}).press("Enter");
+
+  const region = cart.getByRole("region",{name:"पात्र परीक्षण ऑफ़र"});
+  const offer = title => region.getByRole("article").filter({hasText:title});
+  const choose = title => offer(title).getByRole("button",{name:"यह ऑफ़र चुनें"});
+  const selected = region.locator("[data-selected-offer]");
+  const remove = region.getByRole("button",{name:"मूल रकम पर लौटें"});
+  const confirm = cart.getByRole("checkbox",{name:"मैंने केंद्र, समय और पूरी रकम देख ली है।"});
+  await expect(offer(cheapest.title)).toContainText("सबसे कम परीक्षण रकम");
+  await expect(selected).toBeEmpty();
+  expect(reviews).toEqual([null]);
+  await confirm.check();
+  await choose(first.title).press("Enter");
+  await expect(selected).toContainText(first.title);
+  await expect(confirm).toBeHidden();
+  await expect(remove).toBeFocused();
+  await expect(remove).toHaveAccessibleDescription("चुना गया परीक्षण ऑफ़र: परीक्षण ऑफ़र A · कुल देय ₹42.00");
+  await choose(cheapest.title).press("Enter");
+  await expect(region).toContainText("ऑफ़र या रकम बदल गई");
+  await expect(choose(cheapest.title)).toBeFocused();
+  await expect(selected).toContainText(first.title);
+  await expect(confirm).toBeHidden();
+  await page.keyboard.press("Tab");
+  await expect(remove).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(choose(first.title)).toBeFocused();
+  await expect(selected).toBeEmpty();
+  await expect(confirm).toBeVisible();
+  await expect(confirm).not.toBeChecked();
+  expect(reviews).toEqual([null,first.id,cheapest.id]);
+  expect(writes).toEqual([]);
+});
+
 test("Hindi franchise pickup rechecks changed fees and recovers a submitted order on retry", async ({ page }) => {
   const buyer = "bb1b2551-6831-49df-8fd2-a1f748206612";
   const order = "aa1b2551-6831-49df-8fd2-a1f748206612";

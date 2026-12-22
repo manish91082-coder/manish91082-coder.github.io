@@ -23,9 +23,11 @@ export function mountP0OfferPreview(panel, rpc, run, setSelection) {
   const selected = panel.querySelector("[data-selected-offer]");
   const remove = panel.querySelector("[data-remove-offer]");
   let current;
+  let selectedButton;
 
   function clear() {
     current = null;
+    selectedButton = null;
     choices.replaceChildren();
     status.textContent = "";
     selected.textContent = "";
@@ -64,7 +66,7 @@ export function mountP0OfferPreview(panel, rpc, run, setSelection) {
       choose.type = "button";
       choose.className = "gs-action";
       choose.textContent = "यह ऑफ़र चुनें";
-      choose.addEventListener("click", () => run(async () => {
+      choose.addEventListener("click", () => run(async focusAfter => {
         try {
           const reviewed = await load({...input,requested:offer});
           if (!panel.isConnected || current !== input) return "";
@@ -73,12 +75,15 @@ export function mountP0OfferPreview(panel, rpc, run, setSelection) {
             throw new Error("Invalid selected offer");
           }
           setSelection(true);
+          selectedButton = choose;
           selected.textContent = `चुना गया परीक्षण ऑफ़र: ${offer.title} · कुल देय ${formatMinor(offer.payable_minor)}`;
           remove.hidden = false;
           status.textContent = "ऑफ़र की रकम की समीक्षा करें। इस चुनाव से ऑर्डर दर्ज नहीं होगा।";
+          focusAfter(remove);
         } catch {
           if (panel.isConnected && current === input) {
             status.textContent = "ऑफ़र या रकम बदल गई। पूरी रकम फिर देखें और अपना ऑफ़र चुनें।";
+            focusAfter(choose);
           }
         }
         return "";
@@ -93,10 +98,13 @@ export function mountP0OfferPreview(panel, rpc, run, setSelection) {
   }
 
   remove.addEventListener("click", () => {
+    const restoreFocus = document.activeElement === remove;
     setSelection(false);
     selected.textContent = "";
     remove.hidden = true;
     status.textContent = "मूल रकम की समीक्षा फिर से खुल गई।";
+    if (restoreFocus) selectedButton?.focus();
+    selectedButton = null;
   });
 
   return {

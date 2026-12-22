@@ -76,8 +76,8 @@ export function mountFranchisePickupFixture(panel) {
         <h4>पात्र परीक्षण ऑफ़र</h4>
         <p aria-live="polite"></p>
         <div data-offer-choices></div>
-        <p data-selected-offer></p>
-        <button class="gs-action" type="button" data-remove-offer hidden>मूल रकम पर लौटें</button>
+        <p id="p0-selected-offer" data-selected-offer></p>
+        <button class="gs-action" type="button" data-remove-offer aria-describedby="p0-selected-offer" hidden>मूल रकम पर लौटें</button>
       </section>
       <form>
         <label><input name="accepted" type="checkbox" required> मैंने केंद्र, समय और पूरी रकम देख ली है।</label>
