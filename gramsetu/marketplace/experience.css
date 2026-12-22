@@ -1987,6 +1987,21 @@
 .product-card .gs-product-image-status[data-image-status="AI_CONCEPT_DISCLOSURE"]{
   color:#355b78!important;
 }
+.product-detail-art + .gs-product-image-status[data-image-status="AI_CONCEPT_DISCLOSURE"]{
+  color:#355b78!important;
+  font-size:13px!important;
+  margin-bottom:10px!important;
+}
+.gs-image-disclosure-listen{
+  display:block;
+  min-height:44px;
+  margin:4px 0;
+  padding:4px 10px;
+  border:1px solid currentColor;
+  border-radius:8px;
+  color:#173f6b;
+  background:#fff;
+}
 .product-art.gs-product-image-frame.gs-generated-concept{outline:1px solid rgba(23,63,107,.12)!important}
 
 

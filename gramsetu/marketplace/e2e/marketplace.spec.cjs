@@ -1627,6 +1627,45 @@ test("MP-0005 AI concept is exact-ID only and disclosure remains outside the ima
   expect(record.image.published_at).toBeNull();
 });
 
+test("example image disclosure supports keyboard and local Hindi without opening purchase", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.imageDisclosureRequests = [];
+    window.imageDisclosureVoices = [{name:"Remote Hindi",lang:"hi-IN",localService:false}];
+    Object.defineProperty(window,"speechSynthesis",{value:{
+      getVoices:() => window.imageDisclosureVoices,
+      cancel:() => {},
+      speak:utterance => window.imageDisclosureRequests.push({voice:utterance.voice.name,text:utterance.text})
+    }});
+    window.SpeechSynthesisUtterance = class {
+      constructor(text) { this.text = text; }
+    };
+  });
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/product/MP-0005"; });
+  const disclosure = page.locator('.gs-product-image-status[data-product-id="MP-0005"]');
+  const message = disclosure.locator("span").first();
+  await expect(message).toContainText("उदाहरण चित्र");
+  await expect(message).toContainText("सामग्री, पैक, पोषण और एलर्जी");
+  await expect(page.getByText("यह खरीदने योग्य listing नहीं है।", {exact:false})).toBeVisible();
+  const listen = disclosure.getByRole("button", {name:"चित्र की जानकारी सुनें"});
+  await listen.focus();
+  await expect(listen).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(disclosure.getByRole("status")).toContainText("चित्र की जानकारी ऊपर लिखी है");
+  expect(await page.evaluate(() => window.imageDisclosureRequests)).toEqual([]);
+  await page.evaluate(() => { window.imageDisclosureVoices.push({name:"Local Hindi",lang:"hi-IN",localService:true}); });
+  await page.keyboard.press("Enter");
+  expect(await page.evaluate(() => window.imageDisclosureRequests)).toEqual([{voice:"Local Hindi",text:await message.textContent()}]);
+  await page.reload();
+  await expect(listen).toBeVisible();
+  await page.locator('.product-detail-art[data-product-id="MP-0005"] img.gs-product-photo').dispatchEvent("error");
+  await expect(disclosure).toContainText("तस्वीर उपलब्ध नहीं");
+  await expect(listen).toHaveCount(0);
+  await page.evaluate(() => { location.hash = "#/"; });
+  await expect(page.getByRole("button", {name:"चित्र की जानकारी सुनें"})).toHaveCount(0);
+  await expect(page.locator(".home-product-discovery .gs-product-image-status").first()).toContainText("उदाहरण चित्र");
+});
+
 test("Alirajpur Mahua uses its own label-free concept and linked Hindi product evidence", async ({page}) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/product/MP-0002"; });

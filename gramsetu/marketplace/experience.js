@@ -20,6 +20,7 @@ import { wholesaleRfqFixtureEnabled, mountWholesaleRfqFixture } from "./wholesal
 import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministrativeMaster, initializeRegistrationDefaults,
   isRegistrationDraftMode, stagingDraftUserId, renderProductSpecificationsAssist } from "./registrations.js";
 import { isBackendStagingEnabled, isHostedMarketplaceEnabled, listMyRegistrationIntakes, listPublicDiscoveryCatalogue, listRegistrationReviewQueueStaging, reviewRegistrationStaging } from "./backend.js";
+import { readWithLocalHindiVoice } from "./local-hindi-speech.js";
 
 (function () {
   "use strict";
@@ -2816,7 +2817,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
           image.setAttribute("data-image-provenance","AI_GENERATED_CONCEPT");
           node.classList.add("gs-generated-concept");
           image.alt = (record.name_hi || record.product_name || productId) + " का AI-निर्मित उदाहरण";
-          statusText = "AI-निर्मित अवधारणा · वास्तविक विक्रेता या lot की तस्वीर नहीं";
+          statusText = "उदाहरण चित्र · AI-निर्मित अवधारणा · वास्तविक विक्रेता या lot की तस्वीर नहीं";
           if (media.concept_scope_hi) statusText += " · " + media.concept_scope_hi;
         }
         image.onerror = function () {
@@ -2862,6 +2863,22 @@ function renderRoleDemo(role,sub,district,region,recs) {
         } else {
           status.setAttribute("data-image-status", record.image_kind === "AI_CONCEPT" ? "AI_CONCEPT_DISCLOSURE" : "IMAGE_PENDING");
           status.textContent = statusText;
+          if (record.image_kind === "AI_CONCEPT" && node.classList.contains("product-detail-art")) {
+            var disclosure = document.createElement("span");
+            disclosure.textContent = statusText + "। सामग्री, पैक, पोषण और एलर्जी की जानकारी के लिए जाँचा लेबल देखें।";
+            var listen = document.createElement("button");
+            listen.type = "button";
+            listen.className = "gs-image-disclosure-listen";
+            listen.textContent = "चित्र की जानकारी सुनें";
+            var feedback = document.createElement("span");
+            feedback.setAttribute("role", "status");
+            listen.addEventListener("click", function () {
+              feedback.textContent = readWithLocalHindiVoice(disclosure.textContent)
+                ? ""
+                : "इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। चित्र की जानकारी ऊपर लिखी है।";
+            });
+            status.replaceChildren(disclosure, listen, feedback);
+          }
         }
         node.insertAdjacentElement("afterend", status);
       }

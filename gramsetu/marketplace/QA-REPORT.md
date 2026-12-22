@@ -2234,3 +2234,7 @@ Desktop and mobile-emulated Chromium verified the Hindi workflow using loopback 
 ### Rule #05 reference draft after reconnection
 
 Desktop and mobile-emulated Chromium took the reference cart offline, reloaded it, restored network access and reloaded again. Quantity remained two. The review continued to show the unverified, unsubmitted state, the action stayed disabled, and the browser made no automatic commerce mutation request. This covers the reference-draft path. Hosted stock and price rechecks and recovery after an interrupted payment remain open.
+
+### Rule #108 example image disclosure
+
+Desktop and mobile-emulated Chromium opened the MP-0005 reference, found the written example label outside the image, and activated its detail readout with the keyboard. Mock speech APIs confirmed that the app read exactly the written disclosure with a local Hindi voice and displayed the written fallback when only a remote Hindi voice was available. Reload restored the guidance, an image load error removed its listen control, and the reference remained unavailable for purchase. The same suite covered exact-ID MP-0002 and MP-0005 concepts and the separate unverified allergen and seller-photo states. Physical speech, verified visual variants for sale, and independent rights clearance remain open.
