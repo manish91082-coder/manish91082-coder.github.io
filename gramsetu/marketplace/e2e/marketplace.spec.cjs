@@ -10333,6 +10333,76 @@ test("Gaon Saathi buyer can dictate an editable repair complaint before submitti
     p_issue_summary:"परीक्षण: पिछला ब्रेक दोबारा जाँचें।"}]);
 });
 
+test("Gaon Saathi repair recovers a saved Support ticket after an interrupted response", async ({page,baseURL}) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL),"Synthetic repair is loopback-only");
+  const draft = "10000000-0000-4000-8000-000000000103";
+  const quoteId = "20000000-0000-4000-8000-000000000103";
+  const booking = "30000000-0000-4000-8000-000000000103";
+  const ticket = "40000000-0000-4000-8000-000000000103";
+  const quote = {id:quoteId,revision:1,total_minor:25000,inspection_minor:5000,service_on:"2026-12-20",
+    valid_through:"2026-12-19",work_details:"परीक्षण मरम्मत",revision_reason:"",previous_accepted_total_minor:null,
+    previous_quoted_total_minor:null,accepted:true,can_accept:false};
+  let writes = 0;
+  let ticketReads = 0;
+  let readUnavailable = false;
+  let deny = false;
+  await page.route("**/__assisted_intake_fixture__/*",route=>{
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    const args = route.request().postDataJSON();
+    const reply = json => route.fulfill({json});
+    if (name === "session") return reply({user_id:"synthetic-repair-customer",role:"customer"});
+    if (name === "read_my_gaon_saathi_draft") return reply([{
+      draft_id:draft,lgd_district_code:"435",request_kind:"quote",draft_status:"CONSENT_RECORDED"
+    }]);
+    if (name === "read_my_gaon_saathi_repair_quote") return reply({can_offer:false,quote});
+    if (name === "read_my_gaon_saathi_repair_completion") return reply({quote_id:quoteId,booking_id:booking,
+      total_minor:25000,outcome:"ISSUE_REPORTED",work_summary:"ब्रेक बदला गया।",issue_summary:"दोबारा जाँचें।",
+      can_report:false,can_respond:false});
+    expect(args).toEqual({p_request_id:draft,p_booking_id:booking});
+    if (name === "read_my_gaon_saathi_repair_support") {
+      ticketReads++;
+      if (deny) return route.fulfill({status:403,json:{code:"42501"}});
+      if (readUnavailable) {
+        readUnavailable = false;
+        return route.fulfill({status:503,json:{}});
+      }
+      return reply(writes ? {ticket_id:ticket,status:"OPEN"} : null);
+    }
+    expect(name).toBe("open_my_gaon_saathi_repair_support");
+    writes++;
+    readUnavailable = true;
+    return route.fulfill({status:502,json:{}});
+  });
+  await page.goto("./?gs_assisted_intake=fixture#/workspace/customer/orders",{waitUntil:"networkidle"});
+  await page.getByRole("link",{name:"मदद और शिकायत",exact:true}).press("Enter");
+  const panel = page.locator("[data-gs-assisted-intake-fixture]");
+  const repair = panel.locator("[data-gs-repair]");
+  const support = repair.locator("[data-gs-repair-support]");
+  const create = support.getByRole("button",{name:"सहायता टिकट खोलें"});
+  const recheck = support.getByRole("button",{name:"टिकट की स्थिति फिर देखें"});
+  await panel.getByLabel("अपना मसौदा कोड").fill(draft);
+  await panel.getByRole("button",{name:"अपना मसौदा खोलें"}).press("Enter");
+  await repair.getByRole("button",{name:"मरम्मत की स्थिति देखें"}).press("Enter");
+  await create.press("Enter");
+  await expect(support).toContainText("टिकट की पुष्टि बाकी है",{timeout:1600});
+  await expect(support).toContainText("यह लाइव सहायता चैट नहीं है");
+  await expect(create).toBeHidden();
+  await expect(support).not.toContainText(ticket);
+  expect(ticketReads).toBe(2);
+  expect(writes).toBe(1);
+
+  await recheck.press("Enter");
+  await expect(support).toContainText(ticket);
+  await expect(support).toContainText("अगले अपडेट का समय अभी उपलब्ध नहीं है");
+  expect(ticketReads).toBe(3);
+  expect(writes).toBe(1);
+  deny = true;
+  await recheck.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("इस खाते में सहायता टिकट की अनुमति नहीं है");
+  await expect(support).toBeHidden();
+  await expect(support).not.toContainText(ticket);
+});
+
 test("Gaon Saathi repair shows both amounts and asks for new consent after a stale quote", async ({ page }) => {
   await page.addInitScript(() => {
     window.repairSpeech = [];

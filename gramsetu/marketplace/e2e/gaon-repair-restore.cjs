@@ -13,8 +13,9 @@ assert.equal(base.pathname, "/gramsetu/marketplace/");
 assert.equal(gateway.pathname, "/");
 const fixture = JSON.parse(process.env.GRAMSETU_REPAIR_BROWSER_FIXTURE);
 
-async function open(context, actor, role, routeName, requestId = fixture.request) {
+async function open(context, actor, role, routeName, requestId = fixture.request, {dropTicketAcknowledgement = false} = {}) {
   const page = await context.newPage();
+  let ticketAcknowledgementDropped = false;
   const allowed = role === "operator"
     ? ["read_my_gaon_saathi_repair_quote","offer_gaon_saathi_repair_quote",
        "read_my_gaon_saathi_repair_completion","report_gaon_saathi_repair_completed"]
@@ -39,6 +40,11 @@ async function open(context, actor, role, routeName, requestId = fixture.request
       body:JSON.stringify(args),redirect:"error",signal:AbortSignal.timeout(10000)
     });
     const body = await response.text();
+    if (endpoint === "open_my_gaon_saathi_repair_support" && dropTicketAcknowledgement && response.ok) {
+      assert.equal(ticketAcknowledgementDropped,false,"Browser must not retry the ticket write");
+      ticketAcknowledgementDropped = true;
+      return route.abort("failed");
+    }
     if (action === "session" && response.ok) {
       return route.fulfill({json:{user_id:actor.id,roles:JSON.parse(body)}});
     }
@@ -49,7 +55,8 @@ async function open(context, actor, role, routeName, requestId = fixture.request
 }
 
 async function verifyRepairSupport(context) {
-  const buyer = await open(context,fixture.buyer,"customer","/workspace/customer/support");
+  const buyer = await open(context,fixture.buyer,"customer","/workspace/customer/support",fixture.request,
+    {dropTicketAcknowledgement:true});
   async function showStatus() {
     await buyer.getByLabel("अपना मसौदा कोड").fill(fixture.request);
     await buyer.getByRole("button",{name:"अपना मसौदा खोलें"}).press("Enter");
@@ -61,6 +68,7 @@ async function verifyRepairSupport(context) {
   await expect(newTicket).toBeVisible();
   await newTicket.press("Enter");
   await expect(support.getByText(/सहायता टिकट [0-9a-f-]{36} · खुला/)).toBeVisible();
+  await expect(support.getByText("अगले अपडेट का समय अभी उपलब्ध नहीं है।",{exact:true})).toBeVisible();
   const ticket = (await support.innerText()).match(/[0-9a-f-]{36}/)?.[0];
   assert.ok(ticket);
   await expect(newTicket).toBeHidden();
@@ -95,7 +103,7 @@ async function verifyRepairSupport(context) {
   await buyer.page().reload();
   await showStatus();
   await expect(support.getByText(`सहायता टिकट ${ticket} · सौंपा गया।`,{exact:true})).toBeVisible();
-  console.log("PASS: restored Chromium submits the repair issue, shows details only after assignment, and reloads the buyer ticket");
+  console.log("PASS: restored Chromium recovers a repair ticket after its response is lost, scopes staff details and retains the buyer ticket on reload");
 }
 
 async function main() {

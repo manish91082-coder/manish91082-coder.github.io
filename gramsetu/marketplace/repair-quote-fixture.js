@@ -47,7 +47,10 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
       <p data-gs-repair-issue-summary></p>
       <div data-gs-repair-support hidden>
         <p data-gs-repair-ticket aria-live="polite"></p>
+        <p>यह लाइव सहायता चैट नहीं है। यहाँ शिकायत का टिकट और उसकी स्थिति देख सकते हैं।</p>
+        <p data-gs-repair-ticket-timing></p>
         <button type="button" class="gs-action" data-gs-repair-open-ticket>सहायता टिकट खोलें</button>
+        <button type="button" class="gs-action" data-gs-repair-check-ticket hidden>टिकट की स्थिति फिर देखें</button>
       </div>
       <form data-gs-repair-report hidden>
         <label>किए गए काम का विवरण <textarea name="workSummary" maxlength="240" required></textarea></label>
@@ -88,7 +91,9 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
   const issueSummary = resultPanel.querySelector("[data-gs-repair-issue-summary]");
   const supportPanel = resultPanel.querySelector("[data-gs-repair-support]");
   const supportStatus = resultPanel.querySelector("[data-gs-repair-ticket]");
+  const supportTiming = resultPanel.querySelector("[data-gs-repair-ticket-timing]");
   const openTicket = resultPanel.querySelector("[data-gs-repair-open-ticket]");
+  const checkTicket = resultPanel.querySelector("[data-gs-repair-check-ticket]");
   const ticketStatuses = {OPEN:"खुला",ASSIGNED:"सौंपा गया",IN_PROGRESS:"काम जारी",
     WAITING_CUSTOMER:"आपके जवाब की प्रतीक्षा",RESOLVED:"समाधान दर्ज",CLOSED:"बंद"};
   const reportForm = resultPanel.querySelector("[data-gs-repair-report]");
@@ -121,8 +126,10 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
     workSummary.textContent = "";
     issueSummary.textContent = "";
     supportStatus.textContent = "";
+    supportTiming.textContent = "";
     supportPanel.hidden = true;
     openTicket.hidden = true;
+    checkTicket.hidden = true;
     reportForm.hidden = true;
     reportForm.reset();
     responseForm.hidden = true;
@@ -363,34 +370,78 @@ export function mountRepairQuoteFixture(panel,{isOperator,rpc,run,uuidPattern}) 
     });
   });
 
-  async function showRepairTicket(scope, completion, expectedId = null) {
-    const ticket = await rpc("read_my_gaon_saathi_repair_support",{
-      p_request_id:scope.id,p_booking_id:completion.booking_id
-    });
-    if (!panel.isConnected || request !== scope || service !== completion) return false;
-    if (ticket === null && expectedId === null) {
-      supportStatus.textContent = "सहायता चाहिए तो इस शिकायत का टिकट खोलें।";
-      openTicket.hidden = false;
-    } else {
-      if (!uuidPattern.test(ticket?.ticket_id) || !Object.hasOwn(ticketStatuses,ticket.status) ||
-          (expectedId !== null && ticket.ticket_id !== expectedId)) throw new Error("Invalid repair support ticket");
-      supportStatus.textContent = `सहायता टिकट ${ticket.ticket_id} · ${ticketStatuses[ticket.status]}।`;
+  const currentRepair = (scope,completion) => panel.isConnected && request === scope && service === completion;
+  const supportAccessDenied = error => [401,403].includes(error.status) || ["28000","42501"].includes(error.code);
+  const supportDeniedMessage = "इस खाते में सहायता टिकट की अनुमति नहीं है।";
+  const supportPendingMessage = "टिकट की पुष्टि बाकी है। ‘टिकट की स्थिति फिर देखें’ से जाँचें।";
+
+  async function showRepairTicket(scope, completion, {confirming = false, expectedId = null} = {}) {
+    if (!currentRepair(scope,completion)) return false;
+    try {
+      const ticket = await rpc("read_my_gaon_saathi_repair_support",{
+        p_request_id:scope.id,p_booking_id:completion.booking_id
+      });
+      if (!currentRepair(scope,completion)) return false;
+      if ((ticket !== null && (!uuidPattern.test(ticket?.ticket_id) || !Object.hasOwn(ticketStatuses,ticket.status))) ||
+          (confirming && (!ticket || (expectedId && ticket.ticket_id !== expectedId)))) {
+        throw new Error("Invalid repair support ticket");
+      }
+      supportStatus.textContent = ticket ? `सहायता टिकट ${ticket.ticket_id} · ${ticketStatuses[ticket.status]}।`
+        : "सहायता चाहिए तो इस शिकायत का टिकट खोलें।";
+      supportTiming.textContent = ticket && !["RESOLVED","CLOSED"].includes(ticket.status)
+        ? "अगले अपडेट का समय अभी उपलब्ध नहीं है।" : "";
+      openTicket.hidden = Boolean(ticket);
+      checkTicket.hidden = !ticket;
+      supportPanel.hidden = false;
+      return true;
+    } catch (error) {
+      if (!currentRepair(scope,completion)) return false;
+      if (supportAccessDenied(error)) {
+        reset();
+        return false;
+      }
+      supportStatus.textContent = supportPendingMessage;
+      supportTiming.textContent = "";
       openTicket.hidden = true;
+      checkTicket.hidden = false;
+      supportPanel.hidden = false;
+      return !confirming;
     }
-    supportPanel.hidden = false;
-    return true;
   }
 
   openTicket.addEventListener("click", () => {
     const scope = request;
     const completion = service;
-    if (isOperator || !scope || completion?.outcome !== "ISSUE_REPORTED") return;
+    if (isOperator || !scope || completion?.outcome !== "ISSUE_REPORTED" || openTicket.hidden) return;
     run(async () => {
-      const id = await rpc("open_my_gaon_saathi_repair_support",{
-        p_request_id:scope.id,p_booking_id:completion.booking_id
-      });
-      if (!uuidPattern.test(id)) throw new Error("Invalid repair support ticket");
-      return await showRepairTicket(scope,completion,id) ? "सहायता टिकट खुला।" : "";
+      openTicket.hidden = true;
+      let expectedId = null;
+      try {
+        const id = await rpc("open_my_gaon_saathi_repair_support",{
+          p_request_id:scope.id,p_booking_id:completion.booking_id
+        });
+        if (uuidPattern.test(id)) expectedId = id;
+      } catch (error) {
+        if (!currentRepair(scope,completion)) return "";
+        if (supportAccessDenied(error)) {
+          reset();
+          return supportDeniedMessage;
+        }
+      }
+      if (!currentRepair(scope,completion)) return "";
+      if (await showRepairTicket(scope,completion,{confirming:true,expectedId})) return "सहायता टिकट दर्ज है।";
+      if (!request && panel.isConnected) return supportDeniedMessage;
+      return "";
+    });
+  });
+
+  checkTicket.addEventListener("click", () => {
+    const scope = request;
+    const completion = service;
+    if (isOperator || !scope || completion?.outcome !== "ISSUE_REPORTED" || checkTicket.hidden) return;
+    run(async () => {
+      await showRepairTicket(scope,completion);
+      return !request && panel.isConnected ? supportDeniedMessage : "";
     });
   });
 

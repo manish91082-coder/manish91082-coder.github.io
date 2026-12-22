@@ -592,6 +592,10 @@ The [disposable repair Support handoff](db/proposed/0089_gaon_saathi_repair_supp
 
 Restored Chromium opened the ticket from the customer's existing complaint, withheld the issue control until the Support account took assignment, and showed the same ticket after the customer reloaded. Restored PostgREST verified one ticket under parallel opens, denied the original repair operator even with Support privileges, and transferred issue access to the newly assigned agent. Revoked agents and closed tickets denied staff issue reads. Operations retained queue metadata, and the customer retained the closed status. Outbound, order and payment counts were unchanged.
 
+#### Repair ticket status after an interrupted response
+
+Rule #103 now distinguishes complaint ticket intake from a live conversation on the Hindi repair screen. The buyer sees the saved ticket number only after reading its current record. The test workflow has no staffed hours or next-update timestamp, so the screen says the next update time is unavailable. Desktop and mobile Chromium simulate a saved ticket with an interrupted response and a failed read, then verify that a read-only check retrieves the same ticket without submitting another. A permission denial removes the private ticket. The restored browser also drops a real synthetic ticket response and checks the saved record after reload. Confirmed staffed hours, recorded next-update times and after-hours incident operations remain open.
+
 On preceding commit `196f919a7a17b3755cefdd6ee311e43753ce6627`, [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50644861090) passed 312 Chromium and six WebKit checks. [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50644861063) and [Image Normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50644861164) passed, and the [exact Preview](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/E1HTSjtQHAZ4EQFsqT5tir49X1rL) was READY.
 
 ### City seller Orders by next action
