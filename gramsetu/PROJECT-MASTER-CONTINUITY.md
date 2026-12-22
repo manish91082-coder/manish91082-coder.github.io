@@ -1,5 +1,13 @@
 ## GramSetu v2.2 execution ledger
 
+### Payment and pickup recovery with the next catalogue batch
+
+City and Gaon buyers now see a read-only order recheck when the outcome of a sandbox payment start is uncertain. The app only offers another start when the same order is server-confirmed as eligible and unpaid. Rule #90 applies the same fresh-read principle to rejected same-centre pickup terms. Both customer routes keep the original reservation visible when an alternate slot is unavailable. A new slot needs a fresh choice and explicit consent.
+
+The catalogue has 747 sourced Hindi descriptions, 447 pending research and two in review, with 60 staging photos, 291 disclosed AI examples and 845 products awaiting an image. The correctly identified FRD-021 Commons photo remains held because the original has a visible watermark. The AI example has separate provenance. Commercial approval and public publication remain zero. Current-head deployment and CI are recorded in the draft PR checkpoint.
+
+Exact native City still requires the protected synthetic QA identity and must pass before requesting exact public pilot approval. M6 provider evidence and physical-device/field checks remain open. Maintain draft PR #47 and `production_ready=false`.
+
 ### Pickup waitlist, counter handover and catalogue review
 
 Gaon Saathi rule #94 now resumes read-only waitlist checks after a busy panel or temporary service error, and stops when a slot becomes available or access is denied. City rule #44 rechecks the assigned order after a lost counter handover response. Delivered orders lose the submit action and a still-eligible unchanged order keeps the same request ID for a deliberate retry with fresh masked proof. The buyer return draft keeps its quantity and reason during a temporary read issue and clears private details when its scope changes or access is denied.
