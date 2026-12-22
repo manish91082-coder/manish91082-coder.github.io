@@ -2584,3 +2584,7 @@ Seven Hindi product-category references now link to primary documentation on liq
 ### Gardening and devotional form illustrations
 
 Eight new disclosed AI examples show an incense cone, havan cup, diya, planter, nursery pot, seedling tray, toran and a diya set. Each illustrates the exact referenced form, without making claims about the actual material or origin. Visual inspection and Hindi and English OCR found no visible text or branding. The seed-ball illustration remained held because its open cavity did not match the documented form.
+
+### Manure, compost and starter-kit product descriptions
+
+Six category references carry checked Hindi descriptions and links to the primary sources for fresh cattle manure, blends, starter kits or seed-starting container assortments. Exact source links passed on each of six product routes at 390px and 1365px. The descriptions establish the documented category. Actual suitability, use directions, suitability for a particular crop, formulation, lot and seller remain separate.
