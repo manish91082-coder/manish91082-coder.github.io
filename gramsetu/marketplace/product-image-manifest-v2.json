@@ -34,19 +34,19 @@
   },
   "summary": {
     "total_products": 1196,
-    "exact_sku_image_sources": 65,
+    "exact_sku_image_sources": 66,
     "ai_generated_concepts": 428,
-    "image_pending": 703,
-    "unique_exact_source_paths": 65,
+    "image_pending": 702,
+    "unique_exact_source_paths": 66,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
     "generic_category_illustrations_used_on_product_cards": 0,
     "fixed_display_frame": "720x540 / 4:3",
-    "normalized_webp_binaries": 65,
-    "exact_sku_source_candidates": 139,
+    "normalized_webp_binaries": 66,
+    "exact_sku_source_candidates": 140,
     "normalization_rejected_or_failed": 63,
     "manually_held_exact_candidates": 11,
-    "staging_preview_images_rights_review_pending": 65,
+    "staging_preview_images_rights_review_pending": 66,
     "rights_cleared_images": 0,
     "production_eligible_images": 0,
     "publicly_published_images": 0
@@ -43068,9 +43068,38 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "EXACT_SKU_SOURCE",
+      "image_kind": "EXACT_SKU_PHOTO_PREVIEW",
+      "image": {
+        "url": "./product-images/OPP-0021.webp",
+        "repository_path": "gramsetu/marketplace/product-images/OPP-0021.webp",
+        "source_repository_path": "gramsetu/marketplace/product-images/OPP-0021.webp",
+        "source_product_id": "OPP-0021",
+        "source_title": "Yellow split peas, 2024-11-27.jpg",
+        "source_original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Yellow_split_peas%2C_2024-11-27.jpg",
+        "source_original_sha1": "5a32e0163871cd694753ccbc7af27c8641295fa9",
+        "source_original_sha256": "6f90dfde34b88c5bb301078eacc901de6c045d37583fe6b5f9c7cce3782cd993",
+        "match_type": "INDEX_EXACT_SKU",
+        "brand_qa": "PASS",
+        "product_form_qa": "PASS",
+        "visible_text_or_brand": false,
+        "normalization_status": "NORMALIZED_720X540_WEBP",
+        "normalization_sha256": "5e7142ec483929565cbd84d954a0681c4da203bda326e7603aba51b2ff53f4e3",
+        "normalization_width": 720,
+        "normalization_height": 540,
+        "normalization_format": "WEBP",
+        "normalization_bytes": 74130,
+        "visual_review_status": "ASSISTANT_VISUAL_REVIEW_PASS_2026-12-22",
+        "rights_status": "REVIEW_PENDING",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY",
+        "source_credit": {
+          "author": "Bean appreciator",
+          "license": "CC0",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Yellow_split_peas,_2024-11-27.jpg",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -47258,7 +47287,7 @@
     "allowlist": "product-image-review-allowlist-v1.json",
     "review_date": "2026-12-22",
     "published_to_feature_branch_only": true,
-    "approved_count": 65,
+    "approved_count": 66,
     "manual_holds": [
       {
         "product_id": "KBR-01-014",
@@ -47552,6 +47581,10 @@
       "MP-0264": {
         "sha256": "9a4a21c67191be6e6e3816f4f6996e3cd9a19dca4f5795b1d0c29a06604fdc74",
         "bytes": 16076
+      },
+      "OPP-0021": {
+        "sha256": "5e7142ec483929565cbd84d954a0681c4da203bda326e7603aba51b2ff53f4e3",
+        "bytes": 74130
       },
       "OPP-0025": {
         "sha256": "a3a378909a1d627bbc60af0fbdad68b139287a799f7def530568833bed1389f2",

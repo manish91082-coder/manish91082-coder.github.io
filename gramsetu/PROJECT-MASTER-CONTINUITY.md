@@ -1,5 +1,14 @@
 ## GramSetu v2.2 execution ledger
 
+### Scoped stock interest and catalogue continuity
+
+The City stock-interest proposal #99 uses a disposable-only authenticated API for the buyer's exact reviewed PIN and listing handoff. It records and withdraws consent through the existing ledger and rejects stale revisions and cross-actor inputs. The original inventory and slot snapshots and order, reservation, payment and outbox counts remained unchanged in the local PostgREST regression. The generic catalogue route explains the limits of discovery-only stock information. Stock-arrival sends and hosted activation remain open.
+
+The catalogue count is 845 sourced Hindi descriptions, 349 awaiting research and two in review. There are 66 original source staging references, 428 AI examples and 702 products without a displayed image. The latest raw split pea source passed original metadata and image review, with a visible license and creator. A same-origin local warm-cache rehearsal moved returning Chromium browsers from 485 to 494 exact-SKU display files at both 390 and 1365 CSS pixels. Commercial clearance remains zero.
+
+The previously published protected `c5a0afe` exact Database QA 51180125186 passed. Keep source, disposable and hosted evidence distinct. The unavailable City tester deployment still needs exact recovery or an approved protected replacement and scoped synthetic access. The hosted receipts, M6 provider trace, physical devices and field acceptance remain open. PR #47 remains draft and `production_ready=false`.
+
+
 ### Buyer review after a rental outage
 
 The buyer's existing rental booking shows separate Hindi review terms for an eligible equivalent replacement or cancellation (#95). Editing the decision clears the previous confirmation. The app only reports a saved decision when its updated read matches the booking and choice. An unresolved response keeps the booking and original terms in view. This is synthetic source evidence. The refund, field equipment equivalence and hosted acceptance gates remain open.

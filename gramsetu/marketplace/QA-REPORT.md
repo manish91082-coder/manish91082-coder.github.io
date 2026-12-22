@@ -2682,3 +2682,9 @@ The staging references for `KBR-01-015` and `FRD-047` use verified intact origin
 ### Eight stationery, home and educational form illustrations
 
 Eight exact SKU routes decoded the staged 720×540 artwork at 390 and 1365 CSS pixels. Each example carries an AI disclosure in the app. OCR across two scales returned no repeated text findings. The illustrations document form only, while material, production method, seller identity and commercial approval remain separate. Four more descriptions cite source product forms without relying on the artwork to establish material claims.
+
+### Split yellow pea reference and returning-browser cache
+
+The normalized original on `OPP-0021` depicts split yellow peas and passed intact frame, source hash, source byte count and text/brand review. The CC0 reference credit is Bean appreciator. It represents one form covered by this SKU description. The original seller, pack, stock and botanical identity remain separate. The candidate retains a closed commercial publication gate.
+
+A local returning-browser rehearsal at 390 and 1365 CSS pixels loaded the previous 485 cached SKU assets, updated the worker from the same local origin, observed 494 cached SKU assets, and decoded the new labelled concept and source links after going offline. The exact raw split pea reference and five earlier credited photos also decoded at both widths.
