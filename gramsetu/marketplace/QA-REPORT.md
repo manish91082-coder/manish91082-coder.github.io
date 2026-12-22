@@ -1,3 +1,7 @@
+## Eight additional catalogue form illustrations
+
+OPP-0048, OPP-0049, OPP-0064, OPP-0065, OPP-0062, FRD-016, FRD-061 and CRAFT-0044 passed visual review, multipass Hindi and English OCR, and exact SKU image decoding and disclosure in Chromium at 1365 px and 390 px. The onion render remains held because its slices could be read as freshly cut rather than dried. Examples support the pictured product forms, independently of lot identity, maker and commercial permissions.
+
 ## Three additional craft-form sources
 
 Both catalogue files agree on three craft descriptions. Chromium checked every evidence link on the exact SKU route at 1365 px and 390 px. Two current Gaatha product records and one Victoria and Albert Museum object support the documented types. The entries retain independent maker, material and provenance checks. Regional revdi and seasonal dal and grain sets remain research-pending.
