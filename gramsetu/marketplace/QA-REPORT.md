@@ -2556,3 +2556,7 @@ The original files for the MP-0246 Chanderi sari and CRAFT-0033 Dhokra reference
 ### Protected City receipt precondition
 
 The read-only City receipt runner now reports only the names of missing or blank fields already required by the protected QA environment, before requesting identity or starting the browser. Three offline subprocess tests cover missing, blank and invalid values and reject network or browser startup on those paths. The local exact-package fixture recheck verified the owner's existing receipt twice and an unrelated buyer's denied result without commerce actions. The protected runner environment and native hosted receipt and checkout proof are still pending.
+
+### Personal care and gift product illustrations
+
+Nine Hindi-disclosed AI examples show shampoo, hair oil, body lotion, skin cream, dry ubtan, lip balm, a decorative figurine, a gift hamper and a home décor collection. Review checked each separate form and found no visible text or brand. The examples give no evidence of actual ingredients, properties, source material, lot or seller.
