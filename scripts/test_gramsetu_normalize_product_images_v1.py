@@ -72,7 +72,12 @@ def main():
         for row in data["records"]
     )
     assert next(row for row in data["records"] if row["product_id"] == "MP-0001")["image_kind"] == "AI_CONCEPT"
-    assert next(row for row in data["records"] if row["product_id"] == "MP-0054")["image_kind"] in {"EXACT_SKU_PHOTO_PREVIEW", "NONE"}
+    orange_preserve = next(row for row in data["records"] if row["product_id"] == "MP-0054")
+    assert orange_preserve["image_kind"] == "AI_CONCEPT"
+    assert orange_preserve["image_candidate_status"] == "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR"
+    assert orange_preserve["image"]["source_product_id"] == "MP-0054"
+    assert orange_preserve["image"]["provenance"] == "AI_GENERATED_CONCEPT"
+    assert orange_preserve["image"]["commercial_use_allowed"] is False
 
     tree = ast.parse(WORKER.read_text(encoding="utf-8"))
     functions = {node.name for node in tree.body if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))}
