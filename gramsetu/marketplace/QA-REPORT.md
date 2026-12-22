@@ -2580,3 +2580,7 @@ Eight reviewed AI examples show orange peel candy and powder, dried ginger and p
 ### Crop nutrient catalogue sources
 
 Seven Hindi product-category references now link to primary documentation on liquid micronutrient, greenhouse, hydroponic and crop nutrient forms. Each of the seven exact routes showed its evidence link at 390px and 1365px. Commercial availability, formulation, agricultural directions and certification remain separate.
+
+### Gardening and devotional form illustrations
+
+Eight new disclosed AI examples show an incense cone, havan cup, diya, planter, nursery pot, seedling tray, toran and a diya set. Each illustrates the exact referenced form, without making claims about the actual material or origin. Visual inspection and Hindi and English OCR found no visible text or branding. The seed-ball illustration remained held because its open cavity did not match the documented form.
