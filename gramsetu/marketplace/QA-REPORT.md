@@ -2536,3 +2536,7 @@ Seven additional references KBR-03-045, KBR-05-021, KBR-05-022, KBR-05-025, KBR-
 ### Pantry and dairy product forms
 
 Eight further Hindi-disclosed AI examples cover the distinct paddy and milled rice forms, refined flour, split and whole pigeon pea presentation, ground spice blend, peanut oil, pickle and chutney, curdled milk solids and paneer whey. Visual review checked the appearance against the exact catalogue reference. OCR returned no text candidates. The alternate khoya illustration was held because its texture did not distinguish it from the adjacent dairy references. The art does not establish production method, pack ingredients or commercial rights.
+
+### Distinct craft, packaging and care illustrations
+
+Nine separate AI examples show the SKU-specific form for a book stand, bookmark, packaging filler, wall panel, hanging ornament, iron wall décor, room spray, bath gel and face toner. Visual review and Hindi and English OCR passed. These examples do not establish actual craft provenance, material, ingredients or claims of efficacy.
