@@ -82,7 +82,7 @@ try {
     "city-pickup-work.js", "city-sample-images", "city-tester-build.json", "experience.css", "experience.js", "icon.svg",
     "index.html", "local-hindi-speech.js", "manifest.webmanifest", "mp-administrative-master-v1.json",
     "p0-city-catalogue.js", "p0-pickup-transport.js", "p0-role-intake.js", "p0-test-documents.js",
-    "pickup-pincode.js", "pickup-window-review.js", "registrations.js", "styles.css"
+    "pickup-window-review.js", "registrations.js", "styles.css"
   ]);
   assert.deepEqual((await readdir(join(outfile, "city-sample-images"))).sort(), sampleImages);
   for (const name of sampleImages) {
@@ -106,7 +106,6 @@ try {
   const experience = await read("experience.js");
   assert.doesNotMatch(experience, /fetch\("\.\/[^"]*(?:image|media)[^"]*\.json"\)/);
   assert.match(experience, /from "\.\/city-checkout\.js"/);
-  assert.match(await read("app.js"), /from "\.\/pickup-pincode\.js"/);
   const catalogue = JSON.parse(await read("catalogue-v0.5.json"));
   assert.equal(catalogue.records.length, 1197);
   assert.ok(catalogue.records.every(record => !("image" in record) && !("source_url" in record)));

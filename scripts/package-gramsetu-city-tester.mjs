@@ -19,7 +19,7 @@ const marketplaceAssets = [
   "app.js", "experience.js", "backend.js", "registrations.js", "local-hindi-speech.js",
   "p0-city-catalogue.js", "p0-pickup-transport.js", "p0-role-intake.js", "p0-test-documents.js",
   "franchise-orders-fixture.js", "franchise-pickup-fixture.js", "franchise-return-work-fixture.js",
-  "pickup-pincode.js", "pickup-window-review.js"
+  "pickup-window-review.js"
 ];
 const citySampleImages = ["village-tote.webp", "clay-decor.webp", "woven-pack.webp"];
 const deployedAssets = {
