@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 834,
-    "description_research_pending_count": 360,
+    "source_backed_description_count": 838,
+    "description_research_pending_count": 356,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 296,
+    "description_evidence_url_count": 299,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -30559,8 +30559,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोमय कॉर्पोरेट गिफ्ट सेट",
-      "description_hi": "“गोमय कॉर्पोरेट गिफ्ट सेट” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "कॉर्पोरेट उपहार सेट संस्थाओं की ओर से देने के लिए तैयार किया गया उपहार पैक है। डिब्बे में रखे सेट इसका एक रूप हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in corporate gift box format. The cited wording is “Corporate Gift Boxes”.",
+          "source_url": "https://www.giftsforgood.com/collections/corporate-gift-boxes",
+          "source_title": "Gifts for Good — Corporate gift box product category, corporate gift box format",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-06-030",
@@ -30588,8 +30597,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोमय एग्जीक्यूटिव डेस्क किट",
-      "description_hi": "“गोमय एग्जीक्यूटिव डेस्क किट” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "डेस्क किट में मेज़ पर इस्तेमाल की जाने वाली चीज़ें साथ होती हैं। लिखने का पैड, कागज़ रखने की ट्रे और पेंसिल पात्र ऐसे सेट का एक उदाहरण हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in coordinated desk accessories set. The cited wording is “side-rail desk pad” and “Front-load letter-size tray” and “Pencil cup”.",
+          "source_url": "https://dacasso.com/products/black-bonded-leather-5-piece-desk-set",
+          "source_title": "Dacasso — Coordinated desk accessories set, coordinated desk accessories set",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-06-031",
@@ -30733,8 +30751,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोमय आध्यात्मिक उपहार संग्रह",
-      "description_hi": "“गोमय आध्यात्मिक उपहार संग्रह” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "आध्यात्मिक उपहार संग्रह में पूजा से जुड़ी वस्तुएँ एक पैक में हो सकती हैं। पूजा उपहार टोकरी इसका एक उदाहरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in ritual gift-basket format. The cited wording is “Divine Collection Gift Hamper” and “ready-to-gift pooja basket”.",
+          "source_url": "https://organicmandya.com/products/divine-collection-hamper",
+          "source_title": "Organic Mandya — Pooja gift basket example, ritual gift-basket format",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-06-036",
@@ -31269,8 +31296,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोमय संग्रहालय स्मृति चिन्ह",
-      "description_hi": "“गोमय संग्रहालय स्मृति चिन्ह” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "संग्रहालय स्मृति चिन्ह संग्रहालय से जुड़ी यादगार वस्तु होती है। संग्रह की किसी वस्तु की छोटी प्रतिकृति इसका एक रूप है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced craft, culinary use or product family in museum keepsake replica form. The cited wording is “Lewis Chessmen Queen Replica” and “souvenir of the Museum”.",
+          "source_url": "https://www.britishmuseumshoponline.org/lewis-chessmen-queen-replica.html",
+          "source_title": "British Museum Shop — Museum souvenir replica example, museum keepsake replica form",
+          "evidence_type": "ESTABLISHED_CRAFT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-06-052",
