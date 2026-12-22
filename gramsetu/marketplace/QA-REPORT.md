@@ -2540,3 +2540,7 @@ Eight further Hindi-disclosed AI examples cover the distinct paddy and milled ri
 ### Distinct craft, packaging and care illustrations
 
 Nine separate AI examples show the SKU-specific form for a book stand, bookmark, packaging filler, wall panel, hanging ornament, iron wall décor, room spray, bath gel and face toner. Visual review and Hindi and English OCR passed. These examples do not establish actual craft provenance, material, ingredients or claims of efficacy.
+
+### Energy and slurry description evidence
+
+Nine category references KBR-04-001 through KBR-04-007 and OPP-0101/0102 now display Hindi descriptions with IEA, EPA or GOBARdhan evidence. Direct source links were verified at both 390px and 1365px. The descriptions distinguish product or service types. They do not establish actual supplier capacity, grade, permits, commercial terms or safety approvals.
