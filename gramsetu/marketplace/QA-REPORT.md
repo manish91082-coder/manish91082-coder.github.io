@@ -117,6 +117,10 @@ Restored PostgREST checks owner scope, changed pickup fees, denial of pending-pa
 
 Rule #10 adds a keyboard-accessible local Hindi readout for each portion's displayed pickup terms in the loopback cart. The ready portion shows the pickup fee and total. The unconfirmed portion identifies the time and amount as estimates. Desktop and mobile-emulated Chromium used synthetic responses and mock speech APIs to verify those states, the on-device voice requirement and the written fallback. Listening left the consent box unchecked and made no submission. Physical-device Hindi acceptance and the remaining delivery and payment cases still need evidence.
 
+### Pack price comparison
+
+Rule #34 aligns measured test packs to a comparison rate per 100 grams or 100 millilitres. Desktop and mobile-emulated Chromium verified ₹40 for 200 grams equals ₹20 per 100 grams, and the selected ₹80 half-kilo pack equals ₹16 on the same basis. Unknown units and missing quantities keep only the declared pack price. Mock speech APIs verified the written fallback and on-device Hindi readout for the card and explicitly selected variant. Listening performed zero bag writes or checkout calls. Verified commercial measurements, actual-device speech and delivery-inclusive checkout remain separate acceptance.
+
 ### Gaon Saathi shared walk-in capacity
 
 Rule #96 has a [disposable shared-capacity fixture](db/proposed/0111_gaon_saathi_walkin_capacity.sql). An explicit slot policy protects a bounded number of places before a cutoff. The assigned centre operator records a test visit only after attesting customer confirmation. Both online allocation and centre visits use the same canonical remaining-capacity counter. Online quotes, availability, reschedules and waitlist checks use the public remainder. A database guard prevents a generic allocation from taking a protected place. After the cutoff, online reads automatically include any unused places while previously confirmed capacity remains consumed.

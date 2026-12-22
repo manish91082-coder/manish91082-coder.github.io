@@ -715,6 +715,75 @@ test("global voice search starts only with on-device Hindi and discards the prev
   await expect(page.locator('.product-card a[href="#/product/MP-0002"]').first()).toBeVisible();
 });
 
+test("test catalogue compares known pack units and reads the selected pack price locally", async ({ page, baseURL }) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Pack pricing fixture is loopback-only");
+  await page.addInitScript(() => {
+    window.packPriceSpeech = [];
+    window.packPriceVoices = [{name:"Remote Hindi",lang:"hi-IN",localService:false}];
+    Object.defineProperty(window,"speechSynthesis",{value:{
+      getVoices:() => window.packPriceVoices,
+      cancel:() => {},
+      speak:utterance => window.packPriceSpeech.push({voice:utterance.voice.name,text:utterance.text})
+    }});
+    window.SpeechSynthesisUtterance = class {
+      constructor(text) { this.text = text; }
+    };
+  });
+  const packs = [
+    {handoff_id:"00000000-0000-4000-8000-000000000341",sku_code:"QA-GRAIN",product_name:"परीक्षण अनाज",
+      division:"village-origin",pickup_site:"शहर परीक्षण केंद्र",net_quantity:200,quantity_unit:"g",unit_price:40,variants:[
+        {handoff_id:"00000000-0000-4000-8000-000000000342",sku_code:"QA-BULK",product_name:"बड़ा परीक्षण पैक",
+          pickup_site:"शहर परीक्षण केंद्र",net_quantity:0.5,quantity_unit:"kg",unit_price:80},
+        {handoff_id:"00000000-0000-4000-8000-000000000343",sku_code:"QA-UNKNOWN",product_name:"अघोषित मात्रा वाला पैक",
+          pickup_site:"शहर परीक्षण केंद्र",net_quantity:null,quantity_unit:"g",unit_price:30}
+      ]},
+    {handoff_id:"00000000-0000-4000-8000-000000000344",sku_code:"QA-MIX",product_name:"परीक्षण बंडल",
+      division:"arts-crafts",pickup_site:"शहर परीक्षण केंद्र",net_quantity:6,quantity_unit:"बंडल",unit_price:90,variants:[]},
+    {handoff_id:"00000000-0000-4000-8000-000000000345",sku_code:"QA-LIQUID",product_name:"परीक्षण पेय",
+      division:"local-food",pickup_site:"शहर परीक्षण केंद्र",net_quantity:0.5,quantity_unit:"L",unit_price:100,variants:[]}
+  ];
+  const rpcCalls = [];
+  await page.route("**/__franchise_pickup_fixture__/*", route => {
+    rpcCalls.push(new URL(route.request().url()).pathname.split("/").pop());
+    return route.fulfill({json:packs});
+  });
+  await page.goto("./?gs_p0_city=fixture#/", {waitUntil:"networkidle"});
+  const panel = page.locator("[data-p0-catalogue]");
+  const grain = panel.locator("section").filter({has:page.getByRole("heading",{name:"परीक्षण अनाज",exact:true})});
+  const bundle = panel.locator("section").filter({has:page.getByRole("heading",{name:"परीक्षण बंडल",exact:true})});
+  const liquid = panel.locator("section").filter({has:page.getByRole("heading",{name:"परीक्षण पेय",exact:true})});
+  await expect(grain).toContainText("पैक 200 ग्राम · पैक का भाव ₹40.00 · प्रति 100 ग्राम ₹20.00");
+  await expect(bundle).toContainText("पैक 6 बंडल · पैक का भाव ₹90.00");
+  await expect(bundle).not.toContainText("प्रति बंडल");
+  await expect(liquid).toContainText("पैक 0.5 लीटर · पैक का भाव ₹100.00 · प्रति 100 मिलीलीटर ₹20.00");
+  const listen = grain.getByRole("button",{name:"पैक का भाव सुनें",exact:true});
+  await listen.focus();
+  await expect(listen).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(grain.getByRole("status")).toContainText("पैक का भाव ऊपर लिखा है");
+  expect(await page.evaluate(() => window.packPriceSpeech)).toEqual([]);
+  await page.evaluate(() => window.packPriceVoices.push({name:"Local Hindi",lang:"hi-IN",localService:true}));
+  await page.keyboard.press("Enter");
+  await grain.getByRole("button",{name:"थैले में जोड़ें"}).click();
+  const chooser = grain.getByRole("group",{name:"पैक और मात्रा चुनें"});
+  const select = chooser.getByRole("combobox",{name:"पैक"});
+  const readSelected = chooser.getByRole("button",{name:"चुने पैक का भाव सुनें"});
+  await expect(readSelected).toHaveCount(0);
+  await select.selectOption(packs[0].variants[0].handoff_id);
+  await readSelected.click();
+  await select.selectOption(packs[0].variants[1].handoff_id);
+  await readSelected.click();
+  const spoken = await page.evaluate(() => window.packPriceSpeech);
+  expect(spoken).toEqual([
+    {voice:"Local Hindi",text:expect.stringContaining("पैक 200 ग्राम · पैक का भाव ₹40.00 · प्रति 100 ग्राम ₹20.00")},
+    {voice:"Local Hindi",text:expect.stringContaining("पैक 0.5 किलोग्राम · पैक का भाव ₹80.00 · प्रति 100 ग्राम ₹16.00")},
+    {voice:"Local Hindi",text:expect.stringContaining("एक बिक्री इकाई · पैक का भाव ₹30.00")}
+  ]);
+  expect(spoken[2].text).not.toContain("प्रति");
+  expect(rpcCalls.every(name => name === "list_franchise_p0_catalogue")).toBe(true);
+  expect(await page.evaluate(() => sessionStorage.getItem("gramsetu.p0.test-bag"))).toBeNull();
+});
+
 test("split pickup reads each portion in local Hindi without confirming checkout", async ({ page, baseURL }) => {
   test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Split pickup fixture is loopback-only");
   const plan = "00000000-0000-4000-8000-000000000010";

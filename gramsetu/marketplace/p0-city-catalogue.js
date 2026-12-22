@@ -1,4 +1,5 @@
 import { isHostedP0Enabled } from "./backend.js";
+import { readWithLocalHindiVoice } from "./local-hindi-speech.js";
 import { callP0PickupRpc, p0PickupEnabled } from "./p0-pickup-transport.js";
 
 const flag = "gs_p0_city";
@@ -7,6 +8,14 @@ function bagKey() {
 }
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const money = new Intl.NumberFormat("hi-IN",{style:"currency",currency:"INR"});
+const comparisonUnits = new Map([
+  ["g", ["ग्राम", 100, "100 ग्राम"]], ["ग्राम", ["ग्राम", 100, "100 ग्राम"]],
+  ["kg", ["किलोग्राम", 0.1, "100 ग्राम"]], ["किग्रा", ["किलोग्राम", 0.1, "100 ग्राम"]],
+  ["किलोग्राम", ["किलोग्राम", 0.1, "100 ग्राम"]],
+  ["ml", ["मिलीलीटर", 100, "100 मिलीलीटर"]], ["मिलीलीटर", ["मिलीलीटर", 100, "100 मिलीलीटर"]],
+  ["l", ["लीटर", 0.1, "100 मिलीलीटर"]], ["लीटर", ["लीटर", 0.1, "100 मिलीलीटर"]],
+  ["piece", ["पीस", 1, "पीस"]], ["पीस", ["पीस", 1, "पीस"]]
+]);
 const maxQuantity = 2147483647;
 const divisions = {
   "village-origin":"गाँव में उगे, बने या पैक हुए उत्पाद",
@@ -101,12 +110,37 @@ function availablePack(item) {
 }
 
 function packLabel(item) {
-  const measured = Number.isFinite(item.net_quantity) && item.net_quantity>0 &&
-    typeof item.quantity_unit === "string" && item.quantity_unit.trim();
-  const pack = measured ? item.net_quantity+" "+item.quantity_unit : "एक बिक्री इकाई";
-  return ["पैक "+pack, ...(availablePack(item) ? [money.format(item.unit_price)+" / पैक",
-    ...(measured ? [money.format(item.unit_price/item.net_quantity)+" / "+item.quantity_unit] : []),
-    "शहर पिकअप उपलब्ध · "+item.pickup_site] : ["अभी शहर पिकअप उपलब्ध नहीं है"])].join(" · ");
+  const declaredUnit = typeof item.quantity_unit === "string" ? item.quantity_unit.trim() : "";
+  const measured = declaredUnit && Number.isFinite(item.net_quantity) && item.net_quantity>0;
+  const unit = measured ? comparisonUnits.get(declaredUnit.toLowerCase()) : null;
+  const pack = measured ? `पैक ${item.net_quantity} ${unit?.[0] || declaredUnit}` : "एक बिक्री इकाई";
+  if (!availablePack(item)) return `${pack} · अभी शहर पिकअप उपलब्ध नहीं है`;
+  const terms = [pack, `पैक का भाव ${money.format(item.unit_price)}`];
+  if (unit && (unit[2] !== "पीस" || Number.isSafeInteger(item.net_quantity))) {
+    const [, baseQuantity, baseLabel] = unit;
+    const amount = item.unit_price * (baseQuantity / item.net_quantity);
+    if (Number.isFinite(amount)) {
+      const price = amount < 0.005 ? `${money.format(0.01)} से कम` : money.format(amount);
+      terms.push(`प्रति ${baseLabel} ${price}`);
+    }
+  }
+  terms.push(`शहर पिकअप उपलब्ध · ${item.pickup_site}`);
+  return terms.join(" · ");
+}
+
+function packPriceAudio(label, currentPack, status) {
+  const listen = document.createElement("button");
+  listen.type = "button";
+  listen.className = "gs-action";
+  listen.textContent = label;
+  listen.addEventListener("click", () => {
+    const pack = currentPack();
+    if (!pack) return;
+    status.textContent = readWithLocalHindiVoice(`${pack.product_name}। ${packLabel(pack)}।`)
+      ? ""
+      : "इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। पैक का भाव ऊपर लिखा है।";
+  });
+  return listen;
 }
 
 function mountPackChooser(card,item,status) {
@@ -135,11 +169,19 @@ function mountPackChooser(card,item,status) {
   select.add(new Option("पैक चुनें",""));
   for (const pack of packs) select.add(new Option(`${pack.product_name} · ${packLabel(pack)}`,pack.handoff_id));
   const warning = form.querySelector("[data-pack-warning]");
+  const currentPack = () => packs.find(pack => pack.handoff_id === select.value);
+  const priceStatus = document.createElement("p");
+  priceStatus.setAttribute("role", "status");
+  const listen = packPriceAudio("चुने पैक का भाव सुनें", currentPack, priceStatus);
+  listen.hidden = true;
+  warning.after(listen, priceStatus);
 
   function close() {
     form.hidden = true;
     form.reset();
     warning.textContent = "";
+    priceStatus.textContent = "";
+    listen.hidden = true;
     open.setAttribute("aria-expanded","false");
     open.focus();
   }
@@ -153,13 +195,15 @@ function mountPackChooser(card,item,status) {
   form.querySelector("[data-cancel-pack]").addEventListener("click",close);
   form.addEventListener("keydown",event => { if (event.key === "Escape") close(); });
   select.addEventListener("change",() => {
-    const pack = packs.find(pack => pack.handoff_id === select.value);
+    const pack = currentPack();
     warning.textContent = pack?.safety_label && pack.safety_label!==item.safety_label ? pack.safety_label : "";
+    priceStatus.textContent = "";
+    listen.hidden = !pack;
   });
   form.addEventListener("submit",event => {
     event.preventDefault();
     const quantity = form.elements.quantity.valueAsNumber;
-    const pack = packs.find(pack => pack.handoff_id === select.value);
+    const pack = currentPack();
     if (!pack || !validQuantity(quantity)) return;
     if (setP0Bag(pack.handoff_id,quantity,pack.product_name)) {
       status.textContent = `${pack.product_name} · ${quantity} पैक ${isHostedP0Enabled() ? "इस ब्राउज़र के " : ""}परीक्षण थैले में रखे गए।`;
@@ -215,6 +259,11 @@ export async function renderP0CityCatalogue(path) {
       description.textContent = ["परीक्षण नमूना",divisions[item.division],packLabel(item),
         ...(typeof item.safety_label === "string" && item.safety_label ? [item.safety_label] : [])].join(" · ");
       card.append(title,description);
+      if (availablePack(item)) {
+        const priceStatus = document.createElement("p");
+        priceStatus.setAttribute("role", "status");
+        card.append(packPriceAudio("पैक का भाव सुनें", () => item, priceStatus), priceStatus);
+      }
       mountPackChooser(card,item,status);
       list.append(card);
     }
