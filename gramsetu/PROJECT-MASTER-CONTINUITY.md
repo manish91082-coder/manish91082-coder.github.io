@@ -6,6 +6,8 @@ The Saved Goal is active for hosted City MVP acceptance, catalogue image and des
 
 Five additional SKU-specific AI examples passed visual review, Hindi and English OCR and source Chromium decoding at 1365 and 390 pixels. The dehydrated potato render was held because it was insufficiently distinguishable from a crisp. The catalogue now has 61 staging photos, 187 labelled AI examples, and 948 SKUs without a displayed image. Commercial image approvals remain zero. Eighteen Hindi descriptions now have product-family evidence from 13 sources, chiefly D’source, FSSAI and NIFTEM-T. There are 576 sourced descriptions, 618 still being researched and two awaiting review. Keep draft PR #47 and `production_ready=false`.
 
+Rule #71 now has a separate disposable Operations screen for synthetic institutional research drafts. Authorized operators save and reopen their own source, observation date and reason. PostgreSQL and PostgREST verify scoped access, revocation and exact request replay. Targeted desktop and mobile browser tests cover draft entry and recovery. Real institutional research and hosted activation remain open.
+
 ### Shared catalogue cart and inbound wholesale evidence
 
 The browser cart regression now observes one shared catalogue request while the optional image manifest remains held. Desktop and mobile both added the reference before the image manifest finished, then recovered the same cart line from the workspace. The preceding full source run passed 352 Chromium cases and found the obsolete second-request assertion on both widths. The corrected cart and the previously repaired catalogue assertions passed six targeted Chromium cases before the next full check.
