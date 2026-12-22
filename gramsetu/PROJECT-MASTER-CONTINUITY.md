@@ -1,5 +1,12 @@
 ## GramSetu v2.2 execution ledger
 
+### Buyer stock-interest test and catalogue forms
+
+The isolated City pickup test now lets an enrolled buyer opt in or withdraw for the exact reviewed PIN and SKU. The app requires a fresh choice, reads the saved revision back and clears the previous buyer's selection on account switch or sign-out. The stock-interest path passed a focused browser rehearsal against a restored local PostgREST endpoint. A separate Gaon supplies browser phase timed out in the full rehearsal before stock-interest execution. Ordinary catalogue discovery and the protected City tester package exclude the test controls. Receipt gating, sold stock and outbound notification release remain separate.
+
+There are 850 source-backed Hindi descriptions, 344 under research and two in review. The catalogue has 66 credited source staging photos, 435 disclosed AI forms and 695 products awaiting a displayed image. Local Chromium cached all 501 displayed SKU assets; six exact source photographs also decoded offline. The seven added illustrations passed both Chromium widths as well as visual and OCR checks. No images have commercial clearance.
+
+
 ### Scoped stock interest and catalogue continuity
 
 The City stock-interest proposal #99 uses a disposable-only authenticated API for the buyer's exact reviewed PIN and listing handoff. It records and withdraws consent through the existing ledger and rejects stale revisions and cross-actor inputs. The original inventory and slot snapshots and order, reservation, payment and outbox counts remained unchanged in the local PostgREST regression. The generic catalogue route explains the limits of discovery-only stock information. Stock-arrival sends and hosted activation remain open.
