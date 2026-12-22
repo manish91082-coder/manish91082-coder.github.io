@@ -30,7 +30,7 @@ const deployedAssets = {
 const deployedFiles = new Set(marketplaceAssets.map(file => `./${deployedAssets[file] ?? file}`));
 const disabledModules = new Set([
   "./gaon-collective-quotes.js", "./fixture-api.js", "./assisted-request.js", "./assisted-intake-fixture.js",
-  "./cod-shift-fixture.js", "./customer-data-request-fixture.js", "./demand-signals-fixture.js",
+  "./city-stock-interest-fixture.js", "./cod-shift-fixture.js", "./customer-data-request-fixture.js", "./demand-signals-fixture.js",
   "./gaon-lifecycle-fixture.js", "./gaon-walkin-fixture.js", "./gaon-supplies-transport.js",
   "./listing-queue-fixture.js", "./local-discovery-fixture.js", "./p0-box-suggestions.js",
   "./p0-campaign-calendar.js", "./p0-intake-queue.js", "./p0-offer-funding.js",

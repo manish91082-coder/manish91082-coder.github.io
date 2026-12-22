@@ -5,6 +5,7 @@ import { mountPickupNotice, pickupNoticeEnabled, renderPickupNotice } from "./pi
 import { createLocalHindiRecognition, localHindiRecognitionAPI, readWithLocalHindiVoice } from "./local-hindi-speech.js";
 import { customerDataRequestEnabled, mountCustomerDataRequests, renderCustomerDataRequests } from "./customer-data-request-fixture.js";
 import { mountPilotPickupAvailability, pilotPickupEnabled, renderPilotPickupAvailability } from "./pilot-pickup-fixture.js";
+import { cityStockInterestEnabled } from "./city-stock-interest-fixture.js";
 import { mountOfferHub, offerHubEnabled, renderOfferHub } from "./p0-offer-hub.js";
 import { demandSignalsEnabled, mountDemandSignals, renderDemandSignals } from "./demand-signals-fixture.js";
 import { boxSuggestionsEnabled, mountBoxSuggestions, renderBoxSuggestions } from "./p0-box-suggestions.js";
@@ -814,6 +815,7 @@ function init(){
    if(cityTesterStaffRoute.test(path))render();
   }
   if(["/notification-privacy","/my-data-requests","/box-suggestions"].includes(path) || demandSignalsEnabled(path) ||
+     (path==="/pilot-pickup" && cityStockInterestEnabled()) ||
      offerFundingEnabled(path) || campaignCalendarEnabled(path) || workspaceSuggestionsEnabled(path) || gaonWalkinEnabled(path) || splitPickupEnabled(path) ||
      (offerHubEnabled() && ["/offers","/workspace/customer","/workspace/customer/overview"].includes(path)))render();
  });

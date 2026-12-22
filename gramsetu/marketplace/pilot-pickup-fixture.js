@@ -1,5 +1,6 @@
 import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
 import { normalizePickupPincode } from "./pickup-pincode.js";
+import { cityStockInterestMarkup, mountCityStockInterest } from "./city-stock-interest-fixture.js";
 
 const flag = "gs_pilot_pickup";
 export const pilotPickupEnabled = () => fixtureEnabled(flag);
@@ -22,6 +23,7 @@ export function renderPilotPickupAvailability() {
         <li>शहर फ़्रेंचाइज़ पिकअप · <strong data-city></strong></li>
         <li>गाँव साथी सामान पिकअप · <strong data-village></strong></li>
       </ul>
+      ${cityStockInterestMarkup()}
       <a href="#/browse/village-origin">कैटलॉग देखें</a>
     </section>
   </div>`;
@@ -34,11 +36,13 @@ export function mountPilotPickupAvailability(panel) {
   const submit = form.querySelector("button");
   const status = panel.querySelector("[role=status]");
   const results = panel.querySelector("[data-pilot-pickup-results]");
+  const stockInterest = mountCityStockInterest(panel.querySelector("[data-city-stock-interest]"));
   const label = available => available ? "परीक्षण में पात्र" : "इस पिन कोड में अभी ऑर्डर नहीं ले रहे";
   let version = 0;
 
   pincode.addEventListener("input", () => {
     version++;
+    stockInterest?.clear();
     submit.disabled = false;
     pincode.removeAttribute("aria-invalid");
     results.hidden = true;
@@ -55,6 +59,7 @@ export function mountPilotPickupAvailability(panel) {
       return;
     }
     const request = ++version;
+    stockInterest?.clear();
     results.hidden = true;
     submit.disabled = true;
     status.textContent = "क्षेत्र की जाँच हो रही है।";
@@ -69,6 +74,7 @@ export function mountPilotPickupAvailability(panel) {
       results.querySelector("[data-village]").textContent = label(response.village_supplies);
       results.hidden = false;
       status.textContent = "इस पिन कोड की परीक्षण जाँच पूरी हुई।";
+      void stockInterest?.review(pin);
     } catch {
       if (panel.isConnected && version === request) status.textContent = "अभी उपलब्धता की पुष्टि नहीं हो पाई। फिर कोशिश करें।";
     } finally {

@@ -2927,12 +2927,16 @@ def exercise_pilot_pickup_recovery(db,rpc,secret,customer_token,city_pin,village
 
 def exercise_city_stock_interest(db,rpc,secret,buyer_token,other_token,handoff,city_pin,village_pin,city_slot,city_lot):
     rpc_name = "review_my_city_stock_interest"
+    pin_review = "read_my_city_stock_interest_for_pin"
     target = {"p_pincode":city_pin,"p_handoff_id":str(handoff)}
+    pin_only = {"p_pincode":city_pin}
     assert rpc(rpc_name,target,expected_status=401)["code"] == "42501"
+    assert rpc(pin_review,pin_only,expected_status=401)["code"] == "42501"
     non_buyer = uuid4()
     db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s)',(non_buyer,))
     db.execute("INSERT INTO marketplace.platform_roles(user_id,platform_role) VALUES (%s,'SUPPORT')",(non_buyer,))
     assert rpc(rpc_name,target,access_token(non_buyer,secret),expected_status=403)["code"] == "42501"
+    assert rpc(pin_review,pin_only,access_token(non_buyer,secret),expected_status=403)["code"] == "42501"
     assert rpc(rpc_name,dict(target,p_pincode=village_pin),buyer_token,expected_status=403)["code"] == "42501"
     assert rpc(rpc_name,dict(target,p_handoff_id=str(uuid4())),buyer_token,expected_status=403)["code"] == "42501"
     assert rpc(rpc_name,dict(target,p_pincode="000001"),buyer_token,expected_status=400)["code"] == "22023"
@@ -2945,6 +2949,11 @@ def exercise_city_stock_interest(db,rpc,secret,buyer_token,other_token,handoff,c
     reviewed = rpc(rpc_name,target,buyer_token)
     assert reviewed == {"actor_id":reviewed["actor_id"],"handoff_id":str(handoff),"pincode":city_pin,
         "notice_version":"GRAMSETU-CITY-STOCK-INTEREST-1.0","revision":None,"following":False,"can_follow":True}
+    product, = db.execute("""SELECT sku_snapshot->>'product_name'
+      FROM marketplace.franchise_reviewed_listing_handoffs WHERE id=%s""",(handoff,)).fetchone()
+    assert rpc(pin_review,pin_only,buyer_token) == {
+        "actor_id":reviewed["actor_id"],"pincode":city_pin,"choices":[dict(reviewed,product_name=product)]}
+    assert rpc(pin_review,{"p_pincode":village_pin},buyer_token)["choices"] == []
     assert rpc(rpc_name,dict(target,p_follow=True),buyer_token,expected_status=400)["code"] == "22023"
     grant = dict(target,p_follow=True,p_notice_version=reviewed["notice_version"],
                  p_expected_actor=reviewed["actor_id"],p_expected_revision=None)
@@ -2968,11 +2977,14 @@ def exercise_city_stock_interest(db,rpc,secret,buyer_token,other_token,handoff,c
     db.execute("UPDATE marketplace.pilot_pickup_scopes SET enabled=false WHERE pincode=%s AND journey='CITY'",(city_pin,))
     try:
         assert rpc(rpc_name,target,buyer_token) == dict(saved,can_follow=False)
+        assert rpc(pin_review,pin_only,buyer_token)["choices"] == [dict(saved,can_follow=False,product_name=product)]
+        assert rpc(pin_review,pin_only,other_token)["choices"] == []
         assert rpc(rpc_name,target,other_token,expected_status=403)["code"] == "42501"
         assert rpc(rpc_name,dict(grant,p_expected_revision=saved["revision"]),buyer_token,expected_status=403)["code"] == "42501"
         withdrawn = rpc(rpc_name,dict(grant,p_follow=False,p_expected_revision=saved["revision"]),buyer_token)
         assert not withdrawn["following"] and not withdrawn["can_follow"] and withdrawn["revision"] != saved["revision"]
         assert rpc(rpc_name,target,buyer_token) == withdrawn
+        assert rpc(pin_review,pin_only,buyer_token)["choices"] == []
     finally:
         db.execute("UPDATE marketplace.pilot_pickup_scopes SET enabled=true WHERE pincode=%s AND journey='CITY'",(city_pin,))
     assert rpc(rpc_name,target,buyer_token) == dict(withdrawn,can_follow=True)
@@ -3418,6 +3430,8 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
     assert rpc(register,enrollment,buyer_token) == rpc(read_buyer,{},buyer_token)
     assert rpc(read_buyer,{},buyer_token)["owner_id"] == str(buyer)
     exercise_city_stock_interest(db,rpc,secret,buyer_token,other_token,handoff,city_pin,village_pin,slots[0],lot)
+    if frontend:
+        browser_pass("stock-interest",pin=city_pin,productName=primary["product_name"],otherToken=other_token)
     exercise_private_pickup_notice(rpc,buyer,buyer_token,other_token,reviewer_token)
     if frontend:
         browser_pass("notice-privacy",noticeToken=buyer_token,nextNoticeToken=other_token)

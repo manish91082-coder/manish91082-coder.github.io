@@ -38,6 +38,7 @@ async function open(context,view,token,allowed,actorId = fixture.buyerId) {
   });
   const url = new URL(base);
   url.search = fixture.phase === "pilot-availability" ? "gs_pilot_pickup=fixture" :
+    fixture.phase === "stock-interest" ? "gs_pilot_pickup=fixture&gs_city_stock_interest=fixture" :
     fixture.phase === "offer-hub" ? "gs_offer_hub=fixture" :
     fixture.phase === "demand-signals" ? "gs_demand_signals=fixture" :
     fixture.phase === "suggested-boxes" ? "gs_p0_boxes=fixture&gs_p0_city=fixture&gs_franchise_pickup=fixture" :
@@ -454,6 +455,52 @@ async function run(context) {
     await guest.reload();
     await expect(guest.locator(".product-card").first()).toBeVisible();
     console.log("PASS: anonymous Chromium compares city and village test eligibility and returns to the open catalogue outside both PINs");
+    return;
+  }
+  if (fixture.phase === "stock-interest") {
+    let token = fixture.buyerToken;
+    const page = await open(context,"/browse/village-origin",()=>token,[
+      "check_pilot_pickup_availability","read_my_city_stock_interest_for_pin","review_my_city_stock_interest"
+    ]);
+    await page.getByRole("link",{name:"पिकअप क्षेत्र की जाँच"}).press("Enter");
+    const panel = page.getByRole("region",{name:"पिकअप क्षेत्र की जाँच"});
+    const interest = panel.getByRole("region",{name:"स्टॉक आने की परीक्षण सूचना"});
+    const status = interest.getByRole("status");
+    const consent = interest.getByRole("checkbox");
+    const save = interest.getByRole("button",{name:"चुनाव सहेजें"});
+    const withdraw = interest.getByRole("button",{name:"चुनाव वापस लें"});
+    async function lookup() {
+      await panel.getByLabel("पिन कोड").fill(fixture.pin);
+      await panel.getByRole("button",{name:"क्षेत्र की जाँच करें"}).press("Enter");
+    }
+    async function changeSession(next) {
+      token = next;
+      await page.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+      await expect(interest).toHaveCount(0);
+      await lookup();
+    }
+    await lookup();
+    await expect(interest.getByRole("heading",{name:fixture.productName})).toBeVisible();
+    await consent.check();
+    await save.press("Enter");
+    await expect(status).toContainText("इस उत्पाद का चुनाव सहेजा गया");
+    await page.reload();
+    await lookup();
+    await expect(withdraw).toBeVisible();
+    await changeSession(fixture.otherToken);
+    await expect(save).toBeVisible();
+    await expect(withdraw).toHaveCount(0);
+    await changeSession(null);
+    await expect(status).toContainText("अपने खरीदार खाते से साइन इन करें");
+    await expect(consent).toHaveCount(0);
+    await changeSession(fixture.buyerToken);
+    await consent.check();
+    await withdraw.press("Enter");
+    await expect(status).toContainText("इस उत्पाद का चुनाव वापस लिया गया");
+    await page.reload();
+    await lookup();
+    await expect(save).toBeVisible();
+    console.log("PASS: restored Chromium follows and withdraws the exact City PIN/product, reloads state, and clears it for another buyer or sign-out");
     return;
   }
   if (fixture.phase === "data-requests") {

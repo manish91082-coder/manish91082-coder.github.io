@@ -1719,6 +1719,99 @@ test("customer data requests require separate confirmation for the selected type
   expect(writes).toHaveLength(2);
 });
 
+test("City stock interest uses the exact PIN mapping and current test buyer", async ({page,baseURL}) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL),"Synthetic stock interest is loopback-only");
+  const first = "10000000-0000-4000-8000-000000000099";
+  const second = "20000000-0000-4000-8000-000000000099";
+  const handoff = "30000000-0000-4000-8000-000000000099";
+  const revision1 = "40000000-0000-4000-8000-000000000099";
+  const revision2 = "50000000-0000-4000-8000-000000000099";
+  const pin = "456001";
+  let actor = first;
+  let following = false;
+  let revision = null;
+  let stale = true;
+  const writes = [];
+  await page.route("**/__franchise_pickup_fixture__/*",route=>{
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    const body = route.request().postDataJSON();
+    if (name === "check_pilot_pickup_availability") return route.fulfill({json:{
+      pincode:body.p_pincode,orders_open:false,city_pickup:false,village_supplies:false
+    }});
+    if (!actor) return route.fulfill({status:401,json:{code:"42501"}});
+    const choice = () => ({actor_id:actor,handoff_id:handoff,pincode:pin,notice_version:"GRAMSETU-CITY-STOCK-INTEREST-1.0",
+      following:actor===first && following,can_follow:true,revision:actor===first ? revision : null});
+    if (name === "read_my_city_stock_interest_for_pin") return route.fulfill({json:{
+      pincode:body.p_pincode,actor_id:actor,choices:body.p_pincode===pin ? [{...choice(),product_name:"परीक्षण सूती थैला"}] : []
+    }});
+    expect(name).toBe("review_my_city_stock_interest");
+    expect(body.p_pincode).toBe(pin);
+    expect(body.p_handoff_id).toBe(handoff);
+    if (Object.hasOwn(body,"p_follow")) {
+      expect(body.p_expected_actor).toBe(first);
+      expect(body.p_expected_revision).toBe(revision);
+      expect(body.p_notice_version).toBe("GRAMSETU-CITY-STOCK-INTEREST-1.0");
+      writes.push(body.p_follow);
+      if (stale) {
+        stale = false;
+        return route.fulfill({status:500,json:{code:"55000"}});
+      }
+      following = body.p_follow;
+      revision = following ? revision1 : revision2;
+    }
+    return route.fulfill({json:choice()});
+  });
+  await page.goto("./?gs_pilot_pickup=fixture&gs_city_stock_interest=fixture#/browse/village-origin",{waitUntil:"networkidle"});
+  await page.getByRole("link",{name:"पिकअप क्षेत्र की जाँच"}).press("Enter");
+  const panel = page.getByRole("region",{name:"पिकअप क्षेत्र की जाँच"});
+  const interest = panel.getByRole("region",{name:"स्टॉक आने की परीक्षण सूचना"});
+  const status = interest.getByRole("status");
+  async function lookup(value) {
+    await panel.getByLabel("पिन कोड").fill(value);
+    await panel.getByRole("button",{name:"क्षेत्र की जाँच करें"}).press("Enter");
+  }
+  await lookup("462001");
+  await expect(status).toContainText("कोई परीक्षण चुनाव उपलब्ध नहीं");
+  await lookup("४५६००१");
+  await expect(interest.getByRole("heading",{name:"परीक्षण सूती थैला"})).toBeVisible();
+  await expect(interest.getByText(/कोई संदेश, आरक्षण, ऑर्डर या भुगतान शुरू नहीं होगा/)).toBeVisible();
+  const save = interest.getByRole("button",{name:"चुनाव सहेजें"});
+  const consent = interest.getByRole("checkbox");
+  await save.press("Enter");
+  expect(writes).toEqual([]);
+  await consent.check();
+  await save.press("Enter");
+  await expect(status).toContainText("चुनाव की पुष्टि बाकी है");
+  await expect(save).toHaveCount(0);
+  expect(writes).toEqual([true]);
+  await lookup(pin);
+  await expect(consent).not.toBeChecked();
+  await consent.check();
+  await save.press("Enter");
+  await expect(status).toContainText("इस उत्पाद का चुनाव सहेजा गया");
+  await page.reload();
+  await lookup(pin);
+  await expect(interest.getByRole("button",{name:"चुनाव वापस लें"})).toBeVisible();
+  actor = second;
+  await page.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(interest).toHaveCount(0);
+  await lookup(pin);
+  await expect(save).toBeVisible();
+  await expect(consent).not.toBeChecked();
+  actor = null;
+  await page.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await lookup(pin);
+  await expect(status).toContainText("अपने खरीदार खाते से साइन इन करें");
+  await expect(consent).toHaveCount(0);
+  actor = first;
+  await page.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await lookup(pin);
+  await consent.check();
+  await interest.getByRole("button",{name:"चुनाव वापस लें"}).press("Enter");
+  await expect(status).toContainText("इस उत्पाद का चुनाव वापस लिया गया");
+  expect(writes).toEqual([true,true,false]);
+});
+
 test("guest pickup area checks accept Hindi and mixed PIN digits without an account", async ({page,baseURL}) => {
   test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL),"Synthetic pickup is loopback-only");
   const reads = [];
