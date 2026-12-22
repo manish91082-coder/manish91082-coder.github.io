@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 850,
-    "description_research_pending_count": 344,
+    "source_backed_description_count": 854,
+    "description_research_pending_count": 340,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 310,
+    "description_evidence_url_count": 313,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -23903,8 +23903,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "नवीकरणीय ऊर्जा प्रमाणपत्र",
-      "description_hi": "“नवीकरणीय ऊर्जा प्रमाणपत्र” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "नवीकरणीय ऊर्जा प्रमाणपत्र, यानी आरईसी, नवीकरणीय स्रोत से पैदा हुई बिजली की उन विशेषताओं का रिकॉर्ड है जो बिजली की आपूर्ति से अलग दर्ज होती हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced energy category in What is a REC?. The cited wording is “A renewable energy certificate, or REC” and “non-power attributes of renewable electricity generation”.",
+          "source_url": "https://www.epa.gov/green-power-markets/renewable-energy-certificates-recs",
+          "source_title": "U.S. EPA — Renewable Energy Certificates, What is a REC?",
+          "evidence_type": "GOVERNMENT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-04-013",
@@ -23961,8 +23970,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "समुदाय रसोई गैस सेवा",
-      "description_hi": "“समुदाय रसोई गैस सेवा” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "समुदाय की रसोई गैस सेवा में साझा स्तर पर पकाने का ईंधन उपलब्ध कराया जाता है। बायोगैस से खाना पकाना इस तरह की ऊर्जा सेवा का एक उदाहरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced energy category in Biogas for cooking and community energy access. The cited wording is “The role of biogas as a clean cooking fuel” and “at household and community levels to help ensure rural energy access”.",
+          "source_url": "https://www.iea.org/reports/outlook-for-biogas-and-biomethane-prospects-for-organic-growth/the-outlook-for-biogas-and-biomethane-to-2040#focus-the-role-of-biogas-as-a-clean-cooking-fuel",
+          "source_title": "International Energy Agency — Outlook for Biogas and Biomethane, Biogas for cooking and community energy access",
+          "evidence_type": "INTERGOVERNMENTAL_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-04-015",
@@ -23990,8 +24008,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "ग्रीन कुकिंग फ्यूल",
-      "description_hi": "“ग्रीन कुकिंग फ्यूल” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "रसोई में खाना पकाने के लिए इस्तेमाल होने वाली बायोगैस इस ईंधन श्रेणी का एक उदाहरण है। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced energy category in The role of biogas as a cooking fuel. The cited wording is “The role of biogas as a clean cooking fuel” and “the direct use of biogas for cooking and heating”.",
+          "source_url": "https://www.iea.org/reports/outlook-for-biogas-and-biomethane-prospects-for-organic-growth/the-outlook-for-biogas-and-biomethane-to-2040#focus-the-role-of-biogas-as-a-clean-cooking-fuel",
+          "source_title": "International Energy Agency — Outlook for Biogas and Biomethane, The role of biogas as a cooking fuel",
+          "evidence_type": "INTERGOVERNMENTAL_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-04-016",
@@ -24057,8 +24084,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "ग्रीन माइक्रोग्रिड ऊर्जा",
-      "description_hi": "“ग्रीन माइक्रोग्रिड ऊर्जा” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "माइक्रोग्रिड एक सीमित क्षेत्र की बिजली व्यवस्था है, जिसमें स्थानीय ऊर्जा स्रोत और उनसे जुड़े बिजली के उपयोगकर्ता शामिल होते हैं। यह उत्पाद-श्रेणी का संदर्भ है। तय वस्तु की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited source documents the referenced energy category in Microgrid Systems. The cited wording is “A microgrid system represents a group of interconnected loads and local energy resources” and “within clearly defined electrical boundaries”.",
+          "source_url": "https://www.energy.gov/oe/microgrid-systems",
+          "source_title": "U.S. Department of Energy — Microgrid Systems, Microgrid Systems",
+          "evidence_type": "GOVERNMENT_REFERENCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-04-018",
