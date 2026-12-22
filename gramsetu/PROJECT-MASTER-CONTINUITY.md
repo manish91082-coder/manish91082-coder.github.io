@@ -1,5 +1,11 @@
 ## GramSetu v2.2 execution ledger
 
+### City counter return count and photo source credits
+
+Rule #43 now requires operators to enter the quantity they actually received at the City counter. The synthetic browser route recorded one received unit against two approved units and reused the same request after a lost response. Validation focuses the field and explains the issue in Hindi. The seller's decision reason remains scoped. This is source-loopback acceptance.
+
+Three existing catalogue reference photos now show original creator, licence link and a Hindi warning that the assigned regional identity still needs proof. Existing image binaries and commercial-use gates are preserved. The merged source build passed 12 Chromium cases at desktop and mobile sizes for partial returns, photo attribution, catalogue caching, rental inspection and repair consent. Hosted City, field and device acceptance remain open.
+
 ### Source archive reconciliation
 
 The CRAFT-0028 photo has been moved to manual hold. Its source binary matches the rejected terracotta miniature, and the SKU specifies wood. This leaves 60 staging photos, 206 AI examples and 930 pending images. No commercial image clearance was recorded.
