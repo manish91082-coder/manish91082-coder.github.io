@@ -14,7 +14,7 @@ function formatWindow(slot) {
   return localTime.formatRange(new Date(slot.opens_at + "Z"), new Date(slot.closes_at + "Z"));
 }
 
-export function mountAssistedSandboxOrderFixture(panel, { rpc, run, money, uuidPattern, onReplacement }) {
+export function mountAssistedSandboxOrderFixture(panel, { rpc, run, money, uuidPattern, onReplacement, onReplacementRejected }) {
   panel.innerHTML = `
     <button class="gs-action" type="button" data-gs-sandbox-load>परीक्षण ऑर्डर के विकल्प देखें</button>
     <form data-gs-sandbox-slot hidden>
@@ -182,11 +182,19 @@ export function mountAssistedSandboxOrderFixture(panel, { rpc, run, money, uuidP
       } catch (error) {
         submit.reset();
         if (!panel.isConnected || current !== draft) return "";
-        if (error.code === "55000" || error.status === 409) {
-          if (current.replacement) {
-            reset();
-            return "पुरानी बुकिंग या नया विकल्प बदल गया। ऑर्डर और केंद्र की तुलना फिर से खोलें।";
+        const stale = error.code === "55000" || error.status === 409;
+        const denied = [401,403].includes(error.status) || ["28000","42501"].includes(error.code);
+        if (current.replacement && (stale || denied)) {
+          reset();
+          try {
+            await onReplacementRejected({orderId:current.replacement.orderId,denied});
+          } catch {
+            return "पुरानी बुकिंग या नया विकल्प बदल गया। ‘स्थिति देखें’ से बुकिंग फिर खोलें।";
           }
+          return denied ? "इस बुकिंग का केंद्र बदलने की अनुमति नहीं है।" :
+            "पुरानी बुकिंग या नया विकल्प बदल गया। केंद्र की तुलना फिर से खोलें।";
+        }
+        if (stale) {
           await loadSlots();
           return "समय, शुल्क या उपलब्धता बदल गई है। नया विकल्प चुनकर फिर से पुष्टि करें।";
         }
@@ -196,10 +204,16 @@ export function mountAssistedSandboxOrderFixture(panel, { rpc, run, money, uuidP
       if (typeof order !== "string" || !uuidPattern.test(order)) throw new Error("Invalid sandbox order");
       if (current.replacement) {
         if (order === current.replacement.orderId) throw new Error("Invalid replacement order");
-        await onReplacement(order);
-      } else showOrder(order);
-      return current.replacement ? "परीक्षण बुकिंग नए केंद्र पर दर्ज हुई। कोई भुगतान नहीं हुआ।" :
-        "परीक्षण ऑर्डर दर्ज हुआ। कोई भुगतान नहीं हुआ।";
+        reset();
+        try {
+          if (await onReplacement(order)) return "परीक्षण बुकिंग नए केंद्र पर दर्ज हुई। कोई भुगतान नहीं हुआ।";
+        } catch {
+          // Wait for a linked receipt before confirming the new booking in the UI.
+        }
+        return "नई बुकिंग की स्थिति अभी नहीं मिली। ‘स्थिति देखें’ से ऑर्डर फिर खोलें।";
+      }
+      showOrder(order);
+      return "परीक्षण ऑर्डर दर्ज हुआ। कोई भुगतान नहीं हुआ।";
     });
   });
 

@@ -636,6 +636,8 @@ The [disposable replacement RPC](db/proposed/0083_gaon_saathi_alternate_pickup_r
 
 Restored PostgREST verifies withheld and withdrawn destination consent, wrong actor, stale fees, failure after allocation and original release, exact concurrent replay, no subsequent payment on the original, and buyer-only replacement references. Local desktop and mobile-emulated browser tests verify finding the new receipt from the original reference. The buyer copies the separately confirmed checkout code into the existing Orders screen, checks the previous and new centre terms, and explicitly confirms. The gateway uses restored PostgREST for each scoped browser RPC. Hosted acceptance, physical device and field use remain open.
 
+The loopback regression on both Chromium widths reproduced the checkout code and old comparison remaining available after a stale replacement rejection. The fixed route rereads the original booking, requires a fresh centre comparison and clears the confirmation checkbox before the buyer reviews the changed fee. A manual retry after a lost response uses the same request identifier and exact terms. The success message requires a read of the buyer's replacement receipt carrying the original booking reference.
+
 On `cfbc4f54a5c0cdba6d65543e04a258a14d983244`, the protected Preview's SHA-matched branch alias returned `REVIEW_QUEUE_AUTH_REQUIRED` on direct navigation and an ordinary reload even with bounded same-subject recovery deployed. The existing browser session was preserved. No review or application write occurred.
 
 ### Reviewer session recovery after a Data API authentication denial

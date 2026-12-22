@@ -9461,20 +9461,29 @@ test("Gaon Saathi buyer only replaces a booking after reviewing a separately con
   const alternate = {...current,site:"नया केंद्र",operator:"नया साथी",pickup_fee:6,total:31};
   const terms = {listing_id:"aa7b2551-6831-49df-8fd2-a1f748206612",quantity:2,item_subtotal:24,
     pickup_location_name:alternate.site,pickup_location_id:draft,offer_id:checkout,currency:"INR"};
-  const quote = {checkout_terms:terms,pickup_slot_id:slot,opens_at:"2026-12-20T13:00:00",
+  let quote = {checkout_terms:terms,pickup_slot_id:slot,opens_at:"2026-12-20T13:00:00",
     closes_at:"2026-12-20T13:15:00",tax_total:1,pickup_fee:6,grand_total:31};
   const moves = [];
+  const orderReads = [];
+  let comparisons = 0;
   await page.route("**/__gaon_lifecycle_fixture__/*", async route => {
     const endpoint = new URL(route.request().url()).pathname.split("/").at(-1);
     const args = route.request().postDataJSON();
     const respond = json => route.fulfill({json});
     if (endpoint === "session") return respond({user_id:"bb1b2551-6831-49df-8fd2-a1f748206612",role:"buyer"});
-    if (endpoint === "read_gaon_saathi_sandbox_lifecycle") return respond({
-      order_id:args.p_order_id,order_status:"ORDER_CREATED",product_name:"परीक्षण कॉपी",quantity:2,
-      pickup_location:args.p_order_id === old ? current.site : alternate.site,pickup_opens_at:current.opens_at,pickup_closes_at:current.closes_at,
-      grand_total:27,currency:"INR",payment_status:"NOT_STARTED",actions:["start_payment"]
-    });
-    if (endpoint === "list_my_gaon_saathi_alternate_pickup_quotes") return respond({current,options:[alternate]});
+    if (endpoint === "read_gaon_saathi_sandbox_lifecycle") {
+      orderReads.push(args.p_order_id);
+      expect(args.p_workspace_role).toBe("buyer");
+      const replacement = args.p_order_id===latest;
+      return respond({order_id:args.p_order_id,order_status:"ORDER_CREATED",product_name:"परीक्षण कॉपी",quantity:2,
+        pickup_location:replacement ? alternate.site : current.site,pickup_opens_at:current.opens_at,pickup_closes_at:current.closes_at,
+        grand_total:replacement ? quote.grand_total : 27,previous_order_id:replacement ? old : undefined,
+        currency:"INR",payment_status:"NOT_STARTED",actions:["start_payment"]});
+    }
+    if (endpoint === "list_my_gaon_saathi_alternate_pickup_quotes") {
+      comparisons++;
+      return respond({current,options:[{...alternate,pickup_fee:quote.pickup_fee,total:quote.grand_total}]});
+    }
     if (endpoint === "read_my_gaon_saathi_checkout") {
       expect(args).toEqual({p_checkout_id:checkout});
       return respond([{checkout_id:checkout,confirmed_at:"2026-12-20T12:55:00Z",terms}]);
@@ -9491,6 +9500,11 @@ test("Gaon Saathi buyer only replaces a booking after reviewing a separately con
     expect(args).toMatchObject({p_order_id:old,p_order_draft_id:draft,p_reviewed_quote:quote,p_reviewed_current:current,
       p_slot_id:slot,p_confirmed:true});
     moves.push(args);
+    if (moves.length===1) {
+      quote = {...quote,pickup_fee:8,grand_total:33};
+      return route.fulfill({status:500,json:{code:"55000"}});
+    }
+    if (moves.length===2) return route.abort("failed");
     return respond(latest);
   });
   await page.goto("./?gs_gaon_lifecycle=fixture#/workspace/customer/orders");
@@ -9513,12 +9527,44 @@ test("Gaon Saathi buyer only replaces a booking after reviewing a separately con
   await expect(panel.getByText("₹27.00",{exact:true})).toHaveCount(2);
   await expect(panel.getByText("₹31.00",{exact:true})).toBeVisible();
   expect(moves).toHaveLength(0);
-  await panel.getByLabel("मैंने समय और पूरी रकम की जाँच की है।").check();
-  await panel.getByRole("button",{name:"नए केंद्र पर बुकिंग की पुष्टि करें"}).press("Enter");
+  const consent = panel.getByLabel("मैंने समय और पूरी रकम की जाँच की है।");
+  const confirm = panel.getByRole("button",{name:"नए केंद्र पर बुकिंग की पुष्टि करें"});
+  const compare = panel.getByRole("button",{name:"दूसरे केंद्र के विकल्प देखें"});
+  await consent.check();
+  await confirm.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("पुरानी बुकिंग या नया विकल्प बदल गया");
+  await expect(panel.getByLabel("नए केंद्र का पुष्ट चेकआउट कोड")).toBeHidden({timeout:1500});
+  await expect(confirm).toBeHidden();
+  await expect(panel.locator("[data-gs-lifecycle-details] > dl")).toContainText("पुराना केंद्र");
+  expect(orderReads).toEqual([old,old]);
+  expect(comparisons).toBe(1);
+
+  await compare.press("Enter");
+  await expect(panel.getByText(/नया साथी/)).toContainText("शुल्क ₹8.00 · कुल ₹33.00");
+  await panel.getByLabel("नए केंद्र का पुष्ट चेकआउट कोड").fill(checkout);
+  await panel.getByRole("button",{name:"नए केंद्र की अंतिम समीक्षा खोलें"}).press("Enter");
+  await options.press("Enter");
+  await panel.getByLabel("लेने का समय चुनें").selectOption(slot);
+  await panel.getByRole("button",{name:"अंतिम रकम देखें"}).press("Enter");
+  await expect(panel.getByText("₹33.00",{exact:true})).toBeVisible();
+  await expect(consent).not.toBeChecked();
+  await confirm.press("Enter");
+  expect(moves).toHaveLength(1);
+  await consent.check();
+  await confirm.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("कार्रवाई पूरी नहीं हुई");
+  await expect(consent).not.toBeChecked();
+  await consent.check();
+  await confirm.press("Enter");
   await expect(panel.getByRole("status")).toContainText("परीक्षण बुकिंग नए केंद्र पर दर्ज हुई");
   await expect(panel.getByLabel("परीक्षण ऑर्डर कोड")).toHaveValue(latest);
   await expect(panel.locator("[data-gs-lifecycle-details] > dl")).toContainText("नया केंद्र");
-  expect(moves).toHaveLength(1);
+  await expect(panel.locator("[data-gs-lifecycle-details] > dl")).toContainText(old);
+  expect(orderReads).toEqual([old,old,latest]);
+  expect(comparisons).toBe(2);
+  expect(moves).toHaveLength(3);
+  expect(moves[0].p_request_id).not.toBe(moves[1].p_request_id);
+  expect(moves[1]).toEqual(moves[2]);
 });
 
 test("Gaon Saathi operator gets Hindi rental inspection errors at handover and return", async ({ page, baseURL }) => {

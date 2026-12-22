@@ -185,7 +185,15 @@ export function mountGaonLifecycleFixture(host, role) {
         rpc,run,money,uuidPattern:uuid,
         onReplacement: async id => {
           idField.value = id;
-          await read(id);
+          try { return Boolean(await read(id,row.order_id)); }
+          finally {
+            if (currentLookup(id) && record?.order_id !== id) idField.value = row.order_id;
+          }
+        },
+        onReplacementRejected: ({orderId,denied}) => {
+          if (!denied) return read(orderId);
+          clear();
+          attempts.clear();
         }
       });
       checkoutForm.elements.checkout.addEventListener("input",() => sandbox.reset());
@@ -247,11 +255,12 @@ export function mountGaonLifecycleFixture(host, role) {
     panel.querySelector("h4").focus();
   }
 
-  async function read(id) {
+  async function read(id, previousOrderId) {
     clear();
     const row = await rpc("read_gaon_saathi_sandbox_lifecycle", { p_order_id: id, p_workspace_role: workspace.role });
     if (!currentLookup(id)) return "";
-    if (row?.order_id !== id || !Array.isArray(row.actions) || row.actions.length > 1 ||
+    if (row?.order_id !== id || (previousOrderId && row.previous_order_id !== previousOrderId) ||
+        !Array.isArray(row.actions) || row.actions.length > 1 ||
         row.actions.some(name => !roleActions[workspace.role].includes(name))) {
       throw new Error("Invalid lifecycle response");
     }
