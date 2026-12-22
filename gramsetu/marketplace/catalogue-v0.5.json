@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 81,
-    "description_research_pending_count": 1113,
+    "source_backed_description_count": 106,
+    "description_research_pending_count": 1088,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 27,
+    "description_evidence_url_count": 52,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -7265,8 +7265,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "रतलामी सेव",
-      "description_hi": "“रतलामी सेव” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "रतलाम जिला प्रशासन रतलामी सेव का वर्णन बेसन, लौंग, काली मिर्च और अन्य मसालों से बने कुरकुरे तले नमकीन के रूप में करता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: gram flour, clove, pepper.",
+          "source_url": "https://ratlam.nic.in/en/culinary-delight/ratlami-sev/",
+          "source_title": "Ratlam government culinary guide — Ratlami Sev",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0002",
@@ -7294,8 +7303,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "कड़ाही वाला दूध",
-      "description_hi": "“कड़ाही वाला दूध” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "रतलाम जिला प्रशासन के अनुसार कड़ाही वाला दूध धीमी आँच पर गाढ़ा किया जाता है। दर्ज रूप में केसर मिलाया जाता है और ऊपर से सूखे मेवे डाले जा सकते हैं। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: saffron-infused milk is slow-cooked.",
+          "source_url": "https://ratlam.nic.in/en/culinary-delight/kadhai-milk/",
+          "source_title": "Ratlam government culinary guide — Kadhai Milk",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0003",
@@ -7323,8 +7341,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "रतलामी घेवर",
-      "description_hi": "“रतलामी घेवर” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "रतलाम के जिला स्रोत में घेवर को जालीदार बनावट वाली गोल मिठाई बताया गया है। पारंपरिक रूप में मैदा, घी और दूध के घोल को तलकर चाशनी में डुबोया जाता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: disc-shaped dessert, known for its honeycomb texture.",
+          "source_url": "https://ratlam.nic.in/en/culinary-delight/ghewar/",
+          "source_title": "Ratlam government culinary guide — Ghewar",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0004",
@@ -7352,8 +7379,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "रतलामी जलेबी",
-      "description_hi": "“रतलामी जलेबी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "रतलाम जिला प्रशासन कुरकुरी जलेबी को स्थानीय मिठाई के रूप में दर्ज करता है। इसे नाश्ते में पोहे के साथ भी खाया जाता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: breakfast item alongside poha.",
+          "source_url": "https://ratlam.nic.in/en/culinary-delight/jalebi/",
+          "source_title": "Ratlam government culinary guide — Jalebi",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0005",
@@ -7381,8 +7417,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गराडू चाट",
-      "description_hi": "“गराडू चाट” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "रतलाम में गराडू एक मौसमी चाट है। जिला प्रशासन के वर्णन में इसके छोटे कुरकुरे तले टुकड़े चाट मसाले, नींबू और हरे धनिए के साथ परोसे जाते हैं। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: then served with spicy chaat masala, lemon juice, and fresh coriander.",
+          "source_url": "https://ratlam.nic.in/en/culinary-delight/garadu/",
+          "source_title": "Ratlam government culinary guide — Garadu",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0006",
@@ -7410,8 +7455,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मालवा दाल बाफला",
-      "description_hi": "“मालवा दाल बाफला” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "रतलाम जिला प्रशासन दाल-बाफला में गेहूँ के आटे की गोलियों को उबालकर सेंकने का वर्णन करता है। दर्ज परोसने के रूप में मसालेदार अरहर दाल और घी शामिल हैं। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: wheat dough balls that are boiled and roasted.",
+          "source_url": "https://ratlam.nic.in/en/culinary-delight/dal-bafla/",
+          "source_title": "Ratlam government culinary guide — Dal Bafla",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0007",
@@ -7439,8 +7493,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "इंदौरी पोहा जलेबी",
-      "description_hi": "“इंदौरी पोहा जलेबी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "इंदौर जिला प्रशासन पोहा-जलेबी को स्थानीय नाश्ते की जोड़ी के रूप में दर्ज करता है। पोहा चपटे चावल से बनता है और जलेबी चाशनी वाली तली मिठाई है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: Poha is a light, tasty dish made from flattened rice.",
+          "source_url": "https://indore.nic.in/en/culinary-delight/poha-jalebi/",
+          "source_title": "Indore government culinary guide — Poha Jalebi",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0008",
@@ -7468,8 +7531,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "शाही शिकंजी",
-      "description_hi": "“शाही शिकंजी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "इंदौर जिला प्रशासन की शाही शिकंजी में गाढ़ा दूध, सूखे मेवे, केसर और मसाले बताए गए हैं। यह स्थानीय दूध-आधारित पेय है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: thick, creamy mixture of milk with dried fruits.",
+          "source_url": "https://indore.nic.in/en/culinary-delight/shahi-shikanji/",
+          "source_title": "Indore government culinary guide — Shahi Shikanji",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0009",
@@ -7497,8 +7569,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "खोपरा पैटीस",
-      "description_hi": "“खोपरा पैटीस” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "इंदौर के जिला स्रोत में खोपरा पैटीस को नारियल, जड़ी-बूटियों और सूखे मेवों की भरावन वाली कुरकुरी आलू टिक्की बताया गया है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: potato patties filled with a spicy, tangy and sweet coconut.",
+          "source_url": "https://indore.nic.in/en/culinary-delight/patties/",
+          "source_title": "Indore government culinary guide — Patties",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0010",
@@ -7526,8 +7607,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "भुट्टे का कीस",
-      "description_hi": "“भुट्टे का कीस” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "इंदौर जिला प्रशासन भुट्टे का कीस को कसे हुए मक्के, दूध और मसालों से बना स्थानीय नाश्ता बताता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: it is made from corn, milk, and some spices.",
+          "source_url": "https://indore.nic.in/en/culinary-delight/bhutte-ka-kees/",
+          "source_title": "Indore government culinary guide — Bhutte Ka Kees",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0011",
@@ -7555,8 +7645,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "इंदौरी दाल बाफला",
-      "description_hi": "“इंदौरी दाल बाफला” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "इंदौर जिला प्रशासन के वर्णन में दाल-बाफले का बाफला पहले उबाला और फिर सेंका जाता है। यह दाल-बाटी का एक स्थानीय रूप है, जिसे दाल और कई बार चटनी के साथ परोसा जाता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: boiled before baking.",
+          "source_url": "https://indore.nic.in/en/culinary-delight/dal-bafla/",
+          "source_title": "Indore government culinary guide — Dal Bafla",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0012",
@@ -7729,8 +7828,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "उज्जैन गुलाब जामुन",
-      "description_hi": "“उज्जैन गुलाब जामुन” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "उज्जैन जिला प्रशासन खोए के गुलाब जामुन को स्थानीय मिठाई बताता है। दर्ज रूप में खोए की छोटी गोलियाँ तलकर सुगंधित चाशनी में भिगोई जाती हैं। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: Milk solids (Khoya) are required.",
+          "source_url": "https://ujjain.nic.in/en/culinary-delight/gulab-jamun/",
+          "source_title": "Ujjain government culinary guide — Gulab Jamun",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0018",
@@ -8048,8 +8156,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "ग्वालियर मूंग दाल मंगोड़ा",
-      "description_hi": "“ग्वालियर मूंग दाल मंगोड़ा” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "ग्वालियर जिला प्रशासन मूंग दाल के मंगोड़े का वर्णन भीगी दाल पीसकर मसाले मिलाने और तलने से बने नाश्ते के रूप में करता है। इन्हें हरे धनिए की चटनी के साथ परोसा जा सकता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: frying it in oil and eating hot Mangoda with green coriander chutney.",
+          "source_url": "https://gwalior.nic.in/en/culinary-delight/moong-dal-mangoda/",
+          "source_title": "Gwalior government culinary guide — Moong Dal Mangoda",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0029",
@@ -8077,8 +8194,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "ग्वालियर बेड़मी पूरी",
-      "description_hi": "“ग्वालियर बेड़मी पूरी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "ग्वालियर के जिला स्रोत में बेड़मी पूरी को उड़द दाल, गेहूँ के आटे और मसालों वाली कुरकुरी तली पूरी बताया गया है। इसे अक्सर आलू की तरी के साथ परोसा जाता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: urad dal, wheat flour and spices.",
+          "source_url": "https://gwalior.nic.in/en/culinary-delight/bedmi-puri/",
+          "source_title": "Gwalior government culinary guide — Bedmi Puri",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0030",
@@ -8106,8 +8232,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "ग्वालियर बूंदी लड्डू",
-      "description_hi": "“ग्वालियर बूंदी लड्डू” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "ग्वालियर जिला प्रशासन बूंदी के लड्डू में बेसन, चीनी, इलायची और घी का उल्लेख करता है। यह मीठी बूंदी के लड्डू का स्थानीय कैटलॉग संदर्भ है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: gram flour, sugar, cardamom and ghee.",
+          "source_url": "https://gwalior.nic.in/en/culinary-delight/bundi-ke-laddu/",
+          "source_title": "Gwalior government culinary guide — Bundi Ke Laddu",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0031",
@@ -8135,8 +8270,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "ग्वालियर गजक",
-      "description_hi": "“ग्वालियर गजक” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "ग्वालियर जिला प्रशासन गजक को तिल और गुड़ से बनी सूखी मिठाई बताता है। स्रोत में तिल को चाशनी में मिलाकर पतली परतों में जमाने का वर्णन है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: sesame seeds (til) and jaggery.",
+          "source_url": "https://gwalior.nic.in/en/culinary-delight/gajak/",
+          "source_title": "Gwalior government culinary guide — Gajak",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0032",
@@ -8164,8 +8308,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "बुरहानपुर केले के चिप्स",
-      "description_hi": "“बुरहानपुर केले के चिप्स” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "बुरहानपुर जिला प्रशासन स्थानीय केले के चिप्स को पतला और कुरकुरा बताता है। स्रोत में लाल मिर्च, काली मिर्च और हल्दी-नमक के स्वादों का उल्लेख है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: thin and crunchy in size.",
+          "source_url": "https://burhanpur.nic.in/en/culinary-delight/banana-chips/",
+          "source_title": "Burhanpur government culinary guide — Banana Chips",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0033",
@@ -8193,8 +8346,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "बुरहानपुरी दाल चावल",
-      "description_hi": "“बुरहानपुरी दाल चावल” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "बुरहानपुर जिला प्रशासन के अनुसार बुरहानपुरी दाल-चावल में अरहर की दाल देग में दम पर पकाई जाती है। दर्ज रूप में चावल नारियल के दूध, इलायची और लौंग के साथ दम पर पकते हैं। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: rice is also dum cooked in a deg with coconut milk.",
+          "source_url": "https://burhanpur.nic.in/en/culinary-delight/burhanpuri-daal-chawal/",
+          "source_title": "Burhanpur government culinary guide — Burhanpuri Daal Chawal",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0034",
@@ -8222,8 +8384,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "बुरहानपुर दराबा",
-      "description_hi": "“बुरहानपुर दराबा” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "बुरहानपुर जिला प्रशासन दराबा को स्थानीय हलवा बताता है। स्रोत में सूजी वाला और सिंघाड़े के आटे वाला, दोनों रूप दर्ज हैं। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: a type of halwa and is prepared in two ways.",
+          "source_url": "https://burhanpur.nic.in/en/culinary-delight/daraba/",
+          "source_title": "Burhanpur government culinary guide — Daraba",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0035",
@@ -8251,8 +8422,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "बुरहानपुरी मावा जलेबी",
-      "description_hi": "“बुरहानपुरी मावा जलेबी” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "बुरहानपुर जिला प्रशासन मावा जलेबी को स्थानीय मिठाई के रूप में दर्ज करता है। इसके घोल में मावा शामिल होने का उल्लेख है। इसे दूध या रबड़ी के साथ भी परोसा जाता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: fermented with mawa.",
+          "source_url": "https://burhanpur.nic.in/en/culinary-delight/mawa-jalebi/",
+          "source_title": "Burhanpur government culinary guide — Mawa Jalebi",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0036",
@@ -8686,8 +8866,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "रीवा रसाज की कढ़ी",
-      "description_hi": "“रीवा रसाज की कढ़ी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "रीवा जिला प्रशासन रसाज की कढ़ी को बघेलखंड का पारंपरिक मुख्य व्यंजन बताता है और इसके संदर्भ में चने की दाल का उल्लेख करता है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: traditional dishes of Baghelkhand.",
+          "source_url": "https://rewa.nic.in/en/culinary-delight/rasaj-ki-kadhi/",
+          "source_title": "Rewa government culinary guide — Rasaj Ki Kadhi",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0051",
@@ -8715,8 +8904,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "रीवा इंद्रहार",
-      "description_hi": "“रीवा इंद्रहार” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "रीवा जिला प्रशासन इंद्रहार को दाल और कढ़ी के मेल वाला व्यंजन बताता है। कैटलॉग में यह उस स्थानीय व्यंजन का संदर्भ है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: combine the two of them and give you Indrahar.",
+          "source_url": "https://rewa.nic.in/en/culinary-delight/indrahar/",
+          "source_title": "Rewa government culinary guide — Indrahar",
+          "evidence_type": "OFFICIAL_DISTRICT_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0052",
@@ -9237,8 +9435,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मंडला कोदो कुटकी खीर",
-      "description_hi": "“मंडला कोदो कुटकी खीर” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "जबलपुर संभाग के सरकारी स्रोत में मंडला की कोदो-कुटकी खीर को कोदो और कुटकी के साथ दूध और चीनी से बनने वाला व्यंजन बताया गया है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: boiling milk and sugar being its basic ingredients.",
+          "source_url": "https://jabalpurdivisionmp.nic.in/en/culinary-delight/kodokutki-kheer-mandla/",
+          "source_title": "Jabalpur Division government culinary guide — Kodokutki Kheer Mandla",
+          "evidence_type": "OFFICIAL_DIVISION_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0070",
@@ -9295,8 +9502,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "छिंदवाड़ा खोये की जलेबी",
-      "description_hi": "“छिंदवाड़ा खोये की जलेबी” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "जबलपुर संभाग का सरकारी स्रोत छिंदवाड़ा की खोए की जलेबी को मावा जलेबी भी कहता है। यहां इसे रबड़ी के साथ परोसने का उल्लेख है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: also known as ‘Mawa ki Jalebi’.",
+          "source_url": "https://jabalpurdivisionmp.nic.in/en/culinary-delight/khoye-ki-jalebi-chhindwara/",
+          "source_title": "Jabalpur Division government culinary guide — Khoye Ki Jalebi Chhindwara",
+          "evidence_type": "OFFICIAL_DIVISION_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0072",
@@ -9324,8 +9540,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "डिंडोरी सिकिया खीर",
-      "description_hi": "“डिंडोरी सिकिया खीर” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "जबलपुर संभाग के सरकारी स्रोत में डिंडोरी के बैगा समुदाय द्वारा सिकिया नामक छोटे अनाज से खीर बनाने का उल्लेख है। यह प्रविष्टि उस व्यंजन परंपरा का संदर्भ है। यह पारंपरिक रूप का संदर्भ है। किसी खास विक्रेता की सामग्री, एलर्जी या उपलब्धता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "District tourism source describes the traditional dish as a culinary reference. Source passage: The Baiga tribals prepare rice and kheer out of it.",
+          "source_url": "https://jabalpurdivisionmp.nic.in/en/culinary-delight/sikya-kheer-dindori/",
+          "source_title": "Jabalpur Division government culinary guide — Sikya Kheer Dindori",
+          "evidence_type": "OFFICIAL_DIVISION_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "LOCAL-0073",

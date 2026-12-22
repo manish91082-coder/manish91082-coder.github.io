@@ -28,17 +28,52 @@ on:
       - ".github/workflows/gramsetu-marketplace-browser-e2e.yml"
       - ".github/workflows/gramsetu-marketplace-live-pages-e2e.yml"
   workflow_dispatch:
+    inputs:
+      city_preview_access:
+        description: "Read-only City Preview check with the approved GitHub Trusted Source"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
   actions: read
 
 concurrency:
-  group: gramsetu-marketplace-browser-qa-${{ github.ref }}
+  group: gramsetu-marketplace-browser-qa-${{ github.ref }}-${{ inputs.city_preview_access || 'regular' }}
   cancel-in-progress: true
 
 jobs:
+  city-preview-access:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      inputs.city_preview_access &&
+      github.repository == 'manish91082-coder/manish91082-coder.github.io' &&
+      github.ref == 'refs/heads/gramsetu-parallel-delivery-20261217'
+    name: Protected City Preview access
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: gramsetu/marketplace/e2e
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install browser dependencies
+        run: |
+          npm install --no-package-lock --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Verify exact isolated City Preview, guest catalogue and login gate
+        run: node city-preview-oidc-smoke.cjs
+
   browser-e2e:
+    if: github.event_name != 'workflow_dispatch' || !inputs.city_preview_access
     name: Chromium desktop + mobile acceptance
     runs-on: ubuntu-latest
     env:
