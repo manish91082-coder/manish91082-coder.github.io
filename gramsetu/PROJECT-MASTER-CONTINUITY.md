@@ -1,5 +1,11 @@
 ## GramSetu v2.2 execution ledger
 
+### Local speech, OCR and notification draft boundaries
+
+Exact source `c8dc10f` prevents slow catalogue loading from discarding the unsaved notification choice, Hindi preview and active control. An account or channel change still clears the draft. Integrated desktop and mobile Chromium passed 12 targeted scenarios, without any real notification delivery.
+
+On the same SHA, 24 focused browser tests exercised local speech, registration OCR and manual continuation, including the bundled OCR on synthetic documents across four roles. Two additional loopback probes blocked outbound networking and confirmed that unavailable local speech still permits typed search and missing local OCR keeps the editable form without an external fallback or write. The checked-in OCR artifacts matched all five documented hashes. The same SHA completed its full disposable restore and loopback Chromium rehearsal with 222 passing results. Actual device support, private models, an approved index and training governance remain open.
+
 ### Hosted acceptance endpoints
 
 The three exact historical deployment lookups on 22 December returned Vercel 404 for City tester `b45067c`, services `e80ab90` and shared receipt Preview `9f28a02`. Direct requests to the old City and services hostnames returned 410. Previous test results stay attached to those exact SHAs. Restore a candidate or verify an approved protected replacement before collecting new hosted evidence. The shared receipt replay reuses the two existing synthetic orders once the matching backend and scoped actors are available.
