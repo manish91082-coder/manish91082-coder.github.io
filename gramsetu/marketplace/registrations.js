@@ -1,6 +1,26 @@
+import { isBackendStagingEnabled, isHostedMarketplaceEnabled, areHostedGaonServicesEnabled, isHostedGaonEnabled, isCityPilotEnrolmentManaged, getStagingSession, signUpStaging, signInStaging, verifyEmailOtpStaging, signOutStaging, submitRegistrationStaging } from "./backend.js";
+import { createLocalHindiRecognition, localHindiRecognitionAPI } from "./local-hindi-speech.js";
 const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
 
+function isLocalDraftTestHarness() {
+  try {
+    var url = new URL(window.location.href);
+    var loopback = url.hostname === "127.0.0.1" || url.hostname === "localhost";
+    return loopback &&
+      url.pathname.startsWith("/gramsetu/marketplace/") &&
+      url.searchParams.get("gs_backend") === "staging" &&
+      !!window.__gsRegistrationDraftTestScope;
+  } catch (error) {
+    return false;
+  }
+}
+export function isRegistrationDraftMode() {
+  return !isHostedMarketplaceEnabled() && (isBackendStagingEnabled() || isLocalDraftTestHarness());
+}
+
 let MP_ADMIN_MASTER = null;
+let stagingSessionText = "Neon staging session जाँची जा रही है…";
+let sessionRefreshVersion = 0;
 
 export function setMpAdministrativeMaster(master) {
   MP_ADMIN_MASTER = master && master.schema_version === "gramsetu-mp-administrative-master/1.0" ? master : null;
@@ -300,6 +320,187 @@ function locationStep(kind, districts) {
     '<div class="gs-reg-full gs-reg-note">जिला और locality चयन से serviceability, territory allocation या उत्पाद की origin verification अपने आप प्रमाणित नहीं होती। इस UI preview में वास्तविक निजी पता न भरें।</div>';
 }
 
+let activeRegistrationAssist = null;
+
+function renderRegistrationAssist(fieldName, fieldLabel, applyLabel, maxLength) {
+  if (!isRegistrationDraftMode()) return "";
+  return '<div class="gs-reg-field" data-gs-reg-voice="' + fieldName + '">' +
+    '<small>केवल काल्पनिक ' + fieldLabel + ' दें। आवाज़ की पहचान इसी डिवाइस पर होगी।</small>' +
+    '<button type="button" class="gs-action" data-gs-voice-start>हिंदी में बोलें</button>' +
+    '<label>काल्पनिक ' + fieldLabel + ' वाली फोटो (JPG या PNG, 5 MB तक)' +
+    '<input type="file" accept="image/jpeg,image/png" data-gs-photo></label>' +
+    '<button type="button" class="gs-action" data-gs-photo-start>इस डिवाइस पर फोटो पढ़ें</button>' +
+    '<small role="status" data-gs-voice-status></small>' +
+    '<div class="gs-reg-field" data-gs-voice-review hidden>' +
+    '<label>टेक्स्ट जाँचें या सुधारें' +
+    '<textarea rows="2" maxlength="' + maxLength + '"></textarea></label>' +
+    (fieldName === "service_pincodes" ? '<small>हर PIN 6 अंकों में लिखें। एक से अधिक PIN हों तो कॉमा या नई लाइन से अलग करें।</small>' : "") +
+    '<button type="button" class="gs-action" data-gs-voice-apply>' + applyLabel + '</button>' +
+    '</div><button type="button" class="gs-action" data-gs-voice-cancel hidden>रद्द करें</button></div>';
+}
+
+export function renderProductSpecificationsAssist() {
+  return stagingDraftUserId()
+    ? renderRegistrationAssist("gs-producer-draft-specifications", "उत्पाद का विवरण", "विवरण में जोड़ें", 500)
+    : "";
+}
+
+function parseRegistrationServicePincodes(text) {
+  if (!text.trim()) return [];
+  const pins = text.trim().split(/\r?\n|,/).map(pin => pin.trim()
+    .replace(/[०-९]/g, digit => String(digit.charCodeAt(0) - 0x0966)));
+  return pins.every(pin => /^[1-9][0-9]{5}$/.test(pin)) ? pins : null;
+}
+
+function clearRegistrationAssist() {
+  document.querySelectorAll("[data-gs-photo]").forEach(picker => { picker.value = ""; });
+  const attempt = activeRegistrationAssist;
+  if (!attempt) return;
+  activeRegistrationAssist = null;
+  attempt.panel.querySelector("textarea").value = "";
+  attempt.panel.querySelector("[data-gs-voice-review]").hidden = true;
+  attempt.panel.querySelector("[data-gs-voice-start]").disabled = false;
+  attempt.panel.querySelector("[data-gs-photo-start]").disabled = false;
+  attempt.panel.querySelector("[data-gs-photo]").value = "";
+  attempt.panel.querySelector("[data-gs-photo]").disabled = false;
+  attempt.panel.querySelector("[data-gs-voice-cancel]").hidden = true;
+  attempt.panel.querySelector("[data-gs-voice-status]").textContent = "";
+  if (attempt.recognizer) attempt.recognizer.abort();
+  attempt.controller?.abort();
+}
+
+function registrationAssistIsCurrent(attempt) {
+  const step = attempt.panel.closest("[data-gs-reg-step-panel]");
+  return activeRegistrationAssist === attempt && attempt.panel.isConnected &&
+    attempt.owner === stagingDraftUserId() && (step ? !step.hidden
+      : !!attempt.panel.closest('[data-testid="producer-shared-draft-editor"]'));
+}
+
+async function startRegistrationVoice(panel) {
+  clearRegistrationAssist();
+  const status = panel.querySelector("[data-gs-voice-status]");
+  const owner = stagingDraftUserId();
+  if (!owner) {
+    status.textContent = "पहले staging test खाते में साइन इन करें।";
+    return;
+  }
+  const Speech = localHindiRecognitionAPI();
+  if (!Speech) {
+    status.textContent = "इस ब्राउज़र में स्थानीय हिंदी पहचान उपलब्ध नहीं है। फ़ील्ड में खुद टाइप करें।";
+    return;
+  }
+
+  const attempt = {panel, owner, recognizer: null};
+  activeRegistrationAssist = attempt;
+  const start = panel.querySelector("[data-gs-voice-start]");
+  const cancel = panel.querySelector("[data-gs-voice-cancel]");
+  start.disabled = true;
+  panel.querySelector("[data-gs-photo-start]").disabled = true;
+  panel.querySelector("[data-gs-photo]").disabled = true;
+  cancel.hidden = false;
+  status.textContent = "डिवाइस पर हिंदी पहचान जाँच रहे हैं…";
+  try {
+    const recognizer = await createLocalHindiRecognition(Speech);
+    if (!registrationAssistIsCurrent(attempt)) return;
+    if (!recognizer) {
+      clearRegistrationAssist();
+      status.textContent = "हिंदी भाषा पैक इस डिवाइस पर तैयार नहीं है। फ़ील्ड में खुद टाइप करें।";
+      return;
+    }
+    attempt.recognizer = recognizer;
+    recognizer.onresult = event => {
+      if (!registrationAssistIsCurrent(attempt)) return;
+      const transcript = event.results[event.resultIndex][0].transcript.trim();
+      if (!transcript) return;
+      const review = panel.querySelector("textarea");
+      review.value = panel.dataset.gsRegVoice === "service_pincodes" ? transcript : transcript.slice(0, review.maxLength);
+      panel.querySelector("[data-gs-voice-review]").hidden = false;
+      status.textContent = "जोड़ने से पहले टेक्स्ट जाँचें।";
+    };
+    recognizer.onerror = () => {
+      if (!registrationAssistIsCurrent(attempt)) return;
+      attempt.recognizer = null;
+      clearRegistrationAssist();
+      status.textContent = "आवाज़ पहचानी नहीं गई। फिर कोशिश करें या फ़ील्ड में खुद टाइप करें।";
+    };
+    recognizer.onend = () => {
+      if (!registrationAssistIsCurrent(attempt)) return;
+      attempt.recognizer = null;
+      start.disabled = false;
+      panel.querySelector("[data-gs-photo-start]").disabled = false;
+      panel.querySelector("[data-gs-photo]").disabled = false;
+      if (panel.querySelector("[data-gs-voice-review]").hidden) {
+        status.textContent = "कोई टेक्स्ट नहीं मिला। फिर कोशिश करें या फ़ील्ड में खुद टाइप करें।";
+        cancel.hidden = true;
+        activeRegistrationAssist = null;
+      }
+    };
+    status.textContent = "अब बोलें।";
+    recognizer.start();
+  } catch (error) {
+    if (!registrationAssistIsCurrent(attempt)) return;
+    clearRegistrationAssist();
+    status.textContent = "आवाज़ की सुविधा चालू नहीं हुई। फ़ील्ड में खुद टाइप करें।";
+  }
+}
+
+async function startRegistrationPhoto(panel) {
+  const picker = panel.querySelector("[data-gs-photo]");
+  const file = picker.files[0];
+  const status = panel.querySelector("[data-gs-voice-status]");
+  clearRegistrationAssist();
+  const owner = stagingDraftUserId();
+  if (!owner) {
+    picker.value = "";
+    status.textContent = "पहले staging test खाते में साइन इन करें।";
+    return;
+  }
+  if (!file) {
+    status.textContent = "पहले JPG या PNG फोटो चुनें।";
+    return;
+  }
+  if (!["image/jpeg", "image/png"].includes(file.type) || !file.size || file.size > 5 * 1024 * 1024) {
+    picker.value = "";
+    status.textContent = "JPG या PNG फोटो चुनें जिसका आकार 5 MB तक हो।";
+    return;
+  }
+
+  const controller = new AbortController();
+  const attempt = {panel, owner, controller};
+  activeRegistrationAssist = attempt;
+  picker.value = "";
+  picker.disabled = true;
+  panel.querySelector("[data-gs-photo-start]").disabled = true;
+  panel.querySelector("[data-gs-voice-start]").disabled = true;
+  panel.querySelector("[data-gs-voice-cancel]").hidden = false;
+  status.textContent = "फोटो का टेक्स्ट डिवाइस पर पढ़ रहे हैं…";
+  const timeout = window.setTimeout(() => controller.abort(), 45000);
+  try {
+    const {readProducerPhoto} = await import("./registration-ocr.js");
+    controller.signal.throwIfAborted();
+    const text = await readProducerPhoto(file, controller.signal);
+    if (!registrationAssistIsCurrent(attempt)) return;
+    if (!text) {
+      clearRegistrationAssist();
+      status.textContent = "कोई टेक्स्ट नहीं मिला। साफ फोटो लें या फ़ील्ड में खुद टाइप करें।";
+      return;
+    }
+    const review = panel.querySelector("textarea");
+    review.value = panel.dataset.gsRegVoice === "service_pincodes" ? text : text.slice(0, review.maxLength);
+    panel.querySelector("[data-gs-voice-review]").hidden = false;
+    status.textContent = "जोड़ने से पहले फोटो से मिला टेक्स्ट जाँचें।";
+  } catch (error) {
+    if (!registrationAssistIsCurrent(attempt)) return;
+    clearRegistrationAssist();
+    status.textContent = "फोटो पढ़ी नहीं जा सकी। दूसरी फोटो लें या फ़ील्ड में खुद टाइप करें।";
+  } finally {
+    window.clearTimeout(timeout);
+    if (registrationAssistIsCurrent(attempt)) {
+      panel.querySelector("[data-gs-voice-start]").disabled = false;
+    }
+  }
+}
+
 function operatingStep(kind, districts) {
   if (kind === "producer") {
     return field("उत्पादक का प्रकार", "producer_type", "select", PRODUCER_TYPES, "", true) +
@@ -310,6 +511,7 @@ function operatingStep(kind, districts) {
       ], true, "अपने वास्तविक उत्पाद वर्ग चुनें।") +
       choiceGroup("आप कौन-से काम वास्तव में करते हैं?", "activity_types", ACTIVITIES, true, "जो काम खुद नहीं करते, उसे न चुनें।") +
       field("उत्पाद / फसल / कारीगरी के उदाहरण", "product_examples", "textarea", null, "एक या अधिक उत्पाद के नाम और प्रकार", true, 'maxlength="1400"') +
+      renderRegistrationAssist("product_examples", "उत्पाद उदाहरण", "उदाहरण में जोड़ें", 1400) +
       field("मुख्य उत्पादों का विस्तृत विवरण", "primary_products", "textarea", null, "किस्म, सामग्री, पैक size और मुख्य विशेषता; कोई अप्रमाणित दावा नहीं", true, 'maxlength="1800"') +
       field("उत्पादन प्रक्रिया का सार", "production_summary", "textarea", null, "कैसे उगाते / बनाते / प्रोसेस / पैक करते हैं?", true, 'maxlength="1800"') +
       field("उत्पाद तस्वीर / content अधिकार स्थिति", "photo_rights", "select", [["OWNED","मेरी / हमारी बनाई तस्वीर"],["LICENSED","लिखित अनुमति / licence है"],["NEED_PERMISSION","अनुमति लेना बाकी है"],["NOT_READY","तस्वीर अभी तैयार नहीं"]], "", true) +
@@ -345,7 +547,8 @@ function operatingStep(kind, districts) {
       field("GST स्थिति", "gst_status", "select", [["REGISTERED","GST पंजीकृत"],["NOT_REGISTERED","GST पंजीकरण नहीं"],["EXEMPT_OR_NOT_APPLICABLE","छूट / लागू नहीं; जाँच बाकी"],["UNSURE","समझने में सहायता चाहिए"]], "", true) +
       field("Food business / FSSAI स्थिति", "fssai_status", "select", [["LICENSED","लाइसेंस उपलब्ध"],["APPLIED","आवेदन किया है"],["NOT_APPLICABLE","लागू नहीं"],["UNSURE","लागू होने की जाँच बाकी"]], "", true) +
       field("दुकान / Pickup का सामान्य समय", "pickup_hours", "text", null, "जैसे: सोमवार-शनिवार, 10 से 6", false) +
-      field("वर्तमान पैकिंग / स्टॉक व्यवस्था", "seller_capacity_summary", "textarea", null, "भंडारण, पैकिंग, कितने SKU सँभाल सकते हैं", false, 'maxlength="1000"');
+      field("वर्तमान पैकिंग / स्टॉक व्यवस्था", "seller_capacity_summary", "textarea", null, "भंडारण, पैकिंग, कितने SKU सँभाल सकते हैं", false, 'maxlength="1000"') +
+      renderRegistrationAssist("seller_capacity_summary", "पैकिंग और स्टॉक का विवरण", "विवरण में जोड़ें", 1000);
   }
   if (kind === "partner") {
     return field("पार्टनर की सेवा श्रेणी", "partner_type", "select", PARTNER_TYPES, "", true) +
@@ -359,6 +562,7 @@ function operatingStep(kind, districts) {
       field("परिसर का क्षेत्रफल (वर्ग फुट)", "premises_area_sqft", "number", null, "जैसे 500", false, 'min="0" max="10000000" step="1"') +
       choiceGroup("कौन-से वाहन / परिवहन विकल्प उपलब्ध हैं?", "vehicle_types", [["NONE","वाहन की आवश्यकता नहीं"],["BICYCLE","साइकिल"],["TWO_WHEELER","दो पहिया"],["E_RICKSHAW","ई-रिक्शा"],["THREE_WHEELER","लोडिंग ऑटो"],["CAR","कार"],["VAN","वैन"],["LIGHT_COMMERCIAL","हल्का मालवाहक"],["TRUCK","ट्रक"]], true, "एक से अधिक वाहन प्रकार चुनें। बिना वाहन सेवा के लिए केवल पहला विकल्प चुनें।") +
       field("वाहन / टीम / उपकरण की क्षमता", "capacity_notes", "textarea", null, "उदाहरण: वाहन की संख्या, स्टाफ, पैकिंग क्षेत्र, handling उपकरण", true, 'maxlength="1400"') +
+      renderRegistrationAssist("capacity_notes", "वाहन, टीम और उपकरण का विवरण", "विवरण में जोड़ें", 1400) +
       field("टीम में काम करने वाले लोगों की संख्या", "team_size", "number", null, "जैसे 2", false, 'min="0" max="10000" step="1"') +
       field("प्रतिदिन सेवा क्षमता", "daily_capacity", "number", null, "जैसे 30 parcel / collection", false, 'min="0" max="1000000" step="1"') +
       field("Cold-chain / तापमान नियंत्रण", "cold_chain", "select", [["YES","हाँ, प्रमाण / उपकरण उपलब्ध"],["NO","नहीं"],["PLANNED","योजना में"],["NOT_APPLICABLE","लागू नहीं"]], "", true) +
@@ -371,6 +575,7 @@ function operatingStep(kind, districts) {
       field("उपलब्ध वाहनों की संख्या", "vehicle_count", "number", null, "जैसे 1", true, 'min="1" max="10000" step="1"') +
       districtChoiceGroup("कौन-कौन से जिले cover करेंगे?", "service_districts", districts, true, "एक या अधिक जिले चुनें।") +
       field("Service PIN Code (वैकल्पिक)", "service_pincodes", "textarea", null, "एक या अधिक PIN code", false, 'maxlength="1200"') +
+      renderRegistrationAssist("service_pincodes", "सेवा PIN", "PIN ड्राफ़्ट में जोड़ें", 1200) +
       field("एक तरफ अधिकतम सेवा दूरी (किमी)", "max_route_km", "number", null, "जैसे 15", true, 'min="1" max="1000" step="1"') +
       field("प्रतिदिन सम्भाली जा सकने वाली डिलीवरी", "daily_deliveries", "number", null, "जैसे 25", true, 'min="1" max="100000" step="1"') +
       field("प्रतिदिन उपलब्ध काम के घंटे", "shift_hours", "number", null, "जैसे 8", true, 'min="1" max="24" step="1"') +
@@ -401,25 +606,41 @@ function operatingStep(kind, districts) {
     field("काम के सामान्य समय", "operating_hours", "text", null, "जैसे सोमवार-शनिवार, 9 से 6", false) +
     field("प्रस्तावित शुरुआत की समय-सीमा", "proposed_start_window", "select", [["IMMEDIATE_AFTER_APPROVAL","जाँच और स्वीकृति के बाद"],["WITHIN_30_DAYS","30 दिन के भीतर"],["WITHIN_90_DAYS","90 दिन के भीतर"],["EXPLORATORY","अभी केवल जानकारी / रुचि"]], "", true) +
     field("स्थानीय टीम, परिसर और अनुभव का सार", "capacity_notes", "textarea", null, "स्थानीय नेटवर्क, सुविधा, टीम और संचालन योजना", true, 'maxlength="1800"') +
+    renderRegistrationAssist("capacity_notes", "स्थानीय टीम, परिसर और अनुभव का विवरण", "विवरण में जोड़ें", 1800) +
     '<div class="gs-reg-full gs-reg-note">कोई Franchise fee, deposit, royalty, guaranteed income, ROI या territory exclusivity यहाँ घोषित नहीं की गई है। ये शर्तें unit economics, owner approval और कानूनी agreement के बाद ही तय होंगी। प्रस्तावित क्षेत्र अभी केवल preference है, territory allocation नहीं।</div>';
 }
 
 function documentStep(config) {
-  return '<div class="gs-reg-full gs-reg-note"><b>अभी कोई file upload नहीं होगा।</b> यह सूची केवल बताती है कि आगे सुरक्षित verification में कौन-सा प्रमाण माँगा जा सकता है। Aadhaar, PAN नंबर, बैंक नंबर या दस्तावेज़ यहाँ न लिखें।</div>' +
-    choiceGroup("कौन-से प्रमाण आगे उपलब्ध करा सकेंगे?", "documents_available", config.documents, false, "लागू न होने वाले दस्तावेज़ न चुनें। कोई file इस demo में जमा नहीं होती।") +
+  var stagingMode = isBackendStagingEnabled();
+  var note = stagingMode
+    ? '<div class="gs-reg-full gs-reg-note"><b>Staging में कोई file upload नहीं होगी।</b> केवल काल्पनिक test data दें। Aadhaar, PAN, बैंक नंबर, असली निजी पता या दस्तावेज़ यहाँ न लिखें।</div>'
+    : '<div class="gs-reg-full gs-reg-note"><b>अभी कोई file upload नहीं होगा।</b> यह सूची केवल बताती है कि आगे सुरक्षित verification में कौन-सा प्रमाण माँगा जा सकता है। Aadhaar, PAN नंबर, बैंक नंबर या दस्तावेज़ यहाँ न लिखें।</div>';
+  return note +
+    choiceGroup("कौन-से प्रमाण आगे उपलब्ध करा सकेंगे?", "documents_available", config.documents, false, stagingMode ? "केवल test विकल्प; कोई file upload नहीं।" : "लागू न होने वाले दस्तावेज़ न चुनें। कोई file इस demo में जमा नहीं होती।") +
     field("जो प्रमाण अभी उपलब्ध नहीं हैं, उनकी स्थिति", "documents_pending_notes", "textarea", null, "वैकल्पिक: कौन-सा प्रमाण बाद में जुटाना होगा", false, 'maxlength="900"') +
     field("क्या किसी लाइसेंस / अनुमति की लागू होने की स्थिति स्पष्ट करनी है?", "compliance_questions", "textarea", null, "लागू हो तो प्रश्न लिखें; actual license number न लिखें", false, 'maxlength="900"');
 }
 
 function reviewStep() {
-  return '<div class="gs-reg-full gs-reg-note"><b>आवेदन जमा करने से पहले जाँचें।</b> यह केवल local preview है; कोई वास्तविक registration request, account, territory assignment या seller approval नहीं बनेगा।</div>' +
+  var stagingMode = isBackendStagingEnabled();
+  var intro = stagingMode
+    ? '<div class="gs-reg-full gs-reg-note"><b>Neon development branch में test intake जमा होगा।</b> ऊपर staging account में sign in होना जरूरी है। केवल काल्पनिक जानकारी भेजें। इससे कोई verified organisation, seller listing, territory, public profile या order नहीं बनेगा।</div>'
+    : '<div class="gs-reg-full gs-reg-note"><b>आवेदन जमा करने से पहले जाँचें।</b> यह केवल local preview है; कोई वास्तविक registration request, account, territory assignment या seller approval नहीं बनेगा।</div>';
+  var notice = stagingMode ? "GRAMSETU-REGISTRATION-PRIVACY-1.0" : "GRAMSETU-REGISTRATION-DEMO-1.1";
+  var processingText = stagingMode
+    ? "मैं सहमति देता/देती हूँ कि यह काल्पनिक test application और चुने गए form fields isolated GramSetu Neon development database में test के लिए store हों। कोई file upload नहीं होगी। *"
+    : "मैं समझता/समझती हूँ कि भविष्य में वास्तविक आवेदन के लिए अलग privacy notice पढ़कर, उद्देश्य और retention समझकर सहमति देनी होगी। यह demo consent वास्तविक data processing शुरू नहीं करता। *";
+  var accuracyText = stagingMode
+    ? "मैं पुष्टि करता/करती हूँ कि मैंने केवल काल्पनिक test जानकारी दी है और कोई वास्तविक पहचान या वित्तीय दस्तावेज़ नहीं जोड़ा। *"
+    : "मैं पुष्टि करता/करती हूँ कि demo preview में दर्ज जानकारी काल्पनिक है और भविष्य के वास्तविक आवेदन में सही जानकारी देने की जिम्मेदारी मेरी होगी। *";
+  return intro +
     '<div class="gs-reg-review" data-gs-reg-review aria-live="polite"><strong>Preview अभी तैयार नहीं है</strong><p>पिछले चरणों की जानकारी भरकर आगे आएँ।</p></div>' +
-    '<label class="gs-reg-consent"><input type="checkbox" name="consent_application_processing" value="GRANTED" required><span>मैं समझता/समझती हूँ कि भविष्य में वास्तविक आवेदन के लिए अलग privacy notice पढ़कर, उद्देश्य और retention समझकर सहमति देनी होगी। यह demo consent वास्तविक data processing शुरू नहीं करता। *</span></label>' +
-    '<label class="gs-reg-consent"><input type="checkbox" name="consent_accuracy_declaration" value="GRANTED" required><span>मैं पुष्टि करता/करती हूँ कि demo preview में दर्ज जानकारी काल्पनिक है और भविष्य के वास्तविक आवेदन में सही जानकारी देने की जिम्मेदारी मेरी होगी। *</span></label>' +
+    '<label class="gs-reg-consent"><input type="checkbox" name="consent_application_processing" value="GRANTED" required><span>' + processingText + '</span></label>' +
+    '<label class="gs-reg-consent"><input type="checkbox" name="consent_accuracy_declaration" value="GRANTED" required><span>' + accuracyText + '</span></label>' +
     '<label class="gs-reg-consent"><input type="checkbox" name="consent_approval_boundary" value="ACKNOWLEDGED" required><span>मैं समझता/समझती हूँ कि आवेदन करने से seller verification, origin approval, franchise territory, partner approval या delivery assignment अपने आप स्वीकृत नहीं होता। *</span></label>' +
     '<label class="gs-reg-consent optional"><input type="checkbox" name="consent_contact_followup" value="GRANTED"><span>आवेदन चालू होने पर मैं स्थिति संबंधी संपर्क / सूचना प्राप्त करना चाहूँगा/चाहूँगी। यह वैकल्पिक है।</span></label>' +
     '<label class="gs-reg-consent optional"><input type="checkbox" name="consent_public_profile" value="GRANTED"><span>भविष्य में स्वीकृत सार्वजनिक प्रोफ़ाइल दिखाने का विकल्प अलग से प्राप्त करना चाहूँगा/चाहूँगी। अभी कोई public profile प्रकाशित नहीं होगी।</span></label>' +
-    '<input type="hidden" name="notice_version" value="GRAMSETU-REGISTRATION-DEMO-1.1">';
+    '<input type="hidden" name="notice_version" value="' + notice + '">';
 }
 
 function buildStepFields(kind, districts) {
@@ -433,23 +654,70 @@ function buildStepFields(kind, districts) {
   ];
 }
 
+function renderStagingAccountPanel(hostedTest) {
+  const managedEnrolment = isCityPilotEnrolmentManaged();
+  const notice = managedEnrolment
+    ? '<b>सेतु मार्केट परीक्षण खाता</b><p>सामान देखने के लिए साइन इन की ज़रूरत नहीं। ऑर्डर जाँचने के लिए पहले से जारी परीक्षण खाते से साइन इन करें। असली पहचान, दस्तावेज़ या भुगतान जानकारी दर्ज न करें।</p>'
+    : hostedTest
+    ? '<b>सेतु मार्केट परीक्षण खाता</b><p>इस Preview में काल्पनिक नाम और ईमेल से खाता बनाएँ। असली पहचान, निजी दस्तावेज़ या भुगतान जानकारी दर्ज न करें।</p>'
+    : '<b>NEON DEV BACKEND · STAGING ONLY</b><p>केवल काल्पनिक test data इस्तेमाल करें। वास्तविक फोन, पता, Aadhaar, PAN, बैंक विवरण या कोई दस्तावेज़ जमा न करें। यह production या public registration नहीं है।</p>';
+  const otp = hostedTest ? '' : '<form data-gs-staging-verify><b>Email OTP सत्यापन</b><label>ईमेल<input name="email" type="email" required></label><label>OTP<input name="token" inputmode="numeric" autocomplete="one-time-code" required maxlength="12"></label><button type="submit" class="gs-action">OTP verify करें</button></form>';
+  const signup = managedEnrolment ? '' : '<form data-gs-staging-signup><b>नया test account</b><label>नाम<input name="name" required maxlength="120"></label><label>ईमेल<input name="email" type="email" required></label><label>पासवर्ड<input name="password" type="password" required minlength="10"></label><button type="submit" class="gs-action primary">Test account बनाएँ</button></form>';
+  let journeyLinks = '';
+  if (isHostedGaonEnabled()) {
+    journeyLinks = '<nav aria-label="परीक्षण के रास्ते">' +
+      '<a class="gs-action" href="#/workspace/customer/support">मेरा सामान अनुरोध</a> ' +
+      '<a class="gs-action" href="#/workspace/customer/orders">मेरे ऑर्डर</a> ' +
+      '<a class="gs-action" href="#/workspace/partner/tasks">केंद्र के अनुरोध</a> ' +
+      '<a class="gs-action" href="#/workspace/seller/orders">विक्रेता के ऑर्डर</a> ' +
+      '<a class="gs-action" href="#/workspace/partner/deliveries">केंद्र पर पिकअप</a>' +
+      (areHostedGaonServicesEnabled() ? ' <a class="gs-action" href="#/workspace/ops/orders">सेवा सहायता</a>' : '') +
+      '</nav>';
+  } else if (hostedTest) {
+    journeyLinks = '<nav aria-label="परीक्षण के रास्ते">' +
+      '<a class="gs-action" href="#/workspace/customer/cart">मेरा थैला</a> ' +
+      '<a class="gs-action" href="#/apply/seller">विक्रेता आवेदन</a> ' +
+      '<a class="gs-action" href="#/apply/franchise">शहर फ़्रेंचाइज़ आवेदन</a> ' +
+      '<a class="gs-action" href="#/apply/distributor">वितरक आवेदन</a></nav>';
+  }
+  return '<section class="gs-staging-backend-panel" data-gs-staging-panel><div class="gs-staging-heading"><div>' + notice + '</div><span>DEVELOPMENT BRANCH</span></div>' +
+    '<div class="gs-staging-auth-grid">' + signup +
+    '<form data-gs-staging-login><b>Test account login</b><label>ईमेल<input name="email" type="email" required></label><label>पासवर्ड<input name="password" type="password" required></label><button type="submit" class="gs-action primary">Login</button></form>' + otp + '</div>' +
+    '<div class="gs-staging-session-row"><span data-gs-staging-session role="status" aria-live="polite">' + esc(stagingSessionText) + '</span><button type="button" class="gs-action" data-gs-staging-signout>Sign out</button></div><div class="gs-staging-message" data-gs-staging-message role="status" aria-live="polite"></div>' + journeyLinks + '</section>';
+}
+
 export function renderRegistrationWizard(kind, districts, mode, productContext) {
+  const hostedTest = isHostedMarketplaceEnabled();
+  if (hostedTest && kind === "producer" && mode === "public") return renderStagingAccountPanel(true);
+  if (hostedTest && ["producer","seller","franchise","distributor"].includes(kind)) return "";
   var config = CONFIG[kind] || CONFIG.producer;
   var id = "gs-registration-" + kind;
+  var stagingMode = !hostedTest && isBackendStagingEnabled();
   var productContextMarkup = productContext && productContext.id
     ? '<section class="gs-reg-product-context" data-gs-product-context><div><p class="gs-kicker">SELECTED CATALOGUE REFERENCE</p><h3>' + esc(productContext.name) + '</h3><p><b>' + esc(productContext.id) + '</b> · ' + esc(productContext.division || "विभाग दर्ज नहीं") + ' · ' + esc(productContext.locality || "स्थान दर्ज नहीं") + '</p></div><div><span class="gs-reg-demo-tag">REFERENCE ONLY</span><p class="gs-reg-note">यह केवल चुना हुआ catalogue संदर्भ है। इससे आपका ownership, production, seller authority, origin, verification या listing सिद्ध नहीं होता। आवेदन में केवल वही जानकारी दें जो आपकी वास्तविक भूमिका और प्रमाणों से मेल खाती हो।</p><a class="gs-action" href="#/product/' + encodeURIComponent(productContext.id) + '">उत्पाद संदर्भ फिर देखें ↗</a></div></section>'
     : "";
+  var stagingPanel = stagingMode ? renderStagingAccountPanel(false) : "";
+  var stagingDraftTools = (stagingMode || isLocalDraftTestHarness())
+    ? '<section class="gs-staging-test-tools" data-gs-staging-test-tools><div class="gs-staging-test-tools-copy"><b>' + (stagingMode ? 'TEST DATA TOOLKIT · केवल STAGING' : 'LOCAL DRAFT TEST HARNESS') + '</b><small>' + (stagingMode ? 'काल्पनिक जानकारी भरें। यह कोई आवेदन जमा नहीं करता; consent आपको स्वयं देना होगा।' : 'Playwright local draft QA only. Neon Auth, RPC और server writes disabled हैं।') + '</small></div><div class="gs-staging-test-tools-actions"><button type="button" class="gs-action" data-gs-demo-fill-step>इस चरण में Demo भरें</button><button type="button" class="gs-action primary" data-gs-demo-fill-all>सभी 5 चरण Auto-fill</button><button type="button" class="gs-action" data-gs-draft-clear>Draft साफ़ करें</button></div><small class="gs-staging-draft-status" data-gs-draft-status role="status" aria-live="polite">इस browser में draft changes अपने-आप save होंगे। Password, OTP, email, phone, address और consent save नहीं होंगे।</small></section>'
+    : "";
+  var stagingFootnote = stagingMode
+    ? "यह isolated development backend है। केवल काल्पनिक जानकारी भेजें। Private document upload, KYC, public profile, organisation approval, listing, orders और payments बंद हैं।"
+    : (isLocalDraftTestHarness()
+      ? "यह Playwright local browser-only draft test है। Neon Auth, RPC, database और server submission पूरी तरह disabled हैं।"
+      : "यह पंजीकरण इंटरफ़ेस अभी frontend demo है। कोई जानकारी server, GitHub, Neon या किसी अन्य database में नहीं भेजी जाती। वास्तविक registration चालू होने से पहले login, private storage, purpose-specific consent, server validation और access-control policies लागू होंगी।");
   return '<div class="gs-reg-wizard-wrap" data-gs-registration-wrap="' + esc(kind) + '">' +
-    '<div class="gs-reg-topline"><div><p class="gs-kicker">REGISTRATION / ' + esc(config.code) + '</p><h2>' + esc(config.title) + '</h2><p>' + esc(config.subtitle) + '</p></div><span class="gs-reg-demo-tag">केवल सुरक्षित UI preview</span></div>' +
+    '<div class="gs-reg-topline"><div><p class="gs-kicker">REGISTRATION / ' + esc(config.code) + '</p><h2>' + esc(config.title) + '</h2><p>' + esc(config.subtitle) + '</p></div><span class="gs-reg-demo-tag">' + (stagingMode ? "NEON DEV STAGING" : (isLocalDraftTestHarness() ? "LOCAL DRAFT QA ONLY" : "केवल सुरक्षित UI preview")) + '</span></div>' +
+    stagingPanel +
+    stagingDraftTools +
     productContextMarkup +
     '<div class="gs-reg-steps" aria-label="Registration progress">' + config.steps.map(function (label, i) { return '<div class="gs-reg-step-indicator' + (i === 0 ? ' active' : '') + '" data-gs-reg-step-indicator="' + (i + 1) + '"><span>' + (i + 1) + '</span><small>' + esc(label) + '</small></div>'; }).join("") + '</div>' +
     '<div class="gs-reg-progress"><span data-gs-reg-progress style="width:20%"></span></div>' +
-    '<form class="gs-reg-form" id="' + id + '" data-gs-registration="' + esc(kind) + '" data-current-step="1" data-mode="' + esc(mode || "public") + '" novalidate>' +
+    '<form class="gs-reg-form" id="' + id + '" data-gs-registration="' + esc(kind) + '" data-current-step="1" data-mode="' + esc(mode || "public") + '" data-reference-product-id="' + esc(productContext && productContext.id || "") + '" novalidate>' +
     buildStepFields(kind, districts).join("") +
     '<div class="gs-reg-actions"><button type="button" class="gs-action" data-gs-reg-prev disabled>← पिछला</button><span class="gs-reg-step-count" data-gs-reg-step-count>चरण 1 / 5</span><button type="button" class="gs-action primary" data-gs-reg-next>आगे बढ़ें →</button><button type="submit" class="gs-action primary" data-gs-reg-submit hidden>Demo आवेदन preview तैयार करें</button></div>' +
     '<div class="gs-reg-result" data-gs-reg-result hidden aria-live="polite"></div>' +
     '</form>' +
-    '<div class="gs-reg-footnote">यह पंजीकरण इंटरफ़ेस अभी frontend demo है। कोई जानकारी server, GitHub, Neon या किसी अन्य database में नहीं भेजी जाती। वास्तविक registration चालू होने से पहले login, private storage, purpose-specific consent, server validation और access-control policies लागू होंगी।</div>' +
+    '<div class="gs-reg-footnote">' + esc(stagingFootnote) + '</div>' +
     '</div>';
 }
 
@@ -518,9 +786,11 @@ function validateStep(form, step) {
   return !panel.querySelector(".gs-reg-choice-group.invalid");
 }
 
-function showStep(form, step) {
+function showStep(form, step, options) {
+  options = options || {};
   var max = form.querySelectorAll("[data-gs-reg-step-panel]").length;
   var current = Math.max(1, Math.min(max, step));
+  if (form.getAttribute("data-current-step") !== String(current)) clearRegistrationAssist();
   form.setAttribute("data-current-step", String(current));
   form.querySelectorAll("[data-gs-reg-step-panel]").forEach(function (panel) {
     panel.hidden = Number(panel.getAttribute("data-gs-reg-step-panel")) !== current;
@@ -542,25 +812,27 @@ function showStep(form, step) {
     if (idx === current) item.setAttribute("aria-current", "step");
     else item.removeAttribute("aria-current");
   });
-  var heading = form.querySelector('[data-gs-reg-step-panel="' + current + '"] h3');
-  if (heading) {
-    heading.setAttribute("tabindex", "-1");
-    heading.focus({ preventScroll: true });
-  }
-  var mobile = window.matchMedia && window.matchMedia("(max-width: 600px)").matches;
-  var stickyHeader = document.querySelector(".site-header");
-  var stickyHeight = stickyHeader ? stickyHeader.getBoundingClientRect().height : 0;
-  var activeAction = current === max ? submit : next;
-  if (activeAction) {
-    activeAction.scrollIntoView({ behavior: mobile ? "auto" : "smooth", block: "center", inline: "nearest" });
-    var actionRect = activeAction.getBoundingClientRect();
-    var safeTop = stickyHeight + 14;
-    if (actionRect.top < safeTop) {
-      window.scrollBy({ top: actionRect.top - safeTop, behavior: "auto" });
+  if (!options.restore) {
+    var heading = form.querySelector('[data-gs-reg-step-panel="' + current + '"] h3');
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: true });
     }
-  } else {
-    var scrollTarget = form.closest(".gs-reg-wizard-wrap") || form;
-    scrollTarget.scrollIntoView({ behavior: mobile ? "auto" : "smooth", block: "center" });
+    var mobile = window.matchMedia && window.matchMedia("(max-width: 600px)").matches;
+    var stickyHeader = document.querySelector(".site-header");
+    var stickyHeight = stickyHeader ? stickyHeader.getBoundingClientRect().height : 0;
+    var activeAction = current === max ? submit : next;
+    if (activeAction) {
+      activeAction.scrollIntoView({ behavior: mobile ? "auto" : "smooth", block: "center", inline: "nearest" });
+      var actionRect = activeAction.getBoundingClientRect();
+      var safeTop = stickyHeight + 14;
+      if (actionRect.top < safeTop) {
+        window.scrollBy({ top: actionRect.top - safeTop, behavior: "auto" });
+      }
+    } else {
+      var scrollTarget = form.closest(".gs-reg-wizard-wrap") || form;
+      scrollTarget.scrollIntoView({ behavior: mobile ? "auto" : "smooth", block: "center" });
+    }
   }
 }
 
@@ -712,9 +984,604 @@ function refreshReview(form) {
   var review = form.querySelector("[data-gs-reg-review]");
   if (review) review.innerHTML = makeReview(readForm(form), form.getAttribute("data-gs-registration"), form);
 }
+function stagingRegistrationPayload(data, kind, form, sessionEmail) {
+  var enteredEmail=String(data.contact_email||"").trim().toLowerCase();
+  var authEmail=String(sessionEmail||"").trim().toLowerCase();
+  if(!enteredEmail||!authEmail||enteredEmail!==authEmail) {
+    throw new Error("Contact email को signed-in Neon Auth test account के email से मिलाएँ। Email application payload में store नहीं होगा।");
+  }
+  var types={producer:"PRODUCER",seller:"SELLER",partner:"PARTNER",delivery:"DELIVERY",franchise:"FRANCHISE"};
+  var allowed=["producer_type","operating_divisions","division","activity_types","product_categories","product_examples","primary_products","production_summary","photo_rights","production_capacity","capacity_unit","sites_count","seasonality","food_handling","fssai_status","gst_status","udyam_status","storage_facilities","seller_relationship","seller_model","brand_status","brand_authorisation","sku_count","daily_dispatch_capacity","fulfilment_mode","inventory_control","returns_handling","pickup_hours","seller_capacity_summary","partner_type","service_capabilities","service_districts","service_pincodes","facility_type","premises_status","premises_area_sqft","vehicle_types","vehicle_ownership","vehicle_count","capacity_notes","team_size","daily_capacity","cold_chain","operating_hours","handling_capabilities","territory_type","requested_territory_name","requested_district","requested_block","requested_subdistrict","requested_pincodes","service_model","max_route_km","daily_deliveries","shift_hours","experience_years","storage_capacity","franchise_services","available_capital_band","proposed_start_window"];
+  var numeric=new Set(["production_capacity","sites_count","premises_area_sqft","sku_count","daily_dispatch_capacity","vehicle_count","team_size","daily_capacity","max_route_km","daily_deliveries","shift_hours","experience_years"]);
+  var profile={}; allowed.forEach(function(key){if(!Object.prototype.hasOwnProperty.call(data,key))return;var value=data[key];if(numeric.has(key)){var n=value===""||value==null?null:Number(value);profile[key]=n==null||!Number.isFinite(n)?null:n;}else profile[key]=value;});
+  var docs=data.documents_available||[]; if(!Array.isArray(docs))docs=[docs];
+  var consent={notice_version:"GRAMSETU-REGISTRATION-PRIVACY-1.0",application_processing:data.consent_application_processing==="GRANTED",accuracy_declaration:data.consent_accuracy_declaration==="GRANTED",approval_boundary_acknowledged:data.consent_approval_boundary==="ACKNOWLEDGED",contact_followup_optional:data.consent_contact_followup==="GRANTED",public_profile_optional:data.consent_public_profile==="GRANTED"};
+  if(!consent.application_processing||!consent.accuracy_declaration||!consent.approval_boundary_acknowledged)throw new Error("Required staging privacy consent is missing.");
+  var payload={schema_version:"gramsetu-registration/1.2",application_type:types[kind]||"PRODUCER",client_state:"SUBMITTED",
+    organisation:{organisation_type:data.organisation_type||null,public_name:data.public_name||null,legal_name:data.legal_name||null,business_stage:data.business_stage||null,public_reference_url:data.public_reference_url||null},
+    applicant:{applicant_type:data.applicant_type||null,representative_name:data.representative_name||null,representative_role:data.representative_role||null,contact_phone:null,whatsapp_phone:null,preferred_contact:data.preferred_contact||null},
+    operating_site:{site_name:data.site_name||null,village:data.village||null,gram_panchayat:data.gram_panchayat||null,block_or_tehsil:data.block_or_tehsil||null,subdistrict:data.subdistrict||null,district:data.district||null,state:data.state||null,pincode:data.pincode||null},
+    profile:profile,evidence:{available_document_types:docs,pending_notes:data.documents_pending_notes||null,compliance_questions:data.compliance_questions||null,upload_status:"NOT_ENABLED_PRIVATE_EVIDENCE_REQUIRED"},consent:consent};
+  var productId=form&&form.getAttribute("data-reference-product-id"); if(productId)payload.reference_product_id=productId;
+  return {payload:payload,consentSnapshot:{privacy_notice_version:"GRAMSETU-REGISTRATION-PRIVACY-1.0",application_processing:"true",accuracy_declaration:"true",approval_boundary_acknowledged:"true"}};
+}
+const GS_STAGING_DRAFT_PREFIX = "gramsetu.staging.registration-draft.v1";
+const GS_STAGING_DRAFT_TTL_MS = 14 * 24 * 60 * 60 * 1000;
+export function stagingDraftUserId() {
+  return String(window.__gsStagingUserId || window.__gsRegistrationDraftTestScope || "");
+}
+function stagingDraftEmail() {
+  return String(window.__gsStagingUserEmail || window.__gsRegistrationDraftTestEmail || "");
+}
+function stagingDraftKey(form) {
+  var userId = stagingDraftUserId();
+  if (!userId || !form || !isRegistrationDraftMode()) return "";
+  var kind = form.getAttribute("data-gs-registration") || "producer";
+  var productId = form.getAttribute("data-reference-product-id") || "";
+  return GS_STAGING_DRAFT_PREFIX + ":" + encodeURIComponent(window.location.origin) + ":" +
+    encodeURIComponent(userId) + ":" + encodeURIComponent(kind) + ":" + encodeURIComponent(productId);
+}
+function stagingDraftReceiptKey(form) {
+  var key = stagingDraftKey(form);
+  return key ? key + ":receipt" : "";
+}
+function excludedFromStagingDraft(element) {
+  var name = String(element && element.name || "").replace(/\[\]$/, "");
+  var type = String(element && element.type || "").toLowerCase();
+  if (!name || ["password","file","hidden-button","submit","button","reset"].includes(type)) return true;
+  if (element.closest && element.closest(".gs-reg-consent")) return true;
+  return /(email|phone|mobile|whatsapp|address|aadhaar|aadhar|pan|bank|account|password|otp|token|consent|document|identity)/i.test(name);
+}
+function stagingDraftStatus(form, message, isError) {
+  var wrap = form && form.closest(".gs-reg-wizard-wrap");
+  var node = wrap && wrap.querySelector("[data-gs-draft-status]");
+  if (!node) return;
+  node.textContent = message;
+  node.setAttribute("data-tone", isError ? "error" : "success");
+}
+function collectStagingDraft(form) {
+  var values = {};
+  Array.from(form.elements || []).forEach(function(element) {
+    var name = element.name || "";
+    if (excludedFromStagingDraft(element)) return;
+    if (element.type === "checkbox") {
+      if (name.slice(-2) !== "[]") return;
+      if (!Array.isArray(values[name])) values[name] = [];
+      if (element.checked) values[name].push(element.value);
+      return;
+    }
+    if (element.type === "radio") {
+      if (element.checked) values[name] = element.value;
+      return;
+    }
+    values[name] = String(element.value == null ? "" : element.value);
+  });
+  return values;
+}
+function saveStagingDraft(form) {
+  if (!form || !isRegistrationDraftMode() || form._gsRestoringDraft || form.dataset.gsSubmissionComplete === "true") return false;
+  var key = stagingDraftKey(form);
+  if (!key) {
+    stagingDraftStatus(form, "Sign-in verify होने के बाद browser-local draft autosave शुरू होगा।", false);
+    return false;
+  }
+  try {
+    var record = {
+      version: 1,
+      savedAt: Date.now(),
+      currentStep: Number(form.getAttribute("data-current-step") || 1),
+      idempotencyKey: form.dataset.gsIdempotencyKey || "",
+      values: collectStagingDraft(form)
+    };
+    localStorage.setItem(key, JSON.stringify(record));
+    form.dataset.gsDraftKey = key;
+    stagingDraftStatus(form, "✓ Draft इस browser में अपने-आप save हुआ। Sensitive fields और consent save नहीं किए गए।", false);
+    return true;
+  } catch (error) {
+    stagingDraftStatus(form, "Browser draft save नहीं हो पाया। Browser storage उपलब्ध है या नहीं जाँचें।", true);
+    return false;
+  }
+}
+function queueStagingDraftSave(form) {
+  if (!form || !stagingDraftKey(form) || form._gsRestoringDraft) return;
+  if (form._gsDraftSaveTimer) window.clearTimeout(form._gsDraftSaveTimer);
+  form._gsDraftSaveTimer = window.setTimeout(function() {
+    form._gsDraftSaveTimer = null;
+    saveStagingDraft(form);
+  }, 180);
+}
+function setFormSessionDefaults(form) {
+  var email = stagingDraftEmail();
+  var emailField = form.querySelector('[name="contact_email"]');
+  if (emailField && email) emailField.value = email;
+  var addressField = form.querySelector('[name="site_address_summary"]');
+  if (addressField) {
+    addressField.value = "STAGING TEST: precise street address is not collected.";
+    addressField.readOnly = true;
+    addressField.setAttribute("aria-label","Staging mode: private street address is not collected");
+  }
+}
+function clearVisibleStagingForm(form) {
+  if (!form) return;
+  clearRegistrationAssist();
+  form._gsRestoringDraft = true;
+  window.clearTimeout(form._gsDraftSaveTimer);
+  form._gsDraftSaveTimer = null;
+  form.reset();
+  delete form.dataset.gsDraftRestoredKey;
+  delete form.dataset.gsIdempotencyKey;
+  delete form.dataset.gsSubmissionComplete;
+  form.classList.remove("gs-reg-complete");
+  var result = form.querySelector("[data-gs-reg-result]");
+  if (result) { result.hidden = true; result.textContent = ""; result.innerHTML = ""; }
+  var submit = form.querySelector("[data-gs-reg-submit]");
+  if (submit) { submit.disabled = false; submit.textContent = "Staging आवेदन जमा करें"; }
+  setFormSessionDefaults(form);
+  updateConditionalRequirements(form);
+  showStep(form, 1, {restore:true});
+  form._gsRestoringDraft = false;
+}
+function renderStagingReceipt(form, receipt) {
+  if (!form || !receipt) return false;
+  var result = form.querySelector("[data-gs-reg-result]");
+  var button = form.querySelector("[data-gs-reg-submit]");
+  if (result) {
+    result.hidden = false;
+    result.textContent = "✓ इस browser से staging आवेदन पहले ही जमा हुआ था। Staging reference: " +
+      String(receipt.intakeId || "reference recorded") +
+      ". Duplicate submission रोकने के लिए form बंद है। नया अलग test आवेदन शुरू करने के लिए नीचे Draft साफ़ करें दबाएँ।";
+  }
+  if (button) { button.disabled = true; button.textContent = "✓ Staging saved"; }
+  form.dataset.gsSubmissionComplete = "true";
+  form.classList.add("gs-reg-complete");
+  showStep(form, 5, {restore:true});
+  stagingDraftStatus(form, "✓ पिछले staging submission की local receipt मिली।", false);
+  return true;
+}
+function restoreStagingDraft(form) {
+  if (!form || !isRegistrationDraftMode()) return;
+  var key = stagingDraftKey(form);
+  if (!key) return;
+  if (form.dataset.gsDraftRestoredKey === key) return;
+  form._gsRestoringDraft = true;
+  form.dataset.gsDraftRestoredKey = key;
+  try {
+    var receiptRaw = localStorage.getItem(key + ":receipt");
+    if (receiptRaw) {
+      var receipt = JSON.parse(receiptRaw);
+      if (receipt && receipt.version === 1 && Date.now() - receipt.submittedAt < 90 * 24 * 60 * 60 * 1000) {
+        renderStagingReceipt(form, receipt);
+        form._gsRestoringDraft = false;
+        return;
+      }
+      localStorage.removeItem(key + ":receipt");
+    }
+    var raw = localStorage.getItem(key);
+    if (!raw) {
+      setFormSessionDefaults(form);
+      stagingDraftStatus(form, "नया draft। इस browser में हर बदलाव अपने-आप save होगा।", false);
+      form._gsRestoringDraft = false;
+      return;
+    }
+    var record = JSON.parse(raw);
+    if (!record || record.version !== 1 || !record.values || Date.now() - Number(record.savedAt || 0) > GS_STAGING_DRAFT_TTL_MS) {
+      localStorage.removeItem(key);
+      setFormSessionDefaults(form);
+      stagingDraftStatus(form, "पुराना draft हटाया गया। नया draft शुरू करें।", false);
+      form._gsRestoringDraft = false;
+      return;
+    }
+    var values = record.values;
+    var district = form.querySelector('[name="district"]');
+    if (district && values.district && Array.from(district.options).some(function(option){return option.value === values.district;})) {
+      district.value = values.district;
+      district.dispatchEvent(new Event("change",{bubbles:true}));
+    }
+    Array.from(form.elements || []).forEach(function(element) {
+      var name = element.name || "";
+      if (!name || excludedFromStagingDraft(element) || !Object.prototype.hasOwnProperty.call(values,name)) return;
+      var value = values[name];
+      if (element.type === "checkbox" && name.slice(-2) === "[]") {
+        element.checked = Array.isArray(value) && value.indexOf(element.value) >= 0;
+      } else if (element.type === "radio") {
+        element.checked = String(value) === element.value;
+      } else if (element.tagName === "SELECT") {
+        if (Array.from(element.options).some(function(option){return option.value === String(value);})) element.value = String(value);
+      } else {
+        element.value = String(value == null ? "" : value);
+      }
+    });
+    setFormSessionDefaults(form);
+    updateConditionalRequirements(form);
+    if (record.idempotencyKey) form.dataset.gsIdempotencyKey = String(record.idempotencyKey);
+    var max = form.querySelectorAll("[data-gs-reg-step-panel]").length || 5;
+    var current = Math.max(1,Math.min(max,Number(record.currentStep || 1)));
+    showStep(form,current,{restore:true});
+    if (current === 5) refreshReview(form);
+    stagingDraftStatus(form, "✓ पिछला draft और चरण " + current + " / " + max + " इस browser से restore हुआ। आगे लिखते ही फिर autosave होगा।", false);
+  } catch (error) {
+    stagingDraftStatus(form, "Draft restore नहीं हो पाया। Browser storage में पुराना data corrupt हो सकता है।", true);
+  }
+  form._gsRestoringDraft = false;
+}
+function restoreAllStagingDrafts(root) {
+  if (!isRegistrationDraftMode()) return;
+  var scope = root && root.querySelectorAll ? root : document;
+  if (scope.matches && scope.matches("form[data-gs-registration]")) restoreStagingDraft(scope);
+  scope.querySelectorAll("form[data-gs-registration]").forEach(restoreStagingDraft);
+}
+function observeStagingRegistrationForms() {
+  if (window.__gsStagingDraftObserverBound || !document.documentElement) return;
+  window.__gsStagingDraftObserverBound = true;
+  var observer = new MutationObserver(function(records) {
+    if (activeRegistrationAssist && !registrationAssistIsCurrent(activeRegistrationAssist)) clearRegistrationAssist();
+    records.forEach(function(record) {
+      record.addedNodes.forEach(function(node) {
+        if (!node || node.nodeType !== 1) return;
+        restoreAllStagingDrafts(node);
+      });
+    });
+  });
+  observer.observe(document.documentElement,{childList:true,subtree:true});
+  restoreAllStagingDrafts(document);
+}
+function fillDemoDataPanel(form, panel) {
+  if (!form || !panel) return;
+  var kind = form.getAttribute("data-gs-registration") || "producer";
+  var selectDefaults = {
+    applicant_type:"INDIVIDUAL",
+    organisation_type:({producer:"PRODUCER",seller:"SELLER",partner:"LOCAL_PARTNER",delivery:"DELIVERY_PARTNER",franchise:"FRANCHISE_OPERATOR"})[kind],
+    representative_role:"SELF",
+    preferred_contact:"EMAIL",
+    business_stage:"NEW",
+    district:"Ujjain",
+    state:"Madhya Pradesh",
+    producer_type:"OTHER",
+    division:"VILLAGE_ORIGIN",
+    photo_rights:"NOT_READY",
+    capacity_unit:"KG_PER_MONTH",
+    seasonality:"SEASONAL",
+    food_handling:"NOT_APPLICABLE",
+    fssai_status:"NOT_YET",
+    gst_status:"NOT_REGISTERED",
+    udyam_status:"NOT_REGISTERED",
+    territory_type:"DISTRICT",
+    requested_district:"Ujjain",
+    vehicle_ownership:"NOT_APPLICABLE",
+    driving_licence_status:"NOT_READY",
+    vehicle_rc_status:"NOT_APPLICABLE",
+    vehicle_insurance_status:"NOT_APPLICABLE",
+    cold_chain:"NOT_APPLICABLE",
+    smartphone_access:"YES"
+  };
+  var textDefaults = {
+    representative_name:"DEMO Applicant - Not a real person",
+    public_name:"GramSetu Demo Unit - TEST ONLY",
+    legal_name:"DEMO TEST ENTITY - NOT A LEGAL NAME",
+    site_name:"DEMO Production / Service Site",
+    village:"DEMO Village - Not a real locality",
+    gram_panchayat:"DEMO Panchayat - TEST ONLY",
+    requested_territory_name:"Ujjain - DEMO ONLY",
+    requested_district:"Ujjain - DEMO ONLY",
+    product_examples:"DEMO TEST PRODUCT - NOT FOR SALE",
+    primary_products:"DEMO TEST ONLY - no real product or seller claim",
+    production_summary:"DEMO TEST ONLY - sample workflow data",
+    storage_facilities:"DEMO TEST ONLY - no storage capacity claim",
+    pickup_hours:"DEMO TEST ONLY - 10:00 to 17:00",
+    seller_capacity_summary:"DEMO TEST ONLY - no stock or dispatch claim",
+    capacity_notes:"DEMO TEST ONLY - sample team and facility data",
+    operating_hours:"DEMO TEST ONLY - 10:00 to 17:00",
+    handling_capabilities:"DEMO TEST ONLY - sample handling data",
+    service_pincodes:"456001",
+    requested_pincodes:"456001",
+    documents_pending_notes:"DEMO TEST ONLY - no real document details",
+    compliance_questions:"DEMO TEST ONLY - no license or ID number"
+  };
+  var numericDefaults = {
+    production_capacity:"100",sites_count:"1",sku_count:"2",daily_dispatch_capacity:"10",
+    premises_area_sqft:"100",vehicle_count:"1",team_size:"2",daily_capacity:"10",
+    max_route_km:"5",daily_deliveries:"5",shift_hours:"8",experience_years:"1"
+  };
+  var district = form.querySelector('[name="district"]');
+  if (district && panel.contains(district)) {
+    if (Array.from(district.options).some(function(option){return option.value === "Ujjain";})) district.value = "Ujjain";
+    district.dispatchEvent(new Event("change",{bubbles:true}));
+  }
+  panel.querySelectorAll("input,select,textarea").forEach(function(element) {
+    var name = element.name || "";
+    var cleanName = name.replace(/\[\]$/,"");
+    if (!name || element.disabled || element.readOnly || element.closest(".gs-reg-consent") || element.type === "hidden" || element.type === "password" || element.type === "file") return;
+    if (element.type === "checkbox") {
+      if (name.slice(-2) === "[]") {
+        var group = element.closest("[data-gs-reg-choice-group]");
+        if (group && group.hasAttribute("data-required") && element === group.querySelector('input[type="checkbox"]')) {
+          var choices = Array.from(group.querySelectorAll('input[type="checkbox"]'));
+          choices.forEach(function(input){input.checked=false;});
+          var preferred = cleanName === "vehicle_types" ? group.querySelector('input[value="BICYCLE"]') : null;
+          (preferred || choices[0] || null) && ((preferred || choices[0]).checked=true);
+        }
+      }
+      return;
+    }
+    if (element.tagName === "SELECT") {
+      var preferredValue = selectDefaults[cleanName];
+      var preferredOption = preferredValue && Array.from(element.options).find(function(option){return option.value === preferredValue;});
+      var firstOption = Array.from(element.options).find(function(option){return option.value && !option.disabled;});
+      if (preferredOption) element.value = preferredOption.value;
+      else if (!element.value && firstOption) element.value = firstOption.value;
+      return;
+    }
+    if (element.type === "email") {
+      element.value = cleanName === "contact_email" ? (stagingDraftEmail() || "demo-test@gramsetu.invalid") : "demo-test@gramsetu.invalid";
+    } else if (element.type === "tel") {
+      element.value = "9000000000";
+    } else if (element.type === "url") {
+      element.value = "https://example.invalid/gramsetu-demo";
+    } else if (element.type === "number") {
+      element.value = numericDefaults[cleanName] || "1";
+    } else if (cleanName === "pincode") {
+      element.value = "456001";
+    } else if (Object.prototype.hasOwnProperty.call(textDefaults,cleanName)) {
+      element.value = textDefaults[cleanName];
+    } else if (element.tagName === "TEXTAREA") {
+      element.value = "DEMO TEST ONLY - काल्पनिक test data";
+    } else if (element.type === "text" && !element.value) {
+      element.value = "DEMO TEST ONLY";
+    }
+  });
+  updateConditionalRequirements(form);
+}
+function fillDemoData(form, currentOnly) {
+  if (!form || !isRegistrationDraftMode()) return;
+  if (!stagingDraftUserId()) {
+    stagingDraftStatus(form,"पहले Neon staging account में login करें; फिर demo data भरें।",true);
+    return;
+  }
+  form._gsRestoringDraft = true;
+  if (currentOnly) {
+    var current = Number(form.getAttribute("data-current-step") || 1);
+    fillDemoDataPanel(form,form.querySelector('[data-gs-reg-step-panel="' + current + '"]'));
+  } else {
+    form.querySelectorAll("[data-gs-reg-step-panel]").forEach(function(panel){fillDemoDataPanel(form,panel);});
+  }
+  setFormSessionDefaults(form);
+  form._gsRestoringDraft = false;
+  saveStagingDraft(form);
+  if (!currentOnly) {
+    var review = form.querySelector("[data-gs-reg-review]");
+    if (review && Number(form.getAttribute("data-current-step") || 1) === 5) refreshReview(form);
+  }
+  stagingDraftStatus(form,currentOnly ? "✓ इस चरण में fictional demo data भरा और save हुआ।" : "✓ सभी 5 चरणों में fictional demo data भरा और save हुआ। Consent जानबूझकर खाली रखा गया है।",false);
+}
+function clearStagingDraft(form) {
+  if (!form) return;
+  var key = stagingDraftKey(form);
+  try {
+    if (key) {
+      localStorage.removeItem(key);
+      localStorage.removeItem(key + ":receipt");
+    }
+  } catch (error) {
+    stagingDraftStatus(form,"Browser draft साफ़ नहीं हो पाया।",true);
+    return;
+  }
+  clearVisibleStagingForm(form);
+  setFormSessionDefaults(form);
+  stagingDraftStatus(form,"Draft साफ़ हुआ। कोई server/database record delete नहीं हुआ।",false);
+}
+
+function stagingMessage(message,isError){var node=document.querySelector("[data-gs-staging-message]");if(node){node.textContent=message;node.setAttribute("data-tone",isError?"error":"success");}}
+function setStagingSessionText(message) {
+  stagingSessionText = message;
+  document.querySelectorAll("[data-gs-staging-session]").forEach(function(node) {
+    node.textContent = message;
+  });
+}
+async function refreshStagingSession(initial = false){
+  const hostedTest = isHostedMarketplaceEnabled();
+  if(!hostedTest && !isBackendStagingEnabled())return null;
+  const version = ++sessionRefreshVersion;
+  try{
+    var session=await getStagingSession();
+    if(hostedTest && version !== sessionRefreshVersion)return null;
+    var testScope=hostedTest?"":String(window.__gsRegistrationDraftTestScope||"");
+    var nextUserId=session&&session.user&&session.user.id?String(session.user.id):testScope;
+    var nextEmail=session&&session.user&&session.user.email?String(session.user.email):(hostedTest?"":String(window.__gsRegistrationDraftTestEmail||""));
+    var previousUserId=window.__gsStagingUserId||"";
+    window.__gsStagingUserId=nextUserId||"";
+    window.__gsStagingUserEmail=nextEmail||"";
+    if(previousUserId&&previousUserId!==nextUserId){
+      document.querySelectorAll("form[data-gs-registration]").forEach(clearVisibleStagingForm);
+    }
+    setStagingSessionText(session&&session.user?"साइन-इन: "+(session.user.email||"verified staging account"):"अभी sign in नहीं है");
+    if(!hostedTest)restoreAllStagingDrafts(document);
+    // Hosted pickup panels read the current session when they mount. An initial
+    // restore must not tear them down while the operator is looking up an order.
+    if (!hostedTest || (!initial && previousUserId !== nextUserId)) {
+      window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
+    }
+    return session;
+  }
+  catch(error){
+    if(!hostedTest || version === sessionRefreshVersion)setStagingSessionText("Neon staging backend उपलब्ध नहीं: "+String(error.message||error));
+    // A temporary auth/network read failure must not erase a locally saved draft or user scope.
+    return null;
+  }
+}
+
 export function initRegistrationInteractions() {
   if (window.__gsRegistrationEventsBound) return;
   window.__gsRegistrationEventsBound = true;
+  const hostedTest = isHostedMarketplaceEnabled();
+
+  if (isRegistrationDraftMode()) {
+    observeStagingRegistrationForms();
+    window.addEventListener("hashchange", clearRegistrationAssist);
+    window.addEventListener("pagehide", clearRegistrationAssist);
+    window.addEventListener("gramsetu:staging-session-changed", clearRegistrationAssist);
+    document.addEventListener("visibilitychange", function() {
+      if (document.hidden) clearRegistrationAssist();
+    });
+    document.addEventListener("click", function(event) {
+      const button = event.target.closest("[data-gs-voice-start], [data-gs-photo-start], [data-gs-voice-cancel], [data-gs-voice-apply]");
+      const panel = button && button.closest("[data-gs-reg-voice]");
+      if (!panel) return;
+      if (button.hasAttribute("data-gs-voice-start")) {
+        startRegistrationVoice(panel);
+      } else if (button.hasAttribute("data-gs-photo-start")) {
+        startRegistrationPhoto(panel);
+      } else if (button.hasAttribute("data-gs-voice-cancel")) {
+        clearRegistrationAssist();
+        panel.querySelector("[data-gs-voice-start]").focus();
+      } else if (activeRegistrationAssist?.panel === panel && registrationAssistIsCurrent(activeRegistrationAssist)) {
+        const step = panel.closest("[data-gs-reg-step-panel]");
+        const field = step
+          ? step.querySelector('textarea[name="' + panel.dataset.gsRegVoice + '"]')
+          : panel.closest('[data-testid="producer-shared-draft-editor"]')
+            ?.querySelector("#gs-producer-draft-specifications");
+        if (!field) return;
+        const transcript = panel.querySelector("textarea").value.trim();
+        if (!transcript) return;
+        const status = panel.querySelector("[data-gs-voice-status]");
+        let joined = [field.value.trimEnd(), transcript].filter(Boolean).join("\n");
+        if (panel.dataset.gsRegVoice === "service_pincodes") {
+          const existing = parseRegistrationServicePincodes(field.value);
+          if (!existing) {
+            status.textContent = "पहले फ़ॉर्म में मौजूद PIN सुधारें। हर PIN 6 अंकों का होना चाहिए।";
+            field.focus();
+            return;
+          }
+          const reviewed = transcript.length <= field.maxLength && parseRegistrationServicePincodes(transcript);
+          if (!reviewed) {
+            status.textContent = "जोड़ने से पहले केवल 6 अंकों वाले PIN रखें। PIN को कॉमा या नई लाइन से अलग करें।";
+            return;
+          }
+          joined = [...new Set([...existing, ...reviewed])].join("\n");
+        }
+        if (joined.length > field.maxLength) {
+          status.textContent = "जोड़ने से पहले टेक्स्ट छोटा करें।";
+          return;
+        }
+        field.value = joined;
+        clearRegistrationAssist();
+        status.textContent = "टेक्स्ट फ़ील्ड में जोड़ दिया गया।";
+        field.dispatchEvent(new Event("input", {bubbles: true}));
+        field.focus();
+      }
+    });
+  }
+
+  if (hostedTest || isBackendStagingEnabled()) {
+    let authPending = false;
+    refreshStagingSession(true);
+    document.querySelectorAll('form[data-gs-registration] textarea[name="site_address_summary"]').forEach(function(field){
+      field.value="STAGING TEST: precise street address is not collected.";
+      field.readOnly=true;
+      field.setAttribute("aria-label","Staging mode: private street address is not collected");
+    });
+    document.addEventListener("submit", async function(event) {
+      var signup=event.target.closest("form[data-gs-staging-signup]");
+      var signin=event.target.closest("form[data-gs-staging-login]");
+      var verify=event.target.closest("form[data-gs-staging-verify]");
+      if(!signup&&!signin&&!verify)return;
+      event.preventDefault();
+      if(hostedTest && (verify || authPending))return;
+      authPending=true;
+      var data={};new FormData(event.target).forEach(function(value,key){data[key]=String(value);});
+      var button=event.target.querySelector('button[type="submit"]');if(button)button.disabled=true;
+      try {
+        if(signup){await signUpStaging(data.email,data.password,data.name);stagingMessage(hostedTest?"परीक्षण खाता बन गया।":"Test account request पूरी हुई। Email OTP आने पर verify करें।");}
+        else if(signin){await signInStaging(data.email,data.password);stagingMessage("Staging login सफल।");}
+        else {await verifyEmailOtpStaging(data.email,data.token);stagingMessage("Email OTP verify हुआ। अब login करें।");}
+        event.target.reset();
+        await refreshStagingSession();
+      } catch(error){stagingMessage("Auth error: "+String(error.message||error),true);}
+      finally{if(button)button.disabled=false;authPending=false;}
+    });
+    document.addEventListener("click", async function(event){
+      var button=event.target.closest("[data-gs-staging-signout]");if(!button)return;
+      if(hostedTest && authPending)return;
+      authPending=true;
+      button.disabled=true;
+      try{
+        await signOutStaging();
+        sessionRefreshVersion++;
+        window.__gsStagingUserId="";
+        window.__gsStagingUserEmail="";
+        window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
+        document.querySelectorAll("form[data-gs-registration]").forEach(clearVisibleStagingForm);
+        document.querySelectorAll("form[data-gs-staging-signup], form[data-gs-staging-login], form[data-gs-staging-verify]").forEach(function(form){form.reset();});
+        await refreshStagingSession();
+        stagingMessage(hostedTest?"परीक्षण खाते से साइन आउट हो गया।":"Staging session बंद हुई। आपका account-scoped draft इस browser में सुरक्षित है; sign-in करने पर वापस मिलेगा।");
+      }
+      catch(error){stagingMessage("Sign out error: "+String(error.message||error),true);}
+      finally{button.disabled=false;authPending=false;}
+    });
+  }
+
+  if (!hostedTest && isBackendStagingEnabled()) {
+    document.addEventListener("submit", async function(event){
+      var form=event.target.closest("form[data-gs-registration]");if(!form)return;
+      event.preventDefault();event.stopImmediatePropagation();
+      var max=form.querySelectorAll("[data-gs-reg-step-panel]").length;
+      for(var step=1;step<=max;step++){if(!validateStep(form,step)){showStep(form,step);return;}}
+      var button=form.querySelector("[data-gs-reg-submit]"), result=form.querySelector("[data-gs-reg-result]");
+      var idempotency=form.dataset.gsIdempotencyKey;
+      var applicantId=stagingDraftUserId();
+      var draftKey=stagingDraftKey(form);
+      if(button){button.disabled=true;button.textContent="Staging में भेज रहे हैं…";}
+      try{
+        var session=await getStagingSession();
+        if(stagingDraftUserId()!==applicantId)return;
+        if(!session||!session.user||String(session.user.id)!==applicantId)throw new Error("पहले ऊपर verified Neon staging account से login करें।");
+        if(!idempotency){
+          if(!window.crypto||typeof window.crypto.randomUUID!=="function")throw new Error("Secure idempotency key उपलब्ध नहीं है।");
+          idempotency=window.crypto.randomUUID();form.dataset.gsIdempotencyKey=idempotency;
+        }
+        saveStagingDraft(form);
+        var formData=readForm(form);
+        var envelope=stagingRegistrationPayload(formData,form.getAttribute("data-gs-registration"),form,session.user.email);
+        var intakeId=await submitRegistrationStaging(envelope.payload,envelope.consentSnapshot,idempotency);
+        if(draftKey){
+          try{
+            localStorage.removeItem(draftKey);
+            localStorage.setItem(draftKey+":receipt",JSON.stringify({version:1,submittedAt:Date.now(),intakeId:String(intakeId)}));
+          }catch(storageError){}
+        }
+        if(stagingDraftUserId()!==applicantId)return;
+        if(result){result.hidden=false;result.textContent="✓ आवेदन isolated Neon development database में जमा हुआ। Staging reference: "+String(intakeId)+". यह production approval या verified seller status नहीं है।";}
+        stagingMessage("Staging intake saved. कोई public profile, listing, payment या order activate नहीं हुआ।");
+        form.dataset.gsSubmissionComplete="true";
+        if(button){button.disabled=true;button.textContent="✓ Staging saved";}
+        form.classList.add("gs-reg-complete");
+        stagingDraftStatus(form,"✓ सफल staging submission की reference local browser receipt में सुरक्षित हुई।",false);
+        window.dispatchEvent(new Event("gramsetu:registration-submitted"));
+      }catch(error){
+        if(stagingDraftUserId()!==applicantId)return;
+        if(result){result.hidden=false;result.textContent="Staging submission नहीं हुआ: "+String(error.message||error);}
+        stagingMessage("Submission failed: "+String(error.message||error),true);
+        if(button){button.disabled=false;button.textContent="Staging आवेदन जमा करें";}
+      }
+      if(result)result.scrollIntoView({behavior:"smooth",block:"center"});
+    }, true);
+  }
+
+  document.addEventListener("click", function(event) {
+    var demoStep=event.target.closest("[data-gs-demo-fill-step]");
+    var demoAll=event.target.closest("[data-gs-demo-fill-all]");
+    var clearDraft=event.target.closest("[data-gs-draft-clear]");
+    if(!demoStep&&!demoAll&&!clearDraft)return;
+    event.preventDefault();
+    var wrap=event.target.closest(".gs-reg-wizard-wrap");
+    var form=wrap&&wrap.querySelector("form[data-gs-registration]");
+    if(!form)return;
+    if(clearDraft){clearStagingDraft(form);return;}
+    if(form.dataset.gsSubmissionComplete==="true"){
+      stagingDraftStatus(form,"पिछला आवेदन submit हो चुका है। नया अलग test application शुरू करने के लिए पहले receipt clear करें।",true);
+      return;
+    }
+    fillDemoData(form,!!demoStep);
+  });
 
   document.addEventListener("click", function (event) {
     var next = event.target.closest("[data-gs-reg-next]");
@@ -728,6 +1595,7 @@ export function initRegistrationInteractions() {
       if (validateStep(form, current)) {
         var max = form.querySelectorAll("[data-gs-reg-step-panel]").length;
         showStep(form, Math.min(max, current + 1));
+        saveStagingDraft(form);
         if (current + 1 === max) {
           var review = form.querySelector("[data-gs-reg-review]");
           if (review) review.innerHTML = makeReview(readForm(form), form.getAttribute("data-gs-registration"), form);
@@ -735,6 +1603,7 @@ export function initRegistrationInteractions() {
       }
     } else if (prev) {
       showStep(form, current - 1);
+      saveStagingDraft(form);
     }
   });
 
@@ -761,6 +1630,7 @@ export function initRegistrationInteractions() {
       updateConditionalRequirements(form);
     }
     refreshReview(form);
+    queueStagingDraftSave(form);
   });
   document.addEventListener("input", function (event) {
     var search = event.target.closest("[data-gs-reg-district-search]");
@@ -772,7 +1642,10 @@ export function initRegistrationInteractions() {
       });
     }
     var form = event.target.closest("form[data-gs-registration]");
-    if (form) refreshReview(form);
+    if (form) {
+      refreshReview(form);
+      queueStagingDraftSave(form);
+    }
   });
 
   document.addEventListener("submit", function (event) {

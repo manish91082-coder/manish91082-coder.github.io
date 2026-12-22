@@ -1,8 +1,984 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.33",
-  "status_date": "2026-12-17",
-  "overall_status": "V31_10SKU_DISCOVERY_SUCCESS_10_OF_10; ONE_CRAFT_0016_PRELIMINARY_SAREE_FORM_REVIEW; RIGHTS_AND_CHANDERI_ORIGIN_UNVERIFIED; NINE_NO_CLEAN_MATCH; V7_PUBLICATION_INTEGRITY_PATCH_PREFLIGHT_PASS; EXACT_SHA_PAGES_DEPLOY_SUCCESS; LIVE_DESKTOP_MOBILE_34_OF_34_PASS; AUTORETRY_DISABLED_NO_DISPATCH; NEON_1195_PENDING_ONE_MP0005_CONCEPT_ZERO_PUBLISHED; PRODUCTION_READY_FALSE",
+  "status_version": "0.5.330",
+  "v2_2_execution": {
+    "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
+    "current_catalogue_preview": {
+      "products": 1196,
+      "staging_photo_previews": 66,
+      "labelled_ai_concepts": 459,
+      "awaiting_displayed_image": 671,
+      "commercially_approved_images": 0,
+      "source_backed_descriptions": 876,
+      "research_pending_descriptions": 318,
+      "descriptions_needing_review": 2
+    },
+    "reference_hindi_voice_tasks": {
+      "approved_rule": 63,
+      "status": "SOURCE_BROWSER_VERIFIED_WITH_STUBBED_RECOGNITION",
+      "hosted_acceptance": false,
+      "physical_device_acceptance": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#voice-task-routing-and-local-service-draft"
+    },
+    "catalogue_hydration": {
+      "status": "DELAYED_NETWORK_RACE_REPRODUCED_AND_FIXED_IN_SOURCE",
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#workspace-catalogue-hydration"
+    },
+    "reference_pickup_box_provenance": {
+      "approved_rules": [73, 76],
+      "status": "PARTIAL_DISPOSABLE_POSTGREST_AND_SOURCE_BROWSER_VERIFIED",
+      "hosted_acceptance": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#reviewed-pickup-box-source-details"
+    },
+    "reference_pickup_suggestion_filters": {
+      "approved_rule": 74,
+      "status": "PARTIAL_DISPOSABLE_SOURCE_BROWSER_VERIFIED",
+      "hosted_acceptance": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#current-needs-for-reviewed-pickup-boxes"
+    },
+    "city_lost_checkout_response_rehearsal": {
+      "source_sha": "b45067c",
+      "status": "OFFLINE_MOBILE_BROWSER_VERIFIED_WITH_SYNTHETIC_PROVIDER_RESPONSES",
+      "hosted_acceptance": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#city-lost-checkout-response-rehearsal"
+    },
+    "city_stale_checkout_quote_rehearsal": {
+      "source_sha": "b45067c",
+      "status": "OFFLINE_MOBILE_BROWSER_VERIFIED_WITH_SYNTHETIC_PROVIDER_RESPONSES",
+      "cases_passed": 2,
+      "hosted_acceptance": false,
+      "protected_credential_binding": "PENDING",
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#city-stale-pickup-quote-rehearsal"
+    },
+    "example_image_disclosure": {
+      "approved_rule": 108,
+      "status": "SOURCE_BROWSER_VERIFIED_WITH_STUBBED_SPEECH",
+      "physical_device_acceptance": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#rule-108-example-image-disclosure"
+    },
+    "split_pickup_terms_readout": {
+      "approved_rule": 10,
+      "status": "DISPOSABLE_SOURCE_BROWSER_VERIFIED_WITH_STUBBED_SPEECH",
+      "hosted_acceptance": false,
+      "physical_device_acceptance": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#ready-first-pickup-portions"
+    },
+    "test_pack_unit_price_comparison": {
+      "approved_rule": 34,
+      "status": "SOURCE_BROWSER_VERIFIED_WITH_STUBBED_SPEECH",
+      "hosted_acceptance": false,
+      "physical_device_acceptance": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#pack-price-comparison"
+    },
+    "spoken_home_guidance": {
+      "approved_rule": 3,
+      "status": "SOURCE_BROWSER_VERIFIED_WITH_STUBBED_SPEECH",
+      "physical_device_acceptance": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#rule-03-spoken-home-guidance"
+    },
+    "active_milestone": "M8 synthetic read load baseline and rollback rehearsal; M7 authenticated operations pending; M6 staging acceptance pending; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
+    "split_pickup_review": {
+      "approved_rule": 97,
+      "route": "#/workspace/customer/cart",
+      "status": "DISPOSABLE_INDEPENDENT_CITY_PICKUP_PORTIONS",
+      "hosted_acceptance": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#ready-first-pickup-portions"
+    },
+    "gaon_walkin_capacity": {
+      "approved_rule": 96,
+      "route": "#/workspace/partner/tasks",
+      "status": "DISPOSABLE_SHARED_CAPACITY_CENTRE_VISITS",
+      "hosted_acceptance": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#gaon-saathi-shared-walk-in-capacity"
+    },
+    "gaon_pickup_waitlist": {
+      "approved_rule": 94,
+      "route": "#/workspace/customer/orders",
+      "status": "DISPOSABLE_GAON_UNPAID_SUPPLIES_WAITLIST",
+      "hosted_acceptance": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#gaon-saathi-preferred-time-waitlist"
+    },
+    "campaign_outcome_measures": {
+      "approved_rule": 87,
+      "route": "#/workspace/ops/orders",
+      "status": "DISPOSABLE_PREAPPROVED_TARGETS_AND_OUTCOME_CHECKS",
+      "real_campaign_measurement": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#category-specific-campaign-outcomes"
+    },
+    "scoped_workspace_suggestions": {
+      "approved_rule": 86,
+      "routes": ["#/workspace/seller/overview", "#/workspace/ops/ai"],
+      "status": "DISPOSABLE_READ_ONLY_RULE_BASED_SUGGESTIONS",
+      "hosted_acceptance": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#scoped-workspace-suggestions"
+    },
+    "offer_campaign_calendar": {
+      "approved_rule": 83,
+      "route": "#/workspace/ops/orders",
+      "status": "DISPOSABLE_TIME_AND_ELIGIBILITY_GATED_CAMPAIGN_CALENDAR",
+      "live_budget_or_sends": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#approved-campaign-calendar"
+    },
+    "offer_funding_approval": {
+      "approved_rule": 77,
+      "routes": ["#/workspace/seller/billing", "#/workspace/ops/finance", "#/workspace/customer/cart"],
+      "status": "DISPOSABLE_OFFER_CONTRIBUTION_APPROVAL_AND_PREVIEW",
+      "commercial_activation": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#offer-funding-approval-and-audit"
+    },
+    "pickup_box_suggestions": {
+      "approved_rule": 82,
+      "route": "#/box-suggestions",
+      "status": "DISPOSABLE_SINGLE_SKU_BOX_QUANTITY_AND_REVIEW",
+      "hosted_acceptance": false,
+      "multi_sku_boxes": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#reviewed-pickup-box-suggestions"
+    },
+    "current_context_catalogue_references": {
+      "approved_rules": [80, 81],
+      "routes": ["#/search", "#/product/:id"],
+      "status": "CURRENT_CATALOGUE_CONTEXT_ONLY",
+      "history_personalization_enabled": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#current-context-catalogue-references"
+    },
+    "ops_unmet_demand_signals": {
+      "approved_rule": 79,
+      "route": "#/workspace/ops/overview",
+      "status": "DISPOSABLE_PREVIOUS_WEEK_DISTRICT_BANDS_ONLY",
+      "real_data_collection_authorized": false,
+      "hosted_acceptance": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#scoped-unmet-demand-signals"
+    },
+    "home_editorial_guides": {
+      "approved_rule": 78,
+      "routes": ["#/guides/kitchen", "#/guides/village-help"],
+      "status": "GUEST_EDITORIAL_GUIDES_WITH_SKU_LABEL_EVIDENCE_PENDING",
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#home-editorial-guides"
+    },
+    "buyer_offer_hub": {
+      "approved_rule": 84,
+      "route": "#/offers",
+      "dashboard_route": "#/workspace/customer/overview",
+      "status": "DISPOSABLE_READ_ONLY_CURRENT_BUYER_OFFERS",
+      "hosted_acceptance": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#buyer-offer-hub-and-dashboard"
+    },
+    "city_catalogue_pack_chooser": {
+      "approved_rule": 69,
+      "status": "DISPOSABLE_CITY_CART_EXPLICIT_PACK_AND_QUANTITY",
+      "hosted_acceptance": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#city-catalogue-card-pack-chooser"
+    },
+    "pilot_pickup_recovery": {
+      "approved_rule": 117,
+      "status": "DISPOSABLE_SCOPED_RECOVERY_AND_REPLAY",
+      "live_service_recovery_accepted": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#scoped-pilot-pickup-recovery-rehearsal"
+    },
+    "first_release_approval_packet": {
+      "approved_rule": 116,
+      "status": "SYNTHETIC_OFFLINE_PACKET_VALIDATION",
+      "real_hosted_and_field_evidence_accepted": false,
+      "independent_written_approvals_received": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#independent-first-release-approval-rehearsal"
+    },
+    "pilot_pickup_availability": {
+      "approved_rule": 115,
+      "route": "#/pilot-pickup",
+      "status": "DISPOSABLE_ANONYMOUS_EXACT_PIN_READ_CHECK",
+      "atomic_pilot_capacity_accepted": false,
+      "live_pilot_accepted": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#two-direction-pilot-availability-rehearsal"
+    },
+    "customer_data_requests": {
+      "approved_rule": 114,
+      "customer_route": "#/my-data-requests",
+      "centre_guidance_route": "#/centre-data-request-help",
+      "status": "DISPOSABLE_CUSTOMER_INTAKE_AND_OWNER_RECEIPTS",
+      "request_fulfilment_accepted": false,
+      "phoneless_recovery_accepted": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#customer-data-request-intake"
+    },
+    "on_device_hindi_speech": {
+      "approved_rule": 113,
+      "status": "BROWSER_LOCAL_SPEECH_BOUNDARY",
+      "physical_device_acceptance": false,
+      "private_model_and_index_accepted": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#on-device-hindi-speech-boundary"
+    },
+    "private_pickup_notice": {
+      "approved_rule": 112,
+      "route": "#/notification-privacy",
+      "status": "DISPOSABLE_PRIVATE_PREVIEW_WITH_PER_CHANNEL_CONSENT",
+      "live_delivery_accepted": false,
+      "shared_centre_field_acceptance": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#private-pickup-notification-preview"
+    },
+    "screen_presentation_pilot": {
+      "approved_rule": 111,
+      "route": "?gs_home_screen_pilot=fixture#/",
+      "status": "LOOPBACK_PRESENTATION_COMPARISON_WITH_ROLLBACK",
+      "staffed_comparison_completed": false,
+      "wider_rollout_approved": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#limited-easy-mode-screen-comparison"
+    },
+    "explicit_offer_review": {
+      "approved_rule": 110,
+      "route": "#/workspace/customer/cart",
+      "status": "DISPOSABLE_EXPLICIT_OFFER_PREVIEW_ON_CURRENT_PICKUP_QUOTE",
+      "proposal": "gramsetu/marketplace/db/proposed/0097_p0_offer_review.sql",
+      "discounted_order_settlement_accepted": false,
+      "hosted_acceptance": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#explicit-offer-review"
+    },
+    "new_local_discovery": {
+      "approved_rule": 109,
+      "route": "#/local-discovery",
+      "status": "DISPOSABLE_PIN_SCOPED_OFFER_ROTATION",
+      "proposal": "gramsetu/marketplace/db/proposed/0096_new_local_discovery.sql",
+      "hosted_acceptance": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#new-local-discovery-and-seller-rotation"
+    },
+    "easy_mode": {
+      "approved_rule": 107,
+      "route": "#/easy",
+      "status": "SOURCE_BROWSER_SHARED_CATALOGUE_CART_AND_CHECKOUT_GATES",
+      "field_acceptance": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#easy-mode-and-shared-customer-state"
+    },
+    "village_to_city_p0": {
+      "priority": "Village-to-city P0 within the existing v2.2 Goal",
+      "scope": "Village-to-city protected Preview on dedicated synthetic-only Neon Free backend",
+      "proposals": [
+        "0093_franchise_p0_mvp.sql",
+        "0094_franchise_p0_intake_documents.sql",
+        "0095_franchise_p0_workspaces.sql"
+      ],
+      "production_ready": false,
+      "hosted_city_order_acceptance": true,
+      "verified_hosted_sha": "e80ab907dcb06a597908e236b5a9ecddd2b600fa",
+      "hosted_last_unit_race_sha": "52873eb57452870dc6c425d9ae68872a09c34af5",
+      "verified_hosted_deployment": "dpl_DHgVD9Huhwy3GXRwuK5XGvtcRghc",
+      "verified_hosted_browser_run": 50730282232,
+      "verified_hosted_database_run": 50730282458,
+      "verified_hosted_image_run": 50730282238,
+      "rollback_hosted_sha": "bfcf03b7af31d3720cdbda8299126617c4d8d094",
+      "rollback_hosted_deployment": "dpl_3yP45kBV5nTBQGJmFJf5TQ2gp8V8",
+      "tester_preview": {
+        "branch": "gramsetu-city-tester-20261221",
+        "sha": "5852c2a1047c09f2fedbd2b2e0c4fa9dbb2d35db",
+        "deployment": "dpl_61Uz1kdrRZgLtDhHLwHsbf2Yybf8",
+        "origin": "https://gramsetu-marketplace-preview-4lrqnhv7y-manish91082-1603.vercel.app",
+        "synthetic_city_p0": "PASS_NATIVE_FRESH_BUYER_WITH_CROSS_TAB_BAG_DELIVERY_AND_FRESH_LOGIN_RECEIPT",
+        "synthetic_city_partial_return": "PASS_ASSIGNED_COUNTER_QUARANTINE_ONE_UNIT_ZERO_SALEABLE",
+        "synthetic_city_last_unit_race": "PASS_TWO_BROWSER_BUYERS_ONE_ORDER_AND_RELEASE_ON_CANCELLATION",
+        "external_link": "PASS_FRESH_SIGNED_OUT_DESKTOP_AND_ANDROID_PROFILE_CHROMIUM",
+        "external_link_expires_utc": "2026-12-22T06:57:17Z",
+        "browser_ci_run": 50745730870,
+        "browser_ci": "PASS_328_CHROMIUM_6_WEBKIT",
+        "database_ci_initial_run": 50745730811,
+        "database_ci_matching_runtime_rerun": 50746441207,
+        "draft_pr_verified_sha": "15dde3bf27aaccbc11e91876c82b9b19dc4c58e5",
+        "draft_pr_browser_ci_run": 50746441205,
+        "draft_pr_image_ci_run": 50746441297,
+        "qa": "gramsetu/marketplace/QA-REPORT.md#city-mvp-buyer-recovery-incident"
+      },
+      "shared_hosted_commerce": {
+        "preview_sha": "9f28a024a7284e4546245001c293d773d568defa",
+        "preview_deployment": "dpl_G4NtR81fZp1rM3CVGeCy9f59bFu1",
+        "hosted_api_and_database": "PASS_SAME_BUYER_TWO_DELIVERIES_TWO_SANDBOX_CAPTURES",
+        "guest_browser": "PASS_CITY_CATALOGUE_AND_GAON_SIGN_IN_GATE",
+        "authenticated_browser_receipts": "PENDING",
+        "orders": {"city": "dd932906", "gaon": "313d7a0a"},
+        "capture_minor_units": {"city": 4000, "gaon": 1675},
+        "public_city_pilot": "SEE_MANAGED_CITY_PILOT_HOSTNAME_SCOPE_GATE",
+        "qa": "gramsetu/marketplace/QA-REPORT.md#shared-hosted-synthetic-database-and-preview"
+      },
+      "managed_city_pilot": {
+        "sha": "a244d37e11a47c52b8cb0bb001a11aedc21acdfe",
+        "deployment": "dpl_94PzqdkRQd5cP5Mi32MrzkJAqfUf",
+        "hostname": "gramsetu-marketplace-preview-mk3dddcsq-manish91082-1603.vercel.app",
+        "auth": "GOOGLE_REMOVED_EMAIL_SIGNUP_DENIED_ISSUED_SIGN_IN_PASSED",
+        "role_isolation": "PASSED_ROLLBACK_ONLY_EXISTING_ORDER_AND_HOSTED_SIGNED_OUT_PROBES",
+        "guest_catalogue": "PASSED_DESKTOP_AND_MOBILE_EMULATION_DURING_ROLLED_BACK_WINDOW",
+        "publication": "PROTECTED_AFTER_LINKED_ALIAS_EXPOSURE",
+        "checkout": "BLOCKED_BEFORE_ORDER_OR_PAYMENT",
+        "rule_90_disposable_evidence_sha": "b99a15da5ffd1fed0dc0b13a9eaba54b6b23771f",
+        "qa": "gramsetu/marketplace/QA-REPORT.md#city-pilot-exception-and-rollback"
+      },
+      "dedicated_hosted_p0_project": "round-math-08217263",
+      "dedicated_hosted_p0_branch": "br-nameless-art-bixdm17i",
+      "verified_disposable_sha": "591073bd25879312f2f9536c590cc1a7449b16ba",
+      "verified_browser_run": 50664157644,
+      "verified_database_run": 50664157653,
+      "verified_image_run": 50664157640,
+      "hosted_schema_check": "gramsetu/marketplace/db/checks/p0_checkout_schema.sql",
+      "disposable_schema_replay": {
+        "path": "gramsetu/marketplace/db/checks/p0_checkout_replay_order.txt",
+        "base_migrations": 10,
+        "proposals": 33,
+        "status": "EMPTY_POSTGRESQL_17_REPLAY_WITH_SCOPED_BUYER_AND_INTAKE_SMOKE",
+        "fixture_guards_preserved": true
+      },
+      "hosted_schema_check_branch": "br-fancy-credit-bitdm3xt",
+      "hosted_schema_check_result": "MISSING_22_RPCS_6_TABLES_AND_PAYMENT_APPROVAL_TRIGGER",
+      "qa": "gramsetu/marketplace/QA-REPORT.md#p0-village-to-city-evidence",
+      "next": "Keep the verified city-pickup Preview as rollback baseline while preparing the separate Gaon Saathi hosted acceptance."
+    },
+    "gaon_saathi_workspace_roles": {
+      "status": "DISPOSABLE_POSTGRESQL_AND_BROWSER_VERIFIED",
+      "proposal": "gramsetu/marketplace/db/proposed/0114_gaon_saathi_workspace_roles.sql",
+      "qa": "gramsetu/marketplace/QA-REPORT.md#gaon-saathi-account-scoped-workspace-roles",
+      "hosted_migration_applied": true,
+      "assisted_intake": "DISPOSABLE_ROLE_LOOKUP_WITH_RESTORED_REPAIR_AND_RENTAL_BROWSER",
+      "supplies_order": "RESTORED_POSTGREST_MOBILE_BROWSER_CONSENT_RESERVATION_RELOAD",
+      "hosted_supplies_project": "dark-cherry-15265806",
+      "hosted_supplies_branch": "br-dark-frost-bi31w3yw",
+      "hosted_supplies_acceptance": true,
+      "hosted_supplies_verified_sha": "6b9027e884d64ac2ebdc0d555afdc07bd3a74b93",
+      "hosted_supplies_verified_deployment": "dpl_AwcjKC3DmfYBKrHfjMencCqUEkiu",
+      "hosted_supplies_viewport_px": 390,
+      "hosted_supplies_source_browser_run": 50727376027,
+      "hosted_supplies_source_database_run": 50727376063,
+      "hosted_supplies_source_image_run": 50727375969,
+      "hosted_supplies_initial_role_read": "ONE_403_28000_RECOVERED_ON_SAME_RELOAD",
+      "hosted_supplies_role_revalidation": "SAME_ACTOR_BOUNDED_RETRY_VERIFIED_ON_PROTECTED_PREVIEW",
+      "hosted_supplies_role_revalidation_sha": "327686c1445980a4120413272a740e2942a38228",
+      "hosted_services_scope_approved": true,
+      "hosted_services_acceptance": true,
+      "hosted_services_verified_sha": "e80ab907dcb06a597908e236b5a9ecddd2b600fa",
+      "hosted_services_verified_deployment": "dpl_DHgVD9Huhwy3GXRwuK5XGvtcRghc",
+      "hosted_services_browser": "Chromium 156.0.8078.79, synthetic mobile viewport 390x844 with touch emulation",
+      "hosted_services_source_browser_run": 50730282232,
+      "hosted_services_source_database_run": 50730282458,
+      "hosted_services_source_image_run": 50730282238,
+      "hosted_services_scope": "SYNTHETIC_REPAIR_BOOKING_OUTCOME_INTERNAL_SUPPORT_AND_RENTAL_CUSTODY",
+      "dual_journey_candidate_status": "SAME_PROTECTED_SHA_CITY_FRESH_CHECKOUT_GAON_GOODS_REPLAY_AND_SERVICES",
+      "dual_journey_gaon_goods": "SAME_PROTECTED_SHA_EXISTING_BUYER_RECEIPT_RELOAD_ROLE_DENIAL_AND_FRESH_SESSION_SIGN_OUT",
+      "hosted_goods_returns_schema_preflight": "READY_IN_BOTH_ISOLATED_DATABASES_NO_MIGRATION_REQUIRED",
+      "hosted_goods_returns": "PASS_CITY_AND_GAON_ONE_UNIT_QUARANTINE_NO_SALEABLE_RESTOCK_OR_REFUND",
+      "hosted_gaon_goods_return_sha": "e80ab907dcb06a597908e236b5a9ecddd2b600fa",
+      "physical_device_and_field_script": "gramsetu/marketplace/OWNER-ACCEPTANCE-CHECKLIST-v1.0.md#short-script-for-the-two-protected-journeys",
+      "rental_finance_rehearsal": "DISPOSABLE_POSTGRESQL_AND_RESTORED_CHROMIUM_ONLY",
+      "next": "Carry the verified synthetic baselines into the integrated operator rehearsal. Field/device acceptance, live payment reconciliation and release remain separate."
+    },
+    "post_v22_phase_1": {
+      "requirements_evidence": "gramsetu/marketplace/REQUIREMENTS-EVIDENCE.md",
+      "approved_decisions_mapped": 117,
+      "benchmark_suggestions_mapped": 57,
+      "dashboard_options_mapped": 47,
+      "targeted_chromium_passed": 18,
+      "reviewer_acceptance_commit": "a5625e2e97bf7c1533267af90c2cb82b53193d3d",
+      "reviewer_direct_reload": "INTERMITTENT_AUTH_REQUIRED",
+      "reviewer_idle_baseline_sha": "650c9449af16f2b35524a51c6616f743c6d511c6",
+      "reviewer_idle_baseline_result": "QUEUE_AUTH_DENIAL_THEN_SAME_SESSION_MANUAL_REFRESH_RECOVERY",
+      "reviewer_revalidation": "FRESH_SESSION_COOKIE_CACHE_BYPASS_WITH_REDACTED_QUEUE_DIAGNOSTIC",
+      "reviewer_sign_out_persisted": true,
+      "reviewer_idle_repeat_sha": "591073bd25879312f2f9536c590cc1a7449b16ba",
+      "reviewer_idle_repeat_result": "EXISTING_SUBMITTED_VISIBLE_AFTER_IDLE_AND_TWO_RELOADS",
+      "reviewer_latest_read_only_sha": "e80ab907dcb06a597908e236b5a9ecddd2b600fa",
+      "reviewer_latest_read_only_deployment": "dpl_DHgVD9Huhwy3GXRwuK5XGvtcRghc",
+      "reviewer_latest_read_only_result": "INITIAL_QUEUE_HTTP_403_AFTER_SESSION_THEN_REAL_SUBMITTED_VISIBLE_ON_TWO_RELOADS",
+      "reviewer_latest_read_only_at_utc": "2026-12-21T05:26:11Z",
+      "reviewer_natural_expiry_verified": false,
+      "open_rule_ids": [85, 90],
+      "rules_85_90_disposable_verified_sha": "b3f05bcb11a737ad9c28c91a2d8af636727273f6",
+      "rules_85_90_hosted_acceptance": false,
+      "m6_hosted_data_api": "BLOCKED_PROVIDER_TRACE_REQUIRED"
+    },
+    "franchise_reviewed_listing_handoff": {
+      "status": "DISPOSABLE_REVIEWED_CITY_ORDER_HANDOVER_RETURN_AND_FINANCE",
+      "proposal": "gramsetu/marketplace/db/proposed/0087_franchise_reviewed_listing_handoff.sql",
+      "hosted_acceptance": false,
+      "staff_pickup_proposal": "gramsetu/marketplace/db/proposed/0088_franchise_pickup_work_lookup.sql",
+      "next": "First product publication, handoff-aware alternate centres, buyer-facing proof issuance, provider integration and hosted field acceptance"
+    },
+    "city_alternate_pickup": {
+      "rule": 90,
+      "status": "DISPOSABLE_CITY_REPLACEMENT",
+      "proposal": "gramsetu/marketplace/db/proposed/0080_franchise_alternate_pickup_quotes.sql",
+      "replacement_proposal": "gramsetu/marketplace/db/proposed/0081_franchise_alternate_pickup_replacement.sql",
+      "hosted_acceptance": false,
+      "next": "Verify City replacement on a separately approved hosted target. Gaon Saathi centre replacement has its own disposable evidence. Address changes remain open."
+    },
+    "gaon_saathi_alternate_pickup": {
+      "rule": 90,
+      "status": "DISPOSABLE_REPLACEMENT_AND_BROWSER_CONFIRMATION",
+      "replacement_proposal": "gramsetu/marketplace/db/proposed/0083_gaon_saathi_alternate_pickup_replacement.sql",
+      "customer_confirmation_ui": "LOOPBACK_ONLY",
+      "proposal": "gramsetu/marketplace/db/proposed/0082_gaon_saathi_alternate_pickup_quotes.sql",
+      "hosted_acceptance": false,
+      "next": "Verify exact-build CI and authorized hosted acceptance; address changes remain open"
+    },
+    "cod_shift_close": {
+      "rules": [41],
+      "status": "DISPOSABLE_INR_RECEIPT_RECONCILIATION",
+      "proposal": "gramsetu/marketplace/db/proposed/0092_sandbox_cod_shift_close.sql",
+      "hosted_acceptance": false,
+      "next": "Delivery operator roster and custody close acceptance, independent variance resolution and separately approved COD hold policy"
+    },
+    "gaon_saathi_rental_custody": {
+      "rules": [17, 52, 95],
+      "status": "DISPOSABLE_ACTIVE_WINDOW_RECOVERY_AND_OVERDUE_CUSTODY_REVIEW",
+      "proposal": "gramsetu/marketplace/db/proposed/0090_gaon_saathi_rental_custody.sql",
+      "hosted_acceptance": false,
+      "recovery_proposal": "gramsetu/marketplace/db/proposed/0091_gaon_saathi_rental_recovery.sql",
+      "next": "Incomplete return, recovery after custody starts, field equivalence, hosted acceptance, and separately approved deposits or refunds"
+    },
+    "gaon_saathi_repair_quotes": {
+      "rules": [17, 53],
+      "status": "DISPOSABLE_REPAIR_BOOKING_SERVICE_OUTCOME_AND_SUPPORT",
+      "proposal": "gramsetu/marketplace/db/proposed/0084_gaon_saathi_repair_quotes.sql",
+      "hosted_acceptance": false,
+      "booking_proposal": "gramsetu/marketplace/db/proposed/0085_gaon_saathi_repair_booking.sql",
+      "completion_proposal": "gramsetu/marketplace/db/proposed/0086_gaon_saathi_repair_completion.sql",
+      "support_proposal": "gramsetu/marketplace/db/proposed/0089_gaon_saathi_repair_support_handoff.sql",
+      "next": "Separate rental inspection and return flow, corrective repair actions after Support review, payment integration under separate approval and hosted acceptance"
+    },
+    "reviewer_refresh_keyboard_qa": {
+      "environment": "loopback with synthetic Neon SDK",
+      "targeted_chromium_passed": 12,
+      "focus_retained_after_keyboard_refresh": true,
+      "hosted_browser_acceptance_recorded": false,
+      "physical_device_acceptance_recorded": false
+    },
+    "authenticated_reviewer_preview": {
+      "tested_commit": "1062715c4d191863a0f6d08effa635d5ccef9d73",
+      "preview_deployment_id": "dpl_Asc8WBpFn51oy4WQV7X2T2vMXb2y",
+      "initial_direct_navigation": "AUTH_REQUIRED",
+      "subsequent_direct_reloads_with_live_queue": 2,
+      "sign_out_persisted_after_reload": true,
+      "signed_out_queue_access_denied": true,
+      "producer_application_modified": false,
+      "browser_qa": { "run": 50582611641, "chromium_passed": 286, "webkit_passed": 6 },
+      "database_qa_run": 50582611676,
+      "image_normalization_run": 50582611663
+    },
+    "verified_catalogue_checkpoint": {
+      "tested_commit": "ac52cda8352b305a5388371d7063c4800549b54d",
+      "browser_qa": {"run": 50538561054, "chromium_passed": 284, "webkit_passed": 6},
+      "database_qa": {"run": 50538561103, "restore_rows": 778, "restore_tables": 106},
+      "image_normalization": {"run": 50538561099, "review_outputs": 70, "rights_cleared": 0, "publicly_published": 0},
+      "preview_deployment_id": "dpl_HvV9oAGXybqfALKrkHT1CqdSM2as",
+      "proposed_lot_and_route_gate": "gramsetu/marketplace/db/proposed/0062_public_catalogue_lot_and_route_readiness.sql",
+      "proposed_current_origin_evidence": "gramsetu/marketplace/db/proposed/0063_public_catalogue_current_origin_evidence.sql",
+      "proposed_current_seller_compliance": "gramsetu/marketplace/db/proposed/0064_public_catalogue_current_seller_compliance.sql",
+      "proposed_current_catalogue_price": "gramsetu/marketplace/db/proposed/0065_public_catalogue_current_price.sql",
+      "proposed_current_pickup_price": "gramsetu/marketplace/db/proposed/0066_checkout_current_price.sql",
+      "proposed_current_pickup_seller_compliance": "gramsetu/marketplace/db/proposed/0067_checkout_current_seller_compliance.sql",
+      "proposed_current_franchise_origin": "gramsetu/marketplace/db/proposed/0068_franchise_checkout_current_origin.sql",
+      "proposed_current_pickup_specification": "gramsetu/marketplace/db/proposed/0069_pickup_current_product_specification.sql",
+      "proposed_payment_aware_stock_expiry": "gramsetu/marketplace/db/proposed/0070_sandbox_payment_aware_stock_expiry.sql",
+      "proposed_pickup_operations_expiry_review": "gramsetu/marketplace/db/proposed/0071_pickup_operations_expiry_review.sql",
+      "applied_to_hosted_neon": false
+    },
+    "mp_lgd_07dec2026_dry_run": {
+      "districts": 55,
+      "reference_villages": 57502,
+      "block_mapping_missing": 269,
+      "block_mapping_conflict": 59,
+      "missing_block_mapping_lgd_categories": {"Urban": 264, "Unmapped": 5},
+      "cross_district_block_mappings_for_review": 59,
+      "rural_inhabitant_lgd_references": 52219,
+      "discovery_reviewed": 0
+    },
+    "mp_discovery_review_queue": {
+      "product_leads": 1196,
+      "district_label_matches": 296,
+      "unresolved_locations": 900,
+      "missing_source_urls": 798,
+      "shared_source_pointers": 396,
+      "separately_recorded_source_urls": 2,
+      "lgd_mapping_review_needed": 328,
+      "district_context_sources_reviewed": 2,
+      "exact_village_activity_sources_reviewed": 2,
+      "village_activity_lgd_codes": ["500197", "501328"],
+      "geographic_evidence_file": "gramsetu/discovery-geographic-evidence-v2.2.json",
+      "village_discovery_reviews_completed": 0
+    },
+    "mp_geographic_search_coverage": {
+      "lgd_snapshot_date": "07Dec2026",
+      "district_ids": 55,
+      "district_ids_with_a_reviewed_topic": 2,
+      "village_reference_ids": 57502,
+      "village_ids_with_a_reviewed_topic": 2,
+      "rural_inhabitant_cohort_ids": 52219,
+      "reviewed_location_topic_pairs": 6,
+      "gaon_saathi_reviewed_location_topic_pairs": 0,
+      "gaon_saathi_district_programme_contexts": 1,
+      "gaon_saathi_district_follow_ups": 1,
+      "gaon_saathi_village_demand_findings": 0
+    },
+    "producer_hindi_voice_draft": {
+      "scope": "Producer staging product examples",
+      "recognition": "on-device hi-IN only",
+      "mocked_browser_checks_passed": 4,
+      "physical_device_microphone_verified": false
+    },
+    "producer_photo_ocr_draft": {
+      "scope": "Producer staging product examples",
+      "recognition": "local worker, Hindi and English",
+      "targeted_browser_checks_passed": 6,
+      "physical_device_camera_verified": false
+    },
+    "seller_assisted_intake_draft": {
+      "scope": "Seller staging packing and stock summary",
+      "recognition": "on-device hi-IN voice and local Hindi/English OCR worker",
+      "targeted_browser_checks_passed_across_producer_and_seller": 8,
+      "account_switch": "CLEARS_PENDING_VOICE_AND_UNPROCESSED_PHOTO",
+      "physical_device_verified": false
+    },
+    "partner_franchise_assisted_intake_draft": {
+      "scope": "Partner and Franchise staging capacity notes",
+      "targeted_browser_checks_passed": 18,
+      "draft_isolation": "SEPARATE_ROLE_DRAFTS_AND_STALE_VOICE_CLEARED_ON_NAVIGATION",
+      "physical_device_verified": false
+    },
+    "delivery_assisted_intake_draft": {
+      "scope": "Delivery staging service PIN draft",
+      "validation": "REVIEWED_SIX_DIGIT_PIN_LIST_WITH_DEVANAGARI_DIGIT_NORMALIZATION",
+      "serviceability_verified": false,
+      "physical_device_verified": false
+    },
+    "shared_listing_assisted_draft": {
+      "scope": "Producer staging specification field and same-account Seller review preview",
+      "storage": "ACCOUNT_SCOPED_SESSION_STORAGE",
+      "review": "EXPLICIT_TEXT_INSERT_AND_EXPLICIT_PRODUCER_SAVE",
+      "publication_enabled": false,
+      "physical_device_verified": false
+    },
+    "listing_draft_backend_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0032_listing_draft_review.sql",
+      "database_validation": "PASS_DISPOSABLE_POSTGRESQL_VERSIONED_SITE_SCOPE_AND_INDEPENDENT_REVIEW",
+      "applied_to_staging": false,
+      "publication_enabled": false
+    },
+    "listing_draft_queue_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0033_listing_draft_queue.sql",
+      "scope": "Seller site drafts and independent verifier pending submissions",
+      "applied_to_staging": false,
+      "publication_enabled": false
+    },
+    "listing_draft_site_roster_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0034_listing_draft_site_roster.sql",
+      "scope": "Current Seller author and Verifier assignments",
+      "workspace": "LOOPBACK_FIXTURE_ONLY",
+      "applied_to_staging": false
+    },
+    "listing_review_selection_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0035_listing_review_selection.sql",
+      "scope": "Exact submitted revision and independent verifier decision",
+      "workspace": "LOOPBACK_FIXTURE_ONLY",
+      "applied_to_staging": false,
+      "publication_enabled": false
+    },
+    "listing_correction_selection_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0036_listing_correction_selection.sql",
+      "scope": "Exact Seller draft correction and explicit resubmission",
+      "workspace": "LOOPBACK_FIXTURE_ONLY",
+      "applied_to_staging": false,
+      "publication_enabled": false
+    },
+    "m4_stock_hold_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0011_stock_reservations.sql",
+      "database_validation": "PASS_LOCAL_POSTGRESQL_17_CONCURRENT_LAST_UNIT_AND_PRICE_EXPIRY",
+      "applied_to_staging": false,
+      "checkout_enabled": false
+    },
+    "m4_fulfilment_candidate_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0012_fulfilment_candidate_selection.sql",
+      "database_validation": "PASS_LOCAL_POSTGRESQL_17_PIN_SLOT_CAPACITY_HANDLING_EXPIRY",
+      "applied_to_staging": false,
+      "checkout_enabled": false
+    },
+    "m4_paired_fulfilment_hold_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0013_atomic_fulfilment_holds.sql",
+      "database_validation": "PASS_LOCAL_POSTGRESQL_17_CONCURRENT_LAST_SLOT_AND_PAIRED_RELEASE",
+      "route_policy_race_validation": "PASS_DISPOSABLE_POSTGRESQL_ROUTE_AND_CARRIER_SUSPENSION_WITHOUT_COUNTER_CHANGES",
+      "applied_to_staging": false,
+      "checkout_enabled": false
+    },
+    "m5_sandbox_payment_event_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0014_sandbox_payment_event_reconciliation.sql",
+      "database_validation": "PASS_LOCAL_POSTGRESQL_17_SYNTHETIC_REPLAY_AND_LATE_CAPTURE",
+      "applied_to_staging": false,
+      "provider_connected": false,
+      "checkout_enabled": false
+    },
+    "m5_sandbox_capture_journal_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0015_sandbox_capture_journal.sql",
+      "database_validation": "PASS_LOCAL_POSTGRESQL_17_BALANCED_POSTINGS_CONCURRENT_REPLAY_AND_SUSPENSE",
+      "applied_to_staging": false,
+      "provider_connected": false,
+      "checkout_enabled": false
+    },
+    "m5_sandbox_refund_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0016_sandbox_refund_reconciliation.sql",
+      "database_validation": "PASS_LOCAL_POSTGRESQL_17_CONCURRENT_REFUND_CAP_AND_BALANCED_REVERSALS",
+      "applied_to_staging": false,
+      "provider_connected": false,
+      "checkout_enabled": false
+    },
+    "m5_sandbox_settlement_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0017_sandbox_settlement_reconciliation.sql",
+      "database_validation": "PASS_LOCAL_POSTGRESQL_17_STATEMENT_MATCH_STALE_REFUNDS_AND_SCOPED_HOLDS",
+      "applied_to_staging": false,
+      "provider_connected": false,
+      "payouts_enabled": false
+    },
+    "m5_sandbox_cod_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0018_sandbox_cod_cash_reconciliation.sql",
+      "database_validation": "PASS_LOCAL_POSTGRESQL_17_CASH_SHORT_EXCESS_AND_BALANCED_CUSTODY",
+      "applied_to_staging": false,
+      "cod_enabled": false,
+      "payouts_enabled": false
+    },
+    "m6_return_receipt_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0019_return_receipt_quarantine.sql",
+      "database_validation": "PASS_LOCAL_POSTGRESQL_17_CONCURRENT_PARTIAL_RETURN_AND_QUARANTINE",
+      "receiving_counter_validation": "PASS_DISPOSABLE_POSTGRESQL_EXACT_APPROVED_COUNTER_AND_CONCURRENT_SUSPENSION",
+      "source_hold_validation": "PASS_DISPOSABLE_POSTGRESQL_RECALL_AND_EXPIRY_BEFORE_AND_AFTER_RECEIPT",
+      "applied_to_staging": false,
+      "restocking_enabled": false,
+      "refund_initiation_enabled": false
+    },
+    "m6_return_disposition_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0020_return_inspection_disposition.sql",
+      "database_validation": "PASS_LOCAL_POSTGRESQL_17_INDEPENDENT_REVIEW_AND_RESTOCK_POLICY",
+      "inspector_counter_validation": "PASS_DISPOSABLE_POSTGRESQL_EXACT_COUNTER_AND_CONCURRENT_REVOCATION",
+      "restock_review_validation": "PASS_DISPOSABLE_POSTGRESQL_CONCURRENT_SELLER_SUSPENSION_AND_SOURCE_RECALL_LOCK_ORDER",
+      "applied_to_staging": false,
+      "restocking_enabled": false,
+      "refund_initiation_enabled": false
+    },
+    "m6_seller_return_restock_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0037_seller_return_restock.sql",
+      "scope": "Approved non-food return at the original seller-operated site",
+      "database_validation": "PASS_DISPOSABLE_POSTGRESQL_CURRENT_POLICY_CONCURRENT_REPLAY_AND_RECALL",
+      "applied_to_staging": false,
+      "restocking_enabled": false,
+      "refund_initiation_enabled": false
+    },
+    "m6_third_party_return_custody_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0038_return_quarantine_custody.sql",
+      "scope": "Verified ambient route from third-party receiving site to original seller site",
+      "database_validation": "PASS_DISPOSABLE_POSTGRESQL_SINGLE_LOT_CUSTODY_AND_INDEPENDENT_DESTINATION_INSPECTION",
+      "applied_to_staging": false,
+      "restocking_enabled": false,
+      "refund_initiation_enabled": false
+    },
+    "m6_return_custody_discrepancy_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0039_return_custody_discrepancies.sql",
+      "scope": "Missing and damaged quantities on a quarantined third-party return",
+      "database_validation": "PASS_DISPOSABLE_POSTGRESQL_PARTIAL_FULL_LOSS_AND_CONCURRENT_ARRIVAL_DENIAL",
+      "applied_to_staging": false,
+      "restocking_enabled": false,
+      "refund_initiation_enabled": false
+    },
+    "m6_return_custody_support_handoff_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0040_return_custody_support_handoff.sql",
+      "scope": "Private Operations queue and assigned internal Support ticket",
+      "support_roster_migration_path": "gramsetu/marketplace/db/proposed/0041_return_custody_support_roster.sql",
+      "operations_browser_fixture": "PASS_LOCAL_DESKTOP_AND_MOBILE_CHROMIUM",
+      "assigned_support_quantity_view": "PASS_LOCAL_DESKTOP_AND_MOBILE_CHROMIUM",
+      "roster_validation": "PASS_DISPOSABLE_POSTGRESQL_AND_RESTORED_POSTGREST",
+      "applied_to_staging": false,
+      "outbound_enabled": false,
+      "refund_initiation_enabled": false
+    },
+    "m6_closed_return_custody_reconciliation": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0042_closed_return_custody_reconciliation.sql",
+      "scope": "Operations-only exact closed-ticket lookup against the original receipt and historical adjustment",
+      "validation": "PASS_LOCAL_BROWSER_DISPOSABLE_POSTGRESQL_AND_RESTORED_POSTGREST",
+      "applied_to_staging": false
+    },
+    "m5_m6_two_direction_pickup_rehearsal": {
+      "scope": "City store pickup and consented Gaon Saathi supplies case with linked quarantine, refund and synthetic finance evidence",
+      "database_validation": "PASS_DISPOSABLE_POSTGRESQL",
+      "settlement_state": "MATCHED_FOR_ELIGIBLE_SYNTHETIC_PICKUP",
+      "independent_franchise_counter": "PASS_DISPOSABLE_POSTGRESQL_AND_RESTORE",
+      "franchise_pickup_quote_migration": "gramsetu/marketplace/db/proposed/0050_franchise_sandbox_pickup_quote.sql",
+      "franchise_pickup_quote_scope": "READ_ONLY_DISPOSABLE_QA",
+      "franchise_pickup_submission_migration": "gramsetu/marketplace/db/proposed/0051_franchise_sandbox_pickup_submission.sql",
+      "franchise_pickup_submission_scope": "CONFIRMATION_AND_ATOMIC_RESERVATION_DISPOSABLE_QA",
+      "franchise_pickup_options_migration": "gramsetu/marketplace/db/proposed/0052_franchise_sandbox_pickup_options.sql",
+      "franchise_pickup_checkout_ui": "LOOPBACK_ONLY_RESTORED_POSTGREST_AND_CHROMIUM",
+      "franchise_pickup_lifecycle_migration": "gramsetu/marketplace/db/proposed/0053_franchise_sandbox_pickup_lifecycle.sql",
+      "franchise_pickup_orders_ui": "BUYER_ONLY_LOOPBACK_RESTORED_POSTGREST_AND_CHROMIUM",
+      "franchise_pickup_returns_migration": "gramsetu/marketplace/db/proposed/0054_franchise_sandbox_pickup_returns.sql",
+      "franchise_pickup_returns_scope": "ROLE_SCOPED_DISPOSABLE_QA",
+      "franchise_pickup_returns_ui": "BUYER_ONLY_LOOPBACK_RESTORED_POSTGREST_AND_CHROMIUM",
+      "franchise_return_work_migration": "gramsetu/marketplace/db/proposed/0055_franchise_sandbox_return_work_queue.sql",
+      "franchise_return_work_ui": "SCOPED_SELLER_AND_COUNTER_LOOPBACK_QA",
+      "pickup_finance_review_migration": "gramsetu/marketplace/db/proposed/0056_sandbox_pickup_finance_review.sql",
+      "pickup_finance_review_ui": "READ_ONLY_FINANCE_ROLE_LOOPBACK_QA",
+      "pickup_finance_review_events_migration": "gramsetu/marketplace/db/proposed/0057_sandbox_pickup_finance_review_events.sql",
+      "pickup_finance_review_events_scope": "IMMUTABLE_SYNTHETIC_FINANCE_AUDIT_ONLY",
+      "pickup_operations_health_migration": "gramsetu/marketplace/db/proposed/0058_sandbox_pickup_operations_health.sql",
+      "pickup_operations_health_ui": "AGGREGATES_ONLY_OPERATIONS_ROLE_LOOPBACK_QA",
+      "pickup_capture_integration": "PASS_DISPOSABLE_POSTGRESQL",
+      "pickup_capture_migration_path": "gramsetu/marketplace/db/proposed/0043_sandbox_pickup_capture_readiness.sql",
+      "hosted_acceptance": "PENDING"
+    },
+    "m6_gaon_saathi_checkout_review": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0044_gaon_saathi_checkout_review.sql",
+      "scope": "Customer-only review and confirmation of an exact approved supplies offer after intake consent",
+      "database_validation": "PASS_DISPOSABLE_POSTGRESQL_AND_RESTORED_POSTGREST",
+      "customer_checkout_fixture": "PASS_LOCAL_DESKTOP_AND_MOBILE_CHROMIUM",
+      "order_creation_enabled": false,
+      "applied_to_staging": false
+    },
+    "m6_gaon_saathi_order_draft_handoff": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0045_gaon_saathi_order_draft_handoff.sql",
+      "scope": "Customer-owned private order draft after confirmed checkout terms and current eligibility",
+      "validation": "PASS_LOCAL_BROWSER_DISPOSABLE_POSTGRESQL_AND_RESTORED_POSTGREST",
+      "commercial_order_created": false,
+      "applied_to_staging": false
+    },
+    "m6_gaon_saathi_sandbox_order_submission": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0046_gaon_saathi_sandbox_order_submission.sql",
+      "scope": "Disposable synthetic buyer submission with exact fee review and atomic pickup allocation",
+      "validation": "PASS_DISPOSABLE_POSTGRESQL_AND_RESTORED_POSTGREST",
+      "slot_options_migration_path": "gramsetu/marketplace/db/proposed/0047_gaon_saathi_sandbox_order_options.sql",
+      "customer_browser_fixture": "PASS_LOCAL_DESKTOP_AND_MOBILE_CHROMIUM",
+      "submitted_order_lifecycle": "PASS_DISPOSABLE_POSTGRESQL_AND_RESTORED_POSTGREST",
+      "role_scoped_lifecycle_migration_path": "gramsetu/marketplace/db/proposed/0048_gaon_saathi_sandbox_lifecycle.sql",
+      "lifecycle_read_migration_path": "gramsetu/marketplace/db/proposed/0049_gaon_saathi_sandbox_lifecycle_read.sql",
+      "lifecycle_workspaces": "PASS_LOCAL_DESKTOP_AND_MOBILE_CHROMIUM",
+      "lifecycle_browser_actions": "PASS_320_PX_CHROMIUM_RESTORED_POSTGREST",
+      "submitted_order_sandbox_settlement": "MATCHED",
+      "hosted_submission_enabled": false,
+      "provider_calls_enabled": false
+    },
+    "m6_inventory_transfer_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0021_inventory_transfer_custody.sql",
+      "database_validation": "PASS_LOCAL_POSTGRESQL_17_NO_IN_TRANSIT_DOUBLE_COUNT_AND_RECALL",
+      "applied_to_staging": false,
+      "live_transfer_enabled": false
+    },
+    "m6_inventory_transfer_discrepancy_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0030_inventory_transfer_discrepancies.sql",
+      "database_validation": "PASS_DISPOSABLE_POSTGRESQL_SHORT_MISSING_AND_DUPLICATE_RECEIPT_DENIAL",
+      "applied_to_staging": false,
+      "discrepancy_resolution_enabled": false
+    },
+    "m6_inventory_transfer_reconciliation_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0031_inventory_transfer_reconciliation.sql",
+      "database_validation": "PASS_DISPOSABLE_POSTGRESQL_SITE_SCOPE_QUANTITY_RECONCILIATION_PAGINATION",
+      "assigned_site_roster_rpc": "list_assigned_reconciliation_sites",
+      "assigned_site_roster_validation": "PASS_DISPOSABLE_POSTGRESQL_SCOPED_READ_AND_RESTORE",
+      "http_contract_validation": "PASS_LOCAL_LOOPBACK_POSTGREST_ON_RESTORED_SYNTHETIC_DATA",
+      "isolated_hosted_qa": {
+        "branch": "marketplace-foundation-dev",
+        "database": "gramsetu_m6_qa",
+        "proposed_migrations_applied": true,
+        "native_auth": "PASS_SYNTHETIC_SIGN_IN_AND_SIGN_OUT",
+        "data_api": "BLOCKED_HTTP_500_FOR_SIGNED_REQUESTS",
+        "operator_browser_acceptance": "PENDING"
+      },
+      "applied_to_staging": false,
+      "live_operator_access_enabled": false
+    },
+    "m6_inventory_transfer_reconciliation_fixture": {
+      "path": "gramsetu/marketplace/transfer-reconciliation-fixture.js",
+      "local_browser_validation": "PASS_DESKTOP_AND_MOBILE_EMULATED_CHROMIUM",
+      "workspace_routes": ["PARTNER_DELIVERIES", "FRANCHISE_OPERATIONS"],
+      "scope": "LOOPBACK_ONLY_SYNTHETIC_READS",
+      "database_backed_loopback_browser_smoke": "PASS_DESKTOP_AND_ANDROID_EMULATION_AT_5aacff9",
+      "hosted_fixture_enabled": false,
+      "hosted_fixture_isolation_verified_at": "294f8be22fd3bc90b3cbf11794d49d01c19575bc"
+    },
+    "m6_assisted_pickup_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0022_assisted_pickup_handover.sql",
+      "database_validation": "PASS_LOCAL_POSTGRESQL_17_SITE_SCOPED_EXACT_PICKUP_AND_CONSUMED_HOLD",
+      "applied_to_staging": false,
+      "live_pickup_enabled": false
+    },
+    "m6_pickup_no_show_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0023_assisted_pickup_no_show.sql",
+      "database_validation": "PASS_LOCAL_POSTGRESQL_17_EXPIRED_PICKUP_RELEASE_ONCE_AND_CONSUMED_HOLD_PROTECTION",
+      "applied_to_staging": false,
+      "live_pickup_enabled": false
+    },
+    "m6_partner_pickup_allocation_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0024_partner_pickup_allocation.sql",
+      "database_validation": "PASS_LOCAL_POSTGRESQL_17_PARTNER_SITE_CANONICAL_LAST_UNIT_AND_REVOCATION",
+      "applied_to_staging": false,
+      "live_pickup_enabled": false
+    },
+    "m6_partner_pickup_capacity_prototype": {
+      "allocation_path": "gramsetu/marketplace/db/proposed/0024_partner_pickup_allocation.sql",
+      "database_validation": "PASS_LOCAL_POSTGRESQL_17_LAST_SLOT_AND_ATOMIC_STOCK_CAPACITY_RELEASE",
+      "applied_to_staging": false,
+      "live_pickup_enabled": false
+    },
+    "m6_gaon_saathi_request_draft": {
+      "app_path": "gramsetu/marketplace/assisted-request.js",
+      "route": "#/workspace/partner/tasks",
+      "local_browser_validation": "PASS_CHROMIUM_DESKTOP_AND_MOBILE_DRAFT_REVIEW_WITHOUT_WRITES",
+      "submission_enabled": false,
+      "payments_enabled": false
+    },
+    "m6_gaon_saathi_request_eligibility": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0025_gaon_saathi_request_eligibility.sql",
+      "database_validation": "PASS_LOCAL_POSTGRESQL_17_DISTRICT_SITE_CAPABILITY_AND_OPERATOR_SCOPE",
+      "site_assignment_validation": "PASS_LOCAL_POSTGRESQL_EXPLICIT_SITE_SCOPE_AND_REVOCATION",
+      "applied_to_staging": false,
+      "submission_enabled": false
+    },
+    "m6_gaon_saathi_consented_draft": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0026_gaon_saathi_consented_draft.sql",
+      "database_validation": "PASS_LOCAL_POSTGRESQL_17_AUTHENTICATED_DRAFT_CUSTOMER_CONSENT_AND_REPLAY",
+      "http_contract_validation": "PASS_LOCAL_LOOPBACK_POSTGREST_DRAFT_SCOPE_AND_CONSENT_REPLAY",
+      "draft_start_availability_validation": "PASS_DISPOSABLE_POSTGRESQL_AND_HTTP_ACTIVE_SITE_AND_CAPACITY",
+      "applied_to_staging": false,
+      "live_submission_enabled": false
+    },
+    "m6_gaon_saathi_consent_browser_fixture": {
+      "app_path": "gramsetu/marketplace/assisted-intake-fixture.js",
+      "local_browser_validation": "PASS_CHROMIUM_DESKTOP_AND_MOBILE_ROLE_SEPARATION_AND_ACCOUNT_SWITCH",
+      "database_backed_loopback_browser_smoke": "PASS_ANDROID_EMULATION_AT_36c1ac9",
+      "loopback_only": true,
+      "live_submission_enabled": false
+    },
+    "m7_support_triage_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0027_support_ticket_triage.sql",
+      "database_validation": "PASS_LOCAL_POSTGRESQL_17_SCOPED_QUEUE_CONCURRENT_CLAIM_AND_STATE_TRANSITIONS",
+      "applied_to_staging": false,
+      "outbound_enabled": false
+    },
+    "m7_support_triage_browser_fixture": {
+      "app_path": "gramsetu/marketplace/support-triage-fixture.js",
+      "local_browser_validation": "PASS_CHROMIUM_DESKTOP_AND_MOBILE_STALE_REVISION_RETRY_AND_ACCOUNT_SCOPE",
+      "loopback_only": true,
+      "outbound_enabled": false
+    },
+    "m7_support_notification_dry_run": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0028_support_notification_dry_run.sql",
+      "database_validation": "PASS_LOCAL_POSTGRESQL_17_PURPOSE_CONSENT_WITHDRAWAL_AND_DUPLICATE",
+      "applied_to_staging": false,
+      "outbound_enabled": false
+    },
+    "m7_support_notification_failure_simulation": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0029_support_notification_failure_simulation.sql",
+      "database_validation": "PASS_LOCAL_POSTGRESQL_17_BOUNDED_RETRIES_SCOPED_REVIEW_AND_WITHDRAWAL",
+      "applied_to_staging": false,
+      "outbound_enabled": false
+    },
+    "m7_support_notification_review_browser_fixture": {
+      "app_path": "gramsetu/marketplace/support-triage-fixture.js",
+      "local_browser_validation": "PASS_CHROMIUM_DESKTOP_AND_MOBILE_REVIEW_AND_ACCOUNT_ISOLATION",
+      "loopback_only": true,
+      "outbound_enabled": false
+    },
+    "m8_disposable_database_ci": {
+      "workflow_path": ".github/workflows/gramsetu-marketplace-database-qa.yml",
+      "local_workflow_validation": "PASS_POSTGRESQL_17_12_NETWORK_NONE_UNIX_SOCKET",
+      "staging_credentials_required": false
+    },
+    "m8_database_recovery_rehearsal": {
+      "workflow_path": ".github/workflows/gramsetu-marketplace-database-qa.yml",
+      "verification_path": "scripts/verify_gramsetu_database_restore.py",
+      "local_validation": "PASS_TWO_ISOLATED_POSTGRESQL_17_12_CLUSTERS_DATA_AND_PERMISSIONS",
+      "pickup_evidence": "EXACT_BUILD_SYNTHETIC_CITY_FRANCHISE_AND_GAON_SAATHI",
+      "local_combined_rehearsal_sha": "0dcfa4dec41dfeb5100b6c4016802364ea808be1",
+      "local_combined_rehearsal": "PASS_POSTGRESQL_RESTORE_POSTGREST_CHROMIUM_FRESH_GAON_RETURN_AND_CITY_RETURN",
+      "ci_artifact_prefix": "gramsetu-pickup-recovery",
+      "live_recovery_exercised": false
+    },
+    "m8_support_incident_handoff": {
+      "environment": "DISPOSABLE_RESTORED_POSTGRESQL",
+      "scenario": "OUTCOME_UNKNOWN",
+      "local_validation": "PASS_OPERATIONS_DETECTION_ASSIGNED_SUPPORT_IDEMPOTENT_RESUME_UNCHANGED_OUTBOX",
+      "staffed_staging_drill_verified": false
+    },
+    "m8_read_load_baseline": {
+      "environment": "DISPOSABLE_POSTGRESQL_17_12",
+      "concurrent_clients": [1, 4, 8],
+      "samples_per_flow": 520,
+      "flows": ["MARKETPLACE_FRESH_FULFILMENT", "GAON_SAATHI_OPERATOR_ELIGIBILITY"],
+      "local_validation": "PASS_EXPECTED_RESULTS_WITH_CONCURRENT_READ_ONLY_CLIENTS",
+      "production_capacity_verified": false
+    },
+    "m8_shell_cache_rollback": {
+      "local_rollback_candidate": "4ab637dba4cba6aa83a196705e548d40d1231dff",
+      "local_rollback_target": "92279ef09e4c13fdde22141421e06018d26d594b",
+      "local_browser_regression": "PASS_DESKTOP_AND_MOBILE_CHROMIUM",
+      "hosted_rollback_verified": false
+    },
+    "m8_offline_reload": {
+      "observed_preview_sha": "cc73790fbb37bb0e6c1a18f4621739d226a3d20f",
+      "observed_failure": "STATIC_BACKEND_MODULE_MISSING_FROM_OFFLINE_SHELL",
+      "local_validation": "PASS_DESKTOP_AND_MOBILE_CHROMIUM_OFFLINE_RELOAD",
+      "fixed_hosted_reload_verified": true,
+      "fixed_hosted_sha": "6ef5e144c51136bfd571c6644ec109809a2fc521"
+    },
+    "m8_protected_hosted_rollback": {
+      "branch": "gramsetu-m8-rollback-rehearsal",
+      "candidate_sha": "81dfeb8f468e19e975336ab4618eb33b1fcfe837",
+      "restored_sha": "ced55641201e717ee8702f6034edbe5bbb3cdde8",
+      "restored_tree_matches_sha": "6ef5e144c51136bfd571c6644ec109809a2fc521",
+      "restored_deployment": "dpl_dcABtW16RK9REKDrXwtu2tcrnAhF",
+      "unauthenticated_redirect_verified_before_and_after": true,
+      "demo_offline_routes_verified": ["PRODUCER_PROFILE", "GAON_SAATHI_DRAFT_REVIEW"],
+      "authenticated_recovery_verified": false
+    },
+    "reviewer_staging_access": {
+      "browser_tested_sha": "6faa233cb2a35f2622f323ec9a43a17a65cfbbc2",
+      "non_reviewer_hosted_denial_verified": true,
+      "anonymous_private_registration_checks_denied": 3,
+      "dummy_verifier_grant_active": true,
+      "positive_hosted_reviewer_sign_in_verified": false,
+      "positive_case_blocker": "VERIFIED_SIGN_IN_CAPABLE_STAGING_REVIEWER_REQUIRED"
+    },
+    "previous_exact_head_sha": "3a71b917b3fbe57a859c0f043229ecd73a0cfcd3",
+    "previous_exact_head_browser_qa": 50422796900,
+    "previous_browser_checkout_sha": "3a71b917b3fbe57a859c0f043229ecd73a0cfcd3",
+    "previous_browser_checkout_tree_matches_candidate": true,
+    "previous_exact_head_chromium_passed": 218,
+    "previous_exact_head_chromium_flaky": 0,
+    "previous_exact_head_webkit_passed": 6,
+    "previous_exact_head_image_normalization": 50422796935,
+    "previous_exact_head_database_qa": 50422797076,
+    "milestone_ledger": "gramsetu/PROJECT-MASTER-CONTINUITY.md#gramsetu-v22-execution-ledger",
+    "project_instructions": "gramsetu/AGENTS.md",
+    "reconciled_baseline_sha": "31e8070e4020a15d93f54d708ed1894b3b28f6c7",
+    "baseline_browser_qa": 50307874841,
+    "baseline_image_normalization": 50307874834,
+    "baseline_preview_deployment": "dpl_7PndjpSXJVqKh9CTSkAKcs4WogCQ",
+    "verified_application_sha": "123b60f66b7bdcbe260b99b247aed740d998c29a",
+    "application_browser_qa": 50316327695,
+    "application_browser_tests_passed": 210,
+    "application_image_normalization": 50316327699,
+    "application_preview_deployment": "dpl_C8UbzW4NUtqBrbvu38WDf6mLrDXd",
+    "production_ready": false
+  },
+  "latest_staging_continuation": {
+    "verified_pr_sha": "b49af282e80bf331c71f8fcea4dc9875fda4a6c3",
+    "source_browser_qa_run": 50264104146,
+    "image_normalization_run": 50264104105,
+    "verified_preview_deployment_id": "dpl_9oCvhrtVKTvfw1B5YkjaWBCHuKue",
+    "verified_preview_origin": "https://gramsetu-marketplace-preview-4sdc4w0of-manish91082-1603.vercel.app",
+    "staging_producer_url": "https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/workspace/producer/overview",
+    "verified_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
+    "v7_preflight_run": 50255975995,
+    "v7_preflight_result": "SUCCESS",
+    "current_main_live_pages_qa_run": 50048010966,
+    "completed_v31_run": 49988791608,
+    "new_canary_dispatched": false,
+    "sync_credential_scope_verified": false,
+    "staging_owner_acceptance": "LIVE_APPLICANT_READ_RECOVERED_AFTER_REFRESH",
+    "production_ready": false,
+    "live_producer_session_after_reload": "PASS",
+    "live_producer_sign_out_after_reload": "PASS",
+    "live_producer_existing_submission_visibility": "PASS_LIVE_AFTER_RELOAD_ON_80d655a",
+    "staging_dummy_reviewer_role": "VERIFIER",
+    "staging_reviewer_database_rpc_suite": "PASS_ROLLBACK_ONLY",
+    "staging_reviewer_mocked_browser_suite": "PASS_DESKTOP_AND_EMULATED_MOBILE",
+    "staging_reviewer_live_sign_in": "PENDING_SIGN_IN_CAPABLE_STAGING_ACCOUNT"
+  },
+  "status_date": "2026-12-18",
+  "overall_status": "V2_2_GOAL_ACTIVE; SOURCE_BROWSER_210_PASS_ON_APPLICATION_SHA; NEON_DISCOVERY_SMOKE_PASS; REVIEW_IMAGE_NORMALIZATION_PASS; MP_VILLAGE_REGISTER_DRY_RUN_PASS; LIVE_REVIEWER_AND_OWNER_DEVICE_ACCEPTANCE_OPEN; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -281,23 +1257,23 @@
     {
       "id": "WS-PRODUCT",
       "name": "Consumer marketplace and product experience",
-      "status": "FE06_FE07_FE08_FE09C_MERGED; OWNER_ACCEPTANCE_PENDING",
+      "status": "FEATURE_PREVIEW_READY; EXACT_HEAD_BROWSER_QA_196_CHROMIUM_PLUS_6_WEBKIT_202_PASS; NEON_DISCOVERY_OVERLAY_STAGING_ONLY; OWNER_DEVICE_ACCESSIBILITY_ACCEPTANCE_PENDING",
       "current_phase": "FE-G13",
-      "next_action": "Owner-led Android/iOS, screenreader and task usability acceptance; then only after FE-G01..FE-G14 approval prepare backend proposal."
+      "next_action": "Owner-led Android/iOS, TalkBack/VoiceOver, Hindi, focus/contrast and real task usability acceptance. Keep orderability disabled until verified seller/SKU/price/stock/serviceability gates pass."
     },
     {
       "id": "WS-PLATFORM",
       "name": "Backend, identity, database and security",
-      "status": "MAIN_DOCUMENTATION_ONLY;ISOLATED_SCHEMA_EXISTS; THREE_DIVISION_SCHEMA_EXTENSION_NOT_YET_MIGRATED; BEHAVIOURAL_RLS_TESTS_PENDING",
+      "status": "NEON_DEV_MIGRATIONS_0001_TO_0010_APPLIED; DISCOVERY_API_SMOKE_PASS_1196_ROWS; RLS_IDENTITY_HELPER_VERIFIED; REVIEWER_QUEUE_AND_DECISION_RPC_TESTED; NO_REAL_REVIEWER_ROLE_ASSIGNED; DEV_ONLY",
       "current_phase": "P2/P3",
-      "next_action": "Update data model; prepare forward-only migration 0005 for product division, discovery channels, locality-scope and evidence linkage; test on development branch only."
+      "next_action": "Owner-authorised reviewer provisioning only after explicit approval; then run authenticated reviewer UI E2E and current-host applicant/session checks. Do not expand grants or touch production."
     },
     {
       "id": "WS-PRODUCER",
       "name": "Producer, seller and product verification",
-      "status": "PUBLIC_PROFILE_DETAIL_SURFACES_IMPLEMENTED_NOT_PUBLISHED_UNTIL_CONSENT_AND_HUMAN_VERIFICATION",
+      "status": "STAGING_INTAKE_AND_APPLICANT_STATUS_READER_ACTIVE; ONE_OWNER_QA_PRODUCER_SUBMITTED_PRESERVED; PUBLIC_PROFILE_AND_SELLER_ACTIVATION_DISABLED",
       "current_phase": "P1/P4",
-      "next_action": "No fabricated public profiles; wait for consented, verified, human-approved profile records in a future secure backend phase."
+      "next_action": "Verify existing owner QA submission is applicant-only on current feature preview. No duplicate applications or public profile/listing absent consent and human verification."
     },
     {
       "id": "WS-FRANCHISE",
@@ -309,9 +1285,9 @@
     {
       "id": "WS-IMAGE",
       "name": "Brand-free hosted product-image catalogue",
-      "status": "CRAFT_0035_DECODE_BINARY_REMOVED_FROM_ALL_14_INDEX_REFERENCES; CRAFT_0035_AND_0078_ILLUSTRATION_PLACEHOLDERS; V28_TWO_MANUAL_REJECTIONS; V30_TWO_SKU_FRESH_RETRY_ZERO_CANDIDATES; 52_UNIQUE_DECODE_QUARANTINES; LIVE_QA_34_OF_34_PASS; SOURCE_QA_RUNNING",
+      "status": "66_EXACT_SKU_STAGING_PREVIEWS; 70_NORMALIZED_REVIEW_OUTPUTS; 63_REJECTED_OR_FAILED; 4_MANUAL_HOLDS; 1129_PENDING; RIGHTS_CLEARANCE_ZERO; PRODUCTION_ELIGIBLE_ZERO",
       "current_phase": "V2.9_INTEGRITY_AND_SOURCE_DISCOVERY_GATES",
-      "next_action": "Complete exact-main source browser QA on c7e3b3b. Keep CRAFT-0035 and CRAFT-0078 on honest placeholders unless a new image passes browser decode, exact product form, brand and independent rights checks. Do not repeat MP-0092/MP-0133 V30 discovery or reuse their rejected URLs/titles/hashes."
+      "next_action": "Keep exact-SKU images review-only. No public image publication before independent product-form, brand and commercial-rights clearance."
     },
     {
       "id": "WS-AI",
@@ -323,20 +1299,20 @@
     {
       "id": "WS-RELEASE",
       "name": "Security, QA, pilot and production deployment",
-      "status": "CRAFT_INTEGRITY_REPAIR_DEPLOYED; EXACT_MAIN_PAGES_DEPLOY_SUCCESS; LIVE_PAGES_DESKTOP_MOBILE_34_OF_34_PASS; SOURCE_BROWSER_QA_RUNNING; OWNER_DEVICE_SCREENREADER_ACCEPTANCE_PENDING",
+      "status": "FEATURE_CODE_HEAD_dca118a_BROWSER_QA_SUCCESS_202_OF_202; IMAGE_NORMALIZATION_SUCCESS; VERCEL_PREVIEW_READY; PR47_DRAFT_UNMERGED; OWNER_ACCEPTANCE_PENDING; PRODUCTION_READY_FALSE",
       "current_phase": "V2.9_EXACT_MAIN_BROWSER_ACCEPTANCE",
-      "next_action": "Verify source browser run 49964726761 on exact main SHA c7e3b3b5644bd5f3c84997d3dca45ee72b304051. Live Pages run 49964726909 passed 34/34. Owner-led Android/iOS and TalkBack/VoiceOver acceptance remain outstanding."
+      "next_action": "Preserve draft/unmerged boundary. Complete owner device, accessibility, authenticated applicant and authorised-reviewer gates before any production release proposal."
     },
     {
       "id": "WS-DATA",
-      "status": "DAY_ZERO_SOURCE_AND_CATALOGUE_STRATEGY_V1_0_DEFINED; SOURCE_REGISTRY_AND_CANDIDATE_PIPELINE_NOT_IMPLEMENTED",
+      "status": "1197_SOURCE_REFERENCES_IMPORTED_TO_NEON_DEV; 1196_PUBLIC_SAFE_DISCOVERY_ROWS; 16_CATEGORIES; SERVICE_ONLY_MP_0030_EXCLUDED; ZERO_ORDERABLE_ROWS",
       "current_phase": "P1",
-      "next_action": "Create source registry, taxonomy and private candidate-business intake; keep public activation consent- and verification-gated."
+      "next_action": "Use discovery references only for consented onboarding and evidence-backed SKU creation; never treat seed data as supplier, price, stock or order authority."
     },
     {
       "id": "WS-REGISTRATION",
-      "status": "FIVE_REGISTRATION_JOURNEYS_HAVE_MP_LGD_DISTRICT_BLOCK_SUBDISTRICT_SELECTORS; MAIN_AND_LIVE_106_OF_106_PASS; LIVE_SUBMISSION_DISABLED",
-      "next_action": "Manual UX/accessibility/device review; then separate backend R1 for authenticated intake, server validation, idempotency, RLS, reviewer events and private evidence retention.",
+      "status": "AUTHENTICATED_INTAKE_RLS_IDEMPOTENCY_AND_APPLICANT_READER_PRESENT; REVIEWER_RPC_AND_STAGING_UI_PRESENT; DATABASE_MATRIX_PASS; NO_REVIEWER_ROLE_ASSIGNED; OWNER_CURRENT_HOST_ACCEPTANCE_PENDING",
+      "next_action": "Owner validates the existing applicant-owned status on Preview. Reviewer actions remain server-side default-deny until a named reviewer is explicitly authorised.",
       "guardrails": [
         "No real registration data through current UI",
         "No public/anonymous database insert",
@@ -355,28 +1331,20 @@
     "launch": "No public production transaction launch until security, privacy, legal, payment, fulfilment, support and E2E gates pass."
   },
   "current_blockers": [
-    "Owner-led physical Android/iOS walkthroughs and actual TalkBack/VoiceOver or equivalent screen-reader acceptance remain outstanding; use gramsetu/marketplace/OWNER-ACCEPTANCE-CHECKLIST-v1.0.md.",
-    "Public Producer/Seller profile routes are implemented and live but correctly show empty/not-published states until genuine consent, identity/authority verification and human publication decision exist; no public profile is fabricated and local drafts are never exposed.",
-    "All six workspaces and the defined cross-role primary journey are connected as session-only previews. Independent generic roleDemo/opsDemo fixtures remain separately synthetic with deterministic reset/replay; E2E confirms the shared journey/cart survive their resets.",
-    "All UI state is session-only; no authentication, server persistence, KYC/document storage, live stock/price/serviceability, checkout, order, payment, courier or notification is connected.",
-    "Image rights-cleared 0; seller-photo-verified 0; production-eligible 0. Current product-image states remain preview-only and truthfully labelled.",
-    "Owner-led physical Android/iOS walkthroughs and TalkBack/VoiceOver or equivalent screen-reader acceptance remain outstanding.",
-    "Marketplace still has no authentication, server persistence, KYC/document storage, live stock/price/serviceability, checkout, orders, payments, courier or notification integration.",
-    "V2.9 multipass OCR catches the two reproduced synthetic brand strings, but true-image visual rejection still requires full-resolution manual review. Do not treat OCR as guaranteed logo/watermark detection.",
-    "V28 produced zero retained images. Eight SKUs returned NO_CLEAN_MATCH; MP-0092 and MP-0133 require different sources only. All 1,195 new media queue tasks remain pending, separate from MP-0005 CONCEPT_ONLY.",
-    "V2.9 synthetic OCR fixtures pass, but OCR does not guarantee detection of all real logos/watermarks. Full-resolution human visual review remains mandatory before any image is made public.",
-    "V30 retry for MP-0092 and MP-0133 is complete: both returned NO_CLEAN_MATCH after one fresh-source attempt. All previous page/image URLs, titles and raw/WebP SHA-256 values remain blocked. Both queue rows stay PENDING_DISCOVERY; no media assets or published_at values were created. Do not rerun this two-SKU attempt without materially new source evidence.",
-    "Public V7 V30 review gallery is metadata-only with zero images; Pages deployment and live Pages browser QA passed. Rights-cleared, seller-photo-verified and production-eligible image counts remain zero.",
-    "Full exact-main Marketplace Browser QA run 49964726761 remains in progress on c7e3b3b5644bd5f3c84997d3dca45ee72b304051; the preceding run's only failures were duplicated desktop/mobile copies of the stale expected quarantine count 51, now corrected to 52 unique paths.",
-    "102 existing Neon media-assets remain preview-only with rights_status=PENDING_REVIEW; 34 carry seller_photo_verified=true but this is not rights clearance. Rights PASS count is zero; production approval remains zero."
+    "PR #47 remains OPEN / DRAFT / UNMERGED. Current tested application code SHA is dca118a0dc8ade8b480851e499a771b4c2ad6f1c; later branch commits are documentation-only. Main is unchanged.",
+    "Owner must verify the current stable Preview applicant workspace, session reload/restore, sign-out invalidation and visibility of the preserved QA submission. Credentials and OTP remain browser-only.",
+    "No real platform reviewer role is assigned. The staging reviewer inbox correctly denies accounts without VERIFIER / OPERATIONS_ADMIN / SUPER_ADMIN. A named reviewer role requires explicit project-owner authorisation.",
+    "Physical Android/iOS, TalkBack/VoiceOver, keyboard/focus/contrast, Hindi/Devanagari and real task walkthrough acceptance remain outstanding.",
+    "66 exact-SKU images remain staging previews only; rights clearance, human approval and production eligibility are zero. 1,129 catalogue products remain image-pending.",
+    "Discovery seed records are not orderable inventory: public discovery view has 1,196 rows and orderable public catalogue has zero rows. Seller listings, authorised prices, stock, serviceability, payments and orders remain inactive.",
+    "Exact-current-main V7 preflight and Neon sync gate must be rechecked before any new discovery canary; historical retry dispatcher remains PAUSED."
   ],
   "next_execution": [
-    "Obtain written commercial-use permission from the actual CRAFT-0016 image rights holder or replace the candidate with a rights-cleared original. Verify seller/weaver identity, Chanderi origin, material and handloom provenance independently; the 500x500 preview is only a plausible saree-form match.",
-    "The IndiaMART listing is not a licence. Its Terms of Use restrict commercial copying/reproduction absent agreement and state that IndiaMART cannot verify third-party sellers' rights.",
-    "Obtain explicit scoped approval before changing Neon candidate IDs 4508 and 4509. Proposed fix: remove the false Pages URL/object key and source: pseudo-key; preserve source provenance; do not add media-assets records or queue publication fields.",
-    "Keep the other nine V31 NO_CLEAN_MATCH products pending after their single-attempt budget. No same-source retries.",
-    "Use the patched metadata-only V7 sync and aggregate on future work; maintain exact-SHA preflight, browser QA, Neon, GitHub and published HTML reconciliation before a new immutable zero-history cohort.",
-    "Continue Hindi description research and owner-led physical mobile/accessibility acceptance. Keep production_ready=false."
+    "Open the stable feature-preview applicant workspace and verify the existing owner QA PRODUCER/SUBMITTED intake is visible only to its applicant; do not duplicate or mutate it.",
+    "Use Operations → Verification to confirm the reviewer panel remains access-denied for a non-reviewer. Only after explicit authorisation of a named reviewer may a VERIFIER role be provisioned for a positive browser test.",
+    "Complete physical Android/iOS, screen-reader, Hindi/Devanagari, keyboard/focus/contrast and task walkthrough acceptance using OWNER-ACCEPTANCE-CHECKLIST-v1.0.md.",
+    "Continue exact-SKU photo product-match and independent commercial-rights review; keep images staging-only.",
+    "Recheck exact-current-main V7 preflight and Neon sync before any bounded image-discovery canary; keep historical retry dispatch paused."
   ],
   "decisions": [
     {
@@ -1653,15 +2621,13 @@
       "live_pages_critical_path": "28_OF_28_PASSED"
     }
   },
-  "last_updated": "2026-12-17T06:47:00Z",
+  "last_updated": "2026-12-18T06:10:00Z",
   "next": [
-    "Complete the MP-0005 end-to-end verification path: anonymous HTTP GET, exact WebP decode, MIME, byte-size, dimensions and SHA-256 comparison with the Neon queue row. Keep it CONCEPT_ONLY and published_at NULL until every identity/provenance gate is satisfied.",
-    "After MP-0005 public-read verification, generate product-media-manifest-v1.json from Neon queue rows only and preserve exact product_id mapping and honest generated-concept disclosure.",
-    "Integrate and verify the versioned media manifest in gramsetu/marketplace/experience.js; keep gramsetu/index.html separate and preserve its existing legacy fallback.",
-    "Run exact-main source QA, Pages deployment, live Desktop/Mobile image decode and service-worker cache/offline checks before accepting the single-SKU path.",
-    "Only after that path passes, select a fresh immutable 10-SKU cohort with zero previous candidate/media history and 100% SKU-FORM-GATES-v7 coverage. Do not repeat V30 sources or hashes for MP-0092/MP-0133; require genuinely new evidence.",
-    "Continue source-backed Hindi description research for 1,185 pending and 2 needs-review products; preserve the nine source-backed descriptions.",
-    "Complete owner-led Android/iOS and TalkBack/VoiceOver acceptance. Keep production_ready=false."
+    "Run Browser QA on the new exact head; inspect any remaining failure context and correct only the actual cause.",
+    "Verify exact-head image normalization remains successful and the 66 existing exact-SKU staging previews are unchanged.",
+    "After browser QA passes, verify the stable Vercel alias points at the tested head and fetch HTTP 200 for index.html, backend.js, experience.js, experience.css, mp-administrative-master-v1.json and registration-payload.schema.json.",
+    "Run an authenticated read-only applicant status check in the existing owner staging session; the submitted reference remains one PRODUCER/SUBMITTED intake and must not be resubmitted or altered.",
+    "Keep operations review unavailable until an authorized reviewer role is deliberately provisioned; keep production main/Neon unchanged, PR #47 draft, and production_ready=false."
   ],
   "pending_frontend_release": {
     "pr": 15,
@@ -2355,7 +3321,7 @@
       "artifact_id": 17071046949
     }
   },
-  "last_updated_at": "2026-12-17T06:47:00Z",
+  "last_updated_at": "2026-12-18T06:10:00Z",
   "neon_asset_governance_audit": {
     "observed_on": "2026-12-17",
     "project_id": "wild-glitter-21378769",
@@ -2462,5 +3428,457 @@
     },
     "production_ready": false
   },
-  "current_main_sha": "b1ed7dd245bce4149531119a9356044e794d2e60"
+  "current_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
+  "parallel_delivery_checkpoint": {
+    "as_of": "2026-12-18T06:10:00Z",
+    "canonical_repository": "manish91082-coder/manish91082-coder.github.io",
+    "feature_branch": "gramsetu-parallel-delivery-20261217",
+    "feature_head_sha": "3b176348a81cc0ed22e8e92a156f5a373e7bd01e",
+    "tested_application_head_sha": "dca118a0dc8ade8b480851e499a771b4c2ad6f1c",
+    "documentation_only_commits_after_tested_application_sha": [
+      "d7fc659ac5f34132b21e897dcf64c765ea9d2c11",
+      "4dac7b1d23b5b2ff75c718a1190b8d4e91148b9c",
+      "f4b1bbab5f43aa7816f3afb6346dfa23b51b3894",
+      "be613ac88c7cdc83730ea306715901d620e599f8",
+      "2c7957c6e955d291f678357392f0c46e9ea0ac22",
+      "15954ed3f77411d9bf9be9a3a412787748df28ec",
+      "3b176348a81cc0ed22e8e92a156f5a373e7bd01e"
+    ],
+    "current_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
+    "branch_behind_by": 0,
+    "pull_request": 47,
+    "pr_state": "OPEN_DRAFT_UNMERGED_MERGEABLE",
+    "browser_qa": {
+      "run_id": 50235893426,
+      "conclusion": "SUCCESS",
+      "chromium_desktop_mobile_passed": 196,
+      "webkit_passed": 6,
+      "total_passed": 202,
+      "failed": 0,
+      "artifact_id": 17200252482,
+      "reviewer_inbox_boundary_test": "PASS_DESKTOP_AND_MOBILE",
+      "discovery_overlay_boundary_test": "PASS_DESKTOP_AND_MOBILE",
+      "anonymous_neon_api_smoke": "PASS_1196_ROWS_16_CATEGORIES"
+    },
+    "image_normalization": {
+      "run_id": 50235893302,
+      "conclusion": "SUCCESS",
+      "artifact_id": 17199941484,
+      "normalized_review_outputs": 70,
+      "rejected_or_failed": 63,
+      "pending": 1129,
+      "rights_cleared": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "publicly_published": 0
+    },
+    "preview": {
+      "provider": "Vercel",
+      "project_name": "gramsetu-marketplace-preview",
+      "project_id": "prj_ZVmZKHnX6QPj1g39qA25X4LuExZ9",
+      "tested_code_deployment_id": "dpl_FBZUm3uYv5ZEmoV1oxb4S5JSq9J4",
+      "tested_code_deployment_state": "READY",
+      "tested_code_deployment_sha": "dca118a0dc8ade8b480851e499a771b4c2ad6f1c",
+      "stable_branch_alias": "https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app",
+      "app_path": "/gramsetu/marketplace/",
+      "staging_ops_verification_url": "https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/workspace/ops/verification",
+      "staging_applicant_url": "https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/workspace/producer/overview",
+      "sso_protection": "ENABLED",
+      "stable_alias_trusted_in_neon_auth": true,
+      "stable_alias_in_neon_data_api_cors": true,
+      "latest_documentation_commit": "3b176348a81cc0ed22e8e92a156f5a373e7bd01e",
+      "latest_documentation_deployment_state": "BUILDING_AT_LAST_CHECK; application-code deployment dca118a remains READY"
+    },
+    "neon_development": {
+      "project_id": "wild-glitter-21378769",
+      "branch_id": "br-fancy-credit-bitdm3xt",
+      "branch_name": "marketplace-schema-dev",
+      "migrations_applied": [
+        "0001",
+        "0002",
+        "0003",
+        "0004",
+        "0005",
+        "0006",
+        "0007",
+        "0008",
+        "0009",
+        "0010"
+      ],
+      "data_api_settings": {
+        "db_schemas": [
+          "marketplace",
+          "public"
+        ],
+        "db_anon_role": "anonymous",
+        "db_max_rows": 100,
+        "db_aggregates_enabled": true,
+        "jwt_role_claim_key": "$.role",
+        "openapi_mode": "disabled"
+      },
+      "public_discovery_rows": 1196,
+      "discovery_categories": 16,
+      "archived_service_only_record": "MP-0030",
+      "orderable_public_rows": 0,
+      "owner_qa_intakes": 1,
+      "owner_qa_intake_reference": "865cbc39-0a74-457d-9475-097468697d76",
+      "owner_qa_intake_status": "PRODUCER_SUBMITTED_PRESERVED",
+      "reviewer_events": 0,
+      "active_platform_roles": 0,
+      "audit_events": 1,
+      "auth_users": 2,
+      "synthetic_test_data_remaining": 0,
+      "rls_identity_helper": "PASS_TRUE_AUTHENTICATED_ROLE",
+      "applicant_isolation": "PASS",
+      "reviewer_queue_rpc": "PASS_VERIFIER_ONLY",
+      "reviewer_decision_rpc": "PASS_ALLOWED_TRANSITIONS_AND_IDEMPOTENT_REPLAY",
+      "direct_review_table_insert": "DENIED",
+      "applicant_reviewer_event_visibility": "DENIED",
+      "non_reviewer_queue_and_decision": "DENIED",
+      "organisations_created_by_review": "0",
+      "profiles_created_by_review": "0",
+      "listings_created_by_review": "0",
+      "production_mutation": false
+    },
+    "governance": {
+      "tinyfish": "PROHIBITED_NOT_USED",
+      "main_unchanged": true,
+      "pr_merge_allowed": false,
+      "public_registration": false,
+      "seller_activation": false,
+      "public_profiles": false,
+      "kyc_upload": false,
+      "orderable_products": 0,
+      "live_prices_stock_checkout_payments_orders_fulfilment": false,
+      "production_ready": false,
+      "v7_retry_dispatcher": "PAUSED",
+      "reviewer_role_assignments": "NONE_OWNER_AUTHORIZATION_REQUIRED"
+    },
+    "owner_acceptance_pending": [
+      "Current-host authenticated applicant view, session reload and sign-out invalidation",
+      "Named reviewer role authorisation before reviewer UI positive path",
+      "Physical Android/iOS and TalkBack/VoiceOver",
+      "Hindi/Devanagari, keyboard/focus/contrast and task clarity"
+    ],
+    "next_actions": [
+      "Owner verifies the preserved applicant-owned Producer submission and current session behaviour on the stable feature Preview. Do not resubmit the preserved record.",
+      "The staging reviewer UI correctly denies non-reviewer accounts; provision a named VERIFIER only after explicit owner authorisation.",
+      "Complete physical Android/iOS, TalkBack/VoiceOver, keyboard/focus/contrast, Hindi/Devanagari and task-clarity acceptance.",
+      "Maintain exact-SKU media rights and product-match review. Keep images staging-only and 1,129 products pending.",
+      "Recheck exact-current-main V7 preflight and Neon sync before any new discovery canary; keep historical retry dispatcher paused."
+    ],
+    "documentation_head_before_final_status_commit": "3b176348a81cc0ed22e8e92a156f5a373e7bd01e"
+  },
+  "owner_execution_override": {
+    "date": "2026-12-18",
+    "authority": "Latest explicit project-owner instruction in current conversation",
+    "directive": "Owner directs automatic synthetic testing/data filling, frontend/backend parallel delivery, zero-cost/open-source-first resources and no TinyFish. Automated dev testing is complete for this checkpoint; privacy, image-rights, human-review, real account and physical-device release gates remain.",
+    "tooling": {
+      "tinyfish": "PROHIBITED_NOT_USED",
+      "browser_qa": "GitHub Actions Playwright; exact tested app SHA dca118a0dc8ade8b480851e499a771b4c2ad6f1c passed 196 Chromium desktop/mobile + 6 WebKit = 202",
+      "code_delivery": "Feature branch gramsetu-parallel-delivery-20261217; PR #47 OPEN/DRAFT/UNMERGED",
+      "backend": "Neon marketplace-schema-dev only; migrations 0001–0010",
+      "preview": "Vercel gramsetu-marketplace-preview stable feature alias; current tested app code SHA dca118a0dc8ade8b480851e499a771b4c2ad6f1c"
+    },
+    "owner_qa_mailbox": "OWNER_SUPPLIED_AND_AUTHORIZED_NOT_RECORDED_IN_PUBLIC_REPO",
+    "production_boundary": "main unchanged; PR #47 draft/unmerged; production_ready=false; no public seller/listing/price/inventory/checkout/payment/order/fulfilment writes."
+  },
+  "qa": {
+    "local_draft_test_matrix": [
+      "producer",
+      "seller",
+      "partner",
+      "delivery",
+      "franchise"
+    ],
+    "local_draft_test_matrix_scope": "AUTOFILL + REQUIRED STEP NAVIGATION + STEP 5 RELOAD RESTORE + MANUAL CONSENT REMAINS UNCHECKED + CLEAR DRAFT + NO NEON NETWORK",
+    "browser_run_50122644307_root_cause": "E2E fixture omitted required representative_role (SELF), so form correctly blocked transition from step 1; app validation worked as intended",
+    "latest_feature_head": {
+      "tested_application_sha": "dca118a0dc8ade8b480851e499a771b4c2ad6f1c",
+      "repository_head_before_final_status_commit": "15954ed3f77411d9bf9be9a3a412787748df28ec",
+      "documentation_only_commits_after_tested_application_sha": [
+        "d7fc659ac5f34132b21e897dcf64c765ea9d2c11",
+        "4dac7b1d23b5b2ff75c718a1190b8d4e91148b9c",
+        "f4b1bbab5f43aa7816f3afb6346dfa23b51b3894",
+        "be613ac88c7cdc83730ea306715901d620e599f8",
+        "2c7957c6e955d291f678357392f0c46e9ea0ac22",
+        "15954ed3f77411d9bf9be9a3a412787748df28ec"
+      ],
+      "browser_run": 50235893426,
+      "browser_status": "SUCCESS",
+      "chromium_desktop_mobile_passed": 196,
+      "webkit_passed": 6,
+      "total_passed": 202,
+      "failed": 0,
+      "browser_artifact_id": 17200252482,
+      "reviewer_inbox_boundary_test": "PASS_DESKTOP_AND_MOBILE",
+      "neon_discovery_overlay_boundary_test": "PASS_DESKTOP_AND_MOBILE",
+      "neon_anonymous_api_smoke": "PASS_1196_ROWS_16_CATEGORIES",
+      "image_normalization_run": 50235893302,
+      "image_normalization_status": "SUCCESS",
+      "image_normalization_artifact_id": 17199941484,
+      "normalized_review_outputs": 70,
+      "rejected_or_failed": 63,
+      "pending_products": 1129,
+      "rights_cleared": 0,
+      "production_eligible": 0
+    }
+  },
+  "latest_authoritative_checkpoint": {
+    "schema": "gramsetu-live-checkpoint/1.0",
+    "as_of_date": "2026-12-18",
+    "repository": "manish91082-coder/manish91082-coder.github.io",
+    "branch": "gramsetu-parallel-delivery-20261217",
+    "tested_application_code_sha": "dca118a0dc8ade8b480851e499a771b4c2ad6f1c",
+    "documentation_head_before_final_status_commit": "3b176348a81cc0ed22e8e92a156f5a373e7bd01e",
+    "documentation_only_commits_after_tested_application_sha": [
+      "d7fc659ac5f34132b21e897dcf64c765ea9d2c11",
+      "4dac7b1d23b5b2ff75c718a1190b8d4e91148b9c",
+      "f4b1bbab5f43aa7816f3afb6346dfa23b51b3894",
+      "be613ac88c7cdc83730ea306715901d620e599f8",
+      "2c7957c6e955d291f678357392f0c46e9ea0ac22",
+      "15954ed3f77411d9bf9be9a3a412787748df28ec"
+    ],
+    "current_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
+    "pr": {
+      "number": 47,
+      "state": "OPEN",
+      "draft": true,
+      "merged": false,
+      "mergeable": true
+    },
+    "qa": {
+      "browser_run": 50235893426,
+      "browser_status": "SUCCESS",
+      "chromium_desktop_mobile_passed": 196,
+      "webkit_passed": 6,
+      "total_passed": 202,
+      "failed": 0,
+      "artifact_id": 17200252482,
+      "reviewer_inbox_boundary_test": "PASS",
+      "neon_discovery_overlay_test": "PASS",
+      "anonymous_neon_api_smoke": "PASS_1196_ROWS",
+      "image_normalization_run": 50235893302,
+      "image_normalization_status": "SUCCESS",
+      "image_normalization_artifact_id": 17199941484
+    },
+    "vercel_preview": {
+      "project": "gramsetu-marketplace-preview",
+      "project_id": "prj_ZVmZKHnX6QPj1g39qA25X4LuExZ9",
+      "tested_code_deployment_id": "dpl_FBZUm3uYv5ZEmoV1oxb4S5JSq9J4",
+      "tested_code_deployment_state": "READY",
+      "tested_code_sha": "dca118a0dc8ade8b480851e499a771b4c2ad6f1c",
+      "stable_branch_alias": "https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app",
+      "staging_applicant_url": "https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/workspace/producer/overview",
+      "staging_reviewer_url": "https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/workspace/ops/verification",
+      "sso_protection": "ENABLED",
+      "stable_alias_trusted_origin": true,
+      "stable_alias_cors": true,
+      "deployed_origin_http_200": [
+        "marketplace HTML",
+        "backend.js",
+        "experience.js",
+        "product-image-manifest-v2.json"
+      ]
+    },
+    "neon_development": {
+      "project_id": "wild-glitter-21378769",
+      "branch_id": "br-fancy-credit-bitdm3xt",
+      "branch_name": "marketplace-schema-dev",
+      "migrations_applied": [
+        "0001",
+        "0002",
+        "0003",
+        "0004",
+        "0005",
+        "0006",
+        "0007",
+        "0008",
+        "0009",
+        "0010"
+      ],
+      "data_api_settings": {
+        "db_schemas": [
+          "marketplace",
+          "public"
+        ],
+        "db_anon_role": "anonymous",
+        "db_max_rows": 100,
+        "db_aggregates_enabled": true,
+        "jwt_role_claim_key": "$.role",
+        "openapi_mode": "disabled"
+      },
+      "stable_alias_auth_and_cors": "VERIFIED",
+      "public_discovery_rows": 1196,
+      "orderable_public_rows": 0,
+      "owner_qa_intakes": 1,
+      "owner_qa_intake_reference": "865cbc39-0a74-457d-9475-097468697d76",
+      "owner_qa_intake_preserved": true,
+      "reviewer_events": 0,
+      "active_platform_roles": 0,
+      "audit_events": 1,
+      "auth_users": 2,
+      "synthetic_test_data_remaining": 0,
+      "reviewer_workflow_positive_negative_tests": "PASS",
+      "production_mutation": false
+    },
+    "images": {
+      "catalogue_products": 1196,
+      "exact_sku_preview_images": 66,
+      "normalized_review_outputs": 70,
+      "pending": 1129,
+      "separate_ai_concept": 1,
+      "rejected_or_failed": 63,
+      "manual_holds": [
+        "KBR-01-014",
+        "KBR-01-018",
+        "MP-0166",
+        "MP-0181"
+      ],
+      "wrong_sku_mappings": 0,
+      "rights_cleared": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "publicly_published": 0
+    },
+    "owner_acceptance_pending": [
+      "Current-host authenticated applicant view, session reload and sign-out invalidation",
+      "Named reviewer authorisation/role provisioning before positive reviewer UI test",
+      "Physical Android/iOS, TalkBack/VoiceOver",
+      "Hindi/Devanagari, keyboard/focus/contrast and task clarity"
+    ],
+    "separate_gate": "Exact-current-main V7 preflight; historical retry dispatcher remains PAUSED.",
+    "production_ready": false
+  },
+  "latest_checkpoint_supersedes": "This 18 December 2026 checkpoint supersedes older 17 December parallel checkpoints, stale Preview deployment IDs/aliases, older 198/200-test counts and migration 0001-0007-only backend status where conflicting. Current tested application code SHA is dca118a0dc8ade8b480851e499a771b4c2ad6f1c; descendants after that SHA are documentation-only. Specialist image-pipeline gramsetu/status.json remains separate.",
+  "parallel_delivery_checkpoint_history_2026_12_17": {
+    "as_of": "2026-12-18T06:05:00Z",
+    "canonical_repository": "manish91082-coder/manish91082-coder.github.io",
+    "feature_branch": "gramsetu-parallel-delivery-20261217",
+    "feature_head_sha": "dca118a0dc8ade8b480851e499a771b4c2ad6f1c",
+    "tested_application_head_sha": "dca118a0dc8ade8b480851e499a771b4c2ad6f1c",
+    "current_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
+    "pull_request": 47,
+    "pr_state": "OPEN_DRAFT_UNMERGED_MERGEABLE",
+    "browser_qa": {
+      "run_id": 50235893426,
+      "conclusion": "SUCCESS",
+      "chromium_desktop_mobile_passed": 196,
+      "webkit_passed": 6,
+      "total_passed": 202,
+      "failed": 0,
+      "artifact_id": 17200252482,
+      "reviewer_inbox_boundary_test": "PASS",
+      "discovery_overlay_boundary_test": "PASS",
+      "anonymous_neon_api_smoke": "PASS_1196_ROWS"
+    },
+    "image_normalization": {
+      "run_id": 50235893302,
+      "conclusion": "SUCCESS",
+      "artifact_id": 17199941484,
+      "normalized_review_outputs": 70,
+      "rejected_or_failed": 63,
+      "pending": 1129,
+      "rights_cleared": 0,
+      "production_eligible": 0,
+      "publicly_published": 0
+    },
+    "preview": {
+      "provider": "Vercel",
+      "project_name": "gramsetu-marketplace-preview",
+      "project_id": "prj_ZVmZKHnX6QPj1g39qA25X4LuExZ9",
+      "deployment_id": "dpl_FBZUm3uYv5ZEmoV1oxb4S5JSq9J4",
+      "deployment_state": "READY",
+      "deployment_sha": "dca118a0dc8ade8b480851e499a771b4c2ad6f1c",
+      "exact_deployment_url": "https://gramsetu-marketplace-preview-e5p1cr5vi-manish91082-1603.vercel.app",
+      "stable_branch_alias": "https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app",
+      "app_path": "/gramsetu/marketplace/",
+      "staging_ops_verification_url": "https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/workspace/ops/verification",
+      "staging_applicant_url": "https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/workspace/producer/overview",
+      "sso_protection": "ENABLED",
+      "marketplace_html_backend_experience_http_200": true,
+      "neon_trusted_origin": true,
+      "neon_data_api_cors": true
+    },
+    "neon_development": {
+      "project_id": "wild-glitter-21378769",
+      "branch_id": "br-fancy-credit-bitdm3xt",
+      "branch_name": "marketplace-schema-dev",
+      "migrations_applied": [
+        "0001",
+        "0002",
+        "0003",
+        "0004",
+        "0005",
+        "0006",
+        "0007",
+        "0008",
+        "0009",
+        "0010"
+      ],
+      "data_api_settings": {
+        "db_schemas": [
+          "marketplace",
+          "public"
+        ],
+        "db_anon_role": "anonymous",
+        "db_max_rows": 100,
+        "db_aggregates_enabled": true,
+        "jwt_role_claim_key": "$.role",
+        "openapi_mode": "disabled",
+        "stable_branch_alias_cors": true,
+        "stable_branch_alias_trusted_origin": true
+      },
+      "public_discovery_rows": 1196,
+      "discovery_categories": 16,
+      "service_only_record_excluded": "MP-0030",
+      "orderable_public_rows": 0,
+      "owner_qa_intakes": 1,
+      "owner_qa_intake_reference": "865cbc39-0a74-457d-9475-097468697d76",
+      "owner_qa_intake_status": "PRODUCER_SUBMITTED_PRESERVED",
+      "reviewer_events": 0,
+      "active_platform_roles": 0,
+      "audit_events": 1,
+      "auth_users": 2,
+      "synthetic_test_data_remaining": 0,
+      "rls_identity_helper": "PASS_22_POLICIES_CONVERTED_TO_MARKETPLACE_SECURITY_DEFINER_HELPER",
+      "applicant_isolation": "PASS_TRUE_AUTHENTICATED_ROLE",
+      "reviewer_queue_rpc": "PASS_VERIFIER_ONLY",
+      "reviewer_decision_rpc": "PASS_STATE_TRANSITIONS_AND_IDEMPOTENT_REPLAY",
+      "direct_review_table_insert": "DENIED",
+      "applicant_reviewer_event_visibility": "DENIED",
+      "non_reviewer_queue_and_decision": "DENIED",
+      "organisations_created_by_review": "0",
+      "profiles_created_by_review": "0",
+      "listings_created_by_review": "0",
+      "production_mutation": false
+    },
+    "governance": {
+      "tinyfish": "PROHIBITED_NOT_USED",
+      "main_unchanged": true,
+      "pr_merge_allowed": false,
+      "public_registration": false,
+      "seller_activation": false,
+      "public_profiles": false,
+      "kyc_upload": false,
+      "orderable_products": 0,
+      "live_prices_stock_checkout_payments_orders_fulfilment": false,
+      "production_ready": false,
+      "v7_retry_dispatcher": "PAUSED",
+      "reviewer_role_assignments": "NONE; OWNER AUTHORIZATION REQUIRED"
+    },
+    "owner_acceptance_pending": [
+      "Current-host browser login/session restore/sign-out and applicant-owned submission read",
+      "Named reviewer role authorisation before reviewer inbox positive UI test",
+      "Physical Android/iOS and TalkBack/VoiceOver",
+      "Hindi/Devanagari, keyboard/focus/contrast and task clarity"
+    ],
+    "next_actions": [
+      "Owner opens the stable Vercel staging preview and checks the existing applicant-owned PRODUCER/SUBMITTED record; no duplicate submission.",
+      "Owner authorises a named reviewer identity before assigning VERIFIER; otherwise keep reviewer inbox denied.",
+      "Complete device and accessibility acceptance.",
+      "Maintain exact SKU photo evidence and independent rights review; 1,129 remain pending.",
+      "Recheck exact-current-main V7 preflight and Neon sync before any new image-discovery canary."
+    ]
+  }
 }

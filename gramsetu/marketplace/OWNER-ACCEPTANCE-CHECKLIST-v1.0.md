@@ -1,9 +1,73 @@
 # GramSetu Frontend Owner-Acceptance Checklist v1.0
 
-**Purpose:** Close the owner-controlled portion of FE-G13 and FE-G14 after automated release checks are green.  
-**Application:** https://manish91082-coder.github.io/gramsetu/marketplace/  
-**Current release under test:** main SHA `2d5dbd50797a4137d782c0c2cc7df3db0086e83f`  
-**Boundary:** This is a frontend preview. Do not enter personal, bank, Aadhaar, KYC or real customer data. Do not interpret demo states as real approvals, orders, payments, stock or delivery.
+This walkthrough covers the owner-controlled portion of FE-G13 and FE-G14 after automated release checks are green.
+
+## Minimum operator run for the current release
+
+Use the SHA-matched protected Preview and isolated synthetic accounts supplied by QA. Record the commit, deployment, device/OS/browser, assistive technology and first blocked step. A disabled or missing route is a failed or blocked check for that step. Keep the detailed cases below for reproducing failures.
+
+| Who | Do and record |
+| --- | --- |
+| Android operator with TalkBack, iPhone operator with VoiceOver | On each physical device, find a product, review quantity, total and pickup, and reach confirmation by following the spoken controls. Repeat with larger system text and one offline/reconnect cycle. Record clipped actions, focus loss and any need for a workaround. |
+| First-time Hindi user and local facilitator | Observe a buyer trying the same task without reading, coaching or mandatory microphone use. Ask the buyer to explain the full price, pickup and any critical safety warning in their own words. Use a separate assisted attempt at the counter and check the local pronunciation of the status and warning. |
+| City counter and Gaon Saathi lead | Rehearse one approved synthetic example per direction from order reference to handover, partial return and receipt. For Gaon Saathi, include one rent or repair quote and a changed-cost confirmation. Check the staff handoff, absent partner fallback and who owns the invoice, refund and exception. Record actual capacity and any unavailable step. |
+| Tech and Operations approvers | Separately sign the exact candidate and eligible pilot scope after desk checks and field evidence are complete. Use independent written approval for public release. |
+
+Record only synthetic order references and redacted evidence. The city and village run remain open wherever a production-like step has no approved staging endpoint.
+
+### Short script for the two protected journeys
+
+Use separate synthetic buyer and staff accounts supplied through approved QA access. Verify the exact protected candidate, SHA and backend bindings in the release packet before starting. The historical City candidate `b45067c` (`dpl_4tTw3Jy45dpgfRJ831xkaT2az4Nu`) and Gaon Saathi candidate `e80ab90` (`dpl_DHgVD9Huhwy3GXRwuK5XGvtcRghc`) are unavailable. On 22 December the provider lookup returned 404 for both and their direct routes returned HTTP 410. Preserve their earlier test evidence. Use an approved healthy protected candidate for the device and field rehearsal. The historic temporary tester link for `5852c2a` is retired.
+
+1. **Physical Android and iPhone.** On each device, turn on TalkBack or VoiceOver and increase the system text size. From the City home, find a test product, choose the pack, check the price and pickup window, and open the confirmation screen. Disconnect and reconnect once. Record the announcement at confirmation and where focus lands after reconnect. Capture the first control the tester cannot reach, read or hear.
+2. **First-time Hindi buyer.** Give the buyer a task and let them choose a route. Ask them to describe the item, total and pickup time in their own words. For Gaon Saathi, show the two written repair quotes and ask which amount they approved. Record where a hint or an explanation was needed. Count the independent and assisted attempts separately.
+3. **City counter and Gaon Saathi lead.** Open only the assigned synthetic receipt for each journey. Confirm the centre, quantity and status, reload, and check the same details again. Name who handles a missing receipt or centre closure. Run partial return only when QA provides a new approved test order on a return-enabled candidate. On the reference build, record the hosted return step as pending.
+
+Record one row per journey and run in the private acceptance log.
+
+| Journey and run | SHA and deployment | Device, OS, browser and assistive technology | First failed or assisted step | Result and redacted evidence reference |
+| --- | --- | --- | --- | --- |
+| City on physical Android / iPhone or at counter |  |  |  | PASS / FAIL / BLOCKED |
+| Gaon Saathi Hindi task or at centre |  |  |  | PASS / FAIL / BLOCKED |
+
+### City synthetic receipt access
+
+An authorized repository administrator binds the existing approved synthetic buyer accounts and isolated City Auth and Data endpoints to the protected GitHub environment `gramsetu-city-preview-qa`, scoped to `gramsetu-parallel-delivery-20261217`. Use the secret names defined in the [receipt replay job](../../.github/workflows/gramsetu-marketplace-browser-e2e.yml) and enter values only through the approved environment-secret controls.
+
+On that branch, the QA operator runs Browser QA with `city_receipt_replay=true`. Record the exact Vercel deployment, source SHA, owner receipt reload, separate synthetic buyer denial and signed-out results. Keep Preview protection active. This run only reopens an existing synthetic receipt. Record a separate native hosted checkout and sandbox ledger run for ordering, payment, inventory and handover before requesting approval to open the exact pilot URL.
+
+### Native City checkout readiness
+
+Use separate issued synthetic buyer, seller, assigned counter and unrelated buyer identities in the isolated backend. Before creating a test order, match the exact protected deployment and backend, and read the current eligible SKU, stock, pickup capacity, terms and permissions. Keep existing order IDs excluded. The normal Hindi app must provide the quote, completion actions and fresh-login receipt.
+
+Record the new order and capture in redacted evidence, then reconcile stock and pickup capacity, the sandbox journal and the assigned handover against the order. An uncertain write needs a scoped read-back before any further action. Keep a previous protected deployment, the read-only receipt replay and a new native checkout as separate evidence.
+
+### First release packet
+
+Keep the packet and trusted reviewer roster in the approved private release records. Independently verify the full commit SHA and protected Vercel deployment ID before checking the packet. Use stable person identifiers in the roster, mapped to the person's approved name and `TECH` or `OPERATIONS` role. Use one identifier per person across roles and environments.
+
+| Packet section | Required fields |
+| --- | --- |
+| `candidate` | `version`, `commit`, `deployment`, and `scope`. Each scope row contains `journey` (`CITY_FRANCHISE` or `GAON_SAATHI`), `pin`, `locality`, `service`, `payment_method` and integer `daily_limit`. |
+| `evidence` | Four rows, one `HOSTED_E2E` and one `FIELD_REHEARSAL` for each `journey`. Each includes `result` (`PASS`), `completed_at` with timezone, the original report `reference`, and `candidate_fingerprint`. |
+| `approvals` | Two written confirmations after the evidence dates. Each includes `role`, `reviewer_id`, `name`, `decision` (`APPROVED`), `approved_at` with timezone, the original `written_reference`, `candidate_fingerprint` and `evidence_fingerprint`. |
+
+Run the local checker from the repository root with the privately stored JSON files. The roster has the form `{"person-id":{"role":"TECH","name":"Approved reviewer name"}}` and includes the operations reviewer under their own ID.
+
+```bash
+python scripts/check_gramsetu_release_packet.py "$release_packet_path" "$approved_reviewer_roster_path" \
+  --expected-commit "$verified_commit_sha" --expected-deployment "$verified_preview_deployment"
+```
+
+The checker outputs the fingerprints used for matching. Capture the candidate fingerprint before collecting evidence, then give both reviewers the finished evidence fingerprint before they approve. Recheck original reports, written records and reviewer identity through the approved private process. The check confirms document consistency. First live release still requires the separate owner decision and other applicable approvals.
+
+### Recovery of a previously approved service
+
+Record the affected PIN and journey, the incident reference, and the approved capacity at the moment of pause. Confirm whether a legal hold applies. Reconcile the affected ledger, open orders and refunds, verify the cause has been fixed, and retest the exact recovery build. The responsible operator records the original evidence references and written approval before reopening. Reopen only the original approved scope and cap. Keep a safe unaffected service available. The disposable QA rehearsal uses `pause_pilot_pickup_scope` and `restore_pilot_pickup_scope` with synthetic incidents.
+
+Use the protected Marketplace Preview tied to the current candidate in [Project Master Status](../PROJECT-MASTER-STATUS.json). The coordinator verifies the deployment mapping and provides the link. Record the exact Preview hostname, deployment ID and commit SHA before beginning.
+
+Use only fictional, non-sensitive information in the frontend preview. Real approvals, orders, payments, stock and delivery remain outside this walkthrough.
 
 ## 1. Test record
 
@@ -19,7 +83,8 @@ Record the device and outcome before starting:
 | Display size / zoom | |
 | Screen reader (if used) | |
 | Network condition | |
-| Release SHA shown in this checklist | `2d5dbd50797a4137d782c0c2cc7df3db0086e83f` |
+| Exact Preview hostname and deployment ID | |
+| Verified candidate commit SHA | |
 | Overall outcome | NOT STARTED / PASS / PASS WITH ACCEPTED ISSUES / FAIL |
 
 Use only fictional, non-sensitive sample content during the walkthrough.
@@ -28,7 +93,7 @@ Use only fictional, non-sensitive sample content during the walkthrough.
 
 Run on an actual Android phone, not only desktop DevTools emulation.
 
-- [ ] Open the published URL and hard-refresh once. The header, search, navigation, first image stage and product examples load without overlapping or clipped text.
+- [ ] Open the protected Preview and refresh once while online. The header, search, navigation, first image stage and product examples load without overlapping or clipped text.
 - [ ] Switch between all three discovery divisions. Product cards fit the screen; image labels, catalogue reference IDs and pending states remain readable.
 - [ ] Search for a known catalogue reference, apply a division/district filter, open the product detail and return without losing the user's search context.
 - [ ] Open the district directory and detail. District/block/sub-district selectors remain usable and do not claim delivery serviceability.
@@ -37,6 +102,7 @@ Run on an actual Android phone, not only desktop DevTools emulation.
 - [ ] Complete the demo Producer → Seller → Partner/Franchise → Operations journey. Confirm the same demo journey ID is visible across its defined screens and each step displays its preview-only boundary.
 - [ ] Save local Producer and Seller profile drafts. Confirm each remains NOT PUBLISHED and does not appear in public directories or public detail routes.
 - [ ] Use each role's reset and the separate Operations reset. Confirm only the corresponding synthetic fixture resets and the shared journey/cart survive.
+- [ ] Review a fictional Gaon Saathi supplies draft for three school notebooks. Change it to a cycle-repair quote and check both Hindi summaries and the unsent notice.
 - [ ] Rotate the phone and test portrait/landscape where supported. No essential action becomes unreachable.
 
 ## 3. Android accessibility
@@ -57,7 +123,7 @@ Run on an actual iPhone with current Safari and iOS; a Chromium mobile emulator 
 - [ ] Repeat the Producer/Seller draft privacy and public profile not-published checks.
 - [ ] Repeat workspace navigation, reset/replay, and the shared cross-role journey.
 - [ ] Verify no horizontal overflow, clipped bottom actions, keyboard overlap, broken image decode or sticky-navigation collision.
-- [ ] Enable VoiceOver and verify accessible names, focus sequence, headings/landmarks and disabled-action explanations.
+- [ ] Repeat the Gaon Saathi supplies and quote review. Enable VoiceOver and verify accessible names, focus sequence, headings/landmarks and disabled-action explanations.
 - [ ] Check system text-size increase, reduced motion and contrast/visibility in bright conditions.
 
 ## 5. Real network and recovery acceptance
@@ -81,7 +147,7 @@ Run on an actual iPhone with current Safari and iOS; a Chromium mobile emulator 
 ## 7. Trust and transaction-boundary acceptance
 
 - [ ] Catalogue references are not misread as verified producers, active sellers or orderable stock.
-- [ ] Exact-SKU previews, category-reference images, generated illustrations and pending images are distinguishable.
+- [ ] Exact-SKU staging previews, the held AI concept and pending images have clear states. A pending product must not display a different SKU or a category image.
 - [ ] No image is represented as rights-cleared or seller-photo-verified without evidence.
 - [ ] Local profile drafts are not public. Public Producer/Seller detail pages remain NOT_FOUND_OR_NOT_PUBLISHED until future consent, verification and publication gates pass.
 - [ ] No demo step suggests that an identity, origin, seller, product, territory or finance review is a real approval.

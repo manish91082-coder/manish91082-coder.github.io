@@ -1,0 +1,47 @@
+{
+  "schema_version": "gramsetu-discovery-evidence/1.0",
+  "records": [
+    {
+      "reference_id": "LOCAL-0100",
+      "lgd_district_code": "639",
+      "activity": "CULINARY_TRADITION",
+      "observation": "The district describes Daal Paniye as a traditional meal in the Alirajpur region.",
+      "candidate_collections": ["MP_FOOD"],
+      "source_url": "https://alirajpur.nic.in/en/culinary-delight/daal-paniye/",
+      "observed_on": "2026-12-18",
+      "snapshot_sha256": "e67a87961d338865da6a1770d0d04efaf588f824c81c6cdeed6572f926bc4bac"
+    },
+    {
+      "reference_id": "MP-0004",
+      "lgd_district_code": "391",
+      "activity": "HANDLOOM_SPECIALTY",
+      "observation": "Invest MP identifies Chanderi Handloom as an Ashoknagar district specialty in its ODOP table.",
+      "candidate_collections": ["MP_ARTS_HANDLOOM"],
+      "source_url": "https://invest.mp.gov.in/export-promotion/",
+      "observed_on": "2026-12-18",
+      "snapshot_sha256": "e920bb8ea050da5dba33a9ea18211c9740819621f9d78b4981bcfaa587c6bbb3"
+    },
+    {
+      "reference_id": "MP-0004",
+      "lgd_district_code": "391",
+      "lgd_village_code": "500197",
+      "activity": "WEAVING",
+      "observation": "MP Tourism describes artisans in Pranpur village weaving Chanderi fabric and places the village four kilometres from Chanderi.",
+      "candidate_collections": ["VILLAGE", "MP_ARTS_HANDLOOM"],
+      "source_url": "https://www.mptourism.com/destination-chanderi.php",
+      "observed_on": "2026-12-18",
+      "snapshot_sha256": "648c0235444aba628f71099f9935e88142373b80f70cdfce1bf62fbb10dcb8d2"
+    },
+    {
+      "reference_id": "CRAFT-0065",
+      "lgd_district_code": "429",
+      "lgd_village_code": "501328",
+      "activity": "WEAVING",
+      "observation": "MP Tourism describes the Taru Shilp workshops and handwoven Dari and Kaleen in Chhatwai, Shahdol. The pinned LGD register spells the village Chatwai.",
+      "candidate_collections": ["VILLAGE", "MP_ARTS_HANDLOOM"],
+      "source_url": "https://www.mptourism.com/taru-shilp-shahdol-tribal-crafts-madhya-pradesh.html",
+      "observed_on": "2026-12-18",
+      "snapshot_sha256": "3bc5cf23a0472ab334fd7f9f40cc87ce783a3981ebdbbaf44a175538527108c9"
+    }
+  ]
+}

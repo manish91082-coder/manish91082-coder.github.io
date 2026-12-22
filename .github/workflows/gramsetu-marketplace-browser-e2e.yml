@@ -9,6 +9,9 @@ on:
       - "gramsetu/marketplace/**/*.js"
       - "gramsetu/marketplace/**/*.json"
       - "gramsetu/marketplace/e2e/**"
+      - "scripts/*gramsetu_vercel_preview_origin.mjs"
+      - "scripts/configure-vercel-marketplace-preview.mjs"
+      - "vercel.json"
       - ".github/workflows/gramsetu-marketplace-browser-e2e.yml"
       - ".github/workflows/gramsetu-marketplace-live-pages-e2e.yml"
   pull_request:
@@ -19,28 +22,181 @@ on:
       - "gramsetu/marketplace/**/*.js"
       - "gramsetu/marketplace/**/*.json"
       - "gramsetu/marketplace/e2e/**"
+      - "scripts/*gramsetu_vercel_preview_origin.mjs"
+      - "scripts/configure-vercel-marketplace-preview.mjs"
+      - "vercel.json"
       - ".github/workflows/gramsetu-marketplace-browser-e2e.yml"
       - ".github/workflows/gramsetu-marketplace-live-pages-e2e.yml"
   workflow_dispatch:
+    inputs:
+      city_preview_access:
+        description: "Read-only City Preview check with the approved GitHub Trusted Source"
+        type: boolean
+        default: false
+      city_receipt_replay:
+        description: "Reopen the existing synthetic City receipt with protected QA credentials"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
-  group: gramsetu-marketplace-browser-qa-${{ github.ref }}
-  cancel-in-progress: true
+  group: gramsetu-marketplace-browser-qa-${{ github.ref }}-${{ inputs.city_receipt_replay && 'city-receipt' || inputs.city_preview_access || 'regular' }}
+  cancel-in-progress: ${{ !inputs.city_receipt_replay }}
 
 jobs:
+  city-preview-access:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      inputs.city_preview_access &&
+      !inputs.city_receipt_replay &&
+      github.repository == 'manish91082-coder/manish91082-coder.github.io' &&
+      github.ref == 'refs/heads/gramsetu-parallel-delivery-20261217'
+    name: Protected City Preview access
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: gramsetu/marketplace/e2e
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install browser dependencies
+        run: |
+          npm install --no-package-lock --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Verify exact isolated City Preview, guest catalogue and login gate
+        run: node city-preview-oidc-smoke.cjs
+
+  city-receipt-replay:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      inputs.city_receipt_replay &&
+      !inputs.city_preview_access &&
+      github.repository == 'manish91082-coder/manish91082-coder.github.io' &&
+      github.ref == 'refs/heads/gramsetu-parallel-delivery-20261217'
+    name: Protected City receipt replay
+    environment: gramsetu-city-preview-qa
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: gramsetu/marketplace/e2e
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - name: Install browser dependencies
+        run: |
+          npm install --no-package-lock --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Reopen the existing synthetic receipt and verify private access
+        env:
+          CITY_QA_AUTH_URL: ${{ secrets.CITY_QA_AUTH_URL }}
+          CITY_QA_DATA_URL: ${{ secrets.CITY_QA_DATA_URL }}
+          CITY_QA_BUYER_EMAIL: ${{ secrets.CITY_QA_BUYER_EMAIL }}
+          CITY_QA_BUYER_PASSWORD: ${{ secrets.CITY_QA_BUYER_PASSWORD }}
+          CITY_QA_OTHER_BUYER_EMAIL: ${{ secrets.CITY_QA_OTHER_BUYER_EMAIL }}
+          CITY_QA_OTHER_BUYER_PASSWORD: ${{ secrets.CITY_QA_OTHER_BUYER_PASSWORD }}
+        run: node city-preview-receipt-replay.cjs
+
   browser-e2e:
+    if: github.event_name != 'workflow_dispatch' || (!inputs.city_preview_access && !inputs.city_receipt_replay)
     name: Chromium desktop + mobile acceptance
     runs-on: ubuntu-latest
-    container:
-      image: mcr.microsoft.com/playwright:v1.56.1-noble
-      options: --ipc=host
+    env:
+      PLAYWRIGHT_IMAGE: mcr.microsoft.com/playwright:v1.56.1-noble
     timeout-minutes: 20
     steps:
-      - name: Checkout triggering branch ref
+      - name: Checkout triggering commit
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Mark checked-out worktree safe for Git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Record tested commit
+        run: git rev-parse HEAD
+
+      - name: Verify exact Vercel Preview origin gate
+        run: node scripts/check_gramsetu_vercel_preview_origin.mjs
+
+      - name: Verify exact-SKU staging image set in checked-out PR tree
+        working-directory: gramsetu/marketplace
+        run: |
+          node <<'NODE'
+          const fs = require("fs");
+          const path = require("path");
+          const crypto = require("crypto");
+          const manifest = JSON.parse(fs.readFileSync("product-image-manifest-v2.json", "utf8"));
+          const records = manifest.records || [];
+          const exact = records.filter(r => r.image_kind === "EXACT_SKU_PHOTO_PREVIEW");
+          const concepts = records.filter(r => r.image_kind === "AI_CONCEPT");
+          const pending = records.filter(r => r.image_kind === "NONE");
+          const summary = manifest.summary || {};
+          const allowlist = JSON.parse(fs.readFileSync("product-image-review-allowlist-v1.json", "utf8"));
+          const approvedIds = new Set(allowlist.approved_product_ids);
+          const heldIds = new Set(allowlist.held_product_ids.map(item => item.product_id));
+          const fail = message => { console.error(message); process.exit(1); };
+          if (records.length !== 1196 || new Set(records.map(r => r.product_id)).size !== 1196) fail("Catalogue must contain 1,196 unique product IDs.");
+          if (!approvedIds.size || approvedIds.size !== allowlist.approved_product_ids.length ||
+              heldIds.size !== allowlist.held_product_ids.length || [...heldIds].some(id => approvedIds.has(id))) fail("Invalid image review allowlist.");
+          if (exact.length !== approvedIds.size || exact.some(r => !approvedIds.has(r.product_id)) ||
+              pending.filter(r => heldIds.has(r.product_id) && r.image_candidate).length !== heldIds.size ||
+              summary.manually_held_exact_candidates !== heldIds.size) fail("Staged previews and holds must match the reviewed SKU lists.");
+          if (exact.length !== summary.exact_sku_image_sources || concepts.length !== summary.ai_generated_concepts || pending.length !== summary.image_pending ||
+              exact.length + concepts.length + pending.length !== records.length) fail("Image coverage summary does not match product records.");
+          if (summary.normalized_webp_binaries !== approvedIds.size || summary.unique_exact_source_paths !== approvedIds.size || summary.duplicate_exact_source_paths !== 0) fail("Image summary does not match the reviewed staging set.");
+          if (manifest.policy?.cross_sku_or_category_reference_fallback !== false) fail("Cross-SKU/category image fallback must remain disabled.");
+          const digests = new Set();
+          for (const record of exact) {
+            const sku = String(record.product_id || "");
+            const image = record.image || {};
+            if (!sku || image.source_product_id !== sku) fail("Exact source ID mismatch: " + sku);
+            if (image.url !== "./product-images/" + sku + ".webp") fail("Unexpected staged image path: " + sku);
+            if (image.rights_status !== "REVIEW_PENDING" || image.commercial_use_allowed !== false) fail("Rights boundary missing for " + sku);
+            const file = path.join("product-images", sku + ".webp");
+            if (!fs.existsSync(file)) fail("Staged image file missing: " + file);
+            const bytes = fs.readFileSync(file);
+            const digest = crypto.createHash("sha256").update(bytes).digest("hex");
+            if (digest !== image.normalization_sha256) fail("Image SHA-256 mismatch: " + sku);
+            if (digests.has(digest)) fail("Duplicate staged image binary: " + sku);
+            digests.add(digest);
+          }
+          if (digests.size !== approvedIds.size) fail("Expected one unique staged image binary per approved SKU.");
+          for (const record of concepts) {
+            const sku = record.product_id;
+            const image = record.image || {};
+            if (image.source_product_id !== sku || image.provenance !== "AI_GENERATED_CONCEPT" || image.product_match_status !== "CONCEPT_ONLY") {
+              fail("Missing concept-only provenance: " + sku);
+            }
+            if (!/^[A-Z][A-Z0-9]*(?:-[0-9]+)+$/.test(sku) || image.url !== "./product-images/" + sku + "-concept.webp" ||
+                image.visible_text_or_brand !== false || image.commercial_use_allowed !== false ||
+                image.width !== 720 || image.height !== 540 || image.mime_type !== "image/webp") fail("Invalid concept asset: " + sku);
+            const bytes = fs.readFileSync(path.join("product-images", sku + "-concept.webp"));
+            const digest = crypto.createHash("sha256").update(bytes).digest("hex");
+            if (digest !== image.sha256 || digests.has(digest)) fail("Invalid or duplicate concept SHA-256: " + sku);
+            digests.add(digest);
+          }
+          for (const record of pending) {
+            if (record.image) fail("Pending product must not expose an image: " + record.product_id);
+          }
+          console.log(JSON.stringify({catalogue:records.length,exact_staging_images:exact.length,ai_concepts:concepts.length,pending:pending.length,unique_repository_binaries:digests.size,rights_cleared:0,production_eligible:0},null,2));
+          NODE
 
       - name: Install pinned browser test dependencies
         working-directory: gramsetu/marketplace/e2e
@@ -48,24 +204,37 @@ jobs:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
         run: npm install --no-package-lock --no-audit --no-fund
 
-      - name: Verify preinstalled Playwright Chromium and WebKit
+      - name: Install pinned Neon SDK for anonymous discovery smoke
         working-directory: gramsetu/marketplace/e2e
-        run: npx playwright --version && node -e "console.log(require('@playwright/test').chromium.executablePath()); console.log(require('@playwright/test').webkit.executablePath())"
+        run: npm install --no-save --no-audit --no-fund @neon/neon-js@0.10.3
 
-      - name: Run published-site acceptance tests
+      - name: Verify anonymous discovery access and private registration denials on Neon development
+        working-directory: gramsetu/marketplace/e2e
+        env:
+          NEON_AUTH_URL: https://ep-plain-forest-bi4kdxxc.neonauth.c-5.ap-southeast-1.aws.neon.tech/neondb/auth
+          NEON_DATA_API_URL: https://ep-plain-forest-bi4kdxxc.apirest.c-5.ap-southeast-1.aws.neon.tech/neondb/rest/v1
+        run: node neon-discovery-smoke.mjs
+
+      - name: Run checked-out site acceptance tests in pinned Playwright image
         working-directory: gramsetu/marketplace/e2e
         env:
           CI: "true"
+          GRAMSETU_BASE_URL: http://127.0.0.1:4173/gramsetu/marketplace/
         run: |
-          python3 -m http.server 4173 --directory ../../../ > /tmp/gramsetu-pages-mirror.log 2>&1 &
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory ../../../ > /tmp/gramsetu-pages-mirror.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
-          for attempt in $(seq 1 20); do
-            if curl --silent --fail http://127.0.0.1:4173/gramsetu/marketplace/ > /dev/null; then break; fi
-            sleep 1
-          done
-          GRAMSETU_BASE_URL=http://127.0.0.1:4173/gramsetu/marketplace/ npm test
-          GRAMSETU_BASE_URL=http://127.0.0.1:4173/gramsetu/marketplace/ npm run test:webkit
+          curl --silent --show-error --fail --retry 20 --retry-delay 1 --retry-connrefused "$GRAMSETU_BASE_URL" > /dev/null
+          docker run --rm --ipc=host --network=host --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/workspace" \
+            --workdir /workspace/gramsetu/marketplace/e2e \
+            --env HOME=/tmp --env CI --env GRAMSETU_BASE_URL "$PLAYWRIGHT_IMAGE" bash -euc '
+              npx playwright --version
+              test -x "$(node -p "require(\"@playwright/test\").chromium.executablePath()")"
+              test -x "$(node -p "require(\"@playwright/test\").webkit.executablePath()")"
+              npm test
+              npm run test:webkit
+            '
 
       - name: Upload browser evidence
         if: always()
