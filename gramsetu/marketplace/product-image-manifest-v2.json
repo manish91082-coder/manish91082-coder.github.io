@@ -35,8 +35,8 @@
   "summary": {
     "total_products": 1196,
     "exact_sku_image_sources": 66,
-    "ai_generated_concepts": 435,
-    "image_pending": 695,
+    "ai_generated_concepts": 444,
+    "image_pending": 686,
     "unique_exact_source_paths": 66,
     "duplicate_exact_source_paths": 0,
     "category_references_used_on_product_cards": 0,
@@ -14661,9 +14661,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-063-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-063-concept.webp",
+        "source_product_id": "KBR-02-063",
+        "sha256": "a9528d25fbb3cefa6c6dce6af01efcdccf08d6dbea506fbe1be260774edf9b49",
+        "mime_type": "image/webp",
+        "byte_size": 37342,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "मेज़ पर रखने वाले खड़े सजावटी फ़ोटो फ्रेम का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -14695,9 +14711,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-064-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-064-concept.webp",
+        "source_product_id": "KBR-02-064",
+        "sha256": "7d60ddd0ba3a86754206f517b2de19dae1fe9f40d9f8fcadd8601f4eabebd6f2",
+        "mime_type": "image/webp",
+        "byte_size": 23518,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "मेज़ पर छोटे सहारों पर रखी खाली नाम-पट्टिका का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -14729,9 +14761,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-065-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-065-concept.webp",
+        "source_product_id": "KBR-02-065",
+        "sha256": "dc79d5889c712f0d24533e14c33c3c24665cae06171461500964adaba3d6bffc",
+        "mime_type": "image/webp",
+        "byte_size": 30794,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "गिलास के नीचे रखने के लिए गोल कोस्टरों के सेट का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -14863,9 +14911,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-068-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-068-concept.webp",
+        "source_product_id": "KBR-02-068",
+        "sha256": "25d0e9a72adf37a3605e3cabf0e485b751f6fffcb6fad0125c75754d79526ec8",
+        "mime_type": "image/webp",
+        "byte_size": 22976,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "रस्सी से जुड़े सजावटी गोल टुकड़ों वाली दीवार लटकन का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -14931,9 +14995,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-070-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-070-concept.webp",
+        "source_product_id": "KBR-02-070",
+        "sha256": "54cedca062e1a404e0c56ce1c7abc7b4838bcafa0521052aaa51acd3187eb191",
+        "mime_type": "image/webp",
+        "byte_size": 35610,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "दीयों और अलग सजावटी लटकन वाले हस्तशिल्प उपहार सेट का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -15099,9 +15179,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-074-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-074-concept.webp",
+        "source_product_id": "KBR-02-074",
+        "sha256": "70a9e2283a16e64e5ddc7970dbb7de0c047f814fb4ec6abc4a533afc0c7269a8",
+        "mime_type": "image/webp",
+        "byte_size": 40258,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "दीयों, अलग सजावट और ब्रश वाली दीप सजावट किट का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -15333,9 +15429,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-079-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-079-concept.webp",
+        "source_product_id": "KBR-02-079",
+        "sha256": "75c3d917f57b6e22b358ff5cc6bdd6ed56beaf4542f80a31d8bc1c062b8bc063",
+        "mime_type": "image/webp",
+        "byte_size": 33512,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "अलग से लगाए जाने वाले खुले नोटबुक आवरण का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -15519,9 +15631,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-02-084-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-02-084-concept.webp",
+        "source_product_id": "KBR-02-084",
+        "sha256": "acd91a33d6518ed8075ea322ee2ac939cc4d36a419ec4311c8aaeb8e955ab90e",
+        "mime_type": "image/webp",
+        "byte_size": 29294,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "कपड़ों की अलमारी में टँगी दो छोटी सुगंधित थैलियों का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,
@@ -26592,9 +26720,25 @@
           "checked_on": "2026-12-22"
         }
       ],
-      "image_status": "IMAGE_PENDING",
-      "image_kind": "NONE",
-      "image": null,
+      "image_status": "AI_GENERATED_CONCEPT",
+      "image_kind": "AI_CONCEPT",
+      "image": {
+        "url": "./product-images/KBR-06-029-concept.webp",
+        "repository_path": "gramsetu/marketplace/product-images/KBR-06-029-concept.webp",
+        "source_product_id": "KBR-06-029",
+        "sha256": "4d0f5c63cbebc264e2fef3bc753cdefb3bbbfb459b96c2922aafcea8d3d0db06",
+        "mime_type": "image/webp",
+        "byte_size": 21816,
+        "width": 720,
+        "height": 540,
+        "provenance": "AI_GENERATED_CONCEPT",
+        "product_match_status": "CONCEPT_ONLY",
+        "concept_scope_hi": "डिब्बे में रखे नोटबुक, कलम और कप के संस्थागत उपहार सेट का रूप दिखाने वाला AI उदाहरण। दर्ज विक्रेता, उत्पत्ति, सामग्री और पैक की जानकारी अलग से जाँचें।",
+        "visible_text_or_brand": false,
+        "text_review": "VISUAL_AND_MULTIPASS_OCR_PASS",
+        "commercial_use_allowed": false,
+        "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+      },
       "display": {
         "width": 720,
         "height": 540,

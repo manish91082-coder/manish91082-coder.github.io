@@ -2694,3 +2694,7 @@ A local returning-browser rehearsal at 390 and 1365 CSS pixels loaded the previo
 ### Seven craft and gift form references
 
 Seven individually assigned illustrations at 720×540 passed full panel visual checks, two-scale Hindi and English OCR, and app rendering with visible AI disclosure at 390 and 1365 CSS pixels. The clock surround was held because the illustration alone could also represent a different decorative frame. The checked references establish form and make no material, seller, brand, availability or commercial rights claim.
+
+### Nine exact catalogue form illustrations
+
+Nine separately assigned images show craft and household product forms, including candle-lamp decoration, craft gifts and a wardrobe sachet. Visual review, two-scale English and Hindi OCR and exact SKU decoding at 390 and 1365 CSS pixels passed. The AI disclosure remains next to the image in the app. These form references do not establish the seller, pack contents, price, stock, material or commercial rights.
