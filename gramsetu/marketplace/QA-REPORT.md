@@ -2724,3 +2724,7 @@ Seven independently assigned AI form illustrations passed visual review, exact S
 Two independently retrieved raw-reference candidates for split pigeon pea (`OPP-0017`) and split mung (`FRD-021`) matched their Commons original checksums. Both remain held after the whole-frame text/brand OCR gate reported hits. A second pigeon-pea image depicts the drying scene rather than the listed split-dal form. No original was retouched or assigned to a different SKU.
 
 The separately retrieved whole black gram and black gram dal originals matched their published whole-file checksums. Both remain on hold because their whole-frame text and brand OCR reported hits. The existing disclosed references stay assigned to their own SKUs.
+
+### Eight household and craft reference forms
+
+Eight separately assigned illustrated SKU references passed two-scale English/Hindi OCR and exact-app decoding at 390 and 1365 CSS pixels. The separate dial gives the clock frame its intended context. All eight retain AI disclosures. The handmade metal bell remains on the earlier exact-image review hold. Two full-frame millet originals matched their source checksums, but both remain held after the text and brand OCR gate. None of the held sources were retouched or substituted.
