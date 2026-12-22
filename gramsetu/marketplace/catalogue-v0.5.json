@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 381,
-    "description_research_pending_count": 813,
+    "source_backed_description_count": 424,
+    "description_research_pending_count": 770,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 99,
+    "description_evidence_url_count": 100,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -2758,8 +2758,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मिलेट फ्लेक्स / नाश्ता मिश्रण",
-      "description_hi": "“मिलेट फ्लेक्स / नाश्ता मिश्रण” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI नाश्ते के अनाज में फ्लेक्स और मिलेट सहित कई अनाज के मिश्रण दर्ज करता है। तय वस्तु में मिलेट का नाम और पकाने की जरूरत देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.4.35(1). The cited wording is “powdered, flaked, cereals or grains, multi-grain (e.g. rice, wheat, oats, millets”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, 2.4.35(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0061",
@@ -3148,8 +3157,17 @@
         "source_page": "https://commons.wikimedia.org/wiki/File:Mustard_seeds_01.jpg"
       },
       "name_hi": "सरसों बीज / मसाला पैक",
-      "description_hi": "“सरसों बीज / मसाला पैक” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI की मसाला मार्गदर्शिका सरसों के दाने का अलग उल्लेख करती है। यह राई या सरसों के साबुत दानों का संदर्भ है। तय किस्म और दाने का रूप लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Section 12 and mustard seed reference. The cited wording is “Volatile oil in Mustard Seed”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Manual_Spices_25_05_2016.pdf",
+          "source_title": "FSSAI — Manual for Analysis of Spices and Condiments (2016), Section 12 and mustard seed reference",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0073",
@@ -3838,8 +3856,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मिलेट फ्लेक्स / नाश्ता मिश्रण",
-      "description_hi": "“मिलेट फ्लेक्स / नाश्ता मिश्रण” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI नाश्ते के अनाज में फ्लेक्स और मिलेट सहित कई अनाज के मिश्रण दर्ज करता है। तय वस्तु में मिलेट का नाम और पकाने की जरूरत देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.4.35(1). The cited wording is “powdered, flaked, cereals or grains, multi-grain (e.g. rice, wheat, oats, millets”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, 2.4.35(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0094",
@@ -4200,8 +4227,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "निर्जलित आलू फ्लेक्स",
-      "description_hi": "“निर्जलित आलू फ्लेक्स” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI सूखी सब्जियों में फ्लेक्स को अलग रूप में दर्ज करता है। यह सुखाए आलू के फ्लेक्स का संदर्भ है। तय पैक की सामग्री और तैयारी के निर्देश देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.36(1–2). The cited wording is “Dehydrated Vegetables means the product, prepared from edible portions” and “pieces, flakes, kibbled granules or powdered”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.36(1–2)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0106",
@@ -4650,8 +4686,17 @@
         "source_page": "https://commons.wikimedia.org/wiki/File:Dried_Red_Chili.jpg"
       },
       "name_hi": "साबुत सूखा लाल मिर्च",
-      "description_hi": "“साबुत सूखा लाल मिर्च” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI की मसाला मार्गदर्शिका में साबुत मसाले और मिर्च का उल्लेख है। कैटलॉग संदर्भ सूखी साबुत लाल मिर्च का है। तय पैक में मिर्च का रूप और किस्म देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Sections 2 and 26. The cited wording is “Whole spices” and “Method for measuring color value in chillies”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Manual_Spices_25_05_2016.pdf",
+          "source_title": "FSSAI — Manual for Analysis of Spices and Condiments (2016), Sections 2 and 26",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0120",
@@ -4678,8 +4723,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "रेद मिर्च पाउडर / फ्लेक्स",
-      "description_hi": "“रेद मिर्च पाउडर / फ्लेक्स” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI की मसाला मार्गदर्शिका मिर्च पाउडर का उल्लेख करती है। तय लाल मिर्च पाउडर है या फ्लेक्स, लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Section 25. The cited wording is “chilli powder”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Manual_Spices_25_05_2016.pdf",
+          "source_title": "FSSAI — Manual for Analysis of Spices and Condiments (2016), Section 25",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0121",
@@ -4780,8 +4834,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मिलेट फ्लेक्स / नाश्ता मिश्रण",
-      "description_hi": "“मिलेट फ्लेक्स / नाश्ता मिश्रण” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI नाश्ते के अनाज में फ्लेक्स और मिलेट सहित कई अनाज के मिश्रण दर्ज करता है। तय वस्तु में मिलेट का नाम और पकाने की जरूरत देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.4.35(1). The cited wording is “powdered, flaked, cereals or grains, multi-grain (e.g. rice, wheat, oats, millets”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, 2.4.35(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0124",
@@ -4979,8 +5042,17 @@
         "source_page": "https://commons.wikimedia.org/wiki/File:Mustard_seeds_01.jpg"
       },
       "name_hi": "सरसों बीज / मसाला पैक",
-      "description_hi": "“सरसों बीज / मसाला पैक” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI की मसाला मार्गदर्शिका सरसों के दाने का अलग उल्लेख करती है। यह राई या सरसों के साबुत दानों का संदर्भ है। तय किस्म और दाने का रूप लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Section 12 and mustard seed reference. The cited wording is “Volatile oil in Mustard Seed”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Manual_Spices_25_05_2016.pdf",
+          "source_title": "FSSAI — Manual for Analysis of Spices and Condiments (2016), Section 12 and mustard seed reference",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0130",
@@ -6028,8 +6100,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "सूखा हल्दी फ़िङेर्स",
-      "description_hi": "“सूखा हल्दी फ़िङेर्स” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI की मसाला मार्गदर्शिका साबुत हल्दी और हल्दी पाउडर को अलग दर्ज करती है। यह हल्दी की सूखी साबुत गाँठों का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Section 16. The cited wording is “Turmeric Whole and Powder”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Manual_Spices_25_05_2016.pdf",
+          "source_title": "FSSAI — Manual for Analysis of Spices and Condiments (2016), Section 16",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0162",
@@ -6056,8 +6137,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "हल्दी पाउडर",
-      "description_hi": "“हल्दी पाउडर” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI की मसाला मार्गदर्शिका हल्दी पाउडर का अलग उल्लेख करती है। यह पिसी हल्दी का संदर्भ है। तय पैक की सामग्री देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Section 16. The cited wording is “Turmeric Whole and Powder”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Manual_Spices_25_05_2016.pdf",
+          "source_title": "FSSAI — Manual for Analysis of Spices and Condiments (2016), Section 16",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0163",
@@ -6557,8 +6647,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मिलेट फ्लेक्स / नाश्ता मिश्रण",
-      "description_hi": "“मिलेट फ्लेक्स / नाश्ता मिश्रण” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI नाश्ते के अनाज में फ्लेक्स और मिलेट सहित कई अनाज के मिश्रण दर्ज करता है। तय वस्तु में मिलेट का नाम और पकाने की जरूरत देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.4.35(1). The cited wording is “powdered, flaked, cereals or grains, multi-grain (e.g. rice, wheat, oats, millets”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, 2.4.35(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0178",
@@ -7490,8 +7589,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "दही / कल्चरयुक्त दही",
-      "description_hi": "“दही / कल्चरयुक्त दही” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI दही को किण्वित दूध उत्पादों में रखता है। दही बनाने वाले कल्चर का विवरण तय पैक या विक्रेता से जाँचें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.1.13(1). The cited wording is “Fermented Milk is a milk product obtained by fermentation of milk” and “Lactic acid bacteria”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, 2.1.13(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0264",
@@ -7518,8 +7626,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "पनीर",
-      "description_hi": "“पनीर” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI दूध गर्म करके जमाने से बने उत्पादों के मानक में पनीर का उल्लेख करता है। तय पनीर की बनावट, कटाई और माप अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.1.16(1). The cited wording is “Chhana or Paneer means the product obtained from any variant of milk”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, 2.1.16(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0265",
@@ -7620,8 +7737,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "खोया / मावा",
-      "description_hi": "“खोया / मावा” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI खोया और मावा को एक ही डेयरी उत्पाद के प्रचलित नाम बताता है। दूध को गाढ़ा कर बने मावे का तैयार रूप तय पैक से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.1.6(1). The cited wording is “Khoa by whatever name it is sold such as Khoa or Mawa” and “removal of water from any variant of milk”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, 2.1.6(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0268",
@@ -7648,8 +7774,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मक्खन / सफेद मक्खन",
-      "description_hi": "“मक्खन / सफेद मक्खन” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI सफेद या पकाने के मक्खन को मक्खन की एक श्रेणी में रखता है। तय मक्खन का प्रकार और घोषित नमक लेबल पर देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.1.9(1). The cited wording is “White butter/ Cooking butter”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, 2.1.9(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0269",
@@ -7676,8 +7811,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "पनीर मट्ठा आधारित खाद्य उपयोग",
-      "description_hi": "“पनीर मट्ठा आधारित खाद्य उपयोग” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI पनीर बनाते समय जमे दूध से अलग होने वाले तरल को अम्लीय व्हे में गिनता है। किस खाद्य वस्तु में इसका उपयोग हुआ है, उसकी सामग्री अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.1.12(1)(c). The cited wording is “Acid whey is the fluid milk product obtained during the manufacture of cheese, casein, paneer, channa”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, 2.1.12(1)(c)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0270",
@@ -11472,8 +11616,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मिष्ठी दही",
-      "description_hi": "“मिष्ठी दही” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI मीठे या स्वाद वाले दही के नाम दर्ज करता है। मिष्ठी दही इसी मीठे दही का कैटलॉग संदर्भ है। तय पैक में मिठास की सामग्री देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.1.13. The cited wording is “Sweetened or Flavoured Yoghurt or Dahi”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, 2.1.13",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-009",
@@ -11762,8 +11915,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मलाई पनीर",
-      "description_hi": "“मलाई पनीर” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पनीर दूध को जमा कर बनने वाला उत्पाद है। मलाई पनीर के इस संदर्भ में तय वस्तु की घोषित वसा और मलाई की सामग्री लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.1.16(1). The cited wording is “Chhana or Paneer means the product obtained from any variant of milk”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, 2.1.16(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-017",
@@ -11829,8 +11991,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "कॉटेज चीज़ क्यूब्स",
-      "description_hi": "“कॉटेज चीज़ क्यूब्स” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI कॉटेज चीज़ को बिना परिपक्व किए बनाई गई नरम चीज़ की श्रेणी में रखता है। यह कैटलॉग वस्तु इसके क्यूब रूप के लिए है। तय पैक में क्यूब की माप देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.1.17(1)(ag). The cited wording is “Cottage Cheese’ and Creamed Cottage Cheese means soft unripened cheese”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, 2.1.17(1)(ag)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-019",
@@ -12276,8 +12447,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "रसगुल्ला बेस",
-      "description_hi": "“रसगुल्ला बेस” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI की डेयरी मार्गदर्शिका छेना और रसगुल्ले को अलग-अलग दर्ज करती है। यह रसगुल्ले के लिए छेना या अन्य तैयार आधार का संदर्भ है। तय आधार और खाने के लिए तैयार मिठाई को लेबल पर पहचानें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Guidance for Consumers, Quality Check table. The cited wording is “Chhana Mildly acidic smell” and “Rasgulla Pleasant flavour”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Guidance_Note_Milk_Products_24_02_2020.pdf",
+          "source_title": "FSSAI — Guidance Note on Milk Products, Guidance for Consumers, Quality Check table",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-031",
@@ -12448,8 +12628,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "पीने वाला योगर्ट",
-      "description_hi": "“पीने वाला योगर्ट” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI किण्वित दूध से बने पेयों के लिए अलग श्रेणी दर्ज करता है। यह पीने वाले योगर्ट का संदर्भ है। तय उत्पाद में सादा या स्वाद वाला रूप लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.1.13(1)(c). The cited wording is “Drinks based on fermented milk are composite milk products”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, 2.1.13(1)(c)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-036",
@@ -12935,8 +13124,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "स्किम्ड मिल्क बेस",
-      "description_hi": "“स्किम्ड मिल्क बेस” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI स्किम्ड दूध को कम वसा वाली दूध श्रेणी में दर्ज करता है। यह स्किम्ड दूध के आधार का संदर्भ है। तय आधार में दूध की घोषित वसा देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.1.2. The cited wording is “Skimmed All India”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, 2.1.2",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-050",
@@ -13031,8 +13229,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "कन्डेन्स्ड मिल्क बेस*",
-      "description_hi": "“कन्डेन्स्ड मिल्क बेस*” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI मीठे कन्डेन्स्ड मिल्क में दूध का कुछ पानी हटाने और मिठास मिलाने का वर्णन करता है। तय मिल्क बेस में मिठास और दूध की सामग्री देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.1.5(1). The cited wording is “Sweetened Condensed Milk is the product obtained by partial removal of water from milk with the addition of sugar”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, 2.1.5(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-053",
@@ -13440,8 +13647,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "बादाम दूध",
-      "description_hi": "“बादाम दूध” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI की पारंपरिक डेयरी मार्गदर्शिका बादाम दूध को दूध उत्पादों के उदाहरण में दर्ज करती है। तय पेय में दूध और बादाम की मौजूदगी लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Milk product examples. The cited wording is “Milk Products and Bengali Sweets such as Badam milk”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Guidance_Note_Milk_Products_24_02_2020.pdf",
+          "source_title": "FSSAI — Guidance Note on Milk Products, Milk product examples",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-066",
@@ -13469,8 +13685,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "इलायची दूध",
-      "description_hi": "“इलायची दूध” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI स्वाद वाले दूध में खाद्य स्वाद सामग्री का वर्णन करता है। यह इलायची स्वाद वाले दूध का संदर्भ है। तय पेय में इलायची की सामग्री देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.1.3(1). The cited wording is “prepared from milk or other products derived from milk, or both, and edible flavourings”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, 2.1.3(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-067",
@@ -13681,8 +13906,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "कलाकंद",
-      "description_hi": "“कलाकंद” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI की पारंपरिक डेयरी मार्गदर्शिका कलाकंद की एक साथ जुड़ी दानेदार बनावट का उल्लेख करती है। तय मिठाई की सामग्री और स्वाद देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Guidance for Consumers, Quality Check table. The cited wording is “Kalakand Fresh, clean, pleasant Cohesive body with granular”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Guidance_Note_Milk_Products_24_02_2020.pdf",
+          "source_title": "FSSAI — Guidance Note on Milk Products, Guidance for Consumers, Quality Check table",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-074",
@@ -14235,8 +14469,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "काजू मिल्क बर्फी",
-      "description_hi": "“काजू मिल्क बर्फी” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI की पारंपरिक डेयरी मार्गदर्शिका काजू वाली बर्फी के उदाहरण देती है। यह काजू मिल्क बर्फी का संदर्भ है। तय मिठाई में दूध, काजू और दूसरे मेवे की जानकारी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Traditional milk-sweet examples. The cited wording is “Kaju Kaser Burfi” and “Milk Burfi”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Guidance_Note_Milk_Products_24_02_2020.pdf",
+          "source_title": "FSSAI — Guidance Note on Milk Products, Traditional milk-sweet examples",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "KBR-01-090",
@@ -30474,8 +30717,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "दलिया",
-      "description_hi": "“दलिया” यह आटा या पिसे खाद्य पदार्थ का संदर्भ है। प्रयुक्त अनाज, पिसाई का प्रकार, महीनपन, शुद्ध वजन, पैक और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI टूटे अनाज से बने दलिया रूप का उल्लेख करता है। तय दलिया में गेहूँ या किसी अन्य अनाज की पहचान और दानों की कटाई देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.4.35(1). The cited wording is “broken or flattened cereals sold as porridge”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, 2.4.35(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-018",
@@ -30959,8 +31211,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "हल्दी पाउडर",
-      "description_hi": "“हल्दी पाउडर” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI की मसाला मार्गदर्शिका हल्दी पाउडर का अलग उल्लेख करती है। यह पिसी हल्दी का संदर्भ है। तय पैक की सामग्री देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Section 16. The cited wording is “Turmeric Whole and Powder”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Manual_Spices_25_05_2016.pdf",
+          "source_title": "FSSAI — Manual for Analysis of Spices and Condiments (2016), Section 16",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-031",
@@ -30988,8 +31249,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "लाल मिर्च पाउडर",
-      "description_hi": "“लाल मिर्च पाउडर” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI की मसाला मार्गदर्शिका मिर्च पाउडर का उल्लेख करती है। यह पिसी लाल मिर्च का संदर्भ है। तय पैक की सामग्री और किस्म देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Section 25. The cited wording is “chilli powder”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Manual_Spices_25_05_2016.pdf",
+          "source_title": "FSSAI — Manual for Analysis of Spices and Condiments (2016), Section 25",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-032",
@@ -31046,8 +31316,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "जीरा",
-      "description_hi": "“जीरा” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI की मसाला मार्गदर्शिका जीरे को मसालों में गिनती है। तय जीरा साबुत है या पिसा हुआ, लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Section 18. The cited wording is “Some spices namely cumin, coriander, chillies”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Manual_Spices_25_05_2016.pdf",
+          "source_title": "FSSAI — Manual for Analysis of Spices and Condiments (2016), Section 18",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-034",
@@ -31075,8 +31354,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "राई / सरसों",
-      "description_hi": "“राई / सरसों” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI की मसाला मार्गदर्शिका सरसों के दाने का अलग उल्लेख करती है। यह राई या सरसों के साबुत दानों का संदर्भ है। तय किस्म और दाने का रूप लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Section 12 and mustard seed reference. The cited wording is “Volatile oil in Mustard Seed”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Manual_Spices_25_05_2016.pdf",
+          "source_title": "FSSAI — Manual for Analysis of Spices and Condiments (2016), Section 12 and mustard seed reference",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-035",
@@ -31133,8 +31421,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "हींग मिश्रण",
-      "description_hi": "“हींग मिश्रण” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI की मसाला मार्गदर्शिका हींग और हींग मिश्रण का अलग उल्लेख करती है। तय मिश्रण में हींग तथा दूसरी सामग्री की जानकारी लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Section 17. The cited wording is “compounded asafoetida”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Manual_Spices_25_05_2016.pdf",
+          "source_title": "FSSAI — Manual for Analysis of Spices and Condiments (2016), Section 17",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-037",
@@ -31939,8 +32236,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "शक्कर / खांड",
-      "description_hi": "“शक्कर / खांड” यह ग्रामीण उत्पाद या सामग्री का संदर्भ है। वास्तविक सामग्री, स्वरूप, उपयोग, आकार/माप, पैक, भंडारण और तकनीकी विनिर्देश उपलब्ध होने पर दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI चीनी और गन्ने के रस से बनी खांडसारी को अलग रूपों में दर्ज करता है। तय वस्तु का शक्कर या खांड वाला रूप लेबल पर देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.8.1(1), (3). The cited wording is “the crystallised product obtained from sugarcane or sugar beet” and “KHANDSARI SUGAR obtained from sugarcane juice”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_8%20(Sweetening%20agents%20including%20Honey).pdf",
+          "source_title": "FSSAI — Sweetening agents including Honey, 2.8.1(1), (3)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-062",
@@ -32435,8 +32741,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "धान का चूड़ा / पोहा",
-      "description_hi": "“धान का चूड़ा / पोहा” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI चपटे किए गए अनाज को अलग नाश्ता रूप में दर्ज करता है। पोहा या चूड़ा चावल के चपटे दानों का कैटलॉग संदर्भ है। तय उत्पाद की मोटाई और पकाने का तरीका देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.4.35(1). The cited wording is “ready to eat or instant cooking broken or flattened cereals”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, 2.4.35(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0013",
@@ -32464,8 +32779,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मुरमुरा / लाई",
-      "description_hi": "“मुरमुरा / लाई” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI फुलाए गए अनाज को नाश्ते की एक श्रेणी में रखता है। यह फुले चावल, मुरमुरा या लाई का संदर्भ है। तय वस्तु में नमक या मिठास की जानकारी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.4.35(1–2). The cited wording is “Examples include: puffed, powdered, flaked, cereals or grains”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, 2.4.35(1–2)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0014",
@@ -32875,8 +33199,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "सिंघाड़ा आटा",
-      "description_hi": "“सिंघाड़ा आटा” यह आटा या पिसे खाद्य पदार्थ का संदर्भ है। प्रयुक्त अनाज, पिसाई का प्रकार, महीनपन, शुद्ध वजन, पैक और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI सिंघाड़े के आटे को सूखे सिंघाड़े को पीस कर बनने वाला उत्पाद बताता है। यह सिंघाड़ा आटे का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.3.64(1). The cited wording is “Water Chestnut flour means the product obtained by grinding clean, sound and dried nuts”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_3%20(Fruit%20%26%20Vegetable%20products).pdf",
+          "source_title": "FSSAI — Fruit and Vegetable products, 2.3.64(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0039",
@@ -32962,8 +33295,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "दलिया / ब्रोकेन गेहूँ",
-      "description_hi": "“दलिया / ब्रोकेन गेहूँ” यह आटा या पिसे खाद्य पदार्थ का संदर्भ है। प्रयुक्त अनाज, पिसाई का प्रकार, महीनपन, शुद्ध वजन, पैक और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI टूटे अनाज से बने दलिया रूप का उल्लेख करता है। तय दलिया में गेहूँ या किसी अन्य अनाज की पहचान और दानों की कटाई देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.4.35(1). The cited wording is “broken or flattened cereals sold as porridge”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, 2.4.35(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0042",
@@ -32991,8 +33333,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "हल्दी साबुत एवं पाउडर",
-      "description_hi": "“हल्दी साबुत एवं पाउडर” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI की मसाला मार्गदर्शिका साबुत हल्दी और हल्दी पाउडर के अलग रूप दर्ज करती है। तय वस्तु सूखी साबुत हल्दी है या पाउडर, लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Section 16. The cited wording is “Turmeric Whole and Powder”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Manual_Spices_25_05_2016.pdf",
+          "source_title": "FSSAI — Manual for Analysis of Spices and Condiments (2016), Section 16",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0043",
@@ -33020,8 +33371,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "लाल मिर्च साबुत एवं पाउडर",
-      "description_hi": "“लाल मिर्च साबुत एवं पाउडर” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI की मसाला मार्गदर्शिका साबुत मसालों और मिर्च पाउडर का उल्लेख करती है। तय लाल मिर्च का साबुत या पाउडर रूप लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Sections 2 and 25. The cited wording is “Whole spices” and “chilli powder”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Manual_Spices_25_05_2016.pdf",
+          "source_title": "FSSAI — Manual for Analysis of Spices and Condiments (2016), Sections 2 and 25",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0044",
@@ -33078,8 +33438,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "सरसों दाना",
-      "description_hi": "“सरसों दाना” यह खाद्य सामग्री या प्रसंस्कृत खाद्य उत्पाद का संदर्भ है। मुख्य सामग्री, उत्पाद का वास्तविक रूप, शुद्ध मात्रा, पैक, तैयारी, भंडारण और उपयोग की जानकारी निर्माता के विनिर्देश के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI की मसाला मार्गदर्शिका सरसों के दाने का अलग उल्लेख करती है। यह राई या सरसों के साबुत दानों का संदर्भ है। तय किस्म और दाने का रूप लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Section 12 and mustard seed reference. The cited wording is “Volatile oil in Mustard Seed”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Manual_Spices_25_05_2016.pdf",
+          "source_title": "FSSAI — Manual for Analysis of Spices and Condiments (2016), Section 12 and mustard seed reference",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0048",
@@ -34213,8 +34582,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "छेना / रसगुल्ला आधार",
-      "description_hi": "“छेना / रसगुल्ला आधार” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI की डेयरी मार्गदर्शिका छेना और रसगुल्ले को अलग-अलग दर्ज करती है। यह रसगुल्ले के लिए छेना या अन्य तैयार आधार का संदर्भ है। तय आधार और खाने के लिए तैयार मिठाई को लेबल पर पहचानें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in Guidance for Consumers, Quality Check table. The cited wording is “Chhana Mildly acidic smell” and “Rasgulla Pleasant flavour”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Guidance_Note_Milk_Products_24_02_2020.pdf",
+          "source_title": "FSSAI — Guidance Note on Milk Products, Guidance for Consumers, Quality Check table",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0086",
@@ -34242,8 +34620,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "पनीर मट्ठा उतिलिसातिओन",
-      "description_hi": "“पनीर मट्ठा उतिलिसातिओन” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI पनीर बनाते समय जमे दूध से अलग होने वाले तरल को अम्लीय व्हे में गिनता है। किस खाद्य वस्तु में इसका उपयोग हुआ है, उसकी सामग्री अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री, एलर्जी, लेबल और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The FSSAI publication documents the referenced product family in 2.1.12(1)(c). The cited wording is “Acid whey is the fluid milk product obtained during the manufacture of cheese, casein, paneer, channa”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "source_title": "FSSAI — Dairy products and analogues, 2.1.12(1)(c)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0087",
