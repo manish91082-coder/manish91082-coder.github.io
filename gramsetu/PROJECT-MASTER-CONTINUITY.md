@@ -1,5 +1,11 @@
 ## GramSetu v2.2 execution ledger
 
+### Shared catalogue cart and inbound wholesale evidence
+
+The browser cart regression now observes one shared catalogue request while the optional image manifest remains held. Desktop and mobile both added the reference before the image manifest finished, then recovered the same cart line from the workspace. The preceding full source run passed 352 Chromium cases and found the obsolete second-request assertion on both widths. The corrected cart and the previously repaired catalogue assertions passed six targeted Chromium cases before the next full check.
+
+Rule #71 now maps the already tested inbound Buyer Orders intake, owner-only recovery, Operations review, second approval and private invited-seller quote flow. This is partial disposable evidence. Automatic triage and the separate institutional research draft remain open. The Source Pack stays 117 approved decisions, 57 benchmark suggestions and 47 dashboard options. There are four approved rows without requirement-specific passing evidence and 113 with related or partial evidence. Keep PR #47 draft, the Saved Goal and `production_ready=false`.
+
 ### Workspace reload stability and reviewed pickup provenance
 
 A disposable GitHub Database QA run failed to reopen the Gaon Saathi buyer receipt after reload. Temporarily delaying the first catalogue fetch reproduced the reset in local Chromium. The second independent fetch mounted an interactive workspace and the primary shell then replaced it. The app and experience now share one catalogue load, and catalogue-ready notification follows the shell render. The controlled replay kept the entered code and issued one receipt request. The restored browser test verifies a single catalogue request and exact receipt readback after reload. Existing fail-closed catalogue recovery stays in place.
