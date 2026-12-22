@@ -6,6 +6,8 @@ The exact managed HTML and assets from City package `b45067c` ran in Chromium at
 
 Twelve reviewed SKU-specific concept WebPs decoded to 720 × 540 at desktop (1365 px) and mobile (390 px) widths. Visual review and English/Hindi OCR found no brand or wording to publish with the selected renders. Product detail exposed the disclosed AI example label on both widths. These generated examples represent the named product form; authenticated product photo identity and commercial rights are separate checks.
 
+Forty-one source-backed Hindi entries were updated in both catalogue files. Each corrected SKU has the same citation in the catalogue and image manifest. Evidence includes Spices Board, ICAR, FSSAI, National Horticulture Board and government craft publications. A product family source does not establish a particular seller's stock, origin, material or pack.
+
 ## Rule #03 spoken home guidance
 
 The Home control reads the four action names and their descriptions. Easy Mode reads only the current step. The actions, persistent shortcuts and catalogue links retain their normal destinations. The controls only use an on-device Hindi voice. When only a remote Hindi or a local non-Hindi voice is available, the app points to the written text in Easy Mode. Changing routes cancels the previous reading.

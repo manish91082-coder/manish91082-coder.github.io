@@ -1,10 +1,12 @@
 ## GramSetu v2.2 execution ledger
 
-### City quote recovery and catalogue image review
+### City quote recovery, catalogue evidence and Hindi task routing
 
 The exact managed City package `b45067c` passed two offline mobile Chromium cases for a rejected pickup quote. Mocked HTTP 500 with SQLSTATE 55000 and HTTP 409 each preserved the two-pack bag across reload and required new consent for a different slot and ₹77 total. The application sent a fresh request ID only after the new consent and accepted one fixture order. No sandbox tender was invoked. Rehearsal evidence remains separate from the read-only OIDC run and hosted checkout. The current GitHub environment inventory still has only `github-pages`. The scoped `gramsetu-city-preview-qa` identity binding remains open.
 
-Twelve further exact-SKU AI examples passed manual visual review and English/Hindi OCR, followed by image decoding and disclosure checks in 1365 px and 390 px Chromium. The catalogue has 61 staging photos, 172 disclosed AI examples and 963 products with no displayed image. Commercially approved images remain at zero. Hold authentic-pack, seller and commercial-use claims until independently verified. Keep draft PR #47, the Saved Goal and `production_ready=false`.
+Twelve further exact-SKU AI examples passed manual visual review and English/Hindi OCR, followed by image decoding and disclosure checks in 1365 px and 390 px Chromium. The catalogue has 61 staging photos, 172 disclosed AI examples and 963 products with no displayed image. Commercially approved images remain at zero. Forty-one further descriptions cite government or official research references for spices, grains, fruits and craft forms. The manifest now has 527 source-backed descriptions, 667 researching and two in review. Hold authentic-pack, seller and commercial-use claims until independently verified.
+
+Decision #63 routes explicit Hindi order and complaint requests to existing buyer screens and repair or rent requests to the local Gaon Saathi guide. The guide asks for district and date and provides an editable review-only draft with no submission or storage. Desktop and mobile source Chromium exercised mock recognition. Actual-device speech, assisted field use and hosted acceptance remain open. Keep draft PR #47, the Saved Goal and `production_ready=false`.
 
 ### Comparable pack prices and next craft references
 

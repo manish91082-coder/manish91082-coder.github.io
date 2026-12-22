@@ -9,9 +9,16 @@
       "labelled_ai_concepts": 172,
       "awaiting_displayed_image": 963,
       "commercially_approved_images": 0,
-      "source_backed_descriptions": 486,
-      "research_pending_descriptions": 708,
+      "source_backed_descriptions": 527,
+      "research_pending_descriptions": 667,
       "descriptions_needing_review": 2
+    },
+    "reference_hindi_voice_tasks": {
+      "approved_rule": 63,
+      "status": "SOURCE_BROWSER_VERIFIED_WITH_STUBBED_RECOGNITION",
+      "hosted_acceptance": false,
+      "physical_device_acceptance": false,
+      "evidence": "gramsetu/marketplace/QA-REPORT.md#voice-task-routing-and-local-service-draft"
     },
     "city_stale_checkout_quote_rehearsal": {
       "source_sha": "b45067c",

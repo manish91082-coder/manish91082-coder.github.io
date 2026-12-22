@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 486,
-    "description_research_pending_count": 708,
+    "source_backed_description_count": 527,
+    "description_research_pending_count": 667,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 102,
+    "description_evidence_url_count": 114,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -2795,8 +2795,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मिलेट डोसा / इडली / खिचड़ी मिश्रण",
-      "description_hi": "“मिलेट डोसा / इडली / खिचड़ी मिश्रण” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भारतीय मिलेट अनुसंधान संस्थान की रसोई पुस्तिका ज्वार के इडली मिश्रण का उदाहरण देती है। तय मिलेट मिश्रण किस व्यंजन के लिए है और कौन-सा अनाज है, लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Potato Idly recipe, PDF page 16. The cited wording is “Sorghum instant idli mix-V2”.",
+          "source_url": "https://www.millets.res.in/m_recipes/Millet_Recipes_2021_for_web.pdf",
+          "source_title": "ICAR-Indian Institute of Millets Research — Millet Recipes 2021, Potato Idly recipe, PDF page 16",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0062",
@@ -2861,8 +2870,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "चावल आटा",
-      "description_hi": "“चावल आटा” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI पास्ता जैसे खाद्य उत्पादों में चावल के आटे का उपयोग दर्ज करता है। यह चावल के आटे का कैटलॉग संदर्भ है। तय आटे की पिसाई की जानकारी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in 2.4.10(1). The cited wording is “ingredients including suji, maida, rice flour”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, 2.4.10(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0064",
@@ -2917,8 +2935,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "सूखा अदरक कतरे / पाउडर",
-      "description_hi": "“सूखा अदरक कतरे / पाउडर” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भारतीय मसाला अनुसंधान संस्थान सूखे अदरक को ताज़े अदरक से अलग तैयार रूप में दर्ज करता है। तय अदरक कतरे, टुकड़े या पाउडर में है, लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Processing of ginger. The cited wording is “two types of dried ginger” and “Processing of ginger to produce dry ginger”.",
+          "source_url": "https://www.indianspices.com/sites/default/files/cultivation_practices-ginger.pdf",
+          "source_title": "ICAR-Indian Institute of Spices Research — Ginger, Processing of ginger",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0066",
@@ -3222,8 +3249,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "केले के चिप्स",
-      "description_hi": "“केले के चिप्स” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "राष्ट्रीय बागवानी बोर्ड केले से बने उत्पादों में चिप्स का उदाहरण देता है। यह केले के चिप्स का संदर्भ है। तय पैक की सामग्री और स्वाद देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Banana processing. The cited wording is “Processed products, such as chips, banana puree”.",
+          "source_url": "https://nhb.gov.in/report_files/banana/BANANA.htm",
+          "source_title": "National Horticulture Board — Banana, Banana processing",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0075",
@@ -3281,8 +3317,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "केला रेशा शिल्प",
-      "description_hi": "“केला रेशा शिल्प” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "राष्ट्रीय बागवानी बोर्ड केले के रेशे से बनी थैलियों, पात्रों और दीवार की सजावट के उदाहरण देता है। तय शिल्प में रेशे, बुनावट और माप देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Banana fibre applications. The cited wording is “Banana fibre is used to make items like bags, pots and wall hangers”.",
+          "source_url": "https://nhb.gov.in/report_files/banana/BANANA.htm",
+          "source_title": "National Horticulture Board — Banana, Banana fibre applications",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0077",
@@ -3938,8 +3983,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मिलेट डोसा / इडली / खिचड़ी मिश्रण",
-      "description_hi": "“मिलेट डोसा / इडली / खिचड़ी मिश्रण” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भारतीय मिलेट अनुसंधान संस्थान की रसोई पुस्तिका ज्वार के इडली मिश्रण का उदाहरण देती है। तय मिलेट मिश्रण किस व्यंजन के लिए है और कौन-सा अनाज है, लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Potato Idly recipe, PDF page 16. The cited wording is “Sorghum instant idli mix-V2”.",
+          "source_url": "https://www.millets.res.in/m_recipes/Millet_Recipes_2021_for_web.pdf",
+          "source_title": "ICAR-Indian Institute of Millets Research — Millet Recipes 2021, Potato Idly recipe, PDF page 16",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0095",
@@ -3970,8 +4024,17 @@
         "source_page": "https://commons.wikimedia.org/wiki/File:CORIANDER_SEEDS.jpg"
       },
       "name_hi": "साबुत धनिया बीज पैक",
-      "description_hi": "“साबुत धनिया बीज पैक” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश की कृषि पुस्तिका साबुत धनिया बीज को अलग मसाला रूप में दर्ज करती है। यह साबुत धनिया दानों का संदर्भ है। तय वस्तु की किस्म या भराई का माप अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in B3 Agriculture and food, source row 090921. The cited wording is “Coriander seeds, whole”.",
+          "source_url": "https://sws.invest.mp.gov.in/strapi/uploads/Madhya_Pradesh_FTA_Handbook_for_Exporters_04_Nov2026_v17_print_bb35d705b7.pdf",
+          "source_title": "Madhya Pradesh FTA Handbook for Exporters, B3 Agriculture and food, source row 090921",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0096",
@@ -3998,8 +4061,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "धनिया पाउडर",
-      "description_hi": "“धनिया पाउडर” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश की कृषि पुस्तिका दरदरे और पिसे धनिया को मसाले के रूप में दर्ज करती है। यह पिसे धनिया का संदर्भ है। तय पैक में पिसाई और सामग्री देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in B3 Agriculture and food, source row 090922. The cited wording is “Coriander, crushed / ground”.",
+          "source_url": "https://sws.invest.mp.gov.in/strapi/uploads/Madhya_Pradesh_FTA_Handbook_for_Exporters_04_Nov2026_v17_print_bb35d705b7.pdf",
+          "source_title": "Madhya Pradesh FTA Handbook for Exporters, B3 Agriculture and food, source row 090922",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0097",
@@ -4026,8 +4098,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "धनिया मसाला मिश्रण",
-      "description_hi": "“धनिया मसाला मिश्रण” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भारतीय मसाला बोर्ड धनिया बीज का प्रयोग मसाला मिश्रणों में दर्ज करता है। यह धनिया वाले मसाला मिश्रण का संदर्भ है। तय मिश्रण में धनिया और अन्य मसालों के नाम देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Uses. The cited wording is “preparation of curry powders, sausages and seasonings”.",
+          "source_url": "https://www.indianspices.com/spice-catalog/coriander.html",
+          "source_title": "Spices Board India — Coriander, Uses",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0098",
@@ -4088,8 +4169,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "तराशा हुआ पत्थर सजावट / पैनल",
-      "description_hi": "“तराशा हुआ पत्थर सजावट / पैनल” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन ग्वालियर की पत्थर तराशने की कारीगरी दर्ज करता है। यह सजावटी नक्काशी या पैनल का संदर्भ है। तय पैनल का पत्थर, वजन और माप देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Gwalior stone carving. The cited wording is “The Gwalior region is to this day a major centre of stone carving”.",
+          "source_url": "https://www.mptourism.com/stone-carving-of-gwalior.html",
+          "source_title": "Madhya Pradesh Tourism — Stone Carving of Gwalior, Gwalior stone carving",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0100",
@@ -4119,8 +4209,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "पत्थर के कोस्टर",
-      "description_hi": "“पत्थर के कोस्टर” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन पत्थर शिल्प में बलुआ पत्थर, ग्रेनाइट और संगमरमर के उदाहरण देता है। यह पत्थर के कोस्टर का संदर्भ है। तय सेट का पत्थर, माप और सतह देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Stone material examples. The cited wording is “From sandstone, granite to marble”.",
+          "source_url": "https://www.mptourism.com/stone-carving-of-gwalior.html",
+          "source_title": "Madhya Pradesh Tourism — Stone Carving of Gwalior, Stone material examples",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0101",
@@ -4934,8 +5033,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मिलेट डोसा / इडली / खिचड़ी मिश्रण",
-      "description_hi": "“मिलेट डोसा / इडली / खिचड़ी मिश्रण” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भारतीय मिलेट अनुसंधान संस्थान की रसोई पुस्तिका ज्वार के इडली मिश्रण का उदाहरण देती है। तय मिलेट मिश्रण किस व्यंजन के लिए है और कौन-सा अनाज है, लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Potato Idly recipe, PDF page 16. The cited wording is “Sorghum instant idli mix-V2”.",
+          "source_url": "https://www.millets.res.in/m_recipes/Millet_Recipes_2021_for_web.pdf",
+          "source_title": "ICAR-Indian Institute of Millets Research — Millet Recipes 2021, Potato Idly recipe, PDF page 16",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0125",
@@ -5036,8 +5144,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "लहसुन सीसोनिङ मिश्रण",
-      "description_hi": "“लहसुन सीसोनिङ मिश्रण” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भारतीय मसाला बोर्ड लहसुन के पाउडर, लहसुन नमक और मसाला मिश्रणों में उसके उपयोग को दर्ज करता है। तय लहसुन मिश्रण में दूसरी सामग्री और नमक देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Uses. The cited wording is “preparation of garlic powder, garlic salt” and “garlic is used in pickles, curry powders”.",
+          "source_url": "https://www.indianspices.com/spice-catalog/garlic.html",
+          "source_title": "Spices Board India — Garlic, Uses",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0128",
@@ -5267,8 +5384,17 @@
         "source_page": "https://commons.wikimedia.org/wiki/File:CORIANDER_SEEDS.jpg"
       },
       "name_hi": "साबुत धनिया बीज पैक",
-      "description_hi": "“साबुत धनिया बीज पैक” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश की कृषि पुस्तिका साबुत धनिया बीज को अलग मसाला रूप में दर्ज करती है। यह साबुत धनिया दानों का संदर्भ है। तय वस्तु की किस्म या भराई का माप अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in B3 Agriculture and food, source row 090921. The cited wording is “Coriander seeds, whole”.",
+          "source_url": "https://sws.invest.mp.gov.in/strapi/uploads/Madhya_Pradesh_FTA_Handbook_for_Exporters_04_Nov2026_v17_print_bb35d705b7.pdf",
+          "source_title": "Madhya Pradesh FTA Handbook for Exporters, B3 Agriculture and food, source row 090921",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0135",
@@ -5295,8 +5421,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "धनिया पाउडर",
-      "description_hi": "“धनिया पाउडर” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश की कृषि पुस्तिका दरदरे और पिसे धनिया को मसाले के रूप में दर्ज करती है। यह पिसे धनिया का संदर्भ है। तय पैक में पिसाई और सामग्री देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in B3 Agriculture and food, source row 090922. The cited wording is “Coriander, crushed / ground”.",
+          "source_url": "https://sws.invest.mp.gov.in/strapi/uploads/Madhya_Pradesh_FTA_Handbook_for_Exporters_04_Nov2026_v17_print_bb35d705b7.pdf",
+          "source_title": "Madhya Pradesh FTA Handbook for Exporters, B3 Agriculture and food, source row 090922",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0136",
@@ -5323,8 +5458,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "धनिया मसाला मिश्रण",
-      "description_hi": "“धनिया मसाला मिश्रण” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भारतीय मसाला बोर्ड धनिया बीज का प्रयोग मसाला मिश्रणों में दर्ज करता है। यह धनिया वाले मसाला मिश्रण का संदर्भ है। तय मिश्रण में धनिया और अन्य मसालों के नाम देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Uses. The cited wording is “preparation of curry powders, sausages and seasonings”.",
+          "source_url": "https://www.indianspices.com/spice-catalog/coriander.html",
+          "source_title": "Spices Board India — Coriander, Uses",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0137",
@@ -5351,8 +5495,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "सूखा अदरक कतरे / पाउडर",
-      "description_hi": "“सूखा अदरक कतरे / पाउडर” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भारतीय मसाला अनुसंधान संस्थान सूखे अदरक को ताज़े अदरक से अलग तैयार रूप में दर्ज करता है। तय अदरक कतरे, टुकड़े या पाउडर में है, लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Processing of ginger. The cited wording is “two types of dried ginger” and “Processing of ginger to produce dry ginger”.",
+          "source_url": "https://www.indianspices.com/sites/default/files/cultivation_practices-ginger.pdf",
+          "source_title": "ICAR-Indian Institute of Spices Research — Ginger, Processing of ginger",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0138",
@@ -5601,8 +5754,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "चावल आटा",
-      "description_hi": "“चावल आटा” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI पास्ता जैसे खाद्य उत्पादों में चावल के आटे का उपयोग दर्ज करता है। यह चावल के आटे का कैटलॉग संदर्भ है। तय आटे की पिसाई की जानकारी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in 2.4.10(1). The cited wording is “ingredients including suji, maida, rice flour”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, 2.4.10(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0145",
@@ -5769,8 +5931,17 @@
         "visual_scope": "AI-generated product-family concept visual; not an actual seller/SKU photograph."
       },
       "name_hi": "रतलामी सेव विविध रूप",
-      "description_hi": "“रतलामी सेव विविध रूप” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भारतीय भौगोलिक संकेत रजिस्ट्री में रतलामी सेव का नाम दर्ज है। यह उसी सेव परिवार के अलग रूपों का संदर्भ है। तय सेव की मोटाई और मसाले देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Madhya Pradesh food products. The cited wording is “Ratlami Sev”.",
+          "source_url": "https://ipindia.gov.in/storage/uploads/docs-operator/d15963f9-69c6-4e66-8f8f-3004991c6db8.pdf",
+          "source_title": "Geographical Indications Registry — State-wise list, Madhya Pradesh food products",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0150",
@@ -5797,8 +5968,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "रतलामी नमकीन मिश्रित संग्रह डिब्बे",
-      "description_hi": "“रतलामी नमकीन मिश्रित संग्रह डिब्बे” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश की कृषि पुस्तिका रतलाम, इंदौर और उज्जैन में नमकीन उत्पाद दर्ज करती है। यह मिश्रित नमकीन का संदर्भ है। तय नमकीन की सामग्री और पैक का माप अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in B3 Agriculture and food, source row 210690. The cited wording is “Namkeen & food preparations Ratlam, Indore, Ujjain”.",
+          "source_url": "https://sws.invest.mp.gov.in/strapi/uploads/Madhya_Pradesh_FTA_Handbook_for_Exporters_04_Nov2026_v17_print_bb35d705b7.pdf",
+          "source_title": "Madhya Pradesh FTA Handbook for Exporters, B3 Agriculture and food, source row 210690",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0151",
@@ -5825,8 +6005,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "यात्रा के लिए सुविधाजनक नमकीन मिश्रण",
-      "description_hi": "“यात्रा के लिए सुविधाजनक नमकीन मिश्रण” यह खाद्य सामग्री या प्रसंस्कृत खाद्य उत्पाद का संदर्भ है। मुख्य सामग्री, उत्पाद का वास्तविक रूप, शुद्ध मात्रा, पैक, तैयारी, भंडारण और उपयोग की जानकारी निर्माता के विनिर्देश के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश की कृषि पुस्तिका रतलाम, इंदौर और उज्जैन में नमकीन उत्पाद दर्ज करती है। यह मिश्रित नमकीन का संदर्भ है। तय नमकीन की सामग्री और पैक का माप अलग से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in B3 Agriculture and food, source row 210690. The cited wording is “Namkeen & food preparations Ratlam, Indore, Ujjain”.",
+          "source_url": "https://sws.invest.mp.gov.in/strapi/uploads/Madhya_Pradesh_FTA_Handbook_for_Exporters_04_Nov2026_v17_print_bb35d705b7.pdf",
+          "source_title": "Madhya Pradesh FTA Handbook for Exporters, B3 Agriculture and food, source row 210690",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0152",
@@ -6783,8 +6972,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मिलेट डोसा / इडली / खिचड़ी मिश्रण",
-      "description_hi": "“मिलेट डोसा / इडली / खिचड़ी मिश्रण” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भारतीय मिलेट अनुसंधान संस्थान की रसोई पुस्तिका ज्वार के इडली मिश्रण का उदाहरण देती है। तय मिलेट मिश्रण किस व्यंजन के लिए है और कौन-सा अनाज है, लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Potato Idly recipe, PDF page 16. The cited wording is “Sorghum instant idli mix-V2”.",
+          "source_url": "https://www.millets.res.in/m_recipes/Millet_Recipes_2021_for_web.pdf",
+          "source_title": "ICAR-Indian Institute of Millets Research — Millet Recipes 2021, Potato Idly recipe, PDF page 16",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0179",
@@ -6811,8 +7009,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "सूखा अदरक कतरे / पाउडर",
-      "description_hi": "“सूखा अदरक कतरे / पाउडर” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भारतीय मसाला अनुसंधान संस्थान सूखे अदरक को ताज़े अदरक से अलग तैयार रूप में दर्ज करता है। तय अदरक कतरे, टुकड़े या पाउडर में है, लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Processing of ginger. The cited wording is “two types of dried ginger” and “Processing of ginger to produce dry ginger”.",
+          "source_url": "https://www.indianspices.com/sites/default/files/cultivation_practices-ginger.pdf",
+          "source_title": "ICAR-Indian Institute of Spices Research — Ginger, Processing of ginger",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "MP-0180",
@@ -31548,8 +31755,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "धनिया पाउडर",
-      "description_hi": "“धनिया पाउडर” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश की कृषि पुस्तिका दरदरे और पिसे धनिया को मसाले के रूप में दर्ज करती है। यह पिसे धनिया का संदर्भ है। तय पैक में पिसाई और सामग्री देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in B3 Agriculture and food, source row 090922. The cited wording is “Coriander, crushed / ground”.",
+          "source_url": "https://sws.invest.mp.gov.in/strapi/uploads/Madhya_Pradesh_FTA_Handbook_for_Exporters_04_Nov2026_v17_print_bb35d705b7.pdf",
+          "source_title": "Madhya Pradesh FTA Handbook for Exporters, B3 Agriculture and food, source row 090922",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-033",
@@ -31653,8 +31869,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मेथी दाना",
-      "description_hi": "“मेथी दाना” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भारतीय मसाला बोर्ड पके मेथी दाने और उनके खाद्य उपयोग का उल्लेख करता है। यह मसाले के रूप में इस्तेमाल होने वाले मेथी दानों का संदर्भ है। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Description and Uses. The cited wording is “Fenugreek seed is the ripe fruit” and “Fenugreek is used both as a food and food additive”.",
+          "source_url": "https://www.indianspices.com/spice-catalog/fenugreek.html",
+          "source_title": "Spices Board India — Fenugreek, Description and Uses",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-036",
@@ -32649,8 +32874,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "स्थानीय मोटे अनाज मिश्रण",
-      "description_hi": "“स्थानीय मोटे अनाज मिश्रण” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI नाश्ते के लिए मिलेट सहित कई अनाजों के मिश्रण का उल्लेख करता है। तय मोटे अनाज मिश्रण में कौन-से दाने हैं और उनका रूप क्या है, लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in 2.4.35(1–3). The cited wording is “powdered, flaked, cereals or grains, multi-grain (e.g. rice, wheat, oats, millets”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, 2.4.35(1–3)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "FRD-066",
@@ -33078,8 +33312,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "भुना मक्का",
-      "description_hi": "“भुना मक्का” यह अनाज या मोटे अनाज का संदर्भ है। दाने की किस्म, साबुत या प्रसंस्कृत रूप, सफाई, नमी, श्रेणी, शुद्ध वजन, पैक और भंडारण का विवरण उत्पाद के वास्तविक विनिर्देश के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI नाश्ते के अनाज में मक्का और भूनने की विधि का उल्लेख करता है। यह भुने मक्के का संदर्भ है। तय उत्पाद के दाने और मसाले देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in 2.4.35(1–2). The cited wording is “barley, pulses, corn etc.” and “flaking, baking, roasting”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, 2.4.35(1–2)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0016",
@@ -33431,8 +33674,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "चावल का आटा",
-      "description_hi": "“चावल का आटा” यह आटा या पिसे खाद्य पदार्थ का संदर्भ है। प्रयुक्त अनाज, पिसाई का प्रकार, महीनपन, शुद्ध वजन, पैक और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "FSSAI पास्ता जैसे खाद्य उत्पादों में चावल के आटे का उपयोग दर्ज करता है। यह चावल के आटे का कैटलॉग संदर्भ है। तय आटे की पिसाई की जानकारी देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in 2.4.10(1). The cited wording is “ingredients including suji, maida, rice flour”.",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4%20(Cereals%20and%20Cereal%20products).pdf",
+          "source_title": "FSSAI — Cereals and cereal products, 2.4.10(1)",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0038",
@@ -33527,8 +33779,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "इडली डोसा मिलेट मिक्स",
-      "description_hi": "“इडली डोसा मिलेट मिक्स” यह आटा या पिसे खाद्य पदार्थ का संदर्भ है। प्रयुक्त अनाज, पिसाई का प्रकार, महीनपन, शुद्ध वजन, पैक और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भारतीय मिलेट अनुसंधान संस्थान की रसोई पुस्तिका ज्वार के इडली मिश्रण का उदाहरण देती है। तय मिलेट मिश्रण किस व्यंजन के लिए है और कौन-सा अनाज है, लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Potato Idly recipe, PDF page 16. The cited wording is “Sorghum instant idli mix-V2”.",
+          "source_url": "https://www.millets.res.in/m_recipes/Millet_Recipes_2021_for_web.pdf",
+          "source_title": "ICAR-Indian Institute of Millets Research — Millet Recipes 2021, Potato Idly recipe, PDF page 16",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0041",
@@ -33670,8 +33931,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "धनिया साबुत एवं पाउडर",
-      "description_hi": "“धनिया साबुत एवं पाउडर” यह मसाले या बीज का संदर्भ है। साबुत, पिसा या मिश्रित रूप, सामग्री, शुद्ध मात्रा, श्रेणी, पैक और भंडारण की जानकारी वास्तविक उत्पाद-विनिर्देश मिलने पर जोड़ी जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश की कृषि पुस्तिका साबुत धनिया बीज और पिसे धनिया को अलग रूपों में दर्ज करती है। तय धनिया का दाना या पाउडर रूप देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in B3 Agriculture and food, source rows 090921 and 090922. The cited wording is “Coriander seeds, whole” and “Coriander, crushed / ground”.",
+          "source_url": "https://sws.invest.mp.gov.in/strapi/uploads/Madhya_Pradesh_FTA_Handbook_for_Exporters_04_Nov2026_v17_print_bb35d705b7.pdf",
+          "source_title": "Madhya Pradesh FTA Handbook for Exporters, B3 Agriculture and food, source rows 090921 and 090922",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0047",
@@ -33775,8 +34045,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "अदरक पाउडर",
-      "description_hi": "“अदरक पाउडर” यह खाद्य सामग्री या प्रसंस्कृत खाद्य उत्पाद का संदर्भ है। मुख्य सामग्री, उत्पाद का वास्तविक रूप, शुद्ध मात्रा, पैक, तैयारी, भंडारण और उपयोग की जानकारी निर्माता के विनिर्देश के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भारतीय मसाला अनुसंधान संस्थान सूखे अदरक को ताज़े अदरक से अलग तैयार रूप में दर्ज करता है। तय अदरक कतरे, टुकड़े या पाउडर में है, लेबल से देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Processing of ginger. The cited wording is “two types of dried ginger” and “Processing of ginger to produce dry ginger”.",
+          "source_url": "https://www.indianspices.com/sites/default/files/cultivation_practices-ginger.pdf",
+          "source_title": "ICAR-Indian Institute of Spices Research — Ginger, Processing of ginger",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0052",
@@ -34242,8 +34521,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "केला चिप्स",
-      "description_hi": "“केला चिप्स” यह फल, सब्ज़ी या कृषि उपज का संदर्भ है। किस्म, ताज़गी, आकार, छँटाई, शुद्ध वजन, पैक, कटाई और भंडारण की जानकारी वास्तविक उत्पाद के अनुसार दर्ज की जाएगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "राष्ट्रीय बागवानी बोर्ड केले से बने उत्पादों में चिप्स का उदाहरण देता है। यह केले के चिप्स का संदर्भ है। तय पैक की सामग्री और स्वाद देखें। यह उत्पाद-श्रेणी का संदर्भ है। तय पैक की सामग्री और विक्रेता की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Banana processing. The cited wording is “Processed products, such as chips, banana puree”.",
+          "source_url": "https://nhb.gov.in/report_files/banana/BANANA.htm",
+          "source_title": "National Horticulture Board — Banana, Banana processing",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0068",
@@ -35630,8 +35918,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "भील / पिथोरा चित्रकला",
-      "description_hi": "“भील / पिथोरा चित्रकला” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन अलीराजपुर के आधारकाँच गाँव की पिथोरा चित्रकला का उल्लेख करता है। तय चित्र की शैली, माध्यम और कलाकार का विवरण देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Pithora art. The cited wording is “Pithora art form made by the tribals of Aadharkaanch village of Alirajpur”.",
+          "source_url": "https://www.mptourism.com/art-and-craft-of-alirajpur.html",
+          "source_title": "Madhya Pradesh Tourism — Art and craft of Alirajpur, Pithora art",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0117",
@@ -35703,8 +36000,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "नंदना ब्लॉक छपाई",
-      "description_hi": "“नंदना ब्लॉक छपाई” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन नंदना की ठप्पा छपाई में मिर्च, चंपाकली, आम और बेल के पारंपरिक रूपांकन दर्ज करता है। तय कपड़े का रेशा और छपाई देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Traditional motifs. The cited wording is “Traditionally, there are four motifs namely” and “used in the printing of Nandana”.",
+          "source_url": "https://www.mptourism.com/art-and-craft-mp-nandna-print-unsung-block-art.html",
+          "source_title": "Madhya Pradesh Tourism — Nandna Print, Traditional motifs",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0119",
@@ -36376,8 +36682,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "चमड़े के खिलौने / सहायक वस्तुएँ",
-      "description_hi": "“चमड़े के खिलौने / सहायक वस्तुएँ” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन इंदौर में चमड़े से पशु आकृतियाँ बनाने की कारीगरी का वर्णन करता है। तय वस्तु का खिलौना, सजावटी आकृति या सहायक वस्तु रूप देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Indore Leather Toys. The cited wording is “This art of creating life-like animal statues from leather is practiced in the alleys of Indore”.",
+          "source_url": "https://www.mptourism.com/discover-gulawat-valley-and-making-of-leather-toys-batik.html",
+          "source_title": "Madhya Pradesh Tourism — Leather Toys of Indore, Indore Leather Toys",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "OPP-0136",
@@ -37056,8 +37371,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "नंदना ब्लॉक छपाई कपड़ा",
-      "description_hi": "“नंदना ब्लॉक छपाई कपड़ा” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन नंदना की ठप्पा छपाई में मिर्च, चंपाकली, आम और बेल के पारंपरिक रूपांकन दर्ज करता है। तय कपड़े का रेशा और छपाई देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Traditional motifs. The cited wording is “Traditionally, there are four motifs namely” and “used in the printing of Nandana”.",
+          "source_url": "https://www.mptourism.com/art-and-craft-mp-nandna-print-unsung-block-art.html",
+          "source_title": "Madhya Pradesh Tourism — Nandna Print, Traditional motifs",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0012",
@@ -37091,8 +37415,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "नंदना छपाई स्टोल / दुपट्टा",
-      "description_hi": "“नंदना छपाई स्टोल / दुपट्टा” यह वस्त्र, हथकरघा या छपाई से जुड़ा उत्पाद है। कपड़े की सामग्री, बुनाई या छपाई की विधि, लंबाई/आकार, रंग, डिज़ाइन और देखभाल संबंधी विवरण उत्पाद के अनुसार जोड़े जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन नंदना छपाई में परंपरागत रूपांकन और नील के उपयोग का उदाहरण देता है। यह नंदना शैली के स्टोल या दुपट्टे का संदर्भ है। तय वस्त्र का रंग, रेशा और लंबाई देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Traditional motifs and colours. The cited wording is “used in the printing of Nandana” and “Indigo is the most prominent”.",
+          "source_url": "https://www.mptourism.com/art-and-craft-mp-nandna-print-unsung-block-art.html",
+          "source_title": "Madhya Pradesh Tourism — Nandna Print, Traditional motifs and colours",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0013",
@@ -37605,8 +37938,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "हाथकरघा लुग्दा / पारंपरिक द्रापे",
-      "description_hi": "“हाथकरघा लुग्दा / पारंपरिक द्रापे” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन वारासिवनी के पारंपरिक लुगड़े को हथकरघा वस्त्र का एक उदाहरण बताता है। तय लुगड़े की बुनावट, रेशा और लंबाई देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Traditional Waraseoni drape. The cited wording is “traditional Waraseoni Lugda”.",
+          "source_url": "https://www.mptourism.com/waraseoni-sarees-madhya-pradesh.html",
+          "source_title": "Madhya Pradesh Tourism — Waraseoni sarees, Traditional Waraseoni drape",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0025",
@@ -38064,8 +38406,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "पीतल / घंटी धातु पूजा दीपक",
-      "description_hi": "“पीतल / घंटी धातु पूजा दीपक” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन घंटी-धातु शिल्प में दीयों के उदाहरण देता है। तय पूजा दीपक में पीतल या अन्य धातु और उसका माप देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Tikamgarh bell metal craft. The cited wording is “Craftsmen make toys, figures of animals, gods, and lamps”.",
+          "source_url": "https://www.mptourism.com/bell-metal-art-and-craft-of-tikamgarh.html",
+          "source_title": "Madhya Pradesh Tourism — Bell Metal of Tikamgarh, Tikamgarh bell metal craft",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0036",
@@ -38354,8 +38705,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मिट्टी के हस्तनिर्मित दीये / दीप सेट",
-      "description_hi": "“मिट्टी के हस्तनिर्मित दीये / दीप सेट” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन मिट्टी के दीये बनाने की परंपरा का उल्लेख करता है। तय दीप सेट में दीयों की गिनती, माप और सतह अलग से देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Clay diya tradition. The cited wording is “group sessions on making clay diyas”.",
+          "source_url": "https://www.mptourism.com/diwali-in-madhya-pradesh-living-heritage.html",
+          "source_title": "Madhya Pradesh Tourism — Diwali in Madhya Pradesh, Clay diya tradition",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0043",
@@ -39087,8 +39447,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "सान्द्स्तोने कोस्तेर / मेज़ सजावट सेत",
-      "description_hi": "“सान्द्स्तोने कोस्तेर / मेज़ सजावट सेत” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "मध्य प्रदेश पर्यटन पत्थर शिल्प में बलुआ पत्थर, ग्रेनाइट और संगमरमर के उदाहरण देता है। यह पत्थर के कोस्टर का संदर्भ है। तय सेट का पत्थर, माप और सतह देखें। यह शिल्प का संदर्भ है। तय वस्तु के बनाने की जगह और कारीगर की पुष्टि अलग से करें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The official source documents the referenced craft, culinary use or product family in Stone material examples. The cited wording is “From sandstone, granite to marble”.",
+          "source_url": "https://www.mptourism.com/stone-carving-of-gwalior.html",
+          "source_title": "Madhya Pradesh Tourism — Stone Carving of Gwalior, Stone material examples",
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CRAFT-0061",
