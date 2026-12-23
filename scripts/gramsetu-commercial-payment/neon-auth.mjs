@@ -13,6 +13,19 @@ export function authBaseUrl(value){
   !/^\/[A-Za-z0-9_-]+\/auth$/.test(u.pathname)||u.search||u.hash||u.href!==value)throw Error('commercial_auth_branch_url_invalid');
  return u.href;
 }
+/** Exact reviewed claims formats: legacy database auth path with a pinned
+ * opaque audience, or managed Neon host-only issuer AND audience. This does
+ * not infer claim values from tokens or replace the database-bound JWKS URL. */
+export function reviewedNeonJwtClaims(baseUrl,issuer,audience){
+ try{
+  const base=authBaseUrl(baseUrl),host=new URL(base).origin;
+  if(issuer===host)return audience===host;
+  if(issuer!==base||typeof audience!=='string'||!audience||audience.length>300)return false;
+  // Legacy reviewed audiences remain pinned exact; URL-shaped audiences must
+  // use this same endpoint, never another branch, URL path or wildcard.
+  return audience===base||audience===host||/^[A-Za-z0-9_.:-]{1,300}$/.test(audience);
+ }catch{return false;}
+}
 export function publicOrigin(value){
  const u=new URL(value);
  if(u.protocol!=='https:'||u.origin!==value||u.username||u.password)throw Error('commercial_auth_origin_invalid');
@@ -53,7 +66,7 @@ export function createNeonJwtVerifier({baseUrl,issuer,audience,fetchImpl,clock=D
  const base=authBaseUrl(baseUrl);
  // Pin issuer from reviewed branch auth config. Audience is not inferred from
  // a request or guessed from another branch's token. Explicit reviewed string.
- if(issuer!==base||typeof audience!=='string'||!audience||audience.length>300||typeof fetchImpl!=='function')throw Error('commercial_auth_jwt_config_invalid');
+ if(!reviewedNeonJwtClaims(base,issuer,audience)||typeof fetchImpl!=='function')throw Error('commercial_auth_jwt_config_invalid');
  let keys=new Map(),fetchedAt=-Infinity,inflight;
  async function refresh(){
   if(inflight)return inflight;

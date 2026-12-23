@@ -1,6 +1,6 @@
 /** Private separately reviewed read-only host; no sales/auth mutation or provider. */
 import {createHash,createPublicKey,verify} from 'node:crypto';
-import {createNeonCommercialAuth,boundedJson,authBaseUrl,publicOrigin} from './neon-auth.mjs';
+import {createNeonCommercialAuth,boundedJson,authBaseUrl,publicOrigin,reviewedNeonJwtClaims} from './neon-auth.mjs';
 import {canonicalCommercialJSON} from './reviewed-host-binding.mjs';
 const sha=x=>createHash('sha256').update(x).digest('hex'),hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),uuid=x=>typeof x==='string'&&/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(x);
 const exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.hasOwn(x,y));
@@ -37,7 +37,7 @@ export function createOwnerAftercareReadHost({config={},observedDeploymentId,aut
   const {scope:s,approvals,trustedReviewers}=config,b=s?.binding,now=clock();
   need(exact(config,['enabled','scope','approvals','trustedReviewers'])&&exact(s,scopeKeys)&&exact(b,bindKeys)&&s.mode==='AFTERCARE_READ_ONLY'&&typeof s.externalFiscalReadApproved==='boolean'&&s.deploymentId===observedDeploymentId&&validDeployment(observedDeploymentId)&&validDeployment(b.originalDeploymentId)&&((b.deploymentProvider==='VERCEL'&&b.originalDeploymentId.startsWith('dpl_'))||(b.deploymentProvider==='CLOUDFLARE_WORKERS'&&b.originalDeploymentId.startsWith('cfw_')))&&uuid(b.releaseId)&&hex(b.releasePacketSha256)&&hex(b.backendBindingSha256)&&hex(s.reviewEvidenceSha256)&&/^[a-f0-9]{40}$/.test(b.sourceSha||'')&&/^acc_[A-Za-z0-9]{1,100}$/.test(b.merchantAccountId||'')&&/^br-[a-z0-9_-]{3,128}$/.test(b.neonBranchId||'')&&/^[a-z0-9_-]{3,128}$/.test(b.neonProjectId||'')&&publicOrigin(s.origin)===s.origin&&new URL(s.origin).host===b.hostname&&Number.isSafeInteger(s.createdAtMs)&&Number.isSafeInteger(s.expiresAtMs)&&s.createdAtMs<=now&&s.expiresAtMs>now&&s.expiresAtMs-s.createdAtMs<=86400000&&[authFetch,dataFetch,verifyReadStillApproved].every(f=>typeof f==='function'));
   const authURL=new URL(authBaseUrl(s.authBaseUrl)),db=new URL(s.dataApiUrl);
-  need(s.authIssuer===s.authBaseUrl&&db.protocol==='https:'&&db.hostname===authURL.hostname.replace('.neonauth.','.apirest.')&&db.pathname===authURL.pathname.replace(/\/auth$/,'/rest/v1')&&!db.username&&!db.password&&!db.port&&!db.search&&!db.hash&&db.href===s.dataApiUrl);
+  need(reviewedNeonJwtClaims(s.authBaseUrl,s.authIssuer,s.authAudience)&&db.protocol==='https:'&&db.hostname===authURL.hostname.replace('.neonauth.','.apirest.')&&db.pathname===authURL.pathname.replace(/\/auth$/,'/rest/v1')&&!db.username&&!db.password&&!db.port&&!db.search&&!db.hash&&db.href===s.dataApiUrl);
   const expected=sha(canonicalCommercialJSON({sourceSha:b.sourceSha,origin:s.origin,dataApiUrl:s.dataApiUrl,authBaseUrl:s.authBaseUrl,authIssuer:s.authIssuer,authAudience:s.authAudience,authCookieName:s.authCookieName,merchantAccountId:b.merchantAccountId}));need(expected===b.backendBindingSha256);
   const roles=['TECH','OPERATIONS','OWNER'];need(exact(trustedReviewers,roles)&&Array.isArray(approvals)&&approvals.length===3);const people=new Set(),keys=new Set(),times=new Map();
   for(const a of approvals){

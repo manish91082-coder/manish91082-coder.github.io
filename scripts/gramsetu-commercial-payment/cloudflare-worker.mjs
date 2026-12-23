@@ -2,7 +2,7 @@
  * Merely importing this module does not select/provision a host, fetch, or activate anything. */
 import {createHash} from 'node:crypto';
 import {Buffer} from 'node:buffer';
-import {authBaseUrl} from './neon-auth.mjs';
+import {authBaseUrl,reviewedNeonJwtClaims} from './neon-auth.mjs';
 import {createReviewedLivePickupDeployment} from './live-deployment-entry.mjs';
 
 const provider='CLOUDFLARE_WORKERS';
@@ -89,7 +89,7 @@ function hydrate(env,packet,origin,id){
  const pc=cfg.privateConfig,pay=pc?.payment;
  assert(exact(pc,['mode','allowedOrigin','authProxyEnabled','paymentEnabled','pickupReauthVerified','publicMediaVerified','customerReceiptsVerified','externalFiscalVerified','enrollmentReviewVerified','dataApiUrl','auth','payment'])&&
   pc.mode==='live'&&pc.allowedOrigin===origin&&pc.authProxyEnabled===true&&pc.paymentEnabled===true&&pc.pickupReauthVerified===true&&pc.publicMediaVerified===true&&pc.customerReceiptsVerified===true&&pc.externalFiscalVerified===true&&
-  exact(pc.auth,['baseUrl','issuer','audience','cookieName'])&&pc.auth.issuer===pc.auth.baseUrl&&
+  exact(pc.auth,['baseUrl','issuer','audience','cookieName'])&&reviewedNeonJwtClaims(pc.auth.baseUrl,pc.auth.issuer,pc.auth.audience)&&
   exact(pay,['mode','allowLive','accountId','keyId'])&&pay.mode==='live'&&pay.allowLive===true);
  const base=authBaseUrl(pc.auth.baseUrl);
  assert(rb.scope.authBaseUrl===base&&rb.scope.dataApiUrl===pc.dataApiUrl&&rb.scope.keyId===pay.keyId&&rb.scope.merchantAccountId===pay.accountId);

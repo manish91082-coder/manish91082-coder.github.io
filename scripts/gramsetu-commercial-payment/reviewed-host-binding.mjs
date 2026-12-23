@@ -1,5 +1,6 @@
 /** Server-only exact candidate binding. Verification, not approval issuance. */
 import {createHash, createPublicKey, verify} from 'node:crypto';
+import {reviewedNeonJwtClaims} from './neon-auth.mjs';
 
 export const REVIEWED_CANDIDATE = 'REVIEWED_PAYMENT_CANDIDATE';
 export const CHECKOUT_SCRIPT_SOURCE = 'https://checkout.razorpay.com/v1/checkout.js';
@@ -54,7 +55,7 @@ export function createReviewedHostBinding({manifest,origin,sourceSha,privateConf
  const mode=manifest.payment_mode, pay=privateConfig?.payment, auth=privateConfig?.auth;
  if(!['test','live'].includes(mode)||!exact(scope,scopeKeys)||!(mode==='live'?LIVE_DEPLOYMENT:DEPLOYMENT).test(guard.deploymentId)||scope.deploymentId!==guard.deploymentId||scope.origin!==origin||manifest.origin!==origin||scope.sourceSha!==sourceSha||scope.manifestSha256!==commercialManifestFingerprint(manifest)||scope.mode!==mode||scope.provider!=='RAZORPAY')fail();
  if(privateConfig.allowedOrigin!==origin||privateConfig.mode!==mode||privateConfig.authProxyEnabled!==true||privateConfig.paymentEnabled!==true||pay?.mode!==mode||!ACCOUNT.test(pay.accountId||'')||scope.merchantAccountId!==pay.accountId||scope.keyId!==pay.keyId||!new RegExp('^rzp_'+mode+'_[A-Za-z0-9]{4,96}$').test(pay.keyId||'')||(mode==='test'?(pay.allowTest!==true||pay.allowLive===true):(pay.allowLive!==true||pay.allowTest===true)))fail();
- if(scope.dataApiUrl!==privateConfig.dataApiUrl||scope.authBaseUrl!==auth?.baseUrl||scope.authIssuer!==auth?.issuer||scope.authAudience!==auth?.audience||scope.authCookieName!==auth?.cookieName||!scope.authAudience||!scope.authCookieName||!scope.authIssuer||dbEndpoint(scope.dataApiUrl,'apirest','rest/v1')!==dbEndpoint(scope.authBaseUrl,'neonauth','auth'))fail();
+ if(scope.dataApiUrl!==privateConfig.dataApiUrl||scope.authBaseUrl!==auth?.baseUrl||scope.authIssuer!==auth?.issuer||scope.authAudience!==auth?.audience||scope.authCookieName!==auth?.cookieName||!scope.authCookieName||!reviewedNeonJwtClaims(scope.authBaseUrl,scope.authIssuer,scope.authAudience)||dbEndpoint(scope.dataApiUrl,'apirest','rest/v1')!==dbEndpoint(scope.authBaseUrl,'neonauth','auth'))fail();
  const created=scope.createdAtMs,expires=scope.expiresAtMs,now=clock();
  if(![created,expires,now].every(Number.isSafeInteger)||created>now||expires<=now||expires<=created||expires-created>MAX_GRANT_MS)fail();
  if(!exact(scope.evidence,mode==='test'?testEvidence:liveEvidence)||!Object.values(scope.evidence).every(x=>typeof x==='string'&&HEX.test(x))||new Set(Object.values(scope.evidence)).size!==Object.keys(scope.evidence).length)fail();
