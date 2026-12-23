@@ -309,6 +309,78 @@ def exercise_read_load(connect, label, query, parameters, expected, *, actor=Non
               f"p50={p50:.2f} ms, p95={p95:.2f} ms")
 
 
+def exercise_city_pos_allotment(db):
+    allocate = "SELECT (marketplace.allocate_city_pos_test_stock(%s,%s,%s,%s,%s)).id"
+    replay = "SELECT (marketplace.replay_city_pos_test_receipt(%s,%s,%s,%s)).amount"
+    with db.transaction(force_rollback=True):
+        owner, sku, site, actor = db.execute("""SELECT lot.organisation_id,lot.product_sku_id,
+            lot.inventory_location_id,org.created_by FROM marketplace.inventory_lots lot
+            JOIN marketplace.organisations org ON org.id=lot.organisation_id
+            WHERE lot.lot_code='last unit'""").fetchone()
+        listing, = db.execute("SELECT id FROM marketplace.seller_listings WHERE organisation_id=%s AND product_sku_id=%s",
+                              (owner,sku)).fetchone()
+        db.execute("UPDATE marketplace.seller_listings SET price_valid_until=NULL WHERE id=%s", (listing,))
+        db.execute("""INSERT INTO marketplace.organisation_members(organisation_id,user_id,member_role,membership_status)
+            VALUES (%s,%s,'INVENTORY_OPERATOR','ACTIVE') ON CONFLICT (organisation_id,user_id) DO UPDATE SET member_role='INVENTORY_OPERATOR',membership_status='ACTIVE'""", (owner,actor))
+        db.execute("""INSERT INTO marketplace.fulfilment_handling_policies(product_sku_id,handling_class,requires_lot_expiry,verification_status)
+            VALUES (%s,'AMBIENT',false,'VERIFIED') ON CONFLICT (product_sku_id) DO UPDATE SET handling_class='AMBIENT',requires_lot_expiry=false,verification_status='VERIFIED'""", (sku,))
+        lot, = db.execute("""INSERT INTO marketplace.inventory_lots
+            (organisation_id,product_sku_id,inventory_location_id,lot_code,lot_status,quantity_received,quantity_available)
+            VALUES (%s,%s,%s,'city-pos-rule-27','AVAILABLE',2,2) RETURNING id""", (owner,sku,site)).fetchone()
+        customer, = db.execute("SELECT id FROM marketplace.customer_profiles WHERE user_id=%s", (actor,)).fetchone()
+        order, = db.execute("""INSERT INTO marketplace.orders
+            (order_number,customer_profile_id,seller_organisation_id,delivery_address_snapshot,
+            subtotal,grand_total,idempotency_key,order_status)
+            VALUES ('TEST-POS-27',%s,%s,'{}',12.00,12.00,'test-pos-27','PAYMENT_PENDING') RETURNING id""",
+            (customer,owner)).fetchone()
+        line, = db.execute("""INSERT INTO marketplace.order_lines
+            (order_id,product_sku_id,seller_listing_id,product_name_snapshot,sku_code_snapshot,
+             quantity,unit_price_snapshot,line_total)
+            VALUES (%s,%s,%s,'Synthetic handloom','TEST-STOCK-001',1,12.00,12.00) RETURNING id""",
+            (order,sku,listing)).fetchone()
+        other, = db.execute("SELECT id FROM neon_auth.\"user\" WHERE id<>%s LIMIT 1", (actor,)).fetchone()
+        available = lambda: db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s", (lot,)).fetchone()[0]
+        before_payments = db.execute("SELECT count(*) FROM marketplace.payments").fetchone()
+        a, receipt = uuid4(), uuid4()
+        with db.transaction(force_rollback=True):
+            assert_rejected(db, allocate, (uuid4(),lot,listing,other,1),"55000","city_pos_stock_or_actor_ineligible")
+        with db.transaction(force_rollback=True):
+            db.execute("UPDATE marketplace.product_skus SET category_code='FOOD' WHERE id=%s", (sku,))
+            assert_rejected(db, allocate, (a,lot,listing,actor,1),"55000","city_pos_stock_or_actor_ineligible")
+        assert available() == 2
+        assert db.execute(allocate,(a,lot,listing,actor,1)).fetchone() == (a,)
+        assert db.execute(allocate,(a,lot,listing,actor,1)).fetchone() == (a,)
+        assert available() == 1
+        with db.transaction(force_rollback=True):
+            assert_rejected(db, allocate,(a,lot,listing,actor,2),"22023","city_pos_allotment_replay_conflict")
+        hold = db.execute(RESERVE,(line,lot,5)).fetchone()[0]
+        assert available() == 0
+        with db.transaction(force_rollback=True):
+            assert_rejected(db, allocate,(uuid4(),lot,listing,actor,1),"55000","city_pos_stock_or_actor_ineligible")
+        with db.transaction(force_rollback=True):
+            assert_rejected(db,replay,(receipt,a,other,1),"42501","city_pos_allotment_not_authorised")
+        assert db.execute(replay,(receipt,a,actor,1)).fetchone() == (Decimal("12.00"),)
+        assert db.execute(replay,(receipt,a,actor,1)).fetchone() == (Decimal("12.00"),)
+        with db.transaction(force_rollback=True):
+            assert_rejected(db,replay,(receipt,a,actor,2),"22023","city_pos_receipt_replay_conflict")
+        with db.transaction(force_rollback=True):
+            assert_rejected(db,replay,(uuid4(),a,actor,1),"55000","city_pos_allotment_exhausted")
+        assert available() == 0
+        db.execute("UPDATE marketplace.stock_reservations SET held_until=clock_timestamp()-interval '1 second' WHERE id=%s", (hold,))
+        assert db.execute(RELEASE,(line,)).fetchone()[2] == "EXPIRED"
+        assert available() == 1
+        assert db.execute("""SELECT count(*),sum(quantity),sum(amount) FROM marketplace.city_pos_synthetic_receipts WHERE allotment_id=%s""",(a,)).fetchone() == (1,1,Decimal("12.00"))
+        assert db.execute("""SELECT count(*),sum(quantity_delta) FROM marketplace.inventory_movements WHERE inventory_lot_id=%s""",(lot,)).fetchone() == (3,Decimal(-1))
+        assert db.execute("SELECT count(*) FROM marketplace.payments").fetchone() == before_payments
+        for role in ("anonymous","authenticated"):
+            with db.transaction(force_rollback=True):
+                db.execute(sql.SQL("SET LOCAL ROLE {}").format(sql.Identifier(role)))
+                assert_rejected(db, replay,(receipt,a,actor,1),"42501")
+        with db.transaction(force_rollback=True):
+            assert_rejected(db, "DELETE FROM marketplace.city_pos_synthetic_receipts WHERE id=%s",(receipt,),"55000")
+    print("PASS #27: canonical non-food POS allotment excludes online stock, exact receipt replay once, rejects excess/other actors, online expiry restores only its unit; no payment")
+
+
 def exercise_fulfilment(db, connect):
     line_id, order_id, sku, seller, listing = db.execute("""
         SELECT ol.id, o.id, ol.product_sku_id, o.seller_organisation_id, ol.seller_listing_id
@@ -5264,6 +5336,8 @@ def main():
         db.execute((DB_FILES / "proposed" / "0014_sandbox_payment_event_reconciliation.sql").read_text(encoding="utf-8"))
         exercise_sandbox_payments(db)
         db.execute((DB_FILES / "proposed" / "0015_sandbox_capture_journal.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0123_city_offline_pos_stock_allotment.sql").read_text(encoding="utf-8"))
+        exercise_city_pos_allotment(db)
         exercise_capture_journal(db, connect)
         db.execute((DB_FILES / "proposed" / "0016_sandbox_refund_reconciliation.sql").read_text(encoding="utf-8"))
         exercise_sandbox_refunds(db, connect)
