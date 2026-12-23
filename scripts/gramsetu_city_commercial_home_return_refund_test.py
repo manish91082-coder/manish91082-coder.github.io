@@ -29,6 +29,8 @@ def exercise_city_commercial_home_return_refund(db,f,already_settled=False):
     for user,org,operation in [(seller,ct['seller'],'REVIEW'),(center,ct['center'],'RECEIVE')]:
         run("""INSERT INTO marketplace.city_commercial_home_return_staff(policy_id,member_id,operation,approval_sha256,valid_until)
           SELECT %s,id,%s,%s,clock_timestamp()+interval '1 day' FROM marketplace.organisation_members WHERE user_id=%s AND organisation_id=%s""",ct['policy'],operation,digest(operation),user,org)
+    from gramsetu_city_commercial_home_release_test import exercise_city_commercial_home_release
+    exercise_city_commercial_home_release(db,contract,buyer,ops)
     req='SELECT marketplace.request_my_city_commercial_home_return(%s,%s,%s,%s,true)'
     app='SELECT marketplace.approve_city_commercial_home_return(%s,%s,%s,%s,%s,true)'
     recv='SELECT marketplace.receive_city_commercial_home_return(%s,%s,%s,%s,%s,%s,true)'
@@ -87,6 +89,8 @@ def exercise_city_commercial_home_return_refund(db,f,already_settled=False):
         actor(fin);deny(quote,ret,'FINANCE');trusted();actor(buyer);assert one('SELECT marketplace.read_my_city_commercial_home_return(%s)',order)['refundStatus']=='SETTLEMENT_CORRECTION_REVIEW_REQUIRED';trusted()
         assert one("SELECT count(*) FROM marketplace.city_commercial_settlement_allocations WHERE order_id=%s",order)==1
         assert one("SELECT marketplace.city_commercial_settlement_allocation_current(%s)",order) is False
+        from gramsetu_city_commercial_ops_health_test import exercise_city_commercial_ops_health
+        exercise_city_commercial_ops_health(db,dict(f,ops=ops),'HOME_RETURN_CORRECTION')
         print('PASS home delivered return after prior settlement: physical quarantine permitted, immutable allocation retained, correction review required, no automatic refund')
         return
     actor(fin);deny(quote,ret,'FINANCE');trusted()
@@ -103,6 +107,10 @@ def exercise_city_commercial_home_return_refund(db,f,already_settled=False):
     with db.transaction(force_rollback=True):
         run("UPDATE marketplace.platform_roles SET revoked_at=clock_timestamp() WHERE user_id=%s AND platform_role='OPERATIONS_ADMIN'",ops);deny(claim,ref,account,'test')
     deny(claim,ref,account,'live');w=one(claim,ref,account,'test');assert w['state']=='CLAIMED';assert one(claim,ref,account,'test')['state']=='WORKING'
+    with db.transaction(force_rollback=True):
+        run("SELECT marketplace.commercial_refund_worker_mark_review(%s,%s,%s,%s,%s)",ref,w['claimId'],account,'test',None)
+        from gramsetu_city_commercial_ops_health_test import exercise_city_commercial_ops_health
+        exercise_city_commercial_ops_health(db,dict(f,ops=ops),'REFUND_REVIEW')
     provider='rfnd_QA'+uuid4().hex;receipt='gr_'+sha256(str(ref).encode()).hexdigest()[:36]
     deny(bind,ref,w['claimId'],account,'test',provider,expected-1,receipt);assert one(bind,ref,w['claimId'],account,'test',provider,expected,receipt)['state']=='BOUND'
     observe='SELECT marketplace.commercial_gateway_record_evidence(%s,%s,%s,%s,%s,%s,%s,%s)'

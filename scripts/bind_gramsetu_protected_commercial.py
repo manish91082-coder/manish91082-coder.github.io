@@ -45,7 +45,7 @@ def bind(closed,out,public,artifacts,*,expected_manifest_sha,approved_test=False
                 if key.endswith('Version') and (not isinstance(val,str) or not re.fullmatch(r'[A-Za-z0-9_.-]{1,100}',val)):raise ValueError('version invalid')
     target=out/'gramsetu/marketplace';target.mkdir(parents=True)
     for n in m['files']:copyfile(root/n,target/n)
-    cfg=dict(public,enabled=True,mode='test',sourceSha=m['source_sha'],enrollment='managed',paymentEnabled=False,passwordResetEnabled=False,pickupReauthEnabled=False,privateEvidenceEnabled=False,batchBagEnabled=False,publicMediaEnabled=False,homeTestEnabled=False,supportEnabled=False,membershipDocumentsEnabled=False,posTestReviewEnabled=False,homeAftercareTestEnabled=False,privateEvidenceIntakeEnabled=False,centerCashTestEnabled=False)
+    cfg=dict(public,enabled=True,mode='test',sourceSha=m['source_sha'],enrollment='managed',paymentEnabled=False,passwordResetEnabled=False,pickupReauthEnabled=False,privateEvidenceEnabled=False,batchBagEnabled=False,publicMediaEnabled=False,homeTestEnabled=False,supportEnabled=False,membershipDocumentsEnabled=False,posTestReviewEnabled=False,homeAftercareTestEnabled=False,privateEvidenceIntakeEnabled=False,centerCashTestEnabled=False,opsHealthEnabled=False,catalogueImportEnabled=False)
     (target/'city-commercial-build.js').write_text('export const CITY_COMMERCIAL_BUILD = '+json.dumps(cfg,sort_keys=True,separators=(',',':'))+';\n')
     for h,p in artifacts.items():
         f=target/'commercial-artifacts'/f'{h}.txt';f.parent.mkdir(exist_ok=True);copyfile(p,f)

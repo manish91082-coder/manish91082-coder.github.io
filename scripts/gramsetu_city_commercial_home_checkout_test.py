@@ -59,6 +59,8 @@ def exercise_city_commercial_home_checkout(db,f):
     with db.transaction(force_rollback=True):
         paid=exercise_city_commercial_home_payment(db,dict(order=o,buyer=buyer,other=other,contract=contract,lot=lot,slot=slot))
         exercise_city_commercial_home_fulfilment(db,dict(paid, seller_actor=seller_actor,scope=scope,verifier=verifier,ops=ops,raw_proof=raw_proof,addr=addr))
+        from gramsetu_city_commercial_ops_health_test import exercise_city_commercial_ops_health
+        exercise_city_commercial_ops_health(db,dict(paid,ops=ops),'HOME_DELIVERED')
         from gramsetu_city_commercial_home_settlement_test import exercise_city_commercial_home_settlement
         with db.transaction(force_rollback=True):
             exercise_city_commercial_home_settlement(db,paid)

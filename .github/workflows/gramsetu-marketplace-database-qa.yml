@@ -187,8 +187,11 @@ jobs:
           node gramsetu/marketplace/e2e/city-commercial-app-restore.cjs
           node gramsetu/marketplace/e2e/city-commercial-finance-restore.cjs
           node gramsetu/marketplace/e2e/city-commercial-bag-app-restore.cjs
-          node --test gramsetu/marketplace/city-commercial-finance.test.mjs gramsetu/marketplace/city-commercial-home-returns.test.mjs
+          node --test gramsetu/marketplace/city-commercial-finance.test.mjs gramsetu/marketplace/city-commercial-home-returns.test.mjs gramsetu/marketplace/city-commercial-ops-health.test.mjs
           node gramsetu/marketplace/e2e/city-commercial-home-support-app-restore.cjs
+          node gramsetu/marketplace/e2e/city-commercial-disclosure-app-restore.cjs
+          node gramsetu/marketplace/e2e/city-commercial-layout-restore.cjs
+          node gramsetu/marketplace/e2e/city-commercial-easy-mode-restore.cjs
           python -m unittest discover -s scripts -p test_gramsetu_city_commercial_package.py
           python -m unittest discover -s scripts -p test_gramsetu_city_commercial_readiness.py
           node --test gramsetu/marketplace/e2e/city-operational-hosted-preflight.test.cjs

@@ -7,6 +7,7 @@ export const CHECKOUT_FRAME_ORIGIN = 'https://api.razorpay.com';
 const HEX=/^[a-f0-9]{64}$/;
 const ACCOUNT=/^acc_[A-Za-z0-9]{2,96}$/;
 const REVIEWER=/^[A-Za-z0-9][A-Za-z0-9_.-]{2,100}$/;
+const LIVE_DEPLOYMENT=/^(?:dpl_[A-Za-z0-9]+|cfw_[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$/;
 const DEPLOYMENT=/^(?:dpl|worker|host|release)_[A-Za-z0-9][A-Za-z0-9_.-]{3,99}$/;
 const MAX_GRANT_MS=24*60*60*1000;
 const utf8=new TextDecoder('utf-8',{fatal:true});
@@ -51,7 +52,7 @@ export function createReviewedHostBinding({manifest,origin,sourceSha,privateConf
  if(!exact(guard,['deploymentId','scope','approvals','trustedReviewers','verifyLiveStillApproved']))fail();
  const {scope,approvals,trustedReviewers,verifyLiveStillApproved}=guard;
  const mode=manifest.payment_mode, pay=privateConfig?.payment, auth=privateConfig?.auth;
- if(!['test','live'].includes(mode)||!exact(scope,scopeKeys)||!DEPLOYMENT.test(guard.deploymentId)||scope.deploymentId!==guard.deploymentId||scope.origin!==origin||manifest.origin!==origin||scope.sourceSha!==sourceSha||scope.manifestSha256!==commercialManifestFingerprint(manifest)||scope.mode!==mode||scope.provider!=='RAZORPAY')fail();
+ if(!['test','live'].includes(mode)||!exact(scope,scopeKeys)||!(mode==='live'?LIVE_DEPLOYMENT:DEPLOYMENT).test(guard.deploymentId)||scope.deploymentId!==guard.deploymentId||scope.origin!==origin||manifest.origin!==origin||scope.sourceSha!==sourceSha||scope.manifestSha256!==commercialManifestFingerprint(manifest)||scope.mode!==mode||scope.provider!=='RAZORPAY')fail();
  if(privateConfig.allowedOrigin!==origin||privateConfig.mode!==mode||privateConfig.authProxyEnabled!==true||privateConfig.paymentEnabled!==true||pay?.mode!==mode||!ACCOUNT.test(pay.accountId||'')||scope.merchantAccountId!==pay.accountId||scope.keyId!==pay.keyId||!new RegExp('^rzp_'+mode+'_[A-Za-z0-9]{4,96}$').test(pay.keyId||'')||(mode==='test'?(pay.allowTest!==true||pay.allowLive===true):(pay.allowLive!==true||pay.allowTest===true)))fail();
  if(scope.dataApiUrl!==privateConfig.dataApiUrl||scope.authBaseUrl!==auth?.baseUrl||scope.authIssuer!==auth?.issuer||scope.authAudience!==auth?.audience||scope.authCookieName!==auth?.cookieName||!scope.authAudience||!scope.authCookieName||!scope.authIssuer||dbEndpoint(scope.dataApiUrl,'apirest','rest/v1')!==dbEndpoint(scope.authBaseUrl,'neonauth','auth'))fail();
  const created=scope.createdAtMs,expires=scope.expiresAtMs,now=clock();

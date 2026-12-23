@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {healthEnabled,validOpsHealth} from './city-commercial-ops-health.js';
+const U='00000000-0000-4000-a000-000000000001',O='00000000-0000-4000-a000-000000000002',R='00000000-0000-4000-a000-000000000003',D='2026-12-23T12:00:00Z';
+const cfg={enabled:true,opsHealthEnabled:true,mode:'test',getSession(){},callRpc(){}};
+const off={enabled:false,mode:'test',role:'OPERATIONS_ADMIN',actorId:U,asOf:D,totalSignals:0,counts:[],items:[],truncated:false,readOnly:true};
+const row={code:'CASH_DISCREPANCY',priority:1,referenceId:R,orderId:O,journey:'PICKUP',since:D,action:'MANUAL_REVIEW_ONLY'};
+const on={...off,enabled:true,totalSignals:1,counts:[{code:row.code,priority:1,count:1}],items:[row]};
+test('sealed default-off, role-scoped UI',()=>{assert(healthEnabled('admin','health',cfg));assert(healthEnabled('finance','finance',cfg));assert(!healthEnabled('customer','health',cfg));assert(!healthEnabled('admin','health',{...cfg,opsHealthEnabled:false}));});
+test('disabled status does not imply no issues',()=>{assert(validOpsHealth(off,'test','OPERATIONS_ADMIN',U));assert(!validOpsHealth({...off,totalSignals:1},'test','OPERATIONS_ADMIN',U));});
+test('scope, counts, bounded list and read-only actions verified',()=>{assert(validOpsHealth(on,'test','OPERATIONS_ADMIN',U));assert(!validOpsHealth({...on,actorId:O},'test','OPERATIONS_ADMIN',U));assert(!validOpsHealth({...on,mode:'live'},'test','OPERATIONS_ADMIN',U));assert(!validOpsHealth({...on,counts:[]},'test','OPERATIONS_ADMIN',U));assert(!validOpsHealth({...on,items:[{...row,action:'RETRY_REFUND'}]},'test','OPERATIONS_ADMIN',U));assert(validOpsHealth({...on,totalSignals:2,truncated:true,counts:[{code:row.code,priority:1,count:2}]},'test','OPERATIONS_ADMIN',U,1));});
