@@ -12,7 +12,7 @@ import psycopg
 from psycopg.types.json import Jsonb
 
 
-def exercise_city_p0_canonical_order(db):
+def exercise_city_p0_canonical_order(db, payment_statement_test=None):
     seller,reviewer,ops,receiver,counter,buyer,other=(uuid4() for _ in range(7))
     digest=lambda label:sha256(("SYNTHETIC CITY ORDER QA:"+label).encode()).hexdigest()
     counts="""SELECT (SELECT count(*) FROM marketplace.inventory_lots),
@@ -295,6 +295,8 @@ def exercise_city_p0_canonical_order(db):
         assert scalar("SELECT count(*) FROM marketplace.payments WHERE order_id=%s",(order,))==1
         assert scalar("SELECT count(*) FROM marketplace.sandbox_capture_journal WHERE payment_id=%s",(payment,))==1
         assert scalar("SELECT count(*) FROM marketplace.assisted_pickup_handovers WHERE handover_id=%s",(handover,))==1
+        if payment_statement_test is not None:
+            payment_statement_test(db,order=order,payment=payment,buyer=buyer,other=other,seller=seller,counter=counter,reviewer=reviewer,ops=ops)
         # Revoking an independently reviewed sibling removes only that pack.
         actor(reviewer)
         scalar("SELECT marketplace.revoke_city_p0_test_variant_evidence(%s,%s,true)",(listing_b,uuid4()))

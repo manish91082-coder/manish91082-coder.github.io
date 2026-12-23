@@ -13,6 +13,7 @@ proposed/0012_fulfilment_candidate_selection.sql
 proposed/0013_atomic_fulfilment_holds.sql
 proposed/0014_sandbox_payment_event_reconciliation.sql
 proposed/0015_sandbox_capture_journal.sql
+proposed/0016_sandbox_refund_reconciliation.sql
 proposed/0019_return_receipt_quarantine.sql
 proposed/0021_inventory_transfer_custody.sql
 proposed/0022_assisted_pickup_handover.sql
@@ -58,3 +59,6 @@ proposed/0133_city_p0_variant_evidence_workqueue.sql
 proposed/0134_city_p0_inbound_workqueue.sql
 proposed/0135_city_p0_multi_variant_handoff.sql
 proposed/0136_city_p0_dynamic_operational_catalogue.sql
+proposed/0137_city_p0_franchise_admission.sql
+proposed/0138_city_p0_test_payment_statement.sql
+proposed/0139_city_p0_franchise_workqueue.sql

@@ -146,7 +146,7 @@ try {
   assert.equal(operational.status,0,operational.stderr);
   assert.deepEqual(JSON.parse(await read("city-tester-build.json")),{sourceSha:env.VERCEL_GIT_COMMIT_SHA,origin,enrolment:"managed",operationalMvp:true,sdkVersion:"0.10.3",sdkSource:"same-origin"});
   const operationalFiles=await readdir(outfile);
-  for(const name of ["city-mvp-transport.js","p0-intake-queue.js","listing-queue-fixture.js","city-variant-fixture.js","city-variant-evidence-fixture.js","city-inbound-fixture.js"])assert.ok(operationalFiles.includes(name),name);
+  for(const name of ["city-mvp-transport.js","p0-intake-queue.js","listing-queue-fixture.js","city-variant-fixture.js","city-variant-evidence-fixture.js","city-inbound-fixture.js","city-payment-statement.js"])assert.ok(operationalFiles.includes(name),name);
   assert.ok(!operationalFiles.includes("fixture-api.js")&&!operationalFiles.includes("city-pos-fixture.js"));
   const operationalBackend=await read("backend.js");
   const verifyLocalSdk=async()=>{
@@ -158,6 +158,10 @@ try {
     assert(!((await readdir(outfile)).includes("package-lock.json")));
   };
   await verifyLocalSdk();
+  assert.match(operationalBackend,/read_my_city_p0_test_payment_statement/);
+  assert.match(operationalBackend,/list_city_p0_test_franchise_queue/);
+  assert.match(await read("p0-role-intake.js"),/from "\.\/city-mvp-transport\.js"/);
+  assert.match(await read("city-orders.js"),/from "\.\/city-payment-statement\.js"/);
   assert.match(operationalBackend,/ep-odd-darkness-bihiu2ot\.neonauth/);
   assert.match(operationalBackend,/ep-odd-darkness-bihiu2ot\.apirest/);
   assert.doesNotMatch(operationalBackend,/ep-fragrant-pond|ep-orange-bonus|ep-plain-forest/);
@@ -183,11 +187,17 @@ try {
   });
   assert.deepEqual((await readdir(outfile)).sort(),[...files,"neon-browser-sdk-0.10.3.mjs","neon-browser-sdk-NOTICES.txt"].sort());
   await verifyLocalSdk();
+  const customerCopy=await read("app.js");
+  assert.ok(customerCopy.includes('const managedCityCustomer=role==="customer"&&["cart","orders"].includes(sub)&&isHostedP0Enabled()&&(isHostedCityOperationalMvpEnabled()||isCityOperationalPublicCandidate());'));
+  assert.ok(customerCopy.includes('managedCityCustomer?"परीक्षण खाता · सर्वर से जुड़ा":"डेमो · login जुड़ा नहीं"'));
+  assert.ok(customerCopy.includes('managedCityCustomer?"परीक्षण खाते से साइन इन करके अपना थैला और ऑर्डर देखें। सर्वर पर केवल काल्पनिक रिकॉर्ड और परीक्षण भुगतान हैं; वास्तविक बिक्री चालू नहीं है।"'));
   const candidateBackend=await read("backend.js");
   assert.match(candidateBackend,/ep-odd-darkness-bihiu2ot\.neonauth/);
   assert.match(candidateBackend,/ep-odd-darkness-bihiu2ot\.apirest/);
   assert.match(candidateBackend,/const cityOperationalRpc = new Set\(\);/);
-  assert.doesNotMatch(candidateBackend,/ep-fragrant-pond|ep-orange-bonus|ep-plain-forest|list_franchise_p0_intake_queue|inspect_city_p0_test_inventory|publish_city_p0_test_variant/);
+  assert.doesNotMatch(candidateBackend,/ep-fragrant-pond|ep-orange-bonus|ep-plain-forest|list_franchise_p0_intake_queue|inspect_city_p0_test_inventory|publish_city_p0_test_variant|read_my_city_p0_test_payment_statement|list_city_p0_test_franchise_queue|admit_city_p0_test_franchise/);
+  assert.doesNotMatch(await read("city-orders.js"),/from "\.\/city-payment-statement\.js"/);
+  assert.doesNotMatch(await read("p0-role-intake.js"),/from "\.\/city-mvp-transport\.js"/);
   assert.doesNotMatch(await read("experience.js"),/from "\.\/(?:city-mvp-transport|city-inbound-fixture|city-pos-fixture)\.js"/);
   await rm(join(fixture, ".gramsetu-city-tester"), {recursive:true,force:true});
   await appendFile(join(fixture,vendorPath,"neon-browser-sdk-0.10.3.mjs"),"\n// tampered vendor regression\n");

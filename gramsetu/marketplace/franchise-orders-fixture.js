@@ -1,3 +1,4 @@
+import { cityPaymentStatementEnabled, mountCityPaymentStatement } from "./city-payment-statement.js";
 import { areHostedP0ReturnsEnabled, isHostedP0Enabled } from "./backend.js";
 import { callP0PickupRpc, p0PickupEnabled, readP0Buyer } from "./p0-pickup-transport.js";
 import { isSavedP0Buyer, p0BuyerTerms } from "./franchise-pickup-fixture.js";
@@ -86,7 +87,10 @@ export function mountFranchiseOrdersFixture(panel) {
         addP0Cancellation(card,row);
       }
       if (["DELIVERED", "RETURN_REQUESTED"].includes(row.status)) {
-        if (p0) addP0Receipt(card,row);
+        if (p0) {
+          addP0Receipt(card,row);
+          if(cityPaymentStatementEnabled())mountCityPaymentStatement(card,row,{rpc,run});
+        }
         if (returnsEnabled) addReturnReview(card,row);
       }
       if (canStartPayment(row)) {

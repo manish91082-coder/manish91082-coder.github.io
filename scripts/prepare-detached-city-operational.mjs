@@ -25,11 +25,11 @@ await mkdir(out,{recursive:false});
 const allow=[
  "app.js","backend.js","catalogue-v0.5.json","city-checkout.js","city-inbound-fixture.js","city-mvp-transport.js","city-orders.js","city-pickup-work.js",
  "city-sample-images/clay-decor.webp","city-sample-images/village-tote.webp","city-sample-images/woven-pack.webp","city-tester-build.json",
- "city-variant-evidence-fixture.js","city-variant-fixture.js","experience.css","experience.js","icon.svg","index.html",
+ "city-variant-evidence-fixture.js","city-variant-fixture.js","city-payment-statement.js","experience.css","experience.js","icon.svg","index.html",
  "listing-queue-fixture.js","local-hindi-speech.js","manifest.webmanifest","mp-administrative-master-v1.json","p0-city-catalogue.js",
  "p0-intake-queue.js","p0-pickup-transport.js","p0-role-intake.js","p0-test-documents.js","pickup-window-review.js","registrations.js","styles.css",
  "neon-browser-sdk-0.10.3.mjs","neon-browser-sdk-NOTICES.txt"
-].filter(name=>!publicCandidate||!["city-inbound-fixture.js","city-mvp-transport.js","city-variant-evidence-fixture.js","city-variant-fixture.js","listing-queue-fixture.js","p0-intake-queue.js"].includes(name)).map(name=>"gramsetu/marketplace/"+name).sort();
+].filter(name=>!publicCandidate||!["city-inbound-fixture.js","city-mvp-transport.js","city-payment-statement.js","city-variant-evidence-fixture.js","city-variant-fixture.js","listing-queue-fixture.js","p0-intake-queue.js"].includes(name)).map(name=>"gramsetu/marketplace/"+name).sort();
 const hash=(b,algorithm="sha256")=>createHash(algorithm).update(b).digest("hex");
 async function files(dir,prefix=""){
  const list=[];

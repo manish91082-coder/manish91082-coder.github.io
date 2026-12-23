@@ -12,6 +12,9 @@ const admissions = {NOT_ADMITTED:"परीक्षण भूमिका अ�
   SUSPENDED:"परीक्षण विक्रेता भूमिका निलंबित"};
 const sites = {SITE_UNAVAILABLE:"परीक्षण प्रारूप केंद्र अभी उपलब्ध नहीं",SITE_PENDING:"प्रारूप केंद्र की अलग मंज़ूरी बाकी",
   SITE_ACTIVE:"परीक्षण लिस्टिंग प्रारूप केंद्र स्वीकृत",SITE_SUSPENDED:"प्रारूप केंद्र निलंबित"};
+const franchiseStates={FRANCHISE_NOT_ADMITTED:"परीक्षण फ़्रेंचाइज़ भूमिका नहीं मिली",FRANCHISE_TERMS_PENDING:"परीक्षण फ़्रेंचाइज़ शर्तें बाकी",FRANCHISE_OPERATIONS_PENDING:"अलग संचालन अधिकारी की मंज़ूरी बाकी",FRANCHISE_PENDING:"परीक्षण संस्था समीक्षा में; संचालक, स्टोर और केंद्र लंबित",FRANCHISE_SUSPENDED:"परीक्षण फ़्रेंचाइज़ आवेदन निलंबित"};
+const franchiseFlag="gs_city_franchise";
+const franchiseRpc=(name,args={})=>callFixtureRpc(franchiseFlag,"__city_franchise_fixture__",name,args);
 const rpc = (name,args = {}) => callFixtureRpc(flag,"__franchise_pickup_fixture__",name,args);
 const refreshPanels = new WeakMap();
 window.addEventListener("gramsetu:staging-session-changed",() => {
@@ -57,7 +60,11 @@ export async function renderP0IntakeQueue(path, host) {
       if (!form.reportValidity()) return;
       const args = {p_intake_id:row.intake_id,p_request_id:requestId(row,action),p_confirmed:true};
       void run(async current => {
-        await rpc(action==="ADMIT" ? "admit_city_p0_test_seller" :
+        if(row.role==="FRANCHISE"){
+          if(!fixtureEnabled(franchiseFlag)||action==="SITE")throw Error("Franchise action unavailable");
+          await franchiseRpc(action==="ADMIT"?"admit_city_p0_test_franchise":"review_city_p0_test_franchise",
+            action==="ADMIT"?args:{...args,p_action:action});
+        }else await rpc(action==="ADMIT" ? "admit_city_p0_test_seller" :
           action==="SITE" ? "approve_city_p0_test_seller_draft_site" : "review_city_p0_test_seller",
           ["ADMIT","SITE"].includes(action) ? args : {...args,p_action:action});
         await load(current);
@@ -77,8 +84,18 @@ export async function renderP0IntakeQueue(path, host) {
       ["can_start_review","can_preliminary_approve","can_admit","can_reject"].some(key=>typeof row[key]!=="boolean"))) {
       throw new Error("Invalid intake queue");
     }
+    const extension=fixtureEnabled(franchiseFlag)?await franchiseRpc("list_city_p0_test_franchise_queue"):[];
+    if(!current())return;
+    if(!Array.isArray(extension)||extension.length>20||new Set(extension.map(r=>r.intake_id)).size!==extension.length||extension.some(r=>
+      !uuid.test(r.intake_id)||!Object.hasOwn(names,r.status)||!Object.hasOwn(franchiseStates,r.franchise_state)||
+      ["can_start_review","can_preliminary_approve","can_admit","can_reject"].some(k=>typeof r[k]!=="boolean")))throw Error("Invalid franchise queue");
+    const franchiseRows=new Map(extension.map(r=>[r.intake_id,r]));
     list.replaceChildren();
-    for (const row of rows) {
+    for (const baseRow of rows) {
+      const scoped=baseRow.role==="FRANCHISE"?franchiseRows.get(baseRow.intake_id):null;
+      if(scoped&&scoped.status!==baseRow.status)throw Error("Franchise state changed; refresh");
+      const row=scoped?{...baseRow,can_start_review:scoped.can_start_review,
+        can_preliminary_approve:scoped.can_preliminary_approve,can_admit:scoped.can_admit,can_reject:scoped.can_reject}:baseRow;
       const item = document.createElement("li");
       const description = document.createElement("p");
       description.style.overflowWrap = "anywhere";
@@ -94,7 +111,12 @@ export async function renderP0IntakeQueue(path, host) {
           item.append(site);
         }
       }
-      if (row.can_start_review && row.status === "SUBMITTED") {
+      if(scoped){
+        const pending=document.createElement("p");
+        pending.textContent=franchiseStates[scoped.franchise_state]+" · परीक्षण / वैध प्राधिकरण नहीं।";
+        item.append(pending);
+      }
+      if (row.can_start_review && row.status === "SUBMITTED" && (row.role!=="FRANCHISE"||Boolean(scoped)||!fixtureEnabled(franchiseFlag))) {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "gs-action";
@@ -111,6 +133,12 @@ export async function renderP0IntakeQueue(path, host) {
         "अलग Reviewer की समीक्षा और विक्रेता की परीक्षण शर्तें जाँची हैं।","परीक्षण विक्रेता भूमिका मंज़ूर करें");
       if (row.role==="SELLER" && row.can_approve_site === true && row.site_state==="SITE_PENDING") confirmedAction(item,row,"SITE",
         "मैंने परीक्षण केंद्र और अलग Reviewer की भूमिका जाँची है। केवल लिस्टिंग का प्रारूप बनाने की अनुमति दें।","परीक्षण प्रारूप केंद्र मंज़ूर करें");
+      if(scoped&&row.can_preliminary_approve)confirmedAction(item,row,"APPROVE",
+        "मैंने इस काल्पनिक फ़्रेंचाइज़ आवेदन की अलग प्रारंभिक समीक्षा पूरी की है।","प्रारंभिक फ़्रेंचाइज़ समीक्षा मंज़ूर करें");
+      if(scoped&&row.can_admit)confirmedAction(item,row,"ADMIT",
+        "मैंने अलग Reviewer और परीक्षण शर्तें जाँची हैं। केवल लंबित संस्था और केंद्र बनाएँ; संचालन सक्रिय नहीं होगा।","परीक्षण फ़्रेंचाइज़ लंबित मंज़ूरी दें");
+      if(scoped&&row.can_reject)confirmedAction(item,row,"REJECT",
+        "मैं परीक्षण फ़्रेंचाइज़ आवेदन अस्वीकार और लंबित संस्था निलंबित करता/करती हूँ।","परीक्षण फ़्रेंचाइज़ आवेदन अस्वीकार करें");
       if (row.role==="SELLER" && row.can_reject) confirmedAction(item,row,"REJECT",
         "मैं यह काल्पनिक आवेदन अस्वीकार करने और जारी भूमिका निलंबित करने की पुष्टि करता/करती हूँ।","परीक्षण आवेदन अस्वीकार करें");
       list.append(item);

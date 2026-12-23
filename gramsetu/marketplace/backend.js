@@ -31,7 +31,9 @@ const cityOperationalRpc = new Set([
   "materialize_city_p0_test_variant_draft","list_city_p0_test_variant_evidence_queue",
   "submit_city_p0_test_variant_evidence","review_city_p0_test_variant_evidence","publish_city_p0_test_variant",
   "revoke_city_p0_test_variant_evidence","list_city_p0_test_inbound_work","receive_city_p0_test_inventory",
-  "inspect_city_p0_test_inventory"
+  "inspect_city_p0_test_inventory","read_my_city_p0_test_payment_statement",
+  "list_city_p0_test_franchise_queue","read_my_city_p0_franchise_admission","accept_my_city_p0_test_franchise_terms",
+  "review_city_p0_test_franchise","admit_city_p0_test_franchise"
 ]);
 const cityTesterReturnRpc = new Set([
   "request_my_franchise_sandbox_return", "read_my_franchise_sandbox_return",
