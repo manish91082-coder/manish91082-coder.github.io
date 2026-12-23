@@ -3079,6 +3079,10 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var existingPickupOperations = existing && existing.querySelector("[data-gs-pickup-operations]");
     var existingCityPos = existing && existing.querySelector("[data-gs-city-pos-fixture]");
     var existingCityInbound = existing && existing.querySelector("[data-gs-city-inbound-fixture]");
+    // Catalogue hydration moves the retained form into a new host. Restore its
+    // exact focused control only for the same workspace, never another account/route.
+    var cityInboundFocus = existing?.dataset.gsRole === role && existing.dataset.gsTab === sub
+      && existingCityInbound?.contains(document.activeElement) ? document.activeElement : null;
     var existingCityVariant = existing && existing.querySelector("[data-gs-city-variant-fixture]");
     var existingCityVariantEvidence = existing && existing.querySelector("[data-gs-city-variant-evidence-fixture]");
     var existingCodShift = existing && existing.querySelector("[data-gs-cod-shift]");
@@ -3219,6 +3223,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       focusedProducerField = "";
     }
     content.appendChild(host);
+    if (cityInboundFocus?.isConnected && preserveCityInbound && !cityInboundFocus.closest("[hidden]")) cityInboundFocus.focus({preventScroll:true});
     if (focusedProducerField) producerEditor.querySelector("#" + focusedProducerField)?.focus({preventScroll:true});
     if (pickupRatingFocus?.isConnected) pickupRatingFocus.focus({preventScroll:true});
     if (pickupFinanceFocus?.isConnected) pickupFinanceFocus.focus({preventScroll:true});

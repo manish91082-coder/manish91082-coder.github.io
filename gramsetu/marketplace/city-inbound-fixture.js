@@ -185,6 +185,31 @@ export function mountCityInboundFixture(panel,workspaceRole) {
       if(generation===revision){approve.checked=false;busy=false;reviewState();}
     }
   }
+  // Native mobile focus/keyboard navigation must not land beneath the sticky
+  // top nav or fixed shortcuts. A proof field and its confirmation are treated
+  // as one scroll group when both can fit, avoiding a hidden next checkbox.
+  function revealFocusedControl(control) {
+    if(!panel.isConnected||document.activeElement!==control)return;
+    const rect=control.getBoundingClientRect();
+    const upper=Math.max(0,document.querySelector(".site-header")?.getBoundingClientRect().bottom||0)+10;
+    const shortcut=document.querySelector(".mobile-bottom-nav");
+    const lower=Math.min(window.innerHeight,shortcut?.offsetHeight ? shortcut.getBoundingClientRect().top : window.innerHeight)-10;
+    if(lower<=upper)return;
+    let start=rect.top,end=rect.bottom;
+    if(control===form.elements.evidence){
+      const confirmation=approve.closest("label")?.getBoundingClientRect();
+      if(confirmation && confirmation.bottom-start<=lower-upper){
+        end=Math.max(end,confirmation.bottom);
+      }
+    }
+    if(start<upper||end>lower){
+      window.scrollBy({top:(start+end-upper-lower)/2,behavior:"instant"});
+    }
+  }
+  form.addEventListener("focusin",e=>{
+    const control=e.target;
+    if(control.matches("input,select,button"))requestAnimationFrame(()=>revealFocusedControl(control));
+  });
   choice.addEventListener("change",()=>{approve.checked=false;reviewState();});
   form.addEventListener("input",e=>{if(e.target!==approve){approve.checked=false;reviewState();}});
   form.addEventListener("submit",submit);

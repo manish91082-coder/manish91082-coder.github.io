@@ -95,7 +95,25 @@ async function run(){
     await select.selectOption(receiptA);
     await expect(count).toHaveValue("");await expect(accepted).toHaveValue("0");
     await count.fill("3");await expect(accepted).toHaveValue("0"); // count never auto-accepts
-    await accepted.fill("2");await proof.fill("QA-INSPECT-LOT-A");await checked.check();await inspect.click();
+    await accepted.fill("2");await proof.fill("QA-INSPECT-LOT-A");
+    await reviewer.evaluate(async()=>{
+      const el=document.querySelector("[data-gs-city-inbound-fixture] input[name=confirmed]");
+      const head=document.querySelector(".site-header").getBoundingClientRect();
+      // Mobile scroll plus actual asynchronous catalogue hydration: preserve focus
+      // and keep the confirmation control outside persistent top/bottom navigation.
+      window.scrollBy({top:el.getBoundingClientRect().top-head.bottom+15,behavior:"instant"});
+      const catalogue=await fetch("./catalogue-v0.5.json").then(r=>r.json());
+      const old=document.getElementById("gs-workspace-experience");
+      document.dispatchEvent(new CustomEvent("gramsetu:catalogue-ready",{detail:{catalogue}}));
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      if(old.isConnected)throw Error("Expected catalogue hydration to reparent workspace");
+    });
+    await expect(proof).toBeFocused();
+    await expect.poll(()=>checked.evaluate(el=>{
+      const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+      return hit===el||el.contains(hit);
+    }),{timeout:3000}).toBe(true);
+    await checked.check();await inspect.click();
     await expect(r.getByRole("status")).toContainText("सर्वर पुष्टि बाकी");
     await expect(accepted).toHaveValue("2");
     await checked.check();await inspect.click();

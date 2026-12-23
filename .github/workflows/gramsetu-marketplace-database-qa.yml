@@ -29,6 +29,10 @@ on:
       - "gramsetu/marketplace/p0-role-intake.js"
       - "gramsetu/marketplace/p0-intake-queue.js"
       - "scripts/gramsetu_city_p0_site_test.py"
+      - "scripts/prepare-detached-city-operational.mjs"
+      - "gramsetu/marketplace/e2e/city-operational-hosted-preflight.test.cjs"
+      - "gramsetu/marketplace/e2e/city-operational-hosted-acceptance.cjs"
+      - "gramsetu/marketplace/experience.css"
       - "gramsetu/marketplace/city-mvp-transport.js"
       - "scripts/check-gramsetu-city-tester-package.mjs"
       - "scripts/package-gramsetu-city-tester.mjs"
@@ -152,6 +156,7 @@ jobs:
           start_database "$source_container" "$source_socket"
           git rev-parse HEAD
           node scripts/check-gramsetu-city-tester-package.mjs
+          node --test gramsetu/marketplace/e2e/city-operational-hosted-preflight.test.cjs
           docker image inspect --format '{{index .RepoDigests 0}}' "$POSTGRES_IMAGE"
           docker exec "$source_container" psql -h /socket -U gramsetu_test -d postgres -Atc 'SHOW server_version'
           python scripts/test_gramsetu_stock_reservations.py --socket-dir "$source_socket" --port 5432 \

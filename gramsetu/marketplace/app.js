@@ -18,7 +18,8 @@ import { configureP0HostedRoleIntake, p0IntakeEnabled, renderP0RoleIntake } from
 import { readP0Bag, renderP0CityCatalogue } from "./p0-city-catalogue.js";
 import { callHostedP0Rpc, getStagingSession, isCityTesterBuild, isHostedMarketplaceEnabled, isHostedP0Enabled, isHostedCityOperationalMvpEnabled } from "./backend.js";
 if (isHostedP0Enabled()) configureP0HostedRoleIntake({getSession:getStagingSession,callRpc:callHostedP0Rpc,operationalMvp:isHostedCityOperationalMvpEnabled()});
-const cityTesterStaffRoute = /^\/workspace\/(seller|franchise|distributor)(\/|$)/;
+const cityOperationalVerificationRoute = path => isHostedCityOperationalMvpEnabled() && path==="/workspace/ops/verification";
+const cityTesterStaffRoute = path => /^\/workspace\/(seller|franchise|distributor)(\/|$)/.test(path) || cityOperationalVerificationRoute(path);
 let testerStaffSession;
 let testerStaffSessionPending = false;
 const $ = id => document.getElementById(id);
@@ -503,7 +504,7 @@ function publicProfileDetailPage(kind, profileRef) {
 }
 function verification(){return `<div class="page-shell">${header("TRUST AND VERIFICATION","हर उत्पाद की सही पहचान कैसे होगी?","व्यक्ति, उत्पाद, जगह, स्थानीय पहचान और बिक्री की अनुमति अलग-अलग जाँची जाएगी।")}<div class="steps-grid">${[["01","कौन बना रहा है?","व्यक्ति/संगठन की पहचान"],["02","कहाँ काम होता है?","गाँव, शहर या workshop"],["03","क्या काम होता है?","उगाना, बनाना, प्रोसेस, पैक"],["04","उत्पाद कैसा है?","सामग्री, pack, मात्रा, नियम"],["05","तस्वीर किसकी है?","exact product, source और rights"],["06","बेचने की तैयारी?","कीमत, stock और delivery"],["07","किसने जाँचा?","reviewer, प्रमाण और कारण"],["08","कब दोबारा जाँच?","expiry और re-verification"]].map(x=>`<div class="step-card"><span class="step-number">${x[0]}</span><b>${x[1]}</b><p>${x[2]}</p></div>`).join("")}</div>${notice("Seller verified होने से हर SKU verified नहीं होता। Locality या नाम से GI claim नहीं बनता। AI मदद करेगा, consequential approvals जिम्मेदार reviewer करेगा।")}</div>`}
 function franchise(){const a=[["01","राज्य स्तर","राज्य समन्वय"],["02","क्षेत्र / डिवीजन","कई जिलों का coordination"],["03","जिला पार्टनर","seller और सेवा नेटवर्क"],["04","तहसील / ब्लॉक","collection और fulfilment"],["05","गाँव / वार्ड / स्टोर","स्थानीय बिक्री और सहायता"],["06","कलेक्शन / डिलीवरी","pickup और last mile"]];return `<div class="page-shell">${header("LOCAL FRANCHISE NETWORK","अपने क्षेत्र में GramSetu का काम सँभालें","फ्रेंचाइज़ मॉडल का आधार असली सेवा, क्षमता और जिम्मेदारी होगी। यह recruitment या downline scheme नहीं है।")}<div class="franchise-hero"><h2>स्थानीय काम · स्पष्ट जिम्मेदारी · सही हिसाब</h2><p>हर क्षेत्र में कौन-सी सेवा होगी, कितनी capacity है और customer support कौन करेगा, यह आवेदन और समीक्षा में तय होगा।</p><div class="hero-actions"><a class="primary-button" href="#/apply/franchise">फ्रेंचाइज़ आवेदन</a><a class="secondary-button" href="#/apply/partner">स्थानीय पार्टनर</a></div></div><div class="territory-grid" style="margin-top:18px">${a.map(x=>`<div class="territory-card"><span class="level">स्तर ${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("")}</div>${notice("Franchise fee, deposit, royalty, commission, exclusivity और income claim अभी तय नहीं। Owner input, unit economics और legal review जरूरी है।")}</div>`}
-function workspaces(){return `<div class="page-shell">${header("एक मंच · अलग काम","आप कौन-सा काम करना चाहते हैं?","हर भूमिका का अपना dashboard और अंदर के pages होंगे। अभी login के बिना केवल UI preview खुलता है।")}<div class="feature-grid">${Object.entries(ROLES).map(([id,r])=>`<a class="feature-card" href="#/workspace/${id}"><span class="feature-icon">${r.icon}</span><h3>${r.title}</h3><p>${r.intro}</p><span class="pill demo">डेमो खोलें →</span></a>`).join("")}</div>${notice("Login अभी जुड़ा नहीं है। ये role screens केवल product UX देखने के लिए हैं।")}</div>`}
+function workspaces(){return `<div class="page-shell">${header("एक मंच · अलग काम","आप कौन-सा काम करना चाहते हैं?","हर भूमिका का अपना dashboard और अंदर के pages होंगे। अभी login के बिना केवल UI preview खुलता है।")}<div class="feature-grid">${Object.entries(ROLES).map(([id,r])=>`<a class="feature-card" href="#/workspace/${id==="ops"&&isHostedCityOperationalMvpEnabled()?"ops/verification":id}"><span class="feature-icon">${r.icon}</span><h3>${r.title}</h3><p>${r.intro}</p><span class="pill demo">डेमो खोलें →</span></a>`).join("")}</div>${notice("Login अभी जुड़ा नहीं है। ये role screens केवल product UX देखने के लिए हैं।")}</div>`}
 function empty(title,desc,icon="📭"){return `<div class="empty-panel"><div class="empty-icon">${icon}</div><b>${title}</b><p>${desc}</p></div>`}
 function metric(t,v,d,i="◇"){return `<div class="metric-card"><span class="metric-icon">${i}</span><small>${t}</small><strong>${v}</strong><span>${d}</span></div>`}
 function form(kind,title,desc){
@@ -536,11 +537,12 @@ function workspaceContent(role,sub){
 }
 function workspace(r){
  const [, ,role,sub0]=r.path.split("/"),sub=sub0||"overview",m=ROLES[role];if(!m)return notFound();
- const tabs=m.tabs.map(x=>`<a class="${x[0]===sub?"active":""}" aria-current="${x[0]===sub?"page":"false"}" href="#/workspace/${role}/${x[0]}"><span aria-hidden="true">${x[0]==="overview"?"⌂":"•"}</span>${x[1]}</a>`).join("");
+ const operationalVerification=role==="ops"&&cityOperationalVerificationRoute(r.path);
+ const tabs=(operationalVerification?m.tabs.filter(x=>x[0]==="verification"):m.tabs).map(x=>`<a class="${x[0]===sub?"active":""}" aria-current="${x[0]===sub?"page":"false"}" href="#/workspace/${role}/${x[0]}"><span aria-hidden="true">${x[0]==="overview"?"⌂":"•"}</span>${x[1]}</a>`).join("");
  return `<div class="page-shell region-shell region-${theme()}">${header("WORKSPACE / "+role.toUpperCase(),m.title,m.intro,`<a class="secondary-button" href="#/workspaces">भूमिका बदलें</a>`)}
- <div class="workspace-layout"><aside class="workspace-side"><div class="workspace-profile"><span class="workspace-avatar">${m.icon}</span><span><b>${m.title}</b><small>डेमो · login जुड़ा नहीं</small></span></div><nav aria-label="${esc(m.title)} के कार्यक्षेत्र">${tabs}</nav><div style="margin-top:12px"><a class="soft-button" style="width:100%" href="#/workspaces">भूमिका बदलें ↗</a></div></aside>
+ <div class="workspace-layout"><aside class="workspace-side"><div class="workspace-profile"><span class="workspace-avatar">${m.icon}</span><span><b>${m.title}</b><small>${operationalVerification?"परीक्षण · अधिकृत खाता":"डेमो · login जुड़ा नहीं"}</small></span></div><nav aria-label="${esc(m.title)} के कार्यक्षेत्र">${tabs}</nav><div style="margin-top:12px"><a class="soft-button" style="width:100%" href="#/workspaces">भूमिका बदलें ↗</a></div></aside>
  <section class="workspace-content" aria-label="${esc(m.title)}">
-  <div class="workspace-banner"><h2>${m.icon} ${m.title}</h2><p>${m.intro} यह अभी UI preview है; वास्तविक account और backend workflow बाद में जुड़ेंगे।</p><span class="region-tag">📍 ${esc(S.district)} · ${esc(RNAME[theme()]||RNAME.other)}</span></div>
+  <div class="workspace-banner"><h2>${m.icon} ${m.title}</h2><p>${m.intro} ${operationalVerification?"अलग काल्पनिक रिकॉर्ड; हर काम की अनुमति सर्वर जाँचेगा।":"यह अभी UI preview है; वास्तविक account और backend workflow बाद में जुड़ेंगे।"}</p><span class="region-tag">📍 ${esc(S.district)} · ${esc(RNAME[theme()]||RNAME.other)}</span></div>
   <div class="region-theme-card region-${theme()}"><b>अपने क्षेत्र का रूप चुनें</b><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px"><select class="field" style="max-width:260px" data-action="district" aria-label="अपने क्षेत्र का जिला चुनें">${districtOptions()}</select><span class="local-theme-note">रंग और pattern बदलेंगे, service availability नहीं।</span></div><div class="culture-pattern" style="margin-top:10px"></div></div>
   <div class="workspace-loading" role="status" aria-live="polite"><span aria-hidden="true">◌</span><span>कार्य क्षेत्र का डेटा तैयार हो रहा है…</span><small>यह पृष्ठ तभी सक्रिय होगा जब catalogue और MP reference data उपलब्ध हों। कोई व्यक्तिगत जानकारी जमा नहीं हो रही है।</small></div>
  </section></div></div>`;
@@ -600,20 +602,20 @@ function render(){
  if(easyTaskSpeech)stopPageSpeech();
  const r=route(),p=r.path;let c="";
  if(isCityTesterBuild() && (
-  (p.startsWith("/workspace/") && !/^\/workspace\/(customer|seller|franchise|distributor)(\/|$)/.test(p)) ||
+  (p.startsWith("/workspace/") && !/^\/workspace\/(customer|seller|franchise|distributor)(\/|$)/.test(p) && !cityOperationalVerificationRoute(p)) ||
   (p.startsWith("/apply/") && !["/apply/producer","/apply/seller","/apply/franchise","/apply/distributor"].includes(p))
  )){
   shell('<div class="page-shell"><h1>यह कार्यक्षेत्र इस परीक्षण में उपलब्ध नहीं है</h1><a href="#/workspaces">परीक्षण कार्यक्षेत्र देखें</a></div>',p);
   return;
  }
- if(isCityTesterBuild() && cityTesterStaffRoute.test(p) && !testerStaffSession){
+ if(isCityTesterBuild() && cityTesterStaffRoute(p) && !testerStaffSession){
   shell('<div class="page-shell"><h1>परीक्षण कार्यक्षेत्र</h1><p>अपना आवंटित काम देखने के लिए परीक्षण खाते में साइन इन करें।</p><a href="#/apply/producer">परीक्षण खाते में साइन इन करें</a></div>',p);
   if(testerStaffSession===undefined && !testerStaffSessionPending){
    testerStaffSessionPending=true;
    getStagingSession().then(session=>{
     if(testerStaffSession!==undefined)return;
     testerStaffSession=Boolean(session?.user?.id);
-    if(testerStaffSession && cityTesterStaffRoute.test(route().path))render();
+    if(testerStaffSession && cityTesterStaffRoute(route().path))render();
    }).catch(()=>{}).finally(()=>{testerStaffSessionPending=false});
   }
   return;
@@ -865,7 +867,7 @@ function init(){
   const path=route().path;
   if(isCityTesterBuild()){
    testerStaffSession=Boolean(window.__gsStagingUserId);
-   if(cityTesterStaffRoute.test(path))render();
+   if(cityTesterStaffRoute(path))render();
   }
   if(["/notification-privacy","/my-data-requests","/box-suggestions"].includes(path) || demandSignalsEnabled(path) ||
      (path==="/pilot-pickup" && cityStockInterestEnabled()) ||
