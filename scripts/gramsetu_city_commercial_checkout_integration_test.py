@@ -110,6 +110,17 @@ def exercise_city_commercial_checkout(db):
         assert val(record,args)['result']=='COMMITTED';assert val(record,args)['result']=='DUPLICATE'
         assert val('SELECT marketplace.commercial_payment_ready_for_fulfilment(%s)',(order,)) is True
         assert val('SELECT count(*) FROM marketplace.commercial_capture_journal WHERE payment_id=%s',(pid,))==1
+        from gramsetu_city_commercial_fiscal_qa_test import exercise_city_commercial_fiscal_qa
+        with db.transaction(force_rollback=True):
+            exercise_city_commercial_fiscal_qa(db,order,buyer,other,f['seller_user'],verifier,settlement_finance,ops,scope)
+        trusted()
+        from gramsetu_city_commercial_owner_aftercare_read_test import exercise_city_commercial_owner_aftercare_read
+        exercise_city_commercial_owner_aftercare_read(db,buyer)
+        trusted()
+        from gramsetu_city_commercial_external_fiscal_test import exercise_city_external_fiscal_document_boundary
+        with db.transaction(force_rollback=True):
+            exercise_city_external_fiscal_document_boundary(db,order,buyer,other)
+        trusted()
         assert val('SELECT count(*) FROM marketplace.payments WHERE order_id=%s',(order,))==1
         with db.transaction(force_rollback=True):
             exercise_city_commercial_pickup_reauth(db,dict(order=order,buyer=buyer,other=other,proof=secret))
@@ -125,7 +136,9 @@ def exercise_city_commercial_checkout(db):
         with db.transaction(force_rollback=True):
             exercise_city_commercial_settlement(db,order,pay,buyer,settlement_contract)
         with db.transaction(force_rollback=True):
-            exercise_city_commercial_return(db,dict(order=order,buyer=buyer,seller=f['seller_user'],counter=f['counter_user'],outsider=other,approval=site_approval,policy=policy,scope=scope,seller_member=f['seller_member'],counter_member=f['counter_member']))
+            ret=exercise_city_commercial_return(db,dict(order=order,buyer=buyer,seller=f['seller_user'],counter=f['counter_user'],outsider=other,approval=site_approval,policy=policy,scope=scope,seller_member=f['seller_member'],counter_member=f['counter_member']))
+            from gramsetu_city_commercial_live_pickup_packets_test import exercise_city_commercial_live_pickup_packets
+            exercise_city_commercial_live_pickup_packets(db,order,ret)
         db.execute('UPDATE marketplace.city_commercial_offer_scopes SET sales_enabled=false,fulfilment_enabled=false WHERE id=%s',(scope,))
         for member,direction in ((f['seller_member'],'REVIEW'),(f['counter_member'],'RECEIVE')):
             db.execute("INSERT INTO marketplace.city_commercial_return_staff_authorizations(pickup_approval_id,organisation_member_id,operation,approval_evidence_sha256,valid_until) VALUES(%s,%s,%s,%s,clock_timestamp()+interval '1 day')",(site_approval,member,direction,digest(direction+' browser')))

@@ -10,8 +10,13 @@ const offer={id:scope,revision:1,sale_model:'INDEPENDENT_SELLER_ONLINE',category
 const mime=f=>f.endsWith('.js')||f.endsWith('.mjs')?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.svg')?'image/svg+xml':'text/html; charset=utf-8';
 async function run(browser,width,mode,approved){
  const p=await browser.newPage({viewport:{width,height:900},serviceWorkers:'block'});let actor=user,allowed=approved,calls=[],errors=[];p.on('pageerror',e=>errors.push(e.message));
- const cfg={enabled:true,mode,sourceSha:'a'.repeat(40),origin,authMode:'same_origin',authUrl:origin+'/api/gramsetu/auth',anonymousAuthUrl:'https://example.neon.tech/qa/auth',dataApiUrl:'https://example.neon.tech/qa/rest/v1',enrollment:'managed',paymentEnabled:false,supportEnabled:true};
+ const cfg={enabled:true,mode,sourceSha:'a'.repeat(40),origin,authMode:'same_origin',authUrl:origin+'/api/gramsetu/auth',anonymousAuthUrl:'https://example.neon.tech/qa/auth',dataApiUrl:'https://example.neon.tech/qa/rest/v1',enrollment:'managed',paymentEnabled:false,supportEnabled:true,enrollmentReviewEnabled:mode==='live'&&approved,customerReceiptsEnabled:mode==='live'&&approved};
+ const reviewer='55555555-5555-4555-8555-555555555555',ops='66666666-6666-4666-8666-666666666666';
  const rpc=(name,args)=>{calls.push(name);switch(name){
+ case 'list_my_city_commercial_enrollment_review_work':return actor===reviewer?[{is_reviewer:true,is_operations:false}]:actor===ops?[{is_reviewer:false,is_operations:true}]:[];
+ case 'list_my_city_commercial_customer_receipt_orders':return [];
+ case 'list_my_city_commercial_return_work':return [];
+ case 'list_my_city_commercial_returns':return [];
  case 'read_city_commercial_public_entity':return approved?entity:null;
  case 'read_city_commercial_public_offer_disclosure':return allowed?disclosure:null;
  case 'list_city_commercial_pickup_offers':return [{...offer,mode}];
@@ -40,6 +45,15 @@ async function run(browser,width,mode,approved){
  actor=user;await p.goto(base+'#/help');await p.getByRole('heading',{name:'शिकायत और सहायता'}).waitFor();
  if(mode==='live'){await p.getByText(/QA PRIVATE COMPLAINT/).waitFor();actor=other;await p.evaluate(()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed')));await p.waitForFunction(()=>!document.body.textContent.includes('QA PRIVATE COMPLAINT'));assert.ok(calls.includes('read_my_city_commercial_complaint_copy'));}
  else assert.ok(!calls.includes('read_my_city_commercial_complaint_copy'));
+ if(mode==='live'&&approved){
+  const reviewLink=p.getByRole('link',{name:'आवंटित स्वतंत्र पंजीकरण जाँच'}),opsLink=p.getByRole('link',{name:'आवंटित संचालन पंजीकरण'});
+  async function board(as){actor=as;const done=p.waitForResponse(x=>x.url().endsWith('/rpc/list_my_city_commercial_enrollment_review_work'));await p.goto(base+'#/workspaces');await p.evaluate(()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed')));await done;await p.getByRole('heading',{name:'अपना कार्यक्षेत्र'}).waitFor();}
+  await board(user);assert.equal(await reviewLink.count(),0);assert.equal(await opsLink.count(),0);
+  await board(reviewer);await reviewLink.waitFor();assert.equal(await opsLink.count(),0);
+  await board(ops);await opsLink.waitFor();assert.equal(await reviewLink.count(),0);
+  await board(other);assert.equal(await reviewLink.count(),0);assert.equal(await opsLink.count(),0);
+  actor=user;const receiptDone=p.waitForResponse(x=>x.url().endsWith('/rpc/list_my_city_commercial_customer_receipt_orders'));await p.goto(base+'#/workspace/customer/orders');await receiptDone;assert.ok(calls.includes('list_my_city_commercial_customer_receipt_orders'));
+ }
  assert.equal(calls.filter(x=>/^(submit|acknowledge|open|act)_/.test(x)).length,0);assert.deepEqual(errors,[]);await p.close();console.log('PASS integrated public disclosure route',width,mode,approved);
 }
 (async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});try{for(const width of [1440,390])for(const [mode,approved] of [['test',false],['live',false],['live',true]])await run(b,width,mode,approved);}finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});

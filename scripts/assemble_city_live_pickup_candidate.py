@@ -16,12 +16,15 @@ def fingerprint(value):
 
 def assemble_inert_live_pickup(closed: Path, out: Path, public: dict, artifacts: dict, *,
                                expected_closed_sha256: str, expected_public_sha256: str,
-                               deployment_provider: str, deployment_id: str):
+                               deployment_provider: str, deployment_id: str,
+                               staff_enrollment_review: bool = False):
     """No deployability grant. The reviewed host/entry still require real evidence.
 
     Reuse exact artifact/path/hash validation from the existing closed binders in
     an ephemeral validation scope. No actual test or live provider action.
     """
+    if type(staff_enrollment_review) is not bool:
+        raise ValueError('staff capability must be explicit boolean')
     if out.exists() or out.is_symlink() or out.resolve().is_relative_to(closed.resolve()):
         raise ValueError('fresh isolated candidate required')
     if deployment_provider not in DEPLOYMENT or not isinstance(deployment_id,str) or not DEPLOYMENT[deployment_provider].fullmatch(deployment_id):
@@ -42,7 +45,8 @@ def assemble_inert_live_pickup(closed: Path, out: Path, public: dict, artifacts:
         # Exact least functionality: all optional/test controls stay disabled.
         if any(v is not False for k,v in cfg.items() if k.endswith('Enabled') and k!='paymentEnabled'):
             raise ValueError('unexpected optional capability')
-        cfg['mode']='live'
+        cfg.update(mode='live',pickupReauthEnabled=True,publicMediaEnabled=True,supportEnabled=True,customerReceiptsEnabled=True,externalFiscalEnabled=True,
+                   enrollmentReviewEnabled=staff_enrollment_review)
         # This packet carries no runtime authority. Existing LIVE host check and
         # eventual per-RPC DB gate MUST independently authorize.
         file.write_text(PREFIX+json.dumps(cfg,sort_keys=True,separators=(',',':'))+';\n',encoding='utf8')

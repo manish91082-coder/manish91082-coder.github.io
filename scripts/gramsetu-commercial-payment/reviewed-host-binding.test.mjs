@@ -62,7 +62,7 @@ async function fixture(mode='test'){
    auth:{baseUrl:AUTH,issuer:AUTH,audience:AUD,cookieName:COOKIE},rateLimitHashSecret:'synthetic-rate-key-with-no-live-authority',
    payment:{keyId:'rzp_'+mode+'_SyntheticOnly',accountId:MERCHANT,webhookSecret:'synthetic-webhook-key-only',keySecret:'synthetic-merchant-key-only',mode,[mode==='test'?'allowTest':'allowLive']:true}};
  const scope={manifestSha256:commercialManifestFingerprint(manifest),sourceSha:SOURCE,deploymentId:DEPLOYMENT,origin:ORIGIN,mode,provider:'RAZORPAY',merchantAccountId:MERCHANT,keyId:privateConfig.payment.keyId,dataApiUrl:DATA,authBaseUrl:AUTH,authIssuer:AUTH,authAudience:AUD,authCookieName:COOKIE,createdAtMs:at-10000,expiresAtMs:at+10000,
- evidence:scopeEvidence(mode==='test'?['protectedHostQa','restrictedRoleQa','sandboxMerchantReview']:['protectedHostQa','restrictedRoleQa','providerSandboxQa','completeReleasePacket','merchantAndBusinessReview','operatorReadiness'])};
+ evidence:scopeEvidence(mode==='test'?['protectedHostQa','restrictedRoleQa','sandboxMerchantReview']:['protectedHostQa','restrictedRoleQa','providerSandboxQa','completeReleasePacket','merchantAndBusinessReview','operatorReadiness','coreCapabilityBindings','exactLaunchRecord'])};
  const roles=mode==='test'?['TEST_TECH']:['TECH','OPERATIONS','OWNER'];
  const keys=Object.fromEntries(roles.map(role=>[role,generateKeyPairSync('ed25519')]));
  const approvals=roles.map((role,i)=>{const a={role,reviewerId:'synthetic-'+role,approvedAtMs:at-9000+i*1000};return {...a,signature:sign(null,commercialApprovalMessage(scope,a),keys[role].privateKey).toString('base64url')};});

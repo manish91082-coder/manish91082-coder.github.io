@@ -213,6 +213,10 @@ def exercise_city_commercial_franchise_owned_retail(db):
         with db.transaction(force_rollback=True):
             exercise_city_commercial_live_launch_gate(db,dict(order=order_s,retail_order=order_f,scope=scope,retail_scope=scope_f,buyer=buyer,other=other,verifier=verifier,ops=ops,seller=seller,merchant_scope=scope_merchant,merchant=merchant,account=account,slot=slot))
         trusted()
+        from gramsetu_city_commercial_live_existing_payment_gate_test import exercise_city_commercial_live_existing_payment_gate
+        with db.transaction(force_rollback=True):
+            exercise_city_commercial_live_existing_payment_gate(db,dict(order=order_s,scope=scope,buyer=buyer,other=other,slot=slot,account=account,merchant=merchant))
+        trusted()
         from gramsetu_city_commercial_center_cash_packet_test import exercise_city_commercial_center_cash_packets
         with db.transaction(force_rollback=True):
             exercise_city_commercial_center_cash_packets(db,dict(order=order_s,buyer=buyer,other=other,seller_actor=f['seller_user'],seller_member=f['seller_member'],counter_actor=f['counter_user'],counter_member=f['counter_member'],finance=finance,ops=ops,scope=scope,approval=site_approval,partner_org=franchise,raw=secrets_by_order[str(order_s)]))
@@ -227,5 +231,9 @@ def exercise_city_commercial_franchise_owned_retail(db):
             (order_f,other,staff,member,approval_f,account_f,settlement_f),
         ):
             pay=settle_fixture_paid_delivery(db,dict(order=order,buyer=user,seller=seller_actor,counter=f['counter_user'],member=seller_member,counter_member=f['counter_member'],approval=pickup_approval,account=acct,secret=secrets_by_order[str(order)]))
+            from gramsetu_city_commercial_customer_receipt_test import exercise_city_commercial_customer_receipt
+            with db.transaction(force_rollback=True):
+                exercise_city_commercial_customer_receipt(db,order,user,other if user==buyer else buyer,'PICKUP',3000)
+            trusted()
             exercise_city_commercial_settlement(db,order,pay,user,contract)
         print("PASS: both explicit legal seller models, actual canonical separate quotes/stock orders, distinct private seller acceptance, owner/invoice/refund responsibilities and merchant scope, title recall disables both, mock verified capture and settlement review; no live money or payout")

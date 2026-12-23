@@ -5,6 +5,7 @@ from uuid import uuid4
 from psycopg.types.json import Jsonb
 import psycopg
 import secrets
+from gramsetu_city_commercial_pickup_aftercare_recovery_test import exercise_pickup_aftercare_recovery
 
 def exercise_city_commercial_cancel_refund(db,f):
     buyer,other,seller,ops,scope,slot,lot,account,merchant=(f[k] for k in ('buyer','other','seller','ops','scope','slot','lot','account','merchant'))
@@ -83,6 +84,7 @@ def exercise_city_commercial_cancel_refund(db,f):
         ref='rfnd_QA'+uuid4().hex[:12];receipt='gr_'+sha256(str(rid).encode()).hexdigest()[:36]
         run('SELECT gramsetu_refund_runtime.mark_review(%s,%s,%s,%s,%s)',rid,claim['claimId'],account,'test',ref)
         assert one('SELECT gramsetu_refund_runtime.claim(%s,%s,%s)',rid,account,'test')['state']=='REVIEW'
+        exercise_pickup_aftercare_recovery(db,rid,account,claim,ref,receipt,merchant,o,pr,pay,pid)
         bind='SELECT gramsetu_refund_runtime.bind(%s,%s,%s,%s,%s,%s,%s)';deny(bind,rid,claim['claimId'],account,'test',ref,2500,receipt)
         assert one(bind,rid,claim['claimId'],account,'test',ref,3000,receipt)['state']=='BOUND'
         e.update(providerState='refunded',amountRefundedMinor=3000,providerRefundId=ref,refundId=str(rid),refundMinor=3000,refundCurrency='INR',refundState='processed',refundCandidate=True)

@@ -70,4 +70,8 @@ def exercise_city_commercial_center_cash_packets(db,f):
     actor(seller);one('SELECT marketplace.pack_city_commercial_pickup(%s,%s,%s,true)',o,uuid4(),digest('pack'));actor(counter);one('SELECT marketplace.handover_city_commercial_pickup(%s,%s,%s,true)',o,uuid4(),raw);trusted();assert one('SELECT order_status FROM marketplace.orders WHERE id=%s',o)=='DELIVERED'
     assert one('SELECT count(*) FROM marketplace.payments WHERE order_id=%s',o)==1
     exercise_city_commercial_cash_liability_receipt(db,f,prepared)
+    from gramsetu_city_commercial_customer_receipt_test import exercise_city_commercial_customer_receipt
+    with db.transaction(force_rollback=True):
+        exercise_city_commercial_customer_receipt(db,o,buyer,other,'PICKUP',3000)
+    trusted()
     print('PASS 0186 exact reviewed packet-only center cash and four actual browser roles, direct raw action denied, mismatch freeze and independent canonical pickup delivery')

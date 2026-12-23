@@ -2,6 +2,7 @@
 from uuid import uuid4
 from hashlib import sha256
 import psycopg
+from gramsetu_city_commercial_pickup_aftercare_recovery_test import exercise_pickup_return_aftercare_recovery
 from psycopg.types.json import Jsonb
 
 def exercise_city_commercial_refund(db, fixture):
@@ -44,6 +45,7 @@ def exercise_city_commercial_refund(db, fixture):
     run('SELECT gramsetu_refund_runtime.mark_review(%s,%s,%s,%s,%s)',refund,claim['claimId'],account,'test',provider_ref)
     assert one('SELECT gramsetu_refund_runtime.claim(%s,%s,%s)',refund,account,'test')['state']=='REVIEW'
     receipt='gr_'+sha256(str(refund).encode()).hexdigest()[:36]
+    exercise_pickup_return_aftercare_recovery(db,refund,account,claim,provider_ref,receipt,merchant,order,provider_order,provider_payment,payment,ret)
     bind='SELECT gramsetu_refund_runtime.bind(%s,%s,%s,%s,%s,%s,%s)'
     deny(bind,refund,claim['claimId'],account,'test',provider_ref,1,receipt)
     deny(bind,refund,claim['claimId'],account,'test',provider_ref,2500,'bad')

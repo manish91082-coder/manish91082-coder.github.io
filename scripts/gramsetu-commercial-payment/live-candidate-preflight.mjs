@@ -50,11 +50,16 @@ export async function preflightInertLivePickup({manifest,origin,sourceSha,privat
   const asset=await readAsset('city-commercial-build.js');
   if(!(asset instanceof Uint8Array)||asset.byteLength>512000||sha(asset)!==manifest.files['city-commercial-build.js'])fail();
   const cfg=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(asset).trim().replace(/^export const CITY_COMMERCIAL_BUILD = /,'').replace(/;$/,''));
-  if(cfg.mode!=='live'||cfg.paymentEnabled!==true||Object.entries(cfg).some(([k,v])=>k.endsWith('Enabled')&&k!=='paymentEnabled'&&v!==false))fail();
+  const core=['paymentEnabled','pickupReauthEnabled','publicMediaEnabled','supportEnabled','customerReceiptsEnabled','externalFiscalEnabled'];
+  const staff=privateConfig.enrollmentReviewVerified===true;
+  if(cfg.enrollmentReviewEnabled!==staff)fail();
+  if(staff)core.push('enrollmentReviewEnabled');
+  if(cfg.mode!=='live'||core.some(k=>cfg[k]!==true)||Object.entries(cfg).some(([k,v])=>k.endsWith('Enabled')&&!core.includes(k)&&v!==false))fail();
+  if(privateConfig.pickupReauthVerified!==true||privateConfig.publicMediaVerified!==true||privateConfig.customerReceiptsVerified!==true||privateConfig.externalFiscalVerified!==true)fail();
   if(Object.entries(privateConfig).some(([k,v])=>/^(home|centerCash|cod|pos|batchBag)/i.test(k)&&v===true))fail();
   const binding=await createReviewedHostBinding({manifest,origin,sourceSha,privateConfig,readAsset,clock,guard:{...guard,verifyLiveStillApproved:async(scope,{signal})=>{
    const record=await readCurrentLaunchRecord(scope,{signal});
-   return record?.verified===true&&record.current===true&&record.releasePacketSha256===packetHash&&record.manifestSha256===commercialManifestFingerprint(manifest)&&record.origin===origin&&record.sourceSha===sourceSha&&record.deploymentId===scope.deploymentId&&record.deploymentProvider===c.deployment_provider&&record.merchantAccountId===scope.merchantAccountId&&record.provider==='RAZORPAY'&&record.service==='PICKUP'&&record.paymentMethod==='ONLINE'&&Number.isSafeInteger(record.validUntilMs)&&record.validUntilMs>clock();
+   return record?.verified===true&&record.current===true&&record.releasePacketSha256===packetHash&&record.manifestSha256===commercialManifestFingerprint(manifest)&&record.origin===origin&&record.sourceSha===sourceSha&&record.deploymentId===scope.deploymentId&&record.deploymentProvider===c.deployment_provider&&record.exactLaunchRecord===scope.evidence.exactLaunchRecord&&record.coreCapabilityBindings===scope.evidence.coreCapabilityBindings&&record.merchantAccountId===scope.merchantAccountId&&record.provider==='RAZORPAY'&&record.service==='PICKUP'&&record.paymentMethod==='ONLINE'&&Number.isSafeInteger(record.validUntilMs)&&record.validUntilMs>clock();
   }}});
   if(!await binding())fail();
   return {configurationVerified:true,activationEnabled:false,productionReady:false,blocker:'LIVE_PREFLIGHT_ONLY_REQUIRES_ENFORCED_SCOPE_GATE'};

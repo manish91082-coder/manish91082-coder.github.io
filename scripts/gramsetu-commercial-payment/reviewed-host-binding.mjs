@@ -31,7 +31,7 @@ function dbEndpoint(value,service,suffix){
 const manifestKeys=['mode','payment_mode','source_sha','origin','server_runtime_included','production_ready','parent_manifest_sha256','files'];
 const scopeKeys=['manifestSha256','sourceSha','deploymentId','origin','mode','provider','merchantAccountId','keyId','dataApiUrl','authBaseUrl','authIssuer','authAudience','authCookieName','createdAtMs','expiresAtMs','evidence'];
 const testEvidence=['protectedHostQa','restrictedRoleQa','sandboxMerchantReview'];
-const liveEvidence=['protectedHostQa','restrictedRoleQa','providerSandboxQa','completeReleasePacket','merchantAndBusinessReview','operatorReadiness'];
+const liveEvidence=['protectedHostQa','restrictedRoleQa','providerSandboxQa','completeReleasePacket','merchantAndBusinessReview','operatorReadiness','coreCapabilityBindings','exactLaunchRecord'];
 async function checkLiveCurrent(read, scope){
  const controller=new AbortController();
  let timer;

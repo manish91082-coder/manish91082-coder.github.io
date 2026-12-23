@@ -186,6 +186,8 @@ def replay_p0_checkout_schema(db):
     exercise_city_p0_distributor_admission(db)
     exercise_city_commercial_enrollment(db)
     exercise_city_commercial_actor_activation(db)
+    from gramsetu_city_commercial_enrollment_review_workqueue_test import exercise_city_commercial_enrollment_review_workqueue
+    exercise_city_commercial_enrollment_review_workqueue(db)
     with db.transaction():
         exercise_city_commercial_pickup_default_off(db)
     exercise_city_commercial_checkout(db)

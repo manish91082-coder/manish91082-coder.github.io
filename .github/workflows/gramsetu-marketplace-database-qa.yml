@@ -187,7 +187,7 @@ jobs:
           node gramsetu/marketplace/e2e/city-commercial-app-restore.cjs
           node gramsetu/marketplace/e2e/city-commercial-finance-restore.cjs
           node gramsetu/marketplace/e2e/city-commercial-bag-app-restore.cjs
-          node --test gramsetu/marketplace/city-commercial-finance.test.mjs gramsetu/marketplace/city-commercial-home-returns.test.mjs gramsetu/marketplace/city-commercial-ops-health.test.mjs
+          node --test gramsetu/marketplace/city-commercial-finance.test.mjs gramsetu/marketplace/city-commercial-home-returns.test.mjs gramsetu/marketplace/city-commercial-ops-health.test.mjs gramsetu/marketplace/city-commercial-customer-receipts.test.mjs gramsetu/marketplace/city-commercial-fiscal-qa.test.mjs gramsetu/marketplace/city-commercial-external-fiscal.test.mjs
           node gramsetu/marketplace/e2e/city-commercial-home-support-app-restore.cjs
           node gramsetu/marketplace/e2e/city-commercial-disclosure-app-restore.cjs
           node gramsetu/marketplace/e2e/city-commercial-layout-restore.cjs
