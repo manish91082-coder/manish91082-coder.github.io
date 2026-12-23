@@ -4,8 +4,10 @@ test("City catalogue read recovery is explicit, bounded and does not expose prov
   test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL),"Loopback fixture only");
   const item={handoff_id:"00000000-0000-4000-8000-000000000341",sku_code:"QA-PACK",product_name:"परीक्षण पैक",
     division:"village-origin",pickup_site:"शहर परीक्षण केंद्र",net_quantity:200,quantity_unit:"g",unit_price:40,variants:[]};
-  const calls=[]; const warnings=[]; let phase="transport";
-  page.on("console",message=>{if(message.type()==="warning"&&message.text().startsWith("GramSetu City catalogue read failed"))warnings.push(message.args()[1].jsonValue());});
+  const calls=[]; const warnings=[]; const visibleDiagnostics=[]; let phase="transport";
+  page.on("console",message=>{if(message.type()==="warning"&&message.text().startsWith("GramSetu City catalogue read failed")){
+    warnings.push(message.args()[1].jsonValue()); visibleDiagnostics.push(message.args()[0].jsonValue());
+  }});
   await page.route("**/__franchise_pickup_fixture__/*",async route=>{
     const method=new URL(route.request().url()).pathname.split("/").pop();
     calls.push(method);
@@ -36,7 +38,10 @@ test("City catalogue read recovery is explicit, bounded and does not expose prov
   const data=await Promise.all(warnings);
   expect(data[initialWarnings-1]).toEqual({stage:"rpc",code:"UNKNOWN",status:503,attempt:1});
   expect(data[initialWarnings]).toEqual({stage:"response",code:"UNKNOWN",status:null,attempt:2});
-  expect(JSON.stringify(data)).not.toMatch(/PRIVATE_PROVIDER_DETAIL|FAKESECRET/);
+  const visible=await Promise.all(visibleDiagnostics);
+  expect(visible[initialWarnings-1]).toBe('GramSetu City catalogue read failed {"stage":"rpc","code":"UNKNOWN","status":503,"attempt":1}');
+  expect(visible[initialWarnings]).toBe('GramSetu City catalogue read failed {"stage":"response","code":"UNKNOWN","status":null,"attempt":2}');
+  expect(JSON.stringify([data,visible])).not.toMatch(/PRIVATE_PROVIDER_DETAIL|FAKESECRET/);
   expect(await page.evaluate(()=>sessionStorage.getItem("gramsetu.p0.test-bag"))).toBeNull();
 });
 

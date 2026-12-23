@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { mkdtemp, mkdir, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,6 +18,14 @@ const operationalBranch = "gramsetu-city-operational-mvp-20261223";
 const operationalEndpoint = "ep-odd-darkness-bihiu2ot";
 const operationalMode = process.env.GRAMSETU_CITY_OPERATIONAL_MVP === "true";
 const operationalPublicCandidate = process.env.GRAMSETU_CITY_OPERATIONAL_PUBLIC_CANDIDATE === "true";
+// Only the new isolated operational modes receive a pinned same-origin SDK.
+const localSdk = operationalMode || operationalPublicCandidate;
+const sdkPath = "scripts/vendor-neon-browser";
+const sdkFiles = new Map([
+  ["neon-browser-sdk-0.10.3.mjs","ad1e4fcf83c310b981c0125292b0dd15b0fa2b5014fcf20ceec3df06f5141034"],
+  ["neon-browser-sdk-NOTICES.txt","668f474ae661d6474a4b127b72f255e7aba43fa5d19984c1e373bccd4a17da3c"],
+  ["package-lock.json","b673f34d424df0f0ca6c0a38ead71b51d68defb4b4f21d2d1e83a72e64e90224"]
+]);
 const marketplaceAssets = [
   "index.html", "styles.css", "experience.css", "icon.svg", "manifest.webmanifest",
   "catalogue-v0.5.json", "mp-administrative-master-v1.json",
@@ -150,7 +159,7 @@ function backendConfig(env, sourceSha) {
       auth.slice(1).some((part, index) => part !== api[index + 1])) {
     throw new Error("Expected matching isolated City Tester Auth and Data API endpoints.");
   }
-  const metadata = {sourceSha, origin, ...(managedPilot && {enrolment:"managed"}), ...(operationalMode && {operationalMvp:true}), ...(operationalPublicCandidate && {operationalPublicCandidate:true})};
+  const metadata = {sourceSha, origin, ...(managedPilot && {enrolment:"managed"}), ...(operationalMode && {operationalMvp:true}), ...(operationalPublicCandidate && {operationalPublicCandidate:true}), ...(localSdk && {sdkVersion:"0.10.3",sdkSource:"same-origin"})};
   return {
     metadata,
     declarations: {
@@ -168,7 +177,7 @@ function transform(name, source, declarations) {
     const {authUrl, dataApiUrl} = declarations.HOSTED_P0_CONFIG;
     const policy = [
       "default-src 'none'", "base-uri 'none'", "object-src 'none'", "form-action 'self'",
-      "script-src 'self' https://esm.sh", `connect-src 'self' https://esm.sh ${new URL(authUrl).origin} ${new URL(dataApiUrl).origin}`,
+      `script-src 'self'${localSdk?"":" https://esm.sh"}`, `connect-src 'self'${localSdk?"":" https://esm.sh"} ${new URL(authUrl).origin} ${new URL(dataApiUrl).origin}`,
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com", "font-src 'self' https://fonts.gstatic.com",
       "img-src 'self' data:", "frame-src 'self'", "manifest-src 'self'"
     ].join("; ");
@@ -191,6 +200,8 @@ function transform(name, source, declarations) {
     if (!deployedFiles.has(path)) throw new Error(`Unexpected local City Tester dependency: ${path}.`);
   }
   if (name !== "backend.js") return sanitized;
+  if (localSdk) sanitized = replaceOnce(sanitized, /^const SDK_URL = "https:\/\/esm\.sh\/@neon\/neon-js@0\.10\.3";$/m,
+    'const SDK_URL = "./neon-browser-sdk-0.10.3.mjs";', "same-origin pinned SDK");
   if (operationalPublicCandidate) {
     // Public candidate must not ship the internal QA RPC client allowlist.
     // This is defense in depth, not a substitute for server-side grants.
@@ -229,6 +240,14 @@ try {
   for (const name of marketplaceAssets) {
     const source = runGit(root, "show", `${sourceSha}:${marketplace}/${name}`);
     await writeFile(join(target, deployedAssets[name] ?? name), transform(name, source, config.declarations), {flag: "wx"});
+  }
+  if (localSdk) {
+    for (const [file,expected] of sdkFiles) {
+      const bytes = execFileSync("git", ["show", `${sourceSha}:${sdkPath}/${file}`], {cwd:root});
+      if (createHash("sha256").update(bytes).digest("hex") !== expected) throw new Error("Pinned Neon SDK integrity mismatch: "+file);
+      // The reproducibility lock is verified but never deployed as app content.
+      if (file !== "package-lock.json") await writeFile(join(target,file),bytes,{flag:"wx"});
+    }
   }
   await mkdir(join(target, "city-sample-images"));
   for (const name of citySampleImages) {

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { execFileSync, spawnSync } from "node:child_process";
 import { appendFile, copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -38,6 +39,10 @@ try {
     await copyFile(join(repo, marketplace, entry.name), join(fixtureMarket, entry.name));
   }
   await copyFile(join(repo, script), join(fixture, script));
+  const vendorPath="scripts/vendor-neon-browser";
+  await mkdir(join(fixture,vendorPath));
+  for(const name of ["neon-browser-sdk-0.10.3.mjs","neon-browser-sdk-NOTICES.txt","package-lock.json"])
+    await copyFile(join(repo,vendorPath,name),join(fixture,vendorPath,name));
   await writeFile(join(fixture, "INTERNAL.md"), "Internal test sentinel.");
   await mkdir(join(fixtureMarket, "product-images"));
   await writeFile(join(fixtureMarket, "product-images", "excluded.webp"), "Image test sentinel.");
@@ -94,6 +99,7 @@ try {
   const origin = `https://${serverHost}`;
   const read = name => readFile(join(outfile, name), "utf8");
   assert.deepEqual(JSON.parse(await read("city-tester-build.json")), {sourceSha: env.VERCEL_GIT_COMMIT_SHA, origin});
+  assert.match(await read("backend.js"),/const SDK_URL = "https:\/\/esm\.sh\/@neon\/neon-js@0\.10\.3";/);
   const backend = await read("backend.js");
   assert.ok(backend.includes(`const CITY_TESTER_BUILD = ${JSON.stringify({sourceSha: env.VERCEL_GIT_COMMIT_SHA, origin})};`));
   assert.ok(backend.includes("const HOSTED_GAON_CONFIG = null;"));
@@ -138,11 +144,20 @@ try {
   const operational=build({GRAMSETU_CITY_OPERATIONAL_MVP:"true",GRAMSETU_CITY_OPERATIONAL_MVP_SHA:env.VERCEL_GIT_COMMIT_SHA,
     VERCEL_GIT_COMMIT_REF:operationalBranch});
   assert.equal(operational.status,0,operational.stderr);
-  assert.deepEqual(JSON.parse(await read("city-tester-build.json")),{sourceSha:env.VERCEL_GIT_COMMIT_SHA,origin,enrolment:"managed",operationalMvp:true});
+  assert.deepEqual(JSON.parse(await read("city-tester-build.json")),{sourceSha:env.VERCEL_GIT_COMMIT_SHA,origin,enrolment:"managed",operationalMvp:true,sdkVersion:"0.10.3",sdkSource:"same-origin"});
   const operationalFiles=await readdir(outfile);
   for(const name of ["city-mvp-transport.js","p0-intake-queue.js","listing-queue-fixture.js","city-variant-fixture.js","city-variant-evidence-fixture.js","city-inbound-fixture.js"])assert.ok(operationalFiles.includes(name),name);
   assert.ok(!operationalFiles.includes("fixture-api.js")&&!operationalFiles.includes("city-pos-fixture.js"));
   const operationalBackend=await read("backend.js");
+  const verifyLocalSdk=async()=>{
+    assert.match(await read("backend.js"),/const SDK_URL = "\.\/neon-browser-sdk-0\.10\.3\.mjs";/);
+    assert.doesNotMatch(await read("index.html"),/https:\/\/esm\.sh/);
+    const hash=async file=>createHash("sha256").update(await readFile(join(outfile,file))).digest("hex");
+    assert.equal(await hash("neon-browser-sdk-0.10.3.mjs"),"ad1e4fcf83c310b981c0125292b0dd15b0fa2b5014fcf20ceec3df06f5141034");
+    assert.equal(await hash("neon-browser-sdk-NOTICES.txt"),"668f474ae661d6474a4b127b72f255e7aba43fa5d19984c1e373bccd4a17da3c");
+    assert(!((await readdir(outfile)).includes("package-lock.json")));
+  };
+  await verifyLocalSdk();
   assert.match(operationalBackend,/ep-odd-darkness-bihiu2ot\.neonauth/);
   assert.match(operationalBackend,/ep-odd-darkness-bihiu2ot\.apirest/);
   assert.doesNotMatch(operationalBackend,/ep-fragrant-pond|ep-orange-bonus|ep-plain-forest/);
@@ -164,15 +179,24 @@ try {
   const candidate=build(approvedPublic);
   assert.equal(candidate.status,0,candidate.stderr);
   assert.deepEqual(JSON.parse(await read("city-tester-build.json")),{
-    sourceSha:env.VERCEL_GIT_COMMIT_SHA,origin,enrolment:"managed",operationalPublicCandidate:true
+    sourceSha:env.VERCEL_GIT_COMMIT_SHA,origin,enrolment:"managed",operationalPublicCandidate:true,sdkVersion:"0.10.3",sdkSource:"same-origin"
   });
-  assert.deepEqual((await readdir(outfile)).sort(),files);
+  assert.deepEqual((await readdir(outfile)).sort(),[...files,"neon-browser-sdk-0.10.3.mjs","neon-browser-sdk-NOTICES.txt"].sort());
+  await verifyLocalSdk();
   const candidateBackend=await read("backend.js");
   assert.match(candidateBackend,/ep-odd-darkness-bihiu2ot\.neonauth/);
   assert.match(candidateBackend,/ep-odd-darkness-bihiu2ot\.apirest/);
   assert.match(candidateBackend,/const cityOperationalRpc = new Set\(\);/);
   assert.doesNotMatch(candidateBackend,/ep-fragrant-pond|ep-orange-bonus|ep-plain-forest|list_franchise_p0_intake_queue|inspect_city_p0_test_inventory|publish_city_p0_test_variant/);
   assert.doesNotMatch(await read("experience.js"),/from "\.\/(?:city-mvp-transport|city-inbound-fixture|city-pos-fixture)\.js"/);
+  await rm(join(fixture, ".gramsetu-city-tester"), {recursive:true,force:true});
+  await appendFile(join(fixture,vendorPath,"neon-browser-sdk-0.10.3.mjs"),"\n// tampered vendor regression\n");
+  git("add",vendorPath);
+  git("-c","user.name=City Tester QA","-c","user.email=city-tester@example.invalid","commit","--quiet","-m","Tampered vendor regression");
+  env.VERCEL_GIT_COMMIT_SHA=git("rev-parse","HEAD").trim();
+  const tampered=build({...approvedPublic,GRAMSETU_CITY_OPERATIONAL_PUBLIC_CANDIDATE_SHA:env.VERCEL_GIT_COMMIT_SHA});
+  assert.equal(tampered.status,1);
+  assert.match(tampered.stderr,/Pinned Neon SDK integrity mismatch/);
   console.log("PASS exact isolated public candidate: distinct SHA and mode, same child, managed signup, no protected operational workqueue or POS modules");
   console.log("PASS exact isolated City operational QA package, explicit source SHA, protected-only synthetic mode, no fixture transport or private POS server functions, CSP and sample asset allowlist");
   console.log("PASS City Tester package: exact Git SHA/branch/project/origin, three allowlisted synthetic illustrations, no fixtures or other image assets, isolated CSP, clean immutable source");

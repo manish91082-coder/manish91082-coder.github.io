@@ -19,7 +19,7 @@ const project="prj_ZVmZKHnX6QPj1g39qA25X4LuExZ9";
 const placeholder="https://gramsetu-marketplace-preview-000000000-manish91082-1603.vercel.app";
 const endpoint="ep-odd-darkness-bihiu2ot",region="c-5.ap-southeast-1.aws.neon.tech",db="gramsetu_stock_test_72fa50c13be8";
 const authUrl=`https://${endpoint}.neonauth.${region}/${db}/auth`,dataApiUrl=`https://${endpoint}.apirest.${region}/${db}/rest/v1`;
-const metadata={sourceSha,origin:placeholder,enrolment:"managed",...(publicCandidate?{operationalPublicCandidate:true}:{operationalMvp:true})};
+const metadata={sourceSha,origin:placeholder,enrolment:"managed",...(publicCandidate?{operationalPublicCandidate:true}:{operationalMvp:true}),sdkVersion:"0.10.3",sdkSource:"same-origin"};
 const packageDir=join(root,".gramsetu-city-tester");
 await mkdir(out,{recursive:false});
 const allow=[
@@ -27,7 +27,8 @@ const allow=[
  "city-sample-images/clay-decor.webp","city-sample-images/village-tote.webp","city-sample-images/woven-pack.webp","city-tester-build.json",
  "city-variant-evidence-fixture.js","city-variant-fixture.js","experience.css","experience.js","icon.svg","index.html",
  "listing-queue-fixture.js","local-hindi-speech.js","manifest.webmanifest","mp-administrative-master-v1.json","p0-city-catalogue.js",
- "p0-intake-queue.js","p0-pickup-transport.js","p0-role-intake.js","p0-test-documents.js","pickup-window-review.js","registrations.js","styles.css"
+ "p0-intake-queue.js","p0-pickup-transport.js","p0-role-intake.js","p0-test-documents.js","pickup-window-review.js","registrations.js","styles.css",
+ "neon-browser-sdk-0.10.3.mjs","neon-browser-sdk-NOTICES.txt"
 ].filter(name=>!publicCandidate||!["city-inbound-fixture.js","city-mvp-transport.js","city-variant-evidence-fixture.js","city-variant-fixture.js","listing-queue-fixture.js","p0-intake-queue.js"].includes(name)).map(name=>"gramsetu/marketplace/"+name).sort();
 const hash=(b,algorithm="sha256")=>createHash(algorithm).update(b).digest("hex");
 async function files(dir,prefix=""){
@@ -55,6 +56,10 @@ assert(backend.includes(`const HOSTED_P0_CONFIG = ${JSON.stringify({authUrl,data
 assert(backend.includes("const HOSTED_GAON_CONFIG = null;")&&backend.includes("const AUTH_URL = null;")&&backend.includes("const DATA_API_URL = null;"));
 assert.doesNotMatch(backend,/ep-fragrant-pond|ep-orange-bonus|ep-plain-forest/);
 assert.equal(backend.split(placeholder).length-1,2);
+assert(backend.includes('const SDK_URL = "./neon-browser-sdk-0.10.3.mjs";'));
+assert.equal(hash(await readFile(join(market,"neon-browser-sdk-0.10.3.mjs"))),"ad1e4fcf83c310b981c0125292b0dd15b0fa2b5014fcf20ceec3df06f5141034");
+assert.equal(hash(await readFile(join(market,"neon-browser-sdk-NOTICES.txt"))),"668f474ae661d6474a4b127b72f255e7aba43fa5d19984c1e373bccd4a17da3c");
+assert.doesNotMatch(await readFile(join(market,"index.html"),"utf8"),/https:\/\/esm\.sh/);
 if(publicCandidate){
  assert.match(backend,/const cityOperationalRpc = new Set\(\);/);
  assert.doesNotMatch(backend,/list_franchise_p0_intake_queue|inspect_city_p0_test_inventory|publish_city_p0_test_variant/);

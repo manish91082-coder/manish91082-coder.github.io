@@ -332,7 +332,8 @@ export async function renderP0CityCatalogue(path) {
         error.status <= 599 ? error.status : null;
       // A stable stage, bounded status and known error code only. Never log
       // arbitrary provider messages, request payload, token or user identity.
-      console.warn("GramSetu City catalogue read failed", {stage,code,status:safeStatus,attempt:attempts});
+      const diagnostic = {stage,code,status:safeStatus,attempt:attempts};
+      console.warn("GramSetu City catalogue read failed " + JSON.stringify(diagnostic), diagnostic);
       status.textContent = attempts < 3 ? "परीक्षण नमूने नहीं खुले। फिर कोशिश कर सकते हैं।" :
         "परीक्षण नमूने नहीं खुले। कुछ देर बाद पेज फिर खोलें।";
       retry.hidden = attempts >= 3;
