@@ -13,6 +13,8 @@ on:
       - "gramsetu/marketplace/mp-administrative-master-v1.json"
       - "gramsetu/marketplace/e2e/package.json"
       - "gramsetu/marketplace/e2e/registration-restore.cjs"
+      - "gramsetu/marketplace/e2e/city-pos-restore.cjs"
+      - "gramsetu/marketplace/city-pos-fixture.js"
       - "gramsetu/marketplace/e2e/pickup-operations-restore.cjs"
       - "gramsetu/marketplace/e2e/pickup-finance-restore.cjs"
       - "gramsetu/marketplace/franchise-orders-fixture.js"
@@ -22,6 +24,14 @@ on:
       - "gramsetu/marketplace/pickup-operations-fixture.js"
       - "gramsetu/marketplace/fixture-api.js"
       - "scripts/test_gramsetu_stock_reservations.py"
+      - "scripts/test_gramsetu_city_pos_browser.py"
+      - "gramsetu/marketplace/e2e/franchise-p0-restore.cjs"
+      - "gramsetu/marketplace/p0-role-intake.js"
+      - "gramsetu/marketplace/p0-intake-queue.js"
+      - "scripts/gramsetu_city_p0_site_test.py"
+      - "scripts/gramsetu_city_p0_draft_site_http_test.py"
+      - "gramsetu/marketplace/e2e/city-p0-draft-site-restore.cjs"
+      - "gramsetu/marketplace/listing-queue-fixture.js"
       - "scripts/gramsetu_p0_schema.py"
       - "scripts/check_gramsetu_requirements.py"
       - "scripts/check_gramsetu_release_packet.py"
@@ -133,6 +143,7 @@ jobs:
           python scripts/test_gramsetu_stock_reservations.py --socket-dir "$source_socket" --port 5432 \
             --p0-schema-replay
           python scripts/test_gramsetu_stock_reservations.py --socket-dir "$source_socket" --port 5432 --database-name "$database"
+          python scripts/test_gramsetu_city_pos_browser.py --socket-dir "$source_socket" --port 5432 --database-name "$database"
 
           phase2_database="gramsetu_phase2_test_$(python -c 'from uuid import uuid4; print(uuid4().hex[:12])')"
           docker exec "$source_container" createdb -h /socket -U gramsetu_test "$phase2_database"

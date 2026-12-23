@@ -21,6 +21,8 @@ from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 from uuid import UUID, uuid4
 
+from gramsetu_city_p0_draft_site_http_test import exercise_city_p0_draft_site_browser
+
 import psycopg
 
 from gramsetu_p0_schema import check_p0_checkout_schema
@@ -3413,6 +3415,47 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
     assert reviewed_roles == set(applicants)
     if frontend:
         browser_pass("admin",reviewerToken=reviewer_token,intake=seller_document["intake_id"])
+
+    # Independent synthetic seller activation from actual browser entry points.
+    ops_actor = uuid4()
+    db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s)',(ops_actor,))
+    db.execute("INSERT INTO marketplace.platform_roles(user_id,platform_role) VALUES (%s,'OPERATIONS_ADMIN')",(ops_actor,))
+    ops_token = access_token(ops_actor,secret)
+    intake_id = seller_document["intake_id"]
+    review_rpc = "review_city_p0_test_seller"
+    seller_approval = {"p_intake_id":intake_id,"p_request_id":str(uuid4()),"p_action":"APPROVE","p_confirmed":True}
+    admit_rpc = "admit_city_p0_test_seller"
+    admission = {"p_intake_id":intake_id,"p_request_id":str(uuid4()),"p_confirmed":True}
+    assert rpc(admit_rpc,admission,other_token,expected_status=403)["message"] == "city_seller_admission_operations_required"
+    assert rpc(review_rpc,seller_approval,ops_token,expected_status=403)["message"] == "city_seller_admission_verifier_required"
+    assert rpc(admit_rpc,admission,ops_token,expected_status=500)["message"] == "city_seller_admission_review_required"
+    if frontend:
+        # The reviewer has both role flags, but cannot grant the admission after own review.
+        reviewer_actor, = db.execute("""SELECT actor_user_id FROM marketplace.registration_review_events
+          WHERE registration_intake_id=%s AND event_type='STARTED_REVIEW'""",(intake_id,)).fetchone()
+        browser_pass("seller-admission",reviewerToken=reviewer_token,reviewerId=str(reviewer_actor),
+          operationsToken=ops_token,operationsId=str(ops_actor),intake=intake_id,
+          sellerApplicant={"id":str(applicants["SELLER"]),"token":application_tokens["SELLER"]},
+          otherToken=other_token,otherId=str(other))
+    else:
+        rpc("start_franchise_p0_intake_review",{"p_intake_id":intake_id,"p_request_id":str(uuid4())},reviewer_token)
+        assert rpc(review_rpc,dict(seller_approval,p_confirmed=False),reviewer_token,expected_status=400)["message"] == "city_seller_review_confirmation_required"
+        rpc(review_rpc,seller_approval,reviewer_token)
+        assert rpc(admit_rpc,admission,reviewer_token,expected_status=403)["message"] == "city_seller_admission_independent_review_required"
+        first = rpc(admit_rpc,admission,ops_token)
+        assert rpc(admit_rpc,admission,ops_token) == dict(first,replayed=True)
+        assert rpc("read_my_city_p0_seller_admission",{},other_token) is None
+        assert rpc("read_my_city_p0_seller_admission",{},application_tokens["SELLER"])["seller_status"] == "VERIFIED"
+        rpc(review_rpc,dict(seller_approval,p_request_id=str(uuid4()),p_action="REJECT"),reviewer_token)
+    suspended = rpc("read_my_city_p0_seller_admission",{},application_tokens["SELLER"])
+    assert suspended["seller_status"] == suspended["organisation_status"] == suspended["membership_status"] == "SUSPENDED"
+    assert suspended["intake_status"] == "REJECTED" and suspended["synthetic_only"]
+    assert rpc("read_my_city_p0_seller_admission",{},other_token) is None
+    assert db.execute("SELECT count(*) FROM marketplace.city_p0_seller_admissions WHERE intake_id=%s",(intake_id,)).fetchone() == (1,)
+    assert db.execute("SELECT count(*) FROM marketplace.seller_listings WHERE organisation_id=%s",(suspended["organisation_id"],)).fetchone() == (0,)
+    assert db.execute("SELECT count(*) FROM marketplace.inventory_lots WHERE organisation_id=%s",(suspended["organisation_id"],)).fetchone() == (0,)
+    print("PASS: City reviewer, separate operations admission and suspended seller card share the real synthetic DB")
+    exercise_city_p0_draft_site_browser(db,rpc,secret,http_port,frontend,access_token)
 
     exercise_franchise_p0_offer_review(db,rpc,handoff,slots[0],other_token,buyer_token)
     exercise_p0_offer_funding(db,rpc,secret,handoff,slots[0],seller_token,other_token,

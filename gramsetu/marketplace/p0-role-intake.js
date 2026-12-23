@@ -51,12 +51,13 @@ export async function renderP0RoleIntake(path, target = document.querySelector("
   panel.setAttribute("data-p0-role-intake",role);
   panel.innerHTML = '<h3></h3><p role="status"></p>' +
     '<form data-p0-application hidden><label><input name="confirmed" type="checkbox" required> मैं काल्पनिक आवेदन जमा करने की पुष्टि करता/करती हूँ।</label>' +
-    '<button class="gs-action" type="submit">परीक्षण आवेदन जमा करें</button></form><div data-p0-role-documents></div>' +
+    '<button class="gs-action" type="submit">परीक्षण आवेदन जमा करें</button></form><p data-p0-admission-status hidden></p><div data-p0-role-documents></div>' +
     '<form data-p0-agreement hidden><p></p><label><input type="checkbox" required> मैं परीक्षण समझौते की शर्तें स्वीकार करता/करती हूँ।</label>' +
     '<button class="gs-action" type="submit">परीक्षण समझौता स्वीकार करें</button></form>';
   panel.querySelector("h3").textContent = titles[role];
   const status = panel.querySelector("[role=status]");
   const docs = panel.querySelector("[data-p0-role-documents]");
+  const admissionStatus = panel.querySelector("[data-p0-admission-status]");
   const apply = panel.querySelector("[data-p0-application]");
   const agreement = panel.querySelector("[data-p0-agreement]");
   const login = document.createElement("a");
@@ -84,10 +85,12 @@ export async function renderP0RoleIntake(path, target = document.querySelector("
   }
   target.append(panel);
 
-  function show(data) {
+  function show(data, admission = null) {
     apply.hidden = Boolean(data) || !path.startsWith("/apply/");
     agreement.hidden = true;
     docs.replaceChildren();
+    admissionStatus.hidden = true;
+    admissionStatus.textContent = "";
     if (!data) {
       status.textContent = "इस खाते से परीक्षण आवेदन दर्ज नहीं है।";
       return;
@@ -96,13 +99,28 @@ export async function renderP0RoleIntake(path, target = document.querySelector("
         !Number.isFinite(Date.parse(data.submitted_at))) throw new Error("Invalid applicant scope");
     intakeId = data.intake_id;
     const base = {synthetic:true,ownerId:userId,role,id:intakeId,issuedAt:data.submitted_at,version:data.version};
+    let issued = false;
+    if (!hosted && role === "SELLER" && ["APPROVED_IN_PRINCIPLE","REJECTED","WITHDRAWN"].includes(data.status)) {
+      admissionStatus.hidden = false;
+      if (admission !== null && (
+          admission.synthetic_only !== true || admission.intake_id !== intakeId ||
+          !uuid.test(admission.organisation_id) || admission.intake_status !== data.status ||
+          !Number.isFinite(Date.parse(admission.admitted_at)))) throw new Error("Invalid admission");
+      issued = Boolean(admission && data.status==="APPROVED_IN_PRINCIPLE" &&
+        admission.organisation_status==="VERIFIED" && admission.seller_status==="VERIFIED" &&
+        admission.membership_status==="ACTIVE" && data.agreement_accepted_at);
+      admissionStatus.textContent = issued ? "परीक्षण विक्रेता भूमिका स्वीकृत। वास्तविक बिक्री या वैध प्राधिकरण नहीं।" :
+        ["REJECTED","WITHDRAWN"].includes(data.status) ? "परीक्षण विक्रेता भूमिका निलंबित / उपलब्ध नहीं।" :
+        "प्रारंभिक समीक्षा पूरी। अलग संचालन अधिकारी की मंज़ूरी बाकी।";
+    }
     const records = role === "SELLER" ? [
-      {...base,kind:"REGISTRATION_CARD",status:"DRAFT"},
+      {...base,kind:"REGISTRATION_CARD",status:issued ? "ISSUED" : "DRAFT",
+        issuedAt:issued ? admission.admitted_at : base.issuedAt},
       {...base,id:intakeId+"-agreement",kind:"SELLER_AGREEMENT",version:sellerTerms.version,
         status:data.agreement_accepted_at ? "ACCEPTED" : "DRAFT",acceptedAt:data.agreement_accepted_at,text:sellerTerms.text}
     ] : [{...base,kind:"APPLICATION_ACKNOWLEDGMENT",status:data.status}];
     mountP0TestDocuments(docs,{viewer:{id:userId,role},records});
-    agreement.hidden = role !== "SELLER" || Boolean(data.agreement_accepted_at);
+    agreement.hidden = role !== "SELLER" || Boolean(data.agreement_accepted_at) || ["REJECTED","WITHDRAWN"].includes(data.status);
     status.textContent = "परीक्षण आवेदन का रिकॉर्ड उपलब्ध है।";
   }
 
@@ -114,15 +132,32 @@ export async function renderP0RoleIntake(path, target = document.querySelector("
     busy = true;
     apply.inert = agreement.inert = true;
     try {
-      if (checkSession && hosted && await transport.getUserId() !== owner) {
+      if (checkSession && await transport.getUserId() !== owner) {
         if (isCurrent()) await restoreSession();
         return;
       }
       if (!isCurrent()) return;
       const data = await operation();
-      if (isCurrent()) show(data);
+      if (!isCurrent()) return;
+      // The new role admission is an isolated disposable contract: hosted P0
+      // retains its existing draft-card behaviour until separately deployed.
+      const admission = !hosted && role==="SELLER" && data &&
+        ["APPROVED_IN_PRINCIPLE","REJECTED","WITHDRAWN"].includes(data.status)
+        ? await transport.callRpc("read_my_city_p0_seller_admission",{}) : null;
+      if (!isCurrent()) return;
+      if (await transport.getUserId() !== owner) {
+        if (isCurrent()) await restoreSession();
+        return;
+      }
+      if (isCurrent()) show(data,admission);
     }
-    catch { if (isCurrent()) status.textContent = "परीक्षण रिकॉर्ड नहीं खुला। खाता जाँचकर फिर कोशिश करें।"; }
+    catch { if (isCurrent()) {
+      docs.replaceChildren();
+      admissionStatus.hidden = true;
+      admissionStatus.textContent = "";
+      apply.hidden = agreement.hidden = true;
+      status.textContent = "परीक्षण रिकॉर्ड नहीं खुला। खाता जाँचकर फिर कोशिश करें।";
+    } }
     finally {
       if (isCurrent()) {
         apply.inert = agreement.inert = false;
@@ -155,6 +190,8 @@ export async function renderP0RoleIntake(path, target = document.querySelector("
     apply.reset();
     agreement.reset();
     docs.replaceChildren();
+    admissionStatus.hidden = true;
+    admissionStatus.textContent = "";
     status.textContent = "परीक्षण खाते की जाँच जारी है…";
     try {
       const id = await transport.getUserId();

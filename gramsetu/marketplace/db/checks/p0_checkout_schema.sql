@@ -23,7 +23,10 @@ WITH required_rpc(signature, anonymous_allowed) AS (
     ('submit_my_franchise_p0_intake(text,uuid,boolean)', false),
     ('accept_my_franchise_p0_seller_agreement(uuid,text,boolean)', false),
     ('list_franchise_p0_intake_queue()', false),
-    ('start_franchise_p0_intake_review(uuid,uuid)', false)
+    ('start_franchise_p0_intake_review(uuid,uuid)', false),
+    ('read_my_city_p0_seller_admission()', false),
+    ('admit_city_p0_test_seller(uuid,uuid,boolean)', false),
+    ('review_city_p0_test_seller(uuid,uuid,text,boolean)', false)
 ),
 application_roles AS (
   SELECT to_regrole('anonymous') AS anonymous, to_regrole('authenticated') AS authenticated
@@ -49,7 +52,8 @@ rpc_checks AS (
 required_table(name) AS (
   VALUES ('franchise_p0_catalogue'), ('franchise_p0_buyer_terms'),
     ('franchise_p0_orders'), ('franchise_p0_order_decisions'),
-    ('franchise_p0_intake_documents'), ('franchise_p0_seller_agreements')
+    ('franchise_p0_intake_documents'), ('franchise_p0_seller_agreements'),
+    ('city_p0_seller_admissions')
 ),
 table_checks AS (
   SELECT 'table' AS kind, t.name AS object_name,
@@ -87,12 +91,15 @@ payment_check AS (
     CASE
       WHEN t.oid IS NULL THEN 'MISSING'
       WHEN t.tgenabled NOT IN ('O','A') THEN 'DISABLED_FOR_CLIENT_WRITES'
-      WHEN t.tgfoid IS DISTINCT FROM to_regprocedure('marketplace.require_franchise_p0_approval_on_payment()')::oid
+      WHEN t.tgfoid IS DISTINCT FROM to_regprocedure(expected.function_name)::oid
         THEN 'UNEXPECTED_TRIGGER_FUNCTION'
       ELSE 'OK'
     END AS status
-  FROM (VALUES ('franchise_p0_approval_before_payment')) AS expected(name)
-  LEFT JOIN pg_trigger t ON t.tgrelid=to_regclass('marketplace.payments') AND t.tgname=expected.name
+  FROM (VALUES ('franchise_p0_approval_before_payment','marketplace.payments','marketplace.require_franchise_p0_approval_on_payment()'),
+    ('suspend_rejected_city_p0_test_seller','marketplace.registration_intakes','marketplace.suspend_rejected_city_p0_test_seller()'),
+    ('city_p0_seller_admissions_append_only','marketplace.city_p0_seller_admissions','marketplace.reject_sandbox_journal_rewrite()'))
+    AS expected(name,table_name,function_name)
+  LEFT JOIN pg_trigger t ON t.tgrelid=to_regclass(expected.table_name) AND t.tgname=expected.name
 )
 SELECT * FROM rpc_checks
 UNION ALL SELECT * FROM table_checks

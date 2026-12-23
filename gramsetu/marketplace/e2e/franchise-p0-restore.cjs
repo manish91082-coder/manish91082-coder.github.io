@@ -23,7 +23,7 @@ async function open(context,view,token,allowed,actorId = fixture.buyerId) {
     const prefix = base.pathname + "__franchise_pickup_fixture__/";
     if (!url.pathname.startsWith(prefix)) return route.continue();
     const name = url.pathname.slice(prefix.length);
-    if (name === "session") return route.fulfill({json:{user_id:actorId,role:"synthetic"}});
+    if (name === "session") return route.fulfill({json:{user_id:typeof actorId === "function" ? actorId() : actorId,role:"synthetic"}});
     assert.ok(allowed.includes(name),name);
     const payload = route.request().postDataJSON();
     if (payload.p_order_id) assert.equal(payload.p_order_id,fixture.order);
@@ -638,6 +638,69 @@ async function run(context) {
     console.log("PASS: P0 Chromium opens the synthetic reviewer queue and restores the review after reload");
     return;
   }
+  if (fixture.phase === "seller-admission") {
+    const reviewerAllowed = ["list_franchise_p0_intake_queue","start_franchise_p0_intake_review","review_city_p0_test_seller"];
+    const opsAllowed = ["list_franchise_p0_intake_queue","admit_city_p0_test_seller"];
+    const sellerAllowed = ["read_my_franchise_p0_intake","read_my_city_p0_seller_admission",
+      "list_franchise_sandbox_return_work","list_franchise_p0_seller_queue"];
+    const reviewer = await open(context,"ops/verification",fixture.reviewerToken,reviewerAllowed,fixture.reviewerId);
+    const record = page => page.locator("[data-p0-intake-queue] li").filter({hasText:fixture.intake});
+    await expect(record(reviewer)).toContainText("समीक्षा जारी");
+    await expect(record(reviewer).getByRole("button",{name:"परीक्षण विक्रेता भूमिका मंज़ूर करें"})).toHaveCount(0);
+    const approve = record(reviewer).getByRole("button",{name:"प्रारंभिक परीक्षण समीक्षा मंज़ूर करें"});
+    await expect(approve).toBeVisible();
+    await approve.click();
+    await expect(approve).toBeVisible();
+    await record(reviewer).getByLabel("मैंने इस काल्पनिक आवेदन की प्रारंभिक समीक्षा पूरी की है।").check();
+    await approve.press("Enter");
+    await expect(record(reviewer)).toContainText("अलग संचालन अधिकारी की मंज़ूरी बाकी");
+    await expect(record(reviewer).getByRole("button",{name:"परीक्षण विक्रेता भूमिका मंज़ूर करें"})).toHaveCount(0);
+    let actor = fixture.sellerApplicant;
+    const seller = await open(context,"seller/orders",()=>actor.token,sellerAllowed,()=>actor.id);
+    const own = seller.locator("[data-p0-role-intake]");
+    await expect(own.locator("[data-p0-admission-status]")).toContainText("अलग संचालन अधिकारी की मंज़ूरी बाकी");
+    await expect(own).not.toContainText("परीक्षण कार्ड जारी");
+    let opsToken = fixture.operationsToken;
+    const operations = await open(context,"ops/verification",()=>opsToken,opsAllowed,fixture.operationsId);
+    const admit = record(operations).getByRole("button",{name:"परीक्षण विक्रेता भूमिका मंज़ूर करें"});
+    await expect(admit).toBeVisible();
+    await expect(record(operations).getByRole("button",{name:"प्रारंभिक परीक्षण समीक्षा मंज़ूर करें"})).toHaveCount(0);
+    await admit.click();
+    await expect(admit).toBeVisible();
+    await record(operations).getByLabel("अलग Reviewer की समीक्षा और विक्रेता की परीक्षण शर्तें जाँची हैं।").check();
+    await admit.press("Enter");
+    await expect(record(operations)).toContainText("परीक्षण विक्रेता भूमिका स्वीकृत");
+    await operations.reload();
+    await expect(record(operations)).toContainText("परीक्षण विक्रेता भूमिका स्वीकृत");
+    await expect(admit).toHaveCount(0);
+    await seller.reload();
+    await expect(own.locator("[data-p0-admission-status]")).toContainText("परीक्षण विक्रेता भूमिका स्वीकृत");
+    await expect(own).toContainText("परीक्षण कार्ड जारी");
+    await expect(own).toContainText("परीक्षण / वैध प्राधिकरण नहीं");
+    // A signed-out/other token must never retrieve the admitted owner's documents.
+    actor = {id:fixture.otherId,token:fixture.otherToken};
+    await seller.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(own).toContainText("इस खाते से परीक्षण आवेदन दर्ज नहीं है।");
+    await expect(own.getByText(fixture.intake,{exact:true})).toHaveCount(0);
+    await expect(own.locator("[data-p0-admission-status]")).toBeHidden();
+    actor = fixture.sellerApplicant;
+    await seller.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(own).toContainText("परीक्षण कार्ड जारी");
+    opsToken = fixture.otherToken;
+    await operations.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(record(operations)).toHaveCount(0);
+    await expect(operations.locator("[data-p0-intake-queue] [role=status]")).toContainText("अनुमति जाँचें");
+    await reviewer.reload();
+    await expect(record(reviewer)).toContainText("परीक्षण विक्रेता भूमिका स्वीकृत");
+    await record(reviewer).getByLabel("मैं यह काल्पनिक आवेदन अस्वीकार करने और जारी भूमिका निलंबित करने की पुष्टि करता/करती हूँ।").check();
+    await record(reviewer).getByRole("button",{name:"परीक्षण आवेदन अस्वीकार करें"}).press("Enter");
+    await expect(record(reviewer)).toContainText("परीक्षण विक्रेता भूमिका निलंबित");
+    await seller.reload();
+    await expect(own.locator("[data-p0-admission-status]")).toContainText("निलंबित");
+    await expect(own).not.toContainText("परीक्षण कार्ड जारी");
+    console.log("PASS: restored Chromium applies independent seller review/admission, rejects unconfirmed actions, protects private card, and suspends after reviewer rejection");
+    return;
+  }
   if (fixture.phase === "checkout") {
     const buyer = await open(context,null,fixture.buyerToken,checkout);
     await buyer.waitForLoadState("networkidle");
@@ -810,7 +873,7 @@ async function main() {
   const executablePath = process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE;
   const browser = await chromium.launch(executablePath ? {executablePath} : {});
   try {
-    await run(await browser.newContext({serviceWorkers:"block",viewport:{width:390,height:844}}));
+    await run(await browser.newContext({serviceWorkers:"block",viewport:process.env.GRAMSETU_TEST_DESKTOP==="1" ? {width:1365,height:900} : {width:390,height:844}}));
   } finally {
     await browser.close();
   }

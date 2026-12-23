@@ -487,6 +487,90 @@ def exercise_city_pos_online_race(db, connect):
     print("PASS #27: POS-first/online-first last-unit contention and receipt contention on native PostgreSQL; single movement per lot and no payment")
 
 
+
+def exercise_city_pos_terminal_reconciliation(db, connect):
+    """Lost/replaced terminal and count reconciliation against shared native stock."""
+    A = "SELECT marketplace.allocate_city_pos_test_terminal_stock(%s,%s,%s,%s,%s,%s)"
+    L = "SELECT marketplace.list_city_pos_test_terminal_allotments(%s,%s)"
+    R = "SELECT marketplace.replay_city_pos_test_terminal_receipt(%s,%s,%s,%s,%s)"
+    C = "SELECT marketplace.close_city_pos_test_terminal_allotment(%s,%s,%s,%s,%s,%s)"
+    owner, sku, location, actor = db.execute("""SELECT lot.organisation_id,lot.product_sku_id,
+        lot.inventory_location_id,org.created_by FROM marketplace.inventory_lots lot
+        JOIN marketplace.organisations org ON org.id=lot.organisation_id
+        JOIN marketplace.product_skus sku ON sku.id=lot.product_sku_id
+        WHERE sku.sku_code='TEST-POS-RACE-27' AND lot.lot_code='POS-WINS'""").fetchone()
+    listing, = db.execute("SELECT id FROM marketplace.seller_listings WHERE organisation_id=%s AND product_sku_id=%s",
+                          (owner,sku)).fetchone()
+    a,b,operations,foreign,close,allocation,receipt,evidence,marker = [uuid4() for _ in range(9)]
+    payments = db.execute("SELECT count(*) FROM marketplace.payments").fetchone()
+    with db.transaction():
+        db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s),(%s)',(operations,foreign))
+        db.execute("""INSERT INTO marketplace.platform_roles(user_id,platform_role)
+            VALUES (%s,'OPERATIONS_ADMIN'),(%s,'OPERATIONS_ADMIN')""",(operations,actor))
+        db.execute("""INSERT INTO marketplace.city_pos_test_terminals(id,operator_user_id)
+            VALUES (%s,%s),(%s,%s)""",(a,actor,b,actor))
+        lot, = db.execute("""INSERT INTO marketplace.inventory_lots
+            (organisation_id,product_sku_id,inventory_location_id,lot_code,lot_status,quantity_received,quantity_available)
+            VALUES (%s,%s,%s,'POS-TERMINAL-RECONCILE','AVAILABLE',2,2) RETURNING id""",
+            (owner,sku,location)).fetchone()
+    def available():
+        return db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s",(lot,)).fetchone()[0]
+
+    assert db.execute(A,(allocation,lot,listing,actor,a,2)).fetchone() == (allocation,)
+    assert db.execute(A,(allocation,lot,listing,actor,a,2)).fetchone() == (allocation,)
+    assert available() == 0
+    records, = db.execute(L,(actor,a)).fetchone()
+    assert len(records)==1 and records[0]["device_scope"]==str(a) and records[0]["quantity"]==2
+    assert db.execute(L,(actor,b)).fetchone() == ([],)
+    queue_state = "SELECT marketplace.read_city_pos_test_terminal_queue(%s,%s)"
+    enroll = "SELECT marketplace.enroll_city_pos_test_terminal_queue(%s,%s,%s)"
+    assert db.execute(queue_state,(actor,a)).fetchone()==({"queue_marker_id":None,"queue_enrollment_allowed":True},)
+    assert_rejected(db,R,(receipt,allocation,actor,a,1),"55000","city_pos_terminal_queue_enrollment_required")
+    assert db.execute(enroll,(actor,a,marker)).fetchone()==(marker,)
+    assert db.execute(queue_state,(actor,a)).fetchone()==({"queue_marker_id":str(marker),"queue_enrollment_allowed":False},)
+    assert_rejected(db,enroll,(actor,a,uuid4()),"55000","city_pos_terminal_queue_recovery_required")
+    assert_rejected(db,"UPDATE marketplace.city_pos_test_terminals SET queue_marker_id=NULL WHERE id=%s",(a,),"55000","city_pos_terminal_identity_immutable")
+    assert_rejected(db,A,(allocation,lot,listing,actor,b,2),"42501","city_pos_terminal_binding_conflict")
+    assert_rejected(db,R,(receipt,allocation,actor,b,1),"42501","city_pos_terminal_not_authorised")
+    assert_rejected(db,L,(foreign,a),"42501","city_pos_terminal_not_authorised")
+    assert_rejected(db,C,(close,allocation,actor,1,evidence,True),"42501","city_pos_reconciliation_independent_operations_required")
+    args = (close,allocation,operations,1,evidence,True)
+    # Physical walk-in sale happened but proof not yet uploaded; count one
+    # cannot release anything while the recorded receipt count is zero.
+    assert_rejected(db,C,args,"55000","city_pos_reconciliation_count_or_receipt_missing")
+    assert available() == 0
+    assert db.execute("SELECT count(*) FROM marketplace.city_pos_test_closures WHERE allotment_id=%s",(allocation,)).fetchone()==(0,)
+    recorded, = db.execute(R,(receipt,allocation,actor,a,1)).fetchone()
+    assert recorded["amount_minor"]==1200
+    # Reconcile count when proof has been restored. Late distinct receipt
+    # waits on the closing transaction and cannot silently alter stock.
+    app="city-pos-terminal-late-receipt"
+    with (connect(application_name=app,autocommit=True) as contender,
+          connect(autocommit=True) as monitor,ThreadPoolExecutor(max_workers=1) as pool):
+        with db.transaction():
+            result, = db.execute(C,args).fetchone()
+            assert result["returned_quantity"]==1 and result["receipt_quantity"]==1
+            blocked=pool.submit(assert_rejected,contender,R,(uuid4(),allocation,actor,a,1),
+                                "55000","city_pos_terminal_closed_review_required")
+            wait_for_transaction_lock(monitor,blocked,app)
+        blocked.result(timeout=5)
+    assert available()==1
+    assert db.execute(C,args).fetchone()==(result,)
+    assert db.execute(R,(receipt,allocation,actor,a,1)).fetchone()==(recorded,)
+    assert db.execute(L,(actor,a)).fetchone()==([],)
+    assert_rejected(db,C,(uuid4(),*args[1:]),"22023","city_pos_reconciliation_replay_conflict")
+    assert db.execute("""SELECT count(*),sum(quantity_delta) FROM marketplace.inventory_movements
+        WHERE inventory_lot_id=%s""",(lot,)).fetchone()==(2,Decimal(-1))
+    assert db.execute("SELECT count(*) FROM marketplace.payments").fetchone()==payments
+    for role in ("anonymous","authenticated"):
+        with db.transaction(force_rollback=True):
+            db.execute(sql.SQL("SET LOCAL ROLE {}").format(sql.Identifier(role)))
+            with db.transaction(force_rollback=True):
+                assert_rejected(db,L,(actor,a),"42501")
+            assert_rejected(db,R,(receipt,allocation,actor,a,1),"42501")
+    print("PASS #27: replacement terminal cannot inherit allotment; missing receipt blocks close; physical count releases one, late receipt denies and exact retries preserve stock")
+
+
 def exercise_fulfilment(db, connect):
     line_id, order_id, sku, seller, listing = db.execute("""
         SELECT ol.id, o.id, ol.product_sku_id, o.seller_organisation_id, ol.seller_listing_id
@@ -5533,6 +5617,11 @@ def main():
         db.execute((DB_FILES / "proposed" / "0093_franchise_p0_mvp.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0094_franchise_p0_intake_documents.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0095_franchise_p0_workspaces.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0124_city_p0_seller_admission.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0126_city_p0_seller_admission_workqueue.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0127_city_p0_seller_draft_site.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0128_city_p0_reviewed_variant_draft.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0129_city_p0_draft_site_workflow.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0097_p0_offer_review.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0098_private_pickup_notice.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0099_customer_data_requests.sql").read_text(encoding="utf-8"))
@@ -5599,6 +5688,8 @@ def main():
         db.execute((DB_FILES / "proposed" / "0078_wholesale_seller_invitation_inbox.sql").read_text(encoding="utf-8"))
         exercise_wholesale_rfq_quote_scope(db, connect)
         exercise_city_pos_online_race(db, connect)
+        db.execute((DB_FILES / "proposed" / "0125_city_pos_terminal_reconciliation.sql").read_text(encoding="utf-8"))
+        exercise_city_pos_terminal_reconciliation(db, connect)
 
 
 if __name__ == "__main__":

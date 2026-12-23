@@ -10972,7 +10972,8 @@ test("City disposable POS queue is atomic across tabs, idempotent and locked bet
   const device="00000000-0000-4000-8000-000000000105";
   const sid="00000000-0000-4000-8000-000000000106";
   const receipts = new Map(), replays=[];
-  let active=actor, dropped=false;
+  let active=actor, dropped=false, marker=null;
+  const freshMarker="00000000-0000-4000-8000-000000000107";
   const {viewport,deviceScaleFactor,isMobile,hasTouch} = testInfo.project.use;
   const context=await browser.newContext({baseURL,serviceWorkers:"block",viewport,deviceScaleFactor,isMobile,hasTouch});
   try {
@@ -10981,8 +10982,15 @@ test("City disposable POS queue is atomic across tabs, idempotent and locked bet
       const name=route.request().url().split("/").pop(),args=route.request().postDataJSON();
       function reply(json,status=200){return route.fulfill({status,json});}
       if(name==="session") return reply({synthetic:true,user_id:active,device_scope:device,session_id:sid,
-        role:active===actor?"SELLER_OPERATOR":"CUSTOMER",expires_at:new Date(Date.now()+600000).toISOString()});
+        role:active===actor?"SELLER_OPERATOR":"CUSTOMER",expires_at:new Date(Date.now()+600000).toISOString(),
+        queue_marker_id:marker,queue_enrollment_allowed:marker===null});
       if(active!==actor)return reply({code:"42501"},403);
+      if(name==="enroll_city_pos_test_terminal"){
+        expect(args).toEqual({});
+        if(marker!==null)return reply({code:"55000"},409);
+        marker=freshMarker;
+        return reply({synthetic:true,user_id:actor,device_scope:device,queue_marker_id:marker});
+      }
       if(name==="list_my_city_pos_test_allotments")return reply([{id:allocation,seller_listing_id:listing,
         operator_user_id:actor,device_scope:device,category_code:"ART",synthetic:true,quantity:1,unit_price_minor:1200,
         receipts:[...receipts.values()].map(r=>({id:r.id,quantity:r.quantity}))}]);
@@ -10998,8 +11006,13 @@ test("City disposable POS queue is atomic across tabs, idempotent and locked bet
     });
     const pageA=await context.newPage(),pageB=await context.newPage();
     const path="./?gs_city_pos=fixture#/workspace/seller/inventory";
-    await Promise.all([pageA.goto(path),pageB.goto(path)]);
+    await pageA.goto(path);
     const a=pageA.locator("[data-gs-city-pos-fixture]"),b=pageB.locator("[data-gs-city-pos-fixture]");
+    await expect(a.getByRole("status")).toContainText("पहली स्थानीय कतार चालू करना बाकी");
+    await expect(a.locator("[data-pos-private]")).toBeHidden();
+    await a.getByRole("button",{name:"नई परीक्षण कतार चालू करें"}).click();
+    await expect(a.getByRole("status")).toContainText("आवंटन मिला");
+    await pageB.goto(path);
     for(const panel of [a,b])await expect(panel.getByRole("status")).toContainText("आवंटन मिला");
     await context.setOffline(true);
     await Promise.all([a.getByRole("button",{name:"परीक्षण रसीद स्थानीय कतार में रखें"}).click(),
@@ -11024,6 +11037,21 @@ test("City disposable POS queue is atomic across tabs, idempotent and locked bet
     await a.getByRole("button",{name:"खाता और कतार लॉक करें"}).click();
     await expect(b.locator("[data-pos-private]")).toBeHidden();
     await expect(a.locator("[data-pos-rows]")).toBeEmpty();
+    // Clearing only the receipt store (marker remains) also fails closed on reload.
+    await pageA.evaluate(()=>new Promise((resolve,reject)=>{
+      const req=indexedDB.open("gs-city-pos-disposable-v1",2);
+      req.onerror=()=>reject(req.error);
+      req.onsuccess=()=>{
+        const tx=req.result.transaction("receipts","readwrite");
+        tx.objectStore("receipts").clear();
+        tx.oncomplete=()=>{req.result.close();resolve();};
+        tx.onabort=()=>reject(tx.error);
+      };
+    }));
+    await pageA.reload();
+    await expect(a.getByRole("status")).toContainText("स्टॉक और रसीद का मिलान ज़रूरी");
+    await expect(a.getByRole("button",{name:"नई परीक्षण कतार चालू करें"})).toBeHidden();
+    await expect(a.locator("[data-pos-private]")).toBeHidden();
     active=other;
     await pageB.reload();
     await expect(b.getByRole("status")).toContainText("पुष्टि नहीं हुई");

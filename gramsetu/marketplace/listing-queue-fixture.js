@@ -56,6 +56,22 @@ export function mountListingQueueFixture(host) {
       <button class="gs-action" type="submit">परीक्षण लिस्टिंग जोड़ें</button>
       <p aria-live="polite"></p>
     </form>` : `
+    <form data-gs-new-listing-draft hidden>
+      <h4>नया लिस्टिंग प्रारूप</h4>
+      <p>पहले मौजूदा उत्पाद संदर्भ चुनें। यह बिक्री, कीमत, स्टॉक या SKU की मंज़ूरी नहीं है।</p>
+      <label for="gs-new-listing-search">उत्पाद का नाम या जिला</label>
+      <input id="gs-new-listing-search" maxlength="100">
+      <button class="gs-action" data-gs-new-listing-search type="button">उत्पाद संदर्भ खोजें</button>
+      <label for="gs-new-listing-family">उत्पाद संदर्भ चुनें</label>
+      <select id="gs-new-listing-family" required><option value="">पहले उत्पाद खोजें</option></select>
+      <label for="gs-new-listing-specification">उत्पाद और प्रकार का विवरण (जैसे पैक, साइज़)</label>
+      <textarea id="gs-new-listing-specification" required maxlength="500"></textarea>
+      <label for="gs-new-listing-evidence">सबूत का संदर्भ कोड</label>
+      <input id="gs-new-listing-evidence" maxlength="96" pattern="[A-Za-z0-9]([A-Za-z0-9_]|-){0,95}">
+      <button class="gs-action" type="submit" value="draft">नया ड्राफ़्ट सहेजें</button>
+      <button class="gs-action" type="submit" value="submit">नया ड्राफ़्ट समीक्षा को भेजें</button>
+      <p data-gs-new-listing-status aria-live="polite"></p>
+    </form>
     <form data-gs-listing-correction hidden>
       <h4 tabindex="-1"></h4>
       <p data-gs-listing-prior-note></p>
@@ -79,6 +95,122 @@ export function mountListingQueueFixture(host) {
   let selectionRequest = 0;
   let selected = null;
   let cursor = null;
+
+  const create = host.querySelector("[data-gs-new-listing-draft]");
+  const search = create?.querySelector("#gs-new-listing-search");
+  const searchButton = create?.querySelector("[data-gs-new-listing-search]");
+  const familySelect = create?.querySelector("#gs-new-listing-family");
+  const createStatus = create?.querySelector("[data-gs-new-listing-status]");
+  let createVersion = 0;
+  let draftId;
+  let draftSnapshot;
+  let selectedFamilies = new Set();
+  let createBusy = false;
+
+  function resetCreate() {
+    createVersion++;
+    if (!create) return;
+    create.reset();
+    familySelect.replaceChildren(new Option("पहले उत्पाद खोजें",""));
+    selectedFamilies.clear();
+    draftId = undefined;
+    draftSnapshot = undefined;
+    createBusy = false;
+    create.querySelectorAll("input, select, textarea, button").forEach(field => {field.disabled = false;});
+    createStatus.textContent = "";
+    create.hidden = !uuid.test(site.value) || form.hidden;
+  }
+  function clearFamilyResults() {
+    createVersion++;
+    selectedFamilies.clear();
+    familySelect.replaceChildren(new Option("पहले उत्पाद खोजें",""));
+    createStatus.textContent = "";
+  }
+
+  search?.addEventListener("input",() => {
+    if (!draftSnapshot && !createBusy) clearFamilyResults();
+  });
+  searchButton?.addEventListener("click",async () => {
+    if (createBusy || draftSnapshot || create.hidden) return;
+    const query = search.value.trim();
+    if (!query || query.length>100 || !uuid.test(site.value)) {
+      createStatus.textContent = "उत्पाद का नाम या जिला लिखें।";
+      search.focus();
+      return;
+    }
+    clearFamilyResults();
+    const version = createVersion;
+    const location = site.value;
+    createBusy = true;
+    searchButton.disabled = search.disabled = true;
+    createStatus.textContent = "मौजूदा उत्पाद संदर्भ खोजे जा रहे हैं…";
+    try {
+      const rows = await rpc("search_city_p0_listing_families",{p_location:location,p_query:query,p_limit:20});
+      if (!host.isConnected || version!==createVersion || site.value!==location) return;
+      if (!Array.isArray(rows) || rows.length>20 || rows.some(row=>!uuid.test(row.family_id) ||
+          typeof row.family_name!=="string" || typeof row.category_code!=="string" ||
+          (row.district_reference!==null && typeof row.district_reference!=="string"))) throw new Error("Invalid family results");
+      selectedFamilies = new Set(rows.map(row=>row.family_id));
+      for (const row of rows) familySelect.add(new Option(
+        [row.family_name,row.district_reference,row.category_code].filter(Boolean).join(" · "),row.family_id));
+      createStatus.textContent = rows.length ? "मौजूदा उत्पाद संदर्भ चुनें।" : "कोई मेल नहीं मिला। दूसरा नाम या जिला लिखें।";
+    } catch (error) {
+      if (host.isConnected && version===createVersion) createStatus.textContent =
+        error.status===403 ? "इस परीक्षण खाते को नए प्रारूप की अनुमति नहीं है।" : "संदर्भ नहीं खुले। फिर कोशिश करें।";
+    } finally {
+      if (host.isConnected && version===createVersion) {
+        searchButton.disabled = search.disabled = false;
+        createBusy = false;
+      }
+    }
+  });
+
+  create?.addEventListener("submit",async event=>{
+    event.preventDefault();
+    if (create.hidden || createBusy) return;
+    const submit = event.submitter?.value==="submit";
+    const specifications = create.querySelector("textarea").value.trim();
+    const evidence = create.querySelector("#gs-new-listing-evidence").value.trim();
+    if (!uuid.test(site.value) || !selectedFamilies.has(familySelect.value) || !specifications ||
+      (submit && !evidence) || !create.reportValidity()) {
+      createStatus.textContent = "उत्पाद संदर्भ, विवरण और जमा करने के लिए सबूत का संदर्भ कोड चुनें।";
+      return;
+    }
+    draftId ??= crypto.randomUUID();
+    const args = {p_draft:draftId,p_location:site.value,p_family:familySelect.value,
+      p_expected_revision:0,p_specifications:specifications,p_evidence_reference:evidence||null,p_submit:submit};
+    if (draftSnapshot && JSON.stringify(draftSnapshot)!==JSON.stringify(args)) {
+      createStatus.textContent = "पिछली कोशिश की पुष्टि नहीं मिली। पहले उसी विवरण को फिर भेजें या कतार में उसका रिकॉर्ड जाँचें।";
+      return;
+    }
+    draftSnapshot=args;
+    const version=createVersion;
+    createBusy=true;
+    const controls=[...create.querySelectorAll("input,select,textarea,button")];
+    controls.forEach(field=>{field.disabled=true;});
+    createStatus.textContent="परीक्षण प्रारूप सहेजा जा रहा है…";
+    try {
+      const result=await rpc("save_listing_draft_revision",args);
+      if (!host.isConnected || version!==createVersion || site.value!==args.p_location) return;
+      if (result?.draft_id!==draftId || result.revision!==1 || result.submitted!==submit) throw new Error("Unexpected draft revision");
+      resetCreate();
+      await load(false,submit ? "नया प्रारूप समीक्षा के लिए भेजा गया।" : "नया प्रारूप सहेजा गया।");
+    } catch (error) {
+      if (host.isConnected && version===createVersion) {
+        if (error.status===401 || error.status===403) {
+          resetCreate();
+          showError(error);
+        } else {
+          createStatus.textContent="सहेजने की पुष्टि नहीं हुई। उन्हीं विवरणों से फिर कोशिश करें।";
+            }
+      }
+    } finally {
+      if (host.isConnected && version===createVersion) {
+        createBusy=false;
+        controls.forEach(field=>{field.disabled=false;});
+      }
+    }
+  });
 
   const handoff = host.querySelector("[data-gs-franchise-listing-handoff]");
   handoff?.addEventListener("input",event => {
@@ -137,6 +269,7 @@ export function mountListingQueueFixture(host) {
     if (error.status === 401 || error.status === 403) {
       clearRows();
       form.hidden = true;
+      resetCreate();
       status.textContent = "इस खाते को कतार देखने की अनुमति नहीं है।";
     } else {
       next.hidden = cursor === null;
@@ -301,6 +434,7 @@ export function mountListingQueueFixture(host) {
 
   site.addEventListener("change", () => {
     clearRows();
+    resetCreate();
     status.textContent = "चुने हुए केंद्र की कतार देखें।";
   });
   form.addEventListener("submit", event => {
@@ -318,6 +452,7 @@ export function mountListingQueueFixture(host) {
     }
     site.replaceChildren(...sites.map(item => new Option(item.location_name, item.location_id)));
     form.hidden = sites.length === 0;
+    resetCreate();
     status.textContent = sites.length ? "केंद्र चुनें।" : "इस खाते को कोई केंद्र नहीं सौंपा गया है।";
   }).catch(error => { if (host.isConnected) showError(error); });
 }

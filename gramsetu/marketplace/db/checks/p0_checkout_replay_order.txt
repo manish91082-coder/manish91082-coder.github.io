@@ -19,6 +19,10 @@ proposed/0024_partner_pickup_allocation.sql
 proposed/0025_gaon_saathi_request_eligibility.sql
 proposed/0026_gaon_saathi_consented_draft.sql
 proposed/0032_listing_draft_review.sql
+proposed/0033_listing_draft_queue.sql
+proposed/0034_listing_draft_site_roster.sql
+proposed/0035_listing_review_selection.sql
+proposed/0036_listing_correction_selection.sql
 proposed/0043_sandbox_pickup_capture_readiness.sql
 proposed/0044_gaon_saathi_checkout_review.sql
 proposed/0045_gaon_saathi_order_draft_handoff.sql
@@ -42,3 +46,7 @@ proposed/0054_franchise_sandbox_pickup_returns.sql
 proposed/0055_franchise_sandbox_return_work_queue.sql
 proposed/0065_public_catalogue_current_price.sql
 proposed/0124_city_p0_seller_admission.sql
+proposed/0126_city_p0_seller_admission_workqueue.sql
+proposed/0127_city_p0_seller_draft_site.sql
+proposed/0128_city_p0_reviewed_variant_draft.sql
+proposed/0129_city_p0_draft_site_workflow.sql

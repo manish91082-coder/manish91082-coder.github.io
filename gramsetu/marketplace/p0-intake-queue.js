@@ -7,7 +7,16 @@ const names = {
   SUBMITTED:"आवेदन प्राप्त",UNDER_REVIEW:"समीक्षा जारी",NEEDS_INFORMATION:"अतिरिक्त जानकारी चाहिए",
   APPROVED_IN_PRINCIPLE:"प्रारंभिक समीक्षा पूरी",REJECTED:"आवेदन अस्वीकृत",WITHDRAWN:"आवेदन वापस"
 };
+const admissions = {NOT_ADMITTED:"परीक्षण भूमिका अभी नहीं मिली",AGREEMENT_PENDING:"विक्रेता की शर्तों की स्वीकृति बाकी",
+  OPERATIONS_PENDING:"अलग संचालन अधिकारी की मंज़ूरी बाकी",ADMITTED:"परीक्षण विक्रेता भूमिका स्वीकृत",
+  SUSPENDED:"परीक्षण विक्रेता भूमिका निलंबित"};
+const sites = {SITE_UNAVAILABLE:"परीक्षण प्रारूप केंद्र अभी उपलब्ध नहीं",SITE_PENDING:"प्रारूप केंद्र की अलग मंज़ूरी बाकी",
+  SITE_ACTIVE:"परीक्षण लिस्टिंग प्रारूप केंद्र स्वीकृत",SITE_SUSPENDED:"प्रारूप केंद्र निलंबित"};
 const rpc = (name,args = {}) => callFixtureRpc(flag,"__franchise_pickup_fixture__",name,args);
+const refreshPanels = new WeakMap();
+window.addEventListener("gramsetu:staging-session-changed",() => {
+  for (const panel of document.querySelectorAll("[data-p0-intake-queue]")) void refreshPanels.get(panel)?.();
+});
 
 export async function renderP0IntakeQueue(path, host) {
   if (!fixtureEnabled(flag) || path !== "/workspace/ops/verification") return;
@@ -15,61 +24,143 @@ export async function renderP0IntakeQueue(path, host) {
   const panel = document.createElement("section");
   panel.className = "gs-card";
   panel.setAttribute("data-p0-intake-queue","");
-  panel.innerHTML = '<h3>परीक्षण आवेदन और समीक्षा कतार</h3><p role="status"></p>' +
+  panel.innerHTML = '<h3>परीक्षण आवेदन और समीक्षा कतार</h3><p>प्रारंभिक समीक्षा और अंतिम परीक्षण भूमिका की मंज़ूरी अलग अधिकारियों से होगी। यह वास्तविक बिक्री या सरकारी प्रमाणन नहीं है।</p><p role="status"></p>' +
     '<button type="button" class="gs-action">परीक्षण कतार फिर देखें</button><ul></ul>';
   const refresh = panel.querySelector("button");
   const status = panel.querySelector("[role=status]");
   const list = panel.querySelector("ul");
   let pending = false;
+  let version = 0;
+  let actor;
   const requests = new Map();
   host.append(panel);
 
-  async function load() {
+  function requestId(row,action) {
+    const key = row.intake_id+":"+action;
+    if (!requests.has(key)) requests.set(key,crypto.randomUUID());
+    return requests.get(key);
+  }
+  function confirmedAction(item,row,action,label,buttonLabel) {
+    const form = document.createElement("form");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.required = true;
+    const text = document.createElement("label");
+    text.append(checkbox," "+label);
+    const button = document.createElement("button");
+    button.type = "submit";
+    button.className = "gs-action";
+    button.textContent = buttonLabel;
+    form.append(text,button);
+    form.addEventListener("submit",event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const args = {p_intake_id:row.intake_id,p_request_id:requestId(row,action),p_confirmed:true};
+      void run(async current => {
+        await rpc(action==="ADMIT" ? "admit_city_p0_test_seller" :
+          action==="SITE" ? "approve_city_p0_test_seller_draft_site" : "review_city_p0_test_seller",
+          ["ADMIT","SITE"].includes(action) ? args : {...args,p_action:action});
+        await load(current);
+      });
+    });
+    item.append(form);
+  }
+
+  async function load(current) {
+    if (!current()) return;
     const rows = await rpc("list_franchise_p0_intake_queue");
-    if (!panel.isConnected) return;
+    if (!current()) return;
     if (!Array.isArray(rows) || rows.length > 20 || rows.some(row =>
-      !uuid.test(row.intake_id) || !Object.hasOwn(roles,row.role) || !Object.hasOwn(names,row.status))) {
+      !uuid.test(row.intake_id) || !Object.hasOwn(roles,row.role) || !Object.hasOwn(names,row.status) ||
+      !Object.hasOwn(admissions,row.admission_state) ||
+      (row.site_state!==undefined && (!Object.hasOwn(sites,row.site_state) || typeof row.can_approve_site!=="boolean")) ||
+      ["can_start_review","can_preliminary_approve","can_admit","can_reject"].some(key=>typeof row[key]!=="boolean"))) {
       throw new Error("Invalid intake queue");
     }
     list.replaceChildren();
     for (const row of rows) {
       const item = document.createElement("li");
       const description = document.createElement("p");
+      description.style.overflowWrap = "anywhere";
       description.textContent = roles[row.role]+" · "+row.intake_id+" · "+names[row.status];
       item.append(description);
-      if (row.status === "SUBMITTED") {
+      if (row.role === "SELLER") {
+        const admission = document.createElement("p");
+        admission.textContent = admissions[row.admission_state];
+        item.append(admission);
+        if (row.site_state!==undefined) {
+          const site = document.createElement("p");
+          site.textContent = sites[row.site_state];
+          item.append(site);
+        }
+      }
+      if (row.can_start_review && row.status === "SUBMITTED") {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "gs-action";
         button.textContent = "परीक्षण समीक्षा शुरू करें";
-        button.addEventListener("click",() => run(async () => {
-          if (!requests.has(row.intake_id)) requests.set(row.intake_id,crypto.randomUUID());
-          await rpc("start_franchise_p0_intake_review",{p_intake_id:row.intake_id,p_request_id:requests.get(row.intake_id)});
-          await load();
+        button.addEventListener("click",() => run(async current => {
+          await rpc("start_franchise_p0_intake_review",{p_intake_id:row.intake_id,p_request_id:requestId(row,"START")});
+          await load(current);
         }));
         item.append(button);
       }
+      if (row.role==="SELLER" && row.can_preliminary_approve) confirmedAction(item,row,"APPROVE",
+        "मैंने इस काल्पनिक आवेदन की प्रारंभिक समीक्षा पूरी की है।","प्रारंभिक परीक्षण समीक्षा मंज़ूर करें");
+      if (row.role==="SELLER" && row.can_admit) confirmedAction(item,row,"ADMIT",
+        "अलग Reviewer की समीक्षा और विक्रेता की परीक्षण शर्तें जाँची हैं।","परीक्षण विक्रेता भूमिका मंज़ूर करें");
+      if (row.role==="SELLER" && row.can_approve_site === true && row.site_state==="SITE_PENDING") confirmedAction(item,row,"SITE",
+        "मैंने परीक्षण केंद्र और अलग Reviewer की भूमिका जाँची है। केवल लिस्टिंग का प्रारूप बनाने की अनुमति दें।","परीक्षण प्रारूप केंद्र मंज़ूर करें");
+      if (row.role==="SELLER" && row.can_reject) confirmedAction(item,row,"REJECT",
+        "मैं यह काल्पनिक आवेदन अस्वीकार करने और जारी भूमिका निलंबित करने की पुष्टि करता/करती हूँ।","परीक्षण आवेदन अस्वीकार करें");
       list.append(item);
     }
     status.textContent = rows.length ? "भूमिका से अनुमति मिली। परीक्षण कतार खुली।" : "समीक्षा के लिए कोई परीक्षण आवेदन नहीं मिला।";
   }
-
   async function run(action) {
-    if (pending) return;
+    if (pending || !actor) return;
+    const runVersion = version;
+    const expectedActor = actor;
+    const current = () => panel.isConnected && runVersion===version;
     pending = true;
     panel.inert = true;
-    try { await action(); }
-    catch {
-      if (panel.isConnected) {
+    try {
+      if ((await rpc("session"))?.user_id !== expectedActor) {
+        if (current()) await restore();
+        return;
+      }
+      if (current()) await action(current);
+    } catch {
+      if (current()) {
         list.replaceChildren();
-        status.textContent = "परीक्षण कतार नहीं खुली। Reviewer की अनुमति जाँचें।";
+        status.textContent = "परीक्षण कतार नहीं खुली। Reviewer / संचालन भूमिका और खाते की अनुमति जाँचें।";
       }
     } finally {
-      panel.inert = false;
-      pending = false;
+      if (current()) {
+        panel.inert = false;
+        pending = false;
+      }
     }
   }
-
-  refresh.addEventListener("click",() => run(load));
-  await run(load);
+  async function restore() {
+    const runVersion = ++version;
+    pending = false;
+    actor = undefined;
+    requests.clear();
+    list.replaceChildren();
+    panel.inert = false;
+    status.textContent = "परीक्षण खाते की जाँच जारी है…";
+    try {
+      const session = await rpc("session");
+      if (!panel.isConnected || runVersion!==version) return;
+      if (!uuid.test(session?.user_id)) throw new Error("Session required");
+      actor = session.user_id;
+      await run(load);
+    } catch {
+      if (panel.isConnected && runVersion===version) status.textContent = "अधिकृत परीक्षण खाते से साइन इन करें।";
+    }
+  }
+  refresh.addEventListener("click",() => actor ? run(load) : restore());
+  refreshPanels.set(panel,restore);
+  await restore();
 }
