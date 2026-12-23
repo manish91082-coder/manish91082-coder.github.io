@@ -121,7 +121,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PLAYWRIGHT_IMAGE: mcr.microsoft.com/playwright:v1.56.1-noble
-    timeout-minutes: 20
+    # 416 Chromium cases took 18.4m; the 20m job cap cancelled WebKit after 4/6.
+    # Allow setup, all unchanged tests, and evidence upload to finish.
+    timeout-minutes: 30
     steps:
       - name: Checkout triggering commit
         uses: actions/checkout@v4
