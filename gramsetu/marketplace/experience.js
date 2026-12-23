@@ -3071,6 +3071,9 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var existingPickupOperations = existing && existing.querySelector("[data-gs-pickup-operations]");
     var existingCodShift = existing && existing.querySelector("[data-gs-cod-shift]");
     var existingPickupFinance = existing && existing.querySelector("[data-gs-pickup-finance]");
+    // Catalogue hydration re-parents the retained Finance panel. Keep focus only in the same workspace; session changes remove the panel.
+    var pickupFinanceFocus = existing?.dataset.gsRole === role && existing.dataset.gsTab === sub
+      && existingPickupFinance?.contains(document.activeElement) ? document.activeElement : null;
     var existingFranchiseReturnWork = existing && existing.querySelector("[data-gs-franchise-return-work]");
     var existingFranchiseOrdersFixture = existing && existing.querySelector("[data-gs-franchise-orders-fixture]");
     var existingPickupRatings = existing && existing.querySelector("[data-gs-pickup-ratings]");
@@ -3197,6 +3200,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     content.appendChild(host);
     if (focusedProducerField) producerEditor.querySelector("#" + focusedProducerField)?.focus({preventScroll:true});
     if (pickupRatingFocus?.isConnected) pickupRatingFocus.focus({preventScroll:true});
+    if (pickupFinanceFocus?.isConnected) pickupFinanceFocus.focus({preventScroll:true});
     if (existing?.dataset.gsRole === role && existing.dataset.gsTab === sub) {
       existing.querySelectorAll("[data-p0-intake-queue], [data-p0-role-intake]").forEach(panel => host.append(panel));
     }

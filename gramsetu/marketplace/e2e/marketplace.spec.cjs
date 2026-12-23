@@ -10920,3 +10920,45 @@ test("Gaon Saathi repair shows both amounts and asks for new consent after a sta
   await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
   await expect(repair).toBeHidden();
 });
+
+test("repair Finance preserves keyboard focus during catalogue hydration and prevents denied amount replay", async ({page,baseURL}) => {
+  test.skip(!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(baseURL), "Finance fixtures require loopback.");
+  const booking = "00000000-0000-4000-8000-000000000246";
+  let finance = true;
+  const lookups = [];
+  await page.route("**/__pickup_finance_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (name === "list_sandbox_pickup_finance_review") return route.fulfill({json:[]});
+    expect(name).toBe("review_sandbox_repair_finance");
+    lookups.push(route.request().postDataJSON());
+    if (!finance) return route.fulfill({status:403,json:{code:"42501"}});
+    return route.fulfill({json:{booking_id:booking,currency:"INR",service_status:"CUSTOMER_ACCEPTED",
+      quoted_minor:25000,reconciliation_status:"PAYMENT_INTEGRATION_REQUIRED",ledger_net_minor:null}});
+  });
+  await page.goto("./?gs_pickup_finance=fixture#/workspace/ops/finance");
+  const panel = page.locator("[data-gs-pickup-finance]");
+  await expect(panel.locator(":scope > p[role=status]")).toContainText("कोई परीक्षण हिसाब नहीं मिला");
+  const review = panel.locator("[data-repair-finance-lookup]");
+  const input = review.getByLabel("मरम्मत बुकिंग कोड");
+  const lookup = review.getByRole("button",{name:"मरम्मत का हिसाब देखें"});
+  await input.fill(booking);
+  await lookup.focus();
+  // Rebuild the workspace through the actual asynchronous catalogue-ready event.
+  // Test real keyboard input, not locator.press(), which can silently restore focus.
+  await page.evaluate(async () => {
+    const catalogue = await fetch("./catalogue-v0.5.json").then(r => r.json());
+    const old = document.getElementById("gs-workspace-experience");
+    document.dispatchEvent(new CustomEvent("gramsetu:catalogue-ready",{detail:{catalogue}}));
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    if (old.isConnected) throw new Error("Expected workspace hydration to replace the host.");
+  });
+  await expect(input).toHaveValue(booking);
+  await expect(lookup).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(review.getByText(/ग्राहक ने काम स्वीकार किया.*₹250.00.*मिलान बाकी है/)).toBeVisible();
+  finance = false;
+  await lookup.press("Enter");
+  await expect(review.getByText("इस हिसाब को देखने के लिए फ़ाइनेंस की अनुमति चाहिए।")).toBeVisible();
+  await expect(review.getByText(/₹250.00/)).toHaveCount(0);
+  expect(lookups).toEqual([{p_booking_id:booking},{p_booking_id:booking}]);
+});
