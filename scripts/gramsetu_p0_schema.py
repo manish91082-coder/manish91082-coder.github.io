@@ -3,6 +3,9 @@
 from pathlib import Path
 from uuid import uuid4
 
+import psycopg
+from psycopg.types.json import Jsonb
+
 
 DB_FILES = Path(__file__).resolve().parents[1] / "gramsetu" / "marketplace" / "db"
 CHECKS = DB_FILES / "checks"
@@ -36,6 +39,100 @@ def check_p0_checkout_schema(db):
     print("PASS: P0 schema scan verifies required grants and detects fixture guards, altered access and disabled payment approval")
 
 
+def exercise_city_p0_seller_admission(db):
+    """Use the real synthetic signup, review and separate admission RPCs."""
+    applicant, other, reviewer, operations = (uuid4() for _ in range(4))
+    admit = "SELECT marketplace.admit_city_p0_test_seller(%s,%s,true)"
+    read = "SELECT marketplace.read_my_city_p0_seller_admission()"
+    review = "SELECT marketplace.review_registration(%s,%s,%s,%s,%s)"
+    tables = """SELECT (SELECT count(*) FROM marketplace.organisations),
+        (SELECT count(*) FROM marketplace.organisation_members),
+        (SELECT count(*) FROM marketplace.seller_profiles),
+        (SELECT count(*) FROM marketplace.seller_listings),
+        (SELECT count(*) FROM marketplace.inventory_lots),
+        (SELECT count(*) FROM marketplace.payments)"""
+    baseline = db.execute(tables).fetchone()
+
+    def switch(actor):
+        db.execute("SET LOCAL ROLE authenticated")
+        db.execute("SELECT set_config('request.jwt.claim.sub',%s,true)", (str(actor),))
+
+    def deny(query, params, state, reason=None):
+        with db.transaction(force_rollback=True):
+            try:
+                db.execute(query, params)
+            except psycopg.Error as exc:
+                assert exc.sqlstate == state, repr(exc)
+                assert reason is None or exc.diag.message_primary == reason, repr(exc)
+            else:
+                raise AssertionError(f"Expected denial: {reason}")
+
+    with db.transaction(force_rollback=True):
+        db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s),(%s),(%s)',
+                   (applicant, other, reviewer, operations))
+        db.execute("""INSERT INTO marketplace.platform_roles(user_id,platform_role)
+            VALUES (%s,'VERIFIER'),(%s,'OPERATIONS_ADMIN'),(%s,'OPERATIONS_ADMIN'),(%s,'OPERATIONS_ADMIN')""",
+                   (reviewer, reviewer, operations, applicant))
+        db.execute("SET LOCAL ROLE anonymous")
+        deny(read, (), "42501")
+        deny(admit, (uuid4(), uuid4()), "42501")
+        switch(applicant)
+        intake = db.execute("SELECT marketplace.submit_my_franchise_p0_intake('SELLER',%s,true)",
+                            (uuid4(),)).fetchone()[0]["intake_id"]
+        key = uuid4()
+        deny(admit, (intake, key), "42501", "city_seller_admission_intake_unavailable")
+        assert db.execute(read).fetchone() == (None,)
+        switch(operations)
+        deny(admit, (intake, key), "55000", "city_seller_admission_review_required")
+        switch(reviewer)
+        db.execute(review, (intake, "STARTED_REVIEW", "REVIEW_STARTED", uuid4(), Jsonb({}))).fetchone()
+        db.execute(review, (intake, "APPROVED_IN_PRINCIPLE", "PRELIMINARY_REVIEW_PASSED", uuid4(), Jsonb({}))).fetchone()
+        deny(admit, (intake, key), "42501", "city_seller_admission_independent_review_required")
+        switch(operations)
+        deny(admit, (intake, key), "55000", "city_seller_admission_agreement_required")
+        db.execute("RESET ROLE")
+        assert db.execute(tables).fetchone() == baseline
+        switch(applicant)
+        db.execute("SELECT marketplace.accept_my_franchise_p0_seller_agreement(%s,'P0-SELLER-1',true)", (intake,))
+        switch(other)
+        deny(admit, (intake, key), "42501", "city_seller_admission_operations_required")
+        switch(operations)
+        first, = db.execute(admit, (intake, key)).fetchone()
+        assert first["synthetic_only"] and not first["replayed"]
+        assert db.execute(admit, (intake, key)).fetchone() == (dict(first, replayed=True),)
+        deny(admit, (intake, uuid4()), "22023", "city_seller_admission_already_recorded")
+        org = first["organisation_id"]
+        switch(other)
+        assert db.execute(read).fetchone() == (None,)
+        assert db.execute("SELECT organisation_id FROM marketplace.seller_profiles WHERE organisation_id=%s",
+                          (org,)).fetchall() == []
+        deny("SELECT intake_id FROM marketplace.city_p0_seller_admissions", (), "42501")
+        switch(applicant)
+        own, = db.execute(read).fetchone()
+        assert (own["organisation_id"],own["seller_status"],own["membership_status"]) == (org,"VERIFIED","ACTIVE")
+        assert db.execute("SELECT verification_status FROM marketplace.seller_profiles WHERE organisation_id=%s",
+                          (org,)).fetchone() == ("VERIFIED",)
+        deny("UPDATE marketplace.seller_profiles SET verification_status='VERIFIED' WHERE organisation_id=%s",
+             (org,), "42501")
+        db.execute("RESET ROLE")
+        after = db.execute(tables).fetchone()
+        assert after == tuple(n + 1 if i < 3 else n for i,n in enumerate(baseline)), after
+        assert db.execute("SELECT count(*) FROM marketplace.audit_events WHERE action='CITY_P0_SYNTHETIC_SELLER_ADMITTED'").fetchone() == (1,)
+        switch(reviewer)
+        db.execute(review, (intake, "REJECTED", "OTHER", uuid4(), Jsonb({}))).fetchone()
+        switch(applicant)
+        suspended, = db.execute(read).fetchone()
+        assert (suspended["intake_status"],suspended["organisation_status"],suspended["seller_status"],
+                suspended["membership_status"]) == ("REJECTED","SUSPENDED","SUSPENDED","SUSPENDED")
+        switch(operations)
+        deny(admit, (intake, key), "55000", "city_seller_admission_review_required")
+        db.execute("RESET ROLE")
+        assert db.execute("SELECT count(*) FROM marketplace.audit_events WHERE action='CITY_P0_SYNTHETIC_SELLER_SUSPENDED'").fetchone() == (1,)
+        assert db.execute("SELECT count(*) FROM marketplace.city_p0_seller_admissions").fetchone() == (1,)
+    assert db.execute(tables).fetchone() == baseline
+    print("PASS: applicant signup and terms, independent reviewer/operations admission, replay, cross-account denial, suspension and rollback; no sales records")
+
+
 def replay_p0_checkout_schema(db):
     paths = [Path(entry) for entry in (CHECKS / "p0_checkout_replay_order.txt").read_text(encoding="utf-8").splitlines()]
     allowed_directories = {Path("migrations"), Path("proposed")}
@@ -49,6 +146,7 @@ def replay_p0_checkout_schema(db):
         except Exception as exc:
             raise RuntimeError(f"P0 schema replay failed at {path}") from exc
     check_p0_checkout_schema(db)
+    exercise_city_p0_seller_admission(db)
 
     counts = """SELECT
         (SELECT count(*) FROM neon_auth."user"),

@@ -381,6 +381,112 @@ def exercise_city_pos_allotment(db):
     print("PASS #27: canonical non-food POS allotment excludes online stock, exact receipt replay once, rejects excess/other actors, online expiry restores only its unit; no payment")
 
 
+
+def exercise_city_pos_online_race(db, connect):
+    """Use two real PostgreSQL connections to prove either channel can win."""
+    allocate = "SELECT (marketplace.allocate_city_pos_test_stock(%s,%s,%s,%s,%s)).id"
+    replay = "SELECT (marketplace.replay_city_pos_test_receipt(%s,%s,%s,%s)).amount"
+
+    def insert(query, values):
+        return db.execute(query + " RETURNING id", values).fetchone()[0]
+
+    # Commit a dedicated fixture so the contender sees it. This runs at the end
+    # of the disposable database suite, never against a hosted database.
+    actor, buyer = uuid4(), uuid4()
+    before_payments = db.execute("SELECT count(*) FROM marketplace.payments").fetchone()
+    with db.transaction():
+        db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s),(%s)', (actor,buyer))
+        owner = insert("""INSERT INTO marketplace.organisations
+            (organisation_type,public_name,organisation_status,created_by)
+            VALUES ('SELLER','Synthetic POS race seller','VERIFIED',%s)""", (actor,))
+        db.execute("""INSERT INTO marketplace.organisation_members
+            (organisation_id,user_id,member_role,membership_status)
+            VALUES (%s,%s,'INVENTORY_OPERATOR','ACTIVE')""",(owner,actor))
+        db.execute("""INSERT INTO marketplace.seller_profiles
+            (organisation_id,verification_status) VALUES (%s,'VERIFIED')""",(owner,))
+        site = insert("""INSERT INTO marketplace.producer_sites
+            (organisation_id,village,district) VALUES (%s,'Synthetic village','Ujjain')""",(owner,))
+        sku = insert("""INSERT INTO marketplace.product_skus
+            (sku_code,product_name,category_code,product_status)
+            VALUES ('TEST-POS-RACE-27','Synthetic handloom','ART','ACTIVE')""",())
+        db.execute("""INSERT INTO marketplace.fulfilment_handling_policies
+            (product_sku_id,handling_class,requires_lot_expiry,verification_status)
+            VALUES (%s,'AMBIENT',false,'VERIFIED')""",(sku,))
+        claim = insert("""INSERT INTO marketplace.origin_claims
+            (organisation_id,producer_site_id,product_sku_id,activity_claim,village,district)
+            VALUES (%s,%s,%s,'MADE','Synthetic village','Ujjain')""",(owner,site,sku))
+        listing = insert("""INSERT INTO marketplace.seller_listings
+            (organisation_id,product_sku_id,origin_claim_id,listing_status,unit_price)
+            VALUES (%s,%s,%s,'PUBLISHED',12.00)""",(owner,sku,claim))
+        location = insert("""INSERT INTO marketplace.inventory_locations
+            (organisation_id,location_name,district,location_status)
+            VALUES (%s,'Synthetic POS race counter','Ujjain','ACTIVE')""",(owner,))
+        customer = insert("INSERT INTO marketplace.customer_profiles (user_id) VALUES (%s)",(buyer,))
+        fixtures = []
+        for name in ("POS-WINS","ONLINE-WINS"):
+            lot = insert("""INSERT INTO marketplace.inventory_lots
+                (organisation_id,product_sku_id,inventory_location_id,lot_code,lot_status,
+                 quantity_received,quantity_available)
+                VALUES (%s,%s,%s,%s,'AVAILABLE',1,1)""",(owner,sku,location,name))
+            order = insert("""INSERT INTO marketplace.orders
+                (order_number,customer_profile_id,seller_organisation_id,delivery_address_snapshot,
+                 subtotal,grand_total,idempotency_key,order_status)
+                VALUES (%s,%s,%s,'{}',12.00,12.00,%s,'PAYMENT_PENDING')""",
+                ("TEST-POS-"+name,customer,owner,"test-city-pos-"+name))
+            line = insert("""INSERT INTO marketplace.order_lines
+                (order_id,product_sku_id,seller_listing_id,product_name_snapshot,sku_code_snapshot,
+                 quantity,unit_price_snapshot,line_total)
+                VALUES (%s,%s,%s,'Synthetic handloom','TEST-POS-RACE-27',1,12.00,12.00)""",
+                (order,sku,listing))
+            fixtures.append((lot,line))
+
+    app = "city-pos-online-contender"
+    with (connect(application_name=app, autocommit=True) as contender,
+          connect(autocommit=True) as monitor,
+          ThreadPoolExecutor(max_workers=1) as pool):
+        # POS first: the online reservation blocks on precisely the same lot.
+        lot,line = fixtures[0]
+        allotment = uuid4()
+        with db.transaction():
+            assert db.execute(allocate,(allotment,lot,listing,actor,1)).fetchone() == (allotment,)
+            blocked = pool.submit(assert_rejected, contender, RESERVE,(line,lot,5),
+                                  "55000","stock_unavailable_or_lot_ineligible")
+            wait_for_transaction_lock(monitor,blocked,app)
+        blocked.result(timeout=5)
+        assert db.execute("SELECT count(*) FROM marketplace.stock_reservations WHERE order_line_id=%s",(line,)).fetchone() == (0,)
+
+        # Racing offline receipt replays also cannot consume two units.
+        receipt = uuid4()
+        with db.transaction():
+            assert db.execute(replay,(receipt,allotment,actor,1)).fetchone() == (Decimal("12.00"),)
+            blocked = pool.submit(assert_rejected,contender,replay,(uuid4(),allotment,actor,1),
+                                  "55000","city_pos_allotment_exhausted")
+            wait_for_transaction_lock(monitor,blocked,app)
+        blocked.result(timeout=5)
+        assert db.execute(replay,(receipt,allotment,actor,1)).fetchone() == (Decimal("12.00"),)
+        assert db.execute("""SELECT count(*),sum(quantity) FROM marketplace.city_pos_synthetic_receipts
+            WHERE allotment_id=%s""",(allotment,)).fetchone() == (1,1)
+
+        # Online first: POS waits and is rejected after the stock is committed.
+        lot,line = fixtures[1]
+        rejected_allotment = uuid4()
+        with db.transaction():
+            db.execute(RESERVE,(line,lot,5)).fetchone()
+            blocked = pool.submit(assert_rejected,contender,allocate,
+                (rejected_allotment,lot,listing,actor,1),"55000","city_pos_stock_or_actor_ineligible")
+            wait_for_transaction_lock(monitor,blocked,app)
+        blocked.result(timeout=5)
+        assert db.execute("SELECT count(*) FROM marketplace.city_pos_stock_allotments WHERE id=%s",(rejected_allotment,)).fetchone() == (0,)
+        assert db.execute("SELECT count(*) FROM marketplace.stock_reservations WHERE order_line_id=%s",(line,)).fetchone() == (1,)
+
+    for lot,_ in fixtures:
+        assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s",(lot,)).fetchone() == (Decimal(0),)
+        assert db.execute("""SELECT count(*),sum(quantity_delta) FROM marketplace.inventory_movements
+            WHERE inventory_lot_id=%s""",(lot,)).fetchone() == (1,Decimal(-1))
+    assert db.execute("SELECT count(*) FROM marketplace.payments").fetchone() == before_payments
+    print("PASS #27: POS-first/online-first last-unit contention and receipt contention on native PostgreSQL; single movement per lot and no payment")
+
+
 def exercise_fulfilment(db, connect):
     line_id, order_id, sku, seller, listing = db.execute("""
         SELECT ol.id, o.id, ol.product_sku_id, o.seller_organisation_id, ol.seller_listing_id
@@ -5492,6 +5598,7 @@ def main():
         db.execute((DB_FILES / "proposed" / "0077_wholesale_rfq_invitation_approval.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0078_wholesale_seller_invitation_inbox.sql").read_text(encoding="utf-8"))
         exercise_wholesale_rfq_quote_scope(db, connect)
+        exercise_city_pos_online_race(db, connect)
 
 
 if __name__ == "__main__":

@@ -10962,3 +10962,73 @@ test("repair Finance preserves keyboard focus during catalogue hydration and pre
   await expect(review.getByText(/₹250.00/)).toHaveCount(0);
   expect(lookups).toEqual([{p_booking_id:booking},{p_booking_id:booking}]);
 });
+
+test("City disposable POS queue is atomic across tabs, idempotent and locked between accounts",async ({browser,baseURL},testInfo)=>{
+  test.skip(!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(baseURL),"POS rehearsal requires loopback.");
+  const actor="00000000-0000-4000-8000-000000000101";
+  const other="00000000-0000-4000-8000-000000000102";
+  const allocation="00000000-0000-4000-8000-000000000103";
+  const listing="00000000-0000-4000-8000-000000000104";
+  const device="00000000-0000-4000-8000-000000000105";
+  const sid="00000000-0000-4000-8000-000000000106";
+  const receipts = new Map(), replays=[];
+  let active=actor, dropped=false;
+  const {viewport,deviceScaleFactor,isMobile,hasTouch} = testInfo.project.use;
+  const context=await browser.newContext({baseURL,serviceWorkers:"block",viewport,deviceScaleFactor,isMobile,hasTouch});
+  try {
+    // Explicit MOCK response transport: verifies browser state only, not database authorization.
+    await context.route("**/__city_pos_fixture__/*", async route=>{
+      const name=route.request().url().split("/").pop(),args=route.request().postDataJSON();
+      function reply(json,status=200){return route.fulfill({status,json});}
+      if(name==="session") return reply({synthetic:true,user_id:active,device_scope:device,session_id:sid,
+        role:active===actor?"SELLER_OPERATOR":"CUSTOMER",expires_at:new Date(Date.now()+600000).toISOString()});
+      if(active!==actor)return reply({code:"42501"},403);
+      if(name==="list_my_city_pos_test_allotments")return reply([{id:allocation,seller_listing_id:listing,
+        operator_user_id:actor,device_scope:device,category_code:"ART",synthetic:true,quantity:1,unit_price_minor:1200,
+        receipts:[...receipts.values()].map(r=>({id:r.id,quantity:r.quantity}))}]);
+      if(name==="replay_city_pos_test_receipt"){
+        expect(Object.keys(args).sort()).toEqual(["p_allotment","p_quantity","p_receipt"]);
+        replays.push(args.p_receipt);
+        const value={synthetic:true,id:args.p_receipt,allotment_id:allocation,operator_user_id:actor,quantity:1,amount_minor:1200};
+        receipts.set(args.p_receipt,value);
+        if(!dropped){dropped=true;return route.abort("failed");}
+        return reply(value);
+      }
+      throw Error(name);
+    });
+    const pageA=await context.newPage(),pageB=await context.newPage();
+    const path="./?gs_city_pos=fixture#/workspace/seller/inventory";
+    await Promise.all([pageA.goto(path),pageB.goto(path)]);
+    const a=pageA.locator("[data-gs-city-pos-fixture]"),b=pageB.locator("[data-gs-city-pos-fixture]");
+    for(const panel of [a,b])await expect(panel.getByRole("status")).toContainText("आवंटन मिला");
+    await context.setOffline(true);
+    await Promise.all([a.getByRole("button",{name:"परीक्षण रसीद स्थानीय कतार में रखें"}).click(),
+      b.getByRole("button",{name:"परीक्षण रसीद स्थानीय कतार में रखें"}).click()]);
+    await expect.poll(async()=>[await a.getByRole("status").innerText(),await b.getByRole("status").innerText()]
+      .filter(s=>s.includes("स्थानीय कतार में रसीद रखी")).length).toBe(1);
+    await expect.poll(async()=>[await a.getByRole("status").innerText(),await b.getByRole("status").innerText()]
+      .filter(s=>s.includes("स्टॉक पर्याप्त नहीं")).length).toBe(1);
+    expect(replays).toHaveLength(0);
+    await context.setOffline(false);
+    // Same browser/device reload restores one unsent receipt, never creates another.
+    await pageA.reload();
+    await expect(a.getByText("स्थानीय कतार; सर्वर पुष्टि बाकी")).toBeVisible();
+    await expect(a.getByRole("button",{name:"परीक्षण रसीद स्थानीय कतार में रखें"})).toBeDisabled();
+    await a.getByRole("button",{name:"सर्वर से रसीद मिलाएँ"}).click();
+    await expect(a.getByRole("status")).toContainText("सर्वर पुष्टि बाकी है");
+    await a.getByRole("button",{name:"सर्वर से रसीद मिलाएँ"}).click();
+    await expect(a.getByText("परीक्षण सर्वर ने मिलाया")).toBeVisible();
+    expect(replays).toHaveLength(2);
+    expect(replays[0]).toBe(replays[1]);
+    expect(receipts.size).toBe(1);
+    await a.getByRole("button",{name:"खाता और कतार लॉक करें"}).click();
+    await expect(b.locator("[data-pos-private]")).toBeHidden();
+    await expect(a.locator("[data-pos-rows]")).toBeEmpty();
+    active=other;
+    await pageB.reload();
+    await expect(b.getByRole("status")).toContainText("पुष्टि नहीं हुई");
+    await expect(b.locator("[data-pos-private]")).toBeHidden();
+    await pageB.goto("./?gs_city_pos=fixture#/workspace/customer/cart");
+    await expect(pageB.locator("[data-gs-city-pos-fixture]")).toHaveCount(0);
+  }finally{await context.close();}
+});
