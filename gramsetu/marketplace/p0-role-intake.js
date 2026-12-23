@@ -32,8 +32,8 @@ window.addEventListener("gramsetu:staging-session-changed",() => {
   }
 });
 
-export function configureP0HostedRoleIntake({getSession,callRpc}) {
-  hostedTransport = {async getUserId() { return (await getSession())?.user?.id; },callRpc};
+export function configureP0HostedRoleIntake({getSession,callRpc,operationalMvp=false}) {
+  hostedTransport = {async getUserId() { return (await getSession())?.user?.id; },callRpc,operationalMvp};
 }
 
 export function p0IntakeEnabled(path) {
@@ -100,7 +100,7 @@ export async function renderP0RoleIntake(path, target = document.querySelector("
     intakeId = data.intake_id;
     const base = {synthetic:true,ownerId:userId,role,id:intakeId,issuedAt:data.submitted_at,version:data.version};
     let issued = false;
-    if (!hosted && role === "SELLER" && ["APPROVED_IN_PRINCIPLE","REJECTED","WITHDRAWN"].includes(data.status)) {
+    if ((!hosted || transport.operationalMvp) && role === "SELLER" && ["APPROVED_IN_PRINCIPLE","REJECTED","WITHDRAWN"].includes(data.status)) {
       admissionStatus.hidden = false;
       if (admission !== null && (
           admission.synthetic_only !== true || admission.intake_id !== intakeId ||
@@ -141,7 +141,7 @@ export async function renderP0RoleIntake(path, target = document.querySelector("
       if (!isCurrent()) return;
       // The new role admission is an isolated disposable contract: hosted P0
       // retains its existing draft-card behaviour until separately deployed.
-      const admission = !hosted && role==="SELLER" && data &&
+      const admission = (!hosted || transport.operationalMvp) && role==="SELLER" && data &&
         ["APPROVED_IN_PRINCIPLE","REJECTED","WITHDRAWN"].includes(data.status)
         ? await transport.callRpc("read_my_city_p0_seller_admission",{}) : null;
       if (!isCurrent()) return;

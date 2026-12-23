@@ -129,11 +129,15 @@ def exercise_city_p0_seller_draft_site(db):
         # but cannot set price, verify origin, add stock or enter public catalogue.
         materialize = "SELECT marketplace.materialize_city_p0_test_variant_draft(%s,%s,%s,%s,%s,%s,true)"
         variant_args=(draft,2,"Variant A",1,"piece",uuid4())
+        variant_queue="SELECT draft_id,revision,variants FROM marketplace.list_city_p0_test_reviewed_variant_queue(20)"
         as_user(seller)
+        deny(variant_queue,(),"42501","city_p0_variant_operations_required")
         deny(materialize,variant_args,"42501","city_p0_variant_operations_required")
         as_user(reviewer)
+        assert db.execute(variant_queue).fetchall()==[]
         deny(materialize,variant_args,"42501","city_p0_variant_independent_operations_required")
         as_user(ops)
+        assert db.execute(variant_queue).fetchall()==[(draft,2,[])]
         deny(materialize,(draft,1,*variant_args[2:]),"55000","city_p0_variant_revision_stale")
         deny(materialize,(draft,2,"Not reviewed",*variant_args[3:]),"55000","city_p0_variant_not_in_reviewed_draft")
         v1,=db.execute(materialize,variant_args).fetchone()
@@ -142,6 +146,8 @@ def exercise_city_p0_seller_draft_site(db):
         deny(materialize,(*variant_args[:-1],uuid4()),"22023","city_p0_variant_replay_conflict")
         v2,=db.execute(materialize,(draft,2,"B 40 cm",2,"set",uuid4())).fetchone()
         assert v2["sku_id"]!=v1["sku_id"] and v2["listing_id"]!=v1["listing_id"]
+        queue_row,=db.execute(variant_queue).fetchall()
+        assert queue_row[:2]==(draft,2) and {v["sku_id"] for v in queue_row[2]}=={v1["sku_id"],v2["sku_id"]}
         db.execute("RESET ROLE")
         after_variants=tuple(n+2 if i<3 else n for i,n in enumerate(before))
         assert db.execute(counts).fetchone()==after_variants
@@ -167,6 +173,7 @@ def exercise_city_p0_seller_draft_site(db):
         as_user(ops)
         deny(activate,(intake,activation_id),"55000","city_p0_draft_site_admission_required")
         deny(materialize,variant_args,"42501","city_p0_variant_draft_unavailable")
+        assert db.execute(variant_queue).fetchall()==[]
         db.execute("RESET ROLE")
         assert db.execute("SELECT location_status FROM marketplace.inventory_locations WHERE id=%s",(location,)).fetchone() == ("SUSPENDED",)
         assert db.execute("SELECT count(*),count(revoked_at) FROM marketplace.listing_draft_site_access WHERE location_id=%s",(location,)).fetchone() == (2,2)

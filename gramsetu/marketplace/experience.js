@@ -1,3 +1,6 @@
+import { cityInboundFixtureEnabled, mountCityInboundFixture } from "./city-inbound-fixture.js";
+import { cityVariantEvidenceFixtureEnabled, mountCityVariantEvidenceFixture } from "./city-variant-evidence-fixture.js";
+import { cityVariantFixtureEnabled, mountCityVariantFixture } from "./city-variant-fixture.js";
 import { cityPosFixtureEnabled, mountCityPosFixture } from "./city-pos-fixture.js";
 import { renderP0IntakeQueue } from "./p0-intake-queue.js";
 import { renderP0RoleIntake } from "./p0-role-intake.js";
@@ -2383,7 +2386,10 @@ function renderRoleDemo(role,sub,district,region,recs) {
     }
     if (gaonCollectiveQuotesEnabled(role, sub)) out += '<section class="gs-card" data-gaon-collective-quotes></section>';
     if (gaonLifecycleFixtureEnabled(role, sub)) out += '<section data-gs-gaon-lifecycle-fixture></section>';
+    if (cityInboundFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-city-inbound-fixture></section>';
     if (cityPosFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-city-pos-fixture></section>';
+    if (cityVariantFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-city-variant-fixture></section>';
+    if (cityVariantEvidenceFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-city-variant-evidence-fixture></section>';
     if (pickupOperationsFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-pickup-operations></section>';
     if (codShiftFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-cod-shift="' + role + '"></section>';
     if (pickupFinanceFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-pickup-finance></section>';
@@ -3072,6 +3078,9 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var existingGaonLifecycleFixture = existing && existing.querySelector("[data-gs-gaon-lifecycle-fixture]");
     var existingPickupOperations = existing && existing.querySelector("[data-gs-pickup-operations]");
     var existingCityPos = existing && existing.querySelector("[data-gs-city-pos-fixture]");
+    var existingCityInbound = existing && existing.querySelector("[data-gs-city-inbound-fixture]");
+    var existingCityVariant = existing && existing.querySelector("[data-gs-city-variant-fixture]");
+    var existingCityVariantEvidence = existing && existing.querySelector("[data-gs-city-variant-evidence-fixture]");
     var existingCodShift = existing && existing.querySelector("[data-gs-cod-shift]");
     var existingPickupFinance = existing && existing.querySelector("[data-gs-pickup-finance]");
     // Catalogue hydration re-parents the retained Finance panel. Keep focus only in the same workspace; session changes remove the panel.
@@ -3158,8 +3167,15 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var gaonLifecycleFixture = host.querySelector("[data-gs-gaon-lifecycle-fixture]");
     var preserveGaonLifecycle = gaonLifecycleFixture && existingGaonLifecycleFixture?.dataset.fixtureRole === role;
     if (preserveGaonLifecycle) gaonLifecycleFixture.replaceWith(existingGaonLifecycleFixture);
+    var cityInbound = host.querySelector("[data-gs-city-inbound-fixture]");
+    var preserveCityInbound = cityInbound && existingCityInbound?.dataset.fixtureRole===role;
+    if(preserveCityInbound)cityInbound.replaceWith(existingCityInbound);
     var cityPos = host.querySelector("[data-gs-city-pos-fixture]");
     if (cityPos && existingCityPos) cityPos.replaceWith(existingCityPos);
+    var cityVariant = host.querySelector("[data-gs-city-variant-fixture]");
+    if (cityVariant && existingCityVariant) cityVariant.replaceWith(existingCityVariant);
+    var cityVariantEvidence = host.querySelector("[data-gs-city-variant-evidence-fixture]");
+    if (cityVariantEvidence && existingCityVariantEvidence) cityVariantEvidence.replaceWith(existingCityVariantEvidence);
     var pickupOperations = host.querySelector("[data-gs-pickup-operations]");
     if (pickupOperations && existingPickupOperations) pickupOperations.replaceWith(existingPickupOperations);
     var codShift = host.querySelector("[data-gs-cod-shift]");
@@ -3212,7 +3228,13 @@ function renderRoleDemo(role,sub,district,region,recs) {
     void renderP0IntakeQueue("/" + path, host);
     void renderP0RoleIntake("/" + path, host);
     if (gaonLifecycleFixture && !preserveGaonLifecycle) mountGaonLifecycleFixture(gaonLifecycleFixture, role);
+    if (cityInbound && !preserveCityInbound) {
+      cityInbound.dataset.fixtureRole=role;
+      mountCityInboundFixture(cityInbound,role);
+    }
     if (cityPos && !existingCityPos) mountCityPosFixture(cityPos);
+    if (cityVariant && !existingCityVariant) mountCityVariantFixture(cityVariant);
+    if (cityVariantEvidence && !existingCityVariantEvidence) mountCityVariantEvidenceFixture(cityVariantEvidence);
     if (pickupOperations && !existingPickupOperations) mountPickupOperationsFixture(pickupOperations);
     if (pickupFinance && !existingPickupFinance) mountPickupFinanceFixture(pickupFinance);
     if (codShift && !preserveCodShift) mountCodShiftFixture(codShift, role);
@@ -3331,6 +3353,8 @@ function renderRoleDemo(role,sub,district,region,recs) {
     document.querySelector("[data-gs-support-triage-fixture]")?.remove();
     document.querySelector("[data-gs-transfer-reconciliation-fixture]")?.remove();
     document.querySelector("[data-gs-listing-queue-fixture]")?.remove();
+    document.querySelector("[data-gs-city-variant-fixture]")?.remove();
+    document.querySelector("[data-gs-city-variant-evidence-fixture]")?.remove();
     state.stagingApplicationsRequestToken = (Number(state.stagingApplicationsRequestToken) || 0) + 1;
     state.stagingApplications = [];
     state.stagingApplicationsUserId = "";

@@ -1,4 +1,4 @@
-import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
+import {cityMvpTransportEnabled as fixtureEnabled,callCityMvpRpc as callFixtureRpc} from "./city-mvp-transport.js";
 
 const flag = "gs_p0_city";
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;

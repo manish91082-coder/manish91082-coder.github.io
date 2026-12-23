@@ -14,6 +14,7 @@ proposed/0013_atomic_fulfilment_holds.sql
 proposed/0014_sandbox_payment_event_reconciliation.sql
 proposed/0015_sandbox_capture_journal.sql
 proposed/0019_return_receipt_quarantine.sql
+proposed/0021_inventory_transfer_custody.sql
 proposed/0022_assisted_pickup_handover.sql
 proposed/0024_partner_pickup_allocation.sql
 proposed/0025_gaon_saathi_request_eligibility.sql
@@ -50,3 +51,9 @@ proposed/0126_city_p0_seller_admission_workqueue.sql
 proposed/0127_city_p0_seller_draft_site.sql
 proposed/0128_city_p0_reviewed_variant_draft.sql
 proposed/0129_city_p0_draft_site_workflow.sql
+proposed/0130_city_p0_variant_evidence_publication.sql
+proposed/0131_city_p0_inbound_inventory.sql
+proposed/0132_city_p0_variant_workqueue.sql
+proposed/0133_city_p0_variant_evidence_workqueue.sql
+proposed/0134_city_p0_inbound_workqueue.sql
+proposed/0135_city_p0_multi_variant_handoff.sql

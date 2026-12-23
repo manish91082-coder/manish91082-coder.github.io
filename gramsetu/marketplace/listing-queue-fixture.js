@@ -1,4 +1,4 @@
-import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
+import {cityMvpTransportEnabled as fixtureEnabled,callCityMvpRpc as callFixtureRpc} from "./city-mvp-transport.js";
 
 const fixtureFlag = "gs_listing_queue";
 const pageSize = 20;

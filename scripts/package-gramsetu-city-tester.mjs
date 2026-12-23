@@ -13,6 +13,9 @@ const cityEndpoint = "ep-orange-bonus-bir238oz";
 const cityRegion = "c-5.ap-southeast-1.aws.neon.tech";
 const pilotDatabase = "gramsetu_stock_test_72fa50c13be8";
 const pilotEndpoint = "ep-fragrant-pond-bibg9a5j";
+const operationalBranch = "gramsetu-city-operational-mvp-20261223";
+const operationalEndpoint = "ep-odd-darkness-bihiu2ot";
+const operationalMode = process.env.GRAMSETU_CITY_OPERATIONAL_MVP === "true";
 const marketplaceAssets = [
   "index.html", "styles.css", "experience.css", "icon.svg", "manifest.webmanifest",
   "catalogue-v0.5.json", "mp-administrative-master-v1.json",
@@ -21,6 +24,10 @@ const marketplaceAssets = [
   "franchise-orders-fixture.js", "franchise-pickup-fixture.js", "franchise-return-work-fixture.js",
   "pickup-window-review.js"
 ];
+// Operational synthetic preview ships only these extra scoped modules. POS
+// disconnected queue is deliberately excluded while its trusted device server is pending.
+if (operationalMode) marketplaceAssets.push("city-mvp-transport.js","p0-intake-queue.js","listing-queue-fixture.js",
+  "city-variant-fixture.js","city-variant-evidence-fixture.js","city-inbound-fixture.js");
 const citySampleImages = ["village-tote.webp", "clay-decor.webp", "woven-pack.webp"];
 const deployedAssets = {
   "franchise-orders-fixture.js": "city-orders.js",
@@ -30,6 +37,7 @@ const deployedAssets = {
 const deployedFiles = new Set(marketplaceAssets.map(file => `./${deployedAssets[file] ?? file}`));
 const disabledModules = new Set([
   "./gaon-collective-quotes.js", "./fixture-api.js", "./assisted-request.js", "./assisted-intake-fixture.js",
+  "./city-pos-fixture.js", "./city-variant-fixture.js", "./city-variant-evidence-fixture.js", "./city-inbound-fixture.js",
   "./city-stock-interest-fixture.js", "./cod-shift-fixture.js", "./customer-data-request-fixture.js", "./demand-signals-fixture.js",
   "./gaon-lifecycle-fixture.js", "./gaon-walkin-fixture.js", "./gaon-supplies-transport.js",
   "./listing-queue-fixture.js", "./local-discovery-fixture.js", "./p0-box-suggestions.js",
@@ -116,16 +124,20 @@ function withoutImageReads(source) {
 function backendConfig(env, sourceSha) {
   const { VERCEL_PROJECT_ID: projectId, VERCEL_URL: hostname } = env;
   if (env.VERCEL !== "1" || env.VERCEL_ENV !== "preview" || !generatedHost.test(hostname ?? "") ||
-      projectId !== previewProject || env.VERCEL_GIT_COMMIT_REF !== testerBranch) {
+      projectId !== previewProject || env.VERCEL_GIT_COMMIT_REF !== (operationalMode ? operationalBranch : testerBranch)) {
     throw new Error("Expected the City Tester Git branch, verified Marketplace Preview project and exact generated deployment hostname.");
   }
   const origin = `https://${hostname}`;
-  const managedPilot = env.GRAMSETU_CITY_PUBLIC_PILOT === "true";
+  if (operationalMode && (env.GRAMSETU_CITY_PUBLIC_PILOT === "true" || env.GRAMSETU_CITY_OPERATIONAL_MVP_SHA !== sourceSha)) {
+    throw new Error("Expected exact approved operational QA SHA, without public pilot mode.");
+  }
+  const managedPilot = operationalMode || env.GRAMSETU_CITY_PUBLIC_PILOT === "true";
+  const endpoint = operationalMode ? operationalEndpoint : pilotEndpoint;
   const authUrl = managedPilot
-    ? `https://${pilotEndpoint}.neonauth.${cityRegion}/${pilotDatabase}/auth`
+    ? `https://${endpoint}.neonauth.${cityRegion}/${pilotDatabase}/auth`
     : env.GRAMSETU_HOSTED_P0_AUTH_URL ?? `https://${cityEndpoint}.neonauth.${cityRegion}/${cityDatabase}/auth`;
   const dataApiUrl = managedPilot
-    ? `https://${pilotEndpoint}.apirest.${cityRegion}/${pilotDatabase}/rest/v1`
+    ? `https://${endpoint}.apirest.${cityRegion}/${pilotDatabase}/rest/v1`
     : env.GRAMSETU_HOSTED_P0_DATA_API_URL ?? `https://${cityEndpoint}.apirest.${cityRegion}/${cityDatabase}/rest/v1`;
   const auth = /^https:\/\/(ep-[a-z0-9-]+)\.neonauth\.([a-z0-9.-]+)\.neon\.tech\/(gramsetu_stock_test_[a-f0-9]{12})\/auth$/.exec(authUrl ?? "");
   const api = /^https:\/\/(ep-[a-z0-9-]+)\.apirest\.([a-z0-9.-]+)\.neon\.tech\/(gramsetu_stock_test_[a-f0-9]{12})\/rest\/v1$/.exec(dataApiUrl ?? "");
@@ -133,7 +145,7 @@ function backendConfig(env, sourceSha) {
       auth.slice(1).some((part, index) => part !== api[index + 1])) {
     throw new Error("Expected matching isolated City Tester Auth and Data API endpoints.");
   }
-  const metadata = {sourceSha, origin, ...(managedPilot && {enrolment:"managed"})};
+  const metadata = {sourceSha, origin, ...(managedPilot && {enrolment:"managed"}), ...(operationalMode && {operationalMvp:true})};
   return {
     metadata,
     declarations: {

@@ -7,6 +7,9 @@ import psycopg
 from psycopg.types.json import Jsonb
 
 from gramsetu_city_p0_site_test import exercise_city_p0_seller_draft_site
+from gramsetu_city_p0_variant_evidence_test import exercise_city_p0_variant_evidence
+from gramsetu_city_p0_inbound_stock_test import exercise_city_p0_inbound_stock
+from gramsetu_city_p0_canonical_order_test import exercise_city_p0_canonical_order
 
 
 DB_FILES = Path(__file__).resolve().parents[1] / "gramsetu" / "marketplace" / "db"
@@ -152,6 +155,9 @@ def replay_p0_checkout_schema(db):
     check_p0_checkout_schema(db)
     exercise_city_p0_seller_admission(db)
     exercise_city_p0_seller_draft_site(db)
+    exercise_city_p0_variant_evidence(db)
+    exercise_city_p0_inbound_stock(db)
+    exercise_city_p0_canonical_order(db)
 
     counts = """SELECT
         (SELECT count(*) FROM neon_auth."user"),

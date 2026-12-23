@@ -22,6 +22,17 @@ const cityTesterRpc = new Set([
   "read_franchise_sandbox_pickup_work", "pack_franchise_sandbox_pickup", "handover_franchise_sandbox_pickup",
   "read_my_franchise_p0_intake", "submit_my_franchise_p0_intake", "accept_my_franchise_p0_seller_agreement",
 ]);
+const cityOperationalRpc = new Set([
+  "list_franchise_p0_intake_queue","start_franchise_p0_intake_review","review_city_p0_test_seller",
+  "admit_city_p0_test_seller","approve_city_p0_test_seller_draft_site","read_my_city_p0_seller_admission",
+  "list_my_listing_draft_sites","list_listing_draft_queue","search_city_p0_listing_families",
+  "save_listing_draft_revision","read_listing_review_revision","read_listing_correction_revision",
+  "review_listing_draft_revision","approve_franchise_reviewed_listing","list_city_p0_test_reviewed_variant_queue",
+  "materialize_city_p0_test_variant_draft","list_city_p0_test_variant_evidence_queue",
+  "submit_city_p0_test_variant_evidence","review_city_p0_test_variant_evidence","publish_city_p0_test_variant",
+  "revoke_city_p0_test_variant_evidence","list_city_p0_test_inbound_work","receive_city_p0_test_inventory",
+  "inspect_city_p0_test_inventory"
+]);
 const cityTesterReturnRpc = new Set([
   "request_my_franchise_sandbox_return", "read_my_franchise_sandbox_return",
   "list_franchise_sandbox_return_work", "approve_franchise_sandbox_return", "receive_franchise_sandbox_return",
@@ -43,6 +54,11 @@ export function isHostedP0Enabled() {
 
 export function isCityTesterBuild() {
   return Boolean(CITY_TESTER_BUILD);
+}
+
+export function isHostedCityOperationalMvpEnabled() {
+  return Boolean(CITY_TESTER_BUILD?.operationalMvp === true && CITY_TESTER_BUILD.enrolment === "managed" &&
+    isHostedP0Enabled());
 }
 
 export function isCityPilotEnrolmentManaged() {
@@ -140,6 +156,7 @@ function throwIfError(result) {
 export async function callHostedP0Rpc(name, args = {}) {
   if (!isHostedP0Enabled()) throw new Error("HOSTED_P0_DISABLED");
   if (CITY_TESTER_BUILD && !cityTesterRpc.has(name) &&
+      !(isHostedCityOperationalMvpEnabled() && cityOperationalRpc.has(name)) &&
       !(areHostedP0ReturnsEnabled() && cityTesterReturnRpc.has(name))) {
     throw new Error("CITY_TESTER_RPC_UNAVAILABLE");
   }

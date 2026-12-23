@@ -16,8 +16,8 @@ import { gaonWalkinEnabled, mountGaonWalkin, renderGaonWalkin } from "./gaon-wal
 import { mountSplitPickup, renderSplitPickup, splitPickupEnabled } from "./p0-split-pickup.js";
 import { configureP0HostedRoleIntake, p0IntakeEnabled, renderP0RoleIntake } from "./p0-role-intake.js";
 import { readP0Bag, renderP0CityCatalogue } from "./p0-city-catalogue.js";
-import { callHostedP0Rpc, getStagingSession, isCityTesterBuild, isHostedMarketplaceEnabled, isHostedP0Enabled } from "./backend.js";
-if (isHostedP0Enabled()) configureP0HostedRoleIntake({getSession:getStagingSession,callRpc:callHostedP0Rpc});
+import { callHostedP0Rpc, getStagingSession, isCityTesterBuild, isHostedMarketplaceEnabled, isHostedP0Enabled, isHostedCityOperationalMvpEnabled } from "./backend.js";
+if (isHostedP0Enabled()) configureP0HostedRoleIntake({getSession:getStagingSession,callRpc:callHostedP0Rpc,operationalMvp:isHostedCityOperationalMvpEnabled()});
 const cityTesterStaffRoute = /^\/workspace\/(seller|franchise|distributor)(\/|$)/;
 let testerStaffSession;
 let testerStaffSessionPending = false;

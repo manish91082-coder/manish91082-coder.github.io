@@ -127,6 +127,32 @@ try {
   assert.match(pilotBackend, new RegExp(`ep-fragrant-pond-bibg9a5j\\.neonauth\\.[^/]+/${pilotDatabase}/auth`));
   assert.match(pilotBackend, new RegExp(`ep-fragrant-pond-bibg9a5j\\.apirest\\.[^/]+/${pilotDatabase}/rest/v1`));
   assert.doesNotMatch(pilotBackend, new RegExp(`(?:ep-tester|${database}|"returns":true)`));
+  await rm(join(fixture, ".gramsetu-city-tester"), {recursive:true,force:true});
+  const operationalBranch="gramsetu-city-operational-mvp-20261223";
+  const badOperational=build({GRAMSETU_CITY_OPERATIONAL_MVP:"true",VERCEL_GIT_COMMIT_REF:operationalBranch});
+  assert.equal(badOperational.status,1);
+  assert.match(badOperational.stderr,/exact approved operational QA SHA/);
+  const mixed=build({GRAMSETU_CITY_OPERATIONAL_MVP:"true",GRAMSETU_CITY_OPERATIONAL_MVP_SHA:env.VERCEL_GIT_COMMIT_SHA,
+    VERCEL_GIT_COMMIT_REF:operationalBranch,GRAMSETU_CITY_PUBLIC_PILOT:"true"});
+  assert.equal(mixed.status,1);
+  const operational=build({GRAMSETU_CITY_OPERATIONAL_MVP:"true",GRAMSETU_CITY_OPERATIONAL_MVP_SHA:env.VERCEL_GIT_COMMIT_SHA,
+    VERCEL_GIT_COMMIT_REF:operationalBranch});
+  assert.equal(operational.status,0,operational.stderr);
+  assert.deepEqual(JSON.parse(await read("city-tester-build.json")),{sourceSha:env.VERCEL_GIT_COMMIT_SHA,origin,enrolment:"managed",operationalMvp:true});
+  const operationalFiles=await readdir(outfile);
+  for(const name of ["city-mvp-transport.js","p0-intake-queue.js","listing-queue-fixture.js","city-variant-fixture.js","city-variant-evidence-fixture.js","city-inbound-fixture.js"])assert.ok(operationalFiles.includes(name),name);
+  assert.ok(!operationalFiles.includes("fixture-api.js")&&!operationalFiles.includes("city-pos-fixture.js"));
+  const operationalBackend=await read("backend.js");
+  assert.match(operationalBackend,/ep-odd-darkness-bihiu2ot\.neonauth/);
+  assert.match(operationalBackend,/ep-odd-darkness-bihiu2ot\.apirest/);
+  assert.doesNotMatch(operationalBackend,/ep-fragrant-pond|ep-orange-bonus|ep-plain-forest/);
+  assert.doesNotMatch(await read("city-mvp-transport.js"),/from "\.\/fixture-api\.js"/);
+  for(const name of operationalFiles.filter(x=>x.endsWith(".js"))){
+    const js=await read(name);
+    const checked=spawnSync(process.execPath,["--input-type=module","--check"],{input:js,encoding:"utf8"});
+    assert.equal(checked.status,0,`${name}: ${checked.stderr}`);
+  }
+  console.log("PASS exact isolated City operational QA package, explicit source SHA, protected-only synthetic mode, no fixture transport or private POS server functions, CSP and sample asset allowlist");
   console.log("PASS City Tester package: exact Git SHA/branch/project/origin, three allowlisted synthetic illustrations, no fixtures or other image assets, isolated CSP, clean immutable source");
 } finally {
   await rm(fixture, {recursive: true, force: true});
