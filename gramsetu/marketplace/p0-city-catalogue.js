@@ -245,39 +245,76 @@ export async function renderP0CityCatalogue(path) {
   assisted.textContent = "किराया या मरम्मत का अनुरोध";
   const actions = document.createElement("div");
   actions.className = "gs-action-row";
-  actions.append(cart,assisted);
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.textContent = "नमूने फिर खोलें";
+  retry.hidden = true;
+  actions.append(cart,assisted,retry);
   panel.append(heading,status,list,actions);
   target.append(panel);
-  try {
-    const items = await callP0PickupRpc(flag,"list_franchise_p0_catalogue");
-    if (!panel.isConnected) return;
-    if (!Array.isArray(items) || items.length > 3) throw new Error("Invalid catalogue");
-    for (const item of items.filter(item => path === "/" || item.division === division)) {
-      if (!Object.hasOwn(divisions,item.division) || !validPack(item) ||
-          !Array.isArray(item.variants) || item.variants.length>4 || !item.variants.every(validPack)) {
-        throw new Error("Invalid catalogue item");
+  // One initial read and at most two explicit retries per mounted panel.
+  // Never retry writes, and never surface provider request details or tokens.
+  let attempts = 0;
+  let pending = false;
+  async function load() {
+    if (pending || attempts >= 3 || !panel.isConnected) return;
+    pending = true;
+    attempts++;
+    retry.hidden = true;
+    retry.disabled = true;
+    status.textContent = "परीक्षण नमूने खुल रहे हैं…";
+    let stage = "rpc";
+    try {
+      const items = await callP0PickupRpc(flag,"list_franchise_p0_catalogue");
+      if (!panel.isConnected) return;
+      stage = "response";
+      if (!Array.isArray(items) || items.length > 3) throw new Error("Invalid catalogue");
+      stage = "card";
+      for (const item of items.filter(item => path === "/" || item.division === division)) {
+        if (!Object.hasOwn(divisions,item.division) || !validPack(item) ||
+            !Array.isArray(item.variants) || item.variants.length>4 || !item.variants.every(validPack)) {
+          throw new Error("Invalid catalogue item");
+        }
+        stage = "render";
+        const card = document.createElement("section");
+        card.className = "gs-card";
+        appendSampleImage(card, item);
+        const title = document.createElement("h4");
+        title.textContent = item.product_name;
+        const description = document.createElement("p");
+        description.textContent = ["परीक्षण नमूना",divisions[item.division],packLabel(item),
+          ...(typeof item.safety_label === "string" && item.safety_label ? [item.safety_label] : [])].join(" · ");
+        card.append(title,description);
+        if (availablePack(item)) {
+          const priceStatus = document.createElement("p");
+          priceStatus.setAttribute("role", "status");
+          card.append(packPriceAudio("पैक का भाव सुनें", () => item, priceStatus), priceStatus);
+        }
+        mountPackChooser(card,item,status);
+        list.append(card);
+        stage = "card";
       }
-      const card = document.createElement("section");
-      card.className = "gs-card";
-      appendSampleImage(card, item);
-      const title = document.createElement("h4");
-      title.textContent = item.product_name;
-      const description = document.createElement("p");
-      description.textContent = ["परीक्षण नमूना",divisions[item.division],packLabel(item),
-        ...(typeof item.safety_label === "string" && item.safety_label ? [item.safety_label] : [])].join(" · ");
-      card.append(title,description);
-      if (availablePack(item)) {
-        const priceStatus = document.createElement("p");
-        priceStatus.setAttribute("role", "status");
-        card.append(packPriceAudio("पैक का भाव सुनें", () => item, priceStatus), priceStatus);
-      }
-      mountPackChooser(card,item,status);
-      list.append(card);
+      status.textContent = list.children.length ? "" : "इस हिस्से में अभी कोई परीक्षण नमूना नहीं है।";
+    } catch (error) {
+      if (!panel.isConnected) return;
+      list.replaceChildren();
+      const rawCode = error?.code;
+      const code = typeof rawCode === "string" &&
+        (["42501","28000","55000","57014","25006","XX000","08006","NEON_REQUEST_FAILED",
+          "CITY_TESTER_RPC_UNAVAILABLE","NEON_SDK_LOAD_FAILED"].includes(rawCode) || /^PGRST[0-9]{3}$/.test(rawCode)) ? rawCode : "UNKNOWN";
+      const safeStatus = Number.isInteger(error?.status) && error.status >= 100 &&
+        error.status <= 599 ? error.status : null;
+      // A stable stage, bounded status and known error code only. Never log
+      // arbitrary provider messages, request payload, token or user identity.
+      console.warn("GramSetu City catalogue read failed", {stage,code,status:safeStatus,attempt:attempts});
+      status.textContent = attempts < 3 ? "परीक्षण नमूने नहीं खुले। फिर कोशिश कर सकते हैं।" :
+        "परीक्षण नमूने नहीं खुले। कुछ देर बाद पेज फिर खोलें।";
+      retry.hidden = attempts >= 3;
+    } finally {
+      pending = false;
+      retry.disabled = false;
     }
-    if (!list.children.length) status.textContent = "इस हिस्से में अभी कोई परीक्षण नमूना नहीं है।";
-  } catch {
-    if (!panel.isConnected) return;
-    list.replaceChildren();
-    status.textContent = "परीक्षण नमूने नहीं खुले।";
   }
+  retry.addEventListener("click", () => { void load(); });
+  await load();
 }

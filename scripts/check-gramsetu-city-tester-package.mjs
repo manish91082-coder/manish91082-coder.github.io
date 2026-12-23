@@ -152,6 +152,28 @@ try {
     const checked=spawnSync(process.execPath,["--input-type=module","--check"],{input:js,encoding:"utf8"});
     assert.equal(checked.status,0,`${name}: ${checked.stderr}`);
   }
+  await rm(join(fixture, ".gramsetu-city-tester"), {recursive:true,force:true});
+  const publicEnv={GRAMSETU_CITY_OPERATIONAL_PUBLIC_CANDIDATE:"true",VERCEL_GIT_COMMIT_REF:operationalBranch};
+  const approvedPublic={...publicEnv,GRAMSETU_CITY_OPERATIONAL_PUBLIC_CANDIDATE_SHA:env.VERCEL_GIT_COMMIT_SHA};
+  for(const bad of [publicEnv,{...approvedPublic,GRAMSETU_CITY_OPERATIONAL_PUBLIC_CANDIDATE_SHA:"0".repeat(40)},
+      {...approvedPublic,GRAMSETU_CITY_PUBLIC_PILOT:"true"},
+      {...approvedPublic,GRAMSETU_CITY_OPERATIONAL_MVP:"true",GRAMSETU_CITY_OPERATIONAL_MVP_SHA:env.VERCEL_GIT_COMMIT_SHA},
+      {...approvedPublic,VERCEL_GIT_COMMIT_REF:env.VERCEL_GIT_COMMIT_REF}]){
+    assert.equal(build(bad).status,1);
+  }
+  const candidate=build(approvedPublic);
+  assert.equal(candidate.status,0,candidate.stderr);
+  assert.deepEqual(JSON.parse(await read("city-tester-build.json")),{
+    sourceSha:env.VERCEL_GIT_COMMIT_SHA,origin,enrolment:"managed",operationalPublicCandidate:true
+  });
+  assert.deepEqual((await readdir(outfile)).sort(),files);
+  const candidateBackend=await read("backend.js");
+  assert.match(candidateBackend,/ep-odd-darkness-bihiu2ot\.neonauth/);
+  assert.match(candidateBackend,/ep-odd-darkness-bihiu2ot\.apirest/);
+  assert.match(candidateBackend,/const cityOperationalRpc = new Set\(\);/);
+  assert.doesNotMatch(candidateBackend,/ep-fragrant-pond|ep-orange-bonus|ep-plain-forest|list_franchise_p0_intake_queue|inspect_city_p0_test_inventory|publish_city_p0_test_variant/);
+  assert.doesNotMatch(await read("experience.js"),/from "\.\/(?:city-mvp-transport|city-inbound-fixture|city-pos-fixture)\.js"/);
+  console.log("PASS exact isolated public candidate: distinct SHA and mode, same child, managed signup, no protected operational workqueue or POS modules");
   console.log("PASS exact isolated City operational QA package, explicit source SHA, protected-only synthetic mode, no fixture transport or private POS server functions, CSP and sample asset allowlist");
   console.log("PASS City Tester package: exact Git SHA/branch/project/origin, three allowlisted synthetic illustrations, no fixtures or other image assets, isolated CSP, clean immutable source");
 } finally {

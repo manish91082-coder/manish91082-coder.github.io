@@ -7,7 +7,9 @@ import {createHash} from "node:crypto";
 import {gzipSync} from "node:zlib";
 import {mkdir,readFile,readdir,rm,writeFile} from "node:fs/promises";
 import {join,resolve} from "node:path";
-const [checkout,output,sourceSha]=process.argv.slice(2);
+const [checkout,output,sourceSha,mode="protected-qa",...extra]=process.argv.slice(2);
+assert(["protected-qa","public-candidate"].includes(mode)&&extra.length===0,"Expected protected-qa or public-candidate mode");
+const publicCandidate=mode==="public-candidate";
 assert(checkout&&output&&/^[a-f0-9]{40}$/.test(sourceSha??""),"Usage: node prepare... <clean git checkout> <new output dir> <full SHA>");
 const root=resolve(checkout),out=resolve(output);
 const git=(...args)=>execFileSync("git",args,{cwd:root,encoding:"utf8"}).trim();
@@ -17,7 +19,7 @@ const project="prj_ZVmZKHnX6QPj1g39qA25X4LuExZ9";
 const placeholder="https://gramsetu-marketplace-preview-000000000-manish91082-1603.vercel.app";
 const endpoint="ep-odd-darkness-bihiu2ot",region="c-5.ap-southeast-1.aws.neon.tech",db="gramsetu_stock_test_72fa50c13be8";
 const authUrl=`https://${endpoint}.neonauth.${region}/${db}/auth`,dataApiUrl=`https://${endpoint}.apirest.${region}/${db}/rest/v1`;
-const metadata={sourceSha,origin:placeholder,enrolment:"managed",operationalMvp:true};
+const metadata={sourceSha,origin:placeholder,enrolment:"managed",...(publicCandidate?{operationalPublicCandidate:true}:{operationalMvp:true})};
 const packageDir=join(root,".gramsetu-city-tester");
 await mkdir(out,{recursive:false});
 const allow=[
@@ -26,7 +28,7 @@ const allow=[
  "city-variant-evidence-fixture.js","city-variant-fixture.js","experience.css","experience.js","icon.svg","index.html",
  "listing-queue-fixture.js","local-hindi-speech.js","manifest.webmanifest","mp-administrative-master-v1.json","p0-city-catalogue.js",
  "p0-intake-queue.js","p0-pickup-transport.js","p0-role-intake.js","p0-test-documents.js","pickup-window-review.js","registrations.js","styles.css"
-].map(name=>"gramsetu/marketplace/"+name).sort();
+].filter(name=>!publicCandidate||!["city-inbound-fixture.js","city-mvp-transport.js","city-variant-evidence-fixture.js","city-variant-fixture.js","listing-queue-fixture.js","p0-intake-queue.js"].includes(name)).map(name=>"gramsetu/marketplace/"+name).sort();
 const hash=(b,algorithm="sha256")=>createHash(algorithm).update(b).digest("hex");
 async function files(dir,prefix=""){
  const list=[];
@@ -43,7 +45,7 @@ execFileSync(process.execPath,["scripts/package-gramsetu-city-tester.mjs"],{cwd:
  PATH:process.env.PATH,HOME:process.env.HOME,LANG:process.env.LANG||"C.UTF-8",
  VERCEL:"1",VERCEL_ENV:"preview",VERCEL_PROJECT_ID:project,VERCEL_URL:new URL(placeholder).hostname,
  VERCEL_GIT_COMMIT_REF:"gramsetu-city-operational-mvp-20261223",VERCEL_GIT_COMMIT_SHA:sourceSha,
- GRAMSETU_CITY_OPERATIONAL_MVP:"true",GRAMSETU_CITY_OPERATIONAL_MVP_SHA:sourceSha
+ ...(publicCandidate?{GRAMSETU_CITY_OPERATIONAL_PUBLIC_CANDIDATE:"true",GRAMSETU_CITY_OPERATIONAL_PUBLIC_CANDIDATE_SHA:sourceSha}:{GRAMSETU_CITY_OPERATIONAL_MVP:"true",GRAMSETU_CITY_OPERATIONAL_MVP_SHA:sourceSha})
 }});
 assert.deepEqual(await files(packageDir),allow);
 const market=join(packageDir,"gramsetu/marketplace");
@@ -53,9 +55,14 @@ assert(backend.includes(`const HOSTED_P0_CONFIG = ${JSON.stringify({authUrl,data
 assert(backend.includes("const HOSTED_GAON_CONFIG = null;")&&backend.includes("const AUTH_URL = null;")&&backend.includes("const DATA_API_URL = null;"));
 assert.doesNotMatch(backend,/ep-fragrant-pond|ep-orange-bonus|ep-plain-forest/);
 assert.equal(backend.split(placeholder).length-1,2);
-const transport=await readFile(join(market,"city-mvp-transport.js"),"utf8");
-assert.match(transport,/const fixtureEnabled = \(\) => false/);assert.match(transport,/CITY_TESTER_TRANSPORT_DISABLED/);
-assert.doesNotMatch(transport,/from "\.\/fixture-api\.js"/);
+if(publicCandidate){
+ assert.match(backend,/const cityOperationalRpc = new Set\(\);/);
+ assert.doesNotMatch(backend,/list_franchise_p0_intake_queue|inspect_city_p0_test_inventory|publish_city_p0_test_variant/);
+}else{
+ const transport=await readFile(join(market,"city-mvp-transport.js"),"utf8");
+ assert.match(transport,/const fixtureEnabled = \(\) => false/);assert.match(transport,/CITY_TESTER_TRANSPORT_DISABLED/);
+ assert.doesNotMatch(transport,/from "\.\/fixture-api\.js"/);
+}
 const catalogue=JSON.parse(await readFile(join(market,"catalogue-v0.5.json"),"utf8"));
 assert(catalogue.records.every(record=>!Object.hasOwn(record,"source_url")&&!Object.hasOwn(record,"image")));
 const records=JSON.stringify(catalogue.records);
@@ -113,7 +120,7 @@ const config={buildCommand:"node bind-detached-city-operational.mjs",installComm
   {key:"Cache-Control",value:"no-store"}]}]};
 await writeFile(join(out,"vercel.json"),JSON.stringify(config,null,2)+"\n",{flag:"wx"});
 const packetFiles=["city-pilot.tgz","bind-detached-city-operational.mjs","vercel.json"];
-const manifest={sourceSha,archiveSha256:archiveSha,project,expectedMode:"detached-protected-preview",files:{}};
+const manifest={sourceSha,archiveSha256:archiveSha,project,expectedMode:publicCandidate?"detached-public-candidate-still-protected":"detached-protected-preview",files:{}};
 for(const name of packetFiles){const b=await readFile(join(out,name));manifest.files[name]={size:b.length,sha256:hash(b),sha1:hash(b,"sha1")};}
 await writeFile(join(out,"LOCAL-PREFLIGHT.json"),JSON.stringify(manifest,null,2)+"\n",{flag:"wx"});
 console.log(JSON.stringify(manifest,null,2));

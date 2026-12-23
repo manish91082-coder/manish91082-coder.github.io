@@ -61,6 +61,10 @@ export function isHostedCityOperationalMvpEnabled() {
     isHostedP0Enabled());
 }
 
+export function isCityOperationalPublicCandidate() {
+  return Boolean(CITY_TESTER_BUILD?.operationalPublicCandidate === true);
+}
+
 export function isCityPilotEnrolmentManaged() {
   return CITY_TESTER_BUILD?.enrolment === "managed";
 }
@@ -137,7 +141,11 @@ async function requireClient() {
       });
     }).catch(error => {
       clientPromise = null;
-      throw error;
+      // Stable client-init classification for read-only diagnostics. Never log
+      // import/provider messages, tokens or URLs from a thrown exception.
+      const initError = new Error("Neon client initialization failed");
+      initError.code = "NEON_SDK_LOAD_FAILED";
+      throw initError;
     });
   }
   return clientPromise;

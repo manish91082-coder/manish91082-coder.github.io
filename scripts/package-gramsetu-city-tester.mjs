@@ -16,6 +16,7 @@ const pilotEndpoint = "ep-fragrant-pond-bibg9a5j";
 const operationalBranch = "gramsetu-city-operational-mvp-20261223";
 const operationalEndpoint = "ep-odd-darkness-bihiu2ot";
 const operationalMode = process.env.GRAMSETU_CITY_OPERATIONAL_MVP === "true";
+const operationalPublicCandidate = process.env.GRAMSETU_CITY_OPERATIONAL_PUBLIC_CANDIDATE === "true";
 const marketplaceAssets = [
   "index.html", "styles.css", "experience.css", "icon.svg", "manifest.webmanifest",
   "catalogue-v0.5.json", "mp-administrative-master-v1.json",
@@ -124,15 +125,19 @@ function withoutImageReads(source) {
 function backendConfig(env, sourceSha) {
   const { VERCEL_PROJECT_ID: projectId, VERCEL_URL: hostname } = env;
   if (env.VERCEL !== "1" || env.VERCEL_ENV !== "preview" || !generatedHost.test(hostname ?? "") ||
-      projectId !== previewProject || env.VERCEL_GIT_COMMIT_REF !== (operationalMode ? operationalBranch : testerBranch)) {
+      projectId !== previewProject || env.VERCEL_GIT_COMMIT_REF !== ((operationalMode || operationalPublicCandidate) ? operationalBranch : testerBranch)) {
     throw new Error("Expected the City Tester Git branch, verified Marketplace Preview project and exact generated deployment hostname.");
   }
   const origin = `https://${hostname}`;
   if (operationalMode && (env.GRAMSETU_CITY_PUBLIC_PILOT === "true" || env.GRAMSETU_CITY_OPERATIONAL_MVP_SHA !== sourceSha)) {
     throw new Error("Expected exact approved operational QA SHA, without public pilot mode.");
   }
-  const managedPilot = operationalMode || env.GRAMSETU_CITY_PUBLIC_PILOT === "true";
-  const endpoint = operationalMode ? operationalEndpoint : pilotEndpoint;
+  if (operationalPublicCandidate && (operationalMode || env.GRAMSETU_CITY_PUBLIC_PILOT === "true" ||
+      env.GRAMSETU_CITY_OPERATIONAL_PUBLIC_CANDIDATE_SHA !== sourceSha)) {
+    throw new Error("Expected exact operational public-candidate SHA without protected QA or legacy pilot mode.");
+  }
+  const managedPilot = operationalMode || operationalPublicCandidate || env.GRAMSETU_CITY_PUBLIC_PILOT === "true";
+  const endpoint = operationalMode || operationalPublicCandidate ? operationalEndpoint : pilotEndpoint;
   const authUrl = managedPilot
     ? `https://${endpoint}.neonauth.${cityRegion}/${pilotDatabase}/auth`
     : env.GRAMSETU_HOSTED_P0_AUTH_URL ?? `https://${cityEndpoint}.neonauth.${cityRegion}/${cityDatabase}/auth`;
@@ -145,7 +150,7 @@ function backendConfig(env, sourceSha) {
       auth.slice(1).some((part, index) => part !== api[index + 1])) {
     throw new Error("Expected matching isolated City Tester Auth and Data API endpoints.");
   }
-  const metadata = {sourceSha, origin, ...(managedPilot && {enrolment:"managed"}), ...(operationalMode && {operationalMvp:true})};
+  const metadata = {sourceSha, origin, ...(managedPilot && {enrolment:"managed"}), ...(operationalMode && {operationalMvp:true}), ...(operationalPublicCandidate && {operationalPublicCandidate:true})};
   return {
     metadata,
     declarations: {
@@ -186,6 +191,12 @@ function transform(name, source, declarations) {
     if (!deployedFiles.has(path)) throw new Error(`Unexpected local City Tester dependency: ${path}.`);
   }
   if (name !== "backend.js") return sanitized;
+  if (operationalPublicCandidate) {
+    // Public candidate must not ship the internal QA RPC client allowlist.
+    // This is defense in depth, not a substitute for server-side grants.
+    sanitized = replaceOnce(sanitized, /^const cityOperationalRpc = new Set\(\[[\s\S]*?\]\);$/m,
+      "const cityOperationalRpc = new Set();", "protected operational RPC allowlist");
+  }
   for (const [declaration, value] of Object.entries(declarations)) {
     sanitized = replaceOnce(sanitized, new RegExp(`^const ${declaration} = null;$`, "m"),
       `const ${declaration} = ${JSON.stringify(value)};`, declaration);
