@@ -21,6 +21,7 @@ from psycopg.types.json import Jsonb
 
 from gramsetu_p0_schema import replay_p0_checkout_schema
 from gramsetu_city_pos_reconciliation_work_test import exercise_city_pos_reconciliation_work
+from gramsetu_city_inventory_custody_gateway_test import exercise_city_inventory_custody_gateway
 from gramsetu_registration_fixture import registration_request
 
 
@@ -5699,6 +5700,9 @@ def main():
         exercise_city_pos_terminal_reconciliation(db, connect)
         db.execute((DB_FILES / "proposed" / "0142_city_pos_test_reconciliation_work.sql").read_text(encoding="utf-8"))
         exercise_city_pos_reconciliation_work(db)
+        db.execute((DB_FILES / "proposed" / "0145_city_inventory_custody_gateway.sql").read_text(encoding="utf-8"))
+        with db.transaction():
+            exercise_city_inventory_custody_gateway(db)
 
 
 if __name__ == "__main__":

@@ -42,6 +42,11 @@ on:
       - "scripts/gramsetu_city_p0_canonical_order_test.py"
       - "scripts/gramsetu_city_p0_franchise_admission_test.py"
       - "scripts/gramsetu_city_p0_distributor_admission_test.py"
+      - "scripts/gramsetu_city_commercial_*.py"
+      - "scripts/gramsetu_city_inventory_custody_gateway_test.py"
+      - "scripts/gramsetu-commercial-payment/**"
+      - "scripts/check_gramsetu_city_commercial_readiness.py"
+      - "scripts/test_gramsetu_city_commercial_readiness.py"
       - "scripts/gramsetu_city_pos_reconciliation_work_test.py"
       - "gramsetu/marketplace/city-pos-review.js"
       - "gramsetu/marketplace/e2e/city-pos-review-restore.cjs"
@@ -164,6 +169,8 @@ jobs:
           start_database "$source_container" "$source_socket"
           git rev-parse HEAD
           node scripts/check-gramsetu-city-tester-package.mjs
+          node --test scripts/gramsetu-commercial-payment/*.test.mjs
+          python -m unittest discover -s scripts -p test_gramsetu_city_commercial_readiness.py
           node --test gramsetu/marketplace/e2e/city-operational-hosted-preflight.test.cjs
           docker image inspect --format '{{index .RepoDigests 0}}' "$POSTGRES_IMAGE"
           docker exec "$source_container" psql -h /socket -U gramsetu_test -d postgres -Atc 'SHOW server_version'

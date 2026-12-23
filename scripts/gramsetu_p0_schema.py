@@ -13,6 +13,10 @@ from gramsetu_city_p0_canonical_order_test import exercise_city_p0_canonical_ord
 from gramsetu_city_p0_payment_statement_test import exercise_city_p0_payment_statement
 from gramsetu_city_p0_franchise_admission_test import exercise_city_p0_franchise_admission
 from gramsetu_city_p0_distributor_admission_test import exercise_city_p0_distributor_admission
+from gramsetu_city_commercial_enrollment_test import exercise_city_commercial_enrollment
+from gramsetu_city_commercial_actor_activation_test import exercise_city_commercial_actor_activation
+from gramsetu_city_commercial_pickup_test import exercise_city_commercial_pickup_default_off
+from gramsetu_city_commercial_checkout_integration_test import exercise_city_commercial_checkout
 
 
 DB_FILES = Path(__file__).resolve().parents[1] / "gramsetu" / "marketplace" / "db"
@@ -153,6 +157,8 @@ def replay_p0_checkout_schema(db):
     for path in paths:
         try:
             db.execute((DB_FILES / path).read_text(encoding="utf-8"))
+            if path.name == "0144_commercial_payment_bridge.sql":
+                db.execute((CHECKS / "0144_commercial_payment_bridge_contract.sql").read_text(encoding="utf-8"))
         except Exception as exc:
             raise RuntimeError(f"P0 schema replay failed at {path}") from exc
     check_p0_checkout_schema(db)
@@ -163,6 +169,11 @@ def replay_p0_checkout_schema(db):
     exercise_city_p0_canonical_order(db,exercise_city_p0_payment_statement)
     exercise_city_p0_franchise_admission(db)
     exercise_city_p0_distributor_admission(db)
+    exercise_city_commercial_enrollment(db)
+    exercise_city_commercial_actor_activation(db)
+    with db.transaction():
+        exercise_city_commercial_pickup_default_off(db)
+    exercise_city_commercial_checkout(db)
 
     counts = """SELECT
         (SELECT count(*) FROM neon_auth."user"),
