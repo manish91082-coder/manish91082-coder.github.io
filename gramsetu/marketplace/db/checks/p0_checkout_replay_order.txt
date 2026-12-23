@@ -57,3 +57,4 @@ proposed/0132_city_p0_variant_workqueue.sql
 proposed/0133_city_p0_variant_evidence_workqueue.sql
 proposed/0134_city_p0_inbound_workqueue.sql
 proposed/0135_city_p0_multi_variant_handoff.sql
+proposed/0136_city_p0_dynamic_operational_catalogue.sql

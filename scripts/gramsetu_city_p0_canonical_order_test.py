@@ -199,17 +199,38 @@ def exercise_city_p0_canonical_order(db):
         db.execute("RESET ROLE")
         assert lot_available(destination_b)==Decimal(2)
         assert scalar("SELECT count(*) FROM marketplace.franchise_reviewed_listing_handoffs WHERE draft_id=%s AND revision=1",(draft,))==2
-        # Catalogue binding is scoped synthetic fixture configuration; no
-        # direct SKU/listing/stock records created.
-        db.execute("INSERT INTO marketplace.franchise_p0_catalogue(division,handoff_id,safety_label) VALUES ('arts-crafts',%s,'Synthetic QA non-food')",(handoff,))
-
-        db.execute("INSERT INTO marketplace.franchise_p0_catalogue_variants(division,handoff_id,position,safety_label) VALUES ('arts-crafts',%s,1,'Synthetic QA larger pack')",(handoff_b,))
+        # Both newly admitted variants become discoverable without manually
+        # binding or overwriting any of the three legacy sample placeholders.
         db.execute("SET LOCAL ROLE anonymous")
         catalogue=scalar("SELECT marketplace.list_franchise_p0_catalogue()")
-        assert any(card["handoff_id"]==str(handoff) and card["unit_price"]==25 for card in catalogue)
         card=next(card for card in catalogue if card["handoff_id"]==str(handoff))
+        assert card["division"]=="arts-crafts" and card["unit_price"]==25
         assert len(card["variants"])==1 and card["variants"][0]["handoff_id"]==str(handoff_b)
         assert card["variants"][0]["unit_price"]==40 and card["variants"][0]["net_quantity"]==2
+        assert scalar("SELECT marketplace.list_franchise_p0_catalogue()")==catalogue
+        db.execute("RESET ROLE")
+        assert scalar("SELECT count(*) FROM marketplace.franchise_p0_catalogue WHERE handoff_id IN (%s,%s)",(handoff,handoff_b))==0
+        # Legacy sample arrangement remains identical, without duplicating
+        # explicitly bound packs in the dynamic path.
+        with db.transaction(force_rollback=True):
+            db.execute("INSERT INTO marketplace.franchise_p0_catalogue(division,handoff_id,safety_label) VALUES ('arts-crafts',%s,'Synthetic QA non-food')",(handoff,))
+            db.execute("INSERT INTO marketplace.franchise_p0_catalogue_variants(division,handoff_id,position,safety_label) VALUES ('arts-crafts',%s,1,'Synthetic QA larger pack')",(handoff_b,))
+            db.execute("SET LOCAL ROLE anonymous")
+            fixed=scalar("SELECT marketplace.list_franchise_p0_catalogue()")
+            flat=[pack["handoff_id"] for card in fixed for pack in [card,*card["variants"]]]
+            assert flat.count(str(handoff))==1 and flat.count(str(handoff_b))==1
+            assert next(c for c in fixed if c["handoff_id"]==str(handoff))["variants"][0]["handoff_id"]==str(handoff_b)
+        db.execute("RESET ROLE")
+        # If pickup terms are disabled for only one exact listing, the
+        # other sibling remains discoverable on its own; no stock is changed.
+        with db.transaction(force_rollback=True):
+            db.execute("UPDATE marketplace.franchise_sandbox_pickup_terms SET enabled=false WHERE listing_id=%s AND pickup_approval_id=%s",(listing,approval))
+            db.execute("SET LOCAL ROLE anonymous")
+            reduced=scalar("SELECT marketplace.list_franchise_p0_catalogue()")
+            visible=[pack["handoff_id"] for card in reduced for pack in [card,*card["variants"]]]
+            assert str(handoff) not in visible and str(handoff_b) in visible
+        db.execute("RESET ROLE")
+        assert lot_available(destination)==Decimal(2) and lot_available(destination_b)==Decimal(2)
         actor(buyer)
         review_quote=scalar("SELECT marketplace.read_my_reviewed_franchise_pickup(%s,%s,1)",(handoff,slot))
         pack=scalar("SELECT marketplace.read_franchise_p0_pack(%s)",(handoff,))
@@ -332,5 +353,9 @@ def exercise_city_p0_canonical_order(db):
              (draft,listing,sku,approval),"55000","franchise_listing_variant_binding_required")
         db.execute("RESET ROLE")
         assert scalar("SELECT listing_status FROM marketplace.seller_listings WHERE id=%s",(listing,))=="SUSPENDED"
+        db.execute("SET LOCAL ROLE anonymous")
+        remaining=scalar("SELECT marketplace.list_franchise_p0_catalogue()")
+        assert not any(pack["handoff_id"] in {str(handoff),str(handoff_b)} for card in remaining for pack in [card,*card["variants"]])
+        db.execute("RESET ROLE")
     assert db.execute(counts).fetchone()==baseline
     print("PASS: actual seller admission, reviewed variant, evidence, inspected stock, custody transfer, two independently routed same-draft variants, legacy unique binding, selected City counter, buyer order and sandbox receipt; no duplicate or real money")

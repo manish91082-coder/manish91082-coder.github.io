@@ -11060,3 +11060,64 @@ test("City disposable POS queue is atomic across tabs, idempotent and locked bet
     await expect(pageB.locator("[data-gs-city-pos-fixture]")).toHaveCount(0);
   }finally{await context.close();}
 });
+
+test("City catalogue renders twelve bounded reviewed groups and selects an exact new variant", async ({ page, baseURL }) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "City catalogue fixture is loopback-only");
+  const ref = n => `00000000-0000-4000-8000-${String(n).padStart(12,"0")}`;
+  const pack = (i, name) => ({handoff_id:ref(i),sku_code:`TEST-CITY-${i}`,product_name:name,
+    pickup_site:"परीक्षण शहर केंद्र",net_quantity:2,quantity_unit:"piece",unit_price:50});
+  const cards=Array.from({length:12},(_,i)=>({...pack(i+1,`परीक्षण समूह ${i+1}`),
+    division:i===0?"village-origin":i===1?"local-food":"arts-crafts",variants:[]}));
+  cards[11].variants=[pack(21,"नया हाथ से बना पैक")];
+  const calls=[];
+  await page.route("**/__franchise_pickup_fixture__/*",route=>{
+    calls.push(new URL(route.request().url()).pathname.split("/").pop());
+    return route.fulfill({json:cards});
+  });
+  await page.goto("./?gs_p0_city=fixture#/",{waitUntil:"networkidle"});
+  const panel=page.locator("[data-p0-catalogue]");
+  const rendered=panel.locator(":scope > .gs-grid > section");
+  await expect(rendered).toHaveCount(12);
+  const last=rendered.last();
+  await expect(last).toContainText("परीक्षण नमूना");
+  await expect(last.getByText("इस परीक्षण पैक का सत्यापित चित्र उपलब्ध नहीं है")).toBeVisible();
+  await expect(last.locator("img")).toHaveCount(0);
+  await expect(last).toContainText("पैक 2 पीस · पैक का भाव ₹50.00 · प्रति पीस ₹25.00");
+  await last.getByRole("button",{name:"थैले में जोड़ें"}).click();
+  const chooser=last.getByRole("group",{name:"पैक और मात्रा चुनें"});
+  await chooser.getByRole("combobox",{name:"पैक"}).selectOption(ref(21));
+  await chooser.getByRole("spinbutton",{name:"कितने पैक"}).fill("2");
+  await chooser.getByRole("button",{name:"चुना पैक थैले में रखें"}).click();
+  await expect(panel.getByRole("status").first()).toContainText("नया हाथ से बना पैक · 2 पैक");
+  expect(await page.evaluate(()=>JSON.parse(sessionStorage.getItem("gramsetu.p0.test-bag")))).toEqual({
+    handoff:ref(21),quantity:2,productName:"नया हाथ से बना पैक"
+  });
+  expect(calls.every(name=>name==="list_franchise_p0_catalogue")).toBe(true);
+});
+
+test("City catalogue rejects oversized or duplicated handoffs and retries only explicit reads",async({page,baseURL})=>{
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL),"City catalogue fixture is loopback-only");
+  const ref=n=>`00000000-0000-4000-8000-${String(n).padStart(12,"0")}`;
+  const pack=n=>({handoff_id:ref(n),sku_code:`TEST-CITY-${n}`,product_name:`परीक्षण ${n}`,
+    division:"arts-crafts",pickup_site:"परीक्षण केंद्र",net_quantity:1,quantity_unit:"piece",unit_price:20,variants:[]});
+  let calls=0,phase="oversize";
+  await page.route("**/__franchise_pickup_fixture__/*",route=>{
+    calls++;
+    const data=phase==="oversize"?Array.from({length:13},(_,i)=>pack(i+1)):
+      phase==="duplicate"?[pack(1),{...pack(2),variants:[pack(1)]}]:[pack(3)];
+    return route.fulfill({json:data});
+  });
+  await page.goto("./?gs_p0_city=fixture#/",{waitUntil:"networkidle"});
+  const panel=page.locator("[data-p0-catalogue]");
+  const cards=panel.locator(":scope > .gs-grid > section");
+  const retry=panel.getByRole("button",{name:"नमूने फिर खोलें"});
+  await expect(retry).toBeVisible(); await expect(cards).toHaveCount(0);
+  const initialCalls=calls;
+  expect(initialCalls).toBeGreaterThanOrEqual(1);
+  phase="duplicate";
+  await retry.click(); await expect(retry).toBeVisible(); await expect(cards).toHaveCount(0);
+  expect(calls).toBe(initialCalls+1);
+  phase="success";
+  await retry.click(); await expect(cards).toHaveCount(1); await expect(retry).toBeHidden();
+  expect(calls).toBe(initialCalls+2);
+});

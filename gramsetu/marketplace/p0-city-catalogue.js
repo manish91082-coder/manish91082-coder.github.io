@@ -17,6 +17,8 @@ const comparisonUnits = new Map([
   ["piece", ["पीस", 1, "पीस"]], ["पीस", ["पीस", 1, "पीस"]]
 ]);
 const maxQuantity = 2147483647;
+const maxCatalogueCards = 12;
+const maxCatalogueVariants = 4;
 const divisions = {
   "village-origin":"गाँव में उगे, बने या पैक हुए उत्पाद",
   "local-food":"मध्य प्रदेश की स्थानीय विशेषताएँ",
@@ -29,9 +31,21 @@ const sampleImages = {
 };
 
 function appendSampleImage(card, item) {
-  if (!isHostedP0Enabled() || !Object.hasOwn(sampleImages, item.sku_code)) return;
-  const [file, division, alt] = sampleImages[item.sku_code];
-  if (item.division !== division) return;
+  const known = isHostedP0Enabled() && Object.hasOwn(sampleImages, item.sku_code)
+    ? sampleImages[item.sku_code] : null;
+  // Host-approved illustrative assets are mapped by exact original SKU AND its
+  // division. Do not reuse a generic collection picture for newly reviewed stock.
+  function placeholder() {
+    const note = document.createElement("p");
+    note.className = "gs-p0-sample-placeholder";
+    note.textContent = "इस परीक्षण पैक का सत्यापित चित्र उपलब्ध नहीं है";
+    return note;
+  }
+  if (!known || item.division !== known[1]) {
+    card.append(placeholder());
+    return;
+  }
+  const [file, , alt] = known;
 
   const figure = document.createElement("figure");
   figure.className = "gs-p0-sample-image";
@@ -40,10 +54,10 @@ function appendSampleImage(card, item) {
   image.height = 540;
   image.loading = "lazy";
   image.alt = alt;
-  image.addEventListener("error", () => figure.remove(), {once: true});
+  image.addEventListener("error", () => figure.replaceWith(placeholder()), {once: true});
   image.src = `./city-sample-images/${file}`;
   const caption = document.createElement("figcaption");
-  caption.textContent = "AI-निर्मित परीक्षण चित्र";
+  caption.textContent = "AI-निर्मित परीक्षण चित्र (दिखाए गए मुख्य नमूने का, चुने गए दूसरे पैक का नहीं)";
   figure.append(image, caption);
   card.append(figure);
 }
@@ -102,6 +116,22 @@ export function setP0Bag(handoff,quantity,productName) {
 function validPack(item) {
   return uuid.test(item?.handoff_id) && [item.sku_code,item.product_name]
     .every(value => typeof value === "string" && value.trim());
+}
+
+function validCatalogue(items) {
+  if (!Array.isArray(items) || items.length > maxCatalogueCards) return false;
+  const references = new Set();
+  return items.every(item => {
+    if (!validPack(item) || !Object.hasOwn(divisions,item.division) ||
+        !Array.isArray(item.variants) || item.variants.length > maxCatalogueVariants ||
+        !item.variants.every(validPack)) return false;
+    return [item,...item.variants].every(pack => {
+      const ref = pack.handoff_id.toLowerCase();
+      if (references.has(ref)) return false;
+      references.add(ref);
+      return true;
+    });
+  });
 }
 
 function availablePack(item) {
@@ -268,13 +298,9 @@ export async function renderP0CityCatalogue(path) {
       const items = await callP0PickupRpc(flag,"list_franchise_p0_catalogue");
       if (!panel.isConnected) return;
       stage = "response";
-      if (!Array.isArray(items) || items.length > 3) throw new Error("Invalid catalogue");
+      if (!validCatalogue(items)) throw new Error("Invalid catalogue");
       stage = "card";
       for (const item of items.filter(item => path === "/" || item.division === division)) {
-        if (!Object.hasOwn(divisions,item.division) || !validPack(item) ||
-            !Array.isArray(item.variants) || item.variants.length>4 || !item.variants.every(validPack)) {
-          throw new Error("Invalid catalogue item");
-        }
         stage = "render";
         const card = document.createElement("section");
         card.className = "gs-card";
