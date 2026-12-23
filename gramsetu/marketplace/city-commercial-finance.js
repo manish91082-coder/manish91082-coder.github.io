@@ -32,7 +32,7 @@ export function validFinancePacket(row){
  !["AWAITING_OPS_CONFIRMATION","REVIEWED_STATEMENT_MATCH"].includes(b.status)|| (row.state==="REVIEWED_STATEMENT_MATCH")!==(b.status==="REVIEWED_STATEMENT_MATCH"))return false;
  const keys=["capturedMinor","refundedMinor","sellerPayableMinor","commissionPayableMinor","merchantServicePayableMinor","taxLiabilityMinor","counterPayableMinor","providerFeeMinor","providerFeeTaxMinor"];
  if(!b.lines.every(x=>x&&UUID.test(x.orderId??"")&&keys.every(k=>money(x[k]))&&x.capturedMinor>=x.refundedMinor&&
- x.capturedMinor-x.refundedMinor===keys.slice(2).reduce((total,k)=>total+x[k],0)))return false;
+ money(x.deliveryPayableMinor??0)&&x.capturedMinor-x.refundedMinor===keys.slice(2).reduce((total,k)=>total+x[k],0)+(x.deliveryPayableMinor??0)))return false;
  return new Set(b.lines.map(x=>x.orderId.toLowerCase())).size===row.orderCount&&
  b.lines.reduce((total,x)=>total+x.capturedMinor-x.refundedMinor,0)===b.grossAfterRefundsMinor&&
  b.lines.reduce((total,x)=>total+x.providerFeeMinor,0)===b.providerFeeMinor&&b.lines.reduce((total,x)=>total+x.providerFeeTaxMinor,0)===b.providerFeeTaxMinor;
@@ -50,7 +50,7 @@ function details(row){
  if(!b)return region;
  region.append(description([["रिफंड के बाद सकल राशि",rupee(b.grossAfterRefundsMinor)],["प्रदाता शुल्क",rupee(b.providerFeeMinor)],["प्रदाता शुल्क पर कर",rupee(b.providerFeeTaxMinor)]]));
  const expand=document.createElement("details");expand.append(text("summary","ऑर्डर-वार लेखा देनदारी"));
- for(const x of b.lines)expand.append(description([["ऑर्डर",x.orderId],["मूल भुगतान",rupee(x.capturedMinor)],["सत्यापित रिफंड",rupee(x.refundedMinor)],["विक्रेता देनदारी",rupee(x.sellerPayableMinor)],["केंद्र सेवा देनदारी",rupee(x.counterPayableMinor)],["कमीशन देनदारी",rupee(x.commissionPayableMinor)],["व्यापारी सेवा देनदारी",rupee(x.merchantServicePayableMinor)],["कर देनदारी",rupee(x.taxLiabilityMinor)],["प्रदाता शुल्क",rupee(x.providerFeeMinor)],["प्रदाता शुल्क कर",rupee(x.providerFeeTaxMinor)]]));
+ for(const x of b.lines)expand.append(description([["ऑर्डर",x.orderId],["मूल भुगतान",rupee(x.capturedMinor)],["सत्यापित रिफंड",rupee(x.refundedMinor)],["विक्रेता देनदारी",rupee(x.sellerPayableMinor)],["केंद्र सेवा देनदारी",rupee(x.counterPayableMinor)],["घर पहुँचाने की सेवा देनदारी",rupee(x.deliveryPayableMinor??0)],["कमीशन देनदारी",rupee(x.commissionPayableMinor)],["व्यापारी सेवा देनदारी",rupee(x.merchantServicePayableMinor)],["कर देनदारी",rupee(x.taxLiabilityMinor)],["प्रदाता शुल्क",rupee(x.providerFeeMinor)],["प्रदाता शुल्क कर",rupee(x.providerFeeTaxMinor)]]));
  region.append(expand);return region;
 }
 export function mountCityCommercialFinance(panel,role,tab,config){

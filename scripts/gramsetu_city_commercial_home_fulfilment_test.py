@@ -22,6 +22,11 @@ def exercise_city_commercial_home_fulfilment(db,f):
        SELECT h.contract_id,m.id,d.id,%s,%s,%s,clock_timestamp(),clock_timestamp()+interval '30 minutes' FROM marketplace.city_commercial_home_checkout_orders h JOIN marketplace.organisation_members m ON m.organisation_id=h.seller_org_id AND m.user_id=%s JOIN marketplace.city_commercial_delivery_admissions d ON d.partner_profile_id=h.delivery_partner_id WHERE h.order_id=%s RETURNING id""",verifier,ops,digest('custody policy'),seller,o)
     stock=one('SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s',lot);capacity=one('SELECT remaining_quantity FROM marketplace.fulfilment_slot_capacity WHERE id=%s',slot)
     seal=digest('physical seal');evidence=digest('pack count');req=uuid4();actor(seller);deny('42501',pack,o,grant,req,1,seal,evidence);trusted();run('UPDATE marketplace.city_commercial_home_dispatch_authorizations SET enabled=true WHERE id=%s',grant)
+    from gramsetu_city_commercial_home_ui_browser_test import exercise_city_commercial_home_ui
+    with db.transaction(force_rollback=True):
+        exercise_city_commercial_home_ui(db,dict(order=o,buyer=buyer,other=other,seller_actor=seller,courier=courier,raw_proof=raw),'FULFILMENT')
+        trusted()
+        assert one('SELECT order_status FROM marketplace.orders WHERE id=%s',o)=='DELIVERED'
     actor(buyer);deny('42501',pack,o,grant,req,1,seal,evidence);assert one(destination,o) is None
     actor(courier);deny('42501',pack,o,grant,req,1,seal,evidence);assert one(destination,o) is None
     actor(seller);deny('55000',pack,o,grant,req,2,seal,evidence);assert one(pack,o,grant,req,1,seal,evidence)==o;assert one(pack,o,grant,req,1,seal,evidence)==o;deny('22023',pack,o,grant,req,1,digest('changed seal'),evidence);assert one(destination,o) is None

@@ -140,6 +140,9 @@ def exercise_city_commercial_franchise_owned_retail(db):
         VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,clock_timestamp(),clock_timestamp(),clock_timestamp()+interval '1 day')""",
         (scope_f,purchase,child,member,franchise,franchise,franchise,franchise,digest('retail legal responsibility'),uuid4(),verifier,ops))
         assert val("SELECT marketplace.city_commercial_offer_scope_is_current(%s,true)",(scope_f,)) is True
+        from gramsetu_city_commercial_pos_test import exercise_city_commercial_pos
+        with db.transaction(force_rollback=True):
+            exercise_city_commercial_pos(db,dict(buyer=buyer,other=other,verifier=verifier,ops=ops,scope=scope,retail_scope=scope_f,lot=lot,title_lot=child,operator=staff,member=member,listing=listing_f,slot=slot,source_lot=source_lot))
         # Separate short-receipt lot, rollback after browser acceptance to leave
         # original 0159 two-model fixture unchanged.
         with db.transaction(force_rollback=True):
@@ -200,6 +203,10 @@ def exercise_city_commercial_franchise_owned_retail(db):
         assert val("SELECT marketplace.city_commercial_order_payment_eligible(%s)",(order_s,)) is True
         assert val("SELECT marketplace.city_commercial_order_payment_eligible(%s)",(order_f,)) is True
         assert val("SELECT count(*) FROM marketplace.payments WHERE order_id IN(%s,%s)",(order_s,order_f))==0
+        from gramsetu_city_commercial_center_cash_packet_test import exercise_city_commercial_center_cash_packets
+        with db.transaction(force_rollback=True):
+            exercise_city_commercial_center_cash_packets(db,dict(order=order_s,buyer=buyer,other=other,seller_actor=f['seller_user'],seller_member=f['seller_member'],counter_actor=f['counter_user'],counter_member=f['counter_member'],finance=finance,ops=ops,scope=scope,approval=site_approval,partner_org=franchise,raw=secrets_by_order[str(order_s)]))
+
         with db.transaction(force_rollback=True):
             db.execute("UPDATE marketplace.inventory_lots SET lot_status='RECALLED' WHERE id=%s",(source_lot,))
             assert val("SELECT marketplace.city_commercial_order_payment_eligible(%s)",(order_s,)) is False

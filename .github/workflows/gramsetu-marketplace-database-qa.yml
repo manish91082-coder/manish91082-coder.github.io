@@ -53,6 +53,7 @@ on:
       - "scripts/gramsetu-commercial-evidence/**"
       - "scripts/gramsetu-commercial-media/**"
       - "scripts/bind_gramsetu_protected_commercial.py"
+      - "scripts/bind_gramsetu_reviewed_payment_candidate.py"
       - "scripts/test_gramsetu_protected_commercial_bind.py"
       - "scripts/check_gramsetu_city_commercial_readiness.py"
       - "scripts/test_gramsetu_city_commercial_readiness.py"
@@ -186,7 +187,8 @@ jobs:
           node gramsetu/marketplace/e2e/city-commercial-app-restore.cjs
           node gramsetu/marketplace/e2e/city-commercial-finance-restore.cjs
           node gramsetu/marketplace/e2e/city-commercial-bag-app-restore.cjs
-          node --test gramsetu/marketplace/city-commercial-finance.test.mjs
+          node --test gramsetu/marketplace/city-commercial-finance.test.mjs gramsetu/marketplace/city-commercial-home-returns.test.mjs
+          node gramsetu/marketplace/e2e/city-commercial-home-support-app-restore.cjs
           python -m unittest discover -s scripts -p test_gramsetu_city_commercial_package.py
           python -m unittest discover -s scripts -p test_gramsetu_city_commercial_readiness.py
           node --test gramsetu/marketplace/e2e/city-operational-hosted-preflight.test.cjs

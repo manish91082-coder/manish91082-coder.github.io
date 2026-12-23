@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {generateKeyPairSync,sign} from 'node:crypto';
+import {generateKeyPairSync,sign,createHash} from 'node:crypto';
 import {createNeonCommercialAuth,createNeonJwtVerifier,LOCAL_SESSION_COOKIE} from './neon-auth.mjs';
 import {createCommercialAuthProxy} from './auth-proxy.mjs';
 import {createCommercialRateLimiter} from './rate-limiter.mjs';
@@ -84,4 +84,22 @@ test('private composition default off and requires distinct database roles and v
  const orderId='33333333-3333-4333-8333-333333333333';
  let r=await handle(req('/api/gramsetu/payment/session',{orderId},{Authorization:'Bearer '+f.access,Cookie:''}));assert.equal(r.status,401);assert.equal(payCalls.length,0);
  r=await handle(req('/api/gramsetu/payment/session',{orderId},{Authorization:'Bearer '+f.access}));assert.equal(r.status,503);assert.equal(payCalls.length,1);assert.match(payCalls[0][0],/gramsetu_payment_runtime.authorize/);
+});
+
+test('private intake composition: current session, isolated roles, global and actor rate, immutable receipt only',async()=>{
+ const f=fixture(),id='44444444-4444-4444-8444-444444444444',receipt='55555555-5555-4555-8555-555555555555';
+ const bytes=Buffer.from([137,80,78,71,13,10,26,10,1,2,3,4]),hash=createHash('sha256').update(bytes).digest('hex');let written=null,stored=0,committed=0,dp=[],rp=[];
+ const descriptor={intentId:id,logicalKey:'private-evidence-intake/'+id,mimeType:'image/png',byteCount:bytes.length,sha256:hash,receiptId:null,status:'AWAITING_PRIVATE_UPLOAD'};
+ const rateRunCommitted=async(sql,args)=>{rp.push(args);assert.equal(sql,'SELECT gramsetu_runtime_security.consume($1::text,$2::text) AS value');return{rows:[{value:true}]}};
+ const intakeRunCommitted=async(sql,args)=>{dp.push([sql,args]);assert.equal(args[0],uid);assert.equal(args[1],id);if(sql.includes('authorize_upload'))return{rows:[{result:descriptor}]};assert.equal(sql,'SELECT gramsetu_evidence_intake_runtime.commit_upload($1::uuid,$2::uuid,$3::text,$4::text,$5::integer) AS result');assert.deepEqual(args,[uid,id,hash,'image/png',bytes.length]);committed++;descriptor.receiptId=receipt;descriptor.status='PENDING_REVIEW';return{rows:[{result:{intentId:id,receiptId:receipt,status:'PENDING_REVIEW',receivedAt:new Date(now).toISOString()}}]};};
+ const storage={putIfAbsent:async(key,data,meta)=>{assert.equal(key,descriptor.logicalKey);assert.equal(meta.private,true);stored++;written=Buffer.from(data);return{status:'STORED'}},getBytes:async()=>written};
+ const config={authProxyEnabled:true,privateEvidenceIntakeVerified:true,allowedOrigin:origin,auth:{baseUrl:base,cookieName:upstream,issuer:base,audience:aud},rateLimitHashSecret:'test-only-rate-hash-secret-at-least-32'};
+ assert.throws(()=>createCommercialRuntime({config,rateRunCommitted,intakeRunCommitted:rateRunCommitted,intakeStorage:storage,authFetch:f.fetchImpl,clock}),/separate_role/);
+ const handle=createCommercialRuntime({config,rateRunCommitted,intakeRunCommitted,intakeStorage:storage,authFetch:f.fetchImpl,clock});
+ const upload=(extra={})=>new Request(origin+'/api/gramsetu/commercial/private-evidence/'+id,{method:'POST',headers:{Origin:origin,'Content-Type':'image/png',Cookie:LOCAL_SESSION_COOKIE+'='+cookie,Authorization:'Bearer '+f.access,...extra},body:bytes});
+ assert.equal((await handle(upload({Origin:'https://evil.invalid'}))).status,403);
+ assert.equal((await handle(upload({Authorization:'Bearer '+jwt({sub:other})}))).status,403);assert.equal(stored,0);
+ const r=await handle(upload());assert.equal(r.status,200);assert.equal((await r.json()).status,'PENDING_REVIEW');assert.equal(stored,1);assert.equal(committed,1);
+ assert.deepEqual(rp[0],['private_evidence_ingress','shared']);assert.equal(rp[1][0],'private_evidence_actor');assert.match(rp[1][1],/^[a-f0-9]{64}$/);assert.notEqual(rp[1][1],uid);assert.ok(dp.length>=4);
+ assert.equal((await handle(upload())).status,200);assert.equal(stored,1);assert.equal(committed,2);
 });

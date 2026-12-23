@@ -6,6 +6,7 @@ import json
 import re
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 SOFTWARE = {
     'NATIVE_DATABASE': 'DISPOSABLE_DATABASE', 'BROWSER_DESKTOP_MOBILE': 'BROWSER_AUTOMATED',
@@ -23,6 +24,8 @@ METHOD_GATES = {'ONLINE': {'MERCHANT_AND_SETTLEMENT':'VERIFIED_MERCHANT','ACTUAL
                 'CASH_CENTER': {'CASH_CENTER_RECONCILIATION':'PHYSICAL_FIELD'},
                 'COD': {'COD_RECONCILIATION':'PHYSICAL_FIELD'}}
 SERVICES = {'PICKUP', 'HOME_DELIVERY'}
+DEPLOYMENT = {'VERCEL': re.compile(r'dpl_[A-Za-z0-9]+'), 'CLOUDFLARE_WORKERS':re.compile(r'cfw_[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}')}
+
 CATEGORY = {'VILLAGE_NONFOOD','VILLAGE_FOOD','MP_FOOD_SPECIALTY','MP_ART_HANDLOOM','VILLAGE_COW_BASED'}
 SHA = re.compile(r'^[a-f0-9]{64}$')
 REF = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.\-/]{0,180}$')
@@ -59,7 +62,7 @@ def valid_reference(root, reference, digest):
         return False
 
 
-def assess(packet, roster, expected_commit, expected_deployment, evidence_root, now):
+def assess(packet, roster, expected_commit, expected_deployment, evidence_root, now, expected_origin=None):
     """Validate integrity and classification of private report files, not the truth of their contents."""
     blocked={'status':'SOFTWARE_INCOMPLETE','production_ready':False,'release_authorized':False}
     if not isinstance(packet,dict) or not isinstance(roster,dict):
@@ -69,10 +72,18 @@ def assess(packet, roster, expected_commit, expected_deployment, evidence_root, 
         return {**blocked,'software_issues':['CANDIDATE_MISSING'],'external_issues':[]}
     if not re.fullmatch(r'[0-9a-f]{40}',expected_commit) or candidate.get('commit')!=expected_commit:
         issues.append('EXACT_COMMIT_REQUIRED')
-    if not re.fullmatch(r'dpl_[A-Za-z0-9]+',expected_deployment) or candidate.get('deployment')!=expected_deployment:
+    provider=candidate.get('deployment_provider')
+    if provider not in DEPLOYMENT or not isinstance(expected_deployment,str) or not DEPLOYMENT[provider].fullmatch(expected_deployment) or candidate.get('deployment')!=expected_deployment:
         issues.append('EXACT_DEPLOYMENT_REQUIRED')
+    origin=candidate.get('origin')
+    try:
+        u=urlparse(origin)
+        valid_origin=isinstance(origin,str) and u.scheme=='https' and bool(u.hostname) and not u.username and not u.password and not u.path and not u.params and not u.query and not u.fragment and u.port in (None,443)
+    except (TypeError,ValueError): valid_origin=False
+    if not valid_origin or not expected_origin or origin!=expected_origin:issues.append('EXACT_HOST_ORIGIN_REQUIRED')
+    if packet.get('packet_version')!=2:issues.append('CURRENT_SCOPE_EVIDENCE_PACKET_REQUIRED')
     if candidate.get('mode')!='CITY_COMMERCIAL_CANDIDATE': issues.append('WRONG_CANDIDATE_MODE')
-    scope=candidate.get('scope'); methods=set(); keys=set()
+    scope=candidate.get('scope'); methods=set(); keys=set(); scope_keys=set()
     if not isinstance(scope,list) or not scope or len(scope)>100:
         issues.append('CITY_SCOPE_REQUIRED'); scope=[]
     for row in scope:
@@ -82,7 +93,7 @@ def assess(packet, roster, expected_commit, expected_deployment, evidence_root, 
             issues.append('INVALID_CITY_SCOPE_ROW'); continue
         key=tuple(row[k] for k in ('pin','service','category','payment_method'))
         if key in keys: issues.append('DUPLICATE_CITY_SCOPE_ROW')
-        keys.add(key); methods.add(row['payment_method'])
+        keys.add(key); methods.add(row['payment_method']); scope_keys.add(fingerprint(row))
         if row['payment_method']=='COD' and row['service']!='HOME_DELIVERY': issues.append('INVALID_COD_SCOPE')
     required=dict(SOFTWARE); external=dict(EXTERNAL)
     for method in methods: external.update(METHOD_GATES[method])
@@ -99,9 +110,22 @@ def assess(packet, roster, expected_commit, expected_deployment, evidence_root, 
         if not valid_reference(evidence_root,ref,digest) or ref in refs or digest in digests:
             extra.append('MISSING_OR_DUPLICATE_REPORT_FILE:'+kind); continue
         seen.add(kind); refs.add(ref); digests.add(digest); times.append(when)
-    software_issues=issues+extra+['MISSING:'+kind for kind in SOFTWARE if kind not in seen]
+    # Generic reports never substitute for exact service/category/PIN/payment path.
+    coverage=packet.get('scope_evidence');coverage=coverage if isinstance(coverage,list) else []
+    scoped=set()
+    for item in coverage:
+        if not isinstance(item,dict):extra.append('INVALID_SCOPE_EVIDENCE');continue
+        rowkey=item.get('scope_fingerprint');ref=item.get('reference');digest=item.get('sha256');when=timestamp(item.get('completed_at'))
+        if not isinstance(rowkey,str) or rowkey not in scope_keys or rowkey in scoped:
+            extra.append('DUPLICATE_OR_UNKNOWN_SCOPE_EVIDENCE');continue
+        if item.get('candidate_fingerprint')!=key or item.get('layer')!='HOSTED_SYNTHETIC' or item.get('result')!='PASS' or not when or when>now:
+            extra.append('WRONG_SCOPE_EVIDENCE_LAYER_OR_CANDIDATE:'+rowkey);continue
+        if not valid_reference(evidence_root,ref,digest) or ref in refs or digest in digests:
+            extra.append('MISSING_OR_DUPLICATE_SCOPE_REPORT:'+rowkey);continue
+        scoped.add(rowkey);refs.add(ref);digests.add(digest);times.append(when)
+    software_issues=issues+extra+['MISSING:'+kind for kind in SOFTWARE if kind not in seen]+['MISSING_SCOPE_EVIDENCE:'+k for k in sorted(scope_keys-scoped)]
     external_issues=['MISSING:'+kind for kind in external if kind not in seen]
-    evidence_key=fingerprint(reports)
+    evidence_key=fingerprint({"evidence":reports,"scope_evidence":coverage})
     approvals=packet.get('approvals'); approvals=approvals if isinstance(approvals,list) else []
     roles=set(); people=set(); approval_refs=set(); approval_digests=set(); approval_times=[]
     for row in approvals:
@@ -132,8 +156,8 @@ def read_json(path):
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('packet',type=Path);cli.add_argument('trusted_roster',type=Path);cli.add_argument('evidence_root',type=Path)
-    cli.add_argument('--expected-commit',required=True);cli.add_argument('--expected-deployment',required=True);args=cli.parse_args()
-    try: result=assess(read_json(args.packet),read_json(args.trusted_roster),args.expected_commit,args.expected_deployment,args.evidence_root,datetime.now(timezone.utc))
+    cli.add_argument('--expected-commit',required=True);cli.add_argument('--expected-deployment',required=True);cli.add_argument('--expected-origin',required=True);args=cli.parse_args()
+    try: result=assess(read_json(args.packet),read_json(args.trusted_roster),args.expected_commit,args.expected_deployment,args.evidence_root,datetime.now(timezone.utc),args.expected_origin)
     except (OSError,ValueError,TypeError,KeyError): result={'status':'SOFTWARE_INCOMPLETE','production_ready':False,'release_authorized':False,'software_issues':['INVALID_OR_UNREADABLE_PACKET'],'external_issues':[]}
     print(json.dumps(result,ensure_ascii=False,indent=2));return int(result['status']!='PACKET_COMPLETE_FOR_MANUAL_RELEASE_REVIEW')
 

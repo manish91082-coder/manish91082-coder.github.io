@@ -13,6 +13,9 @@ from gramsetu_city_p0_canonical_order_test import exercise_city_p0_canonical_ord
 from gramsetu_city_p0_payment_statement_test import exercise_city_p0_payment_statement
 from gramsetu_city_p0_franchise_admission_test import exercise_city_p0_franchise_admission
 from gramsetu_city_p0_distributor_admission_test import exercise_city_p0_distributor_admission
+from gramsetu_city_commercial_private_evidence_intake_test import exercise_city_commercial_private_evidence_intake
+from gramsetu_city_commercial_membership_documents_test import exercise_city_commercial_membership_documents
+from gramsetu_city_commercial_support_test import exercise_city_commercial_support
 from gramsetu_city_commercial_pickup_batch_test import exercise_city_commercial_pickup_batch
 from gramsetu_city_commercial_enrollment_test import exercise_city_commercial_enrollment
 from gramsetu_city_commercial_actor_activation_test import exercise_city_commercial_actor_activation
@@ -194,6 +197,9 @@ def replay_p0_checkout_schema(db):
     exercise_city_commercial_delivery_admission(db)
     exercise_city_commercial_catalogue_evidence_runtime(db)
     exercise_city_commercial_pickup_batch(db)
+    exercise_city_commercial_support(db)
+    exercise_city_commercial_membership_documents(db)
+    exercise_city_commercial_private_evidence_intake(db)
 
     counts = """SELECT
         (SELECT count(*) FROM neon_auth."user"),

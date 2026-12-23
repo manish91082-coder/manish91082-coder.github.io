@@ -37,6 +37,13 @@ def exercise_city_commercial_home_quote(db,f):
     review=one("INSERT INTO marketplace.city_commercial_delivery_coverage_reviews(admission_id,verifier_id,state,district,pincode,daily_capacity,max_route_km,handling_class,coverage_evidence_sha256,private_coverage_reference,verified_at,expires_at) VALUES(%s,%s,'Madhya Pradesh','Ujjain','456001',8,10,'AMBIENT',%s,%s,clock_timestamp(),clock_timestamp()+interval '1 day') RETURNING id",admission['admission_id'],verifier,hash_('coverage'),uuid4())
     actor(ops);area=one('SELECT marketplace.approve_city_commercial_delivery_coverage(%s,%s,true)',review,uuid4())['service_area_id'];trusted()
     route=one("INSERT INTO marketplace.fulfilment_routes(inventory_location_id,service_area_id,route_status,distance_m,eta_minutes,is_local_route,packaging_verified) VALUES(%s,%s,'PENDING',5000,15,true,true) RETURNING id",f['source_site'],area)
+    # Disposable test must exercise a genuinely open same-IST-day slot.
+    # Avoid an artificial cross-midnight expiry while testing the actual 61-second
+    # hold expiration, then real pickup-time fulfilment. Never alter domain checks.
+    remaining=one("SELECT extract(epoch FROM ((((date_trunc('day',clock_timestamp() AT TIME ZONE 'Asia/Kolkata')+interval '1 day') AT TIME ZONE 'Asia/Kolkata')-interval '1 second')-clock_timestamp()))")
+    if remaining < 180:
+        import time
+        time.sleep(max(0,float(remaining))+2)
     slot=one("""INSERT INTO marketplace.fulfilment_slot_capacity(route_id,opens_at,closes_at,remaining_quantity,slot_status)
     VALUES(%s,greatest(clock_timestamp()-interval '20 minutes',date_trunc('day',clock_timestamp() AT TIME ZONE 'Asia/Kolkata') AT TIME ZONE 'Asia/Kolkata'),least(clock_timestamp()+interval '30 minutes',((date_trunc('day',clock_timestamp() AT TIME ZONE 'Asia/Kolkata')+interval '1 day') AT TIME ZONE 'Asia/Kolkata')-interval '1 second'),5,'PENDING') RETURNING id""",route)
     scope=one("""INSERT INTO marketplace.city_commercial_home_quote_scopes(source_offer_scope_id,inventory_lot_id,home_route_id,delivery_service_area_id,mode,revision,home_terms_sha256,packaging_safety_sha256,route_evidence_sha256,delivery_fee_minor,packed_unit_weight_grams,max_quantity,verified_by,approved_by,verified_at,approved_at,valid_until)
@@ -117,4 +124,6 @@ def exercise_city_commercial_home_quote(db,f):
         exercise_city_commercial_home_reservation(db,dict(buyer=buyer,other=other,verifier=verifier,ops=ops,scope=scope,slot=slot,addr=addr_review,lot=f['lot']))
     with db.transaction(force_rollback=True):
         exercise_city_commercial_home_checkout(db,dict(buyer=buyer,other=other,verifier=verifier,ops=ops,scope=scope,slot=slot,addr=addr_review,lot=f['lot']))
+    with db.transaction(force_rollback=True):
+        exercise_city_commercial_home_checkout(db,dict(buyer=buyer,other=other,verifier=verifier,ops=ops,scope=scope,slot=slot,addr=addr_review,lot=f['lot'],fee_rule='ON_FULL_ORDER_RETURN'))
     print('PASS commercial home REVIEW_ONLY quote: actual delivery admission/coverage + seller-owned lot/route/price, own encrypted-address review/confirmation, no PII, default-off, wrong owner/qty/stale role/stock/route/capacity denial, zero reservation/payment/assignment')
