@@ -12,6 +12,7 @@ from gramsetu_city_p0_inbound_stock_test import exercise_city_p0_inbound_stock
 from gramsetu_city_p0_canonical_order_test import exercise_city_p0_canonical_order
 from gramsetu_city_p0_payment_statement_test import exercise_city_p0_payment_statement
 from gramsetu_city_p0_franchise_admission_test import exercise_city_p0_franchise_admission
+from gramsetu_city_p0_distributor_admission_test import exercise_city_p0_distributor_admission
 
 
 DB_FILES = Path(__file__).resolve().parents[1] / "gramsetu" / "marketplace" / "db"
@@ -161,6 +162,7 @@ def replay_p0_checkout_schema(db):
     exercise_city_p0_inbound_stock(db)
     exercise_city_p0_canonical_order(db,exercise_city_p0_payment_statement)
     exercise_city_p0_franchise_admission(db)
+    exercise_city_p0_distributor_admission(db)
 
     counts = """SELECT
         (SELECT count(*) FROM neon_auth."user"),

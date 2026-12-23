@@ -20,6 +20,7 @@ from psycopg import sql
 from psycopg.types.json import Jsonb
 
 from gramsetu_p0_schema import replay_p0_checkout_schema
+from gramsetu_city_pos_reconciliation_work_test import exercise_city_pos_reconciliation_work
 from gramsetu_registration_fixture import registration_request
 
 
@@ -5696,6 +5697,8 @@ def main():
         exercise_city_pos_online_race(db, connect)
         db.execute((DB_FILES / "proposed" / "0125_city_pos_terminal_reconciliation.sql").read_text(encoding="utf-8"))
         exercise_city_pos_terminal_reconciliation(db, connect)
+        db.execute((DB_FILES / "proposed" / "0142_city_pos_test_reconciliation_work.sql").read_text(encoding="utf-8"))
+        exercise_city_pos_reconciliation_work(db)
 
 
 if __name__ == "__main__":

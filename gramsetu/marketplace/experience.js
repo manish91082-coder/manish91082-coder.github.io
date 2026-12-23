@@ -1,3 +1,4 @@
+import {cityPosReviewEnabled,mountCityPosReview} from "./city-pos-review.js";
 import { cityInboundFixtureEnabled, mountCityInboundFixture } from "./city-inbound-fixture.js";
 import { cityVariantEvidenceFixtureEnabled, mountCityVariantEvidenceFixture } from "./city-variant-evidence-fixture.js";
 import { cityVariantFixtureEnabled, mountCityVariantFixture } from "./city-variant-fixture.js";
@@ -2387,6 +2388,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     if (gaonCollectiveQuotesEnabled(role, sub)) out += '<section class="gs-card" data-gaon-collective-quotes></section>';
     if (gaonLifecycleFixtureEnabled(role, sub)) out += '<section data-gs-gaon-lifecycle-fixture></section>';
     if (cityInboundFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-city-inbound-fixture></section>';
+    if (cityPosReviewEnabled(role,sub)) out += '<section class="gs-card" data-gs-city-pos-review></section>';
     if (cityPosFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-city-pos-fixture></section>';
     if (cityVariantFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-city-variant-fixture></section>';
     if (cityVariantEvidenceFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-city-variant-evidence-fixture></section>';
@@ -3077,6 +3079,9 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var existingCollectiveQuotes = existing && existing.querySelector("[data-gaon-collective-quotes]");
     var existingGaonLifecycleFixture = existing && existing.querySelector("[data-gs-gaon-lifecycle-fixture]");
     var existingPickupOperations = existing && existing.querySelector("[data-gs-pickup-operations]");
+    var existingCityPosReview = existing?.querySelector("[data-gs-city-pos-review]");
+    var cityPosReviewFocus = existing?.dataset.gsRole===role && existing.dataset.gsTab===sub
+       && existingCityPosReview?.contains(document.activeElement)?document.activeElement:null;
     var existingCityPos = existing && existing.querySelector("[data-gs-city-pos-fixture]");
     var existingCityInbound = existing && existing.querySelector("[data-gs-city-inbound-fixture]");
     // Catalogue hydration moves the retained form into a new host. Restore its
@@ -3174,6 +3179,9 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var cityInbound = host.querySelector("[data-gs-city-inbound-fixture]");
     var preserveCityInbound = cityInbound && existingCityInbound?.dataset.fixtureRole===role;
     if(preserveCityInbound)cityInbound.replaceWith(existingCityInbound);
+    var cityPosReview=host.querySelector("[data-gs-city-pos-review]");
+    var preserveCityPosReview=cityPosReview&&existingCityPosReview?.dataset.fixtureRole===role;
+    if(preserveCityPosReview)cityPosReview.replaceWith(existingCityPosReview);
     var cityPos = host.querySelector("[data-gs-city-pos-fixture]");
     if (cityPos && existingCityPos) cityPos.replaceWith(existingCityPos);
     var cityVariant = host.querySelector("[data-gs-city-variant-fixture]");
@@ -3223,6 +3231,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       focusedProducerField = "";
     }
     content.appendChild(host);
+    if(cityPosReviewFocus?.isConnected&&preserveCityPosReview&&!cityPosReviewFocus.closest("[hidden]"))cityPosReviewFocus.focus({preventScroll:true});
     if (cityInboundFocus?.isConnected && preserveCityInbound && !cityInboundFocus.closest("[hidden]")) cityInboundFocus.focus({preventScroll:true});
     if (focusedProducerField) producerEditor.querySelector("#" + focusedProducerField)?.focus({preventScroll:true});
     if (pickupRatingFocus?.isConnected) pickupRatingFocus.focus({preventScroll:true});
@@ -3237,6 +3246,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       cityInbound.dataset.fixtureRole=role;
       mountCityInboundFixture(cityInbound,role);
     }
+    if(cityPosReview&&!preserveCityPosReview){cityPosReview.dataset.fixtureRole=role;mountCityPosReview(cityPosReview,role);}
     if (cityPos && !existingCityPos) mountCityPosFixture(cityPos);
     if (cityVariant && !existingCityVariant) mountCityVariantFixture(cityVariant);
     if (cityVariantEvidence && !existingCityVariantEvidence) mountCityVariantEvidenceFixture(cityVariantEvidence);
@@ -3358,6 +3368,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     document.querySelector("[data-gs-support-triage-fixture]")?.remove();
     document.querySelector("[data-gs-transfer-reconciliation-fixture]")?.remove();
     document.querySelector("[data-gs-listing-queue-fixture]")?.remove();
+    document.querySelector("[data-gs-city-pos-review]")?.remove();
     document.querySelector("[data-gs-city-variant-fixture]")?.remove();
     document.querySelector("[data-gs-city-variant-evidence-fixture]")?.remove();
     state.stagingApplicationsRequestToken = (Number(state.stagingApplicationsRequestToken) || 0) + 1;

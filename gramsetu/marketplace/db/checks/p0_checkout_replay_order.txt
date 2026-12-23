@@ -62,3 +62,4 @@ proposed/0136_city_p0_dynamic_operational_catalogue.sql
 proposed/0137_city_p0_franchise_admission.sql
 proposed/0138_city_p0_test_payment_statement.sql
 proposed/0139_city_p0_franchise_workqueue.sql
+proposed/0140_city_p0_distributor_pending_admission.sql

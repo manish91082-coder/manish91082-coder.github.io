@@ -37,7 +37,7 @@ const marketplaceAssets = [
 // Operational synthetic preview ships only these extra scoped modules. POS
 // disconnected queue is deliberately excluded while its trusted device server is pending.
 if (operationalMode) marketplaceAssets.push("city-mvp-transport.js","p0-intake-queue.js","listing-queue-fixture.js",
-  "city-variant-fixture.js","city-variant-evidence-fixture.js","city-inbound-fixture.js","city-payment-statement.js");
+  "city-variant-fixture.js","city-variant-evidence-fixture.js","city-inbound-fixture.js","city-payment-statement.js","city-pos-review.js");
 const citySampleImages = ["village-tote.webp", "clay-decor.webp", "woven-pack.webp"];
 const deployedAssets = {
   "franchise-orders-fixture.js": "city-orders.js",
@@ -47,7 +47,7 @@ const deployedAssets = {
 const deployedFiles = new Set(marketplaceAssets.map(file => `./${deployedAssets[file] ?? file}`));
 const disabledModules = new Set([
   "./gaon-collective-quotes.js", "./fixture-api.js", "./assisted-request.js", "./assisted-intake-fixture.js",
-  "./city-pos-fixture.js", "./city-mvp-transport.js", "./city-payment-statement.js", "./city-variant-fixture.js", "./city-variant-evidence-fixture.js", "./city-inbound-fixture.js",
+  "./city-pos-fixture.js","./city-pos-review.js", "./city-mvp-transport.js", "./city-payment-statement.js", "./city-variant-fixture.js", "./city-variant-evidence-fixture.js", "./city-inbound-fixture.js",
   "./city-stock-interest-fixture.js", "./cod-shift-fixture.js", "./customer-data-request-fixture.js", "./demand-signals-fixture.js",
   "./gaon-lifecycle-fixture.js", "./gaon-walkin-fixture.js", "./gaon-supplies-transport.js",
   "./listing-queue-fixture.js", "./local-discovery-fixture.js", "./p0-box-suggestions.js",

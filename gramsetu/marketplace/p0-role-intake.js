@@ -21,6 +21,11 @@ const franchiseTerms = {
   version:"P0-FRANCHISE-1",
   text:"यह केवल काल्पनिक परीक्षण फ़्रेंचाइज़ आवेदन की शर्तें हैं। संचालन, केंद्र, स्टॉक, भुगतान, क्षेत्र या कानूनी अधिकार सक्रिय नहीं होंगे। अलग समीक्षा और संचालन अधिकारी की मंज़ूरी के बाद भी केंद्र लंबित रहेगा।"
 };
+const distributorTerms = {
+  version:"P0-DISTRIBUTOR-1",
+  text:"यह काल्पनिक परीक्षण वितरक आवेदन की शर्तें हैं। थोक खरीद, वितरण, स्टॉक हस्तांतरण, भुगतान या कानूनी अधिकार सक्रिय नहीं होंगे। संस्था की अलग समीक्षा के बाद भी वितरक की संचालन क्षमता लंबित रहेगी।"
+};
+const distributorRpc=(name,args={})=>callCityMvpRpc("gs_city_distributor","__city_distributor_fixture__",name,args);
 const franchiseRpc=(name,args={})=>callCityMvpRpc("gs_city_franchise","__city_franchise_fixture__",name,args);
 const fixtureTransport = {
   async getUserId() {
@@ -51,6 +56,7 @@ export async function renderP0RoleIntake(path, target = document.querySelector("
   const transport = hostedTransport ?? fixtureTransport;
   const hosted = transport === hostedTransport;
   const role = roles[path];
+  const distributorFeature=role==="DISTRIBUTOR" && (hosted ? transport.operationalMvp : fixtureEnabled("gs_city_distributor"));
   const franchiseFeature=role==="FRANCHISE" && (hosted ? transport.operationalMvp : fixtureEnabled("gs_city_franchise"));
   if (!target || target.querySelector("[data-p0-role-intake]")) return;
   const panel = document.createElement("section");
@@ -73,7 +79,7 @@ export async function renderP0RoleIntake(path, target = document.querySelector("
   login.textContent = "परीक्षण खाते में साइन इन करें";
   login.hidden = true;
   if (hosted) status.after(login);
-  agreement.querySelector("p").textContent = franchiseFeature ? franchiseTerms.text : sellerTerms.text;
+  agreement.querySelector("p").textContent = distributorFeature ? distributorTerms.text : franchiseFeature ? franchiseTerms.text : sellerTerms.text;
   let requestId;
   let userId;
   let intakeId;
@@ -81,7 +87,7 @@ export async function renderP0RoleIntake(path, target = document.querySelector("
   let busy = false;
   if (role === "DISTRIBUTOR" && path.startsWith("/workspace/")) {
     const work = document.createElement("p");
-    work.textContent = "वितरक का काम · अभी कोई काम नहीं।";
+    work.textContent = distributorFeature ? "वितरक संचालन अभी उपलब्ध नहीं। क्षमता, स्थान और मार्ग की अलग स्वीकृति चाहिए।" : "वितरक का काम · अभी कोई काम नहीं।";
     panel.append(work);
   } else if (path.startsWith("/apply/")) {
     const dashboard = document.createElement("a");
@@ -140,6 +146,26 @@ export async function renderP0RoleIntake(path, target = document.querySelector("
       }
       if(admission.terms_version===franchiseTerms.version)admissionStatus.append(" · परीक्षण शर्तें स्वीकृत: "+franchiseTerms.version);
     }
+    if(distributorFeature){
+      if(!admission || admission.synthetic_only!==true || admission.distributor_capability_pending!==true ||
+        admission.intake_id!==intakeId || admission.intake_status!==data.status ||
+        (admission.terms_version!==null && (admission.terms_version!==distributorTerms.version || !Number.isFinite(Date.parse(admission.terms_accepted_at)))))throw Error("Invalid distributor scope");
+      admissionStatus.hidden=false;
+      const hasBinding=admission.organisation_id!==null;
+      if(hasBinding&&!uuid.test(admission.organisation_id))throw Error("Invalid pending distributor binding");
+      if(hasBinding && data.status==="APPROVED_IN_PRINCIPLE"){
+        if(admission.organisation_status!=="UNDER_REVIEW"||admission.membership_status!=="INVITED")throw Error("Invalid pending distributor states");
+        admissionStatus.textContent="परीक्षण संस्था समीक्षा में · संचालक आमंत्रित · वितरक की क्षमता लंबित। कोई संचालन, केंद्र, स्टॉक या वैध प्राधिकरण नहीं।";
+      }else if(["REJECTED","WITHDRAWN"].includes(data.status)){
+        if(hasBinding&&[admission.organisation_status,admission.membership_status].some(v=>v!=="SUSPENDED"))throw Error("Invalid suspended distributor states");
+        admissionStatus.textContent="परीक्षण वितरक आवेदन अस्वीकृत / वापस। संचालन उपलब्ध नहीं।";
+      }else{
+        admissionStatus.textContent=data.status==="APPROVED_IN_PRINCIPLE"?
+          (admission.terms_version===distributorTerms.version?"प्रारंभिक समीक्षा पूरी। अलग संचालन अधिकारी की मंज़ूरी बाकी।":"प्रारंभिक समीक्षा पूरी। शर्तें और अलग संचालन अधिकारी की मंज़ूरी बाकी।"):
+          "परीक्षण वितरक आवेदन की स्वतंत्र समीक्षा बाकी।";
+      }
+      if(admission.terms_version===distributorTerms.version)admissionStatus.append(" · परीक्षण शर्तें स्वीकृत: "+distributorTerms.version);
+    }
     const records = role === "SELLER" ? [
       {...base,kind:"REGISTRATION_CARD",status:issued ? "ISSUED" : "DRAFT",
         issuedAt:issued ? admission.admitted_at : base.issuedAt},
@@ -147,7 +173,7 @@ export async function renderP0RoleIntake(path, target = document.querySelector("
         status:data.agreement_accepted_at ? "ACCEPTED" : "DRAFT",acceptedAt:data.agreement_accepted_at,text:sellerTerms.text}
     ] : [{...base,kind:"APPLICATION_ACKNOWLEDGMENT",status:data.status}];
     mountP0TestDocuments(docs,{viewer:{id:userId,role},records});
-    agreement.hidden = franchiseFeature ? Boolean(admission.terms_version)||["REJECTED","WITHDRAWN"].includes(data.status) :
+    agreement.hidden = (franchiseFeature||distributorFeature) ? Boolean(admission.terms_version)||["REJECTED","WITHDRAWN"].includes(data.status) :
       role !== "SELLER" || Boolean(data.agreement_accepted_at) || ["REJECTED","WITHDRAWN"].includes(data.status);
     status.textContent = "परीक्षण आवेदन का रिकॉर्ड उपलब्ध है।";
   }
@@ -169,7 +195,8 @@ export async function renderP0RoleIntake(path, target = document.querySelector("
       if (!isCurrent()) return;
       // The new role admission is an isolated disposable contract: hosted P0
       // retains its existing draft-card behaviour until separately deployed.
-      const admission = franchiseFeature && data ? await franchiseRpc("read_my_city_p0_franchise_admission") :
+      const admission = distributorFeature && data ? await distributorRpc("read_my_city_p0_distributor_admission") :
+        franchiseFeature && data ? await franchiseRpc("read_my_city_p0_franchise_admission") :
         (!hosted || transport.operationalMvp) && role==="SELLER" && data &&
         ["APPROVED_IN_PRINCIPLE","REJECTED","WITHDRAWN"].includes(data.status)
         ? await transport.callRpc("read_my_city_p0_seller_admission",{}) : null;
@@ -205,7 +232,14 @@ export async function renderP0RoleIntake(path, target = document.querySelector("
   agreement.addEventListener("submit",event => {
     event.preventDefault();
     if (agreement.hidden || !agreement.reportValidity() || !intakeId) return;
-    if(franchiseFeature){
+    if(distributorFeature){
+      const expectedIntake=intakeId, owner=userId;
+      void run(async()=>{
+        const accepted=await distributorRpc("accept_my_city_p0_test_distributor_terms",{p_intake_id:expectedIntake,p_version:distributorTerms.version,p_confirmed:true});
+        if(accepted?.intake_id!==expectedIntake||accepted?.terms_version!==distributorTerms.version||await transport.getUserId()!==owner)throw Error("Distributor terms not verified");
+        return transport.callRpc("read_my_franchise_p0_intake",{p_role:role});
+      },{checkSession:true});
+    }else if(franchiseFeature){
       const expectedIntake=intakeId, owner=userId;
       void run(async()=>{
         const accepted=await franchiseRpc("accept_my_city_p0_test_franchise_terms",{p_intake_id:expectedIntake,p_version:franchiseTerms.version,p_confirmed:true});
