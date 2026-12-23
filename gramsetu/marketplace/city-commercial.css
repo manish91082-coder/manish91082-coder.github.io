@@ -188,3 +188,95 @@
  }
  html:has(#app-root.gs-easy-mode){scroll-padding-block-end:calc(104px + env(safe-area-inset-bottom))}
 }
+
+/* Compact commercial home: only this independently mounted route. No visual
+   availability promise, new content source, workflow or public-shell change. */
+#app-root #app-main > .page-header:has(> .gs-grid[aria-label="चार मुख्य रास्ते"]){
+  display:grid;grid-template-columns:minmax(0,1fr);align-items:start;
+  justify-content:normal;gap:6px;
+  margin:0 0 12px!important;padding:clamp(12px,1.6vw,22px);
+  border:1px solid #d7e2e8;border-inline-start:4px solid #c76c22;
+  border-radius:12px;background:#fffefa;
+}
+#app-root #app-main > .page-header:has(> .gs-grid[aria-label="चार मुख्य रास्ते"]) h1{
+  margin:0!important;color:#173f6b;line-height:1.22;
+}
+#app-root #app-main > .page-header:has(> .gs-grid[aria-label="चार मुख्य रास्ते"]) > p{
+  margin:0;max-width:none;color:#183846;
+}
+#app-root #app-main > .page-header > .gs-grid[aria-label="चार मुख्य रास्ते"]{
+  width:100%;min-width:0;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;margin-top:8px;align-items:stretch;
+}
+#app-root #app-main > .page-header > .gs-grid[aria-label="चार मुख्य रास्ते"] > .primary-button{
+  min-height:48px;width:100%;margin:0;padding:8px 10px;box-shadow:none;
+  justify-content:center;font-size:1rem;line-height:1.4;
+}
+#app-root #app-main > .page-header > .gs-grid[aria-label="चार मुख्य रास्ते"] > .primary-button:not(:first-child){
+  color:#184936;background:#f3faf6;border:1px solid #23634c;
+}
+#app-root #app-main > .page-header > .gs-grid[aria-label="चार मुख्य रास्ते"] > .primary-button:not(:first-child):hover{
+  color:#184936;background:#e9f3ed;
+}
+/* Remove redundant outer card only on the commercial home; retain the single
+   semantic buyer panel, server notice, status, offers and PIN form. */
+#app-root #app-main > .page-header:has(> .gs-grid[aria-label="चार मुख्य रास्ते"]) + .panel{
+  margin:0;padding:0;border:0;background:transparent;box-shadow:none;
+}
+#app-root #app-main > .page-header:has(> .gs-grid[aria-label="चार मुख्य रास्ते"]) + .panel > [data-city-commercial-buyer]{
+  margin:0;padding:clamp(12px,1.6vw,22px);border:1px solid #d7e2e8;
+  border-radius:12px;background:#fff;box-shadow:none;
+}
+#app-root [data-city-commercial-buyer] > h2{margin:0 0 8px;color:#183846;font-size:clamp(1.15rem,1.6vw,1.5rem)}
+#app-root [data-city-commercial-buyer] > [role="status"]{margin:0 0 8px}
+#app-root [data-city-commercial-buyer] > [role="status"]:empty{margin:0}
+#app-root [data-city-commercial-buyer] form:has(input[name="pin"]){
+  max-width:none;display:grid;gap:10px;align-items:end;
+  grid-template-columns:minmax(0,1fr) minmax(156px,.32fr);
+}
+#app-root [data-city-commercial-buyer] form:has(input[name="pin"]) label{font-weight:700;color:#183846;min-width:0}
+#app-root [data-city-commercial-buyer] input[name="pin"]{min-height:48px;font-size:1rem}
+#app-root [data-city-commercial-buyer] form:has(input[name="pin"]) button[type="submit"]{
+  margin:0;min-height:48px;color:#fff;background:#184936;border-color:#184936;font-size:1rem;
+}
+#app-root [data-city-commercial-buyer] form:has(input[name="pin"]) button[type="submit"]:hover{background:#105437;color:#fff}
+/* Compact header: same actions and labels, no horizontal hiding. */
+#app-root .site-header .header-main{justify-content:flex-start;gap:8px!important}
+#app-root .site-header .brand{font-size:1.05rem;margin-inline-end:auto}
+#app-root .site-header .main-nav{gap:6px;padding-block:5px}
+#app-root .site-header .main-nav a:nth-child(-n+3){
+  border:1px solid #d7e2e8;background:#fff;border-radius:8px;
+  text-align:center;justify-content:center;line-height:1.4;
+}
+#app-root .site-header .main-nav a:nth-child(1){border-block-start:2px solid #23634c}
+#app-root .site-header .main-nav a:nth-child(2){border-block-start:2px solid #c76c22}
+#app-root .site-header .main-nav a:nth-child(3){border-block-start:2px solid #173f6b}
+@media(min-width:1080px){
+  #app-root .site-header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;padding-inline:clamp(12px,2vw,28px)}
+  #app-root .site-header > .gs-form-note{grid-column:1/-1;margin-inline:calc(-1 * clamp(12px,2vw,28px))}
+  #app-root .site-header > .header-main{width:100%;max-width:none;margin:0;padding:5px 0!important;min-width:0}
+  #app-root .site-header > .desktop-task-shortcuts{margin:0;padding:5px 0;justify-content:flex-end}
+  #app-root .site-header > .main-nav{grid-column:1/-1;margin:0;padding:4px 0 8px}
+  #app-root .site-header > .main-nav > a:nth-child(-n+3){min-width:154px}
+}
+@media(max-width:760px){
+  #app-root .site-header .header-main{gap:6px!important;padding:5px 10px!important}
+  #app-root .site-header .brand{flex:1 1 100%;min-height:30px;font-size:.985rem}
+  #app-root .site-header .main-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:3px 10px 6px}
+  #app-root .site-header .main-nav a:nth-child(-n+3){grid-column:span 2;min-height:44px;padding:5px 3px!important;font-size:.75rem!important}
+  #app-root .site-header .main-nav a:nth-child(n+4){grid-column:span 3;min-height:44px;justify-content:center}
+  #app-root #app-main > .page-header:has(> .gs-grid[aria-label="चार मुख्य रास्ते"]){padding:11px;gap:4px}
+  #app-root #app-main > .page-header > .gs-grid[aria-label="चार मुख्य रास्ते"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  #app-root #app-main > .page-header > .gs-grid[aria-label="चार मुख्य रास्ते"] > .primary-button{font-size:.875rem;padding:7px 4px}
+  #app-root [data-city-commercial-buyer] form:has(input[name="pin"]){grid-template-columns:minmax(0,1fr)}
+}
+#app-root.gs-easy-mode #app-main > .page-header > .gs-grid[aria-label="चार मुख्य रास्ते"] > .primary-button{min-height:58px;font-size:1rem}
+@media(max-width:360px){
+  #app-root #app-main > .page-header:has(> .gs-grid[aria-label="चार मुख्य रास्ते"]){padding-block:8px;gap:3px}
+  #app-root [data-city-commercial-buyer] form:has(input[name="pin"]){gap:8px}
+}
+@media(min-width:1080px){
+  #app-root #app-main > .page-header:has(> .gs-grid[aria-label="चार मुख्य रास्ते"]) + .panel [data-commercial-offers]{
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));
+  }
+}
