@@ -1,3 +1,5 @@
+import {configureCityCommercialBag,mountCityCommercialBag,cityCommercialBagEnabled,cityCommercialBagCount} from './city-commercial-bag.js';
+import {mountCityCommercialFinance,cityCommercialFinanceEnabled} from './city-commercial-finance.js';
 import {mountCityCommercialDelivery,cityCommercialDeliveryEnabled} from './city-commercial-delivery.js';
 import {configureCityCommercialCatalogue,renderCityCommercialCatalogue,cityCommercialCatalogueEnabled} from './city-commercial-catalogue.js';
 import {mountCityCommercialStock,cityCommercialStockEnabled} from './city-commercial-stock.js';
@@ -11,7 +13,7 @@ import {mountCityCommercialAftercare,cityCommercialAftercareEnabled} from './cit
 const N=(tag,text,attrs={})=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;};
 const link=(path,label,cls='gs-action')=>N('a',label,{href:'#'+path,class:cls});
 const roles=[['buyer','खरीदार'],['producer','उत्पादक'],['seller','विक्रेता'],['franchise','शहर फ़्रेंचाइज़'],['distributor','वितरक'],['delivery','डिलीवरी पार्टनर']];
-const dashboards=[['customer/orders','मेरे ऑर्डर'],['seller/orders','विक्रेता का काम'],['franchise/operations','फ़्रेंचाइज़ केंद्र'],['distributor/overview','वितरक'],['producer/overview','उत्पादक'],['seller/catalogue','उत्पाद सूची'],['producer/catalogue','उत्पादक की सहमति'],['verifier/catalogue','सत्यापन'],['operations/catalogue','प्रकाशन समीक्षा'],['seller/inventory','विक्रेता का स्टॉक'],['distributor/inventory','वितरक का स्टॉक'],['partner/deliveries','सौंपने का काम'],['delivery/overview','डिलीवरी आवेदन और क्षेत्र']];
+const dashboards=[['customer/orders','मेरे ऑर्डर'],['seller/orders','विक्रेता का काम'],['franchise/operations','फ़्रेंचाइज़ केंद्र'],['distributor/overview','वितरक'],['producer/overview','उत्पादक'],['seller/catalogue','उत्पाद सूची'],['producer/catalogue','उत्पादक की सहमति'],['verifier/catalogue','सत्यापन'],['operations/catalogue','प्रकाशन समीक्षा'],['seller/inventory','विक्रेता का स्टॉक'],['distributor/inventory','वितरक का स्टॉक'],['partner/deliveries','सौंपने का काम'],['delivery/overview','डिलीवरी आवेदन और क्षेत्र'],['finance/settlements','वित्त और लेखा'],['operations/reconciliation','स्वतंत्र लेखा समीक्षा']];
 const routes=['/','/workspace/customer/cart','/workspace/customer/orders','/help'];
 const navLabels=['शुरुआत','मेरा थैला','मेरा ऑर्डर','मदद'];
 function nav(cls){const n=N('nav',null,{class:cls,'aria-label':'मुख्य काम'});routes.forEach((r,i)=>n.append(link(r,navLabels[i])));return n;}
@@ -20,13 +22,15 @@ export function startCityCommercialApp(root){
  if(!root)return Promise.resolve(null);
  root.replaceChildren();
  if(!cityCommercialBuildEnabled()){root.append(N('main','यह commercial build सत्यापित hostname पर ही खुल सकता है। अभी बंद है।',{role:'alert',class:'page-shell'}));return Promise.resolve(null);}
- const config=commercialConfig(); configureCityCommercialBuyer(config);configureCityCommercialEnrollment(config);configureCityCommercialCatalogue(config);
+ const config=commercialConfig(); configureCityCommercialBag({...config,enabled:config.batchBagEnabled===true}); configureCityCommercialBuyer(config);configureCityCommercialEnrollment(config);configureCityCommercialCatalogue(config);
  const top=N('header',null,{class:'site-header'}),head=N('div',null,{class:'header-main'}),logo=link('/','GramSetu · मध्य प्रदेश का अपना बाज़ार','brand');
  const account=link('/account','साइन इन / मेरा खाता','tool-button'),status=N('p',config.mode==='test'?'नियंत्रित व्यावसायिक परीक्षण · वास्तविक पैसा या सामान नहीं':'सेतु मार्केट · केवल सर्वर पर सत्यापित सामग्रियाँ',{role:'note',class:'gs-form-note'});
  head.append(logo,account);top.append(status,head,nav('desktop-task-shortcuts'));
  const category=N('nav',null,{class:'main-nav','aria-label':'अलग संग्रह'});
  [['/browse/village-origin','🌾 गाँव के उत्पाद'],['/browse/local-food','🍲 मध्य प्रदेश के खास स्वाद'],['/browse/arts-crafts','🧵 कला और हैंडलूम'],['/join','जुड़ें'],['/workspaces','कार्य डैशबोर्ड']].forEach(([p,t])=>category.append(link(p,t,'nav-link')));
  top.append(category);root.append(top);
+ const showCount=()=>{for(const a of root.querySelectorAll('a[href="#/workspace/customer/cart"]')){const count=cityCommercialBagCount();a.textContent=count>0?'मेरा थैला ('+count+')':'मेरा थैला';}};
+ window.addEventListener('gramsetu:commercial-bag-changed',showCount);
  const main=N('main',null,{id:'app-main',class:'page-shell'}),intro=N('div',null,{class:'page-header'}),buyer=N('section',null,{class:'panel'}),other=N('section',null,{class:'gs-grid'}),footer=N('footer','© GramSetu · निजी जानकारी केवल अपने खाते में।',{class:'site-footer'});
  main.append(intro,buyer,other);root.append(main,footer,nav('mobile-bottom-nav'));
  let buyerMount=null,parts=[],current=null,epoch=0,disposed=false;
@@ -56,6 +60,8 @@ export function startCityCommercialApp(root){
  function clearPrivate(){if(buyerMount){buyerMount.dispose();buyerMount=null;}clearParts();buyer.replaceChildren();}
  async function render(){
   if(disposed)return;const g=++epoch,r=path();current=r;clearParts();
+  const bagRoute=cityCommercialBagEnabled(r);
+  if(bagRoute){buyerMount?.hide?.();buyer.hidden=true;title('मेरा थैला','हर विक्रेता का स्पष्ट हिसाब, दाम और समय देखकर पुष्टि करें।');parts.push(mountCityCommercialBag(r,panel()));return;}
   const buy=cityCommercialBuyerEnabled(r);buyer.hidden=!buy;
   if(buy){
    title(r.includes('/orders')?'मेरे ऑर्डर':'सेतु मार्केट','सही कीमत, सत्यापित स्टॉक और स्पष्ट लेने का समय।');
@@ -76,6 +82,7 @@ export function startCityCommercialApp(root){
     if(cityCommercialCatalogueEnabled(r))await renderCityCommercialCatalogue(r,panel());
     if(g!==epoch)return;
     if(cityCommercialOperationsEnabled(role,tab,config))parts.push(mountCityCommercialOperations(panel(),role,tab,config));
+    if(cityCommercialFinanceEnabled(role,tab,config))parts.push(mountCityCommercialFinance(panel(),role,tab,config));
     if(cityCommercialDeliveryEnabled(role,tab,config))parts.push(mountCityCommercialDelivery(panel(),role,tab,config));
     if(cityCommercialStockEnabled(role,tab,config))parts.push(mountCityCommercialStock(panel(),role,tab,config));
     if(cityCommercialAftercareEnabled(role,tab,config))parts.push(mountCityCommercialAftercare(panel(),role,tab,config));
@@ -88,6 +95,6 @@ export function startCityCommercialApp(root){
  }
  function changed(){clearPrivate();if(!disposed)render();}
  window.addEventListener('hashchange',render);window.addEventListener('gramsetu:staging-session-changed',changed);
- window.addEventListener('pagehide',()=>{disposed=true;clearPrivate();window.removeEventListener('hashchange',render);window.removeEventListener('gramsetu:staging-session-changed',changed);},{once:true});
+ window.addEventListener('pagehide',()=>{disposed=true;clearPrivate();window.removeEventListener('gramsetu:commercial-bag-changed',showCount);window.removeEventListener('hashchange',render);window.removeEventListener('gramsetu:staging-session-changed',changed);},{once:true});
  return render();
 }

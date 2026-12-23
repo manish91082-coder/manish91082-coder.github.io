@@ -1,5 +1,5 @@
 import {createHmac} from 'node:crypto';
-const shared=new Set(['buyer_auth','webhook_ingress','auth_signin_global','auth_otp_global','auth_session_global','auth_logout_global']);
+const shared=new Set(['buyer_auth','webhook_ingress','auth_signin_global','auth_otp_global','auth_session_global','auth_logout_global','public_media_global']);
 const subjects=new Set(['buyer_payment','webhook_verified','auth_signin_subject','auth_otp_subject']);
 export function createCommercialRateLimiter({runCommitted,hashSecret}={}){
  if(typeof runCommitted!=='function'||typeof hashSecret!=='string'||Buffer.byteLength(hashSecret)<32)throw Error('commercial_rate_config_invalid');

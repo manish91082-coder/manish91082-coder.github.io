@@ -33,6 +33,8 @@ def exercise_city_commercial_settlement(db,order,pay,buyer,contract,after_refund
             except psycopg.Error:return
             raise AssertionError('unexpected settlement accepted: '+s)
     def digest(s):return sha256((s+str(uuid4())).encode()).hexdigest()
+    if one("SELECT to_regprocedure('marketplace.prepare_my_city_commercial_settlement_packet(uuid,text,boolean)') IS NOT NULL"):
+        return exercise_city_commercial_settlement_packet(db,order,pay,buyer,contract,after_refund)
     fin,ops=contract['finance'],contract['ops'];fee=0 if after_refund else 100;tax=0 if after_refund else 18
     net=contract['pickup'] if after_refund else 3000-fee-tax
     lines=Jsonb([{'orderId':str(order),'providerPaymentId':pay,'providerFeeMinor':fee,'providerFeeTaxMinor':tax}])
@@ -109,3 +111,87 @@ def settle_fixture_paid_delivery(db,fixture):
     run('RESET ROLE')
     assert one('SELECT order_status FROM marketplace.orders WHERE id=%s',order)=='DELIVERED'
     return pay
+
+def exercise_city_commercial_settlement_packet(db,order,pay,buyer,contract,after_refund=False):
+    """Actual 0170 reviewed evidence fixtures; no ordinary-client packet write."""
+    def one(s,*a): return db.execute(s,a).fetchone()[0]
+    def run(s,*a): return db.execute(s,a)
+    def trusted(): run('RESET ROLE')
+    def actor(u):
+        trusted();run("SELECT set_config('request.jwt.claim.sub',%s,true)",str(u));run('SET LOCAL ROLE authenticated')
+    def digest(s):return sha256((s+str(uuid4())).encode()).hexdigest()
+    def deny(s,*a):
+        with db.transaction(force_rollback=True):
+            try: one(s,*a)
+            except psycopg.Error:return
+            raise AssertionError('unexpected settlement packet accepted: '+s)
+    fin,ops=contract['finance'],contract['ops'];fee=0 if after_refund else 100;tax=0 if after_refund else 18
+    net=contract['pickup'] if after_refund else 3000-fee-tax
+    prep='SELECT marketplace.prepare_my_city_commercial_settlement_packet(%s,%s,true)'
+    conf='SELECT marketplace.confirm_my_city_commercial_settlement_packet(%s,%s,true)'
+    listing="SELECT marketplace.list_my_city_commercial_settlement_packets('test',30)"
+    def packet(provider=pay,amount=net,expired=False):
+        trusted()
+        utr=digest('UTR')
+        return one("""INSERT INTO marketplace.city_commercial_settlement_review_packets(merchant_account_id,provider_settlement_ref,bank_account_sha,provider_report_sha,bank_statement_sha,bank_line_sha,provider_utr_sha,bank_utr_sha,net_minor,bank_credit_minor,period_closed_at,bank_credit_at,lines,finance_actor,ops_actor,private_evidence_reference,evidence_sha,reviewed_at,valid_until)
+            VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,clock_timestamp(),clock_timestamp(),%s,%s,%s,%s,%s,clock_timestamp(),clock_timestamp()+interval '1 hour') RETURNING id""",
+            contract['merchant'],'setl_QA'+uuid4().hex,contract['bank'],digest('provider statement'),digest('bank statement'),digest('bank line'),utr,utr,amount,amount,Jsonb([{'orderId':str(order),'providerPaymentId':provider,'providerFeeMinor':fee,'providerFeeTaxMinor':tax}]),fin,ops,uuid4(),digest('finance source review'))
+    # Actual capture precedes settlement cutoff; synthetic fixture uses clocks
+    # at present, not an artificial historical start. Use exact current timestamp.
+    # Packet material must be private; browser cannot write, even with FINANCE.
+    p=packet()
+    actor(buyer);deny(listing);deny(prep,p,'test');deny(conf,p,'test')
+    actor(fin);deny("SELECT id FROM marketplace.city_commercial_settlement_review_packets")
+    deny("INSERT INTO marketplace.city_commercial_settlement_review_packets DEFAULT VALUES RETURNING id")
+    deny("SELECT marketplace.prepare_city_commercial_settlement(NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,true)")
+    assert any(x['packetId']==str(p) and x['state']=='READY_FOR_FINANCE' for x in one(listing)['rows'])
+    actor(fin);deny(prep,p,'live');assert one("SELECT marketplace.list_my_city_commercial_settlement_packets('live',30)")['rows']==[]
+    actor(ops);deny(prep,p,'test');deny(conf,p,'test')
+    trusted()
+    with db.transaction(force_rollback=True):
+        bad=packet('pay_WRONG');actor(fin);deny(prep,bad,'test');trusted()
+    with db.transaction(force_rollback=True):
+        bad=packet(amount=net-1);actor(fin);deny(prep,bad,'test');trusted()
+    with db.transaction(force_rollback=True):
+        run("INSERT INTO marketplace.city_commercial_settlement_review_packet_revocations(packet_id,evidence_sha) VALUES(%s,%s)",p,digest('revoked evidence'))
+        actor(fin);deny(prep,p,'test');assert not any(x['packetId']==str(p) for x in one(listing)['rows']);trusted()
+    with db.transaction(force_rollback=True):
+        run("INSERT INTO marketplace.support_tickets(created_by,order_id,subject,description) VALUES(%s,%s,'QA unresolved','QA hold')",buyer,order)
+        actor(fin);deny(prep,p,'test');trusted()
+    if not after_refund and one('SELECT count(*) FROM marketplace.city_commercial_return_policies p JOIN marketplace.city_commercial_checkout_orders c ON c.offer_scope_id=p.offer_scope_id WHERE c.order_id=%s',order):
+        with db.transaction(force_rollback=True):
+            actor(buyer);one('SELECT marketplace.request_my_city_commercial_return(%s,%s,1,%s,NULL,true)',order,uuid4(),'WRONG_ITEM')
+            actor(fin);deny(prep,p,'test');trusted()
+    actor(fin);batch=one(prep,p,'test');assert one(prep,p,'test')==batch
+    assert any(x['packetId']==str(p) and x['state']=='AWAITING_INDEPENDENT_REVIEW' for x in one(listing)['rows'])
+    actor(ops);deny(conf,p,'test')
+    trusted();assert one('SELECT count(*) FROM marketplace.city_commercial_settlement_postings WHERE batch_id=%s',batch)==0
+    run("""INSERT INTO marketplace.city_commercial_settlement_ops_review_packets(batch_id,ops_actor,private_evidence_reference,independent_evidence_sha,valid_until)
+          VALUES(%s,%s,%s,%s,clock_timestamp()+interval '1 hour')""",batch,ops,uuid4(),digest('independent statement source review'))
+    with db.transaction(force_rollback=True):
+        run("INSERT INTO marketplace.platform_roles(user_id,platform_role) VALUES(%s,'OPERATIONS_ADMIN')",fin)
+        actor(fin);deny(conf,p,'test');trusted()
+    with db.transaction(force_rollback=True):
+        run("INSERT INTO marketplace.support_tickets(created_by,order_id,subject,description) VALUES(%s,%s,'QA newly opened','QA hold')",buyer,order)
+        actor(ops);deny(conf,p,'test');trusted()
+    actor(ops);assert any(x['packetId']==str(p) and x['state']=='READY_FOR_OPS' for x in one(listing)['rows'])
+    assert one(conf,p,'test')==batch;assert one(conf,p,'test')==batch
+    row=next(x for x in one(listing)['rows'] if x['packetId']==str(p))
+    assert row['state']=='REVIEWED_STATEMENT_MATCH' and row['payoutStatus']=='NOT_PAID_BY_THIS_SYSTEM'
+    assert 'providerReportSha256' not in row['batch']
+    actor(buyer);deny(listing);deny(conf,p,'test')
+    trusted()
+    assert one("SELECT count(*) FROM marketplace.city_commercial_settlement_confirmations WHERE batch_id=%s",batch)==1
+    assert one("SELECT bank_credit_minor FROM marketplace.city_commercial_settlement_batches WHERE id=%s",batch)==net
+    assert one("SELECT sum(CASE WHEN side='DEBIT' THEN amount_minor ELSE -amount_minor END) FROM marketplace.city_commercial_settlement_postings WHERE batch_id=%s",batch)==0
+    assert one("SELECT sum(amount_minor) FROM marketplace.city_commercial_settlement_postings WHERE batch_id=%s AND account='MERCHANT_BANK_REVIEWED_CLEARING'",batch)==net
+    assert one("SELECT seller_payable_minor FROM marketplace.city_commercial_settlement_allocations WHERE order_id=%s",order)==(0 if after_refund else contract['unit']-500)
+    assert one("SELECT COALESCE(sum(amount_minor),0) FROM marketplace.city_commercial_settlement_postings WHERE batch_id=%s AND account='SELLER_PAYABLE' AND org_id=%s",batch,contract['seller'])==(0 if after_refund else contract['unit']-500)
+    assert one("SELECT count(*) FROM marketplace.city_commercial_settlement_postings WHERE batch_id=%s AND account='SELLER_PAYABLE' AND org_id<>%s",batch,contract['seller'])==0
+    assert one("SELECT count(*) FROM marketplace.city_commercial_settlement_postings WHERE batch_id=%s AND account='COUNTER_PAYABLE' AND org_id=%s",batch,contract['counter'])==int(contract['pickup']>0)
+    assert one("SELECT marketplace.city_commercial_settlement_allocation_current(%s)",order) is True
+    with db.transaction(force_rollback=True):
+        run("INSERT INTO marketplace.support_tickets(created_by,order_id,subject,description) VALUES(%s,%s,'QA post-reconciliation','QA hold')",buyer,order)
+        assert one("SELECT marketplace.city_commercial_settlement_allocation_current(%s)",order) is False
+    duplicate=packet();actor(fin);deny(prep,duplicate,'test');trusted()
+    print('PASS actual scoped reviewed settlement packets '+contract['model']+(' after refund' if after_refund else '')+'; private evidence required, direct control denied, independent review and balanced account match; no payout')

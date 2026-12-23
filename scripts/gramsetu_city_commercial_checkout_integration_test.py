@@ -5,6 +5,7 @@ import secrets
 import psycopg
 from psycopg.types.json import Jsonb
 from gramsetu_city_commercial_fixture import city_commercial_fixture
+from gramsetu_city_commercial_public_media_test import exercise_city_commercial_public_media
 from gramsetu_city_commercial_cancellation_test import exercise_city_commercial_cancellation
 from gramsetu_city_commercial_cancel_refund_test import exercise_city_commercial_cancel_refund
 from gramsetu_city_commercial_pickup_reauth_test import exercise_city_commercial_pickup_reauth
@@ -81,6 +82,8 @@ def exercise_city_commercial_checkout(db):
         settlement_contract=settlement_contract_fixture(db,scope,settlement_finance,ops)
         exercise_city_commercial_cancellation(db,dict(buyer=buyer,other=other,seller=f['seller_user'],counter=f['counter_user'],ops=ops,scope=scope,slot=slot,lot=lot,account=account,merchant=merchant,approval=site_approval,seller_member=f['seller_member']))
         exercise_city_commercial_cancel_refund(db,dict(buyer=buyer,other=other,seller=f['seller_user'],ops=ops,scope=scope,slot=slot,lot=lot,account=account,merchant=merchant))
+        with db.transaction(force_rollback=True):
+            exercise_city_commercial_public_media(db,dict(scope=scope,sku=sku,seller=seller,verifier=verifier,ops=ops))
         # Quote review and owner confirmation derive totals from the exact canonical scope, never the browser amount.
         actor(buyer);quote=val('SELECT marketplace.read_my_city_commercial_pickup_quote(%s,%s,1)',(scope,slot));assert quote['total_minor']==3000
         secret=secrets.token_hex(32);proof=sha256(secret.encode()).hexdigest();request=uuid4()

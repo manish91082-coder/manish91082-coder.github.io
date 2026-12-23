@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {createCommercialRuntime} from './composition.mjs';
 
 const SHA=/^[a-f0-9]{64}$/,COMMIT=/^[a-f0-9]{40}$/;
+const MEDIA=new Set(['SELECT gramsetu_public_media_runtime.authorize_asset($1::uuid,$2::text) AS value']);
 const EVIDENCE=new Set(['SELECT gramsetu_catalogue_evidence_runtime.authorize_review_artifacts($1::uuid,$2::uuid,$3::uuid) AS value']);
 const REAUTH=new Set(['SELECT gramsetu_pickup_reauth_runtime.authorize_pickup_proof_reissue($1::uuid,$2::uuid,$3::uuid,$4::text,$5::timestamptz) AS value']);
 const RATE=new Set(['SELECT gramsetu_runtime_security.consume($1::text,$2::text) AS value']);
@@ -20,7 +21,7 @@ const PAYMENT=new Set([
  'SELECT gramsetu_payment_runtime.record_cancel_observation($1::uuid,$2::text,$3::text,$4::jsonb,$5::text) AS value'
 ]);
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8'};
-const approvedAssets=new Set(['index.html','city-commercial-entry.js','city-commercial-app.js','city-commercial-build.js','city-commercial-transport.js','city-commercial-enrollment.js','city-commercial-buyer.js','city-commercial-operations.js','city-commercial-aftercare.js','city-commercial-stock.js','city-commercial-catalogue.js','city-commercial-delivery.js','city-commercial.css','styles.css','experience.css','icon.svg','neon-browser-sdk-0.10.3.mjs','neon-browser-sdk-NOTICES.txt']);
+const approvedAssets=new Set(['index.html','city-commercial-entry.js','city-commercial-app.js','city-commercial-build.js','city-commercial-transport.js','city-commercial-enrollment.js','city-commercial-buyer.js','city-commercial-operations.js','city-commercial-aftercare.js','city-commercial-stock.js','city-commercial-catalogue.js','city-commercial-delivery.js','city-commercial-finance.js','city-commercial-bag.js','city-commercial.css','styles.css','experience.css','icon.svg','neon-browser-sdk-0.10.3.mjs','neon-browser-sdk-NOTICES.txt']);
 function endpoint(value,expected){
  const u=new URL(value);
  if(u.protocol!=='postgresql:'||!/^ep-[a-z0-9-]+\.[a-z0-9-]+\.aws\.neon\.tech$/.test(u.hostname)||u.hostname!==expected.hostname||decodeURIComponent(u.username)!==expected.login||u.pathname!=='/'+expected.database||!u.password||u.hash||u.port&&u.port!=='5432'||!['require','verify-full'].includes(u.searchParams.get('sslmode'))||[...u.searchParams.keys()].some(k=>!['sslmode','channel_binding'].includes(k)))throw Error('commercial_db_endpoint_invalid');
@@ -32,11 +33,11 @@ function endpoint(value,expected){
  * client input selects SQL or role; no arbitrary query endpoint or write retry.
  */
 export function createRestrictedCommittedRunner({role,connectionString,expected,neon,roleVerified=false}={}){
- if(roleVerified!==true||!expected||typeof neon!=='function'||!['payment','rate','reauth','evidence'].includes(role)||typeof expected.login!=='string'||!/^gs_[a-z0-9_]{6,48}$/.test(expected.login)||!/^[-a-zA-Z0-9_]{1,63}$/.test(expected.database||''))throw Error('commercial_db_role_unverified');
+ if(roleVerified!==true||!expected||typeof neon!=='function'||!['payment','rate','reauth','evidence','media'].includes(role)||typeof expected.login!=='string'||!/^gs_[a-z0-9_]{6,48}$/.test(expected.login)||!/^[-a-zA-Z0-9_]{1,63}$/.test(expected.database||''))throw Error('commercial_db_role_unverified');
  endpoint(connectionString,expected);
  const query=neon(connectionString,{fullResults:true,arrayMode:false});
  if(typeof query?.query!=='function')throw Error('commercial_db_driver_invalid');
- const allowed=role==='payment'?PAYMENT:role==='reauth'?REAUTH:role==='evidence'?EVIDENCE:RATE;
+ const allowed=role==='payment'?PAYMENT:role==='reauth'?REAUTH:role==='evidence'?EVIDENCE:role==='media'?MEDIA:RATE;
  return async(sql,args)=>{
   if(!allowed.has(sql)||!Array.isArray(args)||args.length!==Math.max(...Array.from(sql.matchAll(/\$(\d+)/g),x=>Number(x[1])))||args.some(v=>v===undefined||typeof v==='function'))throw Error('commercial_db_statement_denied');
   try{
@@ -56,7 +57,7 @@ function sha(bytes){return createHash('sha256').update(bytes).digest('hex');}
  * rewriting. The same Request is forwarded unchanged to preserve HMAC bytes.
  * Existing closed packet is safe to serve but cannot activate APIs.
  */
-export function createCommercialHostHandler({manifest,origin,sourceSha,readAsset,privateConfig={},paymentRunCommitted,rateRunCommitted,reauthRunCommitted,evidenceRunCommitted,evidenceStorage,authFetch,providerFetch}={}){
+export function createCommercialHostHandler({manifest,origin,sourceSha,readAsset,privateConfig={},paymentRunCommitted,rateRunCommitted,reauthRunCommitted,evidenceRunCommitted,evidenceStorage,mediaRunCommitted,publicMediaStorage,authFetch,providerFetch}={}){
  const allowedOrigin=safeOrigin(origin);
  if(!manifest||!COMMIT.test(sourceSha)||manifest.source_sha!==sourceSha||typeof readAsset!=='function'||manifest.server_runtime_included!==false||!['CLOSED','PROTECTED_TEST'].includes(manifest.mode)||!manifest.files||!Object.keys(manifest.files).every(n=>isAsset(n,manifest.files[n])&&SHA.test(manifest.files[n]))||!Array.from(approvedAssets).every(n=>SHA.test(manifest.files[n]||'')))throw Error('commercial_host_packet_invalid');
  // Initial host adapter deliberately does not allow live mode or provider
@@ -64,7 +65,7 @@ export function createCommercialHostHandler({manifest,origin,sourceSha,readAsset
  const enabled=manifest.mode==='PROTECTED_TEST'&&manifest.origin===allowedOrigin&&privateConfig.protectedTestAuthorized===true&&privateConfig.allowedOrigin===allowedOrigin&&privateConfig.paymentEnabled!==true;
  if(enabled){const data=new URL(privateConfig.dataApiUrl);if(data.protocol!=='https:'||!/^ep-[a-z0-9-]+\.apirest\.[a-z0-9-]+\.aws\.neon\.tech$/.test(data.hostname)||!/^\/[a-zA-Z0-9_-]+\/rest\/v1$/.test(data.pathname)||data.username||data.password||data.port||data.search||data.hash)throw Error('commercial_host_data_api_invalid');}
  if(manifest.mode==='PROTECTED_TEST'&&!enabled)throw Error('commercial_host_test_not_authorized');
- const api=enabled?createCommercialRuntime({config:{...privateConfig,paymentEnabled:false},paymentRunCommitted,rateRunCommitted,reauthRunCommitted,evidenceRunCommitted,evidenceStorage,authFetch,providerFetch}):createCommercialRuntime();
+ const api=enabled?createCommercialRuntime({config:{...privateConfig,paymentEnabled:false},paymentRunCommitted,rateRunCommitted,reauthRunCommitted,evidenceRunCommitted,evidenceStorage,mediaRunCommitted,publicMediaStorage,authFetch,providerFetch}):createCommercialRuntime();
  return async req=>{
   try{
    const u=new URL(req.url);

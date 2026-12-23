@@ -14,3 +14,5 @@
 #app-root .main-nav{display:flex;flex-wrap:wrap;gap:4px;padding:4px 12px}
 #app-root .header-main{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media(max-width:600px){#app-root .page-shell{padding:12px 10px 84px}#app-root .main-nav{overflow:auto;white-space:nowrap;flex-wrap:nowrap}#app-root .header-main{padding:10px}#app-root .gs-card{padding:12px}#app-root .mobile-bottom-nav{display:flex;justify-content:space-evenly;position:fixed;bottom:0;left:0;right:0;background:white;z-index:20;padding:5px 0 env(safe-area-inset-bottom)}#app-root .mobile-bottom-nav .gs-action{font-size:12px;padding:5px;margin:1px}}
+
+.gs-commercial-product-image{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:.5rem;background:#f7f7f4}

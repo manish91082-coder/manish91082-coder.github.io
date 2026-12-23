@@ -1,3 +1,4 @@
+import {createCommercialPublicMediaHandler} from '../gramsetu-commercial-media/public-media.mjs';
 import {createCommercialEvidenceHandler} from '../gramsetu-commercial-evidence/http.mjs';
 import {createPickupReauthHandler} from './pickup-reauth.mjs';
 /** Private composition for a trusted host adapter. No global server secrets read;
@@ -8,7 +9,7 @@ import {createNeonCommercialAuth} from './neon-auth.mjs';
 import {createCommercialRateLimiter} from './rate-limiter.mjs';
 import {createCommercialAuthProxy} from './auth-proxy.mjs';
 const disabled=async()=>new Response(JSON.stringify({error:'commercial_runtime_disabled'}),{status:503,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store, private','X-Content-Type-Options':'nosniff'}});
-export function createCommercialRuntime({config={},paymentRunCommitted,rateRunCommitted,reauthRunCommitted,evidenceRunCommitted,evidenceStorage,authFetch,providerFetch,clock=Date.now}={}){
+export function createCommercialRuntime({config={},paymentRunCommitted,rateRunCommitted,reauthRunCommitted,evidenceRunCommitted,evidenceStorage,mediaRunCommitted,publicMediaStorage,authFetch,providerFetch,clock=Date.now}={}){
  const authOn=config.authProxyEnabled===true,payOn=config.paymentEnabled===true;
  if(!authOn&&!payOn)return disabled;
  if(!authOn&&payOn)throw Error('commercial_payment_requires_same_origin_auth_proxy');
@@ -21,9 +22,13 @@ export function createCommercialRuntime({config={},paymentRunCommitted,rateRunCo
  if(config.pickupReauthVerified===true&&(reauthRunCommitted===paymentRunCommitted||reauthRunCommitted===rateRunCommitted))throw Error('commercial_reauth_separate_role_required');
  const evidenceHandler=createCommercialEvidenceHandler({enabled:authOn&&config.privateEvidenceVerified===true,origin:config.allowedOrigin,auth,storage:evidenceStorage,runCommitted:evidenceRunCommitted,limitRequest});
  if(config.privateEvidenceVerified===true&&[paymentRunCommitted,rateRunCommitted,reauthRunCommitted].includes(evidenceRunCommitted))throw Error('commercial_evidence_separate_role_required');
+ const mediaOn=config.publicMediaVerified===true&&authOn;
+ if(mediaOn&&[paymentRunCommitted,rateRunCommitted,reauthRunCommitted,evidenceRunCommitted].includes(mediaRunCommitted))throw Error('commercial_media_separate_role_required');
+ const mediaHandler=createCommercialPublicMediaHandler({enabled:mediaOn,origin:config.allowedOrigin,mode:config.mode,runCommitted:mediaRunCommitted,storage:publicMediaStorage,limitRequest});
  const paymentHandler=payOn?createCommercialPaymentHandler({enabled:true,config:config.payment,store:createCommercialPostgresLedgerPort({runCommitted:paymentRunCommitted}),fetchImpl:providerFetch,verifySession:auth.verifySession,limitRequest,allowedOrigin:config.allowedOrigin,clock}):disabled;
  return async(req)=>{
   const pathname=new URL(req.url).pathname;
+  if(pathname.startsWith('/api/gramsetu/media/'))return mediaHandler(req);
   if(pathname==='/api/gramsetu/evidence/review')return evidenceHandler(req);
   if(pathname==='/api/gramsetu/auth/pickup-reauth')return reauthHandler(req);
   if(pathname.startsWith('/api/gramsetu/auth/'))return authHandler(req);

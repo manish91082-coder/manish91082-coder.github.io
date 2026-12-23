@@ -1,3 +1,5 @@
+from gramsetu_city_commercial_home_reservation_test import exercise_city_commercial_home_reservation
+from gramsetu_city_commercial_home_checkout_test import exercise_city_commercial_home_checkout
 """Actual 0143–0168 reviewed home quote fixture; no order/hold/payment/assignment."""
 from uuid import uuid4
 from hashlib import sha256
@@ -36,8 +38,7 @@ def exercise_city_commercial_home_quote(db,f):
     actor(ops);area=one('SELECT marketplace.approve_city_commercial_delivery_coverage(%s,%s,true)',review,uuid4())['service_area_id'];trusted()
     route=one("INSERT INTO marketplace.fulfilment_routes(inventory_location_id,service_area_id,route_status,distance_m,eta_minutes,is_local_route,packaging_verified) VALUES(%s,%s,'PENDING',5000,15,true,true) RETURNING id",f['source_site'],area)
     slot=one("""INSERT INTO marketplace.fulfilment_slot_capacity(route_id,opens_at,closes_at,remaining_quantity,slot_status)
-    VALUES(%s,CASE WHEN (clock_timestamp() AT TIME ZONE 'Asia/Kolkata')::time>time '23:20' THEN ((date_trunc('day',clock_timestamp() AT TIME ZONE 'Asia/Kolkata')+interval '1 day 10 minutes') AT TIME ZONE 'Asia/Kolkata') ELSE clock_timestamp()+interval '2 minutes' END,
-    CASE WHEN (clock_timestamp() AT TIME ZONE 'Asia/Kolkata')::time>time '23:20' THEN ((date_trunc('day',clock_timestamp() AT TIME ZONE 'Asia/Kolkata')+interval '1 day 40 minutes') AT TIME ZONE 'Asia/Kolkata') ELSE clock_timestamp()+interval '32 minutes' END,5,'PENDING') RETURNING id""",route)
+    VALUES(%s,greatest(clock_timestamp()-interval '20 minutes',date_trunc('day',clock_timestamp() AT TIME ZONE 'Asia/Kolkata') AT TIME ZONE 'Asia/Kolkata'),least(clock_timestamp()+interval '30 minutes',((date_trunc('day',clock_timestamp() AT TIME ZONE 'Asia/Kolkata')+interval '1 day') AT TIME ZONE 'Asia/Kolkata')-interval '1 second'),5,'PENDING') RETURNING id""",route)
     scope=one("""INSERT INTO marketplace.city_commercial_home_quote_scopes(source_offer_scope_id,inventory_lot_id,home_route_id,delivery_service_area_id,mode,revision,home_terms_sha256,packaging_safety_sha256,route_evidence_sha256,delivery_fee_minor,packed_unit_weight_grams,max_quantity,verified_by,approved_by,verified_at,approved_at,valid_until)
     VALUES(%s,%s,%s,%s,'test',1,%s,%s,%s,700,750,1,%s,%s,clock_timestamp(),clock_timestamp(),clock_timestamp()+interval '12 hours') RETURNING id""",f['offer'],f['lot'],route,area,hash_('home terms'),hash_('package'),hash_('route'),verifier,ops)
     run("INSERT INTO marketplace.city_commercial_home_slot_reviews(slot_id,route_id,service_area_id,unit_capacity,max_delivery_orders,evidence_sha256,verified_by,approved_by,verified_at,approved_at,valid_until,quotes_enabled) VALUES(%s,%s,%s,5,5,%s,%s,%s,clock_timestamp(),clock_timestamp(),clock_timestamp()+interval '12 hours',true)",slot,route,area,hash_('slot'),verifier,ops)
@@ -112,4 +113,8 @@ def exercise_city_commercial_home_quote(db,f):
     assert one('SELECT service_status FROM marketplace.service_areas WHERE id=%s',area)=='PENDING'
     assert one('SELECT slot_status FROM marketplace.fulfilment_slot_capacity WHERE id=%s',slot)=='PENDING'
     assert one('SELECT remaining_quantity FROM marketplace.fulfilment_slot_capacity WHERE id=%s',slot)==5
+    with db.transaction(force_rollback=True):
+        exercise_city_commercial_home_reservation(db,dict(buyer=buyer,other=other,verifier=verifier,ops=ops,scope=scope,slot=slot,addr=addr_review,lot=f['lot']))
+    with db.transaction(force_rollback=True):
+        exercise_city_commercial_home_checkout(db,dict(buyer=buyer,other=other,verifier=verifier,ops=ops,scope=scope,slot=slot,addr=addr_review,lot=f['lot']))
     print('PASS commercial home REVIEW_ONLY quote: actual delivery admission/coverage + seller-owned lot/route/price, own encrypted-address review/confirmation, no PII, default-off, wrong owner/qty/stale role/stock/route/capacity denial, zero reservation/payment/assignment')

@@ -51,6 +51,7 @@ on:
       - "scripts/gramsetu_city_inventory_custody_gateway_test.py"
       - "scripts/gramsetu-commercial-payment/**"
       - "scripts/gramsetu-commercial-evidence/**"
+      - "scripts/gramsetu-commercial-media/**"
       - "scripts/bind_gramsetu_protected_commercial.py"
       - "scripts/test_gramsetu_protected_commercial_bind.py"
       - "scripts/check_gramsetu_city_commercial_readiness.py"
@@ -177,12 +178,15 @@ jobs:
           start_database "$source_container" "$source_socket"
           git rev-parse HEAD
           node scripts/check-gramsetu-city-tester-package.mjs
-          node --test scripts/gramsetu-commercial-payment/*.test.mjs scripts/gramsetu-commercial-evidence/*.test.mjs
+          node --test scripts/gramsetu-commercial-payment/*.test.mjs scripts/gramsetu-commercial-evidence/*.test.mjs scripts/gramsetu-commercial-media/*.test.mjs
           node gramsetu/marketplace/e2e/city-commercial-cancellation-restore.cjs
           node gramsetu/marketplace/e2e/city-commercial-account-restore.cjs
           python -m unittest discover -s scripts -p test_gramsetu_protected_commercial_bind.py
           node gramsetu/marketplace/e2e/city-commercial-buyer-restore.cjs
           node gramsetu/marketplace/e2e/city-commercial-app-restore.cjs
+          node gramsetu/marketplace/e2e/city-commercial-finance-restore.cjs
+          node gramsetu/marketplace/e2e/city-commercial-bag-app-restore.cjs
+          node --test gramsetu/marketplace/city-commercial-finance.test.mjs
           python -m unittest discover -s scripts -p test_gramsetu_city_commercial_package.py
           python -m unittest discover -s scripts -p test_gramsetu_city_commercial_readiness.py
           node --test gramsetu/marketplace/e2e/city-operational-hosted-preflight.test.cjs
