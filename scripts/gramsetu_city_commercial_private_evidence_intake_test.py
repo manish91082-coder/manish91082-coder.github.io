@@ -66,8 +66,9 @@ def exercise_city_commercial_private_evidence_intake(db):
         assert v(commit,(seller,product_upload["intentId"],data,"image/png",100))["status"]=="PENDING_REVIEW"
         assert v(auth,(f["producer_user"],producer_upload["intentId"]))["status"]=="AWAITING_PRIVATE_UPLOAD";admin()
         # Expired unreceived intent/disabled policy deny storage authorization.
-        expired=v("""INSERT INTO marketplace.city_commercial_evidence_upload_intents(owner_user_id,policy_id,enrollment_id,request_id,declared_mime,declared_bytes,declared_sha256,created_at,expires_at)
-        VALUES(%s,%s,%s,%s,'image/png',100,%s,clock_timestamp()-interval '20 minutes',clock_timestamp()-interval '10 minutes') RETURNING id""",(buyer,policy,f["buyer_enrollment"],uuid4(),data))
+        expired=v("""WITH stamp AS MATERIALIZED (SELECT clock_timestamp()-interval '20 minutes' AS created)
+        INSERT INTO marketplace.city_commercial_evidence_upload_intents(owner_user_id,policy_id,enrollment_id,request_id,declared_mime,declared_bytes,declared_sha256,created_at,expires_at)
+        SELECT %s,%s,%s,%s,'image/png',100,%s,created,created+interval '10 minutes' FROM stamp RETURNING id""",(buyer,policy,f["buyer_enrollment"],uuid4(),data))
         runtime();deny(auth,(buyer,expired),"55000");admin()
         with db.transaction(force_rollback=True):
             db.execute("UPDATE marketplace.city_commercial_evidence_upload_policies SET enabled=false WHERE id=%s",(policy,))
