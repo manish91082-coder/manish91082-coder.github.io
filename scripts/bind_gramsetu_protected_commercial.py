@@ -23,10 +23,10 @@ def bind(closed,out,public,artifacts,*,expected_manifest_sha,approved_test=False
     if u.scheme!='https' or not u.hostname or u.path or u.params or u.query or u.fragment or u.username or u.password:raise ValueError('exact https origin required')
     def neon(v,service,path):
         u=urlparse(v)
-        if u.scheme!='https' or not re.fullmatch(r'ep-[a-z0-9-]+\.'+service+r'\.[a-z0-9-]+\.aws\.neon\.tech',u.hostname or '') or not re.fullmatch(r'/[a-zA-Z0-9_-]+/'+path,u.path) or u.username or u.password or u.port or u.query or u.fragment:raise ValueError('exact separate Neon endpoint required')
+        if u.scheme!='https' or not re.fullmatch(r'ep-[a-z0-9-]+\.'+service+r'\.(?:c-[0-9]+\.)?[a-z0-9-]+\.aws\.neon\.tech',u.hostname or '') or not re.fullmatch(r'/[a-zA-Z0-9_-]+/'+path,u.path) or u.username or u.password or u.port or u.query or u.fragment:raise ValueError('exact separate Neon endpoint required')
     if public['authMode']!='same_origin' or public['authUrl']!=origin+'/api/gramsetu/auth':raise ValueError('verified same-origin proxy only')
     neon(public['anonymousAuthUrl'],'neonauth','auth');neon(public['dataApiUrl'],'apirest','rest/v1')
-    if urlparse(public['anonymousAuthUrl']).hostname.split('.')[0]!=urlparse(public['dataApiUrl']).hostname.split('.')[0] or urlparse(public['anonymousAuthUrl']).path.split('/')[1]!=urlparse(public['dataApiUrl']).path.split('/')[1]:raise ValueError('branch mismatch')
+    if urlparse(public['anonymousAuthUrl']).hostname.replace('.neonauth.','.',1)!=urlparse(public['dataApiUrl']).hostname.replace('.apirest.','.',1) or urlparse(public['anonymousAuthUrl']).path.split('/')[1]!=urlparse(public['dataApiUrl']).path.split('/')[1]:raise ValueError('branch mismatch')
     hs=public['approvedArtifactHashes']
     if not isinstance(hs,list) or len(hs)>500 or len(hs)!=len(set(hs)) or any(not HEX.fullmatch(h) for h in hs) or set(hs)!=set(artifacts):raise ValueError('approved artifact allowlist mismatch')
     for h,p in artifacts.items():

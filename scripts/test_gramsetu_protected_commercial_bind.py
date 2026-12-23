@@ -16,5 +16,9 @@ class BindTest(unittest.TestCase):
    with self.assertRaises(ValueError):bind(closed,root/'bad',{**pub,'paymentEnabled':True},{},expected_manifest_sha=h,approved_test=True)
    with self.assertRaises(ValueError):bind(closed,root/'bad',{**pub,'dataApiUrl':pub['dataApiUrl'].replace('ep-fixture','ep-other')},{},expected_manifest_sha=h,approved_test=True)
    out=root/'test';m=bind(closed,out,pub,{},expected_manifest_sha=h,approved_test=True);self.assertEqual(m['mode'],'PROTECTED_TEST');self.assertFalse(m['production_ready']);self.assertIn('"paymentEnabled":false',(out/'gramsetu/marketplace/city-commercial-build.js').read_text())
+   clustered={**pub,'anonymousAuthUrl':pub['anonymousAuthUrl'].replace('.us-east-2.','.c-5.ap-southeast-1.'),'dataApiUrl':pub['dataApiUrl'].replace('.us-east-2.','.c-5.ap-southeast-1.')}
+   m=bind(closed,root/'clustered',clustered,{},expected_manifest_sha=h,approved_test=True);self.assertEqual(m['mode'],'PROTECTED_TEST')
+   for suffix in ('.c-6.ap-southeast-1.','.c-5.us-east-2.','.c-x.ap-southeast-1.','.c-5.extra.ap-southeast-1.'):
+    with self.assertRaises(ValueError):bind(closed,root/'bad',{**clustered,'dataApiUrl':clustered['dataApiUrl'].replace('.c-5.ap-southeast-1.',suffix)},{},expected_manifest_sha=h,approved_test=True)
    with self.assertRaises(ValueError):bind(closed,root/'bad',pub,{},expected_manifest_sha='0'*64,approved_test=True)
 if __name__=='__main__':unittest.main()

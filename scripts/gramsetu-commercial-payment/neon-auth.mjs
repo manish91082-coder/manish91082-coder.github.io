@@ -9,7 +9,7 @@ export function authBaseUrl(value){
  const u=new URL(value);
  // Managed Neon Auth exact branch URL only: no redirects, arbitrary hostname,
  // credentials in URL, alternate port, query/fragment or path from request.
- if(u.protocol!=='https:'||!/^ep-[a-z0-9-]+\.neonauth\.[a-z0-9-]+\.aws\.neon\.tech$/.test(u.hostname)||u.port||u.username||u.password||
+ if(u.protocol!=='https:'||!/^ep-[a-z0-9-]+\.neonauth\.(?:c-[0-9]+\.)?[a-z0-9-]+\.aws\.neon\.tech$/.test(u.hostname)||u.port||u.username||u.password||
   !/^\/[A-Za-z0-9_-]+\/auth$/.test(u.pathname)||u.search||u.hash||u.href!==value)throw Error('commercial_auth_branch_url_invalid');
  return u.href;
 }

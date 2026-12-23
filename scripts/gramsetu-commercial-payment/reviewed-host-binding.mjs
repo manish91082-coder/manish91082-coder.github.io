@@ -24,7 +24,7 @@ export const commercialApprovalMessage=(scope,{role,reviewerId,approvedAtMs})=>B
 const keyProfile=key=>{const k=key?.type==='public'?key:createPublicKey(key);if(k.asymmetricKeyType!=='ed25519')throw Error('commercial_host_binding_invalid');return {k,fp:sha(k.export({type:'spki',format:'der'}))};};
 function dbEndpoint(value,service,suffix){
  const u=new URL(value);
- const host=new RegExp('^(ep-[a-z0-9-]+)\\.'+service+'\\.([a-z0-9-]+)\\.aws\\.neon\\.tech$').exec(u.hostname);
+ const host=new RegExp('^(ep-[a-z0-9-]+)\\.'+service+'\\.((?:c-[0-9]+\\.)?[a-z0-9-]+)\\.aws\\.neon\\.tech$').exec(u.hostname);
  if(u.protocol!=='https:'||!host||!new RegExp('^/[a-zA-Z0-9_-]+/'+suffix+'$').test(u.pathname)||u.username||u.password||u.port||u.hash||u.search||u.href!==value)throw Error('commercial_host_binding_invalid');
  return [host[1],host[2],u.pathname.split('/')[1]].join('/');
 }

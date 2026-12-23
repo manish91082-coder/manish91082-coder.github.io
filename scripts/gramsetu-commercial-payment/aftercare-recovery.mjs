@@ -22,7 +22,7 @@ export const AFTERCARE_RECOVERY_STATEMENTS=Object.freeze(Object.values(Q));
 export function createRestrictedAftercareRunner({connectionString,expected,neon,roleVerified=false,reviewEvidenceSha256}={}){
  need(roleVerified===true&&sha(reviewEvidenceSha256)&&expected&&typeof neon==='function'&&/^gs_[a-z0-9_]{6,48}$/.test(expected.login||'')&&/^[-a-zA-Z0-9_]{1,63}$/.test(expected.database||'')&&expected.role==='gramsetu_commercial_aftercare_recovery','aftercare_db_role_unverified');
  const u=new URL(connectionString);
- need(u.protocol==='postgresql:'&&/^ep-[a-z0-9-]+\.[a-z0-9-]+\.aws\.neon\.tech$/.test(u.hostname)&&u.hostname===expected.hostname&&decodeURIComponent(u.username)===expected.login&&u.pathname==='/'+expected.database&&u.password&&!u.hash&&(!u.port||u.port==='5432')&&['require','verify-full'].includes(u.searchParams.get('sslmode'))&&[...u.searchParams.keys()].length===1,'aftercare_db_endpoint_denied');
+ need(u.protocol==='postgresql:'&&/^ep-[a-z0-9-]+\.(?:c-[0-9]+\.)?[a-z0-9-]+\.aws\.neon\.tech$/.test(u.hostname)&&u.hostname===expected.hostname&&decodeURIComponent(u.username)===expected.login&&u.pathname==='/'+expected.database&&u.password&&!u.hash&&(!u.port||u.port==='5432')&&['require','verify-full'].includes(u.searchParams.get('sslmode'))&&[...u.searchParams.keys()].length===1,'aftercare_db_endpoint_denied');
  const driver=neon(connectionString,{fullResults:true,arrayMode:false});
  need(typeof driver?.query==='function','aftercare_driver_invalid');
  return async(sql,args)=>{
