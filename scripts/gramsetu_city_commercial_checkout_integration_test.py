@@ -6,6 +6,7 @@ import psycopg
 from psycopg.types.json import Jsonb
 from gramsetu_city_commercial_fixture import city_commercial_fixture
 from gramsetu_city_commercial_public_media_test import exercise_city_commercial_public_media
+from gramsetu_city_commercial_collection_browse_test import exercise_city_commercial_collection_browse
 from gramsetu_city_commercial_cancellation_test import exercise_city_commercial_cancellation
 from gramsetu_city_commercial_cancel_refund_test import exercise_city_commercial_cancel_refund
 from gramsetu_city_commercial_pickup_reauth_test import exercise_city_commercial_pickup_reauth
@@ -75,6 +76,7 @@ def exercise_city_commercial_checkout(db):
         db.execute('SET LOCAL ROLE anonymous')
         cards=val("SELECT marketplace.list_city_commercial_pickup_offers('456001',12)");assert len(cards)==1 and cards[0]['id']==str(scope)
         db.execute('RESET ROLE')
+        exercise_city_commercial_collection_browse(db,scope)
         policy=val("INSERT INTO marketplace.city_commercial_return_policies(offer_scope_id,terms_sha256,general_days,wrong_damaged_days,return_collection_fee_minor,pickup_fee_refund_rule,approval_evidence_sha256,verified_by,approved_by,verified_at,approved_at,valid_until) VALUES(%s,%s,3,7,0,'NONE',%s,%s,%s,clock_timestamp(),clock_timestamp(),clock_timestamp()+interval '1 day') RETURNING id",(scope,digest('terms'),digest('return policy'),verifier,ops))
         settlement_finance=uuid4()
         db.execute('INSERT INTO neon_auth."user"(id) VALUES(%s)',(settlement_finance,))

@@ -41,6 +41,11 @@ async function run(browser,width,mode,approved){
   if(approved){await p.getByText('QA seller_legal_name',{exact:true}).waitFor();assert.equal(await p.getByRole('button',{name:'थैले में जोड़ें'}).count(),1);allowed=false;await p.getByRole('button',{name:'थैले में जोड़ें'}).click();await p.getByText('वर्तमान विक्रेता जानकारी उपलब्ध नहीं।',{exact:true}).waitFor();assert.equal(await p.getByRole('button',{name:'थैले में जोड़ें'}).count(),0);}
   else{await p.getByText(/अभी खरीद उपलब्ध नहीं/).waitFor();assert.equal(await p.getByRole('button',{name:'थैले में जोड़ें'}).count(),0);}
   assert.ok(calls.includes('read_city_commercial_public_entity')&&calls.includes('read_city_commercial_public_offer_disclosure'));
+  const previousCalls=calls.length;
+  await p.getByRole('link',{name:/मध्य प्रदेश के खास स्वाद/}).click();
+  await p.getByText('पहले लाइव चरण में खाद्य उत्पादों की खरीद अभी उपलब्ध नहीं है।',{exact:true}).waitFor();
+  assert.equal(await p.locator('input[name=pin]').count(),0);assert.equal(calls.length,previousCalls);
+
  }else{await p.getByRole('button',{name:'थैले में जोड़ें'}).waitFor();assert.ok(!calls.some(x=>x.startsWith('read_city_commercial_public_')));}
  actor=user;await p.goto(base+'#/help');await p.getByRole('heading',{name:'शिकायत और सहायता'}).waitFor();
  if(mode==='live'){await p.getByText(/QA PRIVATE COMPLAINT/).waitFor();actor=other;await p.evaluate(()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed')));await p.waitForFunction(()=>!document.body.textContent.includes('QA PRIVATE COMPLAINT'));assert.ok(calls.includes('read_my_city_commercial_complaint_copy'));}

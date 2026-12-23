@@ -43,7 +43,7 @@ export function startCityCommercialApp(root){
  const account=link('/account','साइन इन / मेरा खाता','tool-button'),status=N('p',config.mode==='test'?'नियंत्रित व्यावसायिक परीक्षण · वास्तविक पैसा या सामान नहीं':'सेतु मार्केट · केवल सर्वर पर सत्यापित सामग्रियाँ',{role:'note',class:'gs-form-note'});
  head.append(logo,account);top.append(status,head,nav('desktop-task-shortcuts'));
  const category=N('nav',null,{class:'main-nav','aria-label':'अलग संग्रह'});
- [['/browse/village-origin','🌾 गाँव के उत्पाद'],['/browse/local-food','🍲 मध्य प्रदेश के खास स्वाद'],['/browse/arts-crafts','🧵 कला और हैंडलूम'],['/join','जुड़ें'],['/workspaces','कार्य डैशबोर्ड']].forEach(([p,t])=>category.append(link(p,t,'nav-link')));
+ [['/browse/village-origin','🌾 गाँव के उत्पाद'],['/browse/local-food',config.mode==='live'?'🍲 मध्य प्रदेश के खास स्वाद (अभी खरीद नहीं)':'🍲 मध्य प्रदेश के खास स्वाद'],['/browse/arts-crafts','🧵 कला और हैंडलूम'],['/join','जुड़ें'],['/workspaces','कार्य डैशबोर्ड']].forEach(([p,t])=>category.append(link(p,t,'nav-link')));
  top.append(category);root.append(top);
  const showCount=()=>{for(const a of root.querySelectorAll('a[href="#/workspace/customer/cart"]')){const count=cityCommercialBagCount();a.textContent=count>0?'मेरा थैला ('+count+')':'मेरा थैला';}};
  window.addEventListener('gramsetu:commercial-bag-changed',showCount);
@@ -55,7 +55,7 @@ export function startCityCommercialApp(root){
  function panel(){const p=N('section',null,{class:'gs-card'});other.append(p);return p;}
  async function mountIntake(r,g){const q=await mountCityCommercialEvidenceIntake(r,panel());if(g===epoch&&!disposed)parts.push(q);else q?.dispose?.();}
  function title(t,desc){intro.replaceChildren(N('h1',t),N('p',desc));}
- function homeLinks(){const x=N('div',null,{class:'gs-grid','aria-label':'चार मुख्य रास्ते'});for(const [p,t] of [['/commercial-city','सामान खरीदें'],['/join','सामान बेचें'],['/gaon-saathi','गाँव साथी'],['/help','मदद']])x.append(link(p,t,'primary-button'));intro.append(x);}
+ function homeLinks(){const x=N('div',null,{class:'gs-grid','aria-label':'चार मुख्य रास्ते'});for(const [p,t] of [['/commercial-city','सामान खरीदें'],['/join','सामान बेचें'],['/gaon-saathi','गाँव साथी (अभी उपलब्ध नहीं)'],['/help','मदद']])x.append(link(p,t,'primary-button'));intro.append(x);}
  const path=()=>'/'+location.hash.replace(/^#\/?/,'').split('?')[0];
  async function loginPanel(p,g){
   const live=N('p','खाता जाँच रहे हैं…',{role:'status','aria-live':'polite'});p.append(live);
@@ -77,12 +77,12 @@ export function startCityCommercialApp(root){
  }
  function clearPrivate(){homeProofs.clear();if(buyerMount){buyerMount.dispose();buyerMount=null;}clearParts();buyer.replaceChildren();}
  async function render(){
-  if(disposed)return;const g=++epoch,r=path();current=r;clearParts();
+  if(disposed)return;const g=++epoch,r=path();current=r;clearParts();for(const a of category.querySelectorAll('a')){if(a.getAttribute('href')==='#'+r)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
   const bagRoute=cityCommercialBagEnabled(r);
   if(bagRoute){buyerMount?.hide?.();buyer.hidden=true;title('मेरा थैला','हर विक्रेता का स्पष्ट हिसाब, दाम और समय देखकर पुष्टि करें।');parts.push(mountCityCommercialBag(r,panel()));return;}
   const buy=cityCommercialBuyerEnabled(r);buyer.hidden=!buy;
   if(buy){
-   title(r.includes('/orders')?'मेरे ऑर्डर':'सेतु मार्केट','सही कीमत, सत्यापित स्टॉक और स्पष्ट लेने का समय।');
+   title(r.includes('/orders')?'मेरे ऑर्डर':'सेतु मार्केट',r.startsWith('/browse/')?'संग्रह चुनकर पिन कोड से उपलब्ध सामान देखें।':'सही कीमत, सत्यापित स्टॉक और स्पष्ट लेने का समय।');
    if(r==='/')homeLinks();
    if(!buyerMount)buyerMount=mountCityCommercialBuyer(r,buyer);else buyerMount.navigate(r);
    if(r==='/workspace/customer/orders'){const p=panel();parts.push(mountCityCommercialAftercare(p,'customer','orders',config));if(cityCommercialHomeEnabled('customer','orders',config))parts.push(mountCityCommercialHome(panel(),'customer','orders',config));if(homeReturnEnabled('customer','orders',config))parts.push(mountCityCommercialHomeReturns(panel(),'customer','orders',config));if(cityCommercialCenterCashEnabled('customer','orders',config))parts.push(mountCityCommercialCenterCash(panel(),'customer','orders',config));if(customerReceiptsEnabled('customer','orders',config))parts.push(mountCityCommercialCustomerReceipts(panel(),'customer','orders',config));if(fiscalQaEnabled('customer','orders',config))parts.push(mountCityCommercialFiscalQa(panel(),'customer','orders',config));if(externalFiscalEnabled('customer','orders',config))parts.push(mountCityExternalFiscalDocuments(panel(),'customer','orders',config));}

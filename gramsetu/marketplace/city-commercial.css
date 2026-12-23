@@ -280,3 +280,5 @@
     grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));
   }
 }
+
+#app-root .site-header .main-nav a[aria-current='page']{background:#e9f3ed;color:#184936;border-color:#23634c;text-decoration:underline;text-underline-offset:3px}

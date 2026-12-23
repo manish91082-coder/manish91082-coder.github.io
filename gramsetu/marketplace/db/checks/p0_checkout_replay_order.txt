@@ -128,3 +128,4 @@ proposed/0199_city_commercial_live_receipt_readback.sql
 proposed/0200_city_commercial_fiscal_qa_contract.sql
 proposed/0201_city_commercial_owner_aftercare_read.sql
 proposed/0202_city_commercial_external_fiscal_admission.sql
+proposed/0203_city_commercial_collection_browse.sql

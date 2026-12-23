@@ -47,8 +47,8 @@ async function run(browser,viewport){
  const base=origin+'/gramsetu/marketplace/';
  await page.goto(base);await page.getByRole('heading',{name:'सेतु मार्केट',exact:true}).waitFor();
  assert.equal(await page.getByRole('navigation',{name:'अलग संग्रह'}).getByRole('link').count(),5);
- assert.equal(await page.getByRole('link',{name:'गाँव साथी',exact:true}).count(),1);
- await page.getByLabel('अपना पिन कोड').fill('456001');await page.getByRole('button',{name:'सामान खोजें'}).click();await page.getByText('अभी इस पिन कोड में खरीदने योग्य सामान नहीं है।').waitFor();
+ assert.equal(await page.getByRole('link',{name:'गाँव साथी (अभी उपलब्ध नहीं)',exact:true}).count(),1);
+ await page.getByLabel('अपना पिन कोड').fill('456001');await page.getByRole('button',{name:'सामान खोजें'}).click();await page.getByText('अभी इस पिन कोड में खरीदने योग्य सामान नहीं दिखा।').waitFor();
  await page.getByRole('link',{name:'साइन इन / मेरा खाता'}).click();await page.getByLabel('ईमेल',{exact:true}).fill('fixture@example.invalid');await page.getByLabel('पासवर्ड',{exact:true}).fill('fixture-only-not-a-password');await page.getByRole('button',{name:'साइन इन',exact:true}).click();
  await page.getByText('आप अपने खाते में हैं।').waitFor();await page.getByRole('link',{name:'मेरे ऑर्डर',exact:true}).click();
  await page.getByText('अभी कोई ऑर्डर नहीं मिला।').waitFor();await page.getByText('सामान वापसी और मदद',{exact:true}).waitFor();

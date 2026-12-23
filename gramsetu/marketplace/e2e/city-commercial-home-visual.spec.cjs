@@ -39,7 +39,7 @@ const mime=f=>f.endsWith('.js')||f.endsWith('.mjs')?'text/javascript':f.endsWith
    assert.ok(m.search.bottom<=(width===1440?620:m.storeBarTop),'PIN search below fixed bar '+JSON.stringify(m));assert.deepEqual(errors,[]);assert.deepEqual(rpc,[]);
    assert.equal(await page.getByText('नियंत्रित व्यावसायिक परीक्षण · वास्तविक पैसा या सामान नहीं',{exact:true}).count(),1);
    if(process.env.GRAMSETU_VISUAL_PROOF_DIR)await page.screenshot({path:path.join(process.env.GRAMSETU_VISUAL_PROOF_DIR,'commercial-home-'+width+'.png')});
-   await pin.fill('456001');await page.getByRole('button',{name:'सामान खोजें',exact:true}).click();await page.getByText('अभी इस पिन कोड में खरीदने योग्य सामान नहीं है।',{exact:true}).waitFor();
+   await pin.fill('456001');await page.getByRole('button',{name:'सामान खोजें',exact:true}).click();await page.getByText('अभी इस पिन कोड में खरीदने योग्य सामान नहीं दिखा।',{exact:true}).waitFor();
    assert.deepEqual(rpc,['list_city_commercial_pickup_offers']);assert.deepEqual(errors,[]);
    console.log('PASS actual commercial composed shell',width,JSON.stringify(m));await page.close();
   }
