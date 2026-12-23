@@ -43,6 +43,11 @@ on:
       - "scripts/gramsetu_city_p0_franchise_admission_test.py"
       - "scripts/gramsetu_city_p0_distributor_admission_test.py"
       - "scripts/gramsetu_city_commercial_*.py"
+      - "scripts/gramsetu_city_franchise_retail_scope_test.py"
+      - "gramsetu/marketplace/city-commercial-*"
+      - "gramsetu/marketplace/e2e/city-commercial-*"
+      - "scripts/package_gramsetu_city_commercial.py"
+      - "scripts/test_gramsetu_city_commercial_package.py"
       - "scripts/gramsetu_city_inventory_custody_gateway_test.py"
       - "scripts/gramsetu-commercial-payment/**"
       - "scripts/check_gramsetu_city_commercial_readiness.py"
@@ -170,6 +175,9 @@ jobs:
           git rev-parse HEAD
           node scripts/check-gramsetu-city-tester-package.mjs
           node --test scripts/gramsetu-commercial-payment/*.test.mjs
+          node gramsetu/marketplace/e2e/city-commercial-buyer-restore.cjs
+          node gramsetu/marketplace/e2e/city-commercial-app-restore.cjs
+          python -m unittest discover -s scripts -p test_gramsetu_city_commercial_package.py
           python -m unittest discover -s scripts -p test_gramsetu_city_commercial_readiness.py
           node --test gramsetu/marketplace/e2e/city-operational-hosted-preflight.test.cjs
           docker image inspect --format '{{index .RepoDigests 0}}' "$POSTGRES_IMAGE"

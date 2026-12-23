@@ -1,0 +1,134 @@
+// Explicit commercial runtime injection only: no query-string, storage, public
+// pilot, synthetic sandbox API, or hidden fallback can activate these controls.
+const UUID=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+const SHA=/^[0-9a-f]{64}$/;
+const allowed={
+ ACCEPT:{order:"ORDER_CREATED",ready:"CHECKOUT_VERIFIED",blocked:"CHECKOUT_REVIEW_REQUIRED",title:"नए ऑर्डर की मंज़ूरी",action:"ऑर्डर स्वीकार करें",rpc:"accept_city_commercial_pickup_order"},
+ PACK:{order:"PAYMENT_PENDING",ready:"PAYMENT_AND_SCOPE_VERIFIED",blocked:"PAYMENT_OR_SCOPE_REVIEW_REQUIRED",title:"पैकिंग के लिए ऑर्डर",action:"पैकिंग दर्ज करें",rpc:"pack_city_commercial_pickup"},
+ HANDOVER:{order:"PACKED",ready:"PAYMENT_AND_SCOPE_VERIFIED",blocked:"PAYMENT_OR_SCOPE_REVIEW_REQUIRED",title:"केंद्र से सामान सौंपें",action:"सामान सौंपना दर्ज करें",rpc:"handover_city_commercial_pickup"},
+};
+const labels={
+ CHECKOUT_VERIFIED:"ऑर्डर और रखे गए माल की सर्वर जाँच पास",
+ CHECKOUT_REVIEW_REQUIRED:"ऑर्डर/माल की जाँच बाकी",
+ PAYMENT_AND_SCOPE_VERIFIED:"भुगतान और मौजूदा माल की सर्वर जाँच पास",
+ PAYMENT_OR_SCOPE_REVIEW_REQUIRED:"भुगतान या माल की पुष्टि बाकी — काम न करें",
+};
+const opsFor=(role,tab)=>role==="seller"&&tab==="orders"?["ACCEPT","PACK"]:
+ (role==="franchise"&&tab==="operations")||(role==="partner"&&tab==="deliveries")?["HANDOVER"]:[];
+export function cityCommercialOperationsEnabled(role,tab,config){
+ return config?.enabled===true&&["test","live"].includes(config.mode)&&typeof config.getSession==="function"&&
+ typeof config.callRpc==="function"&&opsFor(role,tab).length>0;
+}
+const text=(tag,content)=>{const el=document.createElement(tag);el.textContent=String(content);return el;};
+const actorOf=s=>{const id=s?.user?.id??s?.user_id;return typeof id==="string"&&UUID.test(id)?id.toLowerCase():null;};
+const safeString=v=>typeof v==="string"&&v.trim().length>0&&v.length<=300;
+function validRow(row,op){
+ const item=allowed[op];
+ return row&&UUID.test(row.order_id)&&safeString(row.order_number)&&safeString(row.product_name_snapshot)&&
+  Number.isInteger(row.quantity)&&row.quantity>0&&row.quantity<=100&&safeString(row.location_name)&&
+  row.order_status===item.order&&[item.ready,item.blocked].includes(row.verification_status)&&
+  typeof row.opens_at==="string"&&typeof row.closes_at==="string"&&
+  Number.isFinite(Date.parse(row.opens_at))&&Number.isFinite(Date.parse(row.closes_at))&&Date.parse(row.opens_at)<Date.parse(row.closes_at);
+}
+const timeFmt=new Intl.DateTimeFormat("hi-IN",{timeZone:"Asia/Kolkata",dateStyle:"short",timeStyle:"short"});
+function makeDetail(card,row){
+ const detail=document.createElement("dl");
+ for(const [name,value] of [["ऑर्डर",row.order_number],["पैक",row.quantity],["केंद्र",row.location_name],
+  ["समय",timeFmt.format(new Date(row.opens_at))+" से "+timeFmt.format(new Date(row.closes_at))],
+  ["सर्वर जाँच",labels[row.verification_status]]])detail.append(text("dt",name),text("dd",value));
+ card.append(detail);
+}
+export function mountCityCommercialOperations(panel,role,tab,config){
+ panel.replaceChildren();
+ if(!cityCommercialOperationsEnabled(role,tab,config))return {dispose(){panel.replaceChildren();}};
+ const operations=opsFor(role,tab);let generation=0,busy=false,disposed=false;
+ const heading=text("h3","आज का काम");const note=text("p",config.mode==="test"?
+  "व्यावसायिक प्रक्रिया का सुरक्षित परीक्षण। इस स्क्रीन से वास्तविक भुगतान, रिफंड या कमाई जारी नहीं होती।":
+  "सिर्फ़ अपने मंज़ूर काम देखें। माल देने से पहले ग्राहक का एक बार उपयोग वाला प्रमाण और वास्तविक पैक जाँचें।");
+ const refresh=text("button","काम फिर देखें");refresh.type="button";refresh.className="gs-action";refresh.dataset.commercialRefresh="";
+ const status=text("p","");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
+ const regions=document.createElement("div");regions.className="gs-grid";
+ panel.append(heading,note,refresh,status,regions);
+ const active=g=>!disposed&&panel.isConnected&&generation===g;
+ const clear=()=>regions.replaceChildren();
+ const verifyActor=async expected=>{const actor=actorOf(await config.getSession(true));if(!actor||expected&&actor!==expected)throw Error("Scope changed");return actor;};
+ const fail=()=>{clear();status.textContent="काम का रिकॉर्ड नहीं खुला। अनुमति या कनेक्शन जाँचें, फिर खोलें।";};
+ function validateQueue(data,op,actor){
+  return data?.mode===config.mode&&data.operation===op&&typeof data.actor_id==="string"&&data.actor_id.toLowerCase()===actor&&
+   Array.isArray(data.rows)&&data.rows.length<=20&&data.rows.every(row=>validRow(row,op))&&
+   new Set(data.rows.map(row=>row.order_id.toLowerCase())).size===data.rows.length;
+ }
+ async function load(){
+  if(busy||disposed)return;
+  busy=true;refresh.disabled=true;const g=++generation;clear();status.textContent="सर्वर से नया रिकॉर्ड खुल रहा है…";
+  try{
+   const actor=await verifyActor();
+   const data=[];
+   for(const op of operations){
+    const response=await config.callRpc("list_my_city_commercial_operations_work",{p_operation:op,p_limit:20});
+    if(!active(g))return;if(!validateQueue(response,op,actor))throw Error("Queue invalid");data.push([op,response]);
+   }
+   await verifyActor(actor);if(!active(g))return;
+   for(const [op,response] of data){
+    const section=document.createElement("section");section.dataset.commercialOperation=op;section.append(text("h4",allowed[op].title));
+    if(!response.rows.length)section.append(text("p","इस काम के लिए अभी कोई अधिकृत ऑर्डर नहीं।"));
+    for(const row of response.rows)render(section,row,op,actor,g);
+    regions.append(section);
+   }
+   status.textContent="सर्वर के वर्तमान रिकॉर्ड दिख रहे हैं।";
+  }catch{if(active(g))fail();}
+  finally{busy=false;if(!disposed)refresh.disabled=false;}
+ }
+ function render(section,row,op,actor,g){
+  const item=allowed[op],card=document.createElement("article");card.className="gs-card";card.dataset.commercialOrder=row.order_id;
+  card.append(text("h5",row.product_name_snapshot));makeDetail(card,row);
+  if(row.verification_status!==item.ready){card.append(text("p","सर्वर की पुष्टि के बाद ही आगे बढ़ें।"));section.append(card);return;}
+  const form=document.createElement("form");form.className="gs-review-form";
+  const fieldset=document.createElement("fieldset");fieldset.append(text("legend",item.title));form.append(fieldset);
+  let input=null,retry=null;
+  if(op!=="ACCEPT"){
+   const label=text("label",op==="PACK"?"भौतिक पैकिंग प्रमाण का 64 अक्षर वाला SHA-256":"ग्राहक का एक बार उपयोग वाला 64-अक्षर प्रमाण");
+   input=document.createElement("input");input.name=op==="PACK"?"evidence":"proof";input.type=op==="PACK"?"text":"password";
+   input.autocomplete="off";input.autocapitalize="none";input.spellcheck=false;input.required=true;input.maxLength=64;input.minLength=64;
+   input.pattern="[0-9a-f]{64}";if(op==="HANDOVER"){input.setAttribute("data-lpignore","true");}
+   label.append(input);fieldset.append(label,text("p",op==="PACK"?"दर्ज प्रमाण पहले वास्तविक पैकिंग से मिलाएँ।":"ग्राहक से मिला मूल प्रमाण ही दर्ज करें, उसकी कॉपी या स्क्रीन पर न दिखाएँ।"));
+  }
+  const confirmLabel=document.createElement("label"),confirmed=document.createElement("input");confirmed.type="checkbox";confirmed.name="confirmed";confirmed.required=true;
+  confirmLabel.append(confirmed,document.createTextNode(op==="ACCEPT"?" मैंने उपलब्ध माल, मात्रा और केंद्र का समय जाँचा है।":op==="PACK"?" मैंने सही माल और पैकिंग का प्रमाण जाँचा है।":" मैंने सही ग्राहक और पैक वास्तव में मिलाकर सामान सौंपा है।"));
+  const button=text("button",item.action);button.type="submit";button.className="gs-action";
+  const local=text("p","");local.setAttribute("role","status");fieldset.append(confirmLabel,button,local);
+  if(input)input.addEventListener("input",()=>{confirmed.checked=false;local.textContent="";if(op==="PACK"&&retry?.evidence!==input.value.trim())retry=null;});
+  form.addEventListener("submit",async e=>{
+   e.preventDefault();if(busy||!active(g)||!confirmed.checked)return;
+   const value=input?.value.trim();if(input&&!SHA.test(value??"")){local.textContent="सही 64-अक्षर प्रमाण दर्ज करें।";return;}
+   if(!retry)retry={id:crypto.randomUUID(),...(op==="PACK"?{evidence:value}:{})};
+   const args={p_order_id:row.order_id,p_confirmed:true};
+   if(op==="HANDOVER"){args.p_handover_id=retry.id;args.p_raw_proof=value;input.value="";}
+   else {args.p_request_id=retry.id;if(op==="PACK")args.p_evidence_sha256=value;}
+   busy=true;refresh.disabled=true;fieldset.disabled=true;
+   try{
+    await verifyActor(actor);if(!active(g))return;
+    const saved=await config.callRpc(item.rpc,args);
+    // Only exact server response IDs are acknowledged. Never show a local success.
+    await verifyActor(actor);if(!active(g))return;
+    const equal=v=>typeof v==="string"&&v.toLowerCase()===row.order_id.toLowerCase();
+    if(op==="ACCEPT"?!equal(saved):!equal(saved?.order_id)||
+     (op==="PACK"?(saved.pack_recorded!==true||saved.request_id!==retry.id):(saved.handover_recorded!==true||saved.handover_id!==retry.id)))throw Error("Result invalid");
+    busy=false;refresh.disabled=false;await load();
+    if(!disposed&&status.textContent==="सर्वर के वर्तमान रिकॉर्ड दिख रहे हैं।"){
+      status.textContent="काम सर्वर पर दर्ज हुआ। नया रिकॉर्ड ऊपर है।";
+    }
+   }catch{
+    if(active(g)){try{await verifyActor(actor);}catch{fail();return;}
+     confirmed.checked=false;local.textContent="सर्वर की पुष्टि नहीं मिली। फिर जाँचें; वही प्रमाण देकर दोबारा कोशिश करें या काम फिर देखें।";}
+   }finally{
+    // Never retain a raw customer proof in the DOM after a request.
+    if(op==="HANDOVER"){if(input)input.value="";delete args.p_raw_proof;}
+    busy=false;if(!disposed)refresh.disabled=false;fieldset.disabled=false;
+   }
+  });
+  card.append(form);section.append(card);
+ }
+ refresh.addEventListener("click",load);void load();
+ return {dispose(){disposed=true;generation++;clear();panel.replaceChildren();}};
+}

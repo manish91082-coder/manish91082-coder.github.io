@@ -17,6 +17,9 @@ from gramsetu_city_commercial_enrollment_test import exercise_city_commercial_en
 from gramsetu_city_commercial_actor_activation_test import exercise_city_commercial_actor_activation
 from gramsetu_city_commercial_pickup_test import exercise_city_commercial_pickup_default_off
 from gramsetu_city_commercial_checkout_integration_test import exercise_city_commercial_checkout
+from gramsetu_city_franchise_retail_scope_test import exercise_city_commercial_franchise_retail_scope
+from gramsetu_city_commercial_wholesale_title_test import exercise_city_commercial_wholesale_title
+from gramsetu_city_commercial_franchise_owned_retail_test import exercise_city_commercial_franchise_owned_retail
 
 
 DB_FILES = Path(__file__).resolve().parents[1] / "gramsetu" / "marketplace" / "db"
@@ -159,6 +162,10 @@ def replay_p0_checkout_schema(db):
             db.execute((DB_FILES / path).read_text(encoding="utf-8"))
             if path.name == "0144_commercial_payment_bridge.sql":
                 db.execute((CHECKS / "0144_commercial_payment_bridge_contract.sql").read_text(encoding="utf-8"))
+            if path.name == "0151_commercial_payment_runtime_boundary.sql":
+                db.execute((CHECKS / "0151_commercial_payment_runtime_contract.sql").read_text(encoding="utf-8"))
+            if path.name == "0158_commercial_runtime_rate_limits.sql":
+                db.execute((CHECKS / "0158_commercial_runtime_rate_contract.sql").read_text(encoding="utf-8"))
         except Exception as exc:
             raise RuntimeError(f"P0 schema replay failed at {path}") from exc
     check_p0_checkout_schema(db)
@@ -174,6 +181,9 @@ def replay_p0_checkout_schema(db):
     with db.transaction():
         exercise_city_commercial_pickup_default_off(db)
     exercise_city_commercial_checkout(db)
+    exercise_city_commercial_franchise_retail_scope(db)
+    exercise_city_commercial_wholesale_title(db)
+    exercise_city_commercial_franchise_owned_retail(db)
 
     counts = """SELECT
         (SELECT count(*) FROM neon_auth."user"),

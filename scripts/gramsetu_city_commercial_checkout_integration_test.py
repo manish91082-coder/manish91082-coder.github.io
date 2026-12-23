@@ -6,6 +6,11 @@ import psycopg
 from psycopg.types.json import Jsonb
 from gramsetu_city_commercial_fixture import city_commercial_fixture
 from gramsetu_city_commercial_pickup_test import exercise_city_commercial_pickup_paid_order
+from gramsetu_city_commercial_buyer_workflow_test import exercise_city_commercial_buyer_workflow
+from gramsetu_city_commercial_operations_browser_test import exercise_city_commercial_operations_browser
+from gramsetu_city_commercial_return_test import exercise_city_commercial_return
+from gramsetu_city_commercial_aftercare_browser_test import exercise_city_commercial_aftercare_browser
+from gramsetu_city_commercial_refund_test import exercise_city_commercial_refund
 
 
 def exercise_city_commercial_checkout(db):
@@ -65,6 +70,7 @@ def exercise_city_commercial_checkout(db):
         db.execute('SET LOCAL ROLE anonymous')
         cards=val("SELECT marketplace.list_city_commercial_pickup_offers('456001',12)");assert len(cards)==1 and cards[0]['id']==str(scope)
         db.execute('RESET ROLE')
+        policy=val("INSERT INTO marketplace.city_commercial_return_policies(offer_scope_id,terms_sha256,general_days,wrong_damaged_days,return_collection_fee_minor,pickup_fee_refund_rule,approval_evidence_sha256,verified_by,approved_by,verified_at,approved_at,valid_until) VALUES(%s,%s,3,7,0,'NONE',%s,%s,%s,clock_timestamp(),clock_timestamp(),clock_timestamp()+interval '1 day') RETURNING id",(scope,digest('terms'),digest('return policy'),verifier,ops))
         # Quote review and owner confirmation derive totals from the exact canonical scope, never the browser amount.
         actor(buyer);quote=val('SELECT marketplace.read_my_city_commercial_pickup_quote(%s,%s,1)',(scope,slot));assert quote['total_minor']==3000
         secret=secrets.token_hex(32);proof=sha256(secret.encode()).hexdigest();request=uuid4()
@@ -78,7 +84,9 @@ def exercise_city_commercial_checkout(db):
         assert val('SELECT marketplace.city_commercial_order_payment_eligible(%s)',(order,)) is False
         accept='SELECT marketplace.accept_city_commercial_pickup_order(%s,%s,true)'
         actor(other);deny(accept,(order,uuid4()),'42501')
-        actor(f['seller_user']);ar=uuid4();assert val(accept,(order,ar))==order;assert val(accept,(order,ar))==order;trusted()
+        trusted()
+        browser_fixture=dict(order=str(order),seller=str(f['seller_user']),counter=str(f['counter_user']),other=str(other),secret=secret,hash=proof)
+        exercise_city_commercial_operations_browser(db,browser_fixture,'ACCEPT')
         assert val('SELECT marketplace.city_commercial_order_payment_eligible(%s)',(order,)) is True
         deny('SELECT marketplace.commercial_gateway_claim_intent(%s,%s,%s,%s)',(other,order,account,'test'),'42501')
         binding=val('SELECT marketplace.commercial_gateway_claim_intent(%s,%s,%s,%s)',(buyer,order,account,'test'));assert binding['state']=='CLAIMED' and binding['amountMinor']==3000
@@ -90,5 +98,25 @@ def exercise_city_commercial_checkout(db):
         assert val('SELECT marketplace.commercial_payment_ready_for_fulfilment(%s)',(order,)) is True
         assert val('SELECT count(*) FROM marketplace.commercial_capture_journal WHERE payment_id=%s',(pid,))==1
         assert val('SELECT count(*) FROM marketplace.payments WHERE order_id=%s',(order,))==1
-        exercise_city_commercial_pickup_paid_order(db,{'order_id':str(order),'seller_user_id':str(f['seller_user']),'counter_user_id':str(f['counter_user']),'seller_member_id':str(f['seller_member']),'counter_member_id':str(f['counter_member']),'other_user_id':str(other),'pickup_approval_id':str(site_approval),'pickup_raw_proof':secret})
+        old_secret=secret;secret=exercise_city_commercial_buyer_workflow(db,dict(order=order,buyer=buyer,other=other,scope=scope,slot=slot,proof=secret))
+        exercise_city_commercial_pickup_paid_order(db,{'order_id':str(order),'seller_user_id':str(f['seller_user']),'counter_user_id':str(f['counter_user']),'seller_member_id':str(f['seller_member']),'counter_member_id':str(f['counter_member']),'other_user_id':str(other),'pickup_approval_id':str(site_approval),'pickup_raw_proof':secret,'old_pickup_raw_proof':old_secret})
+        for member,direction in ((f['seller_member'],'PACK'),(f['counter_member'],'HANDOVER')):
+            db.execute("INSERT INTO marketplace.city_commercial_pickup_staff_authorizations(pickup_approval_id,organisation_member_id,operation,approval_evidence_sha256,valid_until) VALUES(%s,%s,%s,%s,clock_timestamp()+interval '1 day')",(site_approval,member,direction,digest(direction)))
+        browser_fixture.update(secret=secret,hash=sha256(secret.encode()).hexdigest())
+        exercise_city_commercial_operations_browser(db,browser_fixture,'FULFIL')
+        assert val("SELECT order_status FROM marketplace.orders WHERE id=%s",(order,))=='DELIVERED'
+        assert val("SELECT count(*) FROM marketplace.assisted_pickup_handovers WHERE stock_reservation_id=(SELECT stock_reservation_id FROM marketplace.city_commercial_checkout_orders WHERE order_id=%s)",(order,))==1
+        assert val('SELECT count(*) FROM marketplace.payments WHERE order_id=%s',(order,))==1
+        with db.transaction(force_rollback=True):
+            exercise_city_commercial_return(db,dict(order=order,buyer=buyer,seller=f['seller_user'],counter=f['counter_user'],outsider=other,approval=site_approval,policy=policy,scope=scope,seller_member=f['seller_member'],counter_member=f['counter_member']))
+        db.execute('UPDATE marketplace.city_commercial_offer_scopes SET sales_enabled=false,fulfilment_enabled=false WHERE id=%s',(scope,))
+        for member,direction in ((f['seller_member'],'REVIEW'),(f['counter_member'],'RECEIVE')):
+            db.execute("INSERT INTO marketplace.city_commercial_return_staff_authorizations(pickup_approval_id,organisation_member_id,operation,approval_evidence_sha256,valid_until) VALUES(%s,%s,%s,%s,clock_timestamp()+interval '1 day')",(site_approval,member,direction,digest(direction+' browser')))
+        exercise_city_commercial_aftercare_browser(db,dict(order=str(order),buyer=str(buyer),seller=str(f['seller_user']),counter=str(f['counter_user']),other=str(other)))
+        ret=val("SELECT id FROM marketplace.returns WHERE order_id=%s AND return_status='RECEIVED'",(order,))
+        assert val('SELECT marketplace.city_commercial_return_received_is_current(%s)',(ret,)) is True
+        assert val('SELECT count(*) FROM marketplace.return_receipts WHERE return_id=%s',(ret,))==1
+        assert val('SELECT count(*) FROM marketplace.refunds WHERE order_id=%s',(order,))==0
+        exercise_city_commercial_refund(db,dict(ret=ret,order=order,buyer=buyer,ops=ops,account=account,merchant=merchant,payment=pid,provider_order=pr,provider_payment=pay))
+        exercise_city_commercial_aftercare_browser(db,dict(order=str(order),buyer=str(buyer),seller=str(f['seller_user']),counter=str(f['counter_user']),other=str(other)),'REFUND_READBACK')
         print('PASS real-capable disposable City producer→seller supply, custody, exact scope, buyer checkout, seller approval, verified mock provider canonical capture, paid pickup proof and rollback; no live money')

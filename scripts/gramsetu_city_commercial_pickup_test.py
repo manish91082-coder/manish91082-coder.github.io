@@ -101,6 +101,7 @@ def exercise_city_commercial_pickup_paid_order(db,fixture):
     actor(counter)
     assert any(x['order_id']==str(order) for x in one(queue,'HANDOVER'))
     reject('42501',deliver,order,handover,sha256(secret.encode()).hexdigest(),True)  # hash is not bearer
+    if fixture.get('old_pickup_raw_proof'): reject('42501',deliver,order,handover,fixture['old_pickup_raw_proof'],True)
     reject('22023',deliver,order,handover,secret,False)
     actor(outsider)
     reject('42501',deliver,order,handover,secret,True)

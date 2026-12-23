@@ -1,0 +1,16 @@
+/* Same GramSetu typography, colours and tokens; commercial UI makes actual work clear. */
+#app-root .gs-card{min-width:0;padding:clamp(14px,2vw,22px);margin:8px 0;border:1px solid #d7e2e8;border-radius:12px;background:#fff;}
+#app-root .gs-card form{display:grid;gap:14px;max-width:640px;}
+#app-root .gs-card label{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:100%;}
+#app-root .gs-card label input:not([type=checkbox]),#app-root .gs-card select{max-width:100%;width:100%;min-height:44px;padding:8px;border:1px solid #8cabb5;border-radius:8px;background:white;color:#183846;}
+#app-root .gs-card input[type=checkbox]{width:20px;height:20px;flex:0 0 20px;}
+#app-root .gs-action{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:100%;white-space:normal;padding:9px 14px;margin:4px;border:1px solid #23634c;border-radius:9px;background:#f3faf6;color:#184936;font-weight:700;cursor:pointer;text-decoration:none;overflow-wrap:anywhere;}
+#app-root [data-commercial-proof]{display:block;overflow-wrap:anywhere;font-family:monospace;max-width:100%;padding:8px;background:#fff6da;border:1px solid #8f6b00;}
+#app-root .gs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;}
+#app-root :focus-visible{outline:3px solid #174c88;outline-offset:3px}
+#app-root [hidden]{display:none!important}
+#app-root h1{font-size:clamp(1.5rem,2.5vw,2.4rem)}
+#app-root .page-shell{max-width:1360px;margin:auto;padding:16px}
+#app-root .main-nav{display:flex;flex-wrap:wrap;gap:4px;padding:4px 12px}
+#app-root .header-main{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:600px){#app-root .page-shell{padding:12px 10px 84px}#app-root .main-nav{overflow:auto;white-space:nowrap;flex-wrap:nowrap}#app-root .header-main{padding:10px}#app-root .gs-card{padding:12px}#app-root .mobile-bottom-nav{display:flex;justify-content:space-evenly;position:fixed;bottom:0;left:0;right:0;background:white;z-index:20;padding:5px 0 env(safe-area-inset-bottom)}#app-root .mobile-bottom-nav .gs-action{font-size:12px;padding:5px;margin:1px}}

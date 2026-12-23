@@ -1,0 +1,25 @@
+/** Private composition for a trusted host adapter. No global server secrets read;
+ * no exported public config, no static bundle, no automatic hosted activation. */
+import {createCommercialPaymentHandler} from './runtime.mjs';
+import {createCommercialPostgresLedgerPort} from './postgres-port.mjs';
+import {createNeonCommercialAuth} from './neon-auth.mjs';
+import {createCommercialRateLimiter} from './rate-limiter.mjs';
+import {createCommercialAuthProxy} from './auth-proxy.mjs';
+const disabled=async()=>new Response(JSON.stringify({error:'commercial_runtime_disabled'}),{status:503,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store, private','X-Content-Type-Options':'nosniff'}});
+export function createCommercialRuntime({config={},paymentRunCommitted,rateRunCommitted,authFetch,providerFetch,clock=Date.now}={}){
+ const authOn=config.authProxyEnabled===true,payOn=config.paymentEnabled===true;
+ if(!authOn&&!payOn)return disabled;
+ if(!authOn&&payOn)throw Error('commercial_payment_requires_same_origin_auth_proxy');
+ if(typeof authFetch!=='function'||payOn&&typeof providerFetch!=='function')throw Error('commercial_private_transport_required');
+ if(payOn&&(paymentRunCommitted===rateRunCommitted||typeof paymentRunCommitted!=='function'))throw Error('commercial_separate_db_runtime_roles_required');
+ const limitRequest=createCommercialRateLimiter({runCommitted:rateRunCommitted,hashSecret:config.rateLimitHashSecret});
+ const auth=createNeonCommercialAuth({...config.auth,allowedOrigin:config.allowedOrigin,fetchImpl:authFetch,clock});
+ const authHandler=createCommercialAuthProxy({enabled:authOn,...config.auth,allowedOrigin:config.allowedOrigin,fetchImpl:authFetch,auth,limitRequest,otpExistingOnlyVerified:config.otpExistingOnlyVerified===true});
+ const paymentHandler=payOn?createCommercialPaymentHandler({enabled:true,config:config.payment,store:createCommercialPostgresLedgerPort({runCommitted:paymentRunCommitted}),fetchImpl:providerFetch,verifySession:auth.verifySession,limitRequest,allowedOrigin:config.allowedOrigin,clock}):disabled;
+ return async(req)=>{
+  const pathname=new URL(req.url).pathname;
+  if(pathname.startsWith('/api/gramsetu/auth/'))return authHandler(req);
+  if(pathname.startsWith('/api/gramsetu/payment/'))return paymentHandler(req);
+  return new Response(JSON.stringify({error:'not_found'}),{status:404,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store, private','X-Content-Type-Options':'nosniff'}});
+ };
+}

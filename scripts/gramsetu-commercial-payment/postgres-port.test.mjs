@@ -9,15 +9,16 @@ test('committed SQL port parameterizes all input, no arbitrary query or early su
  await port.claimIntent({...ctx,userId:'u',orderId:'o'});
  await port.completeIntent({...ctx,paymentId:'p',claimId:'c',providerOrderId:'order_QA',providerOrderStatus:'created',receipt:'r'});
  await port.markAmbiguous({...ctx,paymentId:'p',claimId:'c',providerOrderId:null});
+ await port.buyerStatus({...ctx,userId:'u',orderId:'o'});
  await port.findBuyerIntent({...ctx,userId:'u',orderId:'o'});
  await port.findProviderIntent({...ctx,providerOrderId:'order_QA'});
  await port.findRefundBinding({...ctx,paymentId:'p',providerRefundId:'rfnd_QA'});
  await port.recordEvidence({...ctx,kind:'PAYMENT_FETCH',providerEventId:attack,digest:'a',canonicalPaymentId:'p',canonicalOrderId:'o',data:{captured:true}});
- assert.equal(calls.length,8);
- assert.ok(calls.every(c=>/^SELECT marketplace\.commercial_gateway_[a-z_]+\(/.test(c.sql)&&!c.sql.includes(attack)));
+ assert.equal(calls.length,9);
+ assert.ok(calls.every(c=>/^SELECT gramsetu_payment_runtime\.[a-z_]+\(/.test(c.sql)&&!c.sql.includes(attack)));
  assert.deepEqual(calls.at(-1).args,['acc_QA','test','PAYMENT_FETCH',attack,'a','p','o','{"captured":true}']);
  assert.throws(()=>port.authorize({...ctx,mode:'invalid',operation:'START'}),/scope_invalid/);
- assert.equal(calls.length,8);
+ assert.equal(calls.length,9);
 });
 test('null read allowed; malformed or rejected transaction never acknowledged',async()=>{
  const ctx={provider:'RAZORPAY',mode:'test',accountId:'acc_QA'};

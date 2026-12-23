@@ -1,0 +1,144 @@
+// Explicit future commercial config only. No public/synthetic-pilot fallback,
+// no payment mutations, no customer proof/credentials or local storage.
+const UUID=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+const SHA=/^[0-9a-f]{64}$/;
+const reasons={CHANGE_OF_MIND:"मन बदल गया",WRONG_ITEM:"गलत सामान मिला",DAMAGED:"सामान खराब मिला"};
+const conditions={INTACT:"पैक ठीक है",DAMAGED:"पैक या सामान खराब",WRONG_ITEM:"बताए सामान से मेल नहीं",SAFETY_HOLD:"सुरक्षा की अलग जाँच"};
+const returnStates={REQUESTED:"वापसी का अनुरोध दर्ज है",UNDER_REVIEW:"जाँच चल रही है",APPROVED:"वापसी स्वीकार, सामान लेना बाकी",REJECTED:"वापसी अस्वीकार; दोबारा जाँच के लिए सहायता लें",PICKUP_PENDING:"सामान लेना बाकी",RECEIVED:"सामान अलग रखा गया; बिक्री के लिए नहीं",REFUND_PENDING:"धनवापसी की पुष्टि बाकी",CLOSED:"वापसी का मामला बंद"};
+const refundStates={SEPARATE_FINANCE_REVIEW_REQUIRED:"धनवापसी की अलग जाँच होगी",FINANCE_CONFIRMATION_PENDING:"धनवापसी की सर्वर पुष्टि बाकी",RETURN_CLOSED_CHECK_FINANCE_STATEMENT:"धनवापसी की रसीद अपने हिसाब में देखें",REFUNDED_VERIFIED:"सर्वर पर धनवापसी सत्यापित",REFUND_REVIEW_REQUIRED:"धनवापसी की अलग जाँच बाकी"};
+const text=(tag,value)=>{const el=document.createElement(tag);el.textContent=String(value);return el;};
+const validText=v=>typeof v==="string"&&v.trim().length>0&&v.length<=300;
+const count=(n,min=1,max=100)=>Number.isInteger(n)&&n>=min&&n<=max;
+const date=v=>typeof v==="string"&&Number.isFinite(Date.parse(v));
+const actor=s=>{const id=s?.user?.id??s?.user_id;return typeof id==="string"&&UUID.test(id)?id.toLowerCase():null;};
+const fmt=new Intl.DateTimeFormat("hi-IN",{timeZone:"Asia/Kolkata",dateStyle:"short",timeStyle:"short"});
+function operation(role,tab){
+ if(["customer","buyer"].includes(role)&&["orders","support"].includes(tab))return "BUYER";
+ if(role==="seller"&&tab==="orders")return "REVIEW";
+ if((role==="franchise"&&tab==="operations")||(role==="partner"&&tab==="deliveries"))return "RECEIVE";
+ return null;
+}
+export function cityCommercialAftercareEnabled(role,tab,config){
+ return config?.enabled===true&&["test","live"].includes(config.mode)&&typeof config.getSession==="function"&&
+ typeof config.callRpc==="function"&&operation(role,tab)!==null;
+}
+function validCase(r,max){
+ return !!r&&UUID.test(r.return_id)&&Object.hasOwn(returnStates,r.status)&&Object.hasOwn(reasons,r.reason_code)&&count(r.requested_quantity,1,max)&&
+ (r.approved_quantity===null||count(r.approved_quantity,1,r.requested_quantity))&&
+ (r.received_quantity===null||count(r.received_quantity,1,r.approved_quantity??r.requested_quantity))&&Object.hasOwn(refundStates,r.refund_state);
+}
+function validRow(r,op){
+ if(!r||!UUID.test(r.order_id)||!validText(r.order_number)||!validText(r.product_name_snapshot)||!validText(r.location_name))return false;
+ if(op==="BUYER")return count(r.delivered_quantity)&&count(r.remaining_quantity,0,r.delivered_quantity)&&date(r.delivered_at)&&
+  date(r.general_until)&&date(r.wrong_damaged_until)&&Date.parse(r.delivered_at)<Date.parse(r.general_until)&&
+  Date.parse(r.delivered_at)<Date.parse(r.wrong_damaged_until)&&typeof r.can_request_general==="boolean"&&
+  typeof r.can_request_wrong_damaged==="boolean"&&(r.remaining_quantity>0||!r.can_request_general&&!r.can_request_wrong_damaged)&&
+  Array.isArray(r.returns)&&r.returns.length<=100&&r.returns.every(x=>validCase(x,r.delivered_quantity))&&
+  new Set(r.returns.map(x=>x.return_id.toLowerCase())).size===r.returns.length;
+ return UUID.test(r.return_id)&&r.status===(op==="REVIEW"?"REQUESTED":"APPROVED")&&count(r.requested_quantity)&&Object.hasOwn(reasons,r.reason_code);
+}
+function field(label,input){const wrapper=text("label",label);wrapper.append(input);return wrapper;}
+function input(name,type="text"){
+ const e=document.createElement("input");e.name=name;e.type=type;e.required=true;e.autocomplete="off";return e;
+}
+function select(name,options){
+ const e=document.createElement("select");e.name=name;e.required=true;
+ for(const [value,label] of Object.entries(options)){const o=text("option",label);o.value=value;e.append(o);}
+ return e;
+}
+function details(card,rows){const dl=document.createElement("dl");for(const [label,value] of rows)dl.append(text("dt",label),text("dd",value));card.append(dl);}
+export function mountCityCommercialAftercare(panel,role,tab,config){
+ panel.replaceChildren();
+ if(!cityCommercialAftercareEnabled(role,tab,config))return {dispose(){panel.replaceChildren();}};
+ const op=operation(role,tab);let busy=false,generation=0,disposed=false;
+ panel.append(text("h3",op==="BUYER"?"सामान वापसी और मदद":op==="REVIEW"?"वापसी की समीक्षा":"वापस आया माल अलग रखें"));
+ panel.append(text("p",config.mode==="test"?"व्यावसायिक वापसी की सुरक्षित परीक्षण प्रक्रिया। वास्तविक धनवापसी या बिक्री योग्य स्टॉक जारी नहीं किया जाता।":
+  "वापसी की मंज़ूरी और सामान मिलना अलग चरण हैं। धनवापसी की पुष्टि अपने हिसाब में सर्वर से ही मिलेगी।"));
+ if(op==="BUYER")panel.append(text("p","फोटो न होने पर भी वापसी का अनुरोध कर सकते हैं। यदि समय या कारण पर अलग जाँच चाहिए तो मदद लें।"));
+ const refresh=text("button","वापसी के रिकॉर्ड फिर देखें");refresh.type="button";refresh.className="gs-action";refresh.dataset.aftercareRefresh="";
+ const status=text("p","");status.role="status";status.setAttribute("aria-live","polite");
+ const rows=document.createElement("div");rows.className="gs-grid";
+ panel.append(refresh,status,rows);
+ const active=g=>!disposed&&panel.isConnected&&generation===g;
+ const clear=()=>rows.replaceChildren();
+ async function verify(expected){const who=actor(await config.getSession(true));if(!who||expected&&who!==expected)throw Error("scope changed");return who;}
+ function fail(){clear();status.textContent="वापसी का रिकॉर्ड नहीं खुला। अनुमति या कनेक्शन जाँचें। मदद लेने का विकल्प खुला रखें।";}
+ async function load(){
+  if(busy||disposed)return;busy=true;refresh.disabled=true;const g=++generation;clear();status.textContent="सर्वर से वापसी के रिकॉर्ड खुल रहे हैं…";
+  try{
+   const who=await verify(),data=await config.callRpc("list_my_city_commercial_return_work",{p_operation:op,p_limit:20});
+   await verify(who);if(!active(g))return;
+   if(data?.operation!==op||data.mode!==config.mode||typeof data.actor_id!=="string"||data.actor_id.toLowerCase()!==who||
+    !Array.isArray(data.rows)||data.rows.length>20||!data.rows.every(r=>validRow(r,op))||
+    new Set(data.rows.map(r=>(r.return_id??r.order_id).toLowerCase())).size!==data.rows.length)throw Error("queue invalid");
+   if(!data.rows.length)rows.append(text("p",op==="BUYER"?"अभी कोई अधिकृत वापसी रिकॉर्ड नहीं मिला। पुराना ऑर्डर या समस्या होने पर मदद लें।":"अभी आपके लिए कोई अधिकृत वापसी का काम नहीं।"));
+   for(const row of data.rows)render(row,who,g);
+   status.textContent="सर्वर के वर्तमान वापसी रिकॉर्ड दिख रहे हैं।";
+  }catch{if(active(g))fail();}finally{busy=false;if(!disposed)refresh.disabled=false;}
+ }
+ function render(row,who,g){
+  const card=document.createElement("article");card.className="gs-card";card.dataset.aftercareOrder=row.order_id;if(row.return_id)card.dataset.aftercareReturn=row.return_id;
+  card.append(text("h4",row.product_name_snapshot));
+  details(card,[["ऑर्डर",row.order_number],["केंद्र",row.location_name],...(op==="BUYER"?[["मिले पैक",row.delivered_quantity],["बाकी लौटाने योग्य पैक",row.remaining_quantity],
+   ["सामान्य अनुरोध तक",fmt.format(new Date(row.general_until))],["गलत/खराब सामान अनुरोध तक",fmt.format(new Date(row.wrong_damaged_until))]]:
+   [["अनुरोधित पैक",row.requested_quantity],["कारण",reasons[row.reason_code]],["स्थिति",returnStates[row.status]]])]);
+  if(op==="BUYER"){
+   for(const item of row.returns){
+    const record=document.createElement("section");record.dataset.aftercareCase=item.return_id;
+    record.append(text("h5",returnStates[item.status]));
+    details(record,[["कारण",reasons[item.reason_code]],["अनुरोधित पैक",item.requested_quantity],["स्वीकृत पैक",item.approved_quantity??"जाँच बाकी"],
+     ["वापस मिले पैक",item.received_quantity??"मिलना बाकी"],["धनवापसी",refundStates[item.refund_state]]]);
+    card.append(record);
+   }
+   if(!row.can_request_general&&!row.can_request_wrong_damaged){card.append(text("p","नया अनुरोध अभी सर्वर से उपलब्ध नहीं। समस्या हो तो मदद लें।"));rows.append(card);return;}
+  }
+  const form=document.createElement("form");form.className="gs-review-form";const fs=document.createElement("fieldset");form.append(fs);
+  fs.append(text("legend",op==="BUYER"?"वापसी का अनुरोध":op==="REVIEW"?"वापसी स्वीकार करने से पहले जाँच":"वास्तविक वापस मिला सामान"));
+  const qty=input("quantity","number");qty.min="1";qty.max=String(op==="BUYER"?row.remaining_quantity:100);qty.step="1";qty.inputMode="numeric";
+  if(op==="REVIEW"){qty.value=String(row.requested_quantity);qty.readOnly=true;}
+  fs.append(field(op==="RECEIVE"?"वास्तव में गिने पैक":"पैक की संख्या",qty));
+  let reason=null,note=null,evidence=null,condition=null,retry=null;
+  if(op==="BUYER"){
+   const options={};if(row.can_request_general)options.CHANGE_OF_MIND=reasons.CHANGE_OF_MIND;
+   if(row.can_request_wrong_damaged){options.WRONG_ITEM=reasons.WRONG_ITEM;options.DAMAGED=reasons.DAMAGED;}
+   reason=select("reason",options);fs.append(field("वापसी का कारण",reason));
+   note=document.createElement("textarea");note.name="note";note.maxLength=240;note.rows=2;fs.append(field("अतिरिक्त जानकारी (चाहें तो)",note),text("p","फोटो या निजी नंबर देना आवश्यक नहीं है।"));
+  }else{
+   evidence=input("evidence");evidence.maxLength=64;evidence.minLength=64;evidence.pattern="[0-9a-f]{64}";evidence.spellcheck=false;evidence.autocapitalize="none";
+   fs.append(field("जाँच प्रमाण का 64-अक्षर SHA-256",evidence));
+   if(op==="RECEIVE"){
+    condition=select("condition",conditions);fs.append(field("वापस मिले सामान की हालत",condition),text("p","गिनती अलग हो तो सामान बिक्री में न रखें। अलग जाँच के लिए सहायता लें। इस काम से स्टॉक बिक्री योग्य या पैसा वापस नहीं होता।"));
+   }
+  }
+  const check=input("confirmed","checkbox"),label=document.createElement("label");
+  label.append(check,document.createTextNode(op==="BUYER"?" मैंने कारण और पैक की संख्या जाँची है।":op==="REVIEW"?" मैंने लौटाने की अनुमति और मात्रा जाँची है।":" मैंने सामने मौजूद सामान गिना, उसकी हालत और प्रमाण जाँचा और इसे अलग रखा है।"));
+  const button=text("button",op==="BUYER"?"वापसी का अनुरोध भेजें":op==="REVIEW"?"वापसी मंज़ूर करें":"वापस मिला सामान अलग दर्ज करें");button.type="submit";button.className="gs-action";
+  const local=text("p","");local.role="status";fs.append(label,button,local);
+  form.addEventListener("input",e=>{if(e.target!==check){check.checked=false;retry=null;local.textContent="";}});
+  form.addEventListener("submit",async e=>{
+   e.preventDefault();if(busy||!active(g)||!check.checked)return;
+   const n=qty.valueAsNumber;
+   if(!count(n,1,op==="BUYER"?row.remaining_quantity:100)){local.textContent="सही पैक संख्या दें।";return;}
+   if(op!=="BUYER"&&n!==row.requested_quantity){check.checked=false;local.textContent="गिनती स्वीकृत मात्रा से अलग है। माल अलग रखें और सहायता से जाँच कराएँ।";return;}
+   if(evidence&&!SHA.test(evidence.value.trim())){local.textContent="सही 64-अक्षर जाँच प्रमाण दें।";return;}
+   if(!retry)retry=crypto.randomUUID();
+   let method,args,expected;
+   if(op==="BUYER"){method="request_my_city_commercial_return";expected=retry;args={p_order_id:row.order_id,p_return_id:retry,p_quantity:n,p_reason_code:reason.value,p_note:note.value.trim()||null,p_confirmed:true};}
+   else if(op==="REVIEW"){method="approve_city_commercial_return";expected=row.return_id;args={p_order_id:row.order_id,p_return_id:row.return_id,p_request_id:retry,p_quantity:n,p_evidence_sha256:evidence.value.trim(),p_confirmed:true};}
+   else {method="receive_city_commercial_return";expected=row.return_id;args={p_order_id:row.order_id,p_return_id:row.return_id,p_request_id:retry,p_quantity:n,p_condition:condition.value,p_evidence_sha256:evidence.value.trim(),p_confirmed:true};}
+   busy=true;refresh.disabled=true;fs.disabled=true;
+   try{
+    await verify(who);if(!active(g))return;
+    const saved=await config.callRpc(method,args);await verify(who);if(!active(g))return;
+    if(typeof saved!=="string"||saved.toLowerCase()!==expected.toLowerCase())throw Error("result invalid");
+    busy=false;refresh.disabled=false;await load();
+    if(!disposed&&status.textContent==="सर्वर के वर्तमान वापसी रिकॉर्ड दिख रहे हैं।")status.textContent="काम सर्वर पर दर्ज हुआ। नया वापसी रिकॉर्ड ऊपर है।";
+   }catch{
+    if(active(g)){try{await verify(who);}catch{fail();return;}check.checked=false;local.textContent="सर्वर की पुष्टि नहीं मिली। वही विवरण फिर जाँचें और दोबारा पुष्टि करें, या नया रिकॉर्ड खोलें।";}
+   }finally{busy=false;if(!disposed)refresh.disabled=false;fs.disabled=false;}
+  });
+  card.append(form);rows.append(card);
+ }
+ refresh.addEventListener("click",load);void load();
+ return {dispose(){disposed=true;generation++;clear();panel.replaceChildren();}};
+}
