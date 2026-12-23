@@ -4,7 +4,7 @@ const {readFileSync}=require('node:fs');
 const {createHash}=require('node:crypto');
 const assert=require('node:assert/strict');
 const p=require('node:path').join(__dirname,'../city-commercial-buyer.js');
-const server=createServer((req,res)=>{if(req.url==='/buyer.js'){res.setHeader('content-type','text/javascript');res.end(readFileSync(p));}else{res.setHeader('content-type','text/html');res.end('<!doctype html><html lang="hi"><main id="target"></main></html>')}});
+const server=createServer((req,res)=>{const assets={'/buyer.js':p,'/city-commercial-public-disclosure.js':require('node:path').join(__dirname,'../city-commercial-public-disclosure.js')};if(Object.hasOwn(assets,req.url)){res.setHeader('content-type','text/javascript');res.end(readFileSync(assets[req.url]));}else if(req.url==='/'){res.setHeader('content-type','text/html');res.end('<!doctype html><html lang="hi"><main id="target"></main></html>');}else{res.writeHead(404);res.end();}});
 const U='11111111-1111-4111-8111-111111111111', Other='22222222-2222-4222-8222-222222222222',S='33333333-3333-4333-8333-333333333333',SL='44444444-4444-4444-8444-444444444444',O='55555555-5555-4555-8555-555555555555',L='66666666-6666-4666-8666-666666666666';
 const T='QA केवल काल्पनिक शर्तें: वापसी का परीक्षण।',H=createHash('sha256').update(T).digest('hex');
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));

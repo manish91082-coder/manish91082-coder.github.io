@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),{readFileSync}=require('node:fs'),{createServer}=require('node:http'),path=require('node:path'),assert=require('node:assert/strict');
 const modulePath=path.join(__dirname,'../city-commercial-buyer.js');
-const server=createServer((q,r)=>{r.setHeader('Content-Type',q.url==='/buyer.js'?'text/javascript':'text/html');r.end(q.url==='/buyer.js'?readFileSync(modulePath):'<main id="target"></main>')});
+const server=createServer((q,r)=>{const assets={'/buyer.js':modulePath,'/city-commercial-public-disclosure.js':path.join(__dirname,'../city-commercial-public-disclosure.js')};if(Object.hasOwn(assets,q.url)){r.setHeader('Content-Type','text/javascript');r.end(readFileSync(assets[q.url]));}else if(q.url==='/'){r.setHeader('Content-Type','text/html');r.end('<main id="target"></main>');}else{r.writeHead(404);r.end();}});
 const user='11111111-1111-4111-8111-111111111111',order='22222222-2222-4222-8222-222222222222';
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});try{for(const width of [1440,390]){
  const p=await b.newPage({viewport:{width,height:850}});await p.goto('http://127.0.0.1:'+server.address().port);
