@@ -17,6 +17,10 @@ from gramsetu_city_commercial_enrollment_test import exercise_city_commercial_en
 from gramsetu_city_commercial_actor_activation_test import exercise_city_commercial_actor_activation
 from gramsetu_city_commercial_pickup_test import exercise_city_commercial_pickup_default_off
 from gramsetu_city_commercial_checkout_integration_test import exercise_city_commercial_checkout
+from gramsetu_city_commercial_catalogue_publication_test import exercise_city_commercial_catalogue_publication
+from gramsetu_city_commercial_catalogue_context_test import exercise_city_commercial_catalogue_context
+from gramsetu_city_commercial_delivery_admission_test import exercise_city_commercial_delivery_admission
+from gramsetu_city_commercial_catalogue_evidence_runtime_test import exercise_city_commercial_catalogue_evidence_runtime
 from gramsetu_city_franchise_retail_scope_test import exercise_city_commercial_franchise_retail_scope
 from gramsetu_city_commercial_wholesale_title_test import exercise_city_commercial_wholesale_title
 from gramsetu_city_commercial_franchise_owned_retail_test import exercise_city_commercial_franchise_owned_retail
@@ -184,6 +188,10 @@ def replay_p0_checkout_schema(db):
     exercise_city_commercial_franchise_retail_scope(db)
     exercise_city_commercial_wholesale_title(db)
     exercise_city_commercial_franchise_owned_retail(db)
+    exercise_city_commercial_catalogue_publication(db)
+    exercise_city_commercial_catalogue_context(db)
+    exercise_city_commercial_delivery_admission(db)
+    exercise_city_commercial_catalogue_evidence_runtime(db)
 
     counts = """SELECT
         (SELECT count(*) FROM neon_auth."user"),

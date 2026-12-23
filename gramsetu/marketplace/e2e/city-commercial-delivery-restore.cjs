@@ -1,0 +1,39 @@
+const assert=require("node:assert/strict");const {chromium}=require("playwright");const {expect}=require("@playwright/test");
+const base=new URL(process.env.GRAMSETU_DELIVERY_FRONTEND),gateway=new URL(process.env.GRAMSETU_DELIVERY_GATEWAY);
+for(const e of [base,gateway])assert(e.protocol==="http:"&&e.hostname==="127.0.0.1"&&e.port&&!e.username&&!e.password&&!e.search&&!e.hash);
+const fixture=JSON.parse(process.env.GRAMSETU_DELIVERY_FIXTURE),stage=process.env.GRAMSETU_DELIVERY_STAGE;
+(async()=>{
+ const browser=await chromium.launch({headless:true,args:["--no-sandbox"],executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE||undefined});
+ try{
+  const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const page=await ctx.newPage();let actor=fixture.owner;
+  await page.route("**/*",async route=>{
+   const req=route.request(),url=new URL(req.url());
+   if(url.origin!==base.origin)return route.abort();
+   if(req.method()==="GET"&&["/","/city-commercial-delivery.js"].includes(url.pathname))return route.continue();
+   if(req.method()!=="POST"||!["/rpc/session","/rpc/read_my_city_commercial_delivery_status"].includes(url.pathname))return route.abort();
+   assert.deepEqual(req.postDataJSON(),{});
+   return route.fulfill({response:await route.fetch({url:new URL(url.pathname.slice(5),gateway).href,headers:{"content-type":"application/json","x-fixture-actor":actor},maxRedirects:0})});
+  });
+  await page.goto(base.href);
+  await page.evaluate(async()=>{
+   const module=await import("/city-commercial-delivery.js"),panel=document.querySelector("#delivery");
+   module.mountCityCommercialDelivery(panel,"delivery","overview",{enabled:false,mode:"test",getSession(){throw Error("unexpected")},callRpc(){throw Error("unexpected")}});
+   if(panel.childElementCount)throw Error("disabled mount rendered");
+   const rpc=async(name,args={})=>{const r=await fetch("/rpc/"+name,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(args),cache:"no-store",redirect:"error"});if(!r.ok)throw Error("request failed");return r.json();};
+   window.delivery=module.mountCityCommercialDelivery(panel,"delivery","overview",{enabled:true,mode:"test",getSession:()=>rpc("session"),callRpc:rpc});
+  });
+  const card=page.locator("[data-delivery-enrollment='"+fixture.enrollment+"']");
+  await expect(card).toBeVisible();
+  if(stage==="VERIFIED"){
+   await expect(card.getByText("डिलीवरी साथी की क्षमता सत्यापित; सेवा शुरू नहीं।")).toBeVisible();
+   await expect(card.locator("[data-delivery-pin='456001']").getByText("क्षेत्र की समीक्षा पास, सेवा शुरू नहीं")).toBeVisible();
+  }else{
+   await expect(card.getByText("पुरानी क्षमता की नई जाँच जरूरी; सेवा शुरू नहीं।")).toBeVisible();
+   await expect(card.locator("[data-delivery-pin='456001']").getByText("नई जाँच जरूरी")).toBeVisible();
+  }
+  actor=fixture.other;await page.locator("[data-delivery-refresh]").click();
+  await expect(page.getByText("आपके खाते में डिलीवरी साथी का आवेदन नहीं मिला।")).toBeVisible();await expect(card).toHaveCount(0);
+  await page.unrouteAll({behavior:"wait"});await ctx.close();
+  console.log("PASS actual mobile delivery own status "+stage+", no home delivery claim, account switch clears");
+ }finally{await browser.close();}
+})().catch(e=>{console.error(String(e?.message??e).slice(0,500));process.exit(1);});

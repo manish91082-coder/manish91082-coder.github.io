@@ -22,6 +22,9 @@ async function run(browser,viewport){
    if(rpc==='list_my_city_commercial_return_work')return j({mode:'test',operation:'BUYER',actor_id:user,rows:[]});
    if(rpc==='list_my_city_commercial_operations_work')return j({mode:'test',operation:req.postDataJSON().p_operation,actor_id:user,rows:[]});
    if(rpc==='read_city_commercial_enrollment_policy')return j(null);
+   if(rpc==='read_my_city_commercial_delivery_status')return j({mode:'test',actor_id:user,rows:[]});
+   if(rpc==='list_my_city_commercial_catalogue_work')return j([]);
+   if(rpc==='list_my_city_commercial_stock_dashboard')return j({mode:'test',actor_id:user,lots:[],dispatches:[],receipts:[]});
    if(rpc.startsWith('read_my_city_commercial_'))return j([]);
    throw Error('unexpected RPC '+rpc);
   }
@@ -52,6 +55,7 @@ async function run(browser,viewport){
  await page.getByRole('link',{name:'कार्य डैशबोर्ड',exact:true}).click();await page.getByRole('link',{name:'विक्रेता का काम',exact:true}).click();
  await page.getByText('काम का रिकॉर्ड नहीं खुला। अनुमति या कनेक्शन जाँचें, फिर खोलें।').count(); // server-scope empty, not synthetic content
  assert.equal(await page.locator('[data-demo-form]').count(),0);
+ await page.goto(base+'#/workspace/delivery/overview');await page.getByRole('heading',{name:'मेरा काम',exact:true}).waitFor();await page.getByText('डिलीवरी पार्टनर का वास्तविक पंजीकरण',{exact:true}).waitFor();
  await page.getByRole('link',{name:'साइन इन / मेरा खाता'}).click();await page.getByRole('button',{name:'साइन आउट करें'}).click();await page.getByRole('button',{name:'साइन इन',exact:true}).waitFor();
  await page.goto(base+'#/workspace/customer/orders');await page.getByText('निजी ऑर्डर बिना साइन इन नहीं दिखेंगे।').waitFor();
  assert.equal(await page.locator('[data-commercial-order]').count(),0);assert.ok(!JSON.stringify(await page.evaluate(()=>[localStorage,sessionStorage])).includes('fixture-test-bearer'));

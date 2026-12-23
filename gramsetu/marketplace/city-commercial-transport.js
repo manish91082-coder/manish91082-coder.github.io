@@ -1,11 +1,11 @@
 import {CITY_COMMERCIAL_BUILD} from './city-commercial-build.js';
 const HEX=/^[a-f0-9]{64}$/,SHA=/^[a-f0-9]{40}$/,UUID=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
-const RPC=new Set(['read_city_commercial_enrollment_policy','read_my_city_commercial_enrollments','read_my_city_commercial_actor_activations','submit_city_commercial_enrollment','activate_my_city_commercial_buyer','list_city_commercial_pickup_offers','list_my_city_commercial_pickup_slots','read_my_city_commercial_pickup_quote','submit_my_city_commercial_pickup','list_my_city_commercial_orders','reissue_my_city_commercial_pickup_proof','list_my_city_commercial_operations_work','accept_city_commercial_pickup_order','pack_city_commercial_pickup','handover_city_commercial_pickup','list_my_city_commercial_return_work','read_my_city_commercial_return','request_my_city_commercial_return','approve_city_commercial_return','receive_city_commercial_return']);
+const RPC=new Set(['read_city_commercial_enrollment_policy','read_my_city_commercial_enrollments','read_my_city_commercial_actor_activations','submit_city_commercial_enrollment','activate_my_city_commercial_buyer','list_city_commercial_pickup_offers','list_my_city_commercial_pickup_slots','read_my_city_commercial_pickup_quote','submit_my_city_commercial_pickup','list_my_city_commercial_orders','reissue_my_city_commercial_pickup_proof','request_my_city_commercial_cancel','read_my_city_commercial_cancel','list_my_city_commercial_operations_work','accept_city_commercial_pickup_order','pack_city_commercial_pickup','handover_city_commercial_pickup','list_my_city_commercial_return_work','read_my_city_commercial_return','request_my_city_commercial_return','approve_city_commercial_return','receive_city_commercial_return','read_city_commercial_catalogue_policy','submit_city_commercial_catalogue_draft','confirm_city_commercial_catalogue_producer','review_city_commercial_catalogue','publish_city_commercial_catalogue','list_my_city_commercial_catalogue_work','read_my_city_commercial_catalogue_context','read_my_city_commercial_catalogue_permissions','read_city_commercial_catalogue_review_evidence','list_my_city_commercial_stock_dashboard','dispatch_city_inventory_custody','receive_city_inventory_custody','submit_city_commercial_delivery_enrollment','read_my_city_commercial_delivery_status','read_my_city_commercial_cancel_refund']);
 const config=CITY_COMMERCIAL_BUILD;
 const exactOrigin=v=>{try{const u=new URL(v);return u.protocol==='https:'&&u.origin===v&&!u.username&&!u.password;}catch{return false;}};
 const endpoint=(v,kind)=>{try{const u=new URL(v);return Boolean(u.protocol==='https:'&&!u.username&&!u.password&&!u.search&&!u.hash&&new RegExp('^/[a-z0-9_-]+/'+kind+'$').test(u.pathname)&&u.hostname.endsWith('.neon.tech'));}catch{return false;}};
 export function cityCommercialBuildDeclared(){return config!==null;}
-export function cityCommercialBuildEnabled(){return Boolean(config&&config.enabled===true&&exactOrigin(config.origin)&&location.origin===config.origin&&location.pathname==='/gramsetu/marketplace/'&&SHA.test(config.sourceSha)&&['test','live'].includes(config.mode)&&config.enrollment==='managed'&&endpoint(config.dataApiUrl,'rest/v1')&&(config.authMode==='direct'&&endpoint(config.authUrl,'auth')||config.authMode==='same_origin'&&config.authUrl===config.origin+'/api/gramsetu/auth'&&endpoint(config.anonymousAuthUrl,'auth')));}
+export function cityCommercialBuildEnabled(){return Boolean(config&&config.enabled===true&&exactOrigin(config.origin)&&location.origin===config.origin&&location.pathname==='/gramsetu/marketplace/'&&SHA.test(config.sourceSha)&&['test','live'].includes(config.mode)&&(config.enrollment==='managed'||config.authMode==='same_origin'&&config.enrollment==='email_verified')&&endpoint(config.dataApiUrl,'rest/v1')&&(config.authMode==='direct'&&endpoint(config.authUrl,'auth')||config.authMode==='same_origin'&&config.authUrl===config.origin+'/api/gramsetu/auth'&&endpoint(config.anonymousAuthUrl,'auth')));}
 export function getCityCommercialMode(){return cityCommercialBuildEnabled()?config.mode:null;}
 let clientPromise;
 async function client(){
@@ -15,7 +15,7 @@ async function client(){
 }
 function data(result){if(!result||result.error)throw Error('COMMERCIAL_REQUEST_UNAVAILABLE');return result.data;}
 async function authPost(path,body={},allowAnonymous=false){
- if(!cityCommercialBuildEnabled()||config.authMode!=='same_origin'||!['signin','session','logout'].includes(path))throw Error('COMMERCIAL_AUTH_DISABLED');
+ if(!cityCommercialBuildEnabled()||config.authMode!=='same_origin'||!['signin','session','logout','signup','verify-email/send','verify-email','reset/send','reset/confirm','pickup-reauth'].includes(path))throw Error('COMMERCIAL_AUTH_DISABLED');
  const r=await fetch(config.authUrl+'/'+path,{method:'POST',credentials:'same-origin',redirect:'error',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
  if(allowAnonymous&&[401,403].includes(r.status))return null;
  if(!r.ok)throw Error('COMMERCIAL_AUTH_UNAVAILABLE');
@@ -35,9 +35,14 @@ async function rawSession(){
 export async function getSession(){const r=await rawSession();return r?{user:{id:r.user.id}}:null;}
 export async function signIn(email,password){if(typeof email!=='string'||email.length>254||typeof password!=='string'||password.length>512)throw Error('COMMERCIAL_LOGIN_INVALID');if(config.authMode==='same_origin')await authPost('signin',{email:email.trim(),password});else data(await(await client()).auth.signIn.email({email:email.trim(),password}));return getSession();}
 export async function signOut(){if(config.authMode==='same_origin')await authPost('logout');else data(await(await client()).auth.signOut());}
-export function signupEnabled(){return false;} // confirmed existing-account scope only; separate reviewed verified-email enrolment is a launch gate.
-export async function signUp(){throw Error('COMMERCIAL_SIGNUP_DISABLED');}
-export async function verifyEmail(){throw Error('COMMERCIAL_VERIFICATION_CLOSED');}
+export function signupEnabled(){return cityCommercialBuildEnabled()&&config.authMode==='same_origin'&&config.enrollment==='email_verified';}
+export function passwordResetEnabled(){return cityCommercialBuildEnabled()&&config.authMode==='same_origin'&&config.passwordResetEnabled===true;}
+export async function signUp(email,password,name){if(!signupEnabled()||password.length<12||password.length>128||name.trim().length<2||name.length>120)throw Error('COMMERCIAL_SIGNUP_DISABLED');return authPost('signup',{email,password,name});}
+export async function verifyEmail(email,otp){if(!signupEnabled()||!/^\d{6}$/.test(otp))throw Error('COMMERCIAL_VERIFICATION_CLOSED');const r=await authPost('verify-email',{email,otp});if(r?.verified!==true)throw Error('COMMERCIAL_VERIFICATION_UNCONFIRMED');}
+export async function resendVerification(email){if(!signupEnabled())throw Error('COMMERCIAL_VERIFICATION_CLOSED');return authPost('verify-email/send',{email});}
+export async function requestPasswordReset(email){if(!passwordResetEnabled())throw Error('COMMERCIAL_RECOVERY_CLOSED');return authPost('reset/send',{email});}
+export async function confirmPasswordReset(email,otp,password){if(!passwordResetEnabled()||!/^\d{6}$/.test(otp)||password.length<12||password.length>128)throw Error('COMMERCIAL_RECOVERY_CLOSED');const r=await authPost('reset/confirm',{email,otp,password});if(r?.reset!==true)throw Error('COMMERCIAL_RECOVERY_UNCONFIRMED');}
+
 export async function callRpc(name,args={}){
  if(!RPC.has(name)||!cityCommercialBuildEnabled())throw Error('COMMERCIAL_RPC_DENIED');
  if(config.authMode==='same_origin'){
@@ -51,6 +56,8 @@ export async function callRpc(name,args={}){
 }
 async function approvedText(hash){if(!HEX.test(hash)||!config.approvedArtifactHashes?.includes(hash))throw Error('COMMERCIAL_ARTIFACT_NOT_APPROVED');const r=await fetch('./commercial-artifacts/'+hash+'.txt',{credentials:'omit',cache:'no-store',redirect:'error'});if(!r.ok)throw Error('COMMERCIAL_ARTIFACT_UNAVAILABLE');const txt=await r.text();if(!txt.trim()||txt.length>256000)throw Error('COMMERCIAL_ARTIFACT_INVALID');return txt;}
 async function loadApprovedArtifacts({role,policyId,termsVersion,privacyVersion}){const a=config.enrollmentArtifacts?.[policyId];if(!a||a.role!==role||a.termsVersion!==termsVersion||a.privacyVersion!==privacyVersion)throw Error('COMMERCIAL_ARTIFACT_MISMATCH');return{termsText:await approvedText(a.termsSha),privacyText:await approvedText(a.privacySha)};}
+async function loadReviewedEvidence({draftId,manifestId}){if(config.privateEvidenceEnabled!==true||config.authMode!=='same_origin'||!UUID.test(draftId)||!UUID.test(manifestId))throw Error('COMMERCIAL_EVIDENCE_UNAVAILABLE');const r=await rawSession();if(!r?.session?.token)throw Error('COMMERCIAL_LOGIN_REQUIRED');const h=await fetch('/api/gramsetu/evidence/review',{method:'POST',credentials:'same-origin',cache:'no-store',redirect:'error',headers:{Authorization:'Bearer '+r.session.token,'Content-Type':'application/json'},body:JSON.stringify({draftId,manifestId})});if(!h.ok)throw Error('COMMERCIAL_EVIDENCE_UNAVAILABLE');const d=await h.json();if(typeof d.mediaBase64!=='string'||d.mediaBase64.length>12e6)throw Error('COMMERCIAL_EVIDENCE_INVALID');return {...d,mediaBytes:Uint8Array.from(atob(d.mediaBase64),c=>c.charCodeAt(0))};}
+async function loadApprovedSupplyTerms({policyId,termsSha256}){const a=config.supplyArtifacts?.[policyId];if(a?.sha256!==termsSha256)throw Error('COMMERCIAL_ARTIFACT_MISMATCH');return approvedText(termsSha256);}
 async function loadApprovedOfferTerms({scopeId,revision,sha256}){const a=config.offerArtifacts?.[scopeId];if(a?.revision!==revision||a.sha256!==sha256)throw Error('COMMERCIAL_ARTIFACT_MISMATCH');return approvedText(sha256);}
 async function paymentRpc(path,body){if(!cityCommercialBuildEnabled()||config.paymentEnabled!==true||config.authMode!=='same_origin')throw Error('COMMERCIAL_PAYMENT_DISABLED');const r=await rawSession();if(!r?.session?.token)throw Error('COMMERCIAL_LOGIN_REQUIRED');const h=await fetch('/api/gramsetu/payment/'+path,{method:'POST',credentials:'same-origin',redirect:'error',cache:'no-store',headers:{Authorization:'Bearer '+r.session.token,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!h.ok)throw Error('COMMERCIAL_PAYMENT_PENDING');return h.json();}
 let checkoutPromise;
@@ -64,5 +71,6 @@ async function openPaymentCheckout(o){
 export function commercialConfig(){
  if(!cityCommercialBuildEnabled())return null;
  const payment=config.paymentEnabled===true&&config.authMode==='same_origin'?{startPayment:body=>paymentRpc('session',body),openPaymentCheckout,confirmPaymentCheckout:body=>paymentRpc('checkout',body)}:{};
- return Object.freeze({enabled:true,mode:config.mode,getSession,callRpc,loadApprovedArtifacts,loadApprovedOfferTerms,...payment});
+ const recovery=config.pickupReauthEnabled===true&&config.authMode==='same_origin'?{authorizeProofReissue:async(body)=>authPost('pickup-reauth',body)}:{};
+ return Object.freeze({enabled:true,mode:config.mode,getSession,callRpc,loadApprovedArtifacts,loadApprovedOfferTerms,loadApprovedSupplyTerms,...(config.privateEvidenceEnabled===true?{loadReviewedEvidence}:{}),...payment,...recovery});
 }

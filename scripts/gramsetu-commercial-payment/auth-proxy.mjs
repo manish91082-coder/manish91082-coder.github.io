@@ -24,12 +24,14 @@ async function input(req){
  if(!n||raw!==null&&Number(raw)!==n)return null;
  try{return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(chunks,n)));}catch(_){return null;}
 }
-export function createCommercialAuthProxy({enabled=false,baseUrl,allowedOrigin,cookieName,fetchImpl,auth,limitRequest,otpExistingOnlyVerified=false}={}){
+export function createCommercialAuthProxy({enabled=false,baseUrl,allowedOrigin,cookieName,fetchImpl,auth,limitRequest,otpExistingOnlyVerified=false,signupEmailVerificationVerified=false,passwordResetRevokesSessionsVerified=false}={}){
  if(!enabled)return async()=>response(503,{error:'commercial_auth_proxy_disabled'});
  const base=authBaseUrl(baseUrl),origin=publicOrigin(allowedOrigin),upstream=upstreamCookieName(cookieName);
  if(typeof fetchImpl!=='function'||typeof auth?.currentSession!=='function'||typeof limitRequest!=='function')throw Error('commercial_auth_proxy_config_invalid');
  const prefix='/api/gramsetu/auth/';
  const routes=new Set(['signin','otp/send','otp/signin','session','logout']);
+ if(signupEmailVerificationVerified===true)for(const x of ['signup','verify-email/send','verify-email'])routes.add(x);
+ if(passwordResetRevokesSessionsVerified===true)for(const x of ['reset/send','reset/confirm'])routes.add(x);
  async function limit(scope,subject='shared'){return (await limitRequest({scope,subject}))?.allowed===true;}
  async function send(path,body,request,{useExistingCookie=false}={}){
   const cookie=useExistingCookie?sessionCookie(request):null;
@@ -44,7 +46,7 @@ export function createCommercialAuthProxy({enabled=false,baseUrl,allowedOrigin,c
    if(req.method!=='POST')return response(405,{error:'method_not_allowed'});
    if(req.headers.get('origin')!==origin||req.headers.get('sec-fetch-site')==='cross-site')return response(403,{error:'origin_denied'});
    // No arbitrary upstream URLs, routes, methods, callback URL or forwarded
-   // Authorization/Host/Cookie headers. Never proxy sign-up/admin/OAuth/reset.
+   // Authorization/Host/Cookie headers. Optional verified signup/recovery only; never admin/OAuth/generic relay.
    const b=await input(req);if(!b)return response(400,{error:'invalid_request'});
    if(route==='session'){
     if(!keys(b,[]))return response(400,{error:'invalid_request'});
@@ -72,6 +74,35 @@ export function createCommercialAuthProxy({enabled=false,baseUrl,allowedOrigin,c
     const v=extractCookie(res,upstream);
     if(!v)return response(503,{error:'session_cookie_unconfirmed'},clearCookie);
     return response(200,{signedIn:true},localCookie(v));
+   }
+   // Explicit signup/verification and password-reset policies must be attested
+   // from the exact managed branch; no email sent by default, no user-supplied
+   // callback URL or OTP purpose, no account details or session returned here.
+   if(['signup','verify-email/send','verify-email','reset/send','reset/confirm'].includes(route)){
+    if(sessionCookie(req))return response(409,{error:'signout_first'});
+    const expected=route==='signup'?['name','email','password']:route==='verify-email'?['email','otp']:route==='reset/confirm'?['email','otp','password']:['email'];
+    if(!keys(b,expected)||!email(b.email)||('otp' in b&&(!otp(b.otp)||b.otp.length!==6))||('password' in b&&(!password(b.password)||b.password.length<12))||('name' in b&&(typeof b.name!=='string'||b.name.trim().length<2||b.name.length>120||/[\u0000-\u001f]/.test(b.name))))return response(400,{error:'invalid_request'});
+    if(!await limit('auth_otp_global')||!await limit('auth_otp_subject',b.email.trim().toLowerCase()))return response(429,{error:'too_many_requests'});
+    const addr=b.email.trim().toLowerCase();
+    const [target,payload]=route==='signup'?['/sign-up/email',{name:b.name.trim(),email:addr,password:b.password,rememberMe:false}]:
+      route==='verify-email/send'?['/email-otp/send-verification-otp',{email:addr,type:'email-verification'}]:
+      route==='verify-email'?['/email-otp/verify-email',{email:addr,otp:b.otp}]:
+      route==='reset/send'?['/email-otp/request-password-reset',{email:addr}]:
+      ['/email-otp/reset-password',{email:addr,otp:b.otp,password:b.password}];
+    const res=await send(target,payload,req);
+    if(res.status===429)return response(429,{error:'too_many_requests'});
+    if(res.status>=500)return response(503,{error:'auth_upstream_unavailable'});
+    if(['signup','verify-email/send','reset/send'].includes(route)){
+     // Do not disclose whether an email already exists. Unexpected signup
+     // session cookie indicates branch policy drift; never forward this cookie.
+     if(route==='signup'&&extractCookie(res,upstream))return response(503,{error:'signup_policy_unconfirmed'},clearCookie);
+     return response(200,{requested:true});
+    }
+    if(!res.ok)return response(401,{error:'verification_failed'});
+    const result=await boundedJson(res,8192);
+    if(result?.status!==true&&result?.success!==true)return response(503,{error:'verification_unconfirmed'},clearCookie);
+    // No auto login, tokens or new cookies even if provider unexpectedly issues them.
+    return response(200,route==='verify-email'?{verified:true}:{reset:true},clearCookie);
    }
    // Upstream Email OTP plugin may automatically sign up unknown addresses.
    // Explicit separately reviewed branch disableSignUp/existing-only feature

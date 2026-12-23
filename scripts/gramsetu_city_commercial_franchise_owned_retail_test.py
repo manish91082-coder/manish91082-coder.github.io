@@ -5,6 +5,9 @@ import secrets
 import psycopg
 from psycopg.types.json import Jsonb
 from gramsetu_city_commercial_fixture import city_commercial_fixture
+from gramsetu_city_commercial_stock_browser_test import exercise_city_commercial_stock_browser
+from gramsetu_city_commercial_settlement_test import settlement_contract_fixture, exercise_city_commercial_settlement, settle_fixture_paid_delivery
+from gramsetu_city_commercial_home_quote_test import exercise_city_commercial_home_quote
 
 
 def exercise_city_commercial_franchise_owned_retail(db):
@@ -41,11 +44,14 @@ def exercise_city_commercial_franchise_owned_retail(db):
         route_transfer=val("INSERT INTO marketplace.inventory_transfer_routes(stock_owner_id,product_sku_id,source_location_id,destination_location_id,authorisation_status) VALUES(%s,%s,%s,%s,'VERIFIED') RETURNING id",(seller,sku,ss,fs))
         for member,direction in ((f['seller_member'],'DISPATCH'),(receiver_member,'RECEIVE')):
             db.execute("INSERT INTO marketplace.city_inventory_custody_authorizations(route_id,organisation_member_id,direction,approval_evidence_sha256,valid_until) VALUES(%s,%s,%s,%s,clock_timestamp()+interval '1 day')",(route_transfer,member,direction,digest(direction)))
-        transfer=uuid4();actor(f['seller_user']);val("SELECT marketplace.dispatch_city_inventory_custody(%s,%s,%s,1,%s,true)",(transfer,route_transfer,source_lot,digest('dispatch')))
-        actor(receiver);r=val("SELECT marketplace.receive_city_inventory_custody(%s,1,true,%s,true)",(transfer,digest('receipt')));trusted()
+        exercise_city_commercial_stock_browser(db,dict(seller=str(f['seller_user']),counter=str(receiver),other=str(other),route=str(route_transfer),source=str(source_lot)),'TRANSFER')
+        transfer=val("SELECT transfer_id FROM marketplace.inventory_transfer_dispatches WHERE route_id=%s",(route_transfer,));trusted()
         lot=val("SELECT destination_lot_id FROM marketplace.inventory_transfer_receipts WHERE transfer_id=%s AND received_intact AND disposition='AVAILABLE'",(transfer,))
         assert val('SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s',(lot,))==1
         assert val('SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s',(source_lot,))==1
+        assert val("SELECT count(*) FROM marketplace.inventory_movements WHERE reference_type='INVENTORY_TRANSFER' AND reference_id=%s",(transfer,))==2
+        assert val("SELECT sum(quantity_delta) FROM marketplace.inventory_movements WHERE reference_type='INVENTORY_TRANSFER' AND reference_id=%s",(transfer,))==0
+
         site_approval=val("INSERT INTO marketplace.partner_pickup_site_approvals(seller_organisation_id,product_sku_id,pickup_location_id,pickup_partner_id,approval_status) VALUES(%s,%s,%s,%s,'VERIFIED') RETURNING id",(seller,sku,fs,partner))
         area=val("INSERT INTO marketplace.service_areas(organisation_id,partner_profile_id,state,district,pincode,service_status,daily_capacity) VALUES(%s,%s,'Madhya Pradesh','Ujjain','456001','ACTIVE',10) RETURNING id",(franchise,partner))
         route=val("INSERT INTO marketplace.fulfilment_routes(inventory_location_id,service_area_id,route_status,distance_m,eta_minutes,is_local_route,packaging_verified) VALUES(%s,%s,'VERIFIED',100,5,true,true) RETURNING id",(fs,area))
@@ -134,6 +140,26 @@ def exercise_city_commercial_franchise_owned_retail(db):
         VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,clock_timestamp(),clock_timestamp(),clock_timestamp()+interval '1 day')""",
         (scope_f,purchase,child,member,franchise,franchise,franchise,franchise,digest('retail legal responsibility'),uuid4(),verifier,ops))
         assert val("SELECT marketplace.city_commercial_offer_scope_is_current(%s,true)",(scope_f,)) is True
+        # Separate short-receipt lot, rollback after browser acceptance to leave
+        # original 0159 two-model fixture unchanged.
+        with db.transaction(force_rollback=True):
+            extra=val("INSERT INTO marketplace.inventory_lots(organisation_id,product_sku_id,inventory_location_id,lot_code,quantity_received,quantity_available,lot_status) VALUES(%s,%s,%s,%s,2,2,'AVAILABLE') RETURNING id",(seller,sku,ss,'QA-SHORT-'+str(uuid4())))
+            exercise_city_commercial_stock_browser(db,dict(seller=str(f['seller_user']),counter=str(receiver),other=str(other),route=str(route_transfer),source=str(extra)),'SHORT_TRANSFER')
+            assert val("SELECT count(*) FROM marketplace.inventory_transfer_discrepancies short JOIN marketplace.inventory_transfer_dispatches d ON d.transfer_id=short.transfer_id WHERE d.source_lot_id=%s AND short.received_quantity=1 AND short.missing_quantity=1",(extra,))==1
+            short_transfer=val("SELECT transfer_id FROM marketplace.inventory_transfer_dispatches WHERE source_lot_id=%s",(extra,))
+            assert val("SELECT jsonb_build_array(quantity_received,quantity_available,lot_status) FROM marketplace.inventory_lots WHERE id=%s",(extra,))==[2,0,'AVAILABLE']
+            short_lot=val("SELECT destination_lot_id FROM marketplace.inventory_transfer_discrepancies WHERE transfer_id=%s",(short_transfer,))
+            assert val("SELECT jsonb_build_array(quantity_received,quantity_available,lot_status) FROM marketplace.inventory_lots WHERE id=%s",(short_lot,))==[1,0,'QUARANTINE']
+            assert val("SELECT count(*) FROM marketplace.inventory_movements WHERE reference_type='INVENTORY_TRANSFER' AND reference_id=%s",(short_transfer,))==2
+            assert val("SELECT sum(quantity_delta) FROM marketplace.inventory_movements WHERE reference_type='INVENTORY_TRANSFER' AND reference_id=%s",(short_transfer,))==-1
+
+
+        stock_fixture=dict(seller=str(f['seller_user']),counter=str(receiver),other=str(other),retailer=str(staff),independent=str(lot),titleSource=str(title_source),child=str(child))
+        exercise_city_commercial_stock_browser(db,stock_fixture,'TITLE')
+        with db.transaction(force_rollback=True):
+            db.execute("UPDATE marketplace.city_commercial_offer_scopes SET sales_enabled=false,fulfilment_enabled=false WHERE id=%s",(scope_f,))
+            exercise_city_commercial_stock_browser(db,stock_fixture,'REVOKED')
+
         assert val("SELECT marketplace.city_commercial_offer_scope_is_current(%s,true)",(scope,)) is True
         assert val("SELECT marketplace.city_commercial_lot_is_current(%s,%s,1)",(lot,scope_f)) is False
         assert val("SELECT marketplace.city_commercial_lot_is_current(%s,%s,1)",(child,scope)) is False
@@ -141,16 +167,21 @@ def exercise_city_commercial_franchise_owned_retail(db):
         cards=val("SELECT marketplace.list_city_commercial_pickup_offers('456001',12)")
         assert len(cards)==2 and {c['sale_model'] for c in cards}=={'INDEPENDENT_SELLER_ONLINE','FRANCHISE_RETAIL_OWNED'}
         trusted()
-        slot2=val("INSERT INTO marketplace.assisted_pickup_slots(pickup_location_id,opens_at,closes_at,capacity,remaining_capacity) VALUES(%s,clock_timestamp()+interval '21 minutes',clock_timestamp()+interval '29 minutes',1,1) RETURNING id",(fs,))
+        settlement_s=settlement_contract_fixture(db,scope,finance,ops)
+        settlement_f=settlement_contract_fixture(db,scope_f,finance,ops)
+        with db.transaction(force_rollback=True):
+            exercise_city_commercial_home_quote(db,dict(buyer=buyer,other=other,customer=customer,verifier=verifier,ops=ops,source_site=fs,offer=scope,lot=lot,foreign_lot=child,retail_offer=scope_f))
+        secrets_by_order={}
+        slot2=val("INSERT INTO marketplace.assisted_pickup_slots(pickup_location_id,opens_at,closes_at,capacity,remaining_capacity) VALUES(%s,clock_timestamp()-interval '2 minutes',clock_timestamp()+interval '19 minutes',1,1) RETURNING id",(fs,))
         def checkout(user,sc,sl,org,model):
             actor(user)
             q=val("SELECT marketplace.read_my_city_commercial_pickup_quote(%s,%s,1)",(sc,sl))
             assert q['sale_model']==model and q['mode']=='test' and q['total_minor']==3000
             assert all(q[k]==str(org) for k in ('seller_id','seller_of_record_id','stock_owner_id','invoice_issuer_id','refund_owner_id'))
-            req=uuid4();pr=digest(str(req))
+            req=uuid4();raw=secrets.token_hex(32);pr=sha256(raw.encode()).hexdigest()
             order=val("SELECT marketplace.submit_my_city_commercial_pickup(%s,%s,%s,1,%s,%s,true)",(req,sc,sl,Jsonb(q),pr))
             assert val("SELECT marketplace.submit_my_city_commercial_pickup(%s,%s,%s,1,%s,%s,true)",(req,sc,sl,Jsonb(q),pr))==order
-            trusted()
+            trusted();secrets_by_order[str(order)]=raw
             return order
         order_s=checkout(buyer,scope,slot,seller,'INDEPENDENT_SELLER_ONLINE')
         order_f=checkout(other,scope_f,slot2,franchise,'FRANCHISE_RETAIL_OWNED')
@@ -173,4 +204,11 @@ def exercise_city_commercial_franchise_owned_retail(db):
             db.execute("UPDATE marketplace.inventory_lots SET lot_status='RECALLED' WHERE id=%s",(source_lot,))
             assert val("SELECT marketplace.city_commercial_order_payment_eligible(%s)",(order_s,)) is False
             assert val("SELECT marketplace.city_commercial_order_payment_eligible(%s)",(order_f,)) is False
-        print("PASS: both explicit legal seller models, actual canonical separate quotes/stock orders, distinct private seller acceptance, owner/invoice/refund responsibilities and merchant scope, title recall disables both; no payment or payout")
+        account_f=val("SELECT provider_account_id FROM marketplace.commercial_merchant_accounts WHERE id=%s",(merchant_f,))
+        for order,user,seller_actor,seller_member,pickup_approval,acct,contract in (
+            (order_s,buyer,f['seller_user'],f['seller_member'],site_approval,account,settlement_s),
+            (order_f,other,staff,member,approval_f,account_f,settlement_f),
+        ):
+            pay=settle_fixture_paid_delivery(db,dict(order=order,buyer=user,seller=seller_actor,counter=f['counter_user'],member=seller_member,counter_member=f['counter_member'],approval=pickup_approval,account=acct,secret=secrets_by_order[str(order)]))
+            exercise_city_commercial_settlement(db,order,pay,user,contract)
+        print("PASS: both explicit legal seller models, actual canonical separate quotes/stock orders, distinct private seller acceptance, owner/invoice/refund responsibilities and merchant scope, title recall disables both, mock verified capture and settlement review; no live money or payout")

@@ -1,14 +1,17 @@
+import {mountCityCommercialDelivery,cityCommercialDeliveryEnabled} from './city-commercial-delivery.js';
+import {configureCityCommercialCatalogue,renderCityCommercialCatalogue,cityCommercialCatalogueEnabled} from './city-commercial-catalogue.js';
+import {mountCityCommercialStock,cityCommercialStockEnabled} from './city-commercial-stock.js';
 // Same GramSetu entry point, exclusive commercial route tree. No synthetic data or
 // fallback actions when a commercial build is declared, even if binding fails.
-import {cityCommercialBuildEnabled,commercialConfig,getSession,signIn,signOut,signUp,verifyEmail,signupEnabled} from './city-commercial-transport.js';
+import {cityCommercialBuildEnabled,commercialConfig,getSession,signIn,signOut,signUp,verifyEmail,signupEnabled,resendVerification,passwordResetEnabled,requestPasswordReset,confirmPasswordReset} from './city-commercial-transport.js';
 import {configureCityCommercialBuyer,mountCityCommercialBuyer,cityCommercialBuyerEnabled} from './city-commercial-buyer.js';
 import {configureCityCommercialEnrollment,renderCityCommercialEnrollment,cityCommercialEnrollmentEnabled} from './city-commercial-enrollment.js';
 import {mountCityCommercialOperations,cityCommercialOperationsEnabled} from './city-commercial-operations.js';
 import {mountCityCommercialAftercare,cityCommercialAftercareEnabled} from './city-commercial-aftercare.js';
 const N=(tag,text,attrs={})=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;};
 const link=(path,label,cls='gs-action')=>N('a',label,{href:'#'+path,class:cls});
-const roles=[['buyer','खरीदार'],['producer','उत्पादक'],['seller','विक्रेता'],['franchise','शहर फ़्रेंचाइज़'],['distributor','वितरक']];
-const dashboards=[['customer/orders','मेरे ऑर्डर'],['seller/orders','विक्रेता का काम'],['franchise/operations','फ़्रेंचाइज़ केंद्र'],['distributor/overview','वितरक'],['producer/overview','उत्पादक'],['partner/deliveries','सौंपने का काम']];
+const roles=[['buyer','खरीदार'],['producer','उत्पादक'],['seller','विक्रेता'],['franchise','शहर फ़्रेंचाइज़'],['distributor','वितरक'],['delivery','डिलीवरी पार्टनर']];
+const dashboards=[['customer/orders','मेरे ऑर्डर'],['seller/orders','विक्रेता का काम'],['franchise/operations','फ़्रेंचाइज़ केंद्र'],['distributor/overview','वितरक'],['producer/overview','उत्पादक'],['seller/catalogue','उत्पाद सूची'],['producer/catalogue','उत्पादक की सहमति'],['verifier/catalogue','सत्यापन'],['operations/catalogue','प्रकाशन समीक्षा'],['seller/inventory','विक्रेता का स्टॉक'],['distributor/inventory','वितरक का स्टॉक'],['partner/deliveries','सौंपने का काम'],['delivery/overview','डिलीवरी आवेदन और क्षेत्र']];
 const routes=['/','/workspace/customer/cart','/workspace/customer/orders','/help'];
 const navLabels=['शुरुआत','मेरा थैला','मेरा ऑर्डर','मदद'];
 function nav(cls){const n=N('nav',null,{class:cls,'aria-label':'मुख्य काम'});routes.forEach((r,i)=>n.append(link(r,navLabels[i])));return n;}
@@ -17,7 +20,7 @@ export function startCityCommercialApp(root){
  if(!root)return Promise.resolve(null);
  root.replaceChildren();
  if(!cityCommercialBuildEnabled()){root.append(N('main','यह commercial build सत्यापित hostname पर ही खुल सकता है। अभी बंद है।',{role:'alert',class:'page-shell'}));return Promise.resolve(null);}
- const config=commercialConfig(); configureCityCommercialBuyer(config);configureCityCommercialEnrollment(config);
+ const config=commercialConfig(); configureCityCommercialBuyer(config);configureCityCommercialEnrollment(config);configureCityCommercialCatalogue(config);
  const top=N('header',null,{class:'site-header'}),head=N('div',null,{class:'header-main'}),logo=link('/','GramSetu · मध्य प्रदेश का अपना बाज़ार','brand');
  const account=link('/account','साइन इन / मेरा खाता','tool-button'),status=N('p',config.mode==='test'?'नियंत्रित व्यावसायिक परीक्षण · वास्तविक पैसा या सामान नहीं':'सेतु मार्केट · केवल सर्वर पर सत्यापित सामग्रियाँ',{role:'note',class:'gs-form-note'});
  head.append(logo,account);top.append(status,head,nav('desktop-task-shortcuts'));
@@ -42,8 +45,12 @@ export function startCityCommercialApp(root){
    f.onsubmit=async e=>{e.preventDefault();const fd=new FormData(f),b=f.querySelector('button');b.disabled=true;try{await signIn(String(fd.get('email')),String(fd.get('password')));f.reset();window.dispatchEvent(new Event('gramsetu:staging-session-changed'));}catch{if(active())live.textContent='साइन इन सत्यापित नहीं हुआ। विवरण और कनेक्शन जाँचें।';}finally{if(active())b.disabled=false;}};
    if(signupEnabled()){
     const signup=N('form',null);signup.append(N('h3','नया खाता'),formInput('नाम','name'),formInput('ईमेल','email','email','email'),formInput('पासवर्ड (कम से कम 12 अक्षर)','password','password','new-password'),N('button','ईमेल सत्यापन शुरू करें',{type:'submit',class:'gs-action'}));p.append(signup);
-    signup.onsubmit=async e=>{e.preventDefault();const fd=new FormData(signup),email=String(fd.get('email'));try{await signUp(email,String(fd.get('password')),String(fd.get('name')));signup.reset();if(!active())return;const verify=N('form',null);verify.append(formInput('ईमेल पर मिला छह अंक वाला कोड','otp','text','one-time-code'),N('button','ईमेल सत्यापित करें',{type:'submit',class:'gs-action'}));p.append(verify);live.textContent='ईमेल की पुष्टि करें।';verify.onsubmit=async ev=>{ev.preventDefault();try{await verifyEmail(email,String(new FormData(verify).get('otp')));window.dispatchEvent(new Event('gramsetu:staging-session-changed'));}catch{if(active())live.textContent='ईमेल सत्यापन नहीं हुआ।';}};}catch{if(active())live.textContent='नया खाता अभी नहीं बना।';}};
+    signup.onsubmit=async e=>{e.preventDefault();const fd=new FormData(signup),email=String(fd.get('email'));try{await signUp(email,String(fd.get('password')),String(fd.get('name')));signup.reset();if(!active())return;const verify=N('form',null);verify.append(formInput('ईमेल पर मिला छह अंक वाला कोड','otp','text','one-time-code'),N('button','ईमेल सत्यापित करें',{type:'submit',class:'gs-action'}));p.append(verify);live.textContent='यदि ईमेल योग्य है तो कोड प्राप्त होगा। ईमेल की पुष्टि करें।';const resend=N('button','कोड फिर भेजें',{type:'button',class:'gs-action'});resend.onclick=async()=>{resend.disabled=true;try{await resendVerification(email);if(active())live.textContent='योग्य ईमेल के लिए कोड का अनुरोध भेजा गया।';}catch{if(active())live.textContent='कोड का अनुरोध अभी पूरा नहीं हुआ।';}finally{if(active())resend.disabled=false;}};verify.append(resend);verify.onsubmit=async ev=>{ev.preventDefault();try{await verifyEmail(email,String(new FormData(verify).get('otp')));window.dispatchEvent(new Event('gramsetu:staging-session-changed'));}catch{if(active())live.textContent='ईमेल सत्यापन नहीं हुआ।';}};}catch{if(active())live.textContent='नया खाता अभी नहीं बना।';}};
    }else p.append(N('p','अभी सिर्फ़ जारी किए हुए अधिकृत खाते से प्रवेश करें।'));
+   if(passwordResetEnabled()){
+    const recovery=N('form',null);recovery.append(N('h3','पासवर्ड भूल गए?'),formInput('खाते का ईमेल','email','email','email'),N('button','पासवर्ड बदलने का कोड माँगें',{type:'submit',class:'gs-action'}));p.append(recovery);
+    recovery.onsubmit=async e=>{e.preventDefault();const email=String(new FormData(recovery).get('email'));const btn=recovery.querySelector('button');btn.disabled=true;try{await requestPasswordReset(email);if(!active())return;live.textContent='योग्य ईमेल पर कोड माँगा गया है।';const reset=N('form',null);reset.append(formInput('छह अंक का कोड','otp','text','one-time-code'),formInput('नया पासवर्ड (कम से कम 12 अक्षर)','password','password','new-password'),N('button','पासवर्ड बदलें और पुराने सत्र बंद करें',{type:'submit',class:'gs-action'}));recovery.replaceWith(reset);reset.onsubmit=async ev=>{ev.preventDefault();const f=new FormData(reset),b=reset.querySelector('button');b.disabled=true;try{await confirmPasswordReset(email,String(f.get('otp')),String(f.get('password')));reset.reset();if(active()){reset.remove();live.textContent='पासवर्ड बदलने की पुष्टि हुई। नए पासवर्ड से साइन इन करें।';}}catch{if(active())live.textContent='पासवर्ड बदलने की पुष्टि नहीं हुई।';}finally{if(active())b.disabled=false;}};}catch{if(active())live.textContent='कोड का अनुरोध अभी पूरा नहीं हुआ।';}finally{if(active())btn.disabled=false;}};
+   }
   }catch{if(active())live.textContent='खाता सेवा उपलब्ध नहीं है। फिर कोशिश करें।';}
  }
  function clearPrivate(){if(buyerMount){buyerMount.dispose();buyerMount=null;}clearParts();buyer.replaceChildren();}
@@ -66,8 +73,11 @@ export function startCityCommercialApp(root){
   if(r.startsWith('/workspace/')){
     const [role,tab]=r.split('/').slice(2);title('मेरा काम','सर्वर का ठीक वही काम देखें जिसके लिए आप अधिकृत हैं।');
     if(cityCommercialEnrollmentEnabled(r))await renderCityCommercialEnrollment(r,panel());
+    if(cityCommercialCatalogueEnabled(r))await renderCityCommercialCatalogue(r,panel());
     if(g!==epoch)return;
     if(cityCommercialOperationsEnabled(role,tab,config))parts.push(mountCityCommercialOperations(panel(),role,tab,config));
+    if(cityCommercialDeliveryEnabled(role,tab,config))parts.push(mountCityCommercialDelivery(panel(),role,tab,config));
+    if(cityCommercialStockEnabled(role,tab,config))parts.push(mountCityCommercialStock(panel(),role,tab,config));
     if(cityCommercialAftercareEnabled(role,tab,config))parts.push(mountCityCommercialAftercare(panel(),role,tab,config));
     if(!other.childNodes.length)panel().append(N('p','यह कार्यक्षेत्र अभी स्वीकृत commercial क्षमता में उपलब्ध नहीं है।'));
     return;

@@ -113,7 +113,7 @@ export function createNeonCommercialAuth({baseUrl,issuer,audience,allowedOrigin,
   if(!jwt)return null;
   const p=await verifyJwt(jwt);
   if(p.userId!==u.id)return null;
-  return Object.freeze({userId:u.id,expiresAtMs:Math.min(expires,p.expiresAtMs),accessToken:jwt});
+  return Object.freeze({userId:u.id,expiresAtMs:Math.min(expires,p.expiresAtMs),accessToken:jwt,sessionId:s.id,sessionCreatedAtMs:Number.isFinite(Date.parse(s.createdAt))?Date.parse(s.createdAt):null});
  }
  async function verifySession({accessToken,request}={}){
   // Verify bearer before contacting session endpoint. Same user is required

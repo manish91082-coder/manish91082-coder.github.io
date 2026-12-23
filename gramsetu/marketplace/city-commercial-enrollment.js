@@ -1,18 +1,18 @@
 // Protected, default-off commercial enrollment; no synthetic success or client policy grants.
 const routes = Object.freeze({
   "/apply/buyer":"BUYER", "/apply/producer":"PRODUCER", "/apply/seller":"SELLER",
-  "/apply/franchise":"FRANCHISE", "/apply/distributor":"DISTRIBUTOR",
+  "/apply/franchise":"FRANCHISE", "/apply/distributor":"DISTRIBUTOR", "/apply/delivery":"DELIVERY",
   "/workspace/customer":"BUYER", "/workspace/customer/overview":"BUYER",
   "/workspace/seller/orders":"SELLER", "/workspace/franchise/operations":"FRANCHISE",
-  "/workspace/distributor/overview":"DISTRIBUTOR", "/workspace/producer/overview":"PRODUCER"
+  "/workspace/distributor/overview":"DISTRIBUTOR", "/workspace/producer/overview":"PRODUCER", "/workspace/delivery/overview":"DELIVERY"
 });
-const titles={BUYER:"खरीदार",PRODUCER:"उत्पादक",SELLER:"विक्रेता",FRANCHISE:"शहर फ़्रेंचाइज़",DISTRIBUTOR:"वितरक"};
+const titles={BUYER:"खरीदार",PRODUCER:"उत्पादक",SELLER:"विक्रेता",FRANCHISE:"शहर फ़्रेंचाइज़",DISTRIBUTOR:"वितरक",DELIVERY:"डिलीवरी पार्टनर"};
 const ids=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const hashes=/^[0-9a-f]{64}$/;
 const verbs={
   read_city_commercial_enrollment_policy:1,read_my_city_commercial_enrollments:1,
   read_my_city_commercial_actor_activations:1,submit_city_commercial_enrollment:1,
-  activate_my_city_commercial_buyer:1
+  activate_my_city_commercial_buyer:1,submit_city_commercial_delivery_enrollment:1
 };
 const panels=new WeakMap();
 let transport;
@@ -48,9 +48,9 @@ function businessForm(role){
 function buildPayload(role,form,privacyVersion){
   const data=new FormData(form),s=k=>String(data.get(k)||"").trim();
   const producerKind=s("kind");
-  const kind=role==="FRANCHISE"?"FRANCHISE_OPERATOR":role==="DISTRIBUTOR"?"LOCAL_PARTNER":role==="PRODUCER"?({SHG:"SHG",FPO:"FPO",VILLAGE_MANUFACTURER:"MANUFACTURER"}[producerKind]||"PRODUCER"):s("kind");
+  const kind=role==="FRANCHISE"?"FRANCHISE_OPERATOR":["DISTRIBUTOR","DELIVERY"].includes(role)?"LOCAL_PARTNER":role==="PRODUCER"?({SHG:"SHG",FPO:"FPO",VILLAGE_MANUFACTURER:"MANUFACTURER"}[producerKind]||"PRODUCER"):s("kind");
   const activities=data.getAll("activities").map(String);
-  const profile=role==="PRODUCER"?{producer_type:producerKind,activity_types:activities}:role==="DISTRIBUTOR"?{partner_type:"DISTRIBUTOR"}:{};
+  const profile=role==="PRODUCER"?{producer_type:producerKind,activity_types:activities}:["DISTRIBUTOR","DELIVERY"].includes(role)?{partner_type:role}:{};
   if(!kind||s("public_name").length<2||!s("representative_name")||!s("site_name")||!s("village")||!s("district")||
      !/^[1-9][0-9]{5}$/.test(s("pincode"))||(role==="PRODUCER"&&(!producerKind||!activities.length)))throw Error("APPLICATION_INCOMPLETE");
   return {application_type:role==="DISTRIBUTOR"?"PARTNER":role,schema_version:"gramsetu-registration/1.2",client_state:"SUBMITTED",
@@ -136,7 +136,7 @@ export async function renderCityCommercialEnrollment(path,target=document.queryS
         if(pending&&pending.policyId===policy.policy_id&&pending.snapshot!==snapshot){status.textContent="पिछले आवेदन की स्थिति स्पष्ट नहीं। विवरण बदलकर दोबारा न भेजें; अधिकृत सहायता लें।";return;}
         pending??={policyId:policy.policy_id,snapshot,request:crypto.randomUUID()};
         if(pending.policyId!==policy.policy_id){status.textContent="शर्तें बदली हैं; पहले पुराने आवेदन की स्थिति स्पष्ट करें।";return;}
-        await mutate(version,f,()=>rpc("submit_city_commercial_enrollment",{p_role:role,p_policy_id:policy.policy_id,p_terms_sha256:policy.terms_sha256,p_privacy_sha256:policy.privacy_sha256,p_payload:payload,p_consent:consent,p_request_id:pending.request,p_confirmed:true}),"आवेदन की सर्वर से दोबारा जाँच की जा रही है।");
+        await mutate(version,f,()=>rpc(role==="DELIVERY"?"submit_city_commercial_delivery_enrollment":"submit_city_commercial_enrollment",{...(role==="DELIVERY"?{}:{p_role:role}),p_policy_id:policy.policy_id,p_terms_sha256:policy.terms_sha256,p_privacy_sha256:policy.privacy_sha256,p_payload:payload,p_consent:consent,p_request_id:pending.request,p_confirmed:true}),"आवेदन की सर्वर से दोबारा जाँच की जा रही है।");
       });
     }catch{if(safe(version)){body.replaceChildren();status.textContent="जाँची हुई शर्तें या निजी रिकॉर्ड उपलब्ध नहीं हैं। अभी आवेदन नहीं भेजा जा सकता।";}}
   }

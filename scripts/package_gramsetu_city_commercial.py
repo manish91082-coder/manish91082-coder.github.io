@@ -9,7 +9,7 @@ import re
 
 FILES = ('city-commercial-entry.js','city-commercial-app.js','city-commercial-build.js',
          'city-commercial-transport.js','city-commercial-enrollment.js','city-commercial-buyer.js',
-         'city-commercial-operations.js','city-commercial-aftercare.js','city-commercial.css',
+         'city-commercial-operations.js','city-commercial-aftercare.js','city-commercial-stock.js','city-commercial-catalogue.js','city-commercial-delivery.js','city-commercial.css',
          'styles.css','experience.css','icon.svg')
 SDK='neon-browser-sdk-0.10.3.mjs'
 SDK_HASH='ad1e4fcf83c310b981c0125292b0dd15b0fa2b5014fcf20ceec3df06f5141034'
