@@ -81,6 +81,7 @@ export function mountCityCommercialStock(panel,role,tab,config){
  function renderWork(region,row,direction,who,g){
   const dispatch=direction==="DISPATCH",card=document.createElement("article");card.className="gs-card";card.dataset.commercialStockWork=dispatch?row.source_lot_id:row.transfer_id;
   card.append(el("h5",row.product_name+" · "+row.lot_code));detail(card,[["मालिक",row.owner_name],["कहाँ से",row.source_site],["कहाँ तक",row.destination_site],[dispatch?"अधिकतम दर्ज मात्रा":"भेजी गई मात्रा",fmt(row.quantity)]]);
+  if(config.ops0212===true){card.append(el("p","इस स्थान का काम केवल पहले से स्वतंत्र रूप से जाँचे हुए आवंटित रिकॉर्ड से भेजा जाएगा। प्रमाण या पहचान संख्या हाथ से नहीं भरें।"));region.append(card);return;}
   const form=document.createElement("form");form.className="gs-review-form";const fs=document.createElement("fieldset");form.append(fs);fs.append(el("legend",dispatch?"वास्तविक माल भेजने की पुष्टि":"वास्तविक प्राप्ति की पुष्टि"));
   const count=input("quantity","number");count.min=dispatch?"0.001":"0";count.step="0.001";count.max=String(dispatch?row.quantity:100000000);count.inputMode="decimal";
   const evidence=input("evidence","text");evidence.minLength=64;evidence.maxLength=64;evidence.pattern="[0-9a-f]{64}";evidence.autocapitalize="none";evidence.spellcheck=false;

@@ -1,0 +1,10 @@
+{
+  "source_benchmark_sha256": "8f4036f54024a0f098ec4e3a09c730faf86ff736809e04c032c67e6d5bc593fc",
+  "rows": 57,
+  "classification_counts": {
+    "APPROVED_RULE_OVERLAP_ONLY": 43,
+    "SAFE_TRIAL_ONLY": 3,
+    "LATER_OR_EXPLICIT_REVIEW": 11
+  },
+  "note": "Independent conservative planning mapping; not replacement of approved 117, not release or implementation acceptance. The source exact acceptance examples preserved; current verified city MVP decisions remain canonical. Unapproved/full proposal extensions need review before any activation."
+}

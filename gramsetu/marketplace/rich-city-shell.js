@@ -1,5 +1,10 @@
-import {RICH_CITY_BUILD,RICH_CITY_OPS_UI_BUILD} from './rich-city-build.js';
-import {createRichShellBinding} from './rich-shell-binding-v3.mjs';
+import {RICH_CITY_BUILD,RICH_CITY_OPS_UI_BUILD,RICH_CITY_CATALOGUE_STOCK_BUILD,RICH_CITY_PACKET_UI_BUILD} from './rich-city-build.js';
+import {createRichShellBinding as bindV3} from './rich-shell-binding-v3.mjs';
+import {createRichShellBinding as bindV4} from './rich-shell-binding-v4.mjs';
+import {createRichShellBinding as bindV5} from './rich-shell-binding-v5.mjs';
+import {mountAssignedCityStock} from './city-commercial-assigned-stock.mjs';
+import {configureCityCommercialCatalogue,renderCityCommercialCatalogue} from './city-commercial-catalogue.js';
+import {mountCityCommercialStock} from './city-commercial-stock.js';
 import {createOperationalArtifactLoader} from './operational-artifact-loader.mjs';
 import {configureCityCommercialBuyer,mountCityCommercialBuyer} from './city-commercial-buyer.js';
 import {cityCommercialOperationsEnabled,mountCityCommercialOperations} from './city-commercial-operations.js';
@@ -25,16 +30,26 @@ const sha64=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
 function reviewedOpsUi(config,approval){
  try{
   const m=JSON.parse(config.routeManifestJson);
-  return exact(approval,['version','mode','sourceSha','routeManifestSha256','opsUiReviewSha256','groups','artifactConfig'])&&approval.version==='GS_RICH_OPS_UI_BINDING_V1'&&approval.mode==='test'&&approval.sourceSha===config.sourceSha&&approval.routeManifestSha256===config.routeManifestSha256&&sha64(approval.opsUiReviewSha256)&&m.version==='GS_VILLAGE_CITY_ROUTE_MANIFEST_V3'&&m.audience==='full_synthetic'&&Array.isArray(approval.groups)&&new Set(approval.groups).size===approval.groups.length&&approval.groups.every(g=>['applicant','staffReview','membership'].includes(g))&&exact(approval.artifactConfig,['manifestJson','manifestSha256'])&&sha64(approval.artifactConfig.manifestSha256)?approval:null;
+  return exact(approval,['version','mode','sourceSha','routeManifestSha256','opsUiReviewSha256','groups','artifactConfig'])&&approval.version==='GS_RICH_OPS_UI_BINDING_V1'&&approval.mode==='test'&&approval.sourceSha===config.sourceSha&&approval.routeManifestSha256===config.routeManifestSha256&&sha64(approval.opsUiReviewSha256)&&['GS_VILLAGE_CITY_ROUTE_MANIFEST_V3','GS_VILLAGE_CITY_ROUTE_MANIFEST_V4','GS_VILLAGE_CITY_ROUTE_MANIFEST_V5'].includes(m.version)&&m.audience==='full_synthetic'&&Array.isArray(approval.groups)&&new Set(approval.groups).size===approval.groups.length&&approval.groups.every(g=>['applicant','staffReview','membership'].includes(g))&&exact(approval.artifactConfig,['manifestJson','manifestSha256'])&&sha64(approval.artifactConfig.manifestSha256)?approval:null;
  }catch{return null;}
 }
+const catalogueCore=['list_my_city_commercial_catalogue_work','read_my_city_commercial_catalogue_permissions'];
+const catalogueRoles=new Map([['/workspace/seller/catalogue','seller'],['/workspace/seller/products','seller'],['/workspace/seller/add-product','seller'],['/workspace/producer/catalogue','producer'],['/workspace/producer/products','producer'],['/workspace/verifier/catalogue','verifier'],['/workspace/operations/catalogue','operations'],['/workspace/ops/catalogue','operations']]);
+const stockRoutes=new Map([['/workspace/seller/inventory',['seller','inventory']],['/workspace/franchise/operations',['franchise','operations']],['/workspace/franchise/inventory',['franchise','inventory']],['/workspace/distributor/inventory',['distributor','inventory']],['/workspace/distributor/operations',['distributor','operations']],['/workspace/partner/tasks',['partner','tasks']],['/workspace/partner/deliveries',['partner','deliveries']]]);
+function reviewedCatalogueStockUi(config,approval){try{const m=JSON.parse(config.routeManifestJson);return exact(approval,['version','mode','sourceSha','routeManifestSha256','uiReviewSha256','groups'])&&approval.version==='GS_RICH_CATALOGUE_STOCK_V1'&&approval.mode==='test'&&approval.sourceSha===config.sourceSha&&approval.routeManifestSha256===config.routeManifestSha256&&sha64(approval.uiReviewSha256)&&['GS_VILLAGE_CITY_ROUTE_MANIFEST_V4','GS_VILLAGE_CITY_ROUTE_MANIFEST_V5'].includes(m.version)&&m.audience==='full_synthetic'&&Array.isArray(approval.groups)&&new Set(approval.groups).size===approval.groups.length&&approval.groups.every(g=>['catalogueRead','stockRead'].includes(g))?approval:null;}catch{return null;}}
+const packetRoutes=new Map([
+ ['/workspace/seller/source-receipt',['RECEIVE','मूल स्थल की प्राप्ति']],['/workspace/verifier/source-inspection',['INSPECT','स्वतंत्र माल जाँच']],
+ ['/workspace/seller/custody-dispatch',['DISPATCH','अधिकृत माल भेजें']],['/workspace/distributor/custody-dispatch',['DISPATCH','अधिकृत माल भेजें']],['/workspace/franchise/custody-dispatch',['DISPATCH','अधिकृत माल भेजें']],
+ ['/workspace/distributor/custody-receive',['CUSTODY_RECEIVE','अधिकृत माल स्वीकारें']],['/workspace/franchise/custody-receive',['CUSTODY_RECEIVE','अधिकृत माल स्वीकारें']],['/workspace/partner/custody-receive',['CUSTODY_RECEIVE','अधिकृत माल स्वीकारें']]
+]);
+function reviewedPacketUi(config,approval){try{const m=JSON.parse(config.routeManifestJson);return exact(approval,['version','mode','sourceSha','routeManifestSha256','uiReviewSha256'])&&approval.version==='GS_RICH_PACKET_UI_V1'&&approval.mode==='test'&&approval.sourceSha===config.sourceSha&&approval.routeManifestSha256===config.routeManifestSha256&&sha64(approval.uiReviewSha256)&&m.version==='GS_VILLAGE_CITY_ROUTE_MANIFEST_V5'&&m.audience==='full_synthetic'?approval:null;}catch{return null;}}
 const actorValid=id=>typeof id==='string'&&/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id);
 export async function createRichCityShell(){
  // Only reviewed new config is accepted by the manifest binding. Neither
  // rejected config nor legacy direct transport may fall back to private APIs.
  let audience='unavailable',cfg=null,current=null,binding=null,bindPending=null,artifactLoaders=null;
- const opsUi=reviewedOpsUi(RICH_CITY_BUILD,RICH_CITY_OPS_UI_BUILD);
- let serial=0,panelMount=null,buyerMount=null,buyerHost=null,lastPath='',mountedHost=null;
+ const opsUi=reviewedOpsUi(RICH_CITY_BUILD,RICH_CITY_OPS_UI_BUILD),catalogueStockUi=reviewedCatalogueStockUi(RICH_CITY_BUILD,RICH_CITY_CATALOGUE_STOCK_BUILD),packetUi=reviewedPacketUi(RICH_CITY_BUILD,RICH_CITY_PACKET_UI_BUILD);
+ let packetPending=new Set();let serial=0,panelMount=null,buyerMount=null,buyerHost=null,lastPath='',mountedHost=null;
  const handles=p=>p==='/commercial-city'||p==='/account'||p==='/join'||p==='/workspaces'||p==='/franchise'||p==='/membership/documents'||p.startsWith('/apply/')||p.startsWith('/workspace/')||p.startsWith('/gaon-saathi');
  const routeAllowed=(lane,name)=>binding?.enabledRoute(lane,name)===true;
  const privateAllowed=()=>cfg?.enabled===true&&audience==='protected';
@@ -46,9 +61,12 @@ export async function createRichCityShell(){
  const applicantAllowed=p=>applicantRoutes.has(p)&&opsGroup('applicant',applicantRPC)&&typeof artifactLoaders?.loadApprovedArtifacts==='function';
  const staffAllowed=p=>staffRoutes.has(p)&&opsGroup('staffReview',staffRPC);
  const membershipAllowed=p=>p!=='/workspace/delivery/documents'&&documentRoutes.has(p)&&opsGroup('membership',documentRPC)&&typeof artifactLoaders?.loadApprovedDocumentTemplate==='function'&&typeof artifactLoaders?.loadApprovedAgreementTerms==='function';
+ const catalogueAllowed=p=>catalogueStockUi?.groups.includes('catalogueRead')&&privateAllowed()&&actorValid(current?.actor)&&catalogueRoles.has(p)&&catalogueCore.every(n=>routeAllowed('operations',n));
+ const stockAllowed=p=>catalogueStockUi?.groups.includes('stockRead')&&privateAllowed()&&actorValid(current?.actor)&&stockRoutes.has(p)&&routeAllowed('operations','list_my_city_commercial_stock_dashboard');
+ const packetAllowed=p=>!!(packetUi&&privateAllowed()&&actorValid(current?.actor)&&packetRoutes.has(p)&&routeAllowed('operations','list_my_reviewed_packet_actions')&&routeAllowed('packet','action')&&typeof cfg.listApprovedStockPackets==='function'&&typeof cfg.actApprovedStockPacket==='function');
  function disposePanel(){panelMount?.dispose?.();panelMount=null;}
  function clearPrivate(){
-  serial++;disposePanel();buyerMount?.dispose?.();buyerMount=null;buyerHost=null;current=null;cfg=null;artifactLoaders=null;audience='unavailable';configureCityCommercialEnrollment({enabled:false});configureCityCommercialEnrollmentReview({enabled:false});configureCityCommercialMembershipDocuments({enabled:false});
+  serial++;disposePanel();packetPending=new Set();buyerMount?.dispose?.();buyerMount=null;buyerHost=null;current=null;cfg=null;artifactLoaders=null;audience='unavailable';configureCityCommercialCatalogue({enabled:false});configureCityCommercialEnrollment({enabled:false});configureCityCommercialEnrollmentReview({enabled:false});configureCityCommercialMembershipDocuments({enabled:false});
   // Clear credentials, receipts, custody proof and any private panel immediately,
   // not only on the next RPC. No cached view is restored without fresh bind.
   if(mountedHost?.isConnected){mountedHost.replaceChildren(node('p','खाते की स्थिति फिर जाँची जा रही है।',{role:'status'}));}
@@ -63,7 +81,7 @@ export async function createRichCityShell(){
  window.addEventListener('focus',()=>{if(!document.hidden){clearPrivate();refresh();}});
  window.addEventListener('pageshow',e=>{if(e.persisted){clearPrivate();refresh();}});
  window.addEventListener('pagehide',()=>{clearPrivate();channel?.close();},{once:true});
- try{binding=await createRichShellBinding({config:RICH_CITY_BUILD,onClearPrivate:clearPrivate});}catch{}
+ try{binding=await (RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v5'?bindV5:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v4'?bindV4:bindV3)({config:RICH_CITY_BUILD,onClearPrivate:clearPrivate});}catch{}
  async function ensureBinding(){
   if(current)return current;if(!binding)return null;
   if(!bindPending)bindPending=(async()=>{try{const v=await binding.bind();if(document.hidden)return null;current=v;audience=v.audience;cfg=v.config;if(cfg.enabled)configureCityCommercialBuyer(cfg);
@@ -76,9 +94,12 @@ export async function createRichCityShell(){
  await ensureBinding();
  function heading(host,title,detail){host.replaceChildren(node('h1',title),node('p',detail));}
  function blocked(host,reason){heading(host,'यह सुविधा अभी उपलब्ध नहीं है',reason);host.append(link('/commercial-city','वर्तमान उपलब्धता देखें'),link('/workspaces','कार्य क्षेत्रों की जानकारी'),link('/','मुख्य बाज़ार'));}
- function roleInfo(host){const grid=node('div',null,{class:'gs-grid'});for(const [id,title,tab] of roles){const card=node('article',null,{class:'gs-card'});card.append(node('h2',title),node('p',id==='customer'&&privateAllowed()?'अपने खाते से जाँचे ऑर्डर।':id==='seller'&&privateAllowed()?'सर्वर से आवंटित स्वीकार कार्य।':'सुविधा की सक्रियता और पात्रता की अलग जाँच जरूरी है।'));const options=sourceOptions.filter(([path])=>path.startsWith(id+'/'));for(const [path,label] of options){const supported=privateAllowed()&&(buyerAllowed('/workspace/'+path)||sellerAllowed('/workspace/'+path)||applicantAllowed('/workspace/'+path)||staffAllowed('/workspace/'+path)||membershipAllowed('/workspace/'+path));card.append(link('/workspace/'+path,label+(supported?' · नियंत्रित टेस्ट':' · अभी बंद')));}if(!options.length)card.append(link('/workspace/'+id+'/'+tab,'कार्य क्षेत्र देखें · अभी बंद'));
+ function roleInfo(host){const grid=node('div',null,{class:'gs-grid'});for(const [id,title,tab] of roles){const card=node('article',null,{class:'gs-card'});card.append(node('h2',title),node('p',id==='customer'&&privateAllowed()?'अपने खाते से जाँचे ऑर्डर।':id==='seller'&&privateAllowed()?'सर्वर से आवंटित स्वीकार कार्य।':'सुविधा की सक्रियता और पात्रता की अलग जाँच जरूरी है।'));const options=sourceOptions.filter(([path])=>path.startsWith(id+'/'));for(const [path,label] of options){const supported=privateAllowed()&&(buyerAllowed('/workspace/'+path)||sellerAllowed('/workspace/'+path)||applicantAllowed('/workspace/'+path)||staffAllowed('/workspace/'+path)||membershipAllowed('/workspace/'+path)||catalogueAllowed('/workspace/'+path)||stockAllowed('/workspace/'+path));card.append(link('/workspace/'+path,label+(supported?' · नियंत्रित टेस्ट':' · अभी बंद')));}if(!options.length)card.append(link('/workspace/'+id+'/'+tab,'कार्य क्षेत्र देखें · अभी बंद'));
  const application=id==='customer'?'/apply/buyer':'/apply/'+id;if(['customer','producer','seller','franchise','distributor','delivery'].includes(id))card.append(link(application,'पंजीकरण'+(applicantAllowed(application)?' · नियंत्रित टेस्ट':' · अभी बंद')));
  const documents='/workspace/'+id+'/documents';if(documentRoutes.has(documents))card.append(link(documents,'निजी दस्तावेज़'+(membershipAllowed(documents)?' · नियंत्रित टेस्ट':' · अभी बंद')));
+ if(['seller','producer','verifier','ops'].includes(id)){const target='/workspace/'+(id==='ops'?'operations':id)+'/catalogue';card.append(link(target,'जाँचा उत्पाद कार्यक्षेत्र'+(catalogueAllowed(target)?' · नियंत्रित पढ़ना':' · अभी बंद')));}
+ if(['seller','franchise','distributor'].includes(id)){const target='/workspace/'+id+'/inventory';card.append(link(target,'स्टॉक रिकॉर्ड'+(stockAllowed(target)?' · नियंत्रित पढ़ना':' · अभी बंद')));}
+ for(const [target,[,label]] of packetRoutes)if(target.startsWith('/workspace/'+id+'/'))card.append(link(target,label+(packetAllowed(target)?' · नियंत्रित आवंटित कार्य':' · अभी बंद')));
  if(id==='verifier')card.append(link('/workspace/verifier/enrollment','स्वतंत्र आवेदन जाँच'+(staffAllowed('/workspace/verifier/enrollment')?' · नियंत्रित टेस्ट':' · अभी बंद')));
  if(id==='ops')card.append(link('/workspace/operations/enrollment','स्वतंत्र संचालन पुष्टि'+(staffAllowed('/workspace/operations/enrollment')?' · नियंत्रित टेस्ट':' · अभी बंद')));
  grid.append(card);}host.append(grid);}
@@ -107,6 +128,9 @@ export async function createRichCityShell(){
   if(staffAllowed(p)){heading(host,p.includes('/verifier/')?'स्वतंत्र आवेदन जाँच':'स्वतंत्र संचालन पुष्टि','केवल सर्वर से आवंटित काम। अधिकार, समीक्षा और सक्रियता अलग हैं।');const target=node('section');host.append(target);configureCityCommercialEnrollmentReview({...cfg,enabled:true});const mounted=await mountCityCommercialEnrollmentReview(p,target);if(active())panelMount=mounted;else mounted?.dispose?.();return;}
   if(membershipAllowed(p)){heading(host,'निजी ग्रामसेतु दस्तावेज़','केवल अपने खाते की स्वीकृत शर्तों और भूमिका की वर्तमान जाँच के बाद। सरकारी प्रमाणपत्र नहीं।');const target=node('section');host.append(target);configureCityCommercialMembershipDocuments({...cfg,...artifactLoaders,enabled:true});panelMount=mountCityCommercialMembershipDocuments(p,target);return;}
   if(p==='/workspace/ops/verification'){heading(host,'स्वतंत्र पंजीकरण समीक्षा','भूमिका अधिकार सर्वर तय करता है। अलग कार्यक्षेत्र खोलें।');host.append(link('/workspace/verifier/enrollment','स्वतंत्र जाँच'),link('/workspace/operations/enrollment','संचालन पुष्टि'));return;}
+  if(catalogueAllowed(p)){heading(host,'जाँचा उत्पाद कार्यक्षेत्र · नियंत्रित परीक्षण','केवल अपने खाते के अधिकृत रिकॉर्ड। नई पुष्टि और समीक्षा के लिए स्वतंत्र जाँचे आवंटन और दस्तावेज़ सेवा अभी बंद हैं।');const target=node('section');host.append(target);configureCityCommercialCatalogue({...cfg,ops0212:true,allowedActions:catalogueCore,enabled:true});panelMount={dispose(){configureCityCommercialCatalogue({enabled:false});target.replaceChildren();}};await renderCityCommercialCatalogue('/workspace/'+catalogueRoles.get(p)+'/catalogue',target);return;}
+  if(packetAllowed(p)){const [kind,label]=packetRoutes.get(p);heading(host,label+' · नियंत्रित आवंटित काम','केवल आपके चालू स्वतंत्र आवंटन। मात्रा या हालत अलग है तो पुष्टि न करें। वास्तविक बिक्री या भुगतान नहीं।');const target=node('section');host.append(target);panelMount=mountAssignedCityStock(target,{kind,config:cfg,expectedActor:current.actor,listApprovedStockPackets:cfg.listApprovedStockPackets,actApprovedStockPacket:cfg.actApprovedStockPacket,pendingHandles:packetPending});return;}
+  if(stockAllowed(p)){heading(host,'स्टॉक का जाँचा रिकॉर्ड · नियंत्रित परीक्षण','यह स्टॉक रिकॉर्ड केवल पढ़ने की समीक्षा है। नया काम अलग जाँचा आवंटन मिलने पर ही संभव।');for(const [target,[,label]] of packetRoutes)if(target.startsWith('/workspace/'+stockRoutes.get(p)[0]+'/'))host.append(link(target,label+(packetAllowed(target)?' · आवंटित काम':' · अभी बंद')));const target=node('section');host.append(target);panelMount=mountCityCommercialStock(target,...stockRoutes.get(p),{...cfg,ops0212:true});return;}
   if(p.startsWith('/workspace/')){
    const [,_,role,tab]=p.split('/');const detail=roles.find(x=>x[0]===role);
    if(!detail){blocked(host,'यह भूमिका सत्यापित नहीं है।');return;}

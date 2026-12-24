@@ -38,7 +38,7 @@ async function run(browser,width){
     throw Error('unexpected '+method);
   }
   const rel=decodeURIComponent(u.pathname.replace(/^\/gramsetu\/marketplace\//,''))||'index.html';
-  if(rel==='rich-city-build.js'){const m=JSON.parse(config.routeManifestJson);if(badDirect)m.routes.operations.push('attest_city_commercial_business_role');const raw=JSON.stringify(m),boundConfig={...config,routeManifestJson:raw,routeManifestSha256:h(raw)};return r.fulfill({contentType:'text/javascript',body:'export const RICH_CITY_BUILD='+JSON.stringify(boundConfig)+';export const RICH_CITY_OPS_UI_BUILD='+JSON.stringify(allow?{...approval,routeManifestSha256:boundConfig.routeManifestSha256}:null)+';'});}
+  if(rel==='rich-city-build.js'){const m=JSON.parse(config.routeManifestJson);if(badDirect)m.routes.operations.push('attest_city_commercial_business_role');const raw=JSON.stringify(m),boundConfig={...config,routeManifestJson:raw,routeManifestSha256:h(raw)};return r.fulfill({contentType:'text/javascript',body:'export const RICH_CITY_BUILD='+JSON.stringify(boundConfig)+';export const RICH_CITY_OPS_UI_BUILD='+JSON.stringify(allow?{...approval,routeManifestSha256:boundConfig.routeManifestSha256}:null)+';export const RICH_CITY_CATALOGUE_STOCK_BUILD=null;export const RICH_CITY_PACKET_UI_BUILD=null;'});}
   if(rel==='catalogue-v0.5.json'&&catalogueBarrier)await catalogueBarrier;
   const f=path.join(root,rel==='index.html'?'rich-city-index.html':rel);
   if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404,body:''});

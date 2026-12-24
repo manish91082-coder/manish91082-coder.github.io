@@ -5,3 +5,9 @@ export const RICH_CITY_BUILD=null;
 
 // An independently reviewed 0210+ operational UI binding is also required.
 export const RICH_CITY_OPS_UI_BUILD=null;
+
+// Independent 0212 exact TEST review for scoped read-only surfaces.
+export const RICH_CITY_CATALOGUE_STOCK_BUILD=null;
+
+// Independently reviewed 0215 opaque packet UI only. Default closed.
+export const RICH_CITY_PACKET_UI_BUILD=null;

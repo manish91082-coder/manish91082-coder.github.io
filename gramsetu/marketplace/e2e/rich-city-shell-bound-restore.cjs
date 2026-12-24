@@ -27,7 +27,7 @@ async function run(browser,width,audience){
    throw Error('unexpected API '+u.pathname);
   }
   const relative=decodeURIComponent(u.pathname.replace(/^\/gramsetu\/marketplace\//,''))||'index.html';
-  if(relative==='rich-city-build.js')return route.fulfill({contentType:'text/javascript',body:'export const RICH_CITY_BUILD='+JSON.stringify(build)+';export const RICH_CITY_OPS_UI_BUILD=null;'});
+  if(relative==='rich-city-build.js')return route.fulfill({contentType:'text/javascript',body:'export const RICH_CITY_BUILD='+JSON.stringify(build)+';export const RICH_CITY_OPS_UI_BUILD=null;export const RICH_CITY_CATALOGUE_STOCK_BUILD=null;export const RICH_CITY_PACKET_UI_BUILD=null;'});
   const f=path.join(root,relative==='index.html'?'rich-city-index.html':relative);
   if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return route.fulfill({status:404,body:''});
   return route.fulfill({contentType:mime[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)});

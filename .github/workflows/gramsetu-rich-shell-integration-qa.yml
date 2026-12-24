@@ -56,3 +56,8 @@ jobs:
           node --test gramsetu/marketplace/e2e/village-city-browser-bridge-v3-ops.test.mjs gramsetu/marketplace/e2e/operational-artifact-loader.test.mjs
           node gramsetu/marketplace/e2e/rich-city-ops-ui-restore.cjs
           node --test gramsetu/marketplace/e2e/village-city-fresh-queue-v3.test.mjs
+          node --test gramsetu/marketplace/e2e/village-city-fresh-queue-v4.test.mjs
+          node gramsetu/marketplace/e2e/city-commercial-0212-ui-local.cjs
+          node gramsetu/marketplace/e2e/rich-city-0212-read-restore.cjs
+          node --test gramsetu/marketplace/e2e/village-city-packet-v5.test.mjs
+          node gramsetu/marketplace/e2e/rich-city-0215-packet-restore.cjs

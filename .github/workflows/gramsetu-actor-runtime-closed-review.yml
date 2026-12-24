@@ -33,3 +33,7 @@ jobs:
         run: npm test
       - name: Frozen combined 132+0205–0212 closed and isolated synthetic SQL fixtures
         run: npm run test:combined
+      - name: Exact payment and refund status mock adapter regressions
+        run: node --test increment-0213-0214/payment-buyer-preflight.test.mjs increment-0215-0217/refund-status-read.test.mjs
+      - name: Consolidated exact 132+0205–0220 disposable native review
+        run: node combined-0220-increment.test.mjs

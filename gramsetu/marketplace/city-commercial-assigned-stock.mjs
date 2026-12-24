@@ -1,0 +1,31 @@
+// Detached 0215 opaque reviewed packet presentation. Never expose canonical
+// identifiers, evidence SHA, operation args, or grant IDs to the browser.
+// Exact actor-bound list/action adapter is required; no legacy fallback.
+const uuid=v=>typeof v==='string'&&/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(v);
+const exact=(v,keys)=>v&&Object.getPrototypeOf(v)===Object.prototype&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
+const qty=v=>Number.isSafeInteger(v)&&v>=0&&v<=100000000;
+const text=v=>typeof v==='string'&&v.trim()&&v.length<=300;
+const codes={RECEIVE:'receive_city_commercial_source_inventory',INSPECT:'inspect_city_commercial_source_inventory',DISPATCH:'dispatch_city_inventory_custody',CUSTODY_RECEIVE:'receive_city_inventory_custody'};
+const titles={RECEIVE:'मूल स्थल पर माल अलग रखें',INSPECT:'स्वतंत्र मात्रा और हालत जाँच',DISPATCH:'अधिकृत माल भेजें',CUSTODY_RECEIVE:'अधिकृत स्थान पर माल प्राप्त करें'};
+const el=(tag,label)=>{const n=document.createElement(tag);n.textContent=label;return n;};
+const actor=s=>s?.user?.id;
+export function mountAssignedCityStock(panel,{kind,config,expectedActor,listApprovedStockPackets,actApprovedStockPacket,clock=Date.now,pendingHandles=new Set()}={}){
+ const completed=pendingHandles;let generation=0,busy=false,closed=false;panel.replaceChildren();
+ const status=el('p','');status.role='status';const cards=document.createElement('div'),refresh=el('button','स्थिति फिर जाँचें');refresh.type='button';panel.append(el('h3',titles[kind]||'जाँचा आवंटन'),status,refresh,cards);
+ const active=g=>!closed&&generation===g&&panel.isConnected;
+ const valid=p=>exact(p,['action_handle','operation','label_hi','planned_quantity','accepted_quantity','site_label_hi','expires_at','status'])&&p.operation===codes[kind]&&uuid(p.action_handle)&&qty(p.planned_quantity)&&(p.accepted_quantity===null||qty(p.accepted_quantity)&&p.accepted_quantity<=p.planned_quantity)&&text(p.label_hi)&&text(p.site_label_hi)&&typeof p.expires_at==='string'&&Number.isFinite(Date.parse(p.expires_at))&&Date.parse(p.expires_at)>clock()&&['PENDING','ALREADY_APPLIED'].includes(p.status);
+ async function verify(){if(actor(await config.getSession())!==expectedActor)throw Error('ACTOR_CHANGED');}
+ const fail=()=>{cards.replaceChildren();status.textContent='स्वतंत्र आवंटित रिकॉर्ड की पुष्टि नहीं मिली। कोई नया काम नहीं भेजा जाएगा।';};
+ async function load(){if(busy||closed)return;const g=++generation;cards.replaceChildren();status.textContent='जाँचे आवंटन खुल रहे हैं…';
+  try{if(!Object.hasOwn(titles,kind)||config?.mode!=='test'||!uuid(expectedActor)||typeof listApprovedStockPackets!=='function'||typeof actApprovedStockPacket!=='function')throw Error('GATE');await verify();const raw=await listApprovedStockPackets({p_limit:20});await verify();if(!active(g))return;if(!Array.isArray(raw)||raw.length>20)throw Error('INVALID_PACKETS');const rows=raw.filter(p=>p?.operation===codes[kind]);if(rows.some(p=>!valid(p))||new Set(rows.map(p=>p.action_handle)).size!==rows.length)throw Error('INVALID_PACKETS');
+   if(!rows.length)status.textContent='अभी कोई चालू स्वतंत्र आवंटन नहीं।';else status.textContent='अधिकृत आवंटन; वास्तविक मात्रा या हालत अलग हो तो नई स्वतंत्र समीक्षा कराएँ।';
+   for(const p of rows){const card=document.createElement('article');card.className='gs-card';card.append(el('h4',p.label_hi),el('p',p.site_label_hi),el('p',p.accepted_quantity!==null?`गिनी/निर्धारित मात्रा ${p.planned_quantity} · स्वीकार ${p.accepted_quantity} · अलग ${p.planned_quantity-p.accepted_quantity}`:`निर्धारित मात्रा ${p.planned_quantity}`));
+    if(p.status==='ALREADY_APPLIED'){completed.delete(p.action_handle);card.append(el('p','सर्वर ने यह काम दर्ज होने की पुष्टि की।'));cards.append(card);continue;}
+    if(completed.has(p.action_handle)){card.append(el('p','पिछले प्रयास की पुष्टि बाकी। नई स्थिति जाँचें, दोबारा स्वतः नहीं भेजा जाएगा।'));cards.append(card);continue;}
+    const form=document.createElement('form'),label=el('label','मैं सामने मिली / भेजी मात्रा और हालत से इस स्वतंत्र आवंटन का मिलान करता/करती हूँ।'),check=document.createElement('input'),button=el('button','जाँचा काम दर्ज करें');check.type='checkbox';check.required=true;button.type='submit';label.prepend(check);form.append(label,button);card.append(form);cards.append(card);
+    form.onsubmit=async e=>{e.preventDefault();if(busy||!active(g)||!check.checked)return;busy=true;form.inert=true;refresh.disabled=true;try{await verify();if(!active(g)||!valid(p))throw Error('STALE_PACKET');completed.add(p.action_handle);const result=await actApprovedStockPacket({p_handle:p.action_handle,p_confirmed:true});if(!exact(result,['status'])||!['APPLIED','ALREADY_APPLIED'].includes(result.status))throw Error('READBACK_REQUIRED');await verify();if(!active(g))return;status.textContent='काम का परिणाम मिला; स्वतंत्र नवीन स्थिति फिर जाँचना जरूरी है।';}catch{if(active(g))fail();}finally{busy=false;refresh.disabled=false;form.inert=false;if(active(g))await load();}};
+   }
+  }catch{if(active(g))fail();}
+ }
+ refresh.onclick=()=>void load();void load();return {dispose(){closed=true;generation++;cards.replaceChildren();panel.replaceChildren();}};
+}
