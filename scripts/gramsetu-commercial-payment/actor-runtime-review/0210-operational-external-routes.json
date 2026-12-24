@@ -1,0 +1,241 @@
+{
+  "read_city_commercial_enrollment_policy": {
+    "lanes": [
+      "gs_ops_applicant_rpc"
+    ],
+    "resource_kind": "application_policy_role",
+    "resource_key": null,
+    "params": [
+      [
+        "p_role",
+        "text"
+      ]
+    ],
+    "signature": "gramsetu_ops_runtime.read_city_commercial_enrollment_policy(text)",
+    "result": "jsonb",
+    "canonical_source_sha256": "2b0656ea9c74e50e55f55f62cb4a30560d71ac6a651dcc9377815e4674a8a5cd"
+  },
+  "submit_city_commercial_enrollment": {
+    "lanes": [
+      "gs_ops_applicant_rpc"
+    ],
+    "resource_kind": "enrollment_policy",
+    "resource_key": "p_policy_id",
+    "params": [
+      [
+        "p_role",
+        "text"
+      ],
+      [
+        "p_policy_id",
+        "uuid"
+      ],
+      [
+        "p_terms_sha256",
+        "text"
+      ],
+      [
+        "p_privacy_sha256",
+        "text"
+      ],
+      [
+        "p_payload",
+        "jsonb"
+      ],
+      [
+        "p_consent",
+        "jsonb"
+      ],
+      [
+        "p_request_id",
+        "uuid"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "signature": "gramsetu_ops_runtime.submit_city_commercial_enrollment(text,uuid,text,text,jsonb,jsonb,uuid,boolean)",
+    "result": "uuid",
+    "canonical_source_sha256": "c9589dfd7de731823f99c76400b7253069c3965554e15b90e2711859185af46e"
+  },
+  "read_my_city_commercial_enrollments": {
+    "lanes": [
+      "gs_ops_applicant_rpc"
+    ],
+    "resource_kind": "self_list",
+    "resource_key": null,
+    "params": [],
+    "signature": "gramsetu_ops_runtime.read_my_city_commercial_enrollments()",
+    "result": "jsonb",
+    "canonical_source_sha256": "450c088f1a49b800e99dbea7c9414e21dbd685593eda36edd20c4df2f5622f5e"
+  },
+  "read_my_city_commercial_actor_activations": {
+    "lanes": [
+      "gs_ops_applicant_rpc"
+    ],
+    "resource_kind": "self_list",
+    "resource_key": null,
+    "params": [],
+    "signature": "gramsetu_ops_runtime.read_my_city_commercial_actor_activations()",
+    "result": "jsonb",
+    "canonical_source_sha256": "40d22d35811e454f43509a194bbeca6b468233f541cf7635952193ea06b502cb"
+  },
+  "list_my_city_commercial_membership_documents": {
+    "lanes": [
+      "gs_ops_applicant_rpc"
+    ],
+    "resource_kind": "self_list",
+    "resource_key": null,
+    "params": [],
+    "signature": "gramsetu_ops_runtime.list_my_city_commercial_membership_documents()",
+    "result": "jsonb",
+    "canonical_source_sha256": "68e5281475b30194e632387d1310cef78e732d57f20e934e2b2e451ed7b3f961"
+  },
+  "activate_my_city_commercial_buyer": {
+    "lanes": [
+      "gs_ops_applicant_rpc"
+    ],
+    "resource_kind": "enrollment",
+    "resource_key": "p_enrollment_id",
+    "params": [
+      [
+        "p_enrollment_id",
+        "uuid"
+      ],
+      [
+        "p_request_id",
+        "uuid"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "signature": "gramsetu_ops_runtime.activate_my_city_commercial_buyer(uuid,uuid,boolean)",
+    "result": "uuid",
+    "canonical_source_sha256": "703249790ac0f8f9b91638ffba63b0c97b8fcfa12a336fad515ae1c40cf26076"
+  },
+  "issue_my_city_commercial_membership_document": {
+    "lanes": [
+      "gs_ops_applicant_rpc"
+    ],
+    "resource_kind": "enrollment_document_policy",
+    "resource_key": "p_enrollment_id",
+    "params": [
+      [
+        "p_enrollment_id",
+        "uuid"
+      ],
+      [
+        "p_document_policy_id",
+        "uuid"
+      ],
+      [
+        "p_request_id",
+        "uuid"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "signature": "gramsetu_ops_runtime.issue_my_city_commercial_membership_document(uuid,uuid,uuid,boolean)",
+    "result": "uuid",
+    "canonical_source_sha256": "a5a9c277dd2080870bb859ae277bf4ec8bb6737aa041c1854ed05f7687c013ff"
+  },
+  "read_my_city_commercial_membership_document": {
+    "lanes": [
+      "gs_ops_applicant_rpc"
+    ],
+    "resource_kind": "document",
+    "resource_key": "p_document_id",
+    "params": [
+      [
+        "p_document_id",
+        "uuid"
+      ]
+    ],
+    "signature": "gramsetu_ops_runtime.read_my_city_commercial_membership_document(uuid)",
+    "result": "jsonb",
+    "canonical_source_sha256": "6e1505ad46185b8ed27f27b500122c00f9c276e708f308ea6569a2990466e409"
+  },
+  "review_registration": {
+    "lanes": [
+      "gs_ops_verifier_rpc"
+    ],
+    "resource_kind": "intake",
+    "resource_key": "p_registration_intake_id",
+    "params": [
+      [
+        "p_registration_intake_id",
+        "uuid"
+      ],
+      [
+        "p_event_type",
+        "text"
+      ],
+      [
+        "p_decision_code",
+        "text"
+      ],
+      [
+        "p_idempotency_key",
+        "uuid"
+      ],
+      [
+        "p_event_payload",
+        "jsonb"
+      ]
+    ],
+    "signature": "gramsetu_ops_runtime.review_registration(uuid,text,text,uuid,jsonb)",
+    "result": "jsonb",
+    "canonical_source_sha256": "154911adcfaff479b4610f9ec7f79fd91461618aec72a361de15dcd17986168e"
+  },
+  "list_my_city_commercial_enrollment_review_work": {
+    "lanes": [
+      "gs_ops_verifier_rpc",
+      "gs_ops_activator_rpc"
+    ],
+    "resource_kind": "assigned_list",
+    "resource_key": null,
+    "params": [
+      [
+        "p_limit",
+        "integer"
+      ]
+    ],
+    "signature": "gramsetu_ops_runtime.list_my_city_commercial_enrollment_review_work(integer)",
+    "result": "jsonb",
+    "canonical_source_sha256": "18607f2df75496b4c63b34de2b174905883a569ea301a7f4a9ab71db1537b2c3"
+  },
+  "act_my_city_commercial_enrollment_review": {
+    "lanes": [
+      "gs_ops_verifier_rpc",
+      "gs_ops_activator_rpc"
+    ],
+    "resource_kind": "assignment",
+    "resource_key": "p_assignment",
+    "params": [
+      [
+        "p_assignment",
+        "uuid"
+      ],
+      [
+        "p_request_id",
+        "uuid"
+      ],
+      [
+        "p_action",
+        "text"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "signature": "gramsetu_ops_runtime.act_my_city_commercial_enrollment_review(uuid,uuid,text,boolean)",
+    "result": "jsonb",
+    "canonical_source_sha256": "6ba37a50ec451f24eb8d58beb110a722d5db94cb2619b3ceeab91d522ec5dfa9"
+  }
+}

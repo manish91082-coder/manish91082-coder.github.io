@@ -4,8 +4,8 @@ const root=path.join(__dirname,'..'),origin='https://gs-rich-test.invalid',base=
 const actor='11111111-1111-4111-8111-111111111111',offer={id:'22222222-2222-4222-8222-222222222222',revision:1,mode:'test',sale_model:'INDEPENDENT_SELLER_ONLINE',category_class:'MP_ART_HANDLOOM',product_name:'QA synthetic review product',public_name:'QA synthetic seller',district:'Ujjain',village:'QA synthetic village',activity_claim:'MADE',net_quantity:1,quantity_unit:'piece',unit_price_minor:2500,tax_per_unit_minor:0,pickup_fee_minor:500,max_quantity:1,location_name:'QA synthetic site'};
 const buildConfig=async()=>{
  const {APPROVED_SYNTHETIC_CHECKOUT_ROUTES:routes}=await import(pathToFileURL(path.join(root,'route-inventory.mjs')).href);
- const sourceSha='a'.repeat(40),routeManifestJson=JSON.stringify({version:'GS_VILLAGE_CITY_ROUTE_MANIFEST_V1',mode:'test',origin,sourceSha,audience:'controlled_review',reviewSha256:'b'.repeat(64),routes,offerArtifacts:{}});
- return {enabled:true,mode:'test',sourceSha,origin,authUrl:origin+'/api/gramsetu/auth',rpcMode:'same_origin_village_city_v1',routeManifestJson,routeManifestSha256:createHash('sha256').update(routeManifestJson).digest('hex')};
+ const sourceSha='a'.repeat(40),routeManifestJson=JSON.stringify({version:'GS_VILLAGE_CITY_ROUTE_MANIFEST_V3',mode:'test',origin,sourceSha,audience:'controlled_review',reviewSha256:'b'.repeat(64),routes:{...routes,operations:[]},offerArtifacts:{}});
+ return {enabled:true,mode:'test',sourceSha,origin,authUrl:origin+'/api/gramsetu/auth',rpcMode:'same_origin_village_city_v3',routeManifestJson,routeManifestSha256:createHash('sha256').update(routeManifestJson).digest('hex')};
 };
 const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.webmanifest':'application/manifest+json'};
 async function run(browser,width,audience){
@@ -27,7 +27,7 @@ async function run(browser,width,audience){
    throw Error('unexpected API '+u.pathname);
   }
   const relative=decodeURIComponent(u.pathname.replace(/^\/gramsetu\/marketplace\//,''))||'index.html';
-  if(relative==='rich-city-build.js')return route.fulfill({contentType:'text/javascript',body:'export const RICH_CITY_BUILD='+JSON.stringify(build)+';'});
+  if(relative==='rich-city-build.js')return route.fulfill({contentType:'text/javascript',body:'export const RICH_CITY_BUILD='+JSON.stringify(build)+';export const RICH_CITY_OPS_UI_BUILD=null;'});
   const f=path.join(root,relative==='index.html'?'rich-city-index.html':relative);
   if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return route.fulfill({status:404,body:''});
   return route.fulfill({contentType:mime[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)});

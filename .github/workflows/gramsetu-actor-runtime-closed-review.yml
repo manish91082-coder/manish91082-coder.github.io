@@ -1,0 +1,35 @@
+name: GramSetu closed actor-runtime review
+
+# Read-only source checkout + local disposable review runtime only.
+# Does not apply schema, deploy, enable a release, or require environment secrets.
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/gramsetu-actor-runtime-closed-review.yml'
+      - 'scripts/gramsetu-commercial-payment/actor-runtime-review/**'
+      - 'gramsetu/marketplace/db/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  closed-local-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exact locked disposable test dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Six-route mock and SQL/ACL parity
+        run: npm test
+      - name: Frozen combined 132+0205–0212 closed and isolated synthetic SQL fixtures
+        run: npm run test:combined

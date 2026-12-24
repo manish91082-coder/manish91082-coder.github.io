@@ -912,6 +912,9 @@ function init(){
  }).catch(err=>{S.catalogueError=err;console.error(err);toast("Catalogue data नहीं खुला। नीचे दिए Retry button से फिर कोशिश करें।");return null}).finally(()=>{
   // These pages can already be in use while catalogue data loads for other routes.
   const path=route().path;
+  // Rich commercial private panels are independent of the discovery data.
+  // A late catalogue result must not dispose an in-progress identity-bound form.
+  if(richCity&&richCity.handles(path))return;
   if((path==="/pilot-pickup" && root.querySelector("[data-pilot-pickup]")) ||
      (path==="/notification-privacy" && root.querySelector("[data-pickup-notice]")) ||
      (path==="/easy" && root.querySelector("[data-easy-mode]")))return;

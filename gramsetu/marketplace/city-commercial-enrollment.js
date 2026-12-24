@@ -16,11 +16,11 @@ const verbs={
 };
 const panels=new WeakMap();
 let transport;
-export function configureCityCommercialEnrollment({enabled=false,getSession,callRpc,loadApprovedArtifacts}={}){
+export function configureCityCommercialEnrollment({enabled=false,mode="live",getSession,callRpc,loadApprovedArtifacts}={}){
   // This configuration is only for the trusted compiled deployment adapter.
   // No URL option, storage switch, fixture flag, or runtime self-enable.
   transport=enabled===true&&typeof getSession==="function"&&typeof callRpc==="function"
-    ?{getSession,callRpc,loadApprovedArtifacts}:undefined;
+    ?{mode,getSession,callRpc,loadApprovedArtifacts}:undefined;
 }
 export function cityCommercialEnrollmentEnabled(path){return Boolean(transport)&&Object.hasOwn(routes,path);}
 export async function verifiedCommercialArtifacts(policy,load){
@@ -71,7 +71,7 @@ export async function renderCityCommercialEnrollment(path,target=document.queryS
   section.className="gs-card";
   section.dataset.cityCommercialEnrollment=role;
   section.innerHTML='<h2></h2><p role="status" aria-live="polite"></p><button type="button" class="gs-action" data-refresh>स्थिति फिर जाँचें</button><div data-records></div><div data-body></div>';
-  section.querySelector("h2").textContent=titles[role]+" का वास्तविक पंजीकरण";
+  section.querySelector("h2").textContent=titles[role]+(adapter.mode==="test"?" का नियंत्रित परीक्षण पंजीकरण":" का वास्तविक पंजीकरण");
   target.append(section);
   const status=section.querySelector("[role=status]"),records=section.querySelector("[data-records]"),body=section.querySelector("[data-body]");
   let epoch=0,user=null,busy=false,pending=null;

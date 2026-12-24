@@ -53,3 +53,6 @@ jobs:
           node gramsetu/marketplace/e2e/rich-city-shell-bound-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-shell-two-tab-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-shell-legacy-restore.cjs
+          node --test gramsetu/marketplace/e2e/village-city-browser-bridge-v3-ops.test.mjs gramsetu/marketplace/e2e/operational-artifact-loader.test.mjs
+          node gramsetu/marketplace/e2e/rich-city-ops-ui-restore.cjs
+          node --test gramsetu/marketplace/e2e/village-city-fresh-queue-v3.test.mjs

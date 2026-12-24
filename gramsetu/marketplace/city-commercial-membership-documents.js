@@ -2,8 +2,8 @@
 // digitally signed credential claims. No persistence, external AI or uploads.
 const ID=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/,SHA=/^[0-9a-f]{64}$/;
 const kinds={AGREEMENT_RECEIPT:"स्वीकृत समझौते की पावती",ROLE_CARD:"ग्रामसेतु भूमिका कार्ड",MEMBERSHIP_CERTIFICATE:"ग्रामसेतु सदस्यता पुष्टि-पत्र"};
-const roles={BUYER:"खरीदार",SELLER:"विक्रेता",PRODUCER:"उत्पादक",FRANCHISE:"फ़्रेंचाइज़",DISTRIBUTOR:"वितरक"};
-const routes=new Set(["/workspace/customer/documents","/workspace/seller/documents","/workspace/producer/documents","/workspace/franchise/documents","/workspace/distributor/documents","/membership/documents"]);
+const roles={BUYER:"खरीदार",SELLER:"विक्रेता",PRODUCER:"उत्पादक",FRANCHISE:"फ़्रेंचाइज़",DISTRIBUTOR:"वितरक",DELIVERY:"डिलीवरी पार्टनर"};
+const routes=new Set(["/workspace/customer/documents","/workspace/seller/documents","/workspace/producer/documents","/workspace/franchise/documents","/workspace/distributor/documents","/workspace/delivery/documents","/membership/documents"]);
 const allowed=new Set(["list_my_city_commercial_membership_documents","issue_my_city_commercial_membership_document","read_my_city_commercial_membership_document"]);
 let cfg;
 export function configureCityCommercialMembershipDocuments(options={}){

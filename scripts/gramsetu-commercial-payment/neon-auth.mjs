@@ -128,13 +128,13 @@ export function createNeonCommercialAuth({baseUrl,issuer,audience,allowedOrigin,
   if(p.userId!==u.id)return null;
   return Object.freeze({userId:u.id,expiresAtMs:Math.min(expires,p.expiresAtMs),accessToken:jwt,sessionId:s.id,sessionCreatedAtMs:Number.isFinite(Date.parse(s.createdAt))?Date.parse(s.createdAt):null});
  }
- async function verifySession({accessToken,request}={}){
+ async function verifySession({accessToken,request,includeSessionId=false}={}){
   // Verify bearer before contacting session endpoint. Same user is required
   // across branch signature, live cookie-backed session and freshly issued JWT.
   try{
    const p=await verifyJwt(accessToken),s=await currentSession(request);
    if(!s||s.userId!==p.userId)return null;
-   return Object.freeze({verified:true,active:true,userId:p.userId,expiresAtMs:Math.min(s.expiresAtMs,p.expiresAtMs),recentAuthVerified:false});
+   return Object.freeze({verified:true,active:true,userId:p.userId,expiresAtMs:Math.min(s.expiresAtMs,p.expiresAtMs),recentAuthVerified:false,...(includeSessionId===true?{sessionId:s.sessionId}:{})});
   }catch(_){return null;}
  }
  return Object.freeze({verifySession,currentSession});
