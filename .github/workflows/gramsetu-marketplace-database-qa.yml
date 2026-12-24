@@ -194,6 +194,7 @@ jobs:
           node gramsetu/marketplace/e2e/city-commercial-home-visual.spec.cjs
           node --test gramsetu/marketplace/city-commercial-artifact-fetch.test.mjs
           node gramsetu/marketplace/e2e/city-commercial-collection-restore.cjs
+          node gramsetu/marketplace/e2e/city-commercial-server-transport-restore.cjs
           node gramsetu/marketplace/e2e/city-commercial-easy-mode-restore.cjs
           python -m unittest discover -s scripts -p test_gramsetu_city_commercial_package.py
           python -m unittest discover -s scripts -p test_gramsetu_city_commercial_readiness.py

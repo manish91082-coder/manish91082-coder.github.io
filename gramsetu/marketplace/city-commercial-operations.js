@@ -13,11 +13,11 @@ const labels={
  PAYMENT_AND_SCOPE_VERIFIED:"भुगतान और मौजूदा माल की सर्वर जाँच पास",
  PAYMENT_OR_SCOPE_REVIEW_REQUIRED:"भुगतान या माल की पुष्टि बाकी — काम न करें",
 };
-const opsFor=(role,tab)=>role==="seller"&&tab==="orders"?["ACCEPT","PACK"]:
- (role==="franchise"&&tab==="operations")||(role==="partner"&&tab==="deliveries")?["HANDOVER"]:[];
+const opsFor=(role,tab,config)=>config?.serverCheckoutOnly===true?(role==="seller"&&tab==="orders"?["ACCEPT"]:[]):
+ role==="seller"&&tab==="orders"?["ACCEPT","PACK"]:(role==="franchise"&&tab==="operations")||(role==="partner"&&tab==="deliveries")?["HANDOVER"]:[];
 export function cityCommercialOperationsEnabled(role,tab,config){
  return config?.enabled===true&&["test","live"].includes(config.mode)&&typeof config.getSession==="function"&&
- typeof config.callRpc==="function"&&opsFor(role,tab).length>0;
+ typeof config.callRpc==="function"&&opsFor(role,tab,config).length>0;
 }
 const text=(tag,content)=>{const el=document.createElement(tag);el.textContent=String(content);return el;};
 const actorOf=s=>{const id=s?.user?.id??s?.user_id;return typeof id==="string"&&UUID.test(id)?id.toLowerCase():null;};
@@ -41,8 +41,9 @@ function makeDetail(card,row){
 export function mountCityCommercialOperations(panel,role,tab,config){
  panel.replaceChildren();
  if(!cityCommercialOperationsEnabled(role,tab,config))return {dispose(){panel.replaceChildren();}};
- const operations=opsFor(role,tab);let generation=0,busy=false,disposed=false;
- const heading=text("h3","आज का काम");const note=text("p",config.mode==="test"?
+ const operations=opsFor(role,tab,config);let generation=0,busy=false,disposed=false;
+ const heading=text("h3","आज का काम");const note=text("p",config.serverCheckoutOnly===true?
+  "इस सीमित परीक्षण में सिर्फ़ बिना भुगतान के ऑर्डर की मंज़ूरी है। पैकिंग और सामान सौंपने का काम अभी बंद है।":config.mode==="test"?
   "व्यावसायिक प्रक्रिया का सुरक्षित परीक्षण। इस स्क्रीन से वास्तविक भुगतान, रिफंड या कमाई जारी नहीं होती।":
   "सिर्फ़ अपने मंज़ूर काम देखें। माल देने से पहले ग्राहक का एक बार उपयोग वाला प्रमाण और वास्तविक पैक जाँचें।");
  const refresh=text("button","काम फिर देखें");refresh.type="button";refresh.className="gs-action";refresh.dataset.commercialRefresh="";
