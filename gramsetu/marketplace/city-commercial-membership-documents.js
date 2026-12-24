@@ -3,7 +3,8 @@
 const ID=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/,SHA=/^[0-9a-f]{64}$/;
 const kinds={AGREEMENT_RECEIPT:"स्वीकृत समझौते की पावती",ROLE_CARD:"ग्रामसेतु भूमिका कार्ड",MEMBERSHIP_CERTIFICATE:"ग्रामसेतु सदस्यता पुष्टि-पत्र"};
 const roles={BUYER:"खरीदार",SELLER:"विक्रेता",PRODUCER:"उत्पादक",FRANCHISE:"फ़्रेंचाइज़",DISTRIBUTOR:"वितरक",DELIVERY:"डिलीवरी पार्टनर"};
-const routes=new Set(["/workspace/customer/documents","/workspace/seller/documents","/workspace/producer/documents","/workspace/franchise/documents","/workspace/distributor/documents","/workspace/delivery/documents","/membership/documents"]);
+const roleRoutes=Object.freeze({"/workspace/customer/documents":"BUYER","/workspace/seller/documents":"SELLER","/workspace/producer/documents":"PRODUCER","/workspace/franchise/documents":"FRANCHISE","/workspace/distributor/documents":"DISTRIBUTOR","/workspace/delivery/documents":"DELIVERY"});
+const routes=new Set([...Object.keys(roleRoutes),"/membership/documents"]);
 const allowed=new Set(["list_my_city_commercial_membership_documents","issue_my_city_commercial_membership_document","read_my_city_commercial_membership_document"]);
 let cfg;
 export function configureCityCommercialMembershipDocuments(options={}){
@@ -47,6 +48,12 @@ export function mountCityCommercialMembershipDocuments(path,target){
  const c=cfg,section=el("section",null,{class:"gs-card","data-city-commercial-membership-documents":"true"}),status=el("p","",{role:"status","aria-live":"polite"}),body=el("div",null);
  section.append(el("h2","मेरे ग्रामसेतु दस्तावेज़"),el("p","यह निजी खाता दस्तावेज़ हैं; सरकारी प्रमाणपत्र या डिजिटल हस्ताक्षर नहीं। प्रमाण की स्थिति बदल सकती है।"),status,body);
  target.replaceChildren(section);
+ const routeRole=Object.hasOwn(roleRoutes,path)?roleRoutes[path]:null,configuredRole=c.membershipRole||null;
+ // A dedicated workspace never offers an unrelated role, even for the same
+ // signed-in owner. The general account route retains all own roles.
+ if(configuredRole&&(!Object.hasOwn(roles,configuredRole)||routeRole&&configuredRole!==routeRole)){status.textContent="भूमिका का चयन मेल नहीं खाता। दस्तावेज़ अभी उपलब्ध नहीं हैं।";return{dispose(){section.remove();}};}
+ const selectedRole=routeRole||configuredRole;
+ if(selectedRole)section.insertBefore(el("p","दस्तावेज़ भूमिका: "+roles[selectedRole]),status);
  let disposed=false,epoch=0,user=null,busy=false,pending=null;const urls=new Set();
  const live=v=>!disposed&&section.isConnected&&epoch===v&&cfg===c;
  const rpc=(name,args={})=>{if(!allowed.has(name))throw Error("DOCUMENT_RPC_DENIED");return c.callRpc(name,args);};
@@ -61,8 +68,8 @@ export function mountCityCommercialMembershipDocuments(path,target){
    if(!id){notice("अपने सुरक्षित खाते में साइन इन करें।");return;}
    const allRows=await rpc("list_my_city_commercial_membership_documents");
    if(!await same(v,id))return;if(!Array.isArray(allRows)||allRows.some(r=>!ID.test(r.enrollment_id||"")||!ID.test(r.policy_id||"")||!Object.hasOwn(roles,r.role)||!Array.isArray(r.templates)))throw Error("DOCUMENT_READ_INVALID");
-   const rows=c.membershipRole?allRows.filter(r=>r.role===c.membershipRole):allRows;
-   if(!rows.length)body.append(el("p","अभी कोई स्वीकृत पंजीकरण नहीं मिला।"));
+   const rows=selectedRole?allRows.filter(r=>r.role===selectedRole):allRows;
+   if(!rows.length)body.append(el("p",selectedRole?"इस भूमिका का स्वीकृत पंजीकरण अभी नहीं मिला।":"अभी कोई स्वीकृत पंजीकरण नहीं मिला।"));
    for(const row of rows){
     const card=el("article",null,{class:"gs-card"});card.append(el("h3",roles[row.role]),el("p",row.role_current===true?"ग्रामसेतु की भूमिका वर्तमान में जाँची गई।":"भूमिका लंबित या वर्तमान नहीं। सिर्फ शर्तों की पावती उपलब्ध हो सकती है।"),el("p","शर्तों का संस्करण: "+row.terms_version));
     for(const t of row.templates){

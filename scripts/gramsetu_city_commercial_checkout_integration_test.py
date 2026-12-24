@@ -138,6 +138,38 @@ def exercise_city_commercial_checkout(db):
                     assert accepted_read_snapshot()==after_accept
                 assert accepted_read_snapshot()==after_accept
             print("PASS actual fresh buyer browser reads same unpaid seller-accepted order; distinct outsider read denied, one acceptance, hold/slot and all canonical snapshot unchanged")
+        if ENABLED:
+            # An alternative on the same accepted order, strictly rolled back
+            # before the existing synthetic payment/capture branch.
+            def cancel_snapshot():
+                return val("""SELECT jsonb_build_object(
+                   'request',(SELECT to_jsonb(q) FROM marketplace.city_commercial_cancellation_requests q WHERE q.order_id=%s),
+                   'completion',(SELECT to_jsonb(c) FROM marketplace.city_commercial_cancellation_completions c WHERE c.order_id=%s),
+                   'releaseCount',(SELECT count(*) FROM marketplace.inventory_movements m JOIN marketplace.city_commercial_checkout_orders c ON c.stock_reservation_id=m.reference_id WHERE c.order_id=%s AND m.movement_type='RELEASE'))""",(order,order,order))
+            before_cancel=cancel_snapshot()
+            assert before_cancel=={'request':None,'completion':None,'releaseCount':0}
+            with db.transaction(force_rollback=True):
+                calls=run_case(db,"cancel_buyer",{"actor":str(other),"order":str(order),"phase":"DENY"},"desktop-chromium")
+                assert calls==[("list_my_city_commercial_orders",str(other),False)]
+                assert accepted_read_snapshot()==after_accept and cancel_snapshot()==before_cancel
+                calls=run_case(db,"cancel_buyer",{"actor":str(buyer),"order":str(order),"phase":"CANCEL"},"desktop-chromium")
+                assert [a[0] for a in calls]==["list_my_city_commercial_orders","request_my_city_commercial_cancel","list_my_city_commercial_orders","read_my_city_commercial_cancel","request_my_city_commercial_cancel"]
+                assert all(a[1:]==(str(buyer),False) for a in calls)
+                cancelled=accepted_read_snapshot();journal=cancel_snapshot()
+                assert cancelled['order']['order_status']=='CANCELLED' and cancelled['acceptanceCount']==1
+                assert cancelled['eventCount']==after_accept['eventCount']+2
+                assert cancelled['payments']==cancelled['intents']==0
+                assert cancelled['checkout']==after_accept['checkout'] and cancelled['reservation']['released_at'] is not None and cancelled['reservation']['consumed_at'] is None
+                assert cancelled['lot']['quantity_available']==1 and cancelled['slot']['remaining_capacity']==1
+                assert cancelled['movementCount']==after_accept['movementCount']+1 and journal['releaseCount']==1
+                assert journal['request']['buyer_user_id']==str(buyer) and journal['request']['prior_order_status']=='SELLER_ACCEPTED' and journal['request']['reason_code']=='CHANGED_MIND'
+                assert journal['completion']['disposition']=='NO_PROVIDER_INTENT' and journal['completion']['request_id']==journal['request']['request_id'] and journal['completion']['completed_by']==str(buyer)
+                assert journal['completion']['released_quantity']==1 and journal['completion']['stock_reservation_id']==cancelled['reservation']['id']
+                calls=run_case(db,"cancel_buyer",{"actor":str(buyer),"order":str(order),"phase":"READ"},"desktop-chromium")
+                assert calls==[("list_my_city_commercial_orders",str(buyer),False),("read_my_city_commercial_cancel",str(buyer),False)]
+                assert accepted_read_snapshot()==cancelled and cancel_snapshot()==journal
+            assert accepted_read_snapshot()==after_accept and cancel_snapshot()==before_cancel
+            print("PASS actual native same-order buyer pre-pack cancellation branch, foreign denied, confirmation and exact replay, fresh cancelled read, one stock/slot release, no money; rollback restores accepted order")
         deny('SELECT marketplace.commercial_gateway_claim_intent(%s,%s,%s,%s)',(other,order,account,'test'),'42501')
         binding=val('SELECT marketplace.commercial_gateway_claim_intent(%s,%s,%s,%s)',(buyer,order,account,'test'));assert binding['state']=='CLAIMED' and binding['amountMinor']==3000
         pid=binding['paymentId'];claim=binding['claimId'];pr='order_QA'+uuid4().hex[:12];pay='pay_QA'+uuid4().hex[:12];receipt='gs_'+sha256(str(pid).encode()).hexdigest()[:36]

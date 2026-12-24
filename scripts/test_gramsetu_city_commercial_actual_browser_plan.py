@@ -93,4 +93,16 @@ class AcceptedBuyerReadOnlyPlan(unittest.TestCase):
    with self.assertRaises(ValueError):plan("accepted_buyer",bad,f)
   for bad in [{**f,"actor":"wrong"},{**f,"owner":"true"},{**f,"other":uid()}]:
    with self.assertRaises(ValueError):plan("accepted_buyer",request,bad)
+class CancelBuyerPlan(unittest.TestCase):
+ def test_cancel_exact_confirmed_order_and_fixed_actor(self):
+  f={"actor":uid(),"order":uid(),"phase":"CANCEL"};a={"p_order":f["order"],"p_request":uid(),"p_reason":"CHANGED_MIND","p_confirmed":True}
+  req={"name":"request_my_city_commercial_cancel","args":a}
+  self.assertEqual(plan("cancel_buyer",req,f),(req["name"],f["actor"],False,tuple(a.values())))
+  other={**f,"actor":uid(),"phase":"DENY"}
+  self.assertEqual(plan("cancel_buyer",req,other)[1],other["actor"])
+  for bad in [{**req,"actor":other["actor"]},{**req,"args":dict(a,p_order=uid())},{**req,"args":dict(a,p_confirmed=False)},{**req,"args":dict(a,p_confirmed=1)},{**req,"args":dict(a,p_reason="OTHER")},{**req,"args":dict(a,p_request="invalid")},{"name":"commercial_gateway_claim_intent","args":{}}]:
+   with self.assertRaises(ValueError):plan("cancel_buyer",bad,f)
+  with self.assertRaises(ValueError):plan("cancel_buyer",req,{**f,"phase":"READ"})
+  with self.assertRaises(ValueError):plan("cancel_buyer",{"name":"read_my_city_commercial_cancel","args":{"p_order":uid()}},f)
+  self.assertEqual(plan("cancel_buyer",{"name":"read_my_city_commercial_cancel","args":{"p_order":f["order"]}},{**f,"phase":"READ"})[3],(f["order"],))
 if __name__=="__main__":unittest.main()

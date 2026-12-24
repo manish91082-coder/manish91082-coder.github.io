@@ -22,6 +22,10 @@ BAG = {
  "read_my_city_commercial_pickup_batch": ("p_batch_request_id",),
  "list_my_city_commercial_orders": ("p_limit",),
 }
+CANCEL = {
+ "request_my_city_commercial_cancel": ("p_order","p_request","p_reason","p_confirmed"),
+ "read_my_city_commercial_cancel": ("p_order",),
+}
 CAT = {
  "read_my_city_commercial_catalogue_context": ("p_category","p_search","p_limit"),
  "list_my_city_commercial_catalogue_work": ("p_limit",),
@@ -41,6 +45,21 @@ def plan(case, payload, fixture):
             or type(payload) is not dict or payload!={"name":"list_my_city_commercial_orders","args":{"p_limit":20}}):
             raise ValueError("accepted buyer read scope")
         return "list_my_city_commercial_orders",fixture["actor"],False,(20,)
+    if case=="cancel_buyer":
+        if (type(fixture) is not dict or set(fixture)!={"actor","order","phase"} or not is_uuid(fixture["actor"]) or not is_uuid(fixture["order"])
+            or fixture["phase"] not in ("CANCEL","READ","DENY") or type(payload) is not dict or set(payload)!={"name","args"} or type(payload["args"]) is not dict):
+            raise ValueError("cancel buyer scope")
+        name,args=payload["name"],payload["args"]
+        if name=="list_my_city_commercial_orders" and args=={"p_limit":20}:
+            return name,fixture["actor"],False,(20,)
+        if name=="read_my_city_commercial_cancel" and args=={"p_order":fixture["order"]}:
+            return name,fixture["actor"],False,(fixture["order"],)
+        # DENY deliberately sends the same exact request as a different fixed
+        # actor to exercise PostgreSQL's ownership guard, not a bridge denial.
+        if (name=="request_my_city_commercial_cancel" and fixture["phase"] in ("CANCEL","DENY") and set(args)==set(CANCEL[name])
+            and args["p_order"]==fixture["order"] and is_uuid(args["p_request"]) and args["p_reason"]=="CHANGED_MIND" and args["p_confirmed"] is True):
+            return name,fixture["actor"],False,tuple(args[k] for k in CANCEL[name])
+        raise ValueError("cancel buyer method scope")
     if case not in ("bag","catalogue") or type(payload) is not dict or set(payload) != ({"name","args"} if case=="bag" else {"actor","name","args"}):
         raise ValueError("request shape")
     name,args=payload["name"],payload["args"]
@@ -119,7 +138,7 @@ def require_disposable_fixture(db):
 def scoped_rpc(db,name,actor,guest,values):
     # A successful nested savepoint preserves intended writes, but not this
     # request's impersonation or timing config. Failure rolls BACK the savepoint.
-    methods=BAG|CAT
+    methods=BAG|CAT|CANCEL
     if name not in methods or len(values)!=len(methods[name]) or guest!=(name=="list_city_commercial_pickup_offers") or not is_uuid(actor):
         raise ValueError("scoped RPC contract")
     with db.transaction():
@@ -150,9 +169,9 @@ def scoped_rpc(db,name,actor,guest,values):
 def bridge(db,case,fixture):
     """Same-origin local static module + precise QA RPC, serialized DB savepoints."""
     mutex=threading.Lock();calls=[]
-    modules={"bag":("city-commercial-bag.js",),"catalogue":("city-commercial-catalogue-import.js",),"accepted_buyer":("city-commercial-buyer.js","city-commercial-public-disclosure.js")}[case]
+    modules={"bag":("city-commercial-bag.js",),"catalogue":("city-commercial-catalogue-import.js",),"accepted_buyer":("city-commercial-buyer.js","city-commercial-public-disclosure.js"),"cancel_buyer":("city-commercial-buyer.js","city-commercial-public-disclosure.js")}[case]
     static={name:(ROOT/"gramsetu/marketplace"/name).read_bytes() for name in modules}
-    endpoint={"bag":"/qa/bag-rpc","catalogue":"/qa/rpc","accepted_buyer":"/qa/accepted-buyer-orders"}[case]
+    endpoint={"bag":"/qa/bag-rpc","catalogue":"/qa/rpc","accepted_buyer":"/qa/accepted-buyer-orders","cancel_buyer":"/qa/cancel-buyer-orders"}[case]
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args):pass
         def respond(self,status,value,ctype="application/json"):
@@ -201,6 +220,13 @@ def run_case(db,case,fixture,project):
             env={k:os.environ[k] for k in ("PATH","HOME","CI","TMPDIR","LANG","LC_ALL","PLAYWRIGHT_BROWSERS_PATH","NODE_PATH") if k in os.environ}
             env["GRAMSETU_BASE_URL"]=origin;env["GS_ACCEPTED_BUYER_FIXTURE"]=json.dumps(fixture)
             subprocess.run(["node",str(e2e/"city-commercial-accepted-buyer-restore.cjs")],cwd=e2e,env=env,check=True,timeout=90)
+        return calls
+    if case=="cancel_buyer":
+        if project!="desktop-chromium":raise ValueError("cancel buyer desktop only")
+        with bridge(db,case,fixture) as (origin,calls):
+            env={k:os.environ[k] for k in ("PATH","HOME","CI","TMPDIR","LANG","LC_ALL","PLAYWRIGHT_BROWSERS_PATH","NODE_PATH") if k in os.environ}
+            env["GRAMSETU_BASE_URL"]=origin;env["GS_CANCEL_BUYER_FIXTURE"]=json.dumps(fixture)
+            subprocess.run(["node",str(e2e/"city-commercial-cancel-buyer-restore.cjs")],cwd=e2e,env=env,check=True,timeout=90)
         return calls
     if case not in ("bag","catalogue"):raise ValueError("unknown actual fixture")
     cli=e2e/"node_modules/@playwright/test/cli.js"
