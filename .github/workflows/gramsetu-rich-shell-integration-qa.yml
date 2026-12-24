@@ -67,6 +67,7 @@ jobs:
           node --test gramsetu/marketplace/e2e/village-city-refund-v7.test.mjs
           node gramsetu/marketplace/e2e/city-refund-discovery-local.cjs
           node gramsetu/marketplace/e2e/rich-city-refund-v7-restore.cjs
+          node gramsetu/marketplace/e2e/rich-city-original-finance-refund-nav-restore.cjs
           node --test gramsetu/marketplace/e2e/collection-page-client-v8.test.mjs
           node gramsetu/marketplace/e2e/rich-city-guest-collection-v8-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-checkout-capability-restore.cjs

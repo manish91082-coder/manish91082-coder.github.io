@@ -140,7 +140,61 @@ def exercise_city_commercial_settlement_packet(db,order,pay,buyer,contract,after
     # at present, not an artificial historical start. Use exact current timestamp.
     # Packet material must be private; browser cannot write, even with FINANCE.
     p=packet()
+    from gramsetu_city_commercial_settlement_browser_test import ENABLED,run_phase
+    browser_enabled=ENABLED and not after_refund and contract['model']=='INDEPENDENT_SELLER_ONLINE' and net==2882
+    batch=None;last_browser_snapshot=None
+    def snapshot():
+        return one("""SELECT jsonb_build_object(
+          'order',to_jsonb(o),'checkout',to_jsonb(c),'reservation',to_jsonb(h),'lot',to_jsonb(l),'slot',to_jsonb(s),
+          'paymentRows',(SELECT coalesce(jsonb_agg(to_jsonb(p) ORDER BY p.id),'[]'::jsonb) FROM marketplace.payments p WHERE p.order_id=o.id),
+          'sourcePacket',(SELECT to_jsonb(r) FROM marketplace.city_commercial_settlement_review_packets r WHERE r.id=%s),
+          'binding',(SELECT to_jsonb(b) FROM marketplace.city_commercial_settlement_review_packet_bindings b WHERE b.packet_id=%s),
+          'batch',(SELECT to_jsonb(b) FROM marketplace.city_commercial_settlement_batches b JOIN marketplace.city_commercial_settlement_review_packet_bindings q ON q.batch_id=b.id WHERE q.packet_id=%s),
+          'opsPacket',(SELECT to_jsonb(r) FROM marketplace.city_commercial_settlement_ops_review_packets r JOIN marketplace.city_commercial_settlement_review_packet_bindings q ON q.batch_id=r.batch_id WHERE q.packet_id=%s),
+          'allocation',(SELECT to_jsonb(a) FROM marketplace.city_commercial_settlement_allocations a WHERE a.order_id=o.id),
+          'confirmation',(SELECT to_jsonb(a) FROM marketplace.city_commercial_settlement_confirmations a JOIN marketplace.city_commercial_settlement_review_packet_bindings q ON q.batch_id=a.batch_id WHERE q.packet_id=%s),
+          'postings',(SELECT coalesce(jsonb_agg(to_jsonb(a) ORDER BY a.account,a.side,a.org_id),'[]'::jsonb) FROM marketplace.city_commercial_settlement_postings a WHERE a.order_id=o.id),
+          'batchCount',(SELECT count(*) FROM marketplace.city_commercial_settlement_batches),
+          'bindingCount',(SELECT count(*) FROM marketplace.city_commercial_settlement_review_packet_bindings),
+          'allocationCount',(SELECT count(*) FROM marketplace.city_commercial_settlement_allocations),
+          'confirmationCount',(SELECT count(*) FROM marketplace.city_commercial_settlement_confirmations),
+          'movements',(SELECT count(*) FROM marketplace.inventory_movements),'payments',(SELECT count(*) FROM marketplace.payments),
+          'intents',(SELECT count(*) FROM marketplace.commercial_payment_intents),'captures',(SELECT count(*) FROM marketplace.commercial_capture_journal),
+          'refunds',(SELECT count(*) FROM marketplace.refunds),'refundJournal',(SELECT count(*) FROM marketplace.commercial_refund_journal))
+          FROM marketplace.orders o JOIN marketplace.city_commercial_checkout_orders c ON c.order_id=o.id
+          JOIN marketplace.stock_reservations h ON h.id=c.stock_reservation_id JOIN marketplace.inventory_lots l ON l.id=h.inventory_lot_id
+          JOIN marketplace.assisted_pickup_slots s ON s.id=c.pickup_slot_id WHERE o.id=%s""",p,p,p,p,p,order)
+    def browser(phase,user):
+        nonlocal batch,last_browser_snapshot
+        trusted();before=snapshot()
+        result=run_phase(db,dict(actor=str(user),order=str(order),packet=str(p),batch=str(batch) if batch else None,phase=phase,net=net))
+        if phase=='FINANCE':batch=result
+        after=snapshot()
+        if phase in ('DENY','READ'):
+            assert result is None and before==after
+        elif phase=='FINANCE':
+            assert before['binding'] is None and before['batch'] is None and before['allocation'] is None and before['confirmation'] is None and before['postings']==[]
+            allowed={'binding','batch','allocation','batchCount','bindingCount','allocationCount'}
+            assert all(after[k]==before[k] for k in before if k not in allowed)
+            assert all(after[k]==before[k]+1 for k in ('batchCount','bindingCount','allocationCount'))
+            assert after['binding']['packet_id']==str(p) and after['binding']['batch_id']==str(batch)
+            assert after['batch']['id']==str(batch) and after['batch']['finance_actor']==str(user) and after['batch']['request_id']==str(p) and after['batch']['bank_credit_minor']==net and after['batch']['provider_net_minor']==net
+            a=after['allocation'];assert a['batch_id']==str(batch) and a['order_id']==str(order) and a['captured_minor']==3000 and a['refunded_minor']==0 and a['provider_fee_minor']==100 and a['provider_fee_tax_minor']==18 and a['payment_id']==after['paymentRows'][0]['id']
+        else:
+            assert result==batch and before['confirmation'] is None and before['postings']==[] and before['opsPacket'] is not None
+            assert all(after[k]==before[k] for k in before if k not in ('confirmation','confirmationCount','postings'))
+            assert after['confirmationCount']==before['confirmationCount']+1
+            c=after['confirmation'];assert c['batch_id']==str(batch) and c['ops_actor']==str(user) and c['independent_review_sha256']==before['opsPacket']['independent_evidence_sha']
+            postings=after['postings'];assert postings and all(x['batch_id']==str(batch) and x['order_id']==str(order) and x['currency']=='INR' and x['side'] in ('DEBIT','CREDIT') for x in postings)
+            assert sum(x['amount_minor'] if x['side']=='DEBIT' else -x['amount_minor'] for x in postings)==0
+            clearing=[x for x in postings if x['account']=='MERCHANT_BANK_REVIEWED_CLEARING'];assert sum(x['amount_minor'] for x in clearing)==net and all(x['side']=='DEBIT' for x in clearing)
+            seller_rows=[x for x in postings if x['account']=='SELLER_PAYABLE'];assert sum(x['amount_minor'] for x in seller_rows)==contract['unit']-500 and all(x['org_id']==str(contract['seller']) and x['side']=='CREDIT' for x in seller_rows)
+        last_browser_snapshot=after;actor(user);return result
+    def replay_unchanged(user):
+        if browser_enabled:
+            trusted();assert snapshot()==last_browser_snapshot;actor(user)
     actor(buyer);deny(listing);deny(prep,p,'test');deny(conf,p,'test')
+    if browser_enabled:browser('DENY',buyer)
     actor(fin);deny("SELECT id FROM marketplace.city_commercial_settlement_review_packets")
     deny("INSERT INTO marketplace.city_commercial_settlement_review_packets DEFAULT VALUES RETURNING id")
     deny("SELECT marketplace.prepare_city_commercial_settlement(NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,true)")
@@ -162,7 +216,8 @@ def exercise_city_commercial_settlement_packet(db,order,pay,buyer,contract,after
         with db.transaction(force_rollback=True):
             actor(buyer);one('SELECT marketplace.request_my_city_commercial_return(%s,%s,1,%s,NULL,true)',order,uuid4(),'WRONG_ITEM')
             actor(fin);deny(prep,p,'test');trusted()
-    actor(fin);batch=one(prep,p,'test');assert one(prep,p,'test')==batch
+    if browser_enabled:browser('FINANCE',fin)
+    actor(fin);batch=one(prep,p,'test');assert one(prep,p,'test')==batch;replay_unchanged(fin)
     assert any(x['packetId']==str(p) and x['state']=='AWAITING_INDEPENDENT_REVIEW' for x in one(listing)['rows'])
     actor(ops);deny(conf,p,'test')
     trusted();assert one('SELECT count(*) FROM marketplace.city_commercial_settlement_postings WHERE batch_id=%s',batch)==0
@@ -175,11 +230,13 @@ def exercise_city_commercial_settlement_packet(db,order,pay,buyer,contract,after
         run("INSERT INTO marketplace.support_tickets(created_by,order_id,subject,description) VALUES(%s,%s,'QA newly opened','QA hold')",buyer,order)
         actor(ops);deny(conf,p,'test');trusted()
     actor(ops);assert any(x['packetId']==str(p) and x['state']=='READY_FOR_OPS' for x in one(listing)['rows'])
-    assert one(conf,p,'test')==batch;assert one(conf,p,'test')==batch
+    if browser_enabled:browser('OPS',ops)
+    actor(ops);assert one(conf,p,'test')==batch;assert one(conf,p,'test')==batch;replay_unchanged(ops)
     row=next(x for x in one(listing)['rows'] if x['packetId']==str(p))
     assert row['state']=='REVIEWED_STATEMENT_MATCH' and row['payoutStatus']=='NOT_PAID_BY_THIS_SYSTEM'
     assert 'providerReportSha256' not in row['batch']
     actor(buyer);deny(listing);deny(conf,p,'test')
+    if browser_enabled:browser('READ',fin)
     trusted()
     assert one("SELECT count(*) FROM marketplace.city_commercial_settlement_confirmations WHERE batch_id=%s",batch)==1
     assert one("SELECT bank_credit_minor FROM marketplace.city_commercial_settlement_batches WHERE id=%s",batch)==net
@@ -194,4 +251,5 @@ def exercise_city_commercial_settlement_packet(db,order,pay,buyer,contract,after
         run("INSERT INTO marketplace.support_tickets(created_by,order_id,subject,description) VALUES(%s,%s,'QA post-reconciliation','QA hold')",buyer,order)
         assert one("SELECT marketplace.city_commercial_settlement_allocation_current(%s)",order) is False
     duplicate=packet();actor(fin);deny(prep,duplicate,'test');trusted()
+    if browser_enabled:print('PASS actual native same delivered synthetic pickup order: buyer denial, assigned Finance prepare, independent Ops confirm, fresh Finance read, immutable source commerce and exact balanced posting/replay; no payout/provider')
     print('PASS actual scoped reviewed settlement packets '+contract['model']+(' after refund' if after_refund else '')+'; private evidence required, direct control denied, independent review and balanced account match; no payout')
