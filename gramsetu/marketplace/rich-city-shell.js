@@ -90,7 +90,7 @@ export async function createRichCityShell(){
  // rejected config nor legacy direct transport may fall back to private APIs.
  let audience='unavailable',cfg=null,current=null,binding=null,bindPending=null,artifactLoaders=null;
  const opsUi=reviewedOpsUi(RICH_CITY_BUILD,RICH_CITY_OPS_UI_BUILD),catalogueStockUi=reviewedCatalogueStockUi(RICH_CITY_BUILD,RICH_CITY_CATALOGUE_STOCK_BUILD),packetUi=reviewedPacketUi(RICH_CITY_BUILD,RICH_CITY_PACKET_UI_BUILD),careUi=reviewedAftercare(RICH_CITY_BUILD,RICH_CITY_AFTERCARE_UI_BUILD),refundUi=reviewedRefundUi(RICH_CITY_BUILD,RICH_CITY_REFUND_UI_BUILD),collectionUi=reviewedCollectionUi(RICH_CITY_COLLECTION_UI_BUILD,RICH_CITY_BUILD);
- let collectionClient=null,collectionMount=null,collectionHost=null,collectionKey=null,collectionPin='';try{if(collectionUi)collectionClient=createCollectionPageClient({origin:collectionUi.origin,mode:collectionUi.mode});}catch{}
+ let collectionClient=null,collectionMount=null,collectionHost=null,collectionKey=null,collectionPin='',checkoutPin='';try{if(collectionUi)collectionClient=createCollectionPageClient({origin:collectionUi.origin,mode:collectionUi.mode});}catch{}
  let packetPending=new Set();let serial=0,panelMount=null,buyerMount=null,buyerHost=null,lastPath='',mountedHost=null;
  const practiceApproval=reviewedBuild.RICH_CITY_TRAINING_PRACTICE_BUILD;
  const practiceAllowed=p=>!!(roleForTrainingRoute(p)&&exact(practiceApproval,['version','mode','origin','sourceSha','contentSha256','reviewSha256','routes','officialCompletion'])&&practiceApproval.version==='GS_RICH_TRAINING_PRACTICE_V1'&&practiceApproval.mode==='review_only'&&practiceApproval.origin===location.origin&&/^https:\/\//.test(location.origin)&&/^[a-f0-9]{40}$/.test(practiceApproval.sourceSha)&&(!RICH_CITY_BUILD||practiceApproval.sourceSha===RICH_CITY_BUILD.sourceSha)&&practiceApproval.contentSha256==='42c5ffd97779d206403512c3dd36b80419e95fbe4f3dfefb0918968ab965fe87'&&sha64(practiceApproval.reviewSha256)&&practiceApproval.officialCompletion===false&&Array.isArray(practiceApproval.routes)&&new Set(practiceApproval.routes).size===practiceApproval.routes.length&&practiceApproval.routes.every(x=>!!roleForTrainingRoute(x))&&practiceApproval.routes.includes(p));
@@ -98,8 +98,11 @@ export async function createRichCityShell(){
  const routeAllowed=(lane,name)=>binding?.enabledRoute(lane,name)===true;
  const privateAllowed=()=>cfg?.enabled===true&&audience==='protected';
  const buyerAllowed=p=>p==='/commercial-city'?routeAllowed('guest','list_city_commercial_pickup_offers'):
-   p==='/workspace/customer/cart'?['list_my_city_commercial_pickup_slots','read_my_city_commercial_pickup_quote','submit_my_city_commercial_pickup'].every(n=>routeAllowed('private',n)):
+   p==='/workspace/customer/cart'?['list_my_city_commercial_pickup_slots','read_my_city_commercial_pickup_quote','submit_my_city_commercial_pickup','list_my_city_commercial_orders'].every(n=>routeAllowed('private',n)):
    buyerRoutes.has(p)&&routeAllowed('private','list_my_city_commercial_orders');
+ const checkoutGroupReady=()=>privateAllowed()&&buyerAllowed('/commercial-city')&&buyerAllowed('/workspace/customer/cart');
+ const checkoutReady=()=>checkoutGroupReady()&&actorValid(current?.actor);
+ const checkoutNeedsSignIn=()=>checkoutGroupReady()&&!actorValid(current?.actor);
  const sellerAllowed=p=>p==='/workspace/seller/orders'&&cfg?.serverCheckoutOnly===true&&['list_my_city_commercial_operations_work','accept_city_commercial_pickup_order'].every(n=>routeAllowed('private',n));
  const opsGroup=(g,methods)=>!!(opsUi?.groups.includes(g)&&artifactLoaders&&privateAllowed()&&actorValid(current?.actor)&&methods.every(n=>routeAllowed('operations',n)));
  const applicantAllowed=p=>applicantRoutes.has(p)&&opsGroup('applicant',applicantRPC)&&typeof artifactLoaders?.loadApprovedArtifacts==='function';
@@ -143,13 +146,13 @@ export async function createRichCityShell(){
  const packetAllowed=p=>!!(packetUi&&privateAllowed()&&actorValid(current?.actor)&&packetRoutes.has(p)&&routeAllowed('operations','list_my_reviewed_packet_actions')&&routeAllowed('packet','action')&&typeof cfg.listApprovedStockPackets==='function'&&typeof cfg.actApprovedStockPacket==='function');
  function disposePanel(){panelMount?.dispose?.();panelMount=null;}
  function clearPrivate(){
-  serial++;disposePanel();packetPending=new Set();buyerMount?.dispose?.();buyerMount=null;buyerHost=null;current=null;cfg=null;artifactLoaders=null;statementReaders=new Map();savedAddressReader=null;opsHealthReader=null;wishlistClient=null;opsWorkClient=null;mediaMetadataReader=null;opsAuditReader=null;trainingReceiptClient=null;opsSystemReader=null;opsAIReader=null;legacyMetadataReader=null;audience='unavailable';configureCityCommercialSupport({enabled:false});configureCityCommercialCatalogue({enabled:false});configureCityCommercialEnrollment({enabled:false});configureCityCommercialEnrollmentReview({enabled:false});configureCityCommercialMembershipDocuments({enabled:false});
+  serial++;checkoutPin='';collectionMount?.clearCheckout?.();disposePanel();packetPending=new Set();buyerMount?.dispose?.();buyerMount=null;buyerHost=null;current=null;cfg=null;artifactLoaders=null;statementReaders=new Map();savedAddressReader=null;opsHealthReader=null;wishlistClient=null;opsWorkClient=null;mediaMetadataReader=null;opsAuditReader=null;trainingReceiptClient=null;opsSystemReader=null;opsAIReader=null;legacyMetadataReader=null;audience='unavailable';configureCityCommercialSupport({enabled:false});configureCityCommercialCatalogue({enabled:false});configureCityCommercialEnrollment({enabled:false});configureCityCommercialEnrollmentReview({enabled:false});configureCityCommercialMembershipDocuments({enabled:false});
   // Clear credentials, receipts, custody proof and any private panel immediately,
   // not only on the next RPC. No cached view is restored without fresh bind.
   if(mountedHost?.isConnected){mountedHost.replaceChildren(node('p','खाते की स्थिति फिर जाँची जा रही है।',{role:'status'}));}
  }
  function resetIdentity(){clearPrivate();}
- function prepare(p){const next=collectionContext(p)?.key||null;if(collectionMount&&next!==collectionKey){collectionPin=collectionMount.readPin();collectionMount.dispose();collectionMount=null;collectionHost=null;collectionKey=null;}serial++;disposePanel();if(!buyerRoutes.has(p))buyerMount?.hide?.();lastPath=p;mountedHost=null;}
+ function prepare(p){if(p!=='/commercial-city')checkoutPin='';const next=collectionContext(p)?.key||null;if(collectionMount&&next!==collectionKey){collectionPin=collectionMount.readPin();collectionMount.dispose();collectionMount=null;collectionHost=null;collectionKey=null;}serial++;disposePanel();if(!buyerRoutes.has(p))buyerMount?.hide?.();lastPath=p;mountedHost=null;}
  const refresh=()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed'));
  let channel=null;try{channel=new BroadcastChannel('gramsetu-rich-account-session-v1');channel.onmessage=e=>{if(e.data==='changed'){clearPrivate();if(!document.hidden)refresh();}};}catch{}
  function notifyLocalIdentity(){try{channel?.postMessage('changed');localStorage.setItem('gramsetu-rich-account-session-v1',crypto.randomUUID());}catch{}refresh();}
@@ -161,7 +164,7 @@ export async function createRichCityShell(){
  try{binding=await (RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v8'?bindV8:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v7'?bindV7:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v6'?bindV6:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v5'?bindV5:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v4'?bindV4:bindV3)({config:RICH_CITY_BUILD,onClearPrivate:clearPrivate});}catch{}
  async function ensureBinding(){
   if(current)return current;if(!binding)return null;
-  if(!bindPending)bindPending=(async()=>{try{const v=await binding.bind();if(document.hidden)return null;current=v;audience=v.audience;cfg=v.config;if(cfg.enabled)configureCityCommercialBuyer(cfg);
+  if(!bindPending)bindPending=(async()=>{try{const v=await binding.bind();if(document.hidden)return null;current=v;audience=v.audience;cfg=v.config;if(cfg.enabled)configureCityCommercialBuyer({...cfg,pickupCheckoutEnabled:checkoutReady(),pickupCheckoutSignInRequired:checkoutNeedsSignIn()});
     if(opsUi&&v.audience==='protected'&&actorValid(v.actor)){
       try{const loaders=await createOperationalArtifactLoader({...opsUi.artifactConfig,sourceSha:RICH_CITY_BUILD.sourceSha,origin:RICH_CITY_BUILD.origin,mode:'test',expectedActor:v.actor,getSession:v.config.getSession});if(current===v&&!document.hidden)artifactLoaders=loaders;}catch{artifactLoaders=null;}
     }
@@ -210,7 +213,7 @@ export async function createRichCityShell(){
    if(p.startsWith('/workspace/customer'))for(const target of ['/workspace/customer/receipts','/workspace/customer/returns','/workspace/customer/support'])host.append(link(target,careRoutes.get(target)[1]+(careAllowed(target)?' · नियंत्रित टेस्ट':' · अभी बंद')));
    if(p.startsWith('/workspace/customer'))host.append(link('/workspace/customer/refund-status','धनवापसी की सर्वर पुष्टि'+(refundAllowed('/workspace/customer/refund-status')?' · नियंत्रित पढ़ना':' · अभी बंद')));
    if(!buyerHost)buyerHost=node('section',null);host.append(buyerHost);
-   if(!buyerMount)buyerMount=mountCityCommercialBuyer(p,buyerHost);else buyerMount.navigate(p);return;
+   const initialPin=p==='/commercial-city'&&checkoutReady()?checkoutPin:'';checkoutPin='';if(!buyerMount)buyerMount=mountCityCommercialBuyer(p,buyerHost,{initialPin});else buyerMount.navigate(p,{initialPin});return;
   }
   if(!privateAllowed()){blocked(host,'यह केवल देखने की समीक्षा है। खाता, आवेदन, निजी ऑर्डर और भुगतान उपलब्ध नहीं।');return;}
   if(p==='/account'){
@@ -314,7 +317,7 @@ export async function createRichCityShell(){
    const target=root.querySelector('#app-main');if(!target)return;
    const scope=collectionContext(p);
    if(collectionClient&&scope){
-    if(!collectionHost){collectionHost=node('section',null,{class:'gs-rich-collection-discovery','data-rich-city-availability':'true','aria-labelledby':'gs-collection-availability-title'});collectionKey=scope.key;collectionMount=mountCityCollectionDiscovery(collectionHost,{mode:collectionUi.mode,readPage:collectionClient,initialPin:collectionPin,collection:scope.collection,search:scope.search,checkoutPath:buyerAllowed('/commercial-city')&&privateAllowed()?'#/commercial-city':null});}
+    if(!collectionHost){collectionHost=node('section',null,{class:'gs-rich-collection-discovery','data-rich-city-availability':'true','aria-labelledby':'gs-collection-availability-title'});collectionKey=scope.key;collectionMount=mountCityCollectionDiscovery(collectionHost,{mode:collectionUi.mode,readPage:collectionClient,initialPin:collectionPin,collection:scope.collection,search:scope.search,checkoutPath:'#/commercial-city',canCheckout:checkoutReady,checkoutNeedsSignIn,onCheckout:pin=>{if(!checkoutReady()||!/^[1-9][0-9]{5}$/.test(pin))return false;checkoutPin=pin;return true;}});}
     placeAvailability(target,p);
     const sections=target.querySelector('[data-home-collections]');if(sections&&!sections.querySelector('[data-cow-availability-link]')){const cow=link('/browse/village-origin?availability=cow','गौ-आधारित उत्पादों की अलग उपलब्धता जाँच');cow.dataset.cowAvailabilityLink='';sections.querySelector('.section-inner')?.append(cow);}
    }else{const card=node('section',null,{class:'gs-card','data-rich-city-discovery-note':'true'});card.append(node('h2','संदर्भ और वर्तमान उपलब्धता अलग हैं'),node('p','कैटलॉग में शोध से मिले संदर्भ हैं; गाँव की उत्पत्ति, विक्रेता, स्टॉक, कीमत और सेवा की पुष्टि के बाद ही खरीद की क्षमता बनती है।'),link('/commercial-city','पिन कोड से वर्तमान उपलब्धता देखें'));if(p==='/'){const sections=target.querySelector('[data-home-collections]');if(sections)sections.after(card);else target.append(card);}else target.prepend(card);}

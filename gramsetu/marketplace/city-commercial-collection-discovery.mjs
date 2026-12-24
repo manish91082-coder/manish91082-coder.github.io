@@ -12,7 +12,7 @@ const money=n=>new Intl.NumberFormat('hi-IN',{style:'currency',currency:'INR'}).
 const el=(tag,value,attrs={})=>{const n=document.createElement(tag);if(value!==null)n.textContent=value;for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;};
 const options=(select,values)=>{for(const [value,label] of Object.entries(values)){const o=el('option',label,{value});select.append(o);}};
 const field=(text,input)=>{const label=el('label',text);label.append(input);return label;};
-export function mountCityCollectionDiscovery(panel,{mode='test',readPage,initialPin='',collection='ALL',search='',checkoutPath=null}={}){
+export function mountCityCollectionDiscovery(panel,{mode='test',readPage,initialPin='',collection='ALL',search='',checkoutPath=null,canCheckout=null,checkoutNeedsSignIn=null,onCheckout=null}={}){
  panel.replaceChildren();if(mode!=='test'||typeof readPage!=='function')return {dispose(){panel.replaceChildren();},readPin(){return '';}};
  let disposed=false,serial=0,busy=false,context=null,cursor=null,seen=new Set(),seenCursors=new Set();
  const title=el('h2','इस क्षेत्र में कौन से उत्पाद उपलब्ध हैं?',{id:'gs-collection-availability-title'}),note=el('p','नियंत्रित परीक्षण के जाँचे ऑफ़र। ये नीचे के शोध-संदर्भ नहीं हैं; वास्तविक बिक्री या पैसा यहाँ शुरू नहीं होगा।'),scope=el('p','पिन कोड के अनुसार ही जाँच होगी। पास का पिन स्वतः नहीं चुना जाएगा।');
@@ -22,6 +22,8 @@ export function mountCityCollectionDiscovery(panel,{mode='test',readPage,initial
  originGate();form.append(field('अपना पिन कोड',pin),field('उत्पाद खोज',query),field('संग्रह चुनें',cat),originLabel,submit);
  const status=el('p','पिन कोड दर्ज करके जाँचें।',{role:'status','aria-live':'polite',class:'gs-collection-status'}),grid=el('div',null,{class:'gs-collection-offer-grid'}),actions=el('div',null,{class:'gs-collection-actions'});panel.append(title,note,scope,form,status,grid,actions);
  function alive(g){return !disposed&&serial===g&&panel.isConnected;}
+ const checkoutReady=()=>!!checkoutPath&&(typeof canCheckout!=='function'||canCheckout()===true);
+ function clearCheckout(){actions.querySelector('[data-collection-checkout]')?.remove();actions.querySelector('[data-collection-checkout-closed]')?.remove();if(seen.size){const needsSignIn=typeof checkoutNeedsSignIn==='function'&&checkoutNeedsSignIn()===true;const note=el('p',needsSignIn?'खरीद के लिए अधिकृत खाते में साइन इन करें। उपलब्धता केवल देखें।':'खरीद की पूरी जाँची क्षमता अभी उपलब्ध नहीं। उपलब्धता केवल देखें।',{'data-collection-checkout-closed':'true','role':'note'});if(needsSignIn)note.append(el('a','साइन इन करें',{href:'#/account',class:'gs-action'}));actions.append(note);}}
  function invalidate(){serial++;busy=false;submit.disabled=false;context=null;cursor=null;seen=new Set();seenCursors=new Set();grid.replaceChildren();actions.replaceChildren();status.textContent='नई जानकारी पर फिर उपलब्धता जाँचें।';}
  for(const input of [pin,query,cat,origin])input.addEventListener('input',()=>{if(input===cat)originGate();invalidate();});
  cat.addEventListener('change',originGate);
@@ -34,8 +36,8 @@ export function mountCityCollectionDiscovery(panel,{mode='test',readPage,initial
    for(const item of v.offers){if(seen.has(item.id))continue;seen.add(item.id);grid.append(card(item));}
    cursor=v.next_cursor;if(!seen.size&&cursor)status.textContent='अभी इस हिस्से में ऑफ़र नहीं मिला। जाँच आगे बाकी है; और जाँचें।';else if(!seen.size)status.textContent='इस पिन और चयन के लिए कोई जाँचा उपलब्ध ऑफ़र नहीं मिला।';else status.textContent=seen.size+' जाँचे ऑफ़र मिले।'+(cursor?' और उम्मीदवारों की जाँच बाकी है।':' इस चयन की जाँच पूरी हुई।');
    if(cursor){const more=el('button','और जाँचें',{type:'button',class:'gs-action'});more.onclick=()=>void load(true);actions.append(more);}
-   if(seen.size&&checkoutPath){actions.append(el('a','सुरक्षित खरीद कार्यक्षेत्र खोलें (दाम फिर जाँचें)',{href:checkoutPath,class:'gs-action'}));}
+   if(seen.size){if(checkoutReady()){const checkout=el('a','सुरक्षित खरीद कार्यक्षेत्र खोलें (पिन साथ, दाम/स्टॉक फिर जाँचें)',{href:checkoutPath,class:'gs-action','data-collection-checkout':'true'});checkout.addEventListener('click',ev=>{if(!checkoutReady()||!alive(g)||!context||!validPin(context.p_pin)||typeof onCheckout==='function'&&onCheckout(context.p_pin)!==true){ev.preventDefault();clearCheckout();}});actions.append(checkout);}else clearCheckout();}
   }catch(e){if(alive(g)){cursor=null;context=null;seen.clear();seenCursors.clear();grid.replaceChildren();actions.replaceChildren();status.textContent=e?.code==='RATE_DENIED'?'अभी जाँच की सीमा पूरी है। थोड़ी देर बाद फिर उपलब्धता जाँचें।':e?.code==='INVALID_ARGUMENTS'?'पृष्ठ की जाँच अवधि या चयन बदल गया। इन्हीं विवरणों से शुरुआत की जाँच दोबारा करें।':'जाँची उपलब्धता अभी स्पष्ट नहीं है। नया पिन / चयन देकर शुरुआत से जाँचें।';}}finally{if(alive(g)){busy=false;submit.disabled=false;}}
  }
- form.onsubmit=e=>{e.preventDefault();void load(false);};return {dispose(){disposed=true;serial++;grid.replaceChildren();actions.replaceChildren();panel.replaceChildren();},readPin(){const value=normalizedPin(pin.value);return validPin(value)?value:'';}};
+ form.onsubmit=e=>{e.preventDefault();void load(false);};return {clearCheckout,dispose(){disposed=true;serial++;grid.replaceChildren();actions.replaceChildren();panel.replaceChildren();},readPin(){const value=normalizedPin(pin.value);return validPin(value)?value:'';}};
 }
