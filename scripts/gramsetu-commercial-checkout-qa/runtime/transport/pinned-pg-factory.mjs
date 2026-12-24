@@ -4,7 +4,7 @@
 import tls from 'node:tls';
 import {LIMITS,within,roleAuditSQL,txSettings} from './bounds.mjs';
 import {SIGNATURES} from './canonical-signatures.mjs';
-import {FIRST_PRIVATE,FIXTURE_PROVISION} from './canonical-scope.mjs';
+import {FIRST_PRIVATE,FIXTURE_PROVISION,GUEST_COLLECTION_SQL} from './canonical-scope.mjs';
 const DIRECT=/^ep-[a-z0-9]+(?:-[a-z0-9]+)*\.(?:c-[0-9]+\.)?[a-z0-9-]+\.aws\.neon\.tech$/;
 const SHA=/^[a-f0-9]{64}$/;
 const ALLOWED=new Map([
@@ -49,7 +49,7 @@ export function createPinnedPgFactory({dsn,expected,reviewManifestSha,Client,lan
   if(lane==='GUEST'){
    if(stage!=='CHECKOUT')throw Error('guest disabled');
    for(const sql of [...allowed.keys()])if(sql.includes('gs_qa_bind.'))allowed.delete(sql);
-   const s=SIGNATURES.list_city_commercial_pickup_collection_offers;allowed.set(s.sql,s.keys.length);
+   allowed.set(GUEST_COLLECTION_SQL,4);
   }else {
    for(const name of stage==='CHECKOUT'?FIRST_PRIVATE:FIXTURE_PROVISION){const s=SIGNATURES[name];allowed.set(s.sql,s.keys.length);}
    if(stage==='CHECKOUT'){

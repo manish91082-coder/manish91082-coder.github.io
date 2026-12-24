@@ -3,6 +3,8 @@ import {createHash} from 'node:crypto';
 import {SIGNATURES} from './canonical-signatures.mjs';
 const UUID=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/,SHA=/^[a-f0-9]{64}$/;
 const GUEST=new Set(['list_city_commercial_pickup_offers','list_city_commercial_pickup_collection_offers']);
+// Checkout guest role has only this independently reviewed scope-wrapper EXECUTE.
+export const GUEST_COLLECTION_SQL='SELECT gs_qa_guest.list_test_collection($1::text,$2::text,$3::text,$4::integer) AS value';
 const PRIVATE=new Set(['current_auth_user_id','read_my_city_commercial_enrollments','list_my_city_commercial_orders','list_my_city_commercial_pickup_slots','read_my_city_commercial_pickup_quote','submit_my_city_commercial_pickup','read_my_city_commercial_cancel','request_my_city_commercial_cancel','list_my_city_commercial_operations_work','accept_city_commercial_pickup_order']);
 const PROVISION=new Set(['current_auth_user_id','read_my_city_commercial_enrollments','submit_city_commercial_enrollment','activate_my_city_commercial_buyer','review_registration','attest_city_commercial_business_role','bind_city_commercial_pending_role','activate_city_commercial_business_role','dispatch_city_inventory_custody','receive_city_inventory_custody']);
 const MUTATIONS=new Set(['submit_my_city_commercial_pickup','request_my_city_commercial_cancel','accept_city_commercial_pickup_order','submit_city_commercial_enrollment','activate_my_city_commercial_buyer','review_registration','attest_city_commercial_business_role','bind_city_commercial_pending_role','activate_city_commercial_business_role','dispatch_city_inventory_custody','receive_city_inventory_custody']);
@@ -79,7 +81,7 @@ export function createCanonicalScope({stage,plan}={}){
     const collection=name==='list_city_commercial_pickup_offers'?'ALL':args.p_collection;
     assert(COLLECTIONS.has(collection)&&(name==='list_city_commercial_pickup_offers'||args.p_mode==='test'));
     if(args.p_pin!==p.pin)return {immediate:name==='list_city_commercial_pickup_offers'?[]:{offers:[],limited:false}};
-    return {sql:SIGNATURES.list_city_commercial_pickup_collection_offers.sql,params:[p.pin,collection,'test',args.p_limit],mutation:false,
+    return {sql:GUEST_COLLECTION_SQL,params:[p.pin,collection,'test',args.p_limit],mutation:false,
      result(v){
       resultCheck(v);assert(sameKeys(v,['offers','limited'])&&Array.isArray(v.offers)&&v.limited===false&&v.offers.every(o=>o&&o.mode==='test'));
       const offers=v.offers.filter(o=>o.id===p.offerId);

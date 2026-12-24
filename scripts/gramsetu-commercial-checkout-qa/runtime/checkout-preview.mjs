@@ -1,6 +1,7 @@
 import {createHash,createHmac,timingSafeEqual} from 'node:crypto';
 import {readFile,lstat} from 'node:fs/promises';
-import {CHECKOUT_PINS} from './checkout-pins.mjs';
+import {CHECKOUT_PINS,CHECKOUT_GUEST_PINS} from './checkout-pins.mjs';
+import {createPublicGuestReviewPolicy} from './public-guest-review-policy.mjs';
 import {createCommercialHostHandler} from './scripts/gramsetu-commercial-payment/host-adapter.mjs';
 import {createReviewedSyntheticRpcHandler} from './transport/reviewed-rpc-handler.mjs';
 import {FIRST_GUEST,FIRST_PRIVATE,scopePlanHash,createCanonicalScope} from './transport/canonical-scope.mjs';
@@ -29,7 +30,7 @@ function termsConfig(c,plan,artifacts){
 async function boundedAuthBody(req){const size=req.headers.get('content-length');if(size!==null&&(!/^\d+$/.test(size)||Number(size)>8192||Number(size)<1))die();if(!req.body||!/^application\/json(?:;\s*charset=utf-8)?$/i.test(req.headers.get('content-type')||'')||req.headers.get('content-encoding')&&req.headers.get('content-encoding')!=='identity')die();const reader=req.body.getReader();let n=0;const chunks=[];try{await within((async()=>{for(;;){const {done,value}=await reader.read();if(done)break;n+=value.byteLength;if(n>8192){void reader.cancel().catch(()=>{});die();}chunks.push(Buffer.from(value));}})(),LIMITS.body,()=>{void reader.cancel().catch(()=>{});});}finally{try{reader.releaseLock();}catch{}}if(!n||size!==null&&Number(size)!==n)die();return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(chunks,n)));}
 /** Package pins originate solely from generated build module. No origin, source,
  * scope, actor or manifest chosen by browser paths/headers or fallback. */
-export async function createCheckoutPreview({env={},Client,authFetch=globalThis.fetch,packetUrl=new URL('./packet/',import.meta.url),pins=CHECKOUT_PINS}={}){
+export async function createCheckoutPreview({env={},Client,authFetch=globalThis.fetch,packetUrl=new URL('./packet/',import.meta.url),pins=CHECKOUT_PINS,guestPins=CHECKOUT_GUEST_PINS}={}){
  try{
   if(!/^[a-f0-9]{40}$/.test(pins.sourceSha||'')||['packetSha','scopePlanSha','reviewSha','ciSha'].some(k=>!SHA.test(pins[k]||''))||env.GS_CHECKOUT_ENABLE!=='1'||env.GS_CHECKOUT_REVIEWED_PROJECT!==PROJECT||env.NEON_PROJECT_ID&&env.NEON_PROJECT_ID!==PROJECT||env.NEON_BRANCH_ID!==BRANCH||env.NEON_AUTH_JWKS_URL!==AUTH+'/.well-known/jwks.json'||env.GS_CHECKOUT_GENERATION!==GEN||env.GS_CHECKOUT_EXPECTED_ORIGIN!==ORIGIN||env.GS_CHECKOUT_ROLE_REVIEW_SHA!==pins.reviewSha||env.GS_CHECKOUT_SCOPE_SHA!==pins.scopePlanSha||typeof authFetch!=='function')die();
   const plan=JSON.parse(env.GS_CHECKOUT_PLAN_JSON||'null');const actorSet=planActors(plan);if(plan.mode!=='test'||plan.pin!=='456001'||plan.reviewSha!==pins.reviewSha||scopePlanHash(plan)!==pins.scopePlanSha||!Array.isArray(plan.orderIds)||plan.orderIds.length!==0)die();createCanonicalScope({stage:'CHECKOUT',plan});
@@ -50,9 +51,12 @@ export async function createCheckoutPreview({env={},Client,authFetch=globalThis.
   const authProxy=createCommercialAuthProxy({enabled:true,...authConfig,auth:{currentSession:active},limitRequest:authLimit});
   const rpc=createReviewedSyntheticRpcHandler({mode:'PROTECTED_SYNTHETIC_ONLY',stage:'CHECKOUT',pin:{origin:ORIGIN,authBase:AUTH,hostname:HOST,database:DB,cloneId:BRANCH,deploymentId:GEN,reviewManifestSha:pins.reviewSha,scopePlanSha:pins.scopePlanSha},plan,authConfig,privateDsn:env.GS_CHECKOUT_RPC_DSN,guestDsn:env.GS_CHECKOUT_GUEST_DSN,Client,proofKey:proof});
   const handler=createCommercialHostHandler({manifest,origin:ORIGIN,sourceSha:pins.sourceSha,readAsset:async n=>assets.get(n),privateConfig:{mode:'test',rpcMode:'same_origin_server',qaCheckoutGeneration:GEN,allowedOrigin:ORIGIN,protectedTestAuthorized:true,authProxyEnabled:true,paymentEnabled:false,qaRateHashSecret:rpcRateSecret,rateLimitHashSecret:authRateSecret,auth:authConfig},qaRpcHandler:rpc,qaRpcPaths:[...guestPaths,...privatePaths],qaRateCommitted:rate,qaAuthHandler:authProxy});
+  let publicOffer=null;
+  if(env.GS_CHECKOUT_PUBLIC_GUEST_REVIEW==='1'&&guestPins){try{const raw=env.GS_CHECKOUT_PUBLIC_OFFER_JSON;if(typeof raw==='string'&&Buffer.byteLength(raw)<=4096)publicOffer=JSON.parse(raw);}catch{}}
+  const publicGuest=createPublicGuestReviewPolicy({env,pins,guestPins,manifest,cfg,plan,publicOffer,handler});
   const expected=hash('qa:'+env.GS_CHECKOUT_OUTER_SECRET);let concurrency=0;
   return async request=>{let occupied=false;try{
-   if(new URL(request.url).origin!==ORIGIN)return closed();const value=request.headers.get('authorization')||'';if(!/^Basic [A-Za-z0-9+/]{1,256}={0,2}$/.test(value))return challenge();const bytes=Buffer.from(value.slice(6),'base64');if(bytes.toString('base64')!==value.slice(6)){bytes.fill(0);return challenge();}const digest=hash(bytes);bytes.fill(0);if(!timingSafeEqual(expected,digest))return challenge();
+   if(new URL(request.url).origin!==ORIGIN)return closed();if(!request.headers.has('authorization')&&publicGuest.enabled)return publicGuest.handle(request);const value=request.headers.get('authorization')||'';if(!/^Basic [A-Za-z0-9+/]{1,256}={0,2}$/.test(value))return challenge();const bytes=Buffer.from(value.slice(6),'base64');if(bytes.toString('base64')!==value.slice(6)){bytes.fill(0);return challenge();}const digest=hash(bytes);bytes.fill(0);if(!timingSafeEqual(expected,digest))return challenge();
    const u=new URL(request.url);if(u.pathname.startsWith('/api/gramsetu/')){if(concurrency>=4)return json(429,'TOO_MANY_REQUESTS');concurrency++;occupied=true;}
    const headers=new Headers(request.headers);headers.delete('authorization');let safe;
    if(authPaths.has(u.pathname)&&request.method==='POST'){let b;try{b=await boundedAuthBody(request);}catch{return json(400,'INVALID_REQUEST');}headers.delete('content-length');safe=new Request(request.url,{method:'POST',headers,body:JSON.stringify(b)});}
