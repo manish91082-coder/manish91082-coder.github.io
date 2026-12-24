@@ -164,6 +164,8 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Exact 0246 closed seller-decline and sibling release review
         run: node 0246-runner.mjs
+      - name: Exact reviewed 0247 home failure held queue regression
+        run: node review-0247/run.mjs
   native-non-test:
     runs-on: ubuntu-latest
     timeout-minutes: 30

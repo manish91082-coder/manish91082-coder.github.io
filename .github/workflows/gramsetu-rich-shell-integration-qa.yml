@@ -96,3 +96,4 @@ jobs:
           node gramsetu/marketplace/e2e/rich-city-ops-system-v24-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-ops-ai-v25-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-legacy-metadata-v26-restore.cjs
+          node gramsetu/marketplace/e2e/city-commercial-home-recovery-0247-restore.cjs

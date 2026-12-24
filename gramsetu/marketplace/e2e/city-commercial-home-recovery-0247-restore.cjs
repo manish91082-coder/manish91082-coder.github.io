@@ -1,0 +1,43 @@
+// Actual Chromium rendering with controlled fixture queue. Native projection tested separately.
+const {chromium}=require('playwright'),{expect}=require('@playwright/test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const source=fs.readFileSync(path.join(__dirname,'..','city-commercial-home.js'),'utf8'),origin='https://home-recovery-review.invalid';
+const A='11111111-1111-4111-8111-111111111111',O='22222222-2222-4222-8222-222222222222',Z='33333333-3333-4333-8333-333333333333',proof='a'.repeat(64);
+const current=new Date(),past=new Date(+current-1000).toISOString(),future=new Date(+current+600000).toISOString();
+(async()=>{
+ const b=await chromium.launch({headless:true});
+ try{
+  for(const width of [390,1440]){
+   const c=await b.newContext({viewport:{width,height:850},serviceWorkers:'block'});
+   try{
+    await c.route('**/*',async r=>{const u=new URL(r.request().url());if(u.origin!==origin||r.request().method()!=='GET'||u.search||u.hash)return r.abort('blockedbyclient');if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:'<!doctype html><html lang="hi"><body><main></main></body></html>'});if(u.pathname==='/city-commercial-home.js')return r.fulfill({contentType:'text/javascript',body:source});return r.abort('blockedbyclient');});
+    const p=await c.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(origin+'/');
+    const mount=async(role,action,recovery,foreign=false,enabled=true)=>{
+     await p.evaluate(async({role,action,recovery,foreign,enabled,A,O,Z,proof,past,future})=>{
+      if(window.fix?.component)window.fix.component.dispose();const mod=await import('/city-commercial-home.js'),panel=document.querySelector('main');
+      const r=role==='customer'?'BUYER':role==='seller'?'SELLER':'COURIER',row={order_id:O,product_name:'QA synthetic handloom',quantity:1,total_minor:3000,order_status:'PACKED',payment_status:'CAPTURED',action,eligible_until:future,opens_at:past,closes_at:future};if(recovery!==null)row.recovery_status=recovery;
+      const data={reads:0,proofReads:0,methods:[]};
+      data.component=mod.mountCityCommercialHome(panel,role,role==='delivery'?'deliveries':'orders',{enabled:true,homeTestEnabled:enabled,mode:'test',getSession:async()=>({user_id:A}),readHomeProof:()=>{data.proofReads++;return proof;},callRpc:async(name,args)=>{data.methods.push(name);if(name==='list_my_city_commercial_home_work'){data.reads++;return {mode:'test',role:r,actor_id:foreign?Z:A,rows:[row]};}if(name==='list_my_city_commercial_home_address_reviews')return [];if(name==='list_my_city_commercial_home_checkout_options')return {mode:'test',role:r,actor_id:A,rows:[]};throw Error('unexpected mutation or destination read');}});
+      window.fix=data;
+     },{role,action,recovery,foreign,enabled,A,O,Z,proof,past,future});
+    };
+    const ready=()=>expect(p.getByText('वर्तमान रिकॉर्ड सर्वर से सत्यापित हैं।',{exact:true})).toBeVisible();
+    const failed=()=>expect(p.getByText('रिकॉर्ड सत्यापित नहीं हुआ। खाता और कनेक्शन फिर जाँचें।',{exact:true})).toBeVisible();
+    const handover=()=>p.getByRole('button',{name:'ग्राहक को माल सौंपना दर्ज करें'});
+    const proofBtn=()=>p.getByRole('button',{name:'अपना एक बार उपयोग वाला प्रमाण देखें'});
+    await mount('delivery','HANDOVER',null);await ready();await expect(handover()).toBeVisible();await expect(p.getByRole('button',{name:'नियुक्त गंतव्य जाँचें'})).toBeVisible();
+    await mount('customer','NONE',null);await ready();await expect(proofBtn()).toBeVisible();await proofBtn().click();await expect(p.getByText(proof,{exact:true})).toBeVisible();
+    for(const held of ['FAILED_HELD','RETURN_OFFERED_HELD','RETURNED_TO_SOURCE_HELD'])for(const role of ['customer','seller','delivery']){
+     await mount(role,'NONE',held);await ready();await expect(p.getByText('स्वतंत्र संचालन समीक्षा बाकी है। अभी डिलीवरी का प्रमाण न दें, नया शुल्क या भुगतान नहीं जोड़ा गया है।',{exact:true})).toBeVisible();
+     await expect(handover()).toHaveCount(0);await expect(proofBtn()).toHaveCount(0);await expect(p.getByRole('button',{name:'नियुक्त गंतव्य जाँचें'})).toHaveCount(0);await expect(p.locator('input[type=password]')).toHaveCount(0);await expect(p.getByText(proof,{exact:true})).toHaveCount(0);
+     assert.equal(await p.evaluate(()=>window.fix.proofReads),0);assert((await p.evaluate(()=>window.fix.methods)).every(n=>n.startsWith('list_')));
+    }
+    for(const [action,recovery,foreign] of [['HANDOVER','FAILED_HELD',false],['NONE','UNKNOWN_HELD',false],['NONE','FAILED_HELD',true]]){
+     await mount('delivery',action,recovery,foreign);await failed();await expect(handover()).toHaveCount(0);await expect(p.getByRole('button',{name:'नियुक्त गंतव्य जाँचें'})).toHaveCount(0);
+    }
+    await mount('delivery','NONE','FAILED_HELD',false,false);await expect(p.locator('main')).toBeEmpty();assert.equal(await p.evaluate(()=>window.fix.reads),0);
+    assert.deepEqual(errors,[]);assert.equal(await p.evaluate(()=>localStorage.length+sessionStorage.length),0);
+    console.log('PASS actual Chromium controlled recovery projection '+width+': three held states/three roles, proof hidden, no mutation/destination, invalid/foreign/default-off, successful prior nonheld controls unchanged');
+   }finally{await c.close();}
+  }
+ }finally{await b.close();}
+})().catch(e=>{console.error(e);process.exit(1)});
