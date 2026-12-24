@@ -29,7 +29,7 @@ const sdkFiles = new Map([
 const marketplaceAssets = [
   "index.html", "styles.css", "experience.css", "icon.svg", "manifest.webmanifest",
   "catalogue-v0.5.json", "mp-administrative-master-v1.json",
-  "app.js", "experience.js", "backend.js", "registrations.js", "local-hindi-speech.js",
+  "app.js", "experience.js", "rich-home-concepts.mjs", "backend.js", "registrations.js", "local-hindi-speech.js",
   "p0-city-catalogue.js", "p0-pickup-transport.js", "p0-role-intake.js", "p0-test-documents.js",
   "franchise-orders-fixture.js", "franchise-pickup-fixture.js", "franchise-return-work-fixture.js",
   "pickup-window-review.js"
@@ -188,7 +188,7 @@ function transform(name, source, declarations) {
   if (name === "mp-administrative-master-v1.json") {
     return JSON.stringify(selectFields(JSON.parse(source), ["schema_version", "state", "districts", "blocks", "subdistricts"]));
   }
-  if (!name.endsWith(".js")) return source;
+  if (!/\.m?js$/.test(name)) return source;
   let sanitized = filterImports(source);
   if (name === "experience.js") sanitized = withoutImageReads(sanitized);
   if (name === "registrations.js") {

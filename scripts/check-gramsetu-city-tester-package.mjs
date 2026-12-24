@@ -35,7 +35,7 @@ try {
   await mkdir(fixtureMarket, {recursive: true});
   await mkdir(join(fixture, "scripts"));
   for (const entry of await readdir(join(repo, marketplace), {withFileTypes: true})) {
-    if (!entry.isFile() || !/\.(js|html|css|svg|json|webmanifest)$/.test(entry.name)) continue;
+    if (!entry.isFile() || !/\.(m?js|html|css|svg|json|webmanifest)$/.test(entry.name)) continue;
     await copyFile(join(repo, marketplace, entry.name), join(fixtureMarket, entry.name));
   }
   await copyFile(join(repo, script), join(fixture, script));
@@ -87,7 +87,7 @@ try {
     "city-pickup-work.js", "city-sample-images", "city-tester-build.json", "experience.css", "experience.js", "icon.svg",
     "index.html", "local-hindi-speech.js", "manifest.webmanifest", "mp-administrative-master-v1.json",
     "p0-city-catalogue.js", "p0-pickup-transport.js", "p0-role-intake.js", "p0-test-documents.js",
-    "pickup-window-review.js", "registrations.js", "styles.css"
+    "pickup-window-review.js", "registrations.js", "rich-home-concepts.mjs", "styles.css"
   ]);
   assert.deepEqual((await readdir(join(outfile, "city-sample-images"))).sort(), sampleImages);
   for (const name of sampleImages) {
@@ -116,7 +116,7 @@ try {
   assert.equal(catalogue.records.length, 1197);
   assert.ok(catalogue.records.every(record => !("image" in record) && !("source_url" in record)));
   assert.ok(catalogue.categories.every(category => !("image" in category)));
-  for (const file of files.filter(name => name.endsWith(".js"))) {
+  for (const file of files.filter(name => /\.m?js$/.test(name))) {
     const js = await read(file);
     const checked = spawnSync(process.execPath, ["--input-type=module", "--check"], {input: js, encoding: "utf8"});
     assert.equal(checked.status, 0, `${file}: ${checked.stderr}`);
@@ -170,7 +170,7 @@ try {
   assert.match(operationalBackend,/ep-odd-darkness-bihiu2ot\.apirest/);
   assert.doesNotMatch(operationalBackend,/ep-fragrant-pond|ep-orange-bonus|ep-plain-forest/);
   assert.doesNotMatch(await read("city-mvp-transport.js"),/from "\.\/fixture-api\.js"/);
-  for(const name of operationalFiles.filter(x=>x.endsWith(".js"))){
+  for(const name of operationalFiles.filter(x=>/\.m?js$/.test(x))){
     const js=await read(name);
     const checked=spawnSync(process.execPath,["--input-type=module","--check"],{input:js,encoding:"utf8"});
     assert.equal(checked.status,0,`${name}: ${checked.stderr}`);

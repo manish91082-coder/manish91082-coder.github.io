@@ -39,3 +39,9 @@ jobs:
         run: node combined-0224-increment.test.mjs
       - name: Guest native driver and lock compatibility review
         run: node --test increment-0224-hardening/hardening.test.mjs increment-0224-hardening/native-lock-compat.test.mjs
+      - name: Signed isolated TEST core and payment proof domains
+        run: node --test increment-0226/*.test.mjs
+      - name: Exact signed 132+0205–0226 local native profile review
+        run: node combined-0226-increment.test.mjs
+      - name: Explicit non-TEST database negative
+        run: node increment-0225/non-test-target-final.mjs

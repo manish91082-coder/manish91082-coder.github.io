@@ -2233,3 +2233,23 @@ html:has([data-gs-city-inbound-fixture]) {
 
 .gs-collection-offer>div{min-width:0}.gs-collection-offer>div+div{margin-top:.45rem}
 @media(min-width:761px){.gs-collection-offer-grid:has(>article:only-child){grid-template-columns:1fr}.gs-collection-offer-grid:has(>article:only-child)>article{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:1rem;align-items:start}.gs-collection-offer-grid:has(>article:only-child)>article>div+div{margin-top:0;border-left:1px solid #dceae1;padding-left:1rem}}
+
+/* V9: owned category artwork, rendered with the first rich home render.
+   Scope these refinements to rich only; original legacy picture UI unchanged. */
+.hero.hero-compact.gs-rich-hero .gs-rich-concept-stage{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:9px!important;height:auto!important;min-height:0!important;padding:13px!important;border:1px solid #a5c3b6!important;border-radius:17px!important;background:linear-gradient(140deg,#eef5ee,#fff7e8)!important;color:#173d31!important;overflow:visible!important;box-shadow:0 8px 25px rgba(24,62,47,.08)!important;min-width:0!important}
+.gs-rich-concept-stage:before,.gs-rich-concept-stage:after{display:none!important}
+.gs-concept-stage-heading{display:flex;gap:6px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;padding:0 2px;color:#173d31;font-size:12px;font-weight:750;line-height:1.35}
+.gs-concept-stage-heading b{font-size:15px;color:#173d31;font-weight:850}
+.gs-concept-stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
+.gs-concept-tile{display:flex;flex-direction:column;min-width:0;color:#183a32;background:#fff;border:1px solid #b9d1c3;border-radius:12px;text-decoration:none;overflow:hidden;box-shadow:0 2px 4px rgba(21,61,45,.08)}
+.gs-concept-art{display:block;aspect-ratio:240/116;line-height:0;overflow:hidden}.gs-concept-art svg{display:block;width:100%;height:100%}
+.gs-concept-copy{position:relative;display:grid;gap:4px;padding:8px 24px 10px 9px;min-height:56px;box-sizing:border-box;color:#173d31;overflow-wrap:anywhere}
+.gs-concept-copy strong{display:block;font-size:clamp(12px,1vw,15px);font-weight:850;line-height:1.35;color:#173d31}
+.gs-concept-copy small{font-size:10px;font-weight:600;color:#37594c;line-height:1.35}
+.gs-concept-copy span{position:absolute;right:7px;bottom:9px;color:#176744;font-size:15px;font-weight:900}
+.gs-concept-tile:hover{border-color:#176744;text-decoration:none}.gs-concept-tile:focus-visible{outline:3px solid #173f6b;outline-offset:3px}
+.gs-concept-disclosure{margin:0;padding:3px 2px 0;font-size:11px;font-weight:700;line-height:1.4;color:#294c40;text-align:center;white-space:normal}
+.gs-rich-site-header>.gs-form-note{margin:5px 0 4px!important;padding:6px 12px!important;line-height:1.4!important;color:#62471e!important;background:#faf4e8!important}
+@media(min-width:761px){.site-header.gs-rich-site-header .header-main{min-height:52px!important;padding-block:6px!important}.hero.hero-compact.gs-rich-hero{padding-top:10px!important;padding-bottom:7px!important;gap:16px!important}.hero.hero-compact.gs-rich-hero .hero-actions{margin-top:10px!important}.hero.hero-compact.gs-rich-hero .hero-meta{margin-top:8px!important}}
+@media(max-width:760px){.hero.hero-compact.gs-rich-hero .gs-rich-concept-stage{padding:9px!important;gap:6px!important;width:100%;grid-column:1/-1}.gs-concept-stage-grid{gap:5px}.gs-concept-stage-heading{font-size:10.5px}.gs-concept-stage-heading b{font-size:12px}.gs-concept-copy{padding:6px 5px;min-height:48px;gap:2px}.gs-concept-copy strong{font-size:11px}.gs-concept-copy small{font-size:9px}.gs-concept-copy span{display:none}.gs-concept-disclosure{font-size:10px}.hero.hero-compact.gs-rich-hero .home-task-actions a{min-height:40px!important;padding:7px 9px!important}.gs-rich-site-header>.gs-form-note{font-size:11px!important;padding:5px 9px!important;line-height:1.35!important}}
+@media(prefers-reduced-motion:reduce){.gs-rich-concept-stage,.gs-rich-concept-stage *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

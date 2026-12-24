@@ -1,3 +1,4 @@
+import { richHomeConceptMarkup } from "./rich-home-concepts.mjs";
 import {cityPosReviewEnabled,mountCityPosReview} from "./city-pos-review.js";
 import { cityInboundFixtureEnabled, mountCityInboundFixture } from "./city-inbound-fixture.js";
 import { cityVariantEvidenceFixtureEnabled, mountCityVariantEvidenceFixture } from "./city-variant-evidence-fixture.js";
@@ -3003,13 +3004,8 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var stage = document.querySelector("[data-gs-home-photo-stage]");
     var imageIndex = state.catalogueImageIndex;
     if(richCity&&stage&&stage.getAttribute("data-gs-photo-ready")!=="true"){
-      var tiles=[["village-origin","गाँव के उत्पादों की खोज","grains"],["local-food","खास स्वाद","local-food"],["arts-crafts","कला और हैंडलूम","crafts"]];
-      stage.classList.add("gs-home-photo-stage");stage.innerHTML="";
-      var title=document.createElement("div");title.className="gs-photo-stage-heading";title.textContent="अपने प्रदेश की उपज, स्वाद और शिल्प · श्रेणी के उदाहरण";
-      var grid=document.createElement("div");grid.className="gs-photo-stage-grid";
-      tiles.forEach(function(item,i){var a=document.createElement("a");a.className="gs-photo-stage-tile tile-"+String(i+1);a.href="#/browse/"+item[0];var img=document.createElement("img");img.alt=item[1]+" का श्रेणी उदाहरण, वास्तविक उत्पाद तस्वीर नहीं";img.src=categoryImageSvg({category_group:item[2],name_hi:item[1]});a.append(img);var label=document.createElement("span");label.textContent=item[1];a.append(label);grid.append(a);});
-      var note=document.createElement("p");note.className="gs-photo-stage-foot";note.textContent="श्रेणी चित्र · वास्तविक विक्रेता या बिक्री वाले पैक की तस्वीर नहीं";
-      stage.append(title,grid,note);stage.setAttribute("data-gs-photo-ready","true");return;
+      stage.classList.add("gs-rich-concept-stage");stage.setAttribute("data-rich-home-concepts","");
+      stage.innerHTML=richHomeConceptMarkup();stage.setAttribute("data-gs-photo-ready","true");return;
     }
 
     if (!stage || !imageIndex || !Array.isArray(imageIndex.records) || stage.getAttribute("data-gs-photo-ready") === "true") return;
