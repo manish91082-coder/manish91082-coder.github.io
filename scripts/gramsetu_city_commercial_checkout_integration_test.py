@@ -101,8 +101,43 @@ def exercise_city_commercial_checkout(db):
         actor(other);deny(accept,(order,uuid4()),'42501')
         trusted()
         browser_fixture=dict(order=str(order),seller=str(f['seller_user']),counter=str(f['counter_user']),other=str(other),secret=secret,hash=proof)
+        from gramsetu_city_commercial_actual_browser_test import ENABLED, run_case
+        def accepted_read_snapshot():
+            # Same exact order and hold. Synthetic private rows compared only in
+            # memory; no raw actor/order/proof data printed.
+            return val("""SELECT jsonb_build_object(
+              'order',to_jsonb(o),'checkout',to_jsonb(c),'reservation',to_jsonb(r),
+              'lot',to_jsonb(l),'slot',to_jsonb(s),
+              'acceptanceCount',(SELECT count(*) FROM marketplace.city_commercial_seller_acceptances WHERE order_id=o.id),
+              'acceptanceActor',(SELECT actor_user_id FROM marketplace.city_commercial_seller_acceptances WHERE order_id=o.id),
+              'eventCount',(SELECT count(*) FROM marketplace.order_events WHERE order_id=o.id),
+              'payments',(SELECT count(*) FROM marketplace.payments WHERE order_id=o.id),
+              'intents',(SELECT count(*) FROM marketplace.commercial_payment_intents WHERE order_id=o.id),
+              'movementCount',(SELECT count(*) FROM marketplace.inventory_movements WHERE inventory_lot_id=l.id))
+              FROM marketplace.orders o JOIN marketplace.city_commercial_checkout_orders c ON c.order_id=o.id
+              JOIN marketplace.stock_reservations r ON r.id=c.stock_reservation_id
+              JOIN marketplace.inventory_lots l ON l.id=r.inventory_lot_id JOIN marketplace.assisted_pickup_slots s ON s.id=c.pickup_slot_id
+              WHERE o.id=%s""",(order,))
+        before_accept=accepted_read_snapshot() if ENABLED else None
+        if ENABLED:
+            assert before_accept['order']['order_status']=='ORDER_CREATED' and before_accept['acceptanceCount']==0 and before_accept['payments']==before_accept['intents']==0
         exercise_city_commercial_operations_browser(db,browser_fixture,'ACCEPT')
         assert val('SELECT marketplace.city_commercial_order_payment_eligible(%s)',(order,)) is True
+        if ENABLED:
+            # Existing actual ACCEPT browser ran and closed; no second mutation.
+            after_accept=accepted_read_snapshot()
+            assert after_accept['order']['order_status']=='SELLER_ACCEPTED' and after_accept['acceptanceCount']==1 and after_accept['acceptanceActor']==str(f['seller_user'])
+            assert after_accept['eventCount']==before_accept['eventCount']+1
+            assert after_accept['payments']==after_accept['intents']==0
+            assert all(after_accept[k]==before_accept[k] for k in ('checkout','reservation','lot','slot','movementCount'))
+            assert after_accept['lot']['quantity_available']==0 and after_accept['slot']['remaining_capacity']==0
+            for who,owner in ((buyer,True),(other,False)):
+                with db.transaction(force_rollback=True):
+                    calls=run_case(db,"accepted_buyer",{"actor":str(who),"order":str(order),"owner":owner},"desktop-chromium")
+                    assert calls==[("list_my_city_commercial_orders",str(who),False)]
+                    assert accepted_read_snapshot()==after_accept
+                assert accepted_read_snapshot()==after_accept
+            print("PASS actual fresh buyer browser reads same unpaid seller-accepted order; distinct outsider read denied, one acceptance, hold/slot and all canonical snapshot unchanged")
         deny('SELECT marketplace.commercial_gateway_claim_intent(%s,%s,%s,%s)',(other,order,account,'test'),'42501')
         binding=val('SELECT marketplace.commercial_gateway_claim_intent(%s,%s,%s,%s)',(buyer,order,account,'test'));assert binding['state']=='CLAIMED' and binding['amountMinor']==3000
         pid=binding['paymentId'];claim=binding['claimId'];pr='order_QA'+uuid4().hex[:12];pay='pay_QA'+uuid4().hex[:12];receipt='gs_'+sha256(str(pid).encode()).hexdigest()[:36]

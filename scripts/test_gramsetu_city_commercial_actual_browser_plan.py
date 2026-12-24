@@ -82,4 +82,15 @@ class ActualBridgeHardening(unittest.TestCase):
   with self.assertRaises(TimeoutError):read_body(io.BytesIO(b"abc"),sock,3,clock=lambda:next(times))
   self.assertFalse(JoinedFixtureServer.daemon_threads);self.assertTrue(JoinedFixtureServer.block_on_close)
   self.assertIn("default-src 'none'",CSP);self.assertIn("script-src 'self'",CSP);self.assertIn("connect-src 'self'",CSP)
+class AcceptedBuyerReadOnlyPlan(unittest.TestCase):
+ def test_exact_pinned_actor_and_no_other_method(self):
+  f={"actor":uid(),"order":uid(),"owner":True}
+  request={"name":"list_my_city_commercial_orders","args":{"p_limit":20}}
+  self.assertEqual(plan("accepted_buyer",request,f),("list_my_city_commercial_orders",f["actor"],False,(20,)))
+  other={**f,"actor":uid(),"owner":False}
+  self.assertEqual(plan("accepted_buyer",request,other)[1],other["actor"])
+  for bad in [{**request,"actor":other["actor"]},{**request,"args":{"p_limit":50}},{**request,"args":{"p_limit":20,"order":f["order"]}},{"name":"accept_city_commercial_pickup_order","args":{}},{"name":"request_my_city_commercial_cancel","args":{}}]:
+   with self.assertRaises(ValueError):plan("accepted_buyer",bad,f)
+  for bad in [{**f,"actor":"wrong"},{**f,"owner":"true"},{**f,"other":uid()}]:
+   with self.assertRaises(ValueError):plan("accepted_buyer",request,bad)
 if __name__=="__main__":unittest.main()

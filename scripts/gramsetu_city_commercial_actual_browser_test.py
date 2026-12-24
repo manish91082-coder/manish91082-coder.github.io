@@ -34,6 +34,13 @@ def is_uuid(x):
 
 def plan(case, payload, fixture):
     """Exact fixture scope and fixed RPC names; actual SQL still owns auth."""
+    # Readback actor is fixed by trusted per-context fixture, not request body.
+    # No other RPC, order selector or payment action is admitted on this lane.
+    if case=="accepted_buyer":
+        if (type(fixture) is not dict or set(fixture)!={"actor","order","owner"} or not is_uuid(fixture["actor"]) or not is_uuid(fixture["order"]) or type(fixture["owner"]) is not bool
+            or type(payload) is not dict or payload!={"name":"list_my_city_commercial_orders","args":{"p_limit":20}}):
+            raise ValueError("accepted buyer read scope")
+        return "list_my_city_commercial_orders",fixture["actor"],False,(20,)
     if case not in ("bag","catalogue") or type(payload) is not dict or set(payload) != ({"name","args"} if case=="bag" else {"actor","name","args"}):
         raise ValueError("request shape")
     name,args=payload["name"],payload["args"]
@@ -143,9 +150,9 @@ def scoped_rpc(db,name,actor,guest,values):
 def bridge(db,case,fixture):
     """Same-origin local static module + precise QA RPC, serialized DB savepoints."""
     mutex=threading.Lock();calls=[]
-    module="city-commercial-bag.js" if case=="bag" else "city-commercial-catalogue-import.js"
-    static=(ROOT/"gramsetu/marketplace"/module).read_bytes()
-    endpoint="/qa/bag-rpc" if case=="bag" else "/qa/rpc"
+    modules={"bag":("city-commercial-bag.js",),"catalogue":("city-commercial-catalogue-import.js",),"accepted_buyer":("city-commercial-buyer.js","city-commercial-public-disclosure.js")}[case]
+    static={name:(ROOT/"gramsetu/marketplace"/name).read_bytes() for name in modules}
+    endpoint={"bag":"/qa/bag-rpc","catalogue":"/qa/rpc","accepted_buyer":"/qa/accepted-buyer-orders"}[case]
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args):pass
         def respond(self,status,value,ctype="application/json"):
@@ -156,7 +163,8 @@ def bridge(db,case,fixture):
         def do_GET(self):
             if not self.local():return self.respond(403,{})
             if self.path=="/gramsetu/marketplace/":return self.respond(200,b'<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Disposable component QA</title><body></body></html>',"text/html; charset=utf-8")
-            if self.path=="/gramsetu/marketplace/"+module:return self.respond(200,static,"text/javascript; charset=utf-8")
+            name=self.path.removeprefix("/gramsetu/marketplace/")
+            if self.path=="/gramsetu/marketplace/"+name and name in static:return self.respond(200,static[name],"text/javascript; charset=utf-8")
             return self.respond(404,{})
         def do_POST(self):
             try:
@@ -187,6 +195,14 @@ def run_case(db,case,fixture,project):
     # Require actual local native fixture, never merely a similarly named hosted DB.
     require_disposable_fixture(db)
     e2e=ROOT/"gramsetu/marketplace/e2e"
+    if case=="accepted_buyer":
+        if project!="desktop-chromium":raise ValueError("accepted buyer desktop readback only")
+        with bridge(db,case,fixture) as (origin,calls):
+            env={k:os.environ[k] for k in ("PATH","HOME","CI","TMPDIR","LANG","LC_ALL","PLAYWRIGHT_BROWSERS_PATH","NODE_PATH") if k in os.environ}
+            env["GRAMSETU_BASE_URL"]=origin;env["GS_ACCEPTED_BUYER_FIXTURE"]=json.dumps(fixture)
+            subprocess.run(["node",str(e2e/"city-commercial-accepted-buyer-restore.cjs")],cwd=e2e,env=env,check=True,timeout=90)
+        return calls
+    if case not in ("bag","catalogue"):raise ValueError("unknown actual fixture")
     cli=e2e/"node_modules/@playwright/test/cli.js"
     spec="city-commercial-bag.spec.cjs" if case=="bag" else "city-commercial-catalogue-import.spec.cjs"
     title="actual disposable SQL bridge multi-item legal seller cart and exact fee receipt" if case=="bag" else "actual disposable bridge: two confirmed rows and unauthorized other account"
