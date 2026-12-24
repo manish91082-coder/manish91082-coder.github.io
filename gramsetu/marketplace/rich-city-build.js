@@ -11,3 +11,12 @@ export const RICH_CITY_CATALOGUE_STOCK_BUILD=null;
 
 // Independently reviewed 0215 opaque packet UI only. Default closed.
 export const RICH_CITY_PACKET_UI_BUILD=null;
+
+// Independent TEST-only aftercare UI review; no hosted authority by itself.
+export const RICH_CITY_AFTERCARE_UI_BUILD=null;
+
+// Independent 0222 opaque refund UI review. Default closed.
+export const RICH_CITY_REFUND_UI_BUILD=null;
+
+// Separate exact-build guest collection review (0224). Default closed.
+export const RICH_CITY_COLLECTION_UI_BUILD=null;

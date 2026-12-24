@@ -2211,3 +2211,25 @@ html:has([data-gs-city-inbound-fixture]) {
 [data-gs-city-inbound-fixture] button {
   scroll-margin-block:16px;
 }
+
+/* Inline verified availability is visually distinct from research references. */
+.gs-rich-collection-discovery{margin:1rem auto;padding:clamp(.75rem,2vw,1.35rem);max-width:1380px;background:#f4faf7;border:1px solid #c8ded0;border-radius:18px;box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+.gs-rich-collection-discovery h2{margin:.1rem 0 .45rem;font-size:clamp(1.2rem,2vw,1.65rem)}
+.gs-rich-collection-discovery p{margin:.35rem 0;line-height:1.5}
+.gs-collection-query{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.6rem;align-items:end;margin:.8rem 0}
+.gs-collection-query label{display:grid;gap:.3rem;min-width:0;font-weight:600}
+.gs-collection-query label[hidden]{display:none}
+.gs-collection-query input,.gs-collection-query select{box-sizing:border-box;min-width:0;width:100%;font:inherit;min-height:44px;padding:.4rem;border:1px solid #8aa698;border-radius:8px;background:white;color:#17372b}
+.gs-collection-query button,.gs-collection-actions .gs-action{min-height:44px;padding:.4rem .7rem}.gs-collection-query button{background:#176744;border-color:#176744;color:white;font-weight:700}.gs-collection-query button:disabled{opacity:.65}
+.gs-collection-offer-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:.65rem;align-items:start}
+.gs-collection-offer{min-width:0;overflow-wrap:anywhere;padding:.85rem;background:white}
+.gs-collection-offer h3{font-size:1.05rem;margin:.55rem 0 .25rem}
+.gs-collection-offer p{font-size:.9rem}.gs-collection-price{font-weight:700;color:#165b39}
+.gs-collection-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.7rem}
+.gs-collection-status{font-weight:650;min-height:1.6em;margin:.6rem 0;color:#17372b}
+@media(max-width:600px){.gs-rich-collection-discovery{margin:.75rem .5rem;padding:.75rem;border-radius:12px}.gs-collection-query{grid-template-columns:1fr}.gs-collection-query button{width:100%}.gs-collection-offer-grid{grid-template-columns:1fr}}
+
+@media(max-width:760px){.hero .gs-rich-collection-discovery{width:100%;margin:.4rem 0;grid-column:1/-1}}
+
+.gs-collection-offer>div{min-width:0}.gs-collection-offer>div+div{margin-top:.45rem}
+@media(min-width:761px){.gs-collection-offer-grid:has(>article:only-child){grid-template-columns:1fr}.gs-collection-offer-grid:has(>article:only-child)>article{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:1rem;align-items:start}.gs-collection-offer-grid:has(>article:only-child)>article>div+div{margin-top:0;border-left:1px solid #dceae1;padding-left:1rem}}

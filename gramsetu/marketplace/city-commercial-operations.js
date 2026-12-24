@@ -84,6 +84,7 @@ export function mountCityCommercialOperations(panel,role,tab,config){
   const item=allowed[op],card=document.createElement("article");card.className="gs-card";card.dataset.commercialOrder=row.order_id;
   card.append(text("h5",row.product_name_snapshot));makeDetail(card,row);
   if(row.verification_status!==item.ready){card.append(text("p","सर्वर की पुष्टि के बाद ही आगे बढ़ें।"));section.append(card);return;}
+  if(config.richAftercareReadOnly===true){card.append(text("p","यह केवल आवंटित स्थिति है। एकबारगी प्रमाण लेने या काम दर्ज करने की अलग मंज़ूरी अभी बाकी है।"));section.append(card);return;}
   const form=document.createElement("form");form.className="gs-review-form";
   const fieldset=document.createElement("fieldset");fieldset.append(text("legend",item.title));form.append(fieldset);
   let input=null,retry=null;

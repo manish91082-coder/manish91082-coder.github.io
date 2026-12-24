@@ -54,7 +54,7 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
  panel.append(text("h3",op==="BUYER"?"सामान वापसी और मदद":op==="REVIEW"?"वापसी की समीक्षा":"वापस आया माल अलग रखें"));
  panel.append(text("p",config.mode==="test"?"व्यावसायिक वापसी की सुरक्षित परीक्षण प्रक्रिया। वास्तविक धनवापसी या बिक्री योग्य स्टॉक जारी नहीं किया जाता।":
   "वापसी की मंज़ूरी और सामान मिलना अलग चरण हैं। धनवापसी की पुष्टि अपने हिसाब में सर्वर से ही मिलेगी।"));
- if(op==="BUYER")panel.append(text("p","फोटो न होने पर भी वापसी का अनुरोध कर सकते हैं। यदि समय या कारण पर अलग जाँच चाहिए तो मदद लें।"));
+ if(op==="BUYER")panel.append(text("p",config.richAftercareReadOnly===true?"यह केवल पुराने अनुरोध की स्थिति है। नया वापसी अनुरोध अभी उपलब्ध नहीं।":"फोटो न होने पर भी वापसी का अनुरोध कर सकते हैं। यदि समय या कारण पर अलग जाँच चाहिए तो मदद लें।"));
  const refresh=text("button","वापसी के रिकॉर्ड फिर देखें");refresh.type="button";refresh.className="gs-action";refresh.dataset.aftercareRefresh="";
  const status=text("p","");status.role="status";status.setAttribute("aria-live","polite");
  const rows=document.createElement("div");rows.className="gs-grid";
@@ -92,6 +92,7 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
    }
    if(!row.can_request_general&&!row.can_request_wrong_damaged){card.append(text("p","नया अनुरोध अभी सर्वर से उपलब्ध नहीं। समस्या हो तो मदद लें।"));rows.append(card);return;}
   }
+  if(config.richAftercareReadOnly===true||(config.richAftercareUi===true&&op!=="BUYER")){card.append(text("p","यह केवल अधिकृत वापसी की स्थिति है। नया भौतिक प्रमाण या वित्त मंज़ूरी यहाँ उपलब्ध नहीं।"));rows.append(card);return;}
   const form=document.createElement("form");form.className="gs-review-form";const fs=document.createElement("fieldset");form.append(fs);
   fs.append(text("legend",op==="BUYER"?"वापसी का अनुरोध":op==="REVIEW"?"वापसी स्वीकार करने से पहले जाँच":"वास्तविक वापस मिला सामान"));
   const qty=input("quantity","number");qty.min="1";qty.max=String(op==="BUYER"?row.remaining_quantity:100);qty.step="1";qty.inputMode="numeric";

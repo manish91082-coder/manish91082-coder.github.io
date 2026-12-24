@@ -17,7 +17,7 @@ function date(v){const t=new Date(v);return Number.isFinite(t.valueOf())?new Int
 export function mountCityCommercialSupport(path,target){
  if(!cityCommercialSupportEnabled(path)||!target)return{dispose(){}};
  const c=cfg,section=el("section",null,{class:"gs-card","data-city-commercial-support":"true"}),status=el("p","",{role:"status","aria-live":"polite"}),body=el("div",null);
- section.append(el("h2","शिकायत और सहायता"),el("p","शिकायत किसी भी समय दर्ज करें। टीम निर्धारित कार्य समय में जाँच करेगी। यहाँ भुगतान, रिफंड या संदेश अपने आप नहीं भेजे जाते।"),status,body);target.replaceChildren(section);
+ section.append(el("h2","शिकायत और सहायता"),el("p",c.richAftercareRole&&c.richAftercareWrite!==true?"यह आपके अधिकृत शिकायत रिकॉर्ड की पढ़ने की समीक्षा है। नए अनुरोध या निर्णय अभी बंद हैं।":c.richAftercareRole==="ASSIGNED"?"केवल सर्वर से आवंटित स्वतंत्र शिकायत जाँच। यहाँ भुगतान, रिफंड या संदेश अपने आप नहीं भेजे जाते।":"शिकायत किसी भी समय दर्ज करें। टीम निर्धारित कार्य समय में जाँच करेगी। यहाँ भुगतान, रिफंड या संदेश अपने आप नहीं भेजे जाते।"),status,body);target.replaceChildren(section);
  let disposed=false,epoch=0,user=null,busy=false,pending=null,photoUrl=null;
  const active=v=>!disposed&&section.isConnected&&v===epoch&&cfg===c;
  function clearPhoto(){if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null;}}
@@ -32,18 +32,19 @@ export function mountCityCommercialSupport(path,target){
    if(!id){notice("अपने अधिकृत खाते में साइन इन करें।");return;}
    const rows=await rpc("list_my_city_commercial_support",{p_limit:30});
    if(!await same(v,id))return;if(!Array.isArray(rows)||rows.some(r=>!ID.test(r.ticket_id||"")||!Object.hasOwn(statuses,r.ticket_status)||!Object.hasOwn(categories,r.category)||!Number.isInteger(r.revision)))throw Error("SUPPORT_READ_INVALID");
-   const current=rows.filter(r=>r.mode===c.mode);
-   if(pending?.submitted){body.append(el("p","पिछले अनुरोध का परिणाम पहले स्पष्ट करें। दोहरा अनुरोध न भेजें।"),btn("वही अनुरोध फिर भेजें",()=>void send(v,pending.name,pending.args,pending.signature)));notice("सर्वर की मौजूदा सूची पढ़ ली गई है।");
+   const current=rows.filter(r=>r.mode===c.mode&&(!c.richAftercareRole||c.richAftercareRole==="OWNER"&&r.is_owner===true||c.richAftercareRole==="ASSIGNED"&&r.is_assigned_support===true));
+   const richBlockedPending=Boolean(pending?.submitted&&c.richAftercareRole);if(richBlockedPending)body.append(el("p","पिछले अनुरोध का परिणाम स्पष्ट नहीं। नया अनुरोध स्वतः नहीं भेजा जाएगा। नीचे केवल वर्तमान रिकॉर्ड हैं।"));
+   if(pending?.submitted&&!c.richAftercareRole){body.append(el("p","पिछले अनुरोध का परिणाम पहले स्पष्ट करें। दोहरा अनुरोध न भेजें।"),btn("वही अनुरोध फिर भेजें",()=>void send(v,pending.name,pending.args,pending.signature)));notice("सर्वर की मौजूदा सूची पढ़ ली गई है।");
     // Even if request outcome is uncertain, the same exact idempotent request
     // may be explicitly retried after this fresh owner/assigned read.
     return;
    }
-   if(path==="/help"||path==="/workspace/customer/support"){
+   if((path==="/help"||path==="/workspace/customer/support")&&(!c.richAftercareRole||!richBlockedPending&&c.richAftercareWrite===true&&c.richAftercareRole==="OWNER")){
     const orders=await rpc("list_my_city_commercial_orders",{p_limit:50});if(!await same(v,id))return;
     if(!Array.isArray(orders)||orders.some(o=>!ID.test(o.order_id||"")))throw Error("SUPPORT_ORDERS_INVALID");
     const form=el("form",null,{"data-support-intake":"true"});
     form.innerHTML='<h3>नई शिकायत दर्ज करें</h3><label>किस ऑर्डर के बारे में?<select name="order"><option value="">खाता / सामान्य सहायता</option></select></label><label>समस्या का प्रकार<select name="category" required></select></label><label>समस्या अपने शब्दों में लिखें<textarea name="message" required maxlength="2000"></textarea></label><p>आप अपने फोन के कीबोर्ड से बोलकर लिख सकते हैं। ऐप आवाज़ रिकॉर्ड नहीं करता। कार्ड नंबर, OTP, पासवर्ड या बैंक पहचान यहाँ न दें।</p><label>फोटो केवल अपने डिवाइस पर देखें (अभी भेजना उपलब्ध नहीं)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label><div data-photo-preview></div><label><input name="confirm" type="checkbox" required>मैं यह शिकायत और लिखा हुआ विवरण भेजने की पुष्टि करता/करती हूँ।</label><button class="gs-action" type="submit">शिकायत भेजें</button>';
-    for(const o of orders.filter(o=>o.mode===c.mode))form.elements.order.append(el("option",(o.order_number||o.order_id)+" · "+(o.product_name||""),{value:o.order_id}));
+    for(const o of orders.filter(o=>o.mode===c.mode))form.elements.order.append(el("option",(o.order_number||(c.richAftercareRole?"अधिकृत ऑर्डर":o.order_id))+" · "+(o.product_name||""),{value:o.order_id}));
     const cat=form.elements.category;
     function options(){cat.replaceChildren();for(const [k,label] of Object.entries(categories))if(form.elements.order.value||["ACCOUNT","OTHER"].includes(k))cat.append(el("option",label,{value:k}));}
     options();form.elements.order.addEventListener("change",options);
@@ -58,7 +59,7 @@ export function mountCityCommercialSupport(path,target){
    }
    for(const row of current){
     const card=el("article",null,{class:"gs-card","data-commercial-support-ticket":row.ticket_id});
-    card.append(el("h3",categories[row.category]+" · "+statuses[row.ticket_status]),el("p","टिकट "+row.ticket_id+" · "+date(row.created_at)));
+    card.append(el("h3",categories[row.category]+" · "+statuses[row.ticket_status]),el("p",(c.richAftercareRole?"जाँचा शिकायत रिकॉर्ड":"टिकट "+row.ticket_id)+" · "+date(row.created_at)));
     if(row.is_owner===true||row.is_assigned_support===true){
      const detail=await rpc("read_my_city_commercial_support_case",{p_ticket_id:row.ticket_id});
      if(!await same(v,id))return;
@@ -68,14 +69,14 @@ export function mountCityCommercialSupport(path,target){
       row.ticket_status==="RESOLVED"?["CLOSE","REOPEN","ESCALATE"]:row.ticket_status==="CLOSED"?["REOPEN"]:
       row.ticket_status==="OPEN"?["CUSTOMER_REPLY"]:["CUSTOMER_REPLY","ESCALATE"]):
       row.ticket_status==="ASSIGNED"?["START"]:row.ticket_status==="IN_PROGRESS"?["WAIT_CUSTOMER","RESOLVE"]:row.ticket_status==="WAITING_CUSTOMER"?["RESOLVE"]:[];
-     for(const act of transitions){
+     for(const act of (c.richAftercareRole&&(c.richAftercareWrite!==true||richBlockedPending)?[]:transitions)){
       const f=el("form",null);let note;
       if(["WAIT_CUSTOMER","RESOLVE","CUSTOMER_REPLY","REOPEN","ESCALATE"].includes(act)){const l=el("label",actions[act]+" का विवरण");note=el("textarea",null,{required:"",maxlength:"2000"});l.append(note);f.append(l);}
       const check=el("input",null,{type:"checkbox",required:""}),label=el("label","इस बदलाव की पुष्टि");label.prepend(check);f.append(label,el("button",actions[act],{type:"submit",class:"gs-action"}));
       f.addEventListener("submit",ev=>{ev.preventDefault();if(!f.checkValidity()||busy)return;const args={p_ticket_id:row.ticket_id,p_expected_revision:row.revision,p_action:act,p_message:note?.value.trim()||null,p_assignee_id:null,p_confirmed:true};void send(v,"act_my_city_commercial_support",args,JSON.stringify(args));});card.append(f);
      }
     }
-    if(row.can_assign===true&&row.ticket_status==="OPEN"){
+    if(!c.richAftercareRole&&row.can_assign===true&&row.ticket_status==="OPEN"){
      const personnel=await rpc("list_city_commercial_support_assignees",{p_ticket_id:row.ticket_id});
      if(!await same(v,id))return;if(!Array.isArray(personnel)||personnel.some(p=>!ID.test(p.assignee_id||"")))throw Error("ASSIGNEE_INVALID");
      if(personnel.length){
@@ -91,7 +92,7 @@ export function mountCityCommercialSupport(path,target){
   }catch{if(active(v)){body.replaceChildren();notice("अधिकृत शिकायत सेवा अभी उपलब्ध नहीं।");body.append(btn("स्थिति फिर जाँचें",()=>{if(!busy)void refresh();}));}}
  }
  async function send(v,name,args,signature){
-  if(busy||!active(v)||!user)return;busy=true;
+  if(busy||!active(v)||!user||c.richAftercareRole&&c.richAftercareWrite!==true)return;busy=true;
   try{
    const owner=user;if(!await same(v,owner))return;
    if(pending&&pending.signature!==signature){notice("पिछला अनुरोध पहले सत्यापित करें।");return;}
