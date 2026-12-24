@@ -36184,7 +36184,8 @@
           "claim": "Invest MP lists Ujjain Batik Print in the district-level One District One Product table.",
           "source_url": "https://invest.mp.gov.in/export-promotion/",
           "source_title": "Invest MP — Export Promotion and One District One Product",
-          "evidence_type": "OFFICIAL_STATE_SOURCE"
+          "evidence_type": "OFFICIAL_STATE_SOURCE",
+          "checked_on": "2026-12-24"
         }
       ],
       "image_status": "AI_GENERATED_CONCEPT",
@@ -48347,5 +48348,18 @@
         "bytes": 48122
       }
     }
+  },
+  "description_evidence_refresh": {
+    "kind": "EXACT_CATALOGUE_METADATA_ONLY",
+    "checked_on": "2026-12-24",
+    "base_manifest_git_blob": "667c2b6b2ad8dadd7a1188a4d9d302df0b40254c",
+    "source_catalogue_git_blob": "0c581d9034543997457d338053238c4c58febb43",
+    "scope": [
+      {
+        "product_id": "MP-0050",
+        "field": "description_evidence[0].checked_on"
+      }
+    ],
+    "image_generation_inputs_unchanged": true
   }
 }
