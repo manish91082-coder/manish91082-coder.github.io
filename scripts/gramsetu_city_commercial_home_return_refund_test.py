@@ -38,6 +38,71 @@ def exercise_city_commercial_home_return_refund(db,f,already_settled=False):
     auth='SELECT marketplace.approve_my_city_commercial_home_refund(%s,%s,%s,%s,%s,true)'
     calc='SELECT marketplace.city_commercial_settlement_calculation(%s,0,0)'
     packet_mode=one("SELECT to_regprocedure('marketplace.apply_my_city_commercial_home_return_packet(uuid,boolean)') IS NOT NULL")
+    from gramsetu_city_commercial_home_return_browser_test import ENABLED,run_phase
+    browser_enabled=ENABLED and packet_mode and not already_settled and ct['rule']=='NONE'
+    ret=None
+    last_browser_snapshot=None
+    def snapshot():
+        return one("""SELECT jsonb_build_object(
+          'order',to_jsonb(o),'checkout',to_jsonb(h),'reservation',to_jsonb(s),'sourceLot',to_jsonb(l),'slot',to_jsonb(slot),
+          'handover',(SELECT to_jsonb(a) FROM marketplace.city_commercial_home_handovers a WHERE a.order_id=o.id),
+          'payment',(SELECT to_jsonb(p) FROM marketplace.payments p WHERE p.id=%s),
+          'request',(SELECT to_jsonb(r) FROM marketplace.city_commercial_home_return_requests r WHERE r.order_id=o.id),
+          'return',(SELECT to_jsonb(r) FROM marketplace.returns r JOIN marketplace.city_commercial_home_return_requests q ON q.return_id=r.id WHERE q.order_id=o.id),
+          'review',(SELECT to_jsonb(r) FROM marketplace.city_commercial_home_return_reviews r JOIN marketplace.city_commercial_home_return_requests q ON q.return_id=r.return_id WHERE q.order_id=o.id),
+          'attestation',(SELECT to_jsonb(a) FROM marketplace.city_commercial_home_return_attestations a JOIN marketplace.city_commercial_home_return_requests q ON q.return_id=a.return_id WHERE q.order_id=o.id),
+          'receipt',(SELECT to_jsonb(r) FROM marketplace.return_receipts r JOIN marketplace.city_commercial_home_return_requests q ON q.return_id=r.return_id WHERE q.order_id=o.id),
+          'quarantine',(SELECT to_jsonb(q) FROM marketplace.inventory_lots q JOIN marketplace.return_receipts r ON r.quarantine_lot_id=q.id JOIN marketplace.city_commercial_home_return_requests a ON a.return_id=r.return_id WHERE a.order_id=o.id),
+          'packets',(SELECT count(*) FROM marketplace.city_commercial_home_return_action_packets p JOIN marketplace.city_commercial_home_return_requests q ON q.return_id=p.return_id WHERE q.order_id=o.id),
+          'packetResults',(SELECT count(*) FROM marketplace.city_commercial_home_return_action_packet_results p JOIN marketplace.city_commercial_home_return_requests q ON q.return_id=p.return_id WHERE q.order_id=o.id),
+          'packetResultRows',(SELECT coalesce(jsonb_agg(to_jsonb(p) ORDER BY p.packet_id),'[]'::jsonb) FROM marketplace.city_commercial_home_return_action_packet_results p JOIN marketplace.city_commercial_home_return_requests q ON q.return_id=p.return_id WHERE q.order_id=o.id),
+          'returnMovements',(SELECT coalesce(jsonb_agg(to_jsonb(m) ORDER BY m.id),'[]'::jsonb) FROM marketplace.inventory_movements m JOIN marketplace.city_commercial_home_return_requests q ON q.return_id=m.reference_id WHERE q.order_id=o.id AND m.movement_type='RETURN' AND m.reference_type='RETURN'),
+          'events',(SELECT count(*) FROM marketplace.order_events e WHERE e.order_id=o.id),
+          'collection',(SELECT count(*) FROM marketplace.partner_assignments a WHERE a.order_id=o.id AND a.assignment_type='COLLECTION'),
+          'lots',(SELECT count(*) FROM marketplace.inventory_lots),'movements',(SELECT count(*) FROM marketplace.inventory_movements),
+          'payments',(SELECT count(*) FROM marketplace.payments),'intents',(SELECT count(*) FROM marketplace.commercial_payment_intents),
+          'captures',(SELECT count(*) FROM marketplace.commercial_capture_journal),'refunds',(SELECT count(*) FROM marketplace.refunds),
+          'refundJournal',(SELECT count(*) FROM marketplace.commercial_refund_journal))
+          FROM marketplace.orders o JOIN marketplace.city_commercial_home_checkout_orders h ON h.order_id=o.id
+          JOIN marketplace.stock_reservations s ON s.id=h.stock_reservation_id JOIN marketplace.inventory_lots l ON l.id=h.lot_id
+          JOIN marketplace.fulfilment_slot_capacity slot ON slot.id=h.slot_id WHERE o.id=%s""",pid,order)
+    def browser(phase,uid,packet=None):
+        nonlocal ret,last_browser_snapshot
+        trusted();before=snapshot()
+        result=run_phase(db,dict(actor=str(uid),order=str(order),ret=str(ret) if ret and phase!='BUYER' else None,packet=str(packet) if packet else None,phase=phase))
+        if phase=='BUYER':ret=result
+        after=snapshot()
+        if phase in ('DENY','PACKET_DENY','READ'):
+            assert result is None and after==before
+        else:
+            changes={'BUYER':{'order','events','request','return'},'SELLER':{'return','review','packetResults','packetResultRows'},'CENTER':{'return','attestation','receipt','quarantine','packetResults','packetResultRows','collection','lots','movements','returnMovements'}}[phase]
+            assert all(after[k]==before[k] for k in before if k not in changes)
+            assert after['return']['return_status']=={'BUYER':'REQUESTED','SELLER':'APPROVED','CENTER':'RECEIVED'}[phase]
+            if phase=='BUYER':
+                assert before['request'] is None and before['return'] is None and before['order']['order_status']=='DELIVERED' and after['order']['order_status']=='RETURN_REQUESTED' and after['events']==before['events']+1
+                assert all(after['order'][k]==before['order'][k] for k in before['order'] if k not in ('order_status','updated_at'))
+                assert after['request']['return_id']==str(ret) and after['request']['order_id']==str(order) and after['request']['buyer_user_id']==str(uid) and after['request']['reason']=='WRONG_ITEM' and after['request']['quantity']==1
+            else:
+                assert result['testOnly'] is True and result['refundId'] is None and result['packetId']==str(packet) and result['returnId']==str(ret)
+                assert after['packetResults']==before['packetResults']+1
+                stored=[r for r in after['packetResultRows'] if r['packet_id']==str(packet)]
+                assert len(stored)==1 and stored[0]['return_id']==str(ret) and stored[0]['result']==result
+                assert [r for r in after['packetResultRows'] if r['packet_id']!=str(packet)]==before['packetResultRows']
+                if phase=='SELLER':
+                    assert before['review'] is None and after['review']['reviewer_id']==str(uid) and after['review']['request_id']==str(packet)
+                else:
+                    assert before['attestation'] is None and before['receipt'] is None and before['quarantine'] is None
+                    assert after['attestation']['receiver_id']==str(uid) and after['attestation']['request_id']==str(packet) and after['attestation']['quantity']==1 and after['attestation']['condition']=='WRONG_ITEM'
+                    assert after['receipt']['quantity']==1 and after['receipt']['quarantine_lot_id']==after['quarantine']['id']
+                    assert after['quarantine']['quantity_received']==1 and after['quarantine']['quantity_available']==0 and after['quarantine']['lot_status']=='QUARANTINE'
+                    assert all(after[k]==before[k]+1 for k in ('collection','lots','movements'))
+                    assert before['returnMovements']==[] and len(after['returnMovements'])==1
+                    move=after['returnMovements'][0]
+                    assert move['inventory_lot_id']==after['quarantine']['id'] and move['reference_id']==str(ret) and move['quantity_delta']==1 and move['movement_type']=='RETURN' and move['reference_type']=='RETURN'
+        last_browser_snapshot=after;actor(uid);return result
+    def replay_unchanged(uid):
+        if browser_enabled:
+            trusted();assert snapshot()==last_browser_snapshot;actor(uid)
     def packet_apply(operation,uid,request,evidence,qty=None,condition=None,amount=None):
         if not packet_mode:
             if operation=='SELLER_REVIEW':return one(app,order,ret,request,qty,evidence)
@@ -62,8 +127,14 @@ def exercise_city_commercial_home_return_refund(db,f,already_settled=False):
                 run('INSERT INTO marketplace.city_commercial_home_return_action_packet_revocations(packet_id,reason_sha256) VALUES(%s,%s)',request,digest('revocation'))
                 actor(uid);deny(method,request);trusted()
             actor(uid)
+        browser_result=None
+        if browser_enabled and not exists and operation in ('SELLER_REVIEW','CENTER_RECEIPT'):
+            if operation=='SELLER_REVIEW':browser('PACKET_DENY',other,request)
+            browser_result=browser('SELLER' if operation=='SELLER_REVIEW' else 'CENTER',uid,request)
         response=one(method,request);assert response['packetId']==str(request) and response['returnId']==str(ret) and response['testOnly'] is True
         assert one(method,request)==response
+        if browser_result is not None:
+            assert response==browser_result;replay_unchanged(uid)
         if operation in('SELLER_REVIEW','CENTER_RECEIPT'):return ret
         return UUID(response['refundId']) if response['refundId'] else None
     if packet_mode:
@@ -71,7 +142,10 @@ def exercise_city_commercial_home_return_refund(db,f,already_settled=False):
         assert row['action']=='REQUEST_RETURN' and row['packet'] is None
         actor(other);assert not any(x['orderId']==str(order) for x in one("SELECT marketplace.list_my_city_commercial_home_return_work('BUYER',20)")['rows']);trusted()
     ret=uuid4();actor(other);deny(req,order,ret,1,'WRONG_ITEM')
-    actor(buyer);deny(req,order,ret,2,'WRONG_ITEM');assert one(req,order,ret,1,'WRONG_ITEM')==ret;assert one(req,order,ret,1,'WRONG_ITEM')==ret;deny(req,order,ret,1,'DAMAGED')
+    actor(buyer);deny(req,order,ret,2,'WRONG_ITEM')
+    if browser_enabled:browser('DENY',other);browser('BUYER',buyer)
+    actor(buyer);assert one(req,order,ret,1,'WRONG_ITEM')==ret;assert one(req,order,ret,1,'WRONG_ITEM')==ret;replay_unchanged(buyer);deny(req,order,ret,1,'DAMAGED')
+
     actor(other);assert one('SELECT marketplace.read_my_city_commercial_home_return(%s)',order) is None;deny(app,order,ret,uuid4(),1,digest('review'))
     actor(fin);deny(quote,ret,'FINANCE');trusted();deny(calc,order)
     actor(seller);r=uuid4();h=digest('review');deny(app,order,ret,r,2,h);assert packet_apply('SELLER_REVIEW',seller,r,h,qty=1)==ret;assert packet_apply('SELLER_REVIEW',seller,r,h,qty=1)==ret
@@ -85,6 +159,9 @@ def exercise_city_commercial_home_return_refund(db,f,already_settled=False):
     deny("UPDATE marketplace.inventory_lots SET quantity_available=1,lot_status='AVAILABLE' WHERE id=%s",lot)
     assert one("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s",ct['lot'])==stock
     assert one("SELECT count(*) FROM marketplace.refunds WHERE order_id=%s",order)==0
+    if browser_enabled:
+        browser('READ',buyer);trusted()
+        print('PASS actual native same delivered home order browser wrong-item request, foreign/packet denial, independent seller/center reviewed packets, exact quarantine and fresh buyer read; no new finance before existing native refund stage')
     if already_settled:
         actor(fin);deny(quote,ret,'FINANCE');trusted();actor(buyer);assert one('SELECT marketplace.read_my_city_commercial_home_return(%s)',order)['refundStatus']=='SETTLEMENT_CORRECTION_REVIEW_REQUIRED';trusted()
         assert one("SELECT count(*) FROM marketplace.city_commercial_settlement_allocations WHERE order_id=%s",order)==1
