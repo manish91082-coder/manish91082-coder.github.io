@@ -197,6 +197,8 @@ def replay_p0_checkout_schema(db):
     exercise_city_commercial_franchise_retail_scope(db)
     exercise_city_commercial_wholesale_title(db)
     exercise_city_commercial_franchise_owned_retail(db)
+    from gramsetu_city_commercial_business_chain_test import exercise_city_commercial_business_chain
+    exercise_city_commercial_business_chain(db)
     exercise_city_commercial_catalogue_publication(db)
     exercise_city_commercial_catalogue_context(db)
     exercise_city_commercial_delivery_admission(db)

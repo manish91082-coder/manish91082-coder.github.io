@@ -31,10 +31,11 @@ import { readWithLocalHindiVoice } from "./local-hindi-speech.js";
   "use strict";
 
   function legacyStagingEnabled() {
-    return isBackendStagingEnabled() && !isHostedMarketplaceEnabled();
+    return !window.__gsRichCityShell && isBackendStagingEnabled() && !isHostedMarketplaceEnabled();
   }
 
   var root = document.getElementById("app-root");
+  var richCity = window.__gsRichCityShell || null;
   var state = { catalogue: null, mpMaster: null, mediaManifest: null, productImageManifest: null, productImageBySku: Object.create(null), images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), dataWarnings: [], legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null, activeProductDraftId: null, producerSourceQuery: "", producerSourceLimit: 48, producerSourceMatchCount: 0, stagingApplications: [], stagingApplicationsUserId: "", stagingApplicationsLoading: false, stagingApplicationsLoaded: false, stagingApplicationsError: "", stagingApplicationsRequestToken: 0, stagingReviewQueue: [], stagingReviewUserId: "", stagingReviewLoading: false, stagingReviewLoaded: false, stagingReviewError: "", stagingReviewDiagnostic: null, stagingReviewRequestToken: 0, stagingReviewBusyId: "" };
   document.addEventListener("gramsetu:catalogue-ready", function (event) {
     var catalogue = event.detail && event.detail.catalogue;
@@ -2799,6 +2800,11 @@ function renderRoleDemo(role,sub,district,region,recs) {
       node.setAttribute("data-image-kind", record.image_kind || "NONE");
       node.setAttribute("data-image-status", record.image_status || "IMAGE_PENDING");
       var media = record.image && record.image.url ? record.image : null;
+      // UI gate only; packaging/host must independently exclude private media.
+      var restrictedResearchImage=!!(richCity&&richCity.audience!=="protected"&&media&&(
+        media.publication_scope!=="PUBLIC_REFERENCE_APPROVED"||media.public_reference_use_allowed!==true));
+      if(restrictedResearchImage)media=null;
+
       var credit = media && media.source_credit;
       var showCredit = record.image_kind === "EXACT_SKU_PHOTO_PREVIEW" && credit &&
         credit.author && credit.license && /^https:\/\//i.test(credit.page_url);
@@ -2807,7 +2813,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
         node.classList.remove("gs-has-product-photo");
         node.classList.add("gs-product-image-pending");
         node.setAttribute("data-image-match-type","IMAGE_PENDING");
-        statusText = "इस उत्पाद की सही तस्वीर तैयार की जा रही है";
+        statusText = restrictedResearchImage?"संदर्भ चित्र की प्रकाशन अनुमति बाकी · अभी उपलब्ध नहीं":"इस उत्पाद की सही तस्वीर तैयार की जा रही है";
       } else {
         var image = document.createElement("img");
         image.className = "gs-product-photo";
@@ -2823,6 +2829,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
         node.classList.add("gs-has-product-photo");
         node.classList.remove("gs-product-image-pending");
         node.setAttribute("data-image-match-type", media.match_type || record.image_kind);
+        if(richCity&&record.image_kind==="EXACT_SKU_PHOTO_PREVIEW"){statusText="संदर्भ तस्वीर · विक्रेता/अधिकार पुष्टि बाकी · बिक्री के लिए स्वीकृत नहीं";image.alt=(record.name_hi||record.product_name||productId)+" की संदर्भ तस्वीर";}
         if (record.image_kind === "AI_CONCEPT") {
           image.setAttribute("data-image-provenance","AI_GENERATED_CONCEPT");
           node.classList.add("gs-generated-concept");
@@ -2879,10 +2886,12 @@ function renderRoleDemo(role,sub,district,region,recs) {
           }
           status.append(" · आकार और फ़ॉर्मेट बदले गए");
           if (credit.scope_hi) status.append(" · " + credit.scope_hi);
+          if(richCity)status.append(" · विक्रेता/अधिकार पुष्टि बाकी · बिक्री के लिए स्वीकृत नहीं");
         } else {
-          status.setAttribute("data-image-status", record.image_kind === "AI_CONCEPT" ? "AI_CONCEPT_DISCLOSURE" : "IMAGE_PENDING");
+          status.setAttribute("data-image-status", record.image_kind === "AI_CONCEPT" && !restrictedResearchImage ? "AI_CONCEPT_DISCLOSURE" : "IMAGE_PENDING");
           status.textContent = statusText;
-          if (record.image_kind === "AI_CONCEPT" && node.classList.contains("product-detail-art")) {
+          if(richCity&&record.image_kind==="EXACT_SKU_PHOTO_PREVIEW"&&!restrictedResearchImage)status.setAttribute("data-image-status","RIGHTS_REVIEW_PENDING");
+          if (record.image_kind === "AI_CONCEPT" && !restrictedResearchImage && node.classList.contains("product-detail-art")) {
             var disclosure = document.createElement("span");
             disclosure.textContent = statusText + "। सामग्री, पैक, पोषण और एलर्जी की जानकारी के लिए जाँचा लेबल देखें।";
             var listen = document.createElement("button");
@@ -2942,7 +2951,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       };
       appendCatalogueImage(node, record, "gs-product-photo");
     });
-    if (hashPath() === "/" || hashPath() === "") return;
+    if (richCity || hashPath() === "/" || hashPath() === "") return;
 
     // Category tiles use distinct reference paths not already used by visible products.
     var usedCategoryImagePaths = Object.create(null);
@@ -2993,6 +3002,16 @@ function renderRoleDemo(role,sub,district,region,recs) {
   function decorateHomePhotoStage() {
     var stage = document.querySelector("[data-gs-home-photo-stage]");
     var imageIndex = state.catalogueImageIndex;
+    if(richCity&&stage&&stage.getAttribute("data-gs-photo-ready")!=="true"){
+      var tiles=[["village-origin","गाँव के उत्पादों की खोज","grains"],["local-food","खास स्वाद","local-food"],["arts-crafts","कला और हैंडलूम","crafts"]];
+      stage.classList.add("gs-home-photo-stage");stage.innerHTML="";
+      var title=document.createElement("div");title.className="gs-photo-stage-heading";title.textContent="अपने प्रदेश की उपज, स्वाद और शिल्प · श्रेणी के उदाहरण";
+      var grid=document.createElement("div");grid.className="gs-photo-stage-grid";
+      tiles.forEach(function(item,i){var a=document.createElement("a");a.className="gs-photo-stage-tile tile-"+String(i+1);a.href="#/browse/"+item[0];var img=document.createElement("img");img.alt=item[1]+" का श्रेणी उदाहरण, वास्तविक उत्पाद तस्वीर नहीं";img.src=categoryImageSvg({category_group:item[2],name_hi:item[1]});a.append(img);var label=document.createElement("span");label.textContent=item[1];a.append(label);grid.append(a);});
+      var note=document.createElement("p");note.className="gs-photo-stage-foot";note.textContent="श्रेणी चित्र · वास्तविक विक्रेता या बिक्री वाले पैक की तस्वीर नहीं";
+      stage.append(title,grid,note);stage.setAttribute("data-gs-photo-ready","true");return;
+    }
+
     if (!stage || !imageIndex || !Array.isArray(imageIndex.records) || stage.getAttribute("data-gs-photo-ready") === "true") return;
     var usedPaths = Object.create(null);
     var divisions = [{key:"village-origin"},{key:"local-food"},{key:"arts-crafts"}];
@@ -3340,8 +3359,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     window.requestAnimationFrame(function () {
       state.scheduled = false;
       decorateHeader();
-      renderWorkspace();
-      renderPublicRegistration();
+      if(!richCity){renderWorkspace();renderPublicRegistration();}
       syncLegacyPaginationPortal();
       decorateCatalogueProductImages();
       decorateHomePhotoStage();
@@ -3413,7 +3431,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     }
   });
 
-  initRegistrationInteractions();
+  if(!richCity)initRegistrationInteractions();
 
   document.addEventListener("error", function (event) {
     var image = event.target;
@@ -3455,6 +3473,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       return;
     }
     var key = btn.getAttribute("data-gs-action");
+    if(richCity&&(/^(cart-|xj-)/.test(key))){event.preventDefault();showToast("संदर्भ से वास्तविक स्टॉक या ऑर्डर नहीं बनता। वर्तमान उपलब्धता देखें।");return;}
     if (key === "cart-add-reference") {
       var addResult = addCustomerCartReference(btn.getAttribute("data-gs-product-id") || "");
       showToast(addResult.message);

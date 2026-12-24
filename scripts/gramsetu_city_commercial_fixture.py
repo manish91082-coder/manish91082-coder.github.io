@@ -14,11 +14,12 @@ from psycopg.types.json import Jsonb
 
 
 @contextmanager
-def city_commercial_fixture(db):
+def city_commercial_fixture(db, *, include_distributor=False):
     """Yield flat scoped UUIDs; caller's operations are also rolled back on exit.
 
     Call from trusted native QA runner with no pre-existing active commercial
-    policies. The caller may change SET LOCAL ROLE during the context.
+    policies. Optional distributor exercises the independently scoped role; existing
+    fixture consumers keep exactly the original actors by default. The caller may change SET LOCAL ROLE during the context.
     """
     def value(sql, params=()):
         return db.execute(sql, params).fetchone()[0]
@@ -45,16 +46,16 @@ def city_commercial_fixture(db):
 
     def payload(role):
         kind = {"PRODUCER":"SHG", "SELLER":"SELLER",
-                "FRANCHISE":"FRANCHISE_OPERATOR"}[role]
+                "FRANCHISE":"FRANCHISE_OPERATOR","DISTRIBUTOR":"LOCAL_PARTNER"}[role]
         return {
-            "application_type":role, "schema_version":"gramsetu-registration/1.2",
+            "application_type":"PARTNER" if role=="DISTRIBUTOR" else role, "schema_version":"gramsetu-registration/1.2",
             "client_state":"SUBMITTED",
             "organisation":{"organisation_type":kind,"public_name":"QA synthetic "+role},
             "applicant":{"representative_name":"QA synthetic"},
             "operating_site":{"site_name":"QA synthetic site "+role,
                               "village":"QA synthetic village",
                               "state":"Madhya Pradesh","district":"Ujjain","pincode":"456001"},
-            "profile":{"producer_type":"SHG","activity_types":["MADE","PACKED"]} if role=="PRODUCER" else {},
+            "profile":{"producer_type":"SHG","activity_types":["MADE","PACKED"]} if role=="PRODUCER" else {"partner_type":"DISTRIBUTOR"} if role=="DISTRIBUTOR" else {},
             "evidence":{"upload_status":"NOT_ENABLED_PRIVATE_EVIDENCE_REQUIRED"},
             "consent":{"notice_version":notice,"application_processing":True,
                        "accuracy_declaration":True,"approval_boundary_acknowledged":True},
@@ -64,14 +65,14 @@ def city_commercial_fixture(db):
         admin()
         if value("SELECT EXISTS(SELECT 1 FROM marketplace.city_commercial_enrollment_policies WHERE enabled)"):
             raise RuntimeError("commercial_fixture_requires_no_existing_active_policies")
-        ids = {role:uuid4() for role in ("buyer_user","other_user","producer_user",
-                                       "seller_user","franchise_user","verifier","ops")}
+        business_roles=("PRODUCER","SELLER","FRANCHISE")+(("DISTRIBUTOR",) if include_distributor else ())
+        ids = {role:uuid4() for role in ("buyer_user","other_user","verifier","ops")+tuple(role.lower()+"_user" for role in business_roles)}
         for user in ids.values():
             db.execute('INSERT INTO neon_auth."user"(id) VALUES(%s)', (user,))
         db.execute("""INSERT INTO marketplace.platform_roles(user_id,platform_role)
             VALUES(%s,'VERIFIER'),(%s,'OPERATIONS_ADMIN')""", (ids["verifier"],ids["ops"]))
         policies={}
-        for role in ("BUYER","PRODUCER","SELLER","FRANCHISE"):
+        for role in ("BUYER",)+business_roles:
             terms,privacy=digest(role+" terms"),digest(role+" privacy")
             pid=value("""INSERT INTO marketplace.city_commercial_enrollment_policies
                 (role,terms_version,terms_sha256,privacy_version,privacy_sha256,business_approval_sha256,effective_at,enabled)
@@ -102,7 +103,7 @@ def city_commercial_fixture(db):
                         prefix+"_identity_proof":proof,prefix+"_activation":activation,
                         prefix+"_policy":policies["BUYER"][0]})
 
-        for role in ("PRODUCER","SELLER","FRANCHISE"):
+        for role in business_roles:
             prefix=role.lower()
             user=ids[prefix+"_user"]
             form=payload(role)

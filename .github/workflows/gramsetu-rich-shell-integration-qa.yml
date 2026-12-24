@@ -1,0 +1,55 @@
+name: GramSetu Rich City Shell Integration QA
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "gramsetu/marketplace/**"
+      - "gramsetu/city-mvp-acceptance/**"
+      - ".github/workflows/gramsetu-rich-shell-integration-qa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gramsetu-rich-city-shell-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rich-shell-qa:
+    name: Rich shell and role-route regression (isolated mock transport)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact source commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install existing pinned Playwright and Chromium
+        working-directory: gramsetu/marketplace/e2e
+        run: |
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Verify acceptance matrix shape (not runtime acceptance)
+        working-directory: gramsetu/city-mvp-acceptance
+        run: |
+          sha256sum -c SHA256SUMS
+          python3 test-verify-evidence.py
+
+      - name: Verify mock transport, rich-shell and account-change regressions
+        shell: bash
+        run: |
+          git rev-parse HEAD
+          node --test gramsetu/marketplace/e2e/village-city-browser-bridge.test.mjs gramsetu/marketplace/e2e/rich-shell-binding.test.mjs
+          node gramsetu/marketplace/e2e/rich-city-shell-bound-restore.cjs
+          node gramsetu/marketplace/e2e/rich-city-shell-two-tab-restore.cjs
+          node gramsetu/marketplace/e2e/rich-city-shell-legacy-restore.cjs

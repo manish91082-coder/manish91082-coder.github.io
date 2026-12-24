@@ -24,6 +24,9 @@ let testerStaffSession;
 let testerStaffSessionPending = false;
 const $ = id => document.getElementById(id);
 const root = $("app-root");
+// Installed only by the separately bound rich City entry. This hook is UI
+// composition, not an authorization boundary. Legacy entry has no adapter.
+const richCity=window.__gsRichCityShell || null;
 const S = {records:[],cats:[],districts:[],district:localStorage.getItem("gs-district")||"Ujjain",voiceAttempt:null,submissions:0,catalogueError:null};
 const DIV = {
  "village-origin":{name:"गाँव में उगा, बना या पैक हुआ",short:"गाँव के उत्पाद",desc:"किसान, FPO, SHG, छोटे निर्माता और ग्रामीण उद्यम। कृषि और गैर-कृषि दोनों उत्पाद, जहाँ काम सच में गाँव में हुआ हो।",icon:"🌾",tone:"village"},
@@ -47,6 +50,7 @@ const ROLES={
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>Number(n||0).toLocaleString("en-IN");
 function cartPreviewCount(){
+ if(richCity)return 0; // reference counts never masquerade as canonical cart stock
  const pickupCount=readP0Bag()?.quantity??0;
  try{
   const data=JSON.parse(sessionStorage.getItem("gramsetu.cart-preview.v1")||"{}");
@@ -95,7 +99,7 @@ function renderTaskShortcuts(path, className){
 
 function shell(content,path){
  root.innerHTML=`<header class="site-header">
-  ${isCityTesterBuild() ? '<p class="gs-form-note" role="note">सेतु मार्केट परीक्षण · केवल काल्पनिक खाते, सामान और भुगतान</p>' : ""}
+  ${richCity ? '<p class="gs-form-note" role="note">GramSetu · कैटलॉग संदर्भ और सत्यापित उपलब्धता अलग हैं। वास्तविक बिक्री अभी सक्रिय नहीं।</p>' : isCityTesterBuild() ? '<p class="gs-form-note" role="note">सेतु मार्केट परीक्षण · केवल काल्पनिक खाते, सामान और भुगतान</p>' : ""}
   <div class="header-main">
    <a class="brand" href="#/" aria-label="GramSetu होम"><span class="brand-emblem"><img class="brand-logo-image" src="./icon.svg" alt="" width="48" height="48"></span><span class="brand-copy"><strong>Gram<span>Setu</span></strong><small>मध्य प्रदेश का अपना बाज़ार</small></span></a>
    <form class="header-search" id="top-search"><label class="sr-only" for="global-search">उत्पाद या जगह खोजें</label><input id="global-search" name="q" type="search" placeholder="क्या ढूँढना है? जैसे रतलामी सेव…"><button aria-label="खोजें">⌕</button></form>
@@ -107,6 +111,8 @@ function shell(content,path){
    ${nav("browse/local-food","🍲 खास स्वाद",path==="/browse/local-food"?"active nav-food":"nav-food")}
    ${nav("browse/arts-crafts","🧵 कला और शिल्प",path==="/browse/arts-crafts"?"active nav-craft":"nav-craft")}
    ${nav("districts","जिला खोज",path==="/districts"?"active":"")}
+   ${richCity?nav("commercial-city","वर्तमान उपलब्धता","nav-link"):""}
+   ${richCity?nav("account","मेरा खाता","nav-link"):""}
     ${nav("workspace/customer/cart","🛒 कार्ट",path==="/workspace/customer/cart"?"active":"")}
    ${nav("join","जुड़ें / पंजीकरण",path==="/join"?"active":"")}
    ${nav("producers","उत्पादक निर्देशिका",path==="/producers"?"active":"")}
@@ -313,11 +319,19 @@ function localDiscovery(r){
  </div>`;
 }
 
+// Hindi/source-language reference search; exact SKU identity preserved.
+function normalizeCatalogueQuery(v){return String(v??'').normalize('NFKC').toLocaleLowerCase('hi-IN').trim().replace(/\s+/g,' ');}
+function matchesCatalogueQuery(p,q){
+ const needle=normalizeCatalogueQuery(q);if(!needle)return true;
+ if(normalizeCatalogueQuery(p.id)===needle)return true;
+ const hay=normalizeCatalogueQuery([p.name,p.name_hi,p.district,p.category,p.description,p.description_hi,p.id,p.record_type,p.category_group].join(' '));
+ return needle.split(' ').every(word=>hay.includes(word));
+}
 function browse(r){
- const id=r.path.split("/")[2]||"village-origin",meta=DIV[id];if(!meta)return notFound();
+ const id=r.path.split("/")[2]||"village-origin",baseMeta=DIV[id],meta=richCity&&id==="village-origin"&&baseMeta?{...baseMeta,name:"गाँव के उत्पादों की खोज · उत्पत्ति की पुष्टि बाकी"}:baseMeta;if(!meta)return notFound();
  const cat=r.params.get("category")||"",dist=r.params.get("district")||"",q=r.params.get("q")||"";
  let list=records(id);if(cat)list=list.filter(p=>p.category_group===cat);if(dist)list=list.filter(p=>p.district===dist);
- if(q)list=list.filter(p=>[p.name,p.district,p.category,p.description,p.id].join(" ").toLowerCase().includes(q.toLowerCase()));
+ if(q)list=list.filter(p=>matchesCatalogueQuery(p,q));
  const cats=S.cats.filter(c=>c.id!=="women"&&GROUP[c.group||c.id]?.[2]===id);
  const discovery=localDiscoveryCatalogueParams(r.params);
  discovery.set("division",id);
@@ -380,7 +394,7 @@ function product(id){
   <p>अभी इस संदर्भ पर स्टॉक की सूचना माँगने की सुविधा उपलब्ध नहीं है।</p>
   <p>सूचना अलग से माँगनी होगी। खेप पहुँचने, जाँच होने और आपके क्षेत्र में बिक्री के लिए खुलने की पुष्टि ज़रूरी है। ऐसी सूचना अग्रिम बुकिंग, ऑर्डर या भुगतान नहीं है।</p>
  </details>
- <div class="hero-actions"><a class="primary-button" href="#/apply/producer?product_id=${encodeURIComponent(p.id)}">मैं यह उत्पाद बनाता/बनाती हूँ</a><a class="secondary-button" href="#/apply/seller?product_id=${encodeURIComponent(p.id)}">मैं इसे बेचता/बेचती हूँ</a><button class="primary-button" type="button" data-gs-action="cart-add-reference" data-gs-product-id="${esc(p.id)}">🛒 कार्ट preview में जोड़ें</button><a class="secondary-button" href="#/workspace/customer/cart">कार्ट देखें</a><button class="secondary-button" type="button" data-gs-action="xj-start" data-gs-product-id="${esc(p.id)}">इस संदर्भ से DEMO journey शुरू करें</button></div></div></div>
+ <div class="hero-actions"><a class="primary-button" href="#/apply/producer?product_id=${encodeURIComponent(p.id)}">मैं यह उत्पाद बनाता/बनाती हूँ</a><a class="secondary-button" href="#/apply/seller?product_id=${encodeURIComponent(p.id)}">मैं इसे बेचता/बेचती हूँ</a>${richCity?'<a class="primary-button" href="#/commercial-city">वर्तमान सत्यापित उपलब्धता देखें</a><p class="gs-form-note">संदर्भ को अपने आप उपलब्ध SKU या स्टॉक नहीं मानते।</p>':`<button class="primary-button" type="button" data-gs-action="cart-add-reference" data-gs-product-id="${esc(p.id)}">🛒 कार्ट preview में जोड़ें</button><a class="secondary-button" href="#/workspace/customer/cart">कार्ट देखें</a><button class="secondary-button" type="button" data-gs-action="xj-start" data-gs-product-id="${esc(p.id)}">इस संदर्भ से DEMO journey शुरू करें</button>`}</div></div></div>
  <section class="panel provenance-panel" aria-labelledby="provenance-heading" data-product-id="${esc(p.id)}">
   <div class="panel-head"><h3 id="provenance-heading">स्रोत और प्रमाण की पारदर्शिता</h3><span class="pill pending">कैटलॉग स्रोत</span></div>
   <p class="provenance-intro">यह पैनल उपलब्ध catalogue metadata दिखाता है। किसी स्रोत का नाम या URL अपने-आप उत्पाद की वास्तविक उत्पत्ति, वर्तमान उपलब्धता, विक्रेता या प्रमाणित दावे को सिद्ध नहीं करता।</p>
@@ -400,9 +414,8 @@ function product(id){
 }
 function searchPage(r){
  const q=(r.params.get("q")||"").trim(),division=r.params.get("division")||"",districtName=r.params.get("district")||"";
- const needle=q.toLowerCase();
  let list=productRecords();
- if(needle)list=list.filter(p=>[p.name,p.district,p.category,p.description,p.id,p.record_type,p.category_group].map(v=>String(v||"")).join(" ").toLowerCase().includes(needle));
+ if(q)list=list.filter(p=>matchesCatalogueQuery(p,q));
  if(division&&DIV[division])list=list.filter(p=>divFor(p)===division);
  if(districtName)list=list.filter(p=>p.district===districtName);
  const context=[q?`आपने खोजा: “${esc(q)}”`:"सभी उत्पाद-संदर्भ",division&&DIV[division]?DIV[division].short:"",districtName?districtName:""].filter(Boolean).join(" · ");
@@ -607,6 +620,14 @@ function catalogueRecoveryPage(){
 function render(){
  if(easyTaskSpeech)stopPageSpeech();
  const r=route(),p=r.path;let c="";
+ if(richCity){
+  richCity.prepare(p);
+  if(richCity.handles(p)){
+   shell('<div class="page-shell"><section data-rich-city-panel aria-live="polite"></section></div>',p);
+   void richCity.mount(p,root.querySelector("[data-rich-city-panel]"));window.scrollTo({top:0,behavior:"instant"});return;
+  }
+ }
+
  if(isCityTesterBuild() && (
   (p.startsWith("/workspace/") && !/^\/workspace\/(customer|seller|franchise|distributor)(\/|$)/.test(p) && !cityOperationalVerificationRoute(p)) ||
   (p.startsWith("/apply/") && !["/apply/producer","/apply/seller","/apply/franchise","/apply/distributor"].includes(p))
@@ -667,6 +688,7 @@ function render(){
  const assistedDraft=root.querySelector("[data-public-assisted-request]");
  if(assistedDraft)mountAssistedRequest(assistedDraft,"",{districts:S.districts,initialKind:r.params.get("task")});
  if(p==="/")placeHomeCollections();
+ if(richCity){richCity.decoratePublic(p,root);window.scrollTo({top:0,behavior:"instant"});return;}
  if(p==="/local-discovery")mountLocalDiscovery(root.querySelector("[data-local-discovery]"));void renderP0CityCatalogue(p);if(p.startsWith("/apply/") || p==="/workspace/distributor/overview")void renderP0RoleIntake(p);window.scrollTo({top:0,behavior:"instant"});
  if(p==="/notification-privacy")mountPickupNotice(root.querySelector("[data-pickup-notice]"));
  if(p==="/my-data-requests")mountCustomerDataRequests(root.querySelector("[data-customer-data-requests]"));
@@ -869,6 +891,7 @@ function init(){
  });
  window.addEventListener("gramsetu:staging-session-changed",()=>{
   stopPageSpeech();
+  if(richCity){richCity.resetIdentity();render();return;}
   if($("voice-transcript"))$("voice-transcript").textContent="";
   const path=route().path;
   if(isCityTesterBuild()){
