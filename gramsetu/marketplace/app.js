@@ -98,6 +98,24 @@ function renderTaskShortcuts(path, className){
  return `<nav class="${className}" aria-label="मुख्य काम">${links.join("")}</nav>`;
 }
 
+// A rich hash navigation replaces the entire shell. Transfer keyboard focus
+// to the new route once; delayed private mounts must never steal moved focus.
+let cancelRichRouteFocus=null;
+function stopRichRouteFocus(){cancelRichRouteFocus?.();}
+function focusRichRoute(){
+ stopRichRouteFocus();const main=root.querySelector("#app-main");if(!main)return;
+ const move=node=>{if(!node.hasAttribute("tabindex"))node.setAttribute("tabindex","-1");node.focus({preventScroll:true});};
+ const heading=main.querySelector("h1");if(heading){move(heading);return;}
+ move(main);const expectedHash=location.hash;
+ const observer=new MutationObserver(()=>{
+  if(!main.isConnected||location.hash!==expectedHash||document.activeElement!==main){cancel();return;}
+  const title=main.querySelector("h1");if(title){cancel();move(title);}
+ });
+ const moved=event=>{if(event.target!==main)cancel();};
+ function cancel(){observer.disconnect();document.removeEventListener("focusin",moved);if(cancelRichRouteFocus===cancel)cancelRichRouteFocus=null;}
+ cancelRichRouteFocus=cancel;document.addEventListener("focusin",moved);observer.observe(main,{childList:true,subtree:true});
+}
+
 function shell(content,path){
  root.innerHTML=`<header class="site-header${richCity?" gs-rich-site-header":""}">
   ${richCity ? '<p class="gs-form-note" role="note">GramSetu · कैटलॉग संदर्भ और सत्यापित उपलब्धता अलग हैं। वास्तविक बिक्री अभी सक्रिय नहीं।</p>' : isCityTesterBuild() ? '<p class="gs-form-note" role="note">सेतु मार्केट परीक्षण · केवल काल्पनिक खाते, सामान और भुगतान</p>' : ""}
@@ -886,9 +904,10 @@ function init(){
   if(e.altKey&&["1","2","3","4","5"].includes(e.key)){e.preventDefault();go(({"1":"","2":"browse/village-origin","3":"browse/local-food","4":"browse/arts-crafts","5":"workspaces"})[e.key])}
  });
  window.addEventListener("hashchange",()=>{
-  stopPageSpeech();
+  stopPageSpeech();stopRichRouteFocus();
   render();
-  root.querySelector("#easy-task-title, #home-guide-title")?.focus();
+  const special=root.querySelector("#easy-task-title, #home-guide-title");
+  if(special)special.focus();else if(richCity)focusRichRoute();
  });
  window.addEventListener("gramsetu:staging-session-changed",()=>{
   stopPageSpeech();
@@ -904,7 +923,7 @@ function init(){
      offerFundingEnabled(path) || campaignCalendarEnabled(path) || workspaceSuggestionsEnabled(path) || gaonWalkinEnabled(path) || splitPickupEnabled(path) ||
      (offerHubEnabled() && ["/offers","/workspace/customer","/workspace/customer/overview"].includes(path)))render();
  });
- window.addEventListener("pagehide",stopPageSpeech);
+ window.addEventListener("pagehide",()=>{stopPageSpeech();stopRichRouteFocus();});
  const catalogue = fetch("./catalogue-v0.5.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("catalogue "+r.status);return r.json()}).then(d=>{
   S.catalogueError=null;
   if(!Array.isArray(d.records)||d.records.length!==1197||d.categories?.length!==16||d.district_directory?.length!==55)throw new Error("catalogue integrity");
@@ -919,7 +938,10 @@ function init(){
   if((path==="/pilot-pickup" && root.querySelector("[data-pilot-pickup]")) ||
      (path==="/notification-privacy" && root.querySelector("[data-pickup-notice]")) ||
      (path==="/easy" && root.querySelector("[data-easy-mode]")))return;
+  const oldMain=root.querySelector("#app-main"),focused=document.activeElement;
+  const restoreRouteFocus=Boolean(richCity&&oldMain&&(focused===oldMain||focused===oldMain.querySelector("h1")));
   render();
+  if(restoreRouteFocus)focusRichRoute();
  });
  // Render the static navigation and shell immediately; catalogue-dependent content fills after the request resolves.
  render();
