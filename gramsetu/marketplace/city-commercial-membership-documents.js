@@ -21,7 +21,9 @@ async function exactText(text,hash){
 function validRecord(m,id,t,row){
  return m&&m.document_id===id&&m.kind===t.kind&&m.role===row.role&&m.template_version===t.template_version&&m.template_sha256===t.template_sha256&&m.policy_id===row.policy_id&&m.terms_sha256===row.terms_sha256&&m.official_government_credential===false&&m.digital_signature===false
  &&["ACCEPTANCE_RECEIPT","CURRENT_GRAMSETU_ROLE","INACTIVE"].includes(m.status)
- &&Number.isFinite(Date.parse(m.issued_at))&&Number.isFinite(Date.parse(m.accepted_at));
+ &&typeof row.terms_version==="string"&&row.terms_version.trim().length>0&&m.terms_version===row.terms_version
+ &&typeof row.privacy_version==="string"&&row.privacy_version.trim().length>0&&m.privacy_version===row.privacy_version
+ &&Number.isFinite(Date.parse(m.issued_at))&&Number.isFinite(Date.parse(m.accepted_at))&&Date.parse(m.accepted_at)===Date.parse(row.accepted_at);
 }
 function downloadable(m,template,terms){
  // Construct detached document using textContent, not concatenated untrusted HTML.

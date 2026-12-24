@@ -50,6 +50,8 @@ jobs:
         run: node --test increment-0235/*.test.mjs increment-0236/*.test.mjs increment-0237/*.test.mjs
       - name: Exact scoped work, metadata, audit, assessment, system, AI and legacy adapter tests
         run: node --test increment-0238/*.test.mjs increment-0239/*.test.mjs increment-0240/*.test.mjs increment-0242/*.test.mjs increment-0243/*.test.mjs increment-0244/*.test.mjs increment-0245/*.test.mjs
+      - name: E05 offline bounded batch quote review (no checkout permission)
+        run: node --test e05-batch-review/review-only-batch.test.mjs
       - name: Offline synthetic artifact reproduction and explicit suggestion boundary
         run: python3 increment-0244/test_train.py && python3 increment-0244/train_synthetic.py --verify
   native-base:
@@ -140,6 +142,28 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Exact 0230–0245 full retained native review, including expiry before/after
         run: node combined-0245-increment.test.mjs
+  native-seller-decline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact triggering source
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exact locked disposable test dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Exact 0246 closed seller-decline and sibling release review
+        run: node 0246-runner.mjs
   native-non-test:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -166,10 +190,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     if: ${{ always() }}
-    needs: [contract-mocks, native-base, native-older, native-signed, native-latest, native-non-test]
+    needs: [contract-mocks, native-base, native-older, native-signed, native-latest, native-non-test, native-seller-decline]
     steps:
       - name: Require every independent review job to pass
         env:
           RESULTS: ${{ toJSON(needs) }}
         run: |
-          python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert len(r)==6 and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
+          python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert len(r)==7 and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
