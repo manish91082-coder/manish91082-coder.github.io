@@ -164,10 +164,64 @@ def exercise_city_commercial_support(db):
         actor(buyer);deny(open_case,(req,order_s,"PRODUCT",msg),"55000");trusted()
         db.execute("INSERT INTO marketplace.city_commercial_support_policies(mode,enabled,approval_sha256,effective_at) VALUES('test',true,%s,clock_timestamp())",(digest('support approved'),))
         actor(other);deny(open_case,(req,order_s,"PRODUCT",msg),"42501")
-        actor(buyer);case=val(open_case,(req,order_s,"PRODUCT",msg));assert val(open_case,(req,order_s,"PRODUCT",msg))==case
+        from gramsetu_city_commercial_support_browser_test import ENABLED,run_phase
+        case=None;last_snapshot=None
+        def snapshot():
+            return val("""SELECT jsonb_build_object(
+                'case',(SELECT to_jsonb(c) FROM marketplace.city_commercial_support_cases c WHERE c.ticket_id=%s),
+                'ticket',(SELECT to_jsonb(t) FROM marketplace.support_tickets t WHERE t.id=%s),
+                'history',(SELECT coalesce(jsonb_agg(to_jsonb(e) ORDER BY e.revision),'[]'::jsonb) FROM marketplace.city_commercial_support_events e WHERE e.ticket_id=%s),
+                'caseCount',(SELECT count(*) FROM marketplace.city_commercial_support_cases),
+                'ticketCount',(SELECT count(*) FROM marketplace.support_tickets),
+                'eventCount',(SELECT count(*) FROM marketplace.city_commercial_support_events),
+                'commerce',(SELECT jsonb_agg(jsonb_build_array(to_jsonb(o),to_jsonb(c),to_jsonb(h),to_jsonb(l),to_jsonb(s)) ORDER BY o.id)
+                    FROM marketplace.orders o JOIN marketplace.city_commercial_checkout_orders c ON c.order_id=o.id
+                    JOIN marketplace.stock_reservations h ON h.id=c.stock_reservation_id JOIN marketplace.inventory_lots l ON l.id=h.inventory_lot_id
+                    JOIN marketplace.assisted_pickup_slots s ON s.id=c.pickup_slot_id WHERE o.id IN(%s,%s)),
+                'movements',(SELECT count(*) FROM marketplace.inventory_movements),
+                'payments',(SELECT count(*) FROM marketplace.payments),
+                'intents',(SELECT count(*) FROM marketplace.commercial_payment_intents),
+                'captures',(SELECT count(*) FROM marketplace.commercial_capture_journal),
+                'refunds',(SELECT count(*) FROM marketplace.refunds),
+                'refundJournal',(SELECT count(*) FROM marketplace.commercial_refund_journal))""",(case,case,case,order_s,order_f))
+        def browser(phase,user,staff=None):
+            nonlocal case,last_snapshot
+            trusted();before_state=snapshot()
+            result=run_phase(db,dict(actor=str(user),order=str(order_s),other_order=str(order_f),ticket=str(case) if case else None,
+                          staff=str(staff) if staff else None,conflicted=str(f['seller_user']) if staff else None,phase=phase))
+            if phase=='OPEN':case=result[1]
+            after_state=snapshot()
+            if phase=='DENY':assert result is None and after_state==before_state
+            else:
+                request,saved=result
+                assert all(after_state[k]==before_state[k] for k in before_state if k not in ('case','ticket','history','caseCount','ticketCount','eventCount'))
+                assert after_state['history'][:-1]==before_state['history'] and len(after_state['history'])==len(before_state['history'])+1
+                event=after_state['history'][-1]
+                rev={'OPEN':0,'ASSIGN':1,'RESOLVE':5,'ESCALATE':6}[phase]
+                status={'OPEN':'OPEN','ASSIGN':'ASSIGNED','RESOLVE':'RESOLVED','ESCALATE':'OPEN'}[phase]
+                assert event['request_id']==str(request) and event['actor_user_id']==str(user) and event['action']==phase and event['revision']==rev and event['next_status']==status
+                assert after_state['ticket']['triage_revision']==rev and after_state['ticket']['ticket_status']==status and after_state['eventCount']==before_state['eventCount']+1
+                if phase=='OPEN':
+                    assert before_state['case'] is None and before_state['ticket'] is None
+                    assert after_state['caseCount']==before_state['caseCount']+1 and after_state['ticketCount']==before_state['ticketCount']+1
+                    assert after_state['case']['owner_user_id']==str(user) and after_state['case']['order_id']==str(order_s) and after_state['case']['request_id']==str(request) and after_state['case']['mode']=='test' and event['message']==msg
+                else:
+                    assert after_state['case']==before_state['case'] and after_state['caseCount']==before_state['caseCount'] and after_state['ticketCount']==before_state['ticketCount']
+                    mutable={'ticket_status','triage_revision','assigned_to'}
+                    assert {k:v for k,v in after_state['ticket'].items() if k not in mutable}=={k:v for k,v in before_state['ticket'].items() if k not in mutable}
+                    assert saved=={'ticket_id':str(case),'revision':rev,'status':status}
+                    if phase=='ASSIGN':assert event['next_assignee']==str(staff) and after_state['ticket']['assigned_to']==str(staff)
+                    if phase=='ESCALATE':assert event['previous_assignee']==str(staff1) and event['next_assignee'] is None and after_state['ticket']['assigned_to'] is None
+            last_snapshot=after_state;actor(user);return result
+        def replay_unchanged(user):
+            if ENABLED:
+                trusted();assert snapshot()==last_snapshot;actor(user)
+        if ENABLED:req,case=browser('OPEN',buyer)
+        actor(buyer);case=val(open_case,(req,order_s,"PRODUCT",msg));assert val(open_case,(req,order_s,"PRODUCT",msg))==case;replay_unchanged(buyer)
         deny(open_case,(req,order_s,"PRODUCT","changed"),"22023")
         mine=val(read_case,(case,));assert mine["ticket_status"]=="OPEN" and mine["history"][0]["message"]==msg
         actor(other);assert val(read_case,(case,)) is None and val("SELECT marketplace.list_my_city_commercial_support(30)")==[]
+        if ENABLED:browser('DENY',other)
         for u in (f["seller_user"],f["franchise_user"]):
             actor(u);assert val(read_case,(case,)) is None
         trusted()
@@ -178,8 +232,8 @@ def exercise_city_commercial_support(db):
         q=val("SELECT marketplace.list_my_city_commercial_support(30)");assert q[0]["can_assign"] is True and q[0]["order_id"] is None
         assignees=val("SELECT marketplace.list_city_commercial_support_assignees(%s)",(case,));assert {a['assignee_id'] for a in assignees}=={str(staff1),str(staff2)}
         deny(action,(case,uuid4(),0,"ASSIGN",None,f['seller_user']),"42501")
-        assign=uuid4();assert val(action,(case,assign,0,"ASSIGN",None,staff1))['status']=='ASSIGNED'
-        assert val(action,(case,assign,0,"ASSIGN",None,staff1))['status']=='ASSIGNED'
+        assign=browser('ASSIGN',ops,staff1)[0] if ENABLED else uuid4();assert val(action,(case,assign,0,"ASSIGN",None,staff1))['status']=='ASSIGNED'
+        assert val(action,(case,assign,0,"ASSIGN",None,staff1))['status']=='ASSIGNED';replay_unchanged(ops)
         actor(staff2);assert val(read_case,(case,)) is None
         actor(staff1);assert val(read_case,(case,))['history'][0]['message']==msg
         # Generic 0027 triage cannot bypass exact commercial event ledger.
@@ -187,8 +241,8 @@ def exercise_city_commercial_support(db):
         assert val(action,(case,uuid4(),1,"START",None,None))['status']=='IN_PROGRESS'
         assert val(action,(case,uuid4(),2,"WAIT_CUSTOMER","QA more details?",None))['status']=='WAITING_CUSTOMER'
         actor(buyer);assert val(action,(case,uuid4(),3,"CUSTOMER_REPLY","QA reply",None))['status']=='IN_PROGRESS'
-        actor(staff1);assert val(action,(case,uuid4(),4,"RESOLVE","QA reviewed issue",None))['status']=='RESOLVED'
-        actor(buyer);assert val(action,(case,uuid4(),5,"ESCALATE","QA independent recheck",None))['status']=='OPEN'
+        actor(staff1);resolve=browser('RESOLVE',staff1)[0] if ENABLED else uuid4();assert val(action,(case,resolve,4,"RESOLVE","QA reviewed issue",None))['status']=='RESOLVED';replay_unchanged(staff1)
+        actor(buyer);escalate=browser('ESCALATE',buyer)[0] if ENABLED else uuid4();assert val(action,(case,escalate,5,"ESCALATE","QA independent recheck",None))['status']=='OPEN';replay_unchanged(buyer)
         actor(staff1);assert val(read_case,(case,)) is None
         actor(ops);deny(action,(case,uuid4(),6,"ASSIGN",None,staff1),"42501")
         assert val(action,(case,uuid4(),6,"ASSIGN",None,staff2))['status']=='ASSIGNED'
@@ -203,4 +257,5 @@ def exercise_city_commercial_support(db):
             actor(buyer);assert val(open_case,(uuid4(),order_s,"PAYMENT","QA historical grievance"))!=case;trusted()
         assert val("SELECT count(*) FROM marketplace.payments WHERE order_id IN(%s,%s)",(order_s,order_f))==0
         assert val("SELECT count(*) FROM marketplace.refunds WHERE payment_id IN(SELECT id FROM marketplace.payments WHERE order_id IN(%s,%s))",(order_s,order_f))==0
+        if ENABLED:print('PASS actual native same-order support browser intake, foreign denial, independent Ops assignment, assigned resolution and owner escalation; exact history/replays, no stock/order/payment/refund mutation')
         print("PASS actual order owner private support 24x7 intake, independent assigned staff/Ops, canonical status history, generic triage denied, escalation/reopen, no payment/refund")
