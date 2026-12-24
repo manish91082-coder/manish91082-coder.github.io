@@ -74,3 +74,7 @@ jobs:
           node gramsetu/marketplace/e2e/rich-city-delivery-0227-restore.cjs
           node --test gramsetu/marketplace/e2e/dashboard-readonly-summary.test.mjs
           node gramsetu/marketplace/e2e/rich-city-dashboard-v11-restore.cjs
+          node --test gramsetu/marketplace/e2e/dashboard-readonly-summary-0232.test.mjs
+          node gramsetu/marketplace/e2e/rich-city-delivery-coverage-v12-restore.cjs
+          node gramsetu/marketplace/e2e/rich-city-seller-draft-v13-restore.cjs
+          node gramsetu/marketplace/e2e/rich-city-ops-verification-v14-restore.cjs

@@ -21,6 +21,25 @@ const display=v=>typeof v==='string'&&v.length<=300?v:'';
 const id=v=>typeof v==='string'&&UUID.test(v);
 const qty=v=>Number.isFinite(v)&&v>=0?v:null;
 const currentRole=(rows,role)=>arr(rows,40).some(x=>x?.role===role&&x.capability_current===true&&id(x.activation_id));
+const pickupCoverage=(rows,role)=>{
+ const entries=arr(rows,40).filter(x=>x?.role===role&&x.capability_current===true);
+ if(!entries.length)return unavailable('CAPABILITY_REVIEW_REQUIRED');
+ const unique=new Map();let bounded=false;
+ for(const e of entries){
+  const c=e.pickup_coverage;
+  if(!c)return unavailable('EXACT_SERVICE_AREA_PROJECTION_NOT_ADMITTED');
+  if(c.status!=='CURRENT_SCOPED_PICKUP_REVIEW'||typeof c.limited!=='boolean'||c.exclusive!==false||c.home_delivery_active!==false||c.stock_or_slot_reserved!==false)throw Error('COVERAGE_SHAPE');
+  bounded||=c.limited;
+  for(const row of arr(c.rows,20)){
+   if(!row||!/^([1-9][0-9]{5})$/.test(row.pincode)||typeof row.district!=='string'||!row.district.trim()||row.district.length>100||row.route_status!=='REVIEWED_PICKUP_ROUTE'||!['CURRENT_OFFER_GATE_PASSED','SALE_OR_STOCK_REVIEW_REQUIRED'].includes(row.offer_check))throw Error('COVERAGE_SHAPE');
+   const k=row.pincode+'|'+row.district;
+   if(unique.size>=40&&!unique.has(k)){bounded=true;continue;}
+   if(!unique.has(k)||row.offer_check==='CURRENT_OFFER_GATE_PASSED')unique.set(k,{pincode:row.pincode,district:row.district,routeStatus:row.route_status,offerCheck:row.offer_check});
+  }
+ }
+ return {status:'CURRENT_SCOPED_PICKUP_REVIEW',bounded,rows:[...unique.values()],exclusive:false,homeDeliveryActive:false,stockOrSlotReserved:false};
+};
+
 const status=(rows,cap)=>({status:'CURRENT_SCOPED_READ',bounded:rows.length===cap,rows});
 const key=(x)=>x&&id(x.actor)&&typeof x.sessionEpoch==='string'&&x.sessionEpoch.length>0?x.actor+'|'+x.sessionEpoch:null;
 export function createDashboardSummary({rpc,getCurrent,enabledRoute}={}){
@@ -75,10 +94,11 @@ export function createDashboardSummary({rpc,getCurrent,enabledRoute}={}){
      return status(arr(v.rows,20).map(x=>({productName:display(x.product_name_snapshot),quantity:qty(x.quantity),orderStatus:display(x.order_status),verificationStatus:display(x.verification_status)})),20);
     });
    }
-   if(view==='coverage')panels.coverage=unavailable('EXACT_SERVICE_AREA_PROJECTION_NOT_ADMITTED');
-   // Fresh actor+role recheck after any read, including multi-call queue. The
-   // UI never renders previously received current data after revocation.
-   if(!currentRole(await readActivation(),role))return {role,view,status:'CAPABILITY_REVIEW_REQUIRED',panels:{}};
+   // Fresh actor+role recheck after any read, including multi-call queue.
+   // Coverage uses only this final read, never earlier data from a stale role.
+   const lastActivations=await readActivation();
+   if(!currentRole(lastActivations,role))return {role,view,status:'CAPABILITY_REVIEW_REQUIRED',panels:{}};
+   if(view==='coverage'&&['SELLER','FRANCHISE'].includes(role))panels.coverage=pickupCoverage(lastActivations,role);
    fresh();return {role,view,status:'REVIEWED_READ_ONLY',panels};
   }catch(e){return {role,view,status:e.message==='STALE_SESSION'?'SESSION_CHANGED':'REVIEW_REQUIRED',panels:{}};}
  };

@@ -1,10 +1,10 @@
 const uuid=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i,hash=/^[0-9a-f]{64}$/;
 const routes=new Set(["/workspace/seller/catalogue","/workspace/producer/catalogue","/workspace/operations/catalogue","/workspace/verifier/catalogue","/catalogue/commercial"]);
-const allowed=new Set(["read_my_city_commercial_catalogue_context","list_my_city_commercial_catalogue_work","read_my_city_commercial_catalogue_permissions","read_city_commercial_catalogue_review_evidence","submit_city_commercial_catalogue_draft","confirm_city_commercial_catalogue_producer","review_city_commercial_catalogue","publish_city_commercial_catalogue"]);
+const allowed=new Set(["read_my_city_commercial_actor_activations","read_my_city_commercial_catalogue_context","list_my_city_commercial_catalogue_work","read_my_city_commercial_catalogue_permissions","read_city_commercial_catalogue_review_evidence","submit_city_commercial_catalogue_draft","confirm_city_commercial_catalogue_producer","review_city_commercial_catalogue","publish_city_commercial_catalogue"]);
 const panels=new WeakMap();
 let adapter;
-export function configureCityCommercialCatalogue({enabled=false,getSession,callRpc,loadApprovedSupplyTerms,loadReviewedEvidence,ops0212=false,allowedActions=[]}={}){
- adapter=enabled===true&&typeof getSession==="function"&&typeof callRpc==="function"?{getSession,callRpc,loadApprovedSupplyTerms,loadReviewedEvidence,ops0212,allowedActions:new Set(allowedActions)}:undefined;
+export function configureCityCommercialCatalogue({enabled=false,getSession,callRpc,loadApprovedSupplyTerms,loadReviewedEvidence,ops0212=false,allowedActions=[],sellerDraft=false}={}){
+ adapter=enabled===true&&typeof getSession==="function"&&typeof callRpc==="function"?{getSession,callRpc,loadApprovedSupplyTerms,loadReviewedEvidence,ops0212,sellerDraft,allowedActions:new Set(allowedActions)}:undefined;
 }
 export function cityCommercialCatalogueEnabled(path){return Boolean(adapter)&&routes.has(path);}
 async function digest(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");}
@@ -47,10 +47,16 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
  const session=async()=>{const id=(await a.getSession())?.user?.id;return uuid.test(id||"")?id:null;};
  const capability=name=>!a.ops0212||a.allowedActions.has(name);
  const rpc=(name,args={})=>{if(!allowed.has(name)||!capability(name))throw Error("RPC_DENIED");return a.callRpc(name,args);};
- async function mutate(version,key,payload){
+ async function currentSeller(){const rows=await rpc("read_my_city_commercial_actor_activations");return Array.isArray(rows)&&rows.some(r=>r?.role==="SELLER"&&r.capability_current===true&&uuid.test(r.activation_id||""));}
+ async function mutate(version,key,payload,search=""){
   if(busy||!live(version)||!user)return;busy=true;section.querySelector("[data-refresh]").disabled=true;
   try{
    if(await session()!==user||!live(version))return;
+   if(a.sellerDraft&&key==="submit_city_commercial_catalogue_draft"){
+    if(!await currentSeller()||!live(version)||await session()!==user||!live(version))throw Error("SELLER_SCOPE");
+    const fresh=await rpc("read_my_city_commercial_catalogue_context",{p_category:"ART",p_search:search,p_limit:30});if(!live(version)||await session()!==user||!live(version))return;
+    if(fresh?.policy?.policy_id!==payload.p_policy||!Array.isArray(fresh.seller_sites)||!fresh.seller_sites.some(r=>r.location_id===payload.p_location)||!Array.isArray(fresh.sources)||!fresh.sources.some(r=>r.location_id===payload.p_location&&r.producer_site_id===payload.p_producer_site&&Array.isArray(r.activity_types)&&r.activity_types.includes(payload.p_activity))||!Array.isArray(fresh.families)||!fresh.families.some(r=>r.family_id===payload.p_family))throw Error("CATALOGUE_SCOPE_CHANGED");
+   }
    const signature=JSON.stringify({key,payload});
    if(pending&&pending.signature!==signature){status.textContent="पिछले काम का परिणाम स्पष्ट नहीं। पहले स्थिति जाँचें और वही विवरण रखें।";return;}
    if(!pending)pending={signature,request:crypto.randomUUID()};
@@ -59,8 +65,9 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
    else args.p_request=pending.request;
    const out=await rpc(key,args);
    if(!live(version))return;
+   if(a.sellerDraft&&key==="submit_city_commercial_catalogue_draft"&&out!==args.p_draft)throw Error("DRAFT_RESPONSE_MISMATCH");
    if(typeof out==="string"? !uuid.test(out):!out||!uuid.test(out.sku_id)||!uuid.test(out.listing_id)||out.sale_ready!==false)throw Error("UNVERIFIED_RESULT");
-   pending=null;await refresh();
+   if(!(a.sellerDraft&&key==="submit_city_commercial_catalogue_draft"))pending=null;await refresh();
   }catch{if(live(version)){author.replaceChildren();work.replaceChildren();status.textContent="काम की पुष्टि नहीं मिली। पहले स्थिति फिर जाँचें; अपने आप दोबारा नहीं भेजा जाएगा।";}}
   finally{busy=false;if(section.isConnected)section.querySelector("[data-refresh]").disabled=false;}
  }
@@ -74,6 +81,7 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
   try{
    const uid=await session();if(!live(version))return;if(uid!==user){user=uid;pending=null;}
    if(!uid){status.textContent="अपना अधिकृत खाता खोलें।";return;}
+   if(a.sellerDraft&&(!await currentSeller()||!live(version)||await session()!==user||!live(version)))throw Error("SELLER_SCOPE");
    const context=capability("submit_city_commercial_catalogue_draft")?await rpc("read_my_city_commercial_catalogue_context",{p_category:"ART",p_search:"",p_limit:30}):{policy:null,seller_sites:[],sources:[],families:[]};
    const rows=await rpc("list_my_city_commercial_catalogue_work",{p_limit:30});
    if(!live(version)||await session()!==user||!live(version))return;
@@ -85,9 +93,9 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
     const form=document.createElement("form");
     form.innerHTML='<h3>नया कला / गैर-खाद्य उत्पाद</h3><label>आपका अधिकृत स्थान<select name="site" required></select></label><label>अधिकृत उत्पादक<select name="source" required></select></label><label>उत्पाद परिवार खोजें<input name="family_search" maxlength="100"></label><button type="button" data-family-search>परिवार खोजें</button><label>उत्पाद परिवार<select name="family" required></select></label><label>नाम<input name="name" required maxlength="160"></label><label>प्रकार / रंग<input name="variant" required maxlength="80"></label><label>सामग्री<textarea name="materials" required maxlength="500"></textarea></label><label>पैक मात्रा<input name="quantity" type="number" min="1" max="1000" step="1" required></label><label>इकाई<select name="unit"><option value="piece">नग</option><option value="set">सेट</option></select></label><label>उत्पत्ति का काम<select name="activity" required></select></label><label>पैक का दाम ₹<input name="price" inputmode="decimal" required pattern="[0-9]+([.][0-9]{1,2})?"></label><p>स्रोत/निजी दस्तावेज़ केवल अलग अधिकृत सेवा में। यहाँ खरीद या बिक्री शुरू नहीं होगी।</p><label><input name="confirm" type="checkbox" required>सही विवरण की पुष्टि करता/करती हूँ।</label><button class="gs-action" type="submit">उत्पाद प्रारूप भेजें</button>';
     const site=form.elements.site,source=form.elements.source,activity=form.elements.activity,family=form.elements.family;
-    let visibleFamilies=context.families;
+    let visibleFamilies=context.families,familyQuery="";
     selectOptions(site,context.seller_sites,"location_id",x=>x.location_name);selectOptions(family,visibleFamilies,"family_id",x=>x.family_name);
-    form.querySelector("[data-family-search]").addEventListener("click",async ev=>{const btn=ev.currentTarget;btn.disabled=true;try{const found=await rpc("read_my_city_commercial_catalogue_context",{p_category:"ART",p_search:form.elements.family_search.value,p_limit:30});if(!live(version)||await session()!==user||!live(version))return;if(found?.policy?.policy_id!==context.policy.policy_id||!Array.isArray(found.families))throw Error("POLICY_CHANGED");visibleFamilies=found.families;selectOptions(family,visibleFamilies,"family_id",x=>x.family_name);}catch{if(live(version)){visibleFamilies=[];selectOptions(family,[],"family_id",x=>x.family_name);status.textContent="अधिकृत परिवार खोज उपलब्ध नहीं।";}}finally{btn.disabled=false;}});
+    form.querySelector("[data-family-search]").addEventListener("click",async ev=>{const btn=ev.currentTarget;btn.disabled=true;try{const query=form.elements.family_search.value,found=await rpc("read_my_city_commercial_catalogue_context",{p_category:"ART",p_search:query,p_limit:30});if(!live(version)||await session()!==user||!live(version))return;if(found?.policy?.policy_id!==context.policy.policy_id||!Array.isArray(found.families))throw Error("POLICY_CHANGED");familyQuery=query;visibleFamilies=found.families;selectOptions(family,visibleFamilies,"family_id",x=>x.family_name);}catch{if(live(version)){visibleFamilies=[];selectOptions(family,[],"family_id",x=>x.family_name);status.textContent="अधिकृत परिवार खोज उपलब्ध नहीं।";}}finally{btn.disabled=false;}});
     function sourceOptions(){selectOptions(source,context.sources.filter(x=>x.location_id===site.value),"producer_site_id",x=>x.public_name+" · "+x.site_name+" · "+x.district);activityOptions();}
     function activityOptions(){activity.replaceChildren(new Option("चुनें",""));const src=context.sources.find(x=>x.location_id===site.value&&x.producer_site_id===source.value);for(const k of src?.activity_types||[])if(["MADE","PROCESSED","PACKED","ASSEMBLED"].includes(k))activity.append(new Option({MADE:"बनाया",PROCESSED:"प्रसंस्करण",PACKED:"पैक किया",ASSEMBLED:"जोड़ा"}[k],k));}
     site.addEventListener("change",sourceOptions);source.addEventListener("change",activityOptions);sourceOptions();
@@ -95,7 +103,7 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
      const src=context.sources.find(x=>x.location_id===site.value&&x.producer_site_id===source.value);
      const [whole,fraction=""]=form.elements.price.value.split(".");const price=Number(whole)*100+Number(fraction.padEnd(2,"0"));
      if(!src||!context.seller_sites.some(x=>x.location_id===site.value)||!visibleFamilies.some(x=>x.family_id===family.value)||!src.activity_types.includes(activity.value)||!Number.isSafeInteger(price)||price<100||price>999999999){status.textContent="सही अधिकृत स्रोत, परिवार और दाम चुनें।";return;}
-     form.inert=true;void mutate(version,"submit_city_commercial_catalogue_draft",{p_policy:exactId(context.policy.policy_id),p_location:site.value,p_family:family.value,p_producer_site:source.value,p_name:form.elements.name.value,p_variant:form.elements.variant.value,p_quantity:Number(form.elements.quantity.value),p_unit:form.elements.unit.value,p_materials:form.elements.materials.value,p_activity:activity.value,p_price_minor:price}).finally(()=>{if(form.isConnected)form.inert=false;});
+     form.inert=true;void mutate(version,"submit_city_commercial_catalogue_draft",{p_policy:exactId(context.policy.policy_id),p_location:site.value,p_family:family.value,p_producer_site:source.value,p_name:form.elements.name.value,p_variant:form.elements.variant.value,p_quantity:Number(form.elements.quantity.value),p_unit:form.elements.unit.value,p_materials:form.elements.materials.value,p_activity:activity.value,p_price_minor:price},familyQuery).finally(()=>{if(form.isConnected)form.inert=false;});
     });author.append(form);
    }else author.append(node("p","नया उत्पाद जोड़ने के लिए चालू नीति, अपना सत्यापित स्थान और अधिकृत स्रोत आवश्यक हैं।"));
    for(const row of rows){
@@ -127,7 +135,7 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
     }
     if(capability("publish_city_commercial_catalogue")&&permissions.can_publish===true&&row.reviewed&&!row.listing_id)card.append(confirmForm("स्वतंत्र समीक्षा के आधार पर सूची तैयार करें; बिक्री स्वतः चालू नहीं होगी।","संचालन सूची मंज़ूर करें",()=>mutate(version,"publish_city_commercial_catalogue",{p_draft:row.draft_id})));
    }
-   status.textContent="अपने खाते की स्थिति सर्वर से जाँची गई।";
+   status.textContent=a.sellerDraft&&pending?"पिछले प्रारूप की वर्तमान पुष्टि नहीं मिली। उसी विवरण को सुरक्षित रखें; स्वतः दोबारा नहीं भेजा जाएगा।":"अपने खाते की स्थिति सर्वर से जाँची गई।";
   }catch{if(live(version)){author.replaceChildren();work.replaceChildren();status.textContent="अधिकृत सूची उपलब्ध नहीं। कोई काम नहीं भेजा गया।";}}
  }
  panels.set(section,refresh);section.querySelector("[data-refresh]").addEventListener("click",()=>{if(!busy)void refresh();});await refresh();
