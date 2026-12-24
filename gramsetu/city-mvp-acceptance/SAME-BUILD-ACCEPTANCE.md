@@ -94,3 +94,121 @@ truth of screenshots or DB readback: an independent auditor must verify
 artifacts. An explicit PENDING case retains the gap and blocks complete
 claim. No evidence report currently provided, so all exact-build integration
 cases remain NOT VERIFIED in this artifact.
+
+## Prioritized execution checkpoint — V26 exact source 555883d (not a new scope)
+
+This checkpoint orders the existing City lock phases and E01–E15; it does not
+change the 117 decisions, 57 benchmark suggestions or 47 original route IDs.
+Original Source Pack SHA-256
+`25e761e553d242bcaad9087970605463519dcaafac0eb8cd6fee9bbacbef168b`;
+117 distinct decision IDs in DECISION-117.csv and 57 distinct benchmark IDs (A: 14, B: 15, C: 14, D: 14) in its research
+backlog were checked. Suggestions remain
+a distinct backlog and cannot override approved business/launch requirements.
+
+**Verified evidence boundary at this checkpoint.** [Current route coverage](../city-mvp-rich-shell-route-coverage.md)
+records 47 individually conditional TEST source mappings, not 47 completed
+operational workflows. V26 exact source archive readback checked 108/108
+inputs (evidence SHA-256
+`3b37d668452b653a62567dfdaefcafa88fbc32ed5729bd8b54e0209a4c96fd69`);
+default-closed package SHA-256
+`6d123e58a3307b4f7a1c236f3638c487b676c79d010adf1828a26fb832b23fa0`.
+CI was running and V26 was not deployed at this observation. The independent
+native 0238–0245 focused log
+`bda340bc7749c66f05483e4412551626b32e66071f1fbc1217f10bfaaa3f4958`
+has 74 PASS lines (not 74 hosted cases); separate adapter suite log
+`c0e2026c8641e86ac4651b659736a3e1dd57d38959b66154059a9d50b9bcb261`.
+The earlier actual local Chromium→Request host→typed PGlite 72-stage
+desktop/mobile chain (logs
+`7321211c5bf53ebc30e5613bdaa46af2fae91d61096604d8c11569abbf4f73d8`,
+`28ef2c0dd6ab621fdbe413dfdddd91327c653aff56d0946da7c33f2fb7a1a8a1`)
+includes synthetic ordered stock, pickup/receipt, support, return and **mock**
+capture/refund; outer rollback, not managed hosted login/provider acceptance.
+The later exact signed 0231 same-order local native chain passed all 100/100
+synthetic stages (log `e8f90dc6880c305ff566e31a7c50b250a17e3498ce27d8652033a07a75fff6b0`);
+outer rollback, not hosted acceptance. Separate approved same-SKU source/custody, home delivery and center-cash
+local fixture log `68a022aaf663643ed5c814fbda3071e77169839d133a8d647f70943713a63b30`
+includes mock capture, return/quarantine and reconciliation, not LIVE releases
+or a real provider call; HOME_COD admission foundations remain nonauthorizing.
+
+Actual isolated hosted work at this checkpoint: 23/23 reviewed schema stages
+0204–0226 plus provider-aware retirement, inherited 4 orders / 4 payments / 4 payment events preserved in exact private
+readback; commercial payment intents, City commercial checkout orders,
+membership documents/maps and LIVE releases all zero. No new commerce. The pre-existing V18 same-slug default-closed native ZIP
+`5846ed4fee16eff403aeeda0f410969fb0de66154dcc0edaba1aef0fbae8f70f`
+on c881c2a had five CI checks green, deployed once, and signed-out root,
+marketplace and health returned 503. This proves a closed host, not guest
+browsing, private actor admission or a V26 operational build. A new isolated
+buyer placeholder exists without usable password/OTP; the attempted provider
+SCRAM reset was refused and rolled back. Reset authorization is pending.
+Historical hosted synthetic pickup/delivery (and separate reverse-market)
+results remain historical; no first complete hosted same-build chain or
+genuine Razorpay TEST account/key/webhook/capture/refund currently verified.
+
+**Minimum next milestones, in dependency order (not a completion percentage).**
+
+1. **Phase 1 / E13–E14:** Finish exact V26 CI and default-closed package proof.
+   Reconcile remaining reviewed 0227–0245 migrations on the isolated synthetic
+   clone only, per-migration digest, native ACL/revoke/rollback and inherited
+   records parity. Preserve prior closed package and fail closed on unexpected
+   status. Check auth/session/rate, native least privilege, raw Data API deny.
+   Verified first-stage profile/compiler may proceed locally while authorization
+   is pending; use independent signed commissioning profiles in bounded stages
+   (30 selected-lane cap, exact actor/nonce/offer/slot roles); never enable all
+   routes by a global flag. No public opening, credential writes or deployment
+   without applicable authority.
+2. **Phase 2 / E02–E04:** First genuine hosted synthetic BUYER login, submitted
+   enrollment, server acceptance, card/agreement and fresh-login owner read;
+   buyer B/expired/changed session denied. After that exact same immutable
+   source package, advance separate scoped actor stages: manufacturer/producer
+   consent → seller/distributor/franchise/delivery onboarding → distinct
+   verifier + Ops approval → exact nonfood SKU evidence/price/variant →
+   source-lot quarantine/inspection → accepted movement and independent
+   receiving/title/custody. Use the actual app and managed role-specific
+   credentials; no direct inserts pretending to be business actions or
+   artificial stock. Keep the exact SKU/order identity in private evidence,
+   never publish personal identifiers. Distinct grants and preserved inherited
+   rows; test rollback and stock/POS contention separately (E05).
+3. **Phase 3 / E01, E05–E08:** Guest exact shell (no hosting SSO when released
+   for that reviewed purpose), three collections and truthful stock, buyer
+   A actual visible card/cart, explicit quote/consent, seller independently
+   accepts, one reserved lot and slot. With separately authorized genuine
+   provider TEST credentials only, execute actual TEST intent/order,
+   signed provider callback/capture, canonical balance and idempotent retry/
+   forged/late/mismatch protection. Same accepted SKU → assigned counter pack
+   and handoff → actual verified delivery proof → receipt and applicable
+   synthetic fiscal-document workflow, fresh-login buyer A read and buyer B
+   denial. Capture one reconciled, exactly matched ledger. Keep P0 pickup
+   ONLINE first chain as a proof milestone, **not** the full City MVP.
+   Independently prove home delivery, COD/counter cash, alternative routing,
+   partial/split orders and POS against canonical stock; do not enable LIVE
+   home/cash or substitute a mock provider for genuine sandbox evidence.
+4. **Phase 4 / E09–E14:** New controlled same-build eligible order for cancel
+   and returned-item quarantine/independent review, actual TEST original-method
+   refund callback, remaining approved items and settlement/clearing readback,
+   support complaint/recheck, failed delivery/shift discrepancy and recovery.
+   Check stale payment/duplicated webhook, wrong actor, limits, actual device
+   accessibility, safe backup/restore and partial sales stop retaining
+   historical receipts/support. Repeat all role routes and 117/57 acceptance
+   obligations (including voice/photo, recommendations and food safeguards)
+   according to their applicability; unavailable features stay explicitly
+   PENDING. No synthetic ledger is real payout or fiscal clearance.
+5. **Phase 5 / E01–E15:** Release only exact independently verified package,
+   approved area and capacity, applicable categories and actual users, with
+   Tech + Ops signoff. Real merchant settlement, legal/fiscal records, verified
+   seller/stock/rights/partner/serviceability, privacy/support, actual
+   Android/iPhone and no-help low-literacy field tasks are independent
+   owner/business/field facts. Customer PIN and proof are not field acceptance.
+   Continue original reverse Village services/RFQ/rent/repair/quote suite and
+   overall M0–M10/H0–H7 Goal (E15); City milestone never means entire Goal.
+
+**Autonomy vs genuinely external inputs.** Continue all reversible native,
+browser, role-contract, manifest, exact-state readback, failure and rollback
+work without repetitive owner prompts. Consolidate only the necessary secure
+authorization for the isolated login/reset and genuine TEST provider account/
+credentials/webhook (never in chat or Git), plus actual release business/field
+facts and Tech/Ops approvals when needed. No real payment, real record,
+external contact, production setting, spend, or authorization bypass to close
+a test. Where a provider refuses access, record exact denial and resume
+independent local work; no invented receipt or verified user. Every stage
+publishes sanitized E-case evidence on the same immutable build before moving
+the acceptance status. No E01–E15 PASS is asserted by this checkpoint alone.
