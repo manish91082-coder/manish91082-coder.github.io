@@ -82,3 +82,12 @@ jobs:
           node gramsetu/marketplace/e2e/rich-city-ops-health-v16-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-wishlist-v17-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-partner-application-v18-restore.cjs
+          node --test gramsetu/marketplace/e2e/training-practice.test.mjs
+          node gramsetu/marketplace/e2e/rich-city-training-practice-v19-restore.cjs
+          node gramsetu/marketplace/e2e/rich-city-ops-work-v20-restore.cjs
+          node gramsetu/marketplace/e2e/rich-city-media-metadata-v21-restore.cjs
+          node gramsetu/marketplace/e2e/rich-city-ops-audit-v22-restore.cjs
+          node gramsetu/marketplace/e2e/rich-city-training-receipt-v23-restore.cjs
+          node gramsetu/marketplace/e2e/rich-city-ops-system-v24-restore.cjs
+          node gramsetu/marketplace/e2e/rich-city-ops-ai-v25-restore.cjs
+          node gramsetu/marketplace/e2e/rich-city-legacy-metadata-v26-restore.cjs

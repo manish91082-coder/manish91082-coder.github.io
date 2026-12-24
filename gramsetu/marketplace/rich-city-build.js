@@ -32,3 +32,27 @@ export const RICH_CITY_OPS_HEALTH_UI_BUILD=null;
 
 // Separate independently reviewed TEST-only 0237 wishlist host. Default closed.
 export const RICH_CITY_WISHLIST_UI_BUILD=null;
+
+// Optional reviewed practice-only content, not actual training completion. Default closed.
+export const RICH_CITY_TRAINING_PRACTICE_BUILD=null;
+
+// Separate independently reviewed TEST-only 0238 Ops work host. Default closed.
+export const RICH_CITY_OPS_WORK_UI_BUILD=null;
+
+// Separate independently reviewed TEST-only 0239 metadata host. Default closed.
+export const RICH_CITY_MEDIA_METADATA_UI_BUILD=null;
+
+// Separate independently reviewed TEST-only 0240 bounded activity host. Default closed.
+export const RICH_CITY_OPS_AUDIT_UI_BUILD=null;
+
+// Separate independently reviewed TEST-only 0242 server practice receipts. Default closed.
+export const RICH_CITY_TRAINING_RECEIPT_UI_BUILD=null;
+
+// Separate independently reviewed TEST-only 0243 scope status. Default closed.
+export const RICH_CITY_OPS_SYSTEM_UI_BUILD=null;
+
+// Separate independently reviewed TEST-only 0244 offline AI experiment metadata. Default closed.
+export const RICH_CITY_OPS_AI_UI_BUILD=null;
+
+// Separate independently reviewed TEST-only 0245 exact Ujjain legacy metadata. Default closed.
+export const RICH_CITY_LEGACY_METADATA_UI_BUILD=null;

@@ -14,16 +14,21 @@ permissions:
   contents: read
 
 jobs:
-  closed-local-review:
+  contract-mocks:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+      - name: Verify exact triggering source
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -31,25 +36,140 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Six-route mock and SQL/ACL parity
         run: npm test
-      - name: Frozen combined 132+0205–0212 closed and isolated synthetic SQL fixtures
-        run: npm run test:combined
       - name: Exact payment and refund status mock adapter regressions
         run: node --test increment-0213-0214/payment-buyer-preflight.test.mjs increment-0215-0217/refund-status-read.test.mjs increment-0222/refund-status-discovery.test.mjs
-      - name: Consolidated exact 132+0205–0224 disposable native review
-        run: node combined-0224-increment.test.mjs
       - name: Guest native driver and lock compatibility review
         run: node --test increment-0224-hardening/hardening.test.mjs increment-0224-hardening/native-lock-compat.test.mjs
       - name: Signed isolated TEST core and payment proof domains
         run: node --test increment-0226/*.test.mjs
-      - name: Exact signed 132+0205–0229 local native profile and dashboard review
-        run: node combined-0229-increment.test.mjs
-      - name: Explicit non-TEST database negative
-        run: node increment-0225/non-test-target-final.mjs
       - name: Actor dashboard and canonical beneficiary statement projections
         run: node --test increment-0228/*.test.mjs increment-0229/*.test.mjs
-      - name: Exact assigned delivery, return, profile-scope, saved addresses, Ops and wishlist review
-        run: node combined-0237-increment.test.mjs
       - name: Return issuer, pickup coverage and offer preview mock boundaries
         run: node --test increment-0231/*.test.mjs increment-0232/*.test.mjs increment-0233/*.test.mjs
       - name: Saved-address, scoped Ops health and wishlist adapter tests
         run: node --test increment-0235/*.test.mjs increment-0236/*.test.mjs increment-0237/*.test.mjs
+      - name: Exact scoped work, metadata, audit, assessment, system, AI and legacy adapter tests
+        run: node --test increment-0238/*.test.mjs increment-0239/*.test.mjs increment-0240/*.test.mjs increment-0242/*.test.mjs increment-0243/*.test.mjs increment-0244/*.test.mjs increment-0245/*.test.mjs
+      - name: Offline synthetic artifact reproduction and explicit suggestion boundary
+        run: python3 increment-0244/test_train.py && python3 increment-0244/train_synthetic.py --verify
+  native-base:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact triggering source
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exact locked disposable test dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Frozen combined 132+0205–0212 closed and isolated synthetic SQL fixtures
+        run: npm run test:combined
+  native-older:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact triggering source
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exact locked disposable test dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Consolidated exact 132+0205–0224 disposable native review
+        run: node combined-0224-increment.test.mjs
+  native-signed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact triggering source
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exact locked disposable test dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Exact signed 132+0205–0229 local native profile and dashboard review
+        run: node combined-0229-increment.test.mjs
+  native-latest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact triggering source
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exact locked disposable test dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Exact 0230–0245 full retained native review, including expiry before/after
+        run: node combined-0245-increment.test.mjs
+  native-non-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact triggering source
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exact locked disposable test dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Explicit non-TEST database negative
+        run: node increment-0225/non-test-target-final.mjs
+  closed-local-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    if: ${{ always() }}
+    needs: [contract-mocks, native-base, native-older, native-signed, native-latest, native-non-test]
+    steps:
+      - name: Require every independent review job to pass
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert len(r)==6 and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
