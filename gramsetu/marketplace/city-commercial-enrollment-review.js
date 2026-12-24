@@ -2,9 +2,9 @@
 // raw private proof/hash or platform role grant in the browser.
 const ID=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const routes=new Set(["/workspace/verifier/enrollment","/workspace/operations/enrollment"]);
-const names={SELLER:"विक्रेता",PRODUCER:"उत्पादक",FRANCHISE:"फ़्रेंचाइज़",DISTRIBUTOR:"वितरक"};
+const names={SELLER:"विक्रेता",PRODUCER:"उत्पादक",FRANCHISE:"फ़्रेंचाइज़",DISTRIBUTOR:"वितरक",DELIVERY:"डिलीवरी पार्टनर"};
 let adapter;
-export function configureCityCommercialEnrollmentReview({enabled=false,getSession,callRpc}={}){adapter=enabled===true&&typeof getSession==="function"&&typeof callRpc==="function"?{getSession,callRpc}:null;}
+export function configureCityCommercialEnrollmentReview({enabled=false,getSession,callRpc,deliveryReview=false,onlyDelivery=false}={}){adapter=enabled===true&&typeof getSession==="function"&&typeof callRpc==="function"?{getSession,callRpc,deliveryReview,onlyDelivery}:null;}
 export const cityCommercialEnrollmentReviewEnabled=path=>Boolean(adapter&&routes.has(path));
 const n=(tag,text)=>{let e=document.createElement(tag);e.textContent=String(text??"");return e;};
 export async function mountCityCommercialEnrollmentReview(path,target){
@@ -21,17 +21,17 @@ export async function mountCityCommercialEnrollmentReview(path,target){
   try{const next=await identity();if(!live(v))return;if(next!==user){pending.clear();user=next;}if(!user){status.textContent="अपना अधिकृत कर्मचारी खाता खोलें।";return;}
    const rows=await list();if(!live(v)||await identity()!==user||!live(v))return;if(!valid(rows))throw Error("scope");
    const reviewerRoute=path.includes("/verifier/");
-   for(const r of rows.filter(r=>reviewerRoute?r.is_reviewer===true:r.is_operations===true)){
-    const card=n("article","");card.className="gs-card";card.append(n("h3",names[r.role]+" · "+r.organisation_display_name),n("p",String(r.district||"")+" · "+String(r.pincode||"")),n("p","आवेदन: "+r.application_status),n("p",r.capability_current?"वर्तमान क्षमता सत्यापित — बिक्री नहीं।":r.activation_recorded?"पहले की क्षमता अभी चालू नहीं।":r.pending_bound?"प्रारंभिक संस्था लंबित; स्थल/पहचान की अलग जाँच।":r.attested?"स्वतंत्र पुष्टि दर्ज, अलग संचालन मंज़ूरी बाकी।":"अलग निजी समीक्षा का प्रमाण आवंटित।"));
+   for(const r of rows.filter(r=>(r.role==="DELIVERY"?a.deliveryReview:!a.onlyDelivery)&&(reviewerRoute?r.is_reviewer===true:r.is_operations===true))){
+    const card=n("article","");card.className="gs-card";card.append(n("h3",names[r.role]+" · "+r.organisation_display_name),n("p",String(r.district||"")+" · "+String(r.pincode||"")),n("p","आवेदन: "+r.application_status),n("p",r.role==="DELIVERY"?(r.pending_bound?"प्रारंभिक संस्था लंबित; डिलीवरी की स्वतंत्र अंतिम मंज़ूरी इस स्क्रीन पर अभी बंद है।":r.attested?"स्वतंत्र पुष्टि दर्ज, अलग संचालन मंज़ूरी बाकी।":"अलग निजी समीक्षा का प्रमाण आवंटित।"):r.capability_current?"वर्तमान क्षमता सत्यापित — बिक्री नहीं।":r.activation_recorded?"पहले की क्षमता अभी चालू नहीं।":r.pending_bound?"प्रारंभिक संस्था लंबित; स्थल/पहचान की अलग जाँच।":r.attested?"स्वतंत्र पुष्टि दर्ज, अलग संचालन मंज़ूरी बाकी।":"अलग निजी समीक्षा का प्रमाण आवंटित।"));
     if(r.pending_bound&&!r.activation_recorded)card.append(n("p","पहचान: "+(r.identity_ready?"जाँची":"लंबित")+" · स्थल: "+(r.site_ready?"जाँचा":"लंबित")));
     body.append(card);
     const actions=[["ATTEST","can_attest","मैंने अलग अधिकृत निजी समीक्षा के वास्तविक प्रमाण को जाँचा है।","स्वतंत्र पुष्टि दर्ज करें","attested"],["BIND_PENDING","can_bind","स्वतंत्र पुष्टि जाँचकर प्रारंभिक संस्था बनाने की मंज़ूरी।","लंबित संस्था दर्ज करें","pending_bound"],["ACTIVATE","can_activate","चालू पहचान और स्थल प्रमाण जाँचे; केवल वास्तविक भूमिका क्षमता की मंज़ूरी।","भूमिका क्षमता सत्यापित करें","capability_current"]];
     for(const [action,flag,confirmation,label,readback] of actions){
-     if(r[flag]!==true||reviewerRoute!==(action==="ATTEST"))continue;
+     if(r[flag]!==true||reviewerRoute!==(action==="ATTEST")||r.role==="DELIVERY"&&action==="ACTIVATE")continue;
      const form=n("form",""),l=n("label",confirmation),check=document.createElement("input");check.type="checkbox";check.required=true;l.prepend(check);const b=n("button",label);b.type="submit";form.append(l,b);card.append(form);
      form.onsubmit=async ev=>{ev.preventDefault();if(!check.checked||busy||!live(v))return;if(!navigator.onLine){status.textContent="ऑफ़लाइन: काम जमा नहीं हुआ।";return;}
       busy=true;b.disabled=true;const key=r.assignment_id+":"+action;
-      try{if(await identity()!==user||!live(v))return;const prior=await list();if(!valid(prior)||await identity()!==user||!live(v))return;const current=prior.find(x=>x.assignment_id===r.assignment_id&&x.enrollment_id===r.enrollment_id);
+      try{if(await identity()!==user||!live(v))return;const prior=await list();if(!valid(prior)||await identity()!==user||!live(v))return;const current=prior.find(x=>x.assignment_id===r.assignment_id&&x.enrollment_id===r.enrollment_id&&x.role===r.role&&(reviewerRoute?x.is_reviewer===true:x.is_operations===true));
        if(current?.[readback]===true){pending.delete(key);await load();return;}if(current?.[flag]!==true)throw Error("scope");
        const request=pending.get(key)||crypto.randomUUID();pending.set(key,request);
        const result=await a.callRpc("act_my_city_commercial_enrollment_review",{p_assignment:r.assignment_id,p_request_id:request,p_action:action,p_confirmed:true});

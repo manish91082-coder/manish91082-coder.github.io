@@ -20,3 +20,6 @@ export const RICH_CITY_REFUND_UI_BUILD=null;
 
 // Separate exact-build guest collection review (0224). Default closed.
 export const RICH_CITY_COLLECTION_UI_BUILD=null;
+
+// Separate independently reviewed TEST-only 0229 statement host. Default closed.
+export const RICH_CITY_STATEMENT_UI_BUILD=null;

@@ -57,8 +57,9 @@ export function mountCityCommercialMembershipDocuments(path,target){
   try{
    const id=await session();if(!live(v))return;if(id!==user){user=id;pending=null;}
    if(!id){notice("अपने सुरक्षित खाते में साइन इन करें।");return;}
-   const rows=await rpc("list_my_city_commercial_membership_documents");
-   if(!await same(v,id))return;if(!Array.isArray(rows)||rows.some(r=>!ID.test(r.enrollment_id||"")||!ID.test(r.policy_id||"")||!Object.hasOwn(roles,r.role)||!Array.isArray(r.templates)))throw Error("DOCUMENT_READ_INVALID");
+   const allRows=await rpc("list_my_city_commercial_membership_documents");
+   if(!await same(v,id))return;if(!Array.isArray(allRows)||allRows.some(r=>!ID.test(r.enrollment_id||"")||!ID.test(r.policy_id||"")||!Object.hasOwn(roles,r.role)||!Array.isArray(r.templates)))throw Error("DOCUMENT_READ_INVALID");
+   const rows=c.membershipRole?allRows.filter(r=>r.role===c.membershipRole):allRows;
    if(!rows.length)body.append(el("p","अभी कोई स्वीकृत पंजीकरण नहीं मिला।"));
    for(const row of rows){
     const card=el("article",null,{class:"gs-card"});card.append(el("h3",roles[row.role]),el("p",row.role_current===true?"ग्रामसेतु की भूमिका वर्तमान में जाँची गई।":"भूमिका लंबित या वर्तमान नहीं। सिर्फ शर्तों की पावती उपलब्ध हो सकती है।"),el("p","शर्तों का संस्करण: "+row.terms_version));
@@ -67,7 +68,8 @@ export function mountCityCommercialMembershipDocuments(path,target){
      const item=el("div",null,{"data-membership-kind":t.kind});item.append(el("h4",kinds[t.kind]),el("p","प्रारूप: "+t.template_version));
      if(t.document_id&&!ID.test(t.document_id))throw Error("DOCUMENT_ID_INVALID");
      if(t.can_issue!==true){item.append(el("p","यह दस्तावेज़ वर्तमान मंज़ूरी में उपलब्ध नहीं है।"));card.append(item);continue;}
-     if(!t.document_id){const f=el("form",null),check=el("input",null,{type:"checkbox",required:""}),lab=el("label","मैं यह निजी ग्रामसेतु दस्तावेज़ माँगता/माँगती हूँ।");lab.prepend(check);f.append(lab,el("button","दस्तावेज़ जारी करें",{type:"submit",class:"gs-action"}));item.append(f);
+     if(!t.document_id&&c.membershipReadOnly===true){item.append(el("p","नया दस्तावेज़ जारी करना अभी उपलब्ध नहीं है।"));}
+     else if(!t.document_id){const f=el("form",null),check=el("input",null,{type:"checkbox",required:""}),lab=el("label","मैं यह निजी ग्रामसेतु दस्तावेज़ माँगता/माँगती हूँ।");lab.prepend(check);f.append(lab,el("button","दस्तावेज़ जारी करें",{type:"submit",class:"gs-action"}));item.append(f);
       f.addEventListener("submit",ev=>{ev.preventDefault();if(!check.checked||busy)return;void open(v,id,row,t,item,true);});
      }else item.append(btn("दस्तावेज़ खोलें",()=>{if(!busy)void open(v,id,row,t,item,false);}));
      card.append(item);
@@ -80,7 +82,7 @@ export function mountCityCommercialMembershipDocuments(path,target){
   }catch{if(live(v)){body.replaceChildren();notice("अनुमोदित दस्तावेज़ अभी उपलब्ध नहीं हैं।");}}
  }
  async function open(v,id,row,t,item,issue){
-  if(busy||!live(v))return;busy=true;
+  if(busy||!live(v)||issue&&c.membershipReadOnly===true)return;busy=true;
   try{
    if(typeof c.loadApprovedDocumentTemplate!=="function")throw Error("TEMPLATE_UNAVAILABLE");
    const template=await exactText(await c.loadApprovedDocumentTemplate({documentPolicyId:t.document_policy_id,templateVersion:t.template_version,sha256:t.template_sha256}),t.template_sha256);

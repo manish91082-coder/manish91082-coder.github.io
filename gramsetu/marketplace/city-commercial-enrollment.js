@@ -12,15 +12,15 @@ const hashes=/^[0-9a-f]{64}$/;
 const verbs={
   read_city_commercial_enrollment_policy:1,read_my_city_commercial_enrollments:1,
   read_my_city_commercial_actor_activations:1,submit_city_commercial_enrollment:1,
-  activate_my_city_commercial_buyer:1,submit_city_commercial_delivery_enrollment:1
+  activate_my_city_commercial_buyer:1,submit_city_commercial_delivery_enrollment:1,read_my_city_commercial_delivery_status:1
 };
 const panels=new WeakMap();
 let transport;
-export function configureCityCommercialEnrollment({enabled=false,mode="live",getSession,callRpc,loadApprovedArtifacts}={}){
+export function configureCityCommercialEnrollment({enabled=false,mode="live",getSession,callRpc,loadApprovedArtifacts,deliveryDedicated=false}={}){
   // This configuration is only for the trusted compiled deployment adapter.
   // No URL option, storage switch, fixture flag, or runtime self-enable.
   transport=enabled===true&&typeof getSession==="function"&&typeof callRpc==="function"
-    ?{mode,getSession,callRpc,loadApprovedArtifacts}:undefined;
+    ?{mode,getSession,callRpc,loadApprovedArtifacts,deliveryDedicated}:undefined;
 }
 export function cityCommercialEnrollmentEnabled(path){return Boolean(transport)&&Object.hasOwn(routes,path);}
 export async function verifiedCommercialArtifacts(policy,load){
@@ -80,9 +80,9 @@ export async function renderCityCommercialEnrollment(path,target=document.queryS
   const currentUser=async()=>{const id=(await adapter.getSession())?.user?.id;return ids.test(id||"")?id:null;};
   function showRow(e,a){
     const row=document.createElement("p");
-    const active=Boolean(a?.capability_current===true);
+    const active=Boolean(adapter.deliveryDedicated&&role==="DELIVERY"?a?.admission_current===true:a?.capability_current===true);
     row.textContent=active?"इस खाते की "+titles[role]+" क्षमता की वर्तमान जाँच पास। बिक्री/स्टॉक/मार्ग/भुगतान की अलग स्वीकृति आवश्यक है।":
-      a?"पहले की क्षमता अभी मान्य नहीं। दोबारा अधिकृत जाँच ज़रूरी।":
+      a&&(role!=="DELIVERY"||!adapter.deliveryDedicated||a.admission_id)?"पहले की क्षमता अभी मान्य नहीं। दोबारा अधिकृत जाँच ज़रूरी।":
       e.policy_current!==true?"स्वीकृत शर्तों का संस्करण अब चालू नहीं। नई जाँच आवश्यक।":
       role==="BUYER"?"शर्तें दर्ज हैं। सुरक्षित पहचान की पुष्टि के बाद खरीदार प्रोफ़ाइल बनेगी।":
       ["REJECTED","WITHDRAWN"].includes(e.intake_status)?"आवेदन वापस / अस्वीकृत।":
@@ -96,13 +96,13 @@ export async function renderCityCommercialEnrollment(path,target=document.queryS
       const next=await currentUser();if(!safe(version))return;
       if(next!==user){user=next;pending=null;}
       if(!user){status.textContent="अपना अधिकृत खाता खोलें। निजी रिकॉर्ड साइन-इन के बाद ही दिखेंगे।";return;}
-      const [policy,rawE,rawA]=await Promise.all([rpc("read_city_commercial_enrollment_policy",{p_role:role}),rpc("read_my_city_commercial_enrollments"),rpc("read_my_city_commercial_actor_activations")]);
+      const [policy,rawE,rawA]=await Promise.all([rpc("read_city_commercial_enrollment_policy",{p_role:role}),rpc("read_my_city_commercial_enrollments"),rpc(adapter.deliveryDedicated&&role==="DELIVERY"?"read_my_city_commercial_delivery_status":"read_my_city_commercial_actor_activations")]);
       if(!safe(version)||await currentUser()!==user||!safe(version))return;
-      const enrolled=ownRows(rawE,role),active=ownRows(rawA,role);
-      if(active.some(a=>!ids.test(a.activation_id)||typeof a.capability_current!=="boolean"||!enrolled.some(e=>e.enrollment_id===a.enrollment_id)))throw Error("COMMERCIAL_ACTIVATION_INVALID");
+      const enrolled=ownRows(rawE,role),dedicated=adapter.deliveryDedicated&&role==="DELIVERY",active=dedicated?rawA:ownRows(rawA,role);
+      if(!Array.isArray(active)||active.some(a=>!a||!enrolled.some(e=>e.enrollment_id===a.enrollment_id)||(dedicated?typeof a.admission_current!=="boolean"||a.home_delivery_active!==false||(a.admission_id!==null&&!ids.test(a.admission_id))||(a.admission_current&&!ids.test(a.admission_id)):!ids.test(a.activation_id)||typeof a.capability_current!=="boolean")))throw Error("COMMERCIAL_ACTIVATION_INVALID");
       enrolled.forEach(e=>showRow(e,active.find(a=>a.enrollment_id===e.enrollment_id)));
       if(pending&&enrolled.some(e=>e.policy_id===pending.policyId))pending=null;
-      if(!policy||policy.role!==role){status.textContent="इस भूमिका का वास्तविक पंजीकरण अभी बंद है।";return;}
+      if(!policy||policy.role!==role){status.textContent=adapter.mode==="test"?"इस भूमिका का नियंत्रित परीक्षण पंजीकरण अभी बंद है।":"इस भूमिका का वास्तविक पंजीकरण अभी बंद है।";return;}
       if(!ids.test(policy.policy_id)||!hashes.test(policy.terms_sha256)||!hashes.test(policy.privacy_sha256)||typeof policy.terms_version!=="string"||!policy.terms_version||typeof policy.privacy_version!=="string"||!policy.privacy_version)throw Error("COMMERCIAL_POLICY_INVALID");
       const existing=enrolled.find(e=>e.policy_id===policy.policy_id);
       if(existing){

@@ -16,7 +16,7 @@ permissions:
 jobs:
   closed-local-review:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     defaults:
       run:
         working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
@@ -41,7 +41,9 @@ jobs:
         run: node --test increment-0224-hardening/hardening.test.mjs increment-0224-hardening/native-lock-compat.test.mjs
       - name: Signed isolated TEST core and payment proof domains
         run: node --test increment-0226/*.test.mjs
-      - name: Exact signed 132+0205–0226 local native profile review
-        run: node combined-0226-increment.test.mjs
+      - name: Exact signed 132+0205–0229 local native profile and dashboard review
+        run: node combined-0229-increment.test.mjs
       - name: Explicit non-TEST database negative
         run: node increment-0225/non-test-target-final.mjs
+      - name: Actor dashboard and canonical beneficiary statement projections
+        run: node --test increment-0228/*.test.mjs increment-0229/*.test.mjs
