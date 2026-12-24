@@ -32,3 +32,27 @@ function validateResult(v,a,opaque){
 
 export const validateCollectionPageResult=(v,a)=>validateResult(v,a,true);
 export const validateCanonicalCollectionPageResult=(v,a)=>validateResult(v,a,false);
+
+// Q34 / benchmark A03: price for comparable measured quantity, not delivery
+// quote. Only exact supported unit labels; integer paise arithmetic avoids
+// float rounding and incompatible unit guesses. Pickup fee is never included.
+const measuredUnits=new Map();
+for(const [names,factor,baseLabel] of [
+ [['g','gram','grams','ग्राम'],1000n,'किलोग्राम'],
+ [['kg','kilogram','kilograms','किग्रा','किलोग्राम'],1n,'किलोग्राम'],
+ [['ml','millilitre','milliliter','मिलीलीटर'],1000n,'लीटर'],
+ [['l','litre','liter','लीटर'],1n,'लीटर'],
+ [['piece','pieces','पीस'],1n,'पीस'],
+])for(const name of names)measuredUnits.set(name,{factor,baseLabel});
+export function collectionComparablePrice(row){
+ if(!row||typeof row.quantity_unit!=='string'||typeof row.net_quantity!=='number'||!Number.isFinite(row.net_quantity)||row.net_quantity<=0||row.net_quantity>999999999.999||!integer(row.unit_price_minor,1,999999999999)||!integer(row.tax_per_unit_minor,0,999999999999))return null;
+ const unit=measuredUnits.get(row.quantity_unit.normalize('NFKC').trim().toLowerCase());if(!unit)return null;
+ const q=String(row.net_quantity);if(!/^\d+(?:\.\d{1,3})?$/.test(q)||unit.baseLabel==='पीस'&&!Number.isSafeInteger(row.net_quantity))return null;
+ const [whole,fraction='']=q.split('.'),quantityMilli=BigInt(whole)*1000n+BigInt(fraction.padEnd(3,'0'));
+ const packMinor=BigInt(row.unit_price_minor)+BigInt(row.tax_per_unit_minor);
+ if(quantityMilli<=0n||packMinor>999999999999n)return null;
+ const numerator=packMinor*unit.factor*1000n;
+ const rounded=(numerator+quantityMilli/2n)/quantityMilli;
+ if(rounded>999999999999n)return null;
+ return {baseLabel:unit.baseLabel,minor:Number(rounded),lessThanPaisa:rounded===0n};
+}

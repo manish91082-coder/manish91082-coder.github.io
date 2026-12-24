@@ -102,7 +102,11 @@ change the 117 decisions, 57 benchmark suggestions or 47 original route IDs.
 Original Source Pack SHA-256
 `25e761e553d242bcaad9087970605463519dcaafac0eb8cd6fee9bbacbef168b`;
 117 distinct decision IDs in DECISION-117.csv and 57 distinct benchmark IDs (A: 14, B: 15, C: 14, D: 14) in its research
-backlog were checked. Suggestions remain
+backlog were checked. For evidence recovery, the exact Source Pack member is
+`02-research/GramSetu-Ecommerce-AI-Benchmark-Hindi.md` (96,772 bytes, SHA-256
+`8f4036f54024a0f098ec4e3a09c730faf86ff736809e04c032c67e6d5bc593fc`).
+The anchored original table has 57 unique rows: A01-A14, B01-B15, C01-C14, D01-D14.
+Suggestions remain
 a distinct backlog and cannot override approved business/launch requirements.
 
 **Verified evidence boundary at this checkpoint.** [Current route coverage](../city-mvp-rich-shell-route-coverage.md)
