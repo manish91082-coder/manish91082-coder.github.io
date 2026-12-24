@@ -13,6 +13,7 @@ export const ownerAftercareApprovalMessage=(scope,a)=>Buffer.from(canonicalComme
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const box=(body,status=200)=>new Response('<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GramSetu • पुराने ऑर्डर</title><main><h1>पुराने ऑर्डर और शिकायतें</h1>'+body+'</main></html>',{status,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Content-Security-Policy':"default-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",'X-Robots-Tag':'noindex, nofollow'}});
 const form=(id='')=>'<form method="post" action="'+base+'read">'+(id?'<input type="hidden" name="order" value="'+esc(id)+'">':'')+'<button type="submit">'+(id?'ऑर्डर का पूरा रिकॉर्ड देखें':'मेरे पुराने ऑर्डर देखें')+'</button></form>';
+const sessionDenied=()=>box('<p>सुरक्षित सत्र समाप्त हो गया है। पहले से मान्य खाते का सक्रिय सत्र आवश्यक है।</p>',401);
 const warning='<p>सिर्फ पुराने रिकॉर्ड पढ़ सकते हैं। नया ऑर्डर, भुगतान, वापसी अनुरोध या नई शिकायत यहाँ दर्ज नहीं होगी।</p>';
 const denied=(status=503)=>box('<p>अभी सुरक्षित रिकॉर्ड उपलब्ध नहीं है।</p>',status);
 const statusHi={DELIVERED:'सामान सौंपा गया',PAYMENT_PENDING:'भुगतान बाकी',PACKED:'पैक हो चुका है',CANCELLED:'रद्द',CAPTURED:'भुगतान दर्ज',PENDING:'लंबित',NOT_STARTED:'भुगतान शुरू नहीं हुआ',REFUNDED:'धनवापसी दर्ज',OPEN:'खुली',ASSIGNED:'आवंटित',IN_PROGRESS:'जाँच चल रही है',WAITING_CUSTOMER:'आपके जवाब की प्रतीक्षा',RESOLVED:'समाधान दर्ज',CLOSED:'बंद',RECEIVED:'वापसी प्राप्त',REQUESTED:'अनुरोध दर्ज',APPROVED:'मंज़ूर',REJECTED:'अस्वीकृत'};
@@ -57,19 +58,24 @@ export function createOwnerAftercareReadHost({config={},observedDeploymentId,aut
    if(!await still())return denied();if(req.method==='GET')return box(warning+form());
    if(req.headers.get('origin')!==snapshot.origin||req.headers.get('sec-fetch-site')==='cross-site')return denied(403);
    const order=await parseOrder(req);if(order===false||(u.pathname===base+'fiscal'&&!order))return denied(400);
-   const live=await auth.currentSession(req);if(!live)return box('<p>सुरक्षित सत्र समाप्त हो गया है। पहले से मान्य खाते का सक्रिय सत्र आवश्यक है।</p>',401);
+   const live=await auth.currentSession(req);if(!live||live.expiresAtMs<=clock())return sessionDenied();
+   // A long private DB read can outlive its initiating session. Revalidate
+   // the very same actor AND session, not just a new token for that actor,
+   // before releasing history or requesting/delivering an attachment.
+   async function freshSession(){const x=await auth.currentSession(req);return x?.userId===live.userId&&x.sessionId===live.sessionId&&x.expiresAtMs>clock()?x:null;}
    const r=await dataFetch(snapshot.dataApiUrl+'/rpc/read_my_city_pickup_aftercare',{method:'POST',headers:{Authorization:'Bearer '+live.accessToken,'Content-Type':'application/json','Accept':'application/json','Accept-Profile':'marketplace','Content-Profile':'marketplace'},body:JSON.stringify({p_binding:snapshot.binding,p_order:order,p_limit:50}),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(5000)});
    const v=await boundedJson(r,512000);
    need(exact(v,['read_only','orders'])&&v.read_only===true&&Array.isArray(v.orders)&&v.orders.length<=(order?1:50)&&v.orders.every(o=>uuid(o.order_id)&&(!order||o.order_id===order)&&o.currency==='INR'&&Number.isSafeInteger(o.amount_minor)&&o.amount_minor>0));
+   const fresh=await freshSession();if(!fresh)return sessionDenied();
    if(!await still())return denied();
    if(u.pathname===base+'fiscal'){
     if(v.orders.length!==1||v.orders[0].order_id!==order)return denied(404);
-    const doc=await dataFetch(snapshot.dataApiUrl+'/rpc/read_my_city_external_fiscal_document',{method:'POST',headers:{Authorization:'Bearer '+live.accessToken,'Content-Type':'application/json','Accept':'application/json','Accept-Profile':'marketplace','Content-Profile':'marketplace'},body:JSON.stringify({p_order:order}),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(5000)});
+    const doc=await dataFetch(snapshot.dataApiUrl+'/rpc/read_my_city_external_fiscal_document',{method:'POST',headers:{Authorization:'Bearer '+fresh.accessToken,'Content-Type':'application/json','Accept':'application/json','Accept-Profile':'marketplace','Content-Profile':'marketplace'},body:JSON.stringify({p_order:order}),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(5000)});
     const f=await boundedJson(doc,2_800_000);
     if(f===null)return denied(404);
     need(f?.orderId===order&&uuid(f.documentId)&&f.externalIssuerReviewed===true&&f.governmentValidatedByGramSetu===false&&['TAX_INVOICE','BILL_OF_SUPPLY'].includes(f.kind)&&f.currency==='INR'&&f.totalMinor===v.orders[0].amount_minor&&f.mime==='application/pdf'&&hex(f.sha256)&&typeof f.bytesBase64==='string'&&f.bytesBase64.length<=2796204&&/^[A-Za-z0-9+/]+={0,2}$/.test(f.bytesBase64));
     const bytes=Buffer.from(f.bytesBase64,'base64');need(bytes.length>=20&&bytes.length<=2097152&&bytes.subarray(0,5).toString()==='%PDF-'&&sha(bytes)===f.sha256);
-    if(!await still())return denied();return new Response(bytes,{headers:{'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="gramsetu-seller-document.pdf"','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'",'X-Robots-Tag':'noindex, nofollow'}});
+    if(!await freshSession())return sessionDenied();if(!await still())return denied();return new Response(bytes,{headers:{'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="gramsetu-seller-document.pdf"','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'",'X-Robots-Tag':'noindex, nofollow'}});
    }
    return box(display(v.orders,Boolean(order),snapshot.externalFiscalReadApproved===true));
   }catch{return denied();}};
