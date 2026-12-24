@@ -50,7 +50,7 @@ function details(card,rows){const dl=document.createElement("dl");for(const [lab
 export function mountCityCommercialAftercare(panel,role,tab,config){
  panel.replaceChildren();
  if(!cityCommercialAftercareEnabled(role,tab,config))return {dispose(){panel.replaceChildren();}};
- const op=operation(role,tab);let busy=false,generation=0,disposed=false;
+ const op=operation(role,tab);let busy=false,generation=0,disposed=false,ownerActor=null;const pendingBuyer=new Map();
  panel.append(text("h3",op==="BUYER"?"सामान वापसी और मदद":op==="REVIEW"?"वापसी की समीक्षा":"वापस आया माल अलग रखें"));
  panel.append(text("p",config.mode==="test"?"व्यावसायिक वापसी की सुरक्षित परीक्षण प्रक्रिया। वास्तविक धनवापसी या बिक्री योग्य स्टॉक जारी नहीं किया जाता।":
   "वापसी की मंज़ूरी और सामान मिलना अलग चरण हैं। धनवापसी की पुष्टि अपने हिसाब में सर्वर से ही मिलेगी।"));
@@ -61,7 +61,7 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
  panel.append(refresh,status,rows);
  const active=g=>!disposed&&panel.isConnected&&generation===g;
  const clear=()=>rows.replaceChildren();
- async function verify(expected){const who=actor(await config.getSession(true));if(!who||expected&&who!==expected)throw Error("scope changed");return who;}
+ async function verify(expected){const who=actor(await config.getSession(true));if(op==="BUYER"&&who!==ownerActor){pendingBuyer.clear();ownerActor=who;}if(!who||expected&&who!==expected)throw Error("scope changed");return who;}
  function fail(){clear();status.textContent="वापसी का रिकॉर्ड नहीं खुला। अनुमति या कनेक्शन जाँचें। मदद लेने का विकल्प खुला रखें।";}
  async function load(){
   if(busy||disposed)return;busy=true;refresh.disabled=true;const g=++generation;clear();status.textContent="सर्वर से वापसी के रिकॉर्ड खुल रहे हैं…";
@@ -71,12 +71,15 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
    if(data?.operation!==op||data.mode!==config.mode||typeof data.actor_id!=="string"||data.actor_id.toLowerCase()!==who||
     !Array.isArray(data.rows)||data.rows.length>20||!data.rows.every(r=>validRow(r,op))||
     new Set(data.rows.map(r=>(r.return_id??r.order_id).toLowerCase())).size!==data.rows.length)throw Error("queue invalid");
+   if(op==="BUYER")for(const row of data.rows){const pending=pendingBuyer.get(row.order_id.toLowerCase());if(!pending)continue;const found=row.returns.find(x=>x.return_id.toLowerCase()===pending.p_return_id.toLowerCase());if(found){if(found.requested_quantity!==pending.p_quantity||found.reason_code!==pending.p_reason_code)throw Error("return readback mismatch");pendingBuyer.delete(row.order_id.toLowerCase());}}
    if(!data.rows.length)rows.append(text("p",op==="BUYER"?"अभी कोई अधिकृत वापसी रिकॉर्ड नहीं मिला। पुराना ऑर्डर या समस्या होने पर मदद लें।":"अभी आपके लिए कोई अधिकृत वापसी का काम नहीं।"));
    for(const row of data.rows)render(row,who,g);
+   if(op==="BUYER"&&pendingBuyer.size&&!data.rows.some(r=>pendingBuyer.has(r.order_id.toLowerCase())))rows.append(text("p","पिछले वापसी अनुरोध का प्रमाण इस सीमित सूची में नहीं मिला। स्थिति फिर जाँचें; नया अनुरोध अनुमान से न भेजें।"));
    status.textContent="सर्वर के वर्तमान वापसी रिकॉर्ड दिख रहे हैं।";
   }catch{if(active(g))fail();}finally{busy=false;if(!disposed)refresh.disabled=false;}
  }
  function render(row,who,g){
+  const orderKey=row.order_id.toLowerCase();let frozenBuyer=op==="BUYER"?pendingBuyer.get(orderKey):null;
   const card=document.createElement("article");card.className="gs-card";card.dataset.aftercareOrder=row.order_id;if(row.return_id)card.dataset.aftercareReturn=row.return_id;
   card.append(text("h4",row.product_name_snapshot));
   details(card,[["ऑर्डर",row.order_number],["केंद्र",row.location_name],...(op==="BUYER"?[["मिले पैक",row.delivered_quantity],["बाकी लौटाने योग्य पैक",row.remaining_quantity],
@@ -90,18 +93,18 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
      ["वापस मिले पैक",item.received_quantity??"मिलना बाकी"],["धनवापसी",refundStates[item.refund_state]]]);
     card.append(record);
    }
-   if(!row.can_request_general&&!row.can_request_wrong_damaged){card.append(text("p","नया अनुरोध अभी सर्वर से उपलब्ध नहीं। समस्या हो तो मदद लें।"));rows.append(card);return;}
+   if(!frozenBuyer&&!row.can_request_general&&!row.can_request_wrong_damaged){card.append(text("p","नया अनुरोध अभी सर्वर से उपलब्ध नहीं। समस्या हो तो मदद लें।"));rows.append(card);return;}
   }
   if(config.richAftercareReadOnly===true||(config.richAftercareUi===true&&op!=="BUYER")){card.append(text("p","यह केवल अधिकृत वापसी की स्थिति है। नया भौतिक प्रमाण या वित्त मंज़ूरी यहाँ उपलब्ध नहीं।"));rows.append(card);return;}
   const form=document.createElement("form");form.className="gs-review-form";const fs=document.createElement("fieldset");form.append(fs);
   fs.append(text("legend",op==="BUYER"?"वापसी का अनुरोध":op==="REVIEW"?"वापसी स्वीकार करने से पहले जाँच":"वास्तविक वापस मिला सामान"));
-  const qty=input("quantity","number");qty.min="1";qty.max=String(op==="BUYER"?row.remaining_quantity:100);qty.step="1";qty.inputMode="numeric";
+  const qty=input("quantity","number");qty.min="1";qty.max=String(op==="BUYER"?(frozenBuyer?frozenBuyer.p_quantity:row.remaining_quantity):100);qty.step="1";qty.inputMode="numeric";
   if(op==="REVIEW"){qty.value=String(row.requested_quantity);qty.readOnly=true;}
   fs.append(field(op==="RECEIVE"?"वास्तव में गिने पैक":"पैक की संख्या",qty));
-  let reason=null,note=null,evidence=null,condition=null,retry=null;
+  let reason=null,note=null,evidence=null,condition=null,retry=null,buyerConsent=null;
   if(op==="BUYER"){
    const options={};if(row.can_request_general)options.CHANGE_OF_MIND=reasons.CHANGE_OF_MIND;
-   if(row.can_request_wrong_damaged){options.WRONG_ITEM=reasons.WRONG_ITEM;options.DAMAGED=reasons.DAMAGED;}
+   if(row.can_request_wrong_damaged){options.WRONG_ITEM=reasons.WRONG_ITEM;options.DAMAGED=reasons.DAMAGED;}if(frozenBuyer)options[frozenBuyer.p_reason_code]=reasons[frozenBuyer.p_reason_code];
    reason=select("reason",options);fs.append(field("वापसी का कारण",reason));
    note=document.createElement("textarea");note.name="note";note.maxLength=240;note.rows=2;fs.append(field("अतिरिक्त जानकारी (चाहें तो)",note),text("p","फोटो या निजी नंबर देना आवश्यक नहीं है।"));
   }else{
@@ -115,31 +118,42 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
   label.append(check,document.createTextNode(op==="BUYER"?" मैंने कारण और पैक की संख्या जाँची है।":op==="REVIEW"?" मैंने लौटाने की अनुमति और मात्रा जाँची है।":" मैंने सामने मौजूद सामान गिना, उसकी हालत और प्रमाण जाँचा और इसे अलग रखा है।"));
   const button=text("button",op==="BUYER"?"वापसी का अनुरोध भेजें":op==="REVIEW"?"वापसी मंज़ूर करें":"वापस मिला सामान अलग दर्ज करें");button.type="submit";button.className="gs-action";
   const local=text("p","");local.role="status";fs.append(label,button,local);
-  form.addEventListener("input",e=>{if(e.target!==check){check.checked=false;retry=null;local.textContent="";}});
+  const lockBuyer=()=>{if(!frozenBuyer)return;qty.value=String(frozenBuyer.p_quantity);reason.value=frozenBuyer.p_reason_code;note.value=frozenBuyer.p_note??"";qty.disabled=true;reason.disabled=true;note.disabled=true;if(config.richAftercareUi===true)button.textContent="इसी वापसी अनुरोध को फिर भेजें";};
+  const pendingNotice="पिछले वापसी अनुरोध की पुष्टि बाकी। केवल वही विवरण दोबारा पुष्टि करें या वर्तमान रिकॉर्ड फिर जाँचें।";
+  const consentNotice="पैक संख्या, कारण या अतिरिक्त जानकारी बदली है। फिर पुष्टि करें।";
+  const buyerFields=()=>({quantity:qty.valueAsNumber,reason:reason.value,note:note.value.trim()||null});
+  const captureBuyerConsent=()=>{if(op!=="BUYER")return;buyerConsent=null;if(!check.checked)return;const fields=buyerFields();if(count(fields.quantity,1,frozenBuyer?frozenBuyer.p_quantity:row.remaining_quantity)&&Object.hasOwn(reasons,fields.reason)&&(fields.note===null||fields.note.length<=240))buyerConsent=Object.freeze(fields);};
+  if(op==="BUYER")for(const event of ["input","change"])check.addEventListener(event,captureBuyerConsent);
+  if(frozenBuyer){lockBuyer();local.textContent=pendingNotice;}
+  const edit=e=>{if(e.target===check)return;check.checked=false;buyerConsent=null;if(frozenBuyer){lockBuyer();local.textContent=pendingNotice;}else{retry=null;local.textContent="";}};
+  for(const event of ["input","change"])form.addEventListener(event,edit);
   form.addEventListener("submit",async e=>{
    e.preventDefault();if(busy||!active(g)||!check.checked)return;
    const n=qty.valueAsNumber;
-   if(!count(n,1,op==="BUYER"?row.remaining_quantity:100)){local.textContent="सही पैक संख्या दें।";return;}
+   if(op==="BUYER"){const fields=buyerFields();if(!buyerConsent||fields.quantity!==buyerConsent.quantity||fields.reason!==buyerConsent.reason||fields.note!==buyerConsent.note){check.checked=false;buyerConsent=null;lockBuyer();local.textContent=consentNotice;return;}}
+   if(frozenBuyer&&(n!==frozenBuyer.p_quantity||reason.value!==frozenBuyer.p_reason_code||(note.value.trim()||null)!==frozenBuyer.p_note)){check.checked=false;buyerConsent=null;lockBuyer();local.textContent=pendingNotice;return;}
+   if(!frozenBuyer&&!count(n,1,op==="BUYER"?row.remaining_quantity:100)){local.textContent="सही पैक संख्या दें।";return;}
    if(op!=="BUYER"&&n!==row.requested_quantity){check.checked=false;local.textContent="गिनती स्वीकृत मात्रा से अलग है। माल अलग रखें और सहायता से जाँच कराएँ।";return;}
    if(evidence&&!SHA.test(evidence.value.trim())){local.textContent="सही 64-अक्षर जाँच प्रमाण दें।";return;}
    if(!retry)retry=crypto.randomUUID();
    let method,args,expected;
-   if(op==="BUYER"){method="request_my_city_commercial_return";expected=retry;args={p_order_id:row.order_id,p_return_id:retry,p_quantity:n,p_reason_code:reason.value,p_note:note.value.trim()||null,p_confirmed:true};}
+   if(op==="BUYER"){method="request_my_city_commercial_return";args=frozenBuyer??{p_order_id:row.order_id,p_return_id:retry,p_quantity:n,p_reason_code:reason.value,p_note:note.value.trim()||null,p_confirmed:true};expected=args.p_return_id;}
    else if(op==="REVIEW"){method="approve_city_commercial_return";expected=row.return_id;args={p_order_id:row.order_id,p_return_id:row.return_id,p_request_id:retry,p_quantity:n,p_evidence_sha256:evidence.value.trim(),p_confirmed:true};}
    else {method="receive_city_commercial_return";expected=row.return_id;args={p_order_id:row.order_id,p_return_id:row.return_id,p_request_id:retry,p_quantity:n,p_condition:condition.value,p_evidence_sha256:evidence.value.trim(),p_confirmed:true};}
    busy=true;refresh.disabled=true;fs.disabled=true;
    try{
     await verify(who);if(!active(g))return;
+    if(op==="BUYER"&&!frozenBuyer){frozenBuyer=Object.freeze({...args});pendingBuyer.set(orderKey,frozenBuyer);lockBuyer();}
     const saved=await config.callRpc(method,args);await verify(who);if(!active(g))return;
     if(typeof saved!=="string"||saved.toLowerCase()!==expected.toLowerCase())throw Error("result invalid");
     busy=false;refresh.disabled=false;await load();
-    if(!disposed&&status.textContent==="सर्वर के वर्तमान वापसी रिकॉर्ड दिख रहे हैं।")status.textContent="काम सर्वर पर दर्ज हुआ। नया वापसी रिकॉर्ड ऊपर है।";
+    if(!disposed&&status.textContent==="सर्वर के वर्तमान वापसी रिकॉर्ड दिख रहे हैं।")status.textContent=op==="BUYER"&&pendingBuyer.has(orderKey)?pendingNotice:"काम सर्वर पर दर्ज हुआ। नया वापसी रिकॉर्ड ऊपर है।";
    }catch{
-    if(active(g)){try{await verify(who);}catch{fail();return;}check.checked=false;local.textContent="सर्वर की पुष्टि नहीं मिली। वही विवरण फिर जाँचें और दोबारा पुष्टि करें, या नया रिकॉर्ड खोलें।";}
+    if(active(g)){try{await verify(who);}catch{fail();return;}check.checked=false;buyerConsent=null;if(frozenBuyer){lockBuyer();local.textContent="सर्वर की पुष्टि नहीं मिली। "+pendingNotice;}else local.textContent="सर्वर की पुष्टि नहीं मिली। वही विवरण फिर जाँचें और दोबारा पुष्टि करें, या नया रिकॉर्ड खोलें।";}
    }finally{busy=false;if(!disposed)refresh.disabled=false;fs.disabled=false;}
   });
   card.append(form);rows.append(card);
  }
  refresh.addEventListener("click",load);void load();
- return {dispose(){disposed=true;generation++;clear();panel.replaceChildren();}};
+ return {dispose(){disposed=true;generation++;pendingBuyer.clear();ownerActor=null;clear();panel.replaceChildren();}};
 }
