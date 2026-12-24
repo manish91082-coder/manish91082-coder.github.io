@@ -23,3 +23,12 @@ export const RICH_CITY_COLLECTION_UI_BUILD=null;
 
 // Separate independently reviewed TEST-only 0229 statement host. Default closed.
 export const RICH_CITY_STATEMENT_UI_BUILD=null;
+
+// Separate independently reviewed TEST-only 0235 saved-address host. Default closed.
+export const RICH_CITY_SAVED_ADDRESS_UI_BUILD=null;
+
+// Separate independently reviewed TEST-only 0236 health host. Default closed.
+export const RICH_CITY_OPS_HEALTH_UI_BUILD=null;
+
+// Separate independently reviewed TEST-only 0237 wishlist host. Default closed.
+export const RICH_CITY_WISHLIST_UI_BUILD=null;

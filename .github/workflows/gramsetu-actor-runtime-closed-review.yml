@@ -16,7 +16,7 @@ permissions:
 jobs:
   closed-local-review:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 40
     defaults:
       run:
         working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
@@ -47,7 +47,9 @@ jobs:
         run: node increment-0225/non-test-target-final.mjs
       - name: Actor dashboard and canonical beneficiary statement projections
         run: node --test increment-0228/*.test.mjs increment-0229/*.test.mjs
-      - name: Exact assigned delivery, one-return issuer, preview and profile-scope review
-        run: node combined-0234-increment.test.mjs
+      - name: Exact assigned delivery, return, profile-scope, saved addresses, Ops and wishlist review
+        run: node combined-0237-increment.test.mjs
       - name: Return issuer, pickup coverage and offer preview mock boundaries
         run: node --test increment-0231/*.test.mjs increment-0232/*.test.mjs increment-0233/*.test.mjs
+      - name: Saved-address, scoped Ops health and wishlist adapter tests
+        run: node --test increment-0235/*.test.mjs increment-0236/*.test.mjs increment-0237/*.test.mjs
