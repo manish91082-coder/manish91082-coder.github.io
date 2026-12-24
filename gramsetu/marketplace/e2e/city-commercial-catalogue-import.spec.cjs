@@ -29,7 +29,12 @@ test("uncertain receipt reconciles same row without duplicate; account changes c
 });
 test("actual disposable bridge: two confirmed rows and unauthorized other account",async({page},info)=>{
  test.skip(!process.env.GS_CATALOGUE_ACTUAL_FIXTURE||info.project.name!=="desktop-chromium","disposable actual bridge only");
- const f=JSON.parse(process.env.GS_CATALOGUE_ACTUAL_FIXTURE);await page.goto("/gramsetu/marketplace/");
+ const f=JSON.parse(process.env.GS_CATALOGUE_ACTUAL_FIXTURE);
+ const qaOrigin=new URL(process.env.GRAMSETU_BASE_URL||"http://invalid.invalid");
+ expect(qaOrigin.protocol).toBe("http:");expect(qaOrigin.hostname).toBe("127.0.0.1");expect(qaOrigin.port).not.toBe("");expect(qaOrigin.pathname).toBe("/");
+ await page.route("**/*",route=>new URL(route.request().url()).origin===qaOrigin.origin?route.continue():route.abort("blockedbyclient"));
+ const bootResponse=await page.goto("/gramsetu/marketplace/");expect(bootResponse.headers()["content-security-policy"]).toContain("default-src 'none'");
+ expect(bootResponse.headers()["content-security-policy"]).toContain("script-src 'self'");expect(bootResponse.headers()["content-security-policy"]).toContain("connect-src 'self'");
  await page.evaluate(async f=>{
   const m=await import("/gramsetu/marketplace/city-commercial-catalogue-import.js"),target=document.createElement("main");target.id="actual-import";document.body.append(target);
   window.qa={user:f.seller};m.configureCityCommercialCatalogueImport({enabled:true,getSession:async()=>({user:{id:qa.user}}),callRpc:async(name,args)=>{const r=await fetch("/qa/rpc",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({actor:qa.user,name,args})});if(!r.ok)throw Error("denied");return r.json();}});
@@ -40,5 +45,7 @@ test("actual disposable bridge: two confirmed rows and unauthorized other accoun
  await p.locator("textarea").fill(H+"QA actual one\tblue\t2\tpiece\twood\t30.25\nQA actual two\tred\t1\tset\tclay\t50");await p.getByRole("button",{name:"केवल पूर्वावलोकन"}).click();
  await p.locator("article").nth(0).locator("input").check();await p.locator("article").nth(0).getByRole("button").click();await expect(p.locator("article").nth(0).getByText(/प्रारूप दर्ज/)).toBeVisible();
  await p.locator("article").nth(1).locator("input").check();await p.locator("article").nth(1).getByRole("button").click();await expect(p.locator("article").nth(1).getByText(/प्रारूप दर्ज/)).toBeVisible();
- await page.evaluate(f=>{qa.user=f.other;window.dispatchEvent(new Event("gramsetu:staging-session-changed"));},f);await expect(p.locator("form")).toBeHidden();
+ const foreignRead=page.waitForResponse(r=>{try{return new URL(r.url()).pathname==="/qa/rpc"&&r.request().method()==="POST"&&r.request().postDataJSON().actor===f.other&&r.request().postDataJSON().name==="read_my_city_commercial_catalogue_context";}catch{return false;}});
+ await page.evaluate(f=>{qa.user=f.other;window.dispatchEvent(new Event("gramsetu:staging-session-changed"));},f);
+ const denied=await foreignRead;expect(denied.status()).toBe(200);const deniedContext=await denied.json();expect(deniedContext.seller_sites).toEqual([]);expect(deniedContext.sources).toEqual([]);expect(deniedContext.families).toEqual([]);await expect(p.locator("form")).toBeHidden();
 });

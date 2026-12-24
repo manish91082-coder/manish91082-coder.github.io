@@ -143,6 +143,32 @@ def exercise_city_commercial_pickup_batch(db):
         trusted()
         slot2=val("INSERT INTO marketplace.assisted_pickup_slots(pickup_location_id,opens_at,closes_at,capacity,remaining_capacity) VALUES(%s,clock_timestamp()+interval '21 minutes',clock_timestamp()+interval '29 minutes',1,1) RETURNING id",(fs,))
 
+        # Opt-in same-build actual browser bridge; reuse these exact two legal
+        # seller lots and slots. Each browser project is independently rolled back.
+        from gramsetu_city_commercial_actual_browser_test import ENABLED, run_case
+        if ENABLED:
+            fixture={"user":str(buyer),"slots":{str(scope):str(slot),str(scope_f):str(slot2)},
+                     "terms":{str(scope):"explicit synthetic integrated QA terms",str(scope_f):"explicit synthetic integrated QA retail terms"}}
+            browser_counts="SELECT (SELECT count(*) FROM marketplace.city_commercial_pickup_batches),(SELECT count(*) FROM marketplace.orders),(SELECT count(*) FROM marketplace.stock_reservations),(SELECT count(*) FROM marketplace.payments)"
+            baseline=db.execute(browser_counts).fetchone()
+            for project in ("desktop-chromium","mobile-chromium"):
+                with db.transaction(force_rollback=True):
+                    calls=run_case(db,"bag",fixture,project)
+                    assert sum(name=="submit_my_city_commercial_pickup_batch" for name,_,_ in calls)==1
+                    assert db.execute(browser_counts).fetchone()==tuple(a+b for a,b in zip(baseline,(1,2,2,0)))
+                    receipt=db.execute("SELECT id,order_count,total_minor,total_pickup_fee_minor FROM marketplace.city_commercial_pickup_batches WHERE buyer_user_id=%s",(buyer,)).fetchall()
+                    assert len(receipt)==1 and receipt[0][1:]==(2,6000,500)
+                    bid=receipt[0][0]
+                    assert val("SELECT count(DISTINCT seller_organisation_id) FROM marketplace.city_commercial_pickup_batch_orders WHERE batch_id=%s",(bid,))==2
+                    assert val("SELECT count(DISTINCT merchant_scope_id) FROM marketplace.city_commercial_pickup_batch_orders WHERE batch_id=%s",(bid,))==2
+                    for l in (lot,child):assert val("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s",(l,))==0
+                    for sl in (slot,slot2):assert val("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",(sl,))==0
+                    rid=val("SELECT request_id FROM marketplace.city_commercial_pickup_batches WHERE id=%s",(bid,))
+                    actor(other);assert val("SELECT marketplace.read_my_city_commercial_pickup_batch(%s)",(rid,)) is None;trusted()
+                    print("PASS actual local browser SQL two-seller bag, exact fee and stock/slot, foreign receipt denial, no payment",project)
+                assert db.execute(browser_counts).fetchone()==baseline
+                for l in (lot,child):assert val("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s",(l,))==1
+                for sl in (slot,slot2):assert val("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",(sl,))==1
         batch="SELECT marketplace.submit_my_city_commercial_pickup_batch(%s,%s,true)"
         read_batch="SELECT marketplace.read_my_city_commercial_pickup_batch(%s)"
         actor(buyer)

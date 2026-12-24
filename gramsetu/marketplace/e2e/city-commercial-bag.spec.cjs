@@ -86,7 +86,11 @@ test("incorrect artifact terms or malformed receipt never shows committed order"
 const ACTUAL=process.env.GS_BAG_ACTUAL_FIXTURE?JSON.parse(process.env.GS_BAG_ACTUAL_FIXTURE):null;
 test("actual disposable SQL bridge multi-item legal seller cart and exact fee receipt",async({page})=>{
  test.skip(!ACTUAL,"explicit local disposable bridge required");
- await page.goto("/gramsetu/marketplace/");
+ const qaOrigin=new URL(process.env.GRAMSETU_BASE_URL||"http://invalid.invalid");
+ expect(qaOrigin.protocol).toBe("http:");expect(qaOrigin.hostname).toBe("127.0.0.1");expect(qaOrigin.port).not.toBe("");expect(qaOrigin.pathname).toBe("/");
+ await page.route("**/*",route=>new URL(route.request().url()).origin===qaOrigin.origin?route.continue():route.abort("blockedbyclient"));
+ const bootResponse=await page.goto("/gramsetu/marketplace/");expect(bootResponse.headers()["content-security-policy"]).toContain("default-src 'none'");
+ expect(bootResponse.headers()["content-security-policy"]).toContain("script-src 'self'");expect(bootResponse.headers()["content-security-policy"]).toContain("connect-src 'self'");
  await page.evaluate(async f=>{
    const mod=await import("/gramsetu/marketplace/city-commercial-bag.js");const target=document.createElement("main");target.id="bag-actual";document.body.append(target);
    const rpc=async(name,args={})=>{const r=await fetch("/qa/bag-rpc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,args})});if(!r.ok)throw Error("RPC failure");return r.json();};
