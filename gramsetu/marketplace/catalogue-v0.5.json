@@ -42972,7 +42972,7 @@
         "source_reconciliation_pending": true,
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
-      "name_hi": "उज्जैन कागज़ मâचé सजावटी कला",
+      "name_hi": "उज्जैन कागज़ की लुगदी की सजावटी कला",
       "description_hi": "सांख्यिकी मंत्रालय के शिल्प मानचित्र में उज्जैन की कागज़ की लुगदी वाली कारीगरी दर्ज है। यहाँ सजावटी वस्तु का संदर्भ है। तैयार वस्तु का आकार, रंग, सतह और देखभाल की जानकारी कारीगर से लें।",
       "description_status": "SOURCE_BACKED",
       "description_evidence": [
@@ -43518,8 +43518,8 @@
       "name": "उज्जैन terracotta toys / home décor",
       "category": "मिट्टी, pottery एवं terracotta",
       "category_group": "crafts",
-      "craft_subcategory_id": "wood-toys",
-      "craft_subcategory": "लकड़ी के खिलौने एवं नक्काशी",
+      "craft_subcategory_id": "clay-terracotta",
+      "craft_subcategory": "मिट्टी, pottery एवं terracotta",
       "district": "Ujjain",
       "kind": "craft",
       "record_type": "MP handicraft / craft catalogue",

@@ -252,6 +252,19 @@ def exercise_city_commercial_pickup_batch(db):
         assert val("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s",(child,))==0
         assert val("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",(slot2,))==0
         print("PASS E05 real separate seller ACCEPT and foreign seller denial; own second seller buyer-only cancellation and legacy decline denied, sibling stays ORDER_CREATED with hold (missing commercial DECLINE)")
+        # Reachable-state-only 0246 diagnostic: canonical payment before seller acceptance
+        # cannot create intent/payment; never synthesize an inconsistent paid ORDER_CREATED row.
+        account_b=val('SELECT provider_account_id FROM marketplace.commercial_merchant_accounts WHERE id=%s',(merchant_f,))
+        def snapshot():
+            return (status(a),status(b),hold(a),hold(b),
+              val('SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s',(lot,)),val('SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s',(child,)),
+              val('SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s',(slot,)),val('SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s',(slot2,)),
+              tuple(val('SELECT count(*) FROM marketplace.'+t) for t in ('payments','commercial_payment_intents','commercial_capture_journal','commercial_provider_evidence','inventory_movements')))
+        before_pay=snapshot()
+        assert status(b)=='ORDER_CREATED'
+        deny('SELECT marketplace.commercial_gateway_claim_intent(%s,%s,%s,%s)',(buyer,b,account_b,'test'),'55000')
+        assert snapshot()==before_pay
+        print('PASS legitimate canonical TEST payment claim before seller acceptance denied; both order statuses, holds, lot quantities, slots, intent/payment/provider/ledger counts and movements unchanged')
         # 0246 local independently signed, owner-only grants in nested rollback;
         # no existing signed profile modification or risk of persistence.
         import hmac,time
@@ -328,6 +341,11 @@ def exercise_city_commercial_pickup_batch(db):
             assert val("SELECT count(*) FROM gramsetu_decline_private.decisions WHERE order_id=%s",(b,))==1
             assert val("SELECT count(*) FROM marketplace.payments")==before[3]
             assert val("SELECT count(*) FROM marketplace.city_commercial_cancellation_requests WHERE order_id=%s",(b,))==0
+            after_decline=snapshot()
+            deny('SELECT marketplace.commercial_gateway_claim_intent(%s,%s,%s,%s)',(buyer,b,account_b,'test'),'55000')
+            assert snapshot()==after_decline
+            print('PASS legitimate canonical TEST payment claim after SELLER_REJECTED denied; both order statuses, holds, lot quantities, slots, intent/payment/provider/ledger counts and movements unchanged')
+
             with db.transaction(force_rollback=True):
                 try:db.execute("UPDATE gramsetu_decline_private.decisions SET reason=reason WHERE order_id=%s",(b,))
                 except DBError as e:assert e.sqlstate=='42501'
