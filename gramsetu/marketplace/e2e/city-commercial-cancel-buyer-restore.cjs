@@ -37,7 +37,7 @@ const root='/gramsetu/marketplace/',endpoint='/qa/cancel-buyer-orders';
    },{actor:f.actor,endpoint});
    const r=await first;assert.equal(r.status(),200);const rows=await r.json();
    const card=page.locator('[data-commercial-order="'+f.order+'"]');
-   const direct=body=>page.evaluate(async({endpoint,body})=>{const r=await fetch(endpoint,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),cache:'no-store',redirect:'error'});return {status:r.status(),body:await r.json()};},{endpoint,body});
+   const direct=body=>page.evaluate(async({endpoint,body})=>{const r=await fetch(endpoint,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),cache:'no-store',redirect:'error'});return {status:r.status,body:await r.json()};},{endpoint,body});
    const request=(requestId)=>({name:'request_my_city_commercial_cancel',args:{p_order:f.order,p_request:requestId,p_reason:'CHANGED_MIND',p_confirmed:true}});
    if(f.phase==='DENY'){
     assert.deepEqual(rows,[]);await expect(page.getByText('अभी कोई ऑर्डर नहीं मिला।')).toBeVisible();await expect(card).toHaveCount(0);
