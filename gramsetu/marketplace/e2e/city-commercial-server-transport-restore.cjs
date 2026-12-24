@@ -20,6 +20,7 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    if(u.pathname==='/api/gramsetu/auth/signin')return j({signedIn:true},200,{'set-cookie':marker+'=A; Path=/; HttpOnly; Secure; SameSite=Strict'});
    if(u.pathname==='/api/gramsetu/auth/logout')return j({signedOut:true},200,{'set-cookie':marker+'=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict'});
    if(u.pathname==='/api/gramsetu/auth/session'){
+    if(badSession==='public')return j({code:'CONTROLLED_TEST_ACCOUNT_REQUIRED'},401);
     if(badSession==='error')return j({code:'SERVICE_UNAVAILABLE'},503);
     if(badSession==='forbidden')return j({code:'FORBIDDEN'},403);
     if(!actor)return j({code:'AUTH_REQUIRED'},401);
@@ -35,6 +36,10 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    if(badRpc==='redirect')return rt.fulfill({status:302,headers:{location:wrong+'/secret'}});
    if(badRpc==='deny')return j({code:'FORBIDDEN'},403);
    if(race&&m[1]==='private'){race=false;return j({value:['old actor record']},200,{'set-cookie':marker+'=B; Path=/; HttpOnly; Secure; SameSite=Strict'});}
+   if(badSession==='public'&&m[1]==='guest'&&args.p_pin==='456001'){
+    const demo={id:A,mode:'test',sale_model:'INDEPENDENT_SELLER_ONLINE',category_class:'MP_ART_HANDLOOM',product_name:'QA synthetic review product',public_name:'QA synthetic seller',district:'Ujjain',village:'QA synthetic village',activity_claim:'MADE',net_quantity:1,quantity_unit:'piece',unit_price_minor:2500,tax_per_unit_minor:0,pickup_fee_minor:500,max_quantity:1,location_name:'QA synthetic site'};
+    return j({value:m[2]==='list_city_commercial_pickup_collection_offers'?{offers:[demo],limited:false}:[demo]});
+   }
    if(m[2]==='list_city_commercial_pickup_collection_offers')return j({value:{offers:[],limited:false}});
    if(m[2]==='list_my_city_commercial_operations_work')return j({value:{mode:'test',operation:'ACCEPT',actor_id:actor,rows:[]}});
    return j({value:[]});
@@ -91,6 +96,15 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await page.evaluate(()=>t.signOut());assert.equal(await page.evaluate(()=>t.getSession()),null);
  prior=privateCount();assert.match(await rejected("()=>t.callRpc('list_my_city_commercial_orders')"),/LOGIN_REQUIRED/);assert.equal(privateCount(),prior);
  assert.equal(await page.evaluate(()=>JSON.stringify([localStorage,sessionStorage]).includes('DO_NOT_EXPOSE')),false);
+ // Audience check is UX-only; no guest auth or private route attempts.
+ badSession='public';await page.goto(base);await page.getByText(/उज्जैन 456001 · केवल देखने का परीक्षण/).waitFor();assert.equal(await page.getByRole('link',{name:'साइन इन / मेरा खाता'}).count(),0);
+ const guestStart=api.length;await page.getByLabel('अपना पिन कोड').fill('४५६००१');await page.getByRole('button',{name:'सामान खोजें'}).click();await page.getByText('QA synthetic review product',{exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'थैले में जोड़ें'}).count(),0);assert.equal(await page.getByText('केवल देखने के लिए · खरीद उपलब्ध नहीं',{exact:true}).count(),1);
+ for(const hash of ['#/account','#/workspace/customer/cart','#/workspace/customer/orders','#/join','#/workspaces','#/workspace/seller/orders']){await page.goto(base+hash);await page.getByRole('heading',{name:'यह सुविधा अभी बंद है'}).waitFor();assert.equal(await page.locator('input[type=password],button[type=submit]').count(),0);}
+ assert.deepEqual(api.slice(guestStart).map(v=>v.path),['/api/gramsetu/rpc/guest/list_city_commercial_pickup_offers']);
+ // Unknown audience renders no test/location claims or catalogue until verified.
+ badSession='error';await page.goto(base);await page.getByRole('heading',{name:'सेवा की स्थिति अभी सत्यापित नहीं हुई'}).waitFor();assert.equal(await page.getByText(/उज्जैन 456001/).count(),0);assert.equal(await page.getByLabel('अपना पिन कोड').count(),0);assert.equal(await page.getByRole('link',{name:'साइन इन / मेरा खाता'}).count(),0);const unknownStart=api.length;
+ await page.goto(base+'#/account');await page.getByRole('heading',{name:'सेवा की स्थिति अभी सत्यापित नहीं हुई'}).waitFor();assert.equal(await page.locator('input[type=password]').count(),0);assert.equal(api.length,unknownStart);
+ badSession='';await page.goto(base);await page.getByText(/उज्जैन 456001 · नियंत्रित ऑर्डर परीक्षण/).waitFor();assert.equal(await page.getByRole('link',{name:'साइन इन / मेरा खाता'}).count(),1);
  // Wrong hostname and unsupported explicit mode/feature: build closed plus no API.
  const beforeBad=api.length;await page.goto(wrong+'/gramsetu/marketplace/');await page.getByRole('alert').getByText(/सत्यापित hostname/).waitFor();
  for(const bad of [{mode:'live'},{rpcMode:'unknown'},{paymentEnabled:true},{batchBagEnabled:true},{enrollment:'email_verified'},{authUrl:wrong+'/api/gramsetu/auth'}]){config={...build,...bad};await page.goto(base);await page.getByRole('alert').getByText(/सत्यापित hostname/).waitFor();}

@@ -19,7 +19,7 @@ import {configureCityCommercialCatalogue,renderCityCommercialCatalogue,cityComme
 import {mountCityCommercialStock,cityCommercialStockEnabled} from './city-commercial-stock.js';
 // Same GramSetu entry point, exclusive commercial route tree. No synthetic data or
 // fallback actions when a commercial build is declared, even if binding fails.
-import {cityCommercialBuildEnabled,commercialConfig,getSession,signIn,signOut,signUp,verifyEmail,signupEnabled,resendVerification,passwordResetEnabled,requestPasswordReset,confirmPasswordReset} from './city-commercial-transport.js';
+import {cityCommercialBuildEnabled,commercialConfig,detectCityReviewAudience,getSession,signIn,signOut,signUp,verifyEmail,signupEnabled,resendVerification,passwordResetEnabled,requestPasswordReset,confirmPasswordReset} from './city-commercial-transport.js';
 import {configureCityCommercialBuyer,mountCityCommercialBuyer,cityCommercialBuyerEnabled} from './city-commercial-buyer.js';
 import {configureCityCommercialEnrollment,renderCityCommercialEnrollment,cityCommercialEnrollmentEnabled} from './city-commercial-enrollment.js';
 import {mountCityCommercialOperations,cityCommercialOperationsEnabled} from './city-commercial-operations.js';
@@ -30,32 +30,33 @@ const roles=[['buyer','खरीदार'],['producer','उत्पादक']
 const dashboards=[['customer/orders','मेरे ऑर्डर'],['seller/orders','विक्रेता का काम'],['franchise/operations','फ़्रेंचाइज़ केंद्र'],['distributor/overview','वितरक'],['producer/overview','उत्पादक'],['seller/catalogue','उत्पाद सूची'],['producer/catalogue','उत्पादक की सहमति'],['verifier/catalogue','सत्यापन'],['operations/catalogue','प्रकाशन समीक्षा'],['seller/inventory','विक्रेता का स्टॉक'],['distributor/inventory','वितरक का स्टॉक'],['partner/deliveries','सौंपने का काम'],['delivery/overview','डिलीवरी आवेदन और क्षेत्र'],['finance/settlements','वित्त और लेखा'],['operations/reconciliation','स्वतंत्र लेखा समीक्षा']];
 const routes=['/','/workspace/customer/cart','/workspace/customer/orders','/help'];
 const navLabels=['शुरुआत','मेरा थैला','मेरा ऑर्डर','मदद'];
-function nav(cls){const n=N('nav',null,{class:cls,'aria-label':'मुख्य काम'});routes.forEach((r,i)=>n.append(link(r,navLabels[i])));return n;}
+function nav(cls,audience='normal'){const n=N('nav',null,{class:cls,'aria-label':'मुख्य काम'}),review=audience==='public'||audience==='unavailable';(review?['/','/commercial-city','/browse/arts-crafts','/help']:routes).forEach((r,i)=>n.append(link(r,audience==='unavailable'?['शुरुआत','उत्पाद की स्थिति','कला की स्थिति','मदद'][i]:review?['शुरुआत','उत्पाद','कला','मदद'][i]:navLabels[i])));return n;}
 function formInput(label,name,type='text',auto='off'){const w=N('label',label),i=N('input',null,{name,type,autocomplete:auto,required:'',maxlength:type==='password'?'512':'254'});w.append(i);return w;}
-export function startCityCommercialApp(root){
+export async function startCityCommercialApp(root){
  if(!root)return Promise.resolve(null);
  root.replaceChildren();
  if(!cityCommercialBuildEnabled()){root.append(N('main','यह commercial build सत्यापित hostname पर ही खुल सकता है। अभी बंद है।',{role:'alert',class:'page-shell'}));return Promise.resolve(null);}
  const baseConfig=commercialConfig(), homeProofs=new Map();
- const config=Object.freeze({...baseConfig,rememberHomeProof(actor,id,raw){if(/^[0-9a-f]{64}$/.test(raw))homeProofs.set(actor+':'+id,raw);},readHomeProof(actor,id){return homeProofs.get(actor+':'+id)??null;}});
+ const audience=baseConfig.serverCheckoutOnly?await detectCityReviewAudience():'normal',reviewOnly=audience==='public'||audience==='unavailable';
+ const config=Object.freeze({...baseConfig,reviewOnly,rememberHomeProof(actor,id,raw){if(/^[0-9a-f]{64}$/.test(raw))homeProofs.set(actor+':'+id,raw);},readHomeProof(actor,id){return homeProofs.get(actor+':'+id)??null;}});
  configureCityCommercialPublicDisclosure({...config,enabled:config.mode==='live'});configureCityCommercialEnrollmentReview({...config,enabled:config.enrollmentReviewEnabled===true});configureCityCommercialSupport({...config,enabled:config.supportEnabled===true});configureCityCommercialCatalogueImport({...config,enabled:config.catalogueImportEnabled===true});configureCityCommercialEvidenceIntake({...config,enabled:config.privateEvidenceIntakeEnabled===true,uploadPrivateEvidence:createSameOriginEvidenceUploader({getAuthorizationHeaders:config.privateEvidenceHeaders})});configureCityCommercialMembershipDocuments({...config,enabled:config.membershipDocumentsEnabled===true}); configureCityCommercialBag({...config,enabled:config.batchBagEnabled===true}); configureCityCommercialBuyer(config);configureCityCommercialEnrollment({...config,enabled:!config.serverCheckoutOnly});configureCityCommercialCatalogue({...config,enabled:!config.serverCheckoutOnly});
  const top=N('header',null,{class:'site-header'}),head=N('div',null,{class:'header-main'}),logo=link('/','GramSetu · मध्य प्रदेश का अपना बाज़ार','brand');
- const account=link('/account','साइन इन / मेरा खाता','tool-button'),status=N('p',config.serverCheckoutOnly?'उज्जैन 456001 · नियंत्रित ऑर्डर परीक्षण · वास्तविक पैसा या सामान नहीं':config.mode==='test'?'नियंत्रित व्यावसायिक परीक्षण · वास्तविक पैसा या सामान नहीं':'सेतु मार्केट · केवल सर्वर पर सत्यापित सामग्रियाँ',{role:'note',class:'gs-form-note'});
- head.append(logo,account);top.append(status,head,nav('desktop-task-shortcuts'));
+ const account=reviewOnly?link('/help',audience==='unavailable'?'सेवा की जानकारी':'समीक्षा की जानकारी','tool-button'):link('/account','साइन इन / मेरा खाता','tool-button'),status=N('p',audience==='public'?'उज्जैन 456001 · केवल देखने का परीक्षण · खरीद, खाता और भुगतान बंद':audience==='unavailable'?'सेवा की स्थिति अभी सत्यापित नहीं हुई · फिर से जाँचें':config.serverCheckoutOnly?'उज्जैन 456001 · नियंत्रित ऑर्डर परीक्षण · वास्तविक पैसा या सामान नहीं':config.mode==='test'?'नियंत्रित व्यावसायिक परीक्षण · वास्तविक पैसा या सामान नहीं':'सेतु मार्केट · केवल सर्वर पर सत्यापित सामग्रियाँ',{role:'note',class:'gs-form-note'});
+ head.append(logo,account);top.append(status,head,nav('desktop-task-shortcuts',audience));
  const category=N('nav',null,{class:'main-nav','aria-label':'अलग संग्रह'});
- [['/browse/village-origin','🌾 गाँव के उत्पाद'],['/browse/local-food',config.mode==='live'?'🍲 मध्य प्रदेश के खास स्वाद (अभी खरीद नहीं)':'🍲 मध्य प्रदेश के खास स्वाद'],['/browse/arts-crafts','🧵 कला और हैंडलूम'],['/join','जुड़ें'],['/workspaces','कार्य डैशबोर्ड']].forEach(([p,t])=>category.append(link(p,t,'nav-link')));
+ [['/browse/village-origin','🌾 गाँव के उत्पाद'],['/browse/local-food',config.mode==='live'?'🍲 मध्य प्रदेश के खास स्वाद (अभी खरीद नहीं)':'🍲 मध्य प्रदेश के खास स्वाद'],['/browse/arts-crafts','🧵 कला और हैंडलूम'],['/join','जुड़ें'],['/workspaces','कार्य डैशबोर्ड']].filter(([p])=>audience!=='unavailable'&&(!reviewOnly||p.startsWith('/browse/'))).forEach(([p,t])=>category.append(link(p,t,'nav-link')));
  top.append(category);root.append(top);
  const showCount=()=>{for(const a of root.querySelectorAll('a[href="#/workspace/customer/cart"]')){const count=cityCommercialBagCount();a.textContent=count>0?'मेरा थैला ('+count+')':'मेरा थैला';}};
  window.addEventListener('gramsetu:commercial-bag-changed',showCount);
  const main=N('main',null,{id:'app-main',class:'page-shell'}),intro=N('div',null,{class:'page-header'}),buyer=N('section',null,{class:'panel'}),other=N('section',null,{class:'gs-grid'}),footer=N('footer','© GramSetu · निजी जानकारी केवल अपने खाते में।',{class:'site-footer'});
- main.append(intro,buyer,other);root.append(main,footer,nav('mobile-bottom-nav'));
+ main.append(intro,buyer,other);root.append(main,footer,nav('mobile-bottom-nav',audience));
  if(config.mode==='live'){footer.append(link('/help','व्यवसाय और शिकायत संपर्क'));void mountCityCommercialPublicEntity(footer);}
  let buyerMount=null,parts=[],current=null,epoch=0,disposed=false;
  function clearParts(){for(const p of parts)p?.dispose?.();parts=[];other.replaceChildren();}
  function panel(){const p=N('section',null,{class:'gs-card'});other.append(p);return p;}
  async function mountIntake(r,g){const q=await mountCityCommercialEvidenceIntake(r,panel());if(g===epoch&&!disposed)parts.push(q);else q?.dispose?.();}
  function title(t,desc){intro.replaceChildren(N('h1',t),N('p',desc));}
- function homeLinks(){const x=N('div',null,{class:'gs-grid','aria-label':'चार मुख्य रास्ते'});for(const [p,t] of [['/commercial-city','सामान खरीदें'],['/join','सामान बेचें'],['/gaon-saathi','गाँव साथी (अभी उपलब्ध नहीं)'],['/help','मदद']])x.append(link(p,t,'primary-button'));intro.append(x);}
+ function homeLinks(){const x=N('div',null,{class:'gs-grid','aria-label':'चार मुख्य रास्ते'});for(const [p,t] of (reviewOnly?[['/browse/village-origin','गाँव के उत्पाद देखें'],['/browse/local-food','खास स्वाद देखें'],['/browse/arts-crafts','कला और हैंडलूम देखें'],['/help','समीक्षा की जानकारी']]:[['/commercial-city','सामान खरीदें'],['/join','सामान बेचें'],['/gaon-saathi','गाँव साथी (अभी उपलब्ध नहीं)'],['/help','मदद']]))x.append(link(p,t,'primary-button'));intro.append(x);}
  const path=()=>'/'+location.hash.replace(/^#\/?/,'').split('?')[0];
  async function loginPanel(p,g){
   const live=N('p','खाता जाँच रहे हैं…',{role:'status','aria-live':'polite'});p.append(live);
@@ -78,11 +79,16 @@ export function startCityCommercialApp(root){
  function clearPrivate(){homeProofs.clear();if(buyerMount){buyerMount.dispose();buyerMount=null;}clearParts();buyer.replaceChildren();}
  async function render(){
   if(disposed)return;const g=++epoch,r=path();current=r;clearParts();for(const a of category.querySelectorAll('a')){if(a.getAttribute('href')==='#'+r)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
+  if(audience==='unavailable'){buyerMount?.dispose();buyerMount=null;buyer.replaceChildren();buyer.hidden=true;title('सेवा की स्थिति अभी सत्यापित नहीं हुई','उत्पाद, खाता या ऑर्डर की उपलब्धता की पुष्टि नहीं हुई। कनेक्शन जाँचें और फिर खोलें।');const retry=N('button','फिर से जाँचें',{type:'button',class:'gs-action'});retry.onclick=()=>location.reload();panel().append(retry);return;}
+  if(reviewOnly&&!['/','/commercial-city','/browse/village-origin','/browse/local-food','/browse/arts-crafts','/help'].includes(r)){
+   buyerMount?.dispose();buyerMount=null;buyer.replaceChildren();buyer.hidden=true;title('यह सुविधा अभी बंद है','इस नियंत्रित समीक्षा में केवल उत्पाद देख सकते हैं। खाता, ऑर्डर, पंजीकरण और भुगतान उपलब्ध नहीं हैं।');panel().append(link('/commercial-city','उत्पाद देखें'),link('/help','समीक्षा की जानकारी'));return;
+  }
+  if(reviewOnly&&r==='/help'){buyerMount?.dispose();buyerMount=null;buyer.replaceChildren();buyer.hidden=true;title('समीक्षा की जानकारी','यह काल्पनिक उज्जैन उत्पादों की केवल देखने वाली नियंत्रित समीक्षा है। वास्तविक बिक्री, साइन इन, ऑर्डर और भुगतान उपलब्ध नहीं हैं।');panel().append(link('/commercial-city','उत्पाद देखें'));return;}
   const bagRoute=cityCommercialBagEnabled(r);
   if(bagRoute){buyerMount?.hide?.();buyer.hidden=true;title('मेरा थैला','हर विक्रेता का स्पष्ट हिसाब, दाम और समय देखकर पुष्टि करें।');parts.push(mountCityCommercialBag(r,panel()));return;}
   const buy=cityCommercialBuyerEnabled(r);buyer.hidden=!buy;
   if(buy){
-   title(r.includes('/orders')?'मेरे ऑर्डर':'सेतु मार्केट',r.startsWith('/browse/')?'संग्रह चुनकर पिन कोड से उपलब्ध सामान देखें।':'सही कीमत, सत्यापित स्टॉक और स्पष्ट लेने का समय।');
+   title(r.includes('/orders')?'मेरे ऑर्डर':'सेतु मार्केट',reviewOnly?'पिन कोड से नियंत्रित समीक्षा के काल्पनिक उत्पाद देखें। खरीद अभी उपलब्ध नहीं।':r.startsWith('/browse/')?'संग्रह चुनकर पिन कोड से उपलब्ध सामान देखें।':'सही कीमत, सत्यापित स्टॉक और स्पष्ट लेने का समय।');
    if(r==='/')homeLinks();
    if(!buyerMount)buyerMount=mountCityCommercialBuyer(r,buyer);else buyerMount.navigate(r);
    if(r==='/workspace/customer/orders'&&config.serverCheckoutOnly){panel().append(N('p','इस नियंत्रित परीक्षण में बिना भुगतान का ऑर्डर और रद्दकरण ही उपलब्ध है। वास्तविक भुगतान, वापसी और डिलीवरी सुविधा अभी बंद हैं।'));}

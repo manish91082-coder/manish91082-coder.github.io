@@ -82,6 +82,21 @@ async function authPost(path,body={},allowAnonymous=false){
  if(path==='signin'&&(!exactObject(value,['signedIn'])||value.signedIn!==true)||path==='logout'&&(!exactObject(value,['signedOut'])||value.signedOut!==true))throw Error('COMMERCIAL_AUTH_UNAVAILABLE');
  return value;
 }
+// Audience is UX only, never authorization. The protected host's exact
+// session route distinguishes approved anonymous review from issued-account
+// access; URL/hash, query strings and local storage cannot select this mode.
+export async function detectCityReviewAudience(){
+ if(!serverMode())return 'normal';
+ if(!cityCommercialBuildEnabled())return 'unavailable';
+ const url=config.authUrl+'/session',abort=new AbortController(),timer=setTimeout(()=>abort.abort(),3500);try{
+  const r=await fetch(url,{method:'POST',credentials:'same-origin',redirect:'error',cache:'no-store',mode:'same-origin',headers:{'Content-Type':'application/json'},body:'{}',signal:abort.signal});
+  exactServerResponse(r,url);const v=await boundedServerJson(r,4096);
+  if(r.status===401&&!r.headers.has('www-authenticate')&&exactObject(v,['code'])&&v.code==='CONTROLLED_TEST_ACCOUNT_REQUIRED')return 'public';
+  if(r.status===401&&(exactObject(v,['error'])&&v.error==='authentication_required'||exactObject(v,['code'])&&v.code==='AUTH_REQUIRED'))return 'protected';
+  if(r.status===200&&exactObject(v,['userId','expiresAtMs'])&&UUID.test(v.userId||'')&&Number.isFinite(v.expiresAtMs)&&v.expiresAtMs>Date.now())return 'protected';
+ }catch{}finally{clearTimeout(timer);}
+ return 'unavailable'; // no login/checkout controls during unknown state
+}
 async function rawSession(){
  if(config.authMode==='same_origin'){
   const r=await authPost('session',{},true);

@@ -14,7 +14,7 @@ from gramsetu_city_p0_payment_statement_test import exercise_city_p0_payment_sta
 from gramsetu_city_p0_franchise_admission_test import exercise_city_p0_franchise_admission
 from gramsetu_city_p0_distributor_admission_test import exercise_city_p0_distributor_admission
 from gramsetu_city_commercial_private_evidence_intake_test import exercise_city_commercial_private_evidence_intake
-from gramsetu_city_commercial_membership_documents_test import exercise_city_commercial_membership_documents
+from gramsetu_city_commercial_membership_documents_test import exercise_city_commercial_membership_documents, exercise_city_commercial_membership_request_backfill
 from gramsetu_city_commercial_support_test import exercise_city_commercial_support
 from gramsetu_city_commercial_pickup_batch_test import exercise_city_commercial_pickup_batch
 from gramsetu_city_commercial_enrollment_test import exercise_city_commercial_enrollment
@@ -167,7 +167,10 @@ def replay_p0_checkout_schema(db):
     )
     for path in paths:
         try:
-            db.execute((DB_FILES / path).read_text(encoding="utf-8"))
+            migration_sql=(DB_FILES / path).read_text(encoding="utf-8")
+            if path.name == "0204_city_commercial_membership_request_binding.sql":
+                exercise_city_commercial_membership_request_backfill(db,migration_sql)
+            db.execute(migration_sql)
             if path.name == "0144_commercial_payment_bridge.sql":
                 db.execute((CHECKS / "0144_commercial_payment_bridge_contract.sql").read_text(encoding="utf-8"))
             if path.name == "0151_commercial_payment_runtime_boundary.sql":
