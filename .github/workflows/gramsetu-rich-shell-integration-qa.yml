@@ -452,7 +452,12 @@ jobs:
           rm -rf "$old_seller"
           support_photo="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-support-photo-24f-portable"
           (cd "$support_photo"; echo "beb36d4462918918c8907b341f21685bdb0359897bf3e203964ae3b9341f3e7c  SHA256SUMS-BROWSER" | sha256sum -c -; sha256sum -c SHA256SUMS-BROWSER)
-          cmp "$support_photo/fixed.mjs" gramsetu/marketplace/city-commercial-support.js
+          printf '%s  %s\n' 03a21d6fbb5335a46674de90118e582711dd4978b055b98c5ef0a098441409a7 "$support_photo/fixed.mjs" | sha256sum -c -
+          printf '%s  %s\n' c7f0b8126325458351066a80ee43de1c05f2bce046419a82793de5ca24041da4 gramsetu/marketplace/city-commercial-support.js | sha256sum -c -
+          node --test gramsetu/marketplace/e2e/city-commercial-support-voice.test.mjs
+          provider_boundary="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-bounded-provider-94e-portable"
+          (cd "$provider_boundary"; echo "3790291b75c7237b2fffea97691d1546d583e37ab8967b86d72d2fd505f3ea3b  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          GS_PROVIDER_EXACT_ROOT="$PWD/scripts/gramsetu-commercial-payment" node --test "$provider_boundary/bounded-razorpay-test-fetch.test.mjs"
           (cd "$support_photo"; GRAMSETU_PLAYWRIGHT_PATH="$GITHUB_WORKSPACE/gramsetu/marketplace/e2e/node_modules/playwright" node browser-review.mjs)
           busy_review="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-pickup-recovery-busy-495a-portable"
           (cd "$busy_review"; echo "6ba95815c56d4df5913c9a3ede9de0165fe85bc83f5153d64f123895673145bc  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)

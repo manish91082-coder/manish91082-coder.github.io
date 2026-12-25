@@ -24,6 +24,7 @@ SINGLE={
  '.github/workflows/gramsetu-actor-runtime-closed-review.yml','.github/workflows/gramsetu-rich-shell-integration-qa.yml','.github/workflows/gramsetu-home-cod-postgres17-contention.yml',
 }
 def included(n):
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-bounded-provider-94e-portable/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-q12-recovery-pg17/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-ad4e-portable/'):return True
  if any(n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/'+p+'/') for p in ('review-seller-draft-unknown-24f-portable','review-0233-current-native-24f-portable','review-0233-browser-native-current-anchor')):return True
