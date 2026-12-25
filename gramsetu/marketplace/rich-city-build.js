@@ -56,3 +56,6 @@ export const RICH_CITY_OPS_AI_UI_BUILD=null;
 
 // Separate independently reviewed TEST-only 0245 exact Ujjain legacy metadata. Default closed.
 export const RICH_CITY_LEGACY_METADATA_UI_BUILD=null;
+
+// Separate signed local-only simulation: never genuine provider checkout.
+export const RICH_CITY_LOCAL_TEST_PAYMENT_UI_BUILD=null;

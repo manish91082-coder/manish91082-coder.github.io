@@ -8,7 +8,7 @@ const allowed=new Set(["list_my_city_commercial_orders","open_my_city_commercial
 const paths=new Set(["/help","/workspace/customer/support","/workspace/support","/workspace/support/tickets","/workspace/operations/support"]);
 let cfg;
 export function configureCityCommercialSupport(options={}){
- cfg=options.enabled===true&&["test","live"].includes(options.mode)&&typeof options.getSession==="function"&&typeof options.callRpc==="function"?Object.freeze({...options}):undefined;
+ cfg=options.enabled===true&&["test","live"].includes(options.mode)&&(options.richAftercareRole!=="OPS_ASSIGN"||options.mode==="test")&&typeof options.getSession==="function"&&typeof options.callRpc==="function"?Object.freeze({...options}):undefined;
 }
 export const cityCommercialSupportEnabled=path=>Boolean(cfg)&&paths.has(path);
 function el(tag,text,attrs={}){const x=document.createElement(tag);if(text!==null)x.textContent=String(text);for(const [k,v] of Object.entries(attrs))x.setAttribute(k,v);return x;}
@@ -30,9 +30,9 @@ export function mountCityCommercialSupport(path,target){
   try{
    const id=await session();if(!active(v))return;if(id!==user){pending=null;user=id;}
    if(!id){notice("अपने अधिकृत खाते में साइन इन करें।");return;}
-   const rows=await rpc("list_my_city_commercial_support",{p_limit:30});
+   const rows=await rpc("list_my_city_commercial_support",{p_limit:c.richAftercareRole?20:30});
    if(!await same(v,id))return;if(!Array.isArray(rows)||rows.some(r=>!ID.test(r.ticket_id||"")||!Object.hasOwn(statuses,r.ticket_status)||!Object.hasOwn(categories,r.category)||!Number.isInteger(r.revision)))throw Error("SUPPORT_READ_INVALID");
-   const current=rows.filter(r=>r.mode===c.mode&&(!c.richAftercareRole||c.richAftercareRole==="OWNER"&&r.is_owner===true||c.richAftercareRole==="ASSIGNED"&&r.is_assigned_support===true));
+   const current=rows.filter(r=>r.mode===c.mode&&(!c.richAftercareRole||c.richAftercareRole==="OWNER"&&r.is_owner===true||c.richAftercareRole==="ASSIGNED"&&r.is_assigned_support===true||c.richAftercareRole==="OPS_ASSIGN"&&r.can_assign===true));
    const richBlockedPending=Boolean(pending?.submitted&&c.richAftercareRole);if(richBlockedPending)body.append(el("p","पिछले अनुरोध का परिणाम स्पष्ट नहीं। नया अनुरोध स्वतः नहीं भेजा जाएगा। नीचे केवल वर्तमान रिकॉर्ड हैं।"));
    if(pending?.submitted&&!c.richAftercareRole){body.append(el("p","पिछले अनुरोध का परिणाम पहले स्पष्ट करें। दोहरा अनुरोध न भेजें।"),btn("वही अनुरोध फिर भेजें",()=>void send(v,pending.name,pending.args,pending.signature)));notice("सर्वर की मौजूदा सूची पढ़ ली गई है।");
     // Even if request outcome is uncertain, the same exact idempotent request
@@ -60,7 +60,7 @@ export function mountCityCommercialSupport(path,target){
    for(const row of current){
     const card=el("article",null,{class:"gs-card","data-commercial-support-ticket":row.ticket_id});
     card.append(el("h3",categories[row.category]+" · "+statuses[row.ticket_status]),el("p",(c.richAftercareRole?"जाँचा शिकायत रिकॉर्ड":"टिकट "+row.ticket_id)+" · "+date(row.created_at)));
-    if(row.is_owner===true||row.is_assigned_support===true){
+    if(c.richAftercareRole!=="OPS_ASSIGN"&&(row.is_owner===true||row.is_assigned_support===true)){
      const detail=await rpc("read_my_city_commercial_support_case",{p_ticket_id:row.ticket_id});
      if(!await same(v,id))return;
      if(!detail||detail.ticket_id!==row.ticket_id||detail.revision!==row.revision||!Array.isArray(detail.history)||detail.history.some(e=>!Object.hasOwn(actions,e.action)||!Object.hasOwn(statuses,e.status)||typeof e.actor_role!=="string"||!Number.isInteger(e.revision)))throw Error("CASE_SCOPE_INVALID");
@@ -76,7 +76,7 @@ export function mountCityCommercialSupport(path,target){
       f.addEventListener("submit",ev=>{ev.preventDefault();if(!f.checkValidity()||busy)return;const args={p_ticket_id:row.ticket_id,p_expected_revision:row.revision,p_action:act,p_message:note?.value.trim()||null,p_assignee_id:null,p_confirmed:true};void send(v,"act_my_city_commercial_support",args,JSON.stringify(args));});card.append(f);
      }
     }
-    if(!c.richAftercareRole&&row.can_assign===true&&row.ticket_status==="OPEN"){
+    if((!c.richAftercareRole||c.richAftercareRole==="OPS_ASSIGN"&&c.richAftercareWrite===true&&!richBlockedPending)&&row.can_assign===true&&row.ticket_status==="OPEN"){
      const personnel=await rpc("list_city_commercial_support_assignees",{p_ticket_id:row.ticket_id});
      if(!await same(v,id))return;if(!Array.isArray(personnel)||personnel.some(p=>!ID.test(p.assignee_id||"")))throw Error("ASSIGNEE_INVALID");
      if(personnel.length){

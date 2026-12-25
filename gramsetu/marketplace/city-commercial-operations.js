@@ -13,7 +13,7 @@ const labels={
  PAYMENT_AND_SCOPE_VERIFIED:"भुगतान और मौजूदा माल की सर्वर जाँच पास",
  PAYMENT_OR_SCOPE_REVIEW_REQUIRED:"भुगतान या माल की पुष्टि बाकी — काम न करें",
 };
-const opsFor=(role,tab,config)=>config?.serverCheckoutOnly===true?(role==="seller"&&tab==="orders"?["ACCEPT"]:[]):
+const opsFor=(role,tab,config)=>config?.mode==="test"&&Array.isArray(config.reviewedTestOperations)?(role==="seller"&&tab==="orders"?["ACCEPT","PACK"].filter(x=>config.reviewedTestOperations.includes(x)):[]):config?.serverCheckoutOnly===true?(role==="seller"&&tab==="orders"?["ACCEPT"]:[]):
  role==="seller"&&tab==="orders"?["ACCEPT","PACK"]:(role==="franchise"&&tab==="operations")||(role==="partner"&&tab==="deliveries")?["HANDOVER"]:[];
 export function cityCommercialOperationsEnabled(role,tab,config){
  return config?.enabled===true&&["test","live"].includes(config.mode)&&typeof config.getSession==="function"&&
@@ -87,8 +87,9 @@ export function mountCityCommercialOperations(panel,role,tab,config){
   if(config.richAftercareReadOnly===true){card.append(text("p","यह केवल आवंटित स्थिति है। एकबारगी प्रमाण लेने या काम दर्ज करने की अलग मंज़ूरी अभी बाकी है।"));section.append(card);return;}
   const form=document.createElement("form");form.className="gs-review-form";
   const fieldset=document.createElement("fieldset");fieldset.append(text("legend",item.title));form.append(fieldset);
-  let input=null,retry=null;
-  if(op!=="ACCEPT"){
+  let input=null,retry=null;const serverPackEvidence=op==="PACK"&&config.mode==="test"&&config.reviewedTestOperations?.includes("PACK");
+  if(serverPackEvidence)fieldset.append(text("p","पैकिंग का प्रमाण अलग अधिकृत सर्वर समीक्षा से मिलेगा।"));
+  if(op!=="ACCEPT"&&!serverPackEvidence){
    const label=text("label",op==="PACK"?"भौतिक पैकिंग प्रमाण का 64 अक्षर वाला SHA-256":"ग्राहक का एक बार उपयोग वाला 64-अक्षर प्रमाण");
    input=document.createElement("input");input.name=op==="PACK"?"evidence":"proof";input.type=op==="PACK"?"text":"password";
    input.autocomplete="off";input.autocapitalize="none";input.spellcheck=false;input.required=true;input.maxLength=64;input.minLength=64;
@@ -106,7 +107,7 @@ export function mountCityCommercialOperations(panel,role,tab,config){
    if(!retry)retry={id:crypto.randomUUID(),...(op==="PACK"?{evidence:value}:{})};
    const args={p_order_id:row.order_id,p_confirmed:true};
    if(op==="HANDOVER"){args.p_handover_id=retry.id;args.p_raw_proof=value;input.value="";}
-   else {args.p_request_id=retry.id;if(op==="PACK")args.p_evidence_sha256=value;}
+   else {args.p_request_id=retry.id;if(op==="PACK"&&!serverPackEvidence)args.p_evidence_sha256=value;}
    busy=true;refresh.disabled=true;fieldset.disabled=true;
    try{
     await verifyActor(actor);if(!active(g))return;

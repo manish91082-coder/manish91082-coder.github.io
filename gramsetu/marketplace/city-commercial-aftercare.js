@@ -95,7 +95,8 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
    }
    if(!frozenBuyer&&!row.can_request_general&&!row.can_request_wrong_damaged){card.append(text("p","नया अनुरोध अभी सर्वर से उपलब्ध नहीं। समस्या हो तो मदद लें।"));rows.append(card);return;}
   }
-  if(config.richAftercareReadOnly===true||(config.richAftercareUi===true&&op!=="BUYER")){card.append(text("p","यह केवल अधिकृत वापसी की स्थिति है। नया भौतिक प्रमाण या वित्त मंज़ूरी यहाँ उपलब्ध नहीं।"));rows.append(card);return;}
+  const serverStaffEvidence=config.mode==="test"&&config.richAftercareUi===true&&config.reviewedTestStaffEvidence===true&&op!=="BUYER";
+  if(config.richAftercareReadOnly===true||(config.richAftercareUi===true&&op!=="BUYER"&&!serverStaffEvidence)){card.append(text("p","यह केवल अधिकृत वापसी की स्थिति है। नया भौतिक प्रमाण या वित्त मंज़ूरी यहाँ उपलब्ध नहीं।"));rows.append(card);return;}
   const form=document.createElement("form");form.className="gs-review-form";const fs=document.createElement("fieldset");form.append(fs);
   fs.append(text("legend",op==="BUYER"?"वापसी का अनुरोध":op==="REVIEW"?"वापसी स्वीकार करने से पहले जाँच":"वास्तविक वापस मिला सामान"));
   const qty=input("quantity","number");qty.min="1";qty.max=String(op==="BUYER"?(frozenBuyer?frozenBuyer.p_quantity:row.remaining_quantity):100);qty.step="1";qty.inputMode="numeric";
@@ -108,8 +109,7 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
    reason=select("reason",options);fs.append(field("वापसी का कारण",reason));
    note=document.createElement("textarea");note.name="note";note.maxLength=240;note.rows=2;fs.append(field("अतिरिक्त जानकारी (चाहें तो)",note),text("p","फोटो या निजी नंबर देना आवश्यक नहीं है।"));
   }else{
-   evidence=input("evidence");evidence.maxLength=64;evidence.minLength=64;evidence.pattern="[0-9a-f]{64}";evidence.spellcheck=false;evidence.autocapitalize="none";
-   fs.append(field("जाँच प्रमाण का 64-अक्षर SHA-256",evidence));
+   if(serverStaffEvidence){fs.append(text("p","जाँच प्रमाण स्वतंत्र अधिकृत सर्वर समीक्षा से मिलेगा।"));}else{evidence=input("evidence");evidence.maxLength=64;evidence.minLength=64;evidence.pattern="[0-9a-f]{64}";evidence.spellcheck=false;evidence.autocapitalize="none";fs.append(field("जाँच प्रमाण का 64-अक्षर SHA-256",evidence));}
    if(op==="RECEIVE"){
     condition=select("condition",conditions);fs.append(field("वापस मिले सामान की हालत",condition),text("p","गिनती अलग हो तो सामान बिक्री में न रखें। अलग जाँच के लिए सहायता लें। इस काम से स्टॉक बिक्री योग्य या पैसा वापस नहीं होता।"));
    }
@@ -138,8 +138,8 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
    if(!retry)retry=crypto.randomUUID();
    let method,args,expected;
    if(op==="BUYER"){method="request_my_city_commercial_return";args=frozenBuyer??{p_order_id:row.order_id,p_return_id:retry,p_quantity:n,p_reason_code:reason.value,p_note:note.value.trim()||null,p_confirmed:true};expected=args.p_return_id;}
-   else if(op==="REVIEW"){method="approve_city_commercial_return";expected=row.return_id;args={p_order_id:row.order_id,p_return_id:row.return_id,p_request_id:retry,p_quantity:n,p_evidence_sha256:evidence.value.trim(),p_confirmed:true};}
-   else {method="receive_city_commercial_return";expected=row.return_id;args={p_order_id:row.order_id,p_return_id:row.return_id,p_request_id:retry,p_quantity:n,p_condition:condition.value,p_evidence_sha256:evidence.value.trim(),p_confirmed:true};}
+   else if(op==="REVIEW"){method="approve_city_commercial_return";expected=row.return_id;args={p_order_id:row.order_id,p_return_id:row.return_id,p_request_id:retry,p_quantity:n,...(serverStaffEvidence?{}:{p_evidence_sha256:evidence.value.trim()}),p_confirmed:true};}
+   else {method="receive_city_commercial_return";expected=row.return_id;args={p_order_id:row.order_id,p_return_id:row.return_id,p_request_id:retry,p_quantity:n,p_condition:condition.value,...(serverStaffEvidence?{}:{p_evidence_sha256:evidence.value.trim()}),p_confirmed:true};}
    busy=true;refresh.disabled=true;fs.disabled=true;
    try{
     await verify(who);if(!active(g))return;
