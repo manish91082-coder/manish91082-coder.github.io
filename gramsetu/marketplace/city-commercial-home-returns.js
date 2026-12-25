@@ -42,7 +42,7 @@ export function mountCityCommercialHomeReturns(panel,role,tab,config){
  function fail(){grid.replaceChildren();status.textContent='वापसी रिकॉर्ड सत्यापित नहीं हुआ। अनुमति और कनेक्शन फिर जाँचें।';}
  async function rpc(name,args,actor,g){await verify(actor);if(!active(g))throw Error('scope');const result=await config.callRpc(name,args);await verify(actor);if(!active(g))throw Error('scope');return result;}
  async function load(expected=null,result=null){if(busy||disposed)return;busy=true;refresh.disabled=true;const g=++generation;grid.replaceChildren();status.textContent='सर्वर के रिकॉर्ड खुल रहे हैं…';try{
- const actor=await verify(expected),q=await rpc('list_my_city_commercial_home_return_work',{p_role:r,p_limit:20},actor,g);if(!validHomeReturnQueue(q,r,actor))throw Error('queue');
+ const actor=await verify(expected),q=await rpc('list_my_city_commercial_home_return_work',{p_role:r,p_limit:20},actor,g);if(!validHomeReturnQueue(q,r,actor)||config.richHomeReadOnly&&q.rows.some(v=>v.action!=='NONE'||v.packet!==null))throw Error('queue');
  if(result){const row=q.rows.find(x=>same(x.orderId,result.orderId));if(!row||!same(row.returnId,result.returnId)||result.packetId&&row.action==='APPLY_PACKET'&&same(row.packet?.packetId,result.packetId))throw Error('stale');}
  if(!q.rows.length)grid.append(N('p','अभी कोई अधिकृत वापसी रिकॉर्ड नहीं।'));
  for(const row of q.rows)render(row,actor,g);

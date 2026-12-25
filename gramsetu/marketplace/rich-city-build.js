@@ -68,3 +68,13 @@ export const RICH_CITY_SLOT_REPLACEMENT_UI_BUILD=null;
 
 // Independent signed local TEST-only catalogue actions; default closed.
 export const RICH_CITY_CATALOGUE_ACTION_UI_BUILD=null;
+
+// Separately reviewed local synthetic settlement UI; default closed.
+export const RICH_CITY_FINANCE_SETTLEMENT_UI_BUILD=null;
+
+// Separate signed TEST read-only HOME scope; no hosted approval by default.
+export const RICH_CITY_HOME_READ_UI_BUILD=null;
+
+// Independent exact local TEST E08 cash and read-only successor reviews, default closed.
+export const RICH_CITY_CENTER_CASH_UI_BUILD=null;
+export const RICH_CITY_CENTER_CASH_RECOVERY_UI_BUILD=null;

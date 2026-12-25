@@ -1,0 +1,20 @@
+{
+  "version": "GS_RICH_PRIVATE_VISUAL_SUPPLEMENT_V5",
+  "assets": [
+    {
+      "path": "city-sample-images/clay-decor.webp",
+      "sha256": "561f1029331781abcdc2a22cbc646d4c31e73f1b3c762408d74b84e126e8f474",
+      "classification": "AI_GENERATED_TEST_SAMPLE_NOT_ACTUAL_PRODUCT"
+    },
+    {
+      "path": "city-sample-images/village-tote.webp",
+      "sha256": "efb78a053accb0fdb5498b3dc9e7ed5273e646927a28e638a56523a7b65a41fb",
+      "classification": "AI_GENERATED_TEST_SAMPLE_NOT_ACTUAL_PRODUCT"
+    },
+    {
+      "path": "city-sample-images/woven-pack.webp",
+      "sha256": "5d4a6119123434b3188def34fa0cb137c4fb2bbaeac8f4a27dd0619302f55361",
+      "classification": "AI_GENERATED_TEST_SAMPLE_NOT_ACTUAL_PRODUCT"
+    }
+  ]
+}

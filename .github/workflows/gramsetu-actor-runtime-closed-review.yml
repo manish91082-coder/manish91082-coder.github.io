@@ -12,6 +12,11 @@ on:
       - 'scripts/prepare_gramsetu_historical_review_904.sh'
       - 'scripts/verify_gramsetu_reviewed_v4_source.sh'
       - 'scripts/reviewed-gramsetu-v4-source.inventory'
+      - 'scripts/reviewed-gramsetu-v5-source.inventory'
+      - 'scripts/verify_gramsetu_reviewed_v5_source.py'
+      - 'scripts/*gramsetu*closed_v5.py'
+      - 'scripts/rich-city-*-allowlist-v5.json'
+      - '.github/workflows/gramsetu-rich-shell-integration-qa.yml'
       - '.github/workflows/gramsetu-v4-private-review.yml'
   workflow_dispatch:
 
@@ -1170,6 +1175,7 @@ jobs:
         run: |
           python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert len(r)==25 and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
   native-browser-current-enrollment-cc394-q90:
+    # Historical V4 reference; immutable b6ff runtime, not current V5.
     # Immutable historical cc394 runtime, trigger-equivalence checked separately.
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1178,11 +1184,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: b6ff1a2dc4571bf4a6f9ccf9141a5b27b6290c94
           persist-credentials: false
       - name: Verify trigger reviewed runtime and locked dependency provenance before install
         env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EXPECTED_SHA: b6ff1a2dc4571bf4a6f9ccf9141a5b27b6290c94
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
@@ -1210,12 +1216,13 @@ jobs:
           "$RUNNER_TEMP/gs-cc394-python/bin/python" -m pip install --disable-pip-version-check 'playwright==1.62.0'
       - name: Independently replay immutable cc394 local TEST proof
         env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EXPECTED_SHA: b6ff1a2dc4571bf4a6f9ccf9141a5b27b6290c94
           GS_TEST_CHROMIUM: ${{ runner.temp }}/gs-cc394-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell
         run: |
           export PATH="$RUNNER_TEMP/gs-cc394-python/bin:$PATH"
           bash scripts/gramsetu-commercial-payment/actor-runtime-review/review-cc394-ci-bundle/run-cc394-review.sh
   reviewed-cc394-independent-lanes:
+    # Historical V4 reference; immutable b6ff runtime, not current V5.
     name: Immutable cc394 ${{ matrix.lane }} local synthetic proof
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -1224,11 +1231,11 @@ jobs:
       matrix:
         lane: [catalogue, complaint-photo, incident-logical-replay]
     env:
-      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      EXPECTED_SHA: b6ff1a2dc4571bf4a6f9ccf9141a5b27b6290c94
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: b6ff1a2dc4571bf4a6f9ccf9141a5b27b6290c94
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -1290,20 +1297,21 @@ jobs:
             exit 2
           fi
   protected-broker-and-absolute-deadline:
+    # Historical V4 reference; immutable b6ff runtime, not current V5.
     name: Private broker and historical 904 deadline review (local only)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: b6ff1a2dc4571bf4a6f9ccf9141a5b27b6290c94
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - name: Validate trigger and exact standalone broker
         env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EXPECTED_SHA: b6ff1a2dc4571bf4a6f9ccf9141a5b27b6290c94
         run: |
           set -euo pipefail
           bash scripts/verify_gramsetu_reviewed_v4_source.sh "$PWD" "$EXPECTED_SHA"
@@ -1313,7 +1321,7 @@ jobs:
           node --test test.mjs
       - name: Prepare historical 904 mirror
         env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EXPECTED_SHA: b6ff1a2dc4571bf4a6f9ccf9141a5b27b6290c94
         run: bash scripts/prepare_gramsetu_historical_review_904.sh
       - name: Rebuild protected historical archive and test absolute deadline
         run: |
@@ -1337,20 +1345,21 @@ jobs:
             git -C "$GITHUB_WORKSPACE" worktree remove --force "$GS_HIST904_ROOT"
           fi
   protected-current-c27-broker-v2:
+    # Historical V4 reference; immutable b6ff runtime, not current V5.
     name: Immutable c27 protected local ingress and broker hardening review
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: b6ff1a2dc4571bf4a6f9ccf9141a5b27b6290c94
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - name: Verify current trigger and replay exact immutable c27 protected proof
         env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EXPECTED_SHA: b6ff1a2dc4571bf4a6f9ccf9141a5b27b6290c94
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
@@ -1371,13 +1380,14 @@ jobs:
         run: |
           python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert set(r)=={"native-browser-current-enrollment-cc394-q90","reviewed-cc394-independent-lanes","protected-broker-and-absolute-deadline","protected-current-c27-broker-v2"} and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
   current-c27-e08-portable:
+    # Historical V4 reference; immutable b6ff runtime, not current V5.
     name: Immutable c27 cash choice UNKNOWN and committed recovery local TEST
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: b6ff1a2dc4571bf4a6f9ccf9141a5b27b6290c94
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -1387,7 +1397,7 @@ jobs:
           python-version: '3.12'
       - name: Verify exact trigger, frozen source and dependency manifests
         env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EXPECTED_SHA: b6ff1a2dc4571bf4a6f9ccf9141a5b27b6290c94
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
@@ -1424,13 +1434,14 @@ jobs:
           cd scripts/gramsetu-commercial-payment/actor-runtime-review/review-e08-c27-portable
           python3 run.py --repo "$R" --lane both
   current-c27-finance-portable:
+    # Historical V4 reference; immutable b6ff runtime, not current V5.
     name: Immutable c27 Finance V3 browser and V4 committed local recovery
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: b6ff1a2dc4571bf4a6f9ccf9141a5b27b6290c94
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -1440,7 +1451,7 @@ jobs:
           python-version: '3.12'
       - name: Verify exact trigger, frozen package and source identities
         env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EXPECTED_SHA: b6ff1a2dc4571bf4a6f9ccf9141a5b27b6290c94
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
@@ -1473,13 +1484,14 @@ jobs:
           cd scripts/gramsetu-commercial-payment/actor-runtime-review/review-finance-c27-portable
           python3 -u run.py --repo "$R" --lane all
   current-c27-q90-q12-committed:
+    # Historical V4 reference; immutable b6ff runtime, not current V5.
     name: Immutable c27 same order pickup and committed complaint photo local TEST
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: b6ff1a2dc4571bf4a6f9ccf9141a5b27b6290c94
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -1489,7 +1501,7 @@ jobs:
           python-version: '3.12'
       - name: Verify trigger and exact frozen source package
         env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EXPECTED_SHA: b6ff1a2dc4571bf4a6f9ccf9141a5b27b6290c94
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
@@ -1534,3 +1546,29 @@ jobs:
           RESULTS: ${{ toJSON(needs) }}
         run: |
           python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert set(r)=={"current-c27-e08-portable","current-c27-finance-portable","current-c27-q90-q12-committed"} and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
+
+  current-v5-source-identity:
+    name: Current V5 exact trigger source identity (not signed runtime)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Require independently reviewed committed V5 inventory
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 scripts/verify_gramsetu_reviewed_v5_source.py --repo . --sha "$EXPECTED_SHA"
+  v5-retained-review-and-source-identity:
+    name: Current V5 source identity and retained historical/native reviews
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    if: ${{ always() }}
+    needs: [closed-local-review, v4-private-local-review, current-c27-transaction-recovery-review, current-v5-source-identity]
+    steps:
+      - name: Require all retained reviews and current source identity (browser gate separate)
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert set(r)=={"closed-local-review","v4-private-local-review","current-c27-transaction-recovery-review","current-v5-source-identity"} and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'

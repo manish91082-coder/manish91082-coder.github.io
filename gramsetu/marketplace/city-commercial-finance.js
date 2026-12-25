@@ -56,16 +56,17 @@ function details(row){
 export function mountCityCommercialFinance(panel,role,tab,config){
  panel.replaceChildren();
  if(!cityCommercialFinanceEnabled(role,tab,config))return {dispose(){panel.replaceChildren();}};
- let generation=0,busy=false,disposed=false;
+ let generation=0,busy=false,disposed=false,unknown=false;
  const refresh=text("button","लेखा काम फिर देखें");refresh.type="button";refresh.className="gs-action";
  const status=text("p","");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
  const grid=document.createElement("div");grid.className="gs-grid";
- panel.append(text("h3","वित्त और लेखा मिलान"),text("p",config.mode==="test"?"सुरक्षित परीक्षण। कोई वास्तविक बैंक जमा या पैसा जारी नहीं।":"सिर्फ़ आपके लिए पहले अलग निजी समीक्षा में मंज़ूर प्रमाण। इस स्क्रीन से विक्रेता या किसी बैंक खाते में पैसा नहीं भेजा जाता।"),refresh,status,grid);
+ panel.append(text("h3","वित्त और लेखा मिलान"),...(config.readbackOnly===true?[text("p","नया सुरक्षित सत्र · केवल वर्तमान लेखा रिकॉर्ड देखें। कोई कार्रवाई दोबारा न भेजें।")]:[]),text("p",config.mode==="test"?"सुरक्षित परीक्षण। कोई वास्तविक बैंक जमा या पैसा जारी नहीं।":"सिर्फ़ आपके लिए पहले अलग निजी समीक्षा में मंज़ूर प्रमाण। इस स्क्रीन से विक्रेता या किसी बैंक खाते में पैसा नहीं भेजा जाता।"),refresh,status,grid);
  const active=g=>!disposed&&panel.isConnected&&generation===g;
  const check=async expected=>{const actor=actorOf(await config.getSession(true));if(!actor||expected&&actor!==expected)throw Error("scope");return actor;};
+ function unknownResult(){unknown=true;grid.replaceChildren();refresh.disabled=true;status.textContent="नतीजा अज्ञात — लेखा दर्ज हो चुका हो सकता है। दोबारा न भेजें। नए अधिकृत सत्र में केवल वर्तमान रिकॉर्ड जाँचें।";}
  function fail(){grid.replaceChildren();status.textContent="लेखा रिकॉर्ड नहीं खुला। अनुमति और कनेक्शन जाँचें।";}
  async function load(expected=null,expectedResult=null){
-  if(busy||disposed)return;
+  if(busy||disposed||unknown)return;
   busy=true;refresh.disabled=true;const g=++generation;grid.replaceChildren();status.textContent="सर्वर से लेखा कार्य खुल रहा है…";
   try{
    const actor=await check(expected);
@@ -76,31 +77,31 @@ export function mountCityCommercialFinance(panel,role,tab,config){
    if(!data.rows.length)grid.append(text("p","अभी कोई निजी समीक्षा का मंज़ूर रिकॉर्ड नहीं। कोई बैंक जानकारी या मनमाना प्रमाण यहाँ दर्ज न करें।"));
    for(const row of data.rows)render(row,actor,g);
    status.textContent=expectedResult?"सर्वर ने नया लेखा रिकॉर्ड मिलाया। पैसा जारी नहीं हुआ।":"सर्वर के वर्तमान वित्त रिकॉर्ड दिख रहे हैं।";
-  }catch{if(active(g))fail();}
-  finally{busy=false;if(!disposed)refresh.disabled=false;}
+  }catch{if(active(g)){if(expectedResult)unknownResult();else fail();}}
+  finally{busy=false;if(!disposed)refresh.disabled=unknown;}
  }
  function render(row,actor,g){
   const card=document.createElement("article");card.className="gs-card";card.dataset.settlementPacket=row.packetId;
-  card.append(text("h4",STATES[row.state]),details(row),text("p","बैंक/विक्रेता को भुगतान: इस प्रणाली ने जारी नहीं किया।"));
+  card.append(text("h4",STATES[row.state]),...(config.reviewedOrderId?[text("p","समीक्षित ऑर्डर: "+config.reviewedOrderId)]:[]),details(row),text("p","बैंक/विक्रेता को भुगतान: इस प्रणाली ने जारी नहीं किया।"));
   const operation=row.state==="READY_FOR_FINANCE"?"prepare":row.state==="READY_FOR_OPS"?"confirm":null;
-  if(operation){
+  if(operation&&config.readbackOnly!==true){
    const fieldset=document.createElement("fieldset"),form=document.createElement("form"),label=text("label",""),checkbox=document.createElement("input");
    checkbox.type="checkbox";checkbox.required=true;label.append(checkbox,document.createTextNode(operation==="prepare"?" मैंने अलग निजी स्रोत में प्रदाता विवरण, बैंक जमा और ऑर्डर का मिलान पढ़ा है। केवल लेखा समीक्षा दर्ज करें।":" मैंने स्वतंत्र निजी समीक्षा में पूरा विवरण और राशि दोबारा मिलाई है। केवल लेखा मिलान की पुष्टि करें।"));
    fieldset.append(text("legend",operation==="prepare"?"वित्त समीक्षा":"स्वतंत्र संचालन समीक्षा"),label);
    const submit=text("button",operation==="prepare"?"लेखा समीक्षा दर्ज करें":"स्वतंत्र लेखा पुष्टि करें");submit.type="submit";submit.className="gs-action";
    const local=text("p","");local.setAttribute("role","status");fieldset.append(submit,local);form.append(fieldset);card.append(form);
    form.addEventListener("submit",async e=>{
-    e.preventDefault();if(busy||!active(g)||!checkbox.checked)return;
-    busy=true;refresh.disabled=true;fieldset.disabled=true;
+    e.preventDefault();if(busy||unknown||!active(g)||!checkbox.checked)return;
+    busy=true;refresh.disabled=true;fieldset.disabled=true;let completed=false;
     try{
      await check(actor);if(!active(g))return;
      const rpc=operation==="prepare"?"prepare_my_city_commercial_settlement_packet":"confirm_my_city_commercial_settlement_packet";
-     const result=await config.callRpc(rpc,{p_packet_id:row.packetId,p_mode:config.mode,p_confirmed:true});
+     const result=await config.callRpc(rpc,{p_packet_id:row.packetId,p_mode:config.mode,p_confirmed:true});completed=true;
      await check(actor);if(!active(g))return;
      if(typeof result!=="string"||!UUID.test(result)||(operation==="confirm"&&result!==row.batchId))throw Error("invalid");
      busy=false;refresh.disabled=false;await load(actor,{packetId:row.packetId,batchId:result,operation});
-    }catch{if(active(g)){try{await check(actor);}catch{fail();return;}checkbox.checked=false;local.textContent="सर्वर पुष्टि नहीं मिली। खाते की स्थिति नए सिरे से जाँचें। पैसा न भेजें।";}}
-    finally{busy=false;if(!disposed)refresh.disabled=false;fieldset.disabled=false;}
+    }catch(error){if(active(g)){if(completed||error?.code==="GS_SETTLEMENT_OUTCOME_UNKNOWN"){unknownResult();return;}try{await check(actor);}catch{fail();return;}checkbox.checked=false;local.textContent="सर्वर पुष्टि नहीं मिली। खाते की स्थिति नए सिरे से जाँचें। पैसा न भेजें।";}}
+    finally{busy=false;if(!disposed)refresh.disabled=unknown;fieldset.disabled=unknown;}
    });
   }
   grid.append(card);
