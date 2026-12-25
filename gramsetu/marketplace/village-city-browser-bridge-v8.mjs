@@ -42,7 +42,7 @@ export async function createVillageCityBrowserBridge({config,origin=globalThis.l
  for(const role of ['owner','finance'])assert(m.routes.refundStatus.includes(role+'-list')===m.routes.refundStatus.includes(role+'-read'));
  assert(m.routes.auth.includes('session')&&!m.routes.private.some(n=>m.routes.operations.includes(n)));for(const [id,a] of Object.entries(m.offerArtifacts))assert(UUID.test(id)&&exact(a,['revision','sha256'])&&Number.isSafeInteger(a.revision)&&a.revision>0&&SHA.test(a.sha256));
  const enabled=Object.fromEntries(Object.entries(m.routes).map(([k,v])=>[k,new Set(v)]));const tokenSet=new WeakSet();let actor=null,epoch=0,seq=0,applied=0,authBusy=false,audience='unavailable',freshQueue=Promise.resolve();
- function invalidate(next=null){actor=next;epoch++;try{onIdentityChange(Object.freeze({actor,epoch}));}catch{}return epoch;}
+ function invalidate(next=null,reason){actor=next;epoch++;try{onIdentityChange(Object.freeze(reason?{actor,epoch,reason}:{actor,epoch}));}catch{}return epoch;}
  function enabledRoute(lane,name){return Object.hasOwn(enabled,lane)&&enabled[lane].has(name);}
  async function fetchRoute(path,text,{guest=false,who=null,timeout=12000,method='POST'}={}){
   const url=origin+path,signal=AbortSignal.timeout(timeout);const response=await fetchImpl(url,{method,credentials:guest?'omit':'same-origin',redirect:'error',cache:'no-store',mode:'same-origin',signal,headers:{...(method==='POST'?{'Content-Type':'application/json'}:{}),...(who?{'X-GramSetu-Expected-Actor':who}:{})},...(method==='POST'?{body:text}:{})});assert(response&&!response.redirected&&response.url===url,'GS_RESPONSE_INVALID');return response;
@@ -70,7 +70,7 @@ export async function createVillageCityBrowserBridge({config,origin=globalThis.l
  async function callRpc(name,args={},token){
   assert(name!=='list_my_reviewed_packet_actions'&&!blocked.has(name),'GS_ROUTE_CLOSED');const guest=enabledRoute('guest',name),operational=enabledRoute('operations',name),aftercare=enabledRoute('aftercare',name);assert(guest||operational||aftercare||enabledRoute('private',name),'GS_ROUTE_CLOSED');const text=argBody(name,args,operational,aftercare);
   if(!guest)await confirmAction(token);const r=await fetchRoute(aftercare?'/api/gramsetu/aftercare/private/'+name:operational?'/api/gramsetu/ops/private/'+name:'/api/gramsetu/rpc/'+(guest?'guest/':'private/')+name,text,{guest,who:guest?null:token.actor});
-  if(!r.ok){if(!guest&&(r.status===401||r.status===403)){invalidate();audience='unavailable';}throw Error(r.status===503?'GS_READBACK_REQUIRED':'GS_REQUEST_DENIED');}
+  if(!r.ok){if(!guest&&(r.status===401||r.status===403)){invalidate(null,'private_request_denied');audience='unavailable';}throw Error(r.status===503?'GS_READBACK_REQUIRED':'GS_REQUEST_DENIED');}
   const v=await readJson(r,98304);assert(exact(v,['value']),'GS_RESPONSE_INVALID');if(!guest)await confirmAction(token);return v.value;
  }
  async function listApprovedStockPackets(args,t){

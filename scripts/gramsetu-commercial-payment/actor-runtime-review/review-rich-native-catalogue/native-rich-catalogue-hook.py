@@ -11,7 +11,7 @@ from review_bridge import DB
 from review_local_errors import DBError
 here=pathlib.Path(__file__).parent
 web=root/'gramsetu/marketplace'
-source_pins={'rich-city-shell.js':'eeb8757be655af18368bb9d2c5bbfe589219aea862e271c67a8d5d0ec866fb27','rich-city-index.html':'c36e9fe77a6d418f962da2f87e1bdaef96c4eb03ca632c98ab537553b93ce9ba','city-commercial-buyer.js':'ca76e03df8c4f76da47098cc20b34d5f4915faff0255ed2fd0f0dd222a2dbdec','city-commercial-collection-discovery.mjs':'46326af463fa45f8eee5f085d0a758eac5a877015f63d20aacbe6b7f3e387fb9','collection-page-client.mjs':'a810d78577764acebce307702cf678a4736050fb162675ca255f2427ab605e06','collection-page-contract.mjs':'e807641ab8f90210f4ed27ca399ece7caa0f741f600af40df8af83eaa8a512c8','route-inventory.mjs':'6222d3c66611364d1bb4894946538b35693f0b17abd6be1b06f008968c2a6bee'}
+source_pins={'rich-city-shell.js':'8734ec94f64807be1443ec2afbca44947b5a63f7dcf91811122a6d574c228412','rich-city-index.html':'c36e9fe77a6d418f962da2f87e1bdaef96c4eb03ca632c98ab537553b93ce9ba','city-commercial-buyer.js':'ca76e03df8c4f76da47098cc20b34d5f4915faff0255ed2fd0f0dd222a2dbdec','city-commercial-collection-discovery.mjs':'46326af463fa45f8eee5f085d0a758eac5a877015f63d20aacbe6b7f3e387fb9','collection-page-client.mjs':'a810d78577764acebce307702cf678a4736050fb162675ca255f2427ab605e06','collection-page-contract.mjs':'e807641ab8f90210f4ed27ca399ece7caa0f741f600af40df8af83eaa8a512c8','route-inventory.mjs':'6222d3c66611364d1bb4894946538b35693f0b17abd6be1b06f008968c2a6bee'}
 for f,h in source_pins.items():assert hashlib.sha256((web/f).read_bytes()).hexdigest()==h,(f,'source drift')
 origin='https://protected.example.invalid'
 base=origin+'/gramsetu/marketplace/'

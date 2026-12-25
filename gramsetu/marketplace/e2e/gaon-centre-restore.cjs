@@ -1,6 +1,7 @@
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 const { expect } = require("@playwright/test");
+const { submitReceiptLookup } = require("./gaon-receipt-lookup.cjs");
 
 const base = new URL(process.env.GRAMSETU_BROWSER_FRONTEND);
 const gateway = new URL(process.env.GRAMSETU_BROWSER_POSTGREST);
@@ -32,7 +33,7 @@ async function main() {
   try {
     const context = await browser.newContext({serviceWorkers:"block",viewport:{width:1365,height:900}});
     const page = await context.newPage();
-    let move;
+    let move, lifecycleRequests=0;
     await page.route("**/*", async route => {
       const url = new URL(route.request().url());
       if (url.origin !== base.origin) return route.abort();
@@ -42,6 +43,7 @@ async function main() {
       const endpoint = action === "session" ? "read_my_gaon_saathi_workspace_roles" : action;
       assert.ok(endpoints.has(endpoint));
       const args = route.request().postDataJSON();
+      if (endpoint === "read_gaon_saathi_sandbox_lifecycle") lifecycleRequests++;
       if (args.p_order_id) assert.equal(args.p_order_id,
         endpoint === "read_gaon_saathi_sandbox_lifecycle" && move ? move.order : fixture.order);
       if (args.p_checkout_id) assert.equal(args.p_checkout_id,fixture.checkout);
@@ -70,12 +72,7 @@ async function main() {
     await page.goto(new URL(`${query}#/workspace/customer/orders`,base).href);
     if (fixture.phase === "received") {
       const openReceipt = async () => {
-        await panel.getByLabel("परीक्षण ऑर्डर कोड").fill(fixture.order);
-        const [response] = await Promise.all([
-          page.waitForResponse(value => value.url().endsWith("/read_gaon_saathi_sandbox_lifecycle"), {timeout:10000}),
-          panel.getByRole("button",{name:"स्थिति देखें"}).click()
-        ]);
-        expect(response.status()).toBe(200);
+        await submitReceiptLookup(page,panel,fixture.order,()=>lifecycleRequests);
         await expect(panel).toContainText("वापसी केंद्र पर दर्ज");
         const total = new Intl.NumberFormat("hi-IN",{style:"currency",currency:"INR"}).format(fixture.captured/100);
         await expect(panel.locator("dt",{hasText:"कुल रकम"}).locator("+ dd")).toHaveText(total);

@@ -7,6 +7,9 @@ on:
       - "gramsetu/marketplace/**"
       - "gramsetu/city-mvp-acceptance/**"
       - ".github/workflows/gramsetu-rich-shell-integration-qa.yml"
+      - "scripts/package_gramsetu_rich_city_closed.py"
+      - "scripts/rich-city-closed-source-allowlist.json"
+      - "scripts/test_gramsetu_rich_city_closed.py"
   workflow_dispatch:
 
 permissions:
@@ -45,6 +48,16 @@ jobs:
           sha256sum -c SHA256SUMS
           python3 test-verify-evidence.py
 
+      - name: Build and verify deterministic default-closed rich review archive
+        shell: bash
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_gramsetu_rich_city_closed.py
+          scratch=$(mktemp -d)
+          trap 'rm -rf "$scratch"' EXIT
+          python3 scripts/package_gramsetu_rich_city_closed.py --repo . --sha "$(git rev-parse HEAD)" --out "$scratch/review.zip"
+          python3 -m zipfile -e "$scratch/review.zip" "$scratch/extract"
+          GS_CLOSED_ARCHIVE_ROOT="$scratch/extract/gramsetu/marketplace" node gramsetu/marketplace/e2e/rich-city-closed-archive.cjs
+
       - name: Verify mock transport, rich-shell and account-change regressions
         shell: bash
         run: |
@@ -52,6 +65,7 @@ jobs:
           node --test gramsetu/marketplace/e2e/village-city-browser-bridge.test.mjs gramsetu/marketplace/e2e/rich-shell-binding.test.mjs
           node gramsetu/marketplace/e2e/rich-city-shell-bound-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-shell-two-tab-restore.cjs
+          node gramsetu/marketplace/e2e/gaon-receipt-reload-sync.cjs
           node gramsetu/marketplace/e2e/rich-city-shell-legacy-restore.cjs
           node --test gramsetu/marketplace/e2e/village-city-browser-bridge-v3-ops.test.mjs gramsetu/marketplace/e2e/operational-artifact-loader.test.mjs
           node gramsetu/marketplace/e2e/rich-city-ops-ui-restore.cjs

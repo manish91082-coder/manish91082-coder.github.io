@@ -5,7 +5,7 @@ import {createVillageCityBrowserBridge} from './village-city-browser-bridge-v8.m
 const deny=()=>{throw Error('GS_PRIVATE_VIEW_CLOSED');};
 export async function createRichShellBinding({config,origin,fetchImpl,clock,onClearPrivate,onAudienceChange=()=>{}}={}){
  if(typeof onClearPrivate!=='function')throw Error('GS_PRIVATE_DISPOSAL_REQUIRED');let generation=0,active=null;
- const bridge=await createVillageCityBrowserBridge({config,origin,fetchImpl,clock,onIdentityChange:()=>{generation++;active=null;onClearPrivate();}});
+ const bridge=await createVillageCityBrowserBridge({config,origin,fetchImpl,clock,onIdentityChange:event=>{generation++;active=null;onClearPrivate(event?.reason);}});
  function capabilityConfig(){const g=bridge.groupEnabled,guest=n=>bridge.enabledRoute('guest',n),controlled=bridge.serverCheckoutOnly;return Object.freeze({enabled:bridge.enabled,mode:bridge.mode,serverCheckoutOnly:controlled,
   publicMediaEnabled:!controlled&&guest('list_city_commercial_offer_media'),batchBagEnabled:!controlled&&g('batch'),supportEnabled:!controlled&&g('support'),membershipDocumentsEnabled:!controlled&&g('membership'),homeTestEnabled:!controlled&&g('homeTest'),homeAftercareTestEnabled:!controlled&&g('homeReturnTest'),centerCashTestEnabled:!controlled&&g('cashTest'),posTestReviewEnabled:!controlled&&g('posTest'),fiscalQaEnabled:!controlled&&g('fiscalQa'),customerReceiptsEnabled:!controlled&&g('receipt'),enrollmentReviewEnabled:!controlled&&g('enrollmentReview'),catalogueImportEnabled:!controlled&&g('catalogue'),opsHealthEnabled:!controlled&&g('opsHealth'),
   // Byte transfer/evidence/fiscal artifacts and actual provider checkout require
