@@ -1,0 +1,25 @@
+diff --git a/gramsetu/marketplace/experience.js b/gramsetu/marketplace/experience.js
+index 5d92dd7..34dc84c 100644
+--- a/gramsetu/marketplace/experience.js
++++ b/gramsetu/marketplace/experience.js
+@@ -3093,6 +3093,11 @@ function renderRoleDemo(role,sub,district,region,recs) {
+     var existingAssistedRequest = existing && existing.querySelector("[data-gs-assisted-request]");
+     var existingCollectiveQuotes = existing && existing.querySelector("[data-gaon-collective-quotes]");
+     var existingGaonLifecycleFixture = existing && existing.querySelector("[data-gs-gaon-lifecycle-fixture]");
++    // Hydration may replace the workspace host while the retained receipt form
++    // is being edited. Keep focus only for the same workspace and retained
++    // fixture. An account/session change removes that fixture before rendering.
++    var gaonLifecycleFocus = existing?.dataset.gsRole === role && existing.dataset.gsTab === sub
++      && existingGaonLifecycleFixture?.contains(document.activeElement) ? document.activeElement : null;
+     var existingPickupOperations = existing && existing.querySelector("[data-gs-pickup-operations]");
+     var existingCityPosReview = existing?.querySelector("[data-gs-city-pos-review]");
+     var cityPosReviewFocus = existing?.dataset.gsRole===role && existing.dataset.gsTab===sub
+@@ -3246,6 +3251,8 @@ function renderRoleDemo(role,sub,district,region,recs) {
+       focusedProducerField = "";
+     }
+     content.appendChild(host);
++    if (gaonLifecycleFocus?.isConnected && preserveGaonLifecycle && !gaonLifecycleFocus.disabled
++      && !gaonLifecycleFocus.closest("[hidden]")) gaonLifecycleFocus.focus({preventScroll:true});
+     if(cityPosReviewFocus?.isConnected&&preserveCityPosReview&&!cityPosReviewFocus.closest("[hidden]"))cityPosReviewFocus.focus({preventScroll:true});
+     if (cityInboundFocus?.isConnected && preserveCityInbound && !cityInboundFocus.closest("[hidden]")) cityInboundFocus.focus({preventScroll:true});
+     if (focusedProducerField) producerEditor.querySelector("#" + focusedProducerField)?.focus({preventScroll:true});

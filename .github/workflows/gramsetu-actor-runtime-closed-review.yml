@@ -1976,7 +1976,7 @@ jobs:
           node "$scratch/verify-native.mjs"
 
   current-v60-mixed-native-browser-review:
-    name: Current V6.0 buyer mixed quote and native reservation (controlled TEST)
+    name: Historical V6.0 52316ce buyer mixed quote and native reservation (controlled TEST)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -1997,10 +1997,12 @@ jobs:
           (cd scripts/gramsetu-commercial-payment/actor-runtime-review; npm ci --ignore-scripts --no-audit --no-fund)
           (cd gramsetu/marketplace/e2e; PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund; npx playwright install --with-deps chromium)
           python3 -m venv "$RUNNER_TEMP/gs-current-v60-python"
-          "$RUNNER_TEMP/gs-current-v60-python/bin/python" -m pip install --disable-pip-version-check 'playwright==1.62.0'
-      - name: Reissue exact source-bound mixed V3 and run actual browser/native fixture
+          "$RUNNER_TEMP/gs-current-v60-python/bin/python" -m pip install --disable-pip-version-check 'playwright==1.62.0' 'cryptography==50.0.0'
+          "$RUNNER_TEMP/gs-current-v60-python/bin/python" -c 'from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey; assert Ed25519PrivateKey.generate()'
+      - name: Preserve exact prior V6 source-bound mixed V3 browser/native evidence
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          HISTORICAL_V60: 52316ceeb4728a6bbed7cd4b4e81cc7561732c5d
         run: |
           set -euo pipefail
           A="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review"
@@ -2008,13 +2010,19 @@ jobs:
           (cd "$P"; echo "d649fb215c45a62c22466437d7ddcc18f7342e23ac67c6f4d5ea73a32b76beb1  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
           Q=$(mktemp -d)
           stage="$A/.gs-v60-mixed-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          old="$Q/old"
           test ! -e "$stage"
-          trap 'rm -rf -- "$Q" "$stage"' EXIT
+          cleanup_old(){ git -C "$GITHUB_WORKSPACE" worktree remove --force "$old" >/dev/null 2>&1 || true; rm -rf -- "$Q" "$stage"; }
+          trap cleanup_old EXIT
+          git cat-file -e "$HISTORICAL_V60^{commit}" || git fetch --no-tags --depth=1 origin "$HISTORICAL_V60"
+          test "$(git rev-parse "$HISTORICAL_V60^{tree}")" = "2ea2fa2cf17973fbb56bb3458dd8d46e95893b3a"
+          git worktree add --detach "$old" "$HISTORICAL_V60"
+          python3 "$old/scripts/verify_gramsetu_reviewed_v6_0_source.py" --repo "$old" --sha "$HISTORICAL_V60"
           mkdir "$Q/extract" "$Q/tmp"
-          python3 scripts/package_gramsetu_rich_city_closed_v6_0.py --repo . --sha "$EXPECTED_SHA" --out "$Q/review.zip"
+          python3 "$old/scripts/package_gramsetu_rich_city_closed_v6_0.py" --repo "$old" --sha "$HISTORICAL_V60" --out "$Q/review.zip"
           python3 -m zipfile -e "$Q/review.zip" "$Q/extract"
           export GS_CLOSED_ROOT="$Q/extract/gramsetu/marketplace"
-          python3 "$P/reissue-current.py" --repo . --source "$EXPECTED_SHA" --archive "$Q/review.zip" --archive-sha "$(sha256sum "$Q/review.zip" | cut -d' ' -f1)" --manifest-sha "$(sha256sum "$GS_CLOSED_ROOT/review-manifest.json" | cut -d' ' -f1)" --out "$stage"
+          python3 "$P/reissue-current.py" --repo "$old" --source "$HISTORICAL_V60" --archive "$Q/review.zip" --archive-sha "$(sha256sum "$Q/review.zip" | cut -d' ' -f1)" --manifest-sha "$(sha256sum "$GS_CLOSED_ROOT/review-manifest.json" | cut -d' ' -f1)" --out "$stage"
           cp "$stage/native-transport-review.py" "$stage/native-review.py"
           export PATH="$RUNNER_TEMP/gs-current-v60-python/bin:$PATH"
           export GS_CHROMIUM_EXECUTABLE="$(cd gramsetu/marketplace/e2e; node -e 'console.log(require("playwright").chromium.executablePath())')"
@@ -2046,3 +2054,59 @@ jobs:
           echo "85c437bf1a9dea16e22170996370884e2b03693b23ad09f786984c81fe5c2944  SHA256SUMS" | sha256sum -c -
           sha256sum -c SHA256SUMS
           node --test test.mjs
+      - name: Actual local POS typed issuer one-attempt and restart tests (TEST only)
+        run: |
+          set -euo pipefail
+          cd scripts/gramsetu-commercial-payment/actor-runtime-review/review-pos-durable-fence-v60-portable
+          echo "7004c511ef52e1fb50dafd5f2b6f585f7ec3692630a7cbb40ca52f66a5b4019a  SHA256SUMS" | sha256sum -c -
+          sha256sum -c SHA256SUMS
+          node --test test.mjs
+
+  current-v60-durable-mixed-native-browser-review:
+    name: Current V6.0 exact durable mixed browser and native safety (controlled TEST)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exact current V6 source and locked disposable dependencies
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_reviewed_v6_0_source.py --repo . --sha "$EXPECTED_SHA"
+          (cd scripts/gramsetu-commercial-payment/actor-runtime-review; npm ci --ignore-scripts --no-audit --no-fund)
+          (cd gramsetu/marketplace/e2e; PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund; npx playwright install --with-deps chromium)
+          python3 -m venv "$RUNNER_TEMP/gs-durable-v60-python"
+          "$RUNNER_TEMP/gs-durable-v60-python/bin/python" -m pip install --disable-pip-version-check 'playwright==1.62.0' 'cryptography==50.0.0'
+          "$RUNNER_TEMP/gs-durable-v60-python/bin/python" -c 'from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey; assert Ed25519PrivateKey.generate()'
+      - name: Actual exact current source-bound rich browser/SQLite/native restart protection
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          A="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review"
+          H="$A/review-mixed-v6-durable-reissue-portable"
+          F="$A/review-mixed-v6-durable-joined-portable"
+          (cd "$H"; echo "a1ed7be8fdb85185ef8b22bed39ed740a3c8011596bb85e2e16ba4f6496a5f2f  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$F"; echo "892c1b66ff4b9ff666ef0758ef721fca7f2e72468660df2e9b9285f1031d88d5  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          Q=$(mktemp -d)
+          stage="$A/.gs-v60-durable-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          test ! -e "$stage"
+          trap 'rm -rf -- "$Q" "$stage"' EXIT
+          mkdir "$Q/tmp"
+          python3 scripts/package_gramsetu_rich_city_closed_v6_0.py --repo . --sha "$EXPECTED_SHA" --out "$Q/review.zip"
+          manifest_sha=$(python3 -c 'import sys,hashlib,zipfile; z=zipfile.ZipFile(sys.argv[1]); print(hashlib.sha256(z.read("gramsetu/marketplace/review-manifest.json")).hexdigest())' "$Q/review.zip")
+          python3 "$H/reissue-durable.py" --package "$F" --repo . --source "$EXPECTED_SHA" --tree "$(git rev-parse "$EXPECTED_SHA^{tree}")" --archive "$Q/review.zip" --archive-sha "$(sha256sum "$Q/review.zip" | cut -d' ' -f1)" --manifest-sha "$manifest_sha" --out "$stage" --extract "$Q/marketplace"
+          export PATH="$RUNNER_TEMP/gs-durable-v60-python/bin:$PATH"
+          export GS_CHROMIUM_EXECUTABLE="$(cd gramsetu/marketplace/e2e; node -e 'console.log(require("playwright").chromium.executablePath())')"
+          test -x "$GS_CHROMIUM_EXECUTABLE"
+          export TMPDIR="$Q/tmp" GS_CLOSED_ROOT="$Q/marketplace"
+          node "$stage/verify-native.mjs"
+          # This proves disposable native and controlled browser restart safety, not hosted authorization.
