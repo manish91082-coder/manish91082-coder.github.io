@@ -1,0 +1,88 @@
+// Default closed. A separately reviewed exact-build packaging binder may
+// replace this null with the exact TEST route manifest config/digest only.
+// Never enable via URL, local storage, UI toggles or legacy backend.
+export const RICH_CITY_BUILD=null;
+
+// An independently reviewed 0210+ operational UI binding is also required.
+export const RICH_CITY_OPS_UI_BUILD=null;
+
+// Independent 0212 exact TEST review for scoped read-only surfaces.
+export const RICH_CITY_CATALOGUE_STOCK_BUILD=null;
+
+// Independently reviewed 0215 opaque packet UI only. Default closed.
+export const RICH_CITY_PACKET_UI_BUILD=null;
+
+// Independent TEST-only aftercare UI review; no hosted authority by itself.
+export const RICH_CITY_AFTERCARE_UI_BUILD=null;
+
+// Independent 0222 opaque refund UI review. Default closed.
+export const RICH_CITY_REFUND_UI_BUILD=null;
+
+// Separate exact-build guest collection review (0224). Default closed.
+export const RICH_CITY_COLLECTION_UI_BUILD=null;
+
+// Separate independently reviewed TEST-only 0229 statement host. Default closed.
+export const RICH_CITY_STATEMENT_UI_BUILD=null;
+
+// Separate independently reviewed TEST-only 0235 saved-address host. Default closed.
+export const RICH_CITY_SAVED_ADDRESS_UI_BUILD=null;
+
+// Separate independently reviewed TEST-only 0236 health host. Default closed.
+export const RICH_CITY_OPS_HEALTH_UI_BUILD=null;
+
+// Separate independently reviewed TEST-only 0237 wishlist host. Default closed.
+export const RICH_CITY_WISHLIST_UI_BUILD=null;
+
+// Optional reviewed practice-only content, not actual training completion. Default closed.
+export const RICH_CITY_TRAINING_PRACTICE_BUILD=null;
+
+// Separate independently reviewed TEST-only 0238 Ops work host. Default closed.
+export const RICH_CITY_OPS_WORK_UI_BUILD=null;
+
+// Separate independently reviewed TEST-only 0239 metadata host. Default closed.
+export const RICH_CITY_MEDIA_METADATA_UI_BUILD=null;
+
+// Separate independently reviewed TEST-only 0240 bounded activity host. Default closed.
+export const RICH_CITY_OPS_AUDIT_UI_BUILD=null;
+
+// Separate independently reviewed TEST-only 0242 server practice receipts. Default closed.
+export const RICH_CITY_TRAINING_RECEIPT_UI_BUILD=null;
+
+// Separate independently reviewed TEST-only 0243 scope status. Default closed.
+export const RICH_CITY_OPS_SYSTEM_UI_BUILD=null;
+
+// Separate independently reviewed TEST-only 0244 offline AI experiment metadata. Default closed.
+export const RICH_CITY_OPS_AI_UI_BUILD=null;
+
+// Separate independently reviewed TEST-only 0245 exact Ujjain legacy metadata. Default closed.
+export const RICH_CITY_LEGACY_METADATA_UI_BUILD=null;
+
+// Separate signed local-only simulation: never genuine provider checkout.
+export const RICH_CITY_LOCAL_TEST_PAYMENT_UI_BUILD=null;
+
+// Independent signed local TEST-only complaint photo lane; default closed.
+export const RICH_CITY_COMPLAINT_PHOTO_UI_BUILD=null;
+
+// Separate exact signed local TEST pickup replacement, default closed.
+export const RICH_CITY_SLOT_REPLACEMENT_UI_BUILD=null;
+
+// Independent signed local TEST-only catalogue actions; default closed.
+export const RICH_CITY_CATALOGUE_ACTION_UI_BUILD=null;
+
+// Separately reviewed local synthetic settlement UI; default closed.
+export const RICH_CITY_FINANCE_SETTLEMENT_UI_BUILD=null;
+
+// Separate signed TEST read-only HOME scope; no hosted approval by default.
+export const RICH_CITY_HOME_READ_UI_BUILD=null;
+
+// Independent exact local TEST E08 cash and read-only successor reviews, default closed.
+export const RICH_CITY_CENTER_CASH_UI_BUILD=null;
+export const RICH_CITY_CENTER_CASH_RECOVERY_UI_BUILD=null;
+
+// Independent signed local TEST franchise title review; default closed.
+export const RICH_CITY_FRANCHISE_TITLE_UI_BUILD=null;
+// Separate locally reviewed HOME buyer write candidate, never default active.
+export const RICH_CITY_HOME_BUYER_WRITE_UI_BUILD=null;
+
+// Independent TEST seller/courier HOME action scope, default closed.
+export const RICH_CITY_HOME_STAFF_WRITE_UI_BUILD=null;

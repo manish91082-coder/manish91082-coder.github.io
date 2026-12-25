@@ -1,3 +1,5 @@
+import {createSignedHomeStaffWrite} from './rich-home-staff-write-test.mjs';
+import {createSignedHomeBuyerWrite} from './rich-home-buyer-write-test.mjs';
 import {createHomeScopedPane,scopes as homeScopes,reviewHomeApproval} from './rich-home-scoped.mjs';
 import {mountCityCommercialHome} from './city-commercial-home.js';
 import {mountCityCommercialHomeReturns} from './city-commercial-home-returns.js';
@@ -428,6 +430,28 @@ export async function createRichCityShell(){
   const token=serial;await mountOriginal(p,host);
   const view=current,scope=homeScopes[p],approval=reviewHomeApproval(RICH_CITY_BUILD,localBuild.RICH_CITY_HOME_READ_UI_BUILD,location.origin);
   const active=()=>token===serial&&p===lastPath&&host?.isConnected&&!document.hidden&&current===view&&privateAllowed()&&actorValid(view?.actor);
+  if(p==='/workspace/customer/orders'&&localBuild.RICH_CITY_HOME_BUYER_WRITE_UI_BUILD&&active()){
+   try{
+    const cap=await createSignedHomeBuyerWrite({build:RICH_CITY_BUILD,approval:localBuild.RICH_CITY_HOME_BUYER_WRITE_UI_BUILD,actor:view.actor,getSession:view.config.getSession,isCurrent:active});
+    if(!active())return;
+    const section=node('section',null,{'data-rich-home-buyer-write-test':'true','aria-label':'घर डिलीवरी का अलग नियंत्रित परीक्षण'});
+    const head=host.querySelector('h1');if(head?.textContent==='यह सुविधा अभी उपलब्ध नहीं है')head.textContent='घर डिलीवरी का अलग नियंत्रित कार्यक्षेत्र';
+    host.append(section);const m=mountCityCommercialHome(section,cap.role,cap.tab,cap.config);
+    if(active())homeMounts.push({dispose(){m.dispose();section.remove();}});else{m.dispose();section.remove();}
+   }catch{/* No generic fallback or unauthorized mount. */}
+   return;
+  }
+  if(['/workspace/seller/orders','/workspace/delivery/deliveries'].includes(p)&&localBuild.RICH_CITY_HOME_STAFF_WRITE_UI_BUILD&&active()){
+   try{
+    const cap=await createSignedHomeStaffWrite({build:RICH_CITY_BUILD,approval:localBuild.RICH_CITY_HOME_STAFF_WRITE_UI_BUILD,actor:view.actor,path:p,getSession:view.config.getSession,isCurrent:active});
+    if(!active())return;
+    const section=node('section',null,{'data-rich-home-staff-write-test':'true','aria-label':'घर डिलीवरी का अलग नियंत्रित परीक्षण'});
+    const head=host.querySelector('h1');if(head?.textContent==='यह सुविधा अभी उपलब्ध नहीं है')head.textContent='घर डिलीवरी का अलग नियंत्रित कार्यक्षेत्र';
+    host.append(section);const m=mountCityCommercialHome(section,cap.role,cap.tab,cap.config);
+    if(active())homeMounts.push({dispose(){m.dispose();section.remove();}});else{m.dispose();section.remove();}
+   }catch{/* No generic fallback or unauthorized mount. */}
+   return;
+  }
   if(!scope||!approval||!active())return;
   for(const pane of Object.keys(scope)){
    try{

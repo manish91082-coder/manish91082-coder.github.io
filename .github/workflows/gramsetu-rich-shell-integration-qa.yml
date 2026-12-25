@@ -17,6 +17,10 @@ on:
       - "scripts/reviewed-gramsetu-v4-source.inventory"
       - "scripts/reviewed-gramsetu-v5-source.inventory"
       - "scripts/reviewed-gramsetu-v5-1-source.inventory"
+      - "scripts/reviewed-gramsetu-v5-2-source.inventory"
+      - "scripts/verify_gramsetu_reviewed_v5_2_source.py"
+      - "scripts/*gramsetu*closed_v5_2.py"
+      - "scripts/rich-city-*-allowlist-v5-2.json"
       - "scripts/verify_gramsetu_reviewed_v5_1_source.py"
       - "scripts/*gramsetu*closed_v5_1.py"
       - "scripts/rich-city-*-allowlist-v5-1.json"
@@ -234,13 +238,14 @@ jobs:
           python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert set(r)=={"rich-shell-qa","current-v4-closed-review","current-v5-closed-review"} and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
 
   current-v5-1-closed-review:
+    # Historical exact 693c V5.1 CLOSED archive, not V5.2 or historical mock regression acceptance.
     name: Current V5.1 exact committed closed archive and combined role routes (not signed hosted acceptance)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: 693c60d81f441e241600bcaf2efa36833d1f9173
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -252,7 +257,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Verify exact current V5.1 reviewed source, packaging negatives and closed role routes
         env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EXPECTED_SHA: 693c60d81f441e241600bcaf2efa36833d1f9173
         shell: bash
         run: |
           set -euo pipefail
@@ -281,3 +286,53 @@ jobs:
           RESULTS: ${{ toJSON(needs) }}
         run: |
           python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert set(r)=={"v5-current-source-and-role-review","current-v5-1-closed-review"} and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
+
+  current-v5-2-closed-review:
+    name: Current V5.2 exact committed closed archive and combined role routes (not signed hosted acceptance)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install existing pinned Playwright and Chromium
+        working-directory: gramsetu/marketplace/e2e
+        run: |
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Verify exact current V5.2 reviewed source, packaging negatives and closed role routes
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_reviewed_v5_2_source.py --repo . --sha "$EXPECTED_SHA"
+          GS_REVIEW_REPO="$PWD" GS_REVIEW_SOURCE_SHA="$EXPECTED_SHA" PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_gramsetu_rich_city_closed_v5_2.py
+          scratch=$(mktemp -d)
+          trap 'rm -rf "$scratch"' EXIT
+          python3 scripts/package_gramsetu_rich_city_closed_v5_2.py --repo . --sha "$EXPECTED_SHA" --out "$scratch/review.zip"
+          python3 -m zipfile -e "$scratch/review.zip" "$scratch/extract"
+          export GS_CLOSED_ARCHIVE_ROOT="$scratch/extract/gramsetu/marketplace"
+          export GS_EXPECTED_SOURCE_SHA="$EXPECTED_SHA"
+          node gramsetu/marketplace/e2e/rich-city-closed-archive.cjs
+          node gramsetu/marketplace/e2e/rich-city-closed-v5-2-routes.cjs
+          python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m["source_sha"]==sys.argv[2] and m["production_ready"] is False and m["deployable"] is False and m["server_runtime_included"] is False' "$GS_CLOSED_ARCHIVE_ROOT/review-manifest.json" "$EXPECTED_SHA"
+
+
+  v5-2-current-source-and-role-review:
+    name: Current V5.2 closed-source and role-route regression gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    if: ${{ always() }}
+    needs: [v5-1-current-source-and-role-review, current-v5-2-closed-review]
+    steps:
+      - name: Require current V5.2 closed review and retained current-source rich regression plus historical closed archives
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert set(r)=={"v5-1-current-source-and-role-review","current-v5-2-closed-review"} and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'

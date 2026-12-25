@@ -81,3 +81,8 @@ export const RICH_CITY_CENTER_CASH_RECOVERY_UI_BUILD=null;
 
 // Independent signed local TEST franchise title review; default closed.
 export const RICH_CITY_FRANCHISE_TITLE_UI_BUILD=null;
+// Separate locally reviewed HOME buyer write candidate, never default active.
+export const RICH_CITY_HOME_BUYER_WRITE_UI_BUILD=null;
+
+// Independent TEST seller/courier HOME action scope, default closed.
+export const RICH_CITY_HOME_STAFF_WRITE_UI_BUILD=null;

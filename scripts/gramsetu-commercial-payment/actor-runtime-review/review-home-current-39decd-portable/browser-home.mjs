@@ -1,0 +1,104 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {createRequire} from 'node:module';
+import {spawn} from 'node:child_process';
+import {createInterface} from 'node:readline';
+import {fileURLToPath} from 'node:url';
+const root=new URL('../../../../gramsetu/marketplace/',import.meta.url);
+const require=createRequire(new URL('e2e/package.json',root));const {chromium}=require('playwright');
+const source=await readFile(new URL('city-commercial-home.js',root));assert.equal(createHash('sha256').update(source).digest('hex'),'357eb183d89cb316b0e5fb038869a44be89ca6f70b3073ef3e3d0f1ca603a389');
+const proc=spawn('python3',['-u',fileURLToPath(new URL('./native-home-ui.py',import.meta.url))],{env:process.env,stdio:['pipe','pipe','inherit']});
+const iter=createInterface({input:proc.stdout})[Symbol.asyncIterator]();
+const line=async()=>{const v=await iter.next();assert(!v.done,'native service ended');return JSON.parse(v.value)};
+delete process.env.DEBUG;delete process.env.PWDEBUG;
+const browser=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});
+const origin='https://gramsetu-home-fixture.invalid';
+const html=`<!doctype html><html lang="hi"><meta charset="utf-8"><main id="panel"></main><script type="module">
+import {mountCityCommercialHome} from '/city-commercial-home.js';
+let mounted,syntheticProof=null;
+const session=async()=>fetch('/fixture/session').then(r=>r.json());
+const callRpc=async(name,args)=>{const r=await fetch('/fixture/native',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,args})});if(!r.ok)throw Error('fixture denied');return r.json()};
+window.mountHome=(role,tab)=>{mounted?.dispose();mounted=mountCityCommercialHome(document.querySelector('#panel'),role,tab,{enabled:true,homeTestEnabled:true,mode:'test',getSession:session,callRpc,rememberHomeProof:(actor,order,raw)=>{syntheticProof={actor,order,raw}},readHomeProof:()=>null});};
+window.takeSyntheticProof=()=>{const p=syntheticProof;syntheticProof=null;return p};
+</script></html>`;
+let page=null,done=false,count=0,order=null,raw=null,roles={},busy=false,phase='START';
+const steps=[];
+try {
+ let frame=await line();
+ while(frame.stage){
+  const stage=frame.stage,actor=stage.actor,role=stage.role,action=stage.action;count++;phase=action;steps.push(action);
+  if(stage.order){order??=stage.order;assert.equal(order,stage.order);}
+  if(roles[role])assert.equal(roles[role],actor);else roles[role]=actor;
+  page=await browser.newPage({viewport:{width:role==='BUYER'?1440:390,height:900},serviceWorkers:'block'});
+  const calls=[],errors=[];page.on('pageerror',()=>errors.push('PAGE_ERROR'));
+  const method={ACCEPT:'accept_city_commercial_home_order',PACK:'pack_city_commercial_home',OFFER:'offer_city_commercial_home_dispatch',RECEIVE:'accept_city_commercial_home_custody',HANDOVER:'handover_city_commercial_home'};
+  await page.route('**/*',async route=>{
+   const q=route.request(),u=new URL(q.url());if(u.origin!==origin)return route.abort();
+   const json=x=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(x)});
+   if(u.pathname==='/')return route.fulfill({contentType:'text/html',body:html});
+   if(u.pathname==='/city-commercial-home.js')return route.fulfill({contentType:'text/javascript',body:source});
+   if(u.pathname==='/fixture/session')return json({user:{id:actor}});
+   if(u.pathname==='/fixture/native'&&q.method()==='POST'){
+    assert(!busy);busy=true;try{
+     const {name,args}=q.postDataJSON();calls.push(name);
+     const allowed=action==='CHECKOUT'?['list_my_city_commercial_home_work','list_my_city_commercial_home_address_reviews','list_my_city_commercial_home_checkout_options','read_my_city_commercial_home_quote','submit_my_city_commercial_home_checkout']:['list_my_city_commercial_home_work',method[action],...(action==='HANDOVER'?['read_my_city_commercial_home_destination']:[])];
+     assert(allowed.includes(name));
+     proc.stdin.write(JSON.stringify({actor,name,args})+'\n');const v=await line();assert(Object.hasOwn(v,'value'));return await json(v.value);
+    }catch{throw Error('FIXTURE_NATIVE_STAGE_FAILED');}finally{busy=false;}
+   }
+   return route.fulfill({status:404});
+  });
+  await page.goto(origin+'/');await page.waitForFunction(()=>typeof window.mountHome==='function');
+  const path={BUYER:['customer','home'],SELLER:['seller','orders'],COURIER:['delivery','deliveries']}[role];
+  await page.evaluate(p=>window.mountHome(...p),path);
+  await page.getByText('वर्तमान रिकॉर्ड सर्वर से सत्यापित हैं।',{exact:true}).waitFor();
+  assert.match(await page.locator('#panel').textContent(),/यह वास्तविक डिलीवरी या भुगतान सेवा नहीं है/);
+  if(action==='CHECKOUT'){
+   assert.equal(await page.getByRole('button',{name:'सही कुल भाव देखें'}).count(),1);
+   await page.getByRole('button',{name:'सही कुल भाव देखें'}).click();
+   await page.getByText('कुल टेस्ट भाव',{exact:true}).waitFor();
+   assert.match(await page.locator('#panel').textContent(),/32/);
+   const b=page.getByRole('button',{name:'टेस्ट ऑर्डर दर्ज करें'});await b.click();
+   assert.equal(calls.filter(x=>x==='submit_my_city_commercial_home_checkout').length,0);
+   await page.getByLabel(/मैं इस पते, समय, मात्रा और कुल भाव/).check();
+   await b.click();await page.getByText(/टेस्ट ऑर्डर सर्वर पर दर्ज हुआ/).waitFor();
+   await page.getByRole('button',{name:'अपना एक बार उपयोग वाला प्रमाण देखें'}).click();
+   const p=await page.evaluate(()=>window.takeSyntheticProof());
+   assert(p&&p.actor===actor&&/^[a-f0-9]{64}$/.test(p.raw));
+   order=p.order;raw=p.raw;await page.waitForFunction(secret=>Array.from(document.querySelectorAll('#panel *')).some(el=>el.children.length===0&&el.textContent.trim()===secret&&el.getClientRects().length>0),raw);
+   await page.getByRole('button',{name:'अपना एक बार उपयोग वाला प्रमाण देखें'}).click();
+   await page.waitForFunction(secret=>!Array.from(document.querySelectorAll('#panel *')).some(el=>el.children.length===0&&el.textContent.trim()===secret&&el.getClientRects().length>0),raw);
+   proc.stdin.write(JSON.stringify({actor,name:'fixture-proof-handover',args:{order,raw}})+'\n');
+   assert((await line()).value.testOnly);assert.equal(calls.filter(x=>x==='submit_my_city_commercial_home_checkout').length,1);
+  }else{
+   const label={ACCEPT:'ऑर्डर स्वीकार करें',PACK:'सीलबंद पैक दर्ज करें',OFFER:'कूरियर को माल सौंपने की पेशकश',RECEIVE:'माल की प्राप्ति दर्ज करें',HANDOVER:'ग्राहक को माल सौंपना दर्ज करें'}[action];
+   const button=page.getByRole('button',{name:label,exact:true});await button.waitFor();
+   const form=button.locator('xpath=ancestor::form');const control=n=>form.locator('[name="'+n+'"]');
+   if(stage.fields.p_evidence)await control('evidence').fill(stage.fields.p_evidence);
+   if(['PACK','RECEIVE'].includes(action)){
+    await control('quantity').fill('2');await control('seal').fill(stage.fields.p_seal);
+    await form.getByRole('checkbox').check();const before=calls.length;await button.click();
+    await page.getByText('मात्रा/सील ठीक नहीं। सामान स्वीकार न करें।',{exact:true}).waitFor();assert.equal(calls.length,before);
+    await control('quantity').fill('1');
+   }
+   if(action==='HANDOVER'){
+    await control('proof').evaluate((el,secret)=>{el.value=secret;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));},raw);await form.getByRole('checkbox').check();const before=calls.length;await button.click();
+    assert.equal(calls.length,before);
+    await form.getByRole('button',{name:'नियुक्त गंतव्य जाँचें'}).click();
+    await page.getByText(/456001। निजी पता अलग अधिकृत प्रक्रिया/).waitFor();
+   }
+   await form.getByRole('checkbox').check();await button.click();
+   await page.getByText('कार्रवाई सर्वर पर दर्ज हुई।',{exact:true}).waitFor();
+   assert.equal(calls.filter(x=>x===method[action]).length,1);
+   if(action==='HANDOVER'){assert.equal(await control('proof').count(),0);raw=null;}
+  }
+  assert.deepEqual(errors,[]);assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
+  console.log('PASS current HOME component explicit '+action+' and actual canonical scoped native readback');
+  await page.close();page=null;frame=await line();
+ }
+ assert(frame.done&&frame.rolledBack&&count===6&&new Set(Object.values(roles)).size===3);
+ assert.deepEqual(steps,['CHECKOUT','ACCEPT','PACK','OFFER','RECEIVE','HANDOVER']);assert.equal(raw,null);
+ proc.stdin.end();const code=proc.exitCode!==null?proc.exitCode:await new Promise(r=>proc.once('exit',r));assert.equal(code,0);done=true;
+ console.log('PASS same-order actual HOME current UI quote/consent/reservation, seller approval/pack/offer, independent courier receipt and destination-bound one-time synthetic handover, canonical replay/stock/capacity and rollback');
+}catch{console.error('FAIL controlled HOME browser phase '+phase);process.exitCode=1;}finally{raw=null;try{await page?.close();await browser.close()}catch{process.exitCode=1}if(!done)proc.kill()}
