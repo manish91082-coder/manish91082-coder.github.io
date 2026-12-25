@@ -138,6 +138,8 @@ jobs:
           node --test gramsetu/marketplace/e2e/collection-page-client-v8.test.mjs
           node gramsetu/marketplace/e2e/rich-city-guest-collection-v8-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-search-scope-restore.cjs
+          node gramsetu/marketplace/e2e/rich-city-customer-nav-restore.cjs
+          node gramsetu/marketplace/e2e/rich-city-producer-next-work-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-checkout-capability-restore.cjs
           node --test gramsetu/marketplace/e2e/collection-comparable-price.test.mjs gramsetu/marketplace/e2e/city-commercial-buyer-pack-validation.test.mjs
           node gramsetu/marketplace/e2e/rich-city-guest-price-q34-restore.cjs
@@ -456,6 +458,8 @@ jobs:
           printf '%s  %s\n' 03a21d6fbb5335a46674de90118e582711dd4978b055b98c5ef0a098441409a7 "$support_photo/fixed.mjs" | sha256sum -c -
           printf '%s  %s\n' c7f0b8126325458351066a80ee43de1c05f2bce046419a82793de5ca24041da4 gramsetu/marketplace/city-commercial-support.js | sha256sum -c -
           node --test gramsetu/marketplace/e2e/city-commercial-support-voice.test.mjs
+          joined_e02_e04="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-joined-e02-e04-6fb-portable"
+          (cd "$joined_e02_e04"; echo "acf9d231aced6ea96d29a86a91548cb24ddedc5abbb4a6dddeebcc808925a494  SOURCE-SHA256SUMS" | sha256sum -c -; sha256sum -c SOURCE-SHA256SUMS)
           native_auth="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-native-session-42fe-portable"
           (cd "$native_auth"; echo "74e089c88492c1fcb16a0c14e3579e6d7970ea372275de90135cf67b69e6e51a  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS; python3 build-auth-archive.py; echo "142078b7d66c12805577a894f5b43d4588b76965687835f961c55341835d9e8f  native-auth-only-42fe.zip" | sha256sum -c -; node --test tests/native-test-session-entry.test.mjs; rm native-auth-only-42fe.zip)
           provider_boundary="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-bounded-provider-94e-portable"
@@ -482,7 +486,7 @@ jobs:
           git cat-file -e "$search_base^{commit}" || git fetch --no-tags --depth=1 origin "$search_base"
           git show "$search_base:gramsetu/marketplace/rich-city-shell.js" | cmp "$binding_review/rich-city-shell.fixed-v4.js" -
           printf '%s  %s\n' 5ec71d572683c5acc1750a3a0a075d2625b5e55baeafb0c875c2113ec696742f "$binding_review/rich-city-shell.fixed-v4.js" | sha256sum -c -
-          printf '%s  %s\n' 6981be19eb34c7b35dc7913455b8065d2aea81ba033d5aa87b63df09375d5c7d gramsetu/marketplace/rich-city-shell.js | sha256sum -c -
+          printf '%s  %s\n' 273dd59222b5b7b0eeb16d6d2856240e10f518d07e44126ec3115e1844776604 gramsetu/marketplace/rich-city-shell.js | sha256sum -c -
           printf '%s  %s\n' e3e99e1f1004d5482cff85141423f9f90266076149248bedda603ba086632457 gramsetu/marketplace/app.js | sha256sum -c -
           (cd "$binding_review"; node --experimental-vm-modules harness-v4.mjs; node --experimental-vm-modules harness-real-binder-v4.mjs; node --experimental-vm-modules harness-supplement.mjs)
           GS_REVIEW_REPO="$PWD" GS_REVIEW_SOURCE_SHA="$EXPECTED_SHA" PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_gramsetu_rich_city_closed_v5_8.py

@@ -14,7 +14,8 @@ const root='/gramsetu/marketplace/',endpoint='/qa/support-rpc',LIST='list_my_cit
    let ticket=f.ticket;const calls=[];
    await context.route('**/*',async route=>{
     const req=route.request(),u=new URL(req.url());if(u.origin!==base.origin||u.search||u.hash)return route.abort('blockedbyclient');
-    if(req.method()==='GET'&&[root,root+'city-commercial-support.js'].includes(u.pathname))return route.continue();
+    // Explicit current dependency; retain local-only origin, no query and exact path guard.
+    if(req.method()==='GET'&&[root,root+'city-commercial-support.js',root+'local-hindi-speech.js'].includes(u.pathname))return route.continue();
     if(req.method()!=='POST'||u.pathname!==endpoint)return route.abort('blockedbyclient');
     const body=req.postDataJSON();assert.deepEqual(Object.keys(body).sort(),['args','name']);const a=body.args;
     if(body.name===LIST)assert.deepEqual(a,{p_limit:30});
