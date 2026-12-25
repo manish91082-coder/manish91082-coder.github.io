@@ -206,13 +206,22 @@ def ef(socket,db,c,f):
     check_counts(c,b,1,0,0,pb);check_counts(c,d,1,0,0,pd);check_counts(c,e,0,0,0,pe)
     assert c.execute("SELECT count(*),sum(amount_minor) FROM marketplace.home_cod_test_intent_reviews WHERE cash_review_id=%s",(f['cash'],)).fetchone()==(3,9600)
     assert stock(c)==before;no_money(c)
+def exact_socket_directories(value):
+    paths=[p.strip() for p in value.split(',')]
+    return len(paths)==2 and set(paths)=={'/var/run/postgresql','/socket'}
+
 def main():
     for n,digest in pins().items():pin(P/n,digest)
     p=plan()
     for path,digest in p:pin(path,digest)
     codes=fixtures()
     if sys.argv[1:]==['--validate-source-only']:
-        print('PASS exact 179 SQL + fixture hashes, exact patch and transformed Python syntax only; PG17 unexecuted');return
+        assert exact_socket_directories('/var/run/postgresql,/socket')
+        assert exact_socket_directories('/var/run/postgresql, /socket')
+        assert not exact_socket_directories('/var/run/postgresql,/socket,/unexpected')
+        assert not exact_socket_directories('/var/run/postgresql,/wrong')
+        assert not exact_socket_directories('/socket,/socket')
+        print('PASS exact 179 SQL + fixture hashes, exact patch and transformed Python syntax and exact socket-list parse only; PG17 unexecuted');return
     global psycopg
     import psycopg
     from psycopg import sql
@@ -224,7 +233,9 @@ def main():
         assert one(admin,'SHOW listen_addresses')=='' and one(admin,'SELECT inet_server_addr() IS NULL') is True and one(admin,'SELECT current_user')=='postgres'
         assert one(admin,"SELECT count(*) FROM pg_database WHERE NOT datistemplate")==1 and one(admin,"SELECT to_regnamespace('marketplace') IS NULL") is True
         assert one(admin,"SELECT count(*) FROM pg_roles WHERE rolname IN('authenticated','anonymous')")==0
-        assert str(socket) in one(admin,'SHOW unix_socket_directories').split(', ') or '/socket' in one(admin,'SHOW unix_socket_directories').split(', ')
+        # PostgreSQL preserves the comma spacing from the server setting. The
+        # workflow uses two exact container paths, and still requires Unix-only.
+        assert exact_socket_directories(one(admin,'SHOW unix_socket_directories'))
         role_names=sorted({r for path,digest in p for r in re.findall(r'^\s*CREATE ROLE ([a-z_][a-z0-9_]*) ',pin(path,digest),flags=re.M)})
         assert all(r.startswith(('gs_','gramsetu_')) for r in role_names)
         assert one(admin,'SELECT count(*) FROM pg_roles WHERE rolname=ANY(%s)',role_names)==0

@@ -8,8 +8,10 @@ on:
       - "gramsetu/city-mvp-acceptance/**"
       - ".github/workflows/gramsetu-rich-shell-integration-qa.yml"
       - "scripts/package_gramsetu_rich_city_closed.py"
+      - "scripts/package_gramsetu_rich_city_closed_v2.py"
       - "scripts/rich-city-closed-source-allowlist.json"
       - "scripts/test_gramsetu_rich_city_closed.py"
+      - "scripts/test_gramsetu_rich_city_closed_v2.py"
   workflow_dispatch:
 
 permissions:
@@ -51,10 +53,10 @@ jobs:
       - name: Build and verify deterministic default-closed rich review archive
         shell: bash
         run: |
-          PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_gramsetu_rich_city_closed.py
+          PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_gramsetu_rich_city_closed_v2.py
           scratch=$(mktemp -d)
           trap 'rm -rf "$scratch"' EXIT
-          python3 scripts/package_gramsetu_rich_city_closed.py --repo . --sha "$(git rev-parse HEAD)" --out "$scratch/review.zip"
+          python3 scripts/package_gramsetu_rich_city_closed_v2.py --repo . --sha "$(git rev-parse HEAD)" --out "$scratch/review.zip"
           python3 -m zipfile -e "$scratch/review.zip" "$scratch/extract"
           GS_CLOSED_ARCHIVE_ROOT="$scratch/extract/gramsetu/marketplace" node gramsetu/marketplace/e2e/rich-city-closed-archive.cjs
 

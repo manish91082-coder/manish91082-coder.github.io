@@ -89,3 +89,120 @@ Independently verified customer/merchant information belongs to the approved
 secure owner handoff in CITY-COMMERCIAL-OWNER-INPUTS.md; never include password,
 OTP, private signing key, real payment credential or private customer records
 in source, archive or chat.
+
+### 25 December continuation: historical proofs, current DOM candidate, host boundary
+
+* Exact 08f6542 all eight GitHub workflows passed (Browser 51740695429,
+  Actor 51740695366 including Node22 timeout test correction; hosted jobs
+  remained skipped). Draft continuation checkpoint 7f23149 includes 93 reviewed
+  source/test changes. Its HOME PostgreSQL 17 contention job 159960167718 failed
+  at socket-directory preflight, before migrations or races; exact source
+  validation succeeded. The amended fixture parses comma-delimited values and
+  requires the two exact container socket directories, with wrong/extra/duplicate
+  negatives. Real contention proof requires the next exact CI; this is not a
+  business-logic failure or a PostgreSQL PASS.
+* E03: independently rerun exact 08f signed local six-role enrollment through
+  actual browser UI and canonical native operations (Buyer, Producer, Seller,
+  Franchise, Distributor, Delivery Partner), 18 private card/agreement/certificate
+  documents, independent Verifier/Ops approval, owner/outsider/stale-generation
+  denials, revoked Delivery card/certificate, preserved agreement receipt, zero
+  order/payment, exact rollback. `review-six-role-enrollment-08f` manifest
+  5baa01ccf33abe05800a65ef0cc5c922335709210878c8f8a3a283e383145144.
+  Synthetic local issuer/account; not genuine hosted signup/email/OTP/KYC.
+* E06/E07/E09/E10: exact 08f reissued closed archive and independent current
+  signed browser/native support loop, same order with simulated ₹30 capture,
+  pack and counter handover, complaint and independent reviewers through nine
+  append-only events, physical return/quarantine, simulated ₹25 refund with ₹5
+  retained, owner/Finance read and revocation, fresh receipt, fourteen separate
+  native lanes with full effective ACL, exact rollback and original 100-stage
+  continuation. `review-current-native-support-08f` manifest
+  72e84cd756cc828b9c6877fb85e9bbfd9f52e362228843bad84dd1b9a965df18.
+  This was a combined browser/native fixture (not every operation via an actual
+  UI control), local synthetic managed identity and simulated provider only.
+* E01/E05: detached signed TEST guest pickup-offer lane independently reviewed,
+  exact 0155 canonical definition/ACL preserved, one scoped public offer at
+  PIN 456001, current priced/slot/stock quote, exact scope/limit/expiry/revocation
+  and negative controls; source manifest 21102765bc7dd01a524cad91774f87049ac49588ab2730c1ac055e038fc6c8c9.
+  No sale or activated host from this lane alone. PIN 456002 is deliberately
+  out of coverage; it is not evidence for unaffected online HOME eligibility.
+  The separately tested serviceable online-after-shortage scenario remains the
+  appropriate evidence, with actual deployment and settlement gates open.
+* Prepared exact 380ffc6 source (not remote branch) added narrow TEST-only
+  reviewed private seller/return/Ops routes and a `.invalid`-origin-only
+  simulated payment dialog; actual clickable browser locally repeated guest
+  catalogue/bag/slot/terms, login, order, seller accept, simulated payment,
+  pack, proof, counter handover; not a complete acceptance run. Explicit
+  fixture navigation/read-completion and single disposable connection concurrency
+  barriers required correction. Keep these failed runs as evidence, not PASS.
+  New exact prepared 9045071 source preserves optional absent flag default-closed
+  behavior for old fixture builds. New independent 904 closed archive SHA
+  f3811141c2c94d4f6d1b4b40d740f72e7cd7e3e943a9e0aa6d74dea83702d62a;
+  manifest e827a0bc9efccdca245c07bcf05cc3433f987f3b9fb1b0452d11cf13b10d4f17.
+  Full independently reissued current DOM + native rollback remains pending.
+* E13/E14: strict pg client review package `review-pg-transport` manifest
+  65e5bb1655bec0536a15ffea874afba310d02f1d7a8ef3cdfecdd1eef68097c0;
+  exact pg 8.23.1, direct endpoint, verify-full TLS + SCRAM-PLUS cryptographic
+  offline protocol proof, no pre-auth SQL queue, bound role and deadline each
+  query/commit, preserve in-flight ambiguous outcomes and close on expiry.
+  All tests use ephemeral synthetic protocol frames; no real network/Neon
+  credentials or hosted role/transport activation.
+* Historical CI commands that pin prior UI bytes must run in expressly labeled
+  historical 08f source worktree with exact trigger frozen review harness only;
+  preserve original package pins and 19-flag archive assembler bytes. The
+  separate current archive assembler v2 requires 20 exact named null flags,
+  legacy invariants, and negatives. Current source DOM tests are separate from
+  historical acceptance; no replacement of old evidence or release gates.
+
+The revised 904 candidate independently passed current exact-source closed
+archive deterministic tests (including legacy invariants), six Chromium
+viewports and automated axe scope at 390/1440. All 30 legacy generated
+browser-fixture suites passed after the optional namespace default-closed
+compatibility correction, plus the original legacy entry test. These are
+browser/mock-transport compatibility results, not 30 accepted production
+journeys. Separately, the strict pg transport fresh locked portable run
+independently passed all three offline protocol groups. No hosted credential
+or actual payment was used. The 904 signed native current DOM run is pending
+full complaint, return, refund and rollback evidence.
+
+Exact 7f23149 CI is terminal: eight of nine workflows passed, including
+Browser 51743641510 (hosted-only jobs skipped), Database 51743641472,
+Image 51743641457, Rich 51743641568 and Actor 51743641566; only the HOME
+PG17 socket-directory preflight failed as documented above. Corrective
+source is pending exact new CI, not a rerun of uncorrected code.
+
+### Exact revised 904 current DOM result — completed local isolated case
+
+The final independently reissued 904507184a9e7e62ed56741269e3828c036eaabf
+candidate passed the **complete current local signed browser/native chain**
+at 390 and 1440 widths, all 15 distinct native role and full effective ACL
+audits, exact single order/capture/pack/handover/receipt/support case/return/
+quarantine/refund invariants, exact stock/slot/ledger rollback, and original
+100-stage canonical continuation (exit 0). This supersedes the earlier
+partial/rerun-pending entries for local DOM only; it does not replace any
+hosted, actual-device, provider or commercial gate.
+
+Actual browser controls: account sign-in, guest offer, bag, pickup slot,
+₹30 quote and terms, checkout, seller acceptance, explicitly simulated local
+payment confirmation, seller pack, owner one-time pickup proof, independent
+counter handover, receipt, buyer complaint, Ops assignment, two separately
+assigned independent Support reviewers, buyer escalation and closure,
+separate seller approval and counted counter physical return/quarantine,
+owner and Finance refund status and reload. The separate independently
+reviewed native fixture issued the return authorization and approved/ran the
+simulated ₹25 original-method refund, with ₹5 fee retained. Finance and
+revoked/foreign/owner access and receipt persistence were verified. Do not
+claim a real payment or browser-created authorization/Finance worker.
+
+Final manifests: `review-rich-dispatcher-dom-904` SHA256SUMS
+`d59d8360ba9db379bf77d74016c72a4f1b251c27d1ff2e09ade9582aabca59ec`;
+`review-current-native-dom-904` SHA256SUMS
+`b0b3056a21359f4a1dc934f1e5aaf890b915a610c7556dd0521faff515ecaa47`.
+The archived 904 runtime source is an exact ancestor of the evidence commit;
+current independent CI additionally requires unchanged marketplace and
+production payment source bytes before reproducing the exact 904 signed
+archive/profile. Human and physical evidence remain separate. The synthetic
+local PGlite fixture uses a bounded serialized connection lease to preserve
+role isolation; no claim of real concurrent hosted PostgreSQL or provider.
+Failed earlier 380/904 fixture runs (required count, stale page, overlapping
+single test connection, actual Finance account login barrier) remain recorded
+in final source README, with no runtime/security or approval relaxation.
