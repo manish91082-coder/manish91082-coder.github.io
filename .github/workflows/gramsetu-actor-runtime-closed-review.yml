@@ -526,6 +526,7 @@ jobs:
           export GS_REPO_ROOT="$(git rev-parse --show-toplevel)"
           (cd review-home-cod-intent && sha256sum -c SHA256SUMS && ./run-review.sh)
           (cd review-home-cod-lifecycle && sha256sum -c SHA256SUMS && ./run-review.sh)
+          (cd review-home-cod-daily-refund && sha256sum -c SHA256SUMS && ./run-review.sh)
   native-browser-signed-order:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -575,14 +576,114 @@ jobs:
           (cd review-rich-dispatcher-native-core && sha256sum -c SHA256SUMS && node --test test.mjs)
           (cd review-current-native-host-7d4 && sha256sum -c SHA256SUMS && sha256sum -c SOURCE-PINS.txt)
           node review-current-native-host-7d4/verify.mjs
+  native-browser-paid-order:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact triggering source
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exact locked disposable test dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install pinned browser test dependencies
+        working-directory: gramsetu/marketplace/e2e
+        run: |
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          python3 -m venv "$RUNNER_TEMP/gs-paid-order-python"
+          "$RUNNER_TEMP/gs-paid-order-python/bin/python" -m pip install --disable-pip-version-check 'playwright==1.62.0'
+      - name: Exact 7d4 historical source with simulated TEST payment, signed fulfilment and physical return
+        run: |
+          export GS_SOURCE_ROOT="$(git rev-parse --show-toplevel)"
+          export GS_TEST_CHROMIUM="$(cd "$GS_SOURCE_ROOT/gramsetu/marketplace/e2e" && node -e 'console.log(require("playwright").chromium.executablePath())')"
+          test -x "$GS_TEST_CHROMIUM"
+          export PATH="$RUNNER_TEMP/gs-paid-order-python/bin:$PATH"
+          PIN=7d4c54cdac6c33dd170757090ecf6e8be85d4a65
+          git cat-file -e "$PIN^{commit}" || git fetch --no-tags --depth=1 origin "$PIN"
+          scratch=$(mktemp -d)
+          trap 'rm -rf "$scratch"' EXIT
+          python3 "$GS_SOURCE_ROOT/scripts/package_gramsetu_rich_city_closed.py" --repo "$GS_SOURCE_ROOT" --sha "$PIN" --out "$scratch/review.zip"
+          python3 -m zipfile -e "$scratch/review.zip" "$scratch/extract"
+          export GS_CLOSED_ROOT="$scratch/extract/gramsetu/marketplace"
+          base="$GS_SOURCE_ROOT/scripts/gramsetu-commercial-payment/actor-runtime-review"
+          export GS_TEXT_REVIEW_ROOT="$base/review-rich-dispatcher-paid-local/host-binder"
+          export GS_CURRENT_HOST_SCRIPT="$base/review-rich-dispatcher-paid-local/browser-paid-host.mjs"
+          export GS_CURRENT_BROWSER_DRIVER="$base/review-rich-dispatcher-paid-local/browser-paid-driver.py"
+          export GS_CORE_REVIEW_ROOT="$base/review-0256-hardened"
+          export GS_PICKUP_REVIEW_ROOT="$base/review-0257-v8"
+          export GS_AFTERCARE_REVIEW_ROOT="$base/review-fulfilment-aftercare-http"
+          (cd review-rich-dispatcher-paid-local && sha256sum -c SHA256SUMS && node --test test.mjs)
+          (cd review-current-native-fulfilment-7d4 && sha256sum -c SHA256SUMS && sha256sum -c SOURCE-PINS.txt)
+          node review-current-native-fulfilment-7d4/verify.mjs
+  native-browser-refund-order:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact triggering source
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exact locked disposable test dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install pinned browser test dependencies
+        working-directory: gramsetu/marketplace/e2e
+        run: |
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          python3 -m venv "$RUNNER_TEMP/gs-refund-order-python"
+          "$RUNNER_TEMP/gs-refund-order-python/bin/python" -m pip install --disable-pip-version-check 'playwright==1.62.0'
+      - name: Exact 7d4 historical source with simulated original-method refund, owner and Finance access
+        run: |
+          export GS_SOURCE_ROOT="$(git rev-parse --show-toplevel)"
+          export GS_TEST_CHROMIUM="$(cd "$GS_SOURCE_ROOT/gramsetu/marketplace/e2e" && node -e 'console.log(require("playwright").chromium.executablePath())')"
+          test -x "$GS_TEST_CHROMIUM"
+          export PATH="$RUNNER_TEMP/gs-refund-order-python/bin:$PATH"
+          PIN=7d4c54cdac6c33dd170757090ecf6e8be85d4a65
+          git cat-file -e "$PIN^{commit}" || git fetch --no-tags --depth=1 origin "$PIN"
+          scratch=$(mktemp -d)
+          trap 'rm -rf "$scratch"' EXIT
+          python3 "$GS_SOURCE_ROOT/scripts/package_gramsetu_rich_city_closed.py" --repo "$GS_SOURCE_ROOT" --sha "$PIN" --out "$scratch/review.zip"
+          python3 -m zipfile -e "$scratch/review.zip" "$scratch/extract"
+          export GS_CLOSED_ROOT="$scratch/extract/gramsetu/marketplace"
+          base="$GS_SOURCE_ROOT/scripts/gramsetu-commercial-payment/actor-runtime-review"
+          export GS_TEXT_REVIEW_ROOT="$base/review-rich-dispatcher-refund-local/host-binder"
+          export GS_CURRENT_HOST_SCRIPT="$base/review-rich-dispatcher-refund-local/browser-refund-host.mjs"
+          export GS_CURRENT_BROWSER_DRIVER="$base/review-rich-dispatcher-refund-local/browser-refund-driver.py"
+          export GS_CORE_REVIEW_ROOT="$base/review-0256-hardened"
+          export GS_PICKUP_REVIEW_ROOT="$base/review-0257-v8"
+          export GS_AFTERCARE_REVIEW_ROOT="$base/review-fulfilment-aftercare-http"
+          (cd review-rich-dispatcher-refund-local && sha256sum -c SHA256SUMS && node --test test.mjs)
+          (cd review-current-native-refund-7d4 && sha256sum -c SHA256SUMS && sha256sum -c SOURCE-PINS.txt)
+          node review-current-native-refund-7d4/verify.mjs
   closed-local-review:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     if: ${{ always() }}
-    needs: [contract-mocks, native-base, native-older, native-signed, native-latest, native-non-test, native-seller-decline, native-admission-boundaries, native-browser-offers, native-browser-city-chain, native-browser-e04, native-browser-partner-ops, native-signed-http-core, native-browser-signed-collection, native-q48-cash-refund, native-home-cod-intent, native-browser-signed-order]
+    needs: [contract-mocks, native-base, native-older, native-signed, native-latest, native-non-test, native-seller-decline, native-admission-boundaries, native-browser-offers, native-browser-city-chain, native-browser-e04, native-browser-partner-ops, native-signed-http-core, native-browser-signed-collection, native-q48-cash-refund, native-home-cod-intent, native-browser-signed-order, native-browser-paid-order, native-browser-refund-order]
     steps:
       - name: Require every independent review job to pass
         env:
           RESULTS: ${{ toJSON(needs) }}
         run: |
-          python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert len(r)==17 and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
+          python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert len(r)==19 and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'

@@ -12,7 +12,7 @@ const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','
 (async()=>{
  const b=await chromium.launch({headless:true,executablePath:process.env.GS_TEST_CHROMIUM||undefined});
  try{
-  for(const width of [390,1440]){
+  for(const width of [320,360,390,768,1024,1440]){
    const c=await b.newContext({viewport:{width,height:900},serviceWorkers:'block'}),p=await c.newPage(),api=[],foreign=[],miss=[],errors=[];
    p.on('pageerror',e=>errors.push(e.message));
    await c.route('**/*',async r=>{
@@ -28,6 +28,21 @@ const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','
    await p.locator('[data-home-hero]').waitFor();
    await p.getByText('संदर्भ और वर्तमान उपलब्धता अलग हैं',{exact:true}).waitFor();
    await p.waitForFunction(()=>document.querySelectorAll('.division-card').length===3);
+   // Closed archive must work on compact phones, tablets and desktop. A
+   // horizontal category strip can scroll internally; the page itself cannot.
+   const geometry=await p.evaluate(()=>({doc:document.documentElement.scrollWidth,body:document.body.scrollWidth,search:document.querySelector('input[type=search]')?.getBoundingClientRect().toJSON(),bottom:[...document.querySelectorAll('.mobile-bottom-nav a')].map(x=>({w:Math.round(x.getBoundingClientRect().width),h:Math.round(x.getBoundingClientRect().height)}))}));
+   assert.equal(geometry.doc,width);assert.equal(geometry.body,width);
+   assert.ok(geometry.search&&geometry.search.left>=0&&geometry.search.right<=width);
+   if(width<=390){assert.ok(geometry.search.height>=44);assert.ok(geometry.bottom.every(x=>x.w>=44&&x.h>=44));}
+   if(width===390||width===1440){
+    // Test-only devtools evaluation of pinned axe; no CSP or runtime changes.
+    assert.equal(require('axe-core/package.json').version,'4.10.3');
+    await p.evaluate(fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8'));
+    const a=await p.evaluate(()=>axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}}));
+    assert.deepEqual(a.violations.map(v=>({id:v.id,impact:v.impact,count:v.nodes.length})),[]);
+    console.log('PASS closed archive home automated WCAG scope (not field certification)',width);
+   }
+
    assert.equal(new URL(p.url()).search,'');assert.equal(await p.locator('.desktop-task-shortcuts a').count(),4);assert.equal(await p.locator('.mobile-bottom-nav a').count(),4);
    await p.goto(base+'#/search?q='+encodeURIComponent('आगर मालवा संतरा'));await p.locator('.product-card[data-product-id="MP-0001"]').waitFor();
    await p.goto(base+'#/workspaces');await p.getByRole('heading',{name:'GramSetu के कार्य क्षेत्र'}).waitFor();assert.ok(await p.locator('[data-rich-city-panel] a').count()>=47);
