@@ -658,9 +658,9 @@ jobs:
           export GS_CLOSED_ROOT="$scratch/extract/gramsetu/marketplace"
           base="$GS_SOURCE_ROOT/scripts/gramsetu-commercial-payment/actor-runtime-review"
           export GS_TEXT_REVIEW_ROOT="$base/review-rich-dispatcher-native-core/host-binder"
-          (cd review-historical-ci-harness && sha256sum -c SHA256SUMS)
-          python3 review-historical-ci-harness/derive.py --actor-root "$base" --write
-          sha256sum -c review-historical-ci-harness/OUTPUT-PINS.sha256
+          (cd review-local-tunnel-ci-v2 && sha256sum -c SHA256SUMS)
+          python3 review-local-tunnel-ci-v2/derive.py --actor-root "$base" --write
+          sha256sum -c review-local-tunnel-ci-v2/OUTPUT-PINS.sha256
           export GS_CURRENT_HOST_SCRIPT="$base/review-rich-dispatcher-native-core/browser-core-host-ci.mjs"
           export GS_CURRENT_BROWSER_DRIVER="$base/review-rich-dispatcher-native-core/browser-core-driver.py"
           export GS_CORE_REVIEW_ROOT="$base/review-0256-hardened"
@@ -845,10 +845,10 @@ jobs:
           export GS_CLOSED_ROOT="$scratch/extract/gramsetu/marketplace"
           base="$GS_HIST_ACTOR"
           export GS_TEXT_REVIEW_ROOT="$base/review-rich-dispatcher-current-08f/host-binder"
-          export GS_CURRENT_HOST_SCRIPT="$base/review-rich-dispatcher-current-08f/browser-support-host.mjs"
-          (cd review-historical-ci-harness && sha256sum -c SHA256SUMS)
-          python3 review-historical-ci-harness/derive.py --actor-root "$base" --write
-          sha256sum -c review-historical-ci-harness/OUTPUT-PINS.sha256
+          export GS_CURRENT_HOST_SCRIPT="$base/review-rich-dispatcher-current-08f/browser-support-host-ci.mjs"
+          (cd review-local-tunnel-ci-v2 && sha256sum -c SHA256SUMS)
+          python3 review-local-tunnel-ci-v2/derive.py --actor-root "$base" --write
+          sha256sum -c review-local-tunnel-ci-v2/OUTPUT-PINS.sha256
           export GS_CURRENT_BROWSER_DRIVER="$base/review-rich-dispatcher-current-08f/browser-support-driver-ci.py"
           export GS_CORE_REVIEW_ROOT="$base/review-0256-hardened"
           export GS_PICKUP_REVIEW_ROOT="$base/review-0257-v8"
@@ -978,7 +978,10 @@ jobs:
           export GS_CLOSED_ROOT="$scratch/extract/gramsetu/marketplace"
           base="$GS_SOURCE_ROOT/scripts/gramsetu-commercial-payment/actor-runtime-review"
           export GS_TEXT_REVIEW_ROOT="$base/review-rich-dispatcher-dom-904/host-binder"
-          export GS_CURRENT_HOST_SCRIPT="$base/review-rich-dispatcher-dom-904/browser-support-host.mjs"
+          (cd review-local-tunnel-ci-v2 && sha256sum -c SHA256SUMS)
+          python3 review-local-tunnel-ci-v2/derive.py --actor-root "$base" --write
+          sha256sum -c review-local-tunnel-ci-v2/OUTPUT-PINS.sha256
+          export GS_CURRENT_HOST_SCRIPT="$base/review-rich-dispatcher-dom-904/browser-support-host-ci.mjs"
           export GS_CURRENT_BROWSER_DRIVER="$base/review-rich-dispatcher-dom-904/browser-dom-driver.py"
           export GS_CORE_REVIEW_ROOT="$base/review-0256-hardened"
           export GS_PICKUP_REVIEW_ROOT="$base/review-0257-v8"
@@ -1092,7 +1095,10 @@ jobs:
           export GS_CLOSED_ROOT="$scratch/extract/gramsetu/marketplace"
           base="$GS_SOURCE_ROOT/scripts/gramsetu-commercial-payment/actor-runtime-review"
           export GS_TEXT_REVIEW_ROOT="$base/review-rich-dispatcher-enrollment-904/host-binder"
-          export GS_CURRENT_HOST_SCRIPT="$base/review-rich-dispatcher-enrollment-904/browser-support-host.mjs"
+          (cd review-local-tunnel-ci-v2 && sha256sum -c SHA256SUMS)
+          python3 review-local-tunnel-ci-v2/derive.py --actor-root "$base" --write
+          sha256sum -c review-local-tunnel-ci-v2/OUTPUT-PINS.sha256
+          export GS_CURRENT_HOST_SCRIPT="$base/review-rich-dispatcher-enrollment-904/browser-support-host-ci.mjs"
           export GS_CURRENT_BROWSER_DRIVER="$base/review-rich-dispatcher-enrollment-904/browser-dom-driver.py"
           export GS_CORE_REVIEW_ROOT="$base/review-0256-hardened"
           export GS_PICKUP_REVIEW_ROOT="$base/review-0257-v8"
