@@ -4,6 +4,8 @@ on:
     paths:
       - 'scripts/gramsetu-commercial-payment/actor-runtime-review/**'
       - 'gramsetu/marketplace/db/**'
+      - 'scripts/reviewed-gramsetu-v6-0-source.inventory'
+      - 'scripts/verify_gramsetu_reviewed_v6_0_source.py'
       - '.github/workflows/gramsetu-home-cod-postgres17-contention.yml'
   workflow_dispatch:
 permissions:
@@ -74,14 +76,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify exact trigger V5.9 inventory and Q12 review package
+      - name: Verify exact trigger V6.0 inventory and Q12 review package
         env:
           EXPECTED_TRIGGER: ${{ github.event.pull_request.head.sha || github.sha }}
         shell: bash
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_TRIGGER"
-          python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --repo . --sha "$EXPECTED_TRIGGER"
+          python3 scripts/verify_gramsetu_reviewed_v6_0_source.py --repo . --sha "$EXPECTED_TRIGGER"
           cd scripts/gramsetu-commercial-payment/actor-runtime-review/review-q12-recovery-pg17
           printf '%s  SHA256SUMS\n' 'f872f0ce0ba9dfdf0cf4ca632abd5f2b18b8c95b46fe6666fd60f8e612c1d982' | sha256sum -c
           sha256sum -c SHA256SUMS
@@ -185,7 +187,7 @@ jobs:
           (cd "$review"; echo "a1a2c68723e8df067b7c0e411fba9270240f35d2eaf7ff809568ed88ec5c0766  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
           review="$review/v2"
           (cd "$review"; echo "b30c8cf8e54ceb87978306bd0b02f8048ffa388d9183e57c727d4d6ba8546dbe  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
-          python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --repo . --sha "$EXPECTED_TRIGGER"
+          python3 scripts/verify_gramsetu_reviewed_v6_0_source.py --repo . --sha "$EXPECTED_TRIGGER"
           python3 "$review/native-contention.py" --source-root "$PWD" --validate-source-only
           PYTHONDONTWRITEBYTECODE=1 python3 "$review/test-import-closure.py" --source-root "$PWD"
       - name: Exact pinned database QA client
@@ -238,7 +240,7 @@ jobs:
           git fetch --no-tags --depth=1 --filter=blob:none origin f227555034dafc4f3d25c49238d04cc61f3b030c
           test "$(git rev-parse HEAD)" = "$EXPECTED_TRIGGER"
           test "$(GIT_NO_LAZY_FETCH=1 git --no-replace-objects rev-parse --verify 'f227555034dafc4f3d25c49238d04cc61f3b030c^{tree}')" = 54cf71d8b6fbb27a2cb31dc9dd726a1375bff456
-          python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --repo . --sha "$EXPECTED_TRIGGER"
+          python3 scripts/verify_gramsetu_reviewed_v6_0_source.py --repo . --sha "$EXPECTED_TRIGGER"
           review=scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-atomic-pg17/current-native-v2-1
           (cd "$review"; echo "444117c3a775beb3f42c0d3f3dc7becbb55a291a037a156a0b46741992566a6a  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
           python3 "$review/native-contention.py" --source-root "$PWD" --validate-source-only

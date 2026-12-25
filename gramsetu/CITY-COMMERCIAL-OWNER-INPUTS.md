@@ -70,6 +70,7 @@ Discovery references are not inventory or approval. Non-food scope is first; foo
 - Provider sandbox accounts and secret manager provisioning, signed webhook, authentic bank/settlement reconciliation and actual refund procedure: ___
 - Independently reviewed fiscal policy for each seller-of-record, invoice issuer registration applicability and actual verified public tax details; approved legal numbering/template tax breakdown and actual e-invoice/IRN applicability if relevant: ___
 - Cash/COD/POS operational evidence, custody/receipt/collection/recovery controls only when the applicable later capability is reviewed: ___
+- Delivery organisation settlement agreement, individual courier entitlement/assignment and approved verified failed-attempt compensation policy (Q45), immutable route/category amount/currency and payer (no automatic extra customer charge), service/attempt/custody evidence, independent Ops approval, dispute/refund hold and duplicate-prevention rules, eligible recipient, Finance reconciliation and verified payout receipt. Organisation payable, buyer order total and individual courier earnings are different figures; do not display or pay an individual amount until its exact entitlement exists: ___
 
 GramSetu non-fiscal payment receipt is not a tax invoice. No real charge, payout, tax invoice, settlement or refund without applicable actual verified setup and approval. Unknown or late payment evidence is a review case, never a fake success or blind retry.
 

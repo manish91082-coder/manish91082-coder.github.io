@@ -1,5 +1,6 @@
 import {mountSignedMixedBagReview} from './rich-mixed-bag-review.mjs';
 import {mountMixedAtomicTest} from './rich-mixed-atomic-test.mjs';
+import {mountMixedNativeV2} from './rich-mixed-native-v2.mjs';
 import {mountMixedPayableTest} from './rich-mixed-payable-test.mjs';
 import {createPickupRequestRecoveryClient} from './rich-pickup-request-recovery.mjs';
 import {mountSignedBatchTest} from './rich-batch-action-test.mjs';
@@ -33,6 +34,7 @@ import {createOpsHealthClient,mountOpsHealthSummary} from './rich-ops-health.mjs
 import {createSavedAddressClient,mountSavedAddressSummary} from './rich-saved-addresses.mjs';
 import * as reviewedBuild from './rich-city-build.js';
 import {createFinanceSettlementClient,settlementLane} from './rich-finance-settlement-client.mjs';
+import {createReviewedPosClient,mountReviewedPos} from './rich-pos-reviewed-client.mjs';
 import {mountCityCommercialFinance} from './city-commercial-finance.js';
 import {createBeneficiaryStatementClient} from './beneficiary-statement-client.mjs';
 import {mountRichBeneficiaryStatement} from './rich-beneficiary-statement.mjs';
@@ -497,6 +499,20 @@ export async function createRichCityShell(){
   if(!mounted||mounted.path!==p||mounted.host!==host)return;
   const {token,view}=mounted,scope=homeScopes[p],approval=reviewHomeApproval(RICH_CITY_BUILD,localBuild.RICH_CITY_HOME_READ_UI_BUILD,location.origin);
   const active=()=>!bindPending&&token===serial&&mountedHost===host&&p===lastPath&&host?.isConnected&&!document.hidden&&current===view&&privateAllowed()&&actorValid(view?.actor);
+  // Private dormant POS TEST only; single independently signed optional lane.
+  if(['/workspace/franchise/operations','/workspace/seller/inventory','/workspace/ops/verification'].includes(p)&&localBuild.RICH_CITY_POS_REVIEW_UI_BUILD){
+   const live=Object.entries(localBuild).filter(([k,v])=>k.startsWith('RICH_CITY_')&&k!=='RICH_CITY_BUILD'&&v!=null);
+   if(!active()||live.length!==1||RICH_CITY_BUILD?.mode!=='test'||RICH_CITY_BUILD.origin!=='https://gs-pos-reviewed.invalid'||location.origin!==RICH_CITY_BUILD.origin)return;
+   let r;try{r=JSON.parse(RICH_CITY_BUILD.routeManifestJson);}catch{return;}
+   if(r?.version!=='GS_VILLAGE_CITY_ROUTE_MANIFEST_V8'||r.mode!=='test'||r.audience!=='full_synthetic'||r.sourceSha!==RICH_CITY_BUILD.sourceSha||r.origin!==location.origin||Object.keys(r.routes||{}).sort().join(',')!=='aftercare,auth,guest,operations,packet,payment,private,refundStatus'||!Array.isArray(r.routes.auth)||r.routes.auth.join(',')!=='session,signin,logout'||Object.entries(r.routes).some(([k,v])=>k!=='auth'&&(!Array.isArray(v)||v.length!==0))||!r.offerArtifacts||Object.getPrototypeOf(r.offerArtifacts)!==Object.prototype||Object.keys(r.offerArtifacts).length!==0)return;
+   let target=null;try{
+    const cap=await createReviewedPosClient({build:RICH_CITY_BUILD,approval:localBuild.RICH_CITY_POS_REVIEW_UI_BUILD,actor:view.actor,path:p,getSession:view.config.getSession,isCurrent:active});
+    if(!active()){cap.dispose();return;}
+    target=node('section',null,{'data-rich-pos-reviewed':'true','aria-label':'जाँचा टेस्ट POS मिलान'});host.append(target);
+    const part=mountReviewedPos(target,cap);homeMounts.push({dispose(){part.dispose();target.remove();}});
+   }catch{target?.remove();}
+   return;
+  }
   if(['/workspace/customer/orders','/workspace/seller/orders','/workspace/delivery/deliveries','/workspace/franchise/operations','/workspace/finance/settlements'].includes(p)&&localBuild.RICH_CITY_HOME_COD_TEST_UI_BUILD&&active()){
    try{const section=node('section',null,{'data-rich-home-cod-test':'true','aria-label':'घर डिलीवरी का अलग नियंत्रित नकद परीक्षण'});host.append(section);
     const m=await mountSignedHomeCod({panel:section,path:p,actor:view.actor,build:RICH_CITY_BUILD,approval:localBuild.RICH_CITY_HOME_COD_TEST_UI_BUILD,getSession:view.config.getSession,isCurrent:active});
@@ -539,7 +555,8 @@ export async function createRichCityShell(){
   const mixedOptions=[
    ['RICH_CITY_MIXED_BAG_REVIEW_TEST_UI_BUILD','https://gs-mixed-bag-review.invalid',['/workspace/customer/cart'],mountSignedMixedBagReview],
    ['RICH_CITY_MIXED_ATOMIC_TEST_UI_BUILD','https://gs-mixed-atomic.invalid',['/workspace/customer/cart','/workspace/customer/orders'],mountMixedAtomicTest],
-   ['RICH_CITY_MIXED_PAYABLE_TEST_UI_BUILD','https://gs-mixed-payable.invalid',['/workspace/customer/orders'],mountMixedPayableTest]
+   ['RICH_CITY_MIXED_PAYABLE_TEST_UI_BUILD','https://gs-mixed-payable.invalid',['/workspace/customer/orders'],mountMixedPayableTest],
+   ['RICH_CITY_MIXED_NATIVE_V2_UI_BUILD','https://gs-mixed-native.invalid',['/workspace/customer/cart','/workspace/customer/orders'],mountMixedNativeV2]
   ],mixedSelected=mixedOptions.filter(([name])=>localBuild[name]!=null);
   if(mixedSelected.length&&['/workspace/customer/cart','/workspace/customer/orders'].includes(p)){
    const optionalActive=Object.entries(localBuild).filter(([name,value])=>name.startsWith('RICH_CITY_')&&name!=='RICH_CITY_BUILD'&&value!=null);

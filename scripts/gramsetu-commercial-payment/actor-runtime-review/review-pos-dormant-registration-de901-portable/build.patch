@@ -1,0 +1,9 @@
+--- a/gramsetu/marketplace/rich-city-build.js
++++ b/gramsetu/marketplace/rich-city-build.js
+@@ -105,3 +105,6 @@
+ export const RICH_CITY_MIXED_BAG_REVIEW_TEST_UI_BUILD=null;
+ export const RICH_CITY_MIXED_ATOMIC_TEST_UI_BUILD=null;
+ export const RICH_CITY_MIXED_PAYABLE_TEST_UI_BUILD=null;
++
++// Separate signed local TEST POS count reconciliation; default closed.
++export const RICH_CITY_POS_REVIEW_UI_BUILD=null;

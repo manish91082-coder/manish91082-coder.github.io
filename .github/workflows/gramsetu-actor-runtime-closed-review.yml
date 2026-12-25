@@ -20,6 +20,10 @@ on:
       - 'scripts/reviewed-gramsetu-v5-7-source.inventory'
       - 'scripts/reviewed-gramsetu-v5-8-source.inventory'
       - 'scripts/reviewed-gramsetu-v5-9-source.inventory'
+      - 'scripts/reviewed-gramsetu-v6-0-source.inventory'
+      - 'scripts/verify_gramsetu_reviewed_v6_0_source.py'
+      - 'scripts/*gramsetu*closed_v6_0.py'
+      - 'scripts/rich-city-*-allowlist-v6-0.json'
       - 'scripts/verify_gramsetu_reviewed_v5_8_source.py'
       - 'scripts/verify_gramsetu_reviewed_v5_9_source.py'
       - 'scripts/*gramsetu*closed_v5_8.py'
@@ -504,14 +508,26 @@ jobs:
           export GS_CHROMIUM_EXECUTABLE="$(cd "$GS_REPO_ROOT/gramsetu/marketplace/e2e" && node -e 'console.log(require("playwright").chromium.executablePath())')"
           test -x "$GS_CHROMIUM_EXECUTABLE"
           (cd review-e04-browser-native && sha256sum -c SHA256SUMS && ./run-evaluator.sh && ./run-regressions.sh)
-      - name: Exact current E04 seller unknown ACK and own draft recovery
+      - name: Historical exact 6ce6 V5.9 E04 seller recovery plus current V6.0 source identity
         env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          CURRENT_TRIGGER: ${{ github.event.pull_request.head.sha || github.sha }}
+          HISTORICAL_V59: 6ce6b92e058f0257572618066d7ff56d5d6e4c6d
         run: |
           set -euo pipefail
           cd "$GITHUB_WORKSPACE"
-          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --sha "$EXPECTED_SHA"
+          test "$(git rev-parse HEAD)" = "$CURRENT_TRIGGER"
+          python3 scripts/verify_gramsetu_reviewed_v6_0_source.py --repo . --sha "$CURRENT_TRIGGER"
+          # Retain exact immutable V5.9 39-flag application evidence; V6 native
+          # rebind remains a separate review, not implied by this historical run.
+          git cat-file -e "$HISTORICAL_V59^{commit}" || git fetch --no-tags --depth=1 origin "$HISTORICAL_V59"
+          test "$(git rev-parse "$HISTORICAL_V59^{tree}")" = "7e4fd33f2637c95aea3fa8699710188ece6217f0"
+          Q=$(mktemp -d)
+          V59_ROOT="$Q/historical-v59"
+          cleanup_v59() { git -C "$GITHUB_WORKSPACE" worktree remove --force "$V59_ROOT" >/dev/null 2>&1 || true; rm -rf "$Q"; }
+          trap cleanup_v59 EXIT
+          git worktree add --detach "$V59_ROOT" "$HISTORICAL_V59"
+          (cd "$V59_ROOT"; python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --repo . --sha "$HISTORICAL_V59")
+          EXPECTED_SHA="$HISTORICAL_V59"
           historical="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-ad4e-portable"
           (cd "$historical"; echo "e583c8b67e171941284ae56b202077bf70f1f5b559012303eb64e8584bc4460c  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
           previous="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-273dd-portable"
@@ -520,11 +536,9 @@ jobs:
           (cd "$P"; echo "bad7bf1dbe76a5f14c93e9708b8d2a1857df700d5e9bd3acc61628e6f647e8db  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
           P="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-v59-combined-portable"
           (cd "$P"; echo "1e0d83ab180e670eed18692a5875fa5f36fa44391a6894b0ac791ac916806c48  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
-          Q=$(mktemp -d)
-          trap 'rm -rf "$Q"' EXIT
           mkdir -p "$Q/source" "$Q/extract" "$Q/tmp"
-          git archive "$EXPECTED_SHA" gramsetu/marketplace scripts/gramsetu-commercial-payment | tar -x -C "$Q/source"
-          python3 scripts/package_gramsetu_rich_city_closed_v5_9.py --repo . --sha "$EXPECTED_SHA" --out "$Q/review.zip"
+          git -C "$V59_ROOT" archive "$EXPECTED_SHA" gramsetu/marketplace scripts/gramsetu-commercial-payment | tar -x -C "$Q/source"
+          python3 "$V59_ROOT/scripts/package_gramsetu_rich_city_closed_v5_9.py" --repo "$V59_ROOT" --sha "$EXPECTED_SHA" --out "$Q/review.zip"
           python3 -m zipfile -e "$Q/review.zip" "$Q/extract"
           python3 "$P/rebind-current.py" --proven-package "$P" --proven-sha 1e0d83ab180e670eed18692a5875fa5f36fa44391a6894b0ac791ac916806c48 --source-root "$Q/source" --source-sha "$EXPECTED_SHA" --archive "$Q/review.zip" --archive-sha "$(sha256sum "$Q/review.zip" | cut -d' ' -f1)" --manifest-sha "$(sha256sum "$Q/extract/gramsetu/marketplace/review-manifest.json" | cut -d' ' -f1)" --out "$Q/rebound"
           ln -s "$GITHUB_WORKSPACE/gramsetu/marketplace/e2e/node_modules" "$Q/source/gramsetu/marketplace/e2e/node_modules"
@@ -1825,12 +1839,12 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
-      - name: Require independently reviewed committed V5.9 inventory
+      - name: Require independently reviewed committed V6.0 inventory and retained evidence
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -euo pipefail
-          python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --repo . --sha "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_reviewed_v6_0_source.py --repo . --sha "$EXPECTED_SHA"
           A=scripts/gramsetu-commercial-payment/actor-runtime-review
           # Frozen exact 39decd HOME component/native rollback and Fetch boundary proof integrity only.
           # HOME write mount is NOT commissioned; Fetch default503 and modeled read only, not real provider/host.
@@ -1895,6 +1909,10 @@ jobs:
           (cd "$A/review-mixed-native-059632e-transport-portable"; echo "96cafd93822cafdaab3a1266eee1ad332361c0cb92c6f7b9d13fd7886576faa3  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS; node --test test.mjs)
           (cd "$A/review-pos-reviewed-72975-portable"; echo "3b1326d4665e4909dc7978a568838f45bda9d4b5fafa07fe928cf972f0691c7e  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$A/review-pos-reviewed-72975-joined-portable"; echo "920eb8cf9ebdd4462886149b16995f3c2929065fbde058975fd6bf8f75cc9b22  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-dormant-pos-mixed-v60-portable"; echo "8e490cdea908d76618042b82cf0d593f913f3a82bbc25673c026a8b76307b89e  SOURCE-SHA256SUMS" | sha256sum -c -; sha256sum -c SOURCE-SHA256SUMS)
+          (cd "$A/review-pos-dormant-registration-de901-portable"; echo "e5bc3eea35460aff60cad1c94a81cb58c35a3542eeefe99104a62d4f0f3789ef  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-pos-v60-exact778-portable"; echo "a907d1e0053d45a002d61e398888501e000f5b815b552953aab6f8b2e93d00ed  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-mixed-native-ui-v2-059632e-portable"; echo "d649fb215c45a62c22466437d7ddcc18f7342e23ac67c6f4d5ea73a32b76beb1  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS; node --test test.mjs)
           (cd "$A/review-mixed-native-port-contract"; printf '%s  SHA256SUMS\n' b3cd8a3933e680af65f3efbb5d105110aa702250b2cd2a4829b18ea881ff6525 | sha256sum -c -; sha256sum -c SHA256SUMS; node --test mixed-native-contract.test.mjs)
           (cd "$A/review-mixed-delivered-refund-ccbef-portable"; printf '%s  SHA256SUMS\n' e00c4adb8bce03dfa03137011b23c06e56f28998f26302d033a4f3a0ef46d26e | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$A/review-mixed-atomic-pg17"; printf '%s  SHA256SUMS\n' a1a2c68723e8df067b7c0e411fba9270240f35d2eaf7ff809568ed88ec5c0766 | sha256sum -c -; sha256sum -c SHA256SUMS)
@@ -1956,3 +1974,75 @@ jobs:
           cp review-mixed-native-059632e-v2/mixed-native-quote-reserve.sql "$scratch/"
           echo "772e7e50535769d5411a154d7b4881f77f1966116968cc047b1df7825ac12f34  $scratch/mixed-native-quote-reserve.sql" | sha256sum -c -
           node "$scratch/verify-native.mjs"
+
+  current-v60-mixed-native-browser-review:
+    name: Current V6.0 buyer mixed quote and native reservation (controlled TEST)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact current V6 source and locked disposable test dependencies
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_reviewed_v6_0_source.py --repo . --sha "$EXPECTED_SHA"
+          (cd scripts/gramsetu-commercial-payment/actor-runtime-review; npm ci --ignore-scripts --no-audit --no-fund)
+          (cd gramsetu/marketplace/e2e; PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund; npx playwright install --with-deps chromium)
+          python3 -m venv "$RUNNER_TEMP/gs-current-v60-python"
+          "$RUNNER_TEMP/gs-current-v60-python/bin/python" -m pip install --disable-pip-version-check 'playwright==1.62.0'
+      - name: Reissue exact source-bound mixed V3 and run actual browser/native fixture
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          A="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review"
+          P="$A/review-mixed-native-ui-v2-059632e-portable"
+          (cd "$P"; echo "d649fb215c45a62c22466437d7ddcc18f7342e23ac67c6f4d5ea73a32b76beb1  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          Q=$(mktemp -d)
+          stage="$A/.gs-v60-mixed-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          test ! -e "$stage"
+          trap 'rm -rf -- "$Q" "$stage"' EXIT
+          mkdir "$Q/extract" "$Q/tmp"
+          python3 scripts/package_gramsetu_rich_city_closed_v6_0.py --repo . --sha "$EXPECTED_SHA" --out "$Q/review.zip"
+          python3 -m zipfile -e "$Q/review.zip" "$Q/extract"
+          export GS_CLOSED_ROOT="$Q/extract/gramsetu/marketplace"
+          python3 "$P/reissue-current.py" --repo . --source "$EXPECTED_SHA" --archive "$Q/review.zip" --archive-sha "$(sha256sum "$Q/review.zip" | cut -d' ' -f1)" --manifest-sha "$(sha256sum "$GS_CLOSED_ROOT/review-manifest.json" | cut -d' ' -f1)" --out "$stage"
+          cp "$stage/native-transport-review.py" "$stage/native-review.py"
+          export PATH="$RUNNER_TEMP/gs-current-v60-python/bin:$PATH"
+          export GS_CHROMIUM_EXECUTABLE="$(cd gramsetu/marketplace/e2e; node -e 'console.log(require("playwright").chromium.executablePath())')"
+          test -x "$GS_CHROMIUM_EXECUTABLE"
+          export TMPDIR="$Q/tmp"
+          (cd "$stage"; node --test test.mjs)
+          node "$stage/verify-native.mjs"
+          # Disposable native transaction and explicitly controlled browser; not hosted admission.
+
+  current-v60-mixed-durable-issuer-test:
+    name: Local durable mixed issuer status-only and restart safety (TEST only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify exact frozen local-only source and actual multi-process restart tests
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          cd scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-v6-durable-fence-portable
+          echo "85c437bf1a9dea16e22170996370884e2b03693b23ad09f786984c81fe5c2944  SHA256SUMS" | sha256sum -c -
+          sha256sum -c SHA256SUMS
+          node --test test.mjs

@@ -105,3 +105,9 @@ export const RICH_CITY_BATCH_FULL_RETURN_UI_BUILD=null;
 export const RICH_CITY_MIXED_BAG_REVIEW_TEST_UI_BUILD=null;
 export const RICH_CITY_MIXED_ATOMIC_TEST_UI_BUILD=null;
 export const RICH_CITY_MIXED_PAYABLE_TEST_UI_BUILD=null;
+
+// Separate signed local TEST POS count reconciliation; default closed.
+export const RICH_CITY_POS_REVIEW_UI_BUILD=null;
+
+// Separate independently signed local TEST mixed native group status; default closed.
+export const RICH_CITY_MIXED_NATIVE_V2_UI_BUILD=null;

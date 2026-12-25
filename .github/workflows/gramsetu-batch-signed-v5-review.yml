@@ -10,6 +10,10 @@ on:
       - 'gramsetu/marketplace/**'
       - 'scripts/reviewed-gramsetu-v5-8-source.inventory'
       - 'scripts/reviewed-gramsetu-v5-9-source.inventory'
+      - 'scripts/reviewed-gramsetu-v6-0-source.inventory'
+      - 'scripts/verify_gramsetu_reviewed_v6_0_source.py'
+      - 'scripts/*gramsetu*closed_v6_0.py'
+      - 'scripts/rich-city-*-allowlist-v6-0.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -71,24 +75,34 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Verify current source, derive isolated signed review and run joined native browser scenario
+      - name: Verify V6.0 identity and retain exact 6ce6 V5.9 signed native/browser regression
         env:
-          EXPECTED_TRIGGER: ${{ github.event.pull_request.head.sha || github.sha }}
+          CURRENT_TRIGGER: ${{ github.event.pull_request.head.sha || github.sha }}
+          HISTORICAL_V59: 6ce6b92e058f0257572618066d7ff56d5d6e4c6d
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$EXPECTED_TRIGGER"
-          python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --sha "$EXPECTED_TRIGGER"
+          test "$(git rev-parse HEAD)" = "$CURRENT_TRIGGER"
+          python3 scripts/verify_gramsetu_reviewed_v6_0_source.py --repo . --sha "$CURRENT_TRIGGER"
+          # Retain exact immutable V5.9 39-flag application evidence; V6 native
+          # rebind remains a separate review, not implied by this historical run.
+          git cat-file -e "$HISTORICAL_V59^{commit}" || git fetch --no-tags --depth=1 origin "$HISTORICAL_V59"
+          test "$(git rev-parse "$HISTORICAL_V59^{tree}")" = "7e4fd33f2637c95aea3fa8699710188ece6217f0"
           Q=$(mktemp -d)
-          trap 'rm -rf "$Q"' EXIT
+          V59_ROOT="$Q/historical-v59"
+          cleanup_v59() { git -C "$GITHUB_WORKSPACE" worktree remove --force "$V59_ROOT" >/dev/null 2>&1 || true; rm -rf "$Q"; }
+          trap cleanup_v59 EXIT
+          git worktree add --detach "$V59_ROOT" "$HISTORICAL_V59"
+          (cd "$V59_ROOT"; python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --repo . --sha "$HISTORICAL_V59")
+          EXPECTED_TRIGGER="$HISTORICAL_V59"
           A="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review"
           P="$A/review-batch-current-v3-b9c11cf-portable"
           R="$A/review-batch-current-v3-rebind-portable"
           (cd "$P"; echo "3c70b0ccb5e47b3a2a4abc9cd9fa6ca03b384401be4fe052a06faa4ce6f89491  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$R"; echo "89db5dd04f862ce1a321dc07c0cd93375dd55e013816b293a25d45c738400a80  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
           mkdir -p "$Q/source" "$Q/extract" "$Q/tmp"
-          git archive "$EXPECTED_TRIGGER" gramsetu/marketplace scripts/gramsetu-commercial-payment | tar -x -C "$Q/source"
-          python3 scripts/package_gramsetu_rich_city_closed_v5_9.py --repo . --sha "$EXPECTED_TRIGGER" --out "$Q/review.zip"
+          git -C "$V59_ROOT" archive "$EXPECTED_TRIGGER" gramsetu/marketplace scripts/gramsetu-commercial-payment | tar -x -C "$Q/source"
+          python3 "$V59_ROOT/scripts/package_gramsetu_rich_city_closed_v5_9.py" --repo "$V59_ROOT" --sha "$EXPECTED_TRIGGER" --out "$Q/review.zip"
           python3 -m zipfile -e "$Q/review.zip" "$Q/extract"
           python3 "$R/rebind-current.py" --verified-package "$P" --source-root "$Q/source" --source-sha "$EXPECTED_TRIGGER" --archive "$Q/review.zip" --archive-sha "$(sha256sum "$Q/review.zip" | cut -d' ' -f1)" --manifest-sha "$(sha256sum "$Q/extract/gramsetu/marketplace/review-manifest.json" | cut -d' ' -f1)" --out "$Q/rebound"
           cp -a "$Q/rebound/source-overlay/." "$Q/source/"
