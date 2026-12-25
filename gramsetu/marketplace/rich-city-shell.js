@@ -1,3 +1,4 @@
+import {createPickupRequestRecoveryClient} from './rich-pickup-request-recovery.mjs';
 import {mountSignedBatchTest} from './rich-batch-action-test.mjs';
 import {mountSignedHomeCod} from './rich-home-cod-test.mjs';
 import {createSignedHomeStaffWrite} from './rich-home-staff-write-test.mjs';
@@ -250,7 +251,7 @@ export async function createRichCityShell(){
  try{binding=await (RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v8'?bindV8:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v7'?bindV7:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v6'?bindV6:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v5'?bindV5:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v4'?bindV4:bindV3)({config:RICH_CITY_BUILD,onClearPrivate:clearPrivate,localPaymentApproval:localBuild.RICH_CITY_LOCAL_TEST_PAYMENT_UI_BUILD??null});}catch{}
  async function ensureBinding(){
   if(current)return current;if(!binding)return null;
-  if(!bindPending)bindPending=(async()=>{try{const v=await binding.bind();if(document.hidden)return null;current=v;audience=v.audience;cfg=v.config;if(cfg.enabled){const approval=reviewedBuild.RICH_CITY_SLOT_REPLACEMENT_UI_BUILD??null;let slotCfg=approval===null?{}:{slotReplacementEnabled:true};if(approval!==null&&v.audience==='protected'&&actorValid(v.actor)){try{slotCfg=await createSlotReplacementClient({build:RICH_CITY_BUILD,approval,actor:v.actor,getSession:v.config.getSession});}catch{}}if(current!==v||document.hidden)return null;configureCityCommercialBuyer({...cfg,...slotCfg,pickupCheckoutEnabled:checkoutReady(),pickupCheckoutSignInRequired:checkoutNeedsSignIn()});}
+  if(!bindPending)bindPending=(async()=>{try{const v=await binding.bind();if(document.hidden)return null;current=v;audience=v.audience;cfg=v.config;if(cfg.enabled){const approval=reviewedBuild.RICH_CITY_SLOT_REPLACEMENT_UI_BUILD??null;let slotCfg=approval===null?{}:{slotReplacementEnabled:true};if(approval!==null&&v.audience==='protected'&&actorValid(v.actor)){try{slotCfg=await createSlotReplacementClient({build:RICH_CITY_BUILD,approval,actor:v.actor,getSession:v.config.getSession});}catch{}}let pickupRequestRecovery=null;const recoveryApproval=reviewedBuild.RICH_CITY_PICKUP_REQUEST_RECOVERY_UI_BUILD??null;if(recoveryApproval&&v.audience==='protected'&&actorValid(v.actor)){try{pickupRequestRecovery=await createPickupRequestRecoveryClient({build:RICH_CITY_BUILD,approval:recoveryApproval,actor:v.actor,getSession:v.config.getSession,isCurrent:()=>current===v&&!document.hidden});}catch{}}if(current!==v||document.hidden)return null;configureCityCommercialBuyer({...cfg,...slotCfg,pickupRequestRecovery,pickupCheckoutEnabled:checkoutReady(),pickupCheckoutSignInRequired:checkoutNeedsSignIn()});}
     if(opsUi&&v.audience==='protected'&&actorValid(v.actor)){
       try{const loaders=await createOperationalArtifactLoader({...opsUi.artifactConfig,sourceSha:RICH_CITY_BUILD.sourceSha,origin:RICH_CITY_BUILD.origin,mode:'test',expectedActor:v.actor,getSession:v.config.getSession});if(current===v&&!document.hidden)artifactLoaders=loaders;}catch{artifactLoaders=null;}
     }
@@ -461,7 +462,7 @@ export async function createRichCityShell(){
    }catch{/* No generic fallback or unauthorized mount. */}
    return;
   }
-  if(['/workspace/customer/cart','/workspace/customer/orders','/workspace/seller/orders'].includes(p)&&localBuild.RICH_CITY_BATCH_TEST_UI_BUILD&&active()){
+  if(['/workspace/customer/cart','/workspace/customer/orders','/workspace/seller/orders','/workspace/franchise/pickup-proof'].includes(p)&&localBuild.RICH_CITY_BATCH_TEST_UI_BUILD&&active()){
    try{const section=node('section',null,{'data-rich-batch-test':'true','aria-label':'दो स्वतंत्र विक्रेता · नियंत्रित टेस्ट थैला'});host.append(section);
     const m=await mountSignedBatchTest({panel:section,path:p,actor:view.actor,build:RICH_CITY_BUILD,approval:localBuild.RICH_CITY_BATCH_TEST_UI_BUILD,getSession:view.config.getSession,isCurrent:active});
     if(active())homeMounts.push({dispose(){m.dispose();section.remove();}});else{m.dispose();section.remove();}

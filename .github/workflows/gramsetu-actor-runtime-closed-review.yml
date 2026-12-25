@@ -15,6 +15,12 @@ on:
       - 'scripts/reviewed-gramsetu-v5-source.inventory'
       - 'scripts/reviewed-gramsetu-v5-1-source.inventory'
       - 'scripts/reviewed-gramsetu-v5-4-source.inventory'
+      - 'scripts/reviewed-gramsetu-v5-5-source.inventory'
+      - 'scripts/reviewed-gramsetu-v5-6-source.inventory'
+      - 'scripts/verify_gramsetu_reviewed_v5_6_source.py'
+      - 'scripts/*gramsetu*closed_v5_6.py'
+      - 'scripts/rich-city-*-allowlist-v5-6.json'
+      - 'scripts/verify_gramsetu_reviewed_v5_5_source.py'
       - 'scripts/verify_gramsetu_reviewed_v5_4_source.py'
       - 'scripts/*gramsetu*closed_v5_4.py'
       - 'scripts/rich-city-*-allowlist-v5-4.json'
@@ -1719,7 +1725,7 @@ jobs:
 
 
   current-v5-4-source-identity:
-    name: Current V5.4 exact trigger source identity and independent batch partial-approval evidence
+    name: Current V5.6 exact trigger source identity and independent batch partial-approval evidence
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     steps:
@@ -1727,12 +1733,12 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
-      - name: Require independently reviewed committed V5.4 inventory
+      - name: Require independently reviewed committed V5.6 inventory
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -euo pipefail
-          python3 scripts/verify_gramsetu_reviewed_v5_4_source.py --repo . --sha "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_reviewed_v5_6_source.py --repo . --sha "$EXPECTED_SHA"
           A=scripts/gramsetu-commercial-payment/actor-runtime-review
           # Frozen exact 39decd HOME component/native rollback and Fetch boundary proof integrity only.
           # HOME write mount is NOT commissioned; Fetch default503 and modeled read only, not real provider/host.
@@ -1751,14 +1757,22 @@ jobs:
           (cd "$A/review-neon-fetch-v53-9e09-native-read"; printf '%s  SHA256SUMS\n' 5de55924934f719055eb1069d58c21538106eae9b19c1225887f9a7ab0f6d710 | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$A/review-batch-signed-9e09-v1-portable"; printf '%s  SHA256SUMS\n' defb9195ef8400524c93245611a331e7c9cbf56bdba24426ec3bdec9133bf9df | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$A/review-batch-signed-9e09-v2-portable"; printf '%s  SHA256SUMS\n' 17f66242de32055766845f253104c2f2586dd4f2ca321247d5b031fe668ef07b | sha256sum -c -; sha256sum -c SHA256SUMS)
+          # Frozen V5.5 source overlays: dedicated native write and browser replay workflows.
+          (cd "$A/review-neon-fetch-v53-9e09-native-write"; printf '%s  SHA256SUMS\n' 63176761194f5cf392e576426e0554f66938ce8d0c9a9ec3b6510426d1881741 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-batch-signed-9e09-v3-portable"; printf '%s  SHA256SUMS\n' e2772c65ded1a3888ef83832427af73e7682820aaa90fb46844e4f9d83a0cd24 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-batch-signed-9e09-v4-portable"; printf '%s  SHA256SUMS\n' b5b45dd84262be7736cc82e6b9b6c7377ace76a83fdd12ad82ccca9e4e325c63 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-neon-fetch-v53-9e09-request-recovery"; printf '%s  SHA256SUMS\n' ed06d11f54894ed89a5477a105042006cd16d4106e5ca0b78a6499eccccdc2b1 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-batch-signed-9e09-v5-portable"; printf '%s  SHA256SUMS\n' 6f2552cc25c5691e5d9f8833e76591263d6803a4b67dcaa1ac3176cc037d8623 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-current-batch-0be4-portable"; printf '%s  SHA256SUMS\n' c3fe1d14d03bd0bd34343dcc671fe1076f49c8b54d54942404e22cd3de26ecbf | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-current-pickup-recovery-0be4"; printf '%s  SHA256SUMS\n' b0b6e9097aad488c6c5b02734a4123d308af193aee1b79b6923e570e178b62c5 | sha256sum -c -; sha256sum -c SHA256SUMS)
   v5-4-retained-review-and-source-identity:
-    name: Current V5.4 source identity and retained historical/native reviews
+    name: Current V5.6 source identity and retained historical/native reviews
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     if: ${{ always() }}
     needs: [v5-3-retained-review-and-source-identity, current-v5-4-source-identity]
     steps:
-      - name: Require retained reviews and current V5.4 source identity (closed browser gate separate)
+      - name: Require retained reviews and current V5.6 source identity (closed browser gate separate)
         env:
           RESULTS: ${{ toJSON(needs) }}
         run: |

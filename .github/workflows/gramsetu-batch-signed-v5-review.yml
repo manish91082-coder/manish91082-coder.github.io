@@ -1,0 +1,55 @@
+name: GramSetu exact V5.3 signed partial-order delivery and refund review
+# Synthetic native DB + intercepted Chromium. No provider, hosted credentials,
+# public deployment, genuine payment or physical handover or real goods.
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/gramsetu-batch-signed-v5-review.yml'
+      - 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-batch-signed-9e09-v*-portable/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gramsetu-batch-signed-v5-review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pinned-signed-partial-delivery-and-refund:
+    name: Historical exact 9e09 partial approval, accepted-only mock capture, delivery, quarantine, mock refund and owner receipt
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify packages and replay signed native/browser scenario
+        env:
+          EXPECTED_TRIGGER: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_TRIGGER"
+          S=9e09d43b3932da65853ca69e2947e06b1b4fbe9f
+          test "$(git rev-parse "$S^{tree}")" = 4623c36bde6b8505551fa41a7495367a9735edfb
+          P="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review/review-batch-signed-9e09"
+          Q=$(mktemp -d)
+          trap 'rm -rf "$Q"' EXIT
+          mkdir -p "$Q/source" "$Q/extract"
+          git archive "$S" gramsetu/marketplace scripts/gramsetu-commercial-payment scripts/package_gramsetu_rich_city_closed_v5_3.py scripts/rich-city-closed-source-allowlist-v5-3.json | tar -x -C "$Q/source"
+          python3 "$Q/source/scripts/package_gramsetu_rich_city_closed_v5_3.py" --repo "$GITHUB_WORKSPACE" --sha "$S" --out "$Q/review.zip"
+          printf '%s  %s\n' aec49d5a82cf121977018ef67bcb91f29ee28e0b8da317354bb2093a3771f828 "$Q/review.zip" | sha256sum -c -
+          python3 -m zipfile -e "$Q/review.zip" "$Q/extract"
+          for spec in 'v1 defb9195ef8400524c93245611a331e7c9cbf56bdba24426ec3bdec9133bf9df' 'v2 17f66242de32055766845f253104c2f2586dd4f2ca321247d5b031fe668ef07b' 'v3 e2772c65ded1a3888ef83832427af73e7682820aaa90fb46844e4f9d83a0cd24' 'v4 b5b45dd84262be7736cc82e6b9b6c7377ace76a83fdd12ad82ccca9e4e325c63' 'v5 6f2552cc25c5691e5d9f8833e76591263d6803a4b67dcaa1ac3176cc037d8623'; do
+            read -r v digest <<< "$spec"
+            R="$P-$v-portable"
+            (cd "$R"; printf '%s  SHA256SUMS\n' "$digest" | sha256sum -c -; sha256sum -c SHA256SUMS)
+            cp -a "$R/source-overlay/." "$Q/source/"
+          done
+          (cd "$Q/source/gramsetu/marketplace/e2e"; PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund; npx playwright install --with-deps chromium)
+          cd "$Q/source/scripts/gramsetu-commercial-payment/actor-runtime-review"
+          npm ci --ignore-scripts --no-audit --no-fund
+          GS_CLOSED_ROOT="$Q/extract/gramsetu/marketplace" node review-0251/verify-signed.mjs
