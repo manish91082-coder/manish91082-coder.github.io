@@ -1,3 +1,4 @@
+import {mountSignedBatchTest} from './rich-batch-action-test.mjs';
 import {mountSignedHomeCod} from './rich-home-cod-test.mjs';
 import {createSignedHomeStaffWrite} from './rich-home-staff-write-test.mjs';
 import {createSignedHomeBuyerWrite} from './rich-home-buyer-write-test.mjs';
@@ -458,6 +459,13 @@ export async function createRichCityShell(){
     host.append(section);const m=mountCityCommercialHome(section,cap.role,cap.tab,cap.config);
     if(active())homeMounts.push({dispose(){m.dispose();section.remove();}});else{m.dispose();section.remove();}
    }catch{/* No generic fallback or unauthorized mount. */}
+   return;
+  }
+  if(['/workspace/customer/cart','/workspace/customer/orders','/workspace/seller/orders'].includes(p)&&localBuild.RICH_CITY_BATCH_TEST_UI_BUILD&&active()){
+   try{const section=node('section',null,{'data-rich-batch-test':'true','aria-label':'दो स्वतंत्र विक्रेता · नियंत्रित टेस्ट थैला'});host.append(section);
+    const m=await mountSignedBatchTest({panel:section,path:p,actor:view.actor,build:RICH_CITY_BUILD,approval:localBuild.RICH_CITY_BATCH_TEST_UI_BUILD,getSession:view.config.getSession,isCurrent:active});
+    if(active())homeMounts.push({dispose(){m.dispose();section.remove();}});else{m.dispose();section.remove();}
+   }catch{host.querySelector('[data-rich-batch-test=true]')?.remove();}
    return;
   }
   if(!scope||!approval||!active())return;

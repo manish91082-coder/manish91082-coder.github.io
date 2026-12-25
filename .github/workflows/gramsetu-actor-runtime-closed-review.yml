@@ -14,6 +14,10 @@ on:
       - 'scripts/reviewed-gramsetu-v4-source.inventory'
       - 'scripts/reviewed-gramsetu-v5-source.inventory'
       - 'scripts/reviewed-gramsetu-v5-1-source.inventory'
+      - 'scripts/reviewed-gramsetu-v5-4-source.inventory'
+      - 'scripts/verify_gramsetu_reviewed_v5_4_source.py'
+      - 'scripts/*gramsetu*closed_v5_4.py'
+      - 'scripts/rich-city-*-allowlist-v5-4.json'
       - 'scripts/reviewed-gramsetu-v5-3-source.inventory'
       - 'scripts/verify_gramsetu_reviewed_v5_3_source.py'
       - 'scripts/*gramsetu*closed_v5_3.py'
@@ -1672,17 +1676,18 @@ jobs:
 
 
   current-v5-3-source-identity:
-    name: Current V5.3 exact trigger source identity and independent HOME COD test evidence
+    # Retained exact V5.3 source inventory/manifest; no V5.4 acceptance.
+    name: Historical V5.3 exact trigger source identity and independent HOME COD test evidence
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: 9e09d43b3932da65853ca69e2947e06b1b4fbe9f
           persist-credentials: false
       - name: Require independently reviewed committed V5.3 inventory
         env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EXPECTED_SHA: 9e09d43b3932da65853ca69e2947e06b1b4fbe9f
         run: |
           set -euo pipefail
           python3 scripts/verify_gramsetu_reviewed_v5_3_source.py --repo . --sha "$EXPECTED_SHA"
@@ -1711,3 +1716,50 @@ jobs:
           RESULTS: ${{ toJSON(needs) }}
         run: |
           python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert set(r)=={"v5-2-retained-review-and-source-identity","current-v5-3-source-identity"} and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
+
+
+  current-v5-4-source-identity:
+    name: Current V5.4 exact trigger source identity and independent batch partial-approval evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Require independently reviewed committed V5.4 inventory
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          python3 scripts/verify_gramsetu_reviewed_v5_4_source.py --repo . --sha "$EXPECTED_SHA"
+          A=scripts/gramsetu-commercial-payment/actor-runtime-review
+          # Frozen exact 39decd HOME component/native rollback and Fetch boundary proof integrity only.
+          # HOME write mount is NOT commissioned; Fetch default503 and modeled read only, not real provider/host.
+          (cd "$A/review-home-current-39decd-portable"; printf '%s  SHA256SUMS\n' 4724086f5eb084643ec1f7fc3325ffdc737c56a74ebdd8051a2219f5fe02c99a | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-neon-fetch-v51-39decd"; printf '%s  SHA256SUMS\n' 9bbff567621c7f9aaf0e8e9472180371d5a5b868c8ba93480d0af8b7fcf8aab7 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          # Frozen exact39decd HOME buyer signed local proof only, separate staff review below.
+          (cd "$A/review-home-signed-buyer-39decd-v3-portable"; printf '%s  SHA256SUMS\n' 6653fb0543a8c4b27564627841b5e7ad142d1b2530dc1c352aff7e4ed8e73265 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          # Frozen exact39decd separate signed local HOME staff V1 then V2 dispatch hardening; not hosted acceptance.
+          (cd "$A/review-home-signed-staff-39decd-v1-portable"; printf '%s  SHA256SUMS\n' 6212d1455c3b535f6d4877067e9c8b4e1f9679175c7d2c9596e49caf7a93ab93 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-home-signed-staff-39decd-v2-portable"; printf '%s  SHA256SUMS\n' 83b859099811c2c5a7eb70ee9ce8c9e405c6be6b363f7081bb465f90cb00f54b | sha256sum -c -; sha256sum -c SHA256SUMS)
+          # Frozen separately signed synthetic HOME COD V3 proof, exact historical 39decd base.
+          # This checks source integrity, not hosted acceptance, real cash or provider activity.
+          (cd "$A/review-home-cod-signed-39decd-v3-portable"; printf '%s  SHA256SUMS\n' bc7f13e77fcc4bdbb9df148e71d35c4d797a823d8bda290d1991f58ed117e91e | sha256sum -c -; sha256sum -c SHA256SUMS)
+          # Frozen exact9e09 Native Fetch owner-read and separate multi-seller synthetic batch V1/V2.
+          # Integrity only here, historical native Fetch actual replay has its own CI workflow.
+          (cd "$A/review-neon-fetch-v53-9e09-native-read"; printf '%s  SHA256SUMS\n' 5de55924934f719055eb1069d58c21538106eae9b19c1225887f9a7ab0f6d710 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-batch-signed-9e09-v1-portable"; printf '%s  SHA256SUMS\n' defb9195ef8400524c93245611a331e7c9cbf56bdba24426ec3bdec9133bf9df | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-batch-signed-9e09-v2-portable"; printf '%s  SHA256SUMS\n' 17f66242de32055766845f253104c2f2586dd4f2ca321247d5b031fe668ef07b | sha256sum -c -; sha256sum -c SHA256SUMS)
+  v5-4-retained-review-and-source-identity:
+    name: Current V5.4 source identity and retained historical/native reviews
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    if: ${{ always() }}
+    needs: [v5-3-retained-review-and-source-identity, current-v5-4-source-identity]
+    steps:
+      - name: Require retained reviews and current V5.4 source identity (closed browser gate separate)
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert set(r)=={"v5-3-retained-review-and-source-identity","current-v5-4-source-identity"} and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
