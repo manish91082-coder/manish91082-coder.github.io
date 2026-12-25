@@ -461,6 +461,10 @@ jobs:
           node --test gramsetu/marketplace/e2e/city-commercial-support-voice.test.mjs
           joined_e02_e04="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-joined-e02-e04-6fb-portable"
           (cd "$joined_e02_e04"; echo "acf9d231aced6ea96d29a86a91548cb24ddedc5abbb4a6dddeebcc808925a494  SOURCE-SHA256SUMS" | sha256sum -c -; sha256sum -c SOURCE-SHA256SUMS)
+          native_recovery_home="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-exact-6eb3-recovery-home-portable"
+          (cd "$native_recovery_home"; echo "18c66fe4b1f05eceebd0aab08ca560047c727cfb5992f16495063517f6ffb59b  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          mixed_preview="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-bag-preview-b773-portable"
+          (cd "$mixed_preview"; echo "34a2f52ab74618f0ae6be198e7898aed6ec89f95da12ec6bc624444c4cc97ea9  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS; node --test mixed-bag-contract.test.mjs)
           joined_e02_e09="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-joined-e02-e09-c13-portable-v2"
           (cd "$joined_e02_e09"; echo "abe9b08b0e8922c226e040ef3d12c13a13c7ec71cbe6eb26ded7071a52706d25  SOURCE-SHA256SUMS" | sha256sum -c -; sha256sum -c SOURCE-SHA256SUMS)
           native_auth="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-native-session-42fe-portable"

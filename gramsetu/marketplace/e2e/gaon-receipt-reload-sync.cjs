@@ -10,13 +10,13 @@ const mime={'.js':'text/javascript','.mjs':'text/javascript','.json':'applicatio
  const b=await chromium.launch({headless:true,executablePath:process.env.GS_TEST_CHROMIUM||undefined});
  try{
   for(const width of [390,1365]){
-   const c=await b.newContext({viewport:{width,height:900},serviceWorkers:'block'}),p=await c.newPage();let reads=0,catalogue=0,load=0;const errors=[];
+   const c=await b.newContext({viewport:{width,height:900},serviceWorkers:'block'}),p=await c.newPage();let reads=0,catalogue=0,load=0,actor='bb1b2551-6831-49df-8fd2-a1f748206612';const errors=[];
    p.on('pageerror',e=>errors.push(e.message));
    await c.route('**/*',async r=>{
     const u=new URL(r.request().url());if(u.origin!==origin)return r.abort();
     if(u.pathname.startsWith(prefix+'__gaon_lifecycle_fixture__/')){
      const n=u.pathname.split('/').at(-1);
-     if(n==='session')return r.fulfill({json:{user_id:'bb1b2551-6831-49df-8fd2-a1f748206612',role:'buyer'}});
+     if(n==='session')return r.fulfill({json:{user_id:actor,role:'buyer'}});
      assert.equal(n,'read_gaon_saathi_sandbox_lifecycle');
      assert.deepEqual(r.request().postDataJSON(),{p_order_id:order,p_workspace_role:'buyer'});
      reads++;await new Promise(x=>setTimeout(x,35));return r.fulfill({json:row});
@@ -33,13 +33,25 @@ const mime={'.js':'text/javascript','.mjs':'text/javascript','.json':'applicatio
    const panel=p.locator('[data-gs-gaon-lifecycle-fixture]');
    for(load=0;load<3;load++){
     if(load)await p.reload();
-    await submitReceiptLookup(p,panel,order,()=>reads);
+    await submitReceiptLookup(p,panel,order,()=>reads,{forceSameWorkspaceHydration:true});
     await expect(panel).toContainText('वापसी केंद्र पर दर्ज');
     await expect(panel.locator('dt',{hasText:'कुल रकम'}).locator('+ dd')).toHaveText(new Intl.NumberFormat('hi-IN',{style:'currency',currency:'INR'}).format(row.grand_total));
     assert.equal(catalogue,load+1,'one catalogue request per reload');
     assert.equal(reads,load+1,'one lifecycle request per explicit action');
    }
-   assert.deepEqual(errors,[]);console.log('PASS controlled reload/hydration three times, one request/receipt per submission',width);
+   // A session change must not transfer the old receipt code, active focus,
+   // or private lookup output into the newly mounted actor's form.
+   const field=panel.getByLabel('परीक्षण ऑर्डर कोड');
+   await field.focus();await expect(field).toBeFocused();
+   const previous=await field.elementHandle();assert(previous);
+   actor='cc1b2551-6831-49df-8fd2-a1f748206612';
+   try{
+    await p.evaluate(()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed')));
+    await p.waitForFunction(old=>{const n=document.querySelector('[data-gs-gaon-lifecycle-fixture] input');return n&&n!==old;},previous);
+    await expect(field).toBeVisible();await expect(field).toHaveValue('');await expect(field).not.toBeFocused();
+    await expect(panel.locator('[data-gs-lifecycle-details]')).toBeHidden();assert.equal(reads,3);
+   }finally{await previous.dispose();}
+   assert.deepEqual(errors,[]);console.log('PASS controlled reload/hydration three times, one request/receipt per submission and account change clears old focus/data',width);
    await c.close();
   }
  }finally{await b.close();}

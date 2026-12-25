@@ -115,3 +115,49 @@ jobs:
           test "$(docker exec "$name" psql -h /socket -U postgres -d postgres -Atc 'SHOW listen_addresses')" = ""
           test "$(docker inspect --format '{{.HostConfig.NetworkMode}}' "$name")" = none
           python3 "$review/native-contention.py" --source-root "$PWD" --socket "$scratch/socket"
+  e14-cold-restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install existing pinned PG QA client
+        run: python -m pip install --disable-pip-version-check 'psycopg[binary]==3.2.13'
+      - name: Exact source and private isolated PostgreSQL cold restore
+        shell: bash
+        env:
+          GS_SOURCE_COMMIT: e2afa766db056ae2c210bc7c052a0f33ec6f716d
+        run: |
+          set -euo pipefail
+          test "${#GS_SOURCE_COMMIT}" = 40
+          [[ "$GS_SOURCE_COMMIT" =~ ^[a-f0-9]{40}$ ]]
+          test "$(git rev-parse "$GS_SOURCE_COMMIT^{tree}")" = 9e66998d8d2e0ba6206289bbeef66decf9eaade2
+          review="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-e14-cold-restore-b773"
+          (cd "$review" && echo "be50ec17cee68a7acb6b8ea4e365de881c865189e1914caa26fd9c89a68ed4c7  SOURCE-SHA256SUMS" | sha256sum -c - && sha256sum -c SOURCE-SHA256SUMS)
+          scratch=$(mktemp -d /tmp/gramsetu-e14-ci.XXXXXX)
+          trap 'rm -rf -- "$scratch"' EXIT
+          # Separate immutable source checkout; no branch mutation or stored auth.
+          git clone --quiet --no-hardlinks --no-checkout "$PWD" "$scratch/source"
+          git -C "$scratch/source" checkout --quiet --detach "$GS_SOURCE_COMMIT"
+          # Existing exact embedded native binary distribution; third-party
+          # dependency provisioning only, not part of offline database exercise.
+          npm pack --ignore-scripts --pack-destination "$scratch" '@embedded-postgres/linux-x64@17.12.0-beta.19' >/dev/null
+          tarball="$scratch/embedded-postgres-linux-x64-17.12.0-beta.19.tgz"
+          test "$(openssl dgst -sha512 -binary "$tarball" | openssl base64 -A)" = '8N6O9R9fadbb8Fnab2DUwhjVr4zKck8+Z1kTuEKiMdPvlzySv1vVNZLCttsv3ErkIkDwvHq0eWBNi9kAmfrPcw=='
+          tar -xzf "$tarball" -C "$scratch"
+          node "$scratch/package/scripts/hydrate-symlinks.js"
+          export GS_PG_BIN="$scratch/package/native/bin" GS_REPO_ROOT="$scratch/source"
+          (cd "$GS_PG_BIN"; printf '%s\n' '5d8f2da75860912c0c9300cde81357139d3d7e55f12c78a9948873a632496b26  postgres' 'c81409ec72a6a046c6c37c31a080d8c8141f16ad158fbd4b4307a70bc61f0a0a  initdb' 'cd9ee722b601a391bb2a9a8760ac6197c832f18d8b3b8dce5ad7ee830e53934a  pg_ctl' | sha256sum -c)
+          python -B "$review/cold-restore.py" --validate-source-only
+          python -B "$review/cold-restore.py"
+          # No artifact upload. Source/backup/restore remain private temp and
+          # are removed in runner finally/trap; only aggregate PASS lines.

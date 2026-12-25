@@ -832,7 +832,7 @@ jobs:
           export GS_CORE_REVIEW_ROOT="$base/review-0256-hardened"
           export GS_PICKUP_REVIEW_ROOT="$base/review-0257-v8"
           export GS_AFTERCARE_REVIEW_ROOT="$base/review-fulfilment-aftercare-http"
-          (cd review-rich-dispatcher-paid-local && sha256sum -c SHA256SUMS && sha256sum -c SHA256SUMS-startup-review && sha256sum -c SHA256SUMS-startup-review-v2 && echo "676a4fd5d186627604d092dc9b605fcb8e8c5c56c90d1eabbb288faff4ff36d1  SHA256SUMS-startup-review-v3" | sha256sum -c - && sha256sum -c SHA256SUMS-startup-review-v3 && echo "14f5067a33d3368b9c06802dab382067a3787b18ac2b0d1e2d344f2a329ab7f1  SHA256SUMS-startup-review-v4" | sha256sum -c - && sha256sum -c SHA256SUMS-startup-review-v4 && PYTHONDONTWRITEBYTECODE=1 python3 test-browser-paid-startup-review-v4.py && node --test test.mjs)
+          (cd review-rich-dispatcher-paid-local && sha256sum -c SHA256SUMS && sha256sum -c SHA256SUMS-startup-review && sha256sum -c SHA256SUMS-startup-review-v2 && echo "676a4fd5d186627604d092dc9b605fcb8e8c5c56c90d1eabbb288faff4ff36d1  SHA256SUMS-startup-review-v3" | sha256sum -c - && sha256sum -c SHA256SUMS-startup-review-v3 && echo "14f5067a33d3368b9c06802dab382067a3787b18ac2b0d1e2d344f2a329ab7f1  SHA256SUMS-startup-review-v4" | sha256sum -c - && sha256sum -c SHA256SUMS-startup-review-v4 && echo "0fcd26be33a4a6b2591e1f3134185ebd8c18c43cb336d2a6430a15d9e9025dec  SHA256SUMS-startup-review-v5" | sha256sum -c - && sha256sum -c SHA256SUMS-startup-review-v5 && PYTHONDONTWRITEBYTECODE=1 python3 reproduce-v4-get-race.py . && PYTHONDONTWRITEBYTECODE=1 python3 test-browser-paid-startup-review-v5.py && node --test test.mjs)
           (cd review-current-native-fulfilment-7d4 && sha256sum -c SHA256SUMS && sha256sum -c SOURCE-PINS.txt)
           node review-current-native-fulfilment-7d4/verify.mjs
       - name: Remove owned historical review worktree
@@ -1850,6 +1850,7 @@ jobs:
           (cd "$A/review-current-full-return-8e8a-portable"; printf '%s  SHA256SUMS\n' be45b2f72effa70763bbde4ee421d117ad88eda9a995c2236ae8ac2dce4a8c9f | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$A/review-browser-sharding-fb52-portable"; printf '%s  SHA256SUMS\n' 72863d50f125c7b7492849e1d96a084d805b10ea8d54420be648a361b4c062a3 | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$A/review-q98-q101-reverse-cost-fb52-portable"; printf '%s  SHA256SUMS\n' 5467d277fe8066f5c98f3eddbff8b31881eb23d5954892d665469d990486a22d | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-q98-q101-role-projection-b773-portable-v2"; printf '%s  SOURCE-SHA256SUMS\n' 59d7e2c1b4b576e29df9377890a017f7efc30a8d9d3fe4e3846ead48e59dc966 | sha256sum -c -; sha256sum -c SOURCE-SHA256SUMS)
           (cd "$A/review-q98-q101-reverse-cost-prior-portable"; printf '%s  SHA256SUMS\n' 1cd1b05d2610b792a96d63e1e39a3d9180d99160f43129312f60b65e8e1ad750 | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$A/review-home-reverse-availability-39decd-v2-portable"; printf '%s  SHA256SUMS\n' 3b37a033d16ea186eab35db5c6a9dd7fa250c1d8b3644092f6e16d1b5e7b092d | sha256sum -c -; sha256sum -c SHA256SUMS)
   v5-4-retained-review-and-source-identity:

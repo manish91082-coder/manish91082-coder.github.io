@@ -25,11 +25,16 @@ SINGLE={
  'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/browser-paid-driver-startup-review-v4.py',
  'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/test-browser-paid-startup-review-v4.py',
  'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/SHA256SUMS-startup-review-v4',
+ 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/STARTUP-REVIEW-V5.md',
+ 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/reproduce-v4-get-race.py',
+ 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/test-browser-paid-startup-review-v5.py',
+ 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/SHA256SUMS-startup-review-v5',
  'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-refund-local/browser-refund-host-tunnel-review-v2.mjs',
  'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-refund-local/SHA256SUMS-tunnel-review-v2',
  '.github/workflows/gramsetu-actor-runtime-closed-review.yml','.github/workflows/gramsetu-rich-shell-integration-qa.yml','.github/workflows/gramsetu-home-cod-postgres17-contention.yml',
 }
 def included(n):
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-q98-q101-role-projection-b773-portable-v2/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-bounded-provider-94e-portable/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-native-session-42fe-portable/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-protected-provider-port-42fe-portable/'):return True
@@ -40,6 +45,10 @@ def included(n):
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-273dd-portable/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-099202-portable/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-quote-slot-busy-9e96-portable/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-exact-6eb3-recovery-home-portable/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-bag-preview-b773-portable/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-e14-cold-restore-b773/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-private-illustrative-b773/'):return True
  if any(n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/'+p+'/') for p in ('review-seller-draft-unknown-24f-portable','review-0233-current-native-24f-portable','review-0233-browser-native-current-anchor')):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-neon-native-protected-session-24f-portable/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-home-reveal-timing-39decd-portable/'):return True
