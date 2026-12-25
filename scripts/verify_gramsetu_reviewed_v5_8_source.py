@@ -24,6 +24,11 @@ SINGLE={
  '.github/workflows/gramsetu-actor-runtime-closed-review.yml','.github/workflows/gramsetu-rich-shell-integration-qa.yml',
 }
 def included(n):
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-ad4e-portable/'):return True
+ if any(n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/'+p+'/') for p in ('review-seller-draft-unknown-24f-portable','review-0233-current-native-24f-portable','review-0233-browser-native-current-anchor')):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-neon-native-protected-session-24f-portable/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-home-reveal-timing-39decd-portable/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-support-photo-24f-portable/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-native-recovery-current-rebind-portable/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-native-recovery-busy-tls-495a-portable/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-pickup-recovery-busy-495a-portable/'):return True

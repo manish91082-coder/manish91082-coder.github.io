@@ -3,7 +3,7 @@
   "files": {
     ".github/workflows/gramsetu-actor-runtime-closed-review.yml": {
       "mode": "100644",
-      "sha256": "9540b9e9aeb4d03cd3dbcd611b036ce946a057d87eb508c503649fda193338d1"
+      "sha256": "fd5b6c36174b534d1d674331ff9dbd486e57fa61004cfc92fff4ca3796278b57"
     },
     ".github/workflows/gramsetu-batch-signed-v5-review.yml": {
       "mode": "100644",
@@ -11,7 +11,7 @@
     },
     ".github/workflows/gramsetu-home-reverse-availability-review.yml": {
       "mode": "100644",
-      "sha256": "c17324b6038faf07646e30d194426447808ce8c8532eae36a10c01c74a5745fd"
+      "sha256": "bc5309471ed983fc3496504e0473f368596fd6f3099f13a509ed07517cce184a"
     },
     ".github/workflows/gramsetu-marketplace-browser-e2e.yml": {
       "mode": "100644",
@@ -35,7 +35,7 @@
     },
     ".github/workflows/gramsetu-rich-shell-integration-qa.yml": {
       "mode": "100644",
-      "sha256": "ca6b891745d490cea573154b6b2664bfe12b289ed8eb841b3a0f9046831c46dd"
+      "sha256": "a146978b84152e0d984cb62abb002d8853716bd5bdbc559cc28a0bc2dbe2f17a"
     },
     "gramsetu/marketplace/BACKEND-PARALLEL-IMPLEMENTATION-PLAN-v1.0.md": {
       "mode": "100644",
@@ -227,7 +227,7 @@
     },
     "gramsetu/marketplace/city-commercial-catalogue.js": {
       "mode": "100644",
-      "sha256": "8a54b30b5d0d4a7c5502a25ebb63f9243d16cea7595e0184bb0729843d4818bb"
+      "sha256": "2b0ff03be6bf05d4ca7f76b82c4f47520abc63bf6cede45543906090ea73af58"
     },
     "gramsetu/marketplace/city-commercial-center-cash-reviewed.js": {
       "mode": "100644",
@@ -347,7 +347,7 @@
     },
     "gramsetu/marketplace/city-commercial-support.js": {
       "mode": "100644",
-      "sha256": "0a8c40a3afc6155927c6ca098a5dfe85b867630fee58a7950e21a72f8bad0eab"
+      "sha256": "03a21d6fbb5335a46674de90118e582711dd4978b055b98c5ef0a098441409a7"
     },
     "gramsetu/marketplace/city-commercial-transport.js": {
       "mode": "100644",
@@ -4597,6 +4597,54 @@
       "mode": "100644",
       "sha256": "1fa2f9a257ca46a4ad05bcea0bff91b97f832049776bc2597553ae8d3e4d36d5"
     },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-0233-browser-native-current-anchor/README.md": {
+      "mode": "100644",
+      "sha256": "1334214abb5303c81b24d67a3d883a40a59a6db9c9a04331cc0efe02b5d5fed8"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-0233-browser-native-current-anchor/SHA256SUMS": {
+      "mode": "100644",
+      "sha256": "60bce322c7d6707cae25f5ef7e5c57b694590fb55348dbaedf893bb69c16ff3e"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-0233-browser-native-current-anchor/handler-stdio.mjs": {
+      "mode": "100644",
+      "sha256": "0b88a2656f3b81411340a6354003d2f280dc4b829745e48825ab782ca991a194"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-0233-browser-native-current-anchor/native-browser-hook.py": {
+      "mode": "100644",
+      "sha256": "b61f94703a859315e08a41579006acdba6f0226a0adff18cc36b6174d28b5309"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-0233-browser-native-current-anchor/run-0233-browser-native.mjs": {
+      "mode": "100644",
+      "sha256": "196ae6012519c4850cdadbdcaff27059be8b27fdf1cf283e091533d6ad737f6a"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-0233-current-native-24f-portable/README.md": {
+      "mode": "100644",
+      "sha256": "f18fd16f598fa0d9e15b44764f81dc7f2d1ccd1fe56390d40c13057d1a825e6c"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-0233-current-native-24f-portable/SHA256SUMS": {
+      "mode": "100644",
+      "sha256": "d853557dcd7254e6748ebea68bec2dadfbed56e59e5edcb37a74d6c146b39823"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-0233-current-native-24f-portable/source-overlay/scripts/gramsetu-commercial-payment/actor-runtime-review/review-0233-browser-native-current-anchor/README.md": {
+      "mode": "100644",
+      "sha256": "1334214abb5303c81b24d67a3d883a40a59a6db9c9a04331cc0efe02b5d5fed8"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-0233-current-native-24f-portable/source-overlay/scripts/gramsetu-commercial-payment/actor-runtime-review/review-0233-browser-native-current-anchor/SHA256SUMS": {
+      "mode": "100644",
+      "sha256": "60bce322c7d6707cae25f5ef7e5c57b694590fb55348dbaedf893bb69c16ff3e"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-0233-current-native-24f-portable/source-overlay/scripts/gramsetu-commercial-payment/actor-runtime-review/review-0233-browser-native-current-anchor/handler-stdio.mjs": {
+      "mode": "100644",
+      "sha256": "0b88a2656f3b81411340a6354003d2f280dc4b829745e48825ab782ca991a194"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-0233-current-native-24f-portable/source-overlay/scripts/gramsetu-commercial-payment/actor-runtime-review/review-0233-browser-native-current-anchor/native-browser-hook.py": {
+      "mode": "100644",
+      "sha256": "b61f94703a859315e08a41579006acdba6f0226a0adff18cc36b6174d28b5309"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-0233-current-native-24f-portable/source-overlay/scripts/gramsetu-commercial-payment/actor-runtime-review/review-0233-browser-native-current-anchor/run-0233-browser-native.mjs": {
+      "mode": "100644",
+      "sha256": "196ae6012519c4850cdadbdcaff27059be8b27fdf1cf283e091533d6ad737f6a"
+    },
     "scripts/gramsetu-commercial-payment/actor-runtime-review/review-batch-current-v3-b9c11cf-portable/README.md": {
       "mode": "100644",
       "sha256": "a327d90d01143662e017b1c4e1efe8f8217319215daee8348109ab3699fc1c79"
@@ -5305,6 +5353,38 @@
       "mode": "100644",
       "sha256": "517ee2ed4ed5a50de8839139f4dc690aeced535205bdeeadb3d708c7e7b61077"
     },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-ad4e-portable/README.md": {
+      "mode": "100644",
+      "sha256": "2106ebe2c5180eee3f096e6aced3e0dfaf89fad1ea564a5fee98d3e127412d19"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-ad4e-portable/SHA256SUMS": {
+      "mode": "100644",
+      "sha256": "e583c8b67e171941284ae56b202077bf70f1f5b559012303eb64e8584bc4460c"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-ad4e-portable/SOURCE-PINS.sha256": {
+      "mode": "100644",
+      "sha256": "29fd61a72ac4a076347eb3888d4c35a2780fd4a293dfcb78f6353262ae4015e8"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-ad4e-portable/browser.cjs": {
+      "mode": "100644",
+      "sha256": "20250c4d3431291bed7851bdf274b6ffe6106ea0460ed93b016b124fd5c8d8be"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-ad4e-portable/native_browser.py": {
+      "mode": "100644",
+      "sha256": "d394c0fb84617016331fa3b5098dbc8fcb3c6e462e12e1cedf729cc598914bd5"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-ad4e-portable/rebind-current.py": {
+      "mode": "100644",
+      "sha256": "c3be0365f8e94263ae740e5715e082305bc6a87315c46685dd1061c626781e62"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-ad4e-portable/runner.patch": {
+      "mode": "100644",
+      "sha256": "2ec47bd58f922aa9c71facfde1605fc5ee4c591518b88b925129b95f17973871"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-ad4e-portable/signed-fixture-current.patch": {
+      "mode": "100644",
+      "sha256": "ee99e7a334c45ef31c9f3b85d30fbc6878dc03f69d059d391024b282708b9904"
+    },
     "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-checkout-32eb-portable/README.md": {
       "mode": "100644",
       "sha256": "5c3ab5dea221e327c7bead2388552d6cd7823f3db39b3b9d3d7329c9d9076503"
@@ -5572,6 +5652,22 @@
     "scripts/gramsetu-commercial-payment/actor-runtime-review/review-home-current-39decd-portable/native-home-ui.py": {
       "mode": "100644",
       "sha256": "9ad3dde56dacf1cd22e6e58601b4e19dc7cb8eda41a7b743db38d04bf5f41881"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-home-reveal-timing-39decd-portable/README.md": {
+      "mode": "100644",
+      "sha256": "e4ad272facd083f9e34549679b0716c25f965b6e4dfd5c641866ce14413610c9"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-home-reveal-timing-39decd-portable/SHA256SUMS": {
+      "mode": "100644",
+      "sha256": "f2c14ece72540280935a0661d8412f5697c1f6a6178239b3470541602a179c63"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-home-reveal-timing-39decd-portable/harness.patch": {
+      "mode": "100644",
+      "sha256": "d93fef6fd2e60e4efda2558d759c30f1cdb9b936a5d31cbdb38099ad6e6b6a0d"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-home-reveal-timing-39decd-portable/source-overlay/scripts/gramsetu-commercial-payment/actor-runtime-review/review-0255/browser-home.mjs": {
+      "mode": "100644",
+      "sha256": "5f2fd1b8fcdcc72190bc727b5bc6c1a186dc25be80eaf1699561910c349dd4f2"
     },
     "scripts/gramsetu-commercial-payment/actor-runtime-review/review-home-reverse-availability-39decd-v2-portable/README.md": {
       "mode": "100644",
@@ -5913,6 +6009,22 @@
       "mode": "100644",
       "sha256": "3b10ca5e60b52798470e7e5c7e59d7f9dc346de9618f034d74815f2f20845055"
     },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-neon-native-protected-session-24f-portable/README.md": {
+      "mode": "100644",
+      "sha256": "03e4551efc249460552c2cf60e2a6afaf64b4d96e3f189349d1746bfde7da5e2"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-neon-native-protected-session-24f-portable/SHA256SUMS": {
+      "mode": "100644",
+      "sha256": "1e13a3cc3237b4e666761d18494b9ce6987a7a893e81ed102017f1a278594bad"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-neon-native-protected-session-24f-portable/native-test-session-entry.mjs": {
+      "mode": "100644",
+      "sha256": "aafa94228ce225c7418dc83e2437aafa4caa688b2fd4ec1771d9fd1ccd2b4146"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-neon-native-protected-session-24f-portable/native-test-session-entry.test.mjs": {
+      "mode": "100644",
+      "sha256": "ab00e3270e06f7d6fe2b0a65951f6c7fc670e32976ce1ba9a987055de2c55d5d"
+    },
     "scripts/gramsetu-commercial-payment/actor-runtime-review/review-pickup-recovery-busy-495a-portable/README.md": {
       "mode": "100644",
       "sha256": "e46987698579f991b11c2b62a0148f7dfbbed3b86423690d736d3773da5bd05c"
@@ -5996,6 +6108,62 @@
     "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-refund-local/browser-refund-host-tunnel-review-v2.mjs": {
       "mode": "100644",
       "sha256": "bb2d6a97747f29634d684920023644222837a33b7caa56f982984199dce4b7a4"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-seller-draft-unknown-24f-portable/README.md": {
+      "mode": "100644",
+      "sha256": "9c2711b7219ceac03242bce7b4c5bbbeaee99f1251dc817bf907ad7f5df2ee8c"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-seller-draft-unknown-24f-portable/SHA256SUMS": {
+      "mode": "100644",
+      "sha256": "c96084c61ef895e1dfb95e41844b7a3b65a92a7f7a2053658131754d0f3ae876"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-seller-draft-unknown-24f-portable/current-runtime.patch": {
+      "mode": "100644",
+      "sha256": "1f7b8b960b7f60f42a07a12d45c9607279e5b2c19902a00d0705db3fbb570200"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-seller-draft-unknown-24f-portable/source-overlay/gramsetu/marketplace/city-commercial-catalogue.js": {
+      "mode": "100644",
+      "sha256": "2b0ff03be6bf05d4ca7f76b82c4f47520abc63bf6cede45543906090ea73af58"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-seller-draft-unknown-24f-portable/tests/seller-draft-fence.mjs": {
+      "mode": "100644",
+      "sha256": "37b3069bc43042bfd16d6551d1c29eb08e89ab4fb93359e500cb5aead42e5885"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-support-photo-24f-portable/README-BROWSER.md": {
+      "mode": "100644",
+      "sha256": "0b3d1a18c6a53285bf3684d6aa10d1ea07494795762213a6a68132ea8f07f423"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-support-photo-24f-portable/README.md": {
+      "mode": "100644",
+      "sha256": "8666a0ebc01ae0165be5b2e3fe5448653115d754485ff71061957be53590d051"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-support-photo-24f-portable/SHA256SUMS": {
+      "mode": "100644",
+      "sha256": "5a4409d9c0e50f622fc2cd86d4779c80483b596221ffa0e4f256186e2b63c6d0"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-support-photo-24f-portable/SHA256SUMS-BROWSER": {
+      "mode": "100644",
+      "sha256": "beb36d4462918918c8907b341f21685bdb0359897bf3e203964ae3b9341f3e7c"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-support-photo-24f-portable/browser-review.mjs": {
+      "mode": "100644",
+      "sha256": "8f699132da37968b021cdea4d12fc603f361b2adb6225118a4535a33a1fa86f9"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-support-photo-24f-portable/fixed.mjs": {
+      "mode": "100644",
+      "sha256": "03a21d6fbb5335a46674de90118e582711dd4978b055b98c5ef0a098441409a7"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-support-photo-24f-portable/harness.mjs": {
+      "mode": "100644",
+      "sha256": "849bb1eb0dbc88e1f48092db6e57a91a07d3f633e70031d459c5d1c633d7b416"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-support-photo-24f-portable/original.mjs": {
+      "mode": "100644",
+      "sha256": "0a8c40a3afc6155927c6ca098a5dfe85b867630fee58a7950e21a72f8bad0eab"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-support-photo-24f-portable/support-photo.patch": {
+      "mode": "100644",
+      "sha256": "fa043088f6476596b140b98435c913e4ebc2f8c24885d4b96d9caebcae49f893"
     },
     "scripts/gramsetu-commercial-payment/aftercare-recovery.mjs": {
       "mode": "100644",
@@ -6339,7 +6507,7 @@
     },
     "scripts/verify_gramsetu_reviewed_v5_8_source.py": {
       "mode": "100644",
-      "sha256": "89ce8fb0e75067a6ceea1ed175d39a3c8789f17e4153ee1f101122928cdf7c94"
+      "sha256": "29a923a8b32a49934443d1b85ce19b683cd89993234b9bac366f22e8738d4189"
     },
     "scripts/verify_gramsetu_reviewed_v5_source.py": {
       "mode": "100644",

@@ -76,6 +76,11 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Six-route mock and SQL/ACL parity
         run: npm test
+      - name: Source-only native protected TEST session boundary (not deployed)
+        run: |
+          P=review-neon-native-protected-session-24f-portable
+          (cd "$P"; echo "1e13a3cc3237b4e666761d18494b9ce6987a7a893e81ed102017f1a278594bad  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          GS_SOURCE_ROOT="$GITHUB_WORKSPACE" node --test "$P/native-test-session-entry.test.mjs"
       - name: Exact payment and refund status mock adapter regressions
         run: node --test increment-0213-0214/payment-buyer-preflight.test.mjs increment-0215-0217/refund-status-read.test.mjs increment-0222/refund-status-discovery.test.mjs
       - name: Guest native driver and lock compatibility review
@@ -358,6 +363,17 @@ jobs:
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: bash "$GITHUB_WORKSPACE/scripts/prepare_gramsetu_historical_review.sh"
+      - name: Restore exact previously reviewed historical 0233 handler only
+        shell: bash
+        run: |
+          set -euo pipefail
+          S=b96b04682d3a4ab9ae89f8c80f2a84872d00977c
+          git -C "$GITHUB_WORKSPACE" cat-file -e "$S^{commit}" || git -C "$GITHUB_WORKSPACE" fetch --no-tags --depth=1 origin "$S"
+          H=scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0233/offer-box-preview.mjs
+          test "$GS_HIST_ROOT" != "$GITHUB_WORKSPACE"
+          [[ "$GS_HIST_ROOT" == "$RUNNER_TEMP"/gs-historical-ui.*/source ]]
+          git -C "$GITHUB_WORKSPACE" show "$S:$H" > "$GS_HIST_ROOT/$H"
+          printf '%s  %s\n' 0e01993274a7992bad1e2d48f01756e42769e1d683fa0b452f19e7b91eb53c3a "$GS_HIST_ROOT/$H" | sha256sum -c -
       - name: Historical UI review — Review actual native catalogue and signed offer handler in local browser
         run: |
           cd "$GS_HIST_ACTOR"
@@ -370,6 +386,19 @@ jobs:
           (cd review-0251 && sha256sum -c SHA256SUMS)
           node review-0251/verify.mjs
           (cd review-e03-membership && sha256sum -c SHA256SUMS && GS_REPO_ROOT="$GS_REVIEW_REPO" GS_CHROMIUM_EXECUTABLE="$GS_TEST_CHROMIUM" bash run-evaluator.sh)
+      - name: Current corrected offer handler on independent exact native fixture
+        run: |
+          cd "$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review"
+          P=review-0233-current-native-24f-portable
+          (cd "$P"; echo "d853557dcd7254e6748ebea68bec2dadfbed56e59e5edcb37a74d6c146b39823  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          R=review-0233-browser-native-current-anchor
+          echo "60bce322c7d6707cae25f5ef7e5c57b694590fb55348dbaedf893bb69c16ff3e  $R/SHA256SUMS" | sha256sum -c -
+          (cd "$R"; sha256sum -c SHA256SUMS)
+          export GS_REVIEW_REPO="$GITHUB_WORKSPACE"
+          export GS_TEST_CHROMIUM="$(cd "$GS_REVIEW_REPO/gramsetu/marketplace/e2e" && node -e 'console.log(require("playwright").chromium.executablePath())')"
+          test -x "$GS_TEST_CHROMIUM"
+          export PATH="$RUNNER_TEMP/gs-browser-python/bin:$PATH"
+          (cd "$R"; node run-0233-browser-native.mjs)
       - name: Remove owned historical review worktree
         if: always()
         run: |
@@ -464,6 +493,35 @@ jobs:
           export GS_CHROMIUM_EXECUTABLE="$(cd "$GS_REPO_ROOT/gramsetu/marketplace/e2e" && node -e 'console.log(require("playwright").chromium.executablePath())')"
           test -x "$GS_CHROMIUM_EXECUTABLE"
           (cd review-e04-browser-native && sha256sum -c SHA256SUMS && ./run-evaluator.sh && ./run-regressions.sh)
+      - name: Exact current E04 seller unknown ACK and own draft recovery
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_reviewed_v5_8_source.py --sha "$EXPECTED_SHA"
+          P="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-ad4e-portable"
+          (cd "$P"; echo "e583c8b67e171941284ae56b202077bf70f1f5b559012303eb64e8584bc4460c  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          Q=$(mktemp -d)
+          trap 'rm -rf "$Q"' EXIT
+          mkdir -p "$Q/source" "$Q/extract" "$Q/tmp"
+          git archive "$EXPECTED_SHA" gramsetu/marketplace scripts/gramsetu-commercial-payment | tar -x -C "$Q/source"
+          python3 scripts/package_gramsetu_rich_city_closed_v5_8.py --repo . --sha "$EXPECTED_SHA" --out "$Q/review.zip"
+          python3 -m zipfile -e "$Q/review.zip" "$Q/extract"
+          python3 "$P/rebind-current.py" --proven-package "$P" --proven-sha e583c8b67e171941284ae56b202077bf70f1f5b559012303eb64e8584bc4460c --source-root "$Q/source" --source-sha "$EXPECTED_SHA" --archive "$Q/review.zip" --archive-sha "$(sha256sum "$Q/review.zip" | cut -d' ' -f1)" --manifest-sha "$(sha256sum "$Q/extract/gramsetu/marketplace/review-manifest.json" | cut -d' ' -f1)" --out "$Q/rebound"
+          ln -s "$GITHUB_WORKSPACE/gramsetu/marketplace/e2e/node_modules" "$Q/source/gramsetu/marketplace/e2e/node_modules"
+          A="$Q/source/scripts/gramsetu-commercial-payment/actor-runtime-review"
+          ln -s "$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review/node_modules" "$A/node_modules"
+          cd "$A"
+          cp "$Q/rebound/browser.cjs" "$Q/rebound/native_browser.py" review-e04-browser-native/
+          patch --batch --forward -p0 < "$Q/rebound/runner.patch"
+          patch --batch --forward -p0 < "$Q/rebound/signed-fixture-current.patch"
+          cp increment-0228/test-dashboard-0228.py increment-0228/e04-browser-native.py
+          export GS_REPO_ROOT="$Q/source" GS_CLOSED_ROOT="$Q/extract/gramsetu/marketplace" TMPDIR="$Q/tmp"
+          export GS_CHROMIUM_EXECUTABLE="$(cd "$GS_REPO_ROOT/gramsetu/marketplace/e2e" && node -e 'console.log(require("playwright").chromium.executablePath())')"
+          test -x "$GS_CHROMIUM_EXECUTABLE"
+          node review-0247/run.mjs
       - name: Remove owned historical review worktree
         if: always()
         run: |

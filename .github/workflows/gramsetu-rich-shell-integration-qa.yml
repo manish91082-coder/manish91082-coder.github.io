@@ -438,6 +438,22 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           python3 scripts/verify_gramsetu_reviewed_v5_8_source.py --repo . --sha "$EXPECTED_SHA"
+          seller_draft="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-seller-draft-unknown-24f-portable"
+          (cd "$seller_draft"; echo "c96084c61ef895e1dfb95e41844b7a3b65a92a7f7a2053658131754d0f3ae876  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          cmp "$seller_draft/source-overlay/gramsetu/marketplace/city-commercial-catalogue.js" gramsetu/marketplace/city-commercial-catalogue.js
+          old_seller=$(mktemp -d)
+          S=24f90fa1c862282dc8ea7815de2285e454f6de0c
+          git cat-file -e "$S^{commit}" || git fetch --no-tags --depth=1 origin "$S"
+          mkdir -p "$old_seller/gramsetu/marketplace/e2e"
+          git show "$S:gramsetu/marketplace/city-commercial-catalogue.js" > "$old_seller/gramsetu/marketplace/city-commercial-catalogue.js"
+          printf '%s  %s\n' 8a54b30b5d0d4a7c5502a25ebb63f9243d16cea7595e0184bb0729843d4818bb "$old_seller/gramsetu/marketplace/city-commercial-catalogue.js" | sha256sum -c -
+          ln -s "$GITHUB_WORKSPACE/gramsetu/marketplace/e2e/node_modules" "$old_seller/gramsetu/marketplace/e2e/node_modules"
+          (cd "$seller_draft"; GS_BASE_REPO="$old_seller" node tests/seller-draft-fence.mjs)
+          rm -rf "$old_seller"
+          support_photo="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-support-photo-24f-portable"
+          (cd "$support_photo"; echo "beb36d4462918918c8907b341f21685bdb0359897bf3e203964ae2b9341f3e7c  SHA256SUMS-BROWSER" | sha256sum -c -; sha256sum -c SHA256SUMS-BROWSER)
+          cmp "$support_photo/fixed.mjs" gramsetu/marketplace/city-commercial-support.js
+          (cd "$support_photo"; GRAMSETU_PLAYWRIGHT_PATH="$GITHUB_WORKSPACE/gramsetu/marketplace/e2e/node_modules/playwright" node browser-review.mjs)
           busy_review="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-pickup-recovery-busy-495a-portable"
           (cd "$busy_review"; echo "6ba95815c56d4df5913c9a3ede9de0165fe85bc83f5153d64f123895673145bc  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
           cmp "$busy_review/city-commercial-buyer.js" gramsetu/marketplace/city-commercial-buyer.js

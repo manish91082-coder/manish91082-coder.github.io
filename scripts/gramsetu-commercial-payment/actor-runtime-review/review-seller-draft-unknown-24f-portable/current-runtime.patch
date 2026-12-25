@@ -1,0 +1,81 @@
+--- a/gramsetu/marketplace/city-commercial-catalogue.js
++++ b/gramsetu/marketplace/city-commercial-catalogue.js
+@@ -2,6 +2,14 @@
+ const routes=new Set(["/workspace/seller/catalogue","/workspace/producer/catalogue","/workspace/operations/catalogue","/workspace/verifier/catalogue","/catalogue/commercial"]);
+ const allowed=new Set(["read_my_city_commercial_actor_activations","read_my_city_commercial_catalogue_context","list_my_city_commercial_catalogue_work","read_my_city_commercial_catalogue_permissions","read_city_commercial_catalogue_review_evidence","submit_city_commercial_catalogue_draft","confirm_city_commercial_catalogue_producer","review_city_commercial_catalogue","publish_city_commercial_catalogue"]);
+ const panels=new WeakMap();
++// Current controlled seller authoring only. A same-document fence is scoped
++// to the authenticated actor and one exact draft ID. Store no form text or
++// local/session-storage records; a hard reload is NOT durable recovery.
++const sellerDraftUnresolved=new Map(),sellerDraftFenceLimit=32;
++const pgSpaceTrim=v=>typeof v==='string'?v.replace(/^ +| +$/g,''):null;
++const sellerDraftTuple=p=>JSON.stringify([p.p_policy,pgSpaceTrim(p.p_name),pgSpaceTrim(p.p_variant),p.p_quantity,p.p_unit,p.p_price_minor,p.p_activity,pgSpaceTrim(p.p_materials)]);
++const ownDraftTuple=(row,permission)=>JSON.stringify([row.policy_id,row.product_name,row.variant_name,row.pack_quantity,row.pack_unit,row.price_minor,row.activity_claim,permission.materials]);
++const unknownDraftMessage="पिछले प्रारूप की वर्तमान पुष्टि नहीं मिली। पहले अपने सर्वर रिकॉर्ड जाँचें; दूसरी कार्रवाई बंद है।";
+ let adapter;
+ export function configureCityCommercialCatalogue({enabled=false,getSession,callRpc,loadApprovedSupplyTerms,loadReviewedEvidence,ops0212=false,allowedActions=[],sellerDraft=false,roleProjection=null,actionDraft=null,sellerNextWork}={}){
+  adapter=enabled===true&&typeof getSession==="function"&&typeof callRpc==="function"?{getSession,callRpc,loadApprovedSupplyTerms,loadReviewedEvidence,ops0212,sellerDraft,roleProjection,actionDraft,sellerNextWork,allowedActions:new Set(allowedActions)}:undefined;
+@@ -55,9 +63,22 @@
+   try{
+    if(await session()!==user||!live(version))return;
+    if(a.sellerDraft&&key==="submit_city_commercial_catalogue_draft"){
+-    if(!await currentSeller()||!live(version)||await session()!==user||!live(version))throw Error("SELLER_SCOPE");
+-    const fresh=await rpc("read_my_city_commercial_catalogue_context",{p_category:"ART",p_search:search,p_limit:30});if(!live(version)||await session()!==user||!live(version))return;
++    const actor=user;
++    if(sellerDraftUnresolved.has(actor)){status.textContent=unknownDraftMessage;return;}
++    if(!await currentSeller()||!live(version)||await session()!==actor||user!==actor||!live(version))throw Error("SELLER_SCOPE");
++    const fresh=await rpc("read_my_city_commercial_catalogue_context",{p_category:"ART",p_search:search,p_limit:30});if(!live(version)||await session()!==actor||user!==actor||!live(version))return;
+     if(fresh?.policy?.policy_id!==payload.p_policy||!Array.isArray(fresh.seller_sites)||!fresh.seller_sites.some(r=>r.location_id===payload.p_location)||!Array.isArray(fresh.sources)||!fresh.sources.some(r=>r.location_id===payload.p_location&&r.producer_site_id===payload.p_producer_site&&Array.isArray(r.activity_types)&&r.activity_types.includes(payload.p_activity))||!Array.isArray(fresh.families)||!fresh.families.some(r=>r.family_id===payload.p_family))throw Error("CATALOGUE_SCOPE_CHANGED");
++    const tupleSha=await digest(new TextEncoder().encode(sellerDraftTuple(payload)));
++    if(!live(version)||await session()!==actor||user!==actor||!live(version))return;
++    if(sellerDraftUnresolved.has(actor)||sellerDraftUnresolved.size>=sellerDraftFenceLimit){status.textContent=unknownDraftMessage;return;}
++    const draftId=crypto.randomUUID();
++    // Fence before dispatch: both successful acknowledgement and unknown outcome
++    // require an independently correlated own read before another mutation.
++    sellerDraftUnresolved.set(actor,Object.freeze({draftId,tupleSha}));
++    const out=await rpc(key,{...payload,p_confirmed:true,p_draft:draftId});
++    if(!live(version))return;
++    if(out!==draftId)throw Error("DRAFT_RESPONSE_MISMATCH");
++    await refresh();return;
+    }
+    const signature=JSON.stringify({key,payload});
+    if(pending&&pending.signature!==signature){status.textContent="पिछले काम का परिणाम स्पष्ट नहीं। पहले स्थिति जाँचें और वही विवरण रखें।";return;}
+@@ -91,7 +112,19 @@
+    // Resolve unknown writes only through actual own queue after explicit read.
+    if(pending&&!a.roleProjection){const old=JSON.parse(pending.signature);const matching=rows.find(r=>r.draft_id===(old.payload.p_draft||pending.request));
+    if(matching&&(old.key==="submit_city_commercial_catalogue_draft"||(old.key==="confirm_city_commercial_catalogue_producer"&&matching.producer_confirmed)||(old.key==="review_city_commercial_catalogue"&&matching.reviewed)||(old.key==="publish_city_commercial_catalogue"&&matching.listing_id)))pending=null;}
+-   if(authorRoleAllowed&&context.policy&&context.seller_sites.length&&context.sources.length){
++   // A bounded current queue may omit a committed record. Absence or a
++   // full/ambiguous queue is not proof of non-commit and never releases a fence.
++   if(a.sellerDraft&&sellerDraftUnresolved.has(uid)){
++    const fence=sellerDraftUnresolved.get(uid),matching=rows.filter(r=>r?.draft_id===fence.draftId);
++    if(rows.length<30&&matching.length===1){
++     const row=matching[0],permit=await rpc("read_my_city_commercial_catalogue_permissions",{p_draft:fence.draftId});
++     if(!live(version)||await session()!==uid||user!==uid||!live(version))return;
++     if(permit?.draft_id===fence.draftId&&permit.is_author===true&&
++       await digest(new TextEncoder().encode(ownDraftTuple(row,permit)))===fence.tupleSha&&
++       await currentSeller()&&live(version)&&await session()===uid&&user===uid&&live(version)&&sellerDraftUnresolved.get(uid)===fence)sellerDraftUnresolved.delete(uid);
++    }
++   }
++   if(authorRoleAllowed&&(!a.sellerDraft||!sellerDraftUnresolved.has(uid))&&context.policy&&context.seller_sites.length&&context.sources.length){
+     const form=document.createElement("form");
+     form.innerHTML='<h3>नया कला / गैर-खाद्य उत्पाद</h3><label>आपका अधिकृत स्थान<select name="site" required></select></label><label>अधिकृत उत्पादक<select name="source" required></select></label><label>उत्पाद परिवार खोजें<input name="family_search" maxlength="100"></label><button type="button" data-family-search>परिवार खोजें</button><label>उत्पाद परिवार<select name="family" required></select></label><label>नाम<input name="name" required maxlength="160"></label><label>प्रकार / रंग<input name="variant" required maxlength="80"></label><label>सामग्री<textarea name="materials" required maxlength="500"></textarea></label><label>पैक मात्रा<input name="quantity" type="number" min="1" max="1000" step="1" required></label><label>इकाई<select name="unit"><option value="piece">नग</option><option value="set">सेट</option></select></label><label>उत्पत्ति का काम<select name="activity" required></select></label><label>पैक का दाम ₹<input name="price" inputmode="decimal" required pattern="[0-9]+([.][0-9]{1,2})?"></label><p>स्रोत/निजी दस्तावेज़ केवल अलग अधिकृत सेवा में। यहाँ खरीद या बिक्री शुरू नहीं होगी।</p><label><input name="confirm" type="checkbox" required>सही विवरण की पुष्टि करता/करती हूँ।</label><button class="gs-action" type="submit">उत्पाद प्रारूप भेजें</button>';
+     const site=form.elements.site,source=form.elements.source,activity=form.elements.activity,family=form.elements.family;
+@@ -107,7 +140,7 @@
+      if(!src||!context.seller_sites.some(x=>x.location_id===site.value)||!visibleFamilies.some(x=>x.family_id===family.value)||!src.activity_types.includes(activity.value)||!Number.isSafeInteger(price)||price<100||price>999999999){status.textContent="सही अधिकृत स्रोत, परिवार और दाम चुनें।";return;}
+      form.inert=true;void mutate(version,"submit_city_commercial_catalogue_draft",{p_policy:exactId(context.policy.policy_id),p_location:site.value,p_family:family.value,p_producer_site:source.value,p_name:form.elements.name.value,p_variant:form.elements.variant.value,p_quantity:Number(form.elements.quantity.value),p_unit:form.elements.unit.value,p_materials:form.elements.materials.value,p_activity:activity.value,p_price_minor:price},familyQuery).finally(()=>{if(form.isConnected)form.inert=false;});
+     });author.append(form);
+-   }else if(authorRoleAllowed)author.append(node("p","नया उत्पाद जोड़ने के लिए चालू नीति, अपना सत्यापित स्थान और अधिकृत स्रोत आवश्यक हैं।"));
++   }else if(authorRoleAllowed)author.append(node("p",a.sellerDraft&&sellerDraftUnresolved.has(uid)?unknownDraftMessage:"नया उत्पाद जोड़ने के लिए चालू नीति, अपना सत्यापित स्थान और अधिकृत स्रोत आवश्यक हैं।"));
+    let displayed=0,publishedDraft=null;
+    for(const row of rows){
+     exactId(row.draft_id);const permissions=await rpc("read_my_city_commercial_catalogue_permissions",{p_draft:row.draft_id});
+@@ -153,7 +186,7 @@
+     if(latest?.draft_id===publishedDraft&&latest.is_author===true){const nav=a.sellerNextWork();if(nav)work.append(nav);}
+    }
+    if(a.roleProjection&&!displayed)work.append(node("p","प्राप्त सीमित सर्वर सूची में इस भूमिका से जुड़ा कोई जाँचा उत्पाद प्रारूप नहीं मिला।"));
+-   status.textContent=a.sellerDraft&&pending?"पिछले प्रारूप की वर्तमान पुष्टि नहीं मिली। उसी विवरण को सुरक्षित रखें; स्वतः दोबारा नहीं भेजा जाएगा।":"अपने खाते की स्थिति सर्वर से जाँची गई।";
++   status.textContent=a.sellerDraft&&sellerDraftUnresolved.has(uid)?unknownDraftMessage:"अपने खाते की स्थिति सर्वर से जाँची गई।";
+   }catch{if(live(version)){author.replaceChildren();work.replaceChildren();status.textContent="अधिकृत सूची उपलब्ध नहीं। कोई काम नहीं भेजा गया।";}}
+  }
+  panels.set(section,refresh);section.querySelector("[data-refresh]").addEventListener("click",()=>{if(!busy)void refresh();});await refresh();

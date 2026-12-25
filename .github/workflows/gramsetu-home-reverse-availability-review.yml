@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/gramsetu-home-reverse-availability-review.yml'
       - 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-home-reverse-availability-39decd-v2-portable/**'
+      - 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-home-reveal-timing-39decd-portable/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -50,6 +51,12 @@ jobs:
             (cd "$R"; printf '%s  SHA256SUMS\n' "$digest" | sha256sum -c -; sha256sum -c SHA256SUMS)
             cp -a "$R/source-overlay/." "$Q/source/"
           done
+          H="$Q/source/scripts/gramsetu-commercial-payment/actor-runtime-review/review-0255/browser-home.mjs"
+          printf '%s  %s\n' 665fec46bf5d2c40cfac62f0d9124572b8becbf7df6fa0436513727b2f98f2d6 "$H" | sha256sum -c -
+          R="$P/review-home-reveal-timing-39decd-portable"
+          (cd "$R"; echo "f2c14ece72540280935a0661d8412f5697c1f6a6178239b3470541602a179c63  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          cp -a "$R/source-overlay/." "$Q/source/"
+          printf '%s  %s\n' 5f2fd1b8fcdcc72190bc727b5bc6c1a186dc25be80eaf1699561910c349dd4f2 "$H" | sha256sum -c -
           (cd "$Q/source/gramsetu/marketplace/e2e"; PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund; npx playwright install --with-deps chromium)
           cd "$Q/source/scripts/gramsetu-commercial-payment/actor-runtime-review"
           npm ci --ignore-scripts --no-audit --no-fund
