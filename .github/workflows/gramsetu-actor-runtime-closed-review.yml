@@ -19,9 +19,13 @@ on:
       - 'scripts/reviewed-gramsetu-v5-6-source.inventory'
       - 'scripts/reviewed-gramsetu-v5-7-source.inventory'
       - 'scripts/reviewed-gramsetu-v5-8-source.inventory'
+      - 'scripts/reviewed-gramsetu-v5-9-source.inventory'
       - 'scripts/verify_gramsetu_reviewed_v5_8_source.py'
+      - 'scripts/verify_gramsetu_reviewed_v5_9_source.py'
       - 'scripts/*gramsetu*closed_v5_8.py'
+      - 'scripts/*gramsetu*closed_v5_9.py'
       - 'scripts/rich-city-*-allowlist-v5-8.json'
+      - 'scripts/rich-city-*-allowlist-v5-9.json'
       - 'scripts/verify_gramsetu_reviewed_v5_7_source.py'
       - 'scripts/*gramsetu*closed_v5_7.py'
       - 'scripts/rich-city-*-allowlist-v5-7.json'
@@ -500,27 +504,29 @@ jobs:
           set -euo pipefail
           cd "$GITHUB_WORKSPACE"
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          python3 scripts/verify_gramsetu_reviewed_v5_8_source.py --sha "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --sha "$EXPECTED_SHA"
           historical="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-ad4e-portable"
           (cd "$historical"; echo "e583c8b67e171941284ae56b202077bf70f1f5b559012303eb64e8584bc4460c  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
           previous="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-273dd-portable"
           (cd "$previous"; echo "49813a8cdca5e15936fd65bf5b2126d18b7f9b4c503dc01231865513e623c7c2  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
           P="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-099202-portable"
           (cd "$P"; echo "bad7bf1dbe76a5f14c93e9708b8d2a1857df700d5e9bd3acc61628e6f647e8db  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          P="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-v59-combined-portable"
+          (cd "$P"; echo "1e0d83ab180e670eed18692a5875fa5f36fa44391a6894b0ac791ac916806c48  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
           Q=$(mktemp -d)
           trap 'rm -rf "$Q"' EXIT
           mkdir -p "$Q/source" "$Q/extract" "$Q/tmp"
           git archive "$EXPECTED_SHA" gramsetu/marketplace scripts/gramsetu-commercial-payment | tar -x -C "$Q/source"
-          python3 scripts/package_gramsetu_rich_city_closed_v5_8.py --repo . --sha "$EXPECTED_SHA" --out "$Q/review.zip"
+          python3 scripts/package_gramsetu_rich_city_closed_v5_9.py --repo . --sha "$EXPECTED_SHA" --out "$Q/review.zip"
           python3 -m zipfile -e "$Q/review.zip" "$Q/extract"
-          python3 "$P/rebind-current.py" --proven-package "$P" --proven-sha bad7bf1dbe76a5f14c93e9708b8d2a1857df700d5e9bd3acc61628e6f647e8db --source-root "$Q/source" --source-sha "$EXPECTED_SHA" --archive "$Q/review.zip" --archive-sha "$(sha256sum "$Q/review.zip" | cut -d' ' -f1)" --manifest-sha "$(sha256sum "$Q/extract/gramsetu/marketplace/review-manifest.json" | cut -d' ' -f1)" --out "$Q/rebound"
+          python3 "$P/rebind-current.py" --proven-package "$P" --proven-sha 1e0d83ab180e670eed18692a5875fa5f36fa44391a6894b0ac791ac916806c48 --source-root "$Q/source" --source-sha "$EXPECTED_SHA" --archive "$Q/review.zip" --archive-sha "$(sha256sum "$Q/review.zip" | cut -d' ' -f1)" --manifest-sha "$(sha256sum "$Q/extract/gramsetu/marketplace/review-manifest.json" | cut -d' ' -f1)" --out "$Q/rebound"
           ln -s "$GITHUB_WORKSPACE/gramsetu/marketplace/e2e/node_modules" "$Q/source/gramsetu/marketplace/e2e/node_modules"
           A="$Q/source/scripts/gramsetu-commercial-payment/actor-runtime-review"
           ln -s "$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review/node_modules" "$A/node_modules"
           cd "$A"
           cp "$Q/rebound/browser.cjs" "$Q/rebound/native_browser.py" review-e04-browser-native/
-          patch --batch --forward -p0 < "$Q/rebound/runner.patch"
-          patch --batch --forward -p0 < "$Q/rebound/signed-fixture-current.patch"
+          patch --batch --forward --fuzz=0 -p0 < "$Q/rebound/runner.patch"
+          patch --batch --forward --fuzz=0 -p0 < "$Q/rebound/signed-fixture-current.patch"
           cp increment-0228/test-dashboard-0228.py increment-0228/e04-browser-native.py
           export GS_REPO_ROOT="$Q/source" GS_CLOSED_ROOT="$Q/extract/gramsetu/marketplace" TMPDIR="$Q/tmp"
           export GS_CHROMIUM_EXECUTABLE="$(cd "$GS_REPO_ROOT/gramsetu/marketplace/e2e" && node -e 'console.log(require("playwright").chromium.executablePath())')"
@@ -955,7 +961,10 @@ jobs:
           (cd review-local-tunnel-ci-v2 && sha256sum -c SHA256SUMS)
           python3 review-local-tunnel-ci-v2/derive.py --actor-root "$base" --write
           sha256sum -c review-local-tunnel-ci-v2/OUTPUT-PINS.sha256
-          export GS_CURRENT_BROWSER_DRIVER="$base/review-rich-dispatcher-current-08f/browser-support-driver-ci.py"
+          (cd review-historical-support-auth-drain-v3; echo "8a4809b3e2d6a07ccc6b70b457c277a95d6ac13271e212c161b5f03edba0dfc8  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          python3 review-historical-support-auth-drain-v3/derive.py --actor-root "$base" --write
+          export GS_CURRENT_BROWSER_DRIVER="$base/review-rich-dispatcher-current-08f/browser-support-driver-ci-v3.py"
+          GS_PLAYWRIGHT_ESM="$GS_HIST_ROOT/gramsetu/marketplace/e2e/node_modules/playwright/index.mjs" node "$base/review-rich-dispatcher-current-08f/cookie-race-probe.mjs"
           export GS_CORE_REVIEW_ROOT="$base/review-0256-hardened"
           export GS_PICKUP_REVIEW_ROOT="$base/review-0257-v8"
           export GS_AFTERCARE_REVIEW_ROOT="$base/review-fulfilment-aftercare-http"
@@ -1800,7 +1809,7 @@ jobs:
 
 
   current-v5-4-source-identity:
-    name: Current V5.8 exact trigger source identity and independent batch partial-approval evidence
+    name: Current V5.9 exact trigger source identity and independent batch partial-approval evidence
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     steps:
@@ -1808,12 +1817,12 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
-      - name: Require independently reviewed committed V5.8 inventory
+      - name: Require independently reviewed committed V5.9 inventory
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -euo pipefail
-          python3 scripts/verify_gramsetu_reviewed_v5_8_source.py --repo . --sha "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --repo . --sha "$EXPECTED_SHA"
           A=scripts/gramsetu-commercial-payment/actor-runtime-review
           # Frozen exact 39decd HOME component/native rollback and Fetch boundary proof integrity only.
           # HOME write mount is NOT commissioned; Fetch default503 and modeled read only, not real provider/host.
@@ -1853,19 +1862,26 @@ jobs:
           (cd "$A/review-address-status-v3-portable"; printf '%s  SOURCE-SHA256SUMS\n' b253b4e3905faa3476780650192a6a8597438f36c9ec52b9ea9e45ede60f3d4b | sha256sum -c -; sha256sum -c SOURCE-SHA256SUMS)
           (cd "$A/review-mixed-atomic-browser-ccbef-portable"; printf '%s  SHA256SUMS\n' f4faf8bbbb8f1cb3289cefd4ef28557a746b456fa6abab92d5df0a97efa8a78c | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$A/review-enrollment-hindi-pin-efe6-portable"; printf '%s  SHA256SUMS\n' ea22d8fba781f694de40235b8d567739c40503fef76998e448012c6f9fb4f126 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-mixed-payable-browser-ccbef-portable"; printf '%s  SHA256SUMS\n' 0e0d19de00f7dc218060ec0f166d8d47f5b004a92d0cbbd40217395bdf703c95 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-dormant-address-mixed-v59-portable"; printf '%s  SOURCE-SHA256SUMS\n' 9e4bed75d6146a545908b9991a3db19d0456a0de3b7d0a72a7435c2e26b160b1 | sha256sum -c -; sha256sum -c SOURCE-SHA256SUMS)
+          (cd "$A/review-e04-current-native-v59-combined-portable"; printf '%s  SHA256SUMS\n' 1e0d83ab180e670eed18692a5875fa5f36fa44391a6894b0ac791ac916806c48 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-mixed-host-admission-audit"; printf '%s  SHA256SUMS\n' e092a1f8c78165e66ce8112d1fe6aae8d0706659af9dff5f69fe99318b8aeddd | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-mixed-native-port-contract"; printf '%s  SHA256SUMS\n' b3cd8a3933e680af65f3efbb5d105110aa702250b2cd2a4829b18ea881ff6525 | sha256sum -c -; sha256sum -c SHA256SUMS; node --test mixed-native-contract.test.mjs)
+          (cd "$A/review-mixed-payment-allocation-ccbef-portable"; printf '%s  SHA256SUMS\n' 77e72cce78d5e675729f90c0eb14b5d288f96afdf5dc275d594e988b1f300864 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-rich-address-mount-3736-portable"; printf '%s  SOURCE-SHA256SUMS\n' ed79f9cbc47eba93daa5f0ce2c0820c63e93e824b6289e84b0b9f0063d4abfb9 | sha256sum -c -; sha256sum -c SOURCE-SHA256SUMS)
           (cd "$A/review-home-seller-decline-ccbef-portable"; printf '%s  SHA256SUMS\n' 88ddfdc4b14caa4c2daa314c64256852a5a20cb8442f67bc9071cec957d5c04e | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$A/review-mixed-atomic-ccbef-portable"; printf '%s  SHA256SUMS\n' 62d3537c66485dc578a8124c5ef5fe1c58eca776b2a3ec82fa276fc879810eea | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$A/review-q98-q101-role-projection-b773-portable-v2"; printf '%s  SOURCE-SHA256SUMS\n' 59d7e2c1b4b576e29df9377890a017f7efc30a8d9d3fe4e3846ead48e59dc966 | sha256sum -c -; sha256sum -c SOURCE-SHA256SUMS)
           (cd "$A/review-q98-q101-reverse-cost-prior-portable"; printf '%s  SHA256SUMS\n' 1cd1b05d2610b792a96d63e1e39a3d9180d99160f43129312f60b65e8e1ad750 | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$A/review-home-reverse-availability-39decd-v2-portable"; printf '%s  SHA256SUMS\n' 3b37a033d16ea186eab35db5c6a9dd7fa250c1d8b3644092f6e16d1b5e7b092d | sha256sum -c -; sha256sum -c SHA256SUMS)
   v5-4-retained-review-and-source-identity:
-    name: Current V5.8 source identity and retained historical/native reviews
+    name: Current V5.9 source identity and retained historical/native reviews
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     if: ${{ always() }}
     needs: [v5-3-retained-review-and-source-identity, current-v5-4-source-identity]
     steps:
-      - name: Require retained reviews and current V5.8 source identity (closed browser gate separate)
+      - name: Require retained reviews and current V5.9 source identity (closed browser gate separate)
         env:
           RESULTS: ${{ toJSON(needs) }}
         run: |

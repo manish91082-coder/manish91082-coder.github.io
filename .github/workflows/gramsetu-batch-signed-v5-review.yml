@@ -9,6 +9,7 @@ on:
       - 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-batch-current-v3-*-portable/**'
       - 'gramsetu/marketplace/**'
       - 'scripts/reviewed-gramsetu-v5-8-source.inventory'
+      - 'scripts/reviewed-gramsetu-v5-9-source.inventory'
   workflow_dispatch:
 permissions:
   contents: read
@@ -77,7 +78,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_TRIGGER"
-          python3 scripts/verify_gramsetu_reviewed_v5_8_source.py --sha "$EXPECTED_TRIGGER"
+          python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --sha "$EXPECTED_TRIGGER"
           Q=$(mktemp -d)
           trap 'rm -rf "$Q"' EXIT
           A="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review"
@@ -87,7 +88,7 @@ jobs:
           (cd "$R"; echo "89db5dd04f862ce1a321dc07c0cd93375dd55e013816b293a25d45c738400a80  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
           mkdir -p "$Q/source" "$Q/extract" "$Q/tmp"
           git archive "$EXPECTED_TRIGGER" gramsetu/marketplace scripts/gramsetu-commercial-payment | tar -x -C "$Q/source"
-          python3 scripts/package_gramsetu_rich_city_closed_v5_8.py --repo . --sha "$EXPECTED_TRIGGER" --out "$Q/review.zip"
+          python3 scripts/package_gramsetu_rich_city_closed_v5_9.py --repo . --sha "$EXPECTED_TRIGGER" --out "$Q/review.zip"
           python3 -m zipfile -e "$Q/review.zip" "$Q/extract"
           python3 "$R/rebind-current.py" --verified-package "$P" --source-root "$Q/source" --source-sha "$EXPECTED_TRIGGER" --archive "$Q/review.zip" --archive-sha "$(sha256sum "$Q/review.zip" | cut -d' ' -f1)" --manifest-sha "$(sha256sum "$Q/extract/gramsetu/marketplace/review-manifest.json" | cut -d' ' -f1)" --out "$Q/rebound"
           cp -a "$Q/rebound/source-overlay/." "$Q/source/"

@@ -21,9 +21,9 @@ export async function createSavedAddressClient({build,approval,actor,getSession,
  };
 }
 const n=(tag,t)=>{const a=document.createElement(tag);if(t!=null)a.textContent=String(t);return a;};
-export function mountSavedAddressSummary(target,{readPage,isCurrent}){
+export function mountSavedAddressSummary(target,{readPage,isCurrent,pendingDraftSeparate=false}){
  need(typeof readPage==='function'&&typeof isCurrent==='function');let disposed=false,epoch=0,offset=0,next=null;
- const intro=n('p','केवल अपने खाते में दर्ज पता समीक्षा का जिला और पिन। जिला नाम उपयोगकर्ता द्वारा दर्ज किया गया है; भौगोलिक सत्यापन नहीं। पूरा पता, प्राप्तकर्ता या फ़ोन नहीं दिखाए जाते। नया पता, बदलाव, पुष्टि और होम बुकिंग इस परीक्षण में बंद हैं।');
+ const intro=n('p','केवल अपने खाते में दर्ज पता समीक्षा का जिला और पिन। जिला नाम उपयोगकर्ता द्वारा दर्ज किया गया है; भौगोलिक सत्यापन नहीं। पूरा पता, प्राप्तकर्ता या फ़ोन नहीं दिखाए जाते। '+(pendingDraftSeparate?'इस जाँचे रिकॉर्ड में संपादन और नई पुष्टि बंद हैं; अलग लंबित ड्राफ्ट जाँचा पता नहीं है। होम बुकिंग बंद है।':'नया पता, बदलाव, पुष्टि और होम बुकिंग इस परीक्षण में बंद हैं।'));
  const status=n('p');status.setAttribute('role','status');status.setAttribute('aria-live','polite');const cards=n('section'),prev=n('button','पिछला पेज'),more=n('button','और रिकॉर्ड देखें'),refresh=n('button','स्थिति फिर जाँचें');for(const b of [prev,more,refresh]){b.type='button';b.className='gs-action';}target.replaceChildren(intro,status,cards,prev,more,refresh);
  async function load(newOffset){const v=++epoch;cards.replaceChildren();status.textContent='निजी समीक्षा स्थिति जाँची जा रही है।';prev.disabled=more.disabled=refresh.disabled=true;const live=()=>!disposed&&target.isConnected&&v===epoch&&isCurrent();
  try{const page=validateSavedAddressPage(await readPage({offset:newOffset}),newOffset);if(!live())return;offset=newOffset;next=page.nextOffset;

@@ -27,6 +27,10 @@ export const RICH_CITY_STATEMENT_UI_BUILD=null;
 // Separate independently reviewed TEST-only 0235 saved-address host. Default closed.
 export const RICH_CITY_SAVED_ADDRESS_UI_BUILD=null;
 
+// Separate independently reviewed local TEST pending address write + metadata status; default closed.
+export const RICH_CITY_PENDING_ADDRESS_WRITE_UI_BUILD=null;
+export const RICH_CITY_PENDING_ADDRESS_STATUS_UI_BUILD=null;
+
 // Separate independently reviewed TEST-only 0236 health host. Default closed.
 export const RICH_CITY_OPS_HEALTH_UI_BUILD=null;
 
@@ -96,3 +100,8 @@ export const RICH_CITY_PICKUP_REQUEST_RECOVERY_UI_BUILD=null;
 
 // Separate full-return local V3 synthetic review, default closed. No provider route.
 export const RICH_CITY_BATCH_FULL_RETURN_UI_BUILD=null;
+
+// Independently signed synthetic mixed-bag review/reservation/per-line payment; mutually exclusive. Default closed.
+export const RICH_CITY_MIXED_BAG_REVIEW_TEST_UI_BUILD=null;
+export const RICH_CITY_MIXED_ATOMIC_TEST_UI_BUILD=null;
+export const RICH_CITY_MIXED_PAYABLE_TEST_UI_BUILD=null;

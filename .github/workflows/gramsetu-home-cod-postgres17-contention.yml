@@ -74,14 +74,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify exact trigger V5.8 inventory and Q12 review package
+      - name: Verify exact trigger V5.9 inventory and Q12 review package
         env:
           EXPECTED_TRIGGER: ${{ github.event.pull_request.head.sha || github.sha }}
         shell: bash
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_TRIGGER"
-          python3 scripts/verify_gramsetu_reviewed_v5_8_source.py --repo . --sha "$EXPECTED_TRIGGER"
+          python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --repo . --sha "$EXPECTED_TRIGGER"
           cd scripts/gramsetu-commercial-payment/actor-runtime-review/review-q12-recovery-pg17
           printf '%s  SHA256SUMS\n' 'f872f0ce0ba9dfdf0cf4ca632abd5f2b18b8c95b46fe6666fd60f8e612c1d982' | sha256sum -c
           sha256sum -c SHA256SUMS

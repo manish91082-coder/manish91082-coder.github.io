@@ -64,6 +64,23 @@ export function mountCityCommercialSupport(path,target){
  function clearPhoto(){if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null;}}
  function notice(s){if(!disposed)status.textContent=s;}
  const rpc=(name,args={})=>{if(!allowed.has(name))throw Error("SUPPORT_RPC_DENIED");return c.callRpc(name,args);};
+ // Explicit consent covers the exact normalized complaint/decision payload,
+ // never a checkbox carried over from an earlier message/order/assignee.
+ function bindPayloadConsent(form,check,args){
+  let captured=null;
+  function clear(){captured=null;check.checked=false;}
+  function capture(){captured=check.checked?JSON.stringify(args()):null;}
+  check.addEventListener("change",capture);
+  form.addEventListener("input",e=>{if(e.target!==check)clear();});
+  form.addEventListener("change",e=>{if(e.target!==check)clear();});
+  return function confirmed(expected){
+   if(!form.isConnected||!check.checked||captured===null||captured!==expected||JSON.stringify(args())!==expected){
+    clear();notice("शिकायत या निर्णय का विवरण बदला है। भेजने से पहले फिर पुष्टि करें।");return false;
+   }
+   return true;
+  };
+ }
+
  async function session(){const id=(await c.getSession())?.user?.id;return ID.test(id||"")?id:null;}
  async function same(v,owner){return active(v)&&await session()===owner&&active(v);}
  async function refresh(){
@@ -96,9 +113,12 @@ export function mountCityCommercialSupport(path,target){
      if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){box.append(el("p","यह फोटो स्थानीय पूर्वावलोकन के लिए उपलब्ध नहीं है।"));return;}
      photoUrl=URL.createObjectURL(file);const img=el("img",null,{src:photoUrl,alt:"स्थानीय फोटो, अपलोड नहीं हुई",style:"max-width:180px;max-height:180px"});box.append(img,el("p","फोटो सर्वर को नहीं भेजी जाएगी।"));
     });
+    const intakeArgs=()=>({p_order_id:form.elements.order.value||null,p_category:cat.value,p_message:form.elements.message.value.trim(),p_confirmed:true});
+    const intakeConsent=bindPayloadConsent(form,form.elements.confirm,intakeArgs);
     form.addEventListener("submit",ev=>{ev.preventDefault();dictation?.stop();if(!form.checkValidity()||busy)return;
      if(form.elements.order.value&&!orders.some(o=>o.order_id===form.elements.order.value&&o.mode===c.mode))return;
-     const args={p_order_id:form.elements.order.value||null,p_category:cat.value,p_message:form.elements.message.value.trim(),p_confirmed:true};void send(v,"open_my_city_commercial_support",args,JSON.stringify(args));
+     const args=intakeArgs(),signature=JSON.stringify(args);if(!intakeConsent(signature))return;
+     void send(v,"open_my_city_commercial_support",args,signature,()=>intakeConsent(signature));
     });body.append(form);
    }
    for(const row of current){
@@ -145,7 +165,9 @@ export function mountCityCommercialSupport(path,target){
       const f=el("form",null);let note;
       if(["WAIT_CUSTOMER","RESOLVE","CUSTOMER_REPLY","REOPEN","ESCALATE"].includes(act)){const l=el("label",actions[act]+" का विवरण");note=el("textarea",null,{required:"",maxlength:"2000"});l.append(note);f.append(l);}
       const check=el("input",null,{type:"checkbox",required:""}),label=el("label","इस बदलाव की पुष्टि");label.prepend(check);f.append(label,el("button",actions[act],{type:"submit",class:"gs-action"}));
-      f.addEventListener("submit",ev=>{ev.preventDefault();if(!f.checkValidity()||busy)return;const args={p_ticket_id:row.ticket_id,p_expected_revision:row.revision,p_action:act,p_message:note?.value.trim()||null,p_assignee_id:null,p_confirmed:true};void send(v,"act_my_city_commercial_support",args,JSON.stringify(args));});card.append(f);
+      const actionArgs=()=>({p_ticket_id:row.ticket_id,p_expected_revision:row.revision,p_action:act,p_message:note?.value.trim()||null,p_assignee_id:null,p_confirmed:true});
+      const actionConsent=bindPayloadConsent(f,check,actionArgs);
+      f.addEventListener("submit",ev=>{ev.preventDefault();if(!f.checkValidity()||busy)return;const args=actionArgs(),signature=JSON.stringify(args);if(!actionConsent(signature))return;void send(v,"act_my_city_commercial_support",args,signature,()=>actionConsent(signature));});card.append(f);
      }
     }
     if((!c.richAftercareRole||c.richAftercareRole==="OPS_ASSIGN"&&c.richAftercareWrite===true&&!richBlockedPending)&&row.can_assign===true&&row.ticket_status==="OPEN"){
@@ -155,7 +177,9 @@ export function mountCityCommercialSupport(path,target){
       const form=el("form",null),label=el("label","स्वतंत्र सहायता अधिकारी चुनें"),select=el("select",null,{required:""});label.append(select);select.append(el("option","चुनें",{value:""}));
       for(const p of personnel)select.append(el("option","अधिकृत अधिकारी · "+p.assignee_id.slice(-8),{value:p.assignee_id}));
       const check=el("input",null,{type:"checkbox",required:""}),confirm=el("label","अधिकारी की पुष्टि");confirm.prepend(check);form.append(label,confirm,el("button","अधिकारी तय करें",{type:"submit",class:"gs-action"}));card.append(form);
-      form.addEventListener("submit",ev=>{ev.preventDefault();if(!form.checkValidity()||busy||!personnel.some(p=>p.assignee_id===select.value))return;const args={p_ticket_id:row.ticket_id,p_expected_revision:row.revision,p_action:"ASSIGN",p_message:null,p_assignee_id:select.value,p_confirmed:true};void send(v,"act_my_city_commercial_support",args,JSON.stringify(args));});
+      const assignmentArgs=()=>({p_ticket_id:row.ticket_id,p_expected_revision:row.revision,p_action:"ASSIGN",p_message:null,p_assignee_id:select.value,p_confirmed:true});
+      const assignmentConsent=bindPayloadConsent(form,check,assignmentArgs);
+      form.addEventListener("submit",ev=>{ev.preventDefault();if(!form.checkValidity()||busy||!personnel.some(p=>p.assignee_id===select.value))return;const args=assignmentArgs(),signature=JSON.stringify(args);if(!assignmentConsent(signature))return;void send(v,"act_my_city_commercial_support",args,signature,()=>assignmentConsent(signature));});
      }else card.append(el("p","कोई योग्य स्वतंत्र अधिकारी अभी उपलब्ध नहीं।"));
     }
     body.append(card);
@@ -163,10 +187,11 @@ export function mountCityCommercialSupport(path,target){
    notice("सर्वर से वर्तमान शिकायतें जाँची गईं।");body.append(btn("स्थिति फिर जाँचें",()=>{if(!busy)void refresh();}));
   }catch{if(active(v)){clearVoice();body.replaceChildren();notice("अधिकृत शिकायत सेवा अभी उपलब्ध नहीं।");body.append(btn("स्थिति फिर जाँचें",()=>{if(!busy)void refresh();}));}}
  }
- async function send(v,name,args,signature){
+ async function send(v,name,args,signature,consentCurrent=null){
   if(busy||!active(v)||!user||c.richAftercareRole&&c.richAftercareWrite!==true)return;busy=true;
   try{
    const owner=user;if(!await same(v,owner))return;
+   if(consentCurrent&&!consentCurrent())return;
    if(pending&&pending.signature!==signature){notice("पिछला अनुरोध पहले सत्यापित करें।");return;}
    pending??={name,args,signature,id:crypto.randomUUID(),submitted:false};
    pending.submitted=true;

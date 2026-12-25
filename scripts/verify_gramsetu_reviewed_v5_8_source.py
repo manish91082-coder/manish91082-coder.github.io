@@ -34,6 +34,9 @@ SINGLE={
  '.github/workflows/gramsetu-actor-runtime-closed-review.yml','.github/workflows/gramsetu-rich-shell-integration-qa.yml','.github/workflows/gramsetu-home-cod-postgres17-contention.yml',
 }
 def included(n):
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-payable-browser-ccbef-portable/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-payment-allocation-ccbef-portable/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-address-mount-3736-portable/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-hindi-pin-efe6-portable/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-home-seller-decline-ccbef-portable/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-atomic-browser-ccbef-portable/'):return True

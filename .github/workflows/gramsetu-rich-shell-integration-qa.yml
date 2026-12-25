@@ -22,9 +22,13 @@ on:
       - "scripts/reviewed-gramsetu-v5-6-source.inventory"
       - "scripts/reviewed-gramsetu-v5-7-source.inventory"
       - "scripts/reviewed-gramsetu-v5-8-source.inventory"
+      - "scripts/reviewed-gramsetu-v5-9-source.inventory"
       - "scripts/verify_gramsetu_reviewed_v5_8_source.py"
+      - "scripts/verify_gramsetu_reviewed_v5_9_source.py"
       - "scripts/*gramsetu*closed_v5_8.py"
+      - "scripts/*gramsetu*closed_v5_9.py"
       - "scripts/rich-city-*-allowlist-v5-8.json"
+      - "scripts/rich-city-*-allowlist-v5-9.json"
       - "scripts/verify_gramsetu_reviewed_v5_7_source.py"
       - "scripts/*gramsetu*closed_v5_7.py"
       - "scripts/rich-city-*-allowlist-v5-7.json"
@@ -121,6 +125,7 @@ jobs:
           node gramsetu/marketplace/e2e/gaon-receipt-reload-sync.cjs
           node gramsetu/marketplace/e2e/rich-city-operations-offline-restore.cjs
           node gramsetu/marketplace/e2e/rich-enrollment-hindi-pin-restore.cjs
+          node gramsetu/marketplace/e2e/rich-city-support-consent-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-shell-legacy-restore.cjs
           node --test gramsetu/marketplace/e2e/village-city-browser-bridge-v3-ops.test.mjs gramsetu/marketplace/e2e/operational-artifact-loader.test.mjs
           node gramsetu/marketplace/e2e/rich-city-ops-ui-restore.cjs
@@ -420,7 +425,7 @@ jobs:
 
 
   current-v5-4-closed-review:
-    name: Current V5.8 exact committed closed archive and combined role routes (not signed hosted acceptance)
+    name: Current V5.9 exact committed closed archive and combined role routes (not signed hosted acceptance)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -436,14 +441,14 @@ jobs:
         run: |
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund
           npx playwright install --with-deps chromium
-      - name: Verify exact current V5.8 reviewed source, packaging negatives and closed role routes
+      - name: Verify exact current V5.9 reviewed source, packaging negatives and closed role routes
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         shell: bash
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          python3 scripts/verify_gramsetu_reviewed_v5_8_source.py --repo . --sha "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --repo . --sha "$EXPECTED_SHA"
           seller_draft="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-seller-draft-unknown-24f-portable"
           (cd "$seller_draft"; echo "c96084c61ef895e1dfb95e41844b7a3b65a92a7f7a2053658131754d0f3ae876  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
           cmp "$seller_draft/source-overlay/gramsetu/marketplace/city-commercial-catalogue.js" gramsetu/marketplace/city-commercial-catalogue.js
@@ -459,7 +464,7 @@ jobs:
           support_photo="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-support-photo-24f-portable"
           (cd "$support_photo"; echo "beb36d4462918918c8907b341f21685bdb0359897bf3e203964ae3b9341f3e7c  SHA256SUMS-BROWSER" | sha256sum -c -; sha256sum -c SHA256SUMS-BROWSER)
           printf '%s  %s\n' 03a21d6fbb5335a46674de90118e582711dd4978b055b98c5ef0a098441409a7 "$support_photo/fixed.mjs" | sha256sum -c -
-          printf '%s  %s\n' c7f0b8126325458351066a80ee43de1c05f2bce046419a82793de5ca24041da4 gramsetu/marketplace/city-commercial-support.js | sha256sum -c -
+          printf '%s  %s\n' 927234643d9a99da8a633129902ed5c6f51413d7ac5a308efb23563162796765 gramsetu/marketplace/city-commercial-support.js | sha256sum -c -
           node --test gramsetu/marketplace/e2e/city-commercial-support-voice.test.mjs
           joined_e02_e04="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-joined-e02-e04-6fb-portable"
           (cd "$joined_e02_e04"; echo "acf9d231aced6ea96d29a86a91548cb24ddedc5abbb4a6dddeebcc808925a494  SOURCE-SHA256SUMS" | sha256sum -c -; sha256sum -c SOURCE-SHA256SUMS)
@@ -504,30 +509,31 @@ jobs:
           git cat-file -e "$search_base^{commit}" || git fetch --no-tags --depth=1 origin "$search_base"
           git show "$search_base:gramsetu/marketplace/rich-city-shell.js" | cmp "$binding_review/rich-city-shell.fixed-v4.js" -
           printf '%s  %s\n' 5ec71d572683c5acc1750a3a0a075d2625b5e55baeafb0c875c2113ec696742f "$binding_review/rich-city-shell.fixed-v4.js" | sha256sum -c -
-          printf '%s  %s\n' 099202ddcc9b903bbba02da34223de3da02529bfe3552261db00fa275e8079c0 gramsetu/marketplace/rich-city-shell.js | sha256sum -c -
+          printf '%s  %s\n' 1e7cd0882923a26b6b5c479dc7dbf9ae5f78d9d8833d2347c86bb5b97042eff7 gramsetu/marketplace/rich-city-shell.js | sha256sum -c -
           printf '%s  %s\n' e3e99e1f1004d5482cff85141423f9f90266076149248bedda603ba086632457 gramsetu/marketplace/app.js | sha256sum -c -
           (cd "$binding_review"; node --experimental-vm-modules harness-v4.mjs; node --experimental-vm-modules harness-real-binder-v4.mjs; node --experimental-vm-modules harness-supplement.mjs)
-          GS_REVIEW_REPO="$PWD" GS_REVIEW_SOURCE_SHA="$EXPECTED_SHA" PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_gramsetu_rich_city_closed_v5_8.py
+          GS_REVIEW_REPO="$PWD" GS_REVIEW_SOURCE_SHA="$EXPECTED_SHA" PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_gramsetu_rich_city_closed_v5_9.py
           scratch=$(mktemp -d)
           trap 'rm -rf "$scratch"' EXIT
-          python3 scripts/package_gramsetu_rich_city_closed_v5_8.py --repo . --sha "$EXPECTED_SHA" --out "$scratch/review.zip"
+          python3 scripts/package_gramsetu_rich_city_closed_v5_9.py --repo . --sha "$EXPECTED_SHA" --out "$scratch/review.zip"
           python3 -m zipfile -e "$scratch/review.zip" "$scratch/extract"
           export GS_CLOSED_ARCHIVE_ROOT="$scratch/extract/gramsetu/marketplace"
           export GS_EXPECTED_SOURCE_SHA="$EXPECTED_SHA"
           node gramsetu/marketplace/e2e/rich-city-closed-archive.cjs
-          node gramsetu/marketplace/e2e/rich-city-closed-v5-8-routes.cjs
+          node gramsetu/marketplace/e2e/rich-city-closed-v5-9-routes.cjs
+          node gramsetu/marketplace/e2e/rich-city-saved-address-v5-9-packaged-dormant.cjs
           (cd gramsetu/marketplace/e2e; node rich-current-batch-signed-test.mjs; node rich-current-distributor-overview.cjs; node rich-current-seller-source-next.cjs; node rich-current-batch-aftercare-review.mjs; node rich-current-full-return-review.mjs; node rich-pickup-request-recovery.test.cjs; node rich-pickup-payment-recovery.test.cjs; node city-commercial-buyer-restore.cjs; node city-commercial-buyer-offline-restore.cjs; node city-commercial-quote-slot-busy.test.cjs; node city-commercial-cancellation-restore.cjs; node --test city-commercial-buyer-pack-validation.test.mjs)
           python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m["source_sha"]==sys.argv[2] and m["production_ready"] is False and m["deployable"] is False and m["server_runtime_included"] is False' "$GS_CLOSED_ARCHIVE_ROOT/review-manifest.json" "$EXPECTED_SHA"
 
 
   v5-4-current-source-and-role-review:
-    name: Current V5.8 closed-source and role-route regression gate
+    name: Current V5.9 closed-source and role-route regression gate
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     if: ${{ always() }}
     needs: [v5-3-current-source-and-role-review, current-v5-4-closed-review]
     steps:
-      - name: Require current V5.8 closed review and retained current-source rich regression plus historical closed archives
+      - name: Require current V5.9 closed review and retained current-source rich regression plus historical closed archives
         env:
           RESULTS: ${{ toJSON(needs) }}
         run: |
