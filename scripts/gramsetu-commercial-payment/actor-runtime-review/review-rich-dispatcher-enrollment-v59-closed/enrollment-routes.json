@@ -1,0 +1,245 @@
+{
+  "act_my_city_commercial_enrollment_review": {
+    "lanes": [
+      "gs_ops_verifier_rpc",
+      "gs_ops_activator_rpc"
+    ],
+    "params": [
+      [
+        "p_assignment",
+        "uuid"
+      ],
+      [
+        "p_request_id",
+        "uuid"
+      ],
+      [
+        "p_action",
+        "text"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "resource_key": "p_assignment",
+    "resource_kind": "assignment"
+  },
+  "activate_my_city_commercial_buyer": {
+    "lanes": [
+      "gs_ops_applicant_rpc"
+    ],
+    "params": [
+      [
+        "p_enrollment_id",
+        "uuid"
+      ],
+      [
+        "p_request_id",
+        "uuid"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "resource_key": "p_enrollment_id",
+    "resource_kind": "enrollment"
+  },
+  "approve_my_city_commercial_delivery_assignment": {
+    "lanes": [
+      "gs_ops_activator_rpc"
+    ],
+    "params": [
+      [
+        "p_assignment",
+        "uuid"
+      ],
+      [
+        "p_request_id",
+        "uuid"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "resource_key": "p_assignment",
+    "resource_kind": "assignment"
+  },
+  "issue_my_city_commercial_membership_document": {
+    "lanes": [
+      "gs_ops_applicant_rpc"
+    ],
+    "params": [
+      [
+        "p_enrollment_id",
+        "uuid"
+      ],
+      [
+        "p_document_policy_id",
+        "uuid"
+      ],
+      [
+        "p_request_id",
+        "uuid"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "resource_key": "p_enrollment_id",
+    "resource_kind": "enrollment_document_policy"
+  },
+  "list_my_city_commercial_enrollment_review_work": {
+    "lanes": [
+      "gs_ops_verifier_rpc",
+      "gs_ops_activator_rpc"
+    ],
+    "params": [
+      [
+        "p_limit",
+        "integer"
+      ]
+    ],
+    "resource_key": null,
+    "resource_kind": "assigned_list"
+  },
+  "list_my_city_commercial_membership_documents": {
+    "lanes": [
+      "gs_ops_applicant_rpc"
+    ],
+    "params": [],
+    "resource_key": null,
+    "resource_kind": "self_list"
+  },
+  "read_city_commercial_enrollment_policy": {
+    "lanes": [
+      "gs_ops_applicant_rpc"
+    ],
+    "params": [
+      [
+        "p_role",
+        "text"
+      ]
+    ],
+    "resource_key": null,
+    "resource_kind": "application_policy_role"
+  },
+  "read_my_city_commercial_actor_activations": {
+    "lanes": [
+      "gs_ops_applicant_rpc"
+    ],
+    "params": [],
+    "resource_key": null,
+    "resource_kind": "self_list"
+  },
+  "read_my_city_commercial_delivery_status": {
+    "lanes": [
+      "gs_ops_applicant_rpc"
+    ],
+    "params": [],
+    "resource_key": null,
+    "resource_kind": "self_list"
+  },
+  "read_my_city_commercial_enrollments": {
+    "lanes": [
+      "gs_ops_applicant_rpc"
+    ],
+    "params": [],
+    "resource_key": null,
+    "resource_kind": "self_list"
+  },
+  "read_my_city_commercial_membership_document": {
+    "lanes": [
+      "gs_ops_applicant_rpc"
+    ],
+    "params": [
+      [
+        "p_document_id",
+        "uuid"
+      ]
+    ],
+    "resource_key": "p_document_id",
+    "resource_kind": "document"
+  },
+  "submit_city_commercial_delivery_enrollment": {
+    "lanes": [
+      "gs_ops_applicant_rpc"
+    ],
+    "params": [
+      [
+        "p_policy_id",
+        "uuid"
+      ],
+      [
+        "p_terms_sha256",
+        "text"
+      ],
+      [
+        "p_privacy_sha256",
+        "text"
+      ],
+      [
+        "p_payload",
+        "jsonb"
+      ],
+      [
+        "p_consent",
+        "jsonb"
+      ],
+      [
+        "p_request_id",
+        "uuid"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "resource_key": "p_policy_id",
+    "resource_kind": "enrollment_policy"
+  },
+  "submit_city_commercial_enrollment": {
+    "lanes": [
+      "gs_ops_applicant_rpc"
+    ],
+    "params": [
+      [
+        "p_role",
+        "text"
+      ],
+      [
+        "p_policy_id",
+        "uuid"
+      ],
+      [
+        "p_terms_sha256",
+        "text"
+      ],
+      [
+        "p_privacy_sha256",
+        "text"
+      ],
+      [
+        "p_payload",
+        "jsonb"
+      ],
+      [
+        "p_consent",
+        "jsonb"
+      ],
+      [
+        "p_request_id",
+        "uuid"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "resource_key": "p_policy_id",
+    "resource_kind": "enrollment_policy"
+  }
+}

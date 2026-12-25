@@ -1880,6 +1880,21 @@ jobs:
           (cd "$A/review-v59-protected-closure-preflight"; printf '%s  SOURCE-SHA256SUMS\n' fca29e231676f1dd64cc66e3111e4e9ff50e433e0f7afd6e2e9eaf08995fbc28 | sha256sum -c -; sha256sum -c SOURCE-SHA256SUMS)
           python3 -B "$A/review-v59-protected-closure-preflight/test-preflight.py" --repo "$PWD" --sha "$EXPECTED_SHA"
           (cd "$A/review-mixed-host-admission-audit"; printf '%s  SHA256SUMS\n' e092a1f8c78165e66ce8112d1fe6aae8d0706659af9dff5f69fe99318b8aeddd | sha256sum -c -; sha256sum -c SHA256SUMS)
+          # Retain exact earlier local source-review bytes; this does not certify current hosting.
+          (cd "$A/review-enrollment-pg-v59"; printf '%s  SHA256SUMS\n' 617f6620169fec2d5376917007510259be21a4f331c0a0abe4a314d06a60774f | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-v59-first-party-broker"; printf '%s  SHA256SUMS\n' 22e585954d2c1bd44689f69f740be5a995b84420d1688a7d8ad046f5d1bda19d | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-payment-pg-v59"; printf '%s  SHA256SUMS\n' 646e7153b801e4840d680fff8603648896dff5481f6ff965adb9efa198408c81 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-protected-bootstrap-v59"; printf '%s  SHA256SUMS\n' be20fe011a4c28a24f1f72764cca6a135a8e9a8676b6c8a18da6ed00f3f29def | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-rich-dispatcher-enrollment-v59-closed"; printf '%s  SHA256SUMS\n' b05a38d85c9d6504125e853a87bcaedc77e47fd11f2b14fa130978f5b1524722 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-vercel-enrollment-payment-v59"; printf '%s  SHA256SUMS\n' d87682bdc53a968c9d3453d3ea23b8a9080f26261cc9a95b21070258c5a3ceb1 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-vercel-payment-v59"; printf '%s  SHA256SUMS\n' 49707ae1432345b062656cc40838cda21df7515b0f6ed148d4f76b1059f40359 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-vercel-payment-pg-v59"; printf '%s  SHA256SUMS\n' 36df70e6821b925cd3689b997ca8cc186f30fe35ab34fa79d01e250405777fa4 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-mixed-native-059632e-v2"; printf '%s  SHA256SUMS\n' 92ff70ede412331c12fcdb44f2e07c4354ae3b9e80588475762dbbc11dd69a9f | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-v59-protected-stage-reissue"; printf '%s  SOURCE-SHA256SUMS\n' 03601aeee41ee05e4db4bc61383bf88567e13b3c4fc4bd1b72c8184a02a42e1d | sha256sum -c -; sha256sum -c SOURCE-SHA256SUMS)
+          (cd "$A/review-e11-partner-tasks-059-portable"; echo "7edd14ecb6cd2f35d71426ff066c6b3f4a9e576a89d8c841111247be1d440fad  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-mixed-native-059632e-transport-portable"; echo "96cafd93822cafdaab3a1266eee1ad332361c0cb92c6f7b9d13fd7886576faa3  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS; node --test test.mjs)
+          (cd "$A/review-pos-reviewed-72975-portable"; echo "3b1326d4665e4909dc7978a568838f45bda9d4b5fafa07fe928cf972f0691c7e  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-pos-reviewed-72975-joined-portable"; echo "920eb8cf9ebdd4462886149b16995f3c2929065fbde058975fd6bf8f75cc9b22  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$A/review-mixed-native-port-contract"; printf '%s  SHA256SUMS\n' b3cd8a3933e680af65f3efbb5d105110aa702250b2cd2a4829b18ea881ff6525 | sha256sum -c -; sha256sum -c SHA256SUMS; node --test mixed-native-contract.test.mjs)
           (cd "$A/review-mixed-delivered-refund-ccbef-portable"; printf '%s  SHA256SUMS\n' e00c4adb8bce03dfa03137011b23c06e56f28998f26302d033a4f3a0ef46d26e | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$A/review-mixed-atomic-pg17"; printf '%s  SHA256SUMS\n' a1a2c68723e8df067b7c0e411fba9270240f35d2eaf7ff809568ed88ec5c0766 | sha256sum -c -; sha256sum -c SHA256SUMS)
@@ -1902,3 +1917,42 @@ jobs:
           RESULTS: ${{ toJSON(needs) }}
         run: |
           python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert set(r)=={"v5-3-retained-review-and-source-identity","current-v5-4-source-identity"} and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
+
+  current-mixed-native-v2-review:
+    name: Mixed quote and atomic two-merchant reserve V2 (disposable source review)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact source and review package
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          (cd review-mixed-native-059632e-v2; echo "92ff70ede412331c12fcdb44f2e07c4354ae3b9e80588475762dbbc11dd69a9f  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exact locked disposable test dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Exact canonical native synthetic quote and atomic reserve plus rollback (no host or payment)
+        run: node review-mixed-native-059632e-v2/verify-native.mjs
+      - name: Actual controlled typed Fetch / Node / canonical native V2 transport (no host or payment)
+        run: |
+          set -euo pipefail
+          p=review-mixed-native-059632e-transport-portable
+          (cd "$p"; echo "96cafd93822cafdaab3a1266eee1ad332361c0cb92c6f7b9d13fd7886576faa3  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS; node --test test.mjs)
+          scratch=$(mktemp -d "$PWD/.gs-mixed-native-v2-bridge.XXXXXX")
+          trap 'rm -rf "$scratch"' EXIT
+          cp "$p"/{mixed-native-v2.mjs,native-worker.mjs,SQL.json,verify-native.mjs} "$scratch/"
+          cp "$p/native-transport-review.py" "$scratch/native-review.py"
+          cp review-mixed-native-059632e-v2/mixed-native-quote-reserve.sql "$scratch/"
+          echo "772e7e50535769d5411a154d7b4881f77f1966116968cc047b1df7825ac12f34  $scratch/mixed-native-quote-reserve.sql" | sha256sum -c -
+          node "$scratch/verify-native.mjs"

@@ -1,0 +1,12 @@
+{
+  "source_sha": "72975fa90604c6e550518d8f64f4971e88adb976",
+  "source_tree": "caf459d7ce14472e4fabc8337dc3ca220e65d72e",
+  "archive_sha256": "03f4b68e25f1123a061949b4ebf72acdfe92c4485059fa225192f58360e26fb7",
+  "closed_manifest_sha256": "23d9880cd9bf99dfc9dc12f34a92b9ec9db5a9bd5c8d2b3c3b83b117b5e09241",
+  "actual_native_rc": 0,
+  "actual_native_log_sha256": "d7c26b399947051f66c3b76ea15fd9c6ad928c4bce855c86190741ff9a4b8f41",
+  "actual_browser_rc": 0,
+  "actual_browser_log_sha256": "46313067bf705d9f2aacde321b1266a2a3c08a52ccf1ed81b7c10770d4a1849a",
+  "browser_scope": "independent signed synthetic HTTP fixture; no native joined",
+  "native_scope": "disposable PGlite native canonical; no hosted/provider/live or PG17 physical device"
+}

@@ -42,6 +42,10 @@ SINGLE={
  '.github/workflows/gramsetu-actor-runtime-closed-review.yml','.github/workflows/gramsetu-rich-shell-integration-qa.yml','.github/workflows/gramsetu-home-cod-postgres17-contention.yml',
 }
 def included(n):
+ if any(n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/'+p+'/') for p in ('review-mixed-native-059632e-transport-portable','review-pos-reviewed-72975-portable','review-pos-reviewed-72975-joined-portable')):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-e11-partner-tasks-059-portable/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-native-059632e-v2/'):return True
+ if any(n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/'+p+'/') for p in ('review-v59-first-party-broker', 'review-enrollment-pg-v59', 'review-payment-pg-v59', 'review-rich-dispatcher-enrollment-v59-closed', 'review-vercel-enrollment-payment-v59', 'review-vercel-payment-v59', 'review-vercel-payment-pg-v59', 'review-v59-enrollment-pg-reissue', 'review-v59-payment-trio-reissue', 'review-v59-broker-bootstrap-reissue', 'review-v59-protected-entry-reissue', 'review-protected-bootstrap-v59', 'review-v59-protected-stage-reissue')):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-v59-protected-closure-preflight/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-support-photo-fixture-484c-portable/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-delivered-refund-ccbef-portable/'):return True

@@ -4,7 +4,7 @@ const actorOf=s=>{const id=s?.user?.id??s?.user_id;return typeof id==='string'&&
 const N=(tag,t,attrs={})=>{const n=document.createElement(tag);if(t!=null)n.textContent=t;for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;};
 const rupee=n=>new Intl.NumberFormat('hi-IN',{style:'currency',currency:'INR'}).format(n/100);
 const time=s=>new Intl.DateTimeFormat('hi-IN',{timeZone:'Asia/Kolkata',dateStyle:'short',timeStyle:'short'}).format(new Date(s));
-const testRole=(role,tab)=>role==='customer'&&['orders','home'].includes(tab)?'BUYER':role==='seller'&&['orders','home'].includes(tab)?'SELLER':role==='delivery'&&['deliveries','home'].includes(tab)?'COURIER':role==='partner'&&tab==='deliveries'?'COURIER':null;
+const testRole=(role,tab)=>role==='customer'&&['orders','home'].includes(tab)?'BUYER':role==='seller'&&['orders','home'].includes(tab)?'SELLER':role==='delivery'&&['deliveries','home'].includes(tab)?'COURIER':role==='partner'&&['deliveries','tasks'].includes(tab)?'COURIER':null;
 const safeString=v=>typeof v==='string'&&v.length>0&&v.length<=300;
 const int=v=>Number.isSafeInteger(v)&&v>=0;
 const timestamp=v=>typeof v==='string'&&Number.isFinite(Date.parse(v));
@@ -15,7 +15,7 @@ const actionLabel={CANCEL:'बिना भुगतान का ऑर्ड�
 const statuses={ORDER_CREATED:'विक्रेता की मंज़ूरी बाकी',SELLER_ACCEPTED:'विक्रेता ने मंज़ूरी दी',PAYMENT_PENDING:'भुगतान की जाँच',PACKED:'पैक तैयार / डिलीवरी प्रक्रिया',DELIVERED:'सामान सौंपा गया',CANCELLED:'रद्द'};
 const recoveryLabels={FAILED_HELD:'डिलीवरी की कोशिश सफल नहीं हुई — माल रोका गया है',RETURN_OFFERED_HELD:'सुरक्षित वापसी के लिए माल रोककर रखा गया है',RETURNED_TO_SOURCE_HELD:'माल स्रोत केंद्र तक पहुँचा, अलग समीक्षा बाकी'};
 const paymentLabels={NO_PAYMENT:'भुगतान नहीं हुआ',PENDING:'भुगतान लंबित',AUTHORIZED:'भुगतान की जाँच',CAPTURED:'टेस्ट भुगतान server पर दर्ज',FAILED:'भुगतान विफल',CANCELLED:'भुगतान रद्द',PARTIALLY_REFUNDED:'आंशिक रिफंड',REFUNDED:'रिफंड'};
-export function cityCommercialHomeEnabled(role,tab,config){return config?.enabled===true&&config?.homeTestEnabled===true&&config.mode==='test'&&typeof config.getSession==='function'&&typeof config.callRpc==='function'&&!!testRole(role,tab);}
+export function cityCommercialHomeEnabled(role,tab,config){return config?.enabled===true&&config?.homeTestEnabled===true&&config.mode==='test'&&typeof config.getSession==='function'&&typeof config.callRpc==='function'&&!!testRole(role,tab)&&(!(role==='partner'&&tab==='tasks')||config.richHomeReadOnly===true);}
 function field(f,label,name,type='text',attrs={}){const w=N('label',label),i=N('input',null,{name,type,required:'',autocomplete:'off',...attrs});w.append(i);f.append(w);return i;}
 function consent(f,label){const w=N('label'),c=N('input',null,{type:'checkbox',required:''});w.append(c,document.createTextNode(label));f.append(w);return c;}
 function detail(el,entries){const d=N('dl');for(const [k,v] of entries)d.append(N('dt',k),N('dd',String(v)));el.append(d);}
@@ -29,7 +29,7 @@ async function digest(v){return Array.from(new Uint8Array(await crypto.subtle.di
 export function mountCityCommercialHome(panel,role,tab,config){
  panel.replaceChildren();if(!cityCommercialHomeEnabled(role,tab,config))return {dispose(){panel.replaceChildren();}};
  const r=testRole(role,tab),proofs=new Map(),retries=new Map();let generation=0,disposed=false,busy=false,owner=null;
- const heading=N('h3','घर तक डिलीवरी · नियंत्रित परीक्षण'),note=N('p',config.richHomeReadOnly?'यह केवल अधिकृत TEST रिकॉर्ड पढ़ना है। वास्तविक डिलीवरी, भुगतान या नया बदलाव नहीं।':'यह वास्तविक डिलीवरी या भुगतान सेवा नहीं है। केवल अधिकृत टेस्ट खाते और जाँचे गए रिकॉर्ड।'),refresh=N('button','रिकॉर्ड फिर देखें',{type:'button',class:'gs-action'}),status=N('p','',{role:'status','aria-live':'polite'}),content=N('div');panel.append(heading,note,refresh,status,content);
+ const heading=N('h3','घर तक डिलीवरी · नियंत्रित परीक्षण'),note=N('p',config.richHomeReadOnly?'यह केवल अधिकृत TEST रिकॉर्ड पढ़ना है। वास्तविक डिलीवरी, भुगतान या नया बदलाव नहीं।':'यह वास्तविक डिलीवरी या भुगतान सेवा नहीं है। केवल अधिकृत टेस्ट खाते और जाँचे गए रिकॉर्ड।'),refresh=N('button','रिकॉर्ड फिर देखें',{type:'button',class:'gs-action'}),status=N('p','',{role:'status','aria-live':'polite'}),content=N('div');panel.append(heading,note);if(role==='partner'&&tab==='tasks')panel.append(N('p','यह ऑर्डर का कुल भाव है, आपकी कमाई नहीं। कूरियर की कमाई का अलग सत्यापित हिसाब अभी उपलब्ध नहीं है।'));panel.append(refresh,status,content);
  const active=g=>!disposed&&generation===g&&panel.isConnected;
  function clearSecrets(){proofs.clear();retries.clear();owner=null;}
  async function verify(expected){const a=actorOf(await config.getSession(true));if(!a||expected&&a!==expected){clearSecrets();throw Error('SESSION_CHANGED');}if(owner&&a!==owner)clearSecrets();owner=a;return a;}

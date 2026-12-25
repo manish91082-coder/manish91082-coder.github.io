@@ -154,6 +154,7 @@ jobs:
           node gramsetu/marketplace/e2e/rich-city-guest-price-q34-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-visual-v9-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-delivery-v10-restore.cjs
+          node gramsetu/marketplace/e2e/rich-partner-tasks-home-read-v59.cjs
           node --test gramsetu/marketplace/e2e/village-city-delivery-v8.test.mjs gramsetu/marketplace/e2e/village-city-refund-regression-v8.test.mjs
           node gramsetu/marketplace/e2e/rich-city-delivery-0227-restore.cjs
           node --test gramsetu/marketplace/e2e/dashboard-readonly-summary.test.mjs

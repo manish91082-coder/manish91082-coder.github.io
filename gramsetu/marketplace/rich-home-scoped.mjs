@@ -6,6 +6,8 @@ export const scopes=Object.freeze({
  '/workspace/seller/orders':{home:['seller','orders','SELLER'],returns:['seller','orders','SELLER']},
  '/workspace/delivery/deliveries':{home:['delivery','deliveries','COURIER']},
  '/workspace/partner/deliveries':{home:['partner','deliveries','COURIER'],returns:['franchise','operations','CENTER']},
+ // Distinct signed path, never an alias of another delivery/counter capability.
+ '/workspace/partner/tasks':{home:['partner','tasks','COURIER']},
  '/workspace/franchise/operations':{returns:['franchise','operations','CENTER']}
 });
 const fail=()=>{throw Error('GS_HOME_SCOPE_CLOSED')};
