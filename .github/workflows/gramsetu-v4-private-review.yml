@@ -1,0 +1,180 @@
+name: GramSetu v4 independent private TEST review
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'gramsetu/marketplace/**'
+      - 'scripts/gramsetu-commercial-payment/actor-runtime-review/**'
+      - '.github/workflows/gramsetu-v4-private-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gramsetu-v4-private-review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native-browser-current-enrollment-cc394-q90:
+    # Immutable historical cc394 runtime, trigger-equivalence checked separately.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify trigger reviewed runtime and locked dependency provenance before install
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          bash scripts/verify_gramsetu_reviewed_v4_source.sh "$PWD" "$EXPECTED_SHA"
+          PIN=cc3942140b6db5a7e3d21ecbd44c70d0f001161e
+          git cat-file -e "$PIN^{commit}" || git fetch --no-tags --depth=1 origin "$PIN"
+          test "$(git rev-parse "$PIN^{tree}")" = a11a9f05c1b642dd988efa581f867d877c308500
+          git diff --exit-code "$PIN" "$EXPECTED_SHA" -- scripts/gramsetu-commercial-payment/actor-runtime-review/package.json scripts/gramsetu-commercial-payment/actor-runtime-review/package-lock.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exact locked local PGlite 0.6.4
+        working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install exact Chromium headless and Python browser driver
+        working-directory: gramsetu/marketplace/e2e
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/gs-cc394-browsers
+        run: |
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --ignore-scripts --no-package-lock --no-audit --no-fund
+          node -e 'if(require("playwright/package.json").version!=="1.56.1")process.exit(1)'
+          npx playwright install --with-deps --only-shell chromium
+          test -x "$PLAYWRIGHT_BROWSERS_PATH/chromium_headless_shell-1194/chrome-linux/headless_shell"
+          python3 -m venv "$RUNNER_TEMP/gs-cc394-python"
+          "$RUNNER_TEMP/gs-cc394-python/bin/python" -m pip install --disable-pip-version-check 'playwright==1.62.0'
+      - name: Independently replay immutable cc394 local TEST proof
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          GS_TEST_CHROMIUM: ${{ runner.temp }}/gs-cc394-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell
+        run: |
+          export PATH="$RUNNER_TEMP/gs-cc394-python/bin:$PATH"
+          bash scripts/gramsetu-commercial-payment/actor-runtime-review/review-cc394-ci-bundle/run-cc394-review.sh
+  reviewed-cc394-independent-lanes:
+    name: Immutable cc394 ${{ matrix.lane }} local synthetic proof
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [catalogue, complaint-photo, incident-logical-replay]
+    env:
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/gs-v4-review-browsers
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify trigger reviewed runtime equivalence and locked dependencies
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          bash scripts/verify_gramsetu_reviewed_v4_source.sh "$PWD" "$EXPECTED_SHA"
+          PIN=cc3942140b6db5a7e3d21ecbd44c70d0f001161e
+          git cat-file -e "$PIN^{commit}" || git fetch --no-tags --depth=1 origin "$PIN"
+          test "$(git rev-parse "$PIN^{tree}")" = a11a9f05c1b642dd988efa581f867d877c308500
+          git diff --exit-code "$PIN" "$EXPECTED_SHA" -- scripts/gramsetu-commercial-payment/actor-runtime-review/package.json scripts/gramsetu-commercial-payment/actor-runtime-review/package-lock.json
+      - name: Install locked local native dependency
+        working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install pinned Chromium headless for browser lanes
+        if: matrix.lane != 'incident-logical-replay'
+        working-directory: gramsetu/marketplace/e2e
+        run: |
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --ignore-scripts --no-package-lock --no-audit --no-fund
+          node -e 'require("node:assert/strict").equal(require("playwright/package.json").version,"1.56.1")'
+          npx --no-install playwright install --with-deps --only-shell chromium
+          test -x "$PLAYWRIGHT_BROWSERS_PATH/chromium_headless_shell-1194/chrome-linux/headless_shell"
+      - name: Replay exact reviewed source separately from evidence-only trigger
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          ROOT="$PWD"
+          PIN=cc3942140b6db5a7e3d21ecbd44c70d0f001161e
+          s=$(mktemp -d "$RUNNER_TEMP/gs-cc394-lane.XXXXXXXX")
+          cleanup() { git -C "$ROOT" worktree remove --force "$s/source" 2>/dev/null || true; rm -rf "$s"; }
+          trap cleanup EXIT
+          git worktree add --detach "$s/source" "$PIN"
+          test "$(git -C "$s/source" rev-parse HEAD)" = "$PIN"
+          A="$ROOT/scripts/gramsetu-commercial-payment/actor-runtime-review"
+          E="$ROOT/gramsetu/marketplace/e2e"
+          export GS_REPO_ROOT="$s/source" GS_PGLITE_NODE_MODULES="$A/node_modules"
+          export GS_PLAYWRIGHT_MODULE="$E/node_modules/playwright" GS_CHROMIUM_EXECUTABLE="$PLAYWRIGHT_BROWSERS_PATH/chromium_headless_shell-1194/chrome-linux/headless_shell"
+          if [ "$LANE" = incident-logical-replay ]; then
+            (cd "$A/review-e14-stop-cc394"; printf '%s  SHA256SUMS\n' bce9af13f419f11d17dc9589a0a2b7139d3251daa8daf548252de6e2c9e2cccd | sha256sum -c -; sha256sum -c SHA256SUMS; bash run-evaluator.sh)
+          elif [ "$LANE" = catalogue ]; then
+            cp -a "$A/review-e04-exact-cc394" "$s/catalogue"
+            ln -s "$s/source" "$s/catalogue/source"
+            python3 "$s/source/scripts/package_gramsetu_rich_city_closed_v4.py" --repo "$s/source" --sha "$PIN" --out "$s/catalogue/review.zip"
+            (cd "$s/catalogue"; printf '%s  SHA256SUMS\n' d7b52fe840ad89bbf8c8715977420927e24daf176529b2835adbec95c4d6b6ec | sha256sum -c -; sha256sum -c SHA256SUMS; node --test portable/catalogue-action-review.test.mjs; bash portable/run-evaluator.sh)
+          elif [ "$LANE" = complaint-photo ]; then
+            python3 "$s/source/scripts/package_gramsetu_rich_city_closed_v4.py" --repo "$s/source" --sha "$PIN" --out "$s/review.zip"
+            printf '%s  %s\n' 1a6e2ea1ecb1d6487f71f52a69d4f81b1cc9336775f99b233b41dda31ca158fc "$s/review.zip" | sha256sum -c -
+            python3 -m zipfile -e "$s/review.zip" "$s/extract"
+            printf '%s  %s\n' 49265edc846193b68ac1376968e52c21f51910d42362baefab986a01b3b145c5 "$s/extract/gramsetu/marketplace/review-manifest.json" | sha256sum -c -
+            export GS_REVIEW_SOURCE="$s/source" GS_CLOSED_ROOT="$s/extract/gramsetu/marketplace" GS_CLOSED_ARCHIVE_FILE="$s/review.zip" GS_NODE_REVIEW_ROOT="$A" GS_E2E_ROOT="$E" GS_CHROMIUM="$GS_CHROMIUM_EXECUTABLE"
+            (cd "$A/review-q12-committed-cc394"; printf '%s  SHA256SUMS\n' 648a61094c2944e6d31a0310b627c7304102f155fda02969ed41033b0a7dd4ca | sha256sum -c -; sha256sum -c SHA256SUMS; node committed-rich-photo.mjs)
+          else
+            exit 2
+          fi
+  protected-broker-and-absolute-deadline:
+    name: Private broker and historical 904 deadline review (local only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate trigger and exact standalone broker
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          bash scripts/verify_gramsetu_reviewed_v4_source.sh "$PWD" "$EXPECTED_SHA"
+          cd scripts/gramsetu-commercial-payment/actor-runtime-review/review-first-party-broker
+          printf '%s  SHA256SUMS\n' 6cc6ca525b0399dc674e0dbcef1f773b36328e04502e3f990386a7e07bccbdfe | sha256sum -c -
+          sha256sum -c SHA256SUMS
+          node --test test.mjs
+      - name: Prepare historical 904 mirror
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: bash scripts/prepare_gramsetu_historical_review_904.sh
+      - name: Rebuild protected historical archive and test absolute deadline
+        run: |
+          set -euo pipefail
+          export GS_SOURCE_ROOT="$GS_HIST904_ROOT"
+          s=$(mktemp -d)
+          trap 'rm -rf "$s"' EXIT
+          export npm_config_cache="$s/npm-cache"
+          python3 "$GS_SOURCE_ROOT/scripts/package_gramsetu_rich_city_closed_v2.py" --repo "$GS_SOURCE_ROOT" --sha 904507184a9e7e62ed56741269e3828c036eaabf --out "$s/review.zip"
+          printf '%s  %s\n' f3811141c2c94d4f6d1b4b40d740f72e7cd7e3e943a9e0aa6d74dea83702d62a "$s/review.zip" | sha256sum -c -
+          python3 -m zipfile -e "$s/review.zip" "$s/extract"
+          export GS_CLOSED_ROOT="$s/extract/gramsetu/marketplace" GS_CLOSED_ARCHIVE_FILE="$s/review.zip"
+          cd "$GS_HIST904_ACTOR/review-protected-host-bootstrap-deadline-904"
+          printf '%s  SHA256SUMS\n' f193a3e6b68821e37ede803272226d4b9410dd0267feaae7f25789ea8b48c41f | sha256sum -c -
+          sha256sum -c SHA256SUMS
+          bash run-review.sh
+      - name: Remove owned historical mirror
+        if: always()
+        run: |
+          if [[ -n "${GS_HIST904_ROOT:-}" && "$GS_HIST904_ROOT" == "$RUNNER_TEMP"/gs-historical-904.*/source ]]; then
+            git -C "$GITHUB_WORKSPACE" worktree remove --force "$GS_HIST904_ROOT"
+          fi

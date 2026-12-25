@@ -1,0 +1,28 @@
+--- a/gramsetu/marketplace/rich-city-shell.js
++++ b/gramsetu/marketplace/rich-city-shell.js
+@@ -35,6 +35,7 @@
+ import {mountCityCommercialStock} from './city-commercial-stock.js';
+ import {createOperationalArtifactLoader} from './operational-artifact-loader.mjs';
+ import {configureCityCommercialBuyer,mountCityCommercialBuyer} from './city-commercial-buyer.js';
++import {createSlotReplacementClient} from './city-slot-replacement-client.js';
+ import {cityCommercialOperationsEnabled,mountCityCommercialOperations} from './city-commercial-operations.js';
+ import {configureCityCommercialEnrollment,renderCityCommercialEnrollment} from './city-commercial-enrollment.js';
+ import {configureCityCommercialEnrollmentReview,mountCityCommercialEnrollmentReview} from './city-commercial-enrollment-review.js';
+@@ -198,7 +199,7 @@
+  try{binding=await (RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v8'?bindV8:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v7'?bindV7:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v6'?bindV6:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v5'?bindV5:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v4'?bindV4:bindV3)({config:RICH_CITY_BUILD,onClearPrivate:clearPrivate,localPaymentApproval:localBuild.RICH_CITY_LOCAL_TEST_PAYMENT_UI_BUILD??null});}catch{}
+  async function ensureBinding(){
+   if(current)return current;if(!binding)return null;
+-  if(!bindPending)bindPending=(async()=>{try{const v=await binding.bind();if(document.hidden)return null;current=v;audience=v.audience;cfg=v.config;if(cfg.enabled)configureCityCommercialBuyer({...cfg,pickupCheckoutEnabled:checkoutReady(),pickupCheckoutSignInRequired:checkoutNeedsSignIn()});
++  if(!bindPending)bindPending=(async()=>{try{const v=await binding.bind();if(document.hidden)return null;current=v;audience=v.audience;cfg=v.config;if(cfg.enabled){const approval=reviewedBuild.RICH_CITY_SLOT_REPLACEMENT_UI_BUILD??null;let slotCfg=approval===null?{}:{slotReplacementEnabled:true};if(approval!==null&&v.audience==='protected'&&actorValid(v.actor)){try{slotCfg=await createSlotReplacementClient({build:RICH_CITY_BUILD,approval,actor:v.actor,getSession:v.config.getSession});}catch{}}if(current!==v||document.hidden)return null;configureCityCommercialBuyer({...cfg,...slotCfg,pickupCheckoutEnabled:checkoutReady(),pickupCheckoutSignInRequired:checkoutNeedsSignIn()});}
+     if(opsUi&&v.audience==='protected'&&actorValid(v.actor)){
+       try{const loaders=await createOperationalArtifactLoader({...opsUi.artifactConfig,sourceSha:RICH_CITY_BUILD.sourceSha,origin:RICH_CITY_BUILD.origin,mode:'test',expectedActor:v.actor,getSession:v.config.getSession});if(current===v&&!document.hidden)artifactLoaders=loaders;}catch{artifactLoaders=null;}
+     }
+--- a/gramsetu/marketplace/rich-city-build.js
++++ b/gramsetu/marketplace/rich-city-build.js
+@@ -62,3 +62,6 @@
+ 
+ // Independent signed local TEST-only complaint photo lane; default closed.
+ export const RICH_CITY_COMPLAINT_PHOTO_UI_BUILD=null;
++
++// Separate exact signed local TEST pickup replacement, default closed.
++export const RICH_CITY_SLOT_REPLACEMENT_UI_BUILD=null;
