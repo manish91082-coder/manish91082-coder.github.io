@@ -97,3 +97,5 @@ jobs:
           node gramsetu/marketplace/e2e/rich-city-ops-ai-v25-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-legacy-metadata-v26-restore.cjs
           node gramsetu/marketplace/e2e/city-commercial-home-recovery-0247-restore.cjs
+          (cd scripts/gramsetu-commercial-payment/actor-runtime-review/review-home-ui && sha256sum -c SHA256SUMS && node test.mjs)
+          (cd scripts/gramsetu-commercial-payment/actor-runtime-review/review-0233-consumer && sha256sum -c SHA256SUMS && node --test test_runtime.mjs)

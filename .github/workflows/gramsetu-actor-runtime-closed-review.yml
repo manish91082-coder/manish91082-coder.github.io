@@ -166,6 +166,8 @@ jobs:
         run: node 0246-runner.mjs
       - name: Exact reviewed 0247 home failure held queue regression
         run: node review-0247/run.mjs
+      - name: Detached 0248 bounded stock scope TEST review (no runtime grant)
+        run: cd review-0248 && sha256sum -c SHA256SUMS && cd .. && node review-0248/verify.mjs
   native-non-test:
     runs-on: ubuntu-latest
     timeout-minutes: 30

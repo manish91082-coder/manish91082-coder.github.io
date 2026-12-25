@@ -1,0 +1,31 @@
+# HOME one-order read — independently reviewable TEST candidate
+Baseline ebf31cd8e1eb22d272d25de3efe7d2916f8fab08. This is not a deployment/activation or commercial readiness claim. Nothing in canonical clone or remote was changed by this candidate. Existing protected V26 admits no HOME capabilities; all old HOME routes remain off. Existing exact review-0247 SQL projects recovery_status and sets action NONE, retaining canonical role predicates; its prior native test is source evidence, not a new rerun.
+
+## Source
+- home-status-server.mjs fixed POST {} same-origin only, no browser actor/order/role parameters; two distinct Ed25519 reviews pin one actor, one session/generation, one order, one canonical role, source/deployment/manifest/host/ACL/database; hold status overrides canonical order state; fails closed; no identifiers, addresses, proof or financial fields returned.
+- home-status.mjs Hindi read-only panel; fixed endpoint and role held by shell, no mutating action, bounded response and stale-session clearing hook. Browser session change must call dispose synchronously; never mount absent reviewed admission.
+- test.mjs runs Node local synthetic adapter checks. No database access via adapter in this test; projection fixture shape is from 0177/0247.
+
+## Precise commissioning gate
+Before integrating, exact protected package needs a legitimate separately reviewed signed HOME route and current actor/session-bound database lane, carrying only this order/role read, with independently evidenced deployment/ACL/runtime hashes. The actual authenticated adapter must use actor identity (never service-role impersonation or broad credential) and run exact canonical 0177+0247 in a disposable TEST DB; verify no additional grant, write or live capability. It must verify session expiry/role binding server-side on each pre/post request; return exact nonrevoked generation and role. Approval keys must be pinned deployment trust roots, never submitted by browsers or dynamically issued by this module; fixture signing keys are ephemeral only. No scope grant exists merely because this source validates signatures. Host review must pin source and route, and provision one fixed synthetic fixture assignment before route commissioning. Existing reviewed protected release did not admit HOME; do not alter flags or use legacy general PostgREST role routes.
+
+## Integration acceptance
+1. Separate Tech and Ops approvals with trusted keys and exact expiring scope. No trust delegation by client. Review source, host route manifest, database ACL + actual signer path; deployment must not include production/sandbox payment secrets or any real identity.
+2. Run unchanged exact 174-migration 0247 fixture and existing canonical regression; verify both launch gates remain false. Local mock is not a signed DB claim.
+3. Bind authenticated adapter to the reviewed runtime; test every wrong actor, session, role, order, path and expired scope. Same actor read permitted for one assigned order; address/proof IDs omitted. A different order or no matching canonical read closes panel. Bounded limit may omit older order; omission fails closed, not a grant.
+4. Browser mount only after valid signed host admission and session-binding shell generation; clear on logout/account switch, refresh only; test actual buyer, seller, courier view, mobile and desktop; test same-origin authenticated hosted runtime. Keep panel off in all other host packages.
+5. No claim of HOME commercial fulfilment/recovery until physical handoff, genuine sandbox provider, hosted role flows, financial reconciliation and other owner gates pass separately.
+
+## Test evidence
+Node test: PASS; three assigned roles, one assigned order, held status precedence, signature/role/actor/body/origin/route/expiry denial, no raw identifier/address/proof values.
+Initial browser command attempted: chromium binary wrapper returned exit 127 (actual binary /usr/lib/chromium/chromium missing after environment reset). Browser test included for rerun; browser result NOT PASS. No native DB rerun in this review; prior exact 0247 native evidence retained separately.
+
+### Browser rerun after restored official pinned Chromium
+Initial missing /usr/lib/chromium/chromium failure is retained above. Restored full Chromium executable also failed startup under local sandbox (socket() failed: Operation not permitted, crashpad). Reran unchanged test fixture with the matching official pinned Chromium 141.0.7390.37 build 1194 headless shell; only executable configuration changed. Actual Chromium DOM test passed BUYER 1440px, SELLER 390px, COURIER 1440px; Hindi held text, one read-only refresh button, disposal clears content. Local fixture DOM, not a hosted authenticated runtime or actual mobile device.
+
+### Narrow request budget and portable review runner
+- Signed scope domain is v2. Session identity includes one server-derived session generation and explicit nonrevoked state; pre-read and post-read both deny changes to role, session ID, generation or revocation despite unchanged actor. Host must derive these from its existing trusted auth runtime and independently prove revocation checks.
+- Per-handler test contract: fixed rolling budget of 12 well-formed ingress requests/minute, one in-flight request, 8-second total request deadline, request-abort propagation. Requests denied without executing additional canonical reads. Noncooperative adapter keeps pending slot until settled, so abort cannot lead to overlapping calls. Instance-local only, host must add distributed ingress protection if mounted; no production claim.
+- Browser client has fixed 10-second budget and caller abort; late completion cannot be displayed. Shell must still clear panel synchronously on identity/session generation changes.
+- Run from this review directory: `node test.mjs`. For matching Chromium: `GS_CHROMIUM_EXECUTABLE=/path/to/pinned/headless_shell node browser-test.mjs`. No hardcoded scratch dependency; default /usr/bin/chromium if unset. Test creates transient isolated browser profiles and ephemeral Ed25519 keys; no keys, session tokens or logs required in source commits.
+- Stable review package consists of the two modules, test.mjs, browser-test.mjs, this README and SHA256SUMS. Local logs may be retained as separate evidence; do not commit logs or key material.
