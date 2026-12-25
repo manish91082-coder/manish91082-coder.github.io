@@ -14,9 +14,14 @@ test -d "$ROOT/$A/node_modules"
 git -C "$ROOT" cat-file -e "$PIN^{commit}" || git -C "$ROOT" fetch --no-tags --depth=1 origin "$PIN"
 test "$(git -C "$ROOT" rev-parse "$PIN^{tree}")" = 787c82ede4482ba29f2d2994c026c35c6a205aab
 S=$(mktemp -d "${RUNNER_TEMP:-/tmp}/gs-c27-q90-photo.XXXXXXXX")
-trap 'rm -rf "$S"' EXIT
-git clone --quiet --shared --no-checkout "$ROOT" "$S/source"
-git -C "$S/source" checkout --quiet --detach "$PIN"
+cleanup() {
+  if [[ -e "$S/source/.git" ]]; then
+    git -C "$ROOT" worktree remove --force "$S/source"
+  fi
+  rm -rf "$S"
+}
+trap cleanup EXIT
+git -C "$ROOT" worktree add --detach "$S/source" "$PIN"
 test "$(git -C "$S/source" rev-parse HEAD)" = "$PIN"
 B="$ROOT/$A/review-cc394-ci-bundle/OVERLAY.sha256"
 printf '%s  %s\n' 9a4c9b2f5734bb339cd1aa6ce06fac8cd178c07006157c75b90b0e2b0f81d2be "$B" | sha256sum -c -

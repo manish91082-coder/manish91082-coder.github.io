@@ -1356,7 +1356,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           bash scripts/verify_gramsetu_reviewed_v4_source.sh "$PWD" "$EXPECTED_SHA"
           cd scripts/gramsetu-commercial-payment/actor-runtime-review/review-c27-private-host-ci
-          printf '%s  SOURCE-SHA256SUMS\n' bec542cb484190127209678d2ed51072781fc3dee3015ad63b4a3f8617306741 | sha256sum -c -
+          printf '%s  SOURCE-SHA256SUMS\n' c4b2aaa0e554e9ba73851a8a77379d9757313caf6dba928e1763224e80c74867 | sha256sum -c -
           sha256sum -c SOURCE-SHA256SUMS
           bash run-review.sh
   v4-private-local-review:
@@ -1499,7 +1499,7 @@ jobs:
           test "$(git rev-parse "$PIN^{tree}")" = 787c82ede4482ba29f2d2994c026c35c6a205aab
           git diff --exit-code "$PIN" "$EXPECTED_SHA" -- scripts/gramsetu-commercial-payment/actor-runtime-review/package.json scripts/gramsetu-commercial-payment/actor-runtime-review/package-lock.json gramsetu/marketplace/e2e/package.json
           cd scripts/gramsetu-commercial-payment/actor-runtime-review/review-q90-q12-committed-c27
-          printf '%s  SOURCE-SHA256SUMS\n' 8c6413d70a2e8ec10e86fe67503d5a930fe41eca65d2936515ac23b959525faf | sha256sum -c -
+          printf '%s  SOURCE-SHA256SUMS\n' 5dbeb6a783791bb25b4d9d237d95a33f1d20c20a4122fa22c98da07fce726a52 | sha256sum -c -
           sha256sum -c SOURCE-SHA256SUMS
       - name: Install pinned disposable native dependency
         working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review

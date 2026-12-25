@@ -13,10 +13,15 @@ git -C "$ROOT" cat-file -e "$PIN^{commit}" || git -C "$ROOT" fetch --no-tags --d
 test "$(git -C "$ROOT" rev-parse "$PIN^{tree}")" = 787c82ede4482ba29f2d2994c026c35c6a205aab
 test "$(git -C "$ROOT" rev-parse "$PIN:gramsetu/marketplace")" = 631e30ae1f73a732d7e9e037a929b670995764ef
 S=$(mktemp -d "${RUNNER_TEMP:-/tmp}/gs-current-c27-private.XXXXXXXX")
-trap 'rm -rf "$S"' EXIT
+cleanup() {
+  if [[ -e "$S/source/.git" ]]; then
+    git -C "$ROOT" worktree remove --force "$S/source"
+  fi
+  rm -rf "$S"
+}
+trap cleanup EXIT
 # Own clone only, never change the trigger checkout or historical package files.
-git clone --quiet --shared --no-checkout "$ROOT" "$S/source"
-git -C "$S/source" checkout --quiet --detach "$PIN"
+git -C "$ROOT" worktree add --detach "$S/source" "$PIN"
 test "$(git -C "$S/source" rev-parse HEAD)" = "$PIN"
 python3 "$S/source/scripts/package_gramsetu_rich_city_closed_v4.py" --repo "$S/source" --sha "$PIN" --out "$S/review.zip"
 printf '%s  %s\n' be6ed17bbcf0639eee76f3484a4e42bce04c55d4d6a1c4155d97156b78127085 "$S/review.zip" | sha256sum -c -

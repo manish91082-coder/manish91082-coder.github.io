@@ -27,4 +27,4 @@ a04e72f0a5d3a31a3e0915e614dfdcec7dcd856c801d079ff05d6f6a2b96f8f7  ./frozen-bridg
 4955a1be5668229497dd54ffaa9707f418c38042dbec2f52e6c9edef0499511e  ./frozen-bridge/native/signed-photo.sql
 848bf63a094362a8f9bff922aeb286a0ba620f1826a38465fecf89529a69d546  ./frozen-bridge/native/slot_stage.py
 0ff0c01e563001b97323799734cac2c811a5c6a3f5084cdf23722b01a5744c23  ./frozen-bridge/native/verify.mjs
-2b4385feec379f496f8df01d8f9ad7a60d790f6bc045a70933c229008699542c  ./run-review.sh
+a5d1f331ac2c24cb6b4df050272519891c59a00a7849bfcedc7e122694232422  ./run-review.sh
