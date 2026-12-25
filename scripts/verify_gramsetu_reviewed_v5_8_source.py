@@ -34,6 +34,12 @@ SINGLE={
  '.github/workflows/gramsetu-actor-runtime-closed-review.yml','.github/workflows/gramsetu-rich-shell-integration-qa.yml','.github/workflows/gramsetu-home-cod-postgres17-contention.yml',
 }
 def included(n):
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-hindi-pin-efe6-portable/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-home-seller-decline-ccbef-portable/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-atomic-browser-ccbef-portable/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-e14-cold-restore-b773-v2/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-address-status-v3-portable/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-atomic-ccbef-portable/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-q98-q101-role-projection-b773-portable-v2/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-bounded-provider-94e-portable/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-native-session-42fe-portable/'):return True

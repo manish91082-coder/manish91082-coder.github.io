@@ -41,7 +41,10 @@ function makeDetail(card,row){
 export function mountCityCommercialOperations(panel,role,tab,config){
  panel.replaceChildren();
  if(!cityCommercialOperationsEnabled(role,tab,config))return {dispose(){panel.replaceChildren();}};
- const operations=opsFor(role,tab,config);let generation=0,busy=false,disposed=false;
+ const operations=opsFor(role,tab,config);let generation=0,busy=false,disposed=false,currentActor=null;
+ // Keep only unresolved operation identity in this mounted view; no private disk.
+ const pending=new Map();
+ const workKey=(actor,row,op)=>actor+'|'+row.order_id.toLowerCase()+'|'+op;
  const heading=text("h3","आज का काम");const note=text("p",config.serverCheckoutOnly===true?
   "इस सीमित परीक्षण में सिर्फ़ बिना भुगतान के ऑर्डर की मंज़ूरी है। पैकिंग और सामान सौंपने का काम अभी बंद है।":config.mode==="test"?
   "व्यावसायिक प्रक्रिया का सुरक्षित परीक्षण। इस स्क्रीन से वास्तविक भुगतान, रिफंड या कमाई जारी नहीं होती।":
@@ -51,7 +54,17 @@ export function mountCityCommercialOperations(panel,role,tab,config){
  const regions=document.createElement("div");regions.className="gs-grid";
  panel.append(heading,note,refresh,status,regions);
  const active=g=>!disposed&&panel.isConnected&&generation===g;
- const clear=()=>regions.replaceChildren();
+ const clear=()=>{for(const input of regions.querySelectorAll('input')){if(input.type==='checkbox')input.checked=false;else input.value='';}regions.replaceChildren();};
+ const reachable=()=>navigator.onLine&&!document.hidden;
+ const refreshState=()=>{refresh.disabled=busy||!reachable();};
+ const offlineStatus="इंटरनेट बंद है। निजी काम हटाए गए; काम फिर देखने तक कोई अनुरोध नहीं भेजें।";
+ const unknownStatus="सर्वर की पुष्टि नहीं मिली। काम फिर देखें; सूची की अनुपस्थिति से अंतिम नतीजा साबित नहीं होता।";
+ function invalidate(message,forget=false){generation++;busy=false;clear();if(forget){currentActor=null;pending.clear();}status.textContent=message;refreshState();}
+ function offline(){invalidate(pending.size?unknownStatus:offlineStatus);}
+ function online(){if(!disposed){status.textContent='फिर ऑनलाइन हैं। काम फिर देखें; अपने-आप कोई काम नहीं भेजा गया।';refreshState();}}
+ function visibility(){if(document.hidden)invalidate('निजी काम हटाए गए। लौटकर काम फिर देखें।');else if(!disposed){status.textContent='काम फिर देखें।';refreshState();}}
+ function session(){invalidate('खाता या सत्र बदल गया। निजी काम हटाए गए।',true);}
+ window.addEventListener('offline',offline);window.addEventListener('online',online);document.addEventListener('visibilitychange',visibility);window.addEventListener('gramsetu:staging-session-changed',session);
  const verifyActor=async expected=>{const actor=actorOf(await config.getSession(true));if(!actor||expected&&actor!==expected)throw Error("Scope changed");return actor;};
  const fail=()=>{clear();status.textContent="काम का रिकॉर्ड नहीं खुला। अनुमति या कनेक्शन जाँचें, फिर खोलें।";};
  function validateQueue(data,op,actor){
@@ -61,24 +74,26 @@ export function mountCityCommercialOperations(panel,role,tab,config){
  }
  async function load(){
   if(busy||disposed)return;
-  busy=true;refresh.disabled=true;const g=++generation;clear();status.textContent="सर्वर से नया रिकॉर्ड खुल रहा है…";
+  if(!reachable()){invalidate(offlineStatus);return;}
+  busy=true;refreshState();const g=++generation;clear();status.textContent="सर्वर से नया रिकॉर्ड खुल रहा है…";
   try{
-   const actor=await verifyActor();
+   const actor=await verifyActor();if(!active(g)||!reachable())return;
+   if(currentActor&&currentActor!==actor)pending.clear();currentActor=actor;
    const data=[];
    for(const op of operations){
     const response=await config.callRpc("list_my_city_commercial_operations_work",{p_operation:op,p_limit:20});
-    if(!active(g))return;if(!validateQueue(response,op,actor))throw Error("Queue invalid");data.push([op,response]);
+    if(!active(g)||!reachable())return;if(!validateQueue(response,op,actor))throw Error("Queue invalid");data.push([op,response]);
    }
-   await verifyActor(actor);if(!active(g))return;
+   await verifyActor(actor);if(!active(g)||!reachable())return;
    for(const [op,response] of data){
     const section=document.createElement("section");section.dataset.commercialOperation=op;section.append(text("h4",allowed[op].title));
     if(!response.rows.length)section.append(text("p","इस काम के लिए अभी कोई अधिकृत ऑर्डर नहीं।"));
     for(const row of response.rows)render(section,row,op,actor,g);
     regions.append(section);
    }
-   status.textContent="सर्वर के वर्तमान रिकॉर्ड दिख रहे हैं।";
+   status.textContent=pending.size?"सर्वर के वर्तमान रिकॉर्ड दिख रहे हैं। पहले अनुरोध की अंतिम पुष्टि अलग से बाकी हो सकती है।":"सर्वर के वर्तमान रिकॉर्ड दिख रहे हैं।";
   }catch{if(active(g))fail();}
-  finally{busy=false;if(!disposed)refresh.disabled=false;}
+  finally{if(active(g)){busy=false;refreshState();}}
  }
  function render(section,row,op,actor,g){
   const item=allowed[op],card=document.createElement("article");card.className="gs-card";card.dataset.commercialOrder=row.order_id;
@@ -87,7 +102,7 @@ export function mountCityCommercialOperations(panel,role,tab,config){
   if(config.richAftercareReadOnly===true){card.append(text("p","यह केवल आवंटित स्थिति है। एकबारगी प्रमाण लेने या काम दर्ज करने की अलग मंज़ूरी अभी बाकी है।"));section.append(card);return;}
   const form=document.createElement("form");form.className="gs-review-form";
   const fieldset=document.createElement("fieldset");fieldset.append(text("legend",item.title));form.append(fieldset);
-  let input=null,retry=null;const serverPackEvidence=op==="PACK"&&config.mode==="test"&&config.reviewedTestOperations?.includes("PACK");
+  const key=workKey(actor,row,op);let input=null;const serverPackEvidence=op==="PACK"&&config.mode==="test"&&config.reviewedTestOperations?.includes("PACK");
   if(serverPackEvidence)fieldset.append(text("p","पैकिंग का प्रमाण अलग अधिकृत सर्वर समीक्षा से मिलेगा।"));
   if(op!=="ACCEPT"&&!serverPackEvidence){
    const label=text("label",op==="PACK"?"भौतिक पैकिंग प्रमाण का 64 अक्षर वाला SHA-256":"ग्राहक का एक बार उपयोग वाला 64-अक्षर प्रमाण");
@@ -100,38 +115,44 @@ export function mountCityCommercialOperations(panel,role,tab,config){
   confirmLabel.append(confirmed,document.createTextNode(op==="ACCEPT"?" मैंने उपलब्ध माल, मात्रा और केंद्र का समय जाँचा है।":op==="PACK"?" मैंने सही माल और पैकिंग का प्रमाण जाँचा है।":" मैंने सही ग्राहक और पैक वास्तव में मिलाकर सामान सौंपा है।"));
   const button=text("button",item.action);button.type="submit";button.className="gs-action";
   const local=text("p","");local.setAttribute("role","status");fieldset.append(confirmLabel,button,local);
-  if(input)input.addEventListener("input",()=>{confirmed.checked=false;local.textContent="";if(op==="PACK"&&retry?.evidence!==input.value.trim())retry=null;});
+  if(input)input.addEventListener("input",()=>{confirmed.checked=false;local.textContent="";});
   form.addEventListener("submit",async e=>{
-   e.preventDefault();if(busy||!active(g)||!confirmed.checked)return;
+   e.preventDefault();if(busy||!active(g)||!confirmed.checked)return;if(!reachable()){invalidate(offlineStatus);return;}
    const value=input?.value.trim();if(input&&!SHA.test(value??"")){local.textContent="सही 64-अक्षर प्रमाण दर्ज करें।";return;}
-   if(!retry)retry={id:crypto.randomUUID(),...(op==="PACK"?{evidence:value}:{})};
+   const prior=pending.get(key);
+   if(prior?.inFlight){confirmed.checked=false;local.textContent="पहले अनुरोध का नतीजा अभी बाकी है। काम फिर देखें।";return;}
+   if(!prior&&pending.size>=100){confirmed.checked=false;local.textContent="पहले अनुरोधों की पुष्टि बाकी है। नया काम रोक दिया गया है।";return;}
+   if(prior&&op==="PACK"&&!serverPackEvidence&&prior.evidence!==value){confirmed.checked=false;local.textContent="पहले अनुरोध का वही पैकिंग प्रमाण दें; नया अनुरोध नहीं भेजा गया।";return;}
+   const retry=prior??{id:crypto.randomUUID(),...(op==="PACK"&&!serverPackEvidence?{evidence:value}:{})};
    const args={p_order_id:row.order_id,p_confirmed:true};
    if(op==="HANDOVER"){args.p_handover_id=retry.id;args.p_raw_proof=value;input.value="";}
    else {args.p_request_id=retry.id;if(op==="PACK"&&!serverPackEvidence)args.p_evidence_sha256=value;}
-   busy=true;refresh.disabled=true;fieldset.disabled=true;
+   busy=true;refreshState();fieldset.disabled=true;
    try{
-    await verifyActor(actor);if(!active(g))return;
+    await verifyActor(actor);if(!active(g)||!reachable())return;
+    retry.inFlight=true;pending.set(key,retry); // exact identity before dispatch, reused after unknown response/readback
     const saved=await config.callRpc(item.rpc,args);
     // Only exact server response IDs are acknowledged. Never show a local success.
-    await verifyActor(actor);if(!active(g))return;
+    await verifyActor(actor);if(!active(g)||!reachable())return;
     const equal=v=>typeof v==="string"&&v.toLowerCase()===row.order_id.toLowerCase();
     if(op==="ACCEPT"?!equal(saved):!equal(saved?.order_id)||
      (op==="PACK"?(saved.pack_recorded!==true||saved.request_id!==retry.id):(saved.handover_recorded!==true||saved.handover_id!==retry.id)))throw Error("Result invalid");
-    busy=false;refresh.disabled=false;await load();
-    if(!disposed&&status.textContent==="सर्वर के वर्तमान रिकॉर्ड दिख रहे हैं।"){
+    pending.delete(key);busy=false;refreshState();await load();
+    if(!disposed&&generation===g+1&&currentActor===actor&&reachable()&&status.textContent==="सर्वर के वर्तमान रिकॉर्ड दिख रहे हैं।"){
       status.textContent="काम सर्वर पर दर्ज हुआ। नया रिकॉर्ड ऊपर है।";
     }
    }catch{
-    if(active(g)){try{await verifyActor(actor);}catch{fail();return;}
-     confirmed.checked=false;local.textContent="सर्वर की पुष्टि नहीं मिली। फिर जाँचें; वही प्रमाण देकर दोबारा कोशिश करें या काम फिर देखें।";}
+    if(active(g)){try{await verifyActor(actor);}catch{if(active(g))invalidate('काम का रिकॉर्ड नहीं खुला। अनुमति या कनेक्शन जाँचें, फिर खोलें।',true);return;}
+     if(!active(g))return;confirmed.checked=false;local.textContent="सर्वर की पुष्टि नहीं मिली। काम फिर देखें; केवल उसी अनुरोध को स्पष्ट पुष्टि से दोबारा भेज सकते हैं।";}
    }finally{
     // Never retain a raw customer proof in the DOM after a request.
+    retry.inFlight=false;
     if(op==="HANDOVER"){if(input)input.value="";delete args.p_raw_proof;}
-    busy=false;if(!disposed)refresh.disabled=false;fieldset.disabled=false;
+    if(active(g)){busy=false;refreshState();fieldset.disabled=false;}
    }
   });
   card.append(form);section.append(card);
  }
  refresh.addEventListener("click",load);void load();
- return {dispose(){disposed=true;generation++;clear();panel.replaceChildren();}};
+ return {dispose(){disposed=true;generation++;pending.clear();currentActor=null;window.removeEventListener('offline',offline);window.removeEventListener('online',online);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('gramsetu:staging-session-changed',session);clear();panel.replaceChildren();}};
 }

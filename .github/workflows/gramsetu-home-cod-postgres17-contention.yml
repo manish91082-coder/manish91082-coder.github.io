@@ -143,6 +143,8 @@ jobs:
           test "$(git rev-parse "$GS_SOURCE_COMMIT^{tree}")" = 9e66998d8d2e0ba6206289bbeef66decf9eaade2
           review="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-e14-cold-restore-b773"
           (cd "$review" && echo "be50ec17cee68a7acb6b8ea4e365de881c865189e1914caa26fd9c89a68ed4c7  SOURCE-SHA256SUMS" | sha256sum -c - && sha256sum -c SOURCE-SHA256SUMS)
+          review="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-e14-cold-restore-b773-v2"
+          (cd "$review" && echo "ac1ecd450b984104cfbe28e19042eadbfe2699798f8631ac1928265e312b4a2d  SOURCE-SHA256SUMS" | sha256sum -c - && sha256sum -c SOURCE-SHA256SUMS)
           scratch=$(mktemp -d /tmp/gramsetu-e14-ci.XXXXXX)
           trap 'rm -rf -- "$scratch"' EXIT
           # Separate immutable source checkout; no branch mutation or stored auth.
