@@ -14,7 +14,8 @@ SINGLE={
  '.github/workflows/gramsetu-actor-runtime-closed-review.yml','.github/workflows/gramsetu-rich-shell-integration-qa.yml',
 }
 def included(n):
- return n in SINGLE or n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-title-v5-v2-portable/') or n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-title-v5-v3-portable/') or n.startswith('gramsetu/marketplace/') or (n.startswith('scripts/gramsetu-commercial-payment/') and not n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/'))
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-witness-32eb-detached/') or n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-effect-fence-detached/'):return True
+ return n in SINGLE or n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-title-v5-v2-portable/') or n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-title-v5-v3-portable/') or n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-title-32eb-rich-portable/') or n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-receipt-32eb-portable/') or n.startswith('gramsetu/marketplace/') or (n.startswith('scripts/gramsetu-commercial-payment/') and not n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/'))
 def git(repo,*a):return subprocess.check_output(['git','-C',str(repo),*a])
 def hash_blob(repo,oid,mode):
  if mode not in ('100644','100755'):raise ValueError('nonregular reviewed source: '+oid)

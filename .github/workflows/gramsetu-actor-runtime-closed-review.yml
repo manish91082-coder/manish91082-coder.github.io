@@ -1596,6 +1596,13 @@ jobs:
           A=scripts/gramsetu-commercial-payment/actor-runtime-review
           (cd "$A/review-franchise-title-v5-v2-portable"; printf '%s  SHA256SUMS\n' 9499668608ece2d8dec52dea4212fc696d58d838c968537fa177b560aa4ab31d | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$A/review-franchise-title-v5-v3-portable"; printf '%s  SHA256SUMS\n' c5208e2be94e6c69f1f3dbfea0e5a0d2bc2476bc18409b8f252dbdd25eb1e7f0 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          # Historical exact 32eb TEST proof integrity only. No hosted activation or current runtime acceptance.
+          (cd "$A/review-franchise-title-32eb-rich-portable"; printf '%s  SHA256SUMS\n' 71b9ed6d88f0fb4a41b37390a8dd0b1758393741c01f1f5afbd078287a4d78dc | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-franchise-receipt-32eb-portable"; printf '%s  SHA256SUMS\n' ce7f11d8ddef945b9a928073d890b8f111126902a4a65412d64e6e2cc7656b14 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          # Frozen exact 32eb local synthetic witness/effect counterexamples and metadata-only readback.
+          # These retain synchronous cutoff/recipient-redemption blockers; not production fixes.
+          (cd "$A/review-canonical-witness-32eb-detached"; printf '%s  SHA256SUMS\n' 88d0cc8ab29e7555b09a6f2681919024ff79bf53e51f90da51dbc5c1ca532314 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-canonical-effect-fence-detached"; printf '%s  SHA256SUMS\n' c917c763c18ce318df9182030e42a3925b89474c4188c9cc88d78cedad0b4f64 | sha256sum -c -; sha256sum -c SHA256SUMS)
   v5-1-retained-review-and-source-identity:
     name: Current V5.1 source identity and retained historical/native reviews
     runs-on: ubuntu-24.04

@@ -3,7 +3,7 @@
   "files": {
     ".github/workflows/gramsetu-actor-runtime-closed-review.yml": {
       "mode": "100644",
-      "sha256": "d13cfaa1a06b0a1ab9c97a41aabc06f401065bc810f6e182885128a06454f2f9"
+      "sha256": "1bb08d66d95c44601d505549fc80fc8332ee66eec19bc81e9d6f2130b25f488d"
     },
     ".github/workflows/gramsetu-rich-shell-integration-qa.yml": {
       "mode": "100644",
@@ -4433,6 +4433,190 @@
       "mode": "100644",
       "sha256": "d6d4d432e3f1187cce857809e5205e1b1a3895322e564cfa37a66751fde2e66b"
     },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-effect-fence-detached/README.md": {
+      "mode": "100644",
+      "sha256": "1048049babe42346c1a7e0f512c9cdf7f2d3f9acc3d5e5bc103ac9db467a751d"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-effect-fence-detached/SHA256SUMS": {
+      "mode": "100644",
+      "sha256": "c917c763c18ce318df9182030e42a3925b89474c4188c9cc88d78cedad0b4f64"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-effect-fence-detached/canonical/broker-server.mjs": {
+      "mode": "100644",
+      "sha256": "98717529d3b0e1514e4d5c2917ff0e8b1f26224ec01db84f7ef8ff34422499b9"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-effect-fence-detached/canonical/contract.mjs": {
+      "mode": "100644",
+      "sha256": "101a338e663370aadc894d53a7a74ab9f72e7fca13c988c3b67ab739e6724431"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-effect-fence-detached/canonical/fixture-32eb.mjs": {
+      "mode": "100644",
+      "sha256": "48f59921945ca9e71add09ce8cac1e9ca8a8c9ecd281a586fdbba0e3b7751e0b"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-effect-fence-detached/canonical/rate-worker.mjs": {
+      "mode": "100644",
+      "sha256": "d66927be894f57552634dd0fcb4107878ffd1761c31c7708b7689c9f1f457a14"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-effect-fence-detached/canonical/store-effect.mjs": {
+      "mode": "100644",
+      "sha256": "35b59ef6ba8b49156ba184ce15a99f1ab4706dc596425526eee7eec977f6d723"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-effect-fence-detached/canonical/store.mjs": {
+      "mode": "100644",
+      "sha256": "ff335ce0f260deabae8f877390d4729efbb8dc93d5be631a213518af55ddcbed"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-effect-fence-detached/canonical/test.mjs": {
+      "mode": "100644",
+      "sha256": "0e465817d0333468273c2c782eaa955097528480a79031169b33772f1819dc24"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-effect-fence-detached/epoch-final-worker.mjs": {
+      "mode": "100644",
+      "sha256": "9374508a27b151a7d4d3832e06c1f6a3ad82f6f510afa1f08f7733115b6feabf"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-effect-fence-detached/exact-effect-adapter.mjs": {
+      "mode": "100644",
+      "sha256": "759a63ca28c71051547b0e611e74ae5f1550cce9363fb01730fa67ef58ea8696"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-effect-fence-detached/test-effect.mjs": {
+      "mode": "100644",
+      "sha256": "3441a19ab48509c6f2fa86b08fa93786386207811ae2e95bd493089623ac018b"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-effect-fence-detached/witness/authority-v3.mjs": {
+      "mode": "100644",
+      "sha256": "fddd367c39067e8a423434fb316b08301ed8c2cbd4f69316e6fb6e82af0c6ae1"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-effect-fence-detached/witness/broker-contract.mjs": {
+      "mode": "100644",
+      "sha256": "101a338e663370aadc894d53a7a74ab9f72e7fca13c988c3b67ab739e6724431"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-effect-fence-detached/witness/primary-v3.mjs": {
+      "mode": "100644",
+      "sha256": "da9c8122efa3584cdec13124a14caed60276ef227bf6dcb92a845f2e58b67cb6"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-effect-fence-detached/witness/service-worker-v3.mjs": {
+      "mode": "100644",
+      "sha256": "85508a7e92a1a405175f05f89acfca31216c78c1b26c8f7d482f0e2f519bce80"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-effect-fence-detached/witness/state-v3.mjs": {
+      "mode": "100644",
+      "sha256": "8eda0b7600f65ea845c40f1a4ae22a80df67edf668efd82d39102c8d4c707526"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-effect-fence-detached/witness/test-v3.mjs": {
+      "mode": "100644",
+      "sha256": "5f1846021781ce9c1668a363f65b04717343d144070107e051754d8287c68f22"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-witness-32eb-detached/README.md": {
+      "mode": "100644",
+      "sha256": "afa0e75b4e3d80ce24596e75218c7df17fc5083599f3da8ad0af3a8703bab888"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-witness-32eb-detached/SHA256SUMS": {
+      "mode": "100644",
+      "sha256": "88d0cc8ab29e7555b09a6f2681919024ff79bf53e51f90da51dbc5c1ca532314"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-witness-32eb-detached/canonical/broker-server.mjs": {
+      "mode": "100644",
+      "sha256": "98717529d3b0e1514e4d5c2917ff0e8b1f26224ec01db84f7ef8ff34422499b9"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-witness-32eb-detached/canonical/contract.mjs": {
+      "mode": "100644",
+      "sha256": "101a338e663370aadc894d53a7a74ab9f72e7fca13c988c3b67ab739e6724431"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-witness-32eb-detached/canonical/fixture-32eb.mjs": {
+      "mode": "100644",
+      "sha256": "48f59921945ca9e71add09ce8cac1e9ca8a8c9ecd281a586fdbba0e3b7751e0b"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-witness-32eb-detached/canonical/rate-worker.mjs": {
+      "mode": "100644",
+      "sha256": "d66927be894f57552634dd0fcb4107878ffd1761c31c7708b7689c9f1f457a14"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-witness-32eb-detached/canonical/store.mjs": {
+      "mode": "100644",
+      "sha256": "ff335ce0f260deabae8f877390d4729efbb8dc93d5be631a213518af55ddcbed"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-witness-32eb-detached/canonical/test.mjs": {
+      "mode": "100644",
+      "sha256": "0e465817d0333468273c2c782eaa955097528480a79031169b33772f1819dc24"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-witness-32eb-detached/epoch-worker.mjs": {
+      "mode": "100644",
+      "sha256": "4146d62cca6c363fab10a1df26a7907efa267fbbf050bf457e8a6d30d7fa66df"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-witness-32eb-detached/exact-grant-adapter.mjs": {
+      "mode": "100644",
+      "sha256": "c740f68d6297a87770777db56a89193aae76e9cfd9aec912724f8e9f788b0fd2"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-witness-32eb-detached/test-integration.mjs": {
+      "mode": "100644",
+      "sha256": "48011dc04ba5f2efca07d992ca0b8a845c2d3b47613b9ca8ccc18788b1f2c741"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-witness-32eb-detached/witness/authority-v3.mjs": {
+      "mode": "100644",
+      "sha256": "fddd367c39067e8a423434fb316b08301ed8c2cbd4f69316e6fb6e82af0c6ae1"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-witness-32eb-detached/witness/broker-contract.mjs": {
+      "mode": "100644",
+      "sha256": "101a338e663370aadc894d53a7a74ab9f72e7fca13c988c3b67ab739e6724431"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-witness-32eb-detached/witness/primary-v3.mjs": {
+      "mode": "100644",
+      "sha256": "da9c8122efa3584cdec13124a14caed60276ef227bf6dcb92a845f2e58b67cb6"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-witness-32eb-detached/witness/service-worker-v3.mjs": {
+      "mode": "100644",
+      "sha256": "85508a7e92a1a405175f05f89acfca31216c78c1b26c8f7d482f0e2f519bce80"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-witness-32eb-detached/witness/state-v3.mjs": {
+      "mode": "100644",
+      "sha256": "8eda0b7600f65ea845c40f1a4ae22a80df67edf668efd82d39102c8d4c707526"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-witness-32eb-detached/witness/test-v3.mjs": {
+      "mode": "100644",
+      "sha256": "5f1846021781ce9c1668a363f65b04717343d144070107e051754d8287c68f22"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-receipt-32eb-portable/README.md": {
+      "mode": "100644",
+      "sha256": "283d2b9a68807cf3d6828c264c92ac56559cd7ea7e5e470c1f1e2413c994c382"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-receipt-32eb-portable/SHA256SUMS": {
+      "mode": "100644",
+      "sha256": "ce7f11d8ddef945b9a928073d890b8f111126902a4a65412d64e6e2cc7656b14"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-receipt-32eb-portable/receipt.sql": {
+      "mode": "100644",
+      "sha256": "ea3c9bf9078048fe864add6ae76665a8d39780e2ac885a150a2baaea1c5c65cd"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-receipt-32eb-portable/verify.mjs": {
+      "mode": "100644",
+      "sha256": "dbeab6d3a7f50a7b627ce26ce5dcc4077581c9b1f1c0d488027d1b4b5ce870f6"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-title-32eb-rich-portable/README.md": {
+      "mode": "100644",
+      "sha256": "0f1ba43854f99a5637ae4b5ecdcbe4ca83eff77511352504946fae5fddcf0d11"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-title-32eb-rich-portable/SHA256SUMS": {
+      "mode": "100644",
+      "sha256": "71b9ed6d88f0fb4a41b37390a8dd0b1758393741c01f1f5afbd078287a4d78dc"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-title-32eb-rich-portable/SOURCE-PINS": {
+      "mode": "100644",
+      "sha256": "02deb1272e0b45c0585f5ebbb6eee9b08b8aaf41eda557e6249e30f3c86402f6"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-title-32eb-rich-portable/host-binder/approved-text-handler.mjs": {
+      "mode": "100644",
+      "sha256": "c6f1e8120355170a85ad565dd336122f842972508b25d9833d64bb82d62b6f8a"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-title-32eb-rich-portable/host-binder/rich-reviewed-host-binding.mjs": {
+      "mode": "100644",
+      "sha256": "a9e374e9454d642ee578ce7acb7773fe3f52c4f67b44f938401b2fbf83487821"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-title-32eb-rich-portable/host-binder/rich-text-deployment.mjs": {
+      "mode": "100644",
+      "sha256": "cf8c750c59f582bd7f6d13087e9c4bcd38345fcc48e4af670897777f112398bd"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-title-32eb-rich-portable/verify.mjs": {
+      "mode": "100644",
+      "sha256": "0c567e8bccb6644c6119c878b1e5e293d2663ec85186e23b0e373ead76613b4a"
+    },
     "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-title-v5-v2-portable/README.md": {
       "mode": "100644",
       "sha256": "2123de7d3cb641b34aaae9bbdcbb1fceb90488a14eafdfb5a5919177e75ffedc"
@@ -4727,7 +4911,7 @@
     },
     "scripts/verify_gramsetu_reviewed_v5_1_source.py": {
       "mode": "100644",
-      "sha256": "6a652317a6cd5d13f243a16034b0bfa3ea7a778b60e6488059a3a3e153d04f18"
+      "sha256": "99591d755f6b200f0092f494420bbb65bf1b563972b3babb9333a85c1bf5c349"
     },
     "scripts/verify_gramsetu_reviewed_v5_source.py": {
       "mode": "100644",
