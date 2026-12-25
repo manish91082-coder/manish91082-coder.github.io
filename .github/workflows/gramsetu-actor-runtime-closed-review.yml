@@ -190,14 +190,79 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Explicit non-TEST database negative
         run: node increment-0225/non-test-target-final.mjs
+  native-admission-boundaries:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact triggering source
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exact locked disposable test dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify closed HOME commissioning and signed scope boundary
+        run: |
+          (cd review-home-commissioning && sha256sum -c SHA256SUMS && node host-boundary.test.mjs && bash run-native-boundary.sh)
+          (cd review-home-evaluator && sha256sum -c SHA256SUMS && bash run-evaluator.sh)
+          (cd review-0249 && sha256sum -c SHA256SUMS)
+          node review-0249/verify.mjs
+          (cd review-signed-slot-reader && sha256sum -c SHA256SUMS && GS_REVIEW_REPO="$(git rev-parse --show-toplevel)" node run-candidate.mjs)
+  native-browser-offers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact triggering source
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exact locked disposable test dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install pinned browser test dependencies
+        working-directory: gramsetu/marketplace/e2e
+        run: |
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          python3 -m venv "$RUNNER_TEMP/gs-browser-python"
+          "$RUNNER_TEMP/gs-browser-python/bin/python" -m pip install --disable-pip-version-check 'playwright==1.62.0'
+      - name: Review actual native catalogue and signed offer handler in local browser
+        run: |
+          export GS_REVIEW_REPO="$(git rev-parse --show-toplevel)"
+          export GS_TEST_CHROMIUM="$(cd "$GS_REVIEW_REPO/gramsetu/marketplace/e2e" && node -e 'console.log(require("playwright").chromium.executablePath())')"
+          test -x "$GS_TEST_CHROMIUM"
+          export PATH="$RUNNER_TEMP/gs-browser-python/bin:$PATH"
+          (cd review-0233-browser-native && sha256sum -c SHA256SUMS && node run-0233-browser-native.mjs)
+          (cd review-rich-native-catalogue && sha256sum -c SHA256SUMS && node run-native-rich-catalogue.mjs)
+          (cd review-0251 && sha256sum -c SHA256SUMS)
+          node review-0251/verify.mjs
+          (cd review-e03-membership && sha256sum -c SHA256SUMS && GS_REPO_ROOT="$GS_REVIEW_REPO" GS_CHROMIUM_EXECUTABLE="$GS_TEST_CHROMIUM" bash run-evaluator.sh)
   closed-local-review:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     if: ${{ always() }}
-    needs: [contract-mocks, native-base, native-older, native-signed, native-latest, native-non-test, native-seller-decline]
+    needs: [contract-mocks, native-base, native-older, native-signed, native-latest, native-non-test, native-seller-decline, native-admission-boundaries, native-browser-offers]
     steps:
       - name: Require every independent review job to pass
         env:
           RESULTS: ${{ toJSON(needs) }}
         run: |
-          python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert len(r)==7 and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
+          python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert len(r)==9 and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'

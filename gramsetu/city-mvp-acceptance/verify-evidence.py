@@ -51,6 +51,45 @@ def check(r):
     for layer in required:
         for x in r[layer]:
             if x['state']=='PASS': need(set(x['cases'])<=passed,'trace PASS references incomplete case')
+    # Research suggestions are a separately classified backlog.  Never allow a
+    # suggestion to stand in for an approved decision or silently disappear.
+    benchmark_file=root/'snapshots/BENCHMARK-57-INDEX.csv'
+    need(r['coverage_source_sha256']['benchmarks']==hashlib.sha256(benchmark_file.read_bytes()).hexdigest(),
+         'benchmark inventory digest mismatch')
+    with benchmark_file.open(encoding='utf-8-sig',newline='') as f:
+        benchmark_source=list(csv.DictReader(f))
+    benchmark_rows={x['benchmark_id']:x for x in benchmark_source}
+    need(len(benchmark_source)==len(benchmark_rows),'duplicate benchmark inventory ID')
+    need(all(x['classification'] in ('APPROVED_RULE_OVERLAP_ONLY','SAFE_TRIAL_ONLY','LATER_OR_EXPLICIT_REVIEW')
+             for x in benchmark_source),'invalid benchmark inventory classification')
+    expected_benchmarks={f'{g}{i:02}' for g,n in [('A',14),('B',15),('C',14),('D',14)] for i in range(1,n+1)}
+    need(set(benchmark_rows)==expected_benchmarks,'benchmark inventory mismatch')
+    references=r['benchmarks']
+    ids=[x['id'] for x in references]
+    need(len(ids)==len(set(ids)) and set(ids)==expected_benchmarks,'benchmark coverage mismatch')
+    decisions={x['id']:x for x in r['decisions']}
+    for item in references:
+        source=benchmark_rows[item['id']]
+        overlap=set(source['approved_overlap_ids'].split())
+        need(overlap<=required['decisions'],'benchmark references unknown decision')
+        need(item['classification']==source['classification'],'benchmark classification mismatch')
+        need(item['activated'] is False,'research suggestion cannot authorize activation')
+        state=item['state']
+        need(state in ('PENDING','APPROVED_OVERLAP_VERIFIED','DEFERRED_REVIEW','TRIAL_ONLY'),
+             'invalid benchmark state')
+        need(isinstance(item['reason'],str) and bool(item['reason'].strip()),'benchmark reason missing')
+        if state=='APPROVED_OVERLAP_VERIFIED':
+            need(source['classification']=='APPROVED_RULE_OVERLAP_ONLY' and bool(overlap),
+                 'unapproved benchmark cannot be verified through overlap')
+            need(set(item['approved_decisions'])==overlap,'benchmark overlap mismatch')
+            need(all(decisions[d]['state']=='PASS' for d in overlap),'benchmark overlap not accepted')
+            need(H.fullmatch(item['artifact_sha256']) is not None,'benchmark overlap artifact missing')
+        elif state=='TRIAL_ONLY':
+            need(source['classification']=='SAFE_TRIAL_ONLY','benchmark not classified for safe trial')
+        elif state=='DEFERRED_REVIEW':
+            need(source['classification']!='APPROVED_RULE_OVERLAP_ONLY','approved overlap cannot be deferred as research')
+    # Benchmark rows cannot convert an incomplete mandatory case into PASS.
+    # Their research-only dispositions do not add unapproved launch blockers.
     return incomplete+[c['id'] for c in cs if c['state']!='PASS']
 if __name__=='__main__':
     try:

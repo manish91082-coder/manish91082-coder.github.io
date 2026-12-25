@@ -4,6 +4,24 @@
 
 **पहली सीमित release:** मध्य प्रदेश का एक सत्यापित पिनकोड/शहर का केंद्र, गाँव में बने non-food उत्पाद या MP कला/handloom, verified online pickup और स्वतंत्र seller अथवा stock खरीद चुका verified retailer। पूरी village-to-city roadmap में food, COD/home, POS, अन्य क्षेत्र, और शहर→गाँव काम अलग gated milestones हैं; पहली सीमित release उन सुविधाओं को हटाती नहीं है।
 
+## सॉफ्टवेयर की पूर्णता और वास्तविक rollout अलग हैं
+
+**पूरा गाँव → शहर MVP** मूल Phase 1–5 और E01–E15 acceptance contract के अनुसार ही तैयार और जाँचा जाएगा। पहले सीमित non-food pickup का वास्तविक rollout पूरा MVP नहीं है। पंजीकरण, दस्तावेज़/कार्ड, तीन marketplace collections, seller/distributor/franchise/producer/courier/verification/operations/finance/support dashboards, घर तथा केंद्र delivery, offline POS, applicable COD, approved offers/boxes, payment, returns और reconciliation का तकनीकी scope नहीं घटेगा। जो capability अलग वास्तविक evidence की माँग करती है, उसका software TEST और production admission अलग दर्ज होगा। पुराने Gaon Saathi flows और पूरे project Goal को बनाए रखें।
+
+## 0. केवल hosted TEST के लिए एक consolidated secure handoff
+
+इन्हें सिर्फ तब owner से लें जब बाकी स्वतंत्र software work और local acceptance पर्याप्त आगे बढ़ चुके हों। एक बार में एक authorized secure handoff; वास्तविक business activation की जानकारी इसी चरण में आवश्यक नहीं है।
+
+| TEST prerequisite | सुरक्षित तरीके से पूर्ण करने का प्रमाण |
+|---|---|
+| Actual managed login on exact isolated QA host | उसी project की अधिकृत TEST identity/session, supported signup/sign-in, recovery और revocation; buyer A/B, producer, seller, distributor/franchise/counter, courier और अलग reviewer/Ops/Finance/Support actors. Reserved dummy business data only. |
+| Hosted deployment access | Exact test deployment and authorized runner identity; no sharing real customer records, disabling protection across aliases, or unreviewed authentication exceptions. |
+| Genuine India payment-provider TEST | संबंधित business के अधिकृत test-mode account तथा उसी environment में provider-issued test credentials/webhook configuration; actual provider sandbox order, signed callback, duplicate/invalid denial, refund and reconciliation proof. No live keys or real money. |
+| Email or OTP if required | Use the supported controlled path for the dedicated test identity. No third-party mail service activation or reuse unless owner separately approves; never collect OTP, password, key or account secret in chat. |
+| Cost and isolation | Confirm account/free limits and provider test capability; exact isolated database and host. No new paid subscription, live merchant activation or existing production record mutation. |
+
+Account login/credential provisioning, अगर जरूरी हो, provider के secure sign-in/secret setup में होगा। इस दस्तावेज़ में कोई credential, personal identifying data, payment detail, OTP या secret न लिखें। पहले से मंज़ूर synthetic-only test evidence commercial authorization नहीं बनता। पुराने TEST proof को नए source/host का PASS न मानें।
+
 ## 1. कंपनी, जिम्मेदारी और संपर्क (owner + legal/finance review)
 
 | जरूरी तथ्य | भरना है |

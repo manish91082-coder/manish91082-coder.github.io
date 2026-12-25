@@ -1,0 +1,20 @@
+--- gramsetu_city_commercial_fixture.py
++++ gramsetu_city_commercial_fixture.py
+@@ -14,7 +14,7 @@
+ 
+ 
+ @contextmanager
+-def city_commercial_fixture(db):
++def city_commercial_fixture(db, review_texts=None):
+     """Yield flat scoped UUIDs; caller's operations are also rolled back on exit.
+ 
+     Call from trusted native QA runner with no pre-existing active commercial
+@@ -73,6 +73,8 @@
+         policies={}
+         for role in ("BUYER","PRODUCER","SELLER","FRANCHISE","DISTRIBUTOR"):
+             terms,privacy=digest(role+" terms"),digest(role+" privacy")
++            if review_texts is not None:
++                terms,privacy=(sha256(review_texts[role][k].encode()).hexdigest() for k in ('terms','privacy'))
+             pid=value("""INSERT INTO marketplace.city_commercial_enrollment_policies
+                 (role,terms_version,terms_sha256,privacy_version,privacy_sha256,business_approval_sha256,effective_at,enabled)
+                 VALUES(%s,%s,%s,%s,%s,%s,clock_timestamp(),true) RETURNING id""",

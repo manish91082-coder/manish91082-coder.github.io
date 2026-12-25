@@ -95,6 +95,21 @@ artifacts. An explicit PENDING case retains the gap and blocks complete
 claim. No evidence report currently provided, so all exact-build integration
 cases remain NOT VERIFIED in this artifact.
 
+### Separate research-backlog coverage
+The evidence-shape validator also requires all 57 exact IDs from
+`snapshots/BENCHMARK-57-INDEX.csv`, the SHA-256 of that inventory in
+`coverage_source_sha256.benchmarks`, and one explicit classification, state,
+reason and `activated: false` for each benchmark. The approved 117 and original
+47 remain the mandatory coverage layers. Research may be PENDING; safe-trial
+suggestions may be TRIAL_ONLY; suggestions outside approved overlap may be
+DEFERRED_REVIEW. APPROVED_OVERLAP_VERIFIED requires every original mapped
+approved decision to be PASS with its own same-build case evidence and a
+separate benchmark artifact digest. It certifies only the approved overlap,
+not all proposed extensions. None of these labels authorizes activation,
+adds an unapproved launch gate, or substitutes for independently verified
+runtime evidence. A missing/duplicated/reclassified suggestion rejects the
+report even if the other mandatory layers have complete coverage.
+
 ## Prioritized execution checkpoint — V26 exact source 555883d (not a new scope)
 
 This checkpoint orders the existing City lock phases and E01–E15; it does not
