@@ -1225,7 +1225,6 @@ jobs:
         lane: [catalogue, complaint-photo, incident-logical-replay]
     env:
       EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-      PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/gs-v4-review-browsers
     steps:
       - uses: actions/checkout@v4
         with:
@@ -1249,6 +1248,8 @@ jobs:
       - name: Install pinned Chromium headless for browser lanes
         if: matrix.lane != 'incident-logical-replay'
         working-directory: gramsetu/marketplace/e2e
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/gs-v4-review-browsers
         run: |
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --ignore-scripts --no-package-lock --no-audit --no-fund
           node -e 'require("node:assert/strict").equal(require("playwright/package.json").version,"1.56.1")'
@@ -1257,6 +1258,7 @@ jobs:
       - name: Replay exact reviewed source separately from evidence-only trigger
         env:
           LANE: ${{ matrix.lane }}
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/gs-v4-review-browsers
         run: |
           set -euo pipefail
           ROOT="$PWD"
@@ -1368,3 +1370,167 @@ jobs:
           RESULTS: ${{ toJSON(needs) }}
         run: |
           python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert set(r)=={"native-browser-current-enrollment-cc394-q90","reviewed-cc394-independent-lanes","protected-broker-and-absolute-deadline","protected-current-c27-broker-v2"} and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
+  current-c27-e08-portable:
+    name: Immutable c27 cash choice UNKNOWN and committed recovery local TEST
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact trigger, frozen source and dependency manifests
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          bash scripts/verify_gramsetu_reviewed_v4_source.sh "$PWD" "$EXPECTED_SHA"
+          PIN=c27ff918b2b34c17dae3c031d73fb3840ea9b86b
+          git cat-file -e "$PIN^{commit}" || git fetch --no-tags --depth=1 origin "$PIN"
+          test "$(git rev-parse "$PIN^{tree}")" = 787c82ede4482ba29f2d2994c026c35c6a205aab
+          git diff --exit-code "$PIN" "$EXPECTED_SHA" -- scripts/gramsetu-commercial-payment/actor-runtime-review/package.json scripts/gramsetu-commercial-payment/actor-runtime-review/package-lock.json gramsetu/marketplace/e2e/package.json
+          cd scripts/gramsetu-commercial-payment/actor-runtime-review/review-e08-c27-portable
+          printf '%s  SHA256SUMS\n' d74173f0da3a04092950739bf8e7ff49e407ed63597f69335a746cbfcb820787 | sha256sum -c -
+          sha256sum -c SHA256SUMS
+      - name: Install pinned PGlite
+        working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install pinned Playwright and matching headless shell
+        working-directory: gramsetu/marketplace/e2e
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/gs-c27-e08-browsers
+        run: |
+          set -euo pipefail
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --ignore-scripts --no-package-lock --no-audit --no-fund
+          node -e 'require("node:assert/strict").equal(require("playwright/package.json").version,"1.56.1")'
+          npx --no-install playwright install --with-deps --only-shell chromium
+          test -x "$PLAYWRIGHT_BROWSERS_PATH/chromium_headless_shell-1194/chrome-linux/headless_shell"
+      - name: Replay exact detached browser and committed local native cash proof
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/gs-c27-e08-browsers
+        run: |
+          set -euo pipefail
+          R="$PWD"
+          export GS_PGLITE_MODULE="$R/scripts/gramsetu-commercial-payment/actor-runtime-review/node_modules/@electric-sql/pglite/package.json"
+          export GS_PLAYWRIGHT_MODULE="$R/gramsetu/marketplace/e2e/node_modules/playwright/package.json"
+          export GRAMSETU_TEST_CHROMIUM_EXECUTABLE="$PLAYWRIGHT_BROWSERS_PATH/chromium_headless_shell-1194/chrome-linux/headless_shell"
+          cd scripts/gramsetu-commercial-payment/actor-runtime-review/review-e08-c27-portable
+          python3 run.py --repo "$R" --lane both
+  current-c27-finance-portable:
+    name: Immutable c27 Finance V3 browser and V4 committed local recovery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact trigger, frozen package and source identities
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          bash scripts/verify_gramsetu_reviewed_v4_source.sh "$PWD" "$EXPECTED_SHA"
+          PIN=c27ff918b2b34c17dae3c031d73fb3840ea9b86b
+          HIST=904507184a9e7e62ed56741269e3828c036eaabf
+          git cat-file -e "$PIN^{commit}" || git fetch --no-tags --depth=1 origin "$PIN"
+          git cat-file -e "$HIST^{commit}" || git fetch --no-tags --depth=1 origin "$HIST"
+          test "$(git rev-parse "$PIN^{tree}")" = 787c82ede4482ba29f2d2994c026c35c6a205aab
+          cd scripts/gramsetu-commercial-payment/actor-runtime-review/review-finance-c27-portable
+          printf '%s  SOURCE-SHA256SUMS\n' e0622c1aefea9e63557e196b1e6cc5089294d64a1fb4fbe34df790e52247f7ee | sha256sum -c -
+          sha256sum -c SOURCE-SHA256SUMS
+      - name: Install pinned disposable review dependencies
+        working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review/review-finance-c27-portable
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/gs-c27-finance-browsers
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          python3 -m venv "$RUNNER_TEMP/gs-c27-finance-venv"
+          "$RUNNER_TEMP/gs-c27-finance-venv/bin/python" -m pip install --disable-pip-version-check -r requirements.txt
+          "$RUNNER_TEMP/gs-c27-finance-venv/bin/python" -m playwright install --with-deps chromium
+      - name: Replay both amounts and committed successor readback locally
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/gs-c27-finance-browsers
+        run: |
+          set -euo pipefail
+          R="$PWD"
+          export PATH="$RUNNER_TEMP/gs-c27-finance-venv/bin:$PATH"
+          cd scripts/gramsetu-commercial-payment/actor-runtime-review/review-finance-c27-portable
+          python3 -u run.py --repo "$R" --lane all
+  current-c27-q90-q12-committed:
+    name: Immutable c27 same order pickup and committed complaint photo local TEST
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify trigger and exact frozen source package
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          bash scripts/verify_gramsetu_reviewed_v4_source.sh "$PWD" "$EXPECTED_SHA"
+          PIN=c27ff918b2b34c17dae3c031d73fb3840ea9b86b
+          git cat-file -e "$PIN^{commit}" || git fetch --no-tags --depth=1 origin "$PIN"
+          test "$(git rev-parse "$PIN^{tree}")" = 787c82ede4482ba29f2d2994c026c35c6a205aab
+          git diff --exit-code "$PIN" "$EXPECTED_SHA" -- scripts/gramsetu-commercial-payment/actor-runtime-review/package.json scripts/gramsetu-commercial-payment/actor-runtime-review/package-lock.json gramsetu/marketplace/e2e/package.json
+          cd scripts/gramsetu-commercial-payment/actor-runtime-review/review-q90-q12-committed-c27
+          printf '%s  SOURCE-SHA256SUMS\n' 8c6413d70a2e8ec10e86fe67503d5a930fe41eca65d2936515ac23b959525faf | sha256sum -c -
+          sha256sum -c SOURCE-SHA256SUMS
+      - name: Install pinned disposable native dependency
+        working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install pinned Chromium shell and local Python browser driver
+        working-directory: gramsetu/marketplace/e2e
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/gs-q90-q12-c27-browsers
+        run: |
+          set -euo pipefail
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --ignore-scripts --no-package-lock --no-audit --no-fund
+          node -e 'require("node:assert/strict").equal(require("playwright/package.json").version,"1.56.1")'
+          npx playwright install --with-deps --only-shell chromium
+          test -x "$PLAYWRIGHT_BROWSERS_PATH/chromium_headless_shell-1194/chrome-linux/headless_shell"
+          python3 -m venv "$RUNNER_TEMP/gs-q90-q12-c27-python"
+          "$RUNNER_TEMP/gs-q90-q12-c27-python/bin/python" -m pip install --disable-pip-version-check 'playwright==1.62.0'
+      - name: Replay targeted committed same order support and photo proof
+        env:
+          GS_TEST_CHROMIUM: ${{ runner.temp }}/gs-q90-q12-c27-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/gs-q90-q12-c27-python/bin:$PATH"
+          bash scripts/gramsetu-commercial-payment/actor-runtime-review/review-q90-q12-committed-c27/run-review.sh
+  current-c27-transaction-recovery-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    if: ${{ always() }}
+    needs: [current-c27-e08-portable, current-c27-finance-portable, current-c27-q90-q12-committed]
+    steps:
+      - name: Require all three targeted native recovery and support lanes
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert set(r)=={"current-c27-e08-portable","current-c27-finance-portable","current-c27-q90-q12-committed"} and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
