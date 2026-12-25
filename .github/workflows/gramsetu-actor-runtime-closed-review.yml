@@ -21,6 +21,10 @@ on:
       - 'scripts/reviewed-gramsetu-v5-8-source.inventory'
       - 'scripts/reviewed-gramsetu-v5-9-source.inventory'
       - 'scripts/reviewed-gramsetu-v6-0-source.inventory'
+      - 'scripts/reviewed-gramsetu-v6-1-source.inventory'
+      - 'scripts/verify_gramsetu_reviewed_v6_1_source.py'
+      - 'scripts/*gramsetu*closed_v6_1.py'
+      - 'scripts/rich-city-*-allowlist-v6-1.json'
       - 'scripts/verify_gramsetu_reviewed_v6_0_source.py'
       - 'scripts/*gramsetu*closed_v6_0.py'
       - 'scripts/rich-city-*-allowlist-v6-0.json'
@@ -516,7 +520,7 @@ jobs:
           set -euo pipefail
           cd "$GITHUB_WORKSPACE"
           test "$(git rev-parse HEAD)" = "$CURRENT_TRIGGER"
-          python3 scripts/verify_gramsetu_reviewed_v6_0_source.py --repo . --sha "$CURRENT_TRIGGER"
+          python3 scripts/verify_gramsetu_reviewed_v6_1_source.py --repo . --sha "$CURRENT_TRIGGER"
           # Retain exact immutable V5.9 39-flag application evidence; V6 native
           # rebind remains a separate review, not implied by this historical run.
           git cat-file -e "$HISTORICAL_V59^{commit}" || git fetch --no-tags --depth=1 origin "$HISTORICAL_V59"
@@ -1839,12 +1843,18 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+      - name: Checkout exact retained V5.9 preflight source
+        uses: actions/checkout@v4
+        with:
+          ref: 6ce6b92e058f0257572618066d7ff56d5d6e4c6d
+          path: .gs-v59-historical
+          persist-credentials: false
       - name: Require independently reviewed committed V6.0 inventory and retained evidence
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -euo pipefail
-          python3 scripts/verify_gramsetu_reviewed_v6_0_source.py --repo . --sha "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_reviewed_v6_1_source.py --repo . --sha "$EXPECTED_SHA"
           A=scripts/gramsetu-commercial-payment/actor-runtime-review
           # Frozen exact 39decd HOME component/native rollback and Fetch boundary proof integrity only.
           # HOME write mount is NOT commissioned; Fetch default503 and modeled read only, not real provider/host.
@@ -1892,7 +1902,16 @@ jobs:
           (cd "$A/review-support-consent-ci-af6-portable"; printf '%s  SHA256SUMS\n' 8b38d9a875391dbf31f4fab8eb60f4a27f3db5f442c78d3ec6e54c6d6070cb20 | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$A/review-auth-native-rebind-af6-portable"; printf '%s  SHA256SUMS\n' 8193d95fc4ab9d3d7d31fc082e92edf52abb3486ded4bc70c4c4a914790242e4 | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$A/review-v59-protected-closure-preflight"; printf '%s  SOURCE-SHA256SUMS\n' fca29e231676f1dd64cc66e3111e4e9ff50e433e0f7afd6e2e9eaf08995fbc28 | sha256sum -c -; sha256sum -c SOURCE-SHA256SUMS)
-          python3 -B "$A/review-v59-protected-closure-preflight/test-preflight.py" --repo "$PWD" --sha "$EXPECTED_SHA"
+          # Exact combined local and staged immutable application closure receipts, not hosted admission.
+          (cd "$A/review-v61-combined-positive-evidence"; printf '%s  FINAL-SHA256SUMS\n' b7ff6e0d75bccf59bea65146c68bd6e6818cc7c8a1820a760a9aa24f0df2fbc5 | sha256sum -c -; sha256sum -c FINAL-SHA256SUMS)
+          (cd "$A/review-v61-exact-c307-closure-proof"; printf '%s  SOURCE-SHA256SUMS\n' 5cb348bafaa87c45bab9a64580280253e60ca59ae501900cf915deb0b9f43c39 | sha256sum -c -; sha256sum -c SOURCE-SHA256SUMS)
+          # The old preflight is exact V5.9 (150/151/39); current V6.1 was checked above.
+          OLD="$GITHUB_WORKSPACE/.gs-v59-historical"
+          V59_SHA=6ce6b92e058f0257572618066d7ff56d5d6e4c6d
+          test "$(git -C "$OLD" rev-parse HEAD)" = "$V59_SHA"
+          test "$(git -C "$OLD" rev-parse HEAD^{tree})" = 7e4fd33f2637c95aea3fa8699710188ece6217f0
+          (cd "$OLD/$A/review-v59-protected-closure-preflight"; printf '%s  SOURCE-SHA256SUMS\n' fca29e231676f1dd64cc66e3111e4e9ff50e433e0f7afd6e2e9eaf08995fbc28 | sha256sum -c -; sha256sum -c SOURCE-SHA256SUMS)
+          python3 -B "$OLD/$A/review-v59-protected-closure-preflight/test-preflight.py" --repo "$OLD" --sha "$V59_SHA"
           (cd "$A/review-mixed-host-admission-audit"; printf '%s  SHA256SUMS\n' e092a1f8c78165e66ce8112d1fe6aae8d0706659af9dff5f69fe99318b8aeddd | sha256sum -c -; sha256sum -c SHA256SUMS)
           # Retain exact earlier local source-review bytes; this does not certify current hosting.
           (cd "$A/review-enrollment-pg-v59"; printf '%s  SHA256SUMS\n' 617f6620169fec2d5376917007510259be21a4f331c0a0abe4a314d06a60774f | sha256sum -c -; sha256sum -c SHA256SUMS)
@@ -1993,7 +2012,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          python3 scripts/verify_gramsetu_reviewed_v6_0_source.py --repo . --sha "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_reviewed_v6_1_source.py --repo . --sha "$EXPECTED_SHA"
           (cd scripts/gramsetu-commercial-payment/actor-runtime-review; npm ci --ignore-scripts --no-audit --no-fund)
           (cd gramsetu/marketplace/e2e; PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund; npx playwright install --with-deps chromium)
           python3 -m venv "$RUNNER_TEMP/gs-current-v60-python"
@@ -2080,13 +2099,13 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          python3 scripts/verify_gramsetu_reviewed_v6_0_source.py --repo . --sha "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_reviewed_v6_1_source.py --repo . --sha "$EXPECTED_SHA"
           (cd scripts/gramsetu-commercial-payment/actor-runtime-review; npm ci --ignore-scripts --no-audit --no-fund)
           (cd gramsetu/marketplace/e2e; PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund; npx playwright install --with-deps chromium)
           python3 -m venv "$RUNNER_TEMP/gs-durable-v60-python"
           "$RUNNER_TEMP/gs-durable-v60-python/bin/python" -m pip install --disable-pip-version-check 'playwright==1.62.0' 'cryptography==50.0.0'
           "$RUNNER_TEMP/gs-durable-v60-python/bin/python" -c 'from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey; assert Ed25519PrivateKey.generate()'
-      - name: Actual exact current source-bound rich browser/SQLite/native restart protection
+      - name: Historical exact 228657 V6.0 rich browser/SQLite/native restart protection
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
@@ -2098,12 +2117,19 @@ jobs:
           (cd "$F"; echo "892c1b66ff4b9ff666ef0758ef721fca7f2e72468660df2e9b9285f1031d88d5  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
           Q=$(mktemp -d)
           stage="$A/.gs-v60-durable-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          old="$Q/immutable-228657"
+          historical=228657b4e85f687e938498c32c74105810166740
           test ! -e "$stage"
-          trap 'rm -rf -- "$Q" "$stage"' EXIT
+          cleanup_v60(){ git -C "$GITHUB_WORKSPACE" worktree remove --force "$old" >/dev/null 2>&1 || true; rm -rf -- "$Q" "$stage"; }
+          trap cleanup_v60 EXIT
+          git cat-file -e "$historical^{commit}" || git fetch --no-tags --depth=1 origin "$historical"
+          test "$(git rev-parse "$historical^{tree}")" = 03afd740decf7abf8d90e31597528a718cf8afbb
+          git worktree add --detach "$old" "$historical"
+          python3 "$old/scripts/verify_gramsetu_reviewed_v6_0_source.py" --repo "$old" --sha "$historical"
           mkdir "$Q/tmp"
-          python3 scripts/package_gramsetu_rich_city_closed_v6_0.py --repo . --sha "$EXPECTED_SHA" --out "$Q/review.zip"
+          python3 "$old/scripts/package_gramsetu_rich_city_closed_v6_0.py" --repo "$old" --sha "$historical" --out "$Q/review.zip"
           manifest_sha=$(python3 -c 'import sys,hashlib,zipfile; z=zipfile.ZipFile(sys.argv[1]); print(hashlib.sha256(z.read("gramsetu/marketplace/review-manifest.json")).hexdigest())' "$Q/review.zip")
-          python3 "$H/reissue-durable.py" --package "$F" --repo . --source "$EXPECTED_SHA" --tree "$(git rev-parse "$EXPECTED_SHA^{tree}")" --archive "$Q/review.zip" --archive-sha "$(sha256sum "$Q/review.zip" | cut -d' ' -f1)" --manifest-sha "$manifest_sha" --out "$stage" --extract "$Q/marketplace"
+          python3 "$H/reissue-durable.py" --package "$F" --repo "$old" --source "$historical" --tree "$(git rev-parse "$historical^{tree}")" --archive "$Q/review.zip" --archive-sha "$(sha256sum "$Q/review.zip" | cut -d' ' -f1)" --manifest-sha "$manifest_sha" --out "$stage" --extract "$Q/marketplace"
           export PATH="$RUNNER_TEMP/gs-durable-v60-python/bin:$PATH"
           export GS_CHROMIUM_EXECUTABLE="$(cd gramsetu/marketplace/e2e; node -e 'console.log(require("playwright").chromium.executablePath())')"
           test -x "$GS_CHROMIUM_EXECUTABLE"

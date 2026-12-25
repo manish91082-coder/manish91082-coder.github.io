@@ -1,0 +1,303 @@
+{
+  "changed_source_files": {
+    "enrollment-pg": {
+      "SOURCE-PINS.sha256": {
+        "identity_path_pin_replacements": 9,
+        "new_sha256": "11585784334f4e17b94b77bfbb32fefd719dd52176744c70690fe168e2ede50d",
+        "old_sha256": "fc110c9b00b0ed7285dfa14e13222299f53c5b7d005acff171c2680a9d3adbd0"
+      },
+      "adapter.mjs": {
+        "identity_path_pin_replacements": {
+          "059632e23da2faede05c0d057bf1ef6523926a1b": 1,
+          "b05a38d85c9d6504125e853a87bcaedc77e47fd11f2b14fa130978f5b1524722": 1,
+          "ebd38852591f293624f307b9bc15898040b4d4ec0f3877f283edd9d1629bd104": 1,
+          "fc110c9b00b0ed7285dfa14e13222299f53c5b7d005acff171c2680a9d3adbd0": 1
+        },
+        "new_sha256": "1cb437153c7d4d418550f8f4aa1738b1c450bd48c200182b77024d36368edd91",
+        "old_sha256": "486a66fe5e0b63e10360b3aeb90e51d206c333927e158a70226a602f7d29e0e1"
+      },
+      "adapter.test.mjs": {
+        "identity_path_pin_replacements": {
+          "059632e23da2faede05c0d057bf1ef6523926a1b": 1,
+          "ebd38852591f293624f307b9bc15898040b4d4ec0f3877f283edd9d1629bd104": 1
+        },
+        "new_sha256": "9d3f67cea3d41bc62e3dfac83dbcf6cb4c1e1d8c85ae28251bd47d5f7b712b8b",
+        "old_sha256": "61d42c86a77ead3d35ad234a5087247c44e6e062b543aab4c7162de7d5234142"
+      }
+    },
+    "first-party-broker": {
+      "SOURCE-PINS.sha256": {
+        "identity_path_pin_replacements": 7,
+        "new_sha256": "adc9776d46a230fc4fb9e9f289776c655d80a3c8c288944377767d0c734f7b8b",
+        "old_sha256": "9618623292239f01be59fd57a0c13427da4b09db93b755f5ee2ec286a9485e48"
+      }
+    },
+    "payment-pg": {
+      "SOURCE-PINS.sha256": {
+        "identity_path_pin_replacements": 20,
+        "new_sha256": "980194bdab82a0c9f6080d956087a9f7f3a7afc5063d04fd6ed22974265a19e8",
+        "old_sha256": "ca87b522f1481cf092039bc09bdb6941ad7cce4846e55381fb6afd87bf486a05"
+      },
+      "adapter.mjs": {
+        "identity_path_pin_replacements": {
+          "059632e23da2faede05c0d057bf1ef6523926a1b": 1,
+          "49707ae1432345b062656cc40838cda21df7515b0f6ed148d4f76b1059f40359": 1,
+          "ca87b522f1481cf092039bc09bdb6941ad7cce4846e55381fb6afd87bf486a05": 1,
+          "ebd38852591f293624f307b9bc15898040b4d4ec0f3877f283edd9d1629bd104": 1
+        },
+        "new_sha256": "4c720c8be72ea21621fc91853d2bcb25315a8ff09effddccc7a71bea70fefbbc",
+        "old_sha256": "5f3e4c97e348c5595c603a3271eac51f1bc1aa16c2acadb4952475772674c28c"
+      },
+      "native-acl.mjs": {
+        "identity_path_pin_replacements": {
+          "2c2e583899a01a59f8db5b3df6c424cbed6d3d87eaca129f01f5ec1287e8a007": 1,
+          "ebd38852591f293624f307b9bc15898040b4d4ec0f3877f283edd9d1629bd104": 1
+        },
+        "new_sha256": "74cc9ac66964000b223b8f39592d07c724a192565e16a6d5e23c1178660f82ea",
+        "old_sha256": "4c0a0e6a81d6f9cc310aee7a60396198af6d02127e807f573a4b0caf6554f3b4"
+      },
+      "test.mjs": {
+        "identity_path_pin_replacements": {
+          "059632e23da2faede05c0d057bf1ef6523926a1b": 1,
+          "49707ae1432345b062656cc40838cda21df7515b0f6ed148d4f76b1059f40359": 1,
+          "ebd38852591f293624f307b9bc15898040b4d4ec0f3877f283edd9d1629bd104": 1
+        },
+        "new_sha256": "32e5529d88e081d6574dda246d45aa788cd614f655a4b8fd9c7a69fffc4e1d00",
+        "old_sha256": "1c52c8777f8362602ad0c698daad74bd023c66bf7de4dc94dc1ad64b552ba2c3"
+      }
+    },
+    "rich-dispatcher": {
+      "browser-support-host.mjs": {
+        "identity_path_pin_replacements": {
+          "059632e23da2faede05c0d057bf1ef6523926a1b": 1
+        },
+        "new_sha256": "87710890a9df2a4e5bb6f350d25031dfad091959f6229e4b8c7cc76f326c6ec8",
+        "old_sha256": "9ecd607c35fa9f9b5c6d60ec6a7456fd2c4957b2e5e09baac0513ad1d536830e"
+      },
+      "host-binder/rich-reviewed-host-binding.mjs": {
+        "identity_path_pin_replacements": {
+          "059632e23da2faede05c0d057bf1ef6523926a1b": 1,
+          "2c2e583899a01a59f8db5b3df6c424cbed6d3d87eaca129f01f5ec1287e8a007": 1,
+          "acff1f4c16097314702e28b26443aa0e7860005242ed0855d822f864545e0933": 1,
+          "c0c0fcbeba268277afc50f74483ecdb376da673dd5c7b89b8afa1718177ebf37": 1,
+          "scripts/package_gramsetu_rich_city_closed_v5_9.py": 1,
+          "scripts/rich-city-closed-source-allowlist-v5-9.json": 1
+        },
+        "new_sha256": "2aa3db900f10f23d7a8ec1c7ce2eb0b86bb5eeaedb2f61c993d9eb94f4778461",
+        "old_sha256": "ef843a3feb5d5857d821cab75c795c5c36a94f00d3d82882a02821f790d96569"
+      },
+      "rich-test-host-dispatcher.mjs": {
+        "identity_path_pin_replacements": {
+          "059632e23da2faede05c0d057bf1ef6523926a1b": 1,
+          "ef843a3feb5d5857d821cab75c795c5c36a94f00d3d82882a02821f790d96569": 1
+        },
+        "new_sha256": "4937b360b7f6f6c7f19351152c68a76c2c706539a40d690ce291eb99b7f5bc4f",
+        "old_sha256": "0cd6b0fbcd72f6d32f1ba64272d47ccf790494f405f844118412c55a56b31a21"
+      },
+      "test.mjs": {
+        "identity_path_pin_replacements": {
+          "059632e23da2faede05c0d057bf1ef6523926a1b": 1
+        },
+        "new_sha256": "57b81695562c15945f6a79562531a9a76f4c4202b20e6a5f402f1ad8651aa4fb",
+        "old_sha256": "d7409d5e85233ceb24204f6211a70d716eaf02c3fb2d679971b896a7c7f94197"
+      }
+    },
+    "vercel-enrollment-payment": {
+      "SOURCE-PINS.sha256": {
+        "identity_path_pin_replacements": 14,
+        "new_sha256": "571db7ca9535b4d930b86349a1a4420aefa5d114e9778051d4944ae58d6cc046",
+        "old_sha256": "77e2e3820bf39e30676723f175775184c976332f954222de831393ca9c0be7c7"
+      },
+      "composition.mjs": {
+        "identity_path_pin_replacements": {
+          "059632e23da2faede05c0d057bf1ef6523926a1b": 1,
+          "36df70e6821b925cd3689b997ca8cc186f30fe35ab34fa79d01e250405777fa4": 1,
+          "5ecaa6915a295c66c005ea4fea8cb8ee0f03a12f627df9c3806e5c5746d601ab": 1,
+          "617f6620169fec2d5376917007510259be21a4f331c0a0abe4a314d06a60774f": 1,
+          "646e7153b801e4840d680fff8603648896dff5481f6ff965adb9efa198408c81": 1,
+          "b05a38d85c9d6504125e853a87bcaedc77e47fd11f2b14fa130978f5b1524722": 1,
+          "de6940e9963e6dc2594b617b56058d060ddc5c815f257fef871cf6e1386ee375": 1,
+          "review-enrollment-pg-v59": 1,
+          "review-payment-pg-v59": 1,
+          "review-rich-dispatcher-enrollment-v59-closed": 1,
+          "review-vercel-payment-pg-v59": 1
+        },
+        "new_sha256": "e849cb335ba998c1890d1563ab84bd702bbcefdf65209615b0ea27f796f185a9",
+        "old_sha256": "9cd9b8a05ead308f59eab498a681af0909832497181f6c35d6cd9431c6c9b46a"
+      },
+      "dispatcher.mjs": {
+        "identity_path_pin_replacements": {
+          "059632e23da2faede05c0d057bf1ef6523926a1b": 1,
+          "36df70e6821b925cd3689b997ca8cc186f30fe35ab34fa79d01e250405777fa4": 1,
+          "617f6620169fec2d5376917007510259be21a4f331c0a0abe4a314d06a60774f": 1,
+          "b05a38d85c9d6504125e853a87bcaedc77e47fd11f2b14fa130978f5b1524722": 2,
+          "ef843a3feb5d5857d821cab75c795c5c36a94f00d3d82882a02821f790d96569": 1,
+          "review-enrollment-pg-v59": 1,
+          "review-rich-dispatcher-enrollment-v59-closed": 2,
+          "review-vercel-payment-pg-v59": 1
+        },
+        "new_sha256": "207c045051e771c2d87e8c279941e120b9f6e37296d34fbe09da668685768e6d",
+        "old_sha256": "5ecaa6915a295c66c005ea4fea8cb8ee0f03a12f627df9c3806e5c5746d601ab"
+      },
+      "enrollment-host-policy.mjs": {
+        "identity_path_pin_replacements": {
+          "059632e23da2faede05c0d057bf1ef6523926a1b": 1,
+          "b05a38d85c9d6504125e853a87bcaedc77e47fd11f2b14fa130978f5b1524722": 1
+        },
+        "new_sha256": "7f42891cf6d5f664dbd1c59f7fa65a80cab97261bc11d94379aa82b01d24966f",
+        "old_sha256": "de6940e9963e6dc2594b617b56058d060ddc5c815f257fef871cf6e1386ee375"
+      },
+      "run-review.sh": {
+        "identity_path_pin_replacements": {
+          "review-enrollment-pg-v59": 1
+        },
+        "new_sha256": "e9169803dba951420a9e1ebb921a8e2e4edfd7707ad7df3541449fcba86c16ce",
+        "old_sha256": "f75f7605ff67fb5ce8224d048c15b6fcbf6127e30a99a345dabd96ee02b7dc6f"
+      },
+      "test.mjs": {
+        "identity_path_pin_replacements": {
+          "059632e23da2faede05c0d057bf1ef6523926a1b": 1,
+          "49707ae1432345b062656cc40838cda21df7515b0f6ed148d4f76b1059f40359": 1,
+          "b05a38d85c9d6504125e853a87bcaedc77e47fd11f2b14fa130978f5b1524722": 2,
+          "ebd38852591f293624f307b9bc15898040b4d4ec0f3877f283edd9d1629bd104": 1,
+          "review-enrollment-pg-v59": 1,
+          "review-payment-pg-v59": 2,
+          "review-rich-dispatcher-enrollment-v59-closed": 1,
+          "review-vercel-payment-pg-v59": 1
+        },
+        "new_sha256": "e1621245661702e13c867f6ce3f1c96d05c2921f49efc3c48daebc391259e4d5",
+        "old_sha256": "74a32824a6cf10dc1ee840f948d172213295ae15f9f732dfaa0d24258e6c76d4"
+      }
+    },
+    "vercel-payment": {
+      "SOURCE-PINS.sha256": {
+        "identity_path_pin_replacements": 10,
+        "new_sha256": "c4f6e2dd7b0c1c8336783f25c47974b183b6bd238be68bb7723f5864e3c79496",
+        "old_sha256": "a5fdc22771de683341af8caa5f7a09c7fc8854f001b9af2096d17cf30a6952d4"
+      },
+      "payment-admission.mjs": {
+        "identity_path_pin_replacements": {
+          "059632e23da2faede05c0d057bf1ef6523926a1b": 1,
+          "a5fdc22771de683341af8caa5f7a09c7fc8854f001b9af2096d17cf30a6952d4": 1,
+          "b05a38d85c9d6504125e853a87bcaedc77e47fd11f2b14fa130978f5b1524722": 1,
+          "ebd38852591f293624f307b9bc15898040b4d4ec0f3877f283edd9d1629bd104": 1
+        },
+        "new_sha256": "9c66cf61095ba771699f169e2416e6833a087ca7e4c6d5659ac0606e7096a4ea",
+        "old_sha256": "92df3badc314827206617779306cb8f7cf231cb1062ba51daf44dc7f05058fb6"
+      },
+      "test.mjs": {
+        "identity_path_pin_replacements": {
+          "059632e23da2faede05c0d057bf1ef6523926a1b": 1,
+          "b05a38d85c9d6504125e853a87bcaedc77e47fd11f2b14fa130978f5b1524722": 1,
+          "ebd38852591f293624f307b9bc15898040b4d4ec0f3877f283edd9d1629bd104": 1,
+          "review-rich-dispatcher-enrollment-v59-closed": 3
+        },
+        "new_sha256": "9b0a82793a7da2c6034ee1035ca3be670fc7aac1085103dfc755c9ef1cd75753",
+        "old_sha256": "beef615026251810ece2ad0458380815b212feba731a83dabc99c7f80fe346d4"
+      }
+    },
+    "vercel-payment-pg": {
+      "SOURCE-PINS.sha256": {
+        "identity_path_pin_replacements": 10,
+        "new_sha256": "c4f6e2dd7b0c1c8336783f25c47974b183b6bd238be68bb7723f5864e3c79496",
+        "old_sha256": "a5fdc22771de683341af8caa5f7a09c7fc8854f001b9af2096d17cf30a6952d4"
+      },
+      "payment-admission.mjs": {
+        "identity_path_pin_replacements": {
+          "059632e23da2faede05c0d057bf1ef6523926a1b": 1,
+          "49707ae1432345b062656cc40838cda21df7515b0f6ed148d4f76b1059f40359": 1,
+          "646e7153b801e4840d680fff8603648896dff5481f6ff965adb9efa198408c81": 1,
+          "a5fdc22771de683341af8caa5f7a09c7fc8854f001b9af2096d17cf30a6952d4": 1,
+          "b05a38d85c9d6504125e853a87bcaedc77e47fd11f2b14fa130978f5b1524722": 1,
+          "ebd38852591f293624f307b9bc15898040b4d4ec0f3877f283edd9d1629bd104": 1,
+          "review-payment-pg-v59": 1,
+          "review-vercel-payment-v59": 1
+        },
+        "new_sha256": "db601c04f674002c265b5bebe89993dafc50d8dd38c159452cd5d753dfae3109",
+        "old_sha256": "c13a37eea24a7f3e5ce27ea4a313e15c513676c9af159c47a1e2023eb1a0e18a"
+      },
+      "run-review.sh": {
+        "identity_path_pin_replacements": {
+          "review-payment-pg-v59": 1,
+          "review-vercel-payment-pg-v59": 1
+        },
+        "new_sha256": "e0fc476634c2500a05e79c00781a46e1df14649e6acd6365b78d93a549c59cc9",
+        "old_sha256": "024fa3ac5ea348e2f9f7562f47dfc599800a689b071c2379abdb7a325f3f7460"
+      },
+      "test.mjs": {
+        "identity_path_pin_replacements": {
+          "059632e23da2faede05c0d057bf1ef6523926a1b": 1,
+          "49707ae1432345b062656cc40838cda21df7515b0f6ed148d4f76b1059f40359": 1,
+          "b05a38d85c9d6504125e853a87bcaedc77e47fd11f2b14fa130978f5b1524722": 1,
+          "ebd38852591f293624f307b9bc15898040b4d4ec0f3877f283edd9d1629bd104": 1,
+          "review-payment-pg-v59": 3
+        },
+        "new_sha256": "44e1e5fcfba3ecad489f555a3fe16cd2e4460422e7751965e3e5ec81b48ad925",
+        "old_sha256": "ede01fb752d58904751e2bb557aeed91a7d970c0c88515fcb89a19ca445360d3"
+      }
+    }
+  },
+  "deployment_ready": false,
+  "independent_admission_verified": false,
+  "package_manifests": {
+    "enrollment-pg": {
+      "manifest_sha256": "49c9d605be0b5a875901492d5a68718b459a0e07a22a2b1decbc4d108ff1b6df",
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-pg-v60"
+    },
+    "first-party-broker": {
+      "manifest_sha256": "dd3bfd43b2c0e1d5d41513cebad8090d1c24ea7c7448236640477e35ebbbdb93",
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-v60-first-party-broker"
+    },
+    "payment-pg": {
+      "manifest_sha256": "56ed1c47f7113b0cb020dc08ed834bfbda994e975739e769867943d2e566fe02",
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-payment-pg-v60"
+    },
+    "rich-dispatcher": {
+      "manifest_sha256": "c367e5b1a55a6f156c7a2d0ca7faa02a50e1c3ee8c392000af486f97ce5e54b5",
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v60-closed"
+    },
+    "vercel-enrollment-payment": {
+      "manifest_sha256": "fc2d841de5375c20cb30ec1c691d65e5317458aaa36c2b6f9fd5ca50bd137296",
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v60"
+    },
+    "vercel-payment": {
+      "manifest_sha256": "93c1b26a24da858d1e3533695e3ccbbb5d11e389d7c0f52c94785993d1bb1644",
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-v60"
+    },
+    "vercel-payment-pg": {
+      "manifest_sha256": "d8f578189e39963455e9633c6dfe24297d3a77885518d7abc49fcfbb96526901",
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-pg-v60"
+    }
+  },
+  "plan": {
+    "active_protected_synthetic_configs": [
+      "RICH_CITY_BUILD",
+      "RICH_CITY_OPS_UI_BUILD"
+    ],
+    "added_flags": [
+      "RICH_CITY_MIXED_NATIVE_V2_UI_BUILD",
+      "RICH_CITY_POS_REVIEW_UI_BUILD"
+    ],
+    "canonical_runtime_pins_unchanged": 78,
+    "closed_source_delta_sha256": {
+      "city-commercial-home.js": "f8339b7843397456b7db57adb836534f5d6189ec1e75ac1bd261f2445ba67353",
+      "rich-city-build.js": "a9f4a98531d8ea8e912f6e75ea535d2df963a12745bc805add8f3d95d6e38aa3",
+      "rich-city-shell.js": "e119d7d3aee00ed969b255e338849d4b64ad709e7daaa7716f40034abf2e9c65",
+      "rich-home-scoped.mjs": "5bc07eddcb96c501240580d0dbee5ea06ff15783dc59795827267c90d85c9cf2",
+      "rich-mixed-native-v2.mjs": "36109c6f48fa10eb9d4a96341ca8f94a33b7cfd3de5543d99b9a1b9d74c794f1",
+      "rich-pos-reviewed-client.mjs": "4dbf335d810f98f264107a714d93df37517d4062e263e1ea4a1e9adb6dafb29b"
+    },
+    "deployment_ready": false,
+    "independent_admission_verified": false,
+    "new_flags_remain_null": true,
+    "new_sources": [
+      "rich-mixed-native-v2.mjs",
+      "rich-pos-reviewed-client.mjs"
+    ],
+    "old_package_snapshot": "ebb9dca7bea4bee23b6443a78d5501cf9eac9daf",
+    "source_sha": "228657b4e85f687e938498c32c74105810166740",
+    "source_tree": "03afd740decf7abf8d90e31597528a718cf8afbb",
+    "version": "GS_V60_BOUNDED_CLOSURE_DELTA_V1"
+  },
+  "status": "UNEXECUTED_SOURCE_ONLY_REISSUE"
+}

@@ -1,0 +1,20 @@
+{
+  "source_sha": "228657b4e85f687e938498c32c74105810166740",
+  "source_tree": "03afd740decf7abf8d90e31597528a718cf8afbb",
+  "archive_sha256": "9d288108bdcc2b63ed83155733b39570bd56bd90bbc9ca63e9a16b3b780f91cb",
+  "closed_manifest_sha256": "ed67cbb564efaa857ca5a910deabe36a3f012210547886db29e23e44f0946ee9",
+  "paths": {
+    "gramsetu/marketplace/rich-city-shell.js": {
+      "old_sha256": "e119d7d3aee00ed969b255e338849d4b64ad709e7daaa7716f40034abf2e9c65",
+      "new_sha256": "25fae3d4d113dc3a32d4bf014c9533cb0f851bd8eb24b7cd83c880c55982a9c6"
+    },
+    "gramsetu/marketplace/rich-city-build.js": {
+      "old_sha256": "a9f4a98531d8ea8e912f6e75ea535d2df963a12745bc805add8f3d95d6e38aa3",
+      "new_sha256": "7899eb58f4b4c3f51390b6349dd3c5d346cabbd51fafa89d2cf93b7675c6f3ce"
+    },
+    "gramsetu/marketplace/rich-offer-preview.mjs": {
+      "old_sha256": null,
+      "new_sha256": "2aa0cbbea4352824bda9fa3eab6575bf00ed02ca4af6e3f8d7d3b7552e27a1cd"
+    }
+  }
+}

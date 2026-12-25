@@ -1,0 +1,25 @@
+--- a/gramsetu/marketplace/rich-city-shell.js
++++ b/gramsetu/marketplace/rich-city-shell.js
+@@ -1,3 +1,4 @@
++import {reverseCostPaths,createReverseCostReadClient,mountReverseCostRead} from './rich-reverse-cost-read.mjs';
+ import {mountSignedMixedBagReview} from './rich-mixed-bag-review.mjs';
+ import {mountMixedAtomicTest} from './rich-mixed-atomic-test.mjs';
+ import {mountMixedNativeV2} from './rich-mixed-native-v2.mjs';
+@@ -499,6 +500,17 @@
+   if(!mounted||mounted.path!==p||mounted.host!==host)return;
+   const {token,view}=mounted,scope=homeScopes[p],approval=reviewHomeApproval(RICH_CITY_BUILD,localBuild.RICH_CITY_HOME_READ_UI_BUILD,location.origin);
+   const active=()=>!bindPending&&token===serial&&mountedHost===host&&p===lastPath&&host?.isConnected&&!document.hidden&&current===view&&privateAllowed()&&actorValid(view?.actor);
++  // Separate reviewed read-only reverse transport liability projection (TEST).
++  if(reverseCostPaths.has(p)&&localBuild.RICH_CITY_REVERSE_COST_READ_UI_BUILD){
++   const live=Object.entries(localBuild).filter(([k,v])=>k.startsWith('RICH_CITY_')&&k!=='RICH_CITY_BUILD'&&v!=null);
++   if(!active()||live.length!==1||RICH_CITY_BUILD?.mode!=='test'||RICH_CITY_BUILD.origin!=='https://gs-reverse-cost.invalid'||location.origin!==RICH_CITY_BUILD.origin)return;
++   let r;try{r=JSON.parse(RICH_CITY_BUILD.routeManifestJson);}catch{return;}
++   if(r?.version!=='GS_VILLAGE_CITY_ROUTE_MANIFEST_V8'||r.mode!=='test'||r.audience!=='full_synthetic'||r.sourceSha!==RICH_CITY_BUILD.sourceSha||r.origin!==location.origin||Object.keys(r.routes||{}).sort().join(',')!=='aftercare,auth,guest,operations,packet,payment,private,refundStatus'||!Array.isArray(r.routes.auth)||r.routes.auth.join(',')!=='session,signin,logout'||Object.entries(r.routes).some(([k,v])=>k!=='auth'&&(!Array.isArray(v)||v.length!==0))||!r.offerArtifacts||Object.getPrototypeOf(r.offerArtifacts)!==Object.prototype||Object.keys(r.offerArtifacts).length!==0)return;
++   let section=null;try{const client=await createReverseCostReadClient({build:RICH_CITY_BUILD,approval:localBuild.RICH_CITY_REVERSE_COST_READ_UI_BUILD,actor:view.actor,path:p,getSession:view.config.getSession,isCurrent:active});if(!active()){client.dispose();return;}
++    section=node('section',null,{'data-rich-reverse-cost-read':'true','aria-label':'वापसी खर्च की जाँच'});host.append(section);const part=mountReverseCostRead(section,client);homeMounts.push({dispose(){part.dispose();section.remove();}});
++   }catch{section?.remove();}
++   return;
++  }
+   // Private dormant POS TEST only; single independently signed optional lane.
+   if(['/workspace/franchise/operations','/workspace/seller/inventory','/workspace/ops/verification'].includes(p)&&localBuild.RICH_CITY_POS_REVIEW_UI_BUILD){
+    const live=Object.entries(localBuild).filter(([k,v])=>k.startsWith('RICH_CITY_')&&k!=='RICH_CITY_BUILD'&&v!=null);

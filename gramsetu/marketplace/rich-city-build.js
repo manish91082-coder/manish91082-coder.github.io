@@ -111,3 +111,9 @@ export const RICH_CITY_POS_REVIEW_UI_BUILD=null;
 
 // Separate independently signed local TEST mixed native group status; default closed.
 export const RICH_CITY_MIXED_NATIVE_V2_UI_BUILD=null;
+
+// Independent 0233 signed local TEST cart preview only; default closed.
+export const RICH_CITY_OFFER_PREVIEW_UI_BUILD=null;
+
+// Independently assigned exact-return reverse cost status; local TEST only.
+export const RICH_CITY_REVERSE_COST_READ_UI_BUILD=null;

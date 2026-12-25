@@ -24,6 +24,10 @@ on:
       - "scripts/reviewed-gramsetu-v5-8-source.inventory"
       - "scripts/reviewed-gramsetu-v5-9-source.inventory"
       - "scripts/reviewed-gramsetu-v6-0-source.inventory"
+      - "scripts/reviewed-gramsetu-v6-1-source.inventory"
+      - "scripts/verify_gramsetu_reviewed_v6_1_source.py"
+      - "scripts/*gramsetu*closed_v6_1.py"
+      - "scripts/rich-city-*-allowlist-v6-1.json"
       - "scripts/verify_gramsetu_reviewed_v6_0_source.py"
       - "scripts/*gramsetu*closed_v6_0.py"
       - "scripts/rich-city-*-allowlist-v6-0.json"
@@ -540,7 +544,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: 228657b4e85f687e938498c32c74105810166740
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -550,13 +554,14 @@ jobs:
         run: |
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund
           npx playwright install --with-deps chromium
-      - name: Verify exact current V6.0 source, packaging negatives and dormant route regressions
+      - name: Historical exact immutable 228657 V6.0 source, packaging and dormant route regressions
         env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EXPECTED_SHA: 228657b4e85f687e938498c32c74105810166740
         shell: bash
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$(git rev-parse HEAD^{tree})" = 03afd740decf7abf8d90e31597528a718cf8afbb
           python3 scripts/verify_gramsetu_reviewed_v6_0_source.py --repo . --sha "$EXPECTED_SHA"
           GS_REVIEW_REPO="$PWD" GS_REVIEW_SOURCE_SHA="$EXPECTED_SHA" PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_gramsetu_rich_city_closed_v6_0.py
           scratch=$(mktemp -d)
@@ -571,15 +576,53 @@ jobs:
           python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m["source_sha"]==sys.argv[2] and m["version"]=="GS_RICH_CLOSED_REVIEW_V6_0" and len(m["files"])==152 and m["production_ready"] is False and m["deployable"] is False and m["server_runtime_included"] is False' "$GS_CLOSED_ARCHIVE_ROOT/review-manifest.json" "$EXPECTED_SHA"
 
 
+  current-v6-1-closed-review:
+    name: Current V6.1 exact committed closed original offer, support recovery and reverse-cost review
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install existing pinned Playwright and Chromium
+        working-directory: gramsetu/marketplace/e2e
+        run: |
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Verify exact current V6.1 source, packaging negatives and dormant route regressions
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_reviewed_v6_1_source.py --repo . --sha "$EXPECTED_SHA"
+          GS_REVIEW_REPO="$PWD" GS_REVIEW_SOURCE_SHA="$EXPECTED_SHA" PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_gramsetu_rich_city_closed_v6_1.py
+          scratch=$(mktemp -d)
+          trap 'rm -rf "$scratch"' EXIT
+          python3 scripts/package_gramsetu_rich_city_closed_v6_1.py --repo . --sha "$EXPECTED_SHA" --out "$scratch/review.zip"
+          python3 -m zipfile -e "$scratch/review.zip" "$scratch/extract"
+          export GS_CLOSED_ARCHIVE_ROOT="$scratch/extract/gramsetu/marketplace"
+          export GS_EXPECTED_SOURCE_SHA="$EXPECTED_SHA"
+          node gramsetu/marketplace/e2e/rich-city-closed-archive.cjs
+          node gramsetu/marketplace/e2e/rich-city-closed-v6-1-routes.cjs
+          node gramsetu/marketplace/e2e/rich-city-saved-address-v6-1-packaged-dormant.cjs
+          python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m["source_sha"]==sys.argv[2] and m["version"]=="GS_RICH_CLOSED_REVIEW_V6_1" and len(m["files"])==154 and m["production_ready"] is False and m["deployable"] is False and m["server_runtime_included"] is False' "$GS_CLOSED_ARCHIVE_ROOT/review-manifest.json" "$EXPECTED_SHA"
+
+
   v5-4-current-source-and-role-review:
     name: Current V5.9 closed-source and role-route regression gate
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     if: ${{ always() }}
-    needs: [v5-3-current-source-and-role-review, current-v5-4-closed-review, current-v6-0-closed-review]
+    needs: [v5-3-current-source-and-role-review, current-v5-4-closed-review, current-v6-0-closed-review, current-v6-1-closed-review]
     steps:
-      - name: Require current V6.0 closed review plus all retained historical V5.9 and earlier closed regressions
+      - name: Require current V6.1 closed review plus immutable V6.0 and all retained historical regressions
         env:
           RESULTS: ${{ toJSON(needs) }}
         run: |
-          python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert set(r)=={"v5-3-current-source-and-role-review","current-v5-4-closed-review","current-v6-0-closed-review"} and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
+          python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert set(r)=={"v5-3-current-source-and-role-review","current-v5-4-closed-review","current-v6-0-closed-review","current-v6-1-closed-review"} and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'

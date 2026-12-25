@@ -1,0 +1,5 @@
+283f07db897f7dbc7f3bccdcd183fbdf686338ef68ae5a9aa3588c92324d8296  ./README.md
+b41beadf5dbbe7711e9a415adb5bd6659fc5aa86e1dbe53b8b1c24693df648c7  ./browser.mjs
+4020f4ebfbdc305c766bb7f26a86b032191532b4d1291f16c70a8d6057e70791  ./reverse-cost-http.mjs
+4ccf2fdbca4507fd0a6b732ac6bc4b14875c2ce19ec650309a1d6d6520d0c6ae  ./rich-reverse-cost-read.mjs
+11276259cb302f5d9eaeac36ccffb91e47b5d17cbc215eb948b5610948fab5c0  ./run-browser.sh

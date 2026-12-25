@@ -1,0 +1,1 @@
+# V6.0 review-only protected source candidate. Structural stage is explicitly nondeployable, source identity only; no real host/keys/authority, nonlocal broker remains closed. No real data, payment or deployment.

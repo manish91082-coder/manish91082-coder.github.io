@@ -1,0 +1,24 @@
+{
+  "archive_sha256": "9d288108bdcc2b63ed83155733b39570bd56bd90bbc9ca63e9a16b3b780f91cb",
+  "closed_manifest_sha256": "ed67cbb564efaa857ca5a910deabe36a3f012210547886db29e23e44f0946ee9",
+  "direct_pins": 9,
+  "dispatcher_manifest_sha256": "c367e5b1a55a6f156c7a2d0ca7faa02a50e1c3ee8c392000af486f97ce5e54b5",
+  "historical_dispatcher_manifest_sha256": "a91ab47e7a8370066c0218b827ba6a9f20213a998b4e8a5e3c06dae680e89229",
+  "historical_pg_manifest_sha256": "78c8a555b64465ac3b1227e6bccc7fd15455a5c9bf564a2fc0ffd498cf6f98b6",
+  "host_admitted": false,
+  "imported_dependency_pins": {
+    "bounds.mjs": "5259399e1056f4dbc4b577c10baa67372e554b963a5ecb08c36c6536affa86ba",
+    "enrollment-http.mjs": "b7aaafba444c9dc3db7bc2992a558fdf9c715f3e7bec4f62d785a1c8e02fd675",
+    "enrollment-routes.json": "6615ddf0b4603724611e0de359ba8ce6089ca73b94677bf8d1d5e4e0a8b8d542",
+    "live-native-driver.mjs": "e7237e39dc6f2611f3fab761fcfff0aa1c5bfc98a36aed590a3e26a14b9a13e8",
+    "live-rpc-contract.mjs": "60aa67a6dc731e0e41013303a703c71a148239fa047f220bb83848d005ed4d8e",
+    "pinned-enrollment-driver.mjs": "1234285e56eb7bf31dd17685d74e1e78010402bce086a3e601571f7a194ae5fe"
+  },
+  "native_pg_qa_status": "UNEXECUTED_REISSUE",
+  "null_flags": 41,
+  "role_acl_count": 3,
+  "routes": 13,
+  "source_sha": "228657b4e85f687e938498c32c74105810166740",
+  "source_tree": "03afd740decf7abf8d90e31597528a718cf8afbb",
+  "version": "GS_ENROLLMENT_PG_REBIND_SOURCE_ONLY_V1"
+}
