@@ -1041,6 +1041,11 @@ jobs:
           export GS_CLOSED_ROOT="$scratch/extract/gramsetu/marketplace"
           (cd review-vercel-protected-ingress-904 && sha256sum -c SHA256SUMS && bash run-review.sh)
           (cd review-vercel-payment-904 && sha256sum -c SHA256SUMS && bash run-review.sh)
+          export GS_CLOSED_ARCHIVE_FILE="$scratch/review.zip"
+          (cd review-vercel-enrollment-904 && sha256sum -c SHA256SUMS && bash run-review.sh)
+          (cd review-payment-pg-904 && sha256sum -c SHA256SUMS && bash run-review.sh)
+          (cd review-vercel-payment-pg-904 && sha256sum -c SHA256SUMS && bash run-review.sh)
+          (cd review-vercel-enrollment-payment-904 && sha256sum -c SHA256SUMS && bash run-review.sh)
       - name: Remove owned historical review worktree
         if: always()
         run: |
