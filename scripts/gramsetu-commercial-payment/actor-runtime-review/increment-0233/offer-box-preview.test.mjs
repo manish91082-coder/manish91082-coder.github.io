@@ -45,3 +45,26 @@ test('cross-origin, forged actor, bearer, browser money fields and session chang
  assert.equal(reads,0);
  for(const fresh of [null,{...actor,sessionId:'replacement_session'},{...actor,userId:u(9)},{...actor,expiresAtMs:clock()}]){let i=0;const h=createOfferPreviewHandler({enabled:true,pin,currentSession:async()=>i++===0?actor:fresh,readPreview:async()=>out,limitRequest:async()=>true,clock});assert.equal((await h(req())).status,403);}
 });
+
+test('campaign quote must match exact current cart anchor on LIST and APPLY, including the handler boundary',async()=>{
+ const reordered=Object.fromEntries(Object.entries(base).reverse());
+ const keyOrderOnly={...offer,components:[reordered]};
+ assert.deepEqual(await native({res:{...out,result:{...result,offers:[keyOrderOnly]}}}).reader({...scope,signal:new AbortController().signal}),{...out,result:{...result,offers:[keyOrderOnly]}});
+ for(const component of [{...base,productName:'different SKU label'},{...base,unitMinor:2400,taxMinor:100},{...base,pickupMinor:400,taxMinor:100},{...base,unitMinor:2600,totalMinor:3100}]){
+  const mismatch={...offer,components:[component],baseMinor:component.totalMinor,previewMinor:component.totalMinor-offer.discountMinor};
+  const bad={...result,offers:[mismatch],selected:null};
+  const n=native({res:{...out,result:bad}});
+  assert.equal(await n.reader({...scope,signal:new AbortController().signal}),null);
+  assert.equal(n.calls.includes('COMMIT'),false);
+  const host=createOfferPreviewHandler({enabled:true,pin,currentSession:async()=>actor,readPreview:async()=>({...out,result:bad}),limitRequest:async()=>true,clock});
+  assert.equal((await host(req())).status,403);
+  const pick={...scope,action:'APPLY',handle:mismatch.handle,quoteHash:mismatch.quoteHash},chosen={authorized:true,...pick,result:{...bad,selected:mismatch}};
+  delete chosen.handle;delete chosen.quoteHash;
+  const a=native({input:pick,res:chosen});
+  assert.equal(await a.reader({...pick,signal:new AbortController().signal}),null);
+  const apply=createOfferPreviewHandler({enabled:true,pin,currentSession:async()=>actor,readPreview:async()=>chosen,action:'APPLY',limitRequest:async()=>true,clock});
+  assert.equal((await apply(req({body:{handle:offer.handle,quoteHash:offer.quoteHash,confirmed:true}}))).status,403);
+ }
+ // Boxes are distinct compositions, not campaign discounts: preserve valid box-only preview.
+ assert.deepEqual(await native({res:{...out,result:{...result,offers:[box]}}}).reader({...scope,signal:new AbortController().signal}),{...out,result:{...result,offers:[box]}});
+});

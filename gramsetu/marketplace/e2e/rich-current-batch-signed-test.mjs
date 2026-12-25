@@ -19,12 +19,12 @@ const manifest={version:'GS_VILLAGE_CITY_ROUTE_MANIFEST_V8',mode:'test',origin,s
 const json=JSON.stringify(manifest),cfg={enabled:true,rpcMode:'same_origin_village_city_v8',mode:'test',origin,sourceSha:sha,authUrl:origin+'/api/gramsetu/auth',routeManifestJson:json,routeManifestSha256:hash(json)};
 const id=n=>'11111111-1111-4111-8111-'+n.toString().padStart(12,'0'),A=id(1),B=id(2),batch=id(3),sa=id(4),sb=id(5),slota=id(6),slotb=id(7),sellerA=id(8),sellerB=id(9),buyer=id(10),seller=id(11),counter=id(12),receiptId=id(13);
 const mime=n=>n.endsWith('.html')?'text/html; charset=utf-8':/\.m?js$/.test(n)?'text/javascript':n.endsWith('.css')?'text/css':n.endsWith('.json')?'application/json':n.endsWith('.svg')?'image/svg+xml':'application/octet-stream';
-function batchData(amount=3000,fee=500,wrongSlot=false,wrongSeller=false,acceptedOrder=A){
- const items=[{order_id:A,offer_scope_id:sa,pickup_slot_id:wrongSlot?slotb:slota,seller_id:sellerA,total_minor:amount,pickup_fee_minor:fee,separate_payment_obligation:true},{order_id:B,offer_scope_id:sb,pickup_slot_id:slotb,seller_id:wrongSeller?sellerA:sellerB,total_minor:3000,pickup_fee_minor:500,separate_payment_obligation:true}];
- return {receipt:{mode:'test',currency:'INR',payment_model:'SEPARATE_CANONICAL_ORDER_PAYMENTS',batch_id:id(14),batch_request_id:batch,order_count:2,total_minor:amount+3000,total_pickup_fee_minor:fee+500,orders:items},orders:items.map(x=>({order_id:x.order_id,mode:'test',currency:'INR',seller_of_record_id:x.seller_id,amount_minor:x.total_minor,order_status:x.order_id===acceptedOrder?'SELLER_ACCEPTED':'SELLER_REJECTED',payment_status:'NOT_STARTED'}))};
+function batchData(amount=3000,fee=500,wrongSlot=false,wrongSeller=false,acceptedOrder=A,feeB=0,feeAggregate=fee+feeB){
+ const items=[{order_id:A,offer_scope_id:sa,pickup_slot_id:wrongSlot?slotb:slota,seller_id:sellerA,total_minor:amount,pickup_fee_minor:fee,separate_payment_obligation:true},{order_id:B,offer_scope_id:sb,pickup_slot_id:slotb,seller_id:wrongSeller?sellerA:sellerB,total_minor:3000,pickup_fee_minor:feeB,separate_payment_obligation:true}];
+ return {receipt:{mode:'test',currency:'INR',payment_model:'SEPARATE_CANONICAL_ORDER_PAYMENTS',batch_id:id(14),batch_request_id:batch,order_count:2,total_minor:amount+3000,total_pickup_fee_minor:feeAggregate,orders:items},orders:items.map(x=>({order_id:x.order_id,mode:'test',currency:'INR',seller_of_record_id:x.seller_id,amount_minor:x.total_minor,order_status:x.order_id===acceptedOrder?'SELLER_ACCEPTED':'SELLER_REJECTED',payment_status:'NOT_STARTED'}))};
 }
 const browser=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-background-networking']});
-async function scenario({op='PAY_CONFIRM',width=390,closed=false,mismatch=false,wrongSlot=false,wrongSeller=false,wrongActor=false,wrongAccepted=false,wrongReview=false,wrongReceipt=false,wrongReceiptFee=false,uncertain=false}={}){
+async function scenario({op='PAY_CONFIRM',width=390,closed=false,mismatch=false,wrongSlot=false,wrongSeller=false,wrongActor=false,wrongAccepted=false,wrongReview=false,wrongReceipt=false,wrongReceiptFee=false,wrongFeeSwap=false,wrongFeeExtra=false,wrongFeeAggregate=false,uncertain=false}={}){
  const role=['PACK','ACCEPT'].includes(op)?'SELLER':op==='HANDOVER'?'COUNTER':'BUYER',actor=role==='COUNTER'?counter:role==='SELLER'?seller:buyer,path=op==='HANDOVER'?'/workspace/franchise/pickup-proof':role==='SELLER'?'/workspace/seller/orders':'/workspace/customer/orders';
  const kp=generateKeyPairSync('ed25519'),approval={version:'GS_RICH_BATCH_TEST_V1',mode:'test',sourceSha:sha,routeManifestSha256:cfg.routeManifestSha256,origin,reviewSha256:wrongReview?'f'.repeat(64):runtime,publicKey:Buffer.from(kp.publicKey.export({format:'jwk'}).x,'base64url').toString('base64')};
  const page=await browser.newPage({viewport:{width,height:900},serviceWorkers:'block'}),calls=[],errors=[];let recoveryRequest=null,recoveryDigest=null;page.on('pageerror',e=>errors.push(e.name));let cap;
@@ -49,7 +49,7 @@ async function scenario({op='PAY_CONFIRM',width=390,closed=false,mismatch=false,
     assert.deepEqual(v,{path});const payload=JSON.stringify({version:'GS_PICKUP_BATCH_CAP_V1',mode:'test',actor:wrongActor?id(99):actor,session:'d'.repeat(64),profile:id(18),role,path,sourceSha:sha,routeManifestSha256:cfg.routeManifestSha256,origin,batchRequest:batch,scopeA:sa,slotA:slota,scopeB:sb,slotB:slotb,order:A,operation:op,expiresAtMs:Date.now()+90000});cap={payload,signature:sign(null,Buffer.from(payload),kp.privateKey).toString('base64')};return reply(cap);
    }
    assert.deepEqual(v.cap,cap);
-   if(method==='READ')return reply(op==='PAY_CONFIRM'?batchData(mismatch?3100:3000,500,wrongSlot,wrongSeller,wrongAccepted?B:A):op==='RECOVER'?{order_id:A,order_status:'PACKED',payment_status:'CAPTURED',proof_reissue_possible:true,amount_minor:mismatch?3100:3000,mode:'test'}:{order:A,status:op==='PACK'?'PAYMENT_PENDING':'PACKED',amount_minor:mismatch?3100:3000,quantity:1,mode:'test'});
+   if(method==='READ')return reply(op==='PAY_CONFIRM'?batchData(mismatch?3100:3000,wrongFeeSwap?0:500,wrongSlot,wrongSeller,wrongAccepted?B:A,wrongFeeSwap||wrongFeeExtra?500:0,wrongFeeAggregate||wrongFeeExtra?1000:500):op==='RECOVER'?{order_id:A,order_status:'PACKED',payment_status:'CAPTURED',proof_reissue_possible:true,amount_minor:mismatch?3100:3000,mode:'test'}:{order:A,status:op==='PACK'?'PAYMENT_PENDING':'PACKED',amount_minor:mismatch?3100:3000,quantity:1,mode:'test'});
    if(method==='CONFIRM_PAYMENT'){assert.deepEqual(v.args,{confirmed:true,order:A,amountMinor:3000});return uncertain?reply({},503):reply({order:A,amountMinor:3000,status:'CONFIRMED_TEST_ONLY'});}
    if(method==='PACK'||method==='HANDOVER'){assert.equal(v.args.confirmed,true);assert.equal(v.args[method==='PACK'?'evidence':'rawProof'],'c'.repeat(64));return reply({order_id:A,[method==='PACK'?'pack_recorded':'handover_recorded']:true});}
    if(method==='AUTHORIZE_REISSUE'){assert.equal(v.args.order,A);assert.equal(v.args.confirmed,true);assert.equal(v.args.email,'fixture-buyer@example.invalid');if(v.args.password==='bad-test')return reply({approved:false});assert.equal(v.args.password,'synthetic-password-only');recoveryRequest=v.args.request;return reply({approved:true,order:A,request:recoveryRequest});}
@@ -61,7 +61,7 @@ async function scenario({op='PAY_CONFIRM',width=390,closed=false,mismatch=false,
  });
  await page.goto(origin+prefix+'#'+path);await page.waitForFunction(()=>!!window.__gsRichCityShell);await page.waitForLoadState('networkidle');
  const pane=page.locator('[data-rich-batch-test=true]');
- if(closed||mismatch||wrongSlot||wrongSeller||wrongActor||wrongAccepted||wrongReview||wrongReceipt||wrongReceiptFee){
+ if(closed||mismatch||wrongSlot||wrongSeller||wrongActor||wrongAccepted||wrongReview||wrongReceipt||wrongReceiptFee||wrongFeeSwap||wrongFeeExtra||wrongFeeAggregate){
   await page.waitForTimeout(350);assert.equal(await pane.count(),0);assert.ok(!calls.some(x=>!['AUTHORIZE','READ','RECEIPT'].includes(x[0])));if(closed||wrongReview)assert.equal(calls.length,0);
  }else{
   await pane.waitFor();if(op==='RECEIPT'){await pane.getByText('मूल टेस्ट भुगतान पावती',{exact:true}).waitFor();assert.match(await pane.textContent(),/₹30\.00/);assert.equal(await pane.getByRole('button').count(),0);}
@@ -82,11 +82,11 @@ async function scenario({op='PAY_CONFIRM',width=390,closed=false,mismatch=false,
    assert.equal(calls.filter(x=>x[0]===action).length,1);assert.equal(await pane.getByRole('button',{name,exact:true}).count(),0);
   }
  }
- assert.deepEqual(errors,[]);console.log('PASS exact current rich batch',JSON.stringify({op,width,closed,mismatch,wrongSlot,wrongSeller,wrongActor,wrongAccepted,wrongReview,wrongReceipt,wrongReceiptFee,uncertain}),calls.map(x=>x[0]).join(','));
+ assert.deepEqual(errors,[]);console.log('PASS exact current rich batch',JSON.stringify({op,width,closed,mismatch,wrongSlot,wrongSeller,wrongActor,wrongAccepted,wrongReview,wrongReceipt,wrongReceiptFee,wrongFeeSwap,wrongFeeExtra,wrongFeeAggregate,uncertain}),calls.map(x=>x[0]).join(','));
  }finally{await page.close();}
 }
 try{
- await scenario({closed:true});await scenario({op:'PAY_CONFIRM',width:1440});await scenario({mismatch:true});await scenario({wrongSlot:true});await scenario({wrongSeller:true});await scenario({wrongAccepted:true});await scenario({wrongReview:true});await scenario({uncertain:true});
+ await scenario({closed:true});await scenario({op:'PAY_CONFIRM',width:1440});await scenario({mismatch:true});await scenario({wrongSlot:true});await scenario({wrongSeller:true});await scenario({wrongAccepted:true});await scenario({wrongFeeSwap:true});await scenario({wrongFeeExtra:true});await scenario({wrongFeeAggregate:true});await scenario({wrongReview:true});await scenario({uncertain:true});
  await scenario({op:'RECEIPT'});await scenario({op:'RECEIPT',wrongReceipt:true});await scenario({op:'RECEIPT',wrongReceiptFee:true});
  await scenario({op:'PACK'});await scenario({op:'PACK',mismatch:true});await scenario({op:'HANDOVER'});await scenario({op:'HANDOVER',wrongActor:true});await scenario({op:'RECOVER'});await scenario({op:'RECOVER',mismatch:true});
 }finally{await browser.close();}

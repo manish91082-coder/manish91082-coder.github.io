@@ -438,6 +438,15 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           python3 scripts/verify_gramsetu_reviewed_v5_8_source.py --repo . --sha "$EXPECTED_SHA"
+          busy_review="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-pickup-recovery-busy-495a-portable"
+          (cd "$busy_review"; echo "6ba95815c56d4df5913c9a3ede9de0165fe85bc83f5153d64f123895673145bc  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          cmp "$busy_review/city-commercial-buyer.js" gramsetu/marketplace/city-commercial-buyer.js
+          cmp "$busy_review/rich-pickup-recovery-busy.test.cjs" gramsetu/marketplace/e2e/rich-pickup-recovery-busy.test.cjs
+          (cd gramsetu/marketplace/e2e; GS_EXPECTED_SOURCE_SHA="$EXPECTED_SHA" node rich-pickup-recovery-busy.test.cjs)
+          fee_review="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-batch-per-scope-fee-495a-portable"
+          (cd "$fee_review"; echo "2493886def9efa6bc0bc75672812476b4417a6a98464b38c36f65cddb3988766  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          for n in rich-batch-action-test.mjs rich-batch-current-status-test.mjs; do cmp "$fee_review/source-overlay/gramsetu/marketplace/$n" "gramsetu/marketplace/$n"; done
+          node --test "$fee_review/tests/split-fee.test.mjs"
           binding_review="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-current-bind-race-d904-portable"
           (cd "$binding_review"; echo "9441ec2d3d6e9662a863bcb6f4912a3d8ae5f98a21fb72f304b1aec4b7bc149d  SHA256SUMS-V4" | sha256sum -c -; sha256sum -c SHA256SUMS-V4)
           cmp "$binding_review/rich-city-shell.fixed-v4.js" gramsetu/marketplace/rich-city-shell.js

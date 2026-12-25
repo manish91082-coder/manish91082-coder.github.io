@@ -1,11 +1,23 @@
 import {currentBatchStatus,renderCurrentBatchStatus} from './rich-batch-current-status-test.mjs';
 const U=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/,H=/^[0-9a-f]{64}$/,paths={'/workspace/customer/cart':'BUYER','/workspace/customer/orders':'BUYER','/workspace/seller/orders':'SELLER','/workspace/franchise/pickup-proof':'COUNTER'},exact=(x,k)=>x&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).length===k.length&&k.every(y=>Object.hasOwn(x,y)),deny=()=>{throw Error('BATCH_SCOPE_CLOSED')},b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)),money=n=>new Intl.NumberFormat('hi-IN',{style:'currency',currency:'INR'}).format(n/100);
 // Native V4 reviewed profile is deliberately fixed: both sibling totals are
-// 3000 minor units, and each pickup fee is 500. Refuse any other amount until
-// independently reviewed native profile and signed capability are upgraded.
-const FIXTURE_TOTAL=3000,FIXTURE_FEE=500;
+// 3000 minor units; exact scope A pickup fee 500, exact scope B pickup fee 0
+// (canonical 0246 fixture). This is NOT a product or commercial price rule.
+// Refuse any other allocation until independently reviewed native scope and
+// signed capability are upgraded.
+const FIXTURE_TOTAL=3000,FIXTURE_FEE=500,FIXTURE_FEE_B=0;
 const minor=n=>Number.isSafeInteger(n)&&n>=0&&n<=999999999999;
 const fixtureAmount=n=>{if(!minor(n)||n!==FIXTURE_TOTAL)deny();return n;};
+export function reviewFixedBatchReceipt(v,p){
+  if(v?.batch_request_id!==p.batchRequest||v.mode!=='test'||v.currency!=='INR'||v.payment_model!=='SEPARATE_CANONICAL_ORDER_PAYMENTS'||v.order_count!==2||!Array.isArray(v.orders)||v.orders.length!==2)deny();
+  const byScope=new Map(v.orders.map(x=>[x.offer_scope_id,x]));const x=byScope.get(p.scopeA),y=byScope.get(p.scopeB);
+  if(byScope.size!==2||!x||!y||x.pickup_slot_id!==p.slotA||y.pickup_slot_id!==p.slotB||!U.test(x.order_id)||!U.test(y.order_id)||x.order_id===y.order_id||!U.test(x.seller_id)||!U.test(y.seller_id)||x.seller_id===y.seller_id||x.separate_payment_obligation!==true||y.separate_payment_obligation!==true||x.pickup_fee_minor!==FIXTURE_FEE||y.pickup_fee_minor!==FIXTURE_FEE_B||v.total_pickup_fee_minor!==x.pickup_fee_minor+y.pickup_fee_minor||v.total_minor!==fixtureAmount(x.total_minor)+fixtureAmount(y.total_minor))deny();
+  return {a:x,b:y};
+}
+export function reviewFixedBatchQuotes(quotes,p){
+ if(!Array.isArray(quotes)||quotes.length!==2||!quotes.every((q,i)=>q&&q.currency==='INR'&&q.offer_scope_id===[p.scopeA,p.scopeB][i]&&q.pickup_slot_id===[p.slotA,p.slotB][i]&&q.quantity===1&&q.total_minor===FIXTURE_TOTAL&&q.pickup_fee_minor===[FIXTURE_FEE,FIXTURE_FEE_B][i]&&[q.unit_price_minor,q.subtotal_minor,q.tax_minor,q.pickup_fee_minor,q.total_minor].every(minor)&&q.subtotal_minor===q.unit_price_minor*q.quantity&&q.total_minor===q.subtotal_minor+q.tax_minor+q.pickup_fee_minor&&U.test(q.seller_of_record_id)&&typeof q.seller_name==='string'&&typeof q.product_name==='string')||quotes[0].seller_of_record_id===quotes[1].seller_of_record_id)deny();
+ return quotes;
+}
 const node=(tag,text)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;return n};
 export async function mountSignedBatchTest({panel,path,actor,build,approval,getSession,isCurrent,origin=location.origin,fetchImpl=fetch,clock=Date.now}){
  const role=paths[path],a=approval;if(!role||!exact(a,['version','mode','sourceSha','routeManifestSha256','origin','reviewSha256','publicKey'])||a.version!=='GS_RICH_BATCH_TEST_V1'||a.mode!=='test'||build?.mode!=='test'||a.sourceSha!==build.sourceSha||a.routeManifestSha256!==build.routeManifestSha256||a.origin!==origin||!/^https:\/\/[a-z0-9-]+\.invalid$/.test(origin)||!H.test(a.reviewSha256)||!U.test(actor)||b64(a.publicKey).length!==32||JSON.parse(build.routeManifestJson).audience!=='full_synthetic'||JSON.parse(build.routeManifestJson).reviewSha256!==a.reviewSha256)deny();
@@ -16,12 +28,7 @@ export async function mountSignedBatchTest({panel,path,actor,build,approval,getS
  const allowed={SUBMIT:['QUOTE','SUBMIT'],STATUS:['READ'],ACCEPT:['READ','ACCEPT'],DECLINE_READ:['READ','DECLINE'],PAY_CONFIRM:['READ','CONFIRM_PAYMENT'],RECEIPT:['RECEIPT'],RECOVER:['READ','AUTHORIZE_REISSUE','REISSUE'],PACK:['READ','PACK'],HANDOVER:['READ','HANDOVER']};
  const call=async(op,args)=>{if(!allowed[p.operation]?.includes(op)||p.expiresAtMs<=clock())deny();const v=await req(op,{cap,args});if(p.expiresAtMs<=clock())deny();return v;};
  const status=node('p','');status.setAttribute('role','status');const body=node('div');panel.replaceChildren(node('h3','दो स्वतंत्र विक्रेता · नियंत्रित टेस्ट थैला'),node('p','केवल जाँचा काल्पनिक दो-विक्रेता निश्चित-मूल्य परीक्षण। असली भुगतान सक्रिय नहीं; हर स्वीकृत ऑर्डर का भुगतान अलग है।'),body,status);
- const checkedReceipt=v=>{
-  if(v?.batch_request_id!==p.batchRequest||v.mode!=='test'||v.currency!=='INR'||v.payment_model!=='SEPARATE_CANONICAL_ORDER_PAYMENTS'||v.order_count!==2||!Array.isArray(v.orders)||v.orders.length!==2)deny();
-  const byScope=new Map(v.orders.map(x=>[x.offer_scope_id,x]));const x=byScope.get(p.scopeA),y=byScope.get(p.scopeB);
-  if(byScope.size!==2||!x||!y||x.pickup_slot_id!==p.slotA||y.pickup_slot_id!==p.slotB||!U.test(x.order_id)||!U.test(y.order_id)||x.order_id===y.order_id||!U.test(x.seller_id)||!U.test(y.seller_id)||x.seller_id===y.seller_id||x.separate_payment_obligation!==true||y.separate_payment_obligation!==true||x.pickup_fee_minor!==FIXTURE_FEE||y.pickup_fee_minor!==FIXTURE_FEE||v.total_pickup_fee_minor!==x.pickup_fee_minor+y.pickup_fee_minor||v.total_minor!==fixtureAmount(x.total_minor)+fixtureAmount(y.total_minor))deny();
-  return {a:x,b:y};
- };
+ const checkedReceipt=v=>reviewFixedBatchReceipt(v,p);
  const checkedStatus=v=>{
   const sibling=checkedReceipt(v?.receipt);
   if(!Array.isArray(v.orders)||v.orders.length!==2)deny();
@@ -66,7 +73,7 @@ export async function mountSignedBatchTest({panel,path,actor,build,approval,getS
  if(p.operation==='STATUS'){await read();const refresh=node('button','वर्तमान स्थिति फिर जाँचें');refresh.onclick=()=>void read().catch(()=>{body.replaceChildren();status.textContent='रिकॉर्ड सत्यापित नहीं हुआ।'});panel.append(refresh);return {dispose(){disposed=true;privateProofs.clear();panel.replaceChildren()}};}
  let quotes=null,label;
  if(p.operation==='SUBMIT'){
-  quotes=await call('QUOTE',{});if(!Array.isArray(quotes)||quotes.length!==2||!quotes.every((q,i)=>q&&q.currency==='INR'&&q.offer_scope_id===[p.scopeA,p.scopeB][i]&&q.pickup_slot_id===[p.slotA,p.slotB][i]&&q.quantity===1&&q.total_minor===FIXTURE_TOTAL&&q.pickup_fee_minor===FIXTURE_FEE&&[q.unit_price_minor,q.subtotal_minor,q.tax_minor,q.pickup_fee_minor,q.total_minor].every(minor)&&q.subtotal_minor===q.unit_price_minor*q.quantity&&q.total_minor===q.subtotal_minor+q.tax_minor+q.pickup_fee_minor&&U.test(q.seller_of_record_id)&&typeof q.seller_name==='string'&&typeof q.product_name==='string')||quotes[0].seller_of_record_id===quotes[1].seller_of_record_id)deny();
+  quotes=reviewFixedBatchQuotes(await call('QUOTE',{}),p);
   for(const q of quotes)body.append(node('p',q.product_name+' · '+q.seller_name+' · केंद्र शुल्क '+money(q.pickup_fee_minor)+' · कुल '+money(q.total_minor)));
   body.append(node('p','दोनों का मूल कुल '+money(quotes.reduce((n,q)=>n+q.total_minor,0))));label='दोनों अलग टेस्ट ऑर्डर दर्ज करें';
  }else {const v=await read();if(v.status!=='ORDER_CREATED')deny();label=p.operation==='ACCEPT'?'अपना टेस्ट ऑर्डर स्वीकार करें':'अपना टेस्ट ऑर्डर अस्वीकार करें';}

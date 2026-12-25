@@ -84,6 +84,11 @@ jobs:
         run: node --test increment-0226/*.test.mjs
       - name: Actor dashboard and canonical beneficiary statement projections
         run: node --test increment-0228/*.test.mjs increment-0229/*.test.mjs
+      - name: Verify current 0233 offer anchor source and frozen review
+        run: |
+          P=review-0233-anchor-d904-portable
+          (cd "$P"; echo "3d999abb3e204dd75b60e5cc8cfb54effec1ac8d30a887ffcdbc645078b1b80d  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          for n in offer-box-preview.mjs offer-box-preview.test.mjs; do cmp "$P/source-overlay/scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0233/$n" "increment-0233/$n"; done
       - name: Return issuer, pickup coverage and offer preview mock boundaries
         run: node --test increment-0231/*.test.mjs increment-0232/*.test.mjs increment-0233/*.test.mjs
       - name: Saved-address, scoped Ops health and wishlist adapter tests

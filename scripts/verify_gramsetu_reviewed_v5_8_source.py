@@ -24,6 +24,12 @@ SINGLE={
  '.github/workflows/gramsetu-actor-runtime-closed-review.yml','.github/workflows/gramsetu-rich-shell-integration-qa.yml',
 }
 def included(n):
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-native-recovery-current-rebind-portable/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-native-recovery-busy-tls-495a-portable/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-pickup-recovery-busy-495a-portable/'):return True
+ if any(n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/'+p+'/') for p in ('review-batch-current-v3-b9c11cf-portable','review-batch-current-v3-rebind-portable')):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-batch-per-scope-fee-495a-portable/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-0233-anchor-d904-portable/') or n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0233/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-current-bind-race-d904-portable/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-home-reverse-availability-39decd-v2-portable/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-q98-q101-reverse-cost-fb52-portable/') or n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-q98-q101-reverse-cost-prior-portable/'):return True

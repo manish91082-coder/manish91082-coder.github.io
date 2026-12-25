@@ -21,6 +21,9 @@ function optionOK(v){
 }
 function resultOK(v,scope){
  if(!exact(v,['testOnly','base','offers','selected','checkoutAllowed'])||v.testOnly!==true||v.checkoutAllowed!==false||!(v.base===null||componentOK(v.base))||!Array.isArray(v.offers)||v.offers.length>6||!v.offers.every(optionOK)||new Set(v.offers.map(x=>x.handle)).size!==v.offers.length||v.offers.filter(x=>x.kind==='OFFER').length>3||v.offers.filter(x=>x.kind==='BOX').length>3||v.base===null&&v.offers.length!==0)return false;
+ // Canonical 0233 SQL emits the same public_quote(q) for the base and every
+ // campaign. Reject a misbound quote even when its own discount arithmetic is valid.
+ if(v.offers.some(x=>x.kind==='OFFER'&&JSON.stringify(canon(x.components[0]))!==JSON.stringify(canon(v.base))))return false;
  return scope.action==='LIST'?v.selected===null:optionOK(v.selected)&&v.selected.handle===scope.handle&&v.selected.quoteHash===scope.quoteHash&&v.offers.some(x=>JSON.stringify(canon(x))===JSON.stringify(canon(v.selected)));
 }
 export function createOfferPreviewReader({enabled=false,pin,reviewPin,proofKey,connect,clock=Date.now}={}){

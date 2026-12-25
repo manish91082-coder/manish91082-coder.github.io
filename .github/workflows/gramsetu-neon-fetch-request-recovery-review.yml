@@ -7,6 +7,9 @@ on:
     paths:
       - '.github/workflows/gramsetu-neon-fetch-request-recovery-review.yml'
       - 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-neon-fetch-v53-9e09-request-recovery/**'
+      - 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-native-recovery-*-portable/**'
+      - 'gramsetu/marketplace/**'
+      - 'scripts/reviewed-gramsetu-v5-8-source.inventory'
   workflow_dispatch:
 permissions:
   contents: read
@@ -53,3 +56,46 @@ jobs:
           cp "$P"/fixture-overlay/* review-neon-fetch-v53-recovery/
           GS_SOURCE_ROOT="$Q/source" GS_FETCH_NATIVE_DRIVER="$P/recovery-driver.mjs" node review-neon-fetch-v53-recovery/verify.mjs
           node review-neon-fetch-v53-recovery/verify-rollback.mjs
+
+
+  current-native-request-and-payment-recovery:
+    name: Exact current browser/native lost acknowledgement recovery (local TLS, simulated provider)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify exact current source and replay isolated loopback TLS native proof
+        env:
+          EXPECTED_TRIGGER: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_TRIGGER"
+          python3 scripts/verify_gramsetu_reviewed_v5_8_source.py --sha "$EXPECTED_TRIGGER"
+          A="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review"
+          P="$A/review-native-recovery-busy-tls-495a-portable"
+          R="$A/review-native-recovery-current-rebind-portable"
+          (cd "$P"; echo "8f37e5974d8029b404767c4199178fc66411282017c78c77fac6b61504938ed9  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$R"; echo "34067ab261c0c459310e75c832327893c268572901ffa191d82ed91d35497dda  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          Q=$(mktemp -d)
+          trap 'rm -rf "$Q"' EXIT
+          mkdir -p "$Q/tmp" "$Q/tls"
+          chmod 700 "$Q/tls"
+          python3 scripts/package_gramsetu_rich_city_closed_v5_8.py --repo . --sha "$EXPECTED_TRIGGER" --out "$Q/review.zip"
+          python3 "$R/rebind-current.py" --package "$P" --repo . --sha "$EXPECTED_TRIGGER" --archive "$Q/review.zip" --expected-buyer-sha256 59b76629c2115275274787767efdd859e3a6287d73826f652961ff0319432e3a --out "$Q/rebound"
+          (cd "$Q/rebound/source/gramsetu/marketplace/e2e"; PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund; npx playwright install --with-deps chromium)
+          cd "$Q/rebound/source/scripts/gramsetu-commercial-payment/actor-runtime-review"
+          npm ci --ignore-scripts --no-audit --no-fund
+          openssl req -x509 -newkey rsa:2048 -nodes -sha256 -days 1 -subj '/CN=gs-native-review.invalid' -addext 'subjectAltName=DNS:gs-native-review.invalid' -keyout "$Q/tls/key.pem" -out "$Q/tls/cert.pem" >/dev/null 2>&1
+          chmod 600 "$Q/tls/key.pem"
+          openssl x509 -in "$Q/tls/cert.pem" -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl base64 -A > "$Q/tls/spki.txt"
+          REVIEW="$PWD/review-current-joined-recovery-${EXPECTED_TRIGGER:0:7}"
+          unset GS_RECOVERY_FIX_BUYER_OVERLAY
+          cd "$REVIEW"
+          TMPDIR="$Q/tmp" GS_SOURCE_ROOT="$Q/rebound/source" GS_CLOSED_ROOT="$Q/rebound/closed/gramsetu/marketplace" GS_RICH_NATIVE_DRIVER="$REVIEW/rich-native-driver.mjs" GS_LOCAL_TLS_KEY="$Q/tls/key.pem" GS_LOCAL_TLS_CERT="$Q/tls/cert.pem" GS_LOCAL_TLS_SPKI="$Q/tls/spki.txt" node verify.mjs
