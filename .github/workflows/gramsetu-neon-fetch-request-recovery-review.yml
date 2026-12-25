@@ -88,7 +88,7 @@ jobs:
           mkdir -p "$Q/tmp" "$Q/tls"
           chmod 700 "$Q/tls"
           python3 scripts/package_gramsetu_rich_city_closed_v5_8.py --repo . --sha "$EXPECTED_TRIGGER" --out "$Q/review.zip"
-          python3 "$R/rebind-current.py" --package "$P" --repo . --sha "$EXPECTED_TRIGGER" --archive "$Q/review.zip" --expected-buyer-sha256 59b76629c2115275274787767efdd859e3a6287d73826f652961ff0319432e3a --out "$Q/rebound"
+          python3 "$R/rebind-current.py" --package "$P" --repo . --sha "$EXPECTED_TRIGGER" --archive "$Q/review.zip" --expected-buyer-sha256 975659ee209c215b860d27641338563c545f25f7883bc1e3e3f7786f196dbeb2 --out "$Q/rebound"
           (cd "$Q/rebound/source/gramsetu/marketplace/e2e"; PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund; npx playwright install --with-deps chromium)
           cd "$Q/rebound/source/scripts/gramsetu-commercial-payment/actor-runtime-review"
           npm ci --ignore-scripts --no-audit --no-fund

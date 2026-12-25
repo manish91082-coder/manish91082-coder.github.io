@@ -3,7 +3,7 @@
   "files": {
     ".github/workflows/gramsetu-actor-runtime-closed-review.yml": {
       "mode": "100644",
-      "sha256": "6ede1b59d367a9e5c98ea7d8814bee9832bd0566ee8f4a7d3ee741984edc5a90"
+      "sha256": "a41385ab64b73cf9bff5fae3684ead6280f422cf5054ef62db9800d75057d09f"
     },
     ".github/workflows/gramsetu-batch-signed-v5-review.yml": {
       "mode": "100644",
@@ -31,7 +31,7 @@
     },
     ".github/workflows/gramsetu-neon-fetch-request-recovery-review.yml": {
       "mode": "100644",
-      "sha256": "98bfd2fe94c9e1f00c499fa8e3197c9e797c5626e09f0c6059345fe741a7c6ce"
+      "sha256": "bc813920164440bd03021095bcd14d1955e89b410aad2fa8139314a5fcb14649"
     },
     ".github/workflows/gramsetu-reverse-cost-scope-review.yml": {
       "mode": "100644",
@@ -39,7 +39,7 @@
     },
     ".github/workflows/gramsetu-rich-shell-integration-qa.yml": {
       "mode": "100644",
-      "sha256": "cba7c347d43b0a4873c6107e372216dfedc68f919d307264af966995cbdfa654"
+      "sha256": "18cac5be772e3e87982ed7d4d5d5e81ea0d46c7082b124cd411da412785f5195"
     },
     "gramsetu/marketplace/BACKEND-PARALLEL-IMPLEMENTATION-PLAN-v1.0.md": {
       "mode": "100644",
@@ -223,7 +223,7 @@
     },
     "gramsetu/marketplace/city-commercial-buyer.js": {
       "mode": "100644",
-      "sha256": "59b76629c2115275274787767efdd859e3a6287d73826f652961ff0319432e3a"
+      "sha256": "975659ee209c215b860d27641338563c545f25f7883bc1e3e3f7786f196dbeb2"
     },
     "gramsetu/marketplace/city-commercial-catalogue-import.js": {
       "mode": "100644",
@@ -1311,7 +1311,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-buyer-offline-restore.cjs": {
       "mode": "100644",
-      "sha256": "dc22f1afff7f836ed9b289bd8c68d922e8878fa2ba45068543f01d96fc1995dd"
+      "sha256": "31efbf510d38c58aef35404e0a4107a1761efc22da57c7624b63540e9f6abe5c"
     },
     "gramsetu/marketplace/e2e/city-commercial-buyer-pack-validation.test.mjs": {
       "mode": "100644",
@@ -1424,6 +1424,10 @@
     "gramsetu/marketplace/e2e/city-commercial-public-disclosure.spec.cjs": {
       "mode": "100644",
       "sha256": "fb6faa95f532dd87aeb8b8821c8cf54cf5b1fe7950bbfa098acdd815e0bb5951"
+    },
+    "gramsetu/marketplace/e2e/city-commercial-quote-slot-busy.test.cjs": {
+      "mode": "100644",
+      "sha256": "867fa013011632e11602e69cf5625203b4cf04c75f43bb94179e37a11328b97f"
     },
     "gramsetu/marketplace/e2e/city-commercial-server-transport-restore.cjs": {
       "mode": "100644",
@@ -1773,6 +1777,10 @@
       "mode": "100644",
       "sha256": "3259e363b8f7b49ac3d2ce7ab4b25f12c64470c90b7a10d4b55e319821f2b260"
     },
+    "gramsetu/marketplace/e2e/rich-city-staff-next-work-restore.cjs": {
+      "mode": "100644",
+      "sha256": "126643334c9f438c1b3bb68e7aa32ed1f63d651c7eb3878f4cf744488b2f7ed8"
+    },
     "gramsetu/marketplace/e2e/rich-city-training-practice-v19-restore.cjs": {
       "mode": "100644",
       "sha256": "2b94d545a87a3b6fe350c5762c7a20ab73cdb8f06979115f0ba0d92110ef4ad4"
@@ -1819,7 +1827,7 @@
     },
     "gramsetu/marketplace/e2e/rich-pickup-recovery-busy.test.cjs": {
       "mode": "100644",
-      "sha256": "b303f4bd44cda55e4f0a412f6fb9a782387544293b0b94a5e48e1a2e2886c618"
+      "sha256": "d902ac4e7ffc2e83f445c0edbff9aab476e358eff469e59a05b90145103e6c62"
     },
     "gramsetu/marketplace/e2e/rich-pickup-request-recovery.test.cjs": {
       "mode": "100644",
@@ -4287,7 +4295,7 @@
     },
     "gramsetu/marketplace/rich-city-shell.js": {
       "mode": "100644",
-      "sha256": "273dd59222b5b7b0eeb16d6d2856240e10f518d07e44126ec3115e1844776604"
+      "sha256": "099202ddcc9b903bbba02da34223de3da02529bfe3552261db00fa275e8079c0"
     },
     "gramsetu/marketplace/rich-e08-cash-client.mjs": {
       "mode": "100644",
@@ -4351,7 +4359,7 @@
     },
     "gramsetu/marketplace/rich-role-summary.mjs": {
       "mode": "100644",
-      "sha256": "2a971347a32a6c0cd0208c39b6c10af7476123bc03753e6a963a565369f40c12"
+      "sha256": "f847cdc0d8f9b36bd5d6f03000cb8514cf169c3978204edea94504dfad7336f1"
     },
     "gramsetu/marketplace/rich-saved-addresses.mjs": {
       "mode": "100644",
@@ -5389,6 +5397,46 @@
       "mode": "100644",
       "sha256": "517ee2ed4ed5a50de8839139f4dc690aeced535205bdeeadb3d708c7e7b61077"
     },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-099202-portable/README.md": {
+      "mode": "100644",
+      "sha256": "d582dbc4e92d67ae386d05bd431c5e688ab3ce4217aea0696051affa7253e0cb"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-099202-portable/REVIEWED-PREVIOUS-DELTA.diff": {
+      "mode": "100644",
+      "sha256": "32c69e8fe8299e7be3e94d58a34adecf978ee561803d2a3db12fa1749ecb6444"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-099202-portable/REVIEWED-SHELL.diff": {
+      "mode": "100644",
+      "sha256": "3994bc7f7fc02a128414c8f25513178d8cbecaa6a71184f7f72aeb47d3f5155b"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-099202-portable/SHA256SUMS": {
+      "mode": "100644",
+      "sha256": "bad7bf1dbe76a5f14c93e9708b8d2a1857df700d5e9bd3acc61628e6f647e8db"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-099202-portable/SOURCE-PINS.sha256": {
+      "mode": "100644",
+      "sha256": "30272614fd48f563c703d43c168fc99f353293b88dcb6430767227dda416d403"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-099202-portable/browser.cjs": {
+      "mode": "100644",
+      "sha256": "20250c4d3431291bed7851bdf274b6ffe6106ea0460ed93b016b124fd5c8d8be"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-099202-portable/native_browser.py": {
+      "mode": "100644",
+      "sha256": "d394c0fb84617016331fa3b5098dbc8fcb3c6e462e12e1cedf729cc598914bd5"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-099202-portable/rebind-current.py": {
+      "mode": "100644",
+      "sha256": "c3be0365f8e94263ae740e5715e082305bc6a87315c46685dd1061c626781e62"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-099202-portable/runner.patch": {
+      "mode": "100644",
+      "sha256": "2ec47bd58f922aa9c71facfde1605fc5ee4c591518b88b925129b95f17973871"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-099202-portable/signed-fixture-current.patch": {
+      "mode": "100644",
+      "sha256": "ee99e7a334c45ef31c9f3b85d30fbc6878dc03f69d059d391024b282708b9904"
+    },
     "scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-273dd-portable/README.md": {
       "mode": "100644",
       "sha256": "3d0f6ebdfacc474696dbfc11480cb87d2b52a4d3315dd7830fb0969e37c8e491"
@@ -5897,6 +5945,38 @@
       "mode": "100644",
       "sha256": "4776f9a7ad7e93df47c91d2c0eb63eb2c9d531a0ccc615282eb6e9b20fad8ef0"
     },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-joined-e02-e09-c13-portable-v2/README.md": {
+      "mode": "100644",
+      "sha256": "6b463d9257c3a45a99e911c20f352c04926297e44679329172ee867bdaaa3050"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-joined-e02-e09-c13-portable-v2/SOURCE-SHA256SUMS": {
+      "mode": "100644",
+      "sha256": "abe9b08b0e8922c226e040ef3d12c13a13c7ec71cbe6eb26ded7071a52706d25"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-joined-e02-e09-c13-portable-v2/browser.cjs": {
+      "mode": "100644",
+      "sha256": "0f188fea7986e9f418c06a4dbd242e532cd57ba4cfebbff3da103076222d941d"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-joined-e02-e09-c13-portable-v2/catalogue_stage.py": {
+      "mode": "100644",
+      "sha256": "2eaccc4a643ed4517bfc932685b898b9742fbba980a9fd6b2fb8b22e8686270d"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-joined-e02-e09-c13-portable-v2/commerce_stage.py": {
+      "mode": "100644",
+      "sha256": "6d80c403274a589dd1cee0de392f2f6d3d24850854b6a78f7737fde271822b14"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-joined-e02-e09-c13-portable-v2/native_all.py": {
+      "mode": "100644",
+      "sha256": "1404069c19048c732a7451d4ba9b60efadb882d5f099ee5e58f72ad8c0da8429"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-joined-e02-e09-c13-portable-v2/runner.patch": {
+      "mode": "100644",
+      "sha256": "b99374c122a99d1af563b6778c3370b7b2cf7b557b36f00fb61293c9f421c3e9"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-joined-e02-e09-c13-portable-v2/transport_native.py": {
+      "mode": "100644",
+      "sha256": "70168da2e3022b313b52eb1fb381a77de98d7a75d278808397af5d61d73dacb4"
+    },
     "scripts/gramsetu-commercial-payment/actor-runtime-review/review-native-recovery-busy-tls-495a-portable/README.md": {
       "mode": "100644",
       "sha256": "826523210f9389dc6a68894ff4fc2b5f69bc02d5dc78ca1bea8f37426a883f27"
@@ -6281,6 +6361,34 @@
       "mode": "100644",
       "sha256": "b32caddb7dba86e05cef55dde14f66378b37a74ae11477ca27a83004cc9792d6"
     },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-quote-slot-busy-9e96-portable/README.md": {
+      "mode": "100644",
+      "sha256": "6094e8f9fa12ab0ea6a875bf767241a8ee16d2d08e5a5f4fe7800098f58b8709"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-quote-slot-busy-9e96-portable/SHA256SUMS": {
+      "mode": "100644",
+      "sha256": "fcb5bbc903adce334864ea740a598a4476b6cadc93703c577f606ab55d3dc921"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-quote-slot-busy-9e96-portable/city-commercial-buyer-offline-restore.cjs": {
+      "mode": "100644",
+      "sha256": "31efbf510d38c58aef35404e0a4107a1761efc22da57c7624b63540e9f6abe5c"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-quote-slot-busy-9e96-portable/city-commercial-buyer.js": {
+      "mode": "100644",
+      "sha256": "975659ee209c215b860d27641338563c545f25f7883bc1e3e3f7786f196dbeb2"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-quote-slot-busy-9e96-portable/city-commercial-quote-slot-busy.test.cjs": {
+      "mode": "100644",
+      "sha256": "867fa013011632e11602e69cf5625203b4cf04c75f43bb94179e37a11328b97f"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-quote-slot-busy-9e96-portable/offline-slot-refresh-test.patch": {
+      "mode": "100644",
+      "sha256": "d9fb47bc4499b23d300203117bb47b94dfe4611c3006a3e5fd32c3f0a64d5fb2"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-quote-slot-busy-9e96-portable/quote-busy.patch": {
+      "mode": "100644",
+      "sha256": "d82e75a2ba9fbddf7d0104c6690ea6f3f7447183d947f4b7020dbc3a1758c5c0"
+    },
     "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/SHA256SUMS-startup-review-v2": {
       "mode": "100644",
       "sha256": "4349779f11cc98f8e82ba1e634c37adc218216ee3b9abedd3c803a52e19e2132"
@@ -6288,6 +6396,10 @@
     "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/SHA256SUMS-startup-review-v3": {
       "mode": "100644",
       "sha256": "676a4fd5d186627604d092dc9b605fcb8e8c5c56c90d1eabbb288faff4ff36d1"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/SHA256SUMS-startup-review-v4": {
+      "mode": "100644",
+      "sha256": "14f5067a33d3368b9c06802dab382067a3787b18ac2b0d1e2d344f2a329ab7f1"
     },
     "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/browser-paid-driver-startup-review-v2.py": {
       "mode": "100644",
@@ -6297,9 +6409,17 @@
       "mode": "100644",
       "sha256": "908a0e8d6fc6afbb7d82eae5f87402884f81fd220d1b047c9da0431eeef9433b"
     },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/browser-paid-driver-startup-review-v4.py": {
+      "mode": "100644",
+      "sha256": "d9682d904604b5aa45336e8c4217f632d09d4eeedd65bf0261718cd7a2441eb3"
+    },
     "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/test-browser-paid-startup-review-v3.py": {
       "mode": "100644",
       "sha256": "3602ab1a02d4a787c5617ce984d87d82048ba03ed7d47c2f6bd56b87487a4d40"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/test-browser-paid-startup-review-v4.py": {
+      "mode": "100644",
+      "sha256": "228476be881a28123093ffedcaeb785c90830922400abfe9b9b30b2d6d034fe0"
     },
     "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-refund-local/SHA256SUMS-tunnel-review-v2": {
       "mode": "100644",
@@ -6707,7 +6827,7 @@
     },
     "scripts/verify_gramsetu_reviewed_v5_8_source.py": {
       "mode": "100644",
-      "sha256": "8feb07e4f92f54319be29e93ebc89a36238be248c35725bb9929eefb2c1595a4"
+      "sha256": "d0af96f2b0171714575bdbbd6336280c0cd20856104495bd83b39e4a34450c61"
     },
     "scripts/verify_gramsetu_reviewed_v5_source.py": {
       "mode": "100644",

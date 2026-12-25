@@ -140,6 +140,7 @@ jobs:
           node gramsetu/marketplace/e2e/rich-city-search-scope-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-customer-nav-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-producer-next-work-restore.cjs
+          node gramsetu/marketplace/e2e/rich-city-staff-next-work-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-checkout-capability-restore.cjs
           node --test gramsetu/marketplace/e2e/collection-comparable-price.test.mjs gramsetu/marketplace/e2e/city-commercial-buyer-pack-validation.test.mjs
           node gramsetu/marketplace/e2e/rich-city-guest-price-q34-restore.cjs
@@ -460,6 +461,8 @@ jobs:
           node --test gramsetu/marketplace/e2e/city-commercial-support-voice.test.mjs
           joined_e02_e04="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-joined-e02-e04-6fb-portable"
           (cd "$joined_e02_e04"; echo "acf9d231aced6ea96d29a86a91548cb24ddedc5abbb4a6dddeebcc808925a494  SOURCE-SHA256SUMS" | sha256sum -c -; sha256sum -c SOURCE-SHA256SUMS)
+          joined_e02_e09="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-joined-e02-e09-c13-portable-v2"
+          (cd "$joined_e02_e09"; echo "abe9b08b0e8922c226e040ef3d12c13a13c7ec71cbe6eb26ded7071a52706d25  SOURCE-SHA256SUMS" | sha256sum -c -; sha256sum -c SOURCE-SHA256SUMS)
           native_auth="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-native-session-42fe-portable"
           (cd "$native_auth"; echo "74e089c88492c1fcb16a0c14e3579e6d7970ea372275de90135cf67b69e6e51a  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS; python3 build-auth-archive.py; echo "142078b7d66c12805577a894f5b43d4588b76965687835f961c55341835d9e8f  native-auth-only-42fe.zip" | sha256sum -c -; node --test tests/native-test-session-entry.test.mjs; rm native-auth-only-42fe.zip)
           provider_boundary="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-bounded-provider-94e-portable"
@@ -471,8 +474,17 @@ jobs:
           (cd "$support_photo"; GRAMSETU_PLAYWRIGHT_PATH="$GITHUB_WORKSPACE/gramsetu/marketplace/e2e/node_modules/playwright" node browser-review.mjs)
           busy_review="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-pickup-recovery-busy-495a-portable"
           (cd "$busy_review"; echo "6ba95815c56d4df5913c9a3ede9de0165fe85bc83f5153d64f123895673145bc  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
-          cmp "$busy_review/city-commercial-buyer.js" gramsetu/marketplace/city-commercial-buyer.js
-          cmp "$busy_review/rich-pickup-recovery-busy.test.cjs" gramsetu/marketplace/e2e/rich-pickup-recovery-busy.test.cjs
+          buyer_base=6fb96c959eec04e383549c2bc5b451204e1801d8
+          git cat-file -e "$buyer_base^{commit}" || git fetch --no-tags --depth=1 origin "$buyer_base"
+          git show "$buyer_base:gramsetu/marketplace/city-commercial-buyer.js" | cmp "$busy_review/city-commercial-buyer.js" -
+          printf '%s  %s\n' 975659ee209c215b860d27641338563c545f25f7883bc1e3e3f7786f196dbeb2 gramsetu/marketplace/city-commercial-buyer.js | sha256sum -c -
+          git show "$buyer_base:gramsetu/marketplace/e2e/rich-pickup-recovery-busy.test.cjs" | cmp "$busy_review/rich-pickup-recovery-busy.test.cjs" -
+          printf '%s  %s\n' d902ac4e7ffc2e83f445c0edbff9aab476e358eff469e59a05b90145103e6c62 gramsetu/marketplace/e2e/rich-pickup-recovery-busy.test.cjs | sha256sum -c -
+          quote_review="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-quote-slot-busy-9e96-portable"
+          (cd "$quote_review"; echo "fcb5bbc903adce334864ea740a598a4476b6cadc93703c577f606ab55d3dc921  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          cmp "$quote_review/city-commercial-buyer.js" gramsetu/marketplace/city-commercial-buyer.js
+          cmp "$quote_review/city-commercial-buyer-offline-restore.cjs" gramsetu/marketplace/e2e/city-commercial-buyer-offline-restore.cjs
+          cmp "$quote_review/city-commercial-quote-slot-busy.test.cjs" gramsetu/marketplace/e2e/city-commercial-quote-slot-busy.test.cjs
           (cd gramsetu/marketplace/e2e; GS_EXPECTED_SOURCE_SHA="$EXPECTED_SHA" node rich-pickup-recovery-busy.test.cjs)
           fee_review="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-batch-per-scope-fee-495a-portable"
           (cd "$fee_review"; echo "2493886def9efa6bc0bc75672812476b4417a6a98464b38c36f65cddb3988766  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
@@ -486,7 +498,7 @@ jobs:
           git cat-file -e "$search_base^{commit}" || git fetch --no-tags --depth=1 origin "$search_base"
           git show "$search_base:gramsetu/marketplace/rich-city-shell.js" | cmp "$binding_review/rich-city-shell.fixed-v4.js" -
           printf '%s  %s\n' 5ec71d572683c5acc1750a3a0a075d2625b5e55baeafb0c875c2113ec696742f "$binding_review/rich-city-shell.fixed-v4.js" | sha256sum -c -
-          printf '%s  %s\n' 273dd59222b5b7b0eeb16d6d2856240e10f518d07e44126ec3115e1844776604 gramsetu/marketplace/rich-city-shell.js | sha256sum -c -
+          printf '%s  %s\n' 099202ddcc9b903bbba02da34223de3da02529bfe3552261db00fa275e8079c0 gramsetu/marketplace/rich-city-shell.js | sha256sum -c -
           printf '%s  %s\n' e3e99e1f1004d5482cff85141423f9f90266076149248bedda603ba086632457 gramsetu/marketplace/app.js | sha256sum -c -
           (cd "$binding_review"; node --experimental-vm-modules harness-v4.mjs; node --experimental-vm-modules harness-real-binder-v4.mjs; node --experimental-vm-modules harness-supplement.mjs)
           GS_REVIEW_REPO="$PWD" GS_REVIEW_SOURCE_SHA="$EXPECTED_SHA" PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_gramsetu_rich_city_closed_v5_8.py
@@ -498,7 +510,7 @@ jobs:
           export GS_EXPECTED_SOURCE_SHA="$EXPECTED_SHA"
           node gramsetu/marketplace/e2e/rich-city-closed-archive.cjs
           node gramsetu/marketplace/e2e/rich-city-closed-v5-8-routes.cjs
-          (cd gramsetu/marketplace/e2e; node rich-current-batch-signed-test.mjs; node rich-current-distributor-overview.cjs; node rich-current-seller-source-next.cjs; node rich-current-batch-aftercare-review.mjs; node rich-current-full-return-review.mjs; node rich-pickup-request-recovery.test.cjs; node rich-pickup-payment-recovery.test.cjs; node city-commercial-buyer-restore.cjs; node city-commercial-buyer-offline-restore.cjs; node city-commercial-cancellation-restore.cjs; node --test city-commercial-buyer-pack-validation.test.mjs)
+          (cd gramsetu/marketplace/e2e; node rich-current-batch-signed-test.mjs; node rich-current-distributor-overview.cjs; node rich-current-seller-source-next.cjs; node rich-current-batch-aftercare-review.mjs; node rich-current-full-return-review.mjs; node rich-pickup-request-recovery.test.cjs; node rich-pickup-payment-recovery.test.cjs; node city-commercial-buyer-restore.cjs; node city-commercial-buyer-offline-restore.cjs; node city-commercial-quote-slot-busy.test.cjs; node city-commercial-cancellation-restore.cjs; node --test city-commercial-buyer-pack-validation.test.mjs)
           python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m["source_sha"]==sys.argv[2] and m["production_ready"] is False and m["deployable"] is False and m["server_runtime_included"] is False' "$GS_CLOSED_ARCHIVE_ROOT/review-manifest.json" "$EXPECTED_SHA"
 
 

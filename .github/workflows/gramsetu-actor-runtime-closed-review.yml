@@ -503,15 +503,17 @@ jobs:
           python3 scripts/verify_gramsetu_reviewed_v5_8_source.py --sha "$EXPECTED_SHA"
           historical="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-ad4e-portable"
           (cd "$historical"; echo "e583c8b67e171941284ae56b202077bf70f1f5b559012303eb64e8584bc4460c  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
-          P="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-273dd-portable"
-          (cd "$P"; echo "49813a8cdca5e15936fd65bf5b2126d18b7f9b4c503dc01231865513e623c7c2  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          previous="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-273dd-portable"
+          (cd "$previous"; echo "49813a8cdca5e15936fd65bf5b2126d18b7f9b4c503dc01231865513e623c7c2  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          P="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-099202-portable"
+          (cd "$P"; echo "bad7bf1dbe76a5f14c93e9708b8d2a1857df700d5e9bd3acc61628e6f647e8db  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
           Q=$(mktemp -d)
           trap 'rm -rf "$Q"' EXIT
           mkdir -p "$Q/source" "$Q/extract" "$Q/tmp"
           git archive "$EXPECTED_SHA" gramsetu/marketplace scripts/gramsetu-commercial-payment | tar -x -C "$Q/source"
           python3 scripts/package_gramsetu_rich_city_closed_v5_8.py --repo . --sha "$EXPECTED_SHA" --out "$Q/review.zip"
           python3 -m zipfile -e "$Q/review.zip" "$Q/extract"
-          python3 "$P/rebind-current.py" --proven-package "$P" --proven-sha 49813a8cdca5e15936fd65bf5b2126d18b7f9b4c503dc01231865513e623c7c2 --source-root "$Q/source" --source-sha "$EXPECTED_SHA" --archive "$Q/review.zip" --archive-sha "$(sha256sum "$Q/review.zip" | cut -d' ' -f1)" --manifest-sha "$(sha256sum "$Q/extract/gramsetu/marketplace/review-manifest.json" | cut -d' ' -f1)" --out "$Q/rebound"
+          python3 "$P/rebind-current.py" --proven-package "$P" --proven-sha bad7bf1dbe76a5f14c93e9708b8d2a1857df700d5e9bd3acc61628e6f647e8db --source-root "$Q/source" --source-sha "$EXPECTED_SHA" --archive "$Q/review.zip" --archive-sha "$(sha256sum "$Q/review.zip" | cut -d' ' -f1)" --manifest-sha "$(sha256sum "$Q/extract/gramsetu/marketplace/review-manifest.json" | cut -d' ' -f1)" --out "$Q/rebound"
           ln -s "$GITHUB_WORKSPACE/gramsetu/marketplace/e2e/node_modules" "$Q/source/gramsetu/marketplace/e2e/node_modules"
           A="$Q/source/scripts/gramsetu-commercial-payment/actor-runtime-review"
           ln -s "$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review/node_modules" "$A/node_modules"
@@ -826,11 +828,11 @@ jobs:
           base="$GS_SOURCE_ROOT/scripts/gramsetu-commercial-payment/actor-runtime-review"
           export GS_TEXT_REVIEW_ROOT="$base/review-rich-dispatcher-paid-local/host-binder"
           export GS_CURRENT_HOST_SCRIPT="$base/review-rich-dispatcher-paid-local/browser-paid-host.mjs"
-          export GS_CURRENT_BROWSER_DRIVER="$base/review-rich-dispatcher-paid-local/browser-paid-driver-startup-review-v3.py"
+          export GS_CURRENT_BROWSER_DRIVER="$base/review-rich-dispatcher-paid-local/browser-paid-driver-startup-review-v4.py"
           export GS_CORE_REVIEW_ROOT="$base/review-0256-hardened"
           export GS_PICKUP_REVIEW_ROOT="$base/review-0257-v8"
           export GS_AFTERCARE_REVIEW_ROOT="$base/review-fulfilment-aftercare-http"
-          (cd review-rich-dispatcher-paid-local && sha256sum -c SHA256SUMS && sha256sum -c SHA256SUMS-startup-review && sha256sum -c SHA256SUMS-startup-review-v2 && echo "676a4fd5d186627604d092dc9b605fcb8e8c5c56c90d1eabbb288faff4ff36d1  SHA256SUMS-startup-review-v3" | sha256sum -c - && sha256sum -c SHA256SUMS-startup-review-v3 && PYTHONDONTWRITEBYTECODE=1 python3 test-browser-paid-startup-review-v3.py && node --test test.mjs)
+          (cd review-rich-dispatcher-paid-local && sha256sum -c SHA256SUMS && sha256sum -c SHA256SUMS-startup-review && sha256sum -c SHA256SUMS-startup-review-v2 && echo "676a4fd5d186627604d092dc9b605fcb8e8c5c56c90d1eabbb288faff4ff36d1  SHA256SUMS-startup-review-v3" | sha256sum -c - && sha256sum -c SHA256SUMS-startup-review-v3 && echo "14f5067a33d3368b9c06802dab382067a3787b18ac2b0d1e2d344f2a329ab7f1  SHA256SUMS-startup-review-v4" | sha256sum -c - && sha256sum -c SHA256SUMS-startup-review-v4 && PYTHONDONTWRITEBYTECODE=1 python3 test-browser-paid-startup-review-v4.py && node --test test.mjs)
           (cd review-current-native-fulfilment-7d4 && sha256sum -c SHA256SUMS && sha256sum -c SOURCE-PINS.txt)
           node review-current-native-fulfilment-7d4/verify.mjs
       - name: Remove owned historical review worktree
