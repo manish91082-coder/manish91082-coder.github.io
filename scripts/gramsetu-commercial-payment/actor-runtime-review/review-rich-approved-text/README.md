@@ -79,3 +79,15 @@ these fixture bytes as commercial terms or certificate templates.
 No root canonical files, host configuration, production data, keys, live
 provider, or release flags were changed. No logs/private paths belong in
 a durable source commit.
+
+## Exact 2f CI test-runner correction
+GitHub job 159943049739 (Node22) passed the first four approved-text
+assertions, then cancelled the noncooperative timeout test because
+AbortSignal.timeout's unreferenced timer was the only remaining event-loop
+handle. The next assertion was also cancelled by the runner; do not count
+either as a CI pass. A real in-flight HTTP socket holds the loop. This
+test-only change holds a referenced timer while asserting the original
+timeout, signal abort, concurrent denial and late release behavior, then
+clears it in finally. Production handler, actual timeout duration, scope,
+headers and permissions remain byte-identical. The exact six local
+assertions passed on installed Node24; Node22 CI revalidation pending.

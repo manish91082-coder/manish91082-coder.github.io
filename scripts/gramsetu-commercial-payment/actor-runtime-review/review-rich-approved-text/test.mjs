@@ -54,7 +54,13 @@ test('fresh actor session generation, role, expiry, revocation and current polic
 });
 test('snapshot immutable bytes; noncooperative timeout holds concurrency; local rate bound and no raw identifiers on denial',async()=>{
  const b=new Map([...bytesBySha].map(([k,v])=>[k,Buffer.from(v)]));const h=create({bytesBySha:b});b.get(grants[0].sha256).fill(0);assert.equal(await (await h(req())).text(),inputs[0][3]);
- let release,signal;const slow=create({deadlineMs:30,authenticate:(_,o)=>{signal=o.signal;return new Promise(r=>release=r)}});const p=slow(req());await new Promise(r=>setTimeout(r,5));await deny(slow);await deny(async()=>p);assert(signal.aborted);await deny(slow);release(identity);await new Promise(r=>setTimeout(r,5));
+ let release,signal;const slow=create({deadlineMs:30,authenticate:(_,o)=>{signal=o.signal;return new Promise(r=>release=r)}});const p=slow(req());
+ // AbortSignal.timeout uses an unref'ed timer. A real HTTP request keeps the
+ // server event loop alive; hold a referenced test-only handle so Node22's
+ // runner cannot cancel this noncooperative timeout assertion as pending.
+ const testKeepAlive=setTimeout(()=>{},1000);
+ try{await new Promise(r=>setTimeout(r,5));await deny(slow);await deny(async()=>p);assert(signal.aborted);await deny(slow);release(identity);await new Promise(r=>setTimeout(r,5));}
+ finally{clearTimeout(testKeepAlive);}
  const limited=create();for(let n=0;n<24;n++)assert.equal((await limited(req())).status,200);await deny(limited);
 });
 

@@ -86,6 +86,8 @@ jobs:
           export GS_TEXT_REVIEW_ROOT="$GS_SOURCE_ROOT/scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-text-deployment-7d4"
           (cd review-rich-text-deployment-7d4 && sha256sum -c SHA256SUMS && ./run-review.sh)
           (cd review-rich-dispatcher-7d4 && sha256sum -c SHA256SUMS && node --test test.mjs)
+      - name: Direct local TLS ingress body, host, cookie and bounds review
+        run: (cd review-rich-node-ingress && sha256sum -c SHA256SUMS && node --test test.mjs)
       - name: Offline synthetic artifact reproduction and explicit suggestion boundary
         run: python3 increment-0244/test_train.py && python3 increment-0244/train_synthetic.py --verify
   native-base:
@@ -429,6 +431,9 @@ jobs:
           (cd review-aftercare-http && sha256sum -c SHA256SUMS && sha256sum -c SOURCE-PINS.txt)
           node --test review-aftercare-http/driver.test.mjs
           node review-aftercare-http/verify.mjs
+          (cd review-fulfilment-aftercare-http && sha256sum -c SHA256SUMS && sha256sum -c SOURCE-PINS.txt)
+          node --test review-fulfilment-aftercare-http/driver.test.mjs
+          node review-fulfilment-aftercare-http/verify.mjs
   native-browser-signed-collection:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -496,14 +501,88 @@ jobs:
         run: |
           (cd review-q48-center-cash-refund && sha256sum -c SHA256SUMS)
           node review-q48-center-cash-refund/verify.mjs
+  native-home-cod-intent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact triggering source
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exact locked disposable test dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Non-payable exact HOME COD intent and separate legacy evidence
+        run: |
+          export GS_REPO_ROOT="$(git rev-parse --show-toplevel)"
+          (cd review-home-cod-intent && sha256sum -c SHA256SUMS && ./run-review.sh)
+          (cd review-home-cod-lifecycle && sha256sum -c SHA256SUMS && ./run-review.sh)
+  native-browser-signed-order:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact triggering source
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exact locked disposable test dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install pinned browser test dependencies
+        working-directory: gramsetu/marketplace/e2e
+        run: |
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          python3 -m venv "$RUNNER_TEMP/gs-native-order-python"
+          "$RUNNER_TEMP/gs-native-order-python/bin/python" -m pip install --disable-pip-version-check 'playwright==1.62.0'
+      - name: Exact 7d4 historical source with signed loopback buyer and independent seller
+        run: |
+          export GS_SOURCE_ROOT="$(git rev-parse --show-toplevel)"
+          export GS_TEST_CHROMIUM="$(cd "$GS_SOURCE_ROOT/gramsetu/marketplace/e2e" && node -e 'console.log(require("playwright").chromium.executablePath())')"
+          test -x "$GS_TEST_CHROMIUM"
+          export PATH="$RUNNER_TEMP/gs-native-order-python/bin:$PATH"
+          PIN=7d4c54cdac6c33dd170757090ecf6e8be85d4a65
+          git cat-file -e "$PIN^{commit}" || git fetch --no-tags --depth=1 origin "$PIN"
+          scratch=$(mktemp -d)
+          trap 'rm -rf "$scratch"' EXIT
+          python3 "$GS_SOURCE_ROOT/scripts/package_gramsetu_rich_city_closed.py" --repo "$GS_SOURCE_ROOT" --sha "$PIN" --out "$scratch/review.zip"
+          python3 -m zipfile -e "$scratch/review.zip" "$scratch/extract"
+          export GS_CLOSED_ROOT="$scratch/extract/gramsetu/marketplace"
+          base="$GS_SOURCE_ROOT/scripts/gramsetu-commercial-payment/actor-runtime-review"
+          export GS_TEXT_REVIEW_ROOT="$base/review-rich-dispatcher-native-core/host-binder"
+          export GS_CURRENT_HOST_SCRIPT="$base/review-rich-dispatcher-native-core/browser-core-host.mjs"
+          export GS_CURRENT_BROWSER_DRIVER="$base/review-rich-dispatcher-native-core/browser-core-driver.py"
+          export GS_CORE_REVIEW_ROOT="$base/review-0256-hardened"
+          export GS_PICKUP_REVIEW_ROOT="$base/review-0257-v8"
+          (cd review-rich-dispatcher-native-core && sha256sum -c SHA256SUMS && node --test test.mjs)
+          (cd review-current-native-host-7d4 && sha256sum -c SHA256SUMS && sha256sum -c SOURCE-PINS.txt)
+          node review-current-native-host-7d4/verify.mjs
   closed-local-review:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     if: ${{ always() }}
-    needs: [contract-mocks, native-base, native-older, native-signed, native-latest, native-non-test, native-seller-decline, native-admission-boundaries, native-browser-offers, native-browser-city-chain, native-browser-e04, native-browser-partner-ops, native-signed-http-core, native-browser-signed-collection, native-q48-cash-refund]
+    needs: [contract-mocks, native-base, native-older, native-signed, native-latest, native-non-test, native-seller-decline, native-admission-boundaries, native-browser-offers, native-browser-city-chain, native-browser-e04, native-browser-partner-ops, native-signed-http-core, native-browser-signed-collection, native-q48-cash-refund, native-home-cod-intent, native-browser-signed-order]
     steps:
       - name: Require every independent review job to pass
         env:
           RESULTS: ${{ toJSON(needs) }}
         run: |
-          python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert len(r)==15 and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
+          python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert len(r)==17 and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
