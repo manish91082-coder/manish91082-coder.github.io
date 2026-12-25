@@ -52,11 +52,15 @@ def fixtures():
         subprocess.run(['patch','--batch','--fuzz=0','-p0','-i',str(D/'fixture.patch')],cwd=t,check=True,capture_output=True)
         home=adapt((t/names[0]).read_text())
         franchise=adapt((t/names[2]).read_text())
+        release=adapt((t/names[1]).read_text())
     actor=source('gramsetu_city_commercial_fixture.py')
     assert actor.count('with db.transaction(force_rollback=True):')==1
     actor=adapt(actor.replace('with db.transaction(force_rollback=True):','with db.transaction():'))
     settlement=adapt(source('increment-0213-0214/gramsetu_city_commercial_settlement_test.py'))
     ret=adapt(source('increment-0213-0214/gramsetu_city_commercial_home_return_refund_test.py'))
+    disclosure=adapt(source('increment-0213-0214/gramsetu_city_commercial_public_disclosure_test.py'))
+    health=adapt(source('increment-0213-0214/gramsetu_city_commercial_ops_health_test.py'))
+    receipt=adapt(source('increment-0213-0214/gramsetu_city_commercial_live_receipt_readback_test.py'))
     # Unchanged canonical setup through source/roles/site/stock/title/coverage, but
     # return after committed fixture setup, before later rollback-only scenarios.
     franchise=before(franchise,'        with db.transaction(force_rollback=True):\n            exercise_city_commercial_home_quote')
@@ -90,11 +94,18 @@ def fixtures():
     intent=intent.replace("repeat('1',64),clock_timestamp()+interval '5 minutes'","repeat('1',64),clock_timestamp()+interval '5 minutes 1 second'")
     intent+='''        return dict(orders=orders,contract=contract,buyer=buyer,cash=cash,amount=amount,tech=tech,ops=ops,packet=packet)
 '''
-    all_code={'gramsetu_city_commercial_fixture':actor,'gramsetu_city_commercial_settlement_test':settlement,'gramsetu_city_commercial_home_return_refund_test':ret,'cod_intent_prepared':intent,'gramsetu_city_commercial_home_checkout_test':home,'gramsetu_city_commercial_home_quote_test':quote,'franchise_prepared':franchise}
-    for name,code in all_code.items():compile(code,name,'exec')
+    all_code={'gramsetu_city_commercial_fixture':actor,'gramsetu_city_commercial_settlement_test':settlement,'gramsetu_city_commercial_home_return_refund_test':ret,'gramsetu_city_commercial_live_receipt_readback_test':receipt,'gramsetu_city_commercial_public_disclosure_test':disclosure,'gramsetu_city_commercial_home_release_test':release,'gramsetu_city_commercial_ops_health_test':health,'cod_intent_prepared':intent,'gramsetu_city_commercial_home_checkout_test':home,'gramsetu_city_commercial_home_quote_test':quote,'franchise_prepared':franchise}
+    # Detect any missing repository-local import, including deferred imports in
+    # nested fixture functions, during offline preflight. Do not bypass fixture
+    # operations or add a generic repository path to sys.path.
+    for name,code in all_code.items():
+        compile(code,name,'exec')
+        for node in ast.walk(ast.parse(code)):
+            if isinstance(node,ast.ImportFrom) and node.module and node.module.startswith(('gramsetu_','cod_','review_local_')):
+                assert node.module in all_code, (name,'unpinned local import',node.module)
     return all_code
 def prepare(owner,codes):
-    for n in ('gramsetu_city_commercial_fixture','gramsetu_city_commercial_settlement_test','gramsetu_city_commercial_home_return_refund_test','cod_intent_prepared'):
+    for n in ('gramsetu_city_commercial_fixture','gramsetu_city_commercial_settlement_test','gramsetu_city_commercial_live_receipt_readback_test','gramsetu_city_commercial_public_disclosure_test','gramsetu_city_commercial_home_release_test','gramsetu_city_commercial_ops_health_test','gramsetu_city_commercial_home_return_refund_test','cod_intent_prepared'):
         mod(codes[n],n)
     mod(codes['gramsetu_city_commercial_home_checkout_test'],'gramsetu_city_commercial_home_checkout_test',{'prepare_intent':sys.modules['cod_intent_prepared'].prepare_intent})
     mod(codes['gramsetu_city_commercial_home_quote_test'],'gramsetu_city_commercial_home_quote_test')

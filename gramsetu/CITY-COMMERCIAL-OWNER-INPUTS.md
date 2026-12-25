@@ -22,6 +22,17 @@
 
 Account login/credential provisioning, अगर जरूरी हो, provider के secure sign-in/secret setup में होगा। इस दस्तावेज़ में कोई credential, personal identifying data, payment detail, OTP या secret न लिखें। पहले से मंज़ूर synthetic-only test evidence commercial authorization नहीं बनता। पुराने TEST proof को नए source/host का PASS न मानें।
 
+### एक exact protected TEST host की secure commissioning (25 Dec QA)
+
+अब स्थानीय signed UI/DB purchase, complaint, physical return और simulated refund की पूरी journey independently passed है, लेकिन उससे hosted identity, वास्तविक merchant या public release प्रमाणित नहीं होते। न्यूनतम सुरक्षित handoff में एक बार में निम्न scope रखें:
+
+1. Existing isolated QA project का exact project/team/deployment/generated hostname और source SHA स्वतंत्र रूप से match करें। Vercel project-level **All Deployments** authentication, कोई deployment protection exception/shared alias/password bypass/Trusted Source allowance नहीं, fresh anonymous protection evidence, और platform protection के वास्तविक BEFORE/AFTER observations चाहिए। केवल `VERCEL_OIDC_TOKEN` workload identity है; वह viewer की login मंज़ूरी नहीं है। Dashboard पर जिन settings का read-only प्रमाण नहीं मिल सकता, उनकी अधिकृत owner एवं स्वतंत्र Tech/Ops समीक्षा करें। किसी bypass key या share token को पढ़ना/बनाना इस checklist का हिस्सा नहीं है।
+2. उसी isolated Neon TEST branch और exact approved route/actor profiles के लिए dedicated direct verify-full TLS + SCRAM channel-binding role connections, managed issuer/session/revocation, और private test credentials केवल अधिकृत secret manager के माध्यम से। Generic database-owner credentials, separate reviewer private signing keys, production data या tokens chat/repository में नहीं। Owner का Google login merchant या DB role authorization नहीं है।
+3. वास्तविक payment-provider TEST merchant identity, verified exact TEST keys/webhook credentials secret manager में, अलग provider-side order/capture and refund proof; स्थानीय `simulated` payment को provider sandbox PASS न मानें। कोई live money, live merchant activation या शुल्क/paid tier नहीं।
+4. Same-build synthetic users and roles, native access denials, actual signup/login/reload/recovery where supported, actual protected output, receipt/refund, backup/rollback and monitoring, measured real-device tests. इसके बाद ही अलग actual-business facts और commercial launch scope की पुष्टि।
+
+Provider observer facts: official [project read API](https://vercel.com/docs/rest-api/projects/find-a-project-by-id-or-name), [Vercel Authentication](https://vercel.com/docs/deployment-protection/methods-to-protect-deployments/vercel-authentication), and [deployment protection bypass](https://vercel.com/docs/deployment-protection/methods-to-bypass-deployment-protection), [workload OIDC](https://vercel.com/docs/oidc). Use exact sanitized field verification, not raw provider responses that might expose bypass material. Historical old QA deployment is not new source proof. The protected ingress review is offline/synthetic only; unclear post-dispatch result requires readback, never blind retry. No authenticated fetch or CLI action that creates/reuses bypass access.
+
 ## 1. कंपनी, जिम्मेदारी और संपर्क (owner + legal/finance review)
 
 | जरूरी तथ्य | भरना है |

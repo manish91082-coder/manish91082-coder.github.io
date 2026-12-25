@@ -1,0 +1,17 @@
+--- strict-pg-client.base.mjs
++++ strict-pg-client.mjs
+@@ -16,12 +16,12 @@
+  if(require('pg/package.json').version!==VERSION||Object.entries(PKG_PINS).some(([file,h])=>sha(readFileSync(base+file))!==h))throw Error('PG_REVIEW_PACKAGE_MISMATCH');
+  return VERSION;
+ }
+-const ROLE=Object.freeze(['gs_live_customer_rpc','gs_live_seller_rpc','gs_test_pickup_slot_read','gs_test_pickup_accept_read','gs_ops_aftercare_buyer_rpc','gs_ops_aftercare_seller_rpc','gs_ops_aftercare_counter_rpc','gs_refund_status_discovery']);
++const ROLE=Object.freeze(['gs_ops_applicant_rpc','gs_ops_verifier_rpc','gs_ops_activator_rpc']);
+ const hostRe=/^ep-[a-z0-9-]+\.(?:c-[0-9]+\.)?[a-z0-9-]+\.aws\.neon\.tech$/;
+ const dbRe=/^gramsetu_stock_test_[a-f0-9]{12}$/;
+ const knownFields=['host','port','database','user','password','ssl','enableChannelBinding','connectionTimeoutMillis','query_timeout','statement_timeout','lock_timeout','idle_in_transaction_session_timeout','options','application_name'];
+ const reject=()=>{throw Error('PG_REVIEW_CONFIG_CLOSED')};
+-const applicationFor=role=>role==='gs_live_customer_rpc'||role==='gs_live_seller_rpc'?'gramsetu-test-private-core-rpc':role==='gs_test_pickup_slot_read'||role==='gs_test_pickup_accept_read'?'gramsetu-test-pickup-read':role==='gs_refund_status_discovery'?'gramsetu-test-refund-discovery':'gramsetu-test-aftercare-grant';
++const applicationFor=role=>'gramsetu-test-enrollment-grant';
+ function envNamesAllowed(names){
+  // Never read env credential values; deny ambiguous libpq or CA/TLS overrides
+  // entirely in this isolated reviewed Node process. Explicit reviewed DSNs only.

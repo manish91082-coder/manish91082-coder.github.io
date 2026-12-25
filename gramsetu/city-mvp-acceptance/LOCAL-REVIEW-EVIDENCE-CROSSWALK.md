@@ -206,3 +206,131 @@ role isolation; no claim of real concurrent hosted PostgreSQL or provider.
 Failed earlier 380/904 fixture runs (required count, stale page, overlapping
 single test connection, actual Finance account login barrier) remain recorded
 in final source README, with no runtime/security or approval relaxation.
+
+### Protected host and exact PostgreSQL CI follow-up
+
+Draft 1a69ffa contains the full reviewed 904 local source evidence, no runtime
+source diff from the independently reviewed 904 pin. An independent root
+repeat of the final 904 test (all fifteen native roles plus original 100-stage
+continuation and rollback) exited 0; nine dispatcher units also passed.
+
+Current HOME PostgreSQL job 159971142242 passed socket-preflight, exact 179
+SQL migrations and canonical producer consent/publication/source intake.
+It failed before the race cases on a missing Python public-disclosure
+fixture import; the next correction explicitly registers exact pinned fixture
+modules and checks all deferred repository-local imports by AST. The role,
+SQL and race handling remain unchanged; no PG17 HOME race PASS claimed.
+
+Protected Vercel ingress packages `review-vercel-protected-ingress-08f`
+manifest bd73eae79ecec55956d0e482ecb866b79058841ab779d618fcd6792c03ed6829
+and `review-vercel-protected-ingress-904` manifest
+748b111adfdaff24e37144f9d53c8a62d26a91349257361dc55ccc5121996b45
+were independently verified, fresh offline tests five of five each passed.
+Actual Node request/response framing, bounded raw body/headers/cookies,
+workload signed identity and independent nonce-specific protection observation,
+re-check workload expiry after AFTER observation, closed paths and exact
+reviewed pg constructor prove local safety only. POST failures after dispatch
+produce sanitized outcome-unknown/readback required (no retries or private
+response). Exact 904 denies the local simulated payment callback, arbitrary
+Client and uncommissioned enrollment routes. No actual Vercel viewer identity,
+Neon password, provider protection attestation, real DB connection or payment
+was used. Actual isolated provider readback and owner secure commissioning
+remain separate. Same-host six-role native enrollment extension is work in
+progress, retaining prior independent 08f proof.
+
+Draft 1a69ffa mandatory **current 904 native DOM CI job 159971143206**
+completed successfully. This independently reproduces the current local
+signed browser/native case and rollback; it remains local synthetic evidence.
+Two distinct historical UI harness jobs remain failed and must be preserved:
+159971143176 reported an unhandled loopback proxy ECONNRESET followed by
+ERR_PROXY_CONNECTION_FAILED; 159971143504 passed historical handover/receipt
+native calls then encountered a browser assertion before support staging.
+These failures are not relabeled as PASS or as current 904 defects. Investigate
+and fix their exact fixture boundaries without altering authorization or
+old acceptance assertions. Separate the historical six-role enrollment
+mandatory job so a preceding support failure cannot suppress its execution.
+The HOME PG17 import correction remains a third separate still-open native CI
+failure; real PG17 contention is not established by local PGlite evidence.
+
+The two historical CI failures have separately reviewed, deterministic
+fixture-only corrections under `review-historical-ci-harness`, SHA256SUMS
+`6d946b842e6f18fdabfe044f53025801117004be9fc8d43f0df96a00b98fe784`.
+The original exact input files/manifests remain byte-identical; derived
+separate proxy and support-browser harness files are exact-hash pinned,
+written only in the owned temporary historical worktree. The corrected
+historical 7d4 signed-order and historical 08f support native/browser
+reruns both independently exited 0 through the original 100-stage
+continuations and exact rollback. Historical new CI is still required.
+The separate mandatory historical six-role enrollment CI runs regardless
+of support outcome. No native scope, business rule or current DOM source
+changed. The original failed historical CI evidence is retained.
+
+The exact 1a69ffa Actor Runtime aggregate is terminal: 20 of 22 mandatory
+constituent jobs passed, including the current 904 native DOM job and
+historical paid/refund, shared local transport, producer and guest offer
+reviews. The two historical failures specified above correctly failed the
+aggregate. The corrected historical local reruns are not a replacement for
+fresh exact GitHub CI. New separate mandatory enrollment and protected
+host-ingress offline coverage retain all prior required commands.
+
+### Same-host combined commerce + enrollment; protected TEST commissioning
+
+The independently reissued exact 904 native/browser fixture completed
+commerce and all six fresh applicant journeys in the same local reviewed
+HTTPS host/database/savepoint, through seller/stock, delivery, support,
+return and simulated original-method refund, then actual Buyer, Producer,
+Seller, Franchise, Distributor and Delivery registration/activation,
+independent Verifier/Ops actions, 18 owner-bound private documents and
+actual downloads, Delivery revocation and outsider denial. E02/E03/E11
+now have combined local evidence in addition to the earlier separate
+08f fixtures. All 18 distinct native role and full effective ACL audits,
+canonical commerce and enrollment/document invariants and exact rollback,
+plus the original 100-stage continuation, passed exit 0 independently.
+This is local synthetic managed authentication and simulated payment only;
+no actual account signup/email/OTP/KYC, hosted issuer or provider.
+
+Combined host manifest `5fbde0ba0d392110b8d05380867824a8751ce4cbe1aa8c137bb393c4cd9718fa`
+(`review-rich-dispatcher-enrollment-904`), independent original native
+manifest `5d8c8cf2b16011edf7c385e9d07861c4f65c842b57f7989994e4412a85f28347`
+(`review-current-native-enrollment-904`). The first root canonical-directory
+reproduction failed before the browser because the native fixture's import
+and two SOURCE-PINS referenced the historical detached directory name.
+The separately frozen `review-current-native-enrollment-904-portable`
+manifest `cc35c822d3b6f86b99fd0edf61132241fd00a7cf13e573e03176da6413a0f7d1`
+corrects exactly those three paths to the selected host package. Original
+source and manifest preserved; root exact pins and 18-role contract
+emission passed. The new mandatory CI uses the corrected package and
+exact 904 runtime diff gate; portable root full rerun is pending.
+
+Separately verified strict TEST three-role enrollment PG protocol package
+`review-enrollment-pg-904`, manifest
+`4335101f5b18f764be985c7dbdc8e97b0a941480c4b7a860b3cebfd123f5d82f`:
+exact APP13/VER6/OPS6 native ACL, independently signed actor/policy/terms/
+document scope, typed challenge/bind/one operation/confirm/commit,
+strict TLS/SCRAM-PLUS and current deadline/no blind retry, no generic
+Client/DSN access. Fresh offline actual cryptographic protocol 2/2 and
+combined dispatcher/enrollment units 12/12 passed independently. No real
+DB connect or hosted enrollment mounting from this package alone.
+
+Protected TEST payment commissioning `review-vercel-payment-904` manifest
+`24e612e5061782acf6101116cb23c09e247f62b9f14be6016743d2e57227dbac`
+independent local raw Node ingress→exact 904 dispatcher→canonical runtime,
+synthetic payment order/checkout/status, fixed signed distinct webhook-only
+host and raw HMAC/merchant/alias/duplicate checks, internal refund bound to
+signed internal paymentId/refundId/providerPaymentId/amount/currency and
+independent authoritative REFUNDED re-read before finalize. Mismatch
+cannot issue/repeat a provider POST or finalize; unknown post-commit
+outcome requires readback. Offline protocol groups 4/4 passed. Actual
+constructor remains deliberately closed until dedicated reviewed role
+transport, authorized merchant TEST, viewer and distinct webhook-only
+endpoint admission, secure credentials and actual provider test evidence.
+Workload authentication is not viewer identity. No shared alias/bypass,
+real provider POST or refund, live credential or deployment. No claim of
+commercial launch.
+
+Exact 1a69ffa remains terminal seven of nine workflow passes, with old
+Actor aggregate failure (20/22 required; two historical fixture failures
+corrected and rerun independently) and HOME PG17 fixture import failure
+(corrected source; real race proof pending). Current 904 full mandatory
+DOM CI 159971143206 passed. Fresh exact new CI is required for all
+corrected/new independent gates. Hosted-only browser jobs were skipped.
