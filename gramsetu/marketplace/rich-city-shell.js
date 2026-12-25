@@ -1,3 +1,4 @@
+import {mountSignedHomeCod} from './rich-home-cod-test.mjs';
 import {createSignedHomeStaffWrite} from './rich-home-staff-write-test.mjs';
 import {createSignedHomeBuyerWrite} from './rich-home-buyer-write-test.mjs';
 import {createHomeScopedPane,scopes as homeScopes,reviewHomeApproval} from './rich-home-scoped.mjs';
@@ -430,6 +431,13 @@ export async function createRichCityShell(){
   const token=serial;await mountOriginal(p,host);
   const view=current,scope=homeScopes[p],approval=reviewHomeApproval(RICH_CITY_BUILD,localBuild.RICH_CITY_HOME_READ_UI_BUILD,location.origin);
   const active=()=>token===serial&&p===lastPath&&host?.isConnected&&!document.hidden&&current===view&&privateAllowed()&&actorValid(view?.actor);
+  if(['/workspace/customer/orders','/workspace/seller/orders','/workspace/delivery/deliveries','/workspace/franchise/operations','/workspace/finance/settlements'].includes(p)&&localBuild.RICH_CITY_HOME_COD_TEST_UI_BUILD&&active()){
+   try{const section=node('section',null,{'data-rich-home-cod-test':'true','aria-label':'घर डिलीवरी का अलग नियंत्रित नकद परीक्षण'});host.append(section);
+    const m=await mountSignedHomeCod({panel:section,path:p,actor:view.actor,build:RICH_CITY_BUILD,approval:localBuild.RICH_CITY_HOME_COD_TEST_UI_BUILD,getSession:view.config.getSession,isCurrent:active});
+    if(active())homeMounts.push({dispose(){m.dispose();section.remove();}});else{m.dispose();section.remove();}
+   }catch{host.querySelector('[data-rich-home-cod-test=true]')?.remove();}
+   return;
+  }
   if(p==='/workspace/customer/orders'&&localBuild.RICH_CITY_HOME_BUYER_WRITE_UI_BUILD&&active()){
    try{
     const cap=await createSignedHomeBuyerWrite({build:RICH_CITY_BUILD,approval:localBuild.RICH_CITY_HOME_BUYER_WRITE_UI_BUILD,actor:view.actor,getSession:view.config.getSession,isCurrent:active});

@@ -86,3 +86,5 @@ export const RICH_CITY_HOME_BUYER_WRITE_UI_BUILD=null;
 
 // Independent TEST seller/courier HOME action scope, default closed.
 export const RICH_CITY_HOME_STAFF_WRITE_UI_BUILD=null;
+// Separate signed HOME COD synthetic review, default closed.
+export const RICH_CITY_HOME_COD_TEST_UI_BUILD=null;
