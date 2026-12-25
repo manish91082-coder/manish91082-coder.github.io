@@ -347,9 +347,11 @@ function matchesCatalogueQuery(p,q){
  return needle.split(' ').every(word=>hay.includes(word));
 }
 function browse(r){
- const id=r.path.split("/")[2]||"village-origin",baseMeta=DIV[id],meta=richCity&&id==="village-origin"&&baseMeta?{...baseMeta,name:"गाँव के उत्पादों की खोज · उत्पत्ति की पुष्टि बाकी"}:baseMeta;if(!meta)return notFound();
+ const id=r.path.split("/")[2]||"village-origin",baseMeta=Object.hasOwn(DIV,id)?DIV[id]:null,meta=richCity&&id==="village-origin"&&baseMeta?{...baseMeta,name:"गाँव के उत्पादों की खोज · उत्पत्ति की पुष्टि बाकी"}:baseMeta;if(!meta)return notFound();
  const cat=r.params.get("category")||"",dist=r.params.get("district")||"",q=r.params.get("q")||"";
- let list=records(id);if(cat)list=list.filter(p=>p.category_group===cat);if(dist)list=list.filter(p=>p.district===dist);
+ const invalidCategory=Boolean(cat&&(!Object.hasOwn(GROUP,cat)||GROUP[cat][2]!==id)),invalidDistrict=Boolean(dist&&!S.districts.includes(dist));
+ const invalidStatus=invalidCategory||invalidDistrict?`<p role="status" data-invalid-search-scope class="locality-coverage-note">${invalidCategory?"यह श्रेणी इस विभाग में उपलब्ध नहीं है। ":""}${invalidDistrict?(S.districts.length?"यह जिला निर्देशिका में नहीं मिला। ":"जिला सूची अभी उपलब्ध नहीं है। "):""}सही विकल्प चुनें या फ़िल्टर साफ़ करें; इस चयन के परिणाम नहीं दिखाए जाएँगे।</p>`:"";
+ let list=invalidCategory||invalidDistrict?[]:records(id);if(cat)list=list.filter(p=>p.category_group===cat);if(dist)list=list.filter(p=>p.district===dist);
  if(q)list=list.filter(p=>matchesCatalogueQuery(p,q));
  const cats=S.cats.filter(c=>c.id!=="women"&&GROUP[c.group||c.id]?.[2]===id);
  const discovery=localDiscoveryCatalogueParams(r.params);
@@ -361,7 +363,7 @@ function browse(r){
  ${offerHubEnabled()?nav("offers","परीक्षण ऑफ़र","secondary-button"):""}
  ${boxSuggestionsEnabled()?nav("box-suggestions","परीक्षण बॉक्स","secondary-button"):""}
  <div class="category-grid">${cats.map(tile).join("")}</div>
- <div class="product-toolbar"><div><p class="eyebrow ${meta.tone}">CATALOGUE DISCOVERY</p><h2>${cat?esc(GROUP[cat]?.[0]||cat):"उत्पाद और स्थानीय संदर्भ"}</h2><p>${fmt(list.length)} खोज-संदर्भ · लाइव ऑफर नहीं</p></div><div class="filter-tools"><form id="browse-search" class="search-field"><input class="field" name="q" value="${esc(q)}" placeholder="नाम, उत्पाद या जगह खोजें…"><button>⌕</button></form><select class="field filter-select" id="division-district" aria-label="जिला फ़िल्टर"><option value="">सभी जिले</option>${S.districts.map(d=>`<option value="${esc(d)}" ${dist===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div></div>
+ ${invalidStatus}<div class="product-toolbar"><div><p class="eyebrow ${meta.tone}">CATALOGUE DISCOVERY</p><h2>${cat?esc(GROUP[cat]?.[0]||cat):"उत्पाद और स्थानीय संदर्भ"}</h2><p>${fmt(list.length)} खोज-संदर्भ · लाइव ऑफर नहीं</p></div><div class="filter-tools"><form id="browse-search" class="search-field" role="search" aria-label="इस विभाग में उत्पाद खोजें"><input class="field" type="search" name="q" aria-label="इस विभाग में नाम, उत्पाद या जगह खोजें" value="${esc(q)}" placeholder="नाम, उत्पाद या जगह खोजें…"><button type="submit" aria-label="इस विभाग में खोजें">⌕</button></form><select class="field filter-select" id="division-district" aria-label="जिला फ़िल्टर">${invalidDistrict?'<option value="" disabled selected>सही जिला चुनें</option>':""}<option value="">सभी जिले</option>${S.districts.map(d=>`<option value="${esc(d)}" ${dist===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div></div>
  <div class="result-line"><span>${fmt(list.length)} उत्पाद-संदर्भ मिले</span><a href="#/browse/${id}">फ़िल्टर साफ़ करें</a></div><p class="locality-coverage-note">जिला फ़िल्टर केवल जिले के नाम से exact-match वाले रिकॉर्ड दिखाता है। क्लस्टर, क्षेत्रीय, बहु-स्थान और स्थान-पुष्टि लंबित रिकॉर्ड स्वतः किसी जिले में नहीं जोड़े जाते।</p>${catalogueResults(list,"browse/"+id,r.params)}
  ${notice("यह केवल catalogue reference है। इसे cart preview में रखा जा सकता है, लेकिन seller, exact sellable SKU, कीमत, stock, compliance और serviceability की पुष्टि के बिना वास्तविक checkout या payment नहीं होगा।")}</div>`;
 }
@@ -433,17 +435,23 @@ function product(id){
 }
 function searchPage(r){
  const q=(r.params.get("q")||"").trim(),division=r.params.get("division")||"",districtName=r.params.get("district")||"";
- let list=productRecords();
+ const divisionKnown=!division||Object.hasOwn(DIV,division);
+ const districtKnown=!districtName||S.districts.includes(districtName);
+ const invalidDivision=Boolean(division&&!divisionKnown),invalidDistrict=Boolean(districtName&&!districtKnown);
+ // Only known catalogue scope is eligible. Never interpret a malformed/stale
+ // URL as an all-district or all-division search. Do not render raw URL text.
+ let list=invalidDivision||invalidDistrict?[]:productRecords();
  if(q)list=list.filter(p=>matchesCatalogueQuery(p,q));
- if(division&&DIV[division])list=list.filter(p=>divFor(p)===division);
- if(districtName)list=list.filter(p=>p.district===districtName);
- const context=[q?`आपने खोजा: “${esc(q)}”`:"सभी उत्पाद-संदर्भ",division&&DIV[division]?DIV[division].short:"",districtName?districtName:""].filter(Boolean).join(" · ");
+ if(division&&divisionKnown)list=list.filter(p=>divFor(p)===division);
+ if(districtName&&districtKnown)list=list.filter(p=>p.district===districtName);
+ const context=[q?`आपने खोजा: “${esc(q)}”`:"सभी उत्पाद-संदर्भ",division&&divisionKnown?esc(DIV[division].short):"",districtName&&districtKnown?esc(districtName):""].filter(Boolean).join(" · ");
+ const invalidStatus=invalidDivision||invalidDistrict?`<p role="status" data-invalid-search-scope class="locality-coverage-note">${invalidDivision?"यह उत्पाद विभाग उपलब्ध नहीं है। ":""}${invalidDistrict?(S.districts.length?"यह जिला निर्देशिका में नहीं मिला। ":"जिला सूची अभी उपलब्ध नहीं है। "):""}सही विकल्प चुनकर फिर खोजें; इस चयन के परिणाम नहीं दिखाए जाएँगे।</p>`:"";
  return `<div class="page-shell">${header("खोज","आपकी खोज के नतीजे",context+" · service-only references इस product search में शामिल नहीं हैं.")}
- <form id="search-page-form" class="product-toolbar">
+ ${invalidStatus}<form id="search-page-form" class="product-toolbar" role="search" aria-label="कैटलॉग में उत्पाद खोजें">
   <input class="field" type="search" name="q" aria-label="उत्पाद या जगह खोजें" style="flex:1;min-width:220px" value="${esc(q)}" placeholder="उत्पाद, जिला या स्थानीय नाम">
   <div class="filter-tools">
-   <select class="field" name="division" aria-label="उत्पाद विभाग फ़िल्टर"><option value="">सभी विभाग</option>${Object.entries(DIV).map(([id,meta])=>`<option value="${id}" ${division===id?"selected":""}>${esc(meta.short)}</option>`).join("")}</select>
-   <select class="field" name="district" aria-label="जिला फ़िल्टर"><option value="">सभी जिले</option>${S.districts.map(d=>`<option value="${esc(d)}" ${districtName===d?"selected":""}>${esc(d)}</option>`).join("")}</select>
+   <select class="field" name="division" aria-label="उत्पाद विभाग फ़िल्टर">${invalidDivision?'<option value="" disabled selected>सही विभाग चुनें</option>':""}<option value="">सभी विभाग</option>${Object.entries(DIV).map(([id,meta])=>`<option value="${id}" ${division===id?"selected":""}>${esc(meta.short)}</option>`).join("")}</select>
+   <select class="field" name="district" aria-label="जिला फ़िल्टर">${invalidDistrict?'<option value="" disabled selected>सही जिला चुनें</option>':""}<option value="">सभी जिले</option>${S.districts.map(d=>`<option value="${esc(d)}" ${districtName===d?"selected":""}>${esc(d)}</option>`).join("")}</select>
   </div>
   <button class="primary-button">खोजें</button>
   <a class="secondary-button" href="#/search">फ़िल्टर साफ़ करें</a>
@@ -454,7 +462,7 @@ function searchPage(r){
 function districts(){
  const products=productRecords();
  return `<div class="page-shell">${header("MP DISTRICT DIRECTORY","अपना जिला चुनें","मध्य प्रदेश की 55 जिलों की निर्देशिका। नीचे की संख्या केवल catalogue में जिले के नाम से exact-match वाले रिकॉर्ड हैं, verified sellers नहीं.")}
- <input id="district-search" class="field" type="search" placeholder="जैसे उज्जैन, रतलाम, सागर…" style="max-width:420px">
+ <input id="district-search" class="field" type="search" aria-label="जिला का नाम खोजें" placeholder="जैसे उज्जैन, रतलाम, सागर…" style="max-width:420px">
  <p class="locality-coverage-note">यह exact-name directory view है। राज्य/क्लस्टर, क्षेत्रीय, बहु-स्थान और पुष्टि लंबित references को किसी एक जिले में नहीं बाँटा गया है। 0 का अर्थ यह नहीं कि उस जिले में उत्पादक या उत्पाद मौजूद नहीं हैं।</p>
  <div class="district-grid" id="all-districts" style="grid-template-columns:repeat(4,1fr);gap:12px">${S.districts.map(d=>`<a class="district-chip" href="#/district?name=${encodeURIComponent(d)}">${esc(d)}<small>${fmt(products.filter(p=>p.district===d).length)} रिकॉर्ड: जिला नाम का exact match · देखें →</small></a>`).join("")}</div>
  ${notice("जिला directory में किसी नाम का होना active seller, franchise, ODOP coverage, inventory या delivery availability का प्रमाण नहीं है।")}</div>`;
@@ -890,7 +898,7 @@ function init(){
  root.addEventListener("submit",e=>{
   const form=e.target.closest("[data-demo-form]");if(form){e.preventDefault();S.submissions++;const n=[...form.querySelectorAll("input,select,textarea")].filter(x=>x.value).length;const r=form.querySelector(".demo-result");r.hidden=false;r.innerHTML=`<b>✓ Demo preview तैयार।</b><br>${n} field भरे गए। कोई जानकारी server पर नहीं भेजी गई। असली आवेदन के लिए सुरक्षित login/API जुड़ना बाकी है।`;toast("Form demo पूरा हुआ।");return}
   if(e.target.id==="browse-search"){e.preventDefault();const params=new URLSearchParams(route().params);const q=String(new FormData(e.target).get("q")||"").trim();if(q)params.set("q",q);else params.delete("q");params.delete("page");const query=params.toString();go("browse/"+(route().path.split("/")[2]||"village-origin")+(query?"?"+query:""))}
-  if(e.target.id==="search-page-form"){e.preventDefault();const params=new URLSearchParams();for(const [key,value] of new FormData(e.target).entries()){const clean=String(value||"").trim();if(clean)params.set(key,clean)}const query=params.toString();go("search"+(query?"?"+query:""))}
+  if(e.target.id==="search-page-form"){e.preventDefault();const invalid=[...e.target.querySelectorAll("select")].find(x=>x.selectedOptions[0]?.disabled);if(invalid){invalid.focus();return;}const params=new URLSearchParams();for(const [key,value] of new FormData(e.target).entries()){const clean=String(value||"").trim();if(clean)params.set(key,clean)}const query=params.toString();go("search"+(query?"?"+query:""))}
  });
  root.addEventListener("change",e=>{
   if(e.target.matches('[data-action="district"]'))setDistrict(e.target.value);

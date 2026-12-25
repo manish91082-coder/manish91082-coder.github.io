@@ -21,6 +21,15 @@ SQL={LIST:('p_limit',),ORDERS:('p_limit',),READ:('p_ticket_id',),ASSIGNEES:('p_t
  ACT:('p_ticket_id','p_request_id','p_expected_revision','p_action','p_message','p_assignee_id','p_confirmed')}
 PHASES={'OPEN','DENY','ASSIGN','RESOLVE','ESCALATE'}
 MESSAGE='QA synthetic order concern'
+# Explicit two-module allowlist: the current support component imports the
+# existing local-only speech helper. No general static file serving.
+SUPPORT_MODULES={
+    '/gramsetu/marketplace/city-commercial-support.js': 'city-commercial-support.js',
+    '/gramsetu/marketplace/local-hindi-speech.js': 'local-hindi-speech.js',
+}
+def support_module_bytes(root=ROOT):
+    base=root/'gramsetu/marketplace'
+    return {route:(base/name).read_bytes() for route,name in SUPPORT_MODULES.items()}
 def plan(f,p):
     if (type(f) is not dict or set(f)!={'actor','order','other_order','ticket','staff','conflicted','phase'} or f['phase'] not in PHASES
         or not all(is_uuid(f[k]) for k in ('actor','order','other_order')) or f['order']==f['other_order']
@@ -54,7 +63,7 @@ def rpc(db,f,p):
 def run_phase(db,f):
     if not ENABLED:raise RuntimeError('actual component opt-in')
     require_disposable_fixture(db);f=dict(f);plan(f,{'name':LIST,'args':{'p_limit':30}})
-    module=(ROOT/'gramsetu/marketplace/city-commercial-support.js').read_bytes();mutex=threading.Lock();calls=[];denials=[]
+    modules=support_module_bytes();mutex=threading.Lock();calls=[];denials=[]
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args):pass
         def respond(self,status,value,ctype='application/json'):
@@ -64,7 +73,7 @@ def run_phase(db,f):
         def do_GET(self):
             if not self.local():return self.respond(403,{})
             if self.path=='/gramsetu/marketplace/':return self.respond(200,b'<!doctype html><html lang="hi"><meta charset="utf-8"><body></body></html>','text/html; charset=utf-8')
-            if self.path=='/gramsetu/marketplace/city-commercial-support.js':return self.respond(200,module,'text/javascript; charset=utf-8')
+            if self.path in modules:return self.respond(200,modules[self.path],'text/javascript; charset=utf-8')
             return self.respond(404,{})
         def do_POST(self):
             try:
@@ -102,6 +111,11 @@ def run_phase(db,f):
     assert not denials and len(writes)==1 and writes[0][0]['name']==(OPEN if f['phase']=='OPEN' else ACT)
     q,r=writes[0];return UUID(q['args']['p_request_id']),r
 if __name__=='__main__':
+    modules=support_module_bytes()
+    assert set(modules)=={'/gramsetu/marketplace/city-commercial-support.js','/gramsetu/marketplace/local-hindi-speech.js'}
+    assert b'from "./local-hindi-speech.js"' in modules['/gramsetu/marketplace/city-commercial-support.js']
+    assert b'processLocally' in modules['/gramsetu/marketplace/local-hindi-speech.js']
+    assert not any(path in modules for path in ('/gramsetu/marketplace/../AGENTS.md','/gramsetu/marketplace/local-hindi-speech.js?x=1','/gramsetu/marketplace/index.html'))
     u=lambda:str(uuid4());f=dict(actor=u(),order=u(),other_order=u(),ticket=None,staff=None,conflicted=None,phase='OPEN')
     p=dict(name=OPEN,args=dict(p_request_id=u(),p_order_id=f['order'],p_category='PRODUCT',p_message=MESSAGE,p_confirmed=True))
     assert plan(f,p)[0]==OPEN

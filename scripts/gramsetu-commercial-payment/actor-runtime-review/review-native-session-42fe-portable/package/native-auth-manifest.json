@@ -1,0 +1,10 @@
+{
+  "version": "GS_NEON_NATIVE_AUTH_ARTIFACT_V2",
+  "sourceSha": "42fe9a7e0f7aba25906228b8c396cca9806e92d8",
+  "sourceTree": "427a4ad507f931b20937306719b7423dc8a25542",
+  "files": {
+    "index.mjs": "2833635e3f7de0a3bb41916f6342a6159d56068eb3484398531963b70dfc00ad",
+    "scripts/gramsetu-commercial-payment/auth-proxy.mjs": "88ed2fa5519c455642800a6ebf582f7d058d0581b76b67022055ed7e750ab739",
+    "scripts/gramsetu-commercial-payment/neon-auth.mjs": "7d6d8d4a210840fc4ca5d7f7ee53daf89923c8612c4a1d404da44af49de7778e"
+  }
+}
