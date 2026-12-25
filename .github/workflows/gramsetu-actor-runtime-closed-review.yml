@@ -1603,6 +1603,12 @@ jobs:
           # These retain synchronous cutoff/recipient-redemption blockers; not production fixes.
           (cd "$A/review-canonical-witness-32eb-detached"; printf '%s  SHA256SUMS\n' 88d0cc8ab29e7555b09a6f2681919024ff79bf53e51f90da51dbc5c1ca532314 | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$A/review-canonical-effect-fence-detached"; printf '%s  SHA256SUMS\n' c917c763c18ce318df9182030e42a3925b89474c4188c9cc88d78cedad0b4f64 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          # Frozen exact 32eb ordinary franchise checkout/ACCEPT and mock-provider TEST proof integrity only.
+          # Native PACK/counter downstream separate from actual staff DOM; not hosted/provider acceptance.
+          (cd "$A/review-franchise-checkout-32eb-portable"; printf '%s  SHA256SUMS\n' 87ae8e33012571f31e1d8af6ec7f39e7e3b52e98204a3900fc297201dbb457e7 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          # Frozen exact 39decd actual local SELLER PACK and separate COUNTER HANDOVER rich DOM TEST proof integrity only.
+          # Independent synthetic reviewer staging, not production grant issuance or provider acceptance.
+          (cd "$A/review-franchise-staff-39decd-portable"; printf '%s  SHA256SUMS\n' 9566bf3b231d7d5949b1b0ba8407cc716d571e9032866cdf1cd53a4d5e5fe641 | sha256sum -c -; sha256sum -c SHA256SUMS)
   v5-1-retained-review-and-source-identity:
     name: Current V5.1 source identity and retained historical/native reviews
     runs-on: ubuntu-24.04

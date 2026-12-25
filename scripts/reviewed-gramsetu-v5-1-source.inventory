@@ -3,7 +3,7 @@
   "files": {
     ".github/workflows/gramsetu-actor-runtime-closed-review.yml": {
       "mode": "100644",
-      "sha256": "1bb08d66d95c44601d505549fc80fc8332ee66eec19bc81e9d6f2130b25f488d"
+      "sha256": "9c9bb6a17a39f3e11d3eb26d2acb3080e9c57a54476f6e1f15b2d3f2b89866b2"
     },
     ".github/workflows/gramsetu-rich-shell-integration-qa.yml": {
       "mode": "100644",
@@ -4573,6 +4573,34 @@
       "mode": "100644",
       "sha256": "5f1846021781ce9c1668a363f65b04717343d144070107e051754d8287c68f22"
     },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-checkout-32eb-portable/README.md": {
+      "mode": "100644",
+      "sha256": "5c3ab5dea221e327c7bead2388552d6cd7823f3db39b3b9d3d7329c9d9076503"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-checkout-32eb-portable/SHA256SUMS": {
+      "mode": "100644",
+      "sha256": "87ae8e33012571f31e1d8af6ec7f39e7e3b52e98204a3900fc297201dbb457e7"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-checkout-32eb-portable/SOURCE-PINS": {
+      "mode": "100644",
+      "sha256": "1ef2a88df474492d9ad4b00ede1b8ff3736f550311994d55e00360b6b40218d4"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-checkout-32eb-portable/finish-browser.py": {
+      "mode": "100644",
+      "sha256": "eb173d28fbe21cb05f30c5544bfc7ea0b9ce7875e792c992f4e2790557a9dba8"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-checkout-32eb-portable/retail-chain.py": {
+      "mode": "100644",
+      "sha256": "69f9c121f84043c7c22837cdb938d2c31028b6ac55beb77456d894017c59ac5e"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-checkout-32eb-portable/run-stage.py": {
+      "mode": "100644",
+      "sha256": "9aeb76b50eb2f7fde5859918a4e60d7cef40b9c39ebf11e9ba863813412fbcc1"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-checkout-32eb-portable/verify.mjs": {
+      "mode": "100644",
+      "sha256": "bd0076a0fda103e6509ff2cf8fbda7f9066c431193e496873f6e29b8b2cb1f46"
+    },
     "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-receipt-32eb-portable/README.md": {
       "mode": "100644",
       "sha256": "283d2b9a68807cf3d6828c264c92ac56559cd7ea7e5e470c1f1e2413c994c382"
@@ -4588,6 +4616,26 @@
     "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-receipt-32eb-portable/verify.mjs": {
       "mode": "100644",
       "sha256": "dbeab6d3a7f50a7b627ce26ce5dcc4077581c9b1f1c0d488027d1b4b5ce870f6"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-staff-39decd-portable/README.md": {
+      "mode": "100644",
+      "sha256": "87170c91ecbbca84906a4fd244d8e11269663c8983c090b3c4b614aa21678b54"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-staff-39decd-portable/SHA256SUMS": {
+      "mode": "100644",
+      "sha256": "9566bf3b231d7d5949b1b0ba8407cc716d571e9032866cdf1cd53a4d5e5fe641"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-staff-39decd-portable/SOURCE-PINS": {
+      "mode": "100644",
+      "sha256": "e15bc3158aa52217f80205f6f50dd03680796ae7d9cf8aa8ccd0f15285a705e8"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-staff-39decd-portable/host-binder/rich-reviewed-host-binding.mjs": {
+      "mode": "100644",
+      "sha256": "b74e4ed317c184bc3436ebf530796e625b2f5d3f10064f1576760d3f6065e248"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-staff-39decd-portable/verify.mjs": {
+      "mode": "100644",
+      "sha256": "831838350554fd46e3d6348b3904dbbafa4cea0f648afd08cf5ff87cb3c2cfb9"
     },
     "scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-title-32eb-rich-portable/README.md": {
       "mode": "100644",
@@ -4911,7 +4959,7 @@
     },
     "scripts/verify_gramsetu_reviewed_v5_1_source.py": {
       "mode": "100644",
-      "sha256": "99591d755f6b200f0092f494420bbb65bf1b563972b3babb9333a85c1bf5c349"
+      "sha256": "e1a7cd37d330ec0d3192bedb6e6bdc20e1eedab923be24cea523961cb7c546fc"
     },
     "scripts/verify_gramsetu_reviewed_v5_source.py": {
       "mode": "100644",
