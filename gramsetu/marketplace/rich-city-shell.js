@@ -1,4 +1,5 @@
-import {RICH_CITY_BUILD,RICH_CITY_OPS_UI_BUILD,RICH_CITY_CATALOGUE_STOCK_BUILD,RICH_CITY_PACKET_UI_BUILD,RICH_CITY_AFTERCARE_UI_BUILD,RICH_CITY_REFUND_UI_BUILD,RICH_CITY_COLLECTION_UI_BUILD,RICH_CITY_LOCAL_TEST_PAYMENT_UI_BUILD} from './rich-city-build.js';
+import {RICH_CITY_BUILD,RICH_CITY_OPS_UI_BUILD,RICH_CITY_CATALOGUE_STOCK_BUILD,RICH_CITY_PACKET_UI_BUILD,RICH_CITY_AFTERCARE_UI_BUILD,RICH_CITY_REFUND_UI_BUILD,RICH_CITY_COLLECTION_UI_BUILD} from './rich-city-build.js';
+import * as localBuild from './rich-city-build.js';
 import {createRichShellBinding as bindV3} from './rich-shell-binding-v3.mjs';
 import {createRichShellBinding as bindV4} from './rich-shell-binding-v4.mjs';
 import {createRichShellBinding as bindV5} from './rich-shell-binding-v5.mjs';
@@ -194,7 +195,7 @@ export async function createRichCityShell(){
  window.addEventListener('focus',()=>{if(!document.hidden){clearPrivate();refresh();}});
  window.addEventListener('pageshow',e=>{if(e.persisted){clearPrivate();refresh();}});
  window.addEventListener('pagehide',()=>{clearPrivate();channel?.close();},{once:true});
- try{binding=await (RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v8'?bindV8:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v7'?bindV7:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v6'?bindV6:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v5'?bindV5:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v4'?bindV4:bindV3)({config:RICH_CITY_BUILD,onClearPrivate:clearPrivate,localPaymentApproval:RICH_CITY_LOCAL_TEST_PAYMENT_UI_BUILD});}catch{}
+ try{binding=await (RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v8'?bindV8:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v7'?bindV7:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v6'?bindV6:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v5'?bindV5:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v4'?bindV4:bindV3)({config:RICH_CITY_BUILD,onClearPrivate:clearPrivate,localPaymentApproval:localBuild.RICH_CITY_LOCAL_TEST_PAYMENT_UI_BUILD??null});}catch{}
  async function ensureBinding(){
   if(current)return current;if(!binding)return null;
   if(!bindPending)bindPending=(async()=>{try{const v=await binding.bind();if(document.hidden)return null;current=v;audience=v.audience;cfg=v.config;if(cfg.enabled)configureCityCommercialBuyer({...cfg,pickupCheckoutEnabled:checkoutReady(),pickupCheckoutSignInRequired:checkoutNeedsSignIn()});
