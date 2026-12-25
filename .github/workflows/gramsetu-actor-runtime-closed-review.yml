@@ -17,6 +17,10 @@ on:
       - 'scripts/reviewed-gramsetu-v5-4-source.inventory'
       - 'scripts/reviewed-gramsetu-v5-5-source.inventory'
       - 'scripts/reviewed-gramsetu-v5-6-source.inventory'
+      - 'scripts/reviewed-gramsetu-v5-7-source.inventory'
+      - 'scripts/verify_gramsetu_reviewed_v5_7_source.py'
+      - 'scripts/*gramsetu*closed_v5_7.py'
+      - 'scripts/rich-city-*-allowlist-v5-7.json'
       - 'scripts/verify_gramsetu_reviewed_v5_6_source.py'
       - 'scripts/*gramsetu*closed_v5_6.py'
       - 'scripts/rich-city-*-allowlist-v5-6.json'
@@ -1725,7 +1729,7 @@ jobs:
 
 
   current-v5-4-source-identity:
-    name: Current V5.6 exact trigger source identity and independent batch partial-approval evidence
+    name: Current V5.7 exact trigger source identity and independent batch partial-approval evidence
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     steps:
@@ -1733,12 +1737,12 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
-      - name: Require independently reviewed committed V5.6 inventory
+      - name: Require independently reviewed committed V5.7 inventory
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -euo pipefail
-          python3 scripts/verify_gramsetu_reviewed_v5_6_source.py --repo . --sha "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_reviewed_v5_7_source.py --repo . --sha "$EXPECTED_SHA"
           A=scripts/gramsetu-commercial-payment/actor-runtime-review
           # Frozen exact 39decd HOME component/native rollback and Fetch boundary proof integrity only.
           # HOME write mount is NOT commissioned; Fetch default503 and modeled read only, not real provider/host.
@@ -1765,14 +1769,18 @@ jobs:
           (cd "$A/review-batch-signed-9e09-v5-portable"; printf '%s  SHA256SUMS\n' 6f2552cc25c5691e5d9f8833e76591263d6803a4b67dcaa1ac3176cc037d8623 | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$A/review-current-batch-0be4-portable"; printf '%s  SHA256SUMS\n' c3fe1d14d03bd0bd34343dcc671fe1076f49c8b54d54942404e22cd3de26ecbf | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$A/review-current-pickup-recovery-0be4"; printf '%s  SHA256SUMS\n' b0b6e9097aad488c6c5b02734a4123d308af193aee1b79b6923e570e178b62c5 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-batch-signed-9e09-v6-portable"; printf '%s  SHA256SUMS\n' c5bea43c7ae1810db254fc250c5c968ebffad139107c600f402072b5255bbd62 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-current-distributor-fb52-portable"; printf '%s  SHA256SUMS\n' 5fad6080eac680d8b52ac9ec67ffd8c3d6b0be362424d991c58ab5c7826abce0 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-current-batch-aftercare-fb52-portable"; printf '%s  SHA256SUMS\n' f10348d562920c260155bb87ae84a73354bfee4af8b268d00228bf760b0ab88a | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-current-payment-fb52-portable"; printf '%s  SHA256SUMS\n' 53529b9bebd59b334334162efea252e329f12089d47d83ac3962efed9661104b | sha256sum -c -; sha256sum -c SHA256SUMS)
   v5-4-retained-review-and-source-identity:
-    name: Current V5.6 source identity and retained historical/native reviews
+    name: Current V5.7 source identity and retained historical/native reviews
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     if: ${{ always() }}
     needs: [v5-3-retained-review-and-source-identity, current-v5-4-source-identity]
     steps:
-      - name: Require retained reviews and current V5.6 source identity (closed browser gate separate)
+      - name: Require retained reviews and current V5.7 source identity (closed browser gate separate)
         env:
           RESULTS: ${{ toJSON(needs) }}
         run: |

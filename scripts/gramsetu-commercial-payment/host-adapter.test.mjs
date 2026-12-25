@@ -34,6 +34,8 @@ test('closed packet exact integrity, host/origin, no API, no synthetic or secret
  const req=(path,method='GET',origin=F)=>new Request(origin+path,{method});
  const index=await h(req('/gramsetu/marketplace/'));assert.equal(index.status,200);assert.match(await index.text(),/city-commercial-entry/);assert.equal(index.headers.get('cache-control'),'no-store');
  assert.equal((await h(req('/gramsetu/marketplace/city-commercial-build.js'))).status,200);
+ const recoveryModule=await h(req('/gramsetu/marketplace/rich-pickup-request-recovery.mjs'));assert.equal(recoveryModule.status,200);assert.match(recoveryModule.headers.get('content-type'),/text\/javascript/);assert.ok(manifest.files['rich-pickup-request-recovery.mjs']);
+ assert.equal((await h(req('/api/gramsetu/recovery/pickup/by-request','POST'))).status,503);
  assert.equal((await h(req('/api/gramsetu/payment/session','POST'))).status,503);
  assert.equal((await h(req('/api/gramsetu/auth/signin','POST'))).status,503);
  assert.equal((await h(req('/gramsetu/marketplace/experience.js'))).status,404);

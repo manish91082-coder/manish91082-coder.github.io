@@ -1,4 +1,4 @@
-name: GramSetu exact V5.3 signed partial-order delivery and refund review
+name: GramSetu exact V5.3 signed partial-order delivery, refund and support review
 # Synthetic native DB + intercepted Chromium. No provider, hosted credentials,
 # public deployment, genuine payment or physical handover or real goods.
 on:
@@ -13,8 +13,8 @@ concurrency:
   group: gramsetu-batch-signed-v5-review-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  pinned-signed-partial-delivery-and-refund:
-    name: Historical exact 9e09 partial approval, accepted-only mock capture, delivery, quarantine, mock refund and owner receipt
+  pinned-signed-partial-delivery-refund-support:
+    name: Historical exact 9e09 partial approval, accepted-only mock capture, delivery, quarantine, mock refund and complaint resolution
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -43,7 +43,7 @@ jobs:
           python3 "$Q/source/scripts/package_gramsetu_rich_city_closed_v5_3.py" --repo "$GITHUB_WORKSPACE" --sha "$S" --out "$Q/review.zip"
           printf '%s  %s\n' aec49d5a82cf121977018ef67bcb91f29ee28e0b8da317354bb2093a3771f828 "$Q/review.zip" | sha256sum -c -
           python3 -m zipfile -e "$Q/review.zip" "$Q/extract"
-          for spec in 'v1 defb9195ef8400524c93245611a331e7c9cbf56bdba24426ec3bdec9133bf9df' 'v2 17f66242de32055766845f253104c2f2586dd4f2ca321247d5b031fe668ef07b' 'v3 e2772c65ded1a3888ef83832427af73e7682820aaa90fb46844e4f9d83a0cd24' 'v4 b5b45dd84262be7736cc82e6b9b6c7377ace76a83fdd12ad82ccca9e4e325c63' 'v5 6f2552cc25c5691e5d9f8833e76591263d6803a4b67dcaa1ac3176cc037d8623'; do
+          for spec in 'v1 defb9195ef8400524c93245611a331e7c9cbf56bdba24426ec3bdec9133bf9df' 'v2 17f66242de32055766845f253104c2f2586dd4f2ca321247d5b031fe668ef07b' 'v3 e2772c65ded1a3888ef83832427af73e7682820aaa90fb46844e4f9d83a0cd24' 'v4 b5b45dd84262be7736cc82e6b9b6c7377ace76a83fdd12ad82ccca9e4e325c63' 'v5 6f2552cc25c5691e5d9f8833e76591263d6803a4b67dcaa1ac3176cc037d8623' 'v6 c5bea43c7ae1810db254fc250c5c968ebffad139107c600f402072b5255bbd62'; do
             read -r v digest <<< "$spec"
             R="$P-$v-portable"
             (cd "$R"; printf '%s  SHA256SUMS\n' "$digest" | sha256sum -c -; sha256sum -c SHA256SUMS)

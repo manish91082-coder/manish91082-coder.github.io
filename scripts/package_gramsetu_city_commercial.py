@@ -8,7 +8,7 @@ import json
 import re
 
 FILES = ('city-commercial-entry.js','city-commercial-easy.js','local-hindi-speech.js','city-commercial-app.js','city-commercial-build.js',
-         'city-commercial-transport.js','city-commercial-enrollment.js','city-commercial-buyer.js',
+         'city-commercial-transport.js','city-commercial-enrollment.js','city-commercial-buyer.js','rich-pickup-request-recovery.mjs',
          'city-commercial-operations.js','city-commercial-aftercare.js','city-commercial-stock.js','city-commercial-catalogue.js','city-commercial-delivery.js','city-commercial-finance.js','city-commercial-bag.js','city-commercial-home.js','city-commercial-support.js','city-commercial-membership-documents.js','city-commercial-pos-review.js','city-commercial-home-returns.js','city-commercial-evidence-intake.js','city-commercial-center-cash.js','city-commercial-ops-health.js','city-commercial-catalogue-import.js','city-commercial-public-disclosure.js','city-commercial-customer-receipts.js','city-commercial-fiscal-qa.js','city-commercial-external-fiscal.js','city-commercial-enrollment-review.js','city-commercial.css',
          'styles.css','experience.css','icon.svg')
 SDK='neon-browser-sdk-0.10.3.mjs'

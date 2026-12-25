@@ -92,6 +92,7 @@ test('isolated bound TEST host: active provider headers only for exact signed pa
  assert.equal(site.status,200);assert.equal(site.headers.get('cache-control'),'no-store');
  const csp=site.headers.get('content-security-policy');
  assert.match(csp,/script-src 'self' https:\/\/checkout\.razorpay\.com\/v1\/checkout\.js;/);
+ const deniedRecovery=await h(req('/api/gramsetu/recovery/pickup/by-request',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}));assert.ok([403,404,405,503].includes(deniedRecovery.status));assert.equal(f.providerCalls.length,0);
  assert.match(csp,/frame-src https:\/\/api\.razorpay\.com;/);
  assert.ok(!csp.includes('*')&&!csp.includes('unsafe-inline'));
  assert.ok(!csp.includes('razorpay.com; connect-src')); // no broad relaxation.

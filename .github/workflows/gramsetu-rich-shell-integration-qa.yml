@@ -20,6 +20,10 @@ on:
       - "scripts/reviewed-gramsetu-v5-4-source.inventory"
       - "scripts/reviewed-gramsetu-v5-5-source.inventory"
       - "scripts/reviewed-gramsetu-v5-6-source.inventory"
+      - "scripts/reviewed-gramsetu-v5-7-source.inventory"
+      - "scripts/verify_gramsetu_reviewed_v5_7_source.py"
+      - "scripts/*gramsetu*closed_v5_7.py"
+      - "scripts/rich-city-*-allowlist-v5-7.json"
       - "scripts/verify_gramsetu_reviewed_v5_6_source.py"
       - "scripts/*gramsetu*closed_v5_6.py"
       - "scripts/rich-city-*-allowlist-v5-6.json"
@@ -406,7 +410,7 @@ jobs:
 
 
   current-v5-4-closed-review:
-    name: Current V5.6 exact committed closed archive and combined role routes (not signed hosted acceptance)
+    name: Current V5.7 exact committed closed archive and combined role routes (not signed hosted acceptance)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -422,35 +426,35 @@ jobs:
         run: |
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund
           npx playwright install --with-deps chromium
-      - name: Verify exact current V5.6 reviewed source, packaging negatives and closed role routes
+      - name: Verify exact current V5.7 reviewed source, packaging negatives and closed role routes
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         shell: bash
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          python3 scripts/verify_gramsetu_reviewed_v5_6_source.py --repo . --sha "$EXPECTED_SHA"
-          GS_REVIEW_REPO="$PWD" GS_REVIEW_SOURCE_SHA="$EXPECTED_SHA" PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_gramsetu_rich_city_closed_v5_6.py
+          python3 scripts/verify_gramsetu_reviewed_v5_7_source.py --repo . --sha "$EXPECTED_SHA"
+          GS_REVIEW_REPO="$PWD" GS_REVIEW_SOURCE_SHA="$EXPECTED_SHA" PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_gramsetu_rich_city_closed_v5_7.py
           scratch=$(mktemp -d)
           trap 'rm -rf "$scratch"' EXIT
-          python3 scripts/package_gramsetu_rich_city_closed_v5_6.py --repo . --sha "$EXPECTED_SHA" --out "$scratch/review.zip"
+          python3 scripts/package_gramsetu_rich_city_closed_v5_7.py --repo . --sha "$EXPECTED_SHA" --out "$scratch/review.zip"
           python3 -m zipfile -e "$scratch/review.zip" "$scratch/extract"
           export GS_CLOSED_ARCHIVE_ROOT="$scratch/extract/gramsetu/marketplace"
           export GS_EXPECTED_SOURCE_SHA="$EXPECTED_SHA"
           node gramsetu/marketplace/e2e/rich-city-closed-archive.cjs
-          node gramsetu/marketplace/e2e/rich-city-closed-v5-6-routes.cjs
-          (cd gramsetu/marketplace/e2e; node rich-current-batch-signed-test.mjs; node rich-pickup-request-recovery.test.cjs; node city-commercial-buyer-restore.cjs; node city-commercial-buyer-offline-restore.cjs; node city-commercial-cancellation-restore.cjs; node --test city-commercial-buyer-pack-validation.test.mjs)
+          node gramsetu/marketplace/e2e/rich-city-closed-v5-7-routes.cjs
+          (cd gramsetu/marketplace/e2e; node rich-current-batch-signed-test.mjs; node rich-current-distributor-overview.cjs; node rich-current-batch-aftercare-review.mjs; node rich-pickup-request-recovery.test.cjs; node rich-pickup-payment-recovery.test.cjs; node city-commercial-buyer-restore.cjs; node city-commercial-buyer-offline-restore.cjs; node city-commercial-cancellation-restore.cjs; node --test city-commercial-buyer-pack-validation.test.mjs)
           python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m["source_sha"]==sys.argv[2] and m["production_ready"] is False and m["deployable"] is False and m["server_runtime_included"] is False' "$GS_CLOSED_ARCHIVE_ROOT/review-manifest.json" "$EXPECTED_SHA"
 
 
   v5-4-current-source-and-role-review:
-    name: Current V5.6 closed-source and role-route regression gate
+    name: Current V5.7 closed-source and role-route regression gate
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     if: ${{ always() }}
     needs: [v5-3-current-source-and-role-review, current-v5-4-closed-review]
     steps:
-      - name: Require current V5.6 closed review and retained current-source rich regression plus historical closed archives
+      - name: Require current V5.7 closed review and retained current-source rich regression plus historical closed archives
         env:
           RESULTS: ${{ toJSON(needs) }}
         run: |
