@@ -93,3 +93,6 @@ export const RICH_CITY_BATCH_TEST_UI_BUILD=null;
 
 // Separately reviewed, dual signed local TEST-only request recovery. Default closed.
 export const RICH_CITY_PICKUP_REQUEST_RECOVERY_UI_BUILD=null;
+
+// Separate full-return local V3 synthetic review, default closed. No provider route.
+export const RICH_CITY_BATCH_FULL_RETURN_UI_BUILD=null;

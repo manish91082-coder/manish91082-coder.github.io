@@ -115,24 +115,25 @@ jobs:
           CITY_QA_OTHER_BUYER_PASSWORD: ${{ secrets.CITY_QA_OTHER_BUYER_PASSWORD }}
         run: node city-preview-receipt-replay.cjs
 
-  browser-e2e:
+  browser-preflight:
     if: github.event_name != 'workflow_dispatch' || (!inputs.city_preview_access && !inputs.city_receipt_replay)
-    name: Chromium desktop + mobile acceptance
+    name: Browser acceptance preflight (origin, image integrity and Neon privacy)
     runs-on: ubuntu-latest
-    env:
-      PLAYWRIGHT_IMAGE: mcr.microsoft.com/playwright:v1.56.1-noble
-    # 416 Chromium cases took 18.4m; the 20m job cap cancelled WebKit after 4/6.
-    # Allow setup, all unchanged tests, and evidence upload to finish.
     timeout-minutes: 30
     steps:
       - name: Checkout triggering commit
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
       - name: Mark checked-out worktree safe for Git
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - name: Record tested commit
-        run: git rev-parse HEAD
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          git rev-parse HEAD
 
       - name: Verify exact Vercel Preview origin gate
         run: node scripts/check_gramsetu_vercel_preview_origin.mjs
@@ -217,10 +218,48 @@ jobs:
           NEON_DATA_API_URL: https://ep-plain-forest-bi4kdxxc.apirest.c-5.ap-southeast-1.aws.neon.tech/neondb/rest/v1
         run: node neon-discovery-smoke.mjs
 
+
+  browser-e2e-shard:
+    if: github.event_name != 'workflow_dispatch' || (!inputs.city_preview_access && !inputs.city_receipt_replay)
+    name: Browser acceptance (${{ matrix.device }})
+    needs: browser-preflight
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [desktop, mobile]
+    env:
+      PLAYWRIGHT_IMAGE: mcr.microsoft.com/playwright:v1.56.1-noble
+    timeout-minutes: 30
+    steps:
+      - name: Checkout triggering commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Mark checked-out worktree safe for Git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Verify and record tested commit
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          git rev-parse HEAD
+      - name: Install pinned browser test dependencies
+        working-directory: gramsetu/marketplace/e2e
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+        run: npm install --no-package-lock --no-audit --no-fund
+
+      - name: Install pinned Neon SDK for anonymous discovery smoke
+        working-directory: gramsetu/marketplace/e2e
+        run: npm install --no-save --no-audit --no-fund @neon/neon-js@0.10.3
+
       - name: Run checked-out site acceptance tests in pinned Playwright image
         working-directory: gramsetu/marketplace/e2e
         env:
           CI: "true"
+          BROWSER_DEVICE: ${{ matrix.device }}
           GRAMSETU_BASE_URL: http://127.0.0.1:4173/gramsetu/marketplace/
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 --directory ../../../ > /tmp/gramsetu-pages-mirror.log 2>&1 &
@@ -230,19 +269,68 @@ jobs:
           docker run --rm --ipc=host --network=host --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/workspace" \
             --workdir /workspace/gramsetu/marketplace/e2e \
-            --env HOME=/tmp --env CI --env GRAMSETU_BASE_URL "$PLAYWRIGHT_IMAGE" bash -euc '
+            --env HOME=/tmp --env CI --env GRAMSETU_BASE_URL --env BROWSER_DEVICE "$PLAYWRIGHT_IMAGE" bash -euc '
               npx playwright --version
               test -x "$(node -p "require(\"@playwright/test\").chromium.executablePath()")"
               test -x "$(node -p "require(\"@playwright/test\").webkit.executablePath()")"
-              npm test
-              npm run test:webkit
+              case "$BROWSER_DEVICE" in desktop|mobile) ;; *) exit 1 ;; esac
+              npm test -- --project="${BROWSER_DEVICE}-chromium"
+              npm run test:webkit -- --project="${BROWSER_DEVICE}-webkit"
             '
+
+      - name: Record successful exact device project pair
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BROWSER_DEVICE: ${{ matrix.device }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          case "$BROWSER_DEVICE" in desktop|mobile) ;; *) exit 1 ;; esac
+          mkdir -p "$RUNNER_TEMP/gramsetu-browser-completion"
+          printf '%s %s\n' "$EXPECTED_SHA" "$BROWSER_DEVICE" > "$RUNNER_TEMP/gramsetu-browser-completion/completed.txt"
+      - name: Upload exact successful device completion marker
+        uses: actions/upload-artifact@v4
+        with:
+          name: gramsetu-browser-completion-${{ matrix.device }}
+          path: ${{ runner.temp }}/gramsetu-browser-completion/completed.txt
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Upload browser evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: gramsetu-marketplace-browser-qa
+          name: gramsetu-marketplace-browser-qa-${{ matrix.device }}
           path: gramsetu/marketplace/e2e/artifacts/
           if-no-files-found: warn
           retention-days: 14
+
+  browser-e2e:
+    # Preserve the original required check name and regular/manual guard.
+    if: ${{ always() && (github.event_name != 'workflow_dispatch' || (!inputs.city_preview_access && !inputs.city_receipt_replay)) }}
+    name: Chromium desktop + mobile acceptance
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    needs: [browser-preflight, browser-e2e-shard]
+    steps:
+      - name: Require shared preflight and both matrix devices to succeed
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert set(r)=={"browser-preflight","browser-e2e-shard"} and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
+      - name: Download both successful device completion markers from this run
+        uses: actions/download-artifact@v4
+        with:
+          pattern: gramsetu-browser-completion-*
+          path: ${{ runner.temp }}/gramsetu-browser-completion
+          merge-multiple: false
+      - name: Verify desktop and mobile exact commit markers
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python3 - <<'PYTHON'
+          import os,pathlib
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"gramsetu-browser-completion"
+          expected={f"gramsetu-browser-completion-{device}/completed.txt":f"{os.environ['EXPECTED_SHA']} {device}\n" for device in ("desktop","mobile")}
+          actual={str(p.relative_to(root)):p.read_text() for p in root.rglob("*") if p.is_file()}
+          assert actual==expected, sorted(actual)
+          PYTHON

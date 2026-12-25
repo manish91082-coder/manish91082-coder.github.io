@@ -3,8 +3,8 @@ const routes=new Set(["/workspace/seller/catalogue","/workspace/producer/catalog
 const allowed=new Set(["read_my_city_commercial_actor_activations","read_my_city_commercial_catalogue_context","list_my_city_commercial_catalogue_work","read_my_city_commercial_catalogue_permissions","read_city_commercial_catalogue_review_evidence","submit_city_commercial_catalogue_draft","confirm_city_commercial_catalogue_producer","review_city_commercial_catalogue","publish_city_commercial_catalogue"]);
 const panels=new WeakMap();
 let adapter;
-export function configureCityCommercialCatalogue({enabled=false,getSession,callRpc,loadApprovedSupplyTerms,loadReviewedEvidence,ops0212=false,allowedActions=[],sellerDraft=false,roleProjection=null,actionDraft=null}={}){
- adapter=enabled===true&&typeof getSession==="function"&&typeof callRpc==="function"?{getSession,callRpc,loadApprovedSupplyTerms,loadReviewedEvidence,ops0212,sellerDraft,roleProjection,actionDraft,allowedActions:new Set(allowedActions)}:undefined;
+export function configureCityCommercialCatalogue({enabled=false,getSession,callRpc,loadApprovedSupplyTerms,loadReviewedEvidence,ops0212=false,allowedActions=[],sellerDraft=false,roleProjection=null,actionDraft=null,sellerNextWork}={}){
+ adapter=enabled===true&&typeof getSession==="function"&&typeof callRpc==="function"?{getSession,callRpc,loadApprovedSupplyTerms,loadReviewedEvidence,ops0212,sellerDraft,roleProjection,actionDraft,sellerNextWork,allowedActions:new Set(allowedActions)}:undefined;
 }
 export function cityCommercialCatalogueEnabled(path){return Boolean(adapter)&&routes.has(path);}
 async function digest(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");}
@@ -108,7 +108,7 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
      form.inert=true;void mutate(version,"submit_city_commercial_catalogue_draft",{p_policy:exactId(context.policy.policy_id),p_location:site.value,p_family:family.value,p_producer_site:source.value,p_name:form.elements.name.value,p_variant:form.elements.variant.value,p_quantity:Number(form.elements.quantity.value),p_unit:form.elements.unit.value,p_materials:form.elements.materials.value,p_activity:activity.value,p_price_minor:price},familyQuery).finally(()=>{if(form.isConnected)form.inert=false;});
     });author.append(form);
    }else if(authorRoleAllowed)author.append(node("p","नया उत्पाद जोड़ने के लिए चालू नीति, अपना सत्यापित स्थान और अधिकृत स्रोत आवश्यक हैं।"));
-   let displayed=0;
+   let displayed=0,publishedDraft=null;
    for(const row of rows){
     exactId(row.draft_id);const permissions=await rpc("read_my_city_commercial_catalogue_permissions",{p_draft:row.draft_id});
     if(!live(version)||await session()!==user||!live(version))return;
@@ -119,9 +119,11 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
     if(a.roleProjection==="seller"&&permissions.is_author!==true||a.roleProjection==="producer"&&permissions.can_producer_confirm!==true)continue;
     if(a.roleProjection==="seller"&&pending){const old=JSON.parse(pending.signature);if(old.key==="submit_city_commercial_catalogue_draft"&&row.draft_id===pending.request)pending=null;}
     displayed++;
+    const validPublication=row.producer_confirmed===true&&row.reviewed===true&&uuid.test(row.sku_id||'')&&uuid.test(row.listing_id||'');
+    if(a.roleProjection==='seller'&&permissions.is_author===true&&validPublication)publishedDraft=row.draft_id;
     const card=document.createElement("article");card.className="gs-card";card.append(node("h3",row.product_name+" · "+row.variant_name),node("p",row.producer_name+" → "+row.seller_name),node("p","पैक: "+row.pack_quantity+" "+row.pack_unit+" · ₹"+Number(row.price_minor)/100));
     if(typeof permissions.materials==="string")card.append(node("p","सामग्री: "+permissions.materials),node("p","उत्पत्ति: "+permissions.producer_site_name+" · "+permissions.activity_claim));
-    card.append(node("p",row.listing_id?"सूची तैयार है। स्टॉक, मार्ग, ऑफ़र और बिक्री की अलग मंज़ूरी बाकी।":row.reviewed?"स्वतंत्र जाँच पूरी। अलग संचालन मंज़ूरी बाकी।":row.producer_confirmed?"उत्पादक की पुष्टि दर्ज। प्रमाण की स्वतंत्र जाँच बाकी।":"उत्पादक की पुष्टि बाकी।"));
+    card.append(node("p",a.roleProjection==="seller"&&row.listing_id&&!validPublication?"सूची की पूर्ण पुष्टि नहीं मिली। स्टॉक या बिक्री की मंज़ूरी नहीं।":row.listing_id?"सूची तैयार है। स्टॉक, मार्ग, ऑफ़र और बिक्री की अलग मंज़ूरी बाकी।":row.reviewed?"स्वतंत्र जाँच पूरी। अलग संचालन मंज़ूरी बाकी।":row.producer_confirmed?"उत्पादक की पुष्टि दर्ज। प्रमाण की स्वतंत्र जाँच बाकी।":"उत्पादक की पुष्टि बाकी।"));
     work.append(card);
     if((a.actionDraft===null||a.actionDraft===row.draft_id)&&capability("confirm_city_commercial_catalogue_producer")&&permissions.can_producer_confirm===true&&!row.producer_confirmed){
      const show=node("button","स्वीकृत आपूर्ति शर्तें पढ़ें");show.type="button";card.append(show);
@@ -143,6 +145,12 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
      }catch{if(live(version)){card.append(node("p","वास्तविक प्रमाण सत्यापित नहीं हुए। समीक्षा बंद है।"));show.disabled=false;}}});
     }
     if((a.actionDraft===null||a.actionDraft===row.draft_id)&&capability("publish_city_commercial_catalogue")&&permissions.can_publish===true&&row.reviewed&&!row.listing_id)card.append(confirmForm("स्वतंत्र समीक्षा के आधार पर सूची तैयार करें; बिक्री स्वतः चालू नहीं होगी।","संचालन सूची मंज़ूर करें",()=>mutate(version,"publish_city_commercial_catalogue",{p_draft:row.draft_id})));
+   }
+   // These are independent work queues, not a claim of stock or an allocation for this listing.
+   if(publishedDraft&&typeof a.sellerNextWork==='function'){
+    const latest=await rpc('read_my_city_commercial_catalogue_permissions',{p_draft:publishedDraft});
+    if(!live(version)||await session()!==user||!live(version))return;
+    if(latest?.draft_id===publishedDraft&&latest.is_author===true){const nav=a.sellerNextWork();if(nav)work.append(nav);}
    }
    if(a.roleProjection&&!displayed)work.append(node("p","प्राप्त सीमित सर्वर सूची में इस भूमिका से जुड़ा कोई जाँचा उत्पाद प्रारूप नहीं मिला।"));
    status.textContent=a.sellerDraft&&pending?"पिछले प्रारूप की वर्तमान पुष्टि नहीं मिली। उसी विवरण को सुरक्षित रखें; स्वतः दोबारा नहीं भेजा जाएगा।":"अपने खाते की स्थिति सर्वर से जाँची गई।";
