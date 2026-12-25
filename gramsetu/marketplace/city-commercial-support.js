@@ -1,5 +1,6 @@
 // Protected commercial case intake, status and independent assigned support.
-// No outbound contact, automatic refund, audio recording, photo upload or PII persistence.
+// No outbound contact, automatic refund, audio recording or PII persistence.
+// Optional photo is only enabled by independently reviewed TEST transport.
 const ID=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const statuses={OPEN:"खुला",ASSIGNED:"अधिकारी को सौंपा",IN_PROGRESS:"जाँच जारी",WAITING_CUSTOMER:"आपके उत्तर की प्रतीक्षा",RESOLVED:"समाधान दर्ज",CLOSED:"बंद"};
 const categories={PRODUCT:"सामान / गुणवत्ता",DELIVERY:"सामान सौंपना",PAYMENT:"भुगतान",RETURN:"वापसी / रिफंड",ACCOUNT:"खाता",OTHER:"अन्य"};
@@ -65,6 +66,24 @@ export function mountCityCommercialSupport(path,target){
      if(!await same(v,id))return;
      if(!detail||detail.ticket_id!==row.ticket_id||detail.revision!==row.revision||!Array.isArray(detail.history)||detail.history.some(e=>!Object.hasOwn(actions,e.action)||!Object.hasOwn(statuses,e.status)||typeof e.actor_role!=="string"||!Number.isInteger(e.revision)))throw Error("CASE_SCOPE_INVALID");
      const list=el("ol",null);for(const e of detail.history){const item=el("li",null);item.append(el("strong",actions[e.action]+" · "+date(e.created_at)),el("p",e.message||""));list.append(item);}card.append(list);
+     // A separate ticket-scoped TEST transport remains default closed. It
+     // never changes the existing complaint text or action requirements.
+     if(c.mode==="test"&&c.complaintPhoto?.enabled===true&&typeof c.complaintPhoto.request==="function"&&
+        (c.richAftercareRole==="OWNER"&&row.is_owner===true||c.richAftercareRole==="ASSIGNED"&&row.is_assigned_support===true)){
+      const area=el("section",null,{"data-private-complaint-photo":"true"}),msg=el("p","फोटो पूरी तरह वैकल्पिक है।",{role:"status"}),attachments=el("div",null);area.append(el("h4","शिकायत का निजी फोटो (TEST)"),el("p","साझा फोन या कंप्यूटर पर फोटो डाउनलोड न करें। अनुमति हटने के बाद भी डाउनलोड की गई फाइल आपके डिवाइस पर रह सकती है।"),msg,attachments);card.append(area);
+      const request=(op,args,bytes)=>c.complaintPhoto.request(row.ticket_id,op,args,bytes);
+      let photoBusy=false,attempt=null;
+      async function listPhotos(){if(!await same(v,id))return;attachments.replaceChildren();try{const result=await request("list",{});if(!await same(v,id))return;if(!Array.isArray(result)||result.length>3||result.some(x=>!ID.test(x.receiptId||"")||x.status!=="PENDING_REVIEW"))throw Error();
+       for(const r of result){attachments.append(btn("निजी फोटो डाउनलोड",async()=>{if(photoBusy||!await same(v,id))return;photoBusy=true;try{const b=await request("read",{receiptId:r.receiptId});if(!await same(v,id)||!(b instanceof Blob)||b.size<1||b.size>2*1024*1024)return;const url=URL.createObjectURL(b);try{const a=el("a",null,{href:url,download:"complaint-photo"});a.click();}finally{setTimeout(()=>URL.revokeObjectURL(url),1000);}msg.textContent="निजी डाउनलोड तैयार";}catch{if(active(v))msg.textContent="फोटो उपलब्ध नहीं";}finally{photoBusy=false;}}));}msg.textContent="निजी फोटो: "+result.length;
+      }catch{if(active(v))msg.textContent="निजी फोटो सेवा उपलब्ध नहीं";}}
+      area.append(btn("निजी फोटो की स्थिति जाँचें",()=>{if(!photoBusy)void listPhotos();}));
+      if(row.is_owner&&row.ticket_status!=="CLOSED"&&c.richAftercareWrite===true){const form=el("form",null),f=el("input",null,{type:"file",accept:"image/jpeg,image/png,image/webp"}),check=el("input",null,{type:"checkbox"}),label=el("label","यह निजी फोटो केवल शिकायत जाँच के लिए भेजने की सहमति"),fileLabel=el("label","फोटो चुनें");fileLabel.append(f);label.prepend(check);form.append(fileLabel,label,el("button","निजी फोटो भेजें",{type:"submit",class:"gs-action"}));area.append(form);
+       f.addEventListener("change",()=>{if(!photoBusy){attempt=null;msg.textContent="फोटो अभी नहीं भेजी गई";}});
+       form.addEventListener("submit",async ev=>{ev.preventDefault();if(photoBusy||!await same(v,id))return;const file=f.files?.[0];if(!file||!check.checked||!["image/png","image/jpeg","image/webp"].includes(file.type)||file.size<1||file.size>2*1024*1024){msg.textContent="मान्य फोटो और सहमति चाहिए";return;}photoBusy=true;try{const bytes=await file.arrayBuffer();if(!await same(v,id))return;const sha256=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");if(!await same(v,id))return;
+        const key=file.type+":"+file.size+":"+sha256;if(attempt&&attempt.key!==key)throw Error();attempt??={key,requestId:crypto.randomUUID()};const intent=await request("intent",{requestId:attempt.requestId,mime:file.type,byteCount:file.size,sha256,confirmed:true});if(!await same(v,id)||!ID.test(intent?.intentId||"")||!['AWAITING_PRIVATE_UPLOAD','PENDING_REVIEW'].includes(intent.status))throw Error();const receipt=await request("upload",{intentId:intent.intentId},bytes);if(!await same(v,id)||receipt?.intentId!==intent.intentId||!ID.test(receipt.receiptId||"")||receipt.status!=="PENDING_REVIEW")throw Error();attempt=null;f.value="";check.checked=false;await listPhotos();
+       }catch{if(active(v))msg.textContent="फोटो की स्थिति स्पष्ट नहीं। वही फोटो दोबारा भेजने से पहले स्थिति जाँचें।";}finally{photoBusy=false;}});
+      }
+     }
      const transitions=row.is_owner?(
       row.ticket_status==="RESOLVED"?["CLOSE","REOPEN","ESCALATE"]:row.ticket_status==="CLOSED"?["REOPEN"]:
       row.ticket_status==="OPEN"?["CUSTOMER_REPLY"]:["CUSTOMER_REPLY","ESCALATE"]):

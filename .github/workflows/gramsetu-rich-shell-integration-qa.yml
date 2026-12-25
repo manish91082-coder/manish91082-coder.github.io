@@ -9,6 +9,12 @@ on:
       - ".github/workflows/gramsetu-rich-shell-integration-qa.yml"
       - "scripts/package_gramsetu_rich_city_closed.py"
       - "scripts/package_gramsetu_rich_city_closed_v2.py"
+      - "scripts/package_gramsetu_rich_city_closed_v4.py"
+      - "scripts/rich-city-closed-source-allowlist-v4.json"
+      - "scripts/test_gramsetu_rich_city_closed_v4.py"
+      - "scripts/prepare_gramsetu_historical_review_904.sh"
+      - "scripts/verify_gramsetu_reviewed_v4_source.sh"
+      - "scripts/reviewed-gramsetu-v4-source.inventory"
       - "scripts/rich-city-closed-source-allowlist.json"
       - "scripts/test_gramsetu_rich_city_closed.py"
       - "scripts/test_gramsetu_rich_city_closed_v2.py"
@@ -50,17 +56,24 @@ jobs:
           sha256sum -c SHA256SUMS
           python3 test-verify-evidence.py
 
-      - name: Build and verify deterministic default-closed rich review archive
+      - name: Prepare exact historical 904 static source and trigger review harness
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: bash scripts/prepare_gramsetu_historical_review_904.sh
+
+      - name: Historical 904 v2 deterministic default-closed archive and browser review (not current runtime)
         shell: bash
         run: |
+          cd "$GS_HIST904_ROOT"
           PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_gramsetu_rich_city_closed_v2.py
           scratch=$(mktemp -d)
           trap 'rm -rf "$scratch"' EXIT
           python3 scripts/package_gramsetu_rich_city_closed_v2.py --repo . --sha "$(git rev-parse HEAD)" --out "$scratch/review.zip"
+          echo "f3811141c2c94d4f6d1b4b40d740f72e7cd7e3e943a9e0aa6d74dea83702d62a  $scratch/review.zip" | sha256sum -c -
           python3 -m zipfile -e "$scratch/review.zip" "$scratch/extract"
           GS_CLOSED_ARCHIVE_ROOT="$scratch/extract/gramsetu/marketplace" node gramsetu/marketplace/e2e/rich-city-closed-archive.cjs
 
-      - name: Verify mock transport, rich-shell and account-change regressions
+      - name: Verify trigger-source mock transport, rich-shell and account-change regressions
         shell: bash
         run: |
           git rev-parse HEAD
@@ -115,3 +128,45 @@ jobs:
           node gramsetu/marketplace/e2e/city-commercial-home-recovery-0247-restore.cjs
           (cd scripts/gramsetu-commercial-payment/actor-runtime-review/review-home-ui && sha256sum -c SHA256SUMS && node test.mjs)
           (cd scripts/gramsetu-commercial-payment/actor-runtime-review/review-0233-consumer && sha256sum -c SHA256SUMS && node --test test_runtime.mjs)
+
+      - name: Remove owned historical 904 worktree
+        if: always()
+        run: |
+          if [[ -n "${GS_HIST904_ROOT:-}" && "$GS_HIST904_ROOT" == "$RUNNER_TEMP"/gs-historical-904.*/source ]]; then
+            git -C "$GITHUB_WORKSPACE" worktree remove --force "$GS_HIST904_ROOT"
+          fi
+
+  current-v4-closed-review:
+    name: Current V4 exact closed archive and browser (not signed hosted acceptance)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install existing pinned Playwright and Chromium
+        working-directory: gramsetu/marketplace/e2e
+        run: |
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Verify current exact V4 source archive independently
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          # Exact reviewed V4 runtime file/blob inventory from local provenance.
+          # Remote commit identity can differ; never fetch local-only 4b518.
+          bash scripts/verify_gramsetu_reviewed_v4_source.sh . "$EXPECTED_SHA"
+          PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_gramsetu_rich_city_closed_v4.py
+          scratch=$(mktemp -d)
+          trap 'rm -rf "$scratch"' EXIT
+          # Build the trigger SHA to avoid representing a historical package as current.
+          python3 scripts/package_gramsetu_rich_city_closed_v4.py --repo . --sha "$EXPECTED_SHA" --out "$scratch/review.zip"
+          python3 -m zipfile -e "$scratch/review.zip" "$scratch/extract"
+          GS_CLOSED_ARCHIVE_ROOT="$scratch/extract/gramsetu/marketplace" node gramsetu/marketplace/e2e/rich-city-closed-archive.cjs
+          python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m["source_sha"]==sys.argv[2] and m["production_ready"] is False and m["deployable"] is False' "$scratch/extract/gramsetu/marketplace/review-manifest.json" "$EXPECTED_SHA"

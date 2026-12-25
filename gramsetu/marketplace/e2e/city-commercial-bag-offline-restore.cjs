@@ -1,0 +1,51 @@
+const {expect}=require("@playwright/test"),{chromium}=require("playwright"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const {createHash}=require("node:crypto");
+const sha=x=>createHash("sha256").update(x).digest("hex");
+const id=n=>String(n).repeat(8)+"-"+String(n).repeat(4)+"-4"+String(n).repeat(3)+"-8"+String(n).repeat(3)+"-"+String(n).repeat(12);
+const U=id(1),OTHER=id(2),S1=id(3),S2=id(4),L1=id(5),L2=id(6),MER1=id(7),MER2=id(8),SITE=id(9);
+const TERMS="QA approved terms only";
+const offer=(scope,name,model,fee)=>({id:scope,mode:"test",sale_model:model,product_name:name,public_name:"QA seller "+name,max_quantity:5,unit_price_minor:2500,tax_per_unit_minor:0,pickup_fee_minor:fee});
+const offers=[offer(S1,"QA woven","INDEPENDENT_SELLER_ONLINE",500),offer(S2,"QA retail","FRANCHISE_RETAIL_OWNED",0)];
+async function boot(page,options={}){
+ await page.goto("https://offline-q05.invalid/gramsetu/marketplace/");
+ await page.evaluate(async ({offers,TERMS,U,OTHER,S1,S2,L1,L2,MER1,MER2,SITE,options})=>{
+  const mod=await import("/gramsetu/marketplace/city-commercial-bag.js"),target=document.createElement("main");target.id="bag-qa";document.body.append(target);
+  const state=window.qa={user:U,calls:[],mod,target,options,receipt:null,submitted:null};
+  const config={enabled:options.enabled!==false,mode:"test",getSession:async()=>({user:{id:state.user}}),loadApprovedOfferTerms:async()=>options.badTerms?"wrong":TERMS,
+   callRpc:async(name,args={})=>{
+    state.calls.push({name,args:JSON.parse(JSON.stringify(args))});
+    if(name==="list_my_city_commercial_pickup_slots")return [{slot_id:args.p_scope===S1?L1:L2,opens_at:"2026-12-24T12:00:00Z",closes_at:"2026-12-24T13:00:00Z"}];
+    if(name==="read_my_city_commercial_pickup_quote"){
+     const o=offers.find(x=>x.id===args.p_scope),seller=o.id===S1?MER1:MER2;return {offer_scope_id:o.id,pickup_slot_id:args.p_slot,quantity:args.p_quantity,mode:"test",sale_model:o.sale_model,
+      seller_id:seller,seller_of_record_id:seller,stock_owner_id:seller,invoice_issuer_id:seller,refund_owner_id:seller,sku_id:o.id,pickup_location_id:SITE,
+      terms_sha256:options.sha,revision:1,currency:"INR",unit_price_minor:o.unit_price_minor,subtotal_minor:o.unit_price_minor*args.p_quantity,tax_minor:0,pickup_fee_minor:o.pickup_fee_minor,total_minor:o.unit_price_minor*args.p_quantity+o.pickup_fee_minor,
+      product_name:o.product_name,seller_name:o.public_name,pickup_site_name:"QA counter",opens_at:"2026-12-24T12:00:00Z",closes_at:"2026-12-24T13:00:00Z"};
+    }
+    if(name==="submit_my_city_commercial_pickup_batch"){
+     if(state.options.unknownFirst&&!state.submitted){state.submitted=args;throw Error("unknown");}
+     const rows=args.p_entries.map((e,i)=>({order_id:i===0?"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa":"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",entry_request_id:e.request_id,offer_scope_id:e.offer_scope_id,seller_id:e.reviewed_quote.seller_id,pickup_slot_id:e.pickup_slot_id,total_minor:e.reviewed_quote.total_minor,pickup_fee_minor:e.reviewed_quote.pickup_fee_minor,separate_payment_obligation:true}));
+     const result={batch_id:"cccccccc-cccc-4ccc-8ccc-cccccccccccc",batch_request_id:args.p_batch_request_id,order_count:rows.length,total_minor:rows.reduce((n,x)=>n+x.total_minor,0),total_pickup_fee_minor:rows.reduce((n,x)=>n+x.pickup_fee_minor,0),currency:"INR",mode:"test",payment_model:"SEPARATE_CANONICAL_ORDER_PAYMENTS",orders:rows};
+     state.receipt=state.options.badReceipt?{...result,total_minor:1}:result;return state.receipt;
+    }
+    if(name==="read_my_city_commercial_pickup_batch")return state.receipt;
+    if(name==="list_my_city_commercial_orders")return state.user===U&&state.options.packed&&state.receipt?state.receipt.orders.map(x=>({order_id:x.order_id,mode:"test",order_status:"PACKED",payment_status:"CAPTURED"})):[];
+    throw Error("unexpected RPC");
+   }};
+  mod.configureCityCommercialBag(config);
+  state.offers=offers;
+  if(options.enabled!==false){for(const o of offers)await mod.addCityCommercialOfferToBag(o);}
+  state.mount=mod.mountCityCommercialBag("/workspace/customer/cart",target);
+ },{offers,TERMS,U,OTHER,S1,S2,L1,L2,MER1,MER2,SITE,options:{...options,sha:sha(TERMS)}});
+ return page.locator("#bag-qa");
+}
+async function review(p){
+ for(const card of await p.locator("[data-commercial-bag-entry]").all()){
+  await card.getByRole("button",{name:"केंद्र के समय जाँचें"}).click();
+  await card.locator("select").selectOption({index:1});
+ }
+ await p.getByRole("button",{name:"सभी दाम और शर्तें जाँचें"}).click();
+}
+
+(async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});try{for(const width of [390,1440]){let c=await b.newContext({viewport:{width,height:900},serviceWorkers:'block'});try{await c.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin!=='https://offline-q05.invalid'||r.request().method()!=='GET')return r.abort();if(u.pathname==='/gramsetu/marketplace/')return r.fulfill({contentType:'text/html',body:'<!doctype html><html lang="hi"><body></body></html>'});if(u.pathname==='/gramsetu/marketplace/city-commercial-bag.js')return r.fulfill({contentType:'text/javascript',body:fs.readFileSync(path.join(__dirname,'../city-commercial-bag.js'),'utf8')});return r.abort();});let page=await c.newPage(),p=await boot(page,{unknownFirst:true});await expect(p.locator('[data-commercial-bag-entry]')).toHaveCount(2);const first=p.locator('[data-commercial-bag-entry]').first();await first.locator('input').fill('2');await first.locator('input').dispatchEvent('change');await review(p);await expect(p.locator('[data-commercial-batch-reviewed]')).toHaveCount(1);await p.locator('[data-commercial-batch-reviewed] input').check();const before=await page.evaluate(()=>qa.calls.length);await c.setOffline(true);await expect(p.getByRole('status')).toContainText('नेटवर्क नहीं है');await expect(p.locator('[data-commercial-batch-reviewed]')).toHaveCount(0);await expect(p.locator('[data-commercial-bag-entry]')).toHaveCount(0);assert.equal(await page.evaluate(()=>qa.calls.length),before);await c.setOffline(false);await expect(p.getByRole('status')).toContainText('नेटवर्क लौटा');assert.equal(await page.evaluate(()=>qa.calls.length),before);await expect(p.locator('[data-commercial-bag-entry]')).toHaveCount(0);await p.getByRole('button',{name:'सुरक्षित थैला फिर खोलें'}).click();await expect(first.locator('input')).toHaveValue('2');await p.getByRole('button',{name:'सभी दाम और शर्तें जाँचें'}).click();await expect(p.locator('[data-commercial-batch-reviewed]')).toHaveCount(1);assert.equal(await p.locator('[data-commercial-batch-reviewed] input').isChecked(),false);await p.locator('[data-commercial-batch-reviewed] input').check();await p.getByRole('button',{name:'सभी ऑर्डर एक साथ पुष्टि करें'}).click();await expect(p.getByRole('button',{name:'सर्वर से खरीदारी जाँचें'})).toBeVisible();assert.equal(await page.evaluate(()=>qa.calls.filter(x=>x.name.startsWith('submit_')).length),1);await c.setOffline(true);await expect(p.getByRole('button',{name:'सर्वर से खरीदारी जाँचें'})).toHaveCount(0);assert.equal(await page.evaluate(()=>qa.calls.filter(x=>x.name==='read_my_city_commercial_pickup_batch').length),0);await c.setOffline(false);await expect(p.getByRole('status')).toContainText('नेटवर्क लौटा');await expect(p.getByRole('button',{name:'वही अनुरोध फिर भेजें'})).toHaveCount(0);await p.getByRole('button',{name:'सुरक्षित थैला फिर खोलें'}).click();await p.getByRole('button',{name:'सर्वर से खरीदारी जाँचें'}).click();await expect(p.getByRole('button',{name:'वही अनुरोध फिर भेजें'})).toBeVisible();await c.setOffline(true);await expect(p.getByRole('button',{name:'वही अनुरोध फिर भेजें'})).toHaveCount(0);await c.setOffline(false);await p.getByRole('button',{name:'सुरक्षित थैला फिर खोलें'}).click();await expect(p.getByRole('button',{name:'वही अनुरोध फिर भेजें'})).toHaveCount(0);await p.getByRole('button',{name:'सर्वर से खरीदारी जाँचें'}).click();await p.getByRole('button',{name:'वही अनुरोध फिर भेजें'}).click();await expect(p.locator('[data-commercial-batch-receipt]')).toHaveCount(1);const writes=await page.evaluate(()=>qa.calls.filter(x=>x.name.startsWith('submit_')).map(x=>x.args));assert.equal(writes.length,2);assert.deepEqual(writes[0],writes[1]);
+ // Account change during known outage clears all previous bag and receipt state.
+ p=await boot(page);await expect(p.locator('[data-commercial-bag-entry]')).toHaveCount(2);await c.setOffline(true);await page.evaluate(({OTHER})=>{qa.user=OTHER;window.dispatchEvent(new Event('gramsetu:staging-session-changed'));},{OTHER});await expect(p.locator('[data-commercial-bag-entry]')).toHaveCount(0);await c.setOffline(false);await p.getByRole('button',{name:'सुरक्षित थैला फिर खोलें'}).click();await expect(p.locator('[data-commercial-bag-entry]')).toHaveCount(0);p=await boot(page);await expect(p.locator('[data-commercial-bag-entry]')).toHaveCount(2);await c.setOffline(true);await expect(p.locator('[data-commercial-bag-entry]')).toHaveCount(0);await page.evaluate(()=>{qa.user=null;});await c.setOffline(false);await p.getByRole('button',{name:'सुरक्षित थैला फिर खोलें'}).click();await expect(p.getByRole('status')).toContainText('पुराना थैला हटा दिया गया');assert.equal(await page.evaluate(()=>qa.mod.cityCommercialBagCount()),0);assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);console.log('PASS '+width+' Q05 real offline/reconnect, retained quantity+slot draft, fresh consent, explicit readback, same-id replay, revoked retry after reconnect, account clear, no persistence');}finally{await c.close();}}}finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1});

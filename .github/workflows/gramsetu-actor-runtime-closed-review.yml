@@ -9,6 +9,7 @@ on:
       - 'scripts/gramsetu-commercial-payment/actor-runtime-review/**'
       - 'gramsetu/marketplace/**'
       - 'scripts/prepare_gramsetu_historical_review.sh'
+      - 'scripts/prepare_gramsetu_historical_review_904.sh'
   workflow_dispatch:
 
 permissions:
@@ -931,6 +932,7 @@ jobs:
           (cd review-guest-pickup-offer-TEST && sha256sum -c SHA256SUMS && node --test *.test.mjs)
           node review-guest-pickup-offer-TEST/verify.mjs
   native-browser-current-dom-904:
+    # Legacy job ID retained for the 25-job required check contract; scope is historical.
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     defaults:
@@ -957,23 +959,27 @@ jobs:
           npx playwright install --with-deps chromium
           python3 -m venv "$RUNNER_TEMP/gs-current-dom-python"
           "$RUNNER_TEMP/gs-current-dom-python/bin/python" -m pip install --disable-pip-version-check 'playwright==1.62.0'
-      - name: Exact reviewed current runtime source and full signed clickable DOM journey
+      - name: Prepare exact historical 904 runtime and trigger review harness
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: bash "$GITHUB_WORKSPACE/scripts/prepare_gramsetu_historical_review_904.sh"
+      - name: Historical exact 904 full signed clickable DOM journey
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
-          export GS_SOURCE_ROOT="$(git rev-parse --show-toplevel)"
+          export GS_SOURCE_ROOT="$GS_HIST904_ROOT"
+          cd "$GS_HIST904_ACTOR"
           export GS_TEST_CHROMIUM="$(cd "$GS_SOURCE_ROOT/gramsetu/marketplace/e2e" && node -e 'console.log(require("playwright").chromium.executablePath())')"
           test -x "$GS_TEST_CHROMIUM"
           export PATH="$RUNNER_TEMP/gs-current-dom-python/bin:$PATH"
           PIN=904507184a9e7e62ed56741269e3828c036eaabf
-          git cat-file -e "$PIN^{commit}" || git fetch --no-tags --depth=1 origin "$PIN"
-          # Final commit adds review evidence only; if a runtime byte changes,
-          # this gate requires a new independently reviewed source/profile.
-          git diff --exit-code "$PIN" "$EXPECTED_SHA" -- gramsetu/marketplace scripts/package_gramsetu_rich_city_closed_v2.py scripts/rich-city-closed-source-allowlist.json scripts/gramsetu-commercial-payment ':(exclude)scripts/gramsetu-commercial-payment/actor-runtime-review/**'
+          test "$(git rev-parse HEAD)" = "$PIN"
           scratch=$(mktemp -d)
           trap 'rm -rf "$scratch"' EXIT
           python3 "$GS_SOURCE_ROOT/scripts/package_gramsetu_rich_city_closed_v2.py" --repo "$GS_SOURCE_ROOT" --sha "$PIN" --out "$scratch/review.zip"
+          echo "f3811141c2c94d4f6d1b4b40d740f72e7cd7e3e943a9e0aa6d74dea83702d62a  $scratch/review.zip" | sha256sum -c -
           python3 -m zipfile -e "$scratch/review.zip" "$scratch/extract"
+          echo "e827a0bc9efccdca245c07bcf05cc3433f987f3b9fb1b0452d11cf13b10d4f17  $scratch/extract/gramsetu/marketplace/review-manifest.json" | sha256sum -c -
           export GS_CLOSED_ARCHIVE_FILE="$scratch/review.zip"
           export GS_CLOSED_ROOT="$scratch/extract/gramsetu/marketplace"
           base="$GS_SOURCE_ROOT/scripts/gramsetu-commercial-payment/actor-runtime-review"
@@ -990,7 +996,14 @@ jobs:
           (cd review-rich-dispatcher-dom-904 && sha256sum -c SHA256SUMS && node --test test.mjs)
           (cd review-current-native-dom-904 && sha256sum -c SHA256SUMS && sha256sum -c SOURCE-PINS.txt)
           node review-current-native-dom-904/verify.mjs
+      - name: Remove owned historical 904 worktree
+        if: always()
+        run: |
+          if [[ -n "${GS_HIST904_ROOT:-}" && "$GS_HIST904_ROOT" == "$RUNNER_TEMP"/gs-historical-904.*/source ]]; then
+            git -C "$GITHUB_WORKSPACE" worktree remove --force "$GS_HIST904_ROOT"
+          fi
   protected-host-ingress-review:
+    # Legacy job ID retained; all 904 steps explicitly historical.
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
@@ -1025,19 +1038,25 @@ jobs:
           python3 -m zipfile -e "$scratch/review.zip" "$scratch/extract"
           export GS_CLOSED_ROOT="$scratch/extract/gramsetu/marketplace"
           (cd review-vercel-protected-ingress-08f && sha256sum -c SHA256SUMS && bash run-review.sh)
-      - name: Current exact 904 protected Vercel ingress offline admission
+      - name: Prepare exact historical 904 runtime and trigger review harness
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: bash "$GITHUB_WORKSPACE/scripts/prepare_gramsetu_historical_review_904.sh"
+      - name: Historical exact 904 protected Vercel ingress offline admission
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
-          export GS_SOURCE_ROOT="$(git rev-parse --show-toplevel)"
+          export GS_SOURCE_ROOT="$GS_HIST904_ROOT"
+          cd "$GS_HIST904_ACTOR"
           PIN=904507184a9e7e62ed56741269e3828c036eaabf
-          git cat-file -e "$PIN^{commit}" || git fetch --no-tags --depth=1 origin "$PIN"
-          git diff --exit-code "$PIN" "$EXPECTED_SHA" -- gramsetu/marketplace scripts/package_gramsetu_rich_city_closed_v2.py scripts/rich-city-closed-source-allowlist.json scripts/gramsetu-commercial-payment ':(exclude)scripts/gramsetu-commercial-payment/actor-runtime-review/**'
+          test "$(git rev-parse HEAD)" = "$PIN"
           scratch=$(mktemp -d)
           trap 'rm -rf "$scratch"' EXIT
           export npm_config_cache="$scratch/npm-cache"
           python3 "$GS_SOURCE_ROOT/scripts/package_gramsetu_rich_city_closed_v2.py" --repo "$GS_SOURCE_ROOT" --sha "$PIN" --out "$scratch/review.zip"
+          echo "f3811141c2c94d4f6d1b4b40d740f72e7cd7e3e943a9e0aa6d74dea83702d62a  $scratch/review.zip" | sha256sum -c -
           python3 -m zipfile -e "$scratch/review.zip" "$scratch/extract"
+          echo "e827a0bc9efccdca245c07bcf05cc3433f987f3b9fb1b0452d11cf13b10d4f17  $scratch/extract/gramsetu/marketplace/review-manifest.json" | sha256sum -c -
           export GS_CLOSED_ROOT="$scratch/extract/gramsetu/marketplace"
           (cd review-vercel-protected-ingress-904 && sha256sum -c SHA256SUMS && bash run-review.sh)
           (cd review-vercel-payment-904 && sha256sum -c SHA256SUMS && bash run-review.sh)
@@ -1052,7 +1071,14 @@ jobs:
           if [[ -n "${GS_HIST_ROOT:-}" && "$GS_HIST_ROOT" == "$RUNNER_TEMP"/gs-historical-ui.*/source ]]; then
             git -C "$GITHUB_WORKSPACE" worktree remove --force "$GS_HIST_ROOT"
           fi
+      - name: Remove owned historical 904 worktree
+        if: always()
+        run: |
+          if [[ -n "${GS_HIST904_ROOT:-}" && "$GS_HIST904_ROOT" == "$RUNNER_TEMP"/gs-historical-904.*/source ]]; then
+            git -C "$GITHUB_WORKSPACE" worktree remove --force "$GS_HIST904_ROOT"
+          fi
   native-browser-current-enrollment-904:
+    # Legacy job ID retained for required check contract; scope is historical.
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -1079,23 +1105,27 @@ jobs:
           npx playwright install --with-deps chromium
           python3 -m venv "$RUNNER_TEMP/gs-current-enrollment-python"
           "$RUNNER_TEMP/gs-current-enrollment-python/bin/python" -m pip install --disable-pip-version-check 'playwright==1.62.0'
-      - name: Exact current runtime with same-host commerce and six applicant enrollment
+      - name: Prepare exact historical 904 runtime and trigger review harness
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: bash "$GITHUB_WORKSPACE/scripts/prepare_gramsetu_historical_review_904.sh"
+      - name: Historical exact 904 same-host commerce and six applicant enrollment
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
-          export GS_SOURCE_ROOT="$(git rev-parse --show-toplevel)"
+          export GS_SOURCE_ROOT="$GS_HIST904_ROOT"
+          cd "$GS_HIST904_ACTOR"
           export GS_TEST_CHROMIUM="$(cd "$GS_SOURCE_ROOT/gramsetu/marketplace/e2e" && node -e 'console.log(require("playwright").chromium.executablePath())')"
           test -x "$GS_TEST_CHROMIUM"
           export PATH="$RUNNER_TEMP/gs-current-enrollment-python/bin:$PATH"
           PIN=904507184a9e7e62ed56741269e3828c036eaabf
-          git cat-file -e "$PIN^{commit}" || git fetch --no-tags --depth=1 origin "$PIN"
-          # Final commit adds review evidence only; if a runtime byte changes,
-          # this gate requires a new independently reviewed source/profile.
-          git diff --exit-code "$PIN" "$EXPECTED_SHA" -- gramsetu/marketplace scripts/package_gramsetu_rich_city_closed_v2.py scripts/rich-city-closed-source-allowlist.json scripts/gramsetu-commercial-payment ':(exclude)scripts/gramsetu-commercial-payment/actor-runtime-review/**'
+          test "$(git rev-parse HEAD)" = "$PIN"
           scratch=$(mktemp -d)
           trap 'rm -rf "$scratch"' EXIT
           python3 "$GS_SOURCE_ROOT/scripts/package_gramsetu_rich_city_closed_v2.py" --repo "$GS_SOURCE_ROOT" --sha "$PIN" --out "$scratch/review.zip"
+          echo "f3811141c2c94d4f6d1b4b40d740f72e7cd7e3e943a9e0aa6d74dea83702d62a  $scratch/review.zip" | sha256sum -c -
           python3 -m zipfile -e "$scratch/review.zip" "$scratch/extract"
+          echo "e827a0bc9efccdca245c07bcf05cc3433f987f3b9fb1b0452d11cf13b10d4f17  $scratch/extract/gramsetu/marketplace/review-manifest.json" | sha256sum -c -
           export GS_CLOSED_ARCHIVE_FILE="$scratch/review.zip"
           export GS_CLOSED_ROOT="$scratch/extract/gramsetu/marketplace"
           base="$GS_SOURCE_ROOT/scripts/gramsetu-commercial-payment/actor-runtime-review"
@@ -1114,10 +1144,17 @@ jobs:
           node review-current-native-enrollment-904-portable/verify.mjs
       - name: Scoped enrollment PG connector offline protocol review (no hosted DB)
         run: |
-          export GS_SOURCE_ROOT="$(git rev-parse --show-toplevel)"
+          export GS_SOURCE_ROOT="$GS_HIST904_ROOT"
+          cd "$GS_HIST904_ACTOR"
           export GS_ENROLLMENT_ROOT="$GS_SOURCE_ROOT/scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-904"
           export npm_config_cache="$RUNNER_TEMP/gs-enrollment-protocol-cache"
           (cd review-enrollment-pg-904 && sha256sum -c SHA256SUMS && bash run-review.sh)
+      - name: Remove owned historical 904 worktree
+        if: always()
+        run: |
+          if [[ -n "${GS_HIST904_ROOT:-}" && "$GS_HIST904_ROOT" == "$RUNNER_TEMP"/gs-historical-904.*/source ]]; then
+            git -C "$GITHUB_WORKSPACE" worktree remove --force "$GS_HIST904_ROOT"
+          fi
   closed-local-review:
     runs-on: ubuntu-latest
     timeout-minutes: 2

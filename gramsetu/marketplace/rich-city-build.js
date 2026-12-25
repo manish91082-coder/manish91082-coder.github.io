@@ -59,3 +59,12 @@ export const RICH_CITY_LEGACY_METADATA_UI_BUILD=null;
 
 // Separate signed local-only simulation: never genuine provider checkout.
 export const RICH_CITY_LOCAL_TEST_PAYMENT_UI_BUILD=null;
+
+// Independent signed local TEST-only complaint photo lane; default closed.
+export const RICH_CITY_COMPLAINT_PHOTO_UI_BUILD=null;
+
+// Separate exact signed local TEST pickup replacement, default closed.
+export const RICH_CITY_SLOT_REPLACEMENT_UI_BUILD=null;
+
+// Independent signed local TEST-only catalogue actions; default closed.
+export const RICH_CITY_CATALOGUE_ACTION_UI_BUILD=null;

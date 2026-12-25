@@ -3,8 +3,8 @@ const routes=new Set(["/workspace/seller/catalogue","/workspace/producer/catalog
 const allowed=new Set(["read_my_city_commercial_actor_activations","read_my_city_commercial_catalogue_context","list_my_city_commercial_catalogue_work","read_my_city_commercial_catalogue_permissions","read_city_commercial_catalogue_review_evidence","submit_city_commercial_catalogue_draft","confirm_city_commercial_catalogue_producer","review_city_commercial_catalogue","publish_city_commercial_catalogue"]);
 const panels=new WeakMap();
 let adapter;
-export function configureCityCommercialCatalogue({enabled=false,getSession,callRpc,loadApprovedSupplyTerms,loadReviewedEvidence,ops0212=false,allowedActions=[],sellerDraft=false,roleProjection=null}={}){
- adapter=enabled===true&&typeof getSession==="function"&&typeof callRpc==="function"?{getSession,callRpc,loadApprovedSupplyTerms,loadReviewedEvidence,ops0212,sellerDraft,roleProjection,allowedActions:new Set(allowedActions)}:undefined;
+export function configureCityCommercialCatalogue({enabled=false,getSession,callRpc,loadApprovedSupplyTerms,loadReviewedEvidence,ops0212=false,allowedActions=[],sellerDraft=false,roleProjection=null,actionDraft=null}={}){
+ adapter=enabled===true&&typeof getSession==="function"&&typeof callRpc==="function"?{getSession,callRpc,loadApprovedSupplyTerms,loadReviewedEvidence,ops0212,sellerDraft,roleProjection,actionDraft,allowedActions:new Set(allowedActions)}:undefined;
 }
 export function cityCommercialCatalogueEnabled(path){return Boolean(adapter)&&routes.has(path);}
 async function digest(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");}
@@ -123,7 +123,7 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
     if(typeof permissions.materials==="string")card.append(node("p","सामग्री: "+permissions.materials),node("p","उत्पत्ति: "+permissions.producer_site_name+" · "+permissions.activity_claim));
     card.append(node("p",row.listing_id?"सूची तैयार है। स्टॉक, मार्ग, ऑफ़र और बिक्री की अलग मंज़ूरी बाकी।":row.reviewed?"स्वतंत्र जाँच पूरी। अलग संचालन मंज़ूरी बाकी।":row.producer_confirmed?"उत्पादक की पुष्टि दर्ज। प्रमाण की स्वतंत्र जाँच बाकी।":"उत्पादक की पुष्टि बाकी।"));
     work.append(card);
-    if(capability("confirm_city_commercial_catalogue_producer")&&permissions.can_producer_confirm===true&&!row.producer_confirmed){
+    if((a.actionDraft===null||a.actionDraft===row.draft_id)&&capability("confirm_city_commercial_catalogue_producer")&&permissions.can_producer_confirm===true&&!row.producer_confirmed){
      const show=node("button","स्वीकृत आपूर्ति शर्तें पढ़ें");show.type="button";card.append(show);
      show.addEventListener("click",async()=>{show.disabled=true;try{
       if(typeof a.loadApprovedSupplyTerms!=="function")throw Error("TERMS_UNAVAILABLE");
@@ -132,7 +132,7 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
       const pre=node("pre",text);pre.style.whiteSpace="pre-wrap";card.append(pre,confirmForm("मैं ये जाँची हुई आपूर्ति शर्तें स्वीकार करता/करती हूँ।","उत्पादक पुष्टि दर्ज करें",()=>mutate(version,"confirm_city_commercial_catalogue_producer",{p_draft:row.draft_id,...(a.ops0212?{}:{p_terms_sha256:row.supply_terms_sha256})})));
      }catch{if(live(version)){card.append(node("p","स्वीकृत शर्तें नहीं मिलीं। पुष्टि बंद है।"));show.disabled=false;}}});
     }
-    if(capability("review_city_commercial_catalogue")&&permissions.can_review===true&&row.producer_confirmed&&!row.reviewed&&uuid.test(row.manifest_id||"")){
+    if((a.actionDraft===null||a.actionDraft===row.draft_id)&&capability("review_city_commercial_catalogue")&&permissions.can_review===true&&row.producer_confirmed&&!row.reviewed&&uuid.test(row.manifest_id||"")){
      const show=node("button","वास्तविक प्रमाण खोलें");show.type="button";card.append(show);
      show.addEventListener("click",async()=>{show.disabled=true;try{
       const meta=await rpc("read_city_commercial_catalogue_review_evidence",{p_draft:row.draft_id,p_manifest:row.manifest_id});
@@ -142,7 +142,7 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
       card.append(rendered,confirmForm("उत्पत्ति, वास्तविक चित्र, अधिकार और श्रेणी की जाँच कर ली है।","स्वतंत्र समीक्षा दर्ज करें",()=>mutate(version,"review_city_commercial_catalogue",{p_draft:row.draft_id,p_manifest:row.manifest_id})));
      }catch{if(live(version)){card.append(node("p","वास्तविक प्रमाण सत्यापित नहीं हुए। समीक्षा बंद है।"));show.disabled=false;}}});
     }
-    if(capability("publish_city_commercial_catalogue")&&permissions.can_publish===true&&row.reviewed&&!row.listing_id)card.append(confirmForm("स्वतंत्र समीक्षा के आधार पर सूची तैयार करें; बिक्री स्वतः चालू नहीं होगी।","संचालन सूची मंज़ूर करें",()=>mutate(version,"publish_city_commercial_catalogue",{p_draft:row.draft_id})));
+    if((a.actionDraft===null||a.actionDraft===row.draft_id)&&capability("publish_city_commercial_catalogue")&&permissions.can_publish===true&&row.reviewed&&!row.listing_id)card.append(confirmForm("स्वतंत्र समीक्षा के आधार पर सूची तैयार करें; बिक्री स्वतः चालू नहीं होगी।","संचालन सूची मंज़ूर करें",()=>mutate(version,"publish_city_commercial_catalogue",{p_draft:row.draft_id})));
    }
    if(a.roleProjection&&!displayed)work.append(node("p","प्राप्त सीमित सर्वर सूची में इस भूमिका से जुड़ा कोई जाँचा उत्पाद प्रारूप नहीं मिला।"));
    status.textContent=a.sellerDraft&&pending?"पिछले प्रारूप की वर्तमान पुष्टि नहीं मिली। उसी विवरण को सुरक्षित रखें; स्वतः दोबारा नहीं भेजा जाएगा।":"अपने खाते की स्थिति सर्वर से जाँची गई।";
