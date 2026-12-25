@@ -52,6 +52,22 @@ jobs:
         run: node --test increment-0238/*.test.mjs increment-0239/*.test.mjs increment-0240/*.test.mjs increment-0242/*.test.mjs increment-0243/*.test.mjs increment-0244/*.test.mjs increment-0245/*.test.mjs
       - name: E05 offline bounded batch quote review (no checkout permission)
         run: node --test e05-batch-review/review-only-batch.test.mjs
+      - name: Closed rich TEST payment commissioning composition (no actual provider)
+        run: |
+          export GS_REVIEW_REPO="$(git rev-parse --show-toplevel)"
+          (cd "$GS_REVIEW_REPO"; sha256sum -c scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-test-payment-commissioning/SOURCE-PINS.txt)
+          (cd review-rich-test-payment-commissioning && sha256sum -c SHA256SUMS && node --test test.mjs)
+      - name: Exact independently signed rich artifact binder (historical 9a8 source)
+        run: |
+          export GS_SOURCE_ROOT="$(git rev-parse --show-toplevel)"
+          # Reproduce the deliberately pinned historical review, not an assertion of current deployment.
+          PIN=9a8b83769c7b2040bcc2af29f41da68c66013416
+          git cat-file -e "$PIN^{commit}" || git fetch --no-tags --depth=1 origin "$PIN"
+          scratch=$(mktemp -d)
+          trap 'rm -rf "$scratch"' EXIT
+          python3 "$GS_SOURCE_ROOT/scripts/package_gramsetu_rich_city_closed.py" --repo "$GS_SOURCE_ROOT" --sha "$PIN" --out "$scratch/review.zip"
+          python3 -m zipfile -e "$scratch/review.zip" "$scratch/extract"
+          (cd review-rich-artifact-binder && sha256sum -c SHA256SUMS && GS_CLOSED_ROOT="$scratch/extract/gramsetu/marketplace" node --test test.mjs)
       - name: Offline synthetic artifact reproduction and explicit suggestion boundary
         run: python3 increment-0244/test_train.py && python3 increment-0244/train_synthetic.py --verify
   native-base:
@@ -328,14 +344,49 @@ jobs:
           export GS_CHROMIUM_EXECUTABLE="$(cd "$GS_REPO_ROOT/gramsetu/marketplace/e2e" && node -e 'console.log(require("playwright").chromium.executablePath())')"
           test -x "$GS_CHROMIUM_EXECUTABLE"
           (cd review-e04-browser-native && sha256sum -c SHA256SUMS && ./run-evaluator.sh && ./run-regressions.sh)
+  native-browser-partner-ops:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact triggering source
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exact locked disposable test dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install existing pinned Chromium
+        working-directory: gramsetu/marketplace/e2e
+        run: |
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Actual local center-cash independent reviewed packets
+        run: |
+          (cd review-0254 && sha256sum -c SHA256SUMS)
+          node review-0254/verify.mjs
+          (cd review-0255 && sha256sum -c SHA256SUMS)
+          node review-0255/verify.mjs
+          export GS_REPO_ROOT="$(git rev-parse --show-toplevel)"
+          export GS_CHROMIUM_EXECUTABLE="$(cd "$GS_REPO_ROOT/gramsetu/marketplace/e2e" && node -e 'console.log(require("playwright").chromium.executablePath())')"
+          test -x "$GS_CHROMIUM_EXECUTABLE"
+          (cd review-delivery-role-e03 && sha256sum -c SHA256SUMS && ./run-evaluator.sh && ./run-regressions.sh)
   closed-local-review:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     if: ${{ always() }}
-    needs: [contract-mocks, native-base, native-older, native-signed, native-latest, native-non-test, native-seller-decline, native-admission-boundaries, native-browser-offers, native-browser-city-chain, native-browser-e04]
+    needs: [contract-mocks, native-base, native-older, native-signed, native-latest, native-non-test, native-seller-decline, native-admission-boundaries, native-browser-offers, native-browser-city-chain, native-browser-e04, native-browser-partner-ops]
     steps:
       - name: Require every independent review job to pass
         env:
           RESULTS: ${{ toJSON(needs) }}
         run: |
-          python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert len(r)==11 and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
+          python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert len(r)==12 and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'

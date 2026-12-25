@@ -4,7 +4,7 @@ const ID=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const routes=new Set(["/workspace/verifier/enrollment","/workspace/operations/enrollment"]);
 const names={SELLER:"विक्रेता",PRODUCER:"उत्पादक",FRANCHISE:"फ़्रेंचाइज़",DISTRIBUTOR:"वितरक",DELIVERY:"डिलीवरी पार्टनर"};
 let adapter;
-export function configureCityCommercialEnrollmentReview({enabled=false,getSession,callRpc,deliveryReview=false,deliveryApprove=false,onlyDelivery=false}={}){adapter=enabled===true&&typeof getSession==="function"&&typeof callRpc==="function"?{getSession,callRpc,deliveryReview,deliveryApprove,onlyDelivery}:null;}
+export function configureCityCommercialEnrollmentReview({enabled=false,getSession,callRpc,deliveryReview=false,deliveryApprove=false,onlyDelivery=false,typedOperational=false}={}){adapter=enabled===true&&typeof getSession==="function"&&typeof callRpc==="function"?{getSession,callRpc,deliveryReview,deliveryApprove,onlyDelivery,typedOperational}:null;}
 export const cityCommercialEnrollmentReviewEnabled=path=>Boolean(adapter&&routes.has(path));
 const n=(tag,text)=>{let e=document.createElement(tag);e.textContent=String(text??"");return e;};
 export async function mountCityCommercialEnrollmentReview(path,target){
@@ -14,9 +14,10 @@ export async function mountCityCommercialEnrollmentReview(path,target){
  let epoch=0,user=null,disposed=false,busy=false,pending=new Map();
  const live=v=>!disposed&&section.isConnected&&adapter===a&&epoch===v;
  const identity=async()=>{const id=(await a.getSession())?.user?.id;return ID.test(id||"")?id:null;};
- const list=()=>a.callRpc("list_my_city_commercial_enrollment_review_work",{p_limit:50});
+ const listLimit=a.typedOperational===true?30:50;
+ const list=()=>a.callRpc("list_my_city_commercial_enrollment_review_work",{p_limit:listLimit});
  const deliveryProjection=r=>r?.role==="DELIVERY"&&["admission_recorded","admission_current","transport_ready","can_approve_delivery"].every(k=>typeof r[k]==="boolean")&&r.can_activate===false&&r.home_delivery_active===false&&r.activation_recorded===r.admission_recorded&&r.capability_current===r.admission_current&&(!r.admission_current||r.admission_recorded&&r.transport_ready)&&(!r.can_approve_delivery||r.is_operations===true&&r.is_reviewer!==true&&r.admission_recorded===false&&r.attested===true&&r.pending_bound===true&&r.identity_ready===true&&r.site_ready===true&&r.transport_ready===true);
- const valid=rows=>Array.isArray(rows)&&rows.every(r=>ID.test(r?.assignment_id||"")&&ID.test(r.enrollment_id||"")&&Object.hasOwn(names,r.role));
+ const valid=rows=>Array.isArray(rows)&&rows.length<=listLimit&&rows.every(r=>ID.test(r?.assignment_id||"")&&ID.test(r.enrollment_id||"")&&Object.hasOwn(names,r.role));
  async function load(){
   const v=++epoch;body.replaceChildren();status.textContent="आवंटित स्थिति जाँच रहे हैं…";
   try{const next=await identity();if(!live(v))return;if(next!==user){pending.clear();user=next;}if(!user){status.textContent="अपना अधिकृत कर्मचारी खाता खोलें।";return;}
@@ -47,7 +48,7 @@ export async function mountCityCommercialEnrollmentReview(path,target){
      };
     }
    }
-   if(live(v))status.textContent=body.children.length?"केवल आवंटित अधिकृत रिकॉर्ड।":"इस कर्मचारी को कोई वर्तमान अधिकृत आवेदन आवंटित नहीं है।";
+   if(live(v)){status.textContent=body.children.length?"केवल आवंटित अधिकृत रिकॉर्ड।":"इस कर्मचारी को कोई वर्तमान अधिकृत आवेदन आवंटित नहीं है।";if(a.typedOperational&&rows.length===listLimit)body.append(n("p","सर्वर ने अधिकतम 30 आवंटित रिकॉर्ड लौटाए हैं। इसे पूरी सूची की पुष्टि न मानें।"));}
   }catch{if(live(v))status.textContent="आवंटित समीक्षा उपलब्ध नहीं।";}
  }
  refresh.onclick=()=>{if(!busy)void load();};const changed=()=>{pending.clear();body.replaceChildren();user=null;void load();};window.addEventListener("gramsetu:staging-session-changed",changed);await load();

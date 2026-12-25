@@ -41,7 +41,9 @@ def exercise(db):
         send(cfg);calls={'issue':0,'read':0,'list':0,'artifact':0};results=[]
         try:
             while True:
-                line=p.stdout.readline();need(bool(line));req=json.loads(line);op=req['op'];a=req.get('args',{})
+                line=p.stdout.readline()
+                if not line:raise AssertionError(f'E03 browser exited before done: returncode={p.wait(timeout=10)} completed_roles={len(results)} native_rpc_counts={calls}')
+                req=json.loads(line);op=req['op'];a=req.get('args',{})
                 if op=='done':break
                 if op=='result':results.append(a);continue
                 if op=='artifact':

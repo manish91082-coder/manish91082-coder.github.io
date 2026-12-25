@@ -18,7 +18,7 @@ for f in "$ROOT"/gramsetu/marketplace/*; do
 done
 if [ "$MODE" = "E04 source mode audited_baseline_overlay" ]; then
   (cd "$TEMP"; patch -p1 < "$HERE/terminal-denial-source.patch"; grep -E 'gramsetu/marketplace/(rich-city-shell.js|rich-shell-binding-v8.mjs|village-city-browser-bridge-v8.mjs)$' "$HERE/SOURCE-PINS-CORRECTED.sha256" | sha256sum -c)
-elif [ "$MODE" != "E04 source mode audited_corrected_canonical" ]; then
+elif [ "$MODE" != "E04 source mode audited_corrected_canonical" ] && [ "$MODE" != "E04 source mode audited_current_staff_limit" ]; then
   echo 'Unrecognized audited source mode' >&2;exit 1
 fi
 ln -s "$ROOT/gramsetu/marketplace/e2e/node_modules" "$TEMP/gramsetu/marketplace/e2e/node_modules"

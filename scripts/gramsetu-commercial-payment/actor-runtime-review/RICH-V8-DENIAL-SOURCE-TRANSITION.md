@@ -26,3 +26,23 @@ Re-run the five affected review packages, E04 native/browser and its original
 V8, two-tab, keyboard and focus regressions. Rebuild the deterministic closed
 rich archive from the next exact commit. Do not claim same-build hosted,
 commercial or provider TEST acceptance from an isolated fixture.
+
+## Exact 9a8b837 typed staff queue correction
+Actual signed DELIVERY enrollment browser reached a native limit denial because
+the legacy module requested 50 but current typed operational lane permits only
+1–30. The correction explicitly marks the existing rich typed mount and asks
+for 30 there, validates returned count, and displays an honest maximum-window
+notice. Legacy standalone behavior remains 50. No native cap, role, grant,
+route, offer, order or payment authorization changes.
+
+9a8b837 current hash → staff-limit corrected hash:
+- rich-city-shell.js 8734ec94f64807be1443ec2afbca44947b5a63f7dcf91811122a6d574c228412 → 9b11ac35ba60c5a15b78a312163cc33d057eedae5add6e6cc531b1b432bb153d
+- city-commercial-enrollment-review.js 9849a9e25b19d35c1eb4c8117fa1515cedb27c6d5487af0c96132d6266de6560 → 40dad911a3af13c851c518b3d1e62700a6de161c7be28d0686dcd4c40019c972
+
+Current-source guard changes: review-integrated-checkout and delivery SOURCE-PINS,
+review-e03-membership SOURCE-PINS, review-rich-native-catalogue hook, and E04
+explicit additional SOURCE-PINS-CURRENT (both old sets unmodified). All existing
+historical source/evidence digests remain visible in their exact commits and
+above. Re-run the affected current-source reviews and delivery E03 native/browser
+and original legacy and rich staff regression. This does not approve a host or
+waive independent source-bound hosted release requirements.

@@ -24,3 +24,19 @@ Exact native stack and body/ACL/config checks, actual Chromium fixture and canon
 Final execution log SHA256 7953ca7a5896e7f728135b34456007a41d5b3aafded88c36ec6cd44f5179bc72. Local synthetic current source/actual browser proof, not hosted or physical-device evidence.
 
 Current-source replay pins now follow the independently reviewed narrow V8 denial correction; original baseline evidence and old digests are preserved in the parent `RICH-V8-DENIAL-SOURCE-TRANSITION.md` and historical commit. This does not revalidate any hosted approval.
+
+Current-source replay additionally pins the independently reviewed typed staff queue cap correction; previous exact denial-corrected source hash retained in parent `RICH-V8-DENIAL-SOURCE-TRANSITION.md` and 9a8b837 commit. Historical fixture origin manifests are unchanged.
+
+After the separate current staff-limit correction, highly parallel local
+E03 replay initially timed out on the existing 15s membership-ready status.
+Other exact-source role/route tests passed; the previous log lacks the
+failing role and route details, so the cause cannot be established. An
+independent isolated replay with diagnostic-only fixture instrumentation
+passed all 15 native owner docs, browser reload/download, outsider denial,
+native natural seller expiry and buyer revocation and full zero rollback;
+log SHA256 005c43bc7afb8734a3f2388af67b2654c07e7e90dd2c97b258eb49c557862853.
+The existing 15s browser and natural 60s expiry, canonical auth and all
+assertions remain unchanged. Diagnostic phase labels/aggregate route counts
+and native child exit information are only test instrumentation, not app
+or authority changes. Do not infer a proven transient cause or erase the
+initial failure.

@@ -10,8 +10,11 @@ if (cd "$ROOT"; sha256sum -c "$HERE/SOURCE-PINS.sha256" >/dev/null 2>&1); then
 elif (cd "$ROOT"; sha256sum -c "$HERE/SOURCE-PINS-CORRECTED.sha256" >/dev/null 2>&1); then
   MODE=audited_corrected_canonical
   (cd "$ROOT"; sha256sum -c "$HERE/SOURCE-PINS-CORRECTED.sha256")
+elif (cd "$ROOT"; sha256sum -c "$HERE/SOURCE-PINS-CURRENT.sha256" >/dev/null 2>&1); then
+  MODE=audited_current_staff_limit
+  (cd "$ROOT"; sha256sum -c "$HERE/SOURCE-PINS-CURRENT.sha256")
 else
-  echo 'E04 exact source pins mismatch: neither audited baseline nor audited corrected source' >&2
+  echo 'E04 exact source pins mismatch: no audited baseline, corrected, or current staff-limit source' >&2
   exit 1
 fi
 echo "E04 source mode $MODE"
