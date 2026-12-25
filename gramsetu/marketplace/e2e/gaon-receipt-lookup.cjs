@@ -2,11 +2,16 @@
 const assert=require('node:assert/strict');
 const {expect}=require('@playwright/test');
 async function submitReceiptLookup(page,panel,order,requestCount){
-  // Use the existing cached module's promise; never fetch the catalogue again.
-  await page.evaluate(async()=>{
+  // The fixture panel is mounted by experience.js, which already imports app.js.
+  // Wait for that document before inspecting its existing cached promise.
+  // waitForFunction re-runs only this bounded, read-only readiness check if
+  // navigation replaces the execution context. No receipt action is retried.
+  await expect(panel).toBeVisible();
+  await page.waitForFunction(async()=>{
     const module=await import(new URL('app.js',location.href).href);
     if(!await module.catalogueReady)throw Error('catalogue unavailable');
-  });
+    return true;
+  },undefined,{timeout:20000});
   const field=panel.getByLabel('परीक्षण ऑर्डर कोड');
   await expect(field).toBeVisible();
   await field.fill(order);

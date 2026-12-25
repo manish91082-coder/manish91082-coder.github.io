@@ -78,3 +78,6 @@ export const RICH_CITY_HOME_READ_UI_BUILD=null;
 // Independent exact local TEST E08 cash and read-only successor reviews, default closed.
 export const RICH_CITY_CENTER_CASH_UI_BUILD=null;
 export const RICH_CITY_CENTER_CASH_RECOVERY_UI_BUILD=null;
+
+// Independent signed local TEST franchise title review; default closed.
+export const RICH_CITY_FRANCHISE_TITLE_UI_BUILD=null;

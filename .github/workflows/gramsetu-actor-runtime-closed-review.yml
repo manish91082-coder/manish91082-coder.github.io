@@ -13,6 +13,10 @@ on:
       - 'scripts/verify_gramsetu_reviewed_v4_source.sh'
       - 'scripts/reviewed-gramsetu-v4-source.inventory'
       - 'scripts/reviewed-gramsetu-v5-source.inventory'
+      - 'scripts/reviewed-gramsetu-v5-1-source.inventory'
+      - 'scripts/verify_gramsetu_reviewed_v5_1_source.py'
+      - 'scripts/*gramsetu*closed_v5_1.py'
+      - 'scripts/rich-city-*-allowlist-v5-1.json'
       - 'scripts/verify_gramsetu_reviewed_v5_source.py'
       - 'scripts/*gramsetu*closed_v5.py'
       - 'scripts/rich-city-*-allowlist-v5.json'
@@ -731,11 +735,11 @@ jobs:
           base="$GS_SOURCE_ROOT/scripts/gramsetu-commercial-payment/actor-runtime-review"
           export GS_TEXT_REVIEW_ROOT="$base/review-rich-dispatcher-paid-local/host-binder"
           export GS_CURRENT_HOST_SCRIPT="$base/review-rich-dispatcher-paid-local/browser-paid-host.mjs"
-          export GS_CURRENT_BROWSER_DRIVER="$base/review-rich-dispatcher-paid-local/browser-paid-driver-startup-review.py"
+          export GS_CURRENT_BROWSER_DRIVER="$base/review-rich-dispatcher-paid-local/browser-paid-driver-startup-review-v2.py"
           export GS_CORE_REVIEW_ROOT="$base/review-0256-hardened"
           export GS_PICKUP_REVIEW_ROOT="$base/review-0257-v8"
           export GS_AFTERCARE_REVIEW_ROOT="$base/review-fulfilment-aftercare-http"
-          (cd review-rich-dispatcher-paid-local && sha256sum -c SHA256SUMS && sha256sum -c SHA256SUMS-startup-review && node --test test.mjs)
+          (cd review-rich-dispatcher-paid-local && sha256sum -c SHA256SUMS && sha256sum -c SHA256SUMS-startup-review && sha256sum -c SHA256SUMS-startup-review-v2 && node --test test.mjs)
           (cd review-current-native-fulfilment-7d4 && sha256sum -c SHA256SUMS && sha256sum -c SOURCE-PINS.txt)
           node review-current-native-fulfilment-7d4/verify.mjs
       - name: Remove owned historical review worktree
@@ -1548,17 +1552,18 @@ jobs:
           python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert set(r)=={"current-c27-e08-portable","current-c27-finance-portable","current-c27-q90-q12-committed"} and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
 
   current-v5-source-identity:
+    # Historical V5 exact 4caab source identity; not V5.1 trigger acceptance.
     name: Current V5 exact trigger source identity (not signed runtime)
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: 4caab8751fa239ac1fa73089bb163d144a15f9b9
           persist-credentials: false
       - name: Require independently reviewed committed V5 inventory
         env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EXPECTED_SHA: 4caab8751fa239ac1fa73089bb163d144a15f9b9
         run: python3 scripts/verify_gramsetu_reviewed_v5_source.py --repo . --sha "$EXPECTED_SHA"
   v5-retained-review-and-source-identity:
     name: Current V5 source identity and retained historical/native reviews
@@ -1572,3 +1577,34 @@ jobs:
           RESULTS: ${{ toJSON(needs) }}
         run: |
           python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert set(r)=={"closed-local-review","v4-private-local-review","current-c27-transaction-recovery-review","current-v5-source-identity"} and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
+
+  current-v5-1-source-identity:
+    name: Current V5.1 exact trigger source identity and frozen title evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Require independently reviewed committed V5.1 inventory
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          python3 scripts/verify_gramsetu_reviewed_v5_1_source.py --repo . --sha "$EXPECTED_SHA"
+          A=scripts/gramsetu-commercial-payment/actor-runtime-review
+          (cd "$A/review-franchise-title-v5-v2-portable"; printf '%s  SHA256SUMS\n' 9499668608ece2d8dec52dea4212fc696d58d838c968537fa177b560aa4ab31d | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-franchise-title-v5-v3-portable"; printf '%s  SHA256SUMS\n' c5208e2be94e6c69f1f3dbfea0e5a0d2bc2476bc18409b8f252dbdd25eb1e7f0 | sha256sum -c -; sha256sum -c SHA256SUMS)
+  v5-1-retained-review-and-source-identity:
+    name: Current V5.1 source identity and retained historical/native reviews
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    if: ${{ always() }}
+    needs: [v5-retained-review-and-source-identity, current-v5-1-source-identity]
+    steps:
+      - name: Require retained reviews and current V5.1 source identity (closed browser gate separate)
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert set(r)=={"v5-retained-review-and-source-identity","current-v5-1-source-identity"} and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
