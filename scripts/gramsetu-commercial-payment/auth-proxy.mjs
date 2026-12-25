@@ -52,7 +52,15 @@ export function createCommercialAuthProxy({enabled=false,baseUrl,allowedOrigin,c
     if(!keys(b,[]))return response(400,{error:'invalid_request'});
     if(!await limit('auth_session_global'))return response(429,{error:'too_many_requests'});
     const s=await auth.currentSession(req);
-    if(!s)return response(401,{error:'authentication_required'},clearCookie);
+    if(!s){
+     // A request made before login has no local session to invalidate. Its
+     // delayed anonymous 401 must not delete a cookie issued by newer login.
+     // Preserve explicit clearing for a presented local cookie (including
+     // malformed or oversized headers); authentication still denies every 401.
+     const supplied=req.headers.get('cookie');
+     const hadLocalCookie=typeof supplied==='string'&&(supplied.length>8192||supplied.split(';').some(x=>x.trim().startsWith(LOCAL_SESSION_COOKIE+'=')));
+     return response(401,{error:'authentication_required'},hadLocalCookie?clearCookie:undefined);
+    }
     // Only the signed short-lived token intended for API Authorization, never
     // the opaque session cookie, raw provider session body, account PII.
     return response(200,{userId:s.userId,accessToken:s.accessToken,expiresAtMs:s.expiresAtMs});

@@ -126,6 +126,7 @@ jobs:
           node gramsetu/marketplace/e2e/rich-city-operations-offline-restore.cjs
           node gramsetu/marketplace/e2e/rich-enrollment-hindi-pin-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-support-consent-restore.cjs
+          GS_PLAYWRIGHT_ESM="$PWD/gramsetu/marketplace/e2e/node_modules/playwright/index.mjs" GS_TEST_CHROMIUM="$(cd gramsetu/marketplace/e2e && node -e 'console.log(require("playwright").chromium.executablePath())')" node scripts/gramsetu-commercial-payment/auth-cookie-order.browser.mjs
           node gramsetu/marketplace/e2e/rich-city-shell-legacy-restore.cjs
           node --test gramsetu/marketplace/e2e/village-city-browser-bridge-v3-ops.test.mjs gramsetu/marketplace/e2e/operational-artifact-loader.test.mjs
           node gramsetu/marketplace/e2e/rich-city-ops-ui-restore.cjs

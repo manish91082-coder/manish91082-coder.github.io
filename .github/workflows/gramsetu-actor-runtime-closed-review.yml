@@ -84,7 +84,14 @@ jobs:
         run: |
           P=review-neon-native-protected-session-24f-portable
           (cd "$P"; echo "1e13a3cc3237b4e666761d18494b9ce6987a7a893e81ed102017f1a278594bad  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
-          GS_SOURCE_ROOT="$GITHUB_WORKSPACE" node --test "$P/native-test-session-entry.test.mjs"
+          H="$PWD/review-native-session-42fe-portable"
+          (cd "$H"; echo "74e089c88492c1fcb16a0c14e3579e6d7970ea372275de90135cf67b69e6e51a  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          GS_SOURCE_ROOT="$H/package" node --test "$P/native-test-session-entry.test.mjs"
+          C=review-auth-native-rebind-af6-portable
+          (cd "$C"; echo "8193d95fc4ab9d3d7d31fc082e92edf52abb3486ded4bc70c4c4a914790242e4  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          cmp "$C/auth-proxy.mjs" "$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/auth-proxy.mjs"
+          cmp "$C/neon-auth.mjs" "$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/neon-auth.mjs"
+          GS_SOURCE_ROOT="$GITHUB_WORKSPACE" GS_HISTORICAL_SOURCE_ROOT="$H/package" node --test "$C/native-test-session-entry.test.mjs" "$C/auth-cookie-order.test.mjs"
       - name: Exact payment and refund status mock adapter regressions
         run: node --test increment-0213-0214/payment-buyer-preflight.test.mjs increment-0215-0217/refund-status-read.test.mjs increment-0222/refund-status-discovery.test.mjs
       - name: Guest native driver and lock compatibility review
@@ -833,12 +840,13 @@ jobs:
           export GS_CLOSED_ROOT="$scratch/extract/gramsetu/marketplace"
           base="$GS_SOURCE_ROOT/scripts/gramsetu-commercial-payment/actor-runtime-review"
           export GS_TEXT_REVIEW_ROOT="$base/review-rich-dispatcher-paid-local/host-binder"
-          export GS_CURRENT_HOST_SCRIPT="$base/review-rich-dispatcher-paid-local/browser-paid-host.mjs"
-          export GS_CURRENT_BROWSER_DRIVER="$base/review-rich-dispatcher-paid-local/browser-paid-driver-startup-review-v4.py"
+          export GS_CURRENT_HOST_SCRIPT="$base/review-rich-dispatcher-paid-local/browser-paid-host-startup-review-v6.mjs"
+          export GS_CURRENT_BROWSER_DRIVER="$base/review-rich-dispatcher-paid-local/browser-paid-driver-startup-review-v6.py"
+          export GS_STARTUP_TRACE_PATH="$scratch/startup-causal.jsonl"
           export GS_CORE_REVIEW_ROOT="$base/review-0256-hardened"
           export GS_PICKUP_REVIEW_ROOT="$base/review-0257-v8"
           export GS_AFTERCARE_REVIEW_ROOT="$base/review-fulfilment-aftercare-http"
-          (cd review-rich-dispatcher-paid-local && sha256sum -c SHA256SUMS && sha256sum -c SHA256SUMS-startup-review && sha256sum -c SHA256SUMS-startup-review-v2 && echo "676a4fd5d186627604d092dc9b605fcb8e8c5c56c90d1eabbb288faff4ff36d1  SHA256SUMS-startup-review-v3" | sha256sum -c - && sha256sum -c SHA256SUMS-startup-review-v3 && echo "14f5067a33d3368b9c06802dab382067a3787b18ac2b0d1e2d344f2a329ab7f1  SHA256SUMS-startup-review-v4" | sha256sum -c - && sha256sum -c SHA256SUMS-startup-review-v4 && echo "0fcd26be33a4a6b2591e1f3134185ebd8c18c43cb336d2a6430a15d9e9025dec  SHA256SUMS-startup-review-v5" | sha256sum -c - && sha256sum -c SHA256SUMS-startup-review-v5 && PYTHONDONTWRITEBYTECODE=1 python3 reproduce-v4-get-race.py . && PYTHONDONTWRITEBYTECODE=1 python3 test-browser-paid-startup-review-v5.py && node --test test.mjs)
+          (cd review-rich-dispatcher-paid-local && sha256sum -c SHA256SUMS && sha256sum -c SHA256SUMS-startup-review && sha256sum -c SHA256SUMS-startup-review-v2 && echo "676a4fd5d186627604d092dc9b605fcb8e8c5c56c90d1eabbb288faff4ff36d1  SHA256SUMS-startup-review-v3" | sha256sum -c - && sha256sum -c SHA256SUMS-startup-review-v3 && echo "14f5067a33d3368b9c06802dab382067a3787b18ac2b0d1e2d344f2a329ab7f1  SHA256SUMS-startup-review-v4" | sha256sum -c - && sha256sum -c SHA256SUMS-startup-review-v4 && echo "0fcd26be33a4a6b2591e1f3134185ebd8c18c43cb336d2a6430a15d9e9025dec  SHA256SUMS-startup-review-v5" | sha256sum -c - && sha256sum -c SHA256SUMS-startup-review-v5 && PYTHONDONTWRITEBYTECODE=1 python3 reproduce-v4-get-race.py . && PYTHONDONTWRITEBYTECODE=1 python3 test-browser-paid-startup-review-v5.py && echo "8ebeb0adadf725094a69713b9571320e5cb571e365957936423dc890374ed18b  SHA256SUMS-startup-review-v6" | sha256sum -c - && sha256sum -c SHA256SUMS-startup-review-v6 && PYTHONDONTWRITEBYTECODE=1 python3 test-browser-paid-startup-review-v6.py && node --test test.mjs)
           (cd review-current-native-fulfilment-7d4 && sha256sum -c SHA256SUMS && sha256sum -c SOURCE-PINS.txt)
           node review-current-native-fulfilment-7d4/verify.mjs
       - name: Remove owned historical review worktree
@@ -1865,8 +1873,16 @@ jobs:
           (cd "$A/review-mixed-payable-browser-ccbef-portable"; printf '%s  SHA256SUMS\n' 0e0d19de00f7dc218060ec0f166d8d47f5b004a92d0cbbd40217395bdf703c95 | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$A/review-dormant-address-mixed-v59-portable"; printf '%s  SOURCE-SHA256SUMS\n' 9e4bed75d6146a545908b9991a3db19d0456a0de3b7d0a72a7435c2e26b160b1 | sha256sum -c -; sha256sum -c SOURCE-SHA256SUMS)
           (cd "$A/review-e04-current-native-v59-combined-portable"; printf '%s  SHA256SUMS\n' 1e0d83ab180e670eed18692a5875fa5f36fa44391a6894b0ac791ac916806c48 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-auth-proxy-cookie-race-portable"; printf '%s  SHA256SUMS\n' 9d57738c5074f855202022db6cf7252f11d5d72600748d14efe0baac6d5e1c43 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-support-photo-fixture-484c-portable"; printf '%s  SHA256SUMS\n' b570b693df660792ae89c6185f63238482ab4dcc8feb8e426862979c4c5a3e66 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-support-consent-ci-af6-portable"; printf '%s  SHA256SUMS\n' 8b38d9a875391dbf31f4fab8eb60f4a27f3db5f442c78d3ec6e54c6d6070cb20 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-auth-native-rebind-af6-portable"; printf '%s  SHA256SUMS\n' 8193d95fc4ab9d3d7d31fc082e92edf52abb3486ded4bc70c4c4a914790242e4 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-v59-protected-closure-preflight"; printf '%s  SOURCE-SHA256SUMS\n' fca29e231676f1dd64cc66e3111e4e9ff50e433e0f7afd6e2e9eaf08995fbc28 | sha256sum -c -; sha256sum -c SOURCE-SHA256SUMS)
+          python3 -B "$A/review-v59-protected-closure-preflight/test-preflight.py" --repo "$PWD" --sha "$EXPECTED_SHA"
           (cd "$A/review-mixed-host-admission-audit"; printf '%s  SHA256SUMS\n' e092a1f8c78165e66ce8112d1fe6aae8d0706659af9dff5f69fe99318b8aeddd | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$A/review-mixed-native-port-contract"; printf '%s  SHA256SUMS\n' b3cd8a3933e680af65f3efbb5d105110aa702250b2cd2a4829b18ea881ff6525 | sha256sum -c -; sha256sum -c SHA256SUMS; node --test mixed-native-contract.test.mjs)
+          (cd "$A/review-mixed-delivered-refund-ccbef-portable"; printf '%s  SHA256SUMS\n' e00c4adb8bce03dfa03137011b23c06e56f28998f26302d033a4f3a0ef46d26e | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$A/review-mixed-atomic-pg17"; printf '%s  SHA256SUMS\n' a1a2c68723e8df067b7c0e411fba9270240f35d2eaf7ff809568ed88ec5c0766 | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$A/review-mixed-payment-allocation-ccbef-portable"; printf '%s  SHA256SUMS\n' 77e72cce78d5e675729f90c0eb14b5d288f96afdf5dc275d594e988b1f300864 | sha256sum -c -; sha256sum -c SHA256SUMS)
           (cd "$A/review-rich-address-mount-3736-portable"; printf '%s  SOURCE-SHA256SUMS\n' ed79f9cbc47eba93daa5f0ce2c0820c63e93e824b6289e84b0b9f0063d4abfb9 | sha256sum -c -; sha256sum -c SOURCE-SHA256SUMS)
           (cd "$A/review-home-seller-decline-ccbef-portable"; printf '%s  SHA256SUMS\n' 88ddfdc4b14caa4c2daa314c64256852a5a20cb8442f67bc9071cec957d5c04e | sha256sum -c -; sha256sum -c SHA256SUMS)

@@ -1,0 +1,21 @@
+{
+  "base_source": "ccbef46f28315c0eec73a9c640e77781ff9c5298",
+  "base_tree": "c8a99ee97d3db2e303617ac9e3159fe5d3f9f3bb",
+  "closed_archive_sha256": "52e4f31ff26a4d84c00378307ee0266de28376d8b2216eabccbee9535fc47ae1",
+  "closed_manifest_sha256": "30d559e0a9fb780142e922dd046021737f5f72f54ee3e9431f6f665702d52915",
+  "initial_actual_rc": 0,
+  "initial_log_sha256": "033a0a684898dce2d7c167996b60c6a37f0caeb2568eaec648e6d221c742f096",
+  "initial_limitation": "pickup receipt helper nested rollback; persisted sibling receipt not tested in initial run",
+  "final_actual_rc": 0,
+  "final_log_sha256": "033a0a684898dce2d7c167996b60c6a37f0caeb2568eaec648e6d221c742f096",
+  "final_confirmed": [
+    "same canonical mixed group two separate merchant mock captures 3000 and 3200",
+    "both actual native pickup/HOME delivered with separate physical proof",
+    "explicit persisted immutable owner receipt snapshots, foreign denial and same after refund/settlement",
+    "HOME wrong-item separate canonical quarantine and mock refund 2500 with reviewed original delivery fee policy NONE, residual700 independently reconciled",
+    "pickup exact sibling row parity including persisted original receipt, no cross merchant refund",
+    "separate pickup reviewed balanced settlement, no actual payout",
+    "full disposable rollback includes receipt, refund and settlement journals"
+  ],
+  "proof_scope": "native PGlite disposable synthetic canonical fixture; no actual provider/host/physical PG17 mixed concurrence; unrelated browser checks skipped"
+}

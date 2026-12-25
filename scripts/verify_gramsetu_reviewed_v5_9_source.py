@@ -30,11 +30,25 @@ SINGLE={
  'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/reproduce-v4-get-race.py',
  'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/test-browser-paid-startup-review-v5.py',
  'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/SHA256SUMS-startup-review-v5',
+ 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/STARTUP-REVIEW-V6.md',
+ 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/browser-paid-driver-startup-review-v6.py',
+ 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/browser-paid-host-startup-review-v6.mjs',
+ 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/test-browser-paid-startup-review-v6.py',
+ 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/browser-paid-driver-startup-review-v6-diagnostic.py',
+ 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/browser-paid-host-v6-diagnostic.mjs',
+ 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/SHA256SUMS-startup-review-v6',
  'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-refund-local/browser-refund-host-tunnel-review-v2.mjs',
  'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-refund-local/SHA256SUMS-tunnel-review-v2',
  '.github/workflows/gramsetu-actor-runtime-closed-review.yml','.github/workflows/gramsetu-rich-shell-integration-qa.yml','.github/workflows/gramsetu-home-cod-postgres17-contention.yml',
 }
 def included(n):
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-v59-protected-closure-preflight/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-support-photo-fixture-484c-portable/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-delivered-refund-ccbef-portable/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-atomic-pg17/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-support-consent-ci-af6-portable/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-auth-proxy-cookie-race-portable/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-auth-native-rebind-af6-portable/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-historical-support-auth-drain-v3/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-host-admission-audit/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-native-port-contract/'):return True

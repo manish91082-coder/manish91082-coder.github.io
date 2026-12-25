@@ -1,0 +1,22 @@
+--- a/gramsetu/marketplace/e2e/city-commercial-support.spec.cjs
++++ b/gramsetu/marketplace/e2e/city-commercial-support.spec.cjs
+@@ -34,9 +34,18 @@
+  p=await mount(page);await fill(p);
+  await p.locator("[name=photo]").setInputFiles({name:"qa.png",mimeType:"image/png",buffer:Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGMUS0lhYGBgYmBgYGBgAAAKRADiZOxTEQAAAABJRU5ErkJggg==","base64")});
+  await expect(p.getByText("फोटो सर्वर को नहीं भेजी जाएगी।")).toBeVisible();
++ // A local preview changes the form context. Explicitly review the local-only
++ // warning and re-confirm; choosing a photo must not submit the old consent.
++ await expect(p.locator("[name=confirm]")).not.toBeChecked();
++ await p.getByRole("button",{name:"शिकायत भेजें"}).click();
++ expect(await page.evaluate(()=>qa.calls.filter(x=>x.name==="open_my_city_commercial_support"))).toHaveLength(0);
++ await expect(p.getByText("QA synthetic concern",{exact:true})).toHaveCount(0);
++ await expect(p.locator("[name=message]")).toHaveValue("QA synthetic concern");
++ await expect(p.getByText("फोटो सर्वर को नहीं भेजी जाएगी।")).toBeVisible();
++ await p.locator("[name=confirm]").check();
+  await p.getByRole("button",{name:"शिकायत भेजें"}).click();
+  await expect(p.getByText("QA synthetic concern",{exact:true})).toBeVisible();
+- const args=await page.evaluate(()=>qa.calls.find(x=>x.name==="open_my_city_commercial_support").args);expect(args.p_order_id).toBe(ORDER);expect(Object.keys(args).sort()).toEqual(["p_category","p_confirmed","p_message","p_order_id","p_request_id"]);
++ const writes=await page.evaluate(()=>qa.calls.filter(x=>x.name==="open_my_city_commercial_support"));expect(writes).toHaveLength(1);const args=writes[0].args;expect(args.p_order_id).toBe(ORDER);expect(args.p_message).toBe("QA synthetic concern");expect(Object.keys(args).sort()).toEqual(["p_category","p_confirmed","p_message","p_order_id","p_request_id"]);
+  await page.evaluate(({OTHER})=>{qa.user=OTHER;window.dispatchEvent(new Event("gramsetu:staging-session-changed"));},{OTHER});
+  await expect(p.getByText("QA synthetic concern",{exact:true})).toHaveCount(0);
+ });
