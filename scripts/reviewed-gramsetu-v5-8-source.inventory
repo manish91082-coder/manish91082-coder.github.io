@@ -9,6 +9,10 @@
       "mode": "100644",
       "sha256": "32250fb8b42e51019849b711cde2489ca293122b7282ff44b5d17ca65848f2f4"
     },
+    ".github/workflows/gramsetu-home-cod-postgres17-contention.yml": {
+      "mode": "100644",
+      "sha256": "0c4052500f3c3c53538f2874226458b7822fbfe79ccd772dc1b8826c4e0cd661"
+    },
     ".github/workflows/gramsetu-home-reverse-availability-review.yml": {
       "mode": "100644",
       "sha256": "bc5309471ed983fc3496504e0473f368596fd6f3099f13a509ed07517cce184a"
@@ -35,7 +39,7 @@
     },
     ".github/workflows/gramsetu-rich-shell-integration-qa.yml": {
       "mode": "100644",
-      "sha256": "a146978b84152e0d984cb62abb002d8853716bd5bdbc559cc28a0bc2dbe2f17a"
+      "sha256": "da27dc19fd8918d1d2fa726501b3853b6f16ab570804dc2d6d2e866802316fc6"
     },
     "gramsetu/marketplace/BACKEND-PARALLEL-IMPLEMENTATION-PLAN-v1.0.md": {
       "mode": "100644",
@@ -6045,6 +6049,38 @@
       "mode": "100644",
       "sha256": "b303f4bd44cda55e4f0a412f6fb9a782387544293b0b94a5e48e1a2e2886c618"
     },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-q12-recovery-pg17/README.md": {
+      "mode": "100644",
+      "sha256": "1fa853aad7b3e679becd328d59333218457cd5183096d96f3d9b33cd68e3f460"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-q12-recovery-pg17/SHA256SUMS": {
+      "mode": "100644",
+      "sha256": "f872f0ce0ba9dfdf0cf4ca632abd5f2b18b8c95b46fe6666fd60f8e612c1d982"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-q12-recovery-pg17/baseline-sha256.json": {
+      "mode": "100644",
+      "sha256": "c27335e2dd0a4f88341c8015e51904dda4bc1cb781a2929623df84d7c3c00290"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-q12-recovery-pg17/ci-snippet.yml": {
+      "mode": "100644",
+      "sha256": "24ecef3ce352ae37adb11edec0c0b03391dbf122706d25b3bd09aef63bcf3261"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-q12-recovery-pg17/complaint-photo.sql": {
+      "mode": "100644",
+      "sha256": "a89e80180f9ba4dbd445f93ac8282dab382ea147c16b05340f86c866c0000cc1"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-q12-recovery-pg17/durable-photo-review.sql": {
+      "mode": "100644",
+      "sha256": "a3e3c8869fc518df8996731df1c1da46507cb1cc71993811f832fbdc7087351d"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-q12-recovery-pg17/native-contention.py": {
+      "mode": "100644",
+      "sha256": "cc7adb7e0b47efeab5b3278eaf5c02d4c64136ec1343a2350ed8ce1e5c2c9ccc"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-q12-recovery-pg17/run-local.sh": {
+      "mode": "100644",
+      "sha256": "a7f19b0664f15df581b36588a4d2b4f184fcf048a9aa617dffe17de652a2b5d6"
+    },
     "scripts/gramsetu-commercial-payment/actor-runtime-review/review-q98-q101-reverse-cost-fb52-portable/README.md": {
       "mode": "100644",
       "sha256": "6d56d077e995c1460f6374235dd79d03e7bc4228fcca823744918720c41b7f30"
@@ -6507,7 +6543,7 @@
     },
     "scripts/verify_gramsetu_reviewed_v5_8_source.py": {
       "mode": "100644",
-      "sha256": "29a923a8b32a49934443d1b85ce19b683cd89993234b9bac366f22e8738d4189"
+      "sha256": "518d7f26511210ac2f5fa608e9255868db203c1ed1257ad57e1e8eda93f5f552"
     },
     "scripts/verify_gramsetu_reviewed_v5_source.py": {
       "mode": "100644",

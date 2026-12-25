@@ -21,9 +21,10 @@ SINGLE={
  'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/SHA256SUMS-startup-review-v2',
  'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-refund-local/browser-refund-host-tunnel-review-v2.mjs',
  'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-refund-local/SHA256SUMS-tunnel-review-v2',
- '.github/workflows/gramsetu-actor-runtime-closed-review.yml','.github/workflows/gramsetu-rich-shell-integration-qa.yml',
+ '.github/workflows/gramsetu-actor-runtime-closed-review.yml','.github/workflows/gramsetu-rich-shell-integration-qa.yml','.github/workflows/gramsetu-home-cod-postgres17-contention.yml',
 }
 def included(n):
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-q12-recovery-pg17/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-ad4e-portable/'):return True
  if any(n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/'+p+'/') for p in ('review-seller-draft-unknown-24f-portable','review-0233-current-native-24f-portable','review-0233-browser-native-current-anchor')):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-neon-native-protected-session-24f-portable/'):return True

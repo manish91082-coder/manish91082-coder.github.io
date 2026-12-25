@@ -451,7 +451,7 @@ jobs:
           (cd "$seller_draft"; GS_BASE_REPO="$old_seller" node tests/seller-draft-fence.mjs)
           rm -rf "$old_seller"
           support_photo="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-support-photo-24f-portable"
-          (cd "$support_photo"; echo "beb36d4462918918c8907b341f21685bdb0359897bf3e203964ae2b9341f3e7c  SHA256SUMS-BROWSER" | sha256sum -c -; sha256sum -c SHA256SUMS-BROWSER)
+          (cd "$support_photo"; echo "beb36d4462918918c8907b341f21685bdb0359897bf3e203964ae3b9341f3e7c  SHA256SUMS-BROWSER" | sha256sum -c -; sha256sum -c SHA256SUMS-BROWSER)
           cmp "$support_photo/fixed.mjs" gramsetu/marketplace/city-commercial-support.js
           (cd "$support_photo"; GRAMSETU_PLAYWRIGHT_PATH="$GITHUB_WORKSPACE/gramsetu/marketplace/e2e/node_modules/playwright" node browser-review.mjs)
           busy_review="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-pickup-recovery-busy-495a-portable"
