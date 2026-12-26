@@ -58,3 +58,7 @@ Current new local fixture explicitly unavailable: seller application/add-product
 मूल `partner/tasks` और `partner/deliveries` routes पर स्वतंत्र `COURIER` अनुमति के साथ अपने आवंटित रिकॉर्ड खुलते हैं। साझा HOME view कूरियर के लिए रकम को “ऑर्डर की कुल राशि” दिखाता है। कूरियर की अलग सत्यापित कमाई उपलब्ध होने तक उसी screen पर उसकी स्थिति स्पष्ट है। Partner का एक route दूसरे route की मंज़ूरी साझा नहीं करता। स्थानीय Chromium में 320, 390 और 1440 चौड़ाइयों पर scoped पढ़ना, refresh, अनुमति हटने पर बंद होना, गलत account और mutation denial जाँचे गए।
 
 असफल प्रयास की व्यक्तिगत देय राशि के लिए qualifying reason, route, payer, beneficiary, amount/currency और duplicate/hold नियमों की स्वतंत्र समीक्षा बाकी है। नियंत्रित HOME recovery के existing held states कोई नया शुल्क, भुगतान या handover अनलॉक नहीं करते। Hosted managed-role की समान-build जाँच और वास्तविक delivery/courier acceptance बाकी है।
+
+## City E11 उत्पादक ऑर्डर
+
+मूल `producer/orders` route पर “उत्पादक ऑर्डर · आपूर्ति सहमति” शीर्षक है। स्क्रीन सिर्फ़ अपने स्वीकृत उत्पादों की सूची में बाकी सहमति गिनती है। “मेरे उत्पाद” और “जाँच की स्थिति” मौजूदा अलग server checks खोलते हैं। दूसरे उत्पादक की draft और बिना मंज़ूरी वाली action स्क्रीन पर नहीं आतीं। खरीदार ऑर्डर की सूची अभी उपलब्ध नहीं है। Hosted managed-role जाँच अलग से बाकी है।

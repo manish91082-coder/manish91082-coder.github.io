@@ -1767,7 +1767,7 @@
     },
     "gramsetu/marketplace/e2e/rich-city-producer-next-work-restore.cjs": {
       "mode": "100644",
-      "sha256": "450191faa033d664f6ed84340fe9da53d9b29c4e06097f84ea86c73b40ce8b55"
+      "sha256": "e358f0a315119cdab736a4deb90db89c54babce4bcd1a8f5c0ffbca9ce048264"
     },
     "gramsetu/marketplace/e2e/rich-city-refund-v7-restore.cjs": {
       "mode": "100644",
@@ -4339,7 +4339,7 @@
     },
     "gramsetu/marketplace/rich-city-shell.js": {
       "mode": "100644",
-      "sha256": "d109300668969a669b22befa19d84d8dcc95d7a978ab4a7261b0cb86a341298e"
+      "sha256": "2954bfe866abba9b64d07801a691778538ed4d6b43ad6c266a1786ba5bbb14ea"
     },
     "gramsetu/marketplace/rich-e08-cash-client.mjs": {
       "mode": "100644",
@@ -4439,7 +4439,7 @@
     },
     "gramsetu/marketplace/rich-role-summary.mjs": {
       "mode": "100644",
-      "sha256": "f847cdc0d8f9b36bd5d6f03000cb8514cf169c3978204edea94504dfad7336f1"
+      "sha256": "1bad7fb9ab89df13e042b2c43098cf914c7559476f7eb3b63945507efe51dff9"
     },
     "gramsetu/marketplace/rich-saved-addresses.mjs": {
       "mode": "100644",

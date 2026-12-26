@@ -3196,3 +3196,7 @@ City checkout script privacy on draft base `b0c666776ae1c6bd5ae48ca1f807bf5108b6
 ### City E11 courier amount clarification
 
 The original `partner/tasks` and `partner/deliveries` routes use the existing separately authorized courier work views. The shared HOME renderer identifies the displayed amount as the order total and shows when verified courier earnings are unavailable. This checkpoint adds the two original-route assertions at desktop and mobile widths. Verified unsuccessful-attempt compensation requires independent commercial terms and scoped liability approval before any positive entitlement. Hosted role admission remains pending. Live PR #48 remains draft at `b0c6667`, with Vercel reporting the build limit and `production_ready=false`. [Dashboard crosswalk](city-mvp-acceptance/V7-DASHBOARD-47-CURRENT-CROSSWALK.md)
+
+### City E11 producer order scope
+
+The original `producer/orders` route now identifies its approved supply-consent scope and shows the pending count within the returned scoped list. The existing independently checked product and verification routes remain the next actions. No new order projection, write capability, or commercial policy is introduced. Buyer order access for this role and hosted managed acceptance remain open. Draft PR #48 and `production_ready=false`. [Dashboard crosswalk](city-mvp-acceptance/V7-DASHBOARD-47-CURRENT-CROSSWALK.md)
