@@ -5,7 +5,7 @@ const origin='https://gs-layout.invalid',url=origin+'/gramsetu/marketplace/';
 const actor='11111111-1111-4111-8111-111111111111';
 const cfg={enabled:true,mode:'test',sourceSha:'a'.repeat(40),origin,authMode:'same_origin',authUrl:origin+'/api/gramsetu/auth',anonymousAuthUrl:'https://example.neonauth.neon.tech/qa/auth',dataApiUrl:'https://example.apirest.neon.tech/qa/rest/v1',enrollment:'email_verified',passwordResetEnabled:true,supportEnabled:true,privateEvidenceIntakeEnabled:true,membershipDocumentsEnabled:true};
 const products=['रतलामी सेव','हाथकरघा दरी','तिल की रेवड़ी','मिट्टी का दीया','गुड़','कोदो चावल'].map((name,i)=>({id:`44444444-4444-4444-8444-44444444444${i}`,mode:'test',sale_model:'INDEPENDENT_SELLER_ONLINE',product_name:name,public_name:'परीक्षण विक्रेता',unit_price_minor:5000+i*2000,tax_per_unit_minor:0,pickup_fee_minor:1000,max_quantity:10,net_quantity:250,quantity_unit:'ग्राम',district:'उज्जैन',village:'परीक्षण ग्राम',location_name:'परीक्षण केंद्र'}));
-const mime=f=>f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.svg')?'image/svg+xml':'text/html; charset=utf-8';
+const mime=f=>/\.m?js$/.test(f)?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.svg')?'image/svg+xml':'text/html; charset=utf-8';
 (async()=>{
 const browser=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});
 try{
@@ -18,7 +18,7 @@ for(const width of [320,390,1440]){
  const en={lang:'en-US',localService:true,voiceURI:'english'};
  const hi={lang:'hi-IN',localService:true,voiceURI:'local-hindi'};
  window.testVoices=[remote,en];
- Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>window.testVoices,speak:u=>records.push(['speak',u.voice.voiceURI,u.text]),cancel:()=>records.push(['cancel'])}});
+ Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>window.testVoices,speak:u=>{window.testUtterance=u;records.push(['speak',u.voice.voiceURI,u.text]);},cancel:()=>records.push(['cancel'])}});
  Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class{constructor(text){this.text=text;}}});
  window.testHi=hi;
  });
@@ -61,7 +61,9 @@ for(const width of [320,390,1440]){
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
  assert.deepEqual(await page.evaluate(()=>window.testSpeech),[]);
  const speak=page.getByRole('button',{name:'मदद सुनें (ऑफ़लाइन हिंदी)'});
- await speak.click();
+ await speak.focus();
+ await page.keyboard.press('Enter');
+ assert.equal(await speak.evaluate(el=>document.activeElement===el),true);
  await page.getByText(/ऑनलाइन आवाज़ नहीं चलाई जाएगी/).waitFor();
  assert.ok(!(await page.evaluate(()=>window.testSpeech)).some(x=>x[0]==='speak'));
  await page.evaluate(()=>window.testVoices.push(window.testHi));
@@ -72,9 +74,23 @@ for(const width of [320,390,1440]){
  assert.equal(rec.length,1);assert.equal(rec[0][1],'local-hindi');
  assert.ok(rec[0][2].includes('यह नियंत्रित परीक्षण है'));
  assert.ok(!rec[0][2].includes('PRIVATE-ORDER')&&!rec[0][2].includes('रतलामी सेव'));
- assert.ok(await page.getByRole('button',{name:'आवाज़ रोकें'}).isEnabled());
- await page.getByRole('button',{name:'आवाज़ रोकें'}).click();
- assert.equal(await page.getByRole('button',{name:'आवाज़ रोकें'}).isEnabled(),false);
+ const stop=page.getByRole('button',{name:'आवाज़ रोकें'});
+ assert.equal(await stop.evaluate(el=>document.activeElement===el),true);
+ await page.keyboard.press('Space');
+ assert.equal(await stop.isEnabled(),false);
+ assert.equal(await speak.evaluate(el=>document.activeElement===el),true);
+ await page.getByRole('status').filter({hasText:'आवाज़ रोक दी गई।'}).waitFor();
+
+ await page.keyboard.press('Enter');
+ await page.evaluate(()=>window.testUtterance.onerror({type:'error'}));
+ await page.getByRole('status').filter({hasText:'स्थानीय हिंदी आवाज़ अभी उपलब्ध नहीं है। ऊपर की मदद पढ़ें।'}).waitFor();
+ assert.equal(await speak.evaluate(el=>document.activeElement===el),true);
+
+ await page.keyboard.press('Enter');
+ await page.locator('.gs-easy-guide summary').focus();
+ await page.evaluate(()=>window.testUtterance.onend({type:'end'}));
+ await page.getByRole('status').filter({hasText:'आवाज़ पूरी हुई।'}).waitFor();
+ assert.equal(await page.locator('.gs-easy-guide summary').evaluate(el=>document.activeElement===el),true);
 
  await speak.click();
  await page.goto(url+'#/account');await page.getByRole('heading',{name:'मेरा खाता',exact:true}).waitFor();
@@ -84,7 +100,7 @@ for(const width of [320,390,1440]){
  assert.equal(await toggle.getAttribute('aria-pressed'),'false');
  assert.equal(await page.locator('.gs-easy-guide').isVisible(),false);
  assert.deepEqual(await page.evaluate(()=>[localStorage.length,sessionStorage.length]),[0,0]);
- console.log('PASS',width,'toggle/read/stop/privacy/reflow/aria/navigation/no preference');
+ console.log('PASS',width,'toggle/read/keyboard focus/stop/playback fallback/privacy/reflow/aria/navigation/no preference');
  assert.deepEqual(errors,[]);
  assert.deepEqual(calls,['list_city_commercial_pickup_offers']);
  await page.close();
