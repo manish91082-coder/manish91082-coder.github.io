@@ -3212,3 +3212,7 @@ Original `ops/orders` and `ops/logistics` screens link to each other only after 
 ### City E04 exact pack code and guest availability
 
 Rich guest offer cards show the server-returned pack code beside the product name. The collection availability contract carries no approved media reference. The card states that a verified photo is unavailable in this view and does not join research images to offers. The synthetic Chromium case repeats the same lookup for the same SKU when the confirmed limit falls from three to one, rejects an unapproved media field, clears the display on an empty result and reads it again when the synthetic offer returns. Prior native evidence separately covers source rights expiry and lot quarantine, and the buyer regression covers derivative-only withdrawal. Commercial rights, real products, and same-build hosted acceptance remain open.
+
+### City E12 explicit offer preview selection
+
+The Rich cart offer preview requires the current selection and clears confirmations when the box preference changes. Synthetic Chromium on desktop and mobile exercises the previous selection, expiry denial, quantity mismatch, and successful read-only review. It observes only the two approved read endpoints and no bag storage changes. An earlier checkbox can still look selected after switching options. The local presentation fix passed a component test but is held for independent review because the closed packager pins the existing runtime component. Hosted offer application and commercial funding rules remain pending.
