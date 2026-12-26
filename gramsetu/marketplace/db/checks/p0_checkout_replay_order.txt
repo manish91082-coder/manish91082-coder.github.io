@@ -146,3 +146,4 @@ proposed/0216_city_test_counter_order_assistance.sql
 proposed/0217_city_test_pickup_training_gate.sql
 proposed/0218_city_test_pickup_training_workqueue.sql
 proposed/0219_city_test_commercial_stock_interest.sql
+proposed/0220_city_test_commercial_stock_interest_options.sql

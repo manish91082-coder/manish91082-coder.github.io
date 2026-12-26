@@ -357,6 +357,12 @@ def exercise_same_pin_centres(db, fixture, seller, source_site, sku, source_lot,
     assert set(available)=={str(scope),str(second_scope)}
     assert first["sku_code"]==second["sku_code"]
     assert first["location_name"]!=second["location_name"]
+    # The bounded private inbox advances past active offers with no follow option.
+    interests = "SELECT marketplace.list_my_city_test_commercial_stock_interest('456001',%s,1)"
+    first_page = scoped(buyer,interests,(None,))
+    assert first_page["choices"]==[]
+    assert first_page["next_after"]==str(min(scope,second_scope))
+    assert scoped(buyer,interests,(first_page["next_after"],))==dict(first_page,next_after=None)
     baseline = quantities()
     quote = "SELECT marketplace.read_my_city_commercial_pickup_quote(%s,%s,1)"
     assert scoped(buyer,quote,(scope,slot))["pickup_site_name"]==first["location_name"]
@@ -389,6 +395,7 @@ def exercise_city_test_commercial_stock_interest(db, fixture, scope, lot, slot):
     read = "SELECT marketplace.review_my_city_test_commercial_stock_interest(%s)"
     mutate = "SELECT marketplace.review_my_city_test_commercial_stock_interest(%s,%s,%s,%s,%s)"
     notice = "GRAMSETU-CITY-TEST-COMMERCIAL-STOCK-INTEREST-1.0"
+    list_choices = "SELECT marketplace.list_my_city_test_commercial_stock_interest(%s)"
 
     def scoped(user, query, params):
         with db.transaction():
@@ -416,6 +423,9 @@ def exercise_city_test_commercial_stock_interest(db, fixture, scope, lot, slot):
           (SELECT count(*) FROM marketplace.payments)""",(lot,slot)).fetchone()
 
     denied("42501",None,read,(scope,))
+    denied("42501",None,list_choices,("456001",))
+    denied("42501",seller,list_choices,("456001",))
+    denied("22023",buyer,list_choices,("045600",))
     denied("42501",seller,read,(scope,))
     denied("42501",buyer,read,(uuid4(),))
     available = scoped(buyer,read,(scope,))
@@ -427,6 +437,12 @@ def exercise_city_test_commercial_stock_interest(db, fixture, scope, lot, slot):
     baseline = stock_and_ledger()
     sold_out = scoped(buyer,read,(scope,))
     assert sold_out==dict(available,available_for_sale=False,can_follow=True)
+    first_page = scoped(buyer,list_choices,("456001",))
+    assert first_page["actor_id"]==str(buyer) and first_page["next_after"] is None
+    assert len(first_page["choices"])==1
+    assert first_page["choices"][0]["offer_scope_id"]==str(scope)
+    assert first_page["choices"][0]["product_name"] and first_page["choices"][0]["pickup_site_name"]
+    assert scoped(buyer,list_choices,("456002",))["choices"]==[]
     denied("42501",buyer,mutate,(scope,True,notice,other,None))
     denied("22023",buyer,mutate,(scope,True,"wrong-notice",buyer,None))
     grant = scoped(buyer,mutate,(scope,True,notice,buyer,None))
@@ -444,11 +460,15 @@ def exercise_city_test_commercial_stock_interest(db, fixture, scope, lot, slot):
     with db.transaction(force_rollback=True):
         db.execute("UPDATE marketplace.city_commercial_offer_scopes SET sales_enabled=false WHERE id=%s",(scope,))
         assert scoped(buyer,read,(scope,))==dict(grant,can_follow=False)
+        visible = scoped(buyer,list_choices,("456001",))["choices"]
+        assert len(visible)==1 and visible[0]["following"] and not visible[0]["can_follow"]
+        assert scoped(other,list_choices,("456001",))["choices"]==[]
         denied("42501",other,read,(scope,))
         withdrawn = scoped(buyer,mutate,(scope,False,notice,buyer,revision))
         assert not withdrawn["following"] and withdrawn["revision"]!=revision
         denied("55000",buyer,mutate,(scope,False,notice,buyer,revision))
         assert scoped(buyer,mutate,(scope,False,notice,buyer,withdrawn["revision"]))==withdrawn
+        assert scoped(buyer,list_choices,("456001",))["choices"]==[]
         denied("42501",buyer,mutate,(scope,True,notice,buyer,withdrawn["revision"]))
         assert stock_and_ledger()==baseline
     assert scoped(buyer,read,(scope,))==grant
