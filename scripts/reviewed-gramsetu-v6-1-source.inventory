@@ -1647,7 +1647,7 @@
     },
     "gramsetu/marketplace/e2e/marketplace.spec.cjs": {
       "mode": "100644",
-      "sha256": "9ea8c03d0f24a9f11b914f9e468005b9eb9e09e26a379c64260b8971f982acec"
+      "sha256": "8b3f958a9f498ac434636f06ffd02585af1fc33833aa5b5c5156352a5e670bb3"
     },
     "gramsetu/marketplace/e2e/neon-discovery-smoke.mjs": {
       "mode": "100644",
@@ -4387,7 +4387,7 @@
     },
     "gramsetu/marketplace/registrations.js": {
       "mode": "100644",
-      "sha256": "f2222719a6a3fe0185f7eaa11cb5cabb80fc6eab5b0318e9e271cb0115eb131d"
+      "sha256": "14d0f4e45d72fa7643bce3c114cc01e13afe6b7387282378f9ed9497a8d8d58a"
     },
     "gramsetu/marketplace/rental-fixture.js": {
       "mode": "100644",
@@ -4595,7 +4595,7 @@
     },
     "gramsetu/marketplace/sw.js": {
       "mode": "100644",
-      "sha256": "cb38538c4fd06182dc675914c9e141b0303c9c72123b50de98859f46bed7da5b"
+      "sha256": "dc4f9ade9816a3dfff71c2203f2a340f2d2b22f6c7f035f76445600572209cd5"
     },
     "gramsetu/marketplace/training-content-v1.mjs": {
       "mode": "100644",

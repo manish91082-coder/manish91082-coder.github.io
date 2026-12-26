@@ -5206,6 +5206,49 @@ test("local partner can select multiple vehicle types and preserves an array in 
   expect(payload.profile.vehicle_types).toEqual(["BICYCLE", "CAR"]);
 });
 
+test("registration explains an unprovided WhatsApp number and keeps follow-up consent separate", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/apply/seller"; });
+  const form = page.locator('form[data-gs-registration="seller"]');
+  await advanceRegistrationStep(form, 1);
+  await fillRegistrationStep(form, 2);
+  const preferred = form.locator('[name="preferred_contact"]');
+  const whatsapp = form.locator('[name="whatsapp_phone"]');
+  const hint = form.locator("#gs-reg-contact-channel-note");
+  await preferred.selectOption("WHATSAPP");
+  await expect(hint).toContainText("मोबाइल नंबर अपने आप WhatsApp के लिए नहीं चुना जाएगा।");
+  await expect(preferred).toHaveAttribute("aria-describedby", "gs-reg-contact-channel-note");
+  await expect(whatsapp).toHaveValue("");
+  await preferred.selectOption("EMAIL");
+  await expect(hint).toContainText("संपर्क की अनुमति अलग से दें।");
+  await preferred.selectOption("WHATSAPP");
+  await form.locator("[data-gs-reg-next]").click();
+  for (const step of [3, 4]) await advanceRegistrationStep(form, step);
+  await fillRegistrationStep(form, 5);
+
+  const review = form.locator("[data-gs-reg-review]");
+  const followup = form.locator('[name="consent_contact_followup"]');
+  const preview = async () => JSON.parse(await review.locator(".gs-reg-payload-preview pre").textContent());
+  await expect(review).toContainText("WhatsApp नंबर नहीं दिया गया है।");
+  expect((await preview()).applicant.preferred_contact).toBe("WHATSAPP");
+  expect((await preview()).consent.contact_followup_optional).toBe(false);
+  await followup.check();
+  expect((await preview()).consent.contact_followup_optional).toBe(true);
+  await followup.uncheck();
+  expect((await preview()).consent.contact_followup_optional).toBe(false);
+
+  for (let step = 5; step > 2; step--) await form.locator("[data-gs-reg-prev]").click();
+  await whatsapp.fill("9000001234");
+  await expect(hint).toContainText("संपर्क की अनुमति अलग से दें।");
+  for (let step = 2; step < 5; step++) await form.locator("[data-gs-reg-next]").click();
+  await expect(review).not.toContainText("WhatsApp नंबर नहीं दिया गया है।");
+  await expect(review).toContainText("••••••1234");
+  await expect(review).not.toContainText("9000001234");
+  const masked = await preview();
+  expect(masked.applicant.whatsapp_phone_masked).toBe("••••••1234");
+  expect(masked.consent.contact_followup_optional).toBe(false);
+});
+
 test("franchise PINCODE territory requires requested PIN Codes only when selected", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/apply/franchise"; });

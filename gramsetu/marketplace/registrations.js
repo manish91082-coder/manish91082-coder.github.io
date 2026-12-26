@@ -290,13 +290,17 @@ function applicantStep(config) {
     '<div class="gs-reg-full gs-reg-note"><b>अभी केवल Demo Form है।</b> इसमें वास्तविक निजी फोन, ईमेल, Aadhaar, PAN, बैंक विवरण या दस्तावेज़ न भरें। इस पृष्ठ पर कुछ server/database में जमा नहीं होता।</div>';
 }
 
+const CONTACT_CONSENT_NOTE = "संपर्क का माध्यम चुनें। अगर आप संपर्क चाहते हैं, तो संपर्क की अनुमति अलग से दें।";
+const WHATSAPP_NUMBER_NOTE = "WhatsApp नंबर नहीं दिया गया है। मोबाइल नंबर अपने आप WhatsApp के लिए नहीं चुना जाएगा।";
+
 function organisationStep(kind, config) {
   return field("व्यवसाय / संस्था का सार्वजनिक नाम", "public_name", "text", null, "ग्राहक को जो नाम दिखेगा", true, 'maxlength="160" autocomplete="organization"') +
     field("कानूनी / पंजीकृत नाम", "legal_name", "text", null, "दस्तावेज़ में दर्ज नाम; लागू न हो तो खाली छोड़ें", false, 'maxlength="180"') +
     field("ईमेल संपर्क (सिर्फ Demo उदाहरण)", "contact_email", "email", null, "demo@example.com", true, 'autocomplete="email"') +
     field("मोबाइल संपर्क (सिर्फ Demo उदाहरण)", "contact_phone", "tel", null, "9876543210 (काल्पनिक उदाहरण)", true, 'inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel"') +
     field("WhatsApp संपर्क (वैकल्पिक Demo)", "whatsapp_phone", "tel", null, "काल्पनिक 10 अंकों का उदाहरण", false, 'inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel"') +
-    field("संपर्क का पसंदीदा माध्यम", "preferred_contact", "select", [["PHONE","फोन"],["WHATSAPP","WhatsApp"],["EMAIL","ईमेल"]], "", true) +
+    field("संपर्क का पसंदीदा माध्यम", "preferred_contact", "select", [["PHONE","फोन"],["WHATSAPP","WhatsApp"],["EMAIL","ईमेल"]], "", true, 'aria-describedby="gs-reg-contact-channel-note"') +
+    '<p id="gs-reg-contact-channel-note" class="gs-reg-full gs-reg-note" aria-live="polite">' + CONTACT_CONSENT_NOTE + '</p>' +
     field("व्यवसाय / संस्था की प्रकृति", "business_stage", "select", [
       ["NEW","नया व्यवसाय / शुरुआत"],["OPERATING","पहले से चल रहा है"],["PILOT","सीमित Pilot"],["EXPANDING","विस्तार करना चाहते हैं"]
     ], "", true) +
@@ -739,7 +743,17 @@ function readForm(form) {
   return data;
 }
 
+function updateContactChannelNotice(form) {
+  const note = form.querySelector("#gs-reg-contact-channel-note");
+  if (!note) return;
+  const preferred = form.elements.namedItem("preferred_contact").value;
+  const whatsapp = form.elements.namedItem("whatsapp_phone").value.trim();
+  const text = preferred === "WHATSAPP" && !whatsapp ? WHATSAPP_NUMBER_NOTE + " " + CONTACT_CONSENT_NOTE : CONTACT_CONSENT_NOTE;
+  if (note.textContent !== text) note.textContent = text;
+}
+
 function updateConditionalRequirements(form) {
+  updateContactChannelNotice(form);
   var territory = form.querySelector('[name="territory_type"]');
   var requestedPincodes = form.querySelector('[name="requested_pincodes"]');
   if (territory && requestedPincodes) {
@@ -974,6 +988,9 @@ function makeReview(data, kind, form) {
       '</dl></section>';
   });
   html += '<div class="gs-reg-note"><b>आगे का workflow:</b> Secure login → application intake → evidence review → site / product verification → human decision → approved role / territory setup. इस preview से इनमें से कोई चरण शुरू नहीं हुआ। संपर्क विवरण mask किए गए हैं।</div>';
+  if (data.preferred_contact === "WHATSAPP" && !String(data.whatsapp_phone || "").trim()) {
+    html += '<p class="gs-reg-note">' + WHATSAPP_NUMBER_NOTE + '</p>';
+  }
   var safePayload = buildPreviewPayload(data, kind);
   html += '<details class="gs-reg-payload-preview"><summary>पूरा masked data payload / database mapping देखें</summary><pre>' + esc(JSON.stringify(safePayload, null, 2)) + '</pre></details>';
   return html;
@@ -1629,6 +1646,7 @@ export function initRegistrationInteractions() {
       }
       updateConditionalRequirements(form);
     }
+    if (event.target.name === "preferred_contact") updateContactChannelNotice(form);
     refreshReview(form);
     queueStagingDraftSave(form);
   });
@@ -1643,6 +1661,7 @@ export function initRegistrationInteractions() {
     }
     var form = event.target.closest("form[data-gs-registration]");
     if (form) {
+      if (event.target.name === "whatsapp_phone") updateContactChannelNotice(form);
       refreshReview(form);
       queueStagingDraftSave(form);
     }
