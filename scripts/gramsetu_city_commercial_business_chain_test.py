@@ -117,6 +117,9 @@ def exercise_city_commercial_business_chain(db):
         db.execute("INSERT INTO marketplace.city_commercial_lot_evidence(lot_id,origin_supply_link_id,transfer_id,inspection_evidence_sha256,verified_by,approved_by,verified_at,approved_at) VALUES(%s,%s,%s,%s,%s,%s,clock_timestamp(),clock_timestamp())",(lot,supply,transfer,digest('destination inspection'),verifier,ops))
         assert val('SELECT marketplace.city_commercial_offer_scope_is_current(%s,true)',(scope,)) is True
 
+        with db.transaction(force_rollback=True):
+            exercise_catalogue_spelling(db,f,draft,sku,scope,slot,lot,manifest)
+
         from gramsetu_city_commercial_public_disclosure_test import exercise_city_commercial_public_disclosure
         exercise_city_commercial_public_disclosure(db,f,scope)
         trusted()
@@ -298,3 +301,68 @@ def exercise_city_commercial_business_chain(db):
     restored=rollback_counts()
     assert restored==baseline, {t:(before,after) for t,before,after in zip(tables,baseline,restored) if before!=after}
     print("PASS joined business chain rolled back all 25 auth/business/stock/order/payment/return/support/audit aggregates")
+
+
+def exercise_catalogue_spelling(db, fixture, draft, sku, scope, slot, lot, manifest):
+    """Correct only the reviewed display name; keep the original sale active."""
+    verifier, seller, buyer = (fixture[key] for key in ("verifier","seller_user","buyer_user"))
+    rpc = "SELECT marketplace.correct_city_test_catalogue_spelling(%s,%s,%s,%s,%s)"
+    quote = "SELECT marketplace.read_my_city_commercial_pickup_quote(%s,%s,1)"
+
+    def value(query, args=()):
+        return db.execute(query,args).fetchone()[0]
+
+    def scoped(user, query, args):
+        with db.transaction():
+            db.execute("SELECT set_config('request.jwt.claim.sub',%s,true)",(str(user) if user else "",))
+            db.execute("SET LOCAL ROLE "+("authenticated" if user else "anonymous"))
+            result=value(query,args)
+            db.execute("RESET ROLE")
+            return result
+
+    def deny(user, query, args, code):
+        try:
+            scoped(user,query,args)
+        except psycopg.Error as error:
+            assert error.sqlstate==code,error.diag.message_primary
+        else:
+            raise AssertionError("Unexpected catalogue spelling operation")
+
+    def commerce():
+        return db.execute("""SELECT
+         (SELECT to_jsonb(l) FROM marketplace.inventory_lots l WHERE id=%s),
+         (SELECT to_jsonb(s) FROM marketplace.assisted_pickup_slots s WHERE id=%s),
+         (SELECT to_jsonb(s)-'product_name' FROM marketplace.product_skus s WHERE id=%s),
+         (SELECT to_jsonb(s) FROM marketplace.city_commercial_offer_scopes s WHERE id=%s),
+         (SELECT count(*) FROM marketplace.inventory_movements),
+         (SELECT count(*) FROM marketplace.stock_reservations),
+         (SELECT count(*) FROM marketplace.orders),(SELECT count(*) FROM marketplace.payments)""",
+         (lot,slot,sku,scope)).fetchone()
+
+    prior=scoped(buyer,quote,(scope,slot))
+    assert prior["product_name"]=="QA synthetic Ujjain woven pack"
+    corrected="QA synthetic Ujjain Woven pack"
+    change=(draft,uuid4(),prior["product_name"],corrected,True)
+    baseline=commerce()
+    deny(None,rpc,change,"42501")
+    deny(seller,rpc,change,"42501")
+    deny(buyer,rpc,change,"42501")
+    deny(verifier,rpc,(*change[:-1],False),"22023")
+    applied=scoped(verifier,rpc,change)
+    assert applied["sku_id"]==str(sku) and applied["corrected_name"]==corrected
+    assert scoped(verifier,rpc,change)==applied
+    deny(verifier,rpc,(*change[:3],"QA synthetic Ujjain woven Pack",True),"22023")
+    deny(verifier,rpc,(draft,uuid4(),prior["product_name"],"QA synthetic Ujjain woven Pack",True),"55000")
+    assert value("SELECT count(*) FROM marketplace.city_test_catalogue_spelling_corrections WHERE draft_id=%s",(draft,))==1
+    assert value("SELECT marketplace.city_commercial_offer_scope_is_current(%s,true)",(scope,)) is True
+    fresh=scoped(buyer,quote,(scope,slot))
+    assert fresh==dict(prior,product_name=corrected)
+    deny(buyer,"SELECT marketplace.submit_my_city_commercial_pickup(%s,%s,%s,1,%s,%s,true)",
+         (uuid4(),scope,slot,Jsonb(prior),"b"*64),"55000")
+    assert commerce()==baseline
+
+    with db.transaction(force_rollback=True):
+        db.execute("UPDATE marketplace.city_commercial_catalogue_evidence_manifests SET revoked_at=clock_timestamp() WHERE id=%s",(manifest,))
+        deny(verifier,rpc,(draft,uuid4(),corrected,prior["product_name"],True),"55000")
+    assert commerce()==baseline
+    print("PASS #92 spelling only: scoped review, one append, original offer stays saleable, stale quote rejected, no stock or checkout changes")
