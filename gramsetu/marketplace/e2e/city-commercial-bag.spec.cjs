@@ -16,7 +16,7 @@ async function boot(page,options={}){
     state.calls.push({name,args:JSON.parse(JSON.stringify(args))});
     if(name==="list_my_city_commercial_pickup_slots")return [{slot_id:args.p_scope===S1?L1:L2,opens_at:"2026-12-24T12:00:00Z",closes_at:"2026-12-24T13:00:00Z"}];
     if(name==="read_my_city_commercial_pickup_quote"){
-     if(state.quoteUnavailable)throw Error("offer unavailable");
+     if(state.quoteUnavailable||state.unavailableScope===args.p_scope)throw Error("offer unavailable");
      const o=offers.find(x=>x.id===args.p_scope),seller=o.id===S1?MER1:MER2;
      const price=o.unit_price_minor+(o.id===S1&&state.quoteVersion===2?500:0);
      return {offer_scope_id:o.id,pickup_slot_id:args.p_slot,quantity:args.p_quantity,mode:"test",sale_model:o.sale_model,
@@ -79,6 +79,28 @@ test("separate exact quote/terms, explicit confirmation, no charge, receipt and 
  const verified=await page.evaluate(async()=>{qa.options.packed=true;const raw=await qa.mod.readCityCommercialBagPickupProof(qa.receipt.orders[0].order_id);return raw?Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw))),x=>x.toString(16).padStart(2,"0")).join(""):null;});
  expect(payload.p_entries.some(x=>x.proof_sha256===verified)).toBe(true);
 });
+test("a recalled pack invalidates confirmation and the other pack can still be ordered",async({page})=>{
+ const p=await boot(page,{food:true,reviewedFood:true,boundFood:true});
+ await review(p);
+ const reviewed=p.locator("[data-commercial-batch-reviewed]");
+ await reviewed.getByRole("checkbox").check();
+ await page.evaluate(scope=>{qa.unavailableScope=scope;},S1);
+ await reviewed.getByRole("button",{name:"सभी ऑर्डर एक साथ पुष्टि करें"}).click();
+ await expect(p.getByText(/पैक उपलब्ध न हो तो उसे थैले से हटाकर बाकी सामान की खरीद जारी रखें।/)).toBeVisible();
+ await expect(reviewed).toHaveCount(0);
+ expect(await page.evaluate(()=>qa.calls.filter(call=>call.name.startsWith("submit_")))).toHaveLength(0);
+
+ await p.locator(`[data-commercial-bag-entry="${S1}"]`).getByRole("button",{name:"थैले से हटाएँ"}).click();
+ await expect(p.locator(`[data-commercial-bag-entry="${S2}"] select`)).toHaveValue(L2);
+ await p.getByRole("button",{name:"सभी दाम और शर्तें जाँचें"}).click();
+ await reviewed.getByRole("checkbox").check();
+ await reviewed.getByRole("button",{name:"सभी ऑर्डर एक साथ पुष्टि करें"}).click();
+ await expect(confirmedReceipt(p)).toBeVisible();
+ const submitted=await page.evaluate(()=>qa.calls.filter(call=>call.name.startsWith("submit_")));
+ expect(submitted).toHaveLength(1);
+ expect(submitted[0].args.p_entries.map(entry=>entry.offer_scope_id)).toEqual([S2]);
+});
+
 test("stale reviewed price keeps the bag and needs a fresh review and confirmation",async({page})=>{
  const p=await boot(page);
  const pack=p.getByRole("spinbutton",{name:"पैक की संख्या QA woven"});

@@ -94,6 +94,7 @@ export function mountCityCommercialBag(path,target){
  let disposed=false,localVersion=0,networkLocked=offline();
  const live=()=>!disposed&&section.isConnected;
  const notice=text=>{if(live())status.textContent=text;};
+ const quoteRecovery="फिर जाँचें। पैक उपलब्ध न हो तो उसे थैले से हटाकर बाकी सामान की खरीद जारी रखें।";
  function receipt(){
   const card=el("section",null,{class:"gs-card","data-commercial-batch-receipt":"true"});
   card.append(el("h3","सर्वर पर दर्ज खरीदारी"),el("p",lastReceipt.order_count+" अलग ऑर्डर · "+money(lastReceipt.total_minor)+" कुल"),el("p","कुल केंद्र शुल्क "+money(lastReceipt.total_pickup_fee_minor)+" इसमें शामिल है। हर ऑर्डर का भुगतान अलग होगा; विक्रेता की मंज़ूरी के बाद।"));
@@ -134,7 +135,7 @@ export function mountCityCommercialBag(path,target){
    }catch(error){
     if(await stable(id,g,c)&&pending===d){
      pending=null;
-     notice(error.message==="LABEL_CHANGED"?"एलर्जी की जानकारी बदली है या पुष्टि नहीं मिली। सामान और मात्रा थैले में हैं। सभी दाम और शर्तें फिर जाँचें।":"पुराने दाम या समय की पुष्टि नहीं हुई। सामान और मात्रा थैले में हैं। नए दाम और शर्तें फिर जाँचें।");
+     notice(error.message==="LABEL_CHANGED"?"एलर्जी की जानकारी बदली है या पुष्टि नहीं मिली। सामान और मात्रा थैले में हैं। सभी दाम और शर्तें फिर जाँचें।":"पुराने दाम या समय की पुष्टि नहीं हुई। सामान और मात्रा थैले में हैं। "+quoteRecovery);
     }
     return;
    }
@@ -161,7 +162,7 @@ export function mountCityCommercialBag(path,target){
    let q;
    try{q=await rpc("read_my_city_commercial_pickup_quote",{p_scope:entry.offer.id,p_slot:entry.slot,p_quantity:entry.quantity});}catch{}
    if(!await stable(id,g,c)||!live())return;
-   if(!validQuote(q,entry)){notice(`${productName} के ताज़ा दाम और समय की पुष्टि नहीं मिली। दाम और शर्तें फिर जाँचें।`);return;}
+   if(!validQuote(q,entry)){notice(`${productName} के ताज़ा दाम और समय की पुष्टि नहीं मिली। ${quoteRecovery}`);return;}
    if(!quoteMatchesPickup(q,entry)){notice(`${productName} के लिए चुने हुए केंद्र और समय की पुष्टि नहीं मिली। केंद्र का समय और दाम फिर जाँचें।`);return;}
    let terms;
    try{terms=await c.loadApprovedOfferTerms({scopeId:entry.offer.id,revision:q.revision,sha256:q.terms_sha256});}catch{}

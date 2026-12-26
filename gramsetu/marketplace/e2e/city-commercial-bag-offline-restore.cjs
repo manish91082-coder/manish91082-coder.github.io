@@ -82,7 +82,7 @@ async function preSubmitReviewFeedback(page) {
  await second.locator('select').selectOption(L2);
  await page.evaluate(()=>{qa.badQuote=true;});
  await prices.click();
- await expect(status).toHaveText('QA woven के ताज़ा दाम और समय की पुष्टि नहीं मिली। दाम और शर्तें फिर जाँचें।');
+ await expect(status).toHaveText('QA woven के ताज़ा दाम और समय की पुष्टि नहीं मिली। फिर जाँचें। पैक उपलब्ध न हो तो उसे थैले से हटाकर बाकी सामान की खरीद जारी रखें।');
  await expect(panel.locator('[data-commercial-batch-reviewed]')).toHaveCount(0);
  await expect(second.locator('select')).toHaveValue(L2);
  await page.evaluate(()=>{qa.badQuote=false;});
