@@ -8,7 +8,13 @@ export const MAKE_TO_ORDER_OPS=Object.freeze({
  estimate:'record_city_test_make_to_order_estimate',
  history:'list_my_city_test_make_to_order',
 });
+export const SHORTAGE_OPS=Object.freeze({
+ list:'list_my_city_test_pickup_shortages',
+ choose:'choose_my_city_test_pickup_shortage',
+});
 export const OPS_ARG_SHAPES=Object.freeze({...prior,
+ [SHORTAGE_OPS.list]:Object.freeze([arg('p_role','text'),arg('p_limit','integer')]),
+ [SHORTAGE_OPS.choose]:Object.freeze([arg('p_order','uuid'),arg('p_request','uuid'),arg('p_choice','text'),arg('p_confirmed','boolean')]),
  [MAKE_TO_ORDER_OPS.options]:Object.freeze([arg('p_limit','integer')]),
  [MAKE_TO_ORDER_OPS.enquiry]:Object.freeze([arg('p_option','uuid'),arg('p_request','uuid'),arg('p_quantity','integer'),arg('p_confirmed','boolean')]),
  [MAKE_TO_ORDER_OPS.estimate]:Object.freeze([arg('p_enquiry','uuid'),arg('p_request','uuid'),arg('p_total_minor','integer'),arg('p_lead_days','integer'),arg('p_valid_until','text'),arg('p_confirmed','boolean')]),

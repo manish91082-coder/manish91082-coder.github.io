@@ -1,0 +1,127 @@
+// Actual Hindi rich shell with intercepted synthetic TEST routes.
+const {chromium}=require("playwright");
+const fs=require("node:fs");
+const path=require("node:path");
+const assert=require("node:assert/strict");
+const {createHash}=require("node:crypto");
+const root=path.resolve(__dirname,"..");
+const origin="https://gs-pickup-shortage.invalid",base=origin+"/gramsetu/marketplace/";
+const sourceSha=require("node:child_process").execFileSync("git",["rev-parse","HEAD"],{cwd:root,encoding:"utf8"}).trim();
+const id=n=>String(n).padStart(8,"0")+"-1111-4111-8111-111111111111";
+const BUYER=id(1),FINANCE=id(2),OTHER=id(3),ORDER=id(4),DEFAULT=id(5);
+const operations={list:"list_my_city_test_pickup_shortages",choose:"choose_my_city_test_pickup_shortage"};
+const mime={".js":"text/javascript",".mjs":"text/javascript",".css":"text/css",".json":"application/json",".html":"text/html;charset=utf-8",".svg":"image/svg+xml",".webp":"image/webp"};
+
+async function run(browser,width){
+ const ctx=await browser.newContext({viewport:{width,height:860},serviceWorkers:"block"});
+ let actor=BUYER,admit=false,lost=true,revoked=false,hold=null;
+ const writes=[],calls=[],errors=[];
+ const prefix={expected_units:3,counted_units:1,product_name:"सिंथेटिक कपड़ा",buyer_choice:null};
+ let row={...prefix,order_id:ORDER,order_number:"QA-CHOICE",choice_until:new Date(Date.now()+120000).toISOString(),status:"CHOICE_PENDING"};
+ const expired={...prefix,order_id:DEFAULT,order_number:"QA-EXPIRED",choice_until:new Date(Date.now()-60000).toISOString(),status:"REFUND_REVIEW"};
+ const liveExpiry={...prefix,order_id:id(6),order_number:"QA-LIVE-EXPIRY",choice_until:new Date(Date.now()+120000).toISOString(),status:"CHOICE_PENDING"};
+ const config=()=>{
+  const manifest={version:"GS_VILLAGE_CITY_ROUTE_MANIFEST_V8",mode:"test",origin,sourceSha,audience:"full_synthetic",reviewSha256:"b".repeat(64),
+   routes:{guest:[],private:["list_my_city_commercial_orders"],operations:admit?Object.values(operations):[],auth:["session"],payment:[],packet:[],aftercare:[],refundStatus:[]},offerArtifacts:{}};
+  const raw=JSON.stringify(manifest),digest=createHash("sha256").update(raw).digest("hex");
+  return fs.readFileSync(path.join(root,"rich-city-build.js"),"utf8").replace("export const RICH_CITY_BUILD=null;","export const RICH_CITY_BUILD="+JSON.stringify({enabled:true,rpcMode:"same_origin_village_city_v8",mode:"test",origin,sourceSha,authUrl:origin+"/api/gramsetu/auth",routeManifestJson:raw,routeManifestSha256:digest})+";");
+ };
+ await ctx.route("**/*",async route=>{
+  const q=route.request(),u=new URL(q.url());
+  if(u.origin!==origin)return route.abort();
+  const json=(data,status=200)=>route.fulfill({status,contentType:"application/json",body:JSON.stringify(data)});
+  try{
+   if(u.pathname.startsWith("/api/")){
+    if(u.pathname==="/api/gramsetu/auth/session")return json({userId:actor,expiresAtMs:Date.now()+60000});
+    const headers=await q.allHeaders(),name=u.pathname.split("/").at(-1),args=q.postDataJSON();
+    assert.equal(headers["x-gramsetu-expected-actor"],actor);
+    assert.equal(headers.authorization,undefined);
+    if(name==="list_my_city_commercial_orders")return json({value:[]});
+    assert.equal(u.pathname,"/api/gramsetu/ops/private/"+name);
+    assert(Object.values(operations).includes(name));
+    calls.push({name,actor});
+    if(name===operations.list){
+     assert.equal(args.p_limit,20);
+     const value=actor===BUYER&&args.p_role==="BUYER"?[row,expired,liveExpiry]:
+      actor===FINANCE&&args.p_role==="FINANCE"?(revoked?[]:[expired]):[];
+     if(hold){const h=hold;hold=null;h.seen();await h.wait;}
+     return json({value});
+    }
+    assert.equal(name,operations.choose);
+    assert.equal(actor,BUYER);assert.equal(args.p_confirmed,true);assert.equal(args.p_order,ORDER);
+    assert.equal(args.p_choice,"WAIT_FOR_FULL_ORDER");
+    writes.push(args);
+    if(lost){lost=false;return json({error:"unknown"},503);}
+    row={...row,buyer_choice:args.p_choice,status:args.p_choice};
+    return json({value:ORDER});
+   }
+   const rel=decodeURIComponent(u.pathname.replace(/^\/gramsetu\/marketplace\//,""))||"index.html";
+   if(rel==="rich-city-build.js")return route.fulfill({contentType:"text/javascript",body:config()});
+   const file=path.join(root,rel==="index.html"?"rich-city-index.html":rel);
+   if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile())return route.fulfill({status:404,body:""});
+   return route.fulfill({contentType:mime[path.extname(file)]||"application/octet-stream",body:fs.readFileSync(file)});
+  }catch(error){errors.push(error.message);return route.abort();}
+ });
+ const page=await ctx.newPage();page.on("pageerror",e=>errors.push(e.message));page.setDefaultTimeout(10000);
+ const open=async route=>{await page.goto(base+"#"+route);await page.reload();};
+ const buyer=page.locator("[data-city-pickup-shortage=BUYER]");
+ const finance=page.locator("[data-city-pickup-shortage=FINANCE]");
+ const choice=buyer.locator("[data-shortage-order='"+ORDER+"']");
+ const defaulted=buyer.locator("[data-shortage-order='"+DEFAULT+"']");
+ const changing=buyer.locator("[data-shortage-order='"+id(6)+"']");
+ await open("/workspace/customer/orders");
+ await page.locator("[data-rich-city-panel]").waitFor();
+ assert.equal(await buyer.count(),0);assert.equal(calls.length,0);
+ admit=true;await open("/workspace/customer/orders");
+ await choice.getByText("ऑर्डर में 3 इकाइयाँ · पिकअप पर 1 गिनी गईं",{exact:true}).waitFor();
+ await defaulted.getByText(/धनवापसी जारी होने की पुष्टि बाकी/).waitFor();
+ assert.equal(await defaulted.getByRole("button").count(),0);
+ liveExpiry.choice_until=new Date(Date.now()+1200).toISOString();
+ await buyer.getByRole("button",{name:"कम सामान की स्थिति फिर देखें"}).click();
+ await changing.getByRole("button",{name:"पसंद दर्ज करें"}).waitFor();
+ liveExpiry.status="REFUND_REVIEW";
+ await changing.getByText(/धनवापसी जारी होने की पुष्टि बाकी/).waitFor();
+ assert.equal(writes.length,0);
+ const select=choice.getByLabel("पसंद",{exact:true});
+ const submit=choice.getByRole("button",{name:"पसंद दर्ज करें"});
+ const check=choice.getByRole("checkbox");
+ await select.selectOption("WAIT_FOR_FULL_ORDER");await submit.click();assert.equal(writes.length,0);
+ await check.check();await submit.click();
+ await buyer.getByText(/पसंद दर्ज होने की पुष्टि नहीं मिली/).waitFor();
+ assert.equal(writes.length,1);
+ await select.selectOption("REFUND_REVIEW");await check.check();await submit.click();
+ await buyer.getByText(/वही पसंद चुनें/).waitFor();assert.equal(writes.length,1);
+ await select.selectOption("WAIT_FOR_FULL_ORDER");await check.check();await submit.click();
+ await buyer.getByText("आपकी पसंद सर्वर पर दर्ज हुई।",{exact:true}).waitFor();
+ assert.deepEqual(writes[0],writes[1]);assert.equal(await submit.count(),0);
+ await open("/workspace/customer/orders");
+ await choice.getByText(/पूरा सामान मिलने तक इंतज़ार चुना/).waitFor();
+
+ actor=FINANCE;await open("/workspace/finance/refund-status");
+ await finance.getByText("ऑर्डर QA-EXPIRED",{exact:true}).waitFor();
+ assert.equal(await finance.locator("form").count(),0);
+ assert.equal(await finance.getByText("ऑर्डर QA-CHOICE",{exact:true}).count(),0);
+ assert.equal(await finance.getByRole("button").count(),1);
+ revoked=true;await finance.getByRole("button").click();
+ await finance.getByText("अभी कोई मामला नहीं मिला।",{exact:true}).waitFor();
+ revoked=false;
+ let seen,release;
+ const started=new Promise(resolve=>{seen=resolve;});const wait=new Promise(resolve=>{release=resolve;});
+ hold={seen,wait};
+ await finance.getByRole("button").click();await started;
+ actor=OTHER;
+ await page.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+ release();
+ await open("/workspace/finance/refund-status");
+ await finance.getByText("अभी कोई मामला नहीं मिला।",{exact:true}).waitFor();
+ assert.equal(await page.getByText("ऑर्डर QA-EXPIRED",{exact:true}).count(),0);
+ assert.equal(writes.length,2);assert.deepEqual(errors,[]);
+ await ctx.close();
+ console.log("PASS Hindi shortage count, deadline/server default, confirmation, exact retry, finance read-only, revocation and account disposal",width);
+}
+(async()=>{
+ assert.match(sourceSha,/^[a-f0-9]{40}$/);
+ const browser=await chromium.launch({executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});
+ try{for(const width of [390,1440])await run(browser,width);}
+ finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});

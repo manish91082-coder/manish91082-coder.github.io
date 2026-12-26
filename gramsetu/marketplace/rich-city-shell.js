@@ -1,4 +1,4 @@
-import {MAKE_TO_ORDER_OPS} from './ops-route-arg-shapes-0227.mjs';
+import {MAKE_TO_ORDER_OPS,SHORTAGE_OPS} from './ops-route-arg-shapes-0227.mjs';
 import {reverseCostPaths,createReverseCostReadClient,mountReverseCostRead} from './rich-reverse-cost-read.mjs';
 import {mountSignedMixedBagReview} from './rich-mixed-bag-review.mjs';
 import {mountMixedAtomicTest} from './rich-mixed-atomic-test.mjs';
@@ -58,7 +58,7 @@ import {configureCityCommercialBuyer,mountCityCommercialBuyer} from './city-comm
 import {createSlotReplacementClient} from './city-slot-replacement-client.js';
 import {createRichE08CashClient,createRichE08SuccessorClient,mountRichE08Successor} from './rich-e08-cash-client.mjs';
 import {mountCityCommercialCenterCash as mountReviewedE08Cash} from './city-commercial-center-cash-reviewed.js';
-import {cityCommercialOperationsEnabled,mountCityCommercialOperations,mountCityMadeToOrder} from './city-commercial-operations.js';
+import {cityCommercialOperationsEnabled,mountCityCommercialOperations,mountCityMadeToOrder,mountCityPickupShortage} from './city-commercial-operations.js';
 import {configureCityCommercialEnrollment,renderCityCommercialEnrollment} from './city-commercial-enrollment.js';
 import {CITY_ENROLLMENT_REVIEW_LIMIT,canOpenCityPartnerReview,configureCityCommercialEnrollmentReview,mountCityCommercialEnrollmentReview} from './city-commercial-enrollment-review.js';
 import {configureCityCommercialMembershipDocuments,mountCityCommercialMembershipDocuments} from './city-commercial-membership-documents.js';
@@ -167,6 +167,9 @@ export async function createRichCityShell(){
  const handles=p=>p==='/commercial-city'||p==='/account'||p==='/join'||p==='/workspaces'||p==='/franchise'||p==='/membership/documents'||p.startsWith('/apply/')||p.startsWith('/workspace/')||p.startsWith('/gaon-saathi');
  const routeAllowed=(lane,name)=>binding?.enabledRoute(lane,name)===true;
  const privateAllowed=()=>cfg?.enabled===true&&audience==='protected';
+ const shortageRole=p=>p==='/workspace/customer/orders'?'BUYER':p===financeRefundTarget?'FINANCE':null;
+ const shortageAllowed=p=>!!(shortageRole(p)&&privateAllowed()&&cfg?.mode==='test'&&actorValid(current?.actor)&&
+  routeAllowed('operations',SHORTAGE_OPS.list)&&(shortageRole(p)==='FINANCE'||routeAllowed('operations',SHORTAGE_OPS.choose)));
  const buyerAllowed=p=>p==='/commercial-city'?routeAllowed('guest','list_city_commercial_pickup_offers'):
    p==='/workspace/customer/cart'?['list_my_city_commercial_pickup_slots','read_my_city_commercial_pickup_quote','submit_my_city_commercial_pickup','list_my_city_commercial_orders'].every(n=>routeAllowed('private',n)):
    buyerRoutes.has(p)&&routeAllowed('private','list_my_city_commercial_orders');
@@ -493,6 +496,7 @@ export async function createRichCityShell(){
    const who=kind==='counterProof'?['franchise','operations']:['partner','deliveries'];panelMount=mountCityCommercialOperations(target,...who,{...cfg,serverCheckoutOnly:false,richAftercareReadOnly:!careGroup('counterProof',['list_my_city_commercial_operations_work','handover_city_commercial_pickup'])});return;
   }
   if(refundAllowed(p)){const owner=refundRoutes.get(p)==='owner';heading(host,'धनवापसी की सर्वर पुष्टि · नियंत्रित परीक्षण','केवल अपने खाते का या स्वतंत्र रूप से आवंटित वित्त रिकॉर्ड। नया भुगतान या धनवापसी भेजने का अधिकार नहीं।');if(owner)appendCustomerNav(host,p);const target=node('section');host.append(target);panelMount=mountCityRefundDiscovery(target,{mode:cfg.mode,role:owner?'OWNER':'FINANCE_STATUS',expectedActor:current.actor,getSession:cfg.getSession,listRefundStatus:owner?cfg.listMyRefundStatuses:cfg.listFinanceRefundStatuses,readRefundStatus:owner?cfg.readMyRefundStatus:cfg.readFinanceRefundStatus});return;}
+  if(shortageAllowed(p)){heading(host,shortageRole(p)==='BUYER'?'मेरे ऑर्डर':'वित्त कार्यक्षेत्र','सिर्फ़ सर्वर से मिले अपने या आवंटित मामले।');return;}
   if(p==='/workspace/finance/refund-status'||p==='/workspace/customer/refund-status'){blocked(host,'धनवापसी की अलग मालिक/वित्त रीड-ओनली सेवा के लिए अधिकृत रिकॉर्ड की सूची और सर्वर पुष्टि बाकी है। पहचान संख्या स्वयं दर्ज नहीं करें। कोई धनवापसी कार्रवाई उपलब्ध नहीं।');return;}
   if(packetAllowed(p)){const [kind,label]=packetRoutes.get(p);heading(host,label+' · नियंत्रित आवंटित काम','केवल आपके चालू स्वतंत्र आवंटन। मात्रा या हालत अलग है तो पुष्टि न करें। वास्तविक बिक्री या भुगतान नहीं।');const target=node('section');host.append(target);panelMount=mountAssignedCityStock(target,{kind,config:cfg,expectedActor:current.actor,listApprovedStockPackets:cfg.listApprovedStockPackets,actApprovedStockPacket:cfg.actApprovedStockPacket,pendingHandles:packetPending});return;}
   if(titlePaths.includes(p)){
@@ -521,6 +525,13 @@ export async function createRichCityShell(){
   if(!mounted||mounted.path!==p||mounted.host!==host)return;
   const {token,view}=mounted,scope=homeScopes[p],approval=reviewHomeApproval(RICH_CITY_BUILD,localBuild.RICH_CITY_HOME_READ_UI_BUILD,location.origin);
   const active=()=>!bindPending&&token===serial&&mountedHost===host&&p===lastPath&&host?.isConnected&&!document.hidden&&current===view&&privateAllowed()&&actorValid(view?.actor);
+  if(active()&&shortageAllowed(p)){
+   const role=shortageRole(p);
+   const section=node('section',null,{class:'gs-card','data-city-pickup-shortage':role,'aria-label':'पिकअप में कम सामान'});
+   host.append(section);
+   const part=mountCityPickupShortage(section,{role,actor:view.actor,getSession:view.config.getSession,isCurrent:active,callRpc:view.config.callRpc});
+   homeMounts.push({dispose(){part.dispose();section.remove();}});
+  }
   const makeRole=p==='/workspace/customer/orders'?'BUYER':p==='/workspace/seller/orders'?'SELLER':null;
   const makeMethods=makeRole==='BUYER'?[MAKE_TO_ORDER_OPS.history,MAKE_TO_ORDER_OPS.options,MAKE_TO_ORDER_OPS.enquiry]:
    [MAKE_TO_ORDER_OPS.history,MAKE_TO_ORDER_OPS.estimate];

@@ -1,4 +1,4 @@
-import {MAKE_TO_ORDER_OPS} from './ops-route-arg-shapes-0227.mjs';
+import {MAKE_TO_ORDER_OPS,SHORTAGE_OPS} from './ops-route-arg-shapes-0227.mjs';
 // Explicit commercial runtime injection only: no query-string, storage, public
 // pilot, synthetic sandbox API, or hidden fallback can activate these controls.
 const UUID=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
@@ -388,5 +388,138 @@ export function mountCityMadeToOrder(panel,{role,actor,getSession,isCurrent,call
  }
  function dispose(){disposed=true;pending.clear();panel.replaceChildren();}
  refresh.addEventListener("click",refreshView);void refreshView();
+ return {dispose};
+}
+
+const shortageStates={
+ CHOICE_PENDING:"अपनी पसंद दर्ज करें।",
+ WAIT_FOR_FULL_ORDER:"आपने पूरा सामान मिलने तक इंतज़ार चुना है।",
+ REFUND_REVIEW:"मामला धनवापसी की समीक्षा में है। धनवापसी जारी होने की पुष्टि बाकी है।",
+ HANDOVER_COMPLETE:"पूरा सामान सौंपने की पुष्टि दर्ज है।",
+ ORDER_CHANGED:"ऑर्डर की स्थिति बदल गई है।",
+};
+const shortageChoices={
+ WAIT_FOR_FULL_ORDER:"पूरा सामान मिलने तक इंतज़ार करें",
+ REFUND_REVIEW:"धनवापसी की समीक्षा माँगें",
+};
+function validShortage(row,role){
+ return row&&UUID.test(row.order_id||"")&&safeString(row.order_number)&&safeString(row.product_name)&&
+  whole(row.expected_units,100)&&Number.isInteger(row.counted_units)&&row.counted_units>=0&&row.counted_units<row.expected_units&&
+  finiteTime(row.choice_until)&&Object.hasOwn(shortageStates,row.status)&&
+  (row.buyer_choice===null||Object.hasOwn(shortageChoices,row.buyer_choice))&&
+  (row.status!=="CHOICE_PENDING"||row.buyer_choice===null)&&
+  (role!=="FINANCE"||row.status==="REFUND_REVIEW");
+}
+
+export function mountCityPickupShortage(panel,{role,actor,getSession,isCurrent,callRpc}){
+ const {list,choose}=SHORTAGE_OPS;
+ const buyer=role==="BUYER";
+ const live=()=>!disposed&&panel.isConnected&&isCurrent()&&!document.hidden;
+ let disposed=false,busy=false,deadlineTimer;
+ const pending=new Map();
+ const status=text("p","");status.setAttribute("role","status");
+ const refresh=text("button","कम सामान की स्थिति फिर देखें");refresh.className="gs-action";refresh.type="button";
+ const cards=document.createElement("div");
+ panel.append(text("h2",buyer?"पिकअप में कम सामान":"कम सामान के मामले · वित्त समीक्षा"),
+  text("p",buyer?"समय पर पसंद दर्ज करें। जवाब न मिलने पर मामला धनवापसी की समीक्षा में जाएगा।":"यह सूची समीक्षा के लिए है। यहाँ कोई धनवापसी जारी नहीं होती।"),
+  refresh,status,cards);
+
+ async function sameActor(){
+  if(!live())return false;
+  if(actorOf(await getSession())===actor&&live())return true;
+  dispose();return false;
+ }
+ function setBusy(value){
+  busy=value;refresh.disabled=value;
+  for(const fieldset of cards.querySelectorAll("fieldset"))fieldset.disabled=value||Date.parse(fieldset.dataset.choiceUntil)<=Date.now();
+ }
+ async function run(task){
+  if(busy||!live())return;
+  setBusy(true);
+  try{if(await sameActor())await task();}
+  catch{if(live())status.textContent=pending.size?
+    "पसंद दर्ज होने की पुष्टि नहीं मिली। स्थिति फिर देखें या वही पसंद फिर भेजें।":
+    "कम सामान की स्थिति अभी नहीं खुली। फिर देखें।";}
+  finally{if(live())setBusy(false);}
+ }
+ async function read(){
+  const rows=await callRpc(list,{p_role:role,p_limit:20});
+  if(!Array.isArray(rows)||rows.length>20||!rows.every(row=>validShortage(row,role))||
+   new Set(rows.map(row=>row.order_id)).size!==rows.length)throw Error("Shortage list invalid");
+  return rows;
+ }
+ async function save(row,value){
+  if(!Object.hasOwn(shortageChoices,value))return;
+  if(Date.parse(row.choice_until)<=Date.now()){await reload();return;}
+  const prior=pending.get(row.order_id);
+  if(prior&&prior.p_choice!==value){
+   status.textContent="पहले भेजी गई पसंद की पुष्टि बाकी है। वही पसंद चुनें।";return;
+  }
+  const request=prior??{p_order:row.order_id,p_request:crypto.randomUUID(),p_choice:value,p_confirmed:true};
+  pending.set(row.order_id,request);
+  const order=await callRpc(choose,request);
+  if(!await sameActor())return;
+  if(order!==row.order_id)throw Error("Shortage choice result invalid");
+  const rows=await read();
+  if(!await sameActor())return;
+  const saved=rows.find(entry=>entry.order_id===row.order_id);
+  if(saved?.buyer_choice!==value)throw Error("Shortage choice readback missing");
+  pending.delete(row.order_id);
+  render(rows);
+  status.textContent="आपकी पसंद सर्वर पर दर्ज हुई।";
+ }
+ function choiceForm(card,row){
+  const form=document.createElement("form"),field=document.createElement("fieldset");
+  field.dataset.choiceUntil=row.choice_until;
+  field.append(text("legend","अपनी पसंद चुनें"));
+  const label=text("label","पसंद"),select=document.createElement("select");
+  select.required=true;select.id="shortage-choice-"+row.order_id;label.htmlFor=select.id;
+  for(const [value,title] of [["","चुनें"],...Object.entries(shortageChoices)]){
+   const option=text("option",title);option.value=value;select.append(option);
+  }
+  field.append(label,select);
+  const checked=makeOrderInput(field,"मैंने अपनी पसंद की पुष्टि की है।",{type:"checkbox",required:""});
+  select.addEventListener("change",()=>{checked.checked=false;});
+  const button=text("button","पसंद दर्ज करें");button.type="submit";button.className="gs-action";
+  field.append(button);form.append(field);card.append(form);
+  form.addEventListener("submit",event=>{
+   event.preventDefault();
+   if(!checked.checked)return;
+   checked.checked=false;
+   void run(()=>save(row,select.value));
+  });
+ }
+ function render(rows){
+  clearTimeout(deadlineTimer);cards.replaceChildren();
+  let nextDeadline=Infinity;
+  if(!rows.length)cards.append(text("p","अभी कोई मामला नहीं मिला।"));
+  for(const row of rows){
+   const prior=pending.get(row.order_id);
+   if(prior&&row.buyer_choice===prior.p_choice)pending.delete(row.order_id);
+   const card=text("article","");card.className="gs-card";card.dataset.shortageOrder=row.order_id;
+   card.append(text("h3",row.product_name),text("p","ऑर्डर "+row.order_number),
+    text("p","ऑर्डर में "+row.expected_units+" इकाइयाँ · पिकअप पर "+row.counted_units+" गिनी गईं"),text("p",shortageStates[row.status]));
+   if(buyer&&row.status==="CHOICE_PENDING"){
+    const time=text("time",timeFmt.format(new Date(row.choice_until)));time.dateTime=row.choice_until;
+    const detail=text("p","पसंद भेजने की समयसीमा: ");detail.append(time);card.append(detail);
+    const limit=Date.parse(row.choice_until);
+    if(limit>Date.now()){choiceForm(card,row);nextDeadline=Math.min(nextDeadline,limit);}
+    else card.append(text("p","पसंद भेजने से पहले सर्वर की स्थिति फिर देखें।"));
+   }
+   cards.append(card);
+  }
+  if(Number.isFinite(nextDeadline)){
+   deadlineTimer=setTimeout(()=>{if(live()){setBusy(busy);void run(reload);}},Math.min(2147483647,Math.max(0,nextDeadline-Date.now())));
+  }
+ }
+ async function reload(){
+  status.textContent="सर्वर की स्थिति खुल रही है…";
+  const rows=await read();
+  if(!await sameActor())return;
+  render(rows);
+  status.textContent=pending.size?"मौजूदा मामले दिख रहे हैं। भेजी गई पसंद की पुष्टि बाकी हो सकती है।":"सर्वर की मौजूदा स्थिति दिख रही है।";
+ }
+ function dispose(){disposed=true;clearTimeout(deadlineTimer);pending.clear();panel.replaceChildren();}
+ refresh.addEventListener("click",()=>void run(reload));void run(reload);
  return {dispose};
 }
