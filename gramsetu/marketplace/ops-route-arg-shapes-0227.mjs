@@ -8,6 +8,10 @@ export const MAKE_TO_ORDER_OPS=Object.freeze({
  estimate:'record_city_test_make_to_order_estimate',
  history:'list_my_city_test_make_to_order',
 });
+export const STOCK_INTEREST_OPS=Object.freeze({
+ list:'list_my_city_test_commercial_stock_interest',
+ review:'review_my_city_test_commercial_stock_interest',
+});
 export const SHORTAGE_OPS=Object.freeze({
  list:'list_my_city_test_pickup_shortages',
  choose:'choose_my_city_test_pickup_shortage',
@@ -23,6 +27,8 @@ export const OPS_ARG_SHAPES=Object.freeze({...prior,
  [COUNTER_ASSIST_OPS.read]:Object.freeze([arg('p_draft','uuid'),arg('p_role','text')]),
  [COUNTER_ASSIST_OPS.review]:Object.freeze([arg('p_draft','uuid'),arg('p_request','uuid'),arg('p_confirmed','boolean')]),
  [COUNTER_ASSIST_OPS.submit]:Object.freeze([arg('p_draft','uuid'),arg('p_reviewed_quote','jsonb'),arg('p_proof_sha256','text'),arg('p_confirmed','boolean')]),
+ [STOCK_INTEREST_OPS.list]:Object.freeze([arg('p_pin','text'),arg('p_after','uuid'),arg('p_limit','integer')]),
+ [STOCK_INTEREST_OPS.review]:Object.freeze([arg('p_scope','uuid'),arg('p_follow','boolean'),arg('p_notice_version','text'),arg('p_expected_actor','uuid'),arg('p_expected_revision','uuid')]),
  [SHORTAGE_OPS.list]:Object.freeze([arg('p_role','text'),arg('p_limit','integer')]),
  [SHORTAGE_OPS.choose]:Object.freeze([arg('p_order','uuid'),arg('p_request','uuid'),arg('p_choice','text'),arg('p_confirmed','boolean')]),
  [MAKE_TO_ORDER_OPS.options]:Object.freeze([arg('p_limit','integer')]),

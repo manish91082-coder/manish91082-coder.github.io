@@ -3,7 +3,7 @@
  * This revision intentionally admits controlled TEST manifests only. LIVE
  * transport remains a separate signed release and cannot be switched on here.
  */
-import {GUEST,PRIVATE,AUTH,PAYMENT,GROUPS,APPROVED_SYNTHETIC_CHECKOUT_ROUTES} from './route-inventory.mjs';import {ARG_SHAPES} from './route-arg-shapes.mjs';import {OPS_ARG_SHAPES,DELIVERY_OPS,MAKE_TO_ORDER_OPS,SHORTAGE_OPS,COUNTER_ASSIST_OPS} from './ops-route-arg-shapes-0227.mjs';import {AFTERCARE_ARG_SHAPES} from './aftercare-route-arg-shapes-0223.mjs';
+import {GUEST,PRIVATE,AUTH,PAYMENT,GROUPS,APPROVED_SYNTHETIC_CHECKOUT_ROUTES} from './route-inventory.mjs';import {ARG_SHAPES} from './route-arg-shapes.mjs';import {OPS_ARG_SHAPES,DELIVERY_OPS,MAKE_TO_ORDER_OPS,SHORTAGE_OPS,COUNTER_ASSIST_OPS,STOCK_INTEREST_OPS} from './ops-route-arg-shapes-0227.mjs';import {AFTERCARE_ARG_SHAPES} from './aftercare-route-arg-shapes-0223.mjs';
 const UUID=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/,SHA=/^[a-f0-9]{64}$/,COMMIT=/^[a-f0-9]{40}$/;
 const plain=v=>v&&Object.getPrototypeOf(v)===Object.prototype;const exact=(v,k)=>plain(v)&&Object.keys(v).length===k.length&&k.every(x=>Object.hasOwn(v,x));
 const assert=(v,code='GS_TRANSPORT_CLOSED')=>{if(!v)throw Error(code);};const bytes=v=>new TextEncoder().encode(v);const hash=async v=>Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',v)),b=>b.toString(16).padStart(2,'0')).join('');
@@ -30,6 +30,14 @@ function argBody(name,args,operational=false,aftercare=false){
   else assert(args.p_confirmed===true,'GS_COUNTER_ASSIST_SCOPE');
   if(name===start)assert(plain(args.p_reviewed_quote)&&args.p_quantity>=1&&args.p_quantity<=100,'GS_COUNTER_ASSIST_SCOPE');
   if(name===submit)assert(plain(args.p_reviewed_quote)&&SHA.test(args.p_proof_sha256),'GS_COUNTER_ASSIST_SCOPE');
+ }
+ if(name===STOCK_INTEREST_OPS.list){
+  assert(operational&&typeof args.p_pin==='string'&&/^[1-9][0-9]{5}$/.test(args.p_pin)&&
+   Number.isInteger(args.p_limit)&&args.p_limit>=1&&args.p_limit<=20,'GS_STOCK_INTEREST_SCOPE');
+ }
+ if(name===STOCK_INTEREST_OPS.review){
+  assert(operational&&typeof args.p_scope==='string'&&typeof args.p_follow==='boolean'&&
+   args.p_notice_version==='GRAMSETU-CITY-TEST-COMMERCIAL-STOCK-INTEREST-1.0'&&typeof args.p_expected_actor==='string','GS_STOCK_INTEREST_SCOPE');
  }
  if(name===SHORTAGE_OPS.list){
   assert(operational&&['BUYER','FINANCE'].includes(args.p_role)&&Number.isInteger(args.p_limit)&&args.p_limit>=1&&args.p_limit<=30,'GS_SHORTAGE_SCOPE');
@@ -114,7 +122,9 @@ export async function createVillageCityBrowserBridge({config,origin=globalThis.l
  async function confirmAction(t){validateAction(t);const s=await fresh();assert(s?.userId===t.actor&&s.epoch===t.epoch,'GS_ACCOUNT_CHANGED');validateAction(t);}
  async function callRpc(name,args={},token){
   assert(name!=='list_my_reviewed_packet_actions'&&!blocked.has(name),'GS_ROUTE_CLOSED');const guest=enabledRoute('guest',name),operational=enabledRoute('operations',name),aftercare=enabledRoute('aftercare',name);assert(guest||operational||aftercare||enabledRoute('private',name),'GS_ROUTE_CLOSED');const text=argBody(name,args,operational,aftercare);
-  if(!guest)await confirmAction(token);const r=await fetchRoute(aftercare?'/api/gramsetu/aftercare/private/'+name:operational?'/api/gramsetu/ops/private/'+name:'/api/gramsetu/rpc/'+(guest?'guest/':'private/')+name,text,{guest,who:guest?null:token.actor});
+  if(!guest)await confirmAction(token);
+  if(name===STOCK_INTEREST_OPS.review)assert(args.p_expected_actor===token.actor,'GS_ACCOUNT_CHANGED');
+  const r=await fetchRoute(aftercare?'/api/gramsetu/aftercare/private/'+name:operational?'/api/gramsetu/ops/private/'+name:'/api/gramsetu/rpc/'+(guest?'guest/':'private/')+name,text,{guest,who:guest?null:token.actor});
   if(!r.ok){if(!guest&&(r.status===401||r.status===403)){invalidate(null,'private_request_denied');audience='unavailable';}throw Error(r.status===503?'GS_READBACK_REQUIRED':'GS_REQUEST_DENIED');}
   const v=await readJson(r,98304);assert(exact(v,['value']),'GS_RESPONSE_INVALID');if(!guest)await confirmAction(token);return v.value;
  }

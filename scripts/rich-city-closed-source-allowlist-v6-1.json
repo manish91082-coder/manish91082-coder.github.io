@@ -25,6 +25,7 @@
     "city-commercial-home.js",
     "city-commercial-membership-documents.js",
     "city-commercial-operations.js",
+    "city-commercial-stock-interest.js",
     "city-commercial-public-disclosure.js",
     "city-commercial-refund-discovery.mjs",
     "city-commercial-stock.js",

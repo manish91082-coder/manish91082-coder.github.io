@@ -1,4 +1,5 @@
-import {MAKE_TO_ORDER_OPS,SHORTAGE_OPS,COUNTER_ASSIST_OPS} from './ops-route-arg-shapes-0227.mjs';
+import {mountCityStockInterest} from './city-commercial-stock-interest.js';
+import {MAKE_TO_ORDER_OPS,SHORTAGE_OPS,COUNTER_ASSIST_OPS,STOCK_INTEREST_OPS} from './ops-route-arg-shapes-0227.mjs';
 import {reverseCostPaths,createReverseCostReadClient,mountReverseCostRead} from './rich-reverse-cost-read.mjs';
 import {mountSignedMixedBagReview} from './rich-mixed-bag-review.mjs';
 import {mountMixedAtomicTest} from './rich-mixed-atomic-test.mjs';
@@ -544,6 +545,13 @@ export async function createRichCityShell(){
    const section=node('section',null,{class:'gs-card','data-city-pickup-shortage':role,'aria-label':'पिकअप में कम सामान'});
    host.append(section);
    const part=mountCityPickupShortage(section,{role,actor:view.actor,getSession:view.config.getSession,isCurrent:active,callRpc:view.config.callRpc});
+   homeMounts.push({dispose(){part.dispose();section.remove();}});
+  }
+  if(p==='/workspace/customer/orders'&&active()&&view.config.mode==='test'&&
+   Object.values(STOCK_INTEREST_OPS).every(name=>routeAllowed('operations',name))){
+   const section=node('section',null,{class:'gs-card','data-city-stock-interest':'true','aria-label':'स्टॉक सूचना के अनुरोध'});
+   host.append(section);
+   const part=mountCityStockInterest(section,{actor:view.actor,getSession:view.config.getSession,isCurrent:active,callRpc:view.config.callRpc});
    homeMounts.push({dispose(){part.dispose();section.remove();}});
   }
   const makeRole=p==='/workspace/customer/orders'?'BUYER':p==='/workspace/seller/orders'?'SELLER':null;

@@ -345,6 +345,10 @@
       "mode": "100644",
       "sha256": "fc389bf463bf9cba69e9979d199377a64935c299298d86a7384dec1316348586"
     },
+    "gramsetu/marketplace/city-commercial-stock-interest.js": {
+      "mode": "100644",
+      "sha256": "a4761b0f748ee0f52ac00241a8e3eda77c9616ce82619f9ace367678b118ef51"
+    },
     "gramsetu/marketplace/city-commercial-stock.js": {
       "mode": "100644",
       "sha256": "863859fbf3dca64fe8129781786eadb95bf4f002511e221feda97536f91bdd89"
@@ -1913,6 +1917,10 @@
       "mode": "100644",
       "sha256": "126643334c9f438c1b3bb68e7aa32ed1f63d651c7eb3878f4cf744488b2f7ed8"
     },
+    "gramsetu/marketplace/e2e/rich-city-stock-interest-restore.cjs": {
+      "mode": "100644",
+      "sha256": "f875407c248a5c5b9ddf5e15c8cb90a0d63b477c5a4aee6e19415f5832c00980"
+    },
     "gramsetu/marketplace/e2e/rich-city-support-consent-restore.cjs": {
       "mode": "100644",
       "sha256": "ae9895d7be9bde85293f441f48031624a478dfc6d9052e32d11fc493144af4b0"
@@ -2167,7 +2175,7 @@
     },
     "gramsetu/marketplace/ops-route-arg-shapes-0227.mjs": {
       "mode": "100644",
-      "sha256": "5eec4c3594ac3506d9387eeac7fa9186a515054e92c68e15e503e2dc075d7865"
+      "sha256": "b7ab285db27ee90e37d1eeead252df187ef44abb8e1c9ca185af1b87709c6b7c"
     },
     "gramsetu/marketplace/p0-box-suggestions.js": {
       "mode": "100644",
@@ -4443,7 +4451,7 @@
     },
     "gramsetu/marketplace/rich-city-shell.js": {
       "mode": "100644",
-      "sha256": "f09e1245b94f6e7feb1f4b2849ca067587fdb89bb2f02aec20f7bcc45f893bf2"
+      "sha256": "56e3733099a585c557767dd6c2d69ee2e3115cc00311fc89cb20080f956ee68f"
     },
     "gramsetu/marketplace/rich-e08-cash-client.mjs": {
       "mode": "100644",
@@ -4651,7 +4659,7 @@
     },
     "gramsetu/marketplace/village-city-browser-bridge-v8.mjs": {
       "mode": "100644",
-      "sha256": "9c586b7a1d2e09ab5597bc900185a8f446320df79a40fb6c9754f36905f30ce3"
+      "sha256": "57ccab44811d3126e8584c9b4628e46b473c38c386a428e7077d909ca1344147"
     },
     "gramsetu/marketplace/village-city-browser-bridge.mjs": {
       "mode": "100644",
@@ -10647,7 +10655,7 @@
     },
     "scripts/rich-city-closed-source-allowlist-v6-1.json": {
       "mode": "100644",
-      "sha256": "34d07343dad947772650319b24b63978bfd38a48dc6b766479200745c148eeb7"
+      "sha256": "f04b1942ed79935a3d3a01dab2ca8d5a7564ac80892fe19ddb7f7b5983102489"
     },
     "scripts/rich-city-private-visual-allowlist-v5.json": {
       "mode": "100644",
