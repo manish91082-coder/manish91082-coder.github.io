@@ -257,6 +257,14 @@ def exercise_city_commercial_pickup_batch(db, *, mixed_food=False):
             assert val("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s",(l2,))==0
             assert val("SELECT count(*) FROM marketplace.payments")==before[3]
         assert db.execute(counts).fetchone()==before
+        policy_sql="""INSERT INTO marketplace.city_commercial_return_policies
+          (offer_scope_id,terms_sha256,general_days,wrong_damaged_days,return_collection_fee_minor,
+           pickup_fee_refund_rule,approval_evidence_sha256,verified_by,approved_by,verified_at,approved_at,valid_until)
+          VALUES(%s,%s,3,7,%s,'NONE',%s,%s,%s,clock_timestamp(),clock_timestamp(),clock_timestamp()+interval '1 day')
+          RETURNING id"""
+        policy_args=(scope,digest('terms'),digest('return policy'),verifier,ops)
+        deny(policy_sql,(policy_args[0],policy_args[1],100,*policy_args[2:]),"23514")
+        return_policy=val(policy_sql,(policy_args[0],policy_args[1],0,*policy_args[2:]))
         actor(buyer);result=val(batch,(req,Jsonb(entries)));assert result==val(batch,(req,Jsonb(list(reversed(entries)))))
         assert result["order_count"]==2 and result["total_minor"]==6000 and result["total_pickup_fee_minor"]==500
         assert result["payment_model"]=="SEPARATE_CANONICAL_ORDER_PAYMENTS"
@@ -331,3 +339,25 @@ def exercise_city_commercial_pickup_batch(db, *, mixed_food=False):
             subprocess.run(["node",str(browser_test)],check=True,timeout=60,text=True,
                 input=json.dumps(dict(buyer=str(buyer),ready=ready,waiting=waiting,
                     before=before_delivery,after=after_delivery)))
+
+        queue_sql="SELECT marketplace.list_my_city_commercial_return_work('BUYER',20)"
+        actor(buyer)
+        queue_before=val(queue_sql)
+        assert len(queue_before["rows"])==1
+        assert queue_before["rows"][0]["order_id"]==ready and queue_before["rows"][0]["can_request_general"] is True
+        trusted()
+        from gramsetu_city_commercial_return_test import exercise_city_commercial_return
+        verify_return_ui=os.environ.get("GRAMSETU_TEST_CENTRE_RETURN_BROWSER")=="1"
+        return_fixture=dict(order=ready,buyer=buyer,seller=f["seller_user"],
+            counter=f["counter_user"],outsider=other,approval=site_approval,policy=return_policy,scope=scope,
+            seller_member=f["seller_member"],counter_member=f["counter_member"])
+        if verify_return_ui:
+            return_fixture["approved_queue"]={}
+        exercise_city_commercial_return(db,return_fixture)
+        assert val("SELECT return_collection_fee_minor FROM marketplace.city_commercial_return_policies WHERE id=%s",
+                   (return_policy,))==0
+        if verify_return_ui:
+            browser_test=Path(__file__).resolve().parents[1]/"gramsetu/marketplace/e2e/city-commercial-centre-no-fee-restore.cjs"
+            subprocess.run(["node",str(browser_test)],check=True,timeout=60,text=True,
+                input=json.dumps(dict(eligible=queue_before,approved=return_fixture["approved_queue"])))
+        print("PASS #98 eligible centre return rejects nonzero fee policy; original payment and refund counts unchanged")

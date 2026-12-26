@@ -94,10 +94,13 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
     details(record,[["कारण",reasons[item.reason_code]],["अनुरोधित पैक",item.requested_quantity],["स्वीकृत पैक",item.approved_quantity??"जाँच बाकी"],
      ["वापस मिले पैक",item.received_quantity??"मिलना बाकी"],["धनवापसी",refundStates[item.refund_state]]]);
     if(["APPROVED","PICKUP_PENDING"].includes(item.status)){
-     if(item.approved_return_centre)details(record,[["स्वीकृत वापसी केंद्र",item.approved_return_centre]]);
+     if(item.approved_return_centre)details(record,[["स्वीकृत वापसी केंद्र",item.approved_return_centre],["केंद्र पर वापसी शुल्क","₹0"]]);
      else record.append(text("p","वापसी केंद्र की पुष्टि बाकी है। पुष्टि मिलने तक सामान लेकर न जाएँ।"));
     }
     card.append(record);
+   }
+   if(row.can_request_general||row.can_request_wrong_damaged){
+    card.append(text("p","पात्र वापसी के लिए स्वीकृत केंद्र पर कोई शुल्क नहीं है। धनवापसी की राशि की पुष्टि अलग से होगी।"));
    }
    if(!frozenBuyer&&!row.can_request_general&&!row.can_request_wrong_damaged){card.append(text("p","नया अनुरोध अभी सर्वर से उपलब्ध नहीं। समस्या हो तो मदद लें।"));rows.append(card);return;}
   }
