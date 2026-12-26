@@ -1383,7 +1383,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-bag-offline-restore.cjs": {
       "mode": "100644",
-      "sha256": "2a25b86b8aa165d20591a0e90fe5c1f9f1cd9823d51fe336e180edab823f08ec"
+      "sha256": "a0b00e08bc624debc44f25f73314beb0d3ada938cf1c6309bf0511fed6c70ca0"
     },
     "gramsetu/marketplace/e2e/city-commercial-bag.spec.cjs": {
       "mode": "100644",
