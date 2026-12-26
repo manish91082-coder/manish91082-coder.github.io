@@ -347,7 +347,7 @@
     },
     "gramsetu/marketplace/city-commercial-stock.js": {
       "mode": "100644",
-      "sha256": "ceb69528d9d29333b96ad1415cbde153523acacc77379524db05fa7403f0f7f2"
+      "sha256": "33e6c97eccda4761ae77c4a8aaa652735e1b48f900203f338bee052f63b1bf44"
     },
     "gramsetu/marketplace/city-commercial-support.js": {
       "mode": "100644",
@@ -1436,6 +1436,10 @@
     "gramsetu/marketplace/e2e/city-commercial-settlement-restore.cjs": {
       "mode": "100644",
       "sha256": "2d2dce9d5113f5953b31fa0e2b02ed984e3a2e9410a622bfc57df1f396a79dba"
+    },
+    "gramsetu/marketplace/e2e/city-commercial-stock-dispatch-replay.test.cjs": {
+      "mode": "100644",
+      "sha256": "006ccd0d21f06326188655f41c1461566f5d2121fb98c3bc10baf49862520dc7"
     },
     "gramsetu/marketplace/e2e/city-commercial-stock-restore.cjs": {
       "mode": "100644",

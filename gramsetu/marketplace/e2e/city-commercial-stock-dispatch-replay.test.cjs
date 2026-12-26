@@ -1,0 +1,79 @@
+// Browser regression for the legacy dispatch form. No database or provider.
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const {chromium}=require('playwright');
+
+const origin='https://gs-custody-test.invalid';
+const moduleSource=fs.readFileSync(path.join(__dirname,'../city-commercial-stock.js'),'utf8');
+async function run(browser,width){
+ const page=await browser.newPage({viewport:{width,height:850}});
+ try{
+  await page.route('**/*',route=>{
+   const file=new URL(route.request().url()).pathname;
+   if(file==='/city-commercial-stock.js')return route.fulfill({body:moduleSource,contentType:'text/javascript'});
+   return route.fulfill({body:'<!doctype html><html lang="hi"><main></main></html>',contentType:'text/html'});
+  });
+  await page.goto(origin);
+  await page.evaluate(async()=>{
+   const {mountCityCommercialStock}=await import('/city-commercial-stock.js');
+   const actor='00000001-1111-4111-8111-111111111111';
+   const lot='00000002-1111-4111-8111-111111111111';
+   const route='00000003-1111-4111-8111-111111111111';
+   const work={route_id:route,source_lot_id:lot,transfer_id:null,lot_code:'QA-LOT',product_name:'QA product',owner_name:'QA owner',source_site:'QA origin',destination_site:'QA counter',quantity:3,status:'DISPATCH_READY'};
+   window.qa={writes:[],publishHistory:false};
+   const config={enabled:true,mode:'test',getSession:async()=>({user:{id:actor}}),callRpc:async(name,args)=>{
+    if(name==='list_my_city_commercial_stock_dashboard'){
+     const history=qa.publishHistory?[{transfer_id:qa.writes[0].p_transfer_id,product_name:work.product_name,owner_name:work.owner_name,source_site:work.source_site,destination_site:work.destination_site,dispatched_quantity:1,received_quantity:0,missing_quantity:0,status:'IN_TRANSIT'}]:[];
+     return {mode:'test',actor_id:actor,lots:[],dispatch:[work],receive:[],history};
+    }
+    if(name!=='dispatch_city_inventory_custody')throw Error('Unexpected call');
+    qa.writes.push(args);
+    throw Error('Synthetic response lost');
+   }};
+   window.remount=()=>{
+    qa.mount?.dispose();
+    qa.mount=mountCityCommercialStock(document.querySelector('main'),'seller','inventory',config);
+   };
+   remount();
+  });
+  const card=page.locator('[data-commercial-stock-section=dispatch] article');
+  const quantity=card.locator('[name=quantity]'), evidence=card.locator('[name=evidence]');
+  const send=()=>card.getByRole('button',{name:'माल भेजना दर्ज करें'}).click();
+  const confirm=()=>card.locator('[name=confirmed]').check();
+  const uncertain=card.getByText(/सर्वर की पुष्टि नहीं मिली/);
+  const refresh=()=>page.getByRole('button',{name:'स्टॉक फिर देखें'}).click();
+  await quantity.fill('1');await evidence.fill('a'.repeat(64));await confirm();await send();await uncertain.waitFor();
+  assert.equal(await quantity.getAttribute('readonly'),'', 'an uncertain dispatch must lock the original quantity');
+  await refresh();await uncertain.waitFor();
+  await page.evaluate(()=>remount());await uncertain.waitFor();
+  assert.equal(await quantity.inputValue(),'1');
+  assert.equal(await evidence.inputValue(),'a'.repeat(64));
+
+  await quantity.evaluate(input=>{
+   input.value='2';
+   input.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  await confirm();await send();
+  assert.equal(await page.evaluate(()=>qa.writes.length),1);
+
+  await quantity.evaluate(input=>{input.value='1';});
+  await confirm();await send();await uncertain.waitFor();
+  const calls=await page.evaluate(()=>qa.writes);
+  assert.equal(calls.length,2);
+  assert.deepEqual(calls[1],calls[0]);
+
+  await page.evaluate(()=>{qa.publishHistory=true;});
+  await refresh();
+  await page.locator('[data-commercial-stock-history]').waitFor();
+  assert.equal(await quantity.getAttribute('readonly'),null);
+  assert.equal(await quantity.inputValue(),'');
+  assert.equal(await page.evaluate(()=>qa.writes.length),2);
+  console.log('PASS legacy stock dispatch uncertainty locks payload, preserves ID on refresh/remount, and resolves on matching history',width);
+ }finally{await page.close();}
+}
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE,headless:true});
+ try{for(const width of [1440,390])await run(browser,width);}
+ finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});

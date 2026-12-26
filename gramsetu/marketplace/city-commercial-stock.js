@@ -9,6 +9,8 @@ const validText=v=>typeof v==="string"&&v.trim()&&v.length<=300;
 const qty=(n,min=0,max=100000000)=>typeof n==="number"&&Number.isFinite(n)&&n>=min&&n<=max&&Math.abs(n*1000-Math.round(n*1000))<0.00001;
 const numberFmt=new Intl.NumberFormat("hi-IN",{maximumFractionDigits:3});
 const fmt=n=>numberFmt.format(n);
+// Retain ambiguous requests through refresh and remount of this app instance.
+const dispatchAttempts=new WeakMap();
 const actor=s=>{const id=s?.user?.id??s?.user_id;return typeof id==="string"&&UUID.test(id)?id.toLowerCase():null;};
 function roleTab(role,tab){return (role==="seller"&&tab==="inventory")||(role==="franchise"&&["operations","inventory"].includes(tab))||(role==="partner"&&["deliveries","tasks"].includes(tab))||(role==="distributor"&&["inventory","operations"].includes(tab));}
 export function cityCommercialStockEnabled(role,tab,config){
@@ -31,6 +33,8 @@ export function mountCityCommercialStock(panel,role,tab,config){
  panel.replaceChildren();
  if(!cityCommercialStockEnabled(role,tab,config))return {dispose(){panel.replaceChildren();}};
  let busy=false,generation=0,disposed=false;
+ const pendingDispatches=dispatchAttempts.get(config)??new Map();
+ dispatchAttempts.set(config,pendingDispatches);
  panel.append(el("h3","माल का हिसाब और आवाजाही"),el("p",config.mode==="test"?"व्यावसायिक स्टॉक प्रक्रिया का सुरक्षित परीक्षण। वास्तविक खरीद, पैसा या स्वामित्व बदलना यहाँ उपलब्ध नहीं।":"माल की जगह बदलने से मालिक नहीं बदलता। नया स्टॉक, खरीद, भुगतान या स्वामित्व बदलना यहाँ उपलब्ध नहीं।"));
  panel.append(el("p","प्राप्त मात्रा पुराना दर्ज रिकॉर्ड है, सामने रखे माल की नई गिनती नहीं। बिक्री के लिए हर ऑर्डर की अलग जाँच होगी।"));
  const refresh=el("button","स्टॉक फिर देखें");refresh.type="button";refresh.className="gs-action";refresh.dataset.commercialStockRefresh="";
@@ -51,6 +55,12 @@ export function mountCityCommercialStock(panel,role,tab,config){
     new Set(data.lots.map(r=>r.lot_id)).size!==data.lots.length||
     new Set(data.dispatch.map(r=>r.route_id+":"+r.source_lot_id)).size!==data.dispatch.length||
     new Set(data.receive.map(r=>r.transfer_id)).size!==data.receive.length)throw Error("invalid stock scope");
+   for(const [key,pending] of pendingDispatches){
+    if(pending.who===who&&!pending.sending&&data.history.some(row=>
+     row.transfer_id===pending.args.p_transfer_id&&row.dispatched_quantity===pending.args.p_quantity)){
+     pendingDispatches.delete(key);
+    }
+   }
    const sections=[
     ["lots","मेरे अधिकृत स्टॉक रिकॉर्ड","इस खाते में कोई अधिकृत स्टॉक बैच नहीं मिला।"],
     ["dispatch","माल भेजना","भेजने के लिए कोई अधिकृत काम नहीं मिला।"],
@@ -95,7 +105,7 @@ export function mountCityCommercialStock(panel,role,tab,config){
   const count=input("quantity","number");count.min=dispatch?"0.001":"0";count.step="0.001";count.max=String(dispatch?row.quantity:100000000);count.inputMode="decimal";
   const evidence=input("evidence","text");evidence.minLength=64;evidence.maxLength=64;evidence.pattern="[0-9a-f]{64}";evidence.autocapitalize="none";evidence.spellcheck=false;
   fs.append(field(dispatch?"भेजी हुई वास्तविक मात्रा":"सामने मिली वास्तविक मात्रा",count),field("जाँच प्रमाण का 64-अक्षर SHA-256",evidence));
-  let condition=null,retry=null;
+  let condition=null;
   if(!dispatch){
    condition=document.createElement("select");condition.name="condition";condition.required=true;for(const [k,v] of [["","हालत चुनें"],["INTACT","ठीक और पूरी मात्रा"],["NOT_INTACT","कम, खराब या जाँच बाकी"]]){const o=el("option",v);o.value=k;condition.append(o);}
    fs.append(field("माल की हालत",condition),el("p","कम/खराब मात्रा अलग रखी जाएगी। अधिक मात्रा या पहचान में भ्रम हो तो अतिरिक्त माल बिक्री में न रखें, अलग समीक्षा लें।"));
@@ -103,29 +113,71 @@ export function mountCityCommercialStock(panel,role,tab,config){
   const check=input("confirmed","checkbox"),label=document.createElement("label");label.append(check,document.createTextNode(dispatch?" मैंने सही मालिक, बैच, पैक और भेजी मात्रा जाँची है।":" मैंने सामने मिली मात्रा, हालत और प्रमाण जाँचे हैं।"));
   const button=el("button",dispatch?"माल भेजना दर्ज करें":"माल प्राप्त करना दर्ज करें");button.type="submit";button.className="gs-action";
   const local=el("p","");local.role="status";fs.append(label,button,local);
-  form.addEventListener("input",e=>{if(e.target!==check){check.checked=false;retry=null;local.textContent="";}});
+  const dispatchKey=who+":"+row.route_id+":"+row.source_lot_id;
+  const pendingDispatch=()=>dispatch?pendingDispatches.get(dispatchKey):undefined;
+  function showPendingDispatch({args}){
+   count.value=String(args.p_quantity);
+   evidence.value=args.p_evidence_sha256;
+   count.readOnly=evidence.readOnly=true;
+   local.textContent="सर्वर की पुष्टि नहीं मिली। यही मात्रा और प्रमाण फिर पक्का करें, या स्टॉक रिकॉर्ड फिर देखें।";
+  }
+  const restored=pendingDispatch();
+  if(restored)showPendingDispatch(restored);
+  form.addEventListener("input",e=>{
+   if(e.target===check)return;
+   check.checked=false;
+   if(!pendingDispatch())local.textContent="";
+  });
   form.addEventListener("submit",async e=>{
    e.preventDefault();if(busy||!active(g)||!check.checked)return;
-   const n=count.valueAsNumber,sha=evidence.value.trim();
+   const n=count.valueAsNumber,sha=evidence.value.trim(),pending=pendingDispatch();
+   if(pending&&(pending.sending||n!==pending.args.p_quantity||sha!==pending.args.p_evidence_sha256)){
+    check.checked=false;
+    showPendingDispatch(pending);
+    return;
+   }
    if(!qty(n,dispatch?0.001:0)||!SHA.test(sha)){local.textContent="सही मात्रा और 64-अक्षर प्रमाण दें।";return;}
-   if(n>row.quantity){check.checked=false;local.textContent="मात्रा भेजे गए रिकॉर्ड से ज्यादा है। अलग जाँच कराएँ।";return;}
+   if(!pending&&n>row.quantity){check.checked=false;local.textContent="मात्रा भेजे गए रिकॉर्ड से ज्यादा है। अलग जाँच कराएँ।";return;}
    if(!dispatch&&(condition.value===""||condition.value==="INTACT"&&n!==row.quantity)){check.checked=false;local.textContent="कम मात्रा को पूरी और ठीक न मानें; सही हालत चुनें।";return;}
-   if(!retry)retry=crypto.randomUUID();
    const method=dispatch?"dispatch_city_inventory_custody":"receive_city_inventory_custody";
-   const args={}; // exact signature below; no caller actor/owner.
-   if(dispatch)Object.assign(args,{p_transfer_id:retry,p_route_id:row.route_id,p_source_lot_id:row.source_lot_id,p_quantity:n,p_evidence_sha256:sha,p_confirmed:true});
-   else Object.assign(args,{p_transfer_id:row.transfer_id,p_received_quantity:n,p_received_intact:condition.value==="INTACT",p_evidence_sha256:sha,p_confirmed:true});
+   const args=dispatch?(pending?.args??{p_transfer_id:crypto.randomUUID(),p_route_id:row.route_id,p_source_lot_id:row.source_lot_id,p_quantity:n,p_evidence_sha256:sha,p_confirmed:true})
+    :{p_transfer_id:row.transfer_id,p_received_quantity:n,p_received_intact:condition.value==="INTACT",p_evidence_sha256:sha,p_confirmed:true};
+   let attempt;
    busy=true;refresh.disabled=true;fs.disabled=true;
    try{
-    await verify(who);if(!active(g))return;const saved=await config.callRpc(method,args);await verify(who);if(!active(g))return;
-    if(!saved||saved.transfer_id!==(dispatch?retry:row.transfer_id)||
+    await verify(who);
+    if(!active(g))return;
+    if(dispatch){
+     const latest=pendingDispatch();
+     if(latest!==pending||latest?.sending){
+      check.checked=false;
+      if(latest)showPendingDispatch(latest);
+      return;
+     }
+     attempt=pending??{who,args};
+     attempt.sending=true;
+     pendingDispatches.set(dispatchKey,attempt);
+    }
+    const saved=await config.callRpc(method,args);await verify(who);if(!active(g))return;
+    if(!saved||saved.transfer_id!==args.p_transfer_id||
      (dispatch?(saved.status!=="DISPATCHED"||saved.quantity!==n):
       (!["AVAILABLE","QUARANTINE","SHORT_QUARANTINE"].includes(saved.status)||saved.received_quantity!==n||Math.abs(saved.missing_quantity-(row.quantity-n))>0.000001||
        (n<row.quantity&&saved.status!=="SHORT_QUARANTINE")||condition.value==="NOT_INTACT"&&saved.status==="AVAILABLE")))throw Error("unverified result");
+    if(dispatch)pendingDispatches.delete(dispatchKey);
     busy=false;refresh.disabled=false;await load();
     if(!disposed&&status.textContent==="सर्वर के वर्तमान स्टॉक रिकॉर्ड दिख रहे हैं।")status.textContent="आवाजाही सर्वर पर दर्ज हुई। नया रिकॉर्ड ऊपर है।";
-   }catch{if(active(g)){try{await verify(who);}catch{fail();return;}check.checked=false;local.textContent="सर्वर की पुष्टि नहीं मिली। वही प्रमाण जाँचकर फिर पुष्टि करें या नया रिकॉर्ड खोलें।";}}
-   finally{busy=false;if(!disposed)refresh.disabled=false;fs.disabled=false;}
+   }catch{
+    if(active(g)){
+     try{await verify(who);}catch{fail();return;}
+     if(!active(g))return;
+     check.checked=false;
+     if(attempt)showPendingDispatch(attempt);
+     else local.textContent="सर्वर की पुष्टि नहीं मिली। वही प्रमाण जाँचकर फिर पुष्टि करें या नया रिकॉर्ड खोलें।";
+    }
+   }finally{
+    if(attempt)attempt.sending=false;
+    busy=false;if(!disposed)refresh.disabled=false;fs.disabled=false;
+   }
   });
   card.append(form);region.append(card);
  }

@@ -3286,3 +3286,7 @@ The buyer sees clear Hindi wording while an approved refund has yet to be verifi
 ### City stock read distinguishes empty, zero and unconfirmed
 
 The stock dashboard gives separate empty messages for the account's batch, dispatch, receipt and movement lists. An owner lot whose server-projected quantity available for sale review is zero says so on its own card, including when the recorded balance is positive and the batch is quarantined. The custody view continues to state that it has no sale authority. A failed read clears prior records and reports that the current quantity could not be confirmed. The synthetic rich-shell regression covers the seller and assigned counter read views with no stock writes.
+
+### Legacy City custody dispatch preserves uncertain requests
+
+The older City runtime can mount the manual dispatch form under an admitted config. The rich stock view stays read-only and its independently assigned actions use their separate server-issued handles. In the manual form, an uncertain dispatch retains its original transfer ID, quantity and evidence in the current app instance. An explicit retry uses those same arguments. Editing, refreshing the stock list or remounting the form in that instance cannot mint a replacement request. A matching authorized history row or validated acknowledgement clears the pending attempt. The browser test uses a synthetic route only. Persistence across full browser reload and new devices requires a separate server-side reconciliation mechanism.
