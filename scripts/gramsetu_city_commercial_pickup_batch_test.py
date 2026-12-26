@@ -11,7 +11,7 @@ from psycopg.types.json import Jsonb
 from gramsetu_city_commercial_fixture import city_commercial_fixture
 
 
-def exercise_city_commercial_pickup_batch(db, *, mixed_food=False, payout_schedule_only=False):
+def exercise_city_commercial_pickup_batch(db, *, mixed_food=False, payout_schedule_only=False, return_cost_only=False):
     def val(sql,args=()):return db.execute(sql,args).fetchone()[0]
     def actor(uid):
         db.execute('RESET ROLE');db.execute("SELECT set_config('request.jwt.claim.sub',%s,true)",(str(uid),));db.execute('SET LOCAL ROLE authenticated')
@@ -346,6 +346,11 @@ def exercise_city_commercial_pickup_batch(db, *, mixed_food=False, payout_schedu
         if payout_schedule_only:
             from gramsetu_city_commercial_settlement_test import exercise_city_commercial_settlement_packet
             exercise_city_commercial_settlement_packet(db,ready,payment_ref,buyer,settlement,schedule_only=True)
+            return
+
+        if return_cost_only:
+            from gramsetu_city_test_pickup_return_cost import exercise_city_test_pickup_return_cost
+            exercise_city_test_pickup_return_cost(db,ready,site_approval,f)
             return
 
         queue_sql="SELECT marketplace.list_my_city_commercial_return_work('BUYER',20)"

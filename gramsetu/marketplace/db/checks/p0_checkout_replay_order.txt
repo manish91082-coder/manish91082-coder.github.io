@@ -152,3 +152,4 @@ proposed/0222_city_test_catalogue_spelling_correction.sql
 proposed/0223_city_test_mixed_food_batch_hold.sql
 proposed/0224_city_test_home_return_options.sql
 proposed/0225_city_test_seller_payout_schedule.sql
+proposed/0226_city_test_pickup_return_cost.sql
