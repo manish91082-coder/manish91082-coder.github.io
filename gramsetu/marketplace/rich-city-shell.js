@@ -1,3 +1,4 @@
+import {MAKE_TO_ORDER_OPS} from './ops-route-arg-shapes-0227.mjs';
 import {reverseCostPaths,createReverseCostReadClient,mountReverseCostRead} from './rich-reverse-cost-read.mjs';
 import {mountSignedMixedBagReview} from './rich-mixed-bag-review.mjs';
 import {mountMixedAtomicTest} from './rich-mixed-atomic-test.mjs';
@@ -57,7 +58,7 @@ import {configureCityCommercialBuyer,mountCityCommercialBuyer} from './city-comm
 import {createSlotReplacementClient} from './city-slot-replacement-client.js';
 import {createRichE08CashClient,createRichE08SuccessorClient,mountRichE08Successor} from './rich-e08-cash-client.mjs';
 import {mountCityCommercialCenterCash as mountReviewedE08Cash} from './city-commercial-center-cash-reviewed.js';
-import {cityCommercialOperationsEnabled,mountCityCommercialOperations} from './city-commercial-operations.js';
+import {cityCommercialOperationsEnabled,mountCityCommercialOperations,mountCityMadeToOrder} from './city-commercial-operations.js';
 import {configureCityCommercialEnrollment,renderCityCommercialEnrollment} from './city-commercial-enrollment.js';
 import {CITY_ENROLLMENT_REVIEW_LIMIT,canOpenCityPartnerReview,configureCityCommercialEnrollmentReview,mountCityCommercialEnrollmentReview} from './city-commercial-enrollment-review.js';
 import {configureCityCommercialMembershipDocuments,mountCityCommercialMembershipDocuments} from './city-commercial-membership-documents.js';
@@ -520,6 +521,15 @@ export async function createRichCityShell(){
   if(!mounted||mounted.path!==p||mounted.host!==host)return;
   const {token,view}=mounted,scope=homeScopes[p],approval=reviewHomeApproval(RICH_CITY_BUILD,localBuild.RICH_CITY_HOME_READ_UI_BUILD,location.origin);
   const active=()=>!bindPending&&token===serial&&mountedHost===host&&p===lastPath&&host?.isConnected&&!document.hidden&&current===view&&privateAllowed()&&actorValid(view?.actor);
+  const makeRole=p==='/workspace/customer/orders'?'BUYER':p==='/workspace/seller/orders'?'SELLER':null;
+  const makeMethods=makeRole==='BUYER'?[MAKE_TO_ORDER_OPS.history,MAKE_TO_ORDER_OPS.options,MAKE_TO_ORDER_OPS.enquiry]:
+   [MAKE_TO_ORDER_OPS.history,MAKE_TO_ORDER_OPS.estimate];
+  if(makeRole&&active()&&view.config.mode==='test'&&makeMethods.every(name=>routeAllowed('operations',name))){
+   const section=node('section',null,{class:'gs-card','data-city-made-to-order':makeRole,'aria-label':'बनवाने की पूछताछ'});
+   host.append(section);
+   const part=mountCityMadeToOrder(section,{role:makeRole,actor:view.actor,getSession:view.config.getSession,isCurrent:active,callRpc:view.config.callRpc});
+   homeMounts.push({dispose(){part.dispose();section.remove();}});
+  }
   // One separately reviewed, local-only cart projection. No native route is created.
   if(p==='/workspace/customer/cart'&&localBuild.RICH_CITY_OFFER_PREVIEW_UI_BUILD){
    const optional=Object.entries(localBuild).filter(([k,v])=>k.startsWith('RICH_CITY_')&&k!=='RICH_CITY_BUILD'&&v!=null);

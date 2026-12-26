@@ -1,3 +1,4 @@
+import {MAKE_TO_ORDER_OPS} from './ops-route-arg-shapes-0227.mjs';
 // Explicit commercial runtime injection only: no query-string, storage, public
 // pilot, synthetic sandbox API, or hidden fallback can activate these controls.
 const UUID=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
@@ -221,4 +222,171 @@ export function mountCityCommercialOperations(panel,role,tab,config){
  }
  refresh.addEventListener("click",load);void load();
  return {dispose(){disposed=true;generation++;pending.clear();currentActor=null;window.removeEventListener('offline',offline);window.removeEventListener('online',online);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('gramsetu:staging-session-changed',session);clear();panel.replaceChildren();}};
+}
+
+const enquiryStates={
+ ENQUIRED:"विक्रेता का अनुमान अभी बाकी है।",
+ ESTIMATE_READY:"विक्रेता का लिखित अनुमान मिला।",
+ EXPIRED:"इस अनुमान की वैधता खत्म हो गई है।",
+ UNAVAILABLE:"यह पूछताछ विकल्प अभी उपलब्ध नहीं है।",
+};
+const rupees=new Intl.NumberFormat("hi-IN",{style:"currency",currency:"INR"});
+const whole=(value,max)=>Number.isSafeInteger(value)&&value>0&&value<=max;
+const finiteTime=value=>typeof value==="string"&&Number.isFinite(Date.parse(value));
+const productCard=row=>row&&safeString(row.product_name)&&safeString(row.sku_code)&&safeString(row.seller_name);
+const validEstimate=value=>value&&whole(value.total_minor,99999999999)&&whole(value.lead_days,180)&&
+ value.currency==="INR"&&finiteTime(value.valid_until);
+const validEnquiry=row=>productCard(row)&&UUID.test(row.enquiry_id||"")&&whole(row.quantity,100)&&
+ Object.hasOwn(enquiryStates,row.status)&&(row.estimate===null?row.status!=="ESTIMATE_READY":validEstimate(row.estimate));
+function makeOrderInput(fieldset,label,attributes){
+ const wrapper=text("label",label),input=document.createElement("input");
+ for(const [key,value] of Object.entries(attributes))input.setAttribute(key,value);
+ wrapper.append(input);fieldset.append(wrapper);
+ return input;
+}
+function renderEstimate(card,estimate){
+ const details=document.createElement("dl");
+ for(const [label,value] of [["कुल अनुमान",rupees.format(estimate.total_minor/100)],["बनाने का अनुमानित समय",estimate.lead_days+" दिन"],["अनुमान की वैधता",timeFmt.format(new Date(estimate.valid_until))]]){
+  details.append(text("dt",label),text("dd",value));
+ }
+ card.append(details);
+}
+
+export function mountCityMadeToOrder(panel,{role,actor,getSession,isCurrent,callRpc}){
+ const buyer=role==="BUYER";
+ const {options,history,enquiry,estimate}=MAKE_TO_ORDER_OPS;
+ const live=()=>!disposed&&panel.isConnected&&isCurrent()&&!document.hidden;
+ let disposed=false,busy=false;
+ // Retain only the exact requests awaiting confirmation in this account view.
+ const pending=new Map();
+ const status=text("p","");status.setAttribute("role","status");
+ const refresh=text("button","पूछताछ की स्थिति फिर देखें");refresh.type="button";refresh.className="gs-action";
+ const records=document.createElement("div");
+ panel.append(text("h2",buyer?"बनवाने की पूछताछ":"बनवाने की आवंटित पूछताछ"),
+  text("p","कीमत और समय सिर्फ़ लिखित अनुमान हैं। इससे माल नहीं रुकता, बुकिंग या भुगतान शुरू नहीं होता।"),refresh,status,records);
+
+ async function sameActor(){
+  if(!live())return false;
+  const session=await getSession();
+  if(live()&&actorOf(session)===actor)return true;
+  dispose();
+  return false;
+ }
+ async function run(task){
+  if(busy||!live())return;
+  busy=true;refresh.disabled=true;
+  for(const field of records.querySelectorAll("fieldset"))field.disabled=true;
+  try{
+   if(await sameActor())await task();
+  }catch{
+   if(live())status.textContent=pending.size
+    ?"सर्वर की पुष्टि अभी नहीं मिली। वही पूछताछ या अनुमान फिर भेजें, नया अनुरोध न बनाएँ।"
+    :"पूछताछ अभी नहीं खुली। स्थिति फिर देखें।";
+  }finally{
+   busy=false;
+   if(live()){refresh.disabled=false;for(const field of records.querySelectorAll("fieldset"))field.disabled=false;}
+  }
+ }
+ function formFor(card,legend,label,makeFields,write){
+  const form=document.createElement("form"),fieldset=document.createElement("fieldset");
+  fieldset.append(text("legend",legend));form.append(fieldset);
+  const fields=makeFields(fieldset);
+  const checked=makeOrderInput(fieldset,"मैंने विवरण पढ़ लिया और इसकी पुष्टि करता हूँ।",{type:"checkbox",required:""});
+  fieldset.addEventListener("input",event=>{if(event.target!==checked)checked.checked=false;});
+  const send=text("button",label);send.className="gs-action";send.type="submit";fieldset.append(send);
+  form.addEventListener("submit",event=>{
+   event.preventDefault();
+   if(checked.checked)void run(async()=>{checked.checked=false;await write(fields());});
+  });
+  card.append(form);
+ }
+ function submitEnquiry(card,option){
+  formFor(card,"पूछताछ की मात्रा","सिर्फ़ पूछताछ भेजें",fieldset=>{
+   const input=makeOrderInput(fieldset,"मात्रा",{type:"number",min:"1",max:String(option.max_quantity),step:"1",required:"",value:"1"});
+   return ()=>({p_option:option.option_id,p_quantity:input.valueAsNumber,p_confirmed:true});
+  },args=>submit(enquiry,option.option_id,args));
+ }
+ function submitEstimate(card,row){
+  formFor(card,"लिखित अनुमान","अनुमान दर्ज करें",fieldset=>{
+   const total=makeOrderInput(fieldset,"कुल रकम (रुपये)",{inputmode:"decimal",pattern:"[0-9]{1,9}([.][0-9]{1,2})?",required:""});
+   const days=makeOrderInput(fieldset,"बनाने का अनुमानित समय (दिन)",{type:"number",min:"1",max:"180",step:"1",required:""});
+   const minutes=makeOrderInput(fieldset,"अनुमान कितने मिनट तक मान्य है?",{type:"number",min:"1",max:"1440",step:"1",required:""});
+   return ()=>{
+    const [units,decimals=""]=total.value.split(".");
+    return {p_enquiry:row.enquiry_id,p_total_minor:Number(units)*100+Number(decimals.padEnd(2,"0")),
+     p_lead_days:days.valueAsNumber,validityMinutes:minutes.valueAsNumber,p_confirmed:true};
+   };
+  },args=>submit(estimate,row.enquiry_id,args));
+ }
+ async function submit(method,key,args){
+  if(buyer?!whole(args.p_quantity,100):!whole(args.p_total_minor,99999999999)||!whole(args.p_lead_days,180)||!whole(args.validityMinutes,1440)){
+   status.textContent="मात्रा, रकम या समय ठीक करके फिर पुष्टि करें।";return;
+  }
+  const signature=JSON.stringify(args);
+  let attempt=pending.get(key);
+  if(attempt&&attempt.signature!==signature){
+   status.textContent="पहले भेजे गए विवरण का नतीजा बाकी है। वही मात्रा, रकम और समय दोबारा दें।";return;
+  }
+  if(!attempt){
+   const {validityMinutes,...payload}=args;
+   if(!buyer)payload.p_valid_until=new Date(Date.now()+validityMinutes*60000).toISOString();
+   attempt={signature,payload:{...payload,p_request:crypto.randomUUID()}};
+   pending.set(key,attempt);
+  }
+  const result=await callRpc(method,attempt.payload);
+  if(!await sameActor())return;
+  if(typeof result!=="string"||!UUID.test(result)||!buyer&&result!==key)throw Error("Make-to-order response invalid");
+  const {rows,offers}=await read();
+  if(!await sameActor())return;
+  const saved=rows.find(row=>row.enquiry_id===result);
+  if(!saved||saved.status==="UNAVAILABLE"||buyer&&saved.quantity!==args.p_quantity||
+   !buyer&&(!saved.estimate||saved.estimate.total_minor!==args.p_total_minor||saved.estimate.lead_days!==args.p_lead_days||
+    Date.parse(saved.estimate.valid_until)!==Date.parse(attempt.payload.p_valid_until)))throw Error("Make-to-order readback missing");
+  pending.delete(key);
+  render(rows,offers);
+  status.textContent=buyer?"आपकी पूछताछ सर्वर में दर्ज हुई।":"लिखित अनुमान सर्वर में दर्ज हुआ।";
+ }
+ async function read(){
+  const rows=await callRpc(history,{p_role:role,p_limit:20});
+  if(!Array.isArray(rows)||rows.length>20||!rows.every(validEnquiry)||new Set(rows.map(row=>row.enquiry_id)).size!==rows.length)
+   throw Error("Make-to-order read invalid");
+  const offers=buyer?await callRpc(options,{p_limit:20}):[];
+  if(!Array.isArray(offers)||offers.length>20||!offers.every(option=>productCard(option)&&UUID.test(option.option_id||"")&&whole(option.max_quantity,100))||
+   new Set(offers.map(option=>option.option_id)).size!==offers.length)throw Error("Make-to-order options invalid");
+  return {rows,offers};
+ }
+ function render(rows,offers){
+  records.replaceChildren();
+  if(buyer){
+   records.append(text("h3","पूछताछ के विकल्प"));
+   if(!offers.length)records.append(text("p","अभी कोई विकल्प उपलब्ध नहीं है।"));
+   for(const option of offers){
+    const card=text("article","");card.className="gs-card";card.dataset.makeOption=option.option_id;
+    card.append(text("h4",option.product_name),text("p",option.seller_name+" · "+option.sku_code));
+    submitEnquiry(card,option);records.append(card);
+   }
+  }
+  records.append(text("h3",buyer?"मेरी पूछताछ":"मिली हुई पूछताछ"));
+  if(!rows.length)records.append(text("p","अभी कोई पूछताछ दर्ज नहीं है।"));
+  for(const row of rows){
+   const card=text("article","");card.className="gs-card";card.dataset.makeEnquiry=row.enquiry_id;
+   card.append(text("h4",row.product_name),text("p",row.seller_name+" · "+row.sku_code+" · मात्रा "+row.quantity),text("p",enquiryStates[row.status]));
+   if(row.estimate)renderEstimate(card,row.estimate);
+   if(!buyer&&row.status==="ENQUIRED")submitEstimate(card,row);
+   records.append(card);
+  }
+ }
+ function refreshView(){
+  return run(async()=>{
+   records.replaceChildren();
+   status.textContent="पूछताछ की स्थिति खुल रही है…";
+   const {rows,offers}=await read();
+   if(!await sameActor())return;
+   render(rows,offers);
+   status.textContent=pending.size?"मौजूदा रिकॉर्ड दिख रहे हैं। पहले भेजे गए अनुरोध की अंतिम पुष्टि बाकी हो सकती है।":"मौजूदा पूछताछ की स्थिति दिख रही है।";
+  });
+ }
+ function dispose(){disposed=true;pending.clear();panel.replaceChildren();}
+ refresh.addEventListener("click",refreshView);void refreshView();
+ return {dispose};
 }

@@ -3,7 +3,7 @@
  * This revision intentionally admits controlled TEST manifests only. LIVE
  * transport remains a separate signed release and cannot be switched on here.
  */
-import {GUEST,PRIVATE,AUTH,PAYMENT,GROUPS,APPROVED_SYNTHETIC_CHECKOUT_ROUTES} from './route-inventory.mjs';import {ARG_SHAPES} from './route-arg-shapes.mjs';import {OPS_ARG_SHAPES,DELIVERY_OPS} from './ops-route-arg-shapes-0227.mjs';import {AFTERCARE_ARG_SHAPES} from './aftercare-route-arg-shapes-0223.mjs';
+import {GUEST,PRIVATE,AUTH,PAYMENT,GROUPS,APPROVED_SYNTHETIC_CHECKOUT_ROUTES} from './route-inventory.mjs';import {ARG_SHAPES} from './route-arg-shapes.mjs';import {OPS_ARG_SHAPES,DELIVERY_OPS,MAKE_TO_ORDER_OPS} from './ops-route-arg-shapes-0227.mjs';import {AFTERCARE_ARG_SHAPES} from './aftercare-route-arg-shapes-0223.mjs';
 const UUID=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/,SHA=/^[a-f0-9]{64}$/,COMMIT=/^[a-f0-9]{40}$/;
 const plain=v=>v&&Object.getPrototypeOf(v)===Object.prototype;const exact=(v,k)=>plain(v)&&Object.keys(v).length===k.length&&k.every(x=>Object.hasOwn(v,x));
 const assert=(v,code='GS_TRANSPORT_CLOSED')=>{if(!v)throw Error(code);};const bytes=v=>new TextEncoder().encode(v);const hash=async v=>Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',v)),b=>b.toString(16).padStart(2,'0')).join('');
@@ -23,6 +23,15 @@ function argBody(name,args,operational=false,aftercare=false){
  }
  const shapes=aftercare?AFTERCARE_ARG_SHAPES:operational?OPS_ARG_SHAPES:ARG_SHAPES;assert(plain(args)&&Object.hasOwn(shapes,name),'GS_ARGUMENTS_INVALID');checkJson(args);const schema=shapes[name];assert(Object.keys(args).every(k=>schema.some(p=>p.name===k))&&schema.every(p=>p.optional||Object.hasOwn(args,p.name)),'GS_ARGUMENTS_INVALID');
  for(const p of schema){if(!Object.hasOwn(args,p.name))continue;const v=args[p.name];if(v===null){/* nullable business semantics independently enforced by server */continue;}const ok=p.type==='uuid'?typeof v==='string'&&UUID.test(v):p.type==='uuid[]'?Array.isArray(v)&&v.every(x=>typeof x==='string'&&UUID.test(x)):p.type==='integer'?Number.isSafeInteger(v):p.type==='bigint'?Number.isSafeInteger(v)||typeof v==='string'&&/^-?\d{1,19}$/.test(v):p.type==='numeric'?Number.isSafeInteger(v)||typeof v==='string'&&/^-?\d{1,12}(?:\.\d{1,6})?$/.test(v):p.type==='text'?safeText(v):p.type==='boolean'?typeof v==='boolean':p.type==='jsonb'?plain(v)||Array.isArray(v):false;assert(ok,'GS_ARGUMENTS_INVALID');}
+ if(Object.values(MAKE_TO_ORDER_OPS).includes(name)){
+  const {options,history,enquiry,estimate}=MAKE_TO_ORDER_OPS;
+  const between=(v,max)=>Number.isInteger(v)&&v>0&&v<=max;
+  assert(operational&&schema.every(p=>args[p.name]!==null),'GS_MAKE_TO_ORDER_SCOPE');
+  if(name===options||name===history)assert(between(args.p_limit,30)&&(name===options||['BUYER','SELLER'].includes(args.p_role)),'GS_MAKE_TO_ORDER_SCOPE');
+  if(name===enquiry)assert(args.p_confirmed===true&&between(args.p_quantity,100),'GS_MAKE_TO_ORDER_SCOPE');
+  if(name===estimate)assert(args.p_confirmed===true&&between(args.p_total_minor,99999999999)&&between(args.p_lead_days,180)&&
+   /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(args.p_valid_until)&&Number.isFinite(Date.parse(args.p_valid_until)),'GS_MAKE_TO_ORDER_SCOPE');
+ }
  if(name==='confirm_city_test_pickup_parcels'){
   const {p_order_id,p_request_id,p_operation,p_parcel_ids,p_counted_units,p_seal_status,p_pack_evidence_sha256,p_pickup_proof,p_confirmed}=args;
   assert(operational&&typeof p_order_id==='string'&&typeof p_request_id==='string'&&p_confirmed===true&&
