@@ -122,8 +122,8 @@ export async function createVillageCityBrowserBridge({config,origin=globalThis.l
  async function confirmAction(t){validateAction(t);const s=await fresh();assert(s?.userId===t.actor&&s.epoch===t.epoch,'GS_ACCOUNT_CHANGED');validateAction(t);}
  async function callRpc(name,args={},token){
   assert(name!=='list_my_reviewed_packet_actions'&&!blocked.has(name),'GS_ROUTE_CLOSED');const guest=enabledRoute('guest',name),operational=enabledRoute('operations',name),aftercare=enabledRoute('aftercare',name);assert(guest||operational||aftercare||enabledRoute('private',name),'GS_ROUTE_CLOSED');const text=argBody(name,args,operational,aftercare);
+  if(name===STOCK_INTEREST_OPS.review)assert(args.p_expected_actor===token?.actor,'GS_ACCOUNT_CHANGED');
   if(!guest)await confirmAction(token);
-  if(name===STOCK_INTEREST_OPS.review)assert(args.p_expected_actor===token.actor,'GS_ACCOUNT_CHANGED');
   const r=await fetchRoute(aftercare?'/api/gramsetu/aftercare/private/'+name:operational?'/api/gramsetu/ops/private/'+name:'/api/gramsetu/rpc/'+(guest?'guest/':'private/')+name,text,{guest,who:guest?null:token.actor});
   if(!r.ok){if(!guest&&(r.status===401||r.status===403)){invalidate(null,'private_request_denied');audience='unavailable';}throw Error(r.status===503?'GS_READBACK_REQUIRED':'GS_REQUEST_DENIED');}
   const v=await readJson(r,98304);assert(exact(v,['value']),'GS_RESPONSE_INVALID');if(!guest)await confirmAction(token);return v.value;

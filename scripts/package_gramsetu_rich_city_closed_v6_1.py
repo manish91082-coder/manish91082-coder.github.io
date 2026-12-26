@@ -71,7 +71,7 @@ def build(repo,sha,out):
     need(set(spec)=={'version','entry','modules','assets','legacy_dynamic_import_sha256'},'unexpected inventory fields')
     need(spec.get('version')=='GS_RICH_CLOSED_REVIEW_V6_1' and spec.get('entry')=='rich-city-entry.js','unexpected review inventory version/entry')
     modules=set(spec['modules']);assets=set(spec['assets']);names=modules|assets
-    need(len(modules)==140 and len(assets)==14 and len(names)==154,'V6.1 explicit inventory count changed')
+    need(len(modules)==141 and len(assets)==14 and len(names)==155,'V6.1 explicit inventory count changed')
     need(len(modules)==len(spec['modules']) and len(assets)==len(spec['assets']) and not modules&assets,'nonunique allowlist')
     need(all(re.fullmatch('[a-zA-Z0-9_.-]+',n) for n in names) and all(n.endswith(('.js','.mjs')) for n in modules),'invalid allowlisted path')
     source={}

@@ -2011,7 +2011,7 @@
     },
     "gramsetu/marketplace/e2e/village-city-delivery-v8.test.mjs": {
       "mode": "100644",
-      "sha256": "de4dfa8e0b4b27c3603ad6fe0c23360dbc840dda295379051c1b882bfc5c8a84"
+      "sha256": "c1aca56c3713eb97fa5cfc4bf4a0bc054369a744dd184c396d3b65e79ecba496"
     },
     "gramsetu/marketplace/e2e/village-city-fresh-queue-v3.test.mjs": {
       "mode": "100644",
@@ -4659,7 +4659,7 @@
     },
     "gramsetu/marketplace/village-city-browser-bridge-v8.mjs": {
       "mode": "100644",
-      "sha256": "57ccab44811d3126e8584c9b4628e46b473c38c386a428e7077d909ca1344147"
+      "sha256": "5237c69a5da6bb52920db216e2365ae03b5cac46d40473ee4c7e9fc9db319272"
     },
     "gramsetu/marketplace/village-city-browser-bridge.mjs": {
       "mode": "100644",
@@ -10559,7 +10559,7 @@
     },
     "scripts/package_gramsetu_rich_city_closed_v6_1.py": {
       "mode": "100644",
-      "sha256": "ace50b0dc5983b316a8f1d084eed0017486519662c48170e086a442268231fd0"
+      "sha256": "bfaafe23cf689235c8b090c961980966f1acaeeee5b450855c48f4e9802cc171"
     },
     "scripts/reviewed-gramsetu-v4-source.inventory": {
       "mode": "100644",
