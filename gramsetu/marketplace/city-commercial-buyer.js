@@ -186,6 +186,9 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  async function renderOrders(e){invalidateQuote=null;snapshotDraft=null;discardUnsubmitted();const id=await session(e);if(!valid(e))return;dropRecoveryAction();content.replaceChildren();if(!id){content.append(login());notice('निजी ऑर्डर बिना साइन इन नहीं दिखेंगे।');return;}
  await renderPickupRecovery(e,id);if(!valid(e))return;const rows=await rpc('list_my_city_commercial_orders',{p_limit:20});if(!valid(e)||await session(e)!==id)return;if(!Array.isArray(rows)||rows.some(o=>!uuid.test(o.order_id)||!orderStates.has(o.order_status)||!isAmount(o.amount_minor)||o.currency!=='INR'))throw Error('ORDERS_INVALID');notice(rows.length?'आपके सर्वर से जुड़े ऑर्डर।':'अभी कोई ऑर्डर नहीं मिला।');content.append(button('स्थिति फिर जाँचें',refresh));
  for(const o of rows.filter(r=>r.mode===cfg.mode)){const card=node('article',null,{class:'gs-card','data-commercial-order':o.order_id});card.append(node('h3',o.product_name),node('p',`${o.seller_name} · ${o.quantity} पैक · ${money(o.amount_minor)}`),node('p',`${labels[o.order_status]} · ${o.order_number}`),node('p','लेने का केंद्र: '+o.pickup_site_name),node('p','भुगतान: '+({NOT_STARTED:'अभी शुरू नहीं',CREATED:'तैयार',PENDING:'पुष्टि बाकी',AUTHORIZED:'अधिकृत, संग्रह बाकी',CAPTURED:'प्राप्त',FAILED:'विफल',CANCELLED:'रद्द',REFUNDED:'वापस हुआ',PARTIALLY_REFUNDED:'आंशिक वापस'}[o.payment_status]||'जाँच आवश्यक')));
+ if(o.order_status==='PACKED'&&cancelRequests.delete(o.order_id)){
+  notice('ऑर्डर का पैक तैयार हो चुका है। रद्द करने का अनुरोध दर्ज नहीं हुआ।');
+ }
  if(o.order_status==='PACKED'&&o.payment_status==='CAPTURED'){
   const pickup=node('div',null,{'data-commercial-pickup-next':'true'});
   const opens=orderTime(o.opens_at),closes=orderTime(o.closes_at);
