@@ -2,6 +2,34 @@
 // pilot, synthetic sandbox API, or hidden fallback can activate these controls.
 const UUID=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const SHA=/^[0-9a-f]{64}$/;
+const PARCEL=/^[A-Z0-9][A-Z0-9-]{0,39}$/;
+const parcelMismatch={
+ COUNT_MISMATCH:"माल की गिनती नहीं मिली।",
+ PARCEL_MISMATCH:"पार्सल की पहचान नहीं मिली।",
+ SEAL_MISMATCH:"सील सही नहीं है।",
+};
+function parcelFields(parent){
+ const ids=document.createElement("input");ids.name="parcel_ids";ids.maxLength=4096;
+ ids.autocomplete="off";ids.spellcheck=false;ids.autocapitalize="characters";
+ const count=document.createElement("input");count.name="counted_units";count.type="number";
+ count.min="0";count.max="100";count.step="1";count.required=true;
+ const seal=document.createElement("select");seal.name="seal_status";seal.required=true;
+ for(const [value,label] of [["","हालत चुनें"],["INTACT","सही"],["BROKEN","टूटी"],["MISSING","सील नहीं है"]]){
+  const option=text("option",label);option.value=value;seal.append(option);
+ }
+ for(const [label,input] of [["पार्सल नंबर (कई हों तो कॉमा लगाएँ)",ids],["गिने गए सामान की कुल इकाइयाँ",count],["सील की हालत",seal]]){
+  const field=text("label",label);field.append(input);parent.append(field);
+ }
+ parent.append(text("p","जितना माल सामने है, उतना ही गिनकर भरें। कोई पार्सल न मिले तो नंबर खाली छोड़ें और ० दर्ज करें।"));
+ return {ids,count,seal};
+}
+function observedParcel(fields){
+ const ids=fields.ids.value.trim()?fields.ids.value.split(",").map(value=>value.trim().toUpperCase()).sort():[];
+ const count=fields.count.valueAsNumber;
+ if(ids.length>100||ids.some(id=>!PARCEL.test(id))||new Set(ids).size!==ids.length||
+  !Number.isInteger(count)||count<0||count>100||!["INTACT","BROKEN","MISSING"].includes(fields.seal.value))return null;
+ return {p_parcel_ids:ids,p_counted_units:count,p_seal_status:fields.seal.value};
+}
 const allowed={
  ACCEPT:{order:"ORDER_CREATED",ready:"CHECKOUT_VERIFIED",blocked:"CHECKOUT_REVIEW_REQUIRED",title:"नए ऑर्डर की मंज़ूरी",action:"ऑर्डर स्वीकार करें",rpc:"accept_city_commercial_pickup_order"},
  PACK:{order:"PAYMENT_PENDING",ready:"PAYMENT_AND_SCOPE_VERIFIED",blocked:"PAYMENT_OR_SCOPE_REVIEW_REQUIRED",title:"पैकिंग के लिए ऑर्डर",action:"पैकिंग दर्ज करें",rpc:"pack_city_commercial_pickup"},
@@ -27,6 +55,7 @@ function validRow(row,op){
  return row&&UUID.test(row.order_id)&&safeString(row.order_number)&&safeString(row.product_name_snapshot)&&
   Number.isInteger(row.quantity)&&row.quantity>0&&row.quantity<=100&&safeString(row.location_name)&&
   row.order_status===item.order&&[item.ready,item.blocked].includes(row.verification_status)&&
+  (row.parcel_check_required===undefined||typeof row.parcel_check_required==="boolean"&&op!=="ACCEPT")&&
   typeof row.opens_at==="string"&&typeof row.closes_at==="string"&&
   Number.isFinite(Date.parse(row.opens_at))&&Number.isFinite(Date.parse(row.closes_at))&&Date.parse(row.opens_at)<Date.parse(row.closes_at);
 }
@@ -105,12 +134,17 @@ export function mountCityCommercialOperations(panel,role,tab,config){
   card.append(text("h5",row.product_name_snapshot));makeDetail(card,row);
   if(row.verification_status!==item.ready){card.append(text("p","सर्वर की पुष्टि के बाद ही आगे बढ़ें।"));section.append(card);return;}
   if(config.richAftercareReadOnly===true){card.append(text("p","यह केवल आवंटित स्थिति है। एकबारगी प्रमाण लेने या काम दर्ज करने की अलग मंज़ूरी अभी बाकी है।"));section.append(card);return;}
+  const needsParcel=row.parcel_check_required===true;
+  if(needsParcel&&(config.mode!=="test"||config.parcelChecksEnabled!==true)){
+   card.append(text("p","इस ऑर्डर की पार्सल जाँच अभी उपलब्ध नहीं है। सामान न सौंपें।"));section.append(card);return;
+  }
   const form=document.createElement("form");form.className="gs-review-form";
   const fieldset=document.createElement("fieldset");fieldset.append(text("legend",item.title));form.append(fieldset);
   const key=workKey(actor,row,op);
   const unresolved=pending.get(key);
   if((op==="PACK"||op==="HANDOVER")&&unresolved&&!unresolved.inFlight)unresolved.awaitingQueue=false;
-  let input=null;const serverPackEvidence=op==="PACK"&&config.mode==="test"&&config.reviewedTestOperations?.includes("PACK");
+  const parcel=needsParcel?parcelFields(fieldset):null;
+  let input=null;const serverPackEvidence=!parcel&&op==="PACK"&&config.mode==="test"&&config.reviewedTestOperations?.includes("PACK");
   if(serverPackEvidence)fieldset.append(text("p","पैकिंग का प्रमाण अलग अधिकृत सर्वर समीक्षा से मिलेगा।"));
   if(op!=="ACCEPT"&&!serverPackEvidence){
    const label=text("label",op==="PACK"?"भौतिक पैकिंग प्रमाण का 64 अक्षर वाला SHA-256":"ग्राहक का एक बार उपयोग वाला 64-अक्षर प्रमाण");
@@ -123,7 +157,9 @@ export function mountCityCommercialOperations(panel,role,tab,config){
   confirmLabel.append(confirmed,document.createTextNode(op==="ACCEPT"?" मैंने उपलब्ध माल, मात्रा और केंद्र का समय जाँचा है।":op==="PACK"?" मैंने सही माल और पैकिंग का प्रमाण जाँचा है।":" मैंने सही ग्राहक और पैक वास्तव में मिलाकर सामान सौंपा है।"));
   const button=text("button",item.action);button.type="submit";button.className="gs-action";
   const local=text("p","");local.setAttribute("role","status");fieldset.append(confirmLabel,button,local);
-  if(input)input.addEventListener("input",()=>{confirmed.checked=false;local.textContent="";});
+  for(const field of [input,parcel?.ids,parcel?.count,parcel?.seal].filter(Boolean)){
+   field.addEventListener("input",()=>{confirmed.checked=false;local.textContent="";});
+  }
   form.addEventListener("submit",async e=>{
    e.preventDefault();if(busy||!active(g)||!confirmed.checked)return;if(!reachable()){invalidate(offlineStatus);return;}
    const value=input?.value.trim();if(input&&!SHA.test(value??"")){local.textContent="सही 64-अक्षर प्रमाण दर्ज करें।";return;}
@@ -131,9 +167,19 @@ export function mountCityCommercialOperations(panel,role,tab,config){
    if(prior?.inFlight||prior?.awaitingQueue){confirmed.checked=false;local.textContent="पहले अनुरोध का नतीजा अभी बाकी है। काम फिर देखें।";return;}
    if(!prior&&pending.size>=100){confirmed.checked=false;local.textContent="पहले अनुरोधों की पुष्टि बाकी है। नया काम रोक दिया गया है।";return;}
    if(prior&&op==="PACK"&&!serverPackEvidence&&prior.evidence!==value){confirmed.checked=false;local.textContent="पहले अनुरोध का वही पैकिंग प्रमाण दें; नया अनुरोध नहीं भेजा गया।";return;}
-   const retry=prior??{id:crypto.randomUUID(),...(op==="PACK"&&!serverPackEvidence?{evidence:value}:{})};
+   const observation=parcel?observedParcel(parcel):null;
+   if(parcel&&!observation){confirmed.checked=false;local.textContent="पार्सल नंबर, गिनती और सील की हालत जाँचें।";return;}
+   const observed=observation?JSON.stringify(observation):null;
+   if(prior&&prior.observed!==observed){
+    confirmed.checked=false;local.textContent="पहले अनुरोध की वही पार्सल जाँच दें। नया अनुरोध नहीं भेजा गया।";return;
+   }
+   const retry=prior??{id:crypto.randomUUID(),observed,...(op==="PACK"&&!serverPackEvidence?{evidence:value}:{})};
    const args={p_order_id:row.order_id,p_confirmed:true};
-   if(op==="HANDOVER"){args.p_handover_id=retry.id;args.p_raw_proof=value;input.value="";}
+   if(parcel){
+    Object.assign(args,observation,{p_request_id:retry.id,p_operation:op,
+     p_pack_evidence_sha256:op==="PACK"?value:null,p_pickup_proof:op==="HANDOVER"?value:null});
+    if(op==="HANDOVER")input.value="";
+   }else if(op==="HANDOVER"){args.p_handover_id=retry.id;args.p_raw_proof=value;input.value="";}
    else {args.p_request_id=retry.id;if(op==="PACK"&&!serverPackEvidence)args.p_evidence_sha256=value;}
    busy=true;refreshState();fieldset.disabled=true;
    try{
@@ -141,10 +187,15 @@ export function mountCityCommercialOperations(panel,role,tab,config){
     retry.inFlight=true;
     if(op==="PACK"||op==="HANDOVER")retry.awaitingQueue=true;
     pending.set(key,retry); // exact identity before dispatch, reused after unknown response/readback
-    const saved=await config.callRpc(item.rpc,args);
+    const saved=await config.callRpc(parcel?"confirm_city_test_pickup_parcels":item.rpc,args);
     // Only exact server response IDs are acknowledged. Never show a local success.
     await verifyActor(actor);if(!active(g)||!reachable())return;
     const equal=v=>typeof v==="string"&&v.toLowerCase()===row.order_id.toLowerCase();
+    if(parcel&&equal(saved?.order_id)&&saved.operation===op&&saved.status==="REVIEW_REQUIRED"&&Object.hasOwn(parcelMismatch,saved.reason)){
+     pending.delete(key);retry.awaitingQueue=false;confirmed.checked=false;
+     local.textContent=parcelMismatch[saved.reason]+" जाँच दर्ज हुई। इस ऑर्डर का काम रुका है।";
+     return;
+    }
     if(op==="ACCEPT"?!equal(saved):!equal(saved?.order_id)||
      (op==="PACK"?(saved.pack_recorded!==true||saved.request_id!==retry.id):(saved.handover_recorded!==true||saved.handover_id!==retry.id)))throw Error("Result invalid");
     pending.delete(key);busy=false;refreshState();await load();
@@ -162,7 +213,7 @@ export function mountCityCommercialOperations(panel,role,tab,config){
    }finally{
     // Never retain a raw customer proof in the DOM after a request.
     retry.inFlight=false;
-    if(op==="HANDOVER"){if(input)input.value="";delete args.p_raw_proof;}
+    if(op==="HANDOVER"){if(input)input.value="";delete args.p_raw_proof;delete args.p_pickup_proof;}
     if(active(g)){busy=false;refreshState();fieldset.disabled=retry.awaitingQueue===true;}
    }
   });

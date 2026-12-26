@@ -23,6 +23,16 @@ function argBody(name,args,operational=false,aftercare=false){
  }
  const shapes=aftercare?AFTERCARE_ARG_SHAPES:operational?OPS_ARG_SHAPES:ARG_SHAPES;assert(plain(args)&&Object.hasOwn(shapes,name),'GS_ARGUMENTS_INVALID');checkJson(args);const schema=shapes[name];assert(Object.keys(args).every(k=>schema.some(p=>p.name===k))&&schema.every(p=>p.optional||Object.hasOwn(args,p.name)),'GS_ARGUMENTS_INVALID');
  for(const p of schema){if(!Object.hasOwn(args,p.name))continue;const v=args[p.name];if(v===null){/* nullable business semantics independently enforced by server */continue;}const ok=p.type==='uuid'?typeof v==='string'&&UUID.test(v):p.type==='uuid[]'?Array.isArray(v)&&v.every(x=>typeof x==='string'&&UUID.test(x)):p.type==='integer'?Number.isSafeInteger(v):p.type==='bigint'?Number.isSafeInteger(v)||typeof v==='string'&&/^-?\d{1,19}$/.test(v):p.type==='numeric'?Number.isSafeInteger(v)||typeof v==='string'&&/^-?\d{1,12}(?:\.\d{1,6})?$/.test(v):p.type==='text'?safeText(v):p.type==='boolean'?typeof v==='boolean':p.type==='jsonb'?plain(v)||Array.isArray(v):false;assert(ok,'GS_ARGUMENTS_INVALID');}
+ if(name==='confirm_city_test_pickup_parcels'){
+  const {p_order_id,p_request_id,p_operation,p_parcel_ids,p_counted_units,p_seal_status,p_pack_evidence_sha256,p_pickup_proof,p_confirmed}=args;
+  assert(operational&&typeof p_order_id==='string'&&typeof p_request_id==='string'&&p_confirmed===true&&
+   Array.isArray(p_parcel_ids)&&p_parcel_ids.every(id=>typeof id==='string'&&/^[A-Z0-9][A-Z0-9-]{0,39}$/.test(id))&&
+   new Set(p_parcel_ids).size===p_parcel_ids.length&&Number.isInteger(p_counted_units)&&p_counted_units>=0&&p_counted_units<=100&&
+   ['INTACT','BROKEN','MISSING'].includes(p_seal_status)&&
+   (p_operation==='PACK'&&typeof p_pack_evidence_sha256==='string'&&SHA.test(p_pack_evidence_sha256)&&p_pickup_proof===null||
+    p_operation==='HANDOVER'&&p_pack_evidence_sha256===null&&typeof p_pickup_proof==='string'&&SHA.test(p_pickup_proof)),
+   'GS_PARCEL_SCOPE');
+ }
  if(name==='read_my_verified_pickup_rating_panel')assert(operational&&typeof args.p_order_id==='string','GS_RATING_SCOPE');
  if(name==='record_my_verified_pickup_rating'){
   assert(operational&&typeof args.p_order_line_id==='string'&&['PRODUCT','PICKUP_SERVICE'].includes(args.p_aspect)&&

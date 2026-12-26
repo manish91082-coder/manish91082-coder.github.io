@@ -137,3 +137,4 @@ proposed/0119_verified_pickup_ratings.sql
 proposed/0208_city_verified_pickup_rating_targets.sql
 proposed/0209_city_approved_return_centre_read.sql
 proposed/0210_city_test_pickup_parcel_checks.sql
+proposed/0211_city_test_pickup_parcel_workqueue.sql
