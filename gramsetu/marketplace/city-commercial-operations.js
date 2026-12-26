@@ -109,7 +109,7 @@ export function mountCityCommercialOperations(panel,role,tab,config){
   const fieldset=document.createElement("fieldset");fieldset.append(text("legend",item.title));form.append(fieldset);
   const key=workKey(actor,row,op);
   const unresolved=pending.get(key);
-  if(op==="HANDOVER"&&unresolved&&!unresolved.inFlight)unresolved.awaitingQueue=false;
+  if((op==="PACK"||op==="HANDOVER")&&unresolved&&!unresolved.inFlight)unresolved.awaitingQueue=false;
   let input=null;const serverPackEvidence=op==="PACK"&&config.mode==="test"&&config.reviewedTestOperations?.includes("PACK");
   if(serverPackEvidence)fieldset.append(text("p","पैकिंग का प्रमाण अलग अधिकृत सर्वर समीक्षा से मिलेगा।"));
   if(op!=="ACCEPT"&&!serverPackEvidence){
@@ -139,7 +139,7 @@ export function mountCityCommercialOperations(panel,role,tab,config){
    try{
     await verifyActor(actor);if(!active(g)||!reachable())return;
     retry.inFlight=true;
-    if(op==="HANDOVER")retry.awaitingQueue=true;
+    if(op==="PACK"||op==="HANDOVER")retry.awaitingQueue=true;
     pending.set(key,retry); // exact identity before dispatch, reused after unknown response/readback
     const saved=await config.callRpc(item.rpc,args);
     // Only exact server response IDs are acknowledged. Never show a local success.
@@ -153,7 +153,12 @@ export function mountCityCommercialOperations(panel,role,tab,config){
     }
    }catch{
     if(active(g)){try{await verifyActor(actor);}catch{if(active(g))invalidate('काम का रिकॉर्ड नहीं खुला। अनुमति या कनेक्शन जाँचें, फिर खोलें।',true);return;}
-     if(!active(g))return;confirmed.checked=false;local.textContent="सर्वर की पुष्टि नहीं मिली। काम फिर देखें; केवल उसी अनुरोध को स्पष्ट पुष्टि से दोबारा भेज सकते हैं।";}
+     if(!active(g))return;
+     confirmed.checked=false;
+     if(op==="PACK"&&retry.awaitingQueue){
+      local.textContent="सर्वर की पुष्टि नहीं मिली। पैकिंग फिर दर्ज करने से पहले काम की नई सूची देखें।";
+      refresh.focus();
+     }else local.textContent="सर्वर की पुष्टि नहीं मिली। काम फिर देखें; केवल उसी अनुरोध को स्पष्ट पुष्टि से दोबारा भेज सकते हैं।";}
    }finally{
     // Never retain a raw customer proof in the DOM after a request.
     retry.inFlight=false;

@@ -63,9 +63,15 @@ const card=(page,op)=>page.locator("[data-commercial-operation='"+op+"'] [data-c
     await pack.locator("input[name=evidence]").fill("a".repeat(64));await expect(pack.locator("input[name=confirmed]")).not.toBeChecked();
     await pack.locator("input[name=confirmed]").check();await pack.getByRole("button",{name:"पैकिंग दर्ज करें"}).click();
     await expect(pack.getByText(/सर्वर की पुष्टि नहीं मिली/)).toBeVisible();
-    await pack.locator("input[name=confirmed]").check();await pack.getByRole("button",{name:"पैकिंग दर्ज करें"}).click();await expect(pack).toHaveCount(0);
-    const calls=changes.filter(c=>c.method==="pack_city_commercial_pickup");assert.equal(calls.length,2);assert.equal(calls[0].key,calls[1].key);
-    await expect(x.page.getByText("काम सर्वर पर दर्ज हुआ। नया रिकॉर्ड ऊपर है।")).toBeVisible();await x.close();
+    await expect(pack.getByRole("button",{name:"पैकिंग दर्ज करें"})).toBeDisabled();
+    const refresh=x.page.getByRole("button",{name:"काम फिर देखें"});
+    await expect(refresh).toBeFocused();
+    await refresh.click();
+    await expect(pack).toHaveCount(0);
+    const calls=changes.filter(c=>c.method==="pack_city_commercial_pickup");
+    assert.equal(calls.length,1);
+    await expect(x.page.getByText(/पहले अनुरोध की अंतिम पुष्टि अलग से बाकी हो सकती है/)).toBeVisible();
+    await x.close();
     const c=await open(browser,fixture.counter,"franchise","operations",true,"handover_city_commercial_pickup");
     const hand=card(c.page,"HANDOVER");await expect(hand).toBeVisible();
     c.switchActor(fixture.other);await c.page.locator("[data-commercial-refresh]").click();
@@ -75,17 +81,20 @@ const card=(page,op)=>page.locator("[data-commercial-operation='"+op+"'] [data-c
     await expect(hand.getByText("भुगतान और मौजूदा माल की सर्वर जाँच पास")).toBeVisible();
     await proof.fill(fixture.hash);await hand.locator("input[name=confirmed]").check();await hand.getByRole("button",{name:"सामान सौंपना दर्ज करें"}).click();
     await expect(hand.getByText(/सर्वर की पुष्टि नहीं मिली/)).toBeVisible();await expect(proof).toHaveValue("");
+    const handoverRefresh=c.page.getByRole("button",{name:"काम फिर देखें"});
+    await handoverRefresh.click();
     await proof.fill(fixture.secret);await hand.locator("input[name=confirmed]").check();await hand.getByRole("button",{name:"सामान सौंपना दर्ज करें"}).click();
     await expect(hand.getByText(/सर्वर की पुष्टि नहीं मिली/)).toBeVisible();await expect(proof).toHaveValue("");
-    await proof.fill(fixture.secret);await hand.locator("input[name=confirmed]").check();await hand.getByRole("button",{name:"सामान सौंपना दर्ज करें"}).click();
+    await handoverRefresh.click();
     await expect(hand).toHaveCount(0);
-    const hs=changes.filter(c=>c.method==="handover_city_commercial_pickup");assert.equal(hs.length,3);assert.equal(hs[0].key,hs[1].key);assert.equal(hs[1].key,hs[2].key);
-    await expect(c.page.getByText("काम सर्वर पर दर्ज हुआ। नया रिकॉर्ड ऊपर है।")).toBeVisible();
+    const hs=changes.filter(c=>c.method==="handover_city_commercial_pickup");
+    assert.equal(hs.length,2);assert.equal(hs[0].key,hs[1].key);
+    await expect(c.page.getByText(/पहले अनुरोध की अंतिम पुष्टि अलग से बाकी हो सकती है/)).toBeVisible();
     assert.equal(await c.page.evaluate(()=>localStorage.length+sessionStorage.length),0);
     // Account switch while same panel remains mounted must clear stale records.
     c.switchActor(fixture.other);await c.page.locator("[data-commercial-refresh]").click();
     await expect(c.page.getByText("सर्वर के वर्तमान रिकॉर्ड दिख रहे हैं।")).toBeVisible();await expect(c.page.locator("[data-commercial-order]")).toHaveCount(0);await c.close();
-    console.log("PASS actual commercial desktop paid pack + mobile independent raw-proof handover, hash denied, exact retry, no proof persistence, role scope");
+    console.log("PASS actual commercial desktop paid pack with lost response and fresh queue + mobile independent raw-proof handover, hash denied, exact retry, no proof persistence, role scope");
   }else throw Error("bad stage");
  }finally{await browser.close();}
 })().catch(e=>{console.error(String(e?.message??e).slice(0,500));process.exit(1);});
