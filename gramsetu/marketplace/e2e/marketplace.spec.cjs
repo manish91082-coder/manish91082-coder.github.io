@@ -1771,13 +1771,17 @@ test("pickup notice shows the selected channel preview before saving the buyer's
   let sms = false;
   const writes = [];
   const reads = [];
+  let holdSms = false;
+  let smsArrived, releaseSms;
+  const smsStarted = new Promise(resolve => {smsArrived = resolve;});
+  const smsRelease = new Promise(resolve => {releaseSms = resolve;});
   let releaseCatalogue;
   const heldCatalogue = new Promise(resolve => { releaseCatalogue=resolve; });
   await page.route("**/catalogue-v0.5.json", async route => {
     await heldCatalogue;
     await route.continue();
   });
-  await page.route("**/__franchise_pickup_fixture__/*",route=>{
+  await page.route("**/__franchise_pickup_fixture__/*",async route=>{
     expect(new URL(route.request().url()).pathname.split("/").at(-1)).toBe("preview_my_pickup_notice");
     const args = route.request().postDataJSON();
     if (Object.hasOwn(args,"p_share_pickup_ready")) {
@@ -1786,8 +1790,13 @@ test("pickup notice shows the selected channel preview before saving the buyer's
       writes.push(args.p_channel);
     } else reads.push(args.p_channel);
     const saved = actor===first && args.p_channel==="SMS" && sms;
-    return route.fulfill({json:{channel:args.p_channel,actor_id:actor,revision:saved ? revision : null,
-      share_pickup_ready:saved,sample_text:saved ? ready : generic}});
+    const response = {channel:args.p_channel,actor_id:actor,revision:saved ? revision : null,
+      share_pickup_ready:saved,sample_text:saved ? ready : generic};
+    if (holdSms && args.p_channel === "SMS" && !Object.hasOwn(args,"p_share_pickup_ready")) {
+      smsArrived();
+      await smsRelease;
+    }
+    return route.fulfill({json:response});
   });
   const panel = page.getByRole("region",{name:"पिकअप सूचना की निजता"});
   const channel = panel.getByLabel("सूचना कहाँ दिखेगी");
@@ -1831,6 +1840,37 @@ test("pickup notice shows the selected channel preview before saving the buyer's
   await expect(status).toContainText("इस जगह का चुनाव सहेजा गया");
   await expect(sample).toHaveText(ready);
   expect(writes).toEqual(["SMS"]);
+
+  await channel.selectOption("WHATSAPP");
+  await expect(sample).toHaveText(generic);
+  holdSms = true;
+  const lateSmsReply = page.waitForResponse(response =>
+    response.url().endsWith("/preview_my_pickup_notice") &&
+    response.request().postDataJSON().p_channel === "SMS"
+  );
+  await channel.selectOption("SMS");
+  await smsStarted;
+  try {
+    await expect(save).toBeDisabled();
+    await channel.selectOption("LOCK_SCREEN");
+    await expect(sample).toHaveText(generic);
+    await expect(detail).not.toBeChecked();
+    await expect(save).toBeEnabled();
+  } finally {
+    holdSms = false;
+    releaseSms();
+  }
+  const response = await lateSmsReply;
+  expect(await response.json()).toMatchObject({share_pickup_ready:true,sample_text:ready});
+  await expect(channel).toHaveValue("LOCK_SCREEN");
+  await expect(sample).toHaveText(generic);
+  await expect(detail).not.toBeChecked();
+  await expect(status).toBeEmpty();
+  expect(writes).toEqual(["SMS"]);
+
+  await channel.selectOption("SMS");
+  await expect(sample).toHaveText(ready);
+  await expect(detail).toBeChecked();
   await detail.uncheck();
   await expect(sample).toHaveText(generic);
   await expect(status).toContainText("अभी सहेजा नहीं गया");

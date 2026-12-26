@@ -463,7 +463,7 @@ The choice uses the customer's existing consent ledger. The disposable RPC locks
 
 Desktop and mobile Chromium now verify that changing the checkbox previews the selected channel’s fixed Hindi message before saving. The checkbox is associated with that sample and the app labels the change as unsaved. Switching channels discards the draft. Only pressing Save sends the consent change, and the screen confirms the saved choice after checking the returned buyer, channel and text. Switching buyers also discards the draft. [Synthetic browser regression](e2e/marketplace.spec.cjs)
 
-The same test opens notification privacy from Help before the catalogue arrives and changes the SMS checkbox by keyboard. On both Chromium widths, the catalogue response previously reset the checkbox. It now leaves the unsaved choice, sample and focus in place without a second notice request. The test still switches channels and buyers to verify that their drafts stay separate.
+The same test opens notification privacy from Help before the catalogue arrives and changes the SMS checkbox by keyboard. On both Chromium widths, the catalogue response previously reset the checkbox. It now leaves the unsaved choice, sample and focus in place without a second notice request. The test still switches channels and buyers to verify that their drafts stay separate. It also holds a saved SMS preview while switching to the lock-screen channel. When the SMS reply arrives, the lock-screen sample remains generic and its choice stays unchecked. Selecting a channel sends only a preview request.
 
 ### Limited Easy Mode screen comparison
 

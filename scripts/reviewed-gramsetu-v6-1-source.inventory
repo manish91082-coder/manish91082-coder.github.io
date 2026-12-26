@@ -135,7 +135,7 @@
     },
     "gramsetu/marketplace/QA-REPORT.md": {
       "mode": "100644",
-      "sha256": "a334cdfded906b75781dd319c31f979e75c6deb69419169c7886ef516a31a266"
+      "sha256": "19d4e09e5bc99e08a7c16e70719c7aec968348f7917df0b5fb298d5ab515be79"
     },
     "gramsetu/marketplace/README.md": {
       "mode": "100644",
@@ -1703,7 +1703,7 @@
     },
     "gramsetu/marketplace/e2e/marketplace.spec.cjs": {
       "mode": "100644",
-      "sha256": "92b508a2f73ad0e77cd0493e81b905ee6933b224ede9fc776979bff17088bfd7"
+      "sha256": "9e09e2932692b6607a085f98f6d69db3dc549deabb44e0e7e8ba80d39da057fb"
     },
     "gramsetu/marketplace/e2e/neon-discovery-smoke.mjs": {
       "mode": "100644",
