@@ -311,7 +311,7 @@
     },
     "gramsetu/marketplace/city-commercial-home.js": {
       "mode": "100644",
-      "sha256": "f8339b7843397456b7db57adb836534f5d6189ec1e75ac1bd261f2445ba67353"
+      "sha256": "afcbdf707ef0c4ea51132cb737715fae98f572c97c857cc19205d308bdea8588"
     },
     "gramsetu/marketplace/city-commercial-index.html": {
       "mode": "100644",
@@ -1863,7 +1863,7 @@
     },
     "gramsetu/marketplace/e2e/rich-partner-tasks-home-read-v59.cjs": {
       "mode": "100644",
-      "sha256": "6cc161129622d2117863d2088a77106d43cb8dc6d3fc6dc0439aec6285b175dc"
+      "sha256": "4c19a5d0528e69163cc4dcf1f698741e453628e752253280a722888a2881d70a"
     },
     "gramsetu/marketplace/e2e/rich-pickup-payment-recovery.test.cjs": {
       "mode": "100644",

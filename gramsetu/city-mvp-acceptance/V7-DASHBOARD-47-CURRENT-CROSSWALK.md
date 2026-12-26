@@ -52,3 +52,9 @@ ops/media-review | चित्र QA समीक्षा | mediaMetadataAllow
 ops/system | MP Master / सेटिंग | opsSystemAllowed | Limited scoped status; no global MP master/settings administration.
 
 Current new local fixture explicitly unavailable: seller application/add-product (not approved in this fixture), franchise application/training, partner tasks/deliveries/settlement/training and home/real delivery; no actor-assignment inference from visible links. All listed broader production gaps remain unresolved. No new backend, network, real records or production mutation.
+
+## City E11 और Q45 का नया स्थानीय checkpoint
+
+मूल `partner/tasks` और `partner/deliveries` routes पर स्वतंत्र `COURIER` अनुमति के साथ अपने आवंटित रिकॉर्ड खुलते हैं। साझा HOME view कूरियर के लिए रकम को “ऑर्डर की कुल राशि” दिखाता है। कूरियर की अलग सत्यापित कमाई उपलब्ध होने तक उसी screen पर उसकी स्थिति स्पष्ट है। Partner का एक route दूसरे route की मंज़ूरी साझा नहीं करता। स्थानीय Chromium में 320, 390 और 1440 चौड़ाइयों पर scoped पढ़ना, refresh, अनुमति हटने पर बंद होना, गलत account और mutation denial जाँचे गए।
+
+असफल प्रयास की व्यक्तिगत देय राशि के लिए qualifying reason, route, payer, beneficiary, amount/currency और duplicate/hold नियमों की स्वतंत्र समीक्षा बाकी है। नियंत्रित HOME recovery के existing held states कोई नया शुल्क, भुगतान या handover अनलॉक नहीं करते। Hosted managed-role की समान-build जाँच और वास्तविक delivery/courier acceptance बाकी है।
