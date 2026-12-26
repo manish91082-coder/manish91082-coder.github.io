@@ -111,10 +111,20 @@ async function run(browser,width){
   await search.click();
   await panel.getByText(/अभी कोई अनुरोध विकल्प नहीं है/).waitFor();
 
-  const close=await ctx.request.post(new URL('fixture-close-offer',nativeGate).href,{
-   headers:{'X-Fixture-Actor':BUYER},data:{},maxRedirects:0,
-  });
-  assert(close.ok());
+  async function changeFixture(name){
+   const response=await ctx.request.post(new URL(name,nativeGate).href,{
+    headers:{'X-Fixture-Actor':BUYER},data:{},maxRedirects:0,
+   });
+   assert(response.ok());
+  }
+  await changeFixture('fixture-stock-available');
+  await pin.fill(PIN);
+  await search.click();
+  await panel.getByText(/इस पिकअप केंद्र पर सामान अभी बिक्री के लिए उपलब्ध है/).waitFor();
+  assert.equal(writes.length,1);
+  assert.equal(await panel.getByRole('button',{name:/बुकिंग|आरक्षित|भुगतान/}).count(),0);
+  await changeFixture('fixture-stock-empty');
+  await changeFixture('fixture-close-offer');
   actor=OTHER;
   await open(orders);
   await pin.fill(PIN);
@@ -126,6 +136,7 @@ async function run(browser,width){
   await open(orders);
   await pin.fill(PIN);
   await search.click();
+  await panel.getByText(/यह ऑफ़र अभी बिक्री के लिए उपलब्ध नहीं है/).waitFor();
   await panel.getByRole('button',{name:'अनुरोध वापस लें',exact:true}).click();
   await panel.getByText('सर्वर पर अनुरोध वापस हुआ।',{exact:true}).waitFor();
   assert.equal(writes.length,2);
@@ -135,7 +146,7 @@ async function run(browser,width){
   await panel.getByText(/अभी कोई अनुरोध विकल्प नहीं है/).waitFor();
   assert.deepEqual(errors,[]);
   await ctx.close();
-  console.log('PASS native PostgreSQL stock interest through Hindi browser, lost ACK/readback, isolated account, closed-scope withdrawal',width);
+  console.log('PASS native PostgreSQL stock interest through Hindi browser, lost ACK/readback, exact centre stock arrival, isolated account, closed-scope withdrawal',width);
   return;
  }
  await open(orders);

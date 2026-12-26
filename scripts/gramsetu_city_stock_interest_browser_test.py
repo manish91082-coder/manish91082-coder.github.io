@@ -59,6 +59,16 @@ def exercise_city_stock_interest_browser(db, fixture):
                         db.execute("UPDATE marketplace.city_commercial_offer_scopes SET sales_enabled=false WHERE id=%s",
                                    (fixture["scope"],))
                     return self.reply(200, {"value": True})
+                if method == "fixture-stock-available" and actor == fixture["buyer"] and params == {}:
+                    with lock:
+                        db.execute("UPDATE marketplace.inventory_lots SET quantity_available=1 WHERE id=%s",
+                                   (fixture["lot"],))
+                    return self.reply(200, {"value": True})
+                if method == "fixture-stock-empty" and actor == fixture["buyer"] and params == {}:
+                    with lock:
+                        db.execute("UPDATE marketplace.inventory_lots SET quantity_available=0 WHERE id=%s",
+                                   (fixture["lot"],))
+                    return self.reply(200, {"value": True})
                 route = methods.get(method)
                 if not route:
                     return self.reply(400, {"error": "INVALID_SCOPE"})

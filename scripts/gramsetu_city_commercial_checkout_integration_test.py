@@ -21,7 +21,7 @@ from gramsetu_city_commercial_refund_test import exercise_city_commercial_refund
 from gramsetu_city_commercial_settlement_test import settlement_contract_fixture, exercise_city_commercial_settlement
 
 
-def exercise_city_commercial_checkout(db):
+def exercise_city_commercial_checkout(db, *, stock_interest_only=False):
     def val(sql,args=()):return db.execute(sql,args).fetchone()[0]
     def actor(uid):
         db.execute('RESET ROLE');db.execute("SELECT set_config('request.jwt.claim.sub',%s,true)",(str(uid),));db.execute('SET LOCAL ROLE authenticated')
@@ -99,6 +99,8 @@ def exercise_city_commercial_checkout(db):
             exercise_same_pin_centres(db,f,seller,ss,sku,source_lot,supply,scope,slot,lot)
         with db.transaction(force_rollback=True):
             exercise_city_test_commercial_stock_interest(db,f,scope,lot,slot)
+        if stock_interest_only:
+            return
         policy=val("INSERT INTO marketplace.city_commercial_return_policies(offer_scope_id,terms_sha256,general_days,wrong_damaged_days,return_collection_fee_minor,pickup_fee_refund_rule,approval_evidence_sha256,verified_by,approved_by,verified_at,approved_at,valid_until) VALUES(%s,%s,3,7,0,'NONE',%s,%s,%s,clock_timestamp(),clock_timestamp(),clock_timestamp()+interval '1 day') RETURNING id",(scope,digest('terms'),digest('return policy'),verifier,ops))
         settlement_finance=uuid4()
         db.execute('INSERT INTO neon_auth."user"(id) VALUES(%s)',(settlement_finance,))
@@ -392,9 +394,17 @@ def exercise_same_pin_centres(db, fixture, seller, source_site, sku, source_lot,
         assert scoped(buyer,quote,(second_scope,second_slot))==second_quote
         assert quantities()==baseline
 
+    with db.transaction(force_rollback=True):
+        db.execute("UPDATE marketplace.inventory_lots SET quantity_available=0 WHERE id=%s",(second_lot,))
+        choices = scoped(buyer,"SELECT marketplace.list_my_city_test_commercial_stock_interest(%s)",(pin,))["choices"]
+        assert len(choices)==1
+        assert choices[0]["offer_scope_id"]==str(second_scope)
+        assert choices[0]["pickup_site_name"]==second["location_name"]
+        assert choices[0]["can_follow"] is True
+        assert str(scope) not in {row["offer_scope_id"] for row in choices}
     assert offers()==available
     assert quantities()==baseline
-    print("PASS #30 shared PIN and SKU: two independent centres, distinct slots, scoped suspension and unchanged stock and orders")
+    print("PASS #30/#99 shared PIN and SKU: two independent centres, exact sold-out interest, distinct slots, scoped suspension and unchanged stock and orders")
 
 def exercise_city_test_commercial_stock_interest(db, fixture, scope, lot, slot):
     """Stock interest uses canonical approvals and changes only the owner's consent."""
@@ -486,7 +496,7 @@ def exercise_city_test_commercial_stock_interest(db, fixture, scope, lot, slot):
       JOIN marketplace.consent_records c ON c.id=link.consent_id
       WHERE link.offer_scope_id=%s ORDER BY c.recorded_at,c.id"""
     with db.transaction(force_rollback=True):
-        browser_fixture = dict(buyer=str(buyer), other=str(other), scope=str(scope))
+        browser_fixture = dict(buyer=str(buyer), other=str(other), scope=str(scope), lot=str(lot))
         exercise_city_stock_interest_browser(db,browser_fixture)
         assert db.execute(journal_query,(scope,)).fetchall()==[
             (buyer,"GRANTED"),(buyer,"WITHDRAWN"),

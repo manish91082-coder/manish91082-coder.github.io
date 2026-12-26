@@ -38,7 +38,7 @@ export function mountCityStockInterest(section, {actor, getSession, isCurrent, c
   status.setAttribute('role', 'status');
   const results = element('div');
   section.append(element('h2', 'स्टॉक सूचना के अनुरोध'),
-    element('p', 'यह परीक्षण अनुरोध आपके खाते में दिखता है। संदेश भेजना अभी चालू नहीं है।'), form, status, results);
+    element('p', 'यह परीक्षण अनुरोध आपके खाते में दिखता है। संदेश भेजना अभी चालू नहीं है। इससे कोई पैक आरक्षित नहीं होता और भुगतान नहीं लिया जाता।'), form, status, results);
 
   let generation = 0;
   let disposed = false;
@@ -113,7 +113,12 @@ export function mountCityStockInterest(section, {actor, getSession, isCurrent, c
     card.className = 'gs-card';
     card.append(element('h3', row.product_name), element('p', row.pickup_site_name));
     if (row.following) {
-      card.append(element('p', row.available_for_sale ? 'ऑफ़र अभी बिक्री के लिए उपलब्ध है। अनुरोध दर्ज है।' : 'आपका अनुरोध दर्ज है।'));
+      card.append(element('p', 'आपका अनुरोध दर्ज है।'));
+      if (row.available_for_sale) {
+        card.append(element('p', 'इस पिकअप केंद्र पर सामान अभी बिक्री के लिए उपलब्ध है। खरीदने से पहले कैटलॉग में ताज़ा उपलब्धता देखें।'));
+      } else if (!row.can_follow) {
+        card.append(element('p', 'यह ऑफ़र अभी बिक्री के लिए उपलब्ध नहीं है। आप अपना पुराना अनुरोध वापस ले सकते हैं।'));
+      }
     }
     const follow = !row.following;
     const action = element('button', follow ? 'अनुरोध दर्ज करें' : 'अनुरोध वापस लें');
