@@ -223,7 +223,7 @@
     },
     "gramsetu/marketplace/city-commercial-buyer.js": {
       "mode": "100644",
-      "sha256": "83d459b5928c621767951c1f5f78235579a273f202e31a4e6443aa6b854322d0"
+      "sha256": "91ce6b8a77c072a0c355193913cb7c513b18016ce1494b852aa22de3e88a6cf5"
     },
     "gramsetu/marketplace/city-commercial-catalogue-import.js": {
       "mode": "100644",
@@ -1311,7 +1311,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-buyer-offline-restore.cjs": {
       "mode": "100644",
-      "sha256": "31efbf510d38c58aef35404e0a4107a1761efc22da57c7624b63540e9f6abe5c"
+      "sha256": "4c51132a4bed4ac9fcbe81599a35eb8d188a9e1e4683d95dc1b0fdb7de11f673"
     },
     "gramsetu/marketplace/e2e/city-commercial-buyer-pack-validation.test.mjs": {
       "mode": "100644",
@@ -1319,7 +1319,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-buyer-restore.cjs": {
       "mode": "100644",
-      "sha256": "2942f1226cfb2188561366a012e92b122cceca7f4597073ae312b98ed65b8d27"
+      "sha256": "04d01b2db2fb3b7a48aac13f161fc418ae7c0c4f58b9e16c77c047d50ca25292"
     },
     "gramsetu/marketplace/e2e/city-commercial-cancel-buyer-restore.cjs": {
       "mode": "100644",
@@ -1427,7 +1427,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-quote-slot-busy.test.cjs": {
       "mode": "100644",
-      "sha256": "867fa013011632e11602e69cf5625203b4cf04c75f43bb94179e37a11328b97f"
+      "sha256": "2e781de32e8b4a0a0880f59daabb96a937a91960144baf22b97a8f42ed9ce35f"
     },
     "gramsetu/marketplace/e2e/city-commercial-server-transport-restore.cjs": {
       "mode": "100644",
@@ -1903,7 +1903,7 @@
     },
     "gramsetu/marketplace/e2e/rich-pickup-request-recovery.test.cjs": {
       "mode": "100644",
-      "sha256": "50bc1596bed31aa99e99f62a3785cd5a0c30b6a0d4b2d97cf8c1646c69a5cd2b"
+      "sha256": "f5ccbd80c06185eb05d583eb5e5d564f164132e24c761f6a03dd9e68f1b5b098"
     },
     "gramsetu/marketplace/e2e/rich-shell-binding.test.mjs": {
       "mode": "100644",

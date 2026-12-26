@@ -15,7 +15,7 @@ async function run(browser,width,mode){
  await page.goto('http://127.0.0.1:'+server.address().port);
  await page.evaluate(async({U,Other,S,SL,T,H,mode})=>{
   const m=await import('/buyer.js'),state=window.qa={user:U,slots:0,quotes:0,submits:0,release:null,mode};
-  const q={offer_scope_id:S,pickup_slot_id:SL,quantity:1,revision:1,mode:'test',terms_sha256:H,currency:'INR',unit_price_minor:2500,subtotal_minor:2500,tax_minor:0,pickup_fee_minor:500,total_minor:3000,sale_model:'INDEPENDENT_SELLER_ONLINE',seller_of_record_id:S,stock_owner_id:S,invoice_issuer_id:S,refund_owner_id:S,opens_at:'2026-12-23T17:00:00',closes_at:'2026-12-23T19:00:00'};
+  const q={offer_scope_id:S,pickup_site_name:'केंद्र',pickup_slot_id:SL,quantity:1,revision:1,mode:'test',terms_sha256:H,currency:'INR',unit_price_minor:2500,subtotal_minor:2500,tax_minor:0,pickup_fee_minor:500,total_minor:3000,sale_model:'INDEPENDENT_SELLER_ONLINE',seller_of_record_id:S,stock_owner_id:S,invoice_issuer_id:S,refund_owner_id:S,opens_at:'2026-12-23T17:00:00',closes_at:'2026-12-23T19:00:00'};
   const card={id:S,mode:'test',sale_model:'INDEPENDENT_SELLER_ONLINE',product_name:'कपड़ा',public_name:'कारीगर',district:'उज्जैन',village:'गाँव',net_quantity:1,quantity_unit:'piece',unit_price_minor:2500,tax_per_unit_minor:0,pickup_fee_minor:500,max_quantity:2,location_name:'केंद्र'};
   const config={enabled:true,mode:'test',getSession:async()=>state.user?{user:{id:state.user}}:null,loadApprovedOfferTerms:async()=>T,callRpc:async(name,args)=>{
    if(name==='list_city_commercial_pickup_offers')return[card];

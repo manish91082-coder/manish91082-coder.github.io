@@ -3302,3 +3302,7 @@ The operator card keeps first-time Hindi teach-back, physical Android TalkBack a
 ### Membership printable document uses one current verification
 
 The printable action reserves the document control before its first asynchronous session check. A rapid repeat produces a single current document read and one download. The same actor, epoch, current status and immutable metadata are checked before generating the file. Errors from a stale view cannot replace the new view's status. Only synthetic membership and agreement fixtures were used.
+
+### City checkout shows the server-quoted pickup centre and complete price
+
+Before confirming a City pickup order, the buyer sees separate Hindi labels for per-pack price, number of packs, subtotal, tax, counter fee and total from the validated quote. The pickup centre comes from the same server quote. If it is missing or invalid, the app asks the buyer to check again and leaves confirmation closed. The existing submit path still compares the complete reviewed quote on a fresh read. Synthetic tests cover a changed centre, multi-pack tax and price, missing centre, and the existing stale-quote safeguards.

@@ -14,12 +14,12 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await page.evaluate(async({U,Other,S,SL,SL2,O,L,T,H})=>{
   const m=await import('/buyer.js'),target=document.querySelector('#target');
   const qs={offer_scope_id:S,sku_code:'QA-CITY-CLOTH',pickup_slot_id:SL,quantity:1,revision:1,mode:'test',terms_sha256:H,currency:'INR',unit_price_minor:2500,subtotal_minor:2500,tax_minor:0,pickup_fee_minor:500,total_minor:3000,sale_model:'INDEPENDENT_SELLER_ONLINE',seller_of_record_id:S,stock_owner_id:S,invoice_issuer_id:S,refund_owner_id:S,opens_at:'2026-12-23T17:00:00',closes_at:'2026-12-23T19:00:00'};
-  const state=window.qa={user:U,calls:[],wrong:true,rows:[],m,target,holdQuote:false,holdTerms:false,price:2500};
+  const state=window.qa={user:U,calls:[],wrong:true,rows:[],m,target,holdQuote:false,holdTerms:false,price:2500,taxPerPack:0,quoteCenter:'सर्वर से जाँचा केंद्र'};
   const config={enabled:true,mode:'test',getSession:async()=>state.user?{user:{id:state.user}}:null,loadApprovedOfferTerms:async()=>{if(state.holdTerms){state.holdTerms=false;await new Promise(r=>{state.releaseTerms=r;});}return state.wrong?'wrong':T;},callRpc:async(name,args)=>{state.calls.push({name,args});switch(name){
   case 'list_city_commercial_pickup_offers':{const card={id:S,sku_code:'QA-CITY-CLOTH',mode:'test',sale_model:'INDEPENDENT_SELLER_ONLINE',product_name:'कपड़ा',public_name:'कारीगर',district:'उज्जैन',village:'गाँव',net_quantity:1,quantity_unit:'piece',unit_price_minor:2500,tax_per_unit_minor:0,pickup_fee_minor:500,max_quantity:2,location_name:'केंद्र'};return [card,{...card,id:L,mode:'live',product_name:'गलत मोड'}];}
   case 'list_city_commercial_offer_media':return state.media??[];
   case 'list_my_city_commercial_pickup_slots':return [{slot_id:SL,opens_at:qs.opens_at,closes_at:qs.closes_at},{slot_id:SL2,opens_at:'2026-12-23T19:00:00',closes_at:'2026-12-23T21:00:00'}];
-  case 'read_my_city_commercial_pickup_quote':if(state.holdQuote){state.holdQuote=false;await new Promise(r=>{state.releaseQuote=r;});}return {...qs,pickup_slot_id:args.p_slot,quantity:args.p_quantity,unit_price_minor:state.price,subtotal_minor:state.price*args.p_quantity,total_minor:state.price*args.p_quantity+500,opens_at:args.p_slot===SL2?'2026-12-23T19:00:00':qs.opens_at,closes_at:args.p_slot===SL2?'2026-12-23T21:00:00':qs.closes_at};
+  case 'read_my_city_commercial_pickup_quote':if(state.holdQuote){state.holdQuote=false;await new Promise(r=>{state.releaseQuote=r;});}return {...qs,pickup_slot_id:args.p_slot,quantity:args.p_quantity,unit_price_minor:state.price,subtotal_minor:state.price*args.p_quantity,tax_minor:state.taxPerPack*args.p_quantity,total_minor:(state.price+state.taxPerPack)*args.p_quantity+500,pickup_site_name:state.quoteCenter,opens_at:args.p_slot===SL2?'2026-12-23T19:00:00':qs.opens_at,closes_at:args.p_slot===SL2?'2026-12-23T21:00:00':qs.closes_at};
   case 'submit_my_city_commercial_pickup':state.rows=[{order_id:O,order_number:'QA-order',order_status:'PACKED',payment_status:'CAPTURED',amount_minor:3000,currency:'INR',quantity:1,product_name:'कपड़ा',seller_name:'कारीगर',pickup_site_name:'केंद्र',mode:'test',proof_reissue_possible:true}];if(state.lostOnce){state.lostOnce=false;throw Error('QA response lost after commit');}return O;
   case 'list_my_city_commercial_orders':return state.user===U?state.rows:[];
   default:throw Error('unexpected '+name);}}};
@@ -62,7 +62,9 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   await terms.waitFor();
   const quote=page.getByRole('heading',{name:'आपका पूरा हिसाब',exact:true}).locator('..');
   await quote.getByText('कपड़ा · 1 पैक · 1 piece प्रति पैक',{exact:true}).waitFor();
-  await quote.getByText('लेने का केंद्र: केंद्र',{exact:true}).waitFor();
+  await quote.getByText('लेने का केंद्र: सर्वर से जाँचा केंद्र',{exact:true}).waitFor({timeout:6000});
+  assert.deepEqual(await quote.locator('dl dt').allTextContents(),['प्रति पैक दाम','पैकों की संख्या','सामान का दाम','कर','केंद्र शुल्क','कुल देने हैं']);
+  assert.deepEqual(await quote.locator('dl dd').allTextContents(),['₹25.00','1','₹25.00','₹0.00','₹5.00','₹30.00']);
   await quote.getByText(/₹30(?:[.,]00)?/u).waitFor();
   assert.equal(await quote.getByRole('checkbox').isChecked(),false);
   assert.equal(await page.locator('[data-city-commercial-buyer] img').count(),0);
@@ -114,9 +116,18 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  assert.equal(await slot.inputValue(),SL2);
  assert.equal(await page.getByRole('button',{name:'ऑर्डर भेजें'}).count(),0);
  assert.equal(await page.evaluate(()=>qa.calls.filter(c=>c.name.startsWith('submit_')).length),0);
- await quote.click();await page.getByText(/₹65(?:[.,]00)?/).waitFor();
+ await page.evaluate(()=>{qa.taxPerPack=150;});
+ await page.evaluate(()=>{qa.quoteCenter='';});
+ await quote.click();
+ await page.getByText('लेने के केंद्र की पुष्टि नहीं हुई। कुल दाम और शर्तें फिर देखें।',{exact:true}).waitFor();
+ assert.equal(await page.getByRole('button',{name:'ऑर्डर भेजें'}).count(),0);
+ await page.evaluate(()=>{qa.quoteCenter='सर्वर से जाँचा केंद्र';});
+ await quote.click();
+ const updated=page.getByRole('heading',{name:'आपका पूरा हिसाब',exact:true}).locator('..');
+ await updated.getByText('₹68.00',{exact:true}).waitFor();
+ assert.deepEqual(await updated.locator('dl dd').allTextContents(),['₹30.00','2','₹60.00','₹3.00','₹5.00','₹68.00']);
  assert.equal(await page.getByRole('checkbox').isChecked(),false);
- await qty.fill('1');await slot.selectOption(SL);await page.evaluate(()=>{qa.price=2500;});
+ await qty.fill('1');await slot.selectOption(SL);await page.evaluate(()=>{qa.price=2500;qa.taxPerPack=0;});
  await quote.click();await page.getByText(T).waitFor();
  await page.getByRole('checkbox').check();await page.evaluate(()=>qa.lostOnce=true);await page.getByRole('button',{name:'ऑर्डर भेजें'}).click();await page.getByText('ऑर्डर की स्थिति अभी स्पष्ट नहीं है। वही अनुरोध दोबारा न भेजें; पहले उसकी अलग सर्वर पुष्टि जाँचें।').waitFor();assert.equal(await page.getByLabel('पैक की संख्या',{exact:true}).isDisabled(),true);assert.equal(await page.locator('[data-city-commercial-buyer] select').isDisabled(),true);assert.equal(await page.getByRole('button',{name:'ऑर्डर भेजें'}).isDisabled(),true);assert.equal(await page.getByRole('checkbox').isDisabled(),true);assert.equal(await page.evaluate(()=>qa.calls.filter(c=>c.name.startsWith('submit_')).length),1);await page.evaluate(()=>qa.panel.navigate('/workspace/customer/orders'));await page.getByText('पैक तैयार · QA-order').waitFor();await page.getByText('अलग सर्वर पुष्टि अभी स्वीकृत नहीं है। ऑर्डर दोबारा न भेजें; मदद लें।').waitFor();assert.equal(await page.getByRole('button',{name:'पिछला वही अनुरोध फिर भेजें'}).count(),0);assert.equal(await page.getByRole('button',{name:'सिर्फ अनुरोध की सर्वर पुष्टि जाँचें'}).count(),0);assert.equal(await page.getByRole('button',{name:'केंद्र पर देने का एकबारगी प्रमाण दिखाएँ'}).count(),0);const unknownRequest=await page.evaluate(()=>qa.calls.find(c=>c.name.startsWith('submit_')).args.p_request_id);assert.equal(await page.evaluate(()=>qa.calls.filter(c=>c.name.startsWith('submit_')).length),1);
  // Fresh independent fixture scenario after explicit disposal/reset, not retry:
