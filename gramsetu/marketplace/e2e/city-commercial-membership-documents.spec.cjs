@@ -12,7 +12,10 @@ async function boot(page,opts={}){
   const row={enrollment_id:EN,policy_id:POL,role:opts.role||"BUYER",accepted_at:"2026-12-24T12:00:00Z",terms_version:"QA-1",terms_sha256:opts.termSha,privacy_version:"QA-PRIVACY",role_current:!opts.pendingCertificate,templates:[t]};
   const otherRow={...row,enrollment_id:"77777777-7777-4777-8777-777777777777",policy_id:"88888888-8888-4888-8888-888888888888",role:opts.extraRole,templates:[{...t,document_policy_id:"99999999-9999-4999-8999-999999999999",document_id:null}]};
   const qa=window.qa={user:U,calls:[],row,t,opts,doc:t.document_id,revoked:false,metadataOverride:{}};
-  mod.configureCityCommercialMembershipDocuments({enabled:opts.enabled!==false,membershipRole:opts.membershipRole,getSession:async()=>({user:{id:qa.user}}),loadApprovedDocumentTemplate:async()=>opts.badTemplate?"wrong":TEMPLATE,
+  mod.configureCityCommercialMembershipDocuments({enabled:opts.enabled!==false,membershipRole:opts.membershipRole,getSession:async()=>{
+    if(qa.sessionWait)await qa.sessionWait;
+    return {user:{id:qa.user}};
+  },loadApprovedDocumentTemplate:async()=>opts.badTemplate?"wrong":TEMPLATE,
     loadApprovedAgreementTerms:async()=>opts.badTerms?"wrong":TERMS,callRpc:async(name,args={})=>{
       qa.calls.push({name,args});if(name==="list_my_city_commercial_membership_documents")return qa.user===U?(opts.extraRole?[qa.row,otherRow]:[qa.row]):[];
       if(name==="issue_my_city_commercial_membership_document"){qa.doc=DOC;qa.t.document_id=DOC;return DOC;}
@@ -38,6 +41,30 @@ test("actual-shaped approved agreement receipt downloads safe printable HTML; ow
  expect(html).not.toContain("<script>");expect(html).not.toContain(U);expect(html).not.toContain(EN);expect(html).not.toContain(POL);
  await page.evaluate(({OTHER})=>{qa.user=OTHER;window.dispatchEvent(new Event("gramsetu:staging-session-changed"));},{OTHER});await expect(p.getByText(TERMS,{exact:true})).toHaveCount(0);
 });
+test("rapid printable activation rechecks and downloads once",async({page})=>{
+ const panel=await boot(page,{existing:true});
+ await panel.getByRole("button",{name:"दस्तावेज़ खोलें"}).click();
+ const control=panel.getByRole("button",{name:"प्रिंट योग्य HTML डाउनलोड करें"});
+ await expect(control).toBeVisible();
+ const reads=()=>page.evaluate(()=>qa.calls.filter(entry=>entry.name==="read_my_city_commercial_membership_document").length);
+ const before=await reads();
+ const downloads=[];
+ page.on("download",file=>downloads.push(file.suggestedFilename()));
+ const downloaded=page.waitForEvent("download");
+ await control.evaluate(button=>{
+  qa.sessionWait=new Promise(resolve=>{qa.releaseSession=resolve;});
+  button.click();
+  button.click();
+  qa.releaseSession();
+  qa.sessionWait=null;
+ });
+ await downloaded;
+ await expect(panel.getByRole("status")).toHaveText(/प्रिंट योग्य निजी दस्तावेज़ डाउनलोड हुआ/);
+ expect(await reads(),"duplicate activation must perform only one fresh document read").toBe(before+1);
+ expect(downloads).toHaveLength(1);
+ expect(await control.getAttribute("aria-disabled")).toBeNull();
+});
+
 test("wrong approved artifacts refuse issuance; revoked card cannot be downloaded",async({page})=>{
  let p=await boot(page,{badTerms:true});await p.locator("input[type=checkbox]").check();await p.getByRole("button",{name:"दस्तावेज़ जारी करें"}).click();await expect(p.getByRole("status")).toHaveText(/सत्यापित नहीं/);
  expect(await page.evaluate(()=>qa.calls.filter(x=>x.name.startsWith("issue_")).length)).toBe(0);

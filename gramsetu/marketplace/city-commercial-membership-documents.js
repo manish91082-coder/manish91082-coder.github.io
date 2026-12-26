@@ -118,17 +118,22 @@ export function mountCityCommercialMembershipDocuments(path,target){
    // download. No object URL created until the current read succeeds.
    item.replaceChildren(el("h4",kinds[m.kind]),el("p","दस्तावेज़ "+m.document_id+" · "+stamp(m.issued_at)),el("p","यह सरकारी प्रमाणपत्र या डिजिटल हस्ताक्षर नहीं।"),el("pre",template,{style:"white-space:pre-wrap;overflow-wrap:anywhere"}));
    if(terms!==null)item.append(el("h5","स्वीकृत शर्तें"),el("pre",terms,{style:"white-space:pre-wrap;overflow-wrap:anywhere"}));
-   item.append(btn("प्रिंट योग्य HTML डाउनलोड करें",async()=>{
-    if(busy||!await same(v,id))return;busy=true;
+   const download=btn("प्रिंट योग्य HTML डाउनलोड करें",async()=>{
+    if(busy||!live(v))return;
+    busy=true;
+    download.setAttribute("aria-disabled","true");
     try{
+     if(!await same(v,id))return;
      const fresh=await rpc("read_my_city_commercial_membership_document",{p_document_id:docId});
      if(!await same(v,id)||!validRecord(fresh,docId,t,row)||fresh.status!==m.status||fresh.status==="INACTIVE")throw Error("DOCUMENT_NO_LONGER_CURRENT");
      const url=URL.createObjectURL(new Blob([downloadable(fresh,template,terms)],{type:"text/html;charset=utf-8"}));urls.add(url);
      const link=el("a",null,{href:url,download:"gramsetu-"+fresh.kind.toLowerCase()+"-"+fresh.document_id+".html"});
      item.append(link);link.click();link.remove();notice("प्रिंट योग्य निजी दस्तावेज़ डाउनलोड हुआ। ब्राउज़र Print → PDF चुन सकते हैं।");
-    }catch{notice("दस्तावेज़ की वर्तमान मंज़ूरी नहीं मिली। डाउनलोड नहीं हुआ।");}
-    finally{busy=false;}
-   }));notice("मंज़ूर सामग्री और सर्वर दस्तावेज़ की जाँच हुई।");
+    }catch{if(live(v))notice("दस्तावेज़ की वर्तमान मंज़ूरी नहीं मिली। डाउनलोड नहीं हुआ।");}
+    finally{busy=false;download.removeAttribute("aria-disabled");}
+   });
+   item.append(download);
+   notice("मंज़ूर सामग्री और सर्वर दस्तावेज़ की जाँच हुई।");
   }catch{if(live(v)){notice("स्वीकृत सामग्री या दस्तावेज़ का परिणाम सत्यापित नहीं हुआ। पहले स्थिति फिर जाँचें।");}}
   finally{busy=false;}
  }

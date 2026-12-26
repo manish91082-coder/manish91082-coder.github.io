@@ -3298,3 +3298,7 @@ The independently assigned stock action now rereads the authorized queue before 
 ### City field card reconciled with local QA
 
 The operator card keeps first-time Hindi teach-back, physical Android TalkBack and iPhone VoiceOver, one assigned counter handover and the approved pickup exception walkthrough. It references local browser evidence under its exact issue checkpoints and leaves physical acceptance pending. The interrupted Support/private-photo review remains BLOCKED_PENDING_OPENAI_REVIEW. Actual-device and hosted test outcomes will be recorded only for the observed approved build.
+
+### Membership printable document uses one current verification
+
+The printable action reserves the document control before its first asynchronous session check. A rapid repeat produces a single current document read and one download. The same actor, epoch, current status and immutable metadata are checked before generating the file. Errors from a stale view cannot replace the new view's status. Only synthetic membership and agreement fixtures were used.
