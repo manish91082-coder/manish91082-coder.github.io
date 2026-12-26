@@ -62,6 +62,25 @@ async function run(b,width){const page=await b.newPage({viewport:{width,height:9
  await page.waitForFunction(()=>document.querySelectorAll('[data-commercial-bag-entry]').length===2);
  assert.equal(await first.getByRole('spinbutton').inputValue(),'1');
  assert.equal(await page.getByRole('link',{name:'मेरा थैला (2)',exact:true}).count(),1);assert.equal(await page.locator('a[href="#/workspace/customer/cart"]').filter({hasText:'मेरा थैला (2)'}).count(),2);
+ const bagDetails=()=>page.locator('[data-commercial-bag-entry]').evaluateAll(entries=>entries.map(entry=>({
+  id:entry.dataset.commercialBagEntry,
+  details:entry.textContent,
+  quantity:entry.querySelector('input[type=number]').value
+ })));
+ const bagSnapshot=await bagDetails(), bagUrl=page.url(), callsBeforeToggle=[...calls];
+ const checkoutActions=()=>page.locator('#app-main button, #app-main a').evaluateAll(actions=>
+  actions.map(action=>[action.textContent,action.getAttribute('href'),action.matches(':disabled')]));
+ const bagActions=await checkoutActions();
+ const easy=page.getByRole('button',{name:'आसान हिंदी',exact:true});
+ for(const enabled of [true,false]){
+  await easy.press('Space');
+  assert.equal(await easy.getAttribute('aria-pressed'),String(enabled));
+  assert.equal(await page.getByRole('region',{name:'आसान हिंदी में मदद'}).count(),Number(enabled));
+  assert.equal(page.url(),bagUrl);
+  assert.deepEqual(await bagDetails(),bagSnapshot);
+  assert.deepEqual(await checkoutActions(),bagActions);
+  assert.deepEqual(calls,callsBeforeToggle);
+ }
  user=OTHER;await page.evaluate(()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed')));await page.getByText('थैला खाली है।').waitFor();assert.equal(await page.locator('[data-commercial-bag-entry]').count(),0);
- assert.equal(calls.filter(x=>x.startsWith('submit_')).length,0);assert.deepEqual(errors,[]);await page.close();console.log('PASS exact offer-to-bag pack/quantity, keyboard focus, declined add, no stock mutation and private account switch',width);}
+ assert.equal(calls.filter(x=>x.startsWith('submit_')).length,0);assert.deepEqual(errors,[]);await page.close();console.log('PASS exact offer-to-bag pack/quantity, keyboard focus, declined add, shared Easy Mode bag, no stock mutation and private account switch',width);}
 (async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});try{for(const width of [1440,390])await run(b,width);}finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});
