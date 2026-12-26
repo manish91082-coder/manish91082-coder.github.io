@@ -141,6 +141,7 @@ export async function renderCityCommercialEnrollment(path,target=document.queryS
       const f=document.createElement("form");
       f.innerHTML='<h3>स्वीकृत शर्तें</h3><p data-terms-version></p><pre data-terms style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><h3>निजता सूचना</h3><p data-privacy-version></p><pre data-privacy style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>'+
        (role==="BUYER"?"":businessForm(role))+
+       '<p>यह सहमति आवेदन पर कार्रवाई के लिए है। कॉल या संदेश के लिए अलग सहमति चाहिए।</p>'+
        '<label><input required type="checkbox" name="terms">मैं ऊपर दिए हुए शर्तों के संस्करण को स्वीकार करता/करती हूँ।</label><label><input required type="checkbox" name="processing">आवेदन के लिए निजता सूचना के अनुसार आवश्यक डेटा की प्रक्रिया स्वीकार है।</label><label><input required type="checkbox" name="accuracy">दी गई जानकारी सही है।</label><label><input required type="checkbox" name="boundary">यह पंजीकरण स्वयं बिक्री, भुगतान या संचालन की मंज़ूरी नहीं है।</label><button class="gs-action" type="submit">पुष्टि करके आवेदन भेजें</button>';
       f.querySelector("[data-terms-version]").textContent=policy.terms_version;
       f.querySelector("[data-privacy-version]").textContent=policy.privacy_version;
