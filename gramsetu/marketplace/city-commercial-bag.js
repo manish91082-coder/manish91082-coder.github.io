@@ -163,7 +163,19 @@ export function mountCityCommercialBag(path,target){
     card.append(el("p",`पैक का माप: ${net_quantity} ${quantity_unit}`));
    }
    const q=el("input",null,{type:"number",min:"1",max:String(e.offer.max_quantity),value:String(e.quantity),inputmode:"numeric","aria-label":"पैक की संख्या "+e.offer.product_name});
-   q.addEventListener("change",()=>{const n=Number(q.value);if(busy||!Number.isInteger(n)||n<1||n>e.offer.max_quantity){q.value=String(e.quantity);return;}e.quantity=n;pending=null;notify();});
+   const quantityLimit=e.offer.max_quantity===1?"इस सामान का सिर्फ़ 1 पैक चुन सकते हैं।":`इस सामान के 1 से ${e.offer.max_quantity} तक पैक चुनें।`;
+   const invalidQuantity=`${product_name}। ${quantityLimit} पिछली संख्या रखी गई है।`;
+   q.addEventListener("change",()=>{
+    const n=Number(q.value);
+    if(busy){q.value=String(e.quantity);return;}
+    if(!Number.isInteger(n)||n<1||n>e.offer.max_quantity){
+     q.value=String(e.quantity);
+     notice(invalidQuantity);
+     return;
+    }
+    if(status.textContent===invalidQuantity)notice("");
+    e.quantity=n;pending=null;notify();
+   });
    const s=el("select",null,{"aria-label":"केंद्र का समय "+e.offer.product_name});s.append(el("option","समय चुनें",{value:""}));
    for(const slot of e.slots)s.append(el("option",date(slot.opens_at)+" से "+date(slot.closes_at),{value:slot.slot_id}));
    s.value=e.slot;s.addEventListener("change",()=>{if(!busy){e.slot=s.value;pending=null;}});

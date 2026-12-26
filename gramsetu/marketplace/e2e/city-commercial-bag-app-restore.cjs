@@ -44,6 +44,14 @@ async function run(b,width){const page=await b.newPage({viewport:{width,height:9
  assert.equal(await page.getByRole('heading',{name:'मेरा थैला',level:1}).evaluate(el=>el===document.activeElement),true);
  await page.getByText('थैले में जोड़े गए पैक। ऑर्डर की पुष्टि से पहले स्टॉक आरक्षित नहीं होता।',{exact:true}).waitFor();
  assert.equal(calls.some(x=>/^(submit_|read_my_city_commercial_pickup_quote|list_my_city_commercial_pickup_slots)/.test(x)),false);
+ const quantity=first.getByRole('spinbutton');
+ for(const invalid of ['2','0','0.5']){
+  await quantity.fill(invalid);
+  await quantity.press('Tab');
+  assert.equal(await quantity.inputValue(),'1');
+  await page.getByRole('status').filter({hasText:'QA woven। इस सामान का सिर्फ़ 1 पैक चुन सकते हैं। पिछली संख्या रखी गई है।'}).waitFor({timeout:4000});
+ }
+
  await page.getByRole('link',{name:'और सामान जोड़ें'}).click();
  await search();
  await addFirst.press('Enter');
