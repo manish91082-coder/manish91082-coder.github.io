@@ -267,7 +267,7 @@
     },
     "gramsetu/marketplace/city-commercial-enrollment.js": {
       "mode": "100644",
-      "sha256": "dd1c54d4b8f5567f251e679d84d3ed66a395f505bd874d6b04319f136690f104"
+      "sha256": "a9b0265cfd4cfa35d721431b209b31466457817bb2e682dc306a05b199cd5288"
     },
     "gramsetu/marketplace/city-commercial-entry.js": {
       "mode": "100644",
@@ -1375,7 +1375,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-enrollment.spec.cjs": {
       "mode": "100644",
-      "sha256": "4283a1cdb814d6f875fd71bffca68895eeb55ff1afa88749254c91b8761076ea"
+      "sha256": "ab1d91edab6c50d30c856c9daa7d932abf510ec81f9176e09fe9d71d8b066c0b"
     },
     "gramsetu/marketplace/e2e/city-commercial-evidence-intake.spec.cjs": {
       "mode": "100644",
@@ -1883,7 +1883,7 @@
     },
     "gramsetu/marketplace/e2e/rich-enrollment-hindi-pin-restore.cjs": {
       "mode": "100644",
-      "sha256": "c6f9d49f23f6dc993f228552be9304838ef9b5fe89f8ff4fdff7975260bd93fa"
+      "sha256": "de204155bbfc93ba464338ce2bcc2a24fd4a972bf4f97cf5b5d9110cc9946bb9"
     },
     "gramsetu/marketplace/e2e/rich-home-scoped-ba2f.cjs": {
       "mode": "100644",

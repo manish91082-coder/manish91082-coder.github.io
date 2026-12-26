@@ -3,10 +3,10 @@ const {createHash}=require("node:crypto");
 const sha=x=>createHash("sha256").update(x).digest("hex");
 const U="11111111-1111-4111-8111-111111111111",OTHER="22222222-2222-4222-8222-222222222222",P="33333333-3333-4333-8333-333333333333",E="44444444-4444-4444-8444-444444444444",A="55555555-5555-4555-8555-555555555555",C="66666666-6666-4666-8666-666666666666";
 const TERMS="केवल काल्पनिक QA शर्तें — कानूनी दस्तावेज़ नहीं।",PRIVACY="केवल काल्पनिक QA निजता सूचना।";
-async function boot(page,role="BUYER",mode="ready"){
+async function boot(page,role="BUYER",mode="ready",route="/apply/"+role.toLowerCase()){
  await page.goto("/gramsetu/marketplace/");
  const policy={policy_id:P,role,terms_version:"QA-SYNTHETIC",terms_sha256:sha(TERMS),privacy_version:"GRAMSETU-REGISTRATION-PRIVACY-1.0",privacy_sha256:sha(PRIVACY)};
- await page.evaluate(async({U,OTHER,P,E,A,C,TERMS,PRIVACY,policy,mode})=>{
+ await page.evaluate(async({U,OTHER,P,E,A,C,TERMS,PRIVACY,policy,mode,route})=>{
    const module=await import("/gramsetu/marketplace/city-commercial-enrollment.js");
    const target=document.createElement("main");target.id="commercial-qa";document.body.append(target);
    const state=window.qa={calls:[],user:U,policy:mode==="closed"?null:policy,enrollments:[],activations:[],mod:module,target,mode};
@@ -27,9 +27,8 @@ async function boot(page,role="BUYER",mode="ready"){
    }};
    state.config=config;
    module.configureCityCommercialEnrollment(config);
-   const path="/apply/"+policy.role.toLowerCase();
-   await module.renderCityCommercialEnrollment(path,target);
- },{U,OTHER,P,E,A,C,TERMS,PRIVACY,policy,mode});
+   await module.renderCityCommercialEnrollment(route,target);
+ },{U,OTHER,P,E,A,C,TERMS,PRIVACY,policy,mode,route});
  return page.locator("#commercial-qa");
 }
 async function agree(panel){for(const name of ["terms","processing","accuracy","boundary"])await panel.locator('[name="'+name+'"]').check();}
@@ -71,6 +70,34 @@ test("seller exact payload and no automatic role promotion, unknown result expli
  expect(writes).toHaveLength(2);expect(writes[0].args).toEqual(writes[1].args);
  expect(writes[0].args.p_payload).toMatchObject({application_type:"SELLER",organisation:{organisation_type:"SELLER",public_name:"QA synthetic"},operating_site:{state:"Madhya Pradesh",district:"Ujjain",pincode:"456001"},evidence:{upload_status:"NOT_ENABLED_PRIVATE_EVIDENCE_REQUIRED"}});
  expect(await page.evaluate(()=>qa.calls.filter(x=>x.name.startsWith("activate_")))).toEqual([]);
+});
+test("role readback distinguishes intake decisions from terms and activation",async({page})=>{
+ const panel=await boot(page,"PRODUCER","ready","/workspace/producer/overview");
+ const records=panel.locator("[data-records]");
+ const refresh=panel.getByRole("button",{name:"स्थिति फिर जाँचें"});
+ for(const [status,expected,current] of [
+  ["SUBMITTED","आवेदन दर्ज। स्वतंत्र समीक्षा और अधिकृत संचालन पुष्टि बाकी।",true],
+  ["UNDER_REVIEW","आवेदन की समीक्षा चल रही है।",true],
+  ["NEEDS_INFORMATION","समीक्षा के लिए और जानकारी माँगी गई है।",true],
+  ["APPROVED_IN_PRINCIPLE","आवेदन को प्रारंभिक मंज़ूरी मिली है।",true],
+  ["REJECTED","आवेदन अस्वीकृत हुआ।",false],
+  ["WITHDRAWN","आवेदन वापस लिया गया।",false],
+  ["SUBMITTED","आवेदन दर्ज। स्वतंत्र समीक्षा और अधिकृत संचालन पुष्टि बाकी।",false],
+  [null,"आवेदन की स्थिति की पुष्टि नहीं मिली।",true],
+ ]){
+  await page.evaluate(({E,P,A,status,current})=>{
+   qa.enrollments=[{role:"PRODUCER",enrollment_id:E,policy_id:P,policy_current:current,intake_status:status}];
+   qa.activations=status==='REJECTED'?[{role:'PRODUCER',enrollment_id:E,activation_id:A,capability_current:true}]:[];
+  },{E,P,A,status,current});
+  await refresh.click();
+  await expect(records.getByText(expected,{exact:true})).toBeVisible({timeout:4000});
+  await expect(panel.getByRole("button",{name:"पुष्टि करके आवेदन भेजें"})).toHaveCount(0);
+  await expect(records.getByText(/क्षमता की वर्तमान जाँच पास/)).toHaveCount(0);
+  await expect(records.getByText(/स्वीकृत शर्तों का संस्करण अब चालू नहीं/)).toHaveCount(!current&&status==="SUBMITTED"?1:0);
+ }
+ await page.evaluate(({OTHER})=>{qa.user=OTHER;window.dispatchEvent(new Event("gramsetu:staging-session-changed"));},{OTHER});
+ await expect(records.locator("p")).toHaveCount(0);
+ expect(await page.evaluate(()=>qa.calls.filter(x=>/^(submit|activate)_/.test(x.name)))).toEqual([]);
 });
 test("producer, franchise and distributor send distinct actual contract role and site forms",async({page})=>{
  for(const role of ["PRODUCER","FRANCHISE","DISTRIBUTOR"]){

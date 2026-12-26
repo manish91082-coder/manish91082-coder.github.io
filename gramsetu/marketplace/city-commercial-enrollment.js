@@ -7,6 +7,14 @@ const routes = Object.freeze({
   "/workspace/distributor/overview":"DISTRIBUTOR", "/workspace/producer/overview":"PRODUCER", "/workspace/delivery/overview":"DELIVERY"
 });
 const titles={BUYER:"खरीदार",PRODUCER:"उत्पादक",SELLER:"विक्रेता",FRANCHISE:"शहर फ़्रेंचाइज़",DISTRIBUTOR:"वितरक",DELIVERY:"डिलीवरी पार्टनर"};
+const intakeLabels={
+  SUBMITTED:"आवेदन दर्ज। स्वतंत्र समीक्षा और अधिकृत संचालन पुष्टि बाकी।",
+  UNDER_REVIEW:"आवेदन की समीक्षा चल रही है।",
+  NEEDS_INFORMATION:"समीक्षा के लिए और जानकारी माँगी गई है।",
+  APPROVED_IN_PRINCIPLE:"आवेदन को प्रारंभिक मंज़ूरी मिली है।",
+  REJECTED:"आवेदन अस्वीकृत हुआ।",
+  WITHDRAWN:"आवेदन वापस लिया गया।"
+};
 const ids=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const hashes=/^[0-9a-f]{64}$/;
 // Same Hindi keyboard convenience as guest/checkout, without changing the exact PIN.
@@ -82,16 +90,24 @@ export async function renderCityCommercialEnrollment(path,target=document.queryS
   const rpc=(name,args={})=>{if(!Object.hasOwn(verbs,name))throw Error("COMMERCIAL_RPC_NOT_ALLOWED");return adapter.callRpc(name,args);};
   const currentUser=async()=>{const id=(await adapter.getSession())?.user?.id;return ids.test(id||"")?id:null;};
   function showRow(e,a){
-    const row=document.createElement("p");
-    const active=Boolean(adapter.deliveryDedicated&&role==="DELIVERY"?a?.admission_current===true:a?.capability_current===true);
-    row.textContent=active?"इस खाते की "+titles[role]+" क्षमता की वर्तमान जाँच पास। बिक्री/स्टॉक/मार्ग/भुगतान की अलग स्वीकृति आवश्यक है।":
-      a&&(role!=="DELIVERY"||!adapter.deliveryDedicated||a.admission_id)?"पहले की क्षमता अभी मान्य नहीं। दोबारा अधिकृत जाँच ज़रूरी।":
-      e.policy_current!==true?"स्वीकृत शर्तों का संस्करण अब चालू नहीं। नई जाँच आवश्यक।":
-      role==="BUYER"?"शर्तें दर्ज हैं। सुरक्षित पहचान की पुष्टि के बाद खरीदार प्रोफ़ाइल बनेगी।":
-      ["REJECTED","WITHDRAWN"].includes(e.intake_status)?"आवेदन वापस / अस्वीकृत।":
-      e.organisation_id?"संस्था की प्रारंभिक मंज़ूरी दर्ज। पहचान, स्थल और स्वतंत्र संचालन पुष्टि बाकी।":
-      "आवेदन दर्ज। स्वतंत्र समीक्षा और अधिकृत संचालन पुष्टि बाकी।";
+    const row=document.createElement("div");
+    const addText=text=>{
+      const line=document.createElement("p");
+      line.textContent=text;
+      row.append(line);
+    };
     records.append(row);
+    if(role!=="BUYER"){
+      const known=Object.hasOwn(intakeLabels,e.intake_status);
+      addText(known?intakeLabels[e.intake_status]:"आवेदन की स्थिति की पुष्टि नहीं मिली।");
+      if(!known||e.intake_status==="REJECTED"||e.intake_status==="WITHDRAWN")return;
+    }
+    const active=Boolean(adapter.deliveryDedicated&&role==="DELIVERY"?a?.admission_current===true:a?.capability_current===true);
+    if(active)addText("इस खाते की "+titles[role]+" क्षमता की वर्तमान जाँच पास। बिक्री/स्टॉक/मार्ग/भुगतान की अलग स्वीकृति आवश्यक है।");
+    else if(a&&(role!=="DELIVERY"||!adapter.deliveryDedicated||a.admission_id))addText("पहले की क्षमता अभी मान्य नहीं। दोबारा अधिकृत जाँच ज़रूरी।");
+    else if(e.policy_current!==true)addText("स्वीकृत शर्तों का संस्करण अब चालू नहीं। नई जाँच आवश्यक।");
+    else if(role==="BUYER")addText("शर्तें दर्ज हैं। सुरक्षित पहचान की पुष्टि के बाद खरीदार प्रोफ़ाइल बनेगी।");
+    else if(e.intake_status==="APPROVED_IN_PRINCIPLE")addText("पहचान, स्थल और स्वतंत्र संचालन पुष्टि बाकी।");
   }
   async function refresh(){
     const version=++epoch;body.replaceChildren();records.replaceChildren();status.textContent="स्थिति जाँची जा रही है…";
