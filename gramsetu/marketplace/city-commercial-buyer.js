@@ -166,11 +166,14 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   `सामान का दाम ${money(q.subtotal_minor)}। कर ${money(q.tax_minor)}। केंद्र शुल्क ${money(q.pickup_fee_minor)}। कुल देने हैं ${money(q.total_minor)}`]);
  appendCityFoodLabelNotice(confirmed,item.category_class,foodLabel);
  if(labelRequired&&!foodLabel){pending=null;notice('पैक की जाँची एलर्जी जानकारी नहीं मिली। फिर जाँचें।');return;}
- const check=node('input',null,{type:'checkbox'});const lab=node('label',labelRequired?'मैंने पैक की एलर्जी चेतावनी, मात्रा, कुल दाम, केंद्र, समय और खरीद-वापसी की शर्तें देखकर पुष्टि की।':'मैंने उत्पाद, पैक की संख्या, कुल दाम, केंद्र, लेने का समय और खरीद-वापसी की शर्तें देखकर पुष्टि की।');lab.prepend(check);const send=button('ऑर्डर भेजें',()=>guarded(async y=>{if(!check.checked){notice('पहले अपनी पुष्टि करें।');return;}if(pending!==draft||editRevision!==revision||Number(qty.value)!==n||select.value!==slot||bag!==item){if(!pending?.submitted){pending=null;confirmed.replaceChildren();notice('मात्रा या समय बदला है। कुल दाम और शर्तें फिर देखें।');}return;}qty.disabled=true;select.disabled=true;check.disabled=true;send.disabled=true;try{
+ const check=node('input',null,{type:'checkbox'});const lab=node('label',labelRequired?'मैंने पैक की एलर्जी चेतावनी, मात्रा, कुल दाम, केंद्र, समय और खरीद-वापसी की शर्तें देखकर पुष्टि की।':'मैंने उत्पाद, पैक की संख्या, कुल दाम, केंद्र, लेने का समय और खरीद-वापसी की शर्तें देखकर पुष्टि की।');lab.prepend(check);const send=button('ऑर्डर भेजें',()=>guarded(async y=>{if(!check.checked){notice('पहले अपनी पुष्टि करें।');return;}if(pending!==draft||editRevision!==revision||Number(qty.value)!==n||select.value!==slot||bag!==item){if(!pending?.submitted){pending=null;confirmed.replaceChildren();notice('मात्रा या समय बदला है। कुल दाम और शर्तें फिर देखें।');}return;}const focusedSend=document.activeElement===send;
+ qty.disabled=true;select.disabled=true;check.disabled=true;send.disabled=true;try{
   const result=await submit(y,draft);
   if(result==='REVIEW_AGAIN'||result==='REVIEW_LABEL_AGAIN'){
+   const restoreFocus=focusedSend&&(document.activeElement===document.body||document.activeElement===send);
    changed();
    notice(result==='REVIEW_LABEL_AGAIN'?'एलर्जी की जानकारी बदली है या पुष्टि नहीं मिली। सामान सुरक्षित है। कुल दाम और शर्तें फिर देखें।':'पुराने दाम या समय की पुष्टि नहीं हुई। आपका सामान और मात्रा सुरक्षित हैं। कुल दाम और शर्तें फिर देखें।');
+   if(restoreFocus){status.tabIndex=-1;status.focus();}
   }
  }finally{
   if(!draft.submitted&&valid(y)&&bag===item){qty.disabled=false;select.disabled=false;check.disabled=false;send.disabled=false;}

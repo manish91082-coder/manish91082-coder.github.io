@@ -33,7 +33,7 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   case 'list_city_commercial_pickup_offers':{const card={id:S,sku_code:'QA-CITY-CLOTH',mode:'test',sale_model:'INDEPENDENT_SELLER_ONLINE',product_name:'कपड़ा',public_name:'कारीगर',district:'उज्जैन',village:'गाँव',net_quantity:state.measuredPack?250:1,quantity_unit:state.measuredPack?'ग्राम':'piece',unit_price_minor:2500,tax_per_unit_minor:0,pickup_fee_minor:500,max_quantity:2,location_name:'केंद्र'};return [card,{...card,id:L,mode:'live',product_name:'गलत मोड'},...(state.comparisonOffers??[]).map(offer=>({...card,...offer}))];}
   case 'list_city_commercial_offer_media':return state.media??[];
   case 'list_my_city_commercial_pickup_slots':return [{slot_id:SL,opens_at:qs.opens_at,closes_at:qs.closes_at},{slot_id:SL2,opens_at:'2026-12-23T19:00:00',closes_at:'2026-12-23T21:00:00'}];
-  case 'read_my_city_commercial_pickup_quote':if(state.holdQuote){state.holdQuote=false;await new Promise(r=>{state.releaseQuote=r;});}return {...qs,pickup_slot_id:args.p_slot,quantity:args.p_quantity,unit_price_minor:state.price,subtotal_minor:state.price*args.p_quantity,tax_minor:state.taxPerPack*args.p_quantity,total_minor:(state.price+state.taxPerPack)*args.p_quantity+500,pickup_site_name:state.quoteCenter,opens_at:args.p_slot===SL2?'2026-12-23T19:00:00':qs.opens_at,closes_at:args.p_slot===SL2?'2026-12-23T21:00:00':qs.closes_at};
+  case 'read_my_city_commercial_pickup_quote':if(state.quoteUnavailable)throw Error('commercial_pickup_offer_unavailable');if(state.holdQuote){state.holdQuote=false;await new Promise(r=>{state.releaseQuote=r;});}return {...qs,pickup_slot_id:args.p_slot,quantity:args.p_quantity,unit_price_minor:state.price,subtotal_minor:state.price*args.p_quantity,tax_minor:state.taxPerPack*args.p_quantity,total_minor:(state.price+state.taxPerPack)*args.p_quantity+500,pickup_site_name:state.quoteCenter,opens_at:args.p_slot===SL2?'2026-12-23T19:00:00':qs.opens_at,closes_at:args.p_slot===SL2?'2026-12-23T21:00:00':qs.closes_at};
   case 'submit_my_city_commercial_pickup':state.rows=[{order_id:O,order_number:'QA-order',order_status:'PACKED',payment_status:'CAPTURED',amount_minor:3000,currency:'INR',quantity:1,product_name:'कपड़ा',seller_name:'कारीगर',pickup_site_name:'केंद्र',mode:'test',proof_reissue_possible:true}];if(state.lostOnce){state.lostOnce=false;throw Error('QA response lost after commit');}return O;
   case 'list_my_city_commercial_orders':return state.user===U?structuredClone(state.rows):[];
   default:throw Error('unexpected '+name);}}};
@@ -188,7 +188,20 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  assert.equal(await slot.inputValue(),SL2);
  assert.equal(await page.getByRole('button',{name:'ऑर्डर भेजें'}).count(),0);
  assert.equal(await page.evaluate(()=>qa.calls.filter(c=>c.name.startsWith('submit_')).length),0);
- await page.evaluate(()=>{qa.taxPerPack=150;});
+ // The same checkout recovery must work when the lot is no longer quotable.
+ await quote.click();await page.getByText(T).waitFor();
+ await page.getByRole('checkbox').check();
+ await page.evaluate(()=>{qa.quoteUnavailable=true;});
+ await page.getByRole('button',{name:'ऑर्डर भेजें'}).press('Enter');
+ const quoteNotice=page.getByText(/पुराने दाम या समय की पुष्टि नहीं हुई/);
+ await quoteNotice.waitFor();
+ assert.equal(await quoteNotice.evaluate(node=>node===document.activeElement),true);
+ assert.equal(await qty.inputValue(),'2');
+ assert.equal(await slot.inputValue(),SL2);
+ assert.equal(await page.getByRole('button',{name:'ऑर्डर भेजें'}).count(),0);
+ assert.equal(await page.evaluate(()=>qa.calls.filter(c=>c.name.startsWith('submit_')).length),0);
+ console.log('PASS unavailable reviewed quote retains quantity and slot, clears consent and restores keyboard focus without submit',viewport.width);
+ await page.evaluate(()=>{qa.quoteUnavailable=false;qa.taxPerPack=150;});
  await page.evaluate(()=>{qa.quoteCenter='';});
  await quote.click();
  await page.getByText('लेने के केंद्र की पुष्टि नहीं हुई। कुल दाम और शर्तें फिर देखें।',{exact:true}).waitFor();
