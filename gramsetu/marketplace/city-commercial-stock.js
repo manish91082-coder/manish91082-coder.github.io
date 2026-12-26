@@ -9,6 +9,7 @@ const validText=v=>typeof v==="string"&&v.trim()&&v.length<=300;
 const qty=(n,min=0,max=100000000)=>typeof n==="number"&&Number.isFinite(n)&&n>=min&&n<=max&&Math.abs(n*1000-Math.round(n*1000))<0.00001;
 const numberFmt=new Intl.NumberFormat("hi-IN",{maximumFractionDigits:3});
 const fmt=n=>numberFmt.format(n);
+const lotDateFmt=new Intl.DateTimeFormat("hi-IN",{dateStyle:"medium",timeZone:"UTC"});
 // Retain ambiguous requests through refresh and remount of this app instance.
 const dispatchAttempts=new WeakMap();
 const actor=s=>{const id=s?.user?.id??s?.user_id;return typeof id==="string"&&UUID.test(id)?id.toLowerCase():null;};
@@ -96,6 +97,14 @@ export function mountCityCommercialStock(panel,role,tab,config){
    ["उपलब्ध बैच की शेष मात्रा",fmt(row.reviewable_available_quantity)],["ऑर्डर के लिए अभी अलग मात्रा",fmt(row.active_held_quantity)],
    ["समय निकला लेकिन वापसी मिलान बाकी",fmt(row.expired_unreleased_quantity)],["मालिकाना हस्तांतरण में गई मात्रा",fmt(row.title_out_quantity)],
    ["बिक्री जाँच",saleStates[row.sale_scope_status]]]);
+  const expiry=el("p","बैच की समाप्ति तारीख: ");
+  const date=row.expires_on===null?null:new Date(row.expires_on+"T00:00:00Z");
+  if(date&&Number.isFinite(date.valueOf())&&date.toISOString().slice(0,10)===row.expires_on){
+   const time=el("time",lotDateFmt.format(date));
+   time.dateTime=row.expires_on;
+   expiry.append(time);
+  }else expiry.append("दर्ज नहीं है।");
+  card.append(expiry);
   if(row.view_scope==="OWNER"&&row.reviewable_available_quantity===0){
    card.append(el("p","इस बैच में बिक्री की जाँच के लिए उपलब्ध मात्रा 0 है।"));
   }
