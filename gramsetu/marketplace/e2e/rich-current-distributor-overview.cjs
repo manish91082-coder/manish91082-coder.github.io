@@ -43,8 +43,9 @@ async function run(browser,width){
  const checkReplacement=async expiry=>{
   await check.check();
   packetExpiry=new Date(expiry).toISOString();
-  await submit.click();
+  await submit.press("Enter");
   await panel.locator('time[datetime="'+packetExpiry+'"]').waitFor();
+  assert.equal(await panel.getByText(/आवंटन बदल गया है/).evaluate(node=>node===document.activeElement),true);
   await panel.getByText(/आवंटन बदल गया है/).waitFor();
   assert.equal(action(),0);
   assert.equal(await check.isChecked(),false);
@@ -59,6 +60,6 @@ async function run(browser,width){
  await panel.getByText('सर्वर ने यह काम दर्ज होने की पुष्टि की।').waitFor();assert.equal(action(),1);
  await switchActor(X,overview);await p.getByText('इस भूमिका की वर्तमान मंज़ूरी प्रमाणित नहीं।').waitFor();assert.equal(await nav.count(),0);assert.equal(await panel.getByText('QA lot').count(),0);await route(receive);await p.getByText('अभी कोई चालू स्वतंत्र आवंटन नहीं।').waitFor();assert.equal(await panel.locator('form').count(),0);assert.equal(action(),1);
  await route(receive+'/extra');await p.getByRole('heading',{name:'यह सुविधा अभी उपलब्ध नहीं है'}).waitFor();assert.equal(action(),1);
- assert.deepEqual(errors,[]);await ctx.close();console.log('PASS exact distributor directory and overview -> assigned receipt, expiry renewal and reconfirmation, role/stock denial, gate closed, foreign/deep-route denial',width);
+ assert.deepEqual(errors,[]);await ctx.close();console.log('PASS exact distributor directory and overview -> assigned receipt, expiry renewal and keyboard reconfirmation, role/stock denial, gate closed, foreign/deep-route denial',width);
 }
 (async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});try{for(const w of [1440,390])await run(b,w);}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1);});
