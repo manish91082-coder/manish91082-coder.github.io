@@ -5,13 +5,20 @@ const fixture=JSON.parse(process.env.GRAMSETU_DELIVERY_FIXTURE),stage=process.en
 (async()=>{
  const browser=await chromium.launch({headless:true,args:["--no-sandbox"],executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE||undefined});
  try{
-  const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const page=await ctx.newPage();let actor=fixture.owner;
+  const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const page=await ctx.newPage();let actor=fixture.owner,holdRefresh=false,reads=0;
+  let notifyRefresh,releaseRefresh;
+  const refreshStarted=new Promise(resolve=>{notifyRefresh=resolve;});
+  const refreshReleased=new Promise(resolve=>{releaseRefresh=resolve;});
   await page.route("**/*",async route=>{
    const req=route.request(),url=new URL(req.url());
    if(url.origin!==base.origin)return route.abort();
    if(req.method()==="GET"&&["/","/city-commercial-delivery.js"].includes(url.pathname))return route.continue();
    if(req.method()!=="POST"||!["/rpc/session","/rpc/read_my_city_commercial_delivery_status"].includes(url.pathname))return route.abort();
    assert.deepEqual(req.postDataJSON(),{});
+   if(url.pathname==="/rpc/read_my_city_commercial_delivery_status"){
+    reads++;
+    if(holdRefresh){notifyRefresh();await refreshReleased;}
+   }
    return route.fulfill({response:await route.fetch({url:new URL(url.pathname.slice(5),gateway).href,headers:{"content-type":"application/json","x-fixture-actor":actor},maxRedirects:0})});
   });
   await page.goto(base.href);
@@ -31,9 +38,24 @@ const fixture=JSON.parse(process.env.GRAMSETU_DELIVERY_FIXTURE),stage=process.en
    await expect(card.getByText("पुरानी क्षमता की नई जाँच जरूरी; सेवा शुरू नहीं।")).toBeVisible();
    await expect(card.locator("[data-delivery-pin='456001']").getByText("नई जाँच जरूरी")).toBeVisible();
   }
-  actor=fixture.other;await page.locator("[data-delivery-refresh]").click();
+  const refresh=page.getByRole("button",{name:"स्थिति फिर देखें"});
+  const before=reads;
+  holdRefresh=true;
+  await refresh.press("Enter");
+  await refreshStarted;
+  try{
+   await expect(refresh).toBeFocused();
+   await expect(refresh).toHaveAttribute("aria-disabled","true");
+   await expect(card).toHaveCount(0);
+   await page.keyboard.press("Enter");
+  }finally{holdRefresh=false;releaseRefresh();}
+  await expect(card).toBeVisible();
+  await expect(refresh).toBeFocused();
+  await expect(refresh).toBeEnabled();
+  assert.equal(reads,before+1);
+  actor=fixture.other;await refresh.click();
   await expect(page.getByText("आपके खाते में डिलीवरी साथी का आवेदन नहीं मिला।")).toBeVisible();await expect(card).toHaveCount(0);
   await page.unrouteAll({behavior:"wait"});await ctx.close();
-  console.log("PASS actual mobile delivery own status "+stage+", no home delivery claim, account switch clears");
+  console.log("PASS mobile Chromium delivery status "+stage+", keyboard refresh, no home delivery claim, account switch clears");
  }finally{await browser.close();}
 })().catch(e=>{console.error(String(e?.message??e).slice(0,500));process.exit(1);});

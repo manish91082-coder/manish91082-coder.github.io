@@ -30,7 +30,7 @@ export function mountCityCommercialDelivery(panel,role,tab,config){
  const status=N("p","");status.role="status";status.setAttribute("aria-live","polite");const records=document.createElement("div");records.className="gs-grid";panel.append(refresh,status,records);
  const active=g=>!disposed&&panel.isConnected&&generation===g;
  async function load(){
-  if(disposed||busy)return;busy=true;refresh.disabled=true;const g=++generation;records.replaceChildren();status.textContent="अपना रिकॉर्ड खोल रहे हैं…";
+  if(disposed||busy)return;busy=true;refresh.setAttribute("aria-disabled","true");const g=++generation;records.replaceChildren();status.textContent="अपना रिकॉर्ड खोल रहे हैं…";
   try{
    const who=actor(await config.getSession(true));if(!who)throw Error("session");
    const rows=await config.callRpc("read_my_city_commercial_delivery_status",{});
@@ -49,7 +49,7 @@ export function mountCityCommercialDelivery(panel,role,tab,config){
    if(!rows.length)records.append(N("p","आपके खाते में डिलीवरी साथी का आवेदन नहीं मिला।"));
    status.textContent="सर्वर के वर्तमान डिलीवरी आवेदन रिकॉर्ड दिख रहे हैं।";
   }catch{if(active(g)){records.replaceChildren();status.textContent="आवेदन रिकॉर्ड नहीं खुला। अनुमति या कनेक्शन जाँचें।";}}
-  finally{busy=false;if(!disposed)refresh.disabled=false;}
+  finally{busy=false;if(!disposed)refresh.removeAttribute("aria-disabled");}
  }
  refresh.addEventListener("click",load);void load();
  return {dispose(){disposed=true;generation++;records.replaceChildren();panel.replaceChildren();}};
