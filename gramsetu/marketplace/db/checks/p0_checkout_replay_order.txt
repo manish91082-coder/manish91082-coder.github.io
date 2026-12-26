@@ -140,3 +140,4 @@ proposed/0210_city_test_pickup_parcel_checks.sql
 proposed/0211_city_test_pickup_parcel_workqueue.sql
 proposed/0212_city_pickup_centre_availability.sql
 proposed/0213_city_group_shop_single_operator.sql
+proposed/0214_city_test_make_to_order.sql
