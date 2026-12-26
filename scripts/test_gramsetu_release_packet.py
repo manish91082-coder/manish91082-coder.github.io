@@ -6,7 +6,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from check_gramsetu_release_packet import CITY_MVP, EVIDENCE, check_packet, fingerprint
+from check_gramsetu_release_packet import CITY_MVP, EVIDENCE, check_city_readiness_binding, check_packet, fingerprint
 
 
 class ReleasePacketTest(unittest.TestCase):
@@ -95,21 +95,66 @@ class ReleasePacketTest(unittest.TestCase):
         self.assertTrue(any("field rehearsal" in issue for issue in errors))
         self.assertTrue(any("Independent written" in issue for issue in errors))
 
-    def test_city_rehearsal_cli_reports_a_non_release_status(self):
+    def link_city_readiness_fixture(self):
         self.prepare_city_rehearsal()
+        candidate = self.packet["candidate"]
+        candidate["scope"][0].update({"payment_method": "ONLINE", "category": "VILLAGE_NONFOOD"})
+        source = {"mode": "CITY_COMMERCIAL_CANDIDATE", "commit": self.commit,
+                  "deployment": self.deployment, "origin": "https://candidate.invalid",
+                  "scope": [dict(candidate["scope"][0])]}
+        source_key = fingerprint(source)
+        evidence = {row["kind"]: row for row in self.packet["evidence"]}
+        reports = [
+            {"kind": "HOSTED_CITY_E2E", "layer": "HOSTED_SYNTHETIC", "reference": evidence["HOSTED_E2E"]["reference"]},
+            {"kind": "REAL_FIELD_REHEARSAL", "layer": "PHYSICAL_FIELD", "reference": evidence["FIELD_REHEARSAL"]["reference"]},
+            {"kind": "ACTUAL_PROVIDER_SANDBOX", "layer": "PROVIDER_SANDBOX", "reference": "synthetic/provider-report"},
+        ]
+        for row in reports:
+            row.update({"candidate_fingerprint": source_key, "result": "PASS"})
+        candidate.update({"readiness_candidate_fingerprint": source_key,
+                          "readiness_evidence_fingerprint": fingerprint({"evidence": reports, "scope_evidence": []})})
+        for row in self.packet["evidence"]:
+            row["candidate_fingerprint"] = fingerprint(candidate)
+        return {"packet_version": 2, "candidate": source, "evidence": reports, "scope_evidence": []}
+
+    def test_city_readiness_binding_rejects_changed_scope_and_mock_provider_report(self):
+        readiness = self.link_city_readiness_fixture()
+        self.assertEqual(check_city_readiness_binding(self.packet, readiness), [])
+        readiness["candidate"]["scope"][0]["daily_limit"] += 1
+        self.assertTrue(any("same complete scope" in error for error in check_city_readiness_binding(self.packet, readiness)))
+        readiness["candidate"]["scope"][0]["daily_limit"] -= 1
+        readiness["evidence"][2]["layer"] = "MOCK_PROVIDER"
+        errors = check_city_readiness_binding(self.packet, readiness)
+        self.assertTrue(any("actual provider sandbox" in error for error in errors))
+        self.assertTrue(any("complete readiness evidence" in error for error in errors))
+
+    def test_city_readiness_binding_rejects_another_origin_and_report(self):
+        readiness = self.link_city_readiness_fixture()
+        readiness["candidate"]["origin"] = "https://different.invalid"
+        self.assertTrue(any("including its origin" in error for error in check_city_readiness_binding(self.packet, readiness)))
+        readiness["candidate"]["origin"] = "https://candidate.invalid"
+        readiness["evidence"][0]["reference"] = "synthetic/another-hosted-run"
+        self.assertTrue(any("same HOSTED_E2E" in error for error in check_city_readiness_binding(self.packet, readiness)))
+
+    def test_city_rehearsal_cli_reports_a_non_release_status(self):
+        readiness = self.link_city_readiness_fixture()
         now = datetime.now(timezone.utc)
         for row in self.packet["evidence"]:
             row["completed_at"] = (now - timedelta(hours=1)).isoformat()
         for approval in self.packet["approvals"]:
             approval["approved_at"] = now.isoformat()
+            approval["candidate_fingerprint"] = fingerprint(self.packet["candidate"])
             approval["evidence_fingerprint"] = fingerprint(self.packet["evidence"])
         with tempfile.TemporaryDirectory() as directory:
             packet, roster = (Path(directory) / name for name in ("packet.json", "roster.json"))
             packet.write_text(json.dumps(self.packet), encoding="utf-8")
             roster.write_text(json.dumps(self.roster), encoding="utf-8")
+            readiness_path = Path(directory) / "readiness.json"
+            readiness_path.write_text(json.dumps(readiness), encoding="utf-8")
             result = subprocess.run([sys.executable, str(Path(__file__).with_name("check_gramsetu_release_packet.py")),
                                      str(packet), str(roster), "--expected-commit", self.commit,
-                                     "--expected-deployment", self.deployment, "--milestone", CITY_MVP],
+                                     "--expected-deployment", self.deployment, "--milestone", CITY_MVP,
+                                     "--readiness-packet", str(readiness_path)],
                                     capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout)
         verdict = json.loads(result.stdout)

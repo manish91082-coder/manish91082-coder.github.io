@@ -133,6 +133,57 @@ def check_packet(packet, reviewer_roster, expected_commit, expected_deployment, 
     return errors
 
 
+def check_city_readiness_binding(packet, readiness):
+    """Cross-check two prepared packets without certifying their report contents."""
+    candidate = packet.get("candidate") if isinstance(packet, dict) else None
+    source = readiness.get("candidate") if isinstance(readiness, dict) else None
+    if (not isinstance(candidate, dict) or candidate.get("milestone") != CITY_MVP
+            or not isinstance(source, dict) or source.get("mode") != "CITY_COMMERCIAL_CANDIDATE"
+            or readiness.get("packet_version") != 2):
+        return ["City rehearsal and current City readiness packets are required."]
+
+    errors = []
+    if any(candidate.get(field) != source.get(field) for field in ("commit", "deployment")):
+        errors.append("City readiness must use the same commit and deployment as the rehearsal.")
+    source_key = fingerprint(source)
+    if candidate.get("readiness_candidate_fingerprint") != source_key:
+        errors.append("City rehearsal must bind the complete readiness candidate, including its origin.")
+    scope, source_scope = candidate.get("scope"), source.get("scope")
+    if (not isinstance(scope, list) or not isinstance(source_scope, list) or not scope
+            or sorted(map(fingerprint, scope)) != sorted(map(fingerprint, source_scope))):
+        errors.append("City readiness and rehearsal must use the same complete scope rows.")
+
+    reports, coverage = readiness.get("evidence"), readiness.get("scope_evidence")
+    evidence = packet.get("evidence")
+    if not all(isinstance(rows, list) and all(isinstance(row, dict) for row in rows)
+               for rows in (reports, coverage, evidence)):
+        return errors + ["City readiness and rehearsal evidence lists are required."]
+    if candidate.get("readiness_evidence_fingerprint") != fingerprint({"evidence": reports, "scope_evidence": coverage}):
+        errors.append("City rehearsal must bind the complete readiness evidence set.")
+
+    def same_report(kind, layer, expected_ref=None):
+        matches = [row for row in reports if row.get("kind") == kind]
+        if len(matches) != 1:
+            return False
+        row = matches[0]
+        return (row.get("candidate_fingerprint") == source_key and row.get("layer") == layer
+                and row.get("result") == "PASS" and label(row.get("reference"))
+                and (expected_ref is None or row["reference"] == expected_ref))
+
+    for kind, readiness_kind, layer in (
+        ("HOSTED_E2E", "HOSTED_CITY_E2E", "HOSTED_SYNTHETIC"),
+        ("FIELD_REHEARSAL", "REAL_FIELD_REHEARSAL", "PHYSICAL_FIELD"),
+    ):
+        rows = [row for row in evidence if row.get("kind") == kind and row.get("journey") == "CITY_FRANCHISE"]
+        if len(rows) != 1 or not label(rows[0].get("reference")) or not same_report(readiness_kind, layer, rows[0]["reference"]):
+            errors.append(f"City readiness and rehearsal must reference the same {kind} report.")
+    if isinstance(source_scope, list) and any(isinstance(row, dict) and row.get("payment_method") == "ONLINE"
+                                             for row in source_scope):
+        if not same_report("ACTUAL_PROVIDER_SANDBOX", "PROVIDER_SANDBOX"):
+            errors.append("Online City scope requires actual provider sandbox evidence in the readiness packet.")
+    return errors
+
+
 def read_json(path):
     def object_from_pairs(pairs):
         value = dict(pairs)
@@ -150,7 +201,10 @@ def main():
     parser.add_argument("--expected-commit", required=True)
     parser.add_argument("--expected-deployment", required=True)
     parser.add_argument("--milestone", choices=(INTEGRATED, CITY_MVP), default=INTEGRATED)
+    parser.add_argument("--readiness-packet", type=Path, help="Cross-check a City MVP rehearsal with its readiness packet.")
     args = parser.parse_args()
+    if args.readiness_packet and args.milestone != CITY_MVP:
+        parser.error("--readiness-packet is only for the CITY_MVP rehearsal.")
     fingerprints = {}
     try:
         packet = read_json(args.packet)
@@ -160,6 +214,8 @@ def main():
             fingerprints["evidence_fingerprint"] = fingerprint(packet["evidence"])
         errors = check_packet(packet, read_json(args.reviewer_roster), args.expected_commit,
                               args.expected_deployment, datetime.now(timezone.utc), milestone=args.milestone)
+        if args.readiness_packet:
+            errors.extend(check_city_readiness_binding(packet, read_json(args.readiness_packet)))
     except (OSError, ValueError) as error:
         errors = [f"Release packet could not be checked: {error}"]
     complete_status = ("CITY_MVP_PACKET_COMPLETE_FOR_MANUAL_REHEARSAL" if args.milestone == CITY_MVP
