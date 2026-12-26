@@ -3278,3 +3278,7 @@ Editing the search clears the family selection and invalidates a pending result.
 ### Buyer pickup instructions from fresh City order readback
 
 The owner order view distinguishes payment captured while packing is pending, a paid packed order with its booked window, and recorded handover. A missing or malformed booked window asks the buyer to check status before travelling. The payment receipt points to My Orders for current fulfilment, while the original payment document text and download remain stable. The synthetic Chromium regression exercises those transitions through fresh reads, with no additional write or open pickup proof after handover.
+
+### City refund view shows one current status
+
+The buyer sees clear Hindi wording while an approved refund has yet to be verified in the ledger. Opening the current refund replaces the earlier list snapshot and retains keyboard focus. A failed read clears the record and states that the current result is unknown. The verified amount and assigned Finance presentation still use the exact server read. The synthetic rich-shell test covers a pending list becoming a verified detail as well as current owner and Finance scope, rejection of unavailable or malformed reads and zero writes.

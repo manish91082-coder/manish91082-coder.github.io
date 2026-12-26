@@ -11,10 +11,44 @@ export function mountCityRefundDiscovery(panel,{mode,role,expectedActor,getSessi
  panel.replaceChildren();let generation=0,disposed=false,busy=false;const status=el('p','');status.role='status';const content=document.createElement('div'),refresh=el('button','स्थिति फिर जाँचें');refresh.type='button';panel.append(el('h3',role==='FINANCE_STATUS'?'आवंटित धनवापसी रिकॉर्ड':'मेरी धनवापसी की स्थिति'),el('p','केवल नियंत्रित परीक्षण का सत्यापित लेखा रिकॉर्ड। यह स्क्रीन धनवापसी शुरू, मंज़ूर या भेज नहीं सकती।'),refresh,status,content);
  const active=g=>!disposed&&generation===g&&panel.isConnected;
  async function verify(){if(mode!=='test'||!['OWNER','FINANCE_STATUS'].includes(role)||!UUID.test(expectedActor||'')||typeof listRefundStatus!=='function'||typeof readRefundStatus!=='function'||(await getSession())?.user?.id!==expectedActor)throw Error('REFUND_SCOPE');}
- const fail=()=>{content.replaceChildren();status.textContent='अधिकृत धनवापसी रिकॉर्ड सत्यापित नहीं हुआ। नए सत्र से फिर जाँचें।';};
- function summary(box,r){box.append(el('p',r.kind==='RETURN'?'वापसी का मामला':'ऑर्डर रद्द होने का मामला'),el('p',states[r.state]),el('p','मंज़ूर राशि: '+money(r.amountMinor)),el('p','लेखे में दर्ज धनवापसी: '+money(r.recordedRefundMinor)));}
+ const fail=()=>{
+  content.replaceChildren(el('p','धनवापसी की ताज़ा स्थिति अभी मालूम नहीं है।'));
+  status.textContent='अधिकृत धनवापसी रिकॉर्ड सत्यापित नहीं हुआ। नए सत्र से फिर जाँचें।';
+ };
+ function summary(box,r){
+  const recorded=role==='OWNER'&&!r.canonicalRecorded
+   ?'लेखे में अभी कोई धनवापसी सत्यापित नहीं है।'
+   :'लेखे में दर्ज धनवापसी: '+money(r.recordedRefundMinor);
+  box.append(el('p',r.kind==='RETURN'?'वापसी का मामला':'ऑर्डर रद्द होने का मामला'),el('p',states[r.state]),el('p','मंज़ूर राशि: '+money(r.amountMinor)),el('p',recorded));
+ }
  async function load(offset){if(busy||disposed||!offsetOK(offset))return;busy=true;refresh.disabled=true;const g=++generation;content.replaceChildren();status.textContent='सर्वर की स्थिति जाँची जा रही है…';try{await verify();const page=await listRefundStatus({offset});await verify();if(!active(g))return;if(!exact(page,['rows','nextOffset'])||!Array.isArray(page.rows)||page.rows.length>20||!page.rows.every(rowOK)||new Set(page.rows.map(x=>x.handle)).size!==page.rows.length||(page.nextOffset!==null&&(page.nextOffset!==offset+20||!offsetOK(page.nextOffset))))throw Error('INVALID_PAGE');
- status.textContent=page.rows.length?'जाँचे रिकॉर्ड उपलब्ध हैं।':'इस पेज पर कोई अधिकृत रिकॉर्ड नहीं।';for(const row of page.rows){const card=document.createElement('article');card.className='gs-card';card.append(el('h4',row.orderLabel));summary(card,row);const open=el('button','अभी की स्थिति खोलें'),detail=document.createElement('div');open.type='button';card.append(open,detail);content.append(card);open.onclick=async()=>{if(busy||!active(g))return;busy=true;open.disabled=true;detail.replaceChildren();try{await verify();const current=await readRefundStatus({offset,handle:row.handle});await verify();if(!active(g))return;if(!rowOK(current)||current.handle!==row.handle||current.orderLabel!==row.orderLabel)throw Error('INVALID_ROW');detail.append(el('h5','ताज़ा सर्वर पुष्टि'));summary(detail,current);}catch{if(active(g))fail();}finally{busy=false;open.disabled=false;}};}
+ status.textContent=page.rows.length?'जाँचे रिकॉर्ड उपलब्ध हैं।':'इस पेज पर कोई अधिकृत रिकॉर्ड नहीं।';
+ for(const row of page.rows){
+  const card=document.createElement('article'),detail=document.createElement('div'),open=el('button','अभी की स्थिति खोलें');
+  card.className='gs-card';
+  open.type='button';
+  card.append(el('h4',row.orderLabel),detail,open);
+  summary(detail,row);
+  content.append(card);
+  open.onclick=async()=>{
+   if(busy||!active(g))return;
+   busy=true;
+   open.setAttribute('aria-disabled','true');
+   detail.replaceChildren();
+   status.textContent='इस धनवापसी की ताज़ा स्थिति जाँची जा रही है…';
+   try{
+    await verify();
+    const current=await readRefundStatus({offset,handle:row.handle});
+    await verify();
+    if(!active(g))return;
+    if(!rowOK(current)||current.handle!==row.handle||current.orderLabel!==row.orderLabel)throw Error('INVALID_ROW');
+    detail.append(el('h5','ताज़ा सर्वर पुष्टि'));
+    summary(detail,current);
+    status.textContent='इस रिकॉर्ड की ताज़ा स्थिति दिख रही है।';
+   }catch{if(active(g))fail();}
+   finally{busy=false;open.removeAttribute('aria-disabled');}
+  };
+ }
  if(page.nextOffset!==null){const next=el('button','और रिकॉर्ड देखें');next.type='button';next.onclick=()=>void load(page.nextOffset);content.append(next);}if(offset>0){const back=el('button','पिछला पेज');back.type='button';back.onclick=()=>void load(offset-20);content.append(back);}
  }catch{if(active(g))fail();}finally{busy=false;refresh.disabled=false;}}
  refresh.onclick=()=>void load(0);void load(0);return {dispose(){disposed=true;generation++;panel.replaceChildren();}};
