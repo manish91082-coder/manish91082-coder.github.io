@@ -163,7 +163,7 @@
     },
     "gramsetu/marketplace/app.js": {
       "mode": "100644",
-      "sha256": "a887d30b33aa83ab8b71cdf8d2b3586c594e0df1b85c9328d5d2e60e0d4d8591"
+      "sha256": "3e52ef9699780c1414177698e38814b5cf75f7185048d226a437a544209a198e"
     },
     "gramsetu/marketplace/assisted-checkout-fixture.js": {
       "mode": "100644",
@@ -1603,7 +1603,7 @@
     },
     "gramsetu/marketplace/e2e/marketplace.spec.cjs": {
       "mode": "100644",
-      "sha256": "a98b85c5d06e12fc88418b0c79c77fc864013d39315c48c4c77349b416ee7c0c"
+      "sha256": "1808cdf59b52e6284239ed973b8dd7d005b1e108f12f0323b22bc6f8b95715cc"
     },
     "gramsetu/marketplace/e2e/neon-discovery-smoke.mjs": {
       "mode": "100644",
@@ -1967,11 +1967,11 @@
     },
     "gramsetu/marketplace/experience.css": {
       "mode": "100644",
-      "sha256": "48625d98bf32318e20e3ef18690245a1df086022eb1aa10ff49ee4d16dd7f6b5"
+      "sha256": "cca375aa44f6452d26da9aa9dee3f5d6e2e90169be6058e008747eb44facf86d"
     },
     "gramsetu/marketplace/experience.js": {
       "mode": "100644",
-      "sha256": "ddb2135c5c853236017b7a5c2385d3374d6d0391006d0eadaa2aae9431926e7c"
+      "sha256": "5ca81be68ff99ce12dc3760dc068a9d17f281a6a8ce840e9538e8d88c6aef03c"
     },
     "gramsetu/marketplace/fixture-api.js": {
       "mode": "100644",
@@ -4539,7 +4539,7 @@
     },
     "gramsetu/marketplace/sw.js": {
       "mode": "100644",
-      "sha256": "d04e4dff5d51abb8ce00ecd0eac498f22ec2ee94bb0f1c9830ac4e88968f61bd"
+      "sha256": "bbb2634d143d554dd629ff0e723691d0013f1e9c2e47b9c61223f556637ee493"
     },
     "gramsetu/marketplace/training-content-v1.mjs": {
       "mode": "100644",

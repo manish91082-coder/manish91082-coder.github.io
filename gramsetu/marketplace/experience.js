@@ -1,4 +1,3 @@
-import { richHomeConceptMarkup } from "./rich-home-concepts.mjs";
 import {cityPosReviewEnabled,mountCityPosReview} from "./city-pos-review.js";
 import { cityInboundFixtureEnabled, mountCityInboundFixture } from "./city-inbound-fixture.js";
 import { cityVariantEvidenceFixtureEnabled, mountCityVariantEvidenceFixture } from "./city-variant-evidence-fixture.js";
@@ -2787,251 +2786,143 @@ function renderRoleDemo(role,sub,district,region,recs) {
     return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
   }
   // GRAMSETU_STOREFRONT_IMAGE_RENDERER_V1_2026-12-16
-  function appendCatalogueImage(node, record, className, usedProductImagePaths, reservedExactImagePaths) {
-    var productPhotoSurface = className === "gs-product-photo";
-    if (productPhotoSurface) {
-      if (!node || !record) return;
-      var productId = String(record.product_id || record.id || node.getAttribute("data-product-id") || "");
-      var priorStatus = node.nextElementSibling;
-      if (priorStatus && priorStatus.classList.contains("gs-product-image-status")) priorStatus.remove();
-      node.innerHTML = "";
-      node.classList.remove("gs-has-legacy-photo","gs-category-reference-only","gs-generated-concept");
-      node.classList.add("gs-product-image-frame");
-      node.setAttribute("data-image-product-id", productId);
-      node.setAttribute("data-image-kind", record.image_kind || "NONE");
-      node.setAttribute("data-image-status", record.image_status || "IMAGE_PENDING");
-      var media = record.image && record.image.url ? record.image : null;
-      // UI gate only; packaging/host must independently exclude private media.
-      var restrictedResearchImage=!!(richCity&&richCity.audience!=="protected"&&media&&(
-        media.publication_scope!=="PUBLIC_REFERENCE_APPROVED"||media.public_reference_use_allowed!==true));
-      if(restrictedResearchImage)media=null;
+  function appendCatalogueProductImage(node, record) {
+    if (!node || !record) return;
+    var productId = String(record.product_id || record.id || node.getAttribute("data-product-id") || "");
+    var priorStatus = node.nextElementSibling;
+    if (priorStatus && priorStatus.classList.contains("gs-product-image-status")) priorStatus.remove();
+    node.innerHTML = "";
+    node.classList.remove("gs-has-legacy-photo","gs-category-reference-only","gs-generated-concept");
+    node.classList.add("gs-product-image-frame");
+    node.setAttribute("data-image-product-id", productId);
+    node.setAttribute("data-image-kind", record.image_kind || "NONE");
+    node.setAttribute("data-image-status", record.image_status || "IMAGE_PENDING");
+    var media = record.image;
+    var kind = record.image_kind;
+    if (!media || !media.url || media.source_product_id !== productId ||
+      media.visible_text_or_brand !== false ||
+      !["EXACT_SKU_PHOTO_PREVIEW","AI_CONCEPT"].includes(kind)) media = null;
+    // UI gate only; packaging/host must independently exclude private media.
+    var restrictedResearchImage=!!(richCity&&richCity.audience!=="protected"&&media&&(
+      media.publication_scope!=="PUBLIC_REFERENCE_APPROVED"||media.public_reference_use_allowed!==true));
+    if(restrictedResearchImage)media=null;
 
-      var credit = media && media.source_credit;
-      var showCredit = record.image_kind === "EXACT_SKU_PHOTO_PREVIEW" && credit &&
-        credit.author && credit.license && /^https:\/\//i.test(credit.page_url);
-      var statusText = "";
-      if (!media) {
-        node.classList.remove("gs-has-product-photo");
+    var credit = media && media.source_credit;
+    var showCredit = record.image_kind === "EXACT_SKU_PHOTO_PREVIEW" && credit &&
+      credit.author && credit.license && /^https:\/\//i.test(credit.page_url);
+    var statusText = "";
+    if (!media) {
+      node.classList.remove("gs-has-product-photo");
+      node.setAttribute("data-image-kind","NONE");
+      node.setAttribute("data-image-status","IMAGE_PENDING");
+      node.classList.add("gs-product-image-pending");
+      node.setAttribute("data-image-match-type","IMAGE_PENDING");
+      statusText = restrictedResearchImage?"संदर्भ चित्र की प्रकाशन अनुमति बाकी · अभी उपलब्ध नहीं":"इस उत्पाद की सही तस्वीर अभी उपलब्ध नहीं है";
+    } else {
+      var image = document.createElement("img");
+      image.className = "gs-product-photo";
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.alt = (record.name_hi || record.product_name || productId) + " की उत्पाद-छवि";
+      image.setAttribute("data-image-current-type", record.image_kind);
+      image.setAttribute("data-image-source-sku", media.source_product_id || "");
+      image.setAttribute("data-image-record-id", productId);
+      image.setAttribute("data-image-match-type", media.match_type || record.image_kind);
+      image.src = media.url;
+      node.appendChild(image);
+      node.classList.add("gs-has-product-photo");
+      node.classList.remove("gs-product-image-pending");
+      node.setAttribute("data-image-match-type", media.match_type || record.image_kind);
+      if(richCity&&record.image_kind==="EXACT_SKU_PHOTO_PREVIEW"){statusText="संदर्भ तस्वीर · विक्रेता/अधिकार पुष्टि बाकी · बिक्री के लिए स्वीकृत नहीं";image.alt=(record.name_hi||record.product_name||productId)+" की संदर्भ तस्वीर";}
+      if (record.image_kind === "AI_CONCEPT") {
+        image.setAttribute("data-image-provenance","AI_GENERATED_CONCEPT");
+        node.classList.add("gs-generated-concept");
+        image.alt = (record.name_hi || record.product_name || productId) + " का AI-निर्मित उदाहरण";
+        statusText = "उदाहरण चित्र · AI-निर्मित अवधारणा · वास्तविक विक्रेता या lot की तस्वीर नहीं";
+        if (media.concept_scope_hi) statusText += " · " + media.concept_scope_hi;
+      }
+      image.onerror = function () {
+        if (!node.isConnected || image.parentElement !== node) return;
+        node.innerHTML = "";
+        node.classList.remove("gs-has-product-photo","gs-generated-concept");
         node.classList.add("gs-product-image-pending");
-        node.setAttribute("data-image-match-type","IMAGE_PENDING");
-        statusText = restrictedResearchImage?"संदर्भ चित्र की प्रकाशन अनुमति बाकी · अभी उपलब्ध नहीं":"इस उत्पाद की सही तस्वीर तैयार की जा रही है";
-      } else {
-        var image = document.createElement("img");
-        image.className = "gs-product-photo";
-        image.loading = "lazy";
-        image.decoding = "async";
-        image.alt = (record.name_hi || record.product_name || productId) + " की उत्पाद-छवि";
-        image.setAttribute("data-image-current-type", record.image_kind);
-        image.setAttribute("data-image-source-sku", media.source_product_id || "");
-        image.setAttribute("data-image-record-id", productId);
-        image.setAttribute("data-image-match-type", media.match_type || record.image_kind);
-        image.src = media.url;
-        node.appendChild(image);
-        node.classList.add("gs-has-product-photo");
-        node.classList.remove("gs-product-image-pending");
-        node.setAttribute("data-image-match-type", media.match_type || record.image_kind);
-        if(richCity&&record.image_kind==="EXACT_SKU_PHOTO_PREVIEW"){statusText="संदर्भ तस्वीर · विक्रेता/अधिकार पुष्टि बाकी · बिक्री के लिए स्वीकृत नहीं";image.alt=(record.name_hi||record.product_name||productId)+" की संदर्भ तस्वीर";}
-        if (record.image_kind === "AI_CONCEPT") {
-          image.setAttribute("data-image-provenance","AI_GENERATED_CONCEPT");
-          node.classList.add("gs-generated-concept");
-          image.alt = (record.name_hi || record.product_name || productId) + " का AI-निर्मित उदाहरण";
-          statusText = "उदाहरण चित्र · AI-निर्मित अवधारणा · वास्तविक विक्रेता या lot की तस्वीर नहीं";
-          if (media.concept_scope_hi) statusText += " · " + media.concept_scope_hi;
+        node.setAttribute("data-image-kind","NONE");
+        node.setAttribute("data-image-status","SOURCE_UNAVAILABLE");
+        node.setAttribute("data-image-match-type","IMAGE_PENDING_SOURCE_UNAVAILABLE");
+        var label = node.nextElementSibling;
+        if (!label || !label.classList.contains("gs-product-image-status")) {
+          label = document.createElement("small");
+          label.className = "gs-product-image-status";
+          label.setAttribute("data-product-id", productId);
+          node.insertAdjacentElement("afterend", label);
         }
-        image.onerror = function () {
-          if (!node.isConnected || image.parentElement !== node) return;
-          node.innerHTML = "";
-          node.classList.remove("gs-has-product-photo","gs-generated-concept");
-          node.classList.add("gs-product-image-pending");
-          node.setAttribute("data-image-kind","NONE");
-          node.setAttribute("data-image-status","SOURCE_UNAVAILABLE");
-          node.setAttribute("data-image-match-type","IMAGE_PENDING_SOURCE_UNAVAILABLE");
-          var label = node.nextElementSibling;
-          if (!label || !label.classList.contains("gs-product-image-status")) {
-            label = document.createElement("small");
-            label.className = "gs-product-image-status";
-            label.setAttribute("data-product-id", productId);
-            node.insertAdjacentElement("afterend", label);
-          }
-          var hadDisclosureFocus = label.contains(document.activeElement);
-          label.textContent = "तस्वीर उपलब्ध नहीं · सही स्रोत की प्रतीक्षा";
-          label.setAttribute("data-image-status","SOURCE_UNAVAILABLE");
-          if (hadDisclosureFocus) {
-            label.tabIndex = -1;
-            label.focus({preventScroll:true});
-          }
-        };
-      }
-      if (statusText || showCredit) {
-        var status = document.createElement("small");
-        status.className = "gs-product-image-status";
-        status.setAttribute("data-product-id", productId);
-        if (showCredit) {
-          status.setAttribute("data-image-status", "PHOTO_SOURCE_CREDIT");
-          status.textContent = "संदर्भ फोटो · " + credit.author + " · ";
-          var original = document.createElement("a");
-          original.href = credit.page_url;
-          original.textContent = "मूल फोटो";
-          original.target = "_blank";
-          original.rel = "noopener noreferrer";
-          status.append(original, " · ");
-          if (/^https:\/\//i.test(credit.license_url)) {
-            var license = document.createElement("a");
-            license.href = credit.license_url;
-            license.textContent = credit.license;
-            license.target = "_blank";
-            license.rel = "noopener noreferrer";
-            status.appendChild(license);
-          } else {
-            status.append(credit.license);
-          }
-          status.append(" · आकार और फ़ॉर्मेट बदले गए");
-          if (credit.scope_hi) status.append(" · " + credit.scope_hi);
-          if(richCity)status.append(" · विक्रेता/अधिकार पुष्टि बाकी · बिक्री के लिए स्वीकृत नहीं");
-        } else {
-          status.setAttribute("data-image-status", record.image_kind === "AI_CONCEPT" && !restrictedResearchImage ? "AI_CONCEPT_DISCLOSURE" : "IMAGE_PENDING");
-          status.textContent = statusText;
-          if(richCity&&record.image_kind==="EXACT_SKU_PHOTO_PREVIEW"&&!restrictedResearchImage)status.setAttribute("data-image-status","RIGHTS_REVIEW_PENDING");
-          if (record.image_kind === "AI_CONCEPT" && !restrictedResearchImage && node.classList.contains("product-detail-art")) {
-            var disclosure = document.createElement("span");
-            disclosure.textContent = statusText + "। सामग्री, पैक, पोषण और एलर्जी की जानकारी के लिए जाँचा लेबल देखें।";
-            var listen = document.createElement("button");
-            listen.type = "button";
-            listen.className = "gs-image-disclosure-listen";
-            listen.textContent = "चित्र की जानकारी सुनें";
-            var feedback = document.createElement("span");
-            feedback.setAttribute("role", "status");
-            listen.addEventListener("click", function () {
-              feedback.textContent = readWithLocalHindiVoice(disclosure.textContent)
-                ? ""
-                : "इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। चित्र की जानकारी ऊपर लिखी है।";
-            });
-            status.replaceChildren(disclosure, listen, feedback);
-          }
+        var hadDisclosureFocus = label.contains(document.activeElement);
+        label.textContent = "तस्वीर उपलब्ध नहीं · सही स्रोत की प्रतीक्षा";
+        label.setAttribute("data-image-status","SOURCE_UNAVAILABLE");
+        if (hadDisclosureFocus) {
+          label.tabIndex = -1;
+          label.focus({preventScroll:true});
         }
-        node.insertAdjacentElement("afterend", status);
-      }
-      return;
+      };
     }
-    if (!node || !record || node.querySelector(".gs-product-photo,.gs-category-photo")) return;
-    var decorativeImage = className === "gs-category-photo" || className === "gs-division-product-photo";
-    var exactSkuPreview = record.image_type === "SKU_QA_PASS_PREVIEW" || record.image_type === "SKU_MANUAL_REVIEW_PREVIEW";
-    var generatedIllustration = record.image_type === "GENERATED_CATEGORY_ILLUSTRATION";
-    var generatedConcept = record.image_type === "NEON_GENERATED_CONCEPT";
-    var categoryReference = !generatedConcept && (record.image_type === "CATEGORY_REFERENCE" || (!exactSkuPreview && !generatedIllustration));
-    var img = document.createElement("img");
-    img.className = className || "gs-product-photo";
-    img.setAttribute("data-image-decorative", decorativeImage ? "true" : "false");
-    img.setAttribute("data-image-record-id", record.id || "");
-    img.loading = "lazy";
-    img.decoding = "async";
-    var candidates = Array.isArray(record.sources) ? record.sources : [];
-    img.onerror = function () {
-      img.onerror = null;
-      img.src = categoryImageSvg(record);
-      img.setAttribute("data-image-current-type", "GENERATED_CATEGORY_ILLUSTRATION");
-    };
-    var first = candidates.find(function (source) { return source && source.src; });
-    if (!first && generatedIllustration) {
-      img.src = categoryImageSvg(record);
-      img.setAttribute("data-image-current-type", "GENERATED_CATEGORY_ILLUSTRATION");
-    } else if (first) {
-      img.src = first.src;
-      img.setAttribute("data-image-current-type", first.kind || "CATEGORY_REFERENCE");
-    } else return;
-    img.alt = decorativeImage ? "" : (record.name_hi || record.name || record.category || "उत्पाद");
-    node.insertBefore(img, node.firstChild);
+    if (statusText || showCredit) {
+      var status = document.createElement("small");
+      status.className = "gs-product-image-status";
+      status.setAttribute("data-product-id", productId);
+      if (showCredit) {
+        status.setAttribute("data-image-status", "PHOTO_SOURCE_CREDIT");
+        status.textContent = "संदर्भ फोटो · " + credit.author + " · ";
+        var original = document.createElement("a");
+        original.href = credit.page_url;
+        original.textContent = "मूल फोटो";
+        original.target = "_blank";
+        original.rel = "noopener noreferrer";
+        status.append(original, " · ");
+        if (/^https:\/\//i.test(credit.license_url)) {
+          var license = document.createElement("a");
+          license.href = credit.license_url;
+          license.textContent = credit.license;
+          license.target = "_blank";
+          license.rel = "noopener noreferrer";
+          status.appendChild(license);
+        } else {
+          status.append(credit.license);
+        }
+        status.append(" · आकार और फ़ॉर्मेट बदले गए");
+        if (credit.scope_hi) status.append(" · " + credit.scope_hi);
+        if(richCity)status.append(" · विक्रेता/अधिकार पुष्टि बाकी · बिक्री के लिए स्वीकृत नहीं");
+      } else {
+        status.setAttribute("data-image-status", record.image_kind === "AI_CONCEPT" && !restrictedResearchImage ? "AI_CONCEPT_DISCLOSURE" : "IMAGE_PENDING");
+        status.textContent = statusText;
+        if(richCity&&record.image_kind==="EXACT_SKU_PHOTO_PREVIEW"&&!restrictedResearchImage)status.setAttribute("data-image-status","RIGHTS_REVIEW_PENDING");
+        if (record.image_kind === "AI_CONCEPT" && !restrictedResearchImage && node.classList.contains("product-detail-art")) {
+          var disclosure = document.createElement("span");
+          disclosure.textContent = statusText + "। सामग्री, पैक, पोषण और एलर्जी की जानकारी के लिए जाँचा लेबल देखें।";
+          var listen = document.createElement("button");
+          listen.type = "button";
+          listen.className = "gs-image-disclosure-listen";
+          listen.textContent = "चित्र की जानकारी सुनें";
+          var feedback = document.createElement("span");
+          feedback.setAttribute("role", "status");
+          listen.addEventListener("click", function () {
+            feedback.textContent = readWithLocalHindiVoice(disclosure.textContent)
+              ? ""
+              : "इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। चित्र की जानकारी ऊपर लिखी है।";
+          });
+          status.replaceChildren(disclosure, listen, feedback);
+        }
+      }
+      node.insertAdjacentElement("afterend", status);
+    }
   }
   function decorateCatalogueProductImages() {
     if (!state.productImageBySku) return;
-    var productNodes = Array.prototype.slice.call(document.querySelectorAll(".product-art[data-product-id]"));
-    productNodes.forEach(function (node) {
+    document.querySelectorAll(".product-art[data-product-id]").forEach(function (node) {
       var id = String(node.getAttribute("data-product-id") || "");
-      var record = state.productImageBySku[id] || {
+      appendCatalogueProductImage(node, state.productImageBySku[id] || {
         product_id:id,name_hi:id,image_status:"IMAGE_PENDING",image_kind:"NONE",image:null
-      };
-      appendCatalogueImage(node, record, "gs-product-photo");
-    });
-    if (richCity || hashPath() === "/" || hashPath() === "") return;
-
-    // Category tiles use distinct reference paths not already used by visible products.
-    var usedCategoryImagePaths = Object.create(null);
-    Object.keys(state.productImageBySku).forEach(function (id) {
-      var productImage = state.productImageBySku[id] && state.productImageBySku[id].image;
-      if (productImage && productImage.url) usedCategoryImagePaths[productImage.url] = true;
-    });
-    document.querySelectorAll(".category-tile[data-category-group]").forEach(function (node) {
-      if (node.querySelector(".gs-category-photo")) return;
-      var group = node.getAttribute("data-category-group");
-      var picks = state.catalogueImageIndex && state.catalogueImageIndex.category_group_fallbacks
-        ? state.catalogueImageIndex.category_group_fallbacks[group] : [];
-      if (!picks || !picks.length) {
-        var categoryHref = node.getAttribute("href") || "";
-        var fallbackDivision = categoryHref.indexOf("browse/arts-crafts") >= 0 ? "arts-crafts"
-          : categoryHref.indexOf("browse/local-food") >= 0 ? "local-food" : "village-origin";
-        picks = state.catalogueImageIndex && state.catalogueImageIndex.division_fallbacks
-          ? state.catalogueImageIndex.division_fallbacks[fallbackDivision] : [];
-      }
-      var uniquePicks = (Array.isArray(picks) ? picks : []).filter(function (item) {
-        return item && item.src && !usedCategoryImagePaths[item.src];
       });
-      if (!uniquePicks.length) return;
-      var chosen = uniquePicks.slice(0, 3);
-      chosen.forEach(function (item) { usedCategoryImagePaths[item.src] = true; });
-      var record = {
-        id:"category-" + group,
-        name:group,
-        category:group,
-        image_type:"CATEGORY_REFERENCE",
-        sources:chosen.map(function (item) {
-          return {src:item.src,kind:"CATEGORY_REFERENCE",source_sku:item.source_sku};
-        })
-      };
-      var iconHolder = node.querySelector(".cat-icon");
-      if (!iconHolder) return;
-      iconHolder.textContent = "";
-      appendCatalogueImage(iconHolder, record, "gs-category-photo");
     });
-  }
-  function decorateLegacyProductImages() {
-    // Legacy image evidence remains available in Operations only. Consumer cards use
-    // the SKU-specific catalogue image index so historical reused paths cannot leak
-    // back into the public grid or masquerade as exact product photographs.
-    return;
-  }
-
-  function decorateHomePhotoStage() {
-    var stage = document.querySelector("[data-gs-home-photo-stage]");
-    var imageIndex = state.catalogueImageIndex;
-    if(richCity&&stage&&stage.getAttribute("data-gs-photo-ready")!=="true"){
-      stage.classList.add("gs-rich-concept-stage");stage.setAttribute("data-rich-home-concepts","");
-      stage.innerHTML=richHomeConceptMarkup();stage.setAttribute("data-gs-photo-ready","true");return;
-    }
-
-    if (!stage || !imageIndex || !Array.isArray(imageIndex.records) || stage.getAttribute("data-gs-photo-ready") === "true") return;
-    var usedPaths = Object.create(null);
-    var divisions = [{key:"village-origin"},{key:"local-food"},{key:"arts-crafts"}];
-    var picks = divisions.map(function (division) {
-      var records = imageIndex.records.filter(function (record) { return record.division === division.key && Array.isArray(record.sources) && record.sources.length; });
-      records.sort(function (a,b) { return (a.image_type === "SKU_QA_PASS_PREVIEW" ? 0 : 1) - (b.image_type === "SKU_QA_PASS_PREVIEW" ? 0 : 1); });
-      var found = null;
-      records.some(function (record) {
-        var source = record.sources.find(function (item) { return item && item.src && !usedPaths[item.src]; });
-        if (!source) return false;
-        usedPaths[source.src] = true;
-        found = {division:division,record:record,source:source};
-        return true;
-      });
-      return found;
-    }).filter(Boolean);
-    if (!picks.length) return;
-    stage.classList.add("gs-home-photo-stage");
-    stage.innerHTML = '<div class="gs-photo-stage-heading"><div><span>GRAMSETU · मध्य प्रदेश</span><b>अपने प्रदेश की उपज, स्वाद और शिल्प</b></div><small>तीन उत्पाद श्रेणियाँ</small></div><div class="gs-photo-stage-grid">' +
-      picks.map(function (item,i) {
-        var label = item.record.name_hi || item.record.name || item.division.key;
-        return '<a class="gs-photo-stage-tile tile-' + (i+1) + '" href="#/browse/' + item.division.key + '" aria-label="' + esc(label) + '"><img src="' + esc(item.source.src) + '" alt="' + esc(label) + '" loading="lazy" decoding="async"></a>';
-      }).join("") + '</div><div class="gs-photo-stage-foot"><span>गाँव की उपज</span><span>स्थानीय स्वाद</span><span>कला और शिल्प</span></div>';
-    stage.setAttribute("data-gs-photo-ready","true");
   }
   function showToast(text) {
     var old = document.querySelector(".gs-toast");
@@ -3365,7 +3256,6 @@ function renderRoleDemo(role,sub,district,region,recs) {
       if(!richCity){renderWorkspace();renderPublicRegistration();}
       syncLegacyPaginationPortal();
       decorateCatalogueProductImages();
-      decorateHomePhotoStage();
       decoratePublicPage();
     });
   }
@@ -3769,21 +3659,9 @@ function renderRoleDemo(role,sub,district,region,recs) {
     state.images = Array.isArray(data[1].assets) ? data[1].assets : [];
     state.legacyImages = Array.isArray(data[2].assets) ? data[2].assets : [];
     state.mpMaster = data[3] && data[3].schema_version === "gramsetu-mp-administrative-master/1.0" ? data[3] : null;
-    state.catalogueImageIndex = data[4] && data[4].schema_version === "gramsetu-catalogue-image-index/1.0" && data[4].version === "2.7.0" && Array.isArray(data[4].records) ? data[4] : null;
     var v26Data = data[5] && Array.isArray(data[5].assets) ? data[5] : null;
     state.v26Images = v26Data ? v26Data.assets : [];
     state.v26AggregationExceptions = v26Data && Array.isArray(v26Data.aggregation_exceptions) ? v26Data.aggregation_exceptions : [];
-    state.catalogueImageBySku = Object.fromEntries((state.catalogueImageIndex && Array.isArray(state.catalogueImageIndex.records) ? state.catalogueImageIndex.records : []).map(function (x) { return [String(x.id), x]; }));
-    if (state.mediaManifest) state.mediaManifest.records.forEach(function (media) {
-      if (!media || !media.product_id || !media.image || media.image.provenance !== "AI_GENERATED_CONCEPT" || !media.image.url) return;
-      var id = String(media.product_id);
-      var record = state.catalogueImageBySku[id] || { id: id, name: media.product_name || id, name_hi: media.name_hi || media.product_name || id, sources: [] };
-      record.sources = Array.isArray(record.sources) ? record.sources.slice() : [];
-      record.sources.unshift({ kind: "GENERATED_CONCEPT", src: media.image.url, source_sku: id });
-      record.image_type = "NEON_GENERATED_CONCEPT";
-      record.name_hi = media.name_hi || record.name_hi;
-      state.catalogueImageBySku[id] = record;
-    });
     setMpAdministrativeMaster(state.mpMaster);
     state.legacyImageBySku = Object.fromEntries(state.legacyImages.filter(function (x) { return x.catalogue_match; }).map(function (x) { return [x.sku, x]; }));
     state.catalogueSource = "STATIC_GITHUB";
