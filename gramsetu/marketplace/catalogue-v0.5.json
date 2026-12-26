@@ -51,8 +51,8 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 876,
-    "description_research_pending_count": 318,
+    "source_backed_description_count": 877,
+    "description_research_pending_count": 317,
     "description_needs_review_count": 2,
     "description_evidence_url_count": 333,
     "description_joined_from_neon_queue": 1196
@@ -12425,8 +12425,16 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "प्रोबायोटिक दही",
-      "description_hi": "“प्रोबायोटिक दही” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "यह प्रोबायोटिक दही नाम से दर्ज उत्पाद-संदर्भ है। FSSAI के डेयरी मानक में दही किण्वित दूध उत्पादों में आता है। डेयरी में प्रोबायोटिक के इस्तेमाल के लिए अलग प्रावधान हैं। इस प्रविष्टि के लिए कल्चर, उसकी मात्रा या स्वास्थ्य लाभ की पुष्टि उपलब्ध नहीं है। वास्तविक उत्पाद पर निर्माता, सामग्री और ठंडे भंडारण के निर्देश देखें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The 1 September 2023 FSSAI compendium, section 2.1.13, covers dahi in the fermented milk family. Its general dairy standards refer probiotic use to separate provisions. This is category evidence only and verifies no SKU or health benefit.",
+          "source_title": "FSSAI dairy standards compendium, 2023 edition",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE"
+        }
+      ]
     },
     {
       "id": "KBR-01-008",
@@ -40039,9 +40047,19 @@
         "source_reconciliation_pending": true,
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
-      "name_hi": "जनजातीय भित्ति कला हस्तनिर्मित दीवार पैनल",
-      "description_hi": "“जनजातीय भित्ति कला हस्तनिर्मित दीवार पैनल” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "NEEDS_REVIEW"
+      "name_hi": "भित्ति-कला शैली का दीवार पैनल",
+      "description_hi": "यह दीवार पर लगाने वाले कला-पैनल की संदर्भ प्रविष्टि है। कलाकार, समुदाय, शैली, सामग्री, माप और निर्माण स्थान की पुष्टि अभी बाकी है।",
+      "description_status": "NEEDS_REVIEW",
+      "description_evidence": [
+        {
+          "url": "",
+          "claims": [
+            "No independently verified artist, community, named style, substrate or seller is attached to this generic mural-panel record; maker confirmation required"
+          ],
+          "accessed": "2026-12-16",
+          "publisher": "GramSetu catalogue record"
+        }
+      ]
     },
     {
       "id": "CRAFT-0006",
@@ -40074,9 +40092,19 @@
         "source_reconciliation_pending": true,
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
-      "name_hi": "कस्टम नाम / घर / संस्था कोम्मिस्सिओनेद लोक चित्रकला",
-      "description_hi": "“कस्टम नाम / घर / संस्था कोम्मिस्सिओनेद लोक चित्रकला” यह हस्तशिल्प या कारीगरी उत्पाद है। सामग्री, निर्माण या नक्काशी की विधि, आयाम, रंग, सतह की बनावट, उपयोग और देखभाल की जानकारी वास्तविक उत्पाद के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "NEEDS_REVIEW"
+      "name_hi": "माँग पर बनवाई जाने वाली लोक चित्रकला",
+      "description_hi": "यह माँग पर चित्र बनवाने की संदर्भ प्रविष्टि है। काम शुरू करने से पहले कलाकार से विषय, सामग्री, माप, समय और दाम तय करें। तैयार माल या किसी खास कलाकार या परंपरा की पुष्टि अभी बाकी है।",
+      "description_status": "NEEDS_REVIEW",
+      "description_evidence": [
+        {
+          "url": "",
+          "claims": [
+            "Commissioned artwork is a made-to-order catalogue family; artist, style, medium, scope, delivery time and quote are not yet verified"
+          ],
+          "accessed": "2026-12-16",
+          "publisher": "GramSetu catalogue record"
+        }
+      ]
     },
     {
       "id": "CRAFT-0007",

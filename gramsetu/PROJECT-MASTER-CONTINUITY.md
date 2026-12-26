@@ -3262,3 +3262,7 @@ The offer form associates invalid PIN and search instructions with the relevant 
 ### City partner application refresh and Hindi count announcement
 
 The read-only partner application chooser keeps focus on “स्थिति फिर जाँचें” during a read, rejects another activation while the read is active, and announces separate distributor and delivery application counts from the validated current-account result. The individual cards retain each application's terms status. The synthetic browser test checks the result after a keyboard refresh and page reload, the existing scope and route denials, and absence of submission. Hosted and physical Hindi assistive-technology acceptance remain pending.
+
+### City catalogue description evidence reconciliation
+
+Catalogue and media manifest now agree on the Hindi wording for `CRAFT-0005` and `CRAFT-0006`. Both retain review status and require maker evidence before any named tradition or commercial claim. `KBR-01-007` now links the retained FSSAI dairy compendium for the category context, with no verified formulation, culture quantity or health claim. This updates three descriptions and no image or rights record. See the separate offer-readiness checkpoint for the 17-product shortlist and outstanding exact-pack, seller, stock, pickup and commercial rights evidence.

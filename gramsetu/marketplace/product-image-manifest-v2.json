@@ -295,11 +295,11 @@
     {
       "product_id": "CRAFT-0005",
       "product_name": "जनजातीय भित्ति कला - handmade wall panel",
-      "name_hi": "जनजातीय भित्ति-कला हस्तनिर्मित दीवार पैनल",
+      "name_hi": "भित्ति-कला शैली का दीवार पैनल",
       "category": "लोक एवं जनजातीय चित्रकला",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "यह catalogue record हस्तनिर्मित जनजातीय भित्ति-कला पैनल के लिए है, लेकिन उपलब्ध record किसी एक विशिष्ट कला-परंपरा, समुदाय या कलाकार का नाम प्रमाणित नहीं करता। इसलिए इसे अभी सामान्य wall-art product family के रूप में दिखाया गया है। वास्तविक कलाकार/समूह, कला-शैली, आधार-सामग्री, रंग, माप, फिनिश, निर्माण-स्थान और उपलब्धता विक्रेता से दर्ज कराना आवश्यक है; बिना पुष्टि इसे गोंड या पिथोरा कलाकृति नहीं कहा जाएगा।",
+      "description_hi": "यह दीवार पर लगाने वाले कला-पैनल की संदर्भ प्रविष्टि है। कलाकार, समुदाय, शैली, सामग्री, माप और निर्माण स्थान की पुष्टि अभी बाकी है।",
       "description_status": "NEEDS_REVIEW",
       "description_evidence": [
         {
@@ -343,11 +343,11 @@
     {
       "product_id": "CRAFT-0006",
       "product_name": "कस्टम नाम / घर / संस्था commissioned folk painting",
-      "name_hi": "कस्टम ऑर्डर लोक चित्रकला",
+      "name_hi": "माँग पर बनवाई जाने वाली लोक चित्रकला",
       "category": "लोक एवं जनजातीय चित्रकला",
       "category_group": "crafts",
       "division": null,
-      "description_hi": "यह कस्टम-ऑर्डर लोक चित्रकला सेवा/उत्पाद परिवार है। खरीदार और कलाकार को काम शुरू होने से पहले कला-शैली, विषय, आकार, आधार-सामग्री, माध्यम, रंग-पैलेट, समय-सीमा, संशोधन और मूल्य पर सहमति करनी होगी। किसी खास जनजातीय समुदाय, कलाकार, पारंपरिक शैली या मौलिकता का दावा तभी जोड़ा जाए जब संबंधित कलाकार स्वयं विवरण की पुष्टि करे। अभी यह catalogue discovery entry है, उपलब्ध तैयार stock का प्रमाण नहीं।",
+      "description_hi": "यह माँग पर चित्र बनवाने की संदर्भ प्रविष्टि है। काम शुरू करने से पहले कलाकार से विषय, सामग्री, माप, समय और दाम तय करें। तैयार माल या किसी खास कलाकार या परंपरा की पुष्टि अभी बाकी है।",
       "description_status": "NEEDS_REVIEW",
       "description_evidence": [
         {
@@ -8339,9 +8339,16 @@
       "category": "दूध एवं डेयरी",
       "category_group": "dairy",
       "division": null,
-      "description_hi": "“प्रोबायोटिक दही” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "यह प्रोबायोटिक दही नाम से दर्ज उत्पाद-संदर्भ है। FSSAI के डेयरी मानक में दही किण्वित दूध उत्पादों में आता है। डेयरी में प्रोबायोटिक के इस्तेमाल के लिए अलग प्रावधान हैं। इस प्रविष्टि के लिए कल्चर, उसकी मात्रा या स्वास्थ्य लाभ की पुष्टि उपलब्ध नहीं है। वास्तविक उत्पाद पर निर्माता, सामग्री और ठंडे भंडारण के निर्देश देखें।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The 1 September 2023 FSSAI compendium, section 2.1.13, covers dahi in the fermented milk family. Its general dairy standards refer probiotic use to separate provisions. This is category evidence only and verifies no SKU or health benefit.",
+          "source_title": "FSSAI dairy standards compendium, 2023 edition",
+          "source_url": "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
