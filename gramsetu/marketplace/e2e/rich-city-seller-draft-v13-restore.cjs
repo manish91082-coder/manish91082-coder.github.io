@@ -43,7 +43,7 @@ async function run(browser,width,direct=false){
   const requested=p.waitForRequest(match),returned=p.waitForResponse(response=>match(response.request()));
   try{
    await query.fill('पुराना');
-   await search.click();
+   await query.press('Enter');
    await requested;
    await query.fill('खाली');
   }finally{release();}
@@ -67,7 +67,19 @@ async function run(browser,width,direct=false){
  }
  async function fill(){const f=panel.locator('form');for(const [n,v] of Object.entries({site:LOC,source:SITE,family:F,activity:'MADE'}))await f.locator('[name='+n+']').selectOption(v);for(const [n,v] of Object.entries({name:'QA authored craft',variant:'blue',materials:'QA cotton',quantity:'1',price:'25.00'}))await f.locator('[name='+n+']').fill(v);await f.locator('[name=confirm]').check();}
  await go('/workspace/seller/add-product');await p.getByText('अपने खाते की स्थिति सर्वर से जाँची गई।').waitFor();assert.equal(await submit().count(),0);gate=true;missing=true;await p.reload();await p.getByText('अपने खाते की स्थिति सर्वर से जाँची गई।').waitFor();assert.equal(await submit().count(),0);missing=false;await p.reload();await submit().waitFor();await checkFamilySearch();await fill();staleSource=true;await submit().click();await p.getByText('काम की पुष्टि नहीं मिली। पहले स्थिति फिर जाँचें; अपने आप दोबारा नहीं भेजा जाएगा।').waitFor();assert.equal(mutations.length,0);staleSource=false;
- await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();await submit().waitFor();await fill();lost=!direct&&width===1440;invalidResult=!direct&&width===390;await submit().click();if(!direct){await p.getByText('काम की पुष्टि नहीं मिली। पहले स्थिति फिर जाँचें; अपने आप दोबारा नहीं भेजा जाएगा।').waitFor();assert.equal(mutations.length,1);lost=invalidResult=false;await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();}await p.getByRole('heading',{name:'QA authored craft · blue'}).waitFor();await p.getByText('उत्पादक की पुष्टि बाकी।').waitFor();assert.equal(mutations.length,1);assert.equal(await panel.getByRole('button',{name:'स्वतंत्र समीक्षा दर्ज करें'}).count(),0);assert.equal(await panel.getByRole('button',{name:'संचालन सूची मंज़ूर करें'}).count(),0);
+ await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();await submit().waitFor();await fill();
+ const form=panel.locator('form'),familyQuery=form.locator('[name=family_search]');
+ const from=calls.length;
+ await familyQuery.press('Enter');
+ await form.getByRole('status').filter({hasText:'मिले परिवारों में से एक चुनें।'}).waitFor();
+ assert.deepEqual(calls.slice(from).map(([route])=>route.split('/').at(-1)),[ops[2]]);
+ assert.equal(mutations.length,0);
+ assert.equal(await form.locator('[name=name]').inputValue(),'QA authored craft');
+ assert.equal(await form.locator('[name=confirm]').isChecked(),true);
+ assert.equal(await familyQuery.evaluate(input=>input===document.activeElement),true);
+ await form.locator('[name=family]').selectOption(F);
+ console.log('PASS Enter in product-family search only reads families even when the confirmed seller draft is valid',width);
+ lost=!direct&&width===1440;invalidResult=!direct&&width===390;await submit().click();if(!direct){await p.getByText('काम की पुष्टि नहीं मिली। पहले स्थिति फिर जाँचें; अपने आप दोबारा नहीं भेजा जाएगा।').waitFor();assert.equal(mutations.length,1);lost=invalidResult=false;await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();}await p.getByRole('heading',{name:'QA authored craft · blue'}).waitFor();await p.getByText('उत्पादक की पुष्टि बाकी।').waitFor();assert.equal(mutations.length,1);assert.equal(await panel.getByRole('button',{name:'स्वतंत्र समीक्षा दर्ज करें'}).count(),0);assert.equal(await panel.getByRole('button',{name:'संचालन सूची मंज़ूर करें'}).count(),0);
  revoked=true;await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();await p.getByText('अधिकृत सूची उपलब्ध नहीं। कोई काम नहीं भेजा गया।').waitFor();assert.equal(await submit().count(),0);revoked=false;
  await swap(P,'/workspace/producer/profile');await p.getByRole('heading',{name:'मेरा उत्पादक परिचय · निजी भूमिका स्थिति'}).waitFor();await p.getByRole('heading',{name:'आवेदन और स्वतंत्र पुष्टि'}).waitFor();assert.equal(await panel.locator('form,input').count(),0);await go('/workspace/seller/add-product');await p.getByText('अधिकृत सूची उपलब्ध नहीं। कोई काम नहीं भेजा गया।').waitFor();assert.equal(await submit().count(),0);
  await swap(O,'/workspace/ops/partners');await p.getByRole('heading',{name:'फ़्रेंचाइज़ · QA assigned franchise'}).waitFor();assert.equal(await panel.getByText('QA excluded seller',{exact:false}).count(),0);assert.equal(await panel.getByText('QA verifier only',{exact:false}).count(),0);assert.equal(await panel.locator('form,input').count(),0);

@@ -143,6 +143,11 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
      renderFamilies([]);
      searchStatus.textContent="नई खोज के लिए परिवार खोजें दबाएँ।";
     });
+    queryInput.addEventListener("keydown",event=>{
+     if(event.key!=="Enter"||event.isComposing||event.keyCode===229)return;
+     event.preventDefault();
+     searchButton.click();
+    });
     searchButton.addEventListener("click",async()=>{
      if(searchPending||busy)return;
      const query=queryInput.value.trim(),search=++searchVersion;
