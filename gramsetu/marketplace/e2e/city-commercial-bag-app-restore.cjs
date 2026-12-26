@@ -24,7 +24,16 @@ async function run(b,width){const page=await b.newPage({viewport:{width,height:9
  if(f==='neon-browser-sdk-0.10.3.mjs')return r.fulfill({contentType:'text/javascript',body:'export function createClient(){return {rpc:async()=>({data:[],error:null})}}'});
  if(!/^[A-Za-z0-9_.-]+$/.test(f))return r.abort();const file=[path.join(root,f),path.join(fallback,f)].find(existsSync);return file?r.fulfill({contentType:mime(f),body:readFileSync(file)}):r.fulfill({status:404});});
  const search=async()=>{await page.getByLabel('अपना पिन कोड').fill('456001');await page.getByRole('button',{name:'सामान खोजें'}).click();await page.locator('[data-offer]').first().waitFor();};
- await page.goto(base);await search();assert.equal(await page.locator('[data-offer] img').count(),1);assert.equal(await page.locator('[data-offer] img').getAttribute('src'),'/api/gramsetu/media/'+asset);assert.equal(await page.getByText('सत्यापित चित्र अभी उपलब्ध नहीं है।',{exact:true}).count(),1);
+ await page.goto(base);await search();
+ const withPhoto=page.locator('[data-offer="'+S1+'"]');
+ const withoutPhoto=page.locator('[data-offer="'+S2+'"]');
+ const unavailable='इस उत्पाद की सत्यापित तस्वीर अभी उपलब्ध नहीं है।';
+ const photo=withPhoto.getByRole('img',{name:'QA woven',exact:true});
+ await photo.waitFor();
+ assert.equal(await photo.getAttribute('src'),'/api/gramsetu/media/'+asset);
+ assert.equal(await withPhoto.getByText(unavailable,{exact:true}).count(),0);
+ await withoutPhoto.getByText(unavailable,{exact:true}).waitFor();
+ assert.equal(await withoutPhoto.locator('img').count(),0);
  await page.locator('[data-offer="'+S1+'"]').getByRole('button',{name:'थैले में जोड़ें'}).click();await page.locator('[data-commercial-bag-entry]').first().waitFor();assert.equal(await page.locator('[data-commercial-bag-entry]').count(),1);
  await page.goto(base+'#/commercial-city');await search();await page.locator('[data-offer="'+S2+'"]').getByRole('button',{name:'थैले में जोड़ें'}).click();await page.waitForFunction(()=>document.querySelectorAll('[data-commercial-bag-entry]').length===2);
  assert.equal(await page.getByRole('link',{name:'मेरा थैला (2)',exact:true}).count(),1);assert.equal(await page.locator('a[href="#/workspace/customer/cart"]').filter({hasText:'मेरा थैला (2)'}).count(),2);
