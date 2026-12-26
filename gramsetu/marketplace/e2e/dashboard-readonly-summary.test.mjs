@@ -16,3 +16,42 @@ test('producer supply uses fresh per-draft permission and no raw order or privat
 test('stale role/session and missing permissions fail closed',async()=>{const x=setup({revoked:true});assert.equal((await x.summary('/workspace/producer/overview')).status,'CAPABILITY_REVIEW_REQUIRED');assert.ok(!x.calls.includes('list_my_city_commercial_catalogue_work'));assert.equal((await setup({swap:true}).summary('/workspace/producer/orders')).status,'SESSION_CHANGED');assert.deepEqual((await setup({staleAfter:true}).summary('/workspace/producer/overview')).panels,{});});
 test('seller/counter only exact scoped output; missing route not represented as zero',async()=>{const x=setup({role:'SELLER'});let v=await x.summary('/workspace/seller/overview');assert.equal(v.panels.stock.rows[0].available,2);assert.ok(!JSON.stringify(v).includes('never'));v=await setup({role:'SELLER',foreign:true}).summary('/workspace/seller/overview');assert.equal(v.panels.stock.status,'REVIEW_REQUIRED');v=await setup({role:'FRANCHISE',missing:['list_my_city_commercial_stock_dashboard']}).summary('/workspace/franchise/overview');assert.equal(v.panels.stock.status,'REVIEW_REQUIRED');v=await setup({role:'FRANCHISE'}).summary('/workspace/franchise/territories');assert.equal(v.panels.coverage.status,'EXACT_SERVICE_AREA_PROJECTION_NOT_ADMITTED');});
 test('partner own current reviewed coverage is not delivery activation',async()=>{const v=await setup({role:'DELIVERY'}).summary('/workspace/partner/coverage');assert.equal(v.panels.coverage.rows.length,1);assert.equal(v.panels.coverage.rows[0].homeDeliveryActive,false);assert.equal((await setup({revoked:true}).summary('/workspace/partner/overview')).panels.coverage.rows.length,0);});
+
+test('seller expiry panel uses the admitted read and drops stale session and role results',async()=>{
+ const name='list_my_city_seller_compliance_expiries';
+ const row={sku_code:'QA-1',product_name:'कपड़ा',seller_name:'परीक्षण विक्रेता',compliance_type:'QA_ART_REVIEW',valid_until:'2026-12-31',private_secret:'never'};
+ const run=async({admitted=true,mode='current',role='SELLER'}={})=>{
+  let current=actor,checks=0,reads=0;
+  const read=createDashboardSummary({
+   getCurrent:()=>({actor:current,sessionEpoch:'1'}),
+   enabledRoute:method=>method!==name||admitted,
+   rpc:async(method,args)=>{
+    if(method==='read_my_city_commercial_actor_activations')return [{role,activation_id:actor,capability_current:++checks===1||mode!=='revoked'}];
+    if(method==='read_my_city_commercial_enrollments')return [];
+    if(method!==name)throw Error('unavailable');
+    assert.deepEqual(args,{p_limit:20});
+    reads++;
+    if(mode==='switch')current=other;
+    if(mode==='error')throw Error('read failed');
+    return [mode==='bad-date'?{...row,valid_until:'2026-02-31'}:row];
+   },
+  });
+  const result=await read('/workspace/'+(role==='SELLER'?'seller':'franchise')+'/overview');
+  return {result,reads};
+ };
+ const current=await run();
+ assert.equal(current.reads,1);
+ assert.deepEqual(current.result.panels.compliance.rows,[{productName:'कपड़ा',sellerName:'परीक्षण विक्रेता',skuCode:'QA-1',documentType:'QA_ART_REVIEW',validUntil:'2026-12-31'}]);
+ for(const args of [{admitted:false},{role:'FRANCHISE'}]){
+  const {reads,result}=await run(args);
+  assert.equal(reads,0);
+  assert.equal(result.panels.compliance,undefined);
+ }
+ for(const mode of ['bad-date','error'])assert.deepEqual((await run({mode})).result.panels.compliance,{status:'REVIEW_REQUIRED',rows:[]});
+ const switched=(await run({mode:'switch'})).result;
+ assert.equal(switched.status,'SESSION_CHANGED');
+ assert.deepEqual(switched.panels,{});
+ const revoked=(await run({mode:'revoked'})).result;
+ assert.equal(revoked.status,'CAPABILITY_REVIEW_REQUIRED');
+ assert.deepEqual(revoked.panels,{});
+});

@@ -431,7 +431,7 @@
     },
     "gramsetu/marketplace/dashboard-readonly-summary.mjs": {
       "mode": "100644",
-      "sha256": "d3364d17ccc3b9f0ff33b0220122cfe38072a6a1adfae32bd57b277bb2ed48a3"
+      "sha256": "f862ec9ec0fa1aba2e22e71d2fdb4c39f01d6c4565dbdebc33728e8661a7f7e1"
     },
     "gramsetu/marketplace/db/checks/0144_commercial_payment_bridge_contract.sql": {
       "mode": "100644",
@@ -1551,7 +1551,7 @@
     },
     "gramsetu/marketplace/e2e/dashboard-readonly-summary.test.mjs": {
       "mode": "100644",
-      "sha256": "0f1c56251ac57984e8f174cb0e2553682d4bb7192d7071dcffab7d2b4690a33a"
+      "sha256": "328ec33a2894408f0c39094d697cd706ecb239cf25bbe69ba9e352a0b3b8f026"
     },
     "gramsetu/marketplace/e2e/fixtures/synthetic-hindi-producer.png": {
       "mode": "100644",
@@ -2095,7 +2095,7 @@
     },
     "gramsetu/marketplace/ops-route-arg-shapes-0227.mjs": {
       "mode": "100644",
-      "sha256": "b3ef191a2f4f6d533a8553c8f36a4392d828bf2508d420bc08fc08c693de64bc"
+      "sha256": "ee295334d9fd6036f1580146c2adab50ecd99d3ef848a3a438d719d7b13ce6df"
     },
     "gramsetu/marketplace/p0-box-suggestions.js": {
       "mode": "100644",
@@ -4471,7 +4471,7 @@
     },
     "gramsetu/marketplace/rich-role-summary.mjs": {
       "mode": "100644",
-      "sha256": "1bad7fb9ab89df13e042b2c43098cf914c7559476f7eb3b63945507efe51dff9"
+      "sha256": "60adc33aaacb76a29d70df7e75d6a8d5122a2dea6683e6dd118a212de48ca672"
     },
     "gramsetu/marketplace/rich-saved-addresses.mjs": {
       "mode": "100644",

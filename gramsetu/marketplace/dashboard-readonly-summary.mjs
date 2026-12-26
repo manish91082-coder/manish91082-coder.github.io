@@ -50,7 +50,7 @@ export function createDashboardSummary({rpc,getCurrent,enabledRoute}={}){
   if(!session)return {role,view,status:'SIGNIN_REQUIRED',panels:{}};
   const fresh=()=>{if(key(getCurrent())!==session)throw Error('STALE_SESSION');};
   const call=async (name,args)=>{fresh();if(enabledRoute(name)!==true)throw Error('ROUTE_CLOSED');const v=await rpc(name,args,initial);fresh();return v;};
-  const scoped=async fn=>{try{return await fn();}catch(e){if(e.message==='STALE_SESSION')throw e;return unavailable();}};
+  const scoped=async fn=>{try{return await fn();}catch(e){fresh();if(e.message==='STALE_SESSION')throw e;return unavailable();}};
   try{
    const panels={};
    if(role==='DELIVERY'){
@@ -92,6 +92,21 @@ export function createDashboardSummary({rpc,getCurrent,enabledRoute}={}){
      const operation=role==='SELLER'?'ACCEPT':'HANDOVER',v=await call('list_my_city_commercial_operations_work',{p_operation:operation,p_limit:20});
      if(v?.actor_id!==initial.actor||v.mode!=='test'||v.operation!==operation)throw Error('ACTOR');
      return status(arr(v.rows,20).map(x=>({productName:display(x.product_name_snapshot),quantity:qty(x.quantity),orderStatus:display(x.order_status),verificationStatus:display(x.verification_status)})),20);
+    });
+   }
+   const expiryRoute='list_my_city_seller_compliance_expiries';
+   if(role==='SELLER'&&view==='overview'&&enabledRoute(expiryRoute)===true){
+    panels.compliance=await scoped(async()=>{
+     const rows=arr(await call(expiryRoute,{p_limit:20}),20).map(row=>{
+      const productName=display(row?.product_name),sellerName=display(row?.seller_name);
+      const skuCode=display(row?.sku_code),documentType=display(row?.compliance_type),validUntil=row?.valid_until;
+      if(!productName.trim()||!sellerName.trim()||!skuCode.trim()||!documentType.trim()||typeof validUntil!=='string'||
+       !/^\d{4}-\d{2}-\d{2}$/.test(validUntil))throw Error('EXPIRY_SHAPE');
+      const date=new Date(validUntil+'T00:00:00Z');
+      if(!Number.isFinite(date.valueOf())||date.toISOString().slice(0,10)!==validUntil)throw Error('EXPIRY_SHAPE');
+      return {productName,sellerName,skuCode,documentType,validUntil};
+     });
+     return status(rows,20);
     });
    }
    // Fresh actor+role recheck after any read, including multi-call queue.
