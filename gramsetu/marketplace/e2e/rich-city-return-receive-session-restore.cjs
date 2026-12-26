@@ -1,0 +1,124 @@
+// Current return component with intercepted synthetic counter and buyer RPCs.
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { chromium } = require('playwright');
+
+const origin = 'https://return-session.invalid';
+const id = n => `0000000${n}-1111-4111-8111-111111111111`;
+const counter = id(1), other = id(2), buyer = id(3), order = id(4), returned = id(5);
+const reviewMessage = 'गिनती, हालत या प्रमाण बदला है। सामान अलग रखें और फिर पुष्टि करें।';
+
+async function run(browser, width) {
+  const context = await browser.newContext({ viewport: { width, height: 850 }, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const writes = [];
+  const errors = [];
+  const holdAck = Promise.withResolvers();
+  const entered = Promise.withResolvers();
+  let received = false;
+  page.on('pageerror', error => errors.push(error.message));
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    assert.equal(url.origin, origin);
+    if (url.pathname === '/') return route.fulfill({ contentType: 'text/html', body: '<main></main>' });
+    assert.equal(url.pathname, '/city-commercial-aftercare.js');
+    return route.fulfill({ contentType: 'text/javascript', path: path.resolve(__dirname, '../city-commercial-aftercare.js') });
+  });
+  await page.exposeFunction('returnRpc', async (method, args, actor) => {
+    const info = { order_id: order, order_number: 'QA-RETURN-ORDER', product_name_snapshot: 'QA return pack', location_name: 'QA counter' };
+    if (method === 'list_my_city_commercial_return_work') {
+      assert.equal(args.p_limit, 20);
+      let rows = [];
+      if (args.p_operation === 'RECEIVE' && actor === counter && !received) {
+        rows = [{ ...info, return_id: returned, status: 'APPROVED', reason_code: 'WRONG_ITEM', requested_quantity: 1 }];
+      }
+      if (args.p_operation === 'BUYER' && actor === buyer && received) {
+        const date = shift => new Date(Date.now() + shift * 86400000).toISOString();
+        rows = [{
+          ...info, delivered_quantity: 1, remaining_quantity: 0, delivered_at: date(-1),
+          general_until: date(1), wrong_damaged_until: date(3), can_request_general: false, can_request_wrong_damaged: false,
+          returns: [{ return_id: returned, status: 'RECEIVED', reason_code: 'WRONG_ITEM', requested_quantity: 1,
+            approved_quantity: 1, received_quantity: 1, refund_state: 'SEPARATE_FINANCE_REVIEW_REQUIRED' }]
+        }];
+      }
+      return { operation: args.p_operation, mode: 'test', actor_id: actor, rows };
+    }
+    assert.equal(method, 'receive_city_commercial_return');
+    assert.equal(actor, counter);
+    assert.equal(args.p_order_id, order);
+    assert.equal(args.p_return_id, returned);
+    assert.equal(args.p_quantity, 1);
+    assert.equal(args.p_condition, 'WRONG_ITEM');
+    assert.equal(args.p_confirmed, true);
+    assert.equal(received, false);
+    writes.push(args);
+    received = true;
+    entered.resolve();
+    await holdAck.promise;
+    return returned;
+  });
+
+  await page.goto(origin);
+  const open = (actor, role, tab) => page.evaluate(async ({ actor, role, tab }) => {
+    window.actor = actor;
+    window.returnView?.dispose();
+    const { mountCityCommercialAftercare } = await import('/city-commercial-aftercare.js');
+    window.returnView = mountCityCommercialAftercare(document.querySelector('main'), role, tab, {
+      enabled: true, mode: 'test', richAftercareUi: true, reviewedTestStaffEvidence: true,
+      getSession: async () => ({ user: { id: window.actor } }),
+      callRpc: (name, args) => window.returnRpc(name, args, window.actor)
+    });
+  }, { actor, role, tab });
+
+  await open(counter, 'franchise', 'operations');
+  const form = page.locator('form');
+  const check = form.getByRole('checkbox');
+  const condition = form.getByRole('combobox');
+  const send = form.getByRole('button', { name: 'वापस मिला सामान अलग दर्ज करें' });
+  const refresh = page.getByRole('button', { name: 'वापसी के रिकॉर्ड फिर देखें' });
+  await form.getByRole('spinbutton').fill('1');
+  await condition.selectOption('INTACT');
+  await check.check();
+  await condition.evaluate(el => { el.value = 'WRONG_ITEM'; });
+  await send.click();
+  await form.getByText(reviewMessage, { exact: true }).waitFor();
+  assert.equal(writes.length, 0);
+  assert.equal(await check.isChecked(), false);
+
+  await check.check();
+  await send.click();
+  await entered.promise;
+  await page.evaluate(actor => {
+    window.actor = actor;
+    window.dispatchEvent(new Event('gramsetu:staging-session-changed'));
+  }, other);
+  await page.getByText(/खाता या सत्र बदल गया/).waitFor();
+  assert.equal(await page.locator('article').count(), 0);
+  holdAck.resolve();
+  await page.waitForFunction(() => !document.querySelector('[data-aftercare-refresh]').disabled);
+  assert.equal(await page.getByText(/काम सर्वर पर दर्ज हुआ/).count(), 0);
+  await refresh.click();
+  await page.getByText('अभी आपके लिए कोई अधिकृत वापसी का काम नहीं।').waitFor();
+
+  await open(counter, 'franchise', 'operations');
+  await page.getByText('अभी आपके लिए कोई अधिकृत वापसी का काम नहीं।').waitFor();
+  assert.equal(await page.locator('form').count(), 0);
+  await open(buyer, 'customer', 'orders');
+  await page.getByText('सामान अलग रखा गया; बिक्री के लिए नहीं').waitFor();
+  await page.getByText('धनवापसी की अलग जाँच होगी').waitFor();
+  assert.equal(await page.locator('form').count(), 0);
+  assert.equal(writes.length, 1);
+  assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
+  assert.deepEqual(errors, []);
+  await context.close();
+  console.log('PASS counter return changed condition requires consent, late response hidden on actor switch, one receive and buyer sees quarantine with Finance review pending', width);
+}
+
+(async () => {
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE });
+  try {
+    for (const width of [1440, 390]) await run(browser, width);
+  } finally {
+    await browser.close();
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });

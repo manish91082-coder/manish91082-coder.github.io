@@ -39,7 +39,7 @@
     },
     ".github/workflows/gramsetu-rich-shell-integration-qa.yml": {
       "mode": "100644",
-      "sha256": "bf9e0a4b3b636940e50718839f5f5a2070c5fba6d240af17671aaae4bfcb1efc"
+      "sha256": "a41e5fd9e338f7ac73f06fc7ec2ffa9f464c67130e73d52edb8fee749e2e7126"
     },
     "gramsetu/marketplace/BACKEND-PARALLEL-IMPLEMENTATION-PLAN-v1.0.md": {
       "mode": "100644",
@@ -199,7 +199,7 @@
     },
     "gramsetu/marketplace/city-commercial-aftercare.js": {
       "mode": "100644",
-      "sha256": "344798c3625e393abdfef97e9899385d9abac94751cbaab37ee144748c3f741a"
+      "sha256": "c1a3e71edafa726f13e4255f5fcf9e702da1869ab0692c688fbf4731db4e7ba0"
     },
     "gramsetu/marketplace/city-commercial-app.js": {
       "mode": "100644",
@@ -1788,6 +1788,10 @@
     "gramsetu/marketplace/e2e/rich-city-refund-v7-restore.cjs": {
       "mode": "100644",
       "sha256": "2ecfe40d35f1049568db815ba10c8ce5d4d5d681d4a544f30645b9e3441ba9d7"
+    },
+    "gramsetu/marketplace/e2e/rich-city-return-receive-session-restore.cjs": {
+      "mode": "100644",
+      "sha256": "243db8f3cd4952c12f0d56e1f8b14ee637abf54a0d0ebe71d30a5a349c7a54de"
     },
     "gramsetu/marketplace/e2e/rich-city-saved-address-v15-restore.cjs": {
       "mode": "100644",
