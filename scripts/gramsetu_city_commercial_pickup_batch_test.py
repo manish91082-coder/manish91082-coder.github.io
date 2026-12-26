@@ -1,7 +1,11 @@
 """Real-capable default-off integrated SQL, rollback-only disposable fixture; no actual provider calls."""
 from hashlib import sha256
 from uuid import UUID, uuid4
+import json
+import os
+from pathlib import Path
 import secrets
+import subprocess
 import psycopg
 from psycopg.types.json import Jsonb
 from gramsetu_city_commercial_fixture import city_commercial_fixture
@@ -295,6 +299,12 @@ def exercise_city_commercial_pickup_batch(db, *, mixed_food=False):
         claim="SELECT marketplace.commercial_gateway_claim_intent(%s,%s,%s,%s)"
         account_f=val("SELECT provider_account_id FROM marketplace.commercial_merchant_accounts WHERE id=%s",(merchant_f,))
         deny(claim,(buyer,waiting,account_f,"test"),"55000")
+        orders_read="SELECT marketplace.list_my_city_commercial_orders(20)"
+        verify_dashboard=os.environ.get("GRAMSETU_TEST_BATCH_DASHBOARD")=="1"
+        if verify_dashboard:
+            actor(buyer)
+            before_delivery=val(orders_read)
+            trusted()
         from gramsetu_city_commercial_settlement_test import settle_fixture_paid_delivery
         settle_fixture_paid_delivery(db,dict(order=ready,buyer=buyer,seller=f["seller_user"],counter=f["counter_user"],
             member=f["seller_member"],counter_member=f["counter_member"],approval=site_approval,
@@ -310,7 +320,14 @@ def exercise_city_commercial_pickup_batch(db, *, mixed_food=False):
             WHERE c.order_id IN (%s,%s)""",(ready,waiting)).fetchall()
         assert handovers==[(UUID(ready),)]
         actor(buyer)
-        dashboard={row["order_id"]:row["order_status"] for row in val("SELECT marketplace.list_my_city_commercial_orders(20)")}
+        after_delivery=val(orders_read)
+        dashboard={row["order_id"]:row["order_status"] for row in after_delivery}
         assert dashboard[ready]=="DELIVERED" and dashboard[waiting]=="ORDER_CREATED"
         trusted()
         print("PASS #97 approved order delivered with one simulated capture while pending seller order and its hold, lot, slot and payment remain independent")
+
+        if verify_dashboard:
+            browser_test=Path(__file__).resolve().parents[1]/"gramsetu/marketplace/e2e/city-commercial-sibling-orders-restore.cjs"
+            subprocess.run(["node",str(browser_test)],check=True,timeout=60,text=True,
+                input=json.dumps(dict(buyer=str(buyer),ready=ready,waiting=waiting,
+                    before=before_delivery,after=after_delivery)))

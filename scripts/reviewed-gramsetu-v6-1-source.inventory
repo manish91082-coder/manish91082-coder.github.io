@@ -1517,6 +1517,10 @@
       "mode": "100644",
       "sha256": "2d2dce9d5113f5953b31fa0e2b02ed984e3a2e9410a622bfc57df1f396a79dba"
     },
+    "gramsetu/marketplace/e2e/city-commercial-sibling-orders-restore.cjs": {
+      "mode": "100644",
+      "sha256": "6ab0b7b5393c5f6485cdb04181fbc25a623f99c4cab19a7a9f5b10e115899141"
+    },
     "gramsetu/marketplace/e2e/city-commercial-stock-dispatch-replay.test.cjs": {
       "mode": "100644",
       "sha256": "006ccd0d21f06326188655f41c1461566f5d2121fb98c3bc10baf49862520dc7"
