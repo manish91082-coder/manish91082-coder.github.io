@@ -1,5 +1,7 @@
 # City protected TEST runner और बाकी प्रमाण
 
+मौजूदा candidate और hosted E01–E15 की execution checklist [City protected acceptance run](CITY-PROTECTED-ACCEPTANCE-RUN.md) में है। नीचे पुराने और स्थानीय rehearsal के प्रमाण सुरक्षित हैं।
+
 Candidate **576c2e66084f9beeff7a79f32e85168787af1a9e** स्थानीय समीक्षा के लिए है। Draft PR #48 का HEAD **b0c666776ae1c6bd5ae48ca1f807bf5108b6a093** है। Vercel का पिछला deployment check build rate limit दिखाता है। इस समीक्षा में कोई hosted case pass घोषित नहीं है।
 
 ## कौन-सा runner कहाँ लागू है
