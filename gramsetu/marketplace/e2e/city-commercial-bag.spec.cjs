@@ -95,7 +95,7 @@ test("stale reviewed price keeps the bag and needs a fresh review and confirmati
 
  await page.evaluate(()=>{qa.quoteUnavailable=true;});
  await p.getByRole("button",{name:"सभी दाम और शर्तें जाँचें"}).click();
- await expect(p.getByRole("status")).toHaveText(/काम की स्थिति अभी स्पष्ट नहीं/);
+ await expect(p.getByRole("status")).toHaveText(/QA woven के ताज़ा दाम और समय की पुष्टि नहीं मिली/);
  await expect(pack).toHaveValue("2");
  await page.evaluate(()=>{qa.quoteUnavailable=false;});
  await p.getByRole("button",{name:"सभी दाम और शर्तें जाँचें"}).click();

@@ -8,7 +8,15 @@ const listeners=new Set();
 const offline=()=>typeof navigator!=="undefined"&&navigator.onLine===false;
 const amount=n=>Number.isSafeInteger(n)&&n>=0&&n<=999999999999;
 const money=n=>new Intl.NumberFormat("hi-IN",{style:"currency",currency:"INR"}).format(n/100);
-const date=v=>{const x=new Date(typeof v==="string"&&!/Z|[+-]\d\d:\d\d$/.test(v)?v+"Z":v);return Number.isFinite(x.valueOf())?new Intl.DateTimeFormat("hi-IN",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kolkata"}).format(x):"समय उपलब्ध नहीं";};
+// The slot list includes a timezone. The canonical quote emits offset-less UTC.
+function slotTime(value){
+ if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2})?$/i.test(value))return NaN;
+ return Date.parse(/(?:Z|[+-]\d{2}:\d{2})$/i.test(value)?value:value+"Z");
+}
+function samePickupWindow(a,b){
+ return slotTime(a.opens_at)===slotTime(b.opens_at)&&slotTime(a.closes_at)===slotTime(b.closes_at);
+}
+const date=v=>{const stamp=slotTime(v);return Number.isFinite(stamp)?new Intl.DateTimeFormat("hi-IN",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kolkata"}).format(stamp):"समय उपलब्ध नहीं";};
 function notify(){for(const fn of listeners)fn();if(typeof window!=="undefined")window.dispatchEvent(new Event("gramsetu:commercial-bag-changed"));}
 function clear(){epoch++;user=null;entries.clear();pending=null;lastReceipt=null;proofs.clear();notify();}
 export function configureCityCommercialBag(options={}){
@@ -45,6 +53,14 @@ function validQuote(q,e){
  &&ID.test(q.sku_id||"")&&ID.test(q.pickup_location_id||"")&&SHA.test(q.terms_sha256||"")&&Number.isInteger(q.revision)&&q.revision>0&&q.currency==="INR"
  &&["unit_price_minor","subtotal_minor","tax_minor","pickup_fee_minor","total_minor"].every(k=>amount(q[k]))
  &&q.total_minor>=100&&q.subtotal_minor===q.quantity*q.unit_price_minor&&q.total_minor===q.subtotal_minor+q.tax_minor+q.pickup_fee_minor;
+}
+function quoteMatchesPickup(q,entry){
+ const selected=entry.slots.find(slot=>slot.slot_id===entry.slot);
+ const centre=q.pickup_site_name;
+ const listedCentre=entry.offer.location_name;
+ return Boolean(selected&&samePickupWindow(selected,q)&&
+  typeof centre==="string"&&centre.trim()&&centre.length<=300&&!/[\u0000-\u001f\u007f]/.test(centre)&&
+  (typeof listedCentre!=="string"||!listedCentre.trim()||centre.trim()===listedCentre.trim()));
 }
 function sameQuote(a,b){
  return a&&Object.keys(a).length===Object.keys(b).length&&
@@ -139,6 +155,7 @@ export function mountCityCommercialBag(path,target){
    try{q=await rpc("read_my_city_commercial_pickup_quote",{p_scope:entry.offer.id,p_slot:entry.slot,p_quantity:entry.quantity});}catch{}
    if(!await stable(id,g,c)||!live())return;
    if(!validQuote(q,entry)){notice(`${productName} के ताज़ा दाम और समय की पुष्टि नहीं मिली। दाम और शर्तें फिर जाँचें।`);return;}
+   if(!quoteMatchesPickup(q,entry)){notice(`${productName} के लिए चुने हुए केंद्र और समय की पुष्टि नहीं मिली। केंद्र का समय और दाम फिर जाँचें।`);return;}
    let terms;
    try{terms=await c.loadApprovedOfferTerms({scopeId:entry.offer.id,revision:q.revision,sha256:q.terms_sha256});}catch{}
    const verified=typeof terms==="string"&&terms.trim()&&terms.length<=256000&&await digest(terms)===q.terms_sha256;
@@ -197,7 +214,7 @@ export function mountCityCommercialBag(path,target){
     if(!await stable(id,g,c)||!live()||entries.get(e.offer.id)!==e)return;
     const selected=e.slots.find(slot=>slot.slot_id===e.slot);
     const valid=Array.isArray(slots)&&slots.every(slot=>ID.test(slot?.slot_id||"")&&
-     typeof slot.opens_at==="string"&&typeof slot.closes_at==="string"&&Date.parse(slot.opens_at)<Date.parse(slot.closes_at))&&
+     slotTime(slot.opens_at)<slotTime(slot.closes_at))&&
      new Set(slots.map(slot=>slot.slot_id)).size===slots.length;
     if(!valid){
      e.slot="";e.slots=[];
@@ -206,7 +223,7 @@ export function mountCityCommercialBag(path,target){
     }
     e.slots=slots;
     const currentSlot=slots.find(slot=>slot.slot_id===e.slot);
-    const kept=selected&&currentSlot&&selected.opens_at===currentSlot.opens_at&&selected.closes_at===currentSlot.closes_at;
+    const kept=selected&&currentSlot&&samePickupWindow(selected,currentSlot);
     if(!kept)e.slot="";
     if(!slots.length)notice(`${product_name} के लिए अभी केंद्र का समय उपलब्ध नहीं है।`);
     else if(kept)notice(`${product_name} का चुना समय अभी उपलब्ध है।`);
