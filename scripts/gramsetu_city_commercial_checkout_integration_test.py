@@ -95,6 +95,8 @@ def exercise_city_commercial_checkout(db):
         exercise_city_commercial_collection_browse(db,scope)
         with db.transaction(force_rollback=True):
             exercise_same_pin_centres(db,f,seller,ss,sku,source_lot,supply,scope,slot,lot)
+        with db.transaction(force_rollback=True):
+            exercise_city_test_commercial_stock_interest(db,f,scope,lot,slot)
         policy=val("INSERT INTO marketplace.city_commercial_return_policies(offer_scope_id,terms_sha256,general_days,wrong_damaged_days,return_collection_fee_minor,pickup_fee_refund_rule,approval_evidence_sha256,verified_by,approved_by,verified_at,approved_at,valid_until) VALUES(%s,%s,3,7,0,'NONE',%s,%s,%s,clock_timestamp(),clock_timestamp(),clock_timestamp()+interval '1 day') RETURNING id",(scope,digest('terms'),digest('return policy'),verifier,ops))
         settlement_finance=uuid4()
         db.execute('INSERT INTO neon_auth."user"(id) VALUES(%s)',(settlement_finance,))
@@ -380,3 +382,74 @@ def exercise_same_pin_centres(db, fixture, seller, source_site, sku, source_lot,
     assert offers()==available
     assert quantities()==baseline
     print("PASS #30 shared PIN and SKU: two independent centres, distinct slots, scoped suspension and unchanged stock and orders")
+
+def exercise_city_test_commercial_stock_interest(db, fixture, scope, lot, slot):
+    """Stock interest uses canonical approvals and changes only the owner's consent."""
+    buyer, other, seller = (fixture[key] for key in ("buyer_user","other_user","seller_user"))
+    read = "SELECT marketplace.review_my_city_test_commercial_stock_interest(%s)"
+    mutate = "SELECT marketplace.review_my_city_test_commercial_stock_interest(%s,%s,%s,%s,%s)"
+    notice = "GRAMSETU-CITY-TEST-COMMERCIAL-STOCK-INTEREST-1.0"
+
+    def scoped(user, query, params):
+        with db.transaction():
+            db.execute("SELECT set_config('request.jwt.claim.sub',%s,true)", (str(user) if user else "",))
+            db.execute("SET LOCAL ROLE " + ("authenticated" if user else "anonymous"))
+            result = db.execute(query,params).fetchone()[0]
+            db.execute("RESET ROLE")
+            return result
+
+    def denied(state, user, query, params):
+        try:
+            scoped(user,query,params)
+        except psycopg.Error as error:
+            assert error.sqlstate==state, error.diag.message_primary
+        else:
+            raise AssertionError("Unexpected stock-interest access")
+
+    def stock_and_ledger():
+        return db.execute("""SELECT
+          (SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s),
+          (SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s),
+          (SELECT count(*) FROM marketplace.orders),
+          (SELECT count(*) FROM marketplace.stock_reservations),
+          (SELECT count(*) FROM marketplace.inventory_movements),
+          (SELECT count(*) FROM marketplace.payments)""",(lot,slot)).fetchone()
+
+    denied("42501",None,read,(scope,))
+    denied("42501",seller,read,(scope,))
+    denied("42501",buyer,read,(uuid4(),))
+    available = scoped(buyer,read,(scope,))
+    assert available=={"actor_id":str(buyer),"offer_scope_id":str(scope),"pincode":"456001",
+                       "notice_version":notice,"revision":None,"following":False,
+                       "available_for_sale":True,"can_follow":False}
+    denied("42501",buyer,mutate,(scope,True,notice,buyer,None))
+    db.execute("UPDATE marketplace.inventory_lots SET quantity_available=0 WHERE id=%s",(lot,))
+    baseline = stock_and_ledger()
+    sold_out = scoped(buyer,read,(scope,))
+    assert sold_out==dict(available,available_for_sale=False,can_follow=True)
+    denied("42501",buyer,mutate,(scope,True,notice,other,None))
+    denied("22023",buyer,mutate,(scope,True,"wrong-notice",buyer,None))
+    grant = scoped(buyer,mutate,(scope,True,notice,buyer,None))
+    revision = grant["revision"]
+    assert grant==dict(sold_out,following=True,revision=revision) and revision
+    assert scoped(buyer,mutate,(scope,True,notice,buyer,revision))==grant
+    assert scoped(other,read,(scope,))==dict(sold_out,actor_id=str(other))
+    denied("55000",other,mutate,(scope,False,notice,other,revision))
+    denied("42501",buyer,"SELECT count(*) FROM marketplace.city_test_commercial_stock_interest",())
+    assert stock_and_ledger()==baseline
+    with db.transaction(force_rollback=True):
+        db.execute("UPDATE marketplace.inventory_lots SET quantity_available=1 WHERE id=%s",(lot,))
+        assert scoped(buyer,read,(scope,))==dict(grant,available_for_sale=True,can_follow=False)
+        assert stock_and_ledger()==(1,*baseline[1:])
+    with db.transaction(force_rollback=True):
+        db.execute("UPDATE marketplace.city_commercial_offer_scopes SET sales_enabled=false WHERE id=%s",(scope,))
+        assert scoped(buyer,read,(scope,))==dict(grant,can_follow=False)
+        denied("42501",other,read,(scope,))
+        withdrawn = scoped(buyer,mutate,(scope,False,notice,buyer,revision))
+        assert not withdrawn["following"] and withdrawn["revision"]!=revision
+        denied("55000",buyer,mutate,(scope,False,notice,buyer,revision))
+        assert scoped(buyer,mutate,(scope,False,notice,buyer,withdrawn["revision"]))==withdrawn
+        denied("42501",buyer,mutate,(scope,True,notice,buyer,withdrawn["revision"]))
+        assert stock_and_ledger()==baseline
+    assert scoped(buyer,read,(scope,))==grant
+    print("PASS #72 private TEST consent: sold-out exact scope, isolated buyer, stock recovery, scoped withdrawal and no stock/order/payment write")
