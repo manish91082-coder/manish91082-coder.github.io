@@ -8,9 +8,9 @@ const buildConfig=async()=>{
  return {enabled:true,mode:'test',sourceSha,origin,authUrl:origin+'/api/gramsetu/auth',rpcMode:'same_origin_village_city_v3',routeManifestJson,routeManifestSha256:createHash('sha256').update(routeManifestJson).digest('hex')};
 };
 const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.webmanifest':'application/manifest+json'};
-async function run(browser,width,audience){
+async function run(browser,width,audience,{short=false}={}){
  const build=await buildConfig();if(audience==='invalid')build.routeManifestSha256='0'.repeat(64);
- const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'}),p=await ctx.newPage();let signed=false,heldSession=null;const errors=[],api=[],out=[];
+ const ctx=await browser.newContext({viewport:{width,height:short?420:900},reducedMotion:'reduce',serviceWorkers:'block'}),p=await ctx.newPage();let signed=false,heldSession=null;const errors=[],api=[],out=[];
  p.on('pageerror',e=>errors.push(e.message));
  await ctx.route('**/*',async route=>{
   const req=route.request(),u=new URL(req.url());if(u.origin!==origin){out.push(u.origin);return route.abort();}
@@ -37,6 +37,47 @@ async function run(browser,width,audience){
  await p.waitForFunction(()=>document.querySelectorAll('.division-card').length===3 && document.body.textContent.includes('921'));
  assert.equal(new URL(p.url()).search,'');assert.equal(await p.locator('.desktop-task-shortcuts a').count(),4);assert.equal(await p.locator('.mobile-bottom-nav a').count(),4);assert.equal(await p.locator('.hero-actions a').count()>=4,true);
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+ if(short){
+  const mobile=p.locator('.mobile-bottom-nav');
+  const paths=p.locator('[data-home-hero] .hero-actions a');
+  assert.equal(await paths.count(),4);
+  for(const links of [paths,mobile.locator('a')]){
+   assert.equal(new Set(await links.evaluateAll(nodes=>nodes.map(x=>x.hash))).size,4);
+  }
+  assert.equal(await mobile.evaluate(el=>getComputedStyle(el).position),'fixed');
+  await p.goto(base+'#/commercial-city');
+  await p.getByLabel('अपना पिन कोड').fill('456001');
+  await p.getByRole('button',{name:'सामान खोजें'}).click();
+  const listen=p.getByRole('button',{name:/पैक का भाव सुनें/});
+  await listen.waitFor();
+  await p.evaluate(()=>{
+   for(const node of document.querySelectorAll('.mobile-bottom-nav a, [data-commercial-offers] button')){
+    node.style.setProperty('font-size',parseFloat(getComputedStyle(node).fontSize)*2+'px','important');
+   }
+  });
+  await p.locator('[name=pin]').focus();
+  let focused=false;
+  for(let i=0;i<30;i++){
+   await p.keyboard.press('Tab');
+   if(!await listen.evaluate(el=>el===document.activeElement))continue;
+   const visible=await listen.evaluate(el=>{
+    const box=el.getBoundingClientRect();
+    const bottomBar=document.querySelector('.mobile-bottom-nav').getBoundingClientRect();
+    const hit=document.elementFromPoint(box.x+box.width/2,box.y+box.height/2);
+    return box.top>=0&&box.bottom<=bottomBar.top+1&&el.contains(hit);
+   });
+   assert.equal(visible,true,'Price readout focus is obscured');
+   focused=true;
+   break;
+  }
+  assert.equal(focused,true,'Tab never reached price readout');
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+  assert.equal(api.some(call=>call.path.includes('/rpc/private/')||call.path.endsWith('/signin')),false);
+  assert.deepEqual(errors,[]);
+  await ctx.close();
+  console.log('PASS short mobile home routes, fixed shortcuts and enlarged-text keyboard focus',width);
+  return;
+ }
  const shorts=p.locator(width<760?'.mobile-bottom-nav':'.desktop-task-shortcuts'),focusedMain=()=>p.waitForFunction(()=>document.activeElement===document.querySelector('#app-main h1'));
  await p.getByRole('link',{name:'आसान मोड खोलें',exact:true}).press('Enter');const easy=p.locator('[data-easy-mode]');await easy.getByRole('heading',{name:'सामान लो'}).waitFor();assert.equal(await easy.getByRole('heading',{name:'सामान लो'}).evaluate(n=>n===document.activeElement),true);
  await easy.getByRole('link',{name:'अगला काम'}).press('Enter');await easy.getByRole('heading',{name:'अपना सामान बेचो'}).waitFor();assert.equal(await easy.getByRole('heading',{name:'अपना सामान बेचो'}).evaluate(n=>n===document.activeElement),true);
@@ -69,4 +110,4 @@ async function run(browser,width,audience){
  }else{await p.getByRole('heading',{name:'यह सुविधा अभी उपलब्ध नहीं है'}).waitFor();assert.equal(await p.locator('input[type=password]').count(),0);assert.equal(api.some(x=>x.path.includes('/private/')||x.path.endsWith('/signin')),false);}
  if(audience==='invalid')assert.equal(api.length,0);assert.deepEqual(errors,[]);await ctx.close();console.log('PASS rich shell discovery + 47 links + controlled auth route gates',width,audience);
 }
-(async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});try{for(const w of [1440,390])for(const a of ['protected','public','unknown','invalid'])await run(b,w,a);}finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});
+(async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});try{for(const w of [1440,390])for(const a of ['protected','public','unknown','invalid'])await run(b,w,a);await run(b,320,'protected',{short:true});}finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});

@@ -1823,7 +1823,7 @@
     },
     "gramsetu/marketplace/e2e/rich-city-shell-bound-restore.cjs": {
       "mode": "100644",
-      "sha256": "9c7c65b936c7cbd03b9596d4cfe3372680885dfe41431a6c6ffc94fa4dd4b6bc"
+      "sha256": "53f7749a3a548c92becb66ccd378de51e5c167f3e6ab065a671539c139ef3b56"
     },
     "gramsetu/marketplace/e2e/rich-city-shell-legacy-restore.cjs": {
       "mode": "100644",
@@ -1955,7 +1955,7 @@
     },
     "gramsetu/marketplace/experience.css": {
       "mode": "100644",
-      "sha256": "49c876ff8c1798dd9c28829dedff4424da09a5384923501559a982c67d0a791c"
+      "sha256": "48625d98bf32318e20e3ef18690245a1df086022eb1aa10ff49ee4d16dd7f6b5"
     },
     "gramsetu/marketplace/experience.js": {
       "mode": "100644",

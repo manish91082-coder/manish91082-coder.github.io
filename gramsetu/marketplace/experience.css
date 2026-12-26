@@ -2253,3 +2253,10 @@ html:has([data-gs-city-inbound-fixture]) {
 @media(min-width:761px){.site-header.gs-rich-site-header .header-main{min-height:52px!important;padding-block:6px!important}.hero.hero-compact.gs-rich-hero{padding-top:10px!important;padding-bottom:7px!important;gap:16px!important}.hero.hero-compact.gs-rich-hero .hero-actions{margin-top:10px!important}.hero.hero-compact.gs-rich-hero .hero-meta{margin-top:8px!important}}
 @media(max-width:760px){.hero.hero-compact.gs-rich-hero .gs-rich-concept-stage{padding:9px!important;gap:6px!important;width:100%;grid-column:1/-1}.gs-concept-stage-grid{gap:5px}.gs-concept-stage-heading{font-size:10.5px}.gs-concept-stage-heading b{font-size:12px}.gs-concept-copy{padding:6px 5px;min-height:48px;gap:2px}.gs-concept-copy strong{font-size:11px}.gs-concept-copy small{font-size:9px}.gs-concept-copy span{display:none}.gs-concept-disclosure{font-size:10px}.hero.hero-compact.gs-rich-hero .home-task-actions a{min-height:40px!important;padding:7px 9px!important}.gs-rich-site-header>.gs-form-note{font-size:11px!important;padding:5px 9px!important;line-height:1.35!important}}
 @media(prefers-reduced-motion:reduce){.gs-rich-concept-stage,.gs-rich-concept-stage *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Keep keyboard focus visible in short mobile windows with the fixed task bar. */
+@media (max-width: 760px) and (max-height: 480px) {
+  .site-header.gs-rich-site-header {
+    position: relative;
+  }
+}
