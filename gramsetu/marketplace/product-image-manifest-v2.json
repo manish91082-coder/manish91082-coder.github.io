@@ -55,7 +55,7 @@
     {
       "product_id": "CRAFT-0001",
       "product_name": "मौलिक गोंड चित्रकला - कैनवास पेंटिंग",
-      "name_hi": "गोंड चित्रकला कैनवास पेंटिंग",
+      "name_hi": "गोंड चित्रकला शैली का कैनवास",
       "category": "लोक एवं जनजातीय चित्रकला",
       "category_group": "crafts",
       "division": null,
@@ -378,7 +378,7 @@
     {
       "product_id": "CRAFT-0007",
       "product_name": "बघ प्रिंट cotton fabric - metre cut",
-      "name_hi": "बाघ प्रिंट सूती कपड़ा (मीटर कट)",
+      "name_hi": "बाघ प्रिंट का सूती कपड़ा (मीटर में)",
       "category": "ब्लॉक प्रिंट एवं रंगाई",
       "category_group": "textiles",
       "division": null,
@@ -438,7 +438,7 @@
     {
       "product_id": "CRAFT-0008",
       "product_name": "बघ प्रिंट dupatta / stole",
-      "name_hi": "बाघ प्रिंट दुपट्टा / स्टोल",
+      "name_hi": "बाघ प्रिंट का दुपट्टा या स्टोल",
       "category": "ब्लॉक प्रिंट एवं रंगाई",
       "category_group": "textiles",
       "division": null,
@@ -497,7 +497,7 @@
     {
       "product_id": "CRAFT-0009",
       "product_name": "बघ प्रिंट table runner",
-      "name_hi": "बाघ प्रिंट टेबल रनर",
+      "name_hi": "बाघ प्रिंट की मेज़ पट्टी (टेबल रनर)",
       "category": "ब्लॉक प्रिंट एवं रंगाई",
       "category_group": "textiles",
       "division": null,
@@ -556,7 +556,7 @@
     {
       "product_id": "CRAFT-0010",
       "product_name": "बघ प्रिंट cushion cover set",
-      "name_hi": "बाघ प्रिंट कुशन कवर सेट",
+      "name_hi": "बाघ प्रिंट के कुशन कवर का सेट",
       "category": "ब्लॉक प्रिंट एवं रंगाई",
       "category_group": "textiles",
       "division": null,
@@ -3800,7 +3800,7 @@
     {
       "product_id": "CRAFT-0071",
       "product_name": "उज्जैन Papier-Mâché decorative art",
-      "name_hi": "उज्जैन कागज़ मâचé सजावटी कला",
+      "name_hi": "उज्जैन की कागज़ की लुगदी से बनी सजावटी कला",
       "category": "पेपर माशे, चमड़ा एवं अन्य शिल्प",
       "category_group": "crafts",
       "division": null,
@@ -48360,7 +48360,7 @@
     "kind": "EXACT_CATALOGUE_METADATA_ONLY",
     "checked_on": "2026-12-24",
     "base_manifest_git_blob": "667c2b6b2ad8dadd7a1188a4d9d302df0b40254c",
-    "source_catalogue_git_blob": "0c581d9034543997457d338053238c4c58febb43",
+    "source_catalogue_git_blob": "d29eac97c148ca810aa1a98bd011b3d64a445706",
     "scope": [
       {
         "product_id": "MP-0050",
