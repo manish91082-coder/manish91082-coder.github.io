@@ -1496,6 +1496,29 @@ test("loopback screen pilot compares the Easy Mode link and rolls back without c
   expect(await homeCommerce()).toEqual(products);
   await shortcuts.getByRole("link", {name:"मेरा थैला",exact:true}).click();
   await expect(savedLine.locator(".gs-cart-status-grid")).toHaveText(amounts, {useInnerText:true});
+
+  const nonLoopback = new URL(pilotUrl.pathname + pilotUrl.search + pilotUrl.hash, "https://gramsetu-pilot.invalid");
+  const unexpectedFixtureCalls = [];
+  // Serve the exact local app on a synthetic hostname without accessing any deployed site.
+  await page.route("**/*", async route => {
+    const requestUrl = new URL(route.request().url());
+    if (requestUrl.origin !== nonLoopback.origin) return route.abort();
+    if (route.request().method() !== "GET") {
+      unexpectedFixtureCalls.push(requestUrl.pathname);
+      return route.abort();
+    }
+    const loopbackUrl = new URL(requestUrl.pathname + requestUrl.search, pilotUrl);
+    const response = await route.fetch({url:loopbackUrl.href});
+    await route.fulfill({response});
+  });
+  await page.goto(nonLoopback.href);
+  await expect(page).toHaveURL(nonLoopback.href);
+  await expect(stop).toHaveCount(0);
+  await expect(easyLink).toHaveClass("hero-easy-link");
+  await expect(shortcuts.getByRole("link")).toHaveCount(4);
+  expect(await homeLinks()).toEqual(actions);
+  expect(await homeCommerce()).toEqual(products);
+  expect(unexpectedFixtureCalls).toEqual([]);
 });
 
 test("Easy Mode shows one task and shares the normal catalogue, cart and checkout gates", async ({ page }, testInfo) => {
