@@ -4,13 +4,27 @@ const {readFileSync}=require('node:fs');
 const {createHash}=require('node:crypto');
 const assert=require('node:assert/strict');
 const p=require('node:path').join(__dirname,'../city-commercial-buyer.js');
-const server=createServer((req,res)=>{const assets={'/buyer.js':p,'/city-commercial-public-disclosure.js':require('node:path').join(__dirname,'../city-commercial-public-disclosure.js')};if(Object.hasOwn(assets,req.url)){res.setHeader('content-type','text/javascript');res.end(readFileSync(assets[req.url]));}else if(req.url==='/'){res.setHeader('content-type','text/html');res.end('<!doctype html><html lang="hi"><main id="target"></main></html>');}else{res.writeHead(404);res.end();}});
+const server=createServer((req,res)=>{const assets={'/buyer.js':p,'/city-commercial-public-disclosure.js':require('node:path').join(__dirname,'../city-commercial-public-disclosure.js'),'/local-hindi-speech.js':require('node:path').join(__dirname,'../local-hindi-speech.js')};if(Object.hasOwn(assets,req.url)){res.setHeader('content-type','text/javascript');res.end(readFileSync(assets[req.url]));}else if(req.url==='/'){res.setHeader('content-type','text/html');res.end('<!doctype html><html lang="hi"><main id="target"></main></html>');}else{res.writeHead(404);res.end();}});
 const U='11111111-1111-4111-8111-111111111111', Other='22222222-2222-4222-8222-222222222222',S='33333333-3333-4333-8333-333333333333',SL='44444444-4444-4444-8444-444444444444',O='55555555-5555-4555-8555-555555555555',L='66666666-6666-4666-8666-666666666666',SL2='77777777-7777-4777-8777-777777777777';
 const T='QA केवल काल्पनिक शर्तें: वापसी का परीक्षण।',H=createHash('sha256').update(T).digest('hex');
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});
 try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
- const page=await browser.newPage({viewport});await page.goto('http://127.0.0.1:'+server.address().port);
+ const page=await browser.newPage({viewport});
+ await page.addInitScript(()=>{
+  const remote={lang:'hi-IN',localService:false};
+  const local={lang:'hi-IN',localService:true};
+  const english={lang:'en-IN',localService:true};
+  window.qaSpeech={voices:[remote,english],read:[],cancelled:0};
+  window.SpeechSynthesisUtterance=class {constructor(text){this.text=text;}};
+  Object.defineProperty(window,'speechSynthesis',{value:{
+   getVoices:()=>window.qaSpeech.voices,
+   cancel:()=>window.qaSpeech.cancelled++,
+   speak:utterance=>{window.qaSpeech.read.push(utterance);},
+  }});
+  window.enableQaHindi=()=>{window.qaSpeech.voices=[remote,english,local];};
+ });
+ await page.goto('http://127.0.0.1:'+server.address().port);
  await page.evaluate(async({U,Other,S,SL,SL2,O,L,T,H})=>{
   const m=await import('/buyer.js'),target=document.querySelector('#target');
   const qs={offer_scope_id:S,sku_code:'QA-CITY-CLOTH',pickup_slot_id:SL,quantity:1,revision:1,mode:'test',terms_sha256:H,currency:'INR',unit_price_minor:2500,subtotal_minor:2500,tax_minor:0,pickup_fee_minor:500,total_minor:3000,sale_model:'INDEPENDENT_SELLER_ONLINE',seller_of_record_id:S,stock_owner_id:S,invoice_issuer_id:S,refund_owner_id:S,opens_at:'2026-12-23T17:00:00',closes_at:'2026-12-23T19:00:00'};
@@ -56,6 +70,22 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await dal.getByText('0.5 kg · ₹70.00 प्रति पैक',{exact:true}).waitFor();
  await dal.getByText('तुलना का भाव: प्रति 100 ग्राम ₹14.00 (कर और केंद्र शुल्क अलग)',{exact:true}).waitFor({timeout:5000});
  await dal.getByText('कर ₹2.50 प्रति पैक; केंद्र शुल्क ₹5.00',{exact:true}).waitFor();
+ const listen=dal.getByRole('button',{name:/पैक का भाव सुनें/});
+ await listen.click({timeout:5000});
+ await dal.getByRole('status').filter({hasText:/स्थानीय हिंदी आवाज़ उपलब्ध नहीं/}).waitFor();
+ assert.deepEqual(await page.evaluate(()=>[qaSpeech.read.length,qaSpeech.cancelled]),[0,0]);
+ await dal.getByText('0.5 kg · ₹70.00 प्रति पैक',{exact:true}).waitFor();
+ await page.evaluate(()=>enableQaHindi());
+ await listen.focus();
+ await page.keyboard.press('Enter');
+ await page.waitForFunction(()=>qaSpeech.read.length===1);
+ const firstRead=await page.evaluate(()=>qaSpeech.read[0]);
+ assert.equal(firstRead.voice.localService,true);
+ assert.match(firstRead.text,/70\.00 रुपये प्रति पैक.*14\.00 रुपये/s);
+ assert.match(firstRead.text,/2\.50 रुपये प्रति पैक.*5\.00 रुपये/s);
+ await page.evaluate(()=>qaSpeech.read[0].onerror({type:'error',error:'synthesis-failed'}));
+ await dal.getByRole('status').filter({hasText:/हिंदी में दाम सुनाए नहीं जा सके/}).waitFor();
+
  await oil.getByText('तुलना का भाव: प्रति 100 मिलीलीटर ₹32.00 (कर और केंद्र शुल्क अलग)',{exact:true}).waitFor();
  await mixed.getByText('250 मिश्रित · ₹80.00 प्रति पैक',{exact:true}).waitFor();
  assert.equal(await mixed.getByText(/तुलना का भाव/).count(),0);
@@ -70,10 +100,16 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  const measuredQuote=page.getByRole('heading',{name:'आपका पूरा हिसाब',exact:true}).locator('..');
  await measuredQuote.getByText('तुलना का भाव: प्रति 100 ग्राम ₹12.00 (कर और केंद्र शुल्क अलग)',{exact:true}).waitFor();
  assert.deepEqual(await measuredQuote.locator('dl dd').allTextContents(),['₹30.00','1','₹30.00','₹1.50','₹5.00','₹36.50']);
+ await measuredQuote.getByRole('button',{name:'कुल हिसाब सुनें',exact:true}).click();
+ await page.waitForFunction(()=>qaSpeech.read.length===2);
+ const quotedRead=await page.evaluate(()=>qaSpeech.read[1]);
+ assert.match(quotedRead.text,/30\.00 रुपये.*12\.00 रुपये.*36\.50 रुपये/s);
+ assert.equal(quotedRead.voice.localService,true);
+
  assert.equal(await measuredQuote.getByRole('checkbox').isChecked(),false);
  assert.equal(await page.evaluate(()=>qa.calls.some(c=>c.name.startsWith('submit_'))),false);
  await page.evaluate(()=>{qa.measuredPack=false;qa.wrong=true;qa.price=2500;qa.taxPerPack=0;});
- console.log('PASS guest comparison, ambiguous unit and authoritative quote comparison without consent or order',viewport.width);
+ console.log('PASS guest comparison, local Hindi price readout, no-voice/error fallback and quote comparison without consent or order',viewport.width);
 
  await page.evaluate(()=>{
   qa.panel.dispose();
