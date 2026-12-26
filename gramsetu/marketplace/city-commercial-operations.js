@@ -1,4 +1,4 @@
-import {MAKE_TO_ORDER_OPS,SHORTAGE_OPS} from './ops-route-arg-shapes-0227.mjs';
+import {MAKE_TO_ORDER_OPS,SHORTAGE_OPS,COUNTER_ASSIST_OPS} from './ops-route-arg-shapes-0227.mjs';
 // Explicit commercial runtime injection only: no query-string, storage, public
 // pilot, synthetic sandbox API, or hidden fallback can activate these controls.
 const UUID=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
@@ -521,5 +521,83 @@ export function mountCityPickupShortage(panel,{role,actor,getSession,isCurrent,c
  }
  function dispose(){disposed=true;clearTimeout(deadlineTimer);pending.clear();panel.replaceChildren();}
  refresh.addEventListener("click",()=>void run(reload));void run(reload);
+ return {dispose};
+}
+
+const counterDraftStates={
+ AWAITING_COUNTER_REVIEW:"मसौदे की समीक्षा बाकी है।",
+ COUNTER_REVIEWED:"काउंटर की समीक्षा दर्ज है। खरीदार अपनी पुष्टि अपने खाते से करेंगे।",
+ EXPIRED:"मसौदे की समयसीमा खत्म हो गई है।",
+ ORDER_PLACED:"खरीदार ने ऑर्डर भेज दिया है।",
+};
+function utcCounterTime(value){
+ if(typeof value!=="string")return null;
+ const instant=new Date(/(Z|[+-]\d\d:\d\d)$/.test(value)?value:value+"Z");
+ return Number.isFinite(instant.valueOf())?instant:null;
+}
+export function mountCityCounterDraftReview(panel,{actor,getSession,isCurrent,callRpc}){
+ const {read,review}=COUNTER_ASSIST_OPS;
+ const live=()=>!disposed&&panel.isConnected&&isCurrent()&&!document.hidden&&navigator.onLine;
+ let disposed=false,busy=false,pending=null;
+ const search=document.createElement("form"),detail=document.createElement("div");
+ const input=makeOrderInput(search,"खरीदार से मिली मसौदे की पहचान",{type:"text",maxlength:"36",autocomplete:"off",spellcheck:"false",required:""});
+ const lookup=text("button","मसौदा खोलें");lookup.type="submit";lookup.className="gs-action";
+ const status=text("p","");status.setAttribute("role","status");search.append(lookup);
+ panel.append(text("h2","काउंटर सहायता"),text("p","खरीदार से केवल मसौदे की पहचान लें। ऑर्डर की अंतिम पुष्टि खरीदार अपने खाते से करेंगे।"),
+  search,status,detail);
+ async function sameActor(){
+  if(!live())return false;
+  if(actorOf(await getSession())===actor&&live())return true;
+  dispose();return false;
+ }
+ async function run(task){
+  if(busy||!live())return;
+  busy=true;lookup.disabled=true;input.disabled=true;
+  try{if(await sameActor())await task();}
+  catch{if(live())status.textContent=pending?
+   "समीक्षा की पुष्टि नहीं मिली। वही मसौदा खोलकर स्थिति फिर जाँचें।":"यह मसौदा अभी नहीं खुला। पहचान और अपने आवंटन की जाँच करें।";}
+  finally{busy=false;if(live()){lookup.disabled=false;input.disabled=false;}}
+ }
+ async function load(ref){
+  const draft=await callRpc(read,{p_draft:ref,p_role:"COUNTER"});
+  if(!await sameActor()||input.value.trim()!==ref)return;
+  const opens=utcCounterTime(draft?.opens_at),closes=utcCounterTime(draft?.closes_at);
+  if(draft?.draft_id!==ref||!Object.hasOwn(counterDraftStates,draft.status)||!safeString(draft.product_name)||
+   !safeString(draft.seller_name)||!safeString(draft.pickup_site_name)||!whole(draft.quantity,100)||
+   !whole(draft.total_minor,999999999999)||draft.currency!=="INR"||!finiteTime(draft.expires_at)||!opens||!closes||opens>=closes)
+   throw Error("Counter draft view invalid");
+  const result=text("section","");
+  result.append(text("h3",draft.product_name),text("p",draft.seller_name+" · "+draft.quantity+" पैक"),
+   text("p","कुल "+rupees.format(draft.total_minor/100)+" · केंद्र "+draft.pickup_site_name),
+   text("p",timeFmt.format(opens)+" से "+timeFmt.format(closes)));
+  status.textContent=counterDraftStates[draft.status];
+  if(draft.status!=="AWAITING_COUNTER_REVIEW"){if(pending?.p_draft===ref)pending=null;detail.replaceChildren(result);return;}
+  const form=document.createElement("form");
+  const agree=makeOrderInput(form,"मैंने सामान, मात्रा, कुल दाम और पिकअप का समय खरीदार के साथ जाँचा है।",{type:"checkbox",required:""});
+  const confirm=text("button","काउंटर समीक्षा दर्ज करें");confirm.type="submit";confirm.className="gs-action";
+  form.addEventListener("submit",event=>{
+   event.preventDefault();
+   if(!agree.checked||!form.isConnected||busy)return;
+   agree.checked=false;confirm.disabled=true;
+   void run(async()=>{
+    try{
+     if(pending&&pending.p_draft!==ref){status.textContent="पहले पिछले मसौदे की समीक्षा की स्थिति जाँचें।";return;}
+     pending??={p_draft:ref,p_request:crypto.randomUUID(),p_confirmed:true};
+     if(await callRpc(review,pending)!==ref)throw Error("Counter review receipt invalid");
+     if(await sameActor())await load(ref);
+    }finally{if(live()&&confirm.isConnected)confirm.disabled=false;}
+   });
+  });
+  form.append(confirm);result.append(form);detail.replaceChildren(result);
+ }
+ search.addEventListener("submit",event=>{
+  event.preventDefault();
+  const ref=input.value.trim();
+  if(!UUID.test(ref)){status.textContent="सही मसौदा पहचान भरें।";return;}
+  detail.replaceChildren();void run(()=>load(ref));
+ });
+ function dispose(){disposed=true;pending=null;panel.replaceChildren();window.removeEventListener("offline",dispose);}
+ input.addEventListener("input",()=>{detail.replaceChildren();status.textContent="";});
+ window.addEventListener("offline",dispose);
  return {dispose};
 }

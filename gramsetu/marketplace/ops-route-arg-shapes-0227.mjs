@@ -12,7 +12,17 @@ export const SHORTAGE_OPS=Object.freeze({
  list:'list_my_city_test_pickup_shortages',
  choose:'choose_my_city_test_pickup_shortage',
 });
+export const COUNTER_ASSIST_OPS=Object.freeze({
+ start:'start_my_city_test_counter_order',
+ read:'read_city_test_counter_order',
+ review:'review_city_test_counter_order',
+ submit:'submit_my_city_test_counter_order',
+});
 export const OPS_ARG_SHAPES=Object.freeze({...prior,
+ [COUNTER_ASSIST_OPS.start]:Object.freeze([arg('p_request','uuid'),arg('p_scope','uuid'),arg('p_slot','uuid'),arg('p_quantity','integer'),arg('p_reviewed_quote','jsonb'),arg('p_confirmed','boolean')]),
+ [COUNTER_ASSIST_OPS.read]:Object.freeze([arg('p_draft','uuid'),arg('p_role','text')]),
+ [COUNTER_ASSIST_OPS.review]:Object.freeze([arg('p_draft','uuid'),arg('p_request','uuid'),arg('p_confirmed','boolean')]),
+ [COUNTER_ASSIST_OPS.submit]:Object.freeze([arg('p_draft','uuid'),arg('p_reviewed_quote','jsonb'),arg('p_proof_sha256','text'),arg('p_confirmed','boolean')]),
  [SHORTAGE_OPS.list]:Object.freeze([arg('p_role','text'),arg('p_limit','integer')]),
  [SHORTAGE_OPS.choose]:Object.freeze([arg('p_order','uuid'),arg('p_request','uuid'),arg('p_choice','text'),arg('p_confirmed','boolean')]),
  [MAKE_TO_ORDER_OPS.options]:Object.freeze([arg('p_limit','integer')]),

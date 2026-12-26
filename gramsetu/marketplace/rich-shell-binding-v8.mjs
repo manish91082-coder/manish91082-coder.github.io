@@ -1,6 +1,7 @@
 /** Detached UI binding for existing experience.js commercial modules. Never
  * mounts legacy private fixtures. Caller must dispose old DOM on identity
  * invalidation, then explicitly rebind; role visibility remains server data. */
+import {COUNTER_ASSIST_OPS} from './ops-route-arg-shapes-0227.mjs';
 import {createVillageCityBrowserBridge} from './village-city-browser-bridge-v8.mjs';
 const deny=()=>{throw Error('GS_PRIVATE_VIEW_CLOSED');};
 export async function createRichShellBinding({config,origin,fetchImpl,clock,onClearPrivate,onAudienceChange=()=>{},localPaymentApproval=null}={}){
@@ -11,7 +12,7 @@ export async function createRichShellBinding({config,origin,fetchImpl,clock,onCl
   ? (scope,revision)=>bridge.callRpc('read_city_food_pack_label',{p_scope:scope,p_revision:revision})
   : undefined;
  function capabilityConfig(){const g=bridge.groupEnabled,guest=n=>bridge.enabledRoute('guest',n),controlled=bridge.serverCheckoutOnly;return Object.freeze({enabled:bridge.enabled,mode:bridge.mode,serverCheckoutOnly:controlled,
-  readFoodLabel,parcelChecksEnabled:!controlled&&bridge.enabledRoute('operations','confirm_city_test_pickup_parcels'),pickupRatingsEnabled:!controlled&&['read_my_verified_pickup_rating_panel','record_my_verified_pickup_rating'].every(name=>bridge.enabledRoute('operations',name)),
+  readFoodLabel,counterAssistanceOps:!controlled&&[COUNTER_ASSIST_OPS.start,COUNTER_ASSIST_OPS.read,COUNTER_ASSIST_OPS.submit].every(name=>bridge.enabledRoute('operations',name))?COUNTER_ASSIST_OPS:null,parcelChecksEnabled:!controlled&&bridge.enabledRoute('operations','confirm_city_test_pickup_parcels'),pickupRatingsEnabled:!controlled&&['read_my_verified_pickup_rating_panel','record_my_verified_pickup_rating'].every(name=>bridge.enabledRoute('operations',name)),
   publicMediaEnabled:!controlled&&guest('list_city_commercial_offer_media'),batchBagEnabled:!controlled&&g('batch'),supportEnabled:!controlled&&g('support'),membershipDocumentsEnabled:!controlled&&g('membership'),homeTestEnabled:!controlled&&g('homeTest'),homeAftercareTestEnabled:!controlled&&g('homeReturnTest'),centerCashTestEnabled:!controlled&&g('cashTest'),posTestReviewEnabled:!controlled&&g('posTest'),fiscalQaEnabled:!controlled&&g('fiscalQa'),customerReceiptsEnabled:!controlled&&g('receipt'),enrollmentReviewEnabled:!controlled&&g('enrollmentReview'),catalogueImportEnabled:!controlled&&g('catalogue'),opsHealthEnabled:!controlled&&g('opsHealth'),
   // Byte transfer/evidence/fiscal artifacts and actual provider checkout require
   // separate reviewed endpoint+storage/provider adapters, not just RPC names.

@@ -3,7 +3,7 @@
  * This revision intentionally admits controlled TEST manifests only. LIVE
  * transport remains a separate signed release and cannot be switched on here.
  */
-import {GUEST,PRIVATE,AUTH,PAYMENT,GROUPS,APPROVED_SYNTHETIC_CHECKOUT_ROUTES} from './route-inventory.mjs';import {ARG_SHAPES} from './route-arg-shapes.mjs';import {OPS_ARG_SHAPES,DELIVERY_OPS,MAKE_TO_ORDER_OPS,SHORTAGE_OPS} from './ops-route-arg-shapes-0227.mjs';import {AFTERCARE_ARG_SHAPES} from './aftercare-route-arg-shapes-0223.mjs';
+import {GUEST,PRIVATE,AUTH,PAYMENT,GROUPS,APPROVED_SYNTHETIC_CHECKOUT_ROUTES} from './route-inventory.mjs';import {ARG_SHAPES} from './route-arg-shapes.mjs';import {OPS_ARG_SHAPES,DELIVERY_OPS,MAKE_TO_ORDER_OPS,SHORTAGE_OPS,COUNTER_ASSIST_OPS} from './ops-route-arg-shapes-0227.mjs';import {AFTERCARE_ARG_SHAPES} from './aftercare-route-arg-shapes-0223.mjs';
 const UUID=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/,SHA=/^[a-f0-9]{64}$/,COMMIT=/^[a-f0-9]{40}$/;
 const plain=v=>v&&Object.getPrototypeOf(v)===Object.prototype;const exact=(v,k)=>plain(v)&&Object.keys(v).length===k.length&&k.every(x=>Object.hasOwn(v,x));
 const assert=(v,code='GS_TRANSPORT_CLOSED')=>{if(!v)throw Error(code);};const bytes=v=>new TextEncoder().encode(v);const hash=async v=>Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',v)),b=>b.toString(16).padStart(2,'0')).join('');
@@ -23,6 +23,14 @@ function argBody(name,args,operational=false,aftercare=false){
  }
  const shapes=aftercare?AFTERCARE_ARG_SHAPES:operational?OPS_ARG_SHAPES:ARG_SHAPES;assert(plain(args)&&Object.hasOwn(shapes,name),'GS_ARGUMENTS_INVALID');checkJson(args);const schema=shapes[name];assert(Object.keys(args).every(k=>schema.some(p=>p.name===k))&&schema.every(p=>p.optional||Object.hasOwn(args,p.name)),'GS_ARGUMENTS_INVALID');
  for(const p of schema){if(!Object.hasOwn(args,p.name))continue;const v=args[p.name];if(v===null){/* nullable business semantics independently enforced by server */continue;}const ok=p.type==='uuid'?typeof v==='string'&&UUID.test(v):p.type==='uuid[]'?Array.isArray(v)&&v.every(x=>typeof x==='string'&&UUID.test(x)):p.type==='integer'?Number.isSafeInteger(v):p.type==='bigint'?Number.isSafeInteger(v)||typeof v==='string'&&/^-?\d{1,19}$/.test(v):p.type==='numeric'?Number.isSafeInteger(v)||typeof v==='string'&&/^-?\d{1,12}(?:\.\d{1,6})?$/.test(v):p.type==='text'?safeText(v):p.type==='boolean'?typeof v==='boolean':p.type==='jsonb'?plain(v)||Array.isArray(v):false;assert(ok,'GS_ARGUMENTS_INVALID');}
+ if(Object.values(COUNTER_ASSIST_OPS).includes(name)){
+  const {start,read,submit}=COUNTER_ASSIST_OPS;
+  assert(operational&&schema.every(p=>args[p.name]!==null),'GS_COUNTER_ASSIST_SCOPE');
+  if(name===read)assert(['BUYER','COUNTER'].includes(args.p_role),'GS_COUNTER_ASSIST_SCOPE');
+  else assert(args.p_confirmed===true,'GS_COUNTER_ASSIST_SCOPE');
+  if(name===start)assert(plain(args.p_reviewed_quote)&&args.p_quantity>=1&&args.p_quantity<=100,'GS_COUNTER_ASSIST_SCOPE');
+  if(name===submit)assert(plain(args.p_reviewed_quote)&&SHA.test(args.p_proof_sha256),'GS_COUNTER_ASSIST_SCOPE');
+ }
  if(name===SHORTAGE_OPS.list){
   assert(operational&&['BUYER','FINANCE'].includes(args.p_role)&&Number.isInteger(args.p_limit)&&args.p_limit>=1&&args.p_limit<=30,'GS_SHORTAGE_SCOPE');
  }
