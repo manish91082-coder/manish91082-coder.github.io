@@ -5568,6 +5568,34 @@ test("product detail makes missing source URLs explicit without suppressing owne
   await expect(panel).toContainText("कैटलॉग दृश्य संदर्भ");
 });
 
+test("City craft shortlist uses readable Hindi titles and keeps photo rights pending", async ({page}) => {
+  await openApp(page);
+  const files = await page.evaluate(async () => Promise.all(
+    ["catalogue-v0.5.json", "product-image-manifest-v2.json"].map(async name =>
+      (await fetch("./" + name, {cache:"no-store"})).json())
+  ));
+  const items = [
+    ["CRAFT-0018", "चंदेरी का बिना सिला कपड़ा"],
+    ["CRAFT-0034", "धोकरा संगीतकार या नर्तक की मूर्ति"],
+    ["CRAFT-0045", "मिट्टी का घड़ा या सुराही"],
+    ["CRAFT-0047", "बाँस का हस्तनिर्मित लैंप या लैंपशेड"],
+    ["CRAFT-0048", "बाँस की परोसने की ट्रे"],
+    ["CRAFT-0049", "पक्षियों के लिए बाँस का दाना पात्र"]
+  ];
+  for (const [id, title] of items) {
+    const record = files[0].records.find(row => row.id === id);
+    const media = files[1].records.find(row => row.product_id === id);
+    expect(record.name_hi).toBe(title);
+    expect(media.name_hi).toBe(title);
+    expect(media.image.source_product_id).toBe(id);
+    expect(media.image.rights_status).toBe("REVIEW_PENDING");
+    expect(media.image.commercial_use_allowed).toBe(false);
+    await page.evaluate(sku => { location.hash = "#/product/" + sku; }, id);
+    await expect(page.getByRole("heading", {level:1, name:title, exact:true})).toBeVisible();
+    await expect(page.getByText("यह खरीदने योग्य listing नहीं है।", {exact:false})).toBeVisible();
+  }
+});
+
 test("dated research evidence does not turn a product reference into a sellable listing", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/product/MP-0062"; });
