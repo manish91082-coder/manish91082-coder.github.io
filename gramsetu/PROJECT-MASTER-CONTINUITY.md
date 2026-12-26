@@ -3228,3 +3228,7 @@ The buyer's multi-seller pickup cart locks quantity and pickup controls while an
 ### City E06 payment permission restoration in the buyer browser
 
 The exact reviewed mixed-payment component passed Chromium at 1440 and 390 using an intercepted synthetic authority. A pause after consent rejects the stale HOME claim. The paid pickup row offers no further payment. Reopening after HOME eligibility returns requires fresh status and consent, and sends one separately scoped ₹32 claim. When acknowledgement is unavailable, reopening and reading unknown or captured status sends no extra claim. No browser storage is used. The component retains its existing package pin. This browser proof complements the independent native payment pause fixture. Hosted TEST gateway and production acceptance are still open.
+
+### City E07 counter handover after missing acknowledgement
+
+The assigned counter form keeps an unresolved handover closed until a new server queue read. If the same order is still eligible, a manually confirmed retry keeps the original handover ID and requires the proof again. If the order is absent, there is no action and the UI does not claim completion from that absence. Chromium interception tests both a lost response before commit and a lost response after commit, as well as the fresh buyer receipt and denial after switching to an unrelated account. The prior component test reproduced an enabled retry before refreshing. Hosted counter and field verification remain pending.

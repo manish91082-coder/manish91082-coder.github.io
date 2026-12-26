@@ -102,7 +102,10 @@ export function mountCityCommercialOperations(panel,role,tab,config){
   if(config.richAftercareReadOnly===true){card.append(text("p","यह केवल आवंटित स्थिति है। एकबारगी प्रमाण लेने या काम दर्ज करने की अलग मंज़ूरी अभी बाकी है।"));section.append(card);return;}
   const form=document.createElement("form");form.className="gs-review-form";
   const fieldset=document.createElement("fieldset");fieldset.append(text("legend",item.title));form.append(fieldset);
-  const key=workKey(actor,row,op);let input=null;const serverPackEvidence=op==="PACK"&&config.mode==="test"&&config.reviewedTestOperations?.includes("PACK");
+  const key=workKey(actor,row,op);
+  const unresolved=pending.get(key);
+  if(op==="HANDOVER"&&unresolved&&!unresolved.inFlight)unresolved.awaitingQueue=false;
+  let input=null;const serverPackEvidence=op==="PACK"&&config.mode==="test"&&config.reviewedTestOperations?.includes("PACK");
   if(serverPackEvidence)fieldset.append(text("p","पैकिंग का प्रमाण अलग अधिकृत सर्वर समीक्षा से मिलेगा।"));
   if(op!=="ACCEPT"&&!serverPackEvidence){
    const label=text("label",op==="PACK"?"भौतिक पैकिंग प्रमाण का 64 अक्षर वाला SHA-256":"ग्राहक का एक बार उपयोग वाला 64-अक्षर प्रमाण");
@@ -120,7 +123,7 @@ export function mountCityCommercialOperations(panel,role,tab,config){
    e.preventDefault();if(busy||!active(g)||!confirmed.checked)return;if(!reachable()){invalidate(offlineStatus);return;}
    const value=input?.value.trim();if(input&&!SHA.test(value??"")){local.textContent="सही 64-अक्षर प्रमाण दर्ज करें।";return;}
    const prior=pending.get(key);
-   if(prior?.inFlight){confirmed.checked=false;local.textContent="पहले अनुरोध का नतीजा अभी बाकी है। काम फिर देखें।";return;}
+   if(prior?.inFlight||prior?.awaitingQueue){confirmed.checked=false;local.textContent="पहले अनुरोध का नतीजा अभी बाकी है। काम फिर देखें।";return;}
    if(!prior&&pending.size>=100){confirmed.checked=false;local.textContent="पहले अनुरोधों की पुष्टि बाकी है। नया काम रोक दिया गया है।";return;}
    if(prior&&op==="PACK"&&!serverPackEvidence&&prior.evidence!==value){confirmed.checked=false;local.textContent="पहले अनुरोध का वही पैकिंग प्रमाण दें; नया अनुरोध नहीं भेजा गया।";return;}
    const retry=prior??{id:crypto.randomUUID(),...(op==="PACK"&&!serverPackEvidence?{evidence:value}:{})};
@@ -130,7 +133,9 @@ export function mountCityCommercialOperations(panel,role,tab,config){
    busy=true;refreshState();fieldset.disabled=true;
    try{
     await verifyActor(actor);if(!active(g)||!reachable())return;
-    retry.inFlight=true;pending.set(key,retry); // exact identity before dispatch, reused after unknown response/readback
+    retry.inFlight=true;
+    if(op==="HANDOVER")retry.awaitingQueue=true;
+    pending.set(key,retry); // exact identity before dispatch, reused after unknown response/readback
     const saved=await config.callRpc(item.rpc,args);
     // Only exact server response IDs are acknowledged. Never show a local success.
     await verifyActor(actor);if(!active(g)||!reachable())return;
@@ -148,7 +153,7 @@ export function mountCityCommercialOperations(panel,role,tab,config){
     // Never retain a raw customer proof in the DOM after a request.
     retry.inFlight=false;
     if(op==="HANDOVER"){if(input)input.value="";delete args.p_raw_proof;}
-    if(active(g)){busy=false;refreshState();fieldset.disabled=false;}
+    if(active(g)){busy=false;refreshState();fieldset.disabled=retry.awaitingQueue===true;}
    }
   });
   card.append(form);section.append(card);
