@@ -220,6 +220,25 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await pickup.getByText(/बुकिंग में दर्ज समय/).waitFor({timeout:6000});
  assert.equal(await pickup.locator('time').count(),2);
  assert.equal(await pickup.locator('time').last().getAttribute('datetime'),'2026-12-26T13:30:00.000Z');
+ const pickupWindow=async (starts,ends)=>{
+  await page.evaluate(([opens,closes])=>{
+   const now=Date.now();
+   Object.assign(qa.rows[0],{
+    opens_at:new Date(now+opens*60000).toISOString(),
+    closes_at:new Date(now+closes*60000).toISOString()
+   });
+  },[starts,ends]);
+  await reread();
+ };
+ await pickupWindow(-120,-60);
+ await pickup.getByText('आपके डिवाइस के समय के अनुसार दर्ज समय बीत चुका है। केंद्र जाने से पहले स्थिति फिर जाँचें।',{exact:true}).waitFor({timeout:5000});
+ await pickupWindow(60,120);
+ await pickup.getByText('दर्ज समय अभी शुरू नहीं हुआ है। उसी समय के बीच केंद्र जाएँ।',{exact:true}).waitFor();
+ await pickupWindow(-60,60);
+ await pickup.getByText('दर्ज समय चल रहा है। केंद्र जाने से पहले अपना एकबारगी प्रमाण तैयार रखें।',{exact:true}).waitFor();
+ assert.equal(await order.getByRole('button',{name:'केंद्र पर देने का एकबारगी प्रमाण दिखाएँ'}).count(),1);
+ assert.equal(await page.evaluate(()=>qa.calls.filter(c=>c.name.startsWith('submit_')).length),1);
+
  await page.evaluate(()=>{qa.rows[0].closes_at='invalid';});
  await reread();
  await pickup.getByText(/दर्ज समय की पुष्टि उपलब्ध नहीं/).waitFor();

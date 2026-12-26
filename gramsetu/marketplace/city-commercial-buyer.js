@@ -250,7 +250,11 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   if(typeof o.opens_at==='string'&&typeof o.closes_at==='string'&&opens<closes){
    const window=node('p','बुकिंग में दर्ज समय: ');
    window.append(node('time',time(o.opens_at),{datetime:opens.toISOString()}),' से ',node('time',time(o.closes_at),{datetime:closes.toISOString()}));
-   pickup.append(window,node('p','केंद्र जाने से पहले अपना एकबारगी प्रमाण तैयार रखें। समय बीत गया हो तो पहले स्थिति फिर जाँचें।'));
+   const now=Date.now();
+   let guidance='दर्ज समय चल रहा है। केंद्र जाने से पहले अपना एकबारगी प्रमाण तैयार रखें।';
+   if(now>=closes.valueOf())guidance='आपके डिवाइस के समय के अनुसार दर्ज समय बीत चुका है। केंद्र जाने से पहले स्थिति फिर जाँचें।';
+   else if(now<opens.valueOf())guidance='दर्ज समय अभी शुरू नहीं हुआ है। उसी समय के बीच केंद्र जाएँ।';
+   pickup.append(window,node('p',guidance));
   }else pickup.append(node('p','दर्ज समय की पुष्टि उपलब्ध नहीं है। केंद्र जाने से पहले स्थिति फिर जाँचें।'));
   card.append(pickup);
  }else if(o.order_status==='PAYMENT_PENDING'&&o.payment_status==='CAPTURED'){
