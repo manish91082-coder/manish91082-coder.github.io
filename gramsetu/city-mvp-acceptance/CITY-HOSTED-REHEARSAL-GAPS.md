@@ -44,3 +44,22 @@ Asset reader को उसी verified origin और marketplace asset path प�
 2. मंज़ूर TEST candidate का pin या scope बदलने पर नया admission चलाएँ। गलत SHA, hostname, deployment ID, manifest या canceled state पर वहीं रुकें। किसी दूसरे deployment की approval को स्थानांतरित करने की जरूरत हो तो उसकी स्वतंत्र समीक्षा लें।
 3. यदि वापसी जरूरी हो, केवल मंज़ूर candidate change या उसकी deployment-specific exception हटाएँ। Signed-out fresh sessions में candidate और सभी पहले से सुरक्षित addresses की protection दोबारा जाँचें। Authorized runner में सुरक्षित पिछली Preview की exact identity और response फिर मिलाएँ। Browser session, share token और personal credentials evidence में शामिल न करें।
 4. स्थानीय अभ्यास में approval expiry पर candidate ने site और webhook दोनों रोके। अलग retained protected packet ने वही HTML और CSP लौटाए, जिसमें provider script खुली नहीं थी। किसी provider call या ledger write का प्रयास नहीं हुआ। वास्तविक Vercel protection, alias mapping और rollback को provider पर अलग प्रमाण चाहिए।
+
+## Release evidence की श्रेणियाँ
+
+| उपलब्ध प्रमाण | Release packet में स्थान | खुली जाँच |
+| --- | --- | --- |
+| Candidate की local Chromium जाँच | Browser automated और security regression | उसी SHA, hostname और deployment पर app के roles और वास्तविक synthetic requests |
+| Socket-only PostgreSQL rehearsal और cold restore | Disposable database और stock/ledger recovery | Hosted recovery drill और staffed escalation |
+| Local SDK fixture, mock capture या पुराना sandbox tender | Provider contract | अधिकृत merchant sandbox से उसी candidate पर वास्तविक TEST provider response, verified capture और ledger |
+| Reviewed package का expiry तथा पुराने protected packet का local readback | Local rollback rehearsal | Vercel पर exact access, alias mapping और rollback |
+| हिन्दी field card और automated accessibility | तैयार rehearsal और browser evidence | वास्तविक Android TalkBack, iPhone VoiceOver और unassisted field session |
+| Ops संकेत और हिन्दी संचालन कार्ड | Local read-only Ops rehearsal | Hosted alert delivery और वास्तविक staffed handover |
+
+Tech और Operations की अलग समीक्षा एक ही exact evidence packet पर दर्ज हो, फिर Owner का decision। उसी reviewer identity को अलग case में लिखकर दूसरी भूमिका पूरी नहीं होती। Readiness checker का complete परिणाम केवल manual release review की स्थिति है। [City field test card](CITY-FIELD-TEST-CARD.md) · [Ops recovery card](CITY-OPS-RECOVERY-CARD.md)
+
+## Q90 में pickup slot बदलने की जाँच
+
+स्थानीय जाँच में दो अलग खरीदारों ने एक ही उपलब्ध slot माँगा। पहला बदलाव commit होने पर प्रतीक्षा में रहे खरीदार की मूल booking, stock और payment सुरक्षित रहे। पहला बदलाव rollback होने पर उपलब्ध slot दूसरे को मिला। अलग signed TEST client जाँच में account बदलने के बाद पिछला quote और लंबित बदलाव की प्रतिक्रिया पुराने खाते से आगे नहीं गई। केवल वही response स्वीकार होता है जो पुष्टि किए गए नए slot से मेल खाए।
+
+Database जाँच पुराने native sandbox slot RPC पर है। वर्तमान protected Preview पर अलग उपयुक्त synthetic booking से frontend confirmation, exact slot/quote, सफल बदलाव, failure पर मूल booking और replay अलग दर्ज करें। Delivered order या वास्तविक ग्राहक की booking उपयोग न करें।

@@ -128,6 +128,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           git rev-parse HEAD
           node --test gramsetu/marketplace/e2e/village-city-browser-bridge.test.mjs gramsetu/marketplace/e2e/rich-shell-binding.test.mjs
+          node --test gramsetu/marketplace/e2e/city-slot-replacement-actor.test.mjs
           node gramsetu/marketplace/e2e/rich-city-shell-bound-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-shell-two-tab-restore.cjs
           node gramsetu/marketplace/e2e/gaon-receipt-reload-sync.cjs

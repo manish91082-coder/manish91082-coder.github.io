@@ -33,6 +33,45 @@ class CityReadiness(unittest.TestCase):
   for e in self.p['evidence']:
    if e['kind']=='REAL_FIELD_REHEARSAL':e['layer']='BROWSER_AUTOMATED'
   self.assertIn('MISSING:REAL_FIELD_REHEARSAL',self.result()['external_issues'])
+ def test_local_or_other_hosted_evidence_cannot_replace_release_layers(self):
+  self.complete()
+  cases=(
+   ('HOSTED_CITY_E2E','DISPOSABLE_DATABASE','software_issues'),
+   ('HOSTED_CITY_E2E','BROWSER_AUTOMATED','software_issues'),
+   ('RELEASE_ROLLBACK','BROWSER_AUTOMATED','software_issues'),
+   ('ACTUAL_PROVIDER_SANDBOX','HOSTED_SYNTHETIC','external_issues'),
+   ('ACTUAL_DEVICE_ACCESSIBILITY','BROWSER_AUTOMATED','external_issues'),
+   ('OPS_RECOVERY_HANDOVER','DISPOSABLE_DATABASE','external_issues'),
+  )
+  for kind,layer,issue_group in cases:
+   with self.subTest(kind=kind,layer=layer):
+    packet=copy.deepcopy(self.p)
+    row=next(row for row in packet['evidence'] if row['kind']==kind)
+    row['layer']=layer
+    result=self.result(packet)
+    self.assertIn('MISSING:'+kind,result[issue_group])
+    self.assertFalse(result['production_ready'])
+    self.assertFalse(result['release_authorized'])
+
+ def test_owner_approval_cannot_precede_or_replace_independent_ops_review(self):
+  self.complete()
+  tech,ops,owner=self.p['approvals']
+  packet=copy.deepcopy(self.p)
+  packet['approvals']=[tech,owner,ops]
+  result=self.result(packet)
+  self.assertIn('OWNER_GO_AFTER_REVIEW_REQUIRED',result['external_issues'])
+  self.assertIn('MISSING_APPROVAL:OWNER',result['external_issues'])
+  self.assertFalse(result['release_authorized'])
+
+  packet=copy.deepcopy(self.p)
+  packet['approvals'][1]['reviewer_id']='TECH-ID'
+  self.roster['TECH-ID']={'role':'OPERATIONS'}
+  result=self.result(packet)
+  self.assertIn('INVALID_INDEPENDENT_APPROVAL',result['external_issues'])
+  self.assertIn('MISSING_APPROVAL:OPERATIONS',result['external_issues'])
+  self.assertIn('MISSING_APPROVAL:OWNER',result['external_issues'])
+  self.assertFalse(result['release_authorized'])
+
  def test_exact_sha_deployment_fingerprint(self):
   self.complete();self.p['candidate']['commit']='b'*40;self.assertIn('EXACT_COMMIT_REQUIRED',self.result()['software_issues']);self.assertIn('MISSING:NATIVE_DATABASE',self.result()['software_issues'])
   self.p['candidate']['deployment']='dpl_Other';self.assertIn('EXACT_DEPLOYMENT_REQUIRED',self.result()['software_issues'])

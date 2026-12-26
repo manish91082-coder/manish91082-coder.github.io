@@ -39,7 +39,7 @@
     },
     ".github/workflows/gramsetu-rich-shell-integration-qa.yml": {
       "mode": "100644",
-      "sha256": "854a4bcf6198a9ab005cecce51fb6cd685c674ae6baa5a35ffb9be7bc7fa9347"
+      "sha256": "7bd18ed6dc36931aa3fc4517f9715a9b5fe439110fe8b7c6028878c72bb8497f"
     },
     "gramsetu/marketplace/BACKEND-PARALLEL-IMPLEMENTATION-PLAN-v1.0.md": {
       "mode": "100644",
@@ -1512,6 +1512,10 @@
     "gramsetu/marketplace/e2e/city-refund-discovery-local.cjs": {
       "mode": "100644",
       "sha256": "c6b09291d009ca06d67051211e0130c7aa1a6e0fbc9bdc160089587fa737a03d"
+    },
+    "gramsetu/marketplace/e2e/city-slot-replacement-actor.test.mjs": {
+      "mode": "100644",
+      "sha256": "16aa132b0c6911f16455e432aa4db9bc253c62298ce1c1b172fc5aa1604f1078"
     },
     "gramsetu/marketplace/e2e/cod-shift-restore.cjs": {
       "mode": "100644",
