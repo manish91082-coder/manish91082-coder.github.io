@@ -57,6 +57,7 @@ function validRow(row,op){
   Number.isInteger(row.quantity)&&row.quantity>0&&row.quantity<=100&&safeString(row.location_name)&&
   row.order_status===item.order&&[item.ready,item.blocked].includes(row.verification_status)&&
   (row.parcel_check_required===undefined||typeof row.parcel_check_required==="boolean"&&op!=="ACCEPT")&&
+  (row.training_status===undefined||op==="HANDOVER"&&["NOT_REQUIRED","VERIFIED","REVIEW_REQUIRED"].includes(row.training_status))&&
   typeof row.opens_at==="string"&&typeof row.closes_at==="string"&&
   Number.isFinite(Date.parse(row.opens_at))&&Number.isFinite(Date.parse(row.closes_at))&&Date.parse(row.opens_at)<Date.parse(row.closes_at);
 }
@@ -133,6 +134,9 @@ export function mountCityCommercialOperations(panel,role,tab,config){
  function render(section,row,op,actor,g){
   const item=allowed[op],card=document.createElement("article");card.className="gs-card";card.dataset.commercialOrder=row.order_id;
   card.append(text("h5",row.product_name_snapshot));makeDetail(card,row);
+  if(row.training_status==="REVIEW_REQUIRED"){
+   card.append(text("p","इस केंद्र पर सामान सौंपने से पहले प्रशिक्षण की अलग मंज़ूरी चाहिए।"));section.append(card);return;
+  }
   if(row.verification_status!==item.ready){card.append(text("p","सर्वर की पुष्टि के बाद ही आगे बढ़ें।"));section.append(card);return;}
   if(config.richAftercareReadOnly===true){card.append(text("p","यह केवल आवंटित स्थिति है। एकबारगी प्रमाण लेने या काम दर्ज करने की अलग मंज़ूरी अभी बाकी है।"));section.append(card);return;}
   const needsParcel=row.parcel_check_required===true;
@@ -185,6 +189,15 @@ export function mountCityCommercialOperations(panel,role,tab,config){
    busy=true;refreshState();fieldset.disabled=true;
    try{
     await verifyActor(actor);if(!active(g)||!reachable())return;
+    if(row.training_status==="VERIFIED"){
+     const current=await config.callRpc("list_my_city_commercial_operations_work",{p_operation:op,p_limit:20});
+     await verifyActor(actor);if(!active(g)||!reachable())return;
+     if(!validateQueue(current,op,actor))throw Error("Refreshed queue invalid");
+     const exact=current.rows.find(candidate=>candidate.order_id===row.order_id);
+     if(exact?.training_status!=="VERIFIED"||exact.verification_status!==item.ready||exact.parcel_check_required!==row.parcel_check_required){
+      busy=false;refreshState();await load();return;
+     }
+    }
     retry.inFlight=true;
     if(op==="PACK"||op==="HANDOVER")retry.awaitingQueue=true;
     pending.set(key,retry); // exact identity before dispatch, reused after unknown response/readback
