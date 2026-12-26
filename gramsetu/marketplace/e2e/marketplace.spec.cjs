@@ -1916,7 +1916,11 @@ test("customer data requests require separate confirmation for the selected type
   let actor = first;
   let copySubmitted = false;
   const writes = [];
-  await page.route("**/__franchise_pickup_fixture__/*",route=>{
+  let holdFirstRead = false;
+  let firstReadArrived, releaseFirstRead;
+  const firstReadStarted = new Promise(resolve => {firstReadArrived = resolve;});
+  const firstReadReleased = new Promise(resolve => {releaseFirstRead = resolve;});
+  await page.route("**/__franchise_pickup_fixture__/*",async route=>{
     const name = new URL(route.request().url()).pathname.split("/").at(-1);
     if (name !== "list_my_customer_data_requests") {
       expect(name).toBe("submit_my_customer_data_request");
@@ -1926,8 +1930,13 @@ test("customer data requests require separate confirmation for the selected type
       writes.push(args.p_kind);
       if (args.p_kind === "COPY") copySubmitted = true;
     }
-    return route.fulfill({json:{actor_id:actor,receipts:actor===first && copySubmitted
-      ? [{id:receipt,kind:"COPY",status:"SUBMITTED"}] : []}});
+    const response = {actor_id:actor,receipts:actor===first && copySubmitted
+      ? [{id:receipt,kind:"COPY",status:"SUBMITTED"}] : []};
+    if (holdFirstRead && actor === first && name === "list_my_customer_data_requests") {
+      firstReadArrived();
+      await firstReadReleased;
+    }
+    return route.fulfill({json:response});
   });
 
   await page.goto("./?gs_customer_data_requests=fixture#/help",{waitUntil:"networkidle"});
@@ -1968,8 +1977,23 @@ test("customer data requests require separate confirmation for the selected type
   await expect(submit).toBeDisabled();
   expect(writes).toEqual(["COPY","DELETION"]);
 
-  actor = successor;
+  holdFirstRead = true;
   await page.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await firstReadStarted;
+  const lateReply = page.waitForResponse(async response =>
+    response.url().endsWith("/list_my_customer_data_requests") &&
+    (await response.json()).actor_id === first
+  );
+  try {
+    await expect(status).toContainText("आपके अनुरोध देख रहे हैं");
+    actor = successor;
+    await page.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+    await expect(status).toContainText("आपका कोई अनुरोध दर्ज नहीं है");
+    await expect(panel.getByRole("listitem")).toHaveCount(0);
+  } finally {
+    releaseFirstRead();
+  }
+  expect(await (await lateReply).json()).toMatchObject({actor_id:first,receipts:[{id:receipt,kind:"COPY"}]});
   await expect(status).toContainText("आपका कोई अनुरोध दर्ज नहीं है");
   await expect(panel.getByRole("listitem")).toHaveCount(0);
   await expect(confirmed).not.toBeChecked();
