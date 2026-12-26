@@ -11,7 +11,7 @@ async function open(browser,actor,role,tab,mobile=false,dropMethod=null){
  await page.route("**/*",async route=>{
   const req=route.request(),url=new URL(req.url());
   if(url.origin!==base.origin){return route.abort();}
-  if(req.method()==="GET"&&["/","/city-commercial-operations.js"].includes(url.pathname))return route.continue();
+  if(req.method()==="GET"&&["/","/city-commercial-operations.js","/ops-route-arg-shapes-0227.mjs","/ops-route-arg-shapes-0212.mjs"].includes(url.pathname))return route.continue();
   if(req.method()!=="POST"||!url.pathname.startsWith("/rpc/"))return route.abort();
   const method=url.pathname.slice(5);if(!methods.has(method))return route.abort();
   const args=req.postDataJSON();if(method!=="session"&&method!=="list_my_city_commercial_operations_work"){

@@ -8,7 +8,10 @@ import psycopg
 
 def exercise_city_commercial_operations_browser(db,fixture,stage):
     root=Path(__file__).resolve().parents[1]
-    module=(root/'gramsetu/marketplace/city-commercial-operations.js').read_bytes()
+    app = root / "gramsetu/marketplace"
+    modules = {"/" + name: (app / name).read_bytes() for name in (
+        "city-commercial-operations.js", "ops-route-arg-shapes-0227.mjs", "ops-route-arg-shapes-0212.mjs",
+    )}
     actors={fixture[k] for k in ('seller','counter','other')}
     order=fixture['order'];mutex=threading.Lock()
     html=b'<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Commercial operations test component</title><main id="commercial"></main></html>'
@@ -20,7 +23,7 @@ def exercise_city_commercial_operations_browser(db,fixture,stage):
     class Static(Base):
         def do_GET(self):
             if self.path=='/':return self.reply(200,html,'text/html; charset=utf-8')
-            if self.path=='/city-commercial-operations.js':return self.reply(200,module,'text/javascript; charset=utf-8')
+            if self.path in modules:return self.reply(200,modules[self.path],'text/javascript; charset=utf-8')
             self.reply(404,{})
     class Bridge(Base):
         methods={
