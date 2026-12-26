@@ -3220,3 +3220,7 @@ The Rich cart offer preview requires the current selection and clears confirmati
 ### P0 suggestions and bag freshness
 
 The local TEST box form now clears results on input or change and checks all selection fields again before and after a fresh eligibility read. A silent quantity change, a change during the read or an expired suggestion cannot overwrite the existing test bag. The browser regression reproduces the stale action on the prior source and checks the real component and session storage using synthetic loopback responses. It confirms that a fresh explicit selection still updates the bag. This fixture leaves hosted offer application and checkout acceptance pending.
+
+### City E05 cart confirmation while leaving checkout
+
+The buyer's multi-seller pickup cart locks quantity and pickup controls while an eligibility read is running. Leaving checkout clears an unsubmitted review and stops the first submit if its quote read later completes. An already-sent request keeps its existing readback and byte-identical retry contract. The prior browser component sent one stale synthetic request after unmount. The updated 390 and 1440 Chromium fixture waits for a held quote, leaves checkout and observes zero submits, then reopens the same bag and requires fresh confirmation for the new quantity and slot. The existing offline, same-ID replay and actor-switch cases also run. Native stock contention remains separate from this intercepted browser proof. Hosted acceptance stays open.

@@ -85,6 +85,7 @@ export function mountCityCommercialBag(path,target){
  }
  async function run(operation){
   if(busy||!live()||networkLocked)return;if(offline()){notice("नेटवर्क नहीं है। थैला इसी टैब में है; फिर जुड़ने पर खुद जाँचें।");return;}busy=true;const c=config;
+  for(const control of body.querySelectorAll("input, select"))control.disabled=true;
   try{const id=await account(),g=epoch;if(!id||!live()||c!==config){notice("पहले अपना अधिकृत खाता खोलें।");return;}await operation(id,g,c);}
   catch{notice("काम की स्थिति अभी स्पष्ट नहीं। पहले स्थिति फिर जाँचें; दोहरा ऑर्डर या भुगतान न करें।");}
   finally{busy=false;if(live())void render();}
@@ -104,7 +105,7 @@ export function mountCityCommercialBag(path,target){
    try{
     for(const {quote} of d.items){
      const current=await rpc("read_my_city_commercial_pickup_quote",{p_scope:quote.offer_scope_id,p_slot:quote.pickup_slot_id,p_quantity:quote.quantity});
-     if(!await stable(id,g,c)||pending!==d)return;
+     if(!await stable(id,g,c)||!live()||pending!==d)return;
      if(!sameQuote(current,quote))throw Error("QUOTE_CHANGED");
     }
    }catch{
@@ -128,13 +129,13 @@ export function mountCityCommercialBag(path,target){
   const items=[];let total=0,fee=0;
   for(const entry of snapshot){
    const q=await rpc("read_my_city_commercial_pickup_quote",{p_scope:entry.offer.id,p_slot:entry.slot,p_quantity:entry.quantity});
-   if(!await stable(id,g,c)||!validQuote(q,entry))throw Error("QUOTE_CHANGED");
+   if(!await stable(id,g,c)||!live()||!validQuote(q,entry))throw Error("QUOTE_CHANGED");
    const terms=await c.loadApprovedOfferTerms({scopeId:entry.offer.id,revision:q.revision,sha256:q.terms_sha256});
    if(typeof terms!=="string"||!terms.trim()||terms.length>256000||await digest(terms)!==q.terms_sha256)throw Error("TERMS_MISMATCH");
-   if(!await stable(id,g,c))return;
+   if(!await stable(id,g,c)||!live())return;
    items.push({quote:q,terms,request:crypto.randomUUID(),proof:await proof()});total+=q.total_minor;fee+=q.pickup_fee_minor;
   }
-  if(!await stable(id,g,c))return;
+  if(!await stable(id,g,c)||!live())return;
   const keys=items.map(i=>[i.quote.seller_id,i.quote.sku_id,i.quote.pickup_location_id].join(":"));if(new Set(keys).size!==keys.length)throw Error("DUPLICATE_STOCK_SCOPE");
   pending={id:crypto.randomUUID(),items,total,fee,submitted:false,checkedAbsent:false};notice("हर ऑर्डर की मात्रा, पूरा दाम, समय और शर्तें पढ़कर पुष्टि करें।");
  }
@@ -175,6 +176,6 @@ export function mountCityCommercialBag(path,target){
  const networkBack=()=>{if(!live()||!networkLocked)return;notice("नेटवर्क लौटा। पुराने अनुरोध की स्थिति या नए दाम खुद जाँचें। कोई कार्रवाई अपने-आप नहीं होगी।");void render(true);};
  window.addEventListener("offline",networkLost);window.addEventListener("online",networkBack);
  void render();
- return{dispose(){disposed=true;localVersion++;listeners.delete(changed);window.removeEventListener("offline",networkLost);window.removeEventListener("online",networkBack);section.remove();}};
+ return{dispose(){if(disposed)return;disposed=true;if(pending&&!pending.submitted)pending=null;localVersion++;listeners.delete(changed);window.removeEventListener("offline",networkLost);window.removeEventListener("online",networkBack);section.remove();}};
 }
 if(typeof window!=="undefined"){window.addEventListener("gramsetu:staging-session-changed",()=>clear());window.addEventListener("offline",()=>{if(!listeners.size){epoch++;if(pending?.submitted===true)pending.checkedAbsent=false;else pending=null;}});}
