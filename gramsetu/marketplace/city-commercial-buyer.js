@@ -1,10 +1,11 @@
+import {BUY_AGAIN_OP} from './ops-route-arg-shapes-0227.mjs';
 import {appendCityFoodLabelNotice,hasQuoteFoodLabel,hasReviewedFoodLabelRoute,readReviewedFoodLabel,reviewedFoodLabelFromQuote,sameReviewedFoodLabel,mountCityCommercialPublicOfferDisclosure} from './city-commercial-public-disclosure.js';
 // Commercial City UI is explicitly injected by its approved build, never query/localStorage enabled.
 // Proof raw bytes are held only in the current buyer's memory; never logged, serialized or persisted.
 let configuration=null;
 const uuid=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
 const sha=/^[0-9a-f]{64}$/;
-const allow=new Set(['list_city_commercial_pickup_offers','list_city_commercial_pickup_collection_offers','list_city_commercial_offer_media','list_my_city_commercial_pickup_slots','read_my_city_commercial_pickup_quote','submit_my_city_commercial_pickup','list_my_city_commercial_orders','reissue_my_city_commercial_pickup_proof','request_my_city_commercial_cancel','read_my_city_commercial_cancel','read_my_verified_pickup_rating_panel','record_my_verified_pickup_rating']);
+const allow=new Set([BUY_AGAIN_OP,'list_city_commercial_pickup_offers','list_city_commercial_pickup_collection_offers','list_city_commercial_offer_media','list_my_city_commercial_pickup_slots','read_my_city_commercial_pickup_quote','submit_my_city_commercial_pickup','list_my_city_commercial_orders','reissue_my_city_commercial_pickup_proof','request_my_city_commercial_cancel','read_my_city_commercial_cancel','read_my_verified_pickup_rating_panel','record_my_verified_pickup_rating']);
 const collections={'/browse/village-origin':new Set(['VILLAGE_NONFOOD','VILLAGE_FOOD','VILLAGE_COW_BASED']),'/browse/local-food':new Set(['MP_FOOD_SPECIALTY']),'/browse/arts-crafts':new Set(['MP_ART_HANDLOOM'])};
 const collectionKeys={'/browse/village-origin':'VILLAGE_ORIGIN','/browse/local-food':'MP_LOCAL_FOOD','/browse/arts-crafts':'MP_ART_HANDLOOM'};
 const collectionTitles={'/browse/village-origin':'गाँव के उत्पाद','/browse/local-food':'मध्य प्रदेश के खास स्वाद','/browse/arts-crafts':'कला और हैंडलूम'};
@@ -193,7 +194,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  }
  notice('दाम और समय जाँचें और पुष्टि करें।');}));const wait=node('p','',{role:'status','aria-live':'polite'}),retry=button('केंद्र के समय फिर जाँचें',()=>guarded(async x=>{if(await session(x)===user&&user&&valid(x)&&bag===item)await loadSlots(x);}));quoteButton.disabled=true;retry.disabled=true;content.append(name,label,slotLabel,quoteButton,wait,retry,confirmed,button('दूसरा सामान देखें',()=>{if(!busy&&!pending?.submitted){dropQuoteAction();bag=null;pending=null;renderGuest();}}));quoteAction={action:quoteButton,retry,wait,slot:select,actor:user,item,ready:()=>slotsReady};syncQuoteAction();
  for(const control of [qty,select]){control.addEventListener('input',changed);control.addEventListener('change',changed);}
- async function loadSlots(x){const old=select.value;slotsReady=false;changed();syncQuoteAction();notice('केंद्र के उपलब्ध समय जाँच रहे हैं…');const slots=await rpc('list_my_city_commercial_pickup_slots',{p_scope:item.id});if(!valid(x)||bag!==item||!select.isConnected)return;if(!Array.isArray(slots)||slots.some(s=>!uuid.test(s.slot_id)))throw Error('SLOTS_INVALID');select.replaceChildren();for(const s of slots)select.append(node('option',`${time(s.opens_at)} से ${time(s.closes_at)}`,{value:s.slot_id}));if(slots.some(s=>s.slot_id===old))select.value=old;else if(old&&slots.length){select.prepend(node('option','पुराना समय उपलब्ध नहीं · नया समय चुनें',{value:'',disabled:''}));select.value='';}slotsReady=slots.length>0;changed();syncQuoteAction();notice(slots.length?'अपनी मात्रा और समय चुनें।':'अभी इस केंद्र पर समय उपलब्ध नहीं है।');}
+ async function loadSlots(x){const old=select.value;slotsReady=false;changed();syncQuoteAction();notice('केंद्र के उपलब्ध समय जाँच रहे हैं…');const slots=await rpc('list_my_city_commercial_pickup_slots',{p_scope:item.id});if(!valid(x)||bag!==item||!select.isConnected)return;if(!Array.isArray(slots)||slots.some(s=>!uuid.test(s.slot_id)))throw Error('SLOTS_INVALID');select.replaceChildren();for(const s of slots)select.append(node('option',`${time(s.opens_at)} से ${time(s.closes_at)}`,{value:s.slot_id}));if(slots.some(s=>s.slot_id===old))select.value=old;else if((old||item.requirePickupSelection)&&slots.length){select.prepend(node('option',old?'पुराना समय उपलब्ध नहीं · नया समय चुनें':'केंद्र का समय चुनें',{value:'',disabled:''}));select.value='';}slotsReady=slots.length>0;changed();syncQuoteAction();notice(slots.length?'अपनी मात्रा और समय चुनें।':'अभी इस केंद्र पर समय उपलब्ध नहीं है।');}
  if(resume?.scope===item.id){qty.value=String(resume.qty);if(resume.slot)select.append(node('option','पहले चुना समय · पात्रता फिर जाँचें',{value:resume.slot}));syncQuoteAction();notice('पुराना चुनाव वापस मिला। दाम और समय की पात्रता फिर जाँचें।');return;}await loadSlots(e);}
  async function submit(e,confirmedDraft=null){const draft=pending;if(!draft||offline()||draft.submitted===true||confirmedDraft!==draft)return;const id=await session(e);if(!valid(e)||!id||draft!==pending||offline())return;
   let current;
@@ -345,6 +346,74 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   await renderOrders(epoch);
   return false;
  }
+ function renderBuyAgain(card, order, actor) {
+  const box = node('section', null, {'data-city-buy-again':'true'});
+  const status = node('p', '', {role:'status'});
+  const offerDetails = node('div', null);
+  let reviewed = null;
+  const match = ['id','revision','sale_model','category_class','product_name','sku_code','public_name',
+   'net_quantity','quantity_unit','location_name','unit_price_minor','tax_per_unit_minor','pickup_fee_minor','max_quantity'];
+  async function currentOffer(e) {
+   if (!box.isConnected || pending?.submitted || await session(e)!==actor || !valid(e)) return;
+   const result = await rpc(BUY_AGAIN_OP, {p_order:order.order_id});
+   if (!box.isConnected || !valid(e) || await session(e)!==actor || !valid(e)) return;
+   if (result?.actor_id!==actor || result.order_id!==order.order_id || result.mode!=='test') throw Error('INVALID_BUY_AGAIN');
+   if (result.status==='UNAVAILABLE' && result.offer===null) return null;
+   const offer = result.offer;
+   if (result.status!=='AVAILABLE' || !validOffer(offer) || offer.mode!=='test' ||
+    !Number.isSafeInteger(offer.revision) || offer.revision<1 || !validOfferLabel(offer.location_name,300)) throw Error('INVALID_BUY_AGAIN');
+   return offer;
+  }
+  function show(offer) {
+   reviewed = offer;
+   offerDetails.replaceChildren();
+   if (offer === null) {
+    status.textContent='इसी सामान का सत्यापित ऑफ़र इस पिकअप केंद्र पर अभी उपलब्ध नहीं है।';
+    return;
+   }
+   offerDetails.append(node('p',offer.product_name+' · '+offer.net_quantity+' '+offer.quantity_unit+' प्रति पैक'),
+    node('p','आज का पैक भाव '+money(offer.unit_price_minor)+' · कर '+money(offer.tax_per_unit_minor)+' · केंद्र शुल्क '+money(offer.pickup_fee_minor)),
+    node('p','लेने का केंद्र: '+offer.location_name),
+    node('p','थैले में नया समय और पूरी खरीद की शर्तें जाँचें।'),
+    button(bag?'इस पैक से थैला बदलें':'एक पैक थैले में जोड़ें',()=>guarded(async e=>{
+     if (reviewed!==offer || !offerDetails.isConnected) return;
+     try {
+      const fresh = await currentOffer(e);
+      if (fresh===undefined) return;
+      if (!fresh || match.some(key=>fresh[key]!==offer[key])) {
+       show(fresh);
+       if (fresh) status.textContent='ऑफ़र बदल गया है। नया भाव और केंद्र देखकर फिर पुष्टि करें।';
+       return;
+      }
+      bag = {...fresh,requirePickupSelection:true};
+      pending = null;
+      snapshotDraft = null;
+      location.hash='/workspace/customer/cart';
+     } catch {
+      reviewed = null;
+      offerDetails.replaceChildren();
+      status.textContent='नया ऑफ़र नहीं खुला। फिर खरीदें दबाकर दोबारा देखें।';
+     }
+    })));
+  }
+  box.append(button('फिर खरीदें',()=>guarded(async e=>{
+   reviewed = null;
+   offerDetails.replaceChildren();
+   status.textContent='वर्तमान ऑफ़र जाँच रहे हैं…';
+   try {
+    const offer = await currentOffer(e);
+    if (offer===undefined) {
+     if (box.isConnected && valid(e)) status.textContent='पहले पिछले अनुरोध की स्थिति देखें।';
+     return;
+    }
+    status.textContent='';
+    show(offer);
+   } catch {
+    if (box.isConnected && valid(e)) status.textContent='नया ऑफ़र नहीं खुला। फिर खरीदें दबाकर दोबारा देखें।';
+   }
+  })),status,offerDetails);
+  card.append(box);
+ }
  async function renderOrders(e){invalidateQuote=null;snapshotDraft=null;discardUnsubmitted();const id=await session(e);if(!valid(e))return;dropRecoveryAction();dropRatings();content.replaceChildren();if(!id){content.append(login());notice('निजी ऑर्डर बिना साइन इन नहीं दिखेंगे।');return;}
  if(counterAssistance){const assist=node('div',null);content.append(assist);renderCounterLookup(assist,id);}
  await renderPickupRecovery(e,id);if(!valid(e))return;const rows=await rpc('list_my_city_commercial_orders',{p_limit:20});if(!valid(e)||await session(e)!==id)return;if(!Array.isArray(rows)||rows.some(o=>!uuid.test(o.order_id)||!orderStates.has(o.order_status)||!isAmount(o.amount_minor)||o.currency!=='INR'))throw Error('ORDERS_INVALID');notice(rows.length?'आपके सर्वर से जुड़े ऑर्डर।':'अभी कोई ऑर्डर नहीं मिला।');content.append(button('स्थिति फिर जाँचें',refresh));
@@ -372,6 +441,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   card.append(node('p','भुगतान मिला। केंद्र जाने से पहले पैक तैयार होने की पुष्टि देखें।',{'data-commercial-pickup-next':'true'}));
  }else if(o.order_status==='DELIVERED'){
   card.append(node('p','सामान सौंपने का रिकॉर्ड दर्ज है। अब केंद्र जाने की ज़रूरत नहीं है।',{'data-commercial-pickup-next':'true'}));
+  if(cfg.buyAgainEnabled===true&&cfg.mode==='test'&&cfg.pickupCheckoutEnabled===true)renderBuyAgain(card,o,id);
  }
  if(['ORDER_CREATED','SELLER_ACCEPTED','PAYMENT_PENDING'].includes(o.order_status)){
  const old=cancelRequests.get(o.order_id),box=node('section',null,{'data-commercial-cancel':'true'}),lab=node('label','रद्द करने का कारण'),reason=node('select',null,{required:''});

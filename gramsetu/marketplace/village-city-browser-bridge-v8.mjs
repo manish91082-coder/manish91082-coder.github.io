@@ -3,7 +3,7 @@
  * This revision intentionally admits controlled TEST manifests only. LIVE
  * transport remains a separate signed release and cannot be switched on here.
  */
-import {GUEST,PRIVATE,AUTH,PAYMENT,GROUPS,APPROVED_SYNTHETIC_CHECKOUT_ROUTES} from './route-inventory.mjs';import {ARG_SHAPES} from './route-arg-shapes.mjs';import {OPS_ARG_SHAPES,DELIVERY_OPS,MAKE_TO_ORDER_OPS,SHORTAGE_OPS,COUNTER_ASSIST_OPS,STOCK_INTEREST_OPS} from './ops-route-arg-shapes-0227.mjs';import {AFTERCARE_ARG_SHAPES} from './aftercare-route-arg-shapes-0223.mjs';
+import {GUEST,PRIVATE,AUTH,PAYMENT,GROUPS,APPROVED_SYNTHETIC_CHECKOUT_ROUTES} from './route-inventory.mjs';import {ARG_SHAPES} from './route-arg-shapes.mjs';import {OPS_ARG_SHAPES,DELIVERY_OPS,MAKE_TO_ORDER_OPS,SHORTAGE_OPS,COUNTER_ASSIST_OPS,STOCK_INTEREST_OPS,BUY_AGAIN_OP} from './ops-route-arg-shapes-0227.mjs';import {AFTERCARE_ARG_SHAPES} from './aftercare-route-arg-shapes-0223.mjs';
 const UUID=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/,SHA=/^[a-f0-9]{64}$/,COMMIT=/^[a-f0-9]{40}$/;
 const plain=v=>v&&Object.getPrototypeOf(v)===Object.prototype;const exact=(v,k)=>plain(v)&&Object.keys(v).length===k.length&&k.every(x=>Object.hasOwn(v,x));
 const assert=(v,code='GS_TRANSPORT_CLOSED')=>{if(!v)throw Error(code);};const bytes=v=>new TextEncoder().encode(v);const hash=async v=>Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',v)),b=>b.toString(16).padStart(2,'0')).join('');
@@ -31,6 +31,7 @@ function argBody(name,args,operational=false,aftercare=false){
   if(name===start)assert(plain(args.p_reviewed_quote)&&args.p_quantity>=1&&args.p_quantity<=100,'GS_COUNTER_ASSIST_SCOPE');
   if(name===submit)assert(plain(args.p_reviewed_quote)&&SHA.test(args.p_proof_sha256),'GS_COUNTER_ASSIST_SCOPE');
  }
+ if(name===BUY_AGAIN_OP)assert(operational&&typeof args.p_order==='string','GS_BUY_AGAIN_SCOPE');
  if(name===STOCK_INTEREST_OPS.list){
   assert(operational&&typeof args.p_pin==='string'&&/^[1-9][0-9]{5}$/.test(args.p_pin)&&
    Number.isInteger(args.p_limit)&&args.p_limit>=1&&args.p_limit<=20,'GS_STOCK_INTEREST_SCOPE');

@@ -223,7 +223,7 @@
     },
     "gramsetu/marketplace/city-commercial-buyer.js": {
       "mode": "100644",
-      "sha256": "3e383d48eac0c472ef056954920bce9730b5e5a83e6a38ccb8a299f700ef6269"
+      "sha256": "5bd0a60d1629938d0041b14d14831fc8328268b97d8cae08274254076e49c3ba"
     },
     "gramsetu/marketplace/city-commercial-catalogue-import.js": {
       "mode": "100644",
@@ -1713,6 +1713,10 @@
       "mode": "100644",
       "sha256": "12eac93196a33147be2875d10fb5e1866514992fdcd4570f8bc6b99d58fbef97"
     },
+    "gramsetu/marketplace/e2e/rich-city-buy-again-restore.cjs": {
+      "mode": "100644",
+      "sha256": "49942711e7c5dadbbe2ad1693d9c612f997904e065f1320f3c9c2a05793a90f0"
+    },
     "gramsetu/marketplace/e2e/rich-city-center-cash-session-restore.cjs": {
       "mode": "100644",
       "sha256": "9b42b966709689d39cefb3a7febfaa3c704935a826db98be0cf2d73d43f23247"
@@ -2179,7 +2183,7 @@
     },
     "gramsetu/marketplace/ops-route-arg-shapes-0227.mjs": {
       "mode": "100644",
-      "sha256": "b7ab285db27ee90e37d1eeead252df187ef44abb8e1c9ca185af1b87709c6b7c"
+      "sha256": "af4b58eea878c563bf6e08a56a77ae4808f6c3714dc1fbbe5a0c01726a0e8466"
     },
     "gramsetu/marketplace/p0-box-suggestions.js": {
       "mode": "100644",
@@ -4455,7 +4459,7 @@
     },
     "gramsetu/marketplace/rich-city-shell.js": {
       "mode": "100644",
-      "sha256": "56e3733099a585c557767dd6c2d69ee2e3115cc00311fc89cb20080f956ee68f"
+      "sha256": "db6294045680f388448886212962e538a84f97e3c98f286d5efe782bc33e085f"
     },
     "gramsetu/marketplace/rich-e08-cash-client.mjs": {
       "mode": "100644",
@@ -4663,7 +4667,7 @@
     },
     "gramsetu/marketplace/village-city-browser-bridge-v8.mjs": {
       "mode": "100644",
-      "sha256": "5237c69a5da6bb52920db216e2365ae03b5cac46d40473ee4c7e9fc9db319272"
+      "sha256": "1a96e0c169d993fd691bfbb5c9f6c0b0063b9495896576a9c4dcd4685d560a69"
     },
     "gramsetu/marketplace/village-city-browser-bridge.mjs": {
       "mode": "100644",
