@@ -8,9 +8,13 @@ const root=path.resolve(__dirname,'..');
 const origin='https://gs-buy-again.invalid',base=origin+'/gramsetu/marketplace/';
 const sourceSha=require('node:child_process').execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
 const id=n=>String(n).padStart(8,'0')+'-1111-4111-8111-111111111111';
-const BUYER=id(1),OTHER=id(2),ORDER=id(3),SCOPE=id(4),SLOT=id(5),SELLER=id(6),OLD_SLOT=id(7);
+const nativeGate=process.env.GRAMSETU_BUY_AGAIN_NATIVE_GATE ? new URL(process.env.GRAMSETU_BUY_AGAIN_NATIVE_GATE) : null;
+const fixture=nativeGate ? JSON.parse(process.env.GRAMSETU_BUY_AGAIN_NATIVE_FIXTURE) : null;
+if(nativeGate)assert(nativeGate.protocol==='http:'&&nativeGate.hostname==='127.0.0.1'&&nativeGate.port&&nativeGate.pathname==='/'&&!nativeGate.username&&!nativeGate.password&&!nativeGate.search&&!nativeGate.hash);
+const BUYER=fixture?.buyer??id(1),OTHER=fixture?.other??id(2),ORDER=fixture?.order??id(3),SCOPE=fixture?.scope??id(4),
+ SLOT=fixture?.slot??id(5),SELLER=id(6),OLD_SLOT=fixture?.old_slot??id(7);
 const review='read_my_city_test_buy_again_offer';
-const terms='जाँची हुई नई परीक्षण खरीद और वापसी शर्तें';
+const terms=fixture?.terms??'जाँची हुई नई परीक्षण खरीद और वापसी शर्तें';
 const digest=value=>createHash('sha256').update(value).digest('hex');
 const termsSha=digest(terms);
 const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.html':'text/html;charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp'};
@@ -28,7 +32,7 @@ async function run(browser,width){
    routes:{guest:['list_city_commercial_pickup_offers'],private:['list_my_city_commercial_orders','list_my_city_commercial_pickup_slots',
     'read_my_city_commercial_pickup_quote','submit_my_city_commercial_pickup'],
     operations:admit?[review]:[],auth:['session'],payment:[],packet:[],aftercare:[],refundStatus:[]},
-   offerArtifacts:{[SCOPE]:{revision:3,sha256:termsSha}}};
+   offerArtifacts:{[SCOPE]:{revision:fixture?.revision??3,sha256:termsSha}}};
   const raw=JSON.stringify(manifest);
   return fs.readFileSync(path.join(root,'rich-city-build.js'),'utf8').replace('export const RICH_CITY_BUILD=null;','export const RICH_CITY_BUILD='+JSON.stringify({
     enabled:true,rpcMode:'same_origin_village_city_v8',mode:'test',origin,sourceSha,authUrl:origin+'/api/gramsetu/auth',
@@ -46,6 +50,16 @@ async function run(browser,width){
     assert.equal(headers['x-gramsetu-expected-actor'],actor);
     assert.equal(headers.authorization,undefined);
     calls.push({name,actor,args});
+    if(nativeGate){
+     const routed=name===review?'/api/gramsetu/ops/private/':'/api/gramsetu/rpc/private/';
+     assert.equal(u.pathname,routed+name);
+     assert([review,'list_my_city_commercial_orders','list_my_city_commercial_pickup_slots','read_my_city_commercial_pickup_quote'].includes(name));
+     const response=await route.fetch({
+      url:new URL(name,nativeGate).href,method:'POST',maxRedirects:0,
+      headers:{'Content-Type':'application/json','X-Fixture-Actor':actor},postData:JSON.stringify(args),
+     });
+     return route.fulfill({response});
+    }
     if(name==='list_my_city_commercial_orders'){
      return json({value:actor===BUYER?[{order_id:ORDER,order_number:'QA-OLD-ORDER',product_name:'परीक्षण बुना पैक',
       seller_name:'परीक्षण विक्रेता',quantity:1,amount_minor:3000,currency:'INR',mode:'test',pickup_site_name:'उज्जैन केंद्र',
@@ -91,6 +105,37 @@ async function run(browser,width){
  const order=page.locator('[data-commercial-order="'+ORDER+'"]');
  const buy=order.getByRole('button',{name:'फिर खरीदें',exact:true});
  const add=order.getByRole('button',{name:'एक पैक थैले में जोड़ें',exact:true});
+ if(nativeGate){
+  admit=true;
+  await open(orders);
+  await buy.click();
+  await order.getByText(/₹31\.00/).waitFor();
+  await add.click();
+  await page.waitForURL('**#'+cart);
+  const buyer=page.locator('[data-city-commercial-buyer]');
+  const slots=buyer.getByLabel('केंद्र पर लेने का समय');
+  await slots.locator('option[value="'+SLOT+'"]').waitFor({state:'attached'});
+  assert.equal(await slots.inputValue(),'');
+  assert.equal(await slots.locator('option[value="'+OLD_SLOT+'"]').count(),0);
+  await slots.selectOption(SLOT);
+  await buyer.getByRole('button',{name:'कुल दाम और शर्तें देखें',exact:true}).click();
+  await buyer.getByText(terms,{exact:true}).waitFor();
+  assert.equal(calls.filter(call=>call.name==='offer-terms').length,1);
+  assert.deepEqual(calls.find(call=>call.name==='read_my_city_commercial_pickup_quote').args,
+   {p_scope:SCOPE,p_slot:SLOT,p_quantity:1});
+
+  actor=OTHER;
+  await open(orders);
+  await buyer.getByText(/कोई ऑर्डर नहीं/).waitFor();
+  assert.equal(await buy.count(),0);
+  assert.equal(calls.filter(call=>call.name===review).length,2);
+  assert(calls.filter(call=>call.name===review).every(call=>call.actor===BUYER));
+  assert.equal(calls.some(call=>call.name==='submit_my_city_commercial_pickup'),false);
+  assert.deepEqual(errors,[]);
+  await ctx.close();
+  console.log('PASS native PostgreSQL buy-again through Hindi browser, current price/slot/terms, no checkout and account isolation',width);
+  return;
+ }
  await open(orders);
  await order.waitFor();
  assert.equal(await buy.count(),0);
@@ -147,6 +192,6 @@ async function run(browser,width){
 }
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});
- try{for(const width of [390,1440])await run(browser,width);}
+ try{for(const width of nativeGate?[390]:[390,1440])await run(browser,width);}
  finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

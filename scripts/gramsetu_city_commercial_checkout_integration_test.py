@@ -14,6 +14,7 @@ from gramsetu_city_commercial_pickup_test import exercise_city_commercial_pickup
 from gramsetu_city_commercial_buyer_workflow_test import exercise_city_commercial_buyer_workflow
 from gramsetu_city_commercial_operations_browser_test import exercise_city_commercial_operations_browser
 from gramsetu_city_stock_interest_browser_test import exercise_city_stock_interest_browser
+from gramsetu_city_buy_again_browser_test import exercise_city_buy_again_browser
 from gramsetu_city_commercial_return_test import exercise_city_commercial_return
 from gramsetu_city_commercial_aftercare_browser_test import exercise_city_commercial_aftercare_browser
 from gramsetu_city_commercial_refund_test import exercise_city_commercial_refund
@@ -536,6 +537,8 @@ def exercise_city_test_buy_again(db, fixture, order, scope, slot, source_lot, tr
     assert scoped(buyer,read,(order,))["offer"]["id"]==str(scope)
 
     # The listing and approved offer both carry the new price. The receipt never changes.
+    terms="जाँची हुई नई परीक्षण खरीद और वापसी शर्तें"
+    terms_hash=sha256(terms.encode()).hexdigest()
     db.execute("""UPDATE marketplace.seller_listings SET unit_price=31 WHERE id=
       (SELECT listing_id FROM marketplace.city_commercial_offer_scopes WHERE id=%s)""",(scope,))
     new_scope=value("""INSERT INTO marketplace.city_commercial_offer_scopes
@@ -547,7 +550,7 @@ def exercise_city_test_buy_again(db, fixture, order, scope, slot, source_lot, tr
       revision+1,category_class,pincode,%s,%s,required_compliance_types,required_accepted_types,
       3100,tax_per_unit_minor,pickup_fee_minor,max_quantity,verified_by,approved_by,
       clock_timestamp(),clock_timestamp(),valid_until,true,true
-     FROM marketplace.city_commercial_offer_scopes WHERE id=%s RETURNING id""",(digest,digest,scope))
+     FROM marketplace.city_commercial_offer_scopes WHERE id=%s RETURNING id""",(terms_hash,digest,scope))
 
     def state():
         return db.execute("""SELECT
@@ -565,6 +568,17 @@ def exercise_city_test_buy_again(db, fixture, order, scope, slot, source_lot, tr
     assert not {"pickup_slot_id","terms_sha256","p_raw_proof","old_price","order_id"}&found["offer"].keys()
     assert value("SELECT reviewed_quote FROM marketplace.city_commercial_checkout_orders WHERE order_id=%s",(order,))==history
     assert state()==baseline
+    fresh_slot=value("""INSERT INTO marketplace.assisted_pickup_slots
+      (pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
+      SELECT pickup_location_id,clock_timestamp()+interval '2 minutes',
+       clock_timestamp()+interval '20 minutes',2,2
+      FROM marketplace.assisted_pickup_slots WHERE id=%s RETURNING id""",(slot,))
+    exercise_city_buy_again_browser(db,dict(buyer=str(buyer),other=str(other),order=str(order),
+        scope=str(new_scope),slot=str(fresh_slot),old_slot=str(slot),terms=terms,revision=2))
+    assert value("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",(fresh_slot,))==2
+    assert value("SELECT reviewed_quote FROM marketplace.city_commercial_checkout_orders WHERE order_id=%s",(order,))==history
+    assert state()==baseline
+    print("PASS #72 native browser fresh quote leaves historical receipt, inventory, both slots, holds, orders and payments unchanged")
     db.execute("UPDATE marketplace.city_commercial_offer_scopes SET sales_enabled=false WHERE id=%s",(new_scope,))
     assert scoped(buyer,read,(order,))==sold_out
     assert state()==baseline
