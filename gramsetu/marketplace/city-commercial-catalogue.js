@@ -126,18 +126,55 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
    }
    if(authorRoleAllowed&&(!a.sellerDraft||!sellerDraftUnresolved.has(uid))&&context.policy&&context.seller_sites.length&&context.sources.length){
     const form=document.createElement("form");
-    form.innerHTML='<h3>नया कला / गैर-खाद्य उत्पाद</h3><label>आपका अधिकृत स्थान<select name="site" required></select></label><label>अधिकृत उत्पादक<select name="source" required></select></label><label>उत्पाद परिवार खोजें<input name="family_search" maxlength="100"></label><button type="button" data-family-search>परिवार खोजें</button><label>उत्पाद परिवार<select name="family" required></select></label><label>नाम<input name="name" required maxlength="160"></label><label>प्रकार / रंग<input name="variant" required maxlength="80"></label><label>सामग्री<textarea name="materials" required maxlength="500"></textarea></label><label>पैक मात्रा<input name="quantity" type="number" min="1" max="1000" step="1" required></label><label>इकाई<select name="unit"><option value="piece">नग</option><option value="set">सेट</option></select></label><label>उत्पत्ति का काम<select name="activity" required></select></label><label>पैक का दाम ₹<input name="price" inputmode="decimal" required pattern="[0-9]+([.][0-9]{1,2})?"></label><p>स्रोत/निजी दस्तावेज़ केवल अलग अधिकृत सेवा में। यहाँ खरीद या बिक्री शुरू नहीं होगी।</p><label><input name="confirm" type="checkbox" required>सही विवरण की पुष्टि करता/करती हूँ।</label><button class="gs-action" type="submit">उत्पाद प्रारूप भेजें</button>';
+    form.innerHTML='<h3>नया कला / गैर-खाद्य उत्पाद</h3><label>आपका अधिकृत स्थान<select name="site" required></select></label><label>अधिकृत उत्पादक<select name="source" required></select></label><label>उत्पाद परिवार खोजें<input name="family_search" maxlength="100"></label><button type="button" data-family-search>परिवार खोजें</button><p role="status" data-family-search-status></p><label>उत्पाद परिवार<select name="family" required></select></label><label>नाम<input name="name" required maxlength="160"></label><label>प्रकार / रंग<input name="variant" required maxlength="80"></label><label>सामग्री<textarea name="materials" required maxlength="500"></textarea></label><label>पैक मात्रा<input name="quantity" type="number" min="1" max="1000" step="1" required></label><label>इकाई<select name="unit"><option value="piece">नग</option><option value="set">सेट</option></select></label><label>उत्पत्ति का काम<select name="activity" required></select></label><label>पैक का दाम ₹<input name="price" inputmode="decimal" required pattern="[0-9]+([.][0-9]{1,2})?"></label><p>स्रोत/निजी दस्तावेज़ केवल अलग अधिकृत सेवा में। यहाँ खरीद या बिक्री शुरू नहीं होगी।</p><label><input name="confirm" type="checkbox" required>सही विवरण की पुष्टि करता/करती हूँ।</label><button class="gs-action" type="submit">उत्पाद प्रारूप भेजें</button>';
     const site=form.elements.site,source=form.elements.source,activity=form.elements.activity,family=form.elements.family;
-    let visibleFamilies=context.families,familyQuery="";
-    selectOptions(site,context.seller_sites,"location_id",x=>x.location_name);selectOptions(family,visibleFamilies,"family_id",x=>x.family_name);
-    form.querySelector("[data-family-search]").addEventListener("click",async ev=>{const btn=ev.currentTarget;btn.disabled=true;try{const query=form.elements.family_search.value,found=await rpc("read_my_city_commercial_catalogue_context",{p_category:"ART",p_search:query,p_limit:30});if(!live(version)||await session()!==user||!live(version))return;if(found?.policy?.policy_id!==context.policy.policy_id||!Array.isArray(found.families))throw Error("POLICY_CHANGED");familyQuery=query;visibleFamilies=found.families;selectOptions(family,visibleFamilies,"family_id",x=>x.family_name);}catch{if(live(version)){visibleFamilies=[];selectOptions(family,[],"family_id",x=>x.family_name);status.textContent="अधिकृत परिवार खोज उपलब्ध नहीं।";}}finally{btn.disabled=false;}});
+    const queryInput=form.elements.family_search;
+    const searchButton=form.querySelector("[data-family-search]");
+    const searchStatus=form.querySelector("[data-family-search-status]");
+    let visibleFamilies=context.families,familyQuery="",searchVersion=0,searchPending=false;
+    function renderFamilies(entries){
+     selectOptions(family,entries,"family_id",x=>x.family_name);
+     visibleFamilies=entries;
+    }
+    selectOptions(site,context.seller_sites,"location_id",x=>x.location_name);
+    renderFamilies(visibleFamilies);
+    queryInput.addEventListener("input",()=>{
+     searchVersion++;
+     renderFamilies([]);
+     searchStatus.textContent="नई खोज के लिए परिवार खोजें दबाएँ।";
+    });
+    searchButton.addEventListener("click",async()=>{
+     if(searchPending||busy)return;
+     const query=queryInput.value.trim(),search=++searchVersion;
+     const current=()=>form.isConnected&&live(version)&&user===uid&&search===searchVersion&&queryInput.value.trim()===query;
+     searchPending=true;
+     searchButton.setAttribute("aria-disabled","true");
+     renderFamilies([]);
+     searchStatus.textContent="अधिकृत उत्पाद परिवार खोज रहे हैं…";
+     try{
+      const found=await rpc("read_my_city_commercial_catalogue_context",{p_category:"ART",p_search:query,p_limit:30});
+      if(!current()||await session()!==uid||!current())return;
+      if(found?.policy?.policy_id!==context.policy.policy_id||!Array.isArray(found.families))throw Error("POLICY_CHANGED");
+      renderFamilies(found.families);
+      familyQuery=query;
+      searchStatus.textContent=visibleFamilies.length?"मिले परिवारों में से एक चुनें।":"इस खोज में कोई अधिकृत परिवार नहीं मिला।";
+     }catch{
+      if(current()){
+       renderFamilies([]);
+       searchStatus.textContent="अभी अधिकृत परिवारों की खोज पूरी नहीं हो सकी। फिर खोजें।";
+      }
+     }finally{
+      searchPending=false;
+      searchButton.removeAttribute("aria-disabled");
+     }
+    });
     function sourceOptions(){selectOptions(source,context.sources.filter(x=>x.location_id===site.value),"producer_site_id",x=>x.public_name+" · "+x.site_name+" · "+x.district);activityOptions();}
     function activityOptions(){activity.replaceChildren(new Option("चुनें",""));const src=context.sources.find(x=>x.location_id===site.value&&x.producer_site_id===source.value);for(const k of src?.activity_types||[])if(["MADE","PROCESSED","PACKED","ASSEMBLED"].includes(k))activity.append(new Option({MADE:"बनाया",PROCESSED:"प्रसंस्करण",PACKED:"पैक किया",ASSEMBLED:"जोड़ा"}[k],k));}
     site.addEventListener("change",sourceOptions);source.addEventListener("change",activityOptions);sourceOptions();
     form.addEventListener("submit",e=>{e.preventDefault();if(!form.checkValidity()||busy)return;
      const src=context.sources.find(x=>x.location_id===site.value&&x.producer_site_id===source.value);
      const [whole,fraction=""]=form.elements.price.value.split(".");const price=Number(whole)*100+Number(fraction.padEnd(2,"0"));
-     if(!src||!context.seller_sites.some(x=>x.location_id===site.value)||!visibleFamilies.some(x=>x.family_id===family.value)||!src.activity_types.includes(activity.value)||!Number.isSafeInteger(price)||price<100||price>999999999){status.textContent="सही अधिकृत स्रोत, परिवार और दाम चुनें।";return;}
+     if(!src||queryInput.value.trim()!==familyQuery||!context.seller_sites.some(x=>x.location_id===site.value)||!visibleFamilies.some(x=>x.family_id===family.value)||!src.activity_types.includes(activity.value)||!Number.isSafeInteger(price)||price<100||price>999999999){status.textContent="सही अधिकृत स्रोत, परिवार और दाम चुनें।";return;}
      form.inert=true;void mutate(version,"submit_city_commercial_catalogue_draft",{p_policy:exactId(context.policy.policy_id),p_location:site.value,p_family:family.value,p_producer_site:source.value,p_name:form.elements.name.value,p_variant:form.elements.variant.value,p_quantity:Number(form.elements.quantity.value),p_unit:form.elements.unit.value,p_materials:form.elements.materials.value,p_activity:activity.value,p_price_minor:price},familyQuery).finally(()=>{if(form.isConnected)form.inert=false;});
     });author.append(form);
    }else if(authorRoleAllowed)author.append(node("p",a.sellerDraft&&sellerDraftUnresolved.has(uid)?unknownDraftMessage:"नया उत्पाद जोड़ने के लिए चालू नीति, अपना सत्यापित स्थान और अधिकृत स्रोत आवश्यक हैं।"));

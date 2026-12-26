@@ -3270,3 +3270,7 @@ Catalogue and media manifest now agree on the Hindi wording for `CRAFT-0005` and
 ### Narmadapuram tourism reference in the product catalogue
 
 The existing detail route opens `MP-0030` as a tourism service reference and links the retained state source. The view has no product photo, booking, cart, seller application or availability control. The service remains outside the retail catalogue, product photo review and order flow. The placeholder pantry image was removed from its source row. The independent packed-app browser regression also checks the search exclusion and a normal product detail route.
+
+### City seller product family search follows the current query
+
+Editing the search clears the family selection and invalidates a pending result. The search keeps the typed product draft, announces empty and failed searches separately, and requires a fresh selection from the current result before submission. The synthetic V13 rich-shell regression intercepts the earlier query while the seller edits it and checks that it cannot restore obsolete choices. Search performs no write. Existing seller role and server readback gates apply to the separate draft submission.
