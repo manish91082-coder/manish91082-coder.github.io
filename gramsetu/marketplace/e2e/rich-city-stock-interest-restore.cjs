@@ -8,7 +8,10 @@ const root=path.resolve(__dirname,'..');
 const origin='https://gs-stock-interest.invalid',base=origin+'/gramsetu/marketplace/';
 const sourceSha=require('node:child_process').execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
 const id=n=>String(n).padStart(8,'0')+'-1111-4111-8111-111111111111';
-const BUYER=id(1),OTHER=id(2),CURSOR=id(3),SCOPE=id(4),PIN='456001';
+const nativeGate=process.env.GRAMSETU_STOCK_INTEREST_NATIVE_GATE ? new URL(process.env.GRAMSETU_STOCK_INTEREST_NATIVE_GATE) : null;
+const fixture=nativeGate ? JSON.parse(process.env.GRAMSETU_STOCK_INTEREST_NATIVE_FIXTURE) : null;
+if(nativeGate)assert(nativeGate.protocol==='http:'&&nativeGate.hostname==='127.0.0.1'&&nativeGate.port&&nativeGate.pathname==='/'&&!nativeGate.username&&!nativeGate.password&&!nativeGate.search&&!nativeGate.hash);
+const BUYER=fixture?.buyer??id(1),OTHER=fixture?.other??id(2),CURSOR=id(3),SCOPE=fixture?.scope??id(4),PIN='456001';
 const notice='GRAMSETU-CITY-TEST-COMMERCIAL-STOCK-INTEREST-1.0';
 const list='list_my_city_test_commercial_stock_interest',review='review_my_city_test_commercial_stock_interest';
 const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.html':'text/html;charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp'};
@@ -38,6 +41,17 @@ async function run(browser,width){
     assert.equal(u.pathname,'/api/gramsetu/ops/private/'+name);
     assert(routes.includes(name));
     calls.push({name,actor,args});
+    if(nativeGate){
+     const response=await route.fetch({
+      url:new URL(name,nativeGate).href,method:'POST',maxRedirects:0,
+      headers:{'Content-Type':'application/json','X-Fixture-Actor':actor},postData:JSON.stringify(args),
+     });
+     if(name===review&&response.ok()){
+      writes.push(args);
+      if(loseResponse){loseResponse=false;return json({error:'unknown'},503);}
+     }
+     return route.fulfill({response});
+    }
     if(name===list){
      assert.equal(args.p_limit,12);
      assert([null,CURSOR].includes(args.p_after));
@@ -73,6 +87,57 @@ async function run(browser,width){
  const search=panel.getByRole('button',{name:'अनुरोध देखें',exact:true});
  const more=panel.getByRole('button',{name:'अगले विकल्प देखें',exact:true});
  const grant=panel.getByRole('button',{name:'अनुरोध दर्ज करें',exact:true});
+
+ if(nativeGate){
+  routes=[list,review];
+  await open(orders);
+  await pin.fill('४५६००१');
+  await search.click();
+  await grant.waitFor();
+  assert.equal(calls.at(-1).args.p_pin,PIN);
+  assert(await grant.isDisabled());
+  await panel.getByRole('checkbox').check();
+  loseResponse=true;
+  await grant.click();
+  await panel.getByText(/अनुरोध की पुष्टि नहीं मिली/).waitFor();
+  assert.equal(writes.length,1);
+
+  await open(orders);
+  await pin.fill(PIN);
+  await search.click();
+  await panel.getByText('आपका अनुरोध दर्ज है।',{exact:true}).waitFor();
+  assert.equal(writes.length,1);
+  await pin.fill('456002');
+  await search.click();
+  await panel.getByText(/अभी कोई अनुरोध विकल्प नहीं है/).waitFor();
+
+  const close=await ctx.request.post(new URL('fixture-close-offer',nativeGate).href,{
+   headers:{'X-Fixture-Actor':BUYER},data:{},maxRedirects:0,
+  });
+  assert(close.ok());
+  actor=OTHER;
+  await open(orders);
+  await pin.fill(PIN);
+  await search.click();
+  await panel.getByText(/अभी कोई अनुरोध विकल्प नहीं है/).waitFor();
+  assert.equal(await panel.getByRole('button',{name:'अनुरोध वापस लें',exact:true}).count(),0);
+
+  actor=BUYER;
+  await open(orders);
+  await pin.fill(PIN);
+  await search.click();
+  await panel.getByRole('button',{name:'अनुरोध वापस लें',exact:true}).click();
+  await panel.getByText('सर्वर पर अनुरोध वापस हुआ।',{exact:true}).waitFor();
+  assert.equal(writes.length,2);
+  await open(orders);
+  await pin.fill(PIN);
+  await search.click();
+  await panel.getByText(/अभी कोई अनुरोध विकल्प नहीं है/).waitFor();
+  assert.deepEqual(errors,[]);
+  await ctx.close();
+  console.log('PASS native PostgreSQL stock interest through Hindi browser, lost ACK/readback, isolated account, closed-scope withdrawal',width);
+  return;
+ }
  await open(orders);
  await page.locator('[data-rich-city-panel]').waitFor();
  assert.equal(await panel.count(),0);
@@ -146,6 +211,6 @@ async function run(browser,width){
 }
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});
- try{for(const width of [390,1440])await run(browser,width);}
+ try{for(const width of nativeGate?[390]:[390,1440])await run(browser,width);}
  finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

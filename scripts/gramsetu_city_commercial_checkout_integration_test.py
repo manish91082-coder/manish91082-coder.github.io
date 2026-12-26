@@ -13,6 +13,7 @@ from gramsetu_city_commercial_pickup_reauth_test import exercise_city_commercial
 from gramsetu_city_commercial_pickup_test import exercise_city_commercial_pickup_paid_order
 from gramsetu_city_commercial_buyer_workflow_test import exercise_city_commercial_buyer_workflow
 from gramsetu_city_commercial_operations_browser_test import exercise_city_commercial_operations_browser
+from gramsetu_city_stock_interest_browser_test import exercise_city_stock_interest_browser
 from gramsetu_city_commercial_return_test import exercise_city_commercial_return
 from gramsetu_city_commercial_aftercare_browser_test import exercise_city_commercial_aftercare_browser
 from gramsetu_city_commercial_refund_test import exercise_city_commercial_refund
@@ -443,33 +444,47 @@ def exercise_city_test_commercial_stock_interest(db, fixture, scope, lot, slot):
     assert first_page["choices"][0]["offer_scope_id"]==str(scope)
     assert first_page["choices"][0]["product_name"] and first_page["choices"][0]["pickup_site_name"]
     assert scoped(buyer,list_choices,("456002",))["choices"]==[]
-    denied("42501",buyer,mutate,(scope,True,notice,other,None))
-    denied("22023",buyer,mutate,(scope,True,"wrong-notice",buyer,None))
-    grant = scoped(buyer,mutate,(scope,True,notice,buyer,None))
-    revision = grant["revision"]
-    assert grant==dict(sold_out,following=True,revision=revision) and revision
-    assert scoped(buyer,mutate,(scope,True,notice,buyer,revision))==grant
-    assert scoped(other,read,(scope,))==dict(sold_out,actor_id=str(other))
-    denied("55000",other,mutate,(scope,False,notice,other,revision))
-    denied("42501",buyer,"SELECT count(*) FROM marketplace.city_test_commercial_stock_interest",())
-    assert stock_and_ledger()==baseline
     with db.transaction(force_rollback=True):
-        db.execute("UPDATE marketplace.inventory_lots SET quantity_available=1 WHERE id=%s",(lot,))
-        assert scoped(buyer,read,(scope,))==dict(grant,available_for_sale=True,can_follow=False)
-        assert stock_and_ledger()==(1,*baseline[1:])
-    with db.transaction(force_rollback=True):
-        db.execute("UPDATE marketplace.city_commercial_offer_scopes SET sales_enabled=false WHERE id=%s",(scope,))
-        assert scoped(buyer,read,(scope,))==dict(grant,can_follow=False)
-        visible = scoped(buyer,list_choices,("456001",))["choices"]
-        assert len(visible)==1 and visible[0]["following"] and not visible[0]["can_follow"]
-        assert scoped(other,list_choices,("456001",))["choices"]==[]
-        denied("42501",other,read,(scope,))
-        withdrawn = scoped(buyer,mutate,(scope,False,notice,buyer,revision))
-        assert not withdrawn["following"] and withdrawn["revision"]!=revision
-        denied("55000",buyer,mutate,(scope,False,notice,buyer,revision))
-        assert scoped(buyer,mutate,(scope,False,notice,buyer,withdrawn["revision"]))==withdrawn
-        assert scoped(buyer,list_choices,("456001",))["choices"]==[]
-        denied("42501",buyer,mutate,(scope,True,notice,buyer,withdrawn["revision"]))
+        denied("42501",buyer,mutate,(scope,True,notice,other,None))
+        denied("22023",buyer,mutate,(scope,True,"wrong-notice",buyer,None))
+        grant = scoped(buyer,mutate,(scope,True,notice,buyer,None))
+        revision = grant["revision"]
+        assert grant==dict(sold_out,following=True,revision=revision) and revision
+        assert scoped(buyer,mutate,(scope,True,notice,buyer,revision))==grant
+        assert scoped(other,read,(scope,))==dict(sold_out,actor_id=str(other))
+        denied("55000",other,mutate,(scope,False,notice,other,revision))
+        denied("42501",buyer,"SELECT count(*) FROM marketplace.city_test_commercial_stock_interest",())
         assert stock_and_ledger()==baseline
-    assert scoped(buyer,read,(scope,))==grant
-    print("PASS #72 private TEST consent: sold-out exact scope, isolated buyer, stock recovery, scoped withdrawal and no stock/order/payment write")
+        with db.transaction(force_rollback=True):
+            db.execute("UPDATE marketplace.inventory_lots SET quantity_available=1 WHERE id=%s",(lot,))
+            assert scoped(buyer,read,(scope,))==dict(grant,available_for_sale=True,can_follow=False)
+            assert stock_and_ledger()==(1,*baseline[1:])
+        with db.transaction(force_rollback=True):
+            db.execute("UPDATE marketplace.city_commercial_offer_scopes SET sales_enabled=false WHERE id=%s",(scope,))
+            assert scoped(buyer,read,(scope,))==dict(grant,can_follow=False)
+            visible = scoped(buyer,list_choices,("456001",))["choices"]
+            assert len(visible)==1 and visible[0]["following"] and not visible[0]["can_follow"]
+            assert scoped(other,list_choices,("456001",))["choices"]==[]
+            denied("42501",other,read,(scope,))
+            withdrawn = scoped(buyer,mutate,(scope,False,notice,buyer,revision))
+            assert not withdrawn["following"] and withdrawn["revision"]!=revision
+            denied("55000",buyer,mutate,(scope,False,notice,buyer,revision))
+            assert scoped(buyer,mutate,(scope,False,notice,buyer,withdrawn["revision"]))==withdrawn
+            assert scoped(buyer,list_choices,("456001",))["choices"]==[]
+            denied("42501",buyer,mutate,(scope,True,notice,buyer,withdrawn["revision"]))
+            assert stock_and_ledger()==baseline
+        assert scoped(buyer,read,(scope,))==grant
+        print("PASS #72 private TEST consent: sold-out exact scope, isolated buyer, stock recovery, scoped withdrawal and no stock/order/payment write")
+    journal_query = """SELECT c.user_id,c.consent_state
+      FROM marketplace.city_test_commercial_stock_interest link
+      JOIN marketplace.consent_records c ON c.id=link.consent_id
+      WHERE link.offer_scope_id=%s ORDER BY c.recorded_at,c.id"""
+    with db.transaction(force_rollback=True):
+        browser_fixture = dict(buyer=str(buyer), other=str(other), scope=str(scope))
+        exercise_city_stock_interest_browser(db,browser_fixture)
+        assert db.execute(journal_query,(scope,)).fetchall()==[
+            (buyer,"GRANTED"),(buyer,"WITHDRAWN"),
+        ]
+        assert stock_and_ledger()==baseline
+        print("PASS #72 native browser journal: one grant and one withdrawal for the browser buyer, commerce unchanged")
+    assert db.execute(journal_query,(scope,)).fetchall()==[]
