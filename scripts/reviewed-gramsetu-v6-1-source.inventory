@@ -223,7 +223,7 @@
     },
     "gramsetu/marketplace/city-commercial-buyer.js": {
       "mode": "100644",
-      "sha256": "eaae2a4fa165742caff8238cba729f225d315ffa402c97b6a393df4dd424b16a"
+      "sha256": "f661ed09d380715d8ddae650c03cabd76156138bef2ec971012cbb090c40737f"
     },
     "gramsetu/marketplace/city-commercial-catalogue-import.js": {
       "mode": "100644",
@@ -447,7 +447,7 @@
     },
     "gramsetu/marketplace/db/checks/p0_checkout_replay_order.txt": {
       "mode": "100644",
-      "sha256": "aa9e3a0e5b563d5261c4e2c2dd0f3ef548caa90594fddf0b9fbfcb306f86d72c"
+      "sha256": "3ef9f176003044f599f85e96bf5fdef820772e55b380eee2edf86a8638977be6"
     },
     "gramsetu/marketplace/db/checks/p0_checkout_schema.sql": {
       "mode": "100644",
@@ -1293,6 +1293,10 @@
       "mode": "100644",
       "sha256": "dcb526998546f00e0447dc780e6bf9e139bf106388a5170412643d91b0251608"
     },
+    "gramsetu/marketplace/db/proposed/0212_city_pickup_centre_availability.sql": {
+      "mode": "100644",
+      "sha256": "60e0504c30512b8131bc1c13a492213009f8986432953f1d80579376a8d066f9"
+    },
     "gramsetu/marketplace/demand-signals-fixture.js": {
       "mode": "100644",
       "sha256": "fc528cf467f8cf29d2bc8f3b932cbed3d0fa26e6c0dda562d2805520fd6cf272"
@@ -1347,7 +1351,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-buyer-restore.cjs": {
       "mode": "100644",
-      "sha256": "dfe245d086aac8738bbba56232e23fc1442df82302c9ce641970c0a1c673bc89"
+      "sha256": "78d3c69139cc25e9ced09a79ec4930911c8405852f37a97429c945db4f33c451"
     },
     "gramsetu/marketplace/e2e/city-commercial-cancel-buyer-restore.cjs": {
       "mode": "100644",

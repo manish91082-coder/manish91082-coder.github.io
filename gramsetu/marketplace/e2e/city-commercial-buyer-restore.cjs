@@ -35,7 +35,7 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   case 'list_my_city_commercial_pickup_slots':return [{slot_id:SL,opens_at:qs.opens_at,closes_at:qs.closes_at},{slot_id:SL2,opens_at:'2026-12-23T19:00:00',closes_at:'2026-12-23T21:00:00'}];
   case 'read_my_city_commercial_pickup_quote':if(state.holdQuote){state.holdQuote=false;await new Promise(r=>{state.releaseQuote=r;});}return {...qs,pickup_slot_id:args.p_slot,quantity:args.p_quantity,unit_price_minor:state.price,subtotal_minor:state.price*args.p_quantity,tax_minor:state.taxPerPack*args.p_quantity,total_minor:(state.price+state.taxPerPack)*args.p_quantity+500,pickup_site_name:state.quoteCenter,opens_at:args.p_slot===SL2?'2026-12-23T19:00:00':qs.opens_at,closes_at:args.p_slot===SL2?'2026-12-23T21:00:00':qs.closes_at};
   case 'submit_my_city_commercial_pickup':state.rows=[{order_id:O,order_number:'QA-order',order_status:'PACKED',payment_status:'CAPTURED',amount_minor:3000,currency:'INR',quantity:1,product_name:'कपड़ा',seller_name:'कारीगर',pickup_site_name:'केंद्र',mode:'test',proof_reissue_possible:true}];if(state.lostOnce){state.lostOnce=false;throw Error('QA response lost after commit');}return O;
-  case 'list_my_city_commercial_orders':return state.user===U?state.rows:[];
+  case 'list_my_city_commercial_orders':return state.user===U?structuredClone(state.rows):[];
   default:throw Error('unexpected '+name);}}};
   state.config=config;m.configureCityCommercialBuyer({...config,enabled:false});m.mountCityCommercialBuyer('/',target);if(target.childNodes.length)throw Error('default off failed');
   m.configureCityCommercialBuyer(config);state.panel=m.mountCityCommercialBuyer('/',target);
@@ -238,6 +238,32 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await pickup.getByText('दर्ज समय चल रहा है। केंद्र जाने से पहले अपना एकबारगी प्रमाण तैयार रखें।',{exact:true}).waitFor();
  assert.equal(await order.getByRole('button',{name:'केंद्र पर देने का एकबारगी प्रमाण दिखाएँ'}).count(),1);
  assert.equal(await page.evaluate(()=>qa.calls.filter(c=>c.name.startsWith('submit_')).length),1);
+
+ // A centre can close after rendering. Recheck the exact paid order before revealing proof.
+ const reveal=order.getByRole('button',{name:'केंद्र पर देने का एकबारगी प्रमाण दिखाएँ'});
+ const oldReveal=await reveal.elementHandle();
+ await page.evaluate(()=>{qa.rows[0].pickup_site_active=true;});
+ await reread();
+ await oldReveal.waitForElementState('hidden');
+ await reveal.waitFor();
+ await page.evaluate(()=>{qa.rows[0].pickup_site_active=false;qa.rows[0].proof_reissue_possible=false;});
+ await reveal.click();
+ await order.getByText(/अभी केंद्र न जाएँ/).waitFor();
+ await order.getByText('भुगतान: प्राप्त',{exact:true}).waitFor();
+ assert.equal(await reveal.count(),0);
+ assert.equal(await order.locator('[data-commercial-proof]').count(),0);
+ assert.equal(await pickup.locator('time').count(),0);
+ assert.equal(await page.evaluate(()=>qa.calls.filter(c=>c.name.startsWith('submit_')).length),1);
+ await page.evaluate(()=>{qa.rows[0].pickup_site_active=true;qa.rows[0].proof_reissue_possible=true;});
+ await reread();
+ await reveal.click();
+ await order.locator('[data-commercial-proof]').waitFor();
+ assert.equal(await order.locator('[data-commercial-proof]').textContent(),proof);
+ await page.evaluate(()=>{qa.rows[0].pickup_site_active=false;qa.rows[0].proof_reissue_possible=false;});
+ await reread();
+ await order.getByText(/अभी केंद्र न जाएँ/).waitFor();
+ assert.equal(await order.locator('[data-commercial-proof]').count(),0);
+ await page.evaluate(()=>{qa.rows[0].pickup_site_active=true;qa.rows[0].proof_reissue_possible=true;});
 
  await page.evaluate(()=>{qa.rows[0].closes_at='invalid';});
  await reread();
