@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 884,
-    "description_research_pending_count": 310,
+    "source_backed_description_count": 885,
+    "description_research_pending_count": 309,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 334,
+    "description_evidence_url_count": 335,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -23941,8 +23941,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "बॉटल्ड जैव सीएनजी",
-      "description_hi": "“बॉटल्ड जैव सीएनजी” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "बायो-सीएनजी, बायोगैस से प्राप्त और संपीड़ित किया गया बायोमीथेन ईंधन है। यह सिलिंडर में आपूर्ति के रूप की कैटलॉग प्रविष्टि है। किसी खास सिलिंडर की क्षमता, सुरक्षा प्रमाण, आपूर्तिकर्ता या उपलब्धता की पुष्टि अभी बाकी है।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "IEA describes biomethane from upgraded biogas, compressed biogas in India and biomethane as a transport fuel. It does not verify a cylinder, filling service or supplier for this record.",
+          "source_url": "https://www.iea.org/reports/outlook-for-biogas-and-biomethane-prospects-for-organic-growth/an-introduction-to-biogas-and-biomethane",
+          "source_title": "अंतरराष्ट्रीय ऊर्जा एजेंसी का बायोगैस और बायोमीथेन परिचय",
+          "evidence_type": "OFFICIAL_INTERNATIONAL_SOURCE",
+          "checked_on": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "KBR-04-010",

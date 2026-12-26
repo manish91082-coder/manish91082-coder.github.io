@@ -20111,9 +20111,17 @@
       "category": "बायोगैस एवं बायो-स्लरी",
       "category_group": "biogas",
       "division": null,
-      "description_hi": "“बॉटल्ड जैव सीएनजी” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "बायो-सीएनजी, बायोगैस से प्राप्त और संपीड़ित किया गया बायोमीथेन ईंधन है। यह सिलिंडर में आपूर्ति के रूप की कैटलॉग प्रविष्टि है। किसी खास सिलिंडर की क्षमता, सुरक्षा प्रमाण, आपूर्तिकर्ता या उपलब्धता की पुष्टि अभी बाकी है।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "IEA describes biomethane from upgraded biogas, compressed biogas in India and biomethane as a transport fuel. It does not verify a cylinder, filling service or supplier for this record.",
+          "source_url": "https://www.iea.org/reports/outlook-for-biogas-and-biomethane-prospects-for-organic-growth/an-introduction-to-biogas-and-biomethane",
+          "source_title": "अंतरराष्ट्रीय ऊर्जा एजेंसी का बायोगैस और बायोमीथेन परिचय",
+          "evidence_type": "OFFICIAL_INTERNATIONAL_SOURCE",
+          "checked_on": "2026-12-26"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -48433,31 +48441,19 @@
   "description_evidence_refresh": {
     "kind": "EXACT_CATALOGUE_METADATA_ONLY",
     "checked_on": "2026-12-26",
-    "base_manifest_git_blob": "fbfd2971e5ebcbb77b4384f47aacdd939c1dd519",
+    "base_manifest_git_blob": "e9db883eaadd39b3139f0150df1f3194c92282f1",
     "source_catalogue_git_blob": "c90db0ec533ff0f92e6b9fcc3e034ce2fdf5d929",
     "scope": [
       {
-        "product_id": "CRAFT-0005",
-        "field": "name_hi"
-      },
-      {
-        "product_id": "CRAFT-0005",
+        "product_id": "KBR-04-009",
         "field": "description_hi"
       },
       {
-        "product_id": "CRAFT-0005",
-        "field": "description_evidence"
+        "product_id": "KBR-04-009",
+        "field": "description_status"
       },
       {
-        "product_id": "CRAFT-0006",
-        "field": "name_hi"
-      },
-      {
-        "product_id": "CRAFT-0006",
-        "field": "description_hi"
-      },
-      {
-        "product_id": "CRAFT-0006",
+        "product_id": "KBR-04-009",
         "field": "description_evidence"
       }
     ],
