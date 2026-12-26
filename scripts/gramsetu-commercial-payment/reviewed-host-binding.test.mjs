@@ -142,6 +142,42 @@ test('tamper, mismatched deployment/mode/site, wrong signatures, bad asset, and 
  assert.equal((await h(req(mpath))).status,503);
  assert.deepEqual(f.calls,[]);
 });
+test('expired candidate stops without affecting its retained protected package',async()=>{
+ const f=await fixture();
+ const candidate=createCommercialHostHandler(f.opts);
+ const retainedPath=join(fixtureRoot,'protected');
+ const retainedManifest=JSON.parse(await readFile(join(retainedPath,'commercial-packet.json'),'utf8'));
+ // The retained static package has no provider configuration. Receiving the
+ // candidate's clock advance cannot authorize it for payment.
+ const {payment, ...nonPaymentConfig}=f.opts.privateConfig;
+ const retained=createCommercialHostHandler({
+  ...f.opts,
+  manifest:retainedManifest,
+  reviewedGuard:undefined,
+  readAsset:name=>readFile(join(retainedPath,'gramsetu/marketplace',name)),
+  privateConfig:{...nonPaymentConfig,protectedTestAuthorized:true,paymentEnabled:false},
+ });
+ const retainedBefore=await retained(req(mpath));
+ assert.equal(retainedBefore.status,200);
+ const body=await retainedBefore.text();
+ const csp=retainedBefore.headers.get('content-security-policy');
+ assert.doesNotMatch(csp,/razorpay/);
+ assert.equal((await candidate(req(mpath))).status,200);
+
+ f.advance();
+ const blocked=await candidate(req(mpath));
+ assert.equal(blocked.status,503);
+ assert.equal(blocked.headers.get('cache-control'),'private, no-store');
+ assert.equal((await webhook(candidate,f)).r.status,503);
+
+ const restored=await retained(req(mpath));
+ assert.equal(restored.status,200);
+ assert.equal(restored.headers.get('content-security-policy'),csp);
+ assert.equal(await restored.text(),body);
+ assert.equal((await webhook(retained,f)).r.status,503);
+ assert.deepEqual(f.calls,[]);
+ assert.deepEqual(f.providerCalls,[]);
+});
 test('live is blocked absent an independent, current, exactly signed launch record and still blocked by canonical SQL',async()=>{
  const f=await fixture('live'),o=f.opts,g=o.reviewedGuard;
  assert.throws(()=>createCommercialHostHandler(o),/binding_invalid/);

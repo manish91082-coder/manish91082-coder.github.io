@@ -37,3 +37,10 @@ Hosted runner शुरू करने से पहले approved generated h
 Asset reader को उसी verified origin और marketplace asset path पर सीमित रखें। Redirect reject करें, status/size पढ़ें, access mechanism सिर्फ approved exact origin को भेजें, और probe logs में headers या response body न लिखें। Helper हर manifest asset का hash मिलाता है और build में managed enrollment, same-origin auth और payment disabled जाँचता है। आज की स्थानीय binder जाँच में 37 assets मिले। यह PROTECTED_TEST static packet की पहचान है। Rich City routes, Vercel protection, real role login और genuine provider TEST capture अपने अलग प्रमाण माँगते हैं। Historical protected runner के pins यथावत हैं।
 
 साथ का [offline test](../../scripts/test_gramsetu_protected_preview.mjs) गलत SHA, deployment, alias, manifest, asset bytes और unsafe build state पर fail-closed व्यवहार जाँचता है। कोई production flag या deployment action इस helper में नहीं है।
+
+## Protected Preview से वापसी की जाँच
+
+1. बदलाव से पहले candidate और सुरक्षित पिछली Preview के deployment IDs, generated hostnames, full Git SHAs, reviewed manifest digests और हर branch/custom alias की mapping दर्ज करें। दोनों को अलग signed-out sessions में खोलकर अपेक्षित protection दर्ज करें।
+2. मंज़ूर TEST candidate का pin या scope बदलने पर नया admission चलाएँ। गलत SHA, hostname, deployment ID, manifest या canceled state पर वहीं रुकें। किसी दूसरे deployment की approval को स्थानांतरित करने की जरूरत हो तो उसकी स्वतंत्र समीक्षा लें।
+3. यदि वापसी जरूरी हो, केवल मंज़ूर candidate change या उसकी deployment-specific exception हटाएँ। Signed-out fresh sessions में candidate और सभी पहले से सुरक्षित addresses की protection दोबारा जाँचें। Authorized runner में सुरक्षित पिछली Preview की exact identity और response फिर मिलाएँ। Browser session, share token और personal credentials evidence में शामिल न करें।
+4. स्थानीय अभ्यास में approval expiry पर candidate ने site और webhook दोनों रोके। अलग retained protected packet ने वही HTML और CSP लौटाए, जिसमें provider script खुली नहीं थी। किसी provider call या ledger write का प्रयास नहीं हुआ। वास्तविक Vercel protection, alias mapping और rollback को provider पर अलग प्रमाण चाहिए।

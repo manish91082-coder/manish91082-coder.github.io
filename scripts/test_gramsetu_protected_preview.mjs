@@ -5,10 +5,10 @@ import { checkProtectedPreview } from './check_gramsetu_protected_preview.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
-function fixture(changeConfig = {}, changeManifest = {}) {
-  const origin = 'https://gramsetu-marketplace-preview-123456789-manish91082-1603.vercel.app';
-  const sourceSha = 'a'.repeat(40);
-  const deploymentId = 'dpl_SyntheticExample';
+function fixture(changeConfig = {}, changeManifest = {}, identity = {}) {
+  const origin = identity.origin ?? 'https://gramsetu-marketplace-preview-123456789-manish91082-1603.vercel.app';
+  const sourceSha = identity.sourceSha ?? 'a'.repeat(40);
+  const deploymentId = identity.deploymentId ?? 'dpl_SyntheticExample';
   const config = { origin, sourceSha, mode: 'test', enabled: true, authMode: 'same_origin',
     authUrl: origin + '/api/gramsetu/auth', enrollment: 'managed', paymentEnabled: false, ...changeConfig };
   const files = {
@@ -80,4 +80,22 @@ test('redacts asset-port failures', async () => {
   const run = fixture();
   run.readAsset = async () => { throw new Error('private connector detail'); };
   await assert.rejects(checkProtectedPreview(run), { message: 'ASSET_READ_FAILED' });
+});
+
+test('a removed candidate cannot inherit the retained Preview identity or manifest', async () => {
+  const retained = fixture();
+  const candidate = fixture({}, {}, {
+    origin: 'https://gramsetu-marketplace-preview-987654321-manish91082-1603.vercel.app',
+    sourceSha: 'b'.repeat(40),
+    deploymentId: 'dpl_SyntheticCandidate',
+  });
+  const prior = await checkProtectedPreview(retained);
+  assert.equal((await checkProtectedPreview(candidate)).deploymentId, candidate.deployment.deploymentId);
+  const candidateReads = candidate.reads.length;
+  await assert.rejects(checkProtectedPreview({...candidate, deployment: retained.deployment}), /DEPLOYMENT_MISMATCH/);
+  await assert.rejects(checkProtectedPreview({...candidate, manifestBytes: retained.manifestBytes}), /MANIFEST_DIGEST_MISMATCH/);
+  await assert.rejects(checkProtectedPreview({...candidate, deployment: {...candidate.deployment, state: 'CANCELED'}}), /DEPLOYMENT_MISMATCH/);
+  assert.equal(candidate.reads.length, candidateReads);
+  assert.deepEqual(await checkProtectedPreview(retained), prior);
+  assert.equal(retained.reads.length, 4);
 });
