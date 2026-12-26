@@ -36,7 +36,7 @@ import { readWithLocalHindiVoice } from "./local-hindi-speech.js";
 
   var root = document.getElementById("app-root");
   var richCity = window.__gsRichCityShell || null;
-  var state = { catalogue: null, mpMaster: null, mediaManifest: null, productImageManifest: null, productImageBySku: Object.create(null), images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), dataWarnings: [], legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null, activeProductDraftId: null, producerSourceQuery: "", producerSourceLimit: 48, producerSourceMatchCount: 0, stagingApplications: [], stagingApplicationsUserId: "", stagingApplicationsLoading: false, stagingApplicationsLoaded: false, stagingApplicationsError: "", stagingApplicationsRequestToken: 0, stagingReviewQueue: [], stagingReviewUserId: "", stagingReviewLoading: false, stagingReviewLoaded: false, stagingReviewError: "", stagingReviewDiagnostic: null, stagingReviewRequestToken: 0, stagingReviewBusyId: "" };
+  var state = { catalogue: null, mpMaster: null, productImageManifest: null, productImageBySku: Object.create(null), images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), dataWarnings: [], legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null, activeProductDraftId: null, producerSourceQuery: "", producerSourceLimit: 48, producerSourceMatchCount: 0, stagingApplications: [], stagingApplicationsUserId: "", stagingApplicationsLoading: false, stagingApplicationsLoaded: false, stagingApplicationsError: "", stagingApplicationsRequestToken: 0, stagingReviewQueue: [], stagingReviewUserId: "", stagingReviewLoading: false, stagingReviewLoaded: false, stagingReviewError: "", stagingReviewDiagnostic: null, stagingReviewRequestToken: 0, stagingReviewBusyId: "" };
   document.addEventListener("gramsetu:catalogue-ready", function (event) {
     var catalogue = event.detail && event.detail.catalogue;
     if (catalogue && Array.isArray(catalogue.records)) {
@@ -3641,7 +3641,6 @@ function renderRoleDemo(role,sub,district,region,recs) {
     fetch("./mp-administrative-master-v1.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("MP administrative master " + r.status); return r.json(); }).catch(function (error) { console.warn("MP administrative master unavailable:", error); return null; }),
     fetch("./catalogue-image-index-v1.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("catalogue image index " + r.status); return r.json(); }).catch(function (error) { console.warn("Catalogue image index unavailable:", error); return null; }),
     fetch("./v26-image-candidates.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("V2.6 image candidate manifest " + r.status); return r.json(); }).catch(function (error) { console.warn("V2.6 image candidate manifest unavailable:", error); return null; }),
-    fetch("./product-media-manifest-v1.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("Neon product media manifest " + r.status); return r.json(); }).catch(function (error) { console.warn("Neon product media manifest unavailable:", error); return null; }),
     fetch("./product-image-manifest-v2.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("Exact-SKU product image manifest " + r.status); return r.json(); }).catch(function (error) { console.warn("Exact-SKU product image manifest unavailable:", error); return null; })
   ]).then(function (data) {
     state.catalogue = data[0];
@@ -3651,9 +3650,8 @@ function renderRoleDemo(role,sub,district,region,recs) {
     if (!data[3]) state.dataWarnings.push("MP administrative master");
     if (!data[4]) state.dataWarnings.push("Catalogue image index");
     if (!data[5]) state.dataWarnings.push("V2.6 candidate manifest");
-    state.mediaManifest = data[6] && data[6].schema_version === "gramsetu-product-media-manifest/1.0" && Array.isArray(data[6].records) ? data[6] : null;
-    if (!state.mediaManifest) state.dataWarnings.push("Neon product media manifest");
-    state.productImageManifest = data[7] && data[7].schema_version === "gramsetu-product-image-manifest/2.0" && Array.isArray(data[7].records) ? data[7] : null;
+    var productImageManifest = data[6];
+    state.productImageManifest = productImageManifest && productImageManifest.schema_version === "gramsetu-product-image-manifest/2.0" && Array.isArray(productImageManifest.records) ? productImageManifest : null;
     if (!state.productImageManifest) state.dataWarnings.push("Exact-SKU product image manifest");
     state.productImageBySku = Object.fromEntries((state.productImageManifest && state.productImageManifest.records || []).map(function (x) { return [String(x.product_id), x]; }));
     state.images = Array.isArray(data[1].assets) ? data[1].assets : [];

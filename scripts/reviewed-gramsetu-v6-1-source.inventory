@@ -1647,7 +1647,7 @@
     },
     "gramsetu/marketplace/e2e/marketplace.spec.cjs": {
       "mode": "100644",
-      "sha256": "88e447307d5006240c2a3f748552380f388cc3761116808cdabd977c260024e6"
+      "sha256": "9ea8c03d0f24a9f11b914f9e468005b9eb9e09e26a379c64260b8971f982acec"
     },
     "gramsetu/marketplace/e2e/neon-discovery-smoke.mjs": {
       "mode": "100644",
@@ -2027,7 +2027,7 @@
     },
     "gramsetu/marketplace/experience.js": {
       "mode": "100644",
-      "sha256": "5ca81be68ff99ce12dc3760dc068a9d17f281a6a8ce840e9538e8d88c6aef03c"
+      "sha256": "7812999032ace232b46cd3dbba93e7905395397994fc1a23b2ea250d0a28c8fd"
     },
     "gramsetu/marketplace/fixture-api.js": {
       "mode": "100644",
@@ -4595,7 +4595,7 @@
     },
     "gramsetu/marketplace/sw.js": {
       "mode": "100644",
-      "sha256": "bbb2634d143d554dd629ff0e723691d0013f1e9c2e47b9c61223f556637ee493"
+      "sha256": "cb38538c4fd06182dc675914c9e141b0303c9c72123b50de98859f46bed7da5b"
     },
     "gramsetu/marketplace/training-content-v1.mjs": {
       "mode": "100644",

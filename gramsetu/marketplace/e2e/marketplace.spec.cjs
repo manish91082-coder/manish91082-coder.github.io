@@ -2813,7 +2813,6 @@ test("mutable marketplace JSON manifests revalidate network-first and fall back 
         "./catalogue-v0.5.json",
         "./catalogue-image-index-v1.json",
         "./image-review-manifest.json",
-        "./product-media-manifest-v1.json",
         "./product-image-manifest-v2.json",
         "./legacy-hosted-image-manifest.json",
         "./mp-administrative-master-v1.json",
@@ -2832,6 +2831,12 @@ test("mutable marketplace JSON manifests revalidate network-first and fall back 
 
 test("exact catalogue media is cached offline while archived image references stay out", async ({ page }) => {
   test.setTimeout(180000);
+  const legacyManifestRequests = [];
+  page.context().on("request", request => {
+    if (new URL(request.url()).pathname.endsWith("/product-media-manifest-v1.json")) {
+      legacyManifestRequests.push(request.url());
+    }
+  });
   await openApp(page);
   await page.waitForLoadState("networkidle");
   await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
@@ -2857,6 +2862,11 @@ test("exact catalogue media is cached offline while archived image references st
   expect(await page.evaluate(async () => (await navigator.serviceWorker.ready).updateViaCache)).toBe("none");
   expect(audit.total).toBeGreaterThan(0);
   expect(audit.cached).toBe(0);
+  expect(legacyManifestRequests).toEqual([]);
+  expect(await page.evaluate(async ({ cacheName, path }) => {
+    const cache = await caches.open(cacheName);
+    return Boolean(await cache.match(path));
+  }, { cacheName, path: "./product-media-manifest-v1.json" })).toBe(false);
   const reviewCacheCheck=await page.evaluate(async cacheName=>{
     const manifest=await fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json());
     const cache=await caches.open(cacheName);
