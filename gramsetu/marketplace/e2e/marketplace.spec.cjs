@@ -713,6 +713,32 @@ test("global voice search starts only with on-device Hindi and discards the prev
   });
   await expect(page).toHaveURL(/search\?q=MP-0002$/);
   await expect(page.locator('.product-card a[href="#/product/MP-0002"]').first()).toBeVisible();
+
+  await page.evaluate(() => {location.hash="/ai";});
+  const transcript = page.locator("#voice-transcript");
+  const idle = "आप जो बोलेंगे, वह यहाँ दिखाई देगा।";
+  await expect(transcript).toHaveText(idle);
+  await mic.press("Enter");
+  await expect(transcript).toHaveText("सुन रहा हूँ… बोलिए।");
+  await page.evaluate(() => {
+    window.searchVoiceStarts[2].onresult({
+      resultIndex:0,results:[{0:{transcript:"परीक्षण अधूरा शब्द"},isFinal:false}]
+    });
+  });
+  await expect(transcript).toHaveText("परीक्षण अधूरा शब्द");
+  await mic.press("Enter");
+  await expect(transcript).toHaveText(idle);
+  expect(await page.evaluate(() => window.searchVoiceStarts[2].aborted)).toBe(true);
+  await page.evaluate(() => {
+    window.searchVoiceStarts[2].onresult({resultIndex:0,results:[{0:{transcript:"MP-0001"},isFinal:true}]});
+  });
+  await expect(page).toHaveURL(/#\/ai$/);
+  await expect(transcript).toHaveText(idle);
+
+  await mic.press("Enter");
+  await expect(transcript).toHaveText("सुन रहा हूँ… बोलिए।");
+  await page.evaluate(() => window.searchVoiceStarts[3].onend());
+  await expect(transcript).toHaveText(idle);
 });
 
 test("local Hindi voice opens buyer routes and editable Gaon Saathi drafts", async ({ page }) => {
