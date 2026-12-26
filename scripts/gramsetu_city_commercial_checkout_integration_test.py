@@ -71,6 +71,22 @@ def exercise_city_commercial_checkout(db):
         assert val('SELECT marketplace.city_commercial_offer_scope_is_current(%s,true)',(scope,)) is False
         db.execute('UPDATE marketplace.city_commercial_offer_scopes SET sales_enabled=true,fulfilment_enabled=true WHERE id=%s',(scope,))
         assert val('SELECT marketplace.city_commercial_offer_scope_is_current(%s,true)',(scope,)) is False # no reviewed lot yet
+        with db.transaction(force_rollback=True):
+            wrong_lot=val("""INSERT INTO marketplace.inventory_lots
+                (organisation_id,product_sku_id,inventory_location_id,lot_code,quantity_received,quantity_available,lot_status)
+                VALUES(%s,%s,%s,%s,1,1,'AVAILABLE') RETURNING id""",(seller,sku,fs,'QA-WRONG-LOT-'+str(uuid4())))
+            db.execute("""INSERT INTO marketplace.city_commercial_lot_evidence
+                (lot_id,origin_supply_link_id,transfer_id,inspection_evidence_sha256,verified_by,approved_by,verified_at,approved_at)
+                VALUES(%s,%s,%s,%s,%s,%s,clock_timestamp(),clock_timestamp())""",
+                (wrong_lot,supply,transfer,digest('destination inspection'),verifier,ops))
+            assert val('SELECT marketplace.city_commercial_lot_is_current(%s,%s,1)',(wrong_lot,scope)) is False
+            assert val('SELECT marketplace.city_commercial_offer_scope_is_current(%s,true)',(scope,)) is False
+            db.execute('SET LOCAL ROLE anonymous')
+            assert val("SELECT marketplace.list_city_commercial_pickup_offers('456001',12)")==[]
+            actor(buyer)
+            deny('SELECT marketplace.read_my_city_commercial_pickup_quote(%s,%s,1)',(scope,slot),'55000')
+            trusted()
+        print('PASS copied inspection and custody receipt cannot sell a different lot at the same counter')
         db.execute("INSERT INTO marketplace.city_commercial_lot_evidence(lot_id,origin_supply_link_id,transfer_id,inspection_evidence_sha256,verified_by,approved_by,verified_at,approved_at) VALUES(%s,%s,%s,%s,%s,%s,clock_timestamp(),clock_timestamp())",(lot,supply,transfer,digest('destination inspection'),verifier,ops))
         assert val('SELECT marketplace.city_commercial_offer_scope_is_current(%s,true)',(scope,)) is True
         db.execute('SET LOCAL ROLE anonymous')
@@ -104,12 +120,15 @@ def exercise_city_commercial_checkout(db):
         state_args=(lot,source_lot,slot)
         ready_state=db.execute(checkout_state,state_args).fetchone()
         assert ready_state[-3:]==(1,1,1)
-        for reason,change in (
-            ('lot quarantined',"UPDATE marketplace.inventory_lots SET lot_status='QUARANTINE' WHERE id=%s"),
-            ('lot evidence revoked',"UPDATE marketplace.city_commercial_lot_evidence SET revoked_at=clock_timestamp() WHERE lot_id=%s"),
+        approved_media=val("SELECT id FROM marketplace.product_media WHERE product_sku_id=%s AND organisation_id=%s",
+                           (sku,seller))
+        for reason,change,target in (
+            ('source photo rights expired',"UPDATE marketplace.product_media SET rights_status='EXPIRED' WHERE id=%s",approved_media),
+            ('lot quarantined',"UPDATE marketplace.inventory_lots SET lot_status='QUARANTINE' WHERE id=%s",lot),
+            ('lot evidence revoked',"UPDATE marketplace.city_commercial_lot_evidence SET revoked_at=clock_timestamp() WHERE lot_id=%s",lot),
         ):
             with db.transaction(force_rollback=True):
-                assert db.execute(change,(lot,)).rowcount==1
+                assert db.execute(change,(target,)).rowcount==1
                 assert val('SELECT marketplace.city_commercial_offer_scope_is_current(%s,true)',(scope,)) is False
                 db.execute('SET LOCAL ROLE anonymous')
                 assert val("SELECT marketplace.list_city_commercial_pickup_offers('456001',12)")==[]

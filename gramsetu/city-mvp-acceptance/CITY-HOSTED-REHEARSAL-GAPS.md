@@ -69,3 +69,9 @@ Database जाँच पुराने native sandbox slot RPC पर है�
 स्थानीय signed TEST में पहले से दर्ज ₹30 का भुगतान, ₹25 की धनवापसी और खरीदार की शिकायत केवल समीक्षा की अनुमति वाले session में लौटे। Database से जवाब आते समय अनुमति हटने पर रिकॉर्ड नहीं खुला। अगले refresh और उसी request को दोहराने पर सेवा ने Auth या Database तक request नहीं भेजी। विक्रेता का PDF लेने से पहले अनुमति हटने पर PDF पढ़ने वाली request भी नहीं गई। हर जवाब में `private, no-store` रहा।
 
 मंज़ूर hosted rehearsal में अलग synthetic buyer के पहले से मौजूद order पर यही क्रम चलाएँ। खरीद, payment या refund दोबारा शुरू किए बिना मूल receipt और ledger मिलाएँ। पढ़ने की अनुमति हटाने के बाद मूल और fresh browser session दोनों में exact record की access जाँचें। यहां दर्ज स्थानीय TEST से hosted या merchant प्रमाण पूरे नहीं होते।
+
+## Seller, Verifier और Ops के बाद offer खुलने की जाँच
+
+अलग synthetic खातों ने एक ही draft पर seller submission, producer consent और Ops publication चलाए। Verifier की screen में सत्यापित media bytes गायब होने पर review रुका। अलग SQL fixture ने केवल उसी draft और manifest के लिए independent review जाँचा। इस publication से stock, sellable offer, order या payment नहीं बना।
+
+अलग synthetic sale fixture में सही pickup counter पर उसी SKU का दूसरा lot उपलब्ध था। सही inspection और custody receipt को दूसरे lot से जोड़ने पर वह lot sale के लिए स्वीकार नहीं हुआ। सही lot की पुष्टि होने पर मूल offer दिखा। Source photo के अधिकार खत्म होने, lot quarantine होने या lot evidence हटने पर offer छिपा, नया quote अस्वीकार हुआ और पहले से खुले quote से checkout भी नहीं चला। Stock, slot और ledger की गिनती समान रही। Hosted rehearsal में इन्हीं परिणामों को exact approved build और synthetic evidence packet पर दोबारा सिद्ध करें।
