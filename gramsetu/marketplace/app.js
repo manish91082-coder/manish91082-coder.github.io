@@ -156,12 +156,17 @@ function shell(content,path){
 
 function header(k,t,d,extra=""){return `<div class="page-header"><div><p class="eyebrow">${k}</p><h1>${t}</h1><p>${d}</p></div>${extra?`<div class="page-tools">${extra}</div>`:""}</div>`}
 function tile(p){const g=GROUP[p.group]||[p.title||p.id,"🏡", "village-origin"];return `<a class="category-tile" data-category-group="${esc(p.group||p.id)}" href="#/browse/${g[2]}?category=${encodeURIComponent(p.group||p.id)}"><span class="cat-icon">${g[1]}</span><span><b>${esc(p.title||g[0])}</b><small>${fmt(S.records.filter(x=>x.category_group===(p.group||p.id)).length)} खोज-संदर्भ</small></span></a>`}
+function catalogueProductLocality(product){
+ return product.source_reference_scope==="CATEGORY_REFERENCE"
+  ? '<span class="locality-identity locality-identity--compact"><small class="locality-scope locality-scope--pending">निर्माण स्थान की पुष्टि बाकी</small></span>'
+  : localityMarkup(product.district,true);
+}
 function card(p){
  const d=divFor(p),tone=d==="local-food"?"food":d==="arts-crafts"?"craft":"";
  const title=p.name_hi||p.name||"उत्पाद";
  const description=p.description_hi||p.description||"इस उत्पाद का विवरण उपलब्ध नहीं है।";
  const descriptionStatus=p.description_status==="SOURCE_BACKED"?`<small class="description-evidence-status is-source-backed">स्रोत-आधारित संदर्भ · उत्पाद सत्यापन बाकी</small>`:p.description_status==="NEEDS_REVIEW"?`<small class="description-evidence-status is-needs-review">विवरण समीक्षा में</small>`:`<small class="description-evidence-status is-research-pending">विवरण पर शोध जारी</small>`;
- return `<article class="product-card" data-product-id="${esc(p.id)}" data-division="${d}"><a class="product-art ${tone}" data-product-id="${esc(p.id)}" href="#/product/${encodeURIComponent(p.id)}" aria-label="${esc(title)} की उत्पाद-छवि और विवरण खोलें"></a><div class="product-info"><div class="product-meta"><span>${esc(p.id)}</span>${localityMarkup(p.district,true)}</div><h3>${esc(title)}</h3><p>${esc(description.slice(0,220))}</p>${descriptionStatus}<span class="status-pending">विक्रेता पुष्टि बाकी</span><div class="product-actions"><small>कीमत और स्टॉक<br>पुष्टि बाकी</small><a href="#/product/${encodeURIComponent(p.id)}">विवरण देखें →</a></div></div></article>`;
+ return `<article class="product-card" data-product-id="${esc(p.id)}" data-division="${d}"><a class="product-art ${tone}" data-product-id="${esc(p.id)}" href="#/product/${encodeURIComponent(p.id)}" aria-label="${esc(title)} की उत्पाद-छवि और विवरण खोलें"></a><div class="product-info"><div class="product-meta"><span>${esc(p.id)}</span>${catalogueProductLocality(p)}</div><h3>${esc(title)}</h3><p>${esc(description.slice(0,220))}</p>${descriptionStatus}<span class="status-pending">विक्रेता पुष्टि बाकी</span><div class="product-actions"><small>कीमत और स्टॉक<br>पुष्टि बाकी</small><a href="#/product/${encodeURIComponent(p.id)}">विवरण देखें →</a></div></div></article>`;
 }
 function cards(rows,limit=48){return rows.length?`<div class="product-grid">${rows.slice(0,limit).map(card).join("")}</div>`:`<div class="empty-state">🔎<br><b>अभी इस खोज में कोई रिकॉर्ड नहीं मिला।</b><p>दूसरा नाम या जिला चुनें। इससे यह साबित नहीं होता कि वहाँ उत्पादक नहीं हैं।</p></div>`}
 function relatedCatalogueReferences(matches,district){
@@ -390,10 +395,11 @@ function product(id){
  const descriptionResearchMarkup=p.description_status==="SOURCE_BACKED"?`<div class="description-evidence-panel"><strong>${descriptionStatusLabel}</strong><p>ये स्रोत उत्पाद-परिवार, कला-परंपरा या दर्ज संदर्भ का समर्थन करते हैं। ये इस विशेष वस्तु, निर्माता, गाँव, बैच, सामग्री या विक्रेता की स्वतंत्र पुष्टि नहीं हैं।</p><div class="description-evidence-links">${descriptionEvidence.map(item=>`<span><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)} ↗</a>${/^\d{4}-\d{2}-\d{2}$/.test(item.checkedOn)?` <small>स्रोत जाँचा <time datetime="${item.checkedOn}">${item.checkedOn}</time></small>`:""}</span>`).join("")}</div></div>`:`<p class="description-status-note">${descriptionStatusLabel}; उत्पाद के वास्तविक विनिर्देश, निर्माता और उपलब्धता की पुष्टि बाकी है।</p>`;
  const sourceLink=has(p.source_url)&&/^https?:\/\//i.test(String(p.source_url).trim());
  const sourceName=has(p.source_name), evidenceNote=has(p.evidence_note), sourceStatus=has(p.source_status);
+ const categorySource=p.source_reference_scope==="CATEGORY_REFERENCE";
  const sourceLinkMarkup=sourceLink
-  ? `<a class="secondary-button" href="${esc(p.source_url)}" target="_blank" rel="noopener noreferrer">मूल स्रोत खोलें ↗</a>`
+  ? `<a class="secondary-button" href="${esc(p.source_url)}" target="_blank" rel="noopener noreferrer">${categorySource?"श्रेणी का संदर्भ खोलें":"मूल स्रोत खोलें"} ↗</a>`
   : `<span class="pill pending" data-provenance="source-link-missing">सीधा स्रोत लिंक उपलब्ध नहीं</span>`;
- const sourceState=sourceLink?"सीधा URL उपलब्ध":sourceName?"स्रोत का नाम उपलब्ध, URL नहीं":"स्रोत का नाम और URL दोनों उपलब्ध नहीं";
+ const sourceState=sourceLink?(categorySource?"श्रेणी का सामान्य संदर्भ":"सीधा URL उपलब्ध"):sourceName?"स्रोत का नाम उपलब्ध, URL नहीं":"स्रोत का नाम और URL दोनों उपलब्ध नहीं";
  const giState=p.gi_registered===true?"रिकॉर्ड में GI पंजीकरण: हाँ (स्वतंत्र जाँच जरूरी)":p.gi_registered===false?"रिकॉर्ड में GI पंजीकरण: नहीं":"GI पंजीकरण स्थिति दर्ज नहीं";
  const claims=p.is_gi_claim===true?"GI दावा मौजूद; आधिकारिक रजिस्टर से जाँच जरूरी":p.is_gi_claim===false?"रिकॉर्ड में GI दावा नहीं":"GI दावा स्थिति दर्ज नहीं";
  const truthRows=[
@@ -417,7 +423,7 @@ function product(id){
  ];
  return `<div class="page-shell"><div class="result-line"><a href="#/browse/${d}">← ${m.short} पर लौटें</a><span class="pill pending">सिर्फ खोज-संदर्भ</span></div>
  <div class="split-section product-detail-hero" style="align-items:start"><div class="product-art product-detail-art ${m.tone}" data-product-id="${esc(p.id)}"></div>
- <div><p class="eyebrow ${m.tone}">${m.name}</p><h1 style="color:var(--blue);font-size:34px;margin:8px 0 14px">${esc(p.name_hi||p.name)}</h1><div class="product-meta"><span>${esc(p.id)}</span>${localityMarkup(p.district,true)}</div><span class="status-pending" style="margin:14px 0">विक्रेता पुष्टि बाकी</span><p style="color:var(--muted)">${esc(p.description_hi||p.description||"इस रिकॉर्ड का विवरण उपलब्ध नहीं।")}</p>
+ <div><p class="eyebrow ${m.tone}">${m.name}</p><h1 style="color:var(--blue);font-size:34px;margin:8px 0 14px">${esc(p.name_hi||p.name)}</h1><div class="product-meta"><span>${esc(p.id)}</span>${catalogueProductLocality(p)}</div><span class="status-pending" style="margin:14px 0">विक्रेता पुष्टि बाकी</span><p style="color:var(--muted)">${esc(p.description_hi||p.description||"इस रिकॉर्ड का विवरण उपलब्ध नहीं।")}</p>
  ${descriptionResearchMarkup}
  ${foodCatalogueGroups.has(p.category_group) ? `<section class="notice-panel" data-food-label-status aria-labelledby="food-label-heading">
   <strong id="food-label-heading">पैक की सामग्री, पोषण और एलर्जी</strong>

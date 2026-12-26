@@ -5545,6 +5545,39 @@ test.describe("pending catalogue description", () => {
   });
 });
 
+test("two catalogue craft references distinguish category sources from verified maker and location", async ({page}) => {
+  await openApp(page);
+  const skus=[
+    ["CRAFT-0005","दीवार पर लगाने वाला कला-पैनल"],
+    ["CRAFT-0006","माँग पर बनवाया जाने वाला चित्र"],
+  ];
+  for(const [sku,title] of skus){
+    await page.evaluate(id=>{location.hash="#/search?q="+encodeURIComponent(id);},sku);
+    const card=page.locator('.product-card[data-product-id="'+sku+'"]');
+    await expect(card.getByRole("heading",{name:title,exact:true})).toBeVisible();
+    await expect(card.getByText("निर्माण स्थान की पुष्टि बाकी",{exact:true})).toBeVisible();
+    await expect(card.getByText("विवरण समीक्षा में",{exact:true})).toBeVisible();
+  }
+  const data=await page.evaluate(()=>Promise.all(["catalogue-v0.5.json","product-image-manifest-v2.json","product-media-manifest-v1.json"].map(async file=>(await fetch("./"+file,{cache:"no-store"})).json())));
+  for(const [sku,title] of skus){
+    const rows=data.map(file=>file.records.find(row=>(row.id||row.product_id)===sku));
+    const [ref,...mirrors]=rows;
+    for(const row of mirrors){
+      expect(row.name_hi).toBe(title);
+      expect(row.description_hi).toBe(ref.description_hi);
+      expect(row.description_evidence).toEqual(ref.description_evidence);
+      expect(row.description_status).toBe("NEEDS_REVIEW");
+    }
+    await page.evaluate(id=>{location.hash="#/product/"+id;},sku);
+    await expect(page.getByRole("heading",{name:title,exact:true})).toBeVisible();
+    await expect(page.locator(".product-detail-hero").getByText("निर्माण स्थान की पुष्टि बाकी",{exact:true})).toBeVisible();
+    await expect(page.getByText(ref.description_hi,{exact:true})).toBeVisible();
+    await expect(page.getByRole("link",{name:/श्रेणी का संदर्भ खोलें/})).toHaveAttribute("href",ref.source_url);
+    await expect(page.locator(".description-evidence-panel")).toHaveCount(0);
+    await expect(page.getByText("यह खरीदने योग्य listing नहीं है।",{exact:false})).toBeVisible();
+  }
+});
+
 test("food references explain and read unverified allergen status without implying safety", async ({ page }) => {
   await page.addInitScript(() => {
     window.allergenReadRequests = [];

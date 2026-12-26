@@ -40093,7 +40093,7 @@
       "proof": "Craft catalogue reference",
       "source_name": "Gaatha - Handicrafts of Madhya Pradesh product taxonomy",
       "source_url": "https://shop.gaatha.com/buy-handicrafts-madhya-pradesh",
-      "evidence_note": "Product format supported by craft taxonomy; seller and local origin pending",
+      "evidence_note": "क्षेत्रीय शिल्प का सामान्य संदर्भ। इस उत्पाद, कलाकार और निर्माण स्थान की पुष्टि अलग से बाकी है।",
       "price_status": "Seller quote required; no price invented",
       "listing_status": "Maker / material / current product photo / stock verification pending",
       "seller_verified": false,
@@ -40109,8 +40109,8 @@
         "source_reconciliation_pending": true,
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
-      "name_hi": "भित्ति-कला शैली का दीवार पैनल",
-      "description_hi": "यह दीवार पर लगाने वाले कला-पैनल की संदर्भ प्रविष्टि है। कलाकार, समुदाय, शैली, सामग्री, माप और निर्माण स्थान की पुष्टि अभी बाकी है।",
+      "name_hi": "दीवार पर लगाने वाला कला-पैनल",
+      "description_hi": "यह दीवार पर लगाने वाले कला-पैनल का कैटलॉग संदर्भ है। कलाकार, कला-शैली, सामग्री, माप और निर्माण स्थान की पुष्टि बाकी है।",
       "description_status": "NEEDS_REVIEW",
       "description_evidence": [
         {
@@ -40120,8 +40120,18 @@
           ],
           "accessed": "2026-12-16",
           "publisher": "GramSetu catalogue record"
+        },
+        {
+          "url": "https://shop.gaatha.com/buy-handicrafts-madhya-pradesh",
+          "source_title": "Gaatha — Madhya Pradesh craft collection",
+          "checked_on": "2026-12-26",
+          "claims": [
+            "Category catalogue reference only. This source does not identify the GramSetu SKU, artist, material, origin, maker or availability."
+          ],
+          "scope": "CATEGORY_REFERENCE"
         }
-      ]
+      ],
+      "source_reference_scope": "CATEGORY_REFERENCE"
     },
     {
       "id": "CRAFT-0006",
@@ -40138,7 +40148,7 @@
       "proof": "Craft catalogue reference",
       "source_name": "Gaatha - Handicrafts of Madhya Pradesh product taxonomy",
       "source_url": "https://shop.gaatha.com/buy-handicrafts-madhya-pradesh",
-      "evidence_note": "Product format supported by craft taxonomy; seller and local origin pending",
+      "evidence_note": "क्षेत्रीय शिल्प का सामान्य संदर्भ। इस उत्पाद, कलाकार और निर्माण स्थान की पुष्टि अलग से बाकी है।",
       "price_status": "Seller quote required; no price invented",
       "listing_status": "Maker / material / current product photo / stock verification pending",
       "seller_verified": false,
@@ -40154,8 +40164,8 @@
         "source_reconciliation_pending": true,
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
-      "name_hi": "माँग पर बनवाई जाने वाली लोक चित्रकला",
-      "description_hi": "यह माँग पर चित्र बनवाने की संदर्भ प्रविष्टि है। काम शुरू करने से पहले कलाकार से विषय, सामग्री, माप, समय और दाम तय करें। तैयार माल या किसी खास कलाकार या परंपरा की पुष्टि अभी बाकी है।",
+      "name_hi": "माँग पर बनवाया जाने वाला चित्र",
+      "description_hi": "यह माँग पर चित्र बनवाने का कैटलॉग संदर्भ है। कलाकार से विषय, चित्र का आकार, सामग्री, समय और दाम तय करें। कलाकार, परंपरा और उपलब्धता की पुष्टि बाकी है।",
       "description_status": "NEEDS_REVIEW",
       "description_evidence": [
         {
@@ -40165,8 +40175,18 @@
           ],
           "accessed": "2026-12-16",
           "publisher": "GramSetu catalogue record"
+        },
+        {
+          "url": "https://shop.gaatha.com/buy-handicrafts-madhya-pradesh",
+          "source_title": "Gaatha — Madhya Pradesh craft collection",
+          "checked_on": "2026-12-26",
+          "claims": [
+            "Category catalogue reference only. This source does not identify the GramSetu SKU, artist, material, origin, maker or availability."
+          ],
+          "scope": "CATEGORY_REFERENCE"
         }
-      ]
+      ],
+      "source_reference_scope": "CATEGORY_REFERENCE"
     },
     {
       "id": "CRAFT-0007",

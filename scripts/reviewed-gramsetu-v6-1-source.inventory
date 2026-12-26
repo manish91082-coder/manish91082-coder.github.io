@@ -163,7 +163,7 @@
     },
     "gramsetu/marketplace/app.js": {
       "mode": "100644",
-      "sha256": "3e52ef9699780c1414177698e38814b5cf75f7185048d226a437a544209a198e"
+      "sha256": "871daf2780cf6d60ef0507a2ed29d035355fed688179d7a782dd740cc938dc57"
     },
     "gramsetu/marketplace/assisted-checkout-fixture.js": {
       "mode": "100644",
@@ -195,7 +195,7 @@
     },
     "gramsetu/marketplace/catalogue-v0.5.json": {
       "mode": "100644",
-      "sha256": "75306e14ced40ab9482d58ad17290e692e18aa9e843d8e4ebeac1b8ff91519db"
+      "sha256": "19260f3175d28924c2eafba90a99efab1838ef0e8c70e782049d67ca0240b434"
     },
     "gramsetu/marketplace/city-commercial-aftercare.js": {
       "mode": "100644",
@@ -1603,7 +1603,7 @@
     },
     "gramsetu/marketplace/e2e/marketplace.spec.cjs": {
       "mode": "100644",
-      "sha256": "1808cdf59b52e6284239ed973b8dd7d005b1e108f12f0323b22bc6f8b95715cc"
+      "sha256": "88e447307d5006240c2a3f748552380f388cc3761116808cdabd977c260024e6"
     },
     "gramsetu/marketplace/e2e/neon-discovery-smoke.mjs": {
       "mode": "100644",
@@ -2179,7 +2179,7 @@
     },
     "gramsetu/marketplace/product-image-manifest-v2.json": {
       "mode": "100644",
-      "sha256": "3551f28c9d307e7c36beec1862802cb6eff3e176edf042f5c66c9277ebdb6365"
+      "sha256": "46854e9fe84081f4f9c23c22611b3cc4efe28dcb19831f27cfac3af51faf0308"
     },
     "gramsetu/marketplace/product-image-review-allowlist-v1.json": {
       "mode": "100644",
@@ -4315,7 +4315,7 @@
     },
     "gramsetu/marketplace/product-media-manifest-v1.json": {
       "mode": "100644",
-      "sha256": "b75e7410a320a0b607f9b16a0af5c1e71a916e3a11f1ba84ff47f1343f04b2af"
+      "sha256": "6bc1d4a2aee2512cf948d6c7adadcb24359ab54758abb7c31d65bfa6f44403c7"
     },
     "gramsetu/marketplace/registration-ocr.js": {
       "mode": "100644",
