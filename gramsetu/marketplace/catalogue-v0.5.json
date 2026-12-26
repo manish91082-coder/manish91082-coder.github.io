@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 880,
-    "description_research_pending_count": 314,
+    "source_backed_description_count": 884,
+    "description_research_pending_count": 310,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 333,
+    "description_evidence_url_count": 334,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -18211,8 +18211,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर माइक्रोबियल कम्पोस्ट",
-      "description_hi": "“गोबर माइक्रोबियल कम्पोस्ट” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "गोबर और खेत के जैविक अवशेषों से खाद बनाना गोबरधन कार्यक्रम में दर्ज है। यह गोबर की कम्पोस्ट खाद की संदर्भ प्रविष्टि है। इस खास पैक की सामग्री, उसमें मिलाए गए सूक्ष्मजीव, उपयोग के निर्देश और विक्रेता की पुष्टि अभी बाकी है।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The programme describes conversion of cattle dung and farm solid waste to compost. It supplies category evidence only, without pack or additive verification.",
+          "source_url": "https://gobardhan.sbm.gov.in/about-us",
+          "source_title": "भारत सरकार का गोबरधन कार्यक्रम",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "KBR-02-056",
@@ -24247,8 +24256,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "बायोगैस थर्मल एनर्जी पैक",
-      "description_hi": "“बायोगैस थर्मल एनर्जी पैक” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "बायोगैस का इस्तेमाल गर्मी पैदा करने के लिए किया जा सकता है। यह बायोगैस से गर्मी देने वाले उपकरण या सेवा की संदर्भ प्रविष्टि है। इस नाम से उपलब्ध पैक, उपकरण की क्षमता, स्थापना की शर्तें और आपूर्तिकर्ता की पुष्टि अभी बाकी है।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "IEA describes heat production as a use of biogas. No specific thermal pack, equipment or installation is verified.",
+          "source_url": "https://www.iea.org/reports/outlook-for-biogas-and-biomethane-prospects-for-organic-growth/an-introduction-to-biogas-and-biomethane",
+          "source_title": "अंतरराष्ट्रीय ऊर्जा एजेंसी का बायोगैस परिचय",
+          "evidence_type": "OFFICIAL_INTERNATIONAL_SOURCE",
+          "checked_on": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "KBR-04-019",
@@ -24638,8 +24656,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "कार्बन समृद्ध खाद",
-      "description_hi": "“कार्बन समृद्ध खाद” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "जैविक सामग्री से बनी कम्पोस्ट मिट्टी में मिलाने की एक श्रेणी है। यह कार्बन-समृद्ध खाद नाम से दर्ज संदर्भ है। इस खास पैक में कार्बन की मात्रा, सामग्री और मिट्टी के लिए उसकी उपयुक्तता की पुष्टि अभी बाकी है।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "EPA describes composting as a way to turn organic materials into soil amendments. It provides no carbon measurement or suitability finding for this pack.",
+          "source_url": "https://www.epa.gov/sustainable-management-food/composting",
+          "source_title": "अमेरिकी पर्यावरण संरक्षण एजेंसी का कम्पोस्ट परिचय",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "KBR-04-030",
@@ -24667,8 +24694,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "माइक्रोबियल खाद",
-      "description_hi": "“माइक्रोबियल खाद” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "कम्पोस्ट बनने में सूक्ष्मजीव जैविक सामग्री को तोड़ते हैं। यह माइक्रोबियल खाद नाम से दर्ज संदर्भ है। इस खास पैक की सामग्री, उसमें मिलाए गए सूक्ष्मजीव और फसल के लिए उसकी उपयुक्तता की पुष्टि अभी बाकी है।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "EPA describes the role of microorganisms in composting. No particular product, additive or crop outcome is verified.",
+          "source_url": "https://www.epa.gov/sustainable-management-food/composting",
+          "source_title": "अमेरिकी पर्यावरण संरक्षण एजेंसी का कम्पोस्ट परिचय",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "KBR-04-031",
