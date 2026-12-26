@@ -32,8 +32,8 @@ const ack=page=>expect(page.getByText("आवाजाही सर्वर प
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE||undefined,args:["--no-sandbox"]});
  try{
-  if(stage==="TRANSFER"||stage==="SHORT_TRANSFER"){
-   const isShort=stage==="SHORT_TRANSFER";
+  if(["TRANSFER","SHORT_TRANSFER","DAMAGED_TRANSFER"].includes(stage)){
+   const isShort=stage==="SHORT_TRANSFER",isDamaged=stage==="DAMAGED_TRANSFER",isHeld=isShort||isDamaged;
    const outsider=await open(browser,fixture.other,"seller","inventory");await expect(outsider.page.locator("[data-commercial-stock-lot]")).toHaveCount(0);await expect(outsider.page.locator("[data-commercial-stock-work]")).toHaveCount(0);await outsider.close();
    const seller=await open(browser,fixture.seller,"seller","inventory",false,"dispatch_city_inventory_custody");
    await expect(lot(seller.page,fixture.source)).toBeVisible();
@@ -51,12 +51,25 @@ const ack=page=>expect(page.getByText("आवाजाही सर्वर प
    await receive.locator("input[name=confirmed]").check();await receive.getByRole("button",{name:"माल प्राप्त करना दर्ज करें"}).click();
    await expect(receive.getByText(/मात्रा भेजे गए रिकॉर्ड से ज्यादा/)).toBeVisible();
    assert.equal(changes.filter(x=>x.method==="receive_city_inventory_custody").length,0);
-   await receive.locator("input[name=quantity]").fill("1");if(isShort)await receive.locator("select[name=condition]").selectOption("NOT_INTACT");await receive.locator("input[name=confirmed]").check();
+   await receive.locator("input[name=quantity]").fill("1");if(isHeld)await receive.locator("select[name=condition]").selectOption("NOT_INTACT");await receive.locator("input[name=confirmed]").check();
    await receive.getByRole("button",{name:"माल प्राप्त करना दर्ज करें"}).click();await expect(receive.getByText(/सर्वर की पुष्टि नहीं मिली/)).toBeVisible();
    await receive.locator("input[name=confirmed]").check();await receive.getByRole("button",{name:"माल प्राप्त करना दर्ज करें"}).click();await ack(counter.page);await expect(receive).toHaveCount(0);
    const rs=changes.filter(x=>x.method==="receive_city_inventory_custody");assert.equal(rs.length,2);assert.equal(rs[0].id,rs[1].id);
-   await expect(counter.page.locator("[data-commercial-stock-history='"+transfer+"']").getByText(isShort?"मात्रा कम — अलग रखा माल":"प्राप्ति दर्ज — बिक्री की अलग जाँच")).toBeVisible();if(isShort){const quarantined=counter.page.locator("[data-commercial-stock-section=lots] [data-commercial-stock-lot]").filter({hasText:"जाँच के लिए अलग"});await expect(quarantined).toHaveCount(1);await expect(quarantined.locator("dt").filter({hasText:"उपलब्ध बैच की शेष मात्रा"}).locator("xpath=following-sibling::dd[1]")).toHaveText("0");await expect(quarantined.getByText("केवल माल रखने/सौंपने की जिम्मेदारी — बिक्री का अधिकार नहीं")).toBeVisible();}await counter.close();
-   console.log("PASS actual desktop dispatch/mobile independent "+(isShort?"short quarantine":"receipt")+", lost response exact retry, surplus denied, role switching and custody history");
+   const receipt=counter.page.locator("[data-commercial-stock-history='"+transfer+"']");
+   const quantityAfter=label=>receipt.getByText(label,{exact:true}).locator("+ dd");
+   await expect(quantityAfter("प्राप्त मात्रा")).toHaveText("1");
+   await expect(quantityAfter("प्राप्ति पर स्वीकार")).toHaveText(isHeld?"0":"1");
+   await expect(quantityAfter("प्राप्ति पर अलग रखी")).toHaveText(isHeld?"1":"0");
+   await expect(quantityAfter("कम मात्रा")).toHaveText(isShort?"1":"0");
+   const state=isShort?"मात्रा कम — अलग रखा माल":isDamaged?"अलग रखा माल — बिक्री नहीं":"प्राप्ति दर्ज — बिक्री की अलग जाँच";
+   await expect(receipt.getByText(state,{exact:true})).toBeVisible();
+   if(isHeld)await expect(counter.page.locator("[data-commercial-stock-lot]").getByText("जाँच के लिए अलग",{exact:true})).toBeVisible();
+   await counter.page.reload();await counter.mount();await ready(counter.page);
+   await expect(quantityAfter("प्राप्ति पर अलग रखी")).toHaveText(isHeld?"1":"0");
+   counter.switchActor(fixture.other);await counter.page.locator("[data-commercial-stock-refresh]").click();await ready(counter.page);
+   await expect(receipt).toHaveCount(0);
+   await counter.close();
+   console.log("PASS exact "+stage+" receipt totals, lost-response retry, surplus rejection, reload and wrong-actor denial");
   }else{
    const seller=await open(browser,fixture.seller,"seller","inventory");
    await expect(lot(seller.page,fixture.independent)).toBeVisible();await expect(lot(seller.page,fixture.child)).toHaveCount(0);

@@ -24,8 +24,15 @@ function validLot(r){return r&&UUID.test(r.lot_id)&&["OWNER","CUSTODY"].includes
  (r.view_scope!=="CUSTODY"||r.sale_scope_status==="CUSTODY_ONLY_NO_SALE_AUTHORITY")&&(r.expires_on===null||/^\d{4}-\d{2}-\d{2}$/.test(r.expires_on));}
 function validWork(r,direction){return r&&UUID.test(r.route_id)&&[r.lot_code,r.product_name,r.owner_name,r.source_site,r.destination_site].every(validText)&&qty(r.quantity,0.001)&&
  (direction==="DISPATCH"?r.status==="DISPATCH_READY"&&UUID.test(r.source_lot_id)&&r.transfer_id===null:r.status==="RECEIPT_REQUIRED"&&UUID.test(r.transfer_id)&&r.source_lot_id===null);}
-function validHistory(r){return r&&UUID.test(r.transfer_id)&&[r.product_name,r.owner_name,r.source_site,r.destination_site].every(validText)&&Object.hasOwn(historyStates,r.status)&&
- qty(r.dispatched_quantity,0.001)&&qty(r.received_quantity)&&qty(r.missing_quantity)&&r.received_quantity+r.missing_quantity<=r.dispatched_quantity+0.000001;}
+const sameQty=(a,b)=>Math.round(a*1000)===Math.round(b*1000);
+const receiptHistoryStates={AVAILABLE:"RECEIVED_AVAILABLE_RECORD",QUARANTINE:"RECEIVED_QUARANTINE",SHORT_QUARANTINE:"SHORT_QUARANTINE"};
+function validHistory(row){
+ if(!row||!UUID.test(row.transfer_id)||![row.product_name,row.owner_name,row.source_site,row.destination_site].every(validText)||
+  !Object.hasOwn(historyStates,row.status)||!qty(row.dispatched_quantity,0.001)||!qty(row.received_quantity)||!qty(row.missing_quantity))return false;
+ if(row.status==="IN_TRANSIT")return row.received_quantity===0&&row.missing_quantity===0;
+ if(!sameQty(row.received_quantity+row.missing_quantity,row.dispatched_quantity))return false;
+ return row.status==="SHORT_QUARANTINE"?row.missing_quantity>0:row.missing_quantity===0;
+}
 function detail(card,items){const dl=document.createElement("dl");for(const [k,v] of items)dl.append(el("dt",k),el("dd",v));card.append(dl);}
 function field(text,input){const label=el("label",text);label.append(input);return label;}
 function input(name,type){const r=document.createElement("input");r.name=name;r.type=type;r.required=true;r.autocomplete="off";return r;}
@@ -54,7 +61,8 @@ export function mountCityCommercialStock(panel,role,tab,config){
     !data.lots.every(validLot)||!data.dispatch.every(r=>validWork(r,"DISPATCH"))||!data.receive.every(r=>validWork(r,"RECEIVE"))||!data.history.every(validHistory)||
     new Set(data.lots.map(r=>r.lot_id)).size!==data.lots.length||
     new Set(data.dispatch.map(r=>r.route_id+":"+r.source_lot_id)).size!==data.dispatch.length||
-    new Set(data.receive.map(r=>r.transfer_id)).size!==data.receive.length)throw Error("invalid stock scope");
+    new Set(data.receive.map(r=>r.transfer_id)).size!==data.receive.length||
+    new Set(data.history.map(r=>r.transfer_id)).size!==data.history.length)throw Error("invalid stock scope");
    for(const [key,pending] of pendingDispatches){
     if(pending.who===who&&!pending.sending&&data.history.some(row=>
      row.transfer_id===pending.args.p_transfer_id&&row.dispatched_quantity===pending.args.p_quantity)){
@@ -74,6 +82,7 @@ export function mountCityCommercialStock(panel,role,tab,config){
     content.append(region);
    }
    status.textContent="सर्वर के वर्तमान स्टॉक रिकॉर्ड दिख रहे हैं।";
+   return data.history;
   }catch{if(active(g))fail();}finally{busy=false;if(!disposed)refresh.disabled=false;}
  }
  function renderLot(region,row){
@@ -97,8 +106,15 @@ export function mountCityCommercialStock(panel,role,tab,config){
  }
  function renderHistory(region,row){
   const card=document.createElement("article");card.className="gs-card";card.dataset.commercialStockHistory=row.transfer_id;
-  card.append(el("h5",row.product_name));detail(card,[["मालिक",row.owner_name],["कहाँ से",row.source_site],["कहाँ तक",row.destination_site],
-   ["भेजी मात्रा",fmt(row.dispatched_quantity)],["प्राप्त मात्रा",fmt(row.received_quantity)],["कम मात्रा",fmt(row.missing_quantity)],["स्थिति",historyStates[row.status]]]);region.append(card);
+  card.append(el("h5",row.product_name));
+  const items=[["मालिक",row.owner_name],["कहाँ से",row.source_site],["कहाँ तक",row.destination_site],
+   ["भेजी मात्रा",fmt(row.dispatched_quantity)],["स्थिति",historyStates[row.status]]];
+  if(row.status!=="IN_TRANSIT"){
+   const accepted=row.status==="RECEIVED_AVAILABLE_RECORD"?row.received_quantity:0;
+   items.push(["प्राप्त मात्रा",fmt(row.received_quantity)],["प्राप्ति पर स्वीकार",fmt(accepted)],
+    ["प्राप्ति पर अलग रखी",fmt(row.received_quantity-accepted)],["कम मात्रा",fmt(row.missing_quantity)]);
+  }
+  detail(card,items);region.append(card);
  }
  function renderWork(region,row,direction,who,g){
   const dispatch=direction==="DISPATCH",card=document.createElement("article");card.className="gs-card";card.dataset.commercialStockWork=dispatch?row.source_lot_id:row.transfer_id;
@@ -167,8 +183,13 @@ export function mountCityCommercialStock(panel,role,tab,config){
       (!["AVAILABLE","QUARANTINE","SHORT_QUARANTINE"].includes(saved.status)||saved.received_quantity!==n||Math.abs(saved.missing_quantity-(row.quantity-n))>0.000001||
        (n<row.quantity&&saved.status!=="SHORT_QUARANTINE")||condition.value==="NOT_INTACT"&&saved.status==="AVAILABLE")))throw Error("unverified result");
     if(dispatch)pendingDispatches.delete(dispatchKey);
-    busy=false;refresh.disabled=false;await load();
-    if(!disposed&&status.textContent==="सर्वर के वर्तमान स्टॉक रिकॉर्ड दिख रहे हैं।")status.textContent="आवाजाही सर्वर पर दर्ज हुई। नया रिकॉर्ड ऊपर है।";
+    busy=false;refresh.disabled=false;const history=await load();
+    if(!disposed&&status.textContent==="सर्वर के वर्तमान स्टॉक रिकॉर्ड दिख रहे हैं।"){
+     const reflected=dispatch||history?.some(entry=>entry.transfer_id===saved.transfer_id&&entry.status===receiptHistoryStates[saved.status]&&
+      sameQty(entry.received_quantity,saved.received_quantity)&&sameQty(entry.missing_quantity,saved.missing_quantity));
+     status.textContent=reflected?"आवाजाही सर्वर पर दर्ज हुई। नया रिकॉर्ड ऊपर है।":
+      "प्राप्ति की पुष्टि मिली। दर्ज मात्रा का मिलान अभी बाकी है। स्टॉक फिर देखें।";
+    }
    }catch{
     if(active(g)){
      try{await verify(who);}catch{fail();return;}

@@ -501,7 +501,12 @@ export async function createRichCityShell(){
   if(counterAssistAllowed(p)){heading(host,'केंद्र कार्यक्षेत्र','खरीदार से मिली मसौदे की पहचान से समीक्षा खोलें।');return;}
   if(shortageAllowed(p)){heading(host,shortageRole(p)==='BUYER'?'मेरे ऑर्डर':'वित्त कार्यक्षेत्र','सिर्फ़ सर्वर से मिले अपने या आवंटित मामले।');return;}
   if(p==='/workspace/finance/refund-status'||p==='/workspace/customer/refund-status'){blocked(host,'धनवापसी की अलग मालिक/वित्त रीड-ओनली सेवा के लिए अधिकृत रिकॉर्ड की सूची और सर्वर पुष्टि बाकी है। पहचान संख्या स्वयं दर्ज नहीं करें। कोई धनवापसी कार्रवाई उपलब्ध नहीं।');return;}
-  if(packetAllowed(p)){const [kind,label]=packetRoutes.get(p);heading(host,label+' · नियंत्रित आवंटित काम','केवल आपके चालू स्वतंत्र आवंटन। मात्रा या हालत अलग है तो पुष्टि न करें। वास्तविक बिक्री या भुगतान नहीं।');const target=node('section');host.append(target);panelMount=mountAssignedCityStock(target,{kind,config:cfg,expectedActor:current.actor,listApprovedStockPackets:cfg.listApprovedStockPackets,actApprovedStockPacket:cfg.actApprovedStockPacket,pendingHandles:packetPending});return;}
+  if(packetAllowed(p)){const [kind,label]=packetRoutes.get(p);heading(host,label+' · नियंत्रित आवंटित काम','केवल आपके चालू स्वतंत्र आवंटन। मात्रा या हालत अलग है तो पुष्टि न करें। वास्तविक बिक्री या भुगतान नहीं।');const target=node('section');host.append(target);
+   if(kind==='CUSTODY_RECEIVE'){
+    const role=p.split('/')[2],historyPath='/workspace/'+role+(role==='partner'?'/tasks':'/inventory');
+    if(stockAllowed(historyPath))host.append(link(historyPath,'दर्ज स्टॉक प्राप्ति देखें'));
+   }
+   panelMount=mountAssignedCityStock(target,{kind,config:cfg,expectedActor:current.actor,listApprovedStockPackets:cfg.listApprovedStockPackets,actApprovedStockPacket:cfg.actApprovedStockPacket,pendingHandles:packetPending});return;}
   if(titlePaths.includes(p)){
    const view=current,admitted=await titleAdmission(p,view);
    if(!active()||current!==view)return;
