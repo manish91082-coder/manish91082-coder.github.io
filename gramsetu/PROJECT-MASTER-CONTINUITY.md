@@ -8,6 +8,8 @@ The exact 99a7ec9 Marketplace Preview was READY and redirected a signed-out requ
 
 The private 26 December handoff archive matches its published digest. The unfinished source candidates remain under review. The obsolete standalone image discovery workflows BATCH60 and BATCH62 (443689721 and 443723009) are disabled reversibly in GitHub. Their source and run history remain. Exact-SKU image normalization stays in the commercial delivery path. Main is unchanged, PR #48 stays draft and `production_ready=false`.
 
+Cycle operating rule ([A-EFFICIENCY-01](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8089536530)). Start from the current SHA, active milestone, unresolved task IDs, exact failure evidence and next action. Read only the relevant source and logs. Use the fewest independent work lanes needed and focus iteration tests on the changed behavior. Keep the mandatory integrated release checks and their exact evidence. Copy compact checkpoints into this ledger and the queue, and use higher reasoning only when supported and needed. Keep all release conditions and the existing Goal intact.
+
 ## GramSetu v2.2 execution ledger
 
 ### Local speech, OCR and notification draft boundaries
