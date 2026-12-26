@@ -211,7 +211,7 @@
     },
     "gramsetu/marketplace/city-commercial-assigned-stock.mjs": {
       "mode": "100644",
-      "sha256": "87c408d027b82cd62fc36be1dca4af6b337779f071e41701d67bf8e7119087af"
+      "sha256": "241f02dc7a8ec11ccded9edb81d302a5ecdeed54432345a9df1b46da350b645e"
     },
     "gramsetu/marketplace/city-commercial-bag.js": {
       "mode": "100644",
@@ -2007,7 +2007,7 @@
     },
     "gramsetu/marketplace/e2e/rich-current-distributor-overview.cjs": {
       "mode": "100644",
-      "sha256": "ee917c1b120de613d139c2275262b24de0ac3a2ba5b14e993e118dda28758861"
+      "sha256": "0d50a9e77d3592dfc4f6e60df96f7cb42d99581aa8919a4cc30ee85dd9e2b56f"
     },
     "gramsetu/marketplace/e2e/rich-current-full-return-review.mjs": {
       "mode": "100644",

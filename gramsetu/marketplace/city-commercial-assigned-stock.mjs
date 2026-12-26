@@ -9,6 +9,7 @@ const codes={RECEIVE:'receive_city_commercial_source_inventory',INSPECT:'inspect
 const titles={RECEIVE:'मूल स्थल पर माल अलग रखें',INSPECT:'स्वतंत्र मात्रा और हालत जाँच',DISPATCH:'अधिकृत माल भेजें',CUSTODY_RECEIVE:'अधिकृत स्थान पर माल प्राप्त करें'};
 const el=(tag,label)=>{const n=document.createElement(tag);n.textContent=label;return n;};
 const actor=s=>s?.user?.id;
+const expiryLabel=new Intl.DateTimeFormat('hi-IN',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Kolkata'});
 export function mountAssignedCityStock(panel,{kind,config,expectedActor,listApprovedStockPackets,actApprovedStockPacket,clock=Date.now,pendingHandles=new Set()}={}){
  const completed=pendingHandles;let generation=0,busy=false,closed=false;panel.replaceChildren();
  const status=el('p','');status.role='status';const cards=document.createElement('div'),refresh=el('button','स्थिति फिर जाँचें');refresh.type='button';panel.append(el('h3',titles[kind]||'जाँचा आवंटन'),status,refresh,cards);
@@ -56,6 +57,11 @@ export function mountAssignedCityStock(panel,{kind,config,expectedActor,listAppr
     card.append(el('p','पिछले प्रयास की पुष्टि बाकी। नई स्थिति जाँचें, दोबारा स्वतः नहीं भेजा जाएगा।'));
     continue;
    }
+   const expires=el('time',expiryLabel.format(new Date(p.expires_at)));
+   expires.dateTime=p.expires_at;
+   const deadline=el('p','पुष्टि का अंतिम समय (भारतीय समय): ');
+   deadline.append(expires);
+   card.append(deadline);
    const form=document.createElement('form'),label=el('label','मैं सामने मिली / भेजी मात्रा और हालत से इस स्वतंत्र आवंटन का मिलान करता/करती हूँ।'),check=document.createElement('input'),button=el('button','जाँचा काम दर्ज करें');
    check.type='checkbox';check.required=true;button.type='submit';label.prepend(check);form.append(label,button);card.append(form);
    form.onsubmit=async e=>{
@@ -69,7 +75,8 @@ export function mountAssignedCityStock(panel,{kind,config,expectedActor,listAppr
      const current=rows.find(row=>row.action_handle===p.action_handle);
      const pending=current?.status==='PENDING';
      changedSelection=pending&&(!valid(p)||p.label_hi!==current.label_hi||p.site_label_hi!==current.site_label_hi||
-      p.planned_quantity!==current.planned_quantity||p.accepted_quantity!==current.accepted_quantity);
+      p.planned_quantity!==current.planned_quantity||p.accepted_quantity!==current.accepted_quantity||
+      Date.parse(p.expires_at)!==Date.parse(current.expires_at));
      if(!pending||changedSelection||completed.has(p.action_handle)){
       inspected=rows;
       return;
