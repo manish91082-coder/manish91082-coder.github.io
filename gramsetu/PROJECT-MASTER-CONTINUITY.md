@@ -3282,3 +3282,7 @@ The owner order view distinguishes payment captured while packing is pending, a 
 ### City refund view shows one current status
 
 The buyer sees clear Hindi wording while an approved refund has yet to be verified in the ledger. Opening the current refund replaces the earlier list snapshot and retains keyboard focus. A failed read clears the record and states that the current result is unknown. The verified amount and assigned Finance presentation still use the exact server read. The synthetic rich-shell test covers a pending list becoming a verified detail as well as current owner and Finance scope, rejection of unavailable or malformed reads and zero writes.
+
+### City stock read distinguishes empty, zero and unconfirmed
+
+The stock dashboard gives separate empty messages for the account's batch, dispatch, receipt and movement lists. An owner lot whose server-projected quantity available for sale review is zero says so on its own card, including when the recorded balance is positive and the batch is quarantined. The custody view continues to state that it has no sale authority. A failed read clears prior records and reports that the current quantity could not be confirmed. The synthetic rich-shell regression covers the seller and assigned counter read views with no stock writes.

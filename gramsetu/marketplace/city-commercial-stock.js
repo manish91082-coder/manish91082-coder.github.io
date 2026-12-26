@@ -39,7 +39,7 @@ export function mountCityCommercialStock(panel,role,tab,config){
  const active=g=>!disposed&&panel.isConnected&&generation===g;
  const clear=()=>content.replaceChildren();
  async function verify(expected){const who=actor(await config.getSession(true));if(!who||expected&&who!==expected)throw Error("scope changed");return who;}
- function fail(){clear();status.textContent="स्टॉक का रिकॉर्ड नहीं खुला। अनुमति या कनेक्शन जाँचें।";}
+ function fail(){clear();status.textContent="स्टॉक की मौजूदा मात्रा की पुष्टि नहीं हुई। अनुमति या कनेक्शन जाँचकर स्टॉक फिर देखें।";}
  async function load(){
   if(busy||disposed)return;busy=true;refresh.disabled=true;const g=++generation;clear();status.textContent="सर्वर से स्टॉक रिकॉर्ड खुल रहे हैं…";
   try{
@@ -51,10 +51,15 @@ export function mountCityCommercialStock(panel,role,tab,config){
     new Set(data.lots.map(r=>r.lot_id)).size!==data.lots.length||
     new Set(data.dispatch.map(r=>r.route_id+":"+r.source_lot_id)).size!==data.dispatch.length||
     new Set(data.receive.map(r=>r.transfer_id)).size!==data.receive.length)throw Error("invalid stock scope");
-   const sections=[["lots","मेरे अधिकृत स्टॉक रिकॉर्ड"],["dispatch","माल भेजना"],["receive","माल प्राप्त करना"],["history","आवाजाही का दर्ज रिकॉर्ड"]];
-   for(const [key,label] of sections){
+   const sections=[
+    ["lots","मेरे अधिकृत स्टॉक रिकॉर्ड","इस खाते में कोई अधिकृत स्टॉक बैच नहीं मिला।"],
+    ["dispatch","माल भेजना","भेजने के लिए कोई अधिकृत काम नहीं मिला।"],
+    ["receive","माल प्राप्त करना","प्राप्ति दर्ज करने के लिए कोई अधिकृत काम नहीं मिला।"],
+    ["history","आवाजाही का दर्ज रिकॉर्ड","इस खाते में आवाजाही का कोई अधिकृत रिकॉर्ड नहीं मिला।"]
+   ];
+   for(const [key,label,empty] of sections){
     const region=document.createElement("section");region.dataset.commercialStockSection=key;region.append(el("h4",label));
-    if(!data[key].length)region.append(el("p","अभी कोई अधिकृत रिकॉर्ड नहीं।"));
+    if(!data[key].length)region.append(el("p",empty));
     for(const row of data[key]){if(key==="lots")renderLot(region,row);else if(key==="history")renderHistory(region,row);else renderWork(region,row,key==="dispatch"?"DISPATCH":"RECEIVE",who,g);}
     content.append(region);
    }
@@ -71,7 +76,11 @@ export function mountCityCommercialStock(panel,role,tab,config){
    ["रिकॉर्ड में शेष (बिक्री का वादा नहीं)",fmt(row.recorded_available_quantity)],
    ["उपलब्ध बैच की शेष मात्रा",fmt(row.reviewable_available_quantity)],["ऑर्डर के लिए अभी अलग मात्रा",fmt(row.active_held_quantity)],
    ["समय निकला लेकिन वापसी मिलान बाकी",fmt(row.expired_unreleased_quantity)],["मालिकाना हस्तांतरण में गई मात्रा",fmt(row.title_out_quantity)],
-   ["बिक्री जाँच",saleStates[row.sale_scope_status]]]);region.append(card);
+   ["बिक्री जाँच",saleStates[row.sale_scope_status]]]);
+  if(row.view_scope==="OWNER"&&row.reviewable_available_quantity===0){
+   card.append(el("p","इस बैच में बिक्री की जाँच के लिए उपलब्ध मात्रा 0 है।"));
+  }
+  region.append(card);
  }
  function renderHistory(region,row){
   const card=document.createElement("article");card.className="gs-card";card.dataset.commercialStockHistory=row.transfer_id;
