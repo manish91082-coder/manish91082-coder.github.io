@@ -3200,3 +3200,7 @@ The original `partner/tasks` and `partner/deliveries` routes use the existing se
 ### City E11 producer order scope
 
 The original `producer/orders` route now identifies its approved supply-consent scope and shows the pending count within the returned scoped list. The existing independently checked product and verification routes remain the next actions. No new order projection, write capability, or commercial policy is introduced. Buyer order access for this role and hosted managed acceptance remain open. Draft PR #48 and `production_ready=false`. [Dashboard crosswalk](city-mvp-acceptance/V7-DASHBOARD-47-CURRENT-CROSSWALK.md)
+
+### City E11 operations partner review
+
+The original `/workspace/ops/partners` route uses the typed 30-record enrollment review request. It shows the existing enrollment review link when an assigned partner has an available operation and the independently configured review route is enabled. The link opens the existing queue, which reloads actor and assignments. Chromium with intercepted synthetic responses covers scoped lists, a missing action, a disabled write route, an unrelated account and a normal click without a mutation. Hosted managed-role acceptance and genuine hosted TEST payment remain open.

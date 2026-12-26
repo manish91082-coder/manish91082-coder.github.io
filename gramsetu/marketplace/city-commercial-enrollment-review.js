@@ -7,6 +7,14 @@ let adapter;
 export function configureCityCommercialEnrollmentReview({enabled=false,getSession,callRpc,deliveryReview=false,deliveryApprove=false,onlyDelivery=false,typedOperational=false}={}){adapter=enabled===true&&typeof getSession==="function"&&typeof callRpc==="function"?{getSession,callRpc,deliveryReview,deliveryApprove,onlyDelivery,typedOperational}:null;}
 export const cityCommercialEnrollmentReviewEnabled=path=>Boolean(adapter&&routes.has(path));
 const n=(tag,text)=>{let e=document.createElement(tag);e.textContent=String(text??"");return e;};
+export const CITY_ENROLLMENT_REVIEW_LIMIT=30;
+const deliveryProjection=r=>r?.role==="DELIVERY"&&["admission_recorded","admission_current","transport_ready","can_approve_delivery"].every(k=>typeof r[k]==="boolean")&&r.can_activate===false&&r.home_delivery_active===false&&r.activation_recorded===r.admission_recorded&&r.capability_current===r.admission_current&&(!r.admission_current||r.admission_recorded&&r.transport_ready)&&(!r.can_approve_delivery||r.is_operations===true&&r.is_reviewer!==true&&r.admission_recorded===false&&r.attested===true&&r.pending_bound===true&&r.identity_ready===true&&r.site_ready===true&&r.transport_ready===true);
+const activationReady=r=>r?.can_activate===true&&r.identity_ready===true&&r.site_ready===true;
+export function canOpenCityPartnerReview(row,{staff,deliveryReview,deliveryApprove}){
+ if(!ID.test(row.assignment_id||"")||!ID.test(row.enrollment_id||"")||row.is_operations!==true)return false;
+ if(row.role==="DELIVERY")return deliveryReview&&(row.can_bind===true||deliveryApprove&&row.can_approve_delivery===true&&deliveryProjection(row));
+ return staff&&(row.role==="FRANCHISE"||row.role==="DISTRIBUTOR")&&(row.can_bind===true||activationReady(row));
+}
 export async function mountCityCommercialEnrollmentReview(path,target){
  if(!cityCommercialEnrollmentReviewEnabled(path)||!target||target.querySelector("[data-city-enrollment-review]"))return;
  const a=adapter,section=n("section","");section.dataset.cityEnrollmentReview="true";section.className="gs-card";
@@ -14,10 +22,8 @@ export async function mountCityCommercialEnrollmentReview(path,target){
  let epoch=0,user=null,disposed=false,busy=false,pending=new Map();
  const live=v=>!disposed&&section.isConnected&&adapter===a&&epoch===v;
  const identity=async()=>{const id=(await a.getSession())?.user?.id;return ID.test(id||"")?id:null;};
- const listLimit=a.typedOperational===true?30:50;
+ const listLimit=a.typedOperational===true?CITY_ENROLLMENT_REVIEW_LIMIT:50;
  const list=()=>a.callRpc("list_my_city_commercial_enrollment_review_work",{p_limit:listLimit});
- const deliveryProjection=r=>r?.role==="DELIVERY"&&["admission_recorded","admission_current","transport_ready","can_approve_delivery"].every(k=>typeof r[k]==="boolean")&&r.can_activate===false&&r.home_delivery_active===false&&r.activation_recorded===r.admission_recorded&&r.capability_current===r.admission_current&&(!r.admission_current||r.admission_recorded&&r.transport_ready)&&(!r.can_approve_delivery||r.is_operations===true&&r.is_reviewer!==true&&r.admission_recorded===false&&r.attested===true&&r.pending_bound===true&&r.identity_ready===true&&r.site_ready===true&&r.transport_ready===true);
- const activationReady=r=>r?.can_activate===true&&r.identity_ready===true&&r.site_ready===true;
  const valid=rows=>Array.isArray(rows)&&rows.length<=listLimit&&rows.every(r=>ID.test(r?.assignment_id||"")&&ID.test(r.enrollment_id||"")&&Object.hasOwn(names,r.role));
  async function load(){
   const v=++epoch;body.replaceChildren();status.textContent="आवंटित स्थिति जाँच रहे हैं…";

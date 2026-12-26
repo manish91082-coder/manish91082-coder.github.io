@@ -59,7 +59,7 @@ import {createRichE08CashClient,createRichE08SuccessorClient,mountRichE08Success
 import {mountCityCommercialCenterCash as mountReviewedE08Cash} from './city-commercial-center-cash-reviewed.js';
 import {cityCommercialOperationsEnabled,mountCityCommercialOperations} from './city-commercial-operations.js';
 import {configureCityCommercialEnrollment,renderCityCommercialEnrollment} from './city-commercial-enrollment.js';
-import {configureCityCommercialEnrollmentReview,mountCityCommercialEnrollmentReview} from './city-commercial-enrollment-review.js';
+import {CITY_ENROLLMENT_REVIEW_LIMIT,canOpenCityPartnerReview,configureCityCommercialEnrollmentReview,mountCityCommercialEnrollmentReview} from './city-commercial-enrollment-review.js';
 import {configureCityCommercialMembershipDocuments,mountCityCommercialMembershipDocuments} from './city-commercial-membership-documents.js';
 const node=(tag,text,attrs={})=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;};
 const link=(path,label)=>node('a',label,{href:'#'+path,class:'gs-action'});
@@ -430,13 +430,15 @@ export async function createRichCityShell(){
     }catch{if(active()&&v===seq){records.replaceChildren();options.replaceChildren();status.textContent='अपने पार्टनर आवेदन की वर्तमान पुष्टि नहीं मिली।';}}finally{if(active()&&v===seq)refreshButton.disabled=false;}}
    refreshButton.onclick=()=>void load();panelMount={dispose(){seq++;records.replaceChildren();options.replaceChildren();}};void load();return;
   }
-  if(partnerNetworkAllowed(p)){heading(host,'पार्टनर नेटवर्क · केवल आवंटित समीक्षा','यह पूरे ग्रामसेतु पार्टनर नेटवर्क की सूची नहीं है। केवल वर्तमान संचालन कर्मचारी को स्वतंत्र रूप से आवंटित वितरक, फ्रेंचाइज़ और डिलीवरी आवेदन। कोई नई मंज़ूरी या संपर्क यहाँ नहीं।');
+  if(partnerNetworkAllowed(p)){heading(host,'पार्टनर नेटवर्क · केवल आवंटित समीक्षा','वितरक, फ़्रेंचाइज़ और डिलीवरी के सिर्फ़ आपके आवंटित आवेदन।');
    const view=current,target=node('section'),status=node('p','आवंटित रिकॉर्ड जाँचे जा रहे हैं।',{role:'status','aria-live':'polite'}),refreshButton=node('button','स्थिति फिर जाँचें',{type:'button',class:'gs-action'}),rows=node('div');host.append(target);target.append(status,refreshButton,rows);let seq=0;
    async function load(){const v=++seq;rows.replaceChildren();refreshButton.disabled=true;status.textContent='आवंटित रिकॉर्ड जाँचे जा रहे हैं।';const same=async()=>active()&&current===view&&v===seq&&(await view.config.getSession())?.user?.id===view.actor&&active()&&current===view&&v===seq;
-    try{if(!await same())return;const result=await view.config.callRpc('list_my_city_commercial_enrollment_review_work',{p_limit:50});if(!await same())return;if(!Array.isArray(result)||result.length>50)throw Error('scope');
+    try{if(!await same())return;const result=await view.config.callRpc('list_my_city_commercial_enrollment_review_work',{p_limit:CITY_ENROLLMENT_REVIEW_LIMIT});if(!await same())return;if(!Array.isArray(result)||result.length>CITY_ENROLLMENT_REVIEW_LIMIT)throw Error('scope');
      const names={FRANCHISE:'फ़्रेंचाइज़',DISTRIBUTOR:'वितरक',DELIVERY:'डिलीवरी पार्टनर'},filtered=result.filter(x=>x?.is_operations===true&&Object.hasOwn(names,x.role));if(filtered.some(x=>typeof x.organisation_display_name!=='string'||x.organisation_display_name.length>160||typeof x.district!=='string'||!(/^[1-9][0-9]{5}$/.test(x.pincode))||typeof x.attested!=='boolean'||typeof x.pending_bound!=='boolean'))throw Error('scope');
      for(const x of filtered){const card=node('article',null,{class:'gs-card'});card.append(node('h2',names[x.role]+' · '+x.organisation_display_name),node('p',x.district+' · '+x.pincode),node('p',x.attested?'स्वतंत्र समीक्षा दर्ज':'स्वतंत्र समीक्षा बाकी'),node('p',x.pending_bound?'प्रारंभिक संस्था दर्ज':'प्रारंभिक संस्था की पुष्टि बाकी'));rows.append(card);}
-     status.textContent=filtered.length?'आवंटित सीमित रिकॉर्ड जाँचे गए।':'इस कर्मचारी को कोई वर्तमान अधिकृत पार्टनर आवेदन आवंटित नहीं है।';if(result.length===50)rows.append(node('p','यह सीमित समीक्षा है, कुल नेटवर्क नहीं।'));
+     const reviewAccess={staff:opsGroup('staffReview',staffRPC),deliveryReview:deliveryReview(),deliveryApprove:deliveryApprove()};
+     if(filtered.some(row=>canOpenCityPartnerReview(row,reviewAccess)))rows.append(link('/workspace/operations/enrollment','आवंटित संचालन समीक्षा खोलें'));
+     status.textContent=filtered.length?'आवंटित सीमित रिकॉर्ड जाँचे गए।':'इस कर्मचारी को कोई वर्तमान अधिकृत पार्टनर आवेदन आवंटित नहीं है।';if(result.length===CITY_ENROLLMENT_REVIEW_LIMIT)rows.append(node('p','एक बार में 30 तक के आवंटित रिकॉर्ड दिखते हैं।'));
     }catch{if(active()&&v===seq){rows.replaceChildren();status.textContent='आवंटित पार्टनर रिकॉर्ड की वर्तमान पुष्टि नहीं मिली।';}}finally{if(active()&&v===seq)refreshButton.disabled=false;}}
    refreshButton.onclick=()=>void load();panelMount={dispose(){seq++;rows.replaceChildren();}};void load();return;}
   if(dashboardAllowed(p)||profileAllowed(p)){
