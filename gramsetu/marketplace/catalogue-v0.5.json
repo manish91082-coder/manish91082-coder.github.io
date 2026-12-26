@@ -51,8 +51,8 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 877,
-    "description_research_pending_count": 317,
+    "source_backed_description_count": 880,
+    "description_research_pending_count": 314,
     "description_needs_review_count": 2,
     "description_evidence_url_count": 333,
     "description_joined_from_neon_queue": 1196
@@ -23894,8 +23894,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "औद्योगिक जैव सीएनजी",
-      "description_hi": "“औद्योगिक जैव सीएनजी” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "भारत सरकार के गोबरधन कार्यक्रम में जैव-सीएनजी को जैविक कचरे से प्राप्त ईंधन की श्रेणी में रखा गया है। यह औद्योगिक इस्तेमाल से जुड़ी एक संदर्भ प्रविष्टि है। इस नाम से उपलब्ध ईंधन, उसकी गुणवत्ता, आपूर्ति और आपूर्तिकर्ता की पुष्टि अभी बाकी है।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The national programme lists bio-CNG among outputs derived from organic waste. It supports the fuel family without confirming the listed industrial product or supplier.",
+          "source_url": "https://gobardhan.sbm.gov.in/about-us",
+          "source_title": "भारत सरकार का गोबरधन कार्यक्रम",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "KBR-04-009",
@@ -24048,8 +24057,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "बायोगैस ऊर्जा सेवा",
-      "description_hi": "“बायोगैस ऊर्जा सेवा” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "बायोगैस से बिजली और गर्मी पैदा की जा सकती है। यह बायोगैस ऊर्जा सेवा की संदर्भ प्रविष्टि है। किसी खास सेवा प्रदाता, क्षमता, सेवा क्षेत्र या शुल्क की पुष्टि अभी बाकी है।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The IEA describes using biogas to produce electricity and heat. It identifies the use case without confirming an available service.",
+          "source_url": "https://www.iea.org/reports/outlook-for-biogas-and-biomethane-prospects-for-organic-growth/an-introduction-to-biogas-and-biomethane",
+          "source_title": "अंतरराष्ट्रीय ऊर्जा एजेंसी का बायोगैस परिचय",
+          "evidence_type": "OFFICIAL_INTERNATIONAL_SOURCE",
+          "checked_on": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "KBR-04-014",
@@ -25616,8 +25634,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "बायो स्लरी मेगा वैल्यू किट",
-      "description_hi": "“बायो स्लरी मेगा वैल्यू किट” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "बायोगैस संयंत्र में जैविक पदार्थ के पाचन के बाद बचा मिश्रण डाइजेस्टेट कहलाता है। इसमें ठोस और तरल हिस्से होते हैं। यह बायो-स्लरी किट की संदर्भ प्रविष्टि है। किट की सामग्री, उपयोग की उपयुक्तता और विक्रेता की पुष्टि अभी बाकी है।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "EPA AgSTAR defines digestate as residual material after digestion and explains that it has solid and liquid parts. No specific kit is verified.",
+          "source_url": "https://www.epa.gov/agstar/how-does-anaerobic-digestion-work",
+          "source_title": "अमेरिकी पर्यावरण संरक्षण एजेंसी का डाइजेस्टेट परिचय",
+          "evidence_type": "OFFICIAL_NATIONAL_SOURCE",
+          "checked_on": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "KBR-04-061",
