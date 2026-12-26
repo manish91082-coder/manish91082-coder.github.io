@@ -105,6 +105,27 @@ async function run(browser,width){
  actor=BUYER;await open("customer");
  await buyer.getByText("₹45.75",{exact:true}).waitFor();
  await buyer.getByText("8 दिन",{exact:true}).waitFor();
+ const refresh=buyer.getByRole("button",{name:"पूछताछ की स्थिति फिर देखें"});
+ const initialHistoryReads=calls.filter(call=>call.name===operations.history).length;
+ let refreshSeen,finishRefresh;
+ const refreshStarted=new Promise(resolve=>{refreshSeen=resolve;});
+ const refreshWait=new Promise(resolve=>{finishRefresh=resolve;});
+ hold={seen:refreshSeen,wait:refreshWait};
+ await refresh.press("Enter");
+ await refreshStarted;
+ try{
+  assert.equal(await refresh.getAttribute("aria-disabled"),"true");
+  assert.equal(await refresh.evaluate(button=>button===document.activeElement),true);
+  await page.keyboard.press("Enter");
+  assert.equal(await refresh.evaluate(button=>button===document.activeElement),true);
+ }finally{finishRefresh();}
+ await buyer.getByText("मौजूदा पूछताछ की स्थिति दिख रही है।",{exact:true}).waitFor();
+ assert.equal(await refresh.getAttribute("aria-disabled"),null);
+ assert.equal(await refresh.evaluate(button=>button===document.activeElement),true);
+ assert.equal(calls.filter(call=>call.name===operations.history).length,initialHistoryReads+1);
+ assert.equal(writes.length,3);
+ await buyer.getByText("₹45.75",{exact:true}).waitFor();
+
  let seen,release;
  const started=new Promise(resolve=>{seen=resolve;});
  const wait=new Promise(resolve=>{release=resolve;});
@@ -120,7 +141,7 @@ async function run(browser,width){
  assert.equal(writes.length,3);
  assert.deepEqual(errors,[]);
  await ctx.close();
- console.log("PASS Hindi made-to-order shell, closed manifest, explicit confirmation, same-request retry, seller estimate, buyer reload and identity disposal",width);
+ console.log("PASS Hindi made-to-order shell, closed manifest, explicit confirmation, same-request retry, seller estimate, keyboard refresh, buyer reload and identity disposal",width);
 }
 (async()=>{
  assert.match(sourceSha,/^[a-f0-9]{40}$/);

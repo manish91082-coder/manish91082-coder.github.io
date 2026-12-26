@@ -287,7 +287,7 @@ export function mountCityMadeToOrder(panel,{role,actor,getSession,isCurrent,call
  }
  async function run(task){
   if(busy||!live())return;
-  busy=true;refresh.disabled=true;
+  busy=true;refresh.setAttribute("aria-disabled","true");
   for(const field of records.querySelectorAll("fieldset"))field.disabled=true;
   try{
    if(await sameActor())await task();
@@ -297,7 +297,7 @@ export function mountCityMadeToOrder(panel,{role,actor,getSession,isCurrent,call
     :"पूछताछ अभी नहीं खुली। स्थिति फिर देखें।";
   }finally{
    busy=false;
-   if(live()){refresh.disabled=false;for(const field of records.querySelectorAll("fieldset"))field.disabled=false;}
+   if(live()){refresh.removeAttribute("aria-disabled");for(const field of records.querySelectorAll("fieldset"))field.disabled=false;}
   }
  }
  function formFor(card,legend,label,makeFields,write){
