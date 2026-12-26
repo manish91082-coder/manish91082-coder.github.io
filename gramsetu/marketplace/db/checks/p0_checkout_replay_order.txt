@@ -131,3 +131,4 @@ proposed/0202_city_commercial_external_fiscal_admission.sql
 proposed/0203_city_commercial_collection_browse.sql
 proposed/0204_city_commercial_membership_request_binding.sql
 proposed/0205_city_seller_compliance_expiry_read.sql
+proposed/0206_city_food_pack_label_read.sql
