@@ -11,7 +11,7 @@ from psycopg.types.json import Jsonb
 from gramsetu_city_commercial_fixture import city_commercial_fixture
 
 
-def exercise_city_commercial_pickup_batch(db, *, mixed_food=False):
+def exercise_city_commercial_pickup_batch(db, *, mixed_food=False, payout_schedule_only=False):
     def val(sql,args=()):return db.execute(sql,args).fetchone()[0]
     def actor(uid):
         db.execute('RESET ROLE');db.execute("SELECT set_config('request.jwt.claim.sub',%s,true)",(str(uid),));db.execute('SET LOCAL ROLE authenticated')
@@ -257,6 +257,9 @@ def exercise_city_commercial_pickup_batch(db, *, mixed_food=False):
             assert val("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s",(l2,))==0
             assert val("SELECT count(*) FROM marketplace.payments")==before[3]
         assert db.execute(counts).fetchone()==before
+        if payout_schedule_only:
+            from gramsetu_city_commercial_settlement_test import settlement_contract_fixture
+            settlement=settlement_contract_fixture(db,scope,finance,ops)
         policy_sql="""INSERT INTO marketplace.city_commercial_return_policies
           (offer_scope_id,terms_sha256,general_days,wrong_damaged_days,return_collection_fee_minor,
            pickup_fee_refund_rule,approval_evidence_sha256,verified_by,approved_by,verified_at,approved_at,valid_until)
@@ -314,7 +317,7 @@ def exercise_city_commercial_pickup_batch(db, *, mixed_food=False):
             before_delivery=val(orders_read)
             trusted()
         from gramsetu_city_commercial_settlement_test import settle_fixture_paid_delivery
-        settle_fixture_paid_delivery(db,dict(order=ready,buyer=buyer,seller=f["seller_user"],counter=f["counter_user"],
+        payment_ref=settle_fixture_paid_delivery(db,dict(order=ready,buyer=buyer,seller=f["seller_user"],counter=f["counter_user"],
             member=f["seller_member"],counter_member=f["counter_member"],approval=site_approval,
             account=account,secret=pickup_secret))
         assert db.execute(waiting_state_sql,(waiting,)).fetchone()==waiting_state
@@ -339,6 +342,11 @@ def exercise_city_commercial_pickup_batch(db, *, mixed_food=False):
             subprocess.run(["node",str(browser_test)],check=True,timeout=60,text=True,
                 input=json.dumps(dict(buyer=str(buyer),ready=ready,waiting=waiting,
                     before=before_delivery,after=after_delivery)))
+
+        if payout_schedule_only:
+            from gramsetu_city_commercial_settlement_test import exercise_city_commercial_settlement_packet
+            exercise_city_commercial_settlement_packet(db,ready,payment_ref,buyer,settlement,schedule_only=True)
+            return
 
         queue_sql="SELECT marketplace.list_my_city_commercial_return_work('BUYER',20)"
         actor(buyer)

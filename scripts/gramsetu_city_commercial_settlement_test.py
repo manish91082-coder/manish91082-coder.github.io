@@ -112,7 +112,7 @@ def settle_fixture_paid_delivery(db,fixture):
     assert one('SELECT order_status FROM marketplace.orders WHERE id=%s',order)=='DELIVERED'
     return pay
 
-def exercise_city_commercial_settlement_packet(db,order,pay,buyer,contract,after_refund=False):
+def exercise_city_commercial_settlement_packet(db,order,pay,buyer,contract,after_refund=False,*,schedule_only=False):
     """Actual 0170 reviewed evidence fixtures; no ordinary-client packet write."""
     def one(s,*a): return db.execute(s,a).fetchone()[0]
     def run(s,*a): return db.execute(s,a)
@@ -140,6 +140,10 @@ def exercise_city_commercial_settlement_packet(db,order,pay,buyer,contract,after
     # at present, not an artificial historical start. Use exact current timestamp.
     # Packet material must be private; browser cannot write, even with FINANCE.
     p=packet()
+    if schedule_only:
+        from gramsetu_city_test_seller_payout_schedule import exercise_city_test_seller_payout_schedule
+        exercise_city_test_seller_payout_schedule(db,order,buyer,contract,p)
+        return
     from gramsetu_city_commercial_settlement_browser_test import ENABLED,run_phase
     browser_enabled=ENABLED and not after_refund and contract['model']=='INDEPENDENT_SELLER_ONLINE' and net==2882
     batch=None;last_browser_snapshot=None
