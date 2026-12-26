@@ -1,3 +1,13 @@
+## Active commercial delivery handoff — 26 December 2026
+
+Draft PR [#48](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/48) on `gramsetu-city-operational-mvp-20261223` is the sole implementation continuation. Codex owns integration. Sweety (Dot) independently reviews QA and drift in the [execution queue](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49). Preserve #47 as historical evidence, the Saved Goal and the 117/57/47 tracker. The full Village-to-City milestone is first. The original commercial ecosystem including Gaon Saathi follows in the same app.
+
+Verified takeover head `99a7ec9` is 111 commits beyond the exact #47 ancestor `57e89b5`. Its five-file change is test-only and preserves marketplace source `4f233bd`. At takeover 15 of 16 workflows passed. Native TEST claim [run 51919854249](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/51919854249) proves independent PostgreSQL 17.12 contention, one committed claim, replay, rollback and role isolation. In red [run 51919854326](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/51919854326), paid historical Chromium aborted an anonymous startup response in two fresh contexts. The separate refund historical browser completed its scoped counter receipt and buyer return read before an assertion error.
+
+The exact 99a7ec9 Marketplace Preview was READY and redirected a signed-out request to protection. Earlier managed TEST login/reload/logout and genuine provider TEST credential connectivity belong to their separate protected deployments. Hosted Neon role setup returned SQLSTATE 42501 and left no targeted role or schema changes. Integrated protected TEST checkout and ledger read-back still require authorized restricted transport, independent actor/source commissioning and a real TEST merchant binding. Public commercial release also needs actual device, field, business and approval evidence.
+
+The private 26 December handoff archive matches its published digest. The unfinished source candidates remain under review. The obsolete standalone image discovery workflows BATCH60 and BATCH62 (443689721 and 443723009) are disabled reversibly in GitHub. Their source and run history remain. Exact-SKU image normalization stays in the commercial delivery path. Main is unchanged, PR #48 stays draft and `production_ready=false`.
+
 ## GramSetu v2.2 execution ledger
 
 ### Local speech, OCR and notification draft boundaries

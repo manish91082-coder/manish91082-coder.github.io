@@ -1,6 +1,23 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.330",
+  "status_version": "0.5.331",
+  "active_commercial_delivery": {
+    "branch": "gramsetu-city-operational-mvp-20261223",
+    "draft_pr": 48,
+    "historical_pr": 47,
+    "coordination_issue": 49,
+    "milestone": "VILLAGE_TO_CITY_COMMERCIAL_MVP",
+    "verified_takeover_head": "99a7ec9ec162d178840ba579110b172620ec4458",
+    "verified_marketplace_runtime_source": "4f233bdfc71fc9a7b0f6e52758e1effb6505e9e6",
+    "native_test_claim_run": 51919854249,
+    "passing_workflows_at_takeover": 15,
+    "total_workflows_at_takeover": 16,
+    "open_closed_actor_runtime_run": 51919854326,
+    "open_historical_browser_jobs": [160524299370, 160524299327],
+    "integrated_hosted_test_checkout": "PENDING",
+    "commercial_release": "PENDING",
+    "production_ready": false
+  },
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
     "current_catalogue_preview": {
