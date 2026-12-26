@@ -3208,3 +3208,7 @@ The original `/workspace/ops/partners` route uses the typed 30-record enrollment
 ### City E11 assigned pickup orders and transport
 
 Original `ops/orders` and `ops/logistics` screens link to each other only after the current screen has fresh assigned data and the other read route is independently enabled. Each destination fetches its own assignment-scoped data. An empty, denied or stale view clears the records and link. The link carries no order reference; the reviewed work references identify display rows and grant no operation. Desktop/mobile Chromium uses intercepted synthetic responses. Exact hosted acceptance remains pending.
+
+### City E04 exact pack code and guest availability
+
+Rich guest offer cards show the server-returned pack code beside the product name. The collection availability contract carries no approved media reference. The card states that a verified photo is unavailable in this view and does not join research images to offers. The synthetic Chromium case repeats the same lookup for the same SKU when the confirmed limit falls from three to one, rejects an unapproved media field, clears the display on an empty result and reads it again when the synthetic offer returns. Prior native evidence separately covers source rights expiry and lot quarantine, and the buyer regression covers derivative-only withdrawal. Commercial rights, real products, and same-build hosted acceptance remain open.
