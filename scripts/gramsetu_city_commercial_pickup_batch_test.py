@@ -1,6 +1,6 @@
 """Real-capable default-off integrated SQL, rollback-only disposable fixture; no actual provider calls."""
 from hashlib import sha256
-from uuid import uuid4
+from uuid import UUID, uuid4
 import secrets
 import psycopg
 from psycopg.types.json import Jsonb
@@ -188,7 +188,9 @@ def exercise_city_commercial_pickup_batch(db, *, mixed_food=False):
         assert q1['total_minor']==3000 and q2['total_minor']==3000 and q1['pickup_fee_minor']==500 and q2['pickup_fee_minor']==0
         req=uuid4()
         def ent(sc,sl,q):return {"request_id":str(uuid4()),"offer_scope_id":str(sc),"pickup_slot_id":str(sl),"quantity":1,"reviewed_quote":q,"proof_sha256":digest(str(uuid4()))}
-        entries=[ent(scope,slot,q1),ent(scope_f,slot2,q2)]
+        pickup_secret=secrets.token_hex(32)
+        entries=[dict(ent(scope,slot,q1),proof_sha256=sha256(pickup_secret.encode()).hexdigest()),
+                 ent(scope_f,slot2,q2)]
         # Reuse one existing slot capacity=1 for two separately valid reviewed
         # entries: aggregate batch must deny before creating either order.
         qsame=val("SELECT marketplace.read_my_city_commercial_pickup_quote(%s,%s,1)",(scope_f,slot))
@@ -268,3 +270,47 @@ def exercise_city_commercial_pickup_batch(db, *, mixed_food=False):
         assert val("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",(slot,))==0 and val("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",(slot2,))==0
         assert val("SELECT count(*) FROM marketplace.city_commercial_pickup_batch_orders WHERE batch_id=%s",(result["batch_id"],))==2
         print("PASS canonical atomic batch two legal sellers and merchants, explicit fees, capacity aggregate, late second order rollback, exact replay, foreign denial; no payment")
+
+        # Decision #97: fulfilment progresses per canonical order.
+        orders={row["offer_scope_id"]:row["order_id"] for row in result["orders"]}
+        ready,waiting=orders[str(scope)],orders[str(scope_f)]
+        waiting_state_sql="""SELECT to_jsonb(o),to_jsonb(h),to_jsonb(l),to_jsonb(s)
+          FROM marketplace.orders o
+          JOIN marketplace.city_commercial_checkout_orders c ON c.order_id=o.id
+          JOIN marketplace.stock_reservations h ON h.id=c.stock_reservation_id
+          JOIN marketplace.inventory_lots l ON l.id=h.inventory_lot_id
+          JOIN marketplace.assisted_pickup_slots s ON s.id=c.pickup_slot_id
+          WHERE o.id=%s"""
+        waiting_state=db.execute(waiting_state_sql,(waiting,)).fetchone()
+        assert waiting_state[0]["order_status"]=="ORDER_CREATED"
+        assert waiting_state[1]["released_at"] is None
+        accept="SELECT marketplace.accept_city_commercial_pickup_order(%s,%s,true)"
+        actor(f["seller_user"])
+        deny(accept,(waiting,uuid4()),"42501")
+        assert str(val(accept,(ready,uuid4())))==ready
+        trusted()
+        eligible="SELECT marketplace.city_commercial_order_payment_eligible(%s)"
+        assert val(eligible,(ready,)) is True
+        assert val(eligible,(waiting,)) is False
+        claim="SELECT marketplace.commercial_gateway_claim_intent(%s,%s,%s,%s)"
+        account_f=val("SELECT provider_account_id FROM marketplace.commercial_merchant_accounts WHERE id=%s",(merchant_f,))
+        deny(claim,(buyer,waiting,account_f,"test"),"55000")
+        from gramsetu_city_commercial_settlement_test import settle_fixture_paid_delivery
+        settle_fixture_paid_delivery(db,dict(order=ready,buyer=buyer,seller=f["seller_user"],counter=f["counter_user"],
+            member=f["seller_member"],counter_member=f["counter_member"],approval=site_approval,
+            account=account,secret=pickup_secret))
+        assert db.execute(waiting_state_sql,(waiting,)).fetchone()==waiting_state
+        assert db.execute("""SELECT p.order_id,p.payment_status,j.amount_minor
+            FROM marketplace.payments p JOIN marketplace.commercial_capture_journal j ON j.payment_id=p.id
+            WHERE p.order_id IN(%s,%s)""",(ready,waiting)).fetchall()==[(UUID(ready),"CAPTURED",3000)]
+        assert val("SELECT count(*) FROM marketplace.payments WHERE order_id=%s",(waiting,))==0
+        handovers=db.execute("""SELECT c.order_id
+            FROM marketplace.assisted_pickup_handovers h
+            JOIN marketplace.city_commercial_checkout_orders c ON c.stock_reservation_id=h.stock_reservation_id
+            WHERE c.order_id IN (%s,%s)""",(ready,waiting)).fetchall()
+        assert handovers==[(UUID(ready),)]
+        actor(buyer)
+        dashboard={row["order_id"]:row["order_status"] for row in val("SELECT marketplace.list_my_city_commercial_orders(20)")}
+        assert dashboard[ready]=="DELIVERED" and dashboard[waiting]=="ORDER_CREATED"
+        trusted()
+        print("PASS #97 approved order delivered with one simulated capture while pending seller order and its hold, lot, slot and payment remain independent")
