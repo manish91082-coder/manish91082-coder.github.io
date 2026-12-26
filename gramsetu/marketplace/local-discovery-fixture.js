@@ -14,9 +14,14 @@ export function mountLocalDiscovery(panel) {
   const results = panel.querySelector("[data-local-results]");
   let version = 0;
 
+  function setWaiting(waiting) {
+    if (waiting) submit.setAttribute("aria-disabled","true");
+    else submit.removeAttribute("aria-disabled");
+  }
+
   pincode.addEventListener("input", () => {
     version++;
-    submit.disabled = false;
+    setWaiting(false);
     pincode.removeAttribute("aria-invalid");
     results.replaceChildren();
     status.textContent = "";
@@ -42,7 +47,7 @@ export function mountLocalDiscovery(panel) {
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (submit.disabled) return;
+    if (submit.getAttribute("aria-disabled") === "true") return;
     const pin = normalizePickupPincode(pincode.value);
     if (!pin) {
       pincode.setAttribute("aria-invalid","true");
@@ -51,7 +56,7 @@ export function mountLocalDiscovery(panel) {
       return;
     }
     const request = ++version;
-    submit.disabled = true;
+    setWaiting(true);
     results.replaceChildren();
     status.textContent = "इस पिन कोड के लिए उत्पाद देख रहे हैं।";
     try {
@@ -67,7 +72,7 @@ export function mountLocalDiscovery(panel) {
     } catch {
       if (panel.isConnected && version === request) status.textContent = "उत्पादों की जाँच नहीं हो सकी। फिर से खोजें।";
     } finally {
-      if (panel.isConnected && version === request) submit.disabled = false;
+      if (panel.isConnected && version === request) setWaiting(false);
     }
   });
 }

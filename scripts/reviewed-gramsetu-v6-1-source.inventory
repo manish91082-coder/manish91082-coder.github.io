@@ -1703,7 +1703,7 @@
     },
     "gramsetu/marketplace/e2e/marketplace.spec.cjs": {
       "mode": "100644",
-      "sha256": "f18f3a977f3b13056aca2aaeddde9446075b8f5420d0c5f1512f5e3b2a5c6f18"
+      "sha256": "4d82231780fd558f472870a87a84ca6c366fc4a8897e765171ac2fbc2d644245"
     },
     "gramsetu/marketplace/e2e/neon-discovery-smoke.mjs": {
       "mode": "100644",
@@ -2155,7 +2155,7 @@
     },
     "gramsetu/marketplace/local-discovery-fixture.js": {
       "mode": "100644",
-      "sha256": "597f469587061d5b71b6838288548458a430760674b364f28a9f104f9d16c6d3"
+      "sha256": "d70fd56d78b790f62ce351262fb646d9eaf79099ae62bdf0337b0de092c88e77"
     },
     "gramsetu/marketplace/local-hindi-speech.js": {
       "mode": "100644",

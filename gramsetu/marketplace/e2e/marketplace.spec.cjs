@@ -1666,6 +1666,10 @@ test("new local discovery stays separate from catalogue and shows only scoped se
   await pincode.fill("४५६००४");
   await show.press("Enter");
   await delayedStarted;
+  await expect(show).toBeFocused();
+  await expect(show).toHaveAttribute("aria-disabled","true");
+  await page.keyboard.press("Enter");
+  await expect(show).toBeFocused();
   const delayedResponse = page.waitForResponse(response=>response.url().endsWith("/list_new_local_discovery") &&
     response.request().postDataJSON().p_pincode==="456004");
   try {
@@ -1677,7 +1681,10 @@ test("new local discovery stays separate from catalogue and shows only scoped se
   }
   await (await delayedResponse).finished();
   await expect(pane.locator("[data-local-results] article")).toHaveCount(0);
+  expect(seen.filter(request=>request.p_pincode==="456004")).toHaveLength(1);
   expect(seen.slice(-2)).toEqual([{p_pincode:"456004",p_limit:6},{p_pincode:"456005",p_limit:6}]);
+  await expect(show).toBeEnabled();
+  await expect(show).toBeFocused();
 
   await page.goBack();
   await expect(page).toHaveURL(url=>url.hash===browsePath);
