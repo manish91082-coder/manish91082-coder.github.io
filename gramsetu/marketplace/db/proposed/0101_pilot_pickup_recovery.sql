@@ -92,6 +92,7 @@ DECLARE
   v_scope marketplace.pilot_pickup_scopes;
   v_incident marketplace.pilot_pickup_incidents;
   v_recovery marketplace.pilot_pickup_recoveries;
+  v_now timestamptz;
   v_required constant text[] := ARRAY['root_fix','ledger','open_orders','refunds','retest','written_approval'];
 BEGIN
   PERFORM marketplace.require_pilot_pickup_recovery_operator();
@@ -121,8 +122,10 @@ BEGIN
     END IF;
     RETURN p_incident_id;
   END IF;
+  -- Check the window after acquiring the scope lock, which may outlast the review window.
+  v_now := clock_timestamp();
   IF v_scope.enabled OR (to_jsonb(v_scope)-'enabled') IS DISTINCT FROM v_incident.paused_scope OR
-     v_scope.starts_at>statement_timestamp() OR v_scope.ends_at<=statement_timestamp() THEN
+     v_scope.starts_at>v_now OR v_scope.ends_at<=v_now THEN
     RAISE EXCEPTION 'pilot_recovery_scope_changed' USING ERRCODE='55000';
   END IF;
 

@@ -135,7 +135,7 @@
     },
     "gramsetu/marketplace/QA-REPORT.md": {
       "mode": "100644",
-      "sha256": "19d4e09e5bc99e08a7c16e70719c7aec968348f7917df0b5fb298d5ab515be79"
+      "sha256": "ce28c2bf33108d2adfffc1797803497755ebb59a99d98ddbc03a66dea23cb0b8"
     },
     "gramsetu/marketplace/README.md": {
       "mode": "100644",
@@ -863,7 +863,7 @@
     },
     "gramsetu/marketplace/db/proposed/0101_pilot_pickup_recovery.sql": {
       "mode": "100644",
-      "sha256": "939b1e0ccd220ec1218bc0de4f832bd1d25fb4825a1915d8bde7651a04f0f8d5"
+      "sha256": "f105022ecc738672d810ddd64ebf986ce67982baf1a19b5fecb075104ed7c80a"
     },
     "gramsetu/marketplace/db/proposed/0102_p0_catalogue_packs.sql": {
       "mode": "100644",
