@@ -3896,6 +3896,46 @@ test("join hub exposes five independent registration links and each public route
   await expect(page.locator(".site-header")).not.toContainText("undefined");
 });
 
+test("legacy discovery preserves the exact catalogue wording and its evidence", async ({ page, baseURL }) => {
+  test.skip(!baseURL || !["localhost", "127.0.0.1"].includes(new URL(baseURL).hostname), "Local fixture only");
+  const catalogue = JSON.parse(require("node:fs").readFileSync(require("node:path").join(__dirname, "../catalogue-v0.5.json"), "utf8"));
+  const product = catalogue.records.find(row => row.id === "MP-0062");
+  const discovery = catalogue.records.filter(row => row.kind !== "service").map(row => ({
+    source_record_id: row.id, source_name_hi: "पुराना staging नाम",
+    source_description_hi: "पुराना staging विवरण", description_status: "RESEARCH_PENDING",
+    listing_state: "DISCOVERY_ONLY", price_state: "NO_AUTHORISED_OFFER",
+    orderability_state: "NOT_ORDERABLE"
+  }));
+  expect(discovery).toHaveLength(1196);
+  await page.route("**/backend.js", async route => {
+    const response = await route.fetch();
+    const source = await response.text();
+    expect(source).toContain("export function isBackendStagingEnabled()");
+    expect(source).toContain("export async function listPublicDiscoveryCatalogue()");
+    const localFixture = source
+      .replace("export function isBackendStagingEnabled()", "function originalIsBackendStagingEnabled()")
+      .replace("export async function listPublicDiscoveryCatalogue()", "async function originalListPublicDiscoveryCatalogue()");
+    await route.fulfill({ response, body: localFixture + "\nexport const isBackendStagingEnabled = () => true;\n"
+      + "export const listPublicDiscoveryCatalogue = async () => " + JSON.stringify(discovery) + ";\n" });
+  });
+  await page.route("**/experience.js", async route => {
+    const response = await route.fetch();
+    const source = await response.text();
+    const checkpoint = 'state.catalogueSource = "NEON_DEV_PUBLIC_DISCOVERY";';
+    expect(source).toContain(checkpoint);
+    await route.fulfill({ response, body: source.replace(checkpoint, checkpoint
+      + ' window.catalogueQaRecord = state.catalogue.records.find(row => row.id === "MP-0062");') });
+  });
+  await page.goto("./");
+  await page.waitForFunction(() => Boolean(window.catalogueQaRecord));
+  const row = await page.evaluate(() => window.catalogueQaRecord);
+  for (const field of ["name_hi", "description_hi", "description_status", "description_evidence"]) {
+    expect(row[field]).toEqual(product[field]);
+  }
+  expect(row.database_discovery.orderability).toBe("NOT_ORDERABLE");
+  expect(row.seller_verified).toBe(false);
+});
+
 test("Neon discovery catalogue is anonymous read-only, staged-only, and fails back to GitHub", async ({ page }) => {
   await openApp(page);
   const [backendSource, experienceSource] = await page.evaluate(async () => {

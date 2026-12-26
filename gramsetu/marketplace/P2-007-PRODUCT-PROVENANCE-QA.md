@@ -91,3 +91,9 @@ The sole scenario was the service-only MP-0030 direct detail-route test. The app
 Artifact `16620119641` was downloaded and inspected. Existing Desktop and Mobile Axe JSON each cover 12 routes with zero violations. These reports did not include P2-007 product detail pages. Add MP-0001 (source URL), LOCAL-0098 (owner lead, no URL) and KBR-01-001 (generic licensed image) to the Axe route list before rerunning.
 
 **Release decision:** P2-007 is NOT accepted. PR #7 remains draft. Required next evidence: exact docs-inclusive head, 33/33 Desktop and 33/33 Mobile scenarios (66/66), 15-route Desktop and Mobile Axe reports, zero critical/serious violations and reviewed remainder. Then PR review, merge, exact-SHA Pages deployment and direct live Pages QA.
+
+## Catalogue text and stored-media inventory
+
+Use `catalogue-v0.5.json` for the current product name, description, evidence and description status. Legacy staging discovery overlays operational state by exact ID. `product-image-manifest-v2.json` supplies exact-ID storefront image provenance. `product-media-manifest-v1.json` records the original stored-media inventory and selected later metadata refreshes. Its description counts apply to that inventory. Current catalogue counts come from the canonical product rows.
+
+The 1,197 source references include the Narmadapuram service reference `MP-0030`. Its separate service page remains available. Product and image coverage use the 1,196 tangible product IDs.

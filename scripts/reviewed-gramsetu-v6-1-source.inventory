@@ -123,7 +123,7 @@
     },
     "gramsetu/marketplace/P2-007-PRODUCT-PROVENANCE-QA.md": {
       "mode": "100644",
-      "sha256": "2d8d6d5a2c2559617c6821e13de8bbf7a2f9dc3acbf9d7e43e851da6e2fbe4c9"
+      "sha256": "cccff9f2f9abe515a65f1efdc4a5a1126c4f24f1ecbef80d83f25f01fa40075c"
     },
     "gramsetu/marketplace/PARALLEL-DELIVERY-OVERRIDE-2026-12-17.md": {
       "mode": "100644",
@@ -1675,7 +1675,7 @@
     },
     "gramsetu/marketplace/e2e/marketplace.spec.cjs": {
       "mode": "100644",
-      "sha256": "8b3f958a9f498ac434636f06ffd02585af1fc33833aa5b5c5156352a5e670bb3"
+      "sha256": "c20227732b6b7532972b895618797a82df35a1a047b5f55cc1409472c2ed7383"
     },
     "gramsetu/marketplace/e2e/neon-discovery-smoke.mjs": {
       "mode": "100644",
@@ -2063,7 +2063,7 @@
     },
     "gramsetu/marketplace/experience.js": {
       "mode": "100644",
-      "sha256": "7812999032ace232b46cd3dbba93e7905395397994fc1a23b2ea250d0a28c8fd"
+      "sha256": "d247e8c921d29977b19368f4ee2ccbaa88c7b294e7f9346fa991c24b0aa6bdde"
     },
     "gramsetu/marketplace/fixture-api.js": {
       "mode": "100644",

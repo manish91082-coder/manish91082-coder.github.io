@@ -3681,14 +3681,8 @@ function renderRoleDemo(role,sub,district,region,recs) {
           }
           databaseIds.add(id);
           var merged = Object.assign({}, sourceRecord, {
-            name: databaseRecord.source_name || sourceRecord.name,
-            name_hi: databaseRecord.source_name_hi || sourceRecord.name_hi,
-            category: databaseRecord.source_category_label || sourceRecord.category,
-            category_group: databaseRecord.category_group || sourceRecord.category_group,
-            district: databaseRecord.district_reference || sourceRecord.district,
-            description: databaseRecord.source_description || sourceRecord.description,
-            description_hi: databaseRecord.source_description_hi || sourceRecord.description_hi,
-            description_status: databaseRecord.description_status || sourceRecord.description_status,
+            // Source names, descriptions and their evidence are one editorial
+            // record. The discovery view supplies staging state only.
             seller_verified: false,
             listing_status: databaseRecord.listing_state,
             price_status: databaseRecord.price_state,
