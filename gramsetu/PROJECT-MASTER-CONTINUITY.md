@@ -3216,3 +3216,7 @@ Rich guest offer cards show the server-returned pack code beside the product nam
 ### City E12 explicit offer preview selection
 
 The Rich cart offer preview requires the current selection and clears confirmations when the box preference changes. Synthetic Chromium on desktop and mobile exercises the previous selection, expiry denial, quantity mismatch, and successful read-only review. It observes only the two approved read endpoints and no bag storage changes. An earlier checkbox can still look selected after switching options. The local presentation fix passed a component test but is held for independent review because the closed packager pins the existing runtime component. Hosted offer application and commercial funding rules remain pending.
+
+### P0 suggestions and bag freshness
+
+The local TEST box form now clears results on input or change and checks all selection fields again before and after a fresh eligibility read. A silent quantity change, a change during the read or an expired suggestion cannot overwrite the existing test bag. The browser regression reproduces the stale action on the prior source and checks the real component and session storage using synthetic loopback responses. It confirms that a fresh explicit selection still updates the bag. This fixture leaves hosted offer application and checkout acceptance pending.

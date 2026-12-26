@@ -83,23 +83,39 @@ export function mountBoxSuggestions(panel) {
     status.textContent = "";
   }
 
+  function readSelection() {
+    return {
+      pincode: form.elements.pincode.value,
+      quantity: form.elements.quantity.valueAsNumber,
+      budget: form.elements.budget.valueAsNumber,
+      pickupDate: form.elements.pickupDate.value,
+      preference: form.elements.preference.value
+    };
+  }
+
   form.addEventListener("input",clear);
+  form.addEventListener("change",clear);
   form.addEventListener("submit",async event=>{
     event.preventDefault();
     clear();
     const request = version;
-    const pincode = form.elements.pincode.value;
-    const quantity = form.elements.quantity.valueAsNumber;
-    const budget = form.elements.budget.valueAsNumber;
-    const pickupDate = form.elements.pickupDate.value;
-    const preference = form.elements.preference.value;
+    const selection = readSelection();
+    const {pincode,quantity,budget,pickupDate,preference} = selection;
     const hasBudget = Number.isFinite(budget);
     const constrained = hasBudget || pickupDate || preference;
     const current = () => panel.isConnected && request===version;
+    function currentSelection() {
+      if (!current()) return false;
+      const now = readSelection();
+      if (Object.keys(selection).every(key=>Object.is(selection[key],now[key]))) return true;
+      clear();
+      status.textContent = "बॉक्स की जानकारी बदल गई है। फिर पात्रता जाँचें।";
+      return false;
+    }
     status.textContent = "पात्र टेस्ट बॉक्स देख रहे हैं।";
     try {
       const candidates = await readBoxes(pincode,quantity);
-      if (!current()) return;
+      if (!currentSelection()) return;
       const boxes = candidates.filter(box =>
         (!hasBudget || Math.round(box.total*100)<=Math.round(budget*100)) &&
         (!pickupDate || localPickupDate(box.opens_at)===pickupDate) &&
@@ -149,18 +165,24 @@ export function mountBoxSuggestions(panel) {
         choose.className = "gs-action primary";
         choose.textContent = "इस पैक से परीक्षण थैला बदलें";
         choose.addEventListener("click",async()=>{
+          if (!currentSelection()) return;
+          if (Date.parse(box.expires_at)<=Date.now()) {
+            clear();
+            status.textContent = "पिकअप की जानकारी की अवधि पूरी हुई। फिर जाँचें।";
+            return;
+          }
           for (const button of results.querySelectorAll("button")) button.disabled = true;
           try {
             const fresh = (await readBoxes(pincode,quantity)).find(option=>option.handoff_id===box.handoff_id);
-            if (!current()) return;
-            if (JSON.stringify(fresh)!==JSON.stringify(box)) {
+            if (!currentSelection()) return;
+            if (JSON.stringify(fresh)!==JSON.stringify(box) || Date.parse(box.expires_at)<=Date.now()) {
               clear();
               status.textContent = "बॉक्स की शर्तें बदल गई हैं। नए विकल्प देखकर फिर चुनें।";
               return;
             }
             status.textContent = setP0Bag(box.handoff_id,quantity) ? "चुना हुआ पैक परीक्षण थैले में रखा गया।" : "परीक्षण थैला नहीं खुला।";
           } catch {
-            if (!current()) return;
+            if (!currentSelection()) return;
             clear();
             status.textContent = "बॉक्स की फिर से जाँच नहीं हो सकी।";
           } finally {
@@ -171,7 +193,7 @@ export function mountBoxSuggestions(panel) {
         results.append(card);
       }
     } catch {
-      if (current()) status.textContent = "परीक्षण बॉक्स नहीं खुले। अपने परीक्षण खरीदार खाते की जाँच करें।";
+      if (currentSelection()) status.textContent = "परीक्षण बॉक्स नहीं खुले। अपने परीक्षण खरीदार खाते की जाँच करें।";
     }
   });
 }

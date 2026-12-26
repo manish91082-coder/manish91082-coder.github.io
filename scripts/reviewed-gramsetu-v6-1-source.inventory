@@ -39,7 +39,7 @@
     },
     ".github/workflows/gramsetu-rich-shell-integration-qa.yml": {
       "mode": "100644",
-      "sha256": "172ea8564807ca0ec50f75d1e2f10f0260de2bb4b75fcb2f60eeb275b3a836f7"
+      "sha256": "71b500198b89ebe8c31f8547afce5c4d4890334f8d543c3b66eb6976d76851e4"
     },
     "gramsetu/marketplace/BACKEND-PARALLEL-IMPLEMENTATION-PLAN-v1.0.md": {
       "mode": "100644",
@@ -1469,6 +1469,10 @@
       "mode": "100644",
       "sha256": "9a775544f3a8d69fee28baecf92e699f2327b2474abeb07605e9b303905df9be"
     },
+    "gramsetu/marketplace/e2e/city-p0-box-selection-restore.cjs": {
+      "mode": "100644",
+      "sha256": "23862666576d2ef6b5c373208d654568ec2d0b56bc22c61be5083d27d94da52a"
+    },
     "gramsetu/marketplace/e2e/city-p0-draft-site-restore.cjs": {
       "mode": "100644",
       "sha256": "cd662f5f9c50336e98a15bdd072cab2e11c6e09aad203f9af5716d055893497a"
@@ -2071,7 +2075,7 @@
     },
     "gramsetu/marketplace/p0-box-suggestions.js": {
       "mode": "100644",
-      "sha256": "2b16a41d77589f03089ccabd3067c0672bd224fb67065e813f555db1932f3121"
+      "sha256": "ef3e4da1eead048037ed4b499332bdbe75175f0f17785f5ce155bd5d8adb1c3e"
     },
     "gramsetu/marketplace/p0-campaign-calendar.js": {
       "mode": "100644",
