@@ -143,3 +143,4 @@ proposed/0213_city_group_shop_single_operator.sql
 proposed/0214_city_test_make_to_order.sql
 proposed/0215_city_test_pickup_shortage_choice.sql
 proposed/0216_city_test_counter_order_assistance.sql
+proposed/0217_city_test_pickup_training_gate.sql
