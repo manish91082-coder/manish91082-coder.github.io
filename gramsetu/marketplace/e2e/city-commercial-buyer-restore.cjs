@@ -16,7 +16,7 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   const qs={offer_scope_id:S,sku_code:'QA-CITY-CLOTH',pickup_slot_id:SL,quantity:1,revision:1,mode:'test',terms_sha256:H,currency:'INR',unit_price_minor:2500,subtotal_minor:2500,tax_minor:0,pickup_fee_minor:500,total_minor:3000,sale_model:'INDEPENDENT_SELLER_ONLINE',seller_of_record_id:S,stock_owner_id:S,invoice_issuer_id:S,refund_owner_id:S,opens_at:'2026-12-23T17:00:00',closes_at:'2026-12-23T19:00:00'};
   const state=window.qa={user:U,calls:[],wrong:true,rows:[],m,target,holdQuote:false,holdTerms:false,price:2500,taxPerPack:0,quoteCenter:'सर्वर से जाँचा केंद्र'};
   const config={enabled:true,mode:'test',getSession:async()=>state.user?{user:{id:state.user}}:null,loadApprovedOfferTerms:async()=>{if(state.holdTerms){state.holdTerms=false;await new Promise(r=>{state.releaseTerms=r;});}return state.wrong?'wrong':T;},callRpc:async(name,args)=>{state.calls.push({name,args});switch(name){
-  case 'list_city_commercial_pickup_offers':{const card={id:S,sku_code:'QA-CITY-CLOTH',mode:'test',sale_model:'INDEPENDENT_SELLER_ONLINE',product_name:'कपड़ा',public_name:'कारीगर',district:'उज्जैन',village:'गाँव',net_quantity:1,quantity_unit:'piece',unit_price_minor:2500,tax_per_unit_minor:0,pickup_fee_minor:500,max_quantity:2,location_name:'केंद्र'};return [card,{...card,id:L,mode:'live',product_name:'गलत मोड'}];}
+  case 'list_city_commercial_pickup_offers':{const card={id:S,sku_code:'QA-CITY-CLOTH',mode:'test',sale_model:'INDEPENDENT_SELLER_ONLINE',product_name:'कपड़ा',public_name:'कारीगर',district:'उज्जैन',village:'गाँव',net_quantity:state.measuredPack?250:1,quantity_unit:state.measuredPack?'ग्राम':'piece',unit_price_minor:2500,tax_per_unit_minor:0,pickup_fee_minor:500,max_quantity:2,location_name:'केंद्र'};return [card,{...card,id:L,mode:'live',product_name:'गलत मोड'},...(state.comparisonOffers??[]).map(offer=>({...card,...offer}))];}
   case 'list_city_commercial_offer_media':return state.media??[];
   case 'list_my_city_commercial_pickup_slots':return [{slot_id:SL,opens_at:qs.opens_at,closes_at:qs.closes_at},{slot_id:SL2,opens_at:'2026-12-23T19:00:00',closes_at:'2026-12-23T21:00:00'}];
   case 'read_my_city_commercial_pickup_quote':if(state.holdQuote){state.holdQuote=false;await new Promise(r=>{state.releaseQuote=r;});}return {...qs,pickup_slot_id:args.p_slot,quantity:args.p_quantity,unit_price_minor:state.price,subtotal_minor:state.price*args.p_quantity,tax_minor:state.taxPerPack*args.p_quantity,total_minor:(state.price+state.taxPerPack)*args.p_quantity+500,pickup_site_name:state.quoteCenter,opens_at:args.p_slot===SL2?'2026-12-23T19:00:00':qs.opens_at,closes_at:args.p_slot===SL2?'2026-12-23T21:00:00':qs.closes_at};
@@ -39,6 +39,42 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  });
  await search();
  await noPhoto.waitFor();assert.equal(await photo.count(),0);assert.equal(mediaRequests.length,0);
+ await page.evaluate(()=>{
+  qa.panel.dispose();
+  qa.user=null;
+  qa.panel=qa.m.mountCityCommercialBuyer('/',qa.target);
+  qa.comparisonOffers=[
+   {id:'77777777-7777-4777-8777-777777777777',product_name:'आधा किलो दाल',net_quantity:0.5,quantity_unit:'kg',unit_price_minor:7000,tax_per_unit_minor:250},
+   {id:'88888888-8888-4888-8888-888888888888',product_name:'ढाई सौ मिली तेल',net_quantity:250,quantity_unit:'ml',unit_price_minor:8000},
+   {id:'99999999-9999-4999-8999-999999999999',product_name:'खुली इकाई',net_quantity:250,quantity_unit:'मिश्रित',unit_price_minor:8000}
+  ];
+ });
+ await search();
+ const dal=page.locator('[data-offer]').filter({has:page.getByRole('heading',{name:'आधा किलो दाल',exact:true})});
+ const oil=page.locator('[data-offer]').filter({has:page.getByRole('heading',{name:'ढाई सौ मिली तेल',exact:true})});
+ const mixed=page.locator('[data-offer]').filter({has:page.getByRole('heading',{name:'खुली इकाई',exact:true})});
+ await dal.getByText('0.5 kg · ₹70.00 प्रति पैक',{exact:true}).waitFor();
+ await dal.getByText('तुलना का भाव: प्रति 100 ग्राम ₹14.00 (कर और केंद्र शुल्क अलग)',{exact:true}).waitFor({timeout:5000});
+ await dal.getByText('कर ₹2.50 प्रति पैक; केंद्र शुल्क ₹5.00',{exact:true}).waitFor();
+ await oil.getByText('तुलना का भाव: प्रति 100 मिलीलीटर ₹32.00 (कर और केंद्र शुल्क अलग)',{exact:true}).waitFor();
+ await mixed.getByText('250 मिश्रित · ₹80.00 प्रति पैक',{exact:true}).waitFor();
+ assert.equal(await mixed.getByText(/तुलना का भाव/).count(),0);
+ assert.equal(await page.evaluate(()=>qa.calls.some(c=>c.name.startsWith('submit_'))),false);
+ await page.evaluate(user=>{
+  qa.user=user;qa.comparisonOffers=[];qa.measuredPack=true;qa.wrong=false;qa.price=3000;qa.taxPerPack=150;
+ },U);
+ await search();
+ await offer.getByText('तुलना का भाव: प्रति 100 ग्राम ₹10.00 (कर और केंद्र शुल्क अलग)',{exact:true}).waitFor();
+ await offer.getByRole('button',{name:'थैले में जोड़ें'}).click();
+ await page.getByRole('button',{name:'कुल दाम और शर्तें देखें'}).click();
+ const measuredQuote=page.getByRole('heading',{name:'आपका पूरा हिसाब',exact:true}).locator('..');
+ await measuredQuote.getByText('तुलना का भाव: प्रति 100 ग्राम ₹12.00 (कर और केंद्र शुल्क अलग)',{exact:true}).waitFor();
+ assert.deepEqual(await measuredQuote.locator('dl dd').allTextContents(),['₹30.00','1','₹30.00','₹1.50','₹5.00','₹36.50']);
+ assert.equal(await measuredQuote.getByRole('checkbox').isChecked(),false);
+ assert.equal(await page.evaluate(()=>qa.calls.some(c=>c.name.startsWith('submit_'))),false);
+ await page.evaluate(()=>{qa.measuredPack=false;qa.wrong=true;qa.price=2500;qa.taxPerPack=0;});
+ console.log('PASS guest comparison, ambiguous unit and authoritative quote comparison without consent or order',viewport.width);
+
  await page.evaluate(()=>{
   qa.panel.dispose();
   qa.m.configureCityCommercialBuyer({...qa.config,publicMediaEnabled:true});
