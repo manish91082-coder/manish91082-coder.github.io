@@ -8898,7 +8898,11 @@ test("City offer review keeps keyboard focus through an explicit choice and remo
     discount_minor:300,payable_minor:4100,seller_contribution_minor:200};
   const reviews = [];
   const writes = [];
-  await page.route("**/__franchise_pickup_fixture__/*", route => {
+  let holdSelection = false;
+  let selectionArrived, releaseSelection;
+  const pendingSelection = new Promise(resolve => {selectionArrived = resolve;});
+  const selectionReply = new Promise(resolve => {releaseSelection = resolve;});
+  await page.route("**/__franchise_pickup_fixture__/*", async route => {
     const method = new URL(route.request().url()).pathname.split("/").at(-1);
     const json = data => route.fulfill({json:data});
     if (method === "list_franchise_p0_catalogue") return json([{...pack,variants:[]}]);
@@ -8913,6 +8917,10 @@ test("City offer review keeps keyboard focus through an explicit choice and remo
     if (method === "review_my_franchise_p0_offers") {
       const selected = route.request().postDataJSON().p_selected_offer;
       reviews.push(selected?.id ?? null);
+      if (holdSelection && selected?.id === first.id) {
+        selectionArrived();
+        await selectionReply;
+      }
       if (selected?.id === cheapest.id) return route.fulfill({status:409,json:{code:"55000"}});
       return json({currency:"INR",base_total_minor:4400,offers:[first,cheapest],selected:selected ? first : null});
     }
@@ -8930,9 +8938,12 @@ test("City offer review keeps keyboard focus through an explicit choice and remo
   await chooser.getByRole("button",{name:"चुना पैक थैले में रखें"}).press("Enter");
   await catalogue.getByRole("link",{name:"परीक्षण थैला खोलें"}).press("Enter");
   const cart = page.locator("[data-gs-franchise-pickup-fixture]");
-  await cart.getByRole("button",{name:"केंद्र और समय देखें"}).press("Enter");
-  await cart.getByLabel("सामान, केंद्र और समय").selectOption("0");
-  await cart.getByRole("button",{name:"पूरी रकम देखें"}).press("Enter");
+  const reviewPickup = async () => {
+    await cart.getByRole("button",{name:"केंद्र और समय देखें"}).press("Enter");
+    await cart.getByLabel("सामान, केंद्र और समय").selectOption("0");
+    await cart.getByRole("button",{name:"पूरी रकम देखें"}).press("Enter");
+  };
+  await reviewPickup();
 
   const region = cart.getByRole("region",{name:"पात्र परीक्षण ऑफ़र"});
   const offer = title => region.getByRole("article").filter({hasText:title});
@@ -8962,6 +8973,36 @@ test("City offer review keeps keyboard focus through an explicit choice and remo
   await expect(confirm).toBeVisible();
   await expect(confirm).not.toBeChecked();
   expect(reviews).toEqual([null,first.id,cheapest.id]);
+
+  holdSelection = true;
+  const lateReply = page.waitForResponse(response =>
+    response.url().endsWith("/review_my_franchise_p0_offers") &&
+    response.request().postDataJSON().p_selected_offer?.id === first.id
+  );
+  await choose(first.title).press("Enter");
+  await pendingSelection;
+  try {
+    await page.goBack();
+    await expect(catalogue).toBeVisible();
+    await expect(cart).toHaveCount(0);
+    await page.goForward();
+    await expect(cart).toBeVisible();
+    await expect(region).toBeHidden();
+    await expect(confirm).toBeHidden();
+    await reviewPickup();
+    await expect(offer(cheapest.title)).toBeVisible();
+    await expect(confirm).not.toBeChecked();
+  } finally {
+    releaseSelection();
+  }
+  await (await lateReply).finished();
+  await expect(selected).toBeEmpty();
+  await expect(remove).toBeHidden();
+  await expect(confirm).toBeVisible();
+  await expect(confirm).not.toBeChecked();
+  await cart.getByRole("button",{name:"परीक्षण ऑर्डर दर्ज करें"}).press("Enter");
+  await expect(confirm).toBeFocused();
+  expect(reviews).toEqual([null,first.id,cheapest.id,first.id,null]);
   expect(writes).toEqual([]);
 });
 
