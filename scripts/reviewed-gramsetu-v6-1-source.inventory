@@ -447,7 +447,7 @@
     },
     "gramsetu/marketplace/db/checks/p0_checkout_replay_order.txt": {
       "mode": "100644",
-      "sha256": "fb805dc2ea69f029d89112d6256e5796b710ca4aab43babfba97888cb8c1b336"
+      "sha256": "f544a03b741481e5ae88a6f7bd226f9f9ed749badc73a216307af7794de5566f"
     },
     "gramsetu/marketplace/db/checks/p0_checkout_schema.sql": {
       "mode": "100644",
@@ -1276,6 +1276,10 @@
     "gramsetu/marketplace/db/proposed/0207_city_food_quote_consent.sql": {
       "mode": "100644",
       "sha256": "077264182f04ecb7b6e48132e0046260c738ec02a7e842673a6a7dbe66decd56"
+    },
+    "gramsetu/marketplace/db/proposed/0208_city_verified_pickup_rating_targets.sql": {
+      "mode": "100644",
+      "sha256": "6757fb7dd35a846928d7c21031801e56f7ed7dee90595946b00861a7b2ad9950"
     },
     "gramsetu/marketplace/demand-signals-fixture.js": {
       "mode": "100644",
