@@ -119,6 +119,9 @@ def exercise_city_commercial_business_chain(db):
 
         with db.transaction(force_rollback=True):
             exercise_catalogue_spelling(db,f,draft,sku,scope,slot,lot,manifest)
+        with db.transaction(force_rollback=True):
+            exercise_catalogue_distinct_pack(db,f,dict(draft=draft,policy=policy,family=family,scope=scope,
+                old_lot=lot,slot=slot,receiver=receiver,receiver_member=receiver_member))
 
         from gramsetu_city_commercial_public_disclosure_test import exercise_city_commercial_public_disclosure
         exercise_city_commercial_public_disclosure(db,f,scope)
@@ -366,3 +369,103 @@ def exercise_catalogue_spelling(db, fixture, draft, sku, scope, slot, lot, manif
         deny(verifier,rpc,(draft,uuid4(),corrected,prior["product_name"],True),"55000")
     assert commerce()==baseline
     print("PASS #92 spelling only: scoped review, one append, original offer stays saleable, stale quote rejected, no stock or checkout changes")
+
+
+def exercise_catalogue_distinct_pack(db, fixture, old):
+    """A changed pack needs its own reviewed publication and proven lot."""
+    seller, producer, verifier, ops, buyer = (
+        fixture[key] for key in ("seller_user","producer_user","verifier","ops","buyer_user")
+    )
+    scope, slot, old_lot = (old[key] for key in ("scope","slot","old_lot"))
+    location, centre = fixture["seller_site"], fixture["franchise_site"]
+    digest = sha256(b"synthetic exact two-piece pack evidence").hexdigest()
+
+    def value(query, args=()):
+        return db.execute(query,args).fetchone()[0]
+
+    def scoped(user, query, args):
+        with db.transaction():
+            db.execute("SELECT set_config('request.jwt.claim.sub',%s,true)",(str(user) if user else "",))
+            db.execute("SET LOCAL ROLE "+("authenticated" if user else "anonymous"))
+            result=value(query,args)
+            db.execute("RESET ROLE")
+            return result
+
+    def deny(user, query, args, code):
+        try:
+            scoped(user,query,args)
+        except psycopg.Error as error:
+            assert error.sqlstate==code,error.diag.message_primary
+        else:
+            raise AssertionError("Unexpected access to changed pack")
+
+    quote = "SELECT marketplace.read_my_city_commercial_pickup_quote(%s,%s,1)"
+    predecessor = scoped(buyer,quote,(scope,slot))
+    assert value("SELECT net_quantity FROM marketplace.product_skus WHERE id=%s",(predecessor["sku_id"],))==1
+    draft = uuid4()
+    scoped(seller,"SELECT marketplace.submit_city_commercial_catalogue_draft(%s,%s,%s,%s,%s,%s,%s,2,'piece','QA cotton','MADE',4500,true)",
+           (draft,old["policy"],location,old["family"],fixture["producer_site"],"QA Ujjain woven pair","Blue two-piece"))
+    publish = "SELECT marketplace.publish_city_commercial_catalogue(%s,%s,true)"
+    deny(ops,publish,(draft,uuid4()),"55000")
+    terms=value("SELECT supply_terms_sha256 FROM marketplace.city_commercial_catalogue_policies WHERE id=%s",(old["policy"],))
+    scoped(producer,"SELECT marketplace.confirm_city_commercial_catalogue_producer(%s,%s,%s,true)",(draft,terms,uuid4()))
+    manifest=value("""INSERT INTO marketplace.city_commercial_catalogue_evidence_manifests
+      (draft_id,private_evidence_reference,manifest_sha256,origin_private_object_key,origin_sha256,media_object_key,media_sha256,
+       media_rights_basis,rights_evidence_sha256,compliance_evidence,expires_at)
+      VALUES (%s,%s,%s,'private/qa/new-pack-origin',%s,'private/qa/new-pack-media',%s,
+       'QA synthetic new-pack rights',%s,%s,clock_timestamp()+interval '1 day') RETURNING id""",
+      (draft,uuid4(),digest,digest,digest,digest,Jsonb({"QA_ART_REVIEW":digest})))
+    scoped(verifier,"SELECT marketplace.review_city_commercial_catalogue(%s,%s,%s,true)",(draft,manifest,uuid4()))
+    result=scoped(ops,publish,(draft,uuid4()))
+    sku, listing, source_link = (UUID(result[key]) for key in ("sku_id","listing_id","source_link_id"))
+    assert result["sale_ready"] is False and str(sku)!=predecessor["sku_id"]
+    db.execute("""INSERT INTO marketplace.fulfilment_handling_policies
+      (product_sku_id,handling_class,requires_lot_expiry,verification_status)
+      VALUES(%s,'AMBIENT',false,'VERIFIED')""",(sku,))
+    approval=value("""INSERT INTO marketplace.partner_pickup_site_approvals
+      (seller_organisation_id,product_sku_id,pickup_location_id,pickup_partner_id,approval_status)
+      VALUES(%s,%s,%s,%s,'VERIFIED') RETURNING id""",
+      (fixture["seller_org"],sku,centre,fixture["franchise_partner"]))
+    new_scope=value("""INSERT INTO marketplace.city_commercial_offer_scopes
+      (listing_id,origin_supply_link_id,pickup_approval_id,route_id,merchant_scope_id,counter_member_id,mode,revision,
+       category_class,pincode,terms_sha256,approval_evidence_sha256,required_compliance_types,required_accepted_types,
+       unit_price_minor,tax_per_unit_minor,pickup_fee_minor,max_quantity,verified_by,approved_by,verified_at,approved_at,
+       valid_until,sales_enabled,fulfilment_enabled)
+      SELECT %s,%s,%s,route_id,merchant_scope_id,counter_member_id,mode,revision,category_class,pincode,
+       terms_sha256,%s,required_compliance_types,required_accepted_types,4500,tax_per_unit_minor,pickup_fee_minor,
+       max_quantity,verified_by,approved_by,clock_timestamp(),clock_timestamp(),valid_until,true,true
+      FROM marketplace.city_commercial_offer_scopes WHERE id=%s RETURNING id""",
+      (listing,source_link,approval,digest,scope))
+    assert value("SELECT marketplace.city_commercial_lot_is_current(%s,%s,1)",(old_lot,new_scope)) is False
+    deny(buyer,quote,(new_scope,slot),"55000")
+    assert scoped(buyer,quote,(scope,slot))==predecessor
+
+    source_lot=value("""INSERT INTO marketplace.inventory_lots
+      (organisation_id,product_sku_id,inventory_location_id,lot_code,quantity_received,quantity_available,lot_status)
+      VALUES(%s,%s,%s,%s,1,1,'AVAILABLE') RETURNING id""",(fixture["seller_org"],sku,location,"QA-PAIR-"+str(uuid4())))
+    db.execute("""INSERT INTO marketplace.inventory_movements
+      (inventory_lot_id,movement_type,quantity_delta,reference_type,reference_id,actor_user_id)
+      VALUES(%s,'RECEIVE',1,'QA_REVIEWED_INBOUND',%s,%s)""",(source_lot,uuid4(),verifier))
+    route=value("""INSERT INTO marketplace.inventory_transfer_routes
+      (stock_owner_id,product_sku_id,source_location_id,destination_location_id,authorisation_status)
+      VALUES(%s,%s,%s,%s,'VERIFIED') RETURNING id""",(fixture["seller_org"],sku,location,centre))
+    for member,operation in ((fixture["seller_member"],"DISPATCH"),(old["receiver_member"],"RECEIVE")):
+        db.execute("""INSERT INTO marketplace.city_inventory_custody_authorizations
+          (route_id,organisation_member_id,direction,approval_evidence_sha256,valid_until)
+          VALUES(%s,%s,%s,%s,clock_timestamp()+interval '1 day')""",(route,member,operation,digest))
+    transfer=uuid4()
+    scoped(seller,"SELECT marketplace.dispatch_city_inventory_custody(%s,%s,%s,1,%s,true)",(transfer,route,source_lot,digest))
+    scoped(old["receiver"],"SELECT marketplace.receive_city_inventory_custody(%s,1,true,%s,true)",(transfer,digest))
+    lot=value("SELECT destination_lot_id FROM marketplace.inventory_transfer_receipts WHERE transfer_id=%s",(transfer,))
+    deny(buyer,quote,(new_scope,slot),"55000")
+    db.execute("""INSERT INTO marketplace.city_commercial_lot_evidence
+      (lot_id,origin_supply_link_id,transfer_id,inspection_evidence_sha256,verified_by,approved_by,verified_at,approved_at)
+      VALUES(%s,%s,%s,%s,%s,%s,clock_timestamp(),clock_timestamp())""",(lot,source_link,transfer,digest,verifier,ops))
+    successor=scoped(buyer,quote,(new_scope,slot))
+    assert successor["sku_id"]==str(sku) and successor["unit_price_minor"]==4500
+    offers=scoped(None,"SELECT marketplace.list_city_commercial_pickup_collection_offers('456001','MP_ART_HANDLOOM','test',12)",())["offers"]
+    packs={offer["id"]:offer["net_quantity"] for offer in offers}
+    assert packs=={str(scope):1,str(new_scope):2}
+    assert value("SELECT marketplace.city_commercial_lot_is_current(%s,%s,1)",(lot,scope)) is False
+    assert scoped(buyer,quote,(scope,slot))==predecessor
+    print("PASS #92 distinct pack: reviewed new SKU cannot borrow old lot, independent proven custody releases only the new offer, old quote preserved")
