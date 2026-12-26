@@ -3254,3 +3254,7 @@ When a keyboard user activates “और जाँचें” in the current Hi
 ### City A-UX-02 Hindi offer availability outcomes
 
 The offer form associates invalid PIN and search instructions with the relevant field and focuses it without sending a request. At the end of a valid search, an empty filtered result offers a filter reset that keeps the PIN. An empty unfiltered result explains that pickup at this PIN is unconfirmed and lets the buyer select another PIN. A read failure keeps the entered PIN and search and lets the buyer retry. These outcomes use the existing visible live status. CI for the remote draft and physical Hindi assistive-technology acceptance remain separate from the synthetic Chromium regression.
+
+### City seller and counter keyboard queue refresh
+
+“काम फिर देखें” keeps keyboard focus while the server queue is loading, exposes its busy availability through the disabled accessibility state, and ignores repeat activation until the read finishes. When offline, the native control remains disabled and private rows clear through the existing flow. The synthetic rich-shell regression holds a seller or assigned counter read in flight, checks focus and duplicate activation, then checks focus and operation counts after the result. Hosted and physical assistive-technology acceptance remain separate release gates.

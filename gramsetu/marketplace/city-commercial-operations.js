@@ -56,7 +56,12 @@ export function mountCityCommercialOperations(panel,role,tab,config){
  const active=g=>!disposed&&panel.isConnected&&generation===g;
  const clear=()=>{for(const input of regions.querySelectorAll('input')){if(input.type==='checkbox')input.checked=false;else input.value='';}regions.replaceChildren();};
  const reachable=()=>navigator.onLine&&!document.hidden;
- const refreshState=()=>{refresh.disabled=busy||!reachable();};
+ const refreshState=()=>{
+  refresh.disabled=!reachable();
+  // Keep the current keyboard target while load() ignores repeat activation.
+  if(busy)refresh.setAttribute("aria-disabled","true");
+  else refresh.removeAttribute("aria-disabled");
+ };
  const offlineStatus="इंटरनेट बंद है। निजी काम हटाए गए; काम फिर देखने तक कोई अनुरोध नहीं भेजें।";
  const unknownStatus="सर्वर की पुष्टि नहीं मिली। काम फिर देखें; सूची की अनुपस्थिति से अंतिम नतीजा साबित नहीं होता।";
  function invalidate(message,forget=false){generation++;busy=false;clear();if(forget){currentActor=null;pending.clear();}status.textContent=message;refreshState();}

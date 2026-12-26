@@ -323,7 +323,7 @@
     },
     "gramsetu/marketplace/city-commercial-operations.js": {
       "mode": "100644",
-      "sha256": "0a5f2926a515b341814b1216bdd6297ea268bd1f6d8c7de06592360dd7b657a5"
+      "sha256": "9bbc24249755db90192f6e455924c61d9e91fe661358bc322e0adec1f666d389"
     },
     "gramsetu/marketplace/city-commercial-ops-health.js": {
       "mode": "100644",
@@ -1739,7 +1739,7 @@
     },
     "gramsetu/marketplace/e2e/rich-city-operations-offline-restore.cjs": {
       "mode": "100644",
-      "sha256": "b20d6c38fd34709d9a221439f966b0a580e8520e87a63788f3458ed48c8b2dc4"
+      "sha256": "7e0f68c3580a5a800148db242c60304ee6ff504f97b12bf02a0b743b10af4435"
     },
     "gramsetu/marketplace/e2e/rich-city-ops-ai-v25-restore.cjs": {
       "mode": "100644",
