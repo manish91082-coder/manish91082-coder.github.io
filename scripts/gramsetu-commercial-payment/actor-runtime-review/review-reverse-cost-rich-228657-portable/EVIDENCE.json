@@ -1,0 +1,25 @@
+{
+  "browser": {
+    "source": "228657b4e85f687e938498c32c74105810166740",
+    "archive_sha256": "9d288108bdcc2b63ed83155733b39570bd56bd90bbc9ca63e9a16b3b780f91cb",
+    "manifest_sha256": "ed67cbb564efaa857ca5a910deabe36a3f012210547886db29e23e44f0946ee9",
+    "rc": 0,
+    "log_sha256": "9dfda28e090bcd92db57cc4b7afe01f730e3046cfd06dc77a5d685ffaab16560",
+    "mode": "actual local TLS chromium, modeled native"
+  },
+  "native": {
+    "source": "b7731b8591033ca3e15242943635e056bdaa7e41",
+    "archive_sha256": "51b406c41878dfa4c637c8cbc96a5d98130243f1475b17281ff42ea250a86818",
+    "rc": 0,
+    "log_sha256": "39f75f2888eb2848bb417a466acb25d5358c16922b88fe72d527063f386852cb",
+    "mode": "actual native historical, direct Request/Response typed handler, synthetic auth",
+    "stages": [
+      "PENDING_REVIEW",
+      "HOLD",
+      "SUPPLIER",
+      "SUPPLIER_POST_REFUND"
+    ]
+  },
+  "actual_host": false,
+  "real_money": false
+}

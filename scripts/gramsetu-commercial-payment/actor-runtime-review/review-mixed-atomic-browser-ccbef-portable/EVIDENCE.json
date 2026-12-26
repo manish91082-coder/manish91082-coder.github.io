@@ -1,0 +1,28 @@
+{
+  "baseSource": "ccbef46f28315c0eec73a9c640e77781ff9c5298",
+  "baseTree": "c8a99ee97d3db2e303617ac9e3159fe5d3f9f3bb",
+  "baseArchiveSha256": "52e4f31ff26a4d84c00378307ee0266de28376d8b2216eabccbee9535fc47ae1",
+  "baseManifestSha256": "30d559e0a9fb780142e922dd046021737f5f72f54ee3e9431f6f665702d52915",
+  "privateOverlayManifestSha256": "e36488f8b06f4e54cc913b03ec370cdfbc1c9cb22584ca1b2ba7e6f7d8964627",
+  "terminalRc": 0,
+  "rawLogSha256": "4ffcb4eea7dada9c0757d6ec5207644fcfd244704924f696a2feb9310c52d27f",
+  "productionReady": false,
+  "deployable": false,
+  "scope": "LOCAL_DISPOSABLE_TEST_PRIVATE_RICH_SHELL_DERIVATIVE",
+  "verified": [
+    "Current exact closed base 145 source files; separately hashed private review overlay introduces dedicated default-null mixed test mount; no original operational flag enabled",
+    "Actual local HTTPS Chromium with existing managed-session verifier and Auth proxy; synthetic local signed issuer and fresh cookie sessions, no real hosted identity",
+    "Actual desktop original rich cart derivative canonical native quote: pickup3000, fee0, HOME3200, fee700, total6200; exact per-line separate window/fees, local synthetic separate consent then group confirm",
+    "One typed AUTHORIZE/QUOTE/SUBMIT/READ HTTP route family, no generic native SQL endpoint; actual canonical signed private database wrapper and two canonical orders/holds; no payment",
+    "Deliberate HTTP acknowledgement loss returned status unknown, old submit removed, fresh mobile owner session manually looked up exact group, one submit in total; foreign own valid synthetic session NO_MATCH no receipt",
+    "Joined browser branch full canonical row rollback; original retained native proof separately passed actual second HOME failure after both holds, signed role/consent/expiry/replay/revocation denial, independent seller acceptance, zero payment, full rollback"
+  ],
+  "limitations": [
+    "Desktop cart positive and mobile readback/foreign; not mobile cart or real-device/field proof",
+    "Actual signed PGlite local disposable native database and local real HTTPS only; no genuine hosted managed identity, provider TEST, external service, physical cash, real orders, real payment, merchant settlement or payout",
+    "New private review-only source overlay not committed/mounted in original production build; overlay manifest separate, base immutable commit not a claim that this new module already exists in base",
+    "Same single-pack each distinct legal seller/physical lot scope, no actual PG17 mixed concurrent stress, no shared-lot/multi-merchant aggregate charge",
+    "Synthetic quote terms revision/fee/date confirmation is not legal actual customer consent; genuine approved terms and merchant/account data require separate review; proof bytes generated client-side and discarded in local test, no actual handover or proof delivery tested",
+    "Original unrelated public disclosure/POS dashboards skipped; downstream unrelated payment fixture not executed; prior separate evidence retained."
+  ]
+}

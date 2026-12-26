@@ -1,0 +1,63 @@
+/* Exact current rich shell + signed local review client. All transport intercepted;
+ * canonical native recovery endpoint tested separately, this harness models response only. */
+const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{createHash,generateKeyPairSync,sign,verify}=require('node:crypto');
+const root=path.join(__dirname,'..'),origin='https://gs-pickup-recovery.invalid',base=origin+'/gramsetu/marketplace/',sourceSha=process.env.GS_EXPECTED_SOURCE_SHA||'0be4fab38740b56ba8740ccb5f812c590d97f936',U='11111111-1111-4111-8111-111111111111',Other='22222222-2222-4222-8222-222222222222',S='33333333-3333-4333-8333-333333333333',SL='44444444-4444-4444-8444-444444444444',O='55555555-5555-4555-8555-555555555555';
+if(process.env.GS_EXPECTED_SOURCE_SHA){assert.match(sourceSha,/^[a-f0-9]{40}$/);assert.equal(require('node:child_process').execFileSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).trim(),sourceSha)}
+const hash=x=>createHash('sha256').update(x).digest('hex'),T='QA केवल काल्पनिक शर्तें: वापसी का परीक्षण।',H=hash(T),canonical=x=>Array.isArray(x)?'['+x.map(canonical).join(',')+']':x!==null&&typeof x==='object'?'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}':JSON.stringify(x);
+const offer={id:S,revision:1,mode:'test',sale_model:'INDEPENDENT_SELLER_ONLINE',category_class:'MP_ART_HANDLOOM',product_name:'QA exact recovery item',public_name:'QA synthetic seller',district:'Ujjain',village:'QA synthetic village',activity_claim:'MADE',net_quantity:1,quantity_unit:'piece',unit_price_minor:2500,tax_per_unit_minor:0,pickup_fee_minor:500,max_quantity:1,location_name:'QA synthetic site'};
+const q={offer_scope_id:S,pickup_slot_id:SL,quantity:1,revision:1,mode:'test',terms_sha256:H,currency:'INR',unit_price_minor:2500,subtotal_minor:2500,tax_minor:0,pickup_fee_minor:500,total_minor:3000,sale_model:'INDEPENDENT_SELLER_ONLINE',seller_of_record_id:S,stock_owner_id:S,invoice_issuer_id:S,refund_owner_id:S,opens_at:'2026-12-25T17:00:00',closes_at:'2026-12-25T19:00:00'};
+const row={order_id:O,order_number:'QA exact recovery order',order_status:'PACKED',payment_status:'CAPTURED',amount_minor:3000,currency:'INR',quantity:1,product_name:offer.product_name,seller_name:offer.public_name,pickup_site_name:offer.location_name,mode:'test',proof_reissue_possible:true};
+const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.webmanifest':'application/manifest+json'};
+async function run(browser,width,mode){
+ const routes={guest:['list_city_commercial_pickup_offers'],private:['list_my_city_commercial_pickup_slots','read_my_city_commercial_pickup_quote','submit_my_city_commercial_pickup','list_my_city_commercial_orders'],operations:[],auth:['session','signin','logout'],payment:[],packet:[],aftercare:[],refundStatus:[]},routeManifestJson=JSON.stringify({version:'GS_VILLAGE_CITY_ROUTE_MANIFEST_V8',mode:'test',origin,sourceSha,audience:'full_synthetic',reviewSha256:hash('local review'),routes,offerArtifacts:{[S]:{revision:1,sha256:H}}}),build={enabled:true,rpcMode:'same_origin_village_city_v8',mode:'test',origin,sourceSha,authUrl:origin+'/api/gramsetu/auth',routeManifestJson,routeManifestSha256:hash(routeManifestJson)};
+ const tech=generateKeyPairSync('ed25519'),ops=generateKeyPairSync('ed25519'),toRaw=k=>k.export({format:'jwk'}).x,now=Date.now(),payload={version:'GS_RICH_PICKUP_REQUEST_RECOVERY_UI_V1',mode:'test',origin,sourceSha,routeManifestSha256:build.routeManifestSha256,reviewSha256:hash('independent local recovery review'),actor:U,route:'/api/gramsetu/recovery/pickup/by-request',issuedAtMs:now-100,expiresAtMs:mode==='expired'?now-1:now+240000,reviewerKeys:{TECH:toRaw(tech.publicKey),OPS:toRaw(ops.publicKey)}},message=Buffer.from('GS-RICH-PICKUP-RECOVERY-UI-v1|'+hash(canonical(payload))),approval={...payload,signatures:{TECH:sign(null,message,tech.privateKey).toString('base64url'),OPS:sign(null,message,ops.privateKey).toString('base64url')}};
+ if(mode==='forged')approval.signatures.TECH=sign(null,message,ops.privateKey).toString('base64url');
+ const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'}),page=await ctx.newPage();let actor=U,requestId=null,proofHash=null,recoveryState='NO_MATCH',recoveryCalls=0,submitCalls=0,hold=null;const errors=[],unexpected=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ await ctx.route('**/*',async r=>{
+  const req=r.request(),u=new URL(req.url());if(u.origin!==origin){unexpected.push(u.origin);return r.abort();}const json=(v,status=200)=>r.fulfill({status,contentType:'application/json; charset=utf-8',body:JSON.stringify(v)});
+  if(u.pathname==='/api/gramsetu/auth/session')return actor?json({userId:actor,expiresAtMs:Date.now()+60000}):json({error:'authentication_required'},401);
+  if(u.pathname==='/gramsetu/marketplace/commercial-artifacts/'+H+'.txt')return r.fulfill({contentType:'text/plain; charset=utf-8',body:T});
+  if(u.pathname==='/api/gramsetu/rpc/guest/list_city_commercial_pickup_offers')return json({value:[offer]});
+  if(u.pathname.startsWith('/api/gramsetu/rpc/private/')){
+   assert.equal(req.headers()['x-gramsetu-expected-actor'],actor);const n=u.pathname.split('/').at(-1),a=req.postDataJSON();
+   if(n==='list_my_city_commercial_pickup_slots')return json({value:[{slot_id:SL,opens_at:q.opens_at,closes_at:q.closes_at}]});
+   if(n==='read_my_city_commercial_pickup_quote')return json({value:q});
+   if(n==='submit_my_city_commercial_pickup'){submitCalls++;assert.equal(actor,U);assert.equal(a.p_confirmed,true);assert.equal(submitCalls,1);requestId=a.p_request_id;proofHash=a.p_proof_sha256;return json({code:'OUTCOME_UNKNOWN_READBACK_REQUIRED'},503);}
+   if(n==='list_my_city_commercial_orders')return json({value:actor===U&&requestId?[row]:[]});
+  }
+  if(u.pathname===payload.route){
+   recoveryCalls++;const a=req.postDataJSON();assert.deepEqual(Object.keys(a),['requestId']);assert.equal(req.headers()['x-gramsetu-expected-actor'],actor);assert.equal(actor,U);assert.equal(a.requestId,requestId);
+   // Independently enforce this synthetic local reviewed readback. Static UI
+   // admission alone cannot authorize the server or other requests.
+   assert.equal(mode,'signed');assert(verify(null,message,tech.publicKey,Buffer.from(approval.signatures.TECH,'base64url'))&&verify(null,message,ops.publicKey,Buffer.from(approval.signatures.OPS,'base64url')));
+   if(hold){const h=hold;hold=null;h.seen();await h.wait;}
+   if(recoveryState==='NO_MATCH')return json({status:'NO_MATCH',requestId,retryAllowed:false});
+   if(recoveryState==='MISMATCH')return json({status:'FOUND',requestId,orderId:O,orderStatus:'PACKED',amountMinor:3001,currency:'INR',mode:'test',retryAllowed:false});
+   return json({status:'FOUND',requestId,orderId:O,orderStatus:'PACKED',amountMinor:3000,currency:'INR',mode:'test',retryAllowed:false});
+  }
+  if(u.pathname.startsWith('/api/')){unexpected.push(u.pathname);return r.fulfill({status:403,body:''});}
+  const relative=decodeURIComponent(u.pathname.replace(/^\/gramsetu\/marketplace\//,''))||'index.html';
+  if(relative==='rich-city-build.js'){let code=fs.readFileSync(path.join(root,relative),'utf8').replace(/^export const RICH_CITY_BUILD=null;$/m,'export const RICH_CITY_BUILD='+JSON.stringify(build)+';');if(mode!=='null')code=code.replace(/^export const RICH_CITY_PICKUP_REQUEST_RECOVERY_UI_BUILD=null;$/m,'export const RICH_CITY_PICKUP_REQUEST_RECOVERY_UI_BUILD='+JSON.stringify(approval)+';');return r.fulfill({contentType:'text/javascript',body:code});}
+  const f=path.join(root,relative==='index.html'?'rich-city-index.html':relative);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404,body:''});return r.fulfill({contentType:mime[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)});
+ });
+ await page.goto(base+'#/commercial-city');
+ await page.getByLabel('अपना पिन कोड').fill('456001');await page.getByRole('button',{name:'सामान खोजें'}).click();await page.getByText(offer.product_name,{exact:true}).waitFor();await page.getByRole('button',{name:'थैले में जोड़ें'}).click();await page.getByRole('button',{name:'कुल दाम और शर्तें देखें'}).click();await page.getByText(T).waitFor();await page.getByRole('checkbox').check();await page.getByRole('button',{name:'ऑर्डर भेजें'}).click();
+ await page.getByText('ऑर्डर की स्थिति अभी स्पष्ट नहीं है। वही अनुरोध दोबारा न भेजें; पहले उसकी अलग सर्वर पुष्टि जाँचें।').waitFor();assert.equal(submitCalls,1);assert.equal(await page.getByRole('button',{name:'ऑर्डर भेजें'}).isDisabled(),true);assert.equal(await page.locator('[data-pickup-unknown-request]').textContent(),'अनुरोध पहचान · '+requestId);
+ await page.getByRole('button',{name:'मेरे ऑर्डर जाँचें'}).click();const recovery=page.locator('[data-pickup-request-recovery]');await recovery.waitFor();assert.equal(await page.getByRole('button',{name:'पिछला वही अनुरोध फिर भेजें'}).count(),0);
+ if(mode!=='signed'){
+  await recovery.getByText('अलग सर्वर पुष्टि अभी स्वीकृत नहीं है। ऑर्डर दोबारा न भेजें; मदद लें।').waitFor();assert.equal(await recovery.getByRole('button').count(),0);assert.equal(recoveryCalls,0);assert.equal(submitCalls,1);
+ }else{
+  const read=recovery.getByRole('button',{name:'सिर्फ अनुरोध की सर्वर पुष्टि जाँचें'});await read.click();await recovery.getByText('इस अनुरोध की पक्की पुष्टि नहीं मिली। यह दोबारा भेजने की अनुमति नहीं है; मदद लें।').waitFor();assert.equal(recoveryCalls,1);assert.equal(submitCalls,1);
+  recoveryState='MISMATCH';await read.click();await recovery.getByText('अलग पुष्टि अभी उपलब्ध नहीं है। अनुरोध फिर न भेजें; अधिकृत मदद लें।').waitFor();assert.equal(recoveryCalls,2);assert.equal(submitCalls,1);
+  recoveryState='FOUND';await read.click();await recovery.getByText(/अनुरोध की सर्वर पुष्टि मिली/).waitFor();assert.equal(await recovery.locator('[data-pickup-recovered-order]').textContent(),'ऑर्डर पहचान · '+O);assert.equal(recoveryCalls,3);assert.equal(submitCalls,1);
+  await recovery.getByRole('button',{name:'मेरे ऑर्डर फिर खोलें'}).click();await page.getByRole('button',{name:'केंद्र पर देने का एकबारगी प्रमाण दिखाएँ'}).click();const proof=await page.locator('[data-commercial-proof]').textContent();assert.equal(hash(proof),proofHash);assert.equal(await page.evaluate(x=>JSON.stringify([localStorage,sessionStorage]).includes(x),proof),false);
+  // Fresh browser document: user explicitly enters saved request, no auto read
+  // and no recovery of raw proof. Then switch actor during a late response.
+  await page.goto(base+'#/workspace/customer/orders');await page.reload();const manual=page.getByLabel('पहले भेजे अनुरोध की पहचान');await manual.waitFor();assert.equal(await page.locator('[data-commercial-proof]').count(),0);assert.equal(recoveryCalls,3);
+  await manual.fill(requestId);await page.getByRole('button',{name:'सिर्फ अनुरोध की सर्वर पुष्टि जाँचें'}).click();await page.locator('[data-pickup-recovered-order]').waitFor();assert.equal(await page.locator('[data-pickup-recovered-order]').textContent(),'ऑर्डर पहचान · '+O);assert.equal(await page.locator('[data-commercial-proof]').count(),0);assert.equal(recoveryCalls,4);assert.equal(submitCalls,1);
+  await page.reload();await manual.waitFor();assert.equal(recoveryCalls,4);await manual.fill(requestId);let seen,release;const seenP=new Promise(r=>seen=r),wait=new Promise(r=>release=r);hold={seen,wait};await page.getByRole('button',{name:'सिर्फ अनुरोध की सर्वर पुष्टि जाँचें'}).click();await seenP;actor=Other;await page.evaluate(()=>window.dispatchEvent(new StorageEvent('storage',{key:'gramsetu-rich-account-session-v1'})));release();await page.getByText('अभी कोई ऑर्डर नहीं मिला।').waitFor();assert.equal(await page.locator('[data-pickup-recovered-order],[data-pickup-unknown-request],[data-commercial-proof]').count(),0);assert.equal(await page.getByRole('button',{name:'सिर्फ अनुरोध की सर्वर पुष्टि जाँचें'}).count(),0);assert.equal(submitCalls,1);
+ }
+ assert.deepEqual(unexpected,[]);assert.deepEqual(errors,[]);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);await ctx.close();console.log('PASS exact current rich buyer UNKNOWN recovery',width,mode,'submit once / reads',recoveryCalls);
+}
+(async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});try{for(const width of [1440,390])for(const mode of ['null','forged','expired','signed'])await run(b,width,mode);}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1)});

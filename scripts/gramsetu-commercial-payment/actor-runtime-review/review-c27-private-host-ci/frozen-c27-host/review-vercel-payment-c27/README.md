@@ -1,0 +1,1 @@
+Current exact c27 closed review reissue of review-vercel-payment-c27. Historical prior manifest and README retained separately, not a claim of current hosted or prior test acceptance. Current integrated local bootstrap evidence recorded at top-level review package. No new scope, Q90/Q12/E04 default closed; actual provider/host authorization pending.

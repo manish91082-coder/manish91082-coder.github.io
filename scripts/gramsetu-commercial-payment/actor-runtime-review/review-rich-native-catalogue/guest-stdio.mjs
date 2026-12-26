@@ -1,0 +1,14 @@
+import {createInterface} from 'node:readline';
+import {pathToFileURL} from 'node:url';
+import {resolve} from 'node:path';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+const rl=createInterface({input:process.stdin})[Symbol.asyncIterator](),out=x=>process.stdout.write(JSON.stringify(x)+'\n'),take=async()=>JSON.parse((await rl.next()).value);
+const root=process.env.GS_REVIEW_REPO,handlerPath=resolve(root,'scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0224/guest-collection-route.mjs');
+if(createHash('sha256').update(readFileSync(handlerPath)).digest('hex')!=='f3a4eb7434625dbd0b7a6126811b105763d8a47847e0c6bd04263b84c5b8c531')throw Error('exact handler source drift');
+const {createPublicCollectionGuestRoute,COLLECTION_SQL,publicCollectionBindingDigest}=await import(pathToFileURL(handlerPath));
+const env=await take(),pin=env.pin,pinSha=publicCollectionBindingDigest(pin);
+if(pinSha!==env.pinSha)throw Error('binding digest drift');
+const handler=createPublicCollectionGuestRoute({enabled:true,pin,pinSha,roleVerified:true,cursorSecret:Buffer.alloc(32,17),verifyCurrentReview:async()=>({current:true,bindingSha:pinSha,validUntilMs:pin.expiresAtMs}),limitGlobal:async scope=>scope==='public_collection_guest_global',runCommitted:async(sql,args)=>{if(sql!==COLLECTION_SQL)throw Error('unexpected SQL');out({sql,args});const r=await take();if(r.code){const e=Error('DB');e.code=r.code;throw e}return r;}});
+const req=new Request(env.url,{method:env.method,headers:env.headers,body:env.body});
+const response=await handler(req);out({status:response.status,headers:Object.fromEntries(response.headers),body:await response.text()});rl.return?.();process.stdin.destroy();

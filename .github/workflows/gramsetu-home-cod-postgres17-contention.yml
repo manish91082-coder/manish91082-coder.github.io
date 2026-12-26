@@ -1,0 +1,279 @@
+name: GramSetu isolated PostgreSQL17 HOME COD contention review
+on:
+  pull_request:
+    paths:
+      - 'scripts/gramsetu-commercial-payment/actor-runtime-review/**'
+      - 'gramsetu/marketplace/db/**'
+      - 'scripts/reviewed-gramsetu-v6-0-source.inventory'
+      - 'scripts/reviewed-gramsetu-v6-1-source.inventory'
+      - 'scripts/verify_gramsetu_reviewed_v6_1_source.py'
+      - 'scripts/*gramsetu*closed_v6_1.py'
+      - 'scripts/rich-city-*-allowlist-v6-1.json'
+      - 'scripts/verify_gramsetu_reviewed_v6_0_source.py'
+      - '.github/workflows/gramsetu-home-cod-postgres17-contention.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pg17-home-cod-real-contention-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing exact database QA client
+        run: python -m pip install --disable-pip-version-check 'psycopg[binary]==3.2.13'
+      - name: Verify pinned reviewed source and fixture transformations
+        run: python3 scripts/gramsetu-commercial-payment/actor-runtime-review/review-home-cod-pg17/native_contention.py --validate-source-only
+      - name: Exact pinned PostgreSQL, socket-only, disposable two-backend QA
+        env:
+          POSTGRES_IMAGE: postgres:17.12-bookworm@sha256:d37cf83f425854e3332fe14def56d7f1562ee512fe7b7888b9754e3b62d32a85
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch=$(mktemp -d /tmp/gramsetu-pg17-home-cod.XXXXXX)
+          socket_dir="$scratch/socket"
+          name="gramsetu-pg17-home-cod-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          cleanup() {
+            code=$?
+            if (( code != 0 )); then
+              # PostgreSQL logs could include fixture statements; do not upload raw logs.
+              echo "HOME COD isolated PostgreSQL QA failed (see fixed runner stage/SQLSTATE)"
+            fi
+            docker rm --force --volumes "$name" >/dev/null 2>&1 || true
+            rm -rf -- "$scratch"
+            return "$code"
+          }
+          trap cleanup EXIT
+          chmod 0711 "$scratch"
+          mkdir -m 1777 "$socket_dir"
+          docker run --detach --name "$name" --network none \
+            --mount "type=bind,source=$socket_dir,target=/socket" \
+            --env POSTGRES_USER=postgres --env POSTGRES_HOST_AUTH_METHOD=trust \
+            "$POSTGRES_IMAGE" -c listen_addresses='' -c unix_socket_directories=/var/run/postgresql,/socket
+          ready=0
+          for attempt in $(seq 1 30); do
+            if docker exec "$name" sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -q -h /socket -U postgres'; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          test "$ready" = 1
+          test "$(docker exec "$name" psql -h /socket -U postgres -d postgres -Atc 'SHOW listen_addresses')" = ""
+          test "$(docker inspect --format '{{.HostConfig.NetworkMode}}' "$name")" = "none"
+          python3 scripts/gramsetu-commercial-payment/actor-runtime-review/review-home-cod-pg17/native_contention.py "$socket_dir"
+  pg17-q12-private-recovery-contention:
+    name: Q12 private recovery actual PG17 contention (TEST only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact trigger V6.0 inventory and Q12 review package
+        env:
+          EXPECTED_TRIGGER: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_TRIGGER"
+          python3 scripts/verify_gramsetu_reviewed_v6_1_source.py --repo . --sha "$EXPECTED_TRIGGER"
+          cd scripts/gramsetu-commercial-payment/actor-runtime-review/review-q12-recovery-pg17
+          printf '%s  SHA256SUMS\n' 'f872f0ce0ba9dfdf0cf4ca632abd5f2b18b8c95b46fe6666fd60f8e612c1d982' | sha256sum -c
+          sha256sum -c SHA256SUMS
+      - name: Existing exact database QA client
+        run: python -m pip install --disable-pip-version-check 'psycopg[binary]==3.2.13'
+      - name: Q12 source pins and actual socket-only isolated native PG17
+        env:
+          POSTGRES_IMAGE: postgres:17.12-bookworm@sha256:d37cf83f425854e3332fe14def56d7f1562ee512fe7b7888b9754e3b62d32a85
+        shell: bash
+        run: |
+          set -euo pipefail
+          review=scripts/gramsetu-commercial-payment/actor-runtime-review/review-q12-recovery-pg17
+          (cd "$review" && sha256sum -c SHA256SUMS)
+          python3 "$review/native-contention.py" --source-root "$PWD" --validate-source-only
+          scratch=$(mktemp -d /tmp/gs-q12-pg17.XXXXXX)
+          name="gs-q12-pg17-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          cleanup(){ code=$?; docker rm --force --volumes "$name" >/dev/null 2>&1 || true; rm -rf -- "$scratch"; return "$code"; }
+          trap cleanup EXIT
+          chmod 0711 "$scratch"
+          mkdir -m 1777 "$scratch/socket"
+          docker run --detach --name "$name" --network none \
+            --mount "type=bind,source=$scratch/socket,target=/socket" \
+            --env POSTGRES_USER=postgres --env POSTGRES_HOST_AUTH_METHOD=trust \
+            "$POSTGRES_IMAGE" -c listen_addresses='' -c unix_socket_directories=/var/run/postgresql,/socket
+          ready=0
+          for attempt in $(seq 1 30); do
+            if docker exec "$name" sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -q -h /socket -U postgres'; then ready=1; break; fi
+            sleep 1
+          done
+          test "$ready" = 1
+          test "$(docker exec "$name" psql -h /socket -U postgres -d postgres -Atc 'SHOW listen_addresses')" = ""
+          test "$(docker inspect --format '{{.HostConfig.NetworkMode}}' "$name")" = none
+          python3 "$review/native-contention.py" --source-root "$PWD" --socket "$scratch/socket"
+  e14-cold-restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install existing pinned PG QA client
+        run: python -m pip install --disable-pip-version-check 'psycopg[binary]==3.2.13'
+      - name: Exact source and private isolated PostgreSQL cold restore
+        shell: bash
+        env:
+          GS_SOURCE_COMMIT: e2afa766db056ae2c210bc7c052a0f33ec6f716d
+        run: |
+          set -euo pipefail
+          test "${#GS_SOURCE_COMMIT}" = 40
+          [[ "$GS_SOURCE_COMMIT" =~ ^[a-f0-9]{40}$ ]]
+          test "$(git rev-parse "$GS_SOURCE_COMMIT^{tree}")" = 9e66998d8d2e0ba6206289bbeef66decf9eaade2
+          review="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-e14-cold-restore-b773"
+          (cd "$review" && echo "be50ec17cee68a7acb6b8ea4e365de881c865189e1914caa26fd9c89a68ed4c7  SOURCE-SHA256SUMS" | sha256sum -c - && sha256sum -c SOURCE-SHA256SUMS)
+          review="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-e14-cold-restore-b773-v2"
+          (cd "$review" && echo "ac1ecd450b984104cfbe28e19042eadbfe2699798f8631ac1928265e312b4a2d  SOURCE-SHA256SUMS" | sha256sum -c - && sha256sum -c SOURCE-SHA256SUMS)
+          scratch=$(mktemp -d /tmp/gramsetu-e14-ci.XXXXXX)
+          trap 'rm -rf -- "$scratch"' EXIT
+          # Separate immutable source checkout; no branch mutation or stored auth.
+          git clone --quiet --no-hardlinks --no-checkout "$PWD" "$scratch/source"
+          git -C "$scratch/source" checkout --quiet --detach "$GS_SOURCE_COMMIT"
+          # Existing exact embedded native binary distribution; third-party
+          # dependency provisioning only, not part of offline database exercise.
+          npm pack --ignore-scripts --pack-destination "$scratch" '@embedded-postgres/linux-x64@17.12.0-beta.19' >/dev/null
+          tarball="$scratch/embedded-postgres-linux-x64-17.12.0-beta.19.tgz"
+          test "$(openssl dgst -sha512 -binary "$tarball" | openssl base64 -A)" = '8N6O9R9fadbb8Fnab2DUwhjVr4zKck8+Z1kTuEKiMdPvlzySv1vVNZLCttsv3ErkIkDwvHq0eWBNi9kAmfrPcw=='
+          tar -xzf "$tarball" -C "$scratch"
+          node "$scratch/package/scripts/hydrate-symlinks.js"
+          export GS_PG_BIN="$scratch/package/native/bin" GS_REPO_ROOT="$scratch/source"
+          (cd "$GS_PG_BIN"; printf '%s\n' '5d8f2da75860912c0c9300cde81357139d3d7e55f12c78a9948873a632496b26  postgres' 'c81409ec72a6a046c6c37c31a080d8c8141f16ad158fbd4b4307a70bc61f0a0a  initdb' 'cd9ee722b601a391bb2a9a8760ac6197c832f18d8b3b8dce5ad7ee830e53934a  pg_ctl' | sha256sum -c)
+          python -B "$review/cold-restore.py" --validate-source-only
+          python -B "$review/cold-restore.py"
+          # No artifact upload. Source/backup/restore remain private temp and
+          # are removed in runner finally/trap; only aggregate PASS lines.
+  pg17-mixed-atomic-real-contention:
+    name: Mixed signed atomic pickup/HOME actual PG17 contention (TEST only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact trigger and portable source manifest
+        env:
+          EXPECTED_TRIGGER: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_TRIGGER"
+          review=scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-atomic-pg17
+          (cd "$review"; echo "a1a2c68723e8df067b7c0e411fba9270240f35d2eaf7ff809568ed88ec5c0766  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          review="$review/v2"
+          (cd "$review"; echo "b30c8cf8e54ceb87978306bd0b02f8048ffa388d9183e57c727d4d6ba8546dbe  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          python3 scripts/verify_gramsetu_reviewed_v6_1_source.py --repo . --sha "$EXPECTED_TRIGGER"
+          python3 "$review/native-contention.py" --source-root "$PWD" --validate-source-only
+          PYTHONDONTWRITEBYTECODE=1 python3 "$review/test-import-closure.py" --source-root "$PWD"
+      - name: Exact pinned database QA client
+        run: python -m pip install --disable-pip-version-check 'psycopg[binary]==3.2.13'
+      - name: Native PG17 socket-only two-session contention
+        env:
+          POSTGRES_IMAGE: postgres:17.12-bookworm@sha256:d37cf83f425854e3332fe14def56d7f1562ee512fe7b7888b9754e3b62d32a85
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch=$(mktemp -d /tmp/gs-mixed-pg17.XXXXXX)
+          name="gs-mixed-pg17-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          cleanup(){ code=$?; docker rm --force --volumes "$name" >/dev/null 2>&1 || true; rm -rf -- "$scratch"; return "$code"; }
+          trap cleanup EXIT
+          chmod 0711 "$scratch"
+          mkdir -m 1777 "$scratch/socket"
+          docker run --detach --name "$name" --network none \
+            --mount "type=bind,source=$scratch/socket,target=/socket" \
+            --env POSTGRES_USER=postgres --env POSTGRES_HOST_AUTH_METHOD=trust \
+            "$POSTGRES_IMAGE" -c listen_addresses='' -c unix_socket_directories=/var/run/postgresql,/socket
+          ready=0
+          for n in $(seq 1 30); do
+            if docker exec "$name" sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -q -h /socket -U postgres'; then ready=1; break; fi
+            sleep 1
+          done
+          test "$ready" = 1
+          test "$(docker exec "$name" psql -h /socket -U postgres -d postgres -Atc 'SHOW listen_addresses')" = ""
+          test "$(docker inspect --format '{{.HostConfig.NetworkMode}}' "$name")" = none
+          python3 scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-atomic-pg17/v2/native-contention.py --source-root "$PWD" --socket "$scratch/socket"
+          # No raw PG/fixture logs, keys, records or artifacts uploaded.
+  pg17-mixed-native-v2-current-contention:
+    name: Current source059 native V2 pickup/HOME actual PG17 contention (TEST only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact trigger and portable source manifest
+        env:
+          EXPECTED_TRIGGER: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_TRIGGER"
+          # Fetch the separately identified remote same-tree witness only.
+          git fetch --no-tags --depth=1 --filter=blob:none origin f227555034dafc4f3d25c49238d04cc61f3b030c
+          test "$(git rev-parse HEAD)" = "$EXPECTED_TRIGGER"
+          test "$(GIT_NO_LAZY_FETCH=1 git --no-replace-objects rev-parse --verify 'f227555034dafc4f3d25c49238d04cc61f3b030c^{tree}')" = 54cf71d8b6fbb27a2cb31dc9dd726a1375bff456
+          python3 scripts/verify_gramsetu_reviewed_v6_1_source.py --repo . --sha "$EXPECTED_TRIGGER"
+          review=scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-atomic-pg17/current-native-v2-1
+          (cd "$review"; echo "444117c3a775beb3f42c0d3f3dc7becbb55a291a037a156a0b46741992566a6a  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          python3 "$review/native-contention.py" --source-root "$PWD" --validate-source-only
+          python3 "$review/test-source-receipt.py" --source-root "$PWD"
+      - name: Exact pinned database QA client
+        run: python -m pip install --disable-pip-version-check 'psycopg[binary]==3.2.13'
+      - name: Native PG17 socket-only two-session contention
+        env:
+          POSTGRES_IMAGE: postgres:17.12-bookworm@sha256:d37cf83f425854e3332fe14def56d7f1562ee512fe7b7888b9754e3b62d32a85
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch=$(mktemp -d /tmp/gs-mixed-v2-pg17.XXXXXX)
+          name="gs-mixed-v2-pg17-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          cleanup(){ code=$?; docker rm --force --volumes "$name" >/dev/null 2>&1 || true; rm -rf -- "$scratch"; return "$code"; }
+          trap cleanup EXIT
+          chmod 0711 "$scratch"
+          mkdir -m 1777 "$scratch/socket"
+          docker run --detach --name "$name" --network none \
+            --mount "type=bind,source=$scratch/socket,target=/socket" \
+            --env POSTGRES_USER=postgres --env POSTGRES_HOST_AUTH_METHOD=trust \
+            "$POSTGRES_IMAGE" -c listen_addresses='' -c unix_socket_directories=/var/run/postgresql,/socket
+          ready=0
+          for n in $(seq 1 30); do
+            if docker exec "$name" sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -q -h /socket -U postgres'; then ready=1; break; fi
+            sleep 1
+          done
+          test "$ready" = 1
+          test "$(docker exec "$name" psql -h /socket -U postgres -d postgres -Atc 'SHOW listen_addresses')" = ""
+          test "$(docker inspect --format '{{.HostConfig.NetworkMode}}' "$name")" = none
+          python3 scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-atomic-pg17/current-native-v2-1/native-contention.py --source-root "$PWD" --socket "$scratch/socket"
+          # No raw PG/fixture logs, keys, records or artifacts uploaded.

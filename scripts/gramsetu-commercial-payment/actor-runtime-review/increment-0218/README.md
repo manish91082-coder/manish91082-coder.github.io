@@ -1,0 +1,17 @@
+# 0218 review-only atomic reviewed-packet correction
+
+Overlay only these additive files onto the exact frozen 89-file prior review packages (41+33+15). Existing files, canonical migration path, and CI workflow are unchanged. No real endpoint, actor, merchant or DB used.
+
+From actor-runtime-review after installing the existing exact npm lock:
+
+    node combined-0218-increment.test.mjs
+
+The combined runner applies exact first 132 foundation migrations, then exact 0205–0218 once in a fresh named temporary PGlite database. It checks all previous closed boundaries, the 0218 four exact typed function body insertions (nothing else), one private SECURITY DEFINER helper and exact existing NOLOGIN wrapper-owner grant, prior role ACLs and revocation trigger definitions/enablement unchanged, canonical metadata/RLS parity and empty registries/default-false wiring.
+
+0218 replaces the 0215 rollback-only fixture with its expanded successor. It verifies all four receipt/inspect/dispatch/receive typed wrappers, current issued packet + exact grant, foreign/unissued/revoked denials, rollback-only revoke restores same valid issued grant, no duplicate movement. All prior payment/refund/home/cash synthetic tests also run.
+
+**Separate committed sequential test:** Last in this one disposable DB, the native test commits synthetic fixture and temporary review-gate overrides, then commits resolver, commits intervening custody revocation and executes a fresh signed mutation transaction using the original still-current grant. Both dispatch and receipt deny; dispatch/stock/destination/payment evidence checked, zero orders and payments. This final test intentionally does not roll back its synthetic setup: the enclosing runner closes and destroys its precisely named temporary database in finally. Never run this test on any real database. The adapter rejects arbitrary paths, non-temp root, fixes the local database name and has no hosted DSN. Origin fixture file SHA hashes are in FIXTURE_SOURCE_SHA256.json. Portability substitutions are local-only SQLSTATE/JSON adapter, relative paths, and wording corrections; no reviewed SQL changed.
+
+**Lock semantics and limit:** `require_current_reviewed_packet` reads the exact grant-bound reviewed action and calls `packet_action_data` inside the same typed transaction. Exact grant/binding/physical packet `FOR SHARE` locks precede the revocation check, run before canonical mutation and hold through transaction completion. Revocation INSERT requires `FOR UPDATE` on the same packet through pinned trigger. The demonstrated prior gap (resolver COMMIT, revoke COMMIT, fresh mutation) is closed in this test.
+
+True simultaneous cross-connection lock wait/ordering is NOT demonstrated: PGlite is single native-compatible embedded connection; actual PostgreSQL two-session contention and rollback remain separate tests. Require explicit READ COMMITTED write transaction isolation (or independently validated stronger snapshot scheme); a higher fixed snapshot could miss a revocation committed after transaction start when the parent row was only locked. Canonical function lock upgrades may cause safe failure/deadlock; do not blindly retry and only use exact existing immutable idempotency keys. Real provider sessions, signed grant issuer, native TLS, credentials and reviewed LIVE cutover proofs still absent. Keep default closed; no public, commercial, money, or production activation follows from these results.

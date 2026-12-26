@@ -1,0 +1,29 @@
+{
+  "archive": "2e7fda255b48fb9d0103adff51be40424b257aef984ec957ac8828781d4c6163",
+  "archive_files": 153,
+  "build": "a9f4a98531d8ea8e912f6e75ea535d2df963a12745bc805add8f3d95d6e38aa3",
+  "files": {
+    "ROUTE-REGISTRY.json": "0737eef1e3238052363244263141112be11ab31a70c51081d684df75a8b1b1c6",
+    "SQL.json": "76489bc329291633025f492828def8b027905c7f458415d38b10a0d1f45edcdf",
+    "fence.mjs": "8bf784144cea23229a7177a87f34f52164d0bc777e6e51c47e7d7856a4be69db",
+    "mixed-native-quote-reserve.sql": "e2d21e743b03b49e531984e3e82e3c7828acf36233d2cea1036fb3d1cd3ec8e4",
+    "mixed-native-v2-original.mjs": "08b3c3d7610e305810220e89711ba71107fe32385ae98c42c49f73fc5bdfdcaf",
+    "mixed-native-v2.mjs": "befb0ba3b28d5a3210d9ab1cb7d34ca56587e19cc3806d84b3bcde8099c0c0f5",
+    "native-review.py": "b0b4bf63dd748c906ea3cbf3676ba51ed0c981ad0ac34d3abdf30c0b19c6af3e",
+    "native-worker-original.mjs": "7111be54db5b29598cb6e09637596908480ba76405446c0cc890b84668aa4689",
+    "native-worker.mjs": "e1dbde19c5f67e41634d56eac3b48837114c77d018904df3aa75505befce91e9",
+    "rich-mixed-native-v2.mjs": "36109c6f48fa10eb9d4a96341ca8f94a33b7cfd3de5543d99b9a1b9d74c794f1",
+    "rich-v3-browser.py": "1ff216d486484c316a94298fd3a2c693d7390d7b0b6d2358be1677caa7c9a8fc",
+    "verify-native.mjs": "c583bf7f38234bf4555d77228637345e87ef5121f9efe3977a9a23451d6b70a7"
+  },
+  "manifest": "0564351f6df9676d1c3c52bfa196881c4c07427922d261b5cdc3891a29bb9fec",
+  "null_flags": 41,
+  "origin_package_manifest": "892c1b66ff4b9ff666ef0758ef721fca7f2e72468660df2e9b9285f1031d88d5",
+  "route": "5de56021e3c284e99ad8826387dcfe7e81b0fb3f4136b465a17d152d8f12ee54",
+  "shell": "e119d7d3aee00ed969b255e338849d4b64ad709e7daaa7716f40034abf2e9c65",
+  "source": "e831b7e7349ef579995febafd7be7f6ea4dd79c2",
+  "source_files": 152,
+  "state": "UNEXECUTED_REISSUE",
+  "tree": "d2ce01dca169590d063713e0e9066b519e19ff0b",
+  "uiModule": "36109c6f48fa10eb9d4a96341ca8f94a33b7cfd3de5543d99b9a1b9d74c794f1"
+}

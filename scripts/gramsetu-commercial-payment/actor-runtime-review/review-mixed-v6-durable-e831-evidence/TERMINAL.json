@@ -1,0 +1,29 @@
+{
+  "actual_assertions": [
+    "132 canonical + 0205–0247 review compile; unchanged canonical marketplace definitions/RLS",
+    "exact restricted native role and function ACL",
+    "canonical current pickup ₹30 and HOME ₹32, separate confirmations, one reserved group",
+    "separate durable SQLite claim commit then exact native HMAC nonce",
+    "lost native ACK and current owner fresh tab/reload/new session read-only",
+    "changed request and stale cap cannot dispatch native",
+    "disposable native rollback preserves durable attempt with actual NO_MATCH and no retry",
+    "24-table parity/full disposable rollback"
+  ],
+  "archive": "2e7fda255b48fb9d0103adff51be40424b257aef984ec957ac8828781d4c6163",
+  "archive_product_overlay": false,
+  "genuine_payment_provider_verified": false,
+  "hosted_auth_verified": false,
+  "manifest": "0564351f6df9676d1c3c52bfa196881c4c07427922d261b5cdc3891a29bb9fec",
+  "post_run_source_hashes_verified": 12,
+  "product_module": "36109c6f48fa10eb9d4a96341ca8f94a33b7cfd3de5543d99b9a1b9d74c794f1",
+  "production_ready": false,
+  "real_customer_or_order_data": false,
+  "rebind_manifest_sha256": "6ccad1fe0baa7237b0e160109eb3cd3b1232fe360a4e07660066c202442cbbc6",
+  "reissue_helper_manifest_sha256": "a1ed7be8fdb85185ef8b22bed39ed740a3c8011596bb85e2e16ba4f6496a5f2f",
+  "route": "5de56021e3c284e99ad8826387dcfe7e81b0fb3f4136b465a17d152d8f12ee54",
+  "source": "e831b7e7349ef579995febafd7be7f6ea4dd79c2",
+  "state": "ACTUAL_EXACT_LOCAL_TEST_PASS",
+  "terminal_exit_code": 0,
+  "terminal_log_sha256": "8ec11720e872aea373023d838f5e20db1a34d504a4f710ac7eedd2725c06e424",
+  "tree": "d2ce01dca169590d063713e0e9066b519e19ff0b"
+}

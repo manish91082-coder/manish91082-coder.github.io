@@ -1,0 +1,56 @@
+--- increment-0213-0214/gramsetu_city_commercial_home_checkout_test.py
++++ increment-0213-0214/gramsetu_city_commercial_home_checkout_test.py
+@@ -28,6 +28,11 @@
+     before=one('SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s',lot); cap=one('SELECT remaining_quantity FROM marketplace.fulfilment_slot_capacity WHERE id=%s',slot)
+     from secrets import token_hex
+     raw_proof=token_hex(32);proof=sha256(raw_proof.encode()).hexdigest();actor(buyer);q=one(quote,scope,slot,addr);req=uuid4();deny('55000',submit,req,contract,addr,Jsonb(q),proof);trusted();run('UPDATE marketplace.city_commercial_home_contracts SET checkout_enabled=true WHERE id=%s',contract)
++    actor(buyer);options=one('SELECT marketplace.list_my_city_commercial_home_checkout_options(20)')
++    row=next(v for v in options['rows'] if v['contract_id']==str(contract))
++    assert row['pincode']=='456001' and row['delivery_fee_minor']==700 and 'home_cod_enabled' not in row
++    assert all(v['pincode']!='456002' for v in options['rows'])
++    trusted();print('PASS current exact HOME online TEST options offered only reviewed 456001; 456002 not offered; no COD flag or enabled cash method')
+     print('SKIP duplicate browser BUYER; native checkout below')
+     actor(other);deny('42501',submit,uuid4(),contract,addr,Jsonb(q),proof);actor(buyer);o=one(submit,req,contract,addr,Jsonb(q),proof);assert one(submit,req,contract,addr,Jsonb(q),proof)==o;deny('22023',submit,req,contract,addr,Jsonb(q),sha256(b'changed').hexdigest());deny('42501',accept,o,uuid4());actor(other);deny('42501',accept,o,uuid4());trusted()
+     assert one('SELECT count(*) FROM marketplace.city_commercial_home_gateway_context(%s)',o)==0
+@@ -42,6 +47,12 @@
+     deny('55000',"UPDATE marketplace.orders SET order_status='PACKED' WHERE id=%s",o)
+     deny('55000',"INSERT INTO marketplace.partner_assignments(partner_profile_id,order_id,assignment_type) SELECT delivery_partner_id,order_id,'DELIVERY' FROM marketplace.city_commercial_home_checkout_orders WHERE order_id=%s",o)
+     deny('55000',"INSERT INTO marketplace.payments(order_id,payment_provider,amount,idempotency_key) VALUES(%s,'SANDBOX',32,%s)",o,'QA-'+str(uuid4()))
++    deny('55000',"INSERT INTO marketplace.payments(order_id,payment_provider,amount,payment_status,idempotency_key) VALUES(%s,'GRAMSETU_SANDBOX_COD',32,'PENDING',%s)",o,'QA-COD-'+str(uuid4()))
++    assert one('SELECT count(*) FROM marketplace.payments WHERE order_id=%s',o)==0
++    assert one('SELECT marketplace.commercial_payment_ready_for_fulfilment(%s)',o) is False
++    print('PASS canonical accepted HOME rejects sandbox COD payment insert; still unpaid and no custody/delivery shortcut')
++    from cod_intent import exercise_cod_intent
++    exercise_cod_intent(db,o,contract,buyer,other,seller_actor,verifier,ops,raw_proof)
+     with db.transaction(force_rollback=True):
+         run('UPDATE marketplace.city_commercial_home_contracts SET checkout_enabled=false WHERE id=%s',contract)
+         assert one('SELECT marketplace.city_commercial_home_order_payment_eligible(%s)',o) is False
+--- increment-0219/gramsetu_city_commercial_home_release_test.py
++++ increment-0219/gramsetu_city_commercial_home_release_test.py
+@@ -8,7 +8,7 @@
+     def run(q,*a):return db.execute(q,a)
+     def one(q,*a):return run(q,*a).fetchone()[0]
+     assess='SELECT marketplace.assess_city_commercial_home_release(%s,%s)'
+-    build='a'*40
++    build='2f106192846fa165ece4503fd7465ccc6d0b3022'
+     run('RESET ROLE')
+     with db.transaction(force_rollback=True):
+         assert one(assess,uuid4(),build)['review_status']=='MISSING_CURRENT_REVIEW'
+@@ -44,6 +44,17 @@
+         FROM marketplace.city_commercial_home_release_reviews r JOIN marketplace.city_commercial_home_contracts c ON c.id=r.contract_id JOIN marketplace.city_commercial_home_quote_scopes h ON h.id=c.home_scope_id JOIN marketplace.city_commercial_offer_scopes s ON s.id=h.source_offer_scope_id JOIN marketplace.partner_pickup_site_approvals pa ON pa.id=s.pickup_approval_id JOIN marketplace.organisation_members m ON m.id=s.counter_member_id JOIN marketplace.city_commercial_home_dispatch_authorizations da ON da.id=r.dispatch_authorization_id JOIN marketplace.city_commercial_delivery_admissions co ON co.id=da.courier_admission_id JOIN marketplace.organisation_members cm ON cm.organisation_id=co.organisation_id AND cm.user_id=co.actor_user_id JOIN marketplace.city_commercial_delivery_coverage_approvals ca ON ca.service_area_id=h.delivery_service_area_id JOIN marketplace.city_commercial_delivery_coverage_reviews cv ON cv.id=ca.review_id WHERE r.id=%s RETURNING id""",tech,uuid4(),uuid4(),rid)
+         v=one(codassess,cod,build);assert v['allowed'] is False and v['home_cod_enabled'] is False and v['receipt_issuance_enabled'] is False and v['ledger_posting_enabled'] is False
+         assert v['release_status']=='HOME_COD_REVIEWED_RUNTIME_NOT_AUTHORIZED',v
++        assert one("SELECT pincode FROM marketplace.city_commercial_cash_channel_reviews WHERE id=%s",cod)=='456001'
++        assert one(codassess,cod,'b'*40)['release_status']=='BUILD_OR_DATABASE_MISMATCH'
++        # Same exact independent synthetic reviewed route/role with different
++        # destination cannot borrow eligibility from the covered PIN.
++        wrong_pin=uuid4()
++        run("INSERT INTO marketplace.city_commercial_cash_channel_reviews SELECT (jsonb_populate_record(NULL::marketplace.city_commercial_cash_channel_reviews,to_jsonb(x)||jsonb_build_object('id',%s::uuid,'pincode','456002','private_ledger_reference',%s::uuid,'private_release_reference',%s::uuid))).* FROM marketplace.city_commercial_cash_channel_reviews x WHERE id=%s",wrong_pin,uuid4(),uuid4(),cod)
++        badpin=one(codassess,wrong_pin,build);assert badpin['release_status']=='EXACT_SCOPE_OR_INDEPENDENT_CASH_ROLES_REQUIRED' and badpin['home_cod_enabled'] is False,badpin
++        with db.transaction(force_rollback=True):
++            run("UPDATE marketplace.organisation_members SET membership_status='SUSPENDED' WHERE id=(SELECT collector_member_id FROM marketplace.city_commercial_cash_channel_reviews WHERE id=%s)",cod)
++            revoked=one(codassess,cod,build);assert revoked['release_status']=='EXACT_SCOPE_OR_INDEPENDENT_CASH_ROLES_REQUIRED' and revoked['home_cod_enabled'] is False
++        print('PASS exact 2f10619 HOME COD review current eligible 456001 but nonauthorizing; mismatched PIN 456002, wrong build, revoked collector deny')
+         with db.transaction(force_rollback=True):
+             run("INSERT INTO marketplace.city_commercial_cash_channel_revocations(review_id,reason_sha256) VALUES(%s,%s)",cod,'d'*64)
+             assert one(codassess,cod,build)['release_status']=='MISSING_CURRENT_REVIEW'

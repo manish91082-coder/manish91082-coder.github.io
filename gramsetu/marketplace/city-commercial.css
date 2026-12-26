@@ -1,0 +1,284 @@
+/* Same GramSetu typography, colours and tokens; commercial UI makes actual work clear. */
+#app-root .gs-card{min-width:0;padding:clamp(14px,2vw,22px);margin:8px 0;border:1px solid #d7e2e8;border-radius:12px;background:#fff;}
+#app-root .gs-card form{display:grid;gap:14px;max-width:640px;}
+#app-root .gs-card label{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:100%;}
+#app-root .gs-card label input:not([type=checkbox]),#app-root .gs-card select{max-width:100%;width:100%;min-height:44px;padding:8px;border:1px solid #8cabb5;border-radius:8px;background:white;color:#183846;}
+#app-root .gs-card input[type=checkbox]{width:20px;height:20px;flex:0 0 20px;}
+#app-root .gs-action{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:100%;white-space:normal;padding:9px 14px;margin:4px;border:1px solid #23634c;border-radius:9px;background:#f3faf6;color:#184936;font-weight:700;cursor:pointer;text-decoration:none;overflow-wrap:anywhere;}
+#app-root [data-commercial-proof]{display:block;overflow-wrap:anywhere;font-family:monospace;max-width:100%;padding:8px;background:#fff6da;border:1px solid #8f6b00;}
+#app-root .gs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;}
+#app-root :focus-visible{outline:3px solid #174c88;outline-offset:3px}
+#app-root [hidden]{display:none!important}
+#app-root h1{font-size:clamp(1.5rem,2.5vw,2.4rem)}
+#app-root .page-shell{max-width:1360px;margin:auto;padding:16px}
+#app-root .main-nav{display:flex;flex-wrap:wrap;gap:4px;padding:4px 12px}
+#app-root .header-main{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:600px){#app-root .page-shell{padding:12px 10px 84px}#app-root .main-nav{overflow:auto;white-space:nowrap;flex-wrap:nowrap}#app-root .header-main{padding:10px}#app-root .gs-card{padding:12px}#app-root .mobile-bottom-nav{display:flex;justify-content:space-evenly;position:fixed;bottom:0;left:0;right:0;background:white;z-index:20;padding:5px 0 env(safe-area-inset-bottom)}#app-root .mobile-bottom-nav .gs-action{font-size:12px;padding:5px;margin:1px}}
+
+.gs-commercial-product-image{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:.5rem;background:#f7f7f4}
+
+/* Commercial shell only. The original storefront does not load this file. */
+#app-root{
+  --gs-ink:#183846;
+  --gs-navy:#173f6b;
+  --gs-green:#184936;
+  --gs-control:#537480;
+  --gs-line:#d7e2e8;
+  color:var(--gs-ink);
+  line-height:1.52;
+}
+#app-root .site-header{
+  position:relative;
+  background:#fffdf7;
+  border-bottom:1px solid var(--gs-line);
+}
+#app-root .site-header > .gs-form-note{
+  margin:0;
+  padding:5px clamp(12px,3vw,28px);
+  background:#f1f6fa;
+  color:var(--gs-navy);
+  font-size:.875rem;
+}
+#app-root .site-header .header-main{
+  display:flex!important;min-height:0!important;flex-wrap:wrap;
+}
+#app-root .site-header .brand{
+  min-width:0;max-width:100%;min-height:44px;
+  color:var(--gs-navy);white-space:normal;overflow-wrap:anywhere;font-weight:800;
+}
+#app-root .site-header .tool-button{
+  width:auto!important;height:auto!important;min-height:44px;
+  max-width:100%;white-space:normal;line-height:1.4;
+}
+#app-root .main-nav,
+#app-root .desktop-task-shortcuts{
+  max-width:1440px;margin-inline:auto;flex-wrap:wrap;gap:6px;
+}
+#app-root .main-nav{overflow:visible;white-space:normal}
+#app-root .site-header .main-nav a{
+  display:inline-flex;align-items:center;min-height:44px;
+  white-space:normal;color:var(--gs-navy);
+}
+#app-root .desktop-task-shortcuts .gs-action{margin:0}
+#app-root .desktop-task-shortcuts{padding-inline:12px}
+#app-root .page-header{overflow-wrap:anywhere}
+#app-root .page-header p{font-size:.9375rem}
+#app-root .page-header .gs-grid .primary-button{
+  max-width:100%;min-height:44px;white-space:normal;
+  text-align:center;line-height:1.4;
+}
+#app-root .gs-card,
+#app-root .gs-card > *,
+#app-root .gs-card form > *{
+  min-width:0;max-width:100%;
+}
+#app-root .gs-card{overflow-wrap:anywhere}
+#app-root .gs-card form{grid-template-columns:minmax(0,1fr)}
+#app-root .gs-card :is(fieldset,pre){
+  min-width:0;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;
+}
+#app-root .gs-card :is(input:not([type=checkbox],[type=radio],[type=hidden]),select,textarea){
+  width:100%;min-width:0;max-width:100%;min-height:44px;
+  font:inherit;padding:8px;border:1px solid var(--gs-control);border-radius:8px;
+  background:#fff;color:var(--gs-ink);
+}
+#app-root .gs-card textarea{resize:vertical}
+#app-root .gs-card input[type=file]{padding:5px 6px}
+#app-root .gs-card input[type=radio]{width:20px;height:20px;flex:0 0 20px}
+#app-root .gs-card .gs-action:disabled{
+  color:#425d6c;background:#f3f5f7;border-color:#617886;cursor:default
+}
+#app-root .gs-card .gs-action:not(:disabled):hover,
+#app-root .site-header .main-nav a:hover{background:#e9f3ed;color:var(--gs-green)}
+#app-root :focus-visible{outline:3px solid var(--gs-navy);outline-offset:2px}
+#app-root [data-commercial-offers]{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,208px),1fr));
+  gap:10px;margin-top:12px;
+}
+#app-root [data-commercial-offers] > :not([data-offer]){grid-column:1/-1}
+#app-root [data-commercial-offers] > [data-offer]{
+  display:flex;flex-direction:column;gap:6px;margin:0;
+  padding:clamp(9px,1.15vw,14px);border-top:2px solid #c76c22;
+  background:#fffefa;
+}
+#app-root [data-commercial-offers] > [data-offer] :is(p,h3){margin:0}
+#app-root [data-commercial-offers] > [data-offer] h3{color:var(--gs-navy);font-size:1.0625rem}
+#app-root [data-commercial-offers] > [data-offer] p{font-size:.875rem;line-height:1.5}
+#app-root [data-commercial-offers] > [data-offer] .gs-action{
+  align-self:stretch;margin:auto 0 0;min-height:44px;
+}
+#app-root [data-commercial-offers] > [data-offer] img{flex:none}
+@media(max-width:760px){
+  #app-root .desktop-task-shortcuts{display:none}
+  #app-root .site-header .header-main{gap:6px!important}
+  #app-root .main-nav{padding-inline:10px}
+  #app-root .page-shell{padding-inline:10px!important}
+  #app-root .page-header > .gs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #app-root .page-header > .gs-grid .primary-button{margin:0;padding-inline:7px}
+  html:has(#app-root .mobile-bottom-nav){scroll-padding-block-end:calc(76px + env(safe-area-inset-bottom))}
+  #app-root :is(a,button,input,textarea,select,[tabindex]){
+    scroll-margin-block:10px calc(94px + env(safe-area-inset-bottom));
+  }
+  #app-root{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  #app-root .mobile-bottom-nav{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:4px;height:auto;min-height:54px;
+    padding:5px 5px calc(5px + env(safe-area-inset-bottom));
+    z-index:100;background:#fff;backdrop-filter:none;
+  }
+  #app-root .mobile-bottom-nav .gs-action{margin:0;padding:4px;min-height:44px;font-size:.8125rem;line-height:1.3}
+}
+@media(min-width:378px) and (max-width:540px){
+  #app-root [data-commercial-offers]{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-height:350px){
+  #app-root .mobile-bottom-nav{position:static}
+  #app-root{padding-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){
+  #app-root *,#app-root *::before,#app-root *::after{
+    animation:none!important;transition:none!important;scroll-behavior:auto!important;
+  }
+}
+
+/* Opt-in accessible view: same markup, routes and record visibility. */
+#app-root [data-commercial-easy-toggle]{min-height:44px;margin:0}
+#app-root [data-commercial-easy-toggle][aria-pressed=true]{
+  color:#fff;background:#184936;border-color:#184936;
+}
+#app-root .gs-easy-guide{max-width:1360px;margin:10px auto;padding:12px 16px;
+  border-block-start:3px solid #c76c22;background:#fffdf7;color:#183846}
+#app-root .gs-easy-guide summary{min-height:44px;padding-block:10px;cursor:pointer;font-weight:700}
+#app-root .gs-easy-guide h2{font-size:1.3rem;margin:0 0 8px}
+#app-root .gs-easy-guide p{font-size:1rem;margin:6px 0;line-height:1.6}
+#app-root.gs-easy-mode .gs-card :is(h3,h4){font-size:1.22rem}
+#app-root.gs-easy-mode .gs-card :is(p,label){font-size:1rem;color:#183846}
+#app-root.gs-easy-mode .gs-card .gs-action{font-size:1rem;min-height:48px}
+#app-root.gs-easy-mode .page-header > .gs-grid a,
+#app-root.gs-easy-mode :is(.mobile-bottom-nav,.desktop-task-shortcuts) a{
+  font-size:1rem;line-height:1.4;min-height:58px;white-space:normal;
+}
+#app-root.gs-easy-mode .page-header > .gs-grid a::before,
+#app-root.gs-easy-mode :is(.mobile-bottom-nav,.desktop-task-shortcuts) a::before{
+ content:"";display:block;flex:none;width:24px;height:24px;
+ background:currentColor;mask-size:contain;mask-repeat:no-repeat;
+ mask-position:center;
+}
+#app-root.gs-easy-mode a[href="#/"]::before,
+#app-root.gs-easy-mode a[href="#/gaon-saathi"]::before{
+ mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 11 12 2 22 11 20 11 20 22 14 22 14 15 10 15 10 22 4 22 4 11Z'/%3E%3C/svg%3E");
+}
+#app-root.gs-easy-mode a[href="#/commercial-city"]::before,
+#app-root.gs-easy-mode a[href="#/workspace/customer/cart"]::before{
+ mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M7 7V6a5 5 0 1 1 10 0v1h4l1 15H2L3 7zm2 0h6V6a3 3 0 1 0-6 0z'/%3E%3C/svg%3E");
+}
+#app-root.gs-easy-mode a[href="#/workspace/customer/orders"]::before,
+#app-root.gs-easy-mode a[href="#/join"]::before{
+ mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M4 2h16v20H4zm3 5v2h10V7zm0 5v2h10v-2zm0 5v2h7v-2z'/%3E%3C/svg%3E");
+}
+#app-root.gs-easy-mode a[href="#/help"]::before{
+ mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a11 11 0 1 1 0 22 11 11 0 1 1 0-22m-4 7 2 .6a2 2 0 1 1 3.8 1c-.6.8-3.1 1.6-3.1 4.4h2.4c0-1.5 1.9-2.1 2.8-3.4A4.5 4.5 0 0 0 8 8m2.7 8v2.5h2.5V16z'/%3E%3C/svg%3E");
+}
+@media(max-width:760px){
+ #app-root.gs-easy-mode{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+ #app-root.gs-easy-mode .mobile-bottom-nav .gs-action{font-size:.875rem;min-height:68px}
+ #app-root.gs-easy-mode [data-commercial-offers]{grid-template-columns:1fr}
+ #app-root.gs-easy-mode :is(a,button,input,textarea,select,[tabindex]){
+   scroll-margin-block-end:calc(112px + env(safe-area-inset-bottom));
+ }
+ html:has(#app-root.gs-easy-mode){scroll-padding-block-end:calc(104px + env(safe-area-inset-bottom))}
+}
+
+/* Compact commercial home: only this independently mounted route. No visual
+   availability promise, new content source, workflow or public-shell change. */
+#app-root #app-main > .page-header:has(> .gs-grid[aria-label="चार मुख्य रास्ते"]){
+  display:grid;grid-template-columns:minmax(0,1fr);align-items:start;
+  justify-content:normal;gap:6px;
+  margin:0 0 12px!important;padding:clamp(12px,1.6vw,22px);
+  border:1px solid #d7e2e8;border-inline-start:4px solid #c76c22;
+  border-radius:12px;background:#fffefa;
+}
+#app-root #app-main > .page-header:has(> .gs-grid[aria-label="चार मुख्य रास्ते"]) h1{
+  margin:0!important;color:#173f6b;line-height:1.22;
+}
+#app-root #app-main > .page-header:has(> .gs-grid[aria-label="चार मुख्य रास्ते"]) > p{
+  margin:0;max-width:none;color:#183846;
+}
+#app-root #app-main > .page-header > .gs-grid[aria-label="चार मुख्य रास्ते"]{
+  width:100%;min-width:0;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;margin-top:8px;align-items:stretch;
+}
+#app-root #app-main > .page-header > .gs-grid[aria-label="चार मुख्य रास्ते"] > .primary-button{
+  min-height:48px;width:100%;margin:0;padding:8px 10px;box-shadow:none;
+  justify-content:center;font-size:1rem;line-height:1.4;
+}
+#app-root #app-main > .page-header > .gs-grid[aria-label="चार मुख्य रास्ते"] > .primary-button:not(:first-child){
+  color:#184936;background:#f3faf6;border:1px solid #23634c;
+}
+#app-root #app-main > .page-header > .gs-grid[aria-label="चार मुख्य रास्ते"] > .primary-button:not(:first-child):hover{
+  color:#184936;background:#e9f3ed;
+}
+/* Remove redundant outer card only on the commercial home; retain the single
+   semantic buyer panel, server notice, status, offers and PIN form. */
+#app-root #app-main > .page-header:has(> .gs-grid[aria-label="चार मुख्य रास्ते"]) + .panel{
+  margin:0;padding:0;border:0;background:transparent;box-shadow:none;
+}
+#app-root #app-main > .page-header:has(> .gs-grid[aria-label="चार मुख्य रास्ते"]) + .panel > [data-city-commercial-buyer]{
+  margin:0;padding:clamp(12px,1.6vw,22px);border:1px solid #d7e2e8;
+  border-radius:12px;background:#fff;box-shadow:none;
+}
+#app-root [data-city-commercial-buyer] > h2{margin:0 0 8px;color:#183846;font-size:clamp(1.15rem,1.6vw,1.5rem)}
+#app-root [data-city-commercial-buyer] > [role="status"]{margin:0 0 8px}
+#app-root [data-city-commercial-buyer] > [role="status"]:empty{margin:0}
+#app-root [data-city-commercial-buyer] form:has(input[name="pin"]){
+  max-width:none;display:grid;gap:10px;align-items:end;
+  grid-template-columns:minmax(0,1fr) minmax(156px,.32fr);
+}
+#app-root [data-city-commercial-buyer] form:has(input[name="pin"]) label{font-weight:700;color:#183846;min-width:0}
+#app-root [data-city-commercial-buyer] input[name="pin"]{min-height:48px;font-size:1rem}
+#app-root [data-city-commercial-buyer] form:has(input[name="pin"]) button[type="submit"]{
+  margin:0;min-height:48px;color:#fff;background:#184936;border-color:#184936;font-size:1rem;
+}
+#app-root [data-city-commercial-buyer] form:has(input[name="pin"]) button[type="submit"]:hover{background:#105437;color:#fff}
+/* Compact header: same actions and labels, no horizontal hiding. */
+#app-root .site-header .header-main{justify-content:flex-start;gap:8px!important}
+#app-root .site-header .brand{font-size:1.05rem;margin-inline-end:auto}
+#app-root .site-header .main-nav{gap:6px;padding-block:5px}
+#app-root .site-header .main-nav a:nth-child(-n+3){
+  border:1px solid #d7e2e8;background:#fff;border-radius:8px;
+  text-align:center;justify-content:center;line-height:1.4;
+}
+#app-root .site-header .main-nav a:nth-child(1){border-block-start:2px solid #23634c}
+#app-root .site-header .main-nav a:nth-child(2){border-block-start:2px solid #c76c22}
+#app-root .site-header .main-nav a:nth-child(3){border-block-start:2px solid #173f6b}
+@media(min-width:1080px){
+  #app-root .site-header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;padding-inline:clamp(12px,2vw,28px)}
+  #app-root .site-header > .gs-form-note{grid-column:1/-1;margin-inline:calc(-1 * clamp(12px,2vw,28px))}
+  #app-root .site-header > .header-main{width:100%;max-width:none;margin:0;padding:5px 0!important;min-width:0}
+  #app-root .site-header > .desktop-task-shortcuts{margin:0;padding:5px 0;justify-content:flex-end}
+  #app-root .site-header > .main-nav{grid-column:1/-1;margin:0;padding:4px 0 8px}
+  #app-root .site-header > .main-nav > a:nth-child(-n+3){min-width:154px}
+}
+@media(max-width:760px){
+  #app-root .site-header .header-main{gap:6px!important;padding:5px 10px!important}
+  #app-root .site-header .brand{flex:1 1 100%;min-height:30px;font-size:.985rem}
+  #app-root .site-header .main-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:3px 10px 6px}
+  #app-root .site-header .main-nav a:nth-child(-n+3){grid-column:span 2;min-height:44px;padding:5px 3px!important;font-size:.75rem!important}
+  #app-root .site-header .main-nav a:nth-child(n+4){grid-column:span 3;min-height:44px;justify-content:center}
+  #app-root #app-main > .page-header:has(> .gs-grid[aria-label="चार मुख्य रास्ते"]){padding:11px;gap:4px}
+  #app-root #app-main > .page-header > .gs-grid[aria-label="चार मुख्य रास्ते"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  #app-root #app-main > .page-header > .gs-grid[aria-label="चार मुख्य रास्ते"] > .primary-button{font-size:.875rem;padding:7px 4px}
+  #app-root [data-city-commercial-buyer] form:has(input[name="pin"]){grid-template-columns:minmax(0,1fr)}
+}
+#app-root.gs-easy-mode #app-main > .page-header > .gs-grid[aria-label="चार मुख्य रास्ते"] > .primary-button{min-height:58px;font-size:1rem}
+@media(max-width:360px){
+  #app-root #app-main > .page-header:has(> .gs-grid[aria-label="चार मुख्य रास्ते"]){padding-block:8px;gap:3px}
+  #app-root [data-city-commercial-buyer] form:has(input[name="pin"]){gap:8px}
+}
+@media(min-width:1080px){
+  #app-root #app-main > .page-header:has(> .gs-grid[aria-label="चार मुख्य रास्ते"]) + .panel [data-commercial-offers]{
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));
+  }
+}
+
+#app-root .site-header .main-nav a[aria-current='page']{background:#e9f3ed;color:#184936;border-color:#23634c;text-decoration:underline;text-underline-offset:3px}

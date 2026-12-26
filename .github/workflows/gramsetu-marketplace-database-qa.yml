@@ -1,0 +1,279 @@
+name: GramSetu Marketplace Database QA
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "gramsetu/marketplace/db/**"
+      - "gramsetu/marketplace/REQUIREMENTS-EVIDENCE.md"
+      - "gramsetu/marketplace/*.html"
+      - "gramsetu/marketplace/backend.js"
+      - "gramsetu/marketplace/experience.js"
+      - "gramsetu/marketplace/registrations.js"
+      - "gramsetu/marketplace/mp-administrative-master-v1.json"
+      - "gramsetu/marketplace/e2e/package.json"
+      - "gramsetu/marketplace/e2e/registration-restore.cjs"
+      - "gramsetu/marketplace/e2e/city-pos-restore.cjs"
+      - "gramsetu/marketplace/city-pos-fixture.js"
+      - "gramsetu/marketplace/e2e/pickup-operations-restore.cjs"
+      - "gramsetu/marketplace/e2e/pickup-finance-restore.cjs"
+      - "gramsetu/marketplace/franchise-orders-fixture.js"
+      - "gramsetu/marketplace/gaon-lifecycle-fixture.js"
+      - "gramsetu/marketplace/pickup-window-review.js"
+      - "gramsetu/marketplace/pickup-finance-fixture.js"
+      - "gramsetu/marketplace/pickup-operations-fixture.js"
+      - "gramsetu/marketplace/fixture-api.js"
+      - "scripts/test_gramsetu_stock_reservations.py"
+      - "scripts/test_gramsetu_city_pos_browser.py"
+      - "gramsetu/marketplace/e2e/franchise-p0-restore.cjs"
+      - "gramsetu/marketplace/p0-role-intake.js"
+      - "gramsetu/marketplace/p0-intake-queue.js"
+      - "scripts/gramsetu_city_p0_site_test.py"
+      - "scripts/prepare-detached-city-operational.mjs"
+      - "gramsetu/marketplace/e2e/city-operational-hosted-preflight.test.cjs"
+      - "gramsetu/marketplace/e2e/city-operational-hosted-acceptance.cjs"
+      - "gramsetu/marketplace/experience.css"
+      - "gramsetu/marketplace/city-mvp-transport.js"
+      - "scripts/check-gramsetu-city-tester-package.mjs"
+      - "scripts/package-gramsetu-city-tester.mjs"
+      - "gramsetu/marketplace/e2e/city-p0-inbound-restore.cjs"
+      - "gramsetu/marketplace/city-inbound-fixture.js"
+      - "scripts/gramsetu_city_p0_inbound_http_test.py"
+      - "scripts/gramsetu_city_p0_canonical_order_test.py"
+      - "scripts/gramsetu_city_p0_franchise_admission_test.py"
+      - "scripts/gramsetu_city_p0_distributor_admission_test.py"
+      - "scripts/gramsetu_city_commercial_*.py"
+      - "scripts/gramsetu_city_franchise_retail_scope_test.py"
+      - "gramsetu/marketplace/city-commercial-*"
+      - "gramsetu/marketplace/e2e/city-commercial-*"
+      - "scripts/package_gramsetu_city_commercial.py"
+      - "scripts/test_gramsetu_city_commercial_package.py"
+      - "scripts/gramsetu_city_inventory_custody_gateway_test.py"
+      - "scripts/gramsetu-commercial-payment/**"
+      - "scripts/gramsetu-commercial-evidence/**"
+      - "scripts/gramsetu-commercial-media/**"
+      - "scripts/bind_gramsetu_protected_commercial.py"
+      - "scripts/bind_gramsetu_reviewed_payment_candidate.py"
+      - "scripts/test_gramsetu_protected_commercial_bind.py"
+      - "scripts/check_gramsetu_city_commercial_readiness.py"
+      - "scripts/test_gramsetu_city_commercial_readiness.py"
+      - "scripts/gramsetu_city_pos_reconciliation_work_test.py"
+      - "gramsetu/marketplace/city-pos-review.js"
+      - "gramsetu/marketplace/e2e/city-pos-review-restore.cjs"
+      - "scripts/gramsetu_city_p0_payment_statement_test.py"
+      - "gramsetu/marketplace/city-payment-statement.js"
+      - "gramsetu/marketplace/e2e/city-payment-statement-restore.cjs"
+      - "gramsetu/marketplace/e2e/city-p0-variant-evidence-restore.cjs"
+      - "gramsetu/marketplace/city-variant-evidence-fixture.js"
+      - "scripts/gramsetu_city_p0_inbound_stock_test.py"
+      - "scripts/gramsetu_city_p0_variant_evidence_test.py"
+      - "gramsetu/marketplace/e2e/city-p0-variant-restore.cjs"
+      - "gramsetu/marketplace/city-variant-fixture.js"
+      - "scripts/gramsetu_city_p0_draft_site_http_test.py"
+      - "gramsetu/marketplace/e2e/city-p0-draft-site-restore.cjs"
+      - "gramsetu/marketplace/listing-queue-fixture.js"
+      - "scripts/gramsetu_p0_schema.py"
+      - "scripts/check_gramsetu_requirements.py"
+      - "scripts/check_gramsetu_release_packet.py"
+      - "scripts/test_gramsetu_release_packet.py"
+      - "scripts/test_gramsetu_phase2_contracts.py"
+      - "scripts/gramsetu_registration_fixture.py"
+      - "scripts/verify_gramsetu_database_restore.py"
+      - "scripts/render_gramsetu_recovery_summary.py"
+      - "scripts/test_gramsetu_marketplace_http.py"
+      - ".github/workflows/gramsetu-marketplace-database-qa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gramsetu-marketplace-database-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  database-qa:
+    name: Disposable PostgreSQL regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout exact source commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Verify requirements and milestone coverage
+        run: python3 scripts/check_gramsetu_requirements.py
+
+      - name: Rehearse independent release approval checks
+        run: python3 scripts/test_gramsetu_release_packet.py
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned PostgreSQL client
+        run: python -m pip install --disable-pip-version-check "psycopg[binary]==3.2.13"
+
+      - name: Set up Node for the isolated browser check
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install pinned Playwright and Chromium
+        working-directory: gramsetu/marketplace/e2e
+        run: |
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Run synthetic tests and rehearse recovery
+        env:
+          POSTGREST_IMAGE: postgrest/postgrest:v14.5@sha256:b574528fe109c8343c1247155734d03df8c34b462f342dca0ccc20244fc36ef9
+          POSTGRES_IMAGE: postgres:17.12-bookworm@sha256:d37cf83f425854e3332fe14def56d7f1562ee512fe7b7888b9754e3b62d32a85
+        shell: bash
+        run: |
+          evidence_path="$RUNNER_TEMP/gramsetu-pickup-recovery/recovery.json"
+          scratch=$(mktemp -d /tmp/gramsetu-db-qa.XXXXXX)
+          source_socket="$scratch/source"
+          target_socket="$scratch/target"
+          source_container="gramsetu-db-qa-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          target_container="${source_container}-restore"
+          api_container="${source_container}-postgrest"
+          database="gramsetu_stock_test_$(python -c 'from uuid import uuid4; print(uuid4().hex[:12])')"
+          site_pid=
+          cleanup() {
+            code=$?
+            if [[ -n "$site_pid" ]]; then
+              kill "$site_pid" 2>/dev/null || true
+            fi
+            if (( code != 0 )); then
+              docker logs "$source_container" 2>/dev/null || true
+              docker logs "$target_container" 2>/dev/null || true
+              docker logs "$api_container" 2>/dev/null || true
+            fi
+            docker rm --force --volumes "$api_container" "$source_container" "$target_container" >/dev/null 2>&1 || true
+            rm -rf "$scratch"
+          }
+          trap cleanup EXIT
+
+          start_database() {
+            local container="$1" socket_dir="$2"
+            mkdir -m 1777 "$socket_dir"
+            docker run --detach --name "$container" --network none \
+              --mount "type=bind,source=$socket_dir,target=/socket" \
+              --env POSTGRES_USER=gramsetu_test --env POSTGRES_HOST_AUTH_METHOD=trust \
+              "$POSTGRES_IMAGE" -c listen_addresses='' -c unix_socket_directories=/var/run/postgresql,/socket
+            for attempt in $(seq 1 30); do
+              if docker exec "$container" sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -q -h /socket -U gramsetu_test'; then
+                [[ "$(docker exec "$container" psql -h /socket -U gramsetu_test -d postgres -Atc 'SHOW listen_addresses')" == "" ]]
+                return
+              fi
+              sleep 1
+            done
+            echo "Disposable PostgreSQL did not become ready."
+            return 1
+          }
+
+          start_database "$source_container" "$source_socket"
+          git rev-parse HEAD
+          node scripts/check-gramsetu-city-tester-package.mjs
+          node --test scripts/gramsetu-commercial-payment/*.test.mjs scripts/gramsetu-commercial-evidence/*.test.mjs scripts/gramsetu-commercial-media/*.test.mjs
+          node gramsetu/marketplace/e2e/city-commercial-cancellation-restore.cjs
+          node gramsetu/marketplace/e2e/city-commercial-account-restore.cjs
+          python -m unittest discover -s scripts -p test_gramsetu_protected_commercial_bind.py
+          node gramsetu/marketplace/e2e/city-commercial-buyer-restore.cjs
+          node gramsetu/marketplace/e2e/city-commercial-app-restore.cjs
+          node gramsetu/marketplace/e2e/city-commercial-finance-restore.cjs
+          node gramsetu/marketplace/e2e/city-commercial-bag-app-restore.cjs
+          node --test gramsetu/marketplace/city-commercial-finance.test.mjs gramsetu/marketplace/city-commercial-home-returns.test.mjs gramsetu/marketplace/city-commercial-ops-health.test.mjs gramsetu/marketplace/city-commercial-customer-receipts.test.mjs gramsetu/marketplace/city-commercial-fiscal-qa.test.mjs gramsetu/marketplace/city-commercial-external-fiscal.test.mjs
+          node gramsetu/marketplace/e2e/city-commercial-home-support-app-restore.cjs
+          node gramsetu/marketplace/e2e/city-commercial-disclosure-app-restore.cjs
+          node gramsetu/marketplace/e2e/city-commercial-layout-restore.cjs
+          node gramsetu/marketplace/e2e/city-commercial-home-visual.spec.cjs
+          node --test gramsetu/marketplace/city-commercial-artifact-fetch.test.mjs
+          node gramsetu/marketplace/e2e/city-commercial-collection-restore.cjs
+          node gramsetu/marketplace/e2e/city-commercial-server-transport-restore.cjs
+          node gramsetu/marketplace/e2e/city-commercial-easy-mode-restore.cjs
+          python -m unittest discover -s scripts -p test_gramsetu_city_commercial_package.py
+          python -m unittest discover -s scripts -p test_gramsetu_city_commercial_readiness.py
+          node --test gramsetu/marketplace/e2e/city-operational-hosted-preflight.test.cjs
+          docker image inspect --format '{{index .RepoDigests 0}}' "$POSTGRES_IMAGE"
+          docker exec "$source_container" psql -h /socket -U gramsetu_test -d postgres -Atc 'SHOW server_version'
+          python scripts/test_gramsetu_city_commercial_actual_browser_plan.py
+          GRAMSETU_RUN_ACTUAL_COMPONENT_BROWSER=1 python scripts/test_gramsetu_stock_reservations.py --socket-dir "$source_socket" --port 5432 \
+            --p0-schema-replay
+          python scripts/test_gramsetu_stock_reservations.py --socket-dir "$source_socket" --port 5432 --database-name "$database"
+          python scripts/test_gramsetu_city_pos_browser.py --socket-dir "$source_socket" --port 5432 --database-name "$database"
+
+          phase2_database="gramsetu_phase2_test_$(python -c 'from uuid import uuid4; print(uuid4().hex[:12])')"
+          docker exec "$source_container" createdb -h /socket -U gramsetu_test "$phase2_database"
+          python scripts/test_gramsetu_phase2_contracts.py --socket-dir "$source_socket" --database-name "$phase2_database"
+
+          monotonic_ms() {
+            python -c 'from time import monotonic_ns; print(monotonic_ns() // 1_000_000)'
+          }
+          dump_started=$(monotonic_ms)
+          docker exec "$source_container" pg_dump -h /socket -U gramsetu_test -Fc -d "$database" > "$scratch/recovery.dump"
+          dump_finished=$(monotonic_ms)
+          start_database "$target_container" "$target_socket"
+          docker exec "$target_container" psql -h /socket -U gramsetu_test -d postgres -v ON_ERROR_STOP=1 \
+            -c 'CREATE ROLE anonymous NOLOGIN; CREATE ROLE authenticated NOLOGIN;'
+          docker exec "$target_container" createdb -h /socket -U gramsetu_test "$database"
+          restore_started=$(monotonic_ms)
+          docker exec -i "$target_container" pg_restore -h /socket -U gramsetu_test --single-transaction --exit-on-error \
+            -d "$database" < "$scratch/recovery.dump"
+          restore_finished=$(monotonic_ms)
+          python scripts/verify_gramsetu_database_restore.py --source-socket "$source_socket" \
+            --target-socket "$target_socket" --database-name "$database" \
+            --commit-sha "$(git rev-parse HEAD)" --backup-ms "$((dump_finished - dump_started))" \
+            --restore-ms "$((restore_finished - restore_started))" --evidence-path "$evidence_path"
+          verified=$(monotonic_ms)
+          printf 'Backup: %d ms; restore: %d ms; fresh target to verified recovery: %d ms\n' \
+            "$((dump_finished - dump_started))" "$((restore_finished - restore_started))" "$((verified - dump_finished))"
+
+          docker exec "$target_container" psql -h /socket -U gramsetu_test -d "$database" -v ON_ERROR_STOP=1 \
+            -c 'CREATE ROLE gramsetu_http LOGIN NOINHERIT; GRANT anonymous, authenticated TO gramsetu_http;'
+          PGRST_JWT_SECRET="$(python -c 'from secrets import token_hex; print(token_hex(32))')"
+          export PGRST_JWT_SECRET
+          docker run --detach --name "$api_container" --publish 127.0.0.1::3000 \
+            --mount "type=bind,source=$target_socket,target=/socket,readonly" \
+            --env "PGRST_DB_URI=postgresql://gramsetu_http@/$database?host=/socket" \
+            --env PGRST_DB_SCHEMAS=marketplace --env PGRST_DB_ANON_ROLE=anonymous \
+            --env PGRST_OPENAPI_MODE=disabled --env PGRST_JWT_SECRET "${POSTGREST_IMAGE:?Set the pinned PostgREST image}"
+          http_port=$(docker port "$api_container" 3000/tcp | awk -F: 'NR == 1 {print $NF}')
+          for attempt in $(seq 1 30); do
+            status=$(curl -s --max-time 2 -o /dev/null -w '%{http_code}' -H 'Content-Profile: marketplace' \
+              -H 'Content-Type: application/json' --data '{}' \
+              "http://127.0.0.1:$http_port/rpc/list_assigned_reconciliation_sites" || true)
+            if [[ "$status" == 401 ]]; then break; fi
+            sleep 1
+          done
+          python -m http.server 4173 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE" > "$scratch/marketplace-http.log" 2>&1 &
+          site_pid=$!
+          frontend="http://127.0.0.1:4173/gramsetu/marketplace/"
+          curl --fail --silent --show-error --retry 10 --retry-connrefused --output /dev/null "$frontend"
+          load_evidence="${evidence_path%/*}/read-load.json"
+          python scripts/test_gramsetu_marketplace_http.py --socket-dir "$target_socket" \
+            --database-name "$database" --http-port "$http_port" --browser-frontend "$frontend" \
+            --commit-sha "$(git rev-parse HEAD)" --read-load-evidence "$load_evidence"
+          test -s "$evidence_path"
+          test -s "$load_evidence"
+
+      - name: Summarize disposable recovery and load evidence
+        run: |
+          evidence_dir="$RUNNER_TEMP/gramsetu-pickup-recovery"
+          python scripts/render_gramsetu_recovery_summary.py \
+            --recovery "$evidence_dir/recovery.json" --read-load "$evidence_dir/read-load.json" \
+            --commit "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload disposable pickup recovery evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: gramsetu-pickup-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/gramsetu-pickup-recovery/recovery.json
+            ${{ runner.temp }}/gramsetu-pickup-recovery/read-load.json
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,75 @@
+{
+  "all_14_local_dependency_versions_verified": true,
+  "all_8_package_source_members_verified": 101,
+  "archive_sha256": "2d3cd97857b1801c07da20b18dd0fb94b358205a70d4187389f69845d7d297ff",
+  "broker_checks": 10,
+  "closed_assets": 155,
+  "closed_manifest_sha256": "056e375078d58171b9c72ec3f9f5df6b53b6358ba2da18a3b185cd95ef12cb85",
+  "composition_external_attempts": 0,
+  "deployable": false,
+  "eight_package_sha": "02b74cb536aafdfab947433ee9bcad01099ac98b",
+  "entry_checks": 12,
+  "independent_admission_verified": false,
+  "null_flags": 43,
+  "original_node_tests": {
+    "composition": {
+      "fail": 0,
+      "pass": 1
+    },
+    "dispatcher": {
+      "fail": 0,
+      "pass": 13
+    },
+    "enrollment": {
+      "fail": 0,
+      "pass": 2
+    },
+    "paymentpg": {
+      "fail": 0,
+      "pass": 2
+    },
+    "provider": {
+      "fail": 0,
+      "pass": 4
+    },
+    "providerpg": {
+      "fail": 1,
+      "pass": 1
+    }
+  },
+  "package_source_snapshot_not_application": true,
+  "private_structural_files": 339,
+  "production_ready": false,
+  "providerpg_original_failure_explained": "Pre-COMMIT local SCRAM deadline (40ms synthetic expiry set before transaction) produced fail-closed GS_PAYMENT_PG_CLOSED. This is not a successful ambiguous COMMIT test. Original source bytes and failure retained.",
+  "runtime_inventory_files": 181,
+  "runtime_syntax_checks": 53,
+  "sanitized_evidence_log_digests_only": {
+    "broker": "9e30f7d9c62bd328e17a855e3980b96ad0dbcc9c80063e4d83ac3be313fbc2aa",
+    "composition": "285c948b49cf3acf1b5feeb2e08d959aa9cefbd927df0162a6a9ffe60c5102c4",
+    "dispatcher": "95c5628e8dc7e0bc361e88b30d3808beb02d4f3555fe2451ad39b8916e73b0cc",
+    "enrollment": "27f243d03427bfb188566944b370c7a0dd6d942109dfdc4b6de132bbb8017dfe",
+    "entry": "35a19b68ac1695bad07111bb8c5d240dc01bfde4f45dcaabfff66cb2b223dc6e",
+    "paymentpg": "0fb4c1d5b55aef1fcc906bcd06d94468619d588ae2ba0f305dd5277e87f42699",
+    "provider": "258afdee9cae570681ca7ad1b729bee3fd6ab9d672a2a0704ffbb0ad727278bb",
+    "providerpg": "baaf5ebea99a96b567af014d51c11d674bf8d96c80b5d43a4f12935effc2596d",
+    "providerpg-boundary": "7ef35d8039f2bd96d043e35fc9565a53868d15a33046d6282202626c085d74f6",
+    "stage": "8c332bf8d17d247208dc60299696b8fa9127196a0177d15d6b74bad8e63eaff3"
+  },
+  "separate_test_only_derivative": {
+    "assert_exactly_one_commit_dispatched": true,
+    "assert_expired_next_zero_queries": true,
+    "assert_no_committed_outcome": true,
+    "package_members_changed": false,
+    "runtime_changed": false,
+    "source_sha256": "324cdd2f3620beebb8f39a57212c27f0d8d28b02c450f3ae0ad1949f91739833",
+    "tests_failed": 0,
+    "tests_passed": 2
+  },
+  "single_pg_client_module": true,
+  "source_sha": "c307c2a2e65046fffe655403bddcd4353c0adc5e",
+  "source_status": "IMMUTABLE_STAGED_REMOTE_OBJECT_BRANCH_PROMOTION_NOT_VERIFIED_BY_THIS_REVIEW",
+  "source_tree": "d5f0b8a91419140756df1c6a36f2dde70be4ba19",
+  "stage_adversarial_denials": 9,
+  "staging_ready": false,
+  "version": "GS_V61_EXACT_C307_LOCAL_ACCEPTANCE_V1"
+}

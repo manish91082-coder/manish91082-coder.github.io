@@ -55,6 +55,19 @@ img,svg{max-width:100%}
 .main-nav a:hover,.main-nav a.active{background:#EDF4EE;color:var(--green)}
 .main-nav a.nav-food:hover{background:#FBF0E9;color:var(--food)}
 .main-nav a.nav-craft:hover{background:#F3EFF8;color:var(--craft)}
+.desktop-task-shortcuts{display:flex;align-items:center;flex-shrink:0;gap:4px;padding-inline:8px}
+.desktop-task-shortcuts a{display:inline-flex;align-items:center;gap:4px;padding:6px 5px;font-size:12px;font-weight:700;white-space:nowrap}
+@media(min-width:761px){
+ .nav-row{display:flex;align-items:center;justify-content:center}
+ .nav-row .main-nav{min-width:0;margin:0;padding-inline:8px}
+}
+@media(min-width:1100px){
+ .hero .home-task-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .hero .home-task-actions a{padding-inline:6px;text-align:center}
+}
+.desktop-task-shortcuts a[aria-current="page"],.mobile-bottom-nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:3px}
+.home-task-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.home-task-actions a{min-height:48px}
 .mobile-bottom-nav{display:none}
 #app-main{min-height:65vh}
 .page-shell{max-width:1440px;margin:auto;padding:26px clamp(16px,4vw,58px) 74px}
@@ -75,6 +88,11 @@ img,svg{max-width:100%}
 .hero-lead{font-size:clamp(15px,1.4vw,18px);line-height:1.85;color:#52666B;max-width:640px;margin:0}
 .hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:25px}
 .hero-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;color:#52666B;font-size:12px;font-weight:750}
+.hero-meta .hero-easy-link{display:inline-flex;align-items:center;min-height:24px;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.hero-meta button.hero-easy-link{border:0;background:none;padding:0}
+.hero-meta .hero-easy-link-pilot{min-height:44px;padding:0 12px;border:1px solid var(--green);border-radius:8px;background:#EEF5ED}
+.home-screen-pilot{margin:8px 0 0;font-size:.875rem}
+.home-screen-pilot a{color:var(--green);text-decoration:underline}
 .hero-meta span{display:inline-flex;align-items:center;gap:7px}
 .hero-meta i{font-style:normal;width:22px;height:22px;border-radius:8px;background:#E8F1E8;color:var(--green);display:grid;place-items:center}
 .culture-stage{min-height:430px;position:relative;border-radius:30px;overflow:hidden;background:linear-gradient(140deg,#F4E6C8 0%,#F8F1E5 47%,#E0E9DD 100%);box-shadow:var(--shadow)}
@@ -140,6 +158,8 @@ img,svg{max-width:100%}
 .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:16px}
 .product-card{border:1px solid var(--line);background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:0 4px 14px rgba(23,63,107,.035);transition:.18s}
 .product-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.gs-p0-pack-chooser fieldset{display:grid;gap:8px;min-inline-size:0}
+.gs-p0-pack-chooser .gs-field{inline-size:100%;min-inline-size:0;max-inline-size:100%}
 .product-art{height:156px;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(140deg,#EFF4E8,#F7EBDC)}
 .product-art.food{background:linear-gradient(140deg,#FCECDD,#F6D6BA)}
 .product-art.craft{background:linear-gradient(140deg,#F0EAF7,#DED1E9)}
@@ -399,7 +419,8 @@ img,svg{max-width:100%}
  .dashboard-grid{grid-template-columns:repeat(2,1fr)}.action-cards{grid-template-columns:1fr 1fr}.territory-grid{grid-template-columns:1fr 1fr}.ai-tools-grid{grid-template-columns:1fr 1fr}
  .form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}.help-grid{grid-template-columns:1fr}
  .footer-inner{grid-template-columns:1fr 1fr}.footer-inner>.footer-brand{grid-column:1/-1}.footer-bottom{display:block;line-height:2}
- .mobile-bottom-nav{position:fixed;z-index:100;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-top:1px solid var(--line);height:65px;padding:5px 8px calc(5px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr)}
+ .desktop-task-shortcuts{display:none}
+ .mobile-bottom-nav{position:fixed;z-index:100;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-top:1px solid var(--line);height:65px;padding:5px 8px calc(5px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr)}
  .mobile-bottom-nav a,.mobile-bottom-nav button{border:0;background:transparent;color:#62716F;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;font-size:9px;font-weight:800}
  .mobile-bottom-nav .nav-ico{font-size:19px;line-height:1.1}.mobile-bottom-nav .active{color:var(--green)}
  .toast-region{right:10px;bottom:76px}.banner-close{position:absolute}

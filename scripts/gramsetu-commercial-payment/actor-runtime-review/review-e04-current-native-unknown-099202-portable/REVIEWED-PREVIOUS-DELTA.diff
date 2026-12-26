@@ -1,0 +1,25 @@
+diff --git a/gramsetu/marketplace/rich-city-shell.js b/gramsetu/marketplace/rich-city-shell.js
+index 5f2e379..4c06bd2 100644
+--- a/gramsetu/marketplace/rich-city-shell.js
++++ b/gramsetu/marketplace/rich-city-shell.js
+@@ -420,7 +420,19 @@ export async function createRichCityShell(){
+     for(const [path,label,allowed] of [['/workspace/producer/products','मेरे उत्पाद',catalogueAllowed],['/workspace/producer/verification','जाँच की स्थिति',dashboardAllowed]])if(allowed(path))nav.append(link(path,label));
+     if(!nav.childElementCount)return null;
+     const section=node('section',null,{class:'gs-card'});section.append(node('h2','आपूर्ति सहमति और उत्पाद जाँच का अगला काम'),node('p','अपने उत्पाद और पुष्टि की अलग सर्वर जाँच खोलें। इससे सहमति देने, सूची प्रकाशित करने, बिक्री या भुगतान की मंज़ूरी नहीं मिलती।'),nav);return section;
+-   }:undefined});return;}
++   }:undefined,staffCapability:destination=>{
++    if(!active()||current!==view||!actorValid(view.actor))return false;
++    if(['/workspace/seller/inventory','/workspace/franchise/operations'].includes(destination))return !!stockAllowed(destination);
++    if(destination==='/workspace/seller/products')return !!catalogueAllowed(destination);
++    if(destination==='/workspace/seller/orders')return !!sellerAllowed(destination);
++    if(['/workspace/seller/service-area','/workspace/franchise/territories','/workspace/partner/coverage'].includes(destination))return !!dashboardAllowed(destination);
++    if(['/workspace/seller/billing','/workspace/franchise/billing'].includes(destination))return !!statementAllowed(destination);
++    if(destination==='/workspace/franchise/pickup-proof')return !!careAllowed(destination);
++    if(destination==='/workspace/franchise/training')return !!(trainingReceiptAllowed(destination)||practiceAllowed(destination));
++    if(destination==='/workspace/delivery/overview')return !!deliveryAllowed(destination);
++    if(destination==='/workspace/delivery/documents')return !!membershipAllowed(destination);
++    return false;
++   }});return;}
+   if(catalogueAllowed(p)||sellerDraftAllowed(p)){const draft=sellerDraftAllowed(p),role=catalogueRoles.get(p);heading(host,draft?'नया कला / गैर-खाद्य उत्पाद प्रारूप · नियंत्रित परीक्षण':'जाँचा उत्पाद कार्यक्षेत्र · नियंत्रित परीक्षण',draft?'केवल अपने वर्तमान अधिकृत विक्रेता स्थान, उत्पादक और परिवार से नया प्रारूप। उत्पादक की पुष्टि, स्वतंत्र समीक्षा, सूची और वास्तविक बिक्री अलग हैं।':'केवल अपने खाते के अधिकृत रिकॉर्ड। नई पुष्टि और समीक्षा के लिए स्वतंत्र जाँचे आवंटन और दस्तावेज़ सेवा अभी बंद हैं।');const target=node('section');host.append(target);const view=current;let actions=null;if(!draft&&reviewedBuild.RICH_CITY_CATALOGUE_ACTION_UI_BUILD){try{actions=await createCatalogueActionReview({build:RICH_CITY_BUILD,approval:reviewedBuild.RICH_CITY_CATALOGUE_ACTION_UI_BUILD,actor:view.actor,role,path:p,getSession:view.config.getSession,isCurrent:()=>active()&&current===view,enabledRoute:n=>routeAllowed('operations',n)});}catch{}}if(!active()||current!==view)return;const core=draft?sellerDraftMethods:catalogueCore;const call=(name,args)=>{if(actions?.actions.includes(name)&&args?.p_draft!==actions.draft)throw Error('CATALOGUE_DRAFT_SCOPE');return view.config.callRpc(name,args);};configureCityCommercialCatalogue({...cfg,callRpc:call,ops0212:true,sellerDraft:draft,roleProjection:["seller","producer"].includes(role)?role:null,allowedActions:actions?[...core,...actions.actions]:core,actionDraft:actions?.draft??null,loadApprovedSupplyTerms:actions?.loadApprovedSupplyTerms,loadReviewedEvidence:actions?.loadReviewedEvidence,sellerNextWork:role==='seller'&&!draft?()=>{if(!active()||current!==view)return null;const nav=node('nav',null,{'aria-label':'विक्रेता के अगले स्वतंत्र माल कार्य'});for(const [path,label,allowed] of [['/workspace/seller/source-receipt','मूल स्थल पर माल प्राप्ति का आवंटन जाँचें',packetAllowed],['/workspace/seller/inventory','माल का जाँचा रिकॉर्ड खोलें',stockAllowed]])if(allowed(path))nav.append(link(path,label));if(!nav.childElementCount)return null;nav.prepend(node('h3','सूची के बाद अगला अलग काम'),node('p','यह सूची माल प्राप्ति, निरीक्षण या बिक्री की मंज़ूरी नहीं है। केवल स्वतंत्र आवंटन की सर्वर जाँच करें।'));return nav;}:undefined,enabled:true});if(actions)host.append(node('p','केवल इस आवंटित कृत्रिम परीक्षण प्रारूप की जाँची कार्रवाई। असली तस्वीर या व्यावसायिक अधिकार का दावा नहीं।'));panelMount={dispose(){configureCityCommercialCatalogue({enabled:false});target.replaceChildren();}};await renderCityCommercialCatalogue('/workspace/'+catalogueRoles.get(p)+'/catalogue',target);return;}
+   if(careAllowed(p)){const [kind,label]=careRoutes.get(p);heading(host,label+' · नियंत्रित परीक्षण','केवल इस खाते के सर्वर-सत्यापित रिकॉर्ड। कोई वास्तविक धनवापसी या भुगतान नहीं।');if(p.startsWith('/workspace/customer/'))appendCustomerNav(host,p);const target=node('section');host.append(target);
+    if(kind==='receipt'){panelMount=mountCityCommercialCustomerReceipts(target,'customer','orders',{...cfg,customerReceiptsEnabled:true});return;}

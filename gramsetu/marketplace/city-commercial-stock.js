@@ -1,0 +1,124 @@
+// Commercial inventory dashboard, explicit reviewed runtime only.
+// Does not authorize/title/purchase/pay/restock; existing 0145 is the only writer.
+const UUID=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i,SHA=/^[0-9a-f]{64}$/;
+const lotStates={AVAILABLE:"बैच उपलब्ध रिकॉर्ड",QUARANTINE:"जाँच के लिए अलग",RESERVED:"रखा हुआ बैच",RECALLED:"सुरक्षा रोक",EXPIRED:"समय सीमा समाप्त",CLOSED:"बैच बंद"};
+const saleStates={CURRENT_OFFER_VERIFIED:"इस समय सूची और बैच की सर्वर जाँच पास; ऑर्डर पर फिर जाँच होगी",OFFER_REVIEW_REQUIRED:"बिक्री की पुष्टि बाकी — सिर्फ़ स्टॉक रिकॉर्ड",CUSTODY_ONLY_NO_SALE_AUTHORITY:"केवल माल रखने/सौंपने की जिम्मेदारी — बिक्री का अधिकार नहीं"};
+const historyStates={IN_TRANSIT:"रास्ते में — प्राप्ति बाकी",SHORT_QUARANTINE:"मात्रा कम — अलग रखा माल",RECEIVED_AVAILABLE_RECORD:"प्राप्ति दर्ज — बिक्री की अलग जाँच",RECEIVED_QUARANTINE:"अलग रखा माल — बिक्री नहीं"};
+const el=(tag,value)=>{const e=document.createElement(tag);e.textContent=String(value);return e;};
+const validText=v=>typeof v==="string"&&v.trim()&&v.length<=300;
+const qty=(n,min=0,max=100000000)=>typeof n==="number"&&Number.isFinite(n)&&n>=min&&n<=max&&Math.abs(n*1000-Math.round(n*1000))<0.00001;
+const numberFmt=new Intl.NumberFormat("hi-IN",{maximumFractionDigits:3});
+const fmt=n=>numberFmt.format(n);
+const actor=s=>{const id=s?.user?.id??s?.user_id;return typeof id==="string"&&UUID.test(id)?id.toLowerCase():null;};
+function roleTab(role,tab){return (role==="seller"&&tab==="inventory")||(role==="franchise"&&["operations","inventory"].includes(tab))||(role==="partner"&&["deliveries","tasks"].includes(tab))||(role==="distributor"&&["inventory","operations"].includes(tab));}
+export function cityCommercialStockEnabled(role,tab,config){
+ return config?.enabled===true&&["test","live"].includes(config.mode)&&typeof config.getSession==="function"&&typeof config.callRpc==="function"&&roleTab(role,tab);
+}
+function validLot(r){return r&&UUID.test(r.lot_id)&&["OWNER","CUSTODY"].includes(r.view_scope)&&["FRANCHISE_TITLE_OWNED","ORIGINAL_OWNER"].includes(r.ownership_model)&&
+ [r.lot_code,r.product_name,r.sku_code,r.owner_name,r.location_name].every(validText)&&Object.hasOwn(lotStates,r.lot_status)&&Object.hasOwn(saleStates,r.sale_scope_status)&&
+ [r.quantity_received,r.recorded_available_quantity,r.reviewable_available_quantity,r.active_held_quantity,r.expired_unreleased_quantity,r.title_out_quantity].every(n=>qty(n))&&
+ r.reviewable_available_quantity<=r.recorded_available_quantity&&(r.lot_status==="AVAILABLE"||r.reviewable_available_quantity===0)&&
+ (r.sale_scope_status!=="CURRENT_OFFER_VERIFIED"||r.view_scope==="OWNER"&&r.reviewable_available_quantity>0)&&
+ (r.view_scope!=="CUSTODY"||r.sale_scope_status==="CUSTODY_ONLY_NO_SALE_AUTHORITY")&&(r.expires_on===null||/^\d{4}-\d{2}-\d{2}$/.test(r.expires_on));}
+function validWork(r,direction){return r&&UUID.test(r.route_id)&&[r.lot_code,r.product_name,r.owner_name,r.source_site,r.destination_site].every(validText)&&qty(r.quantity,0.001)&&
+ (direction==="DISPATCH"?r.status==="DISPATCH_READY"&&UUID.test(r.source_lot_id)&&r.transfer_id===null:r.status==="RECEIPT_REQUIRED"&&UUID.test(r.transfer_id)&&r.source_lot_id===null);}
+function validHistory(r){return r&&UUID.test(r.transfer_id)&&[r.product_name,r.owner_name,r.source_site,r.destination_site].every(validText)&&Object.hasOwn(historyStates,r.status)&&
+ qty(r.dispatched_quantity,0.001)&&qty(r.received_quantity)&&qty(r.missing_quantity)&&r.received_quantity+r.missing_quantity<=r.dispatched_quantity+0.000001;}
+function detail(card,items){const dl=document.createElement("dl");for(const [k,v] of items)dl.append(el("dt",k),el("dd",v));card.append(dl);}
+function field(text,input){const label=el("label",text);label.append(input);return label;}
+function input(name,type){const r=document.createElement("input");r.name=name;r.type=type;r.required=true;r.autocomplete="off";return r;}
+export function mountCityCommercialStock(panel,role,tab,config){
+ panel.replaceChildren();
+ if(!cityCommercialStockEnabled(role,tab,config))return {dispose(){panel.replaceChildren();}};
+ let busy=false,generation=0,disposed=false;
+ panel.append(el("h3","माल का हिसाब और आवाजाही"),el("p",config.mode==="test"?"व्यावसायिक स्टॉक प्रक्रिया का सुरक्षित परीक्षण। वास्तविक खरीद, पैसा या स्वामित्व बदलना यहाँ उपलब्ध नहीं।":"माल की जगह बदलने से मालिक नहीं बदलता। नया स्टॉक, खरीद, भुगतान या स्वामित्व बदलना यहाँ उपलब्ध नहीं।"));
+ panel.append(el("p","प्राप्त मात्रा पुराना दर्ज रिकॉर्ड है, सामने रखे माल की नई गिनती नहीं। बिक्री के लिए हर ऑर्डर की अलग जाँच होगी।"));
+ const refresh=el("button","स्टॉक फिर देखें");refresh.type="button";refresh.className="gs-action";refresh.dataset.commercialStockRefresh="";
+ const status=el("p","");status.role="status";status.setAttribute("aria-live","polite");
+ const content=document.createElement("div");content.className="gs-grid";panel.append(refresh,status,content);
+ const active=g=>!disposed&&panel.isConnected&&generation===g;
+ const clear=()=>content.replaceChildren();
+ async function verify(expected){const who=actor(await config.getSession(true));if(!who||expected&&who!==expected)throw Error("scope changed");return who;}
+ function fail(){clear();status.textContent="स्टॉक का रिकॉर्ड नहीं खुला। अनुमति या कनेक्शन जाँचें।";}
+ async function load(){
+  if(busy||disposed)return;busy=true;refresh.disabled=true;const g=++generation;clear();status.textContent="सर्वर से स्टॉक रिकॉर्ड खुल रहे हैं…";
+  try{
+   const who=await verify(),data=await config.callRpc("list_my_city_commercial_stock_dashboard",{p_limit:20});
+   await verify(who);if(!active(g))return;
+   if(data?.mode!==config.mode||typeof data.actor_id!=="string"||data.actor_id.toLowerCase()!==who||
+    !["lots","dispatch","receive","history"].every(k=>Array.isArray(data[k])&&data[k].length<=20)||
+    !data.lots.every(validLot)||!data.dispatch.every(r=>validWork(r,"DISPATCH"))||!data.receive.every(r=>validWork(r,"RECEIVE"))||!data.history.every(validHistory)||
+    new Set(data.lots.map(r=>r.lot_id)).size!==data.lots.length||
+    new Set(data.dispatch.map(r=>r.route_id+":"+r.source_lot_id)).size!==data.dispatch.length||
+    new Set(data.receive.map(r=>r.transfer_id)).size!==data.receive.length)throw Error("invalid stock scope");
+   const sections=[["lots","मेरे अधिकृत स्टॉक रिकॉर्ड"],["dispatch","माल भेजना"],["receive","माल प्राप्त करना"],["history","आवाजाही का दर्ज रिकॉर्ड"]];
+   for(const [key,label] of sections){
+    const region=document.createElement("section");region.dataset.commercialStockSection=key;region.append(el("h4",label));
+    if(!data[key].length)region.append(el("p","अभी कोई अधिकृत रिकॉर्ड नहीं।"));
+    for(const row of data[key]){if(key==="lots")renderLot(region,row);else if(key==="history")renderHistory(region,row);else renderWork(region,row,key==="dispatch"?"DISPATCH":"RECEIVE",who,g);}
+    content.append(region);
+   }
+   status.textContent="सर्वर के वर्तमान स्टॉक रिकॉर्ड दिख रहे हैं।";
+  }catch{if(active(g))fail();}finally{busy=false;if(!disposed)refresh.disabled=false;}
+ }
+ function renderLot(region,row){
+  const card=document.createElement("article");card.className="gs-card";card.dataset.commercialStockLot=row.lot_id;
+  card.append(el("h5",row.product_name+" · "+row.lot_code));
+  detail(card,[["स्थान",row.location_name],["मालिक",row.owner_name],
+   ["जिम्मेदारी",row.view_scope==="OWNER"?"अपने मालिकाना रिकॉर्ड":"अन्य मालिक का माल रखने की जिम्मेदारी"],
+   ["मालिकाना स्रोत",row.ownership_model==="FRANCHISE_TITLE_OWNED"?"जाँची थोक खरीद का मालिकाना रिकॉर्ड":"मूल मालिक का रिकॉर्ड"],
+   ["स्थिति",lotStates[row.lot_status]],["पहले दर्ज प्राप्त मात्रा",fmt(row.quantity_received)],
+   ["रिकॉर्ड में शेष (बिक्री का वादा नहीं)",fmt(row.recorded_available_quantity)],
+   ["उपलब्ध बैच की शेष मात्रा",fmt(row.reviewable_available_quantity)],["ऑर्डर के लिए अभी अलग मात्रा",fmt(row.active_held_quantity)],
+   ["समय निकला लेकिन वापसी मिलान बाकी",fmt(row.expired_unreleased_quantity)],["मालिकाना हस्तांतरण में गई मात्रा",fmt(row.title_out_quantity)],
+   ["बिक्री जाँच",saleStates[row.sale_scope_status]]]);region.append(card);
+ }
+ function renderHistory(region,row){
+  const card=document.createElement("article");card.className="gs-card";card.dataset.commercialStockHistory=row.transfer_id;
+  card.append(el("h5",row.product_name));detail(card,[["मालिक",row.owner_name],["कहाँ से",row.source_site],["कहाँ तक",row.destination_site],
+   ["भेजी मात्रा",fmt(row.dispatched_quantity)],["प्राप्त मात्रा",fmt(row.received_quantity)],["कम मात्रा",fmt(row.missing_quantity)],["स्थिति",historyStates[row.status]]]);region.append(card);
+ }
+ function renderWork(region,row,direction,who,g){
+  const dispatch=direction==="DISPATCH",card=document.createElement("article");card.className="gs-card";card.dataset.commercialStockWork=dispatch?row.source_lot_id:row.transfer_id;
+  card.append(el("h5",row.product_name+" · "+row.lot_code));detail(card,[["मालिक",row.owner_name],["कहाँ से",row.source_site],["कहाँ तक",row.destination_site],[dispatch?"अधिकतम दर्ज मात्रा":"भेजी गई मात्रा",fmt(row.quantity)]]);
+  if(config.ops0212===true){card.append(el("p","इस स्थान का काम केवल पहले से स्वतंत्र रूप से जाँचे हुए आवंटित रिकॉर्ड से भेजा जाएगा। प्रमाण या पहचान संख्या हाथ से नहीं भरें।"));region.append(card);return;}
+  const form=document.createElement("form");form.className="gs-review-form";const fs=document.createElement("fieldset");form.append(fs);fs.append(el("legend",dispatch?"वास्तविक माल भेजने की पुष्टि":"वास्तविक प्राप्ति की पुष्टि"));
+  const count=input("quantity","number");count.min=dispatch?"0.001":"0";count.step="0.001";count.max=String(dispatch?row.quantity:100000000);count.inputMode="decimal";
+  const evidence=input("evidence","text");evidence.minLength=64;evidence.maxLength=64;evidence.pattern="[0-9a-f]{64}";evidence.autocapitalize="none";evidence.spellcheck=false;
+  fs.append(field(dispatch?"भेजी हुई वास्तविक मात्रा":"सामने मिली वास्तविक मात्रा",count),field("जाँच प्रमाण का 64-अक्षर SHA-256",evidence));
+  let condition=null,retry=null;
+  if(!dispatch){
+   condition=document.createElement("select");condition.name="condition";condition.required=true;for(const [k,v] of [["","हालत चुनें"],["INTACT","ठीक और पूरी मात्रा"],["NOT_INTACT","कम, खराब या जाँच बाकी"]]){const o=el("option",v);o.value=k;condition.append(o);}
+   fs.append(field("माल की हालत",condition),el("p","कम/खराब मात्रा अलग रखी जाएगी। अधिक मात्रा या पहचान में भ्रम हो तो अतिरिक्त माल बिक्री में न रखें, अलग समीक्षा लें।"));
+  }
+  const check=input("confirmed","checkbox"),label=document.createElement("label");label.append(check,document.createTextNode(dispatch?" मैंने सही मालिक, बैच, पैक और भेजी मात्रा जाँची है।":" मैंने सामने मिली मात्रा, हालत और प्रमाण जाँचे हैं।"));
+  const button=el("button",dispatch?"माल भेजना दर्ज करें":"माल प्राप्त करना दर्ज करें");button.type="submit";button.className="gs-action";
+  const local=el("p","");local.role="status";fs.append(label,button,local);
+  form.addEventListener("input",e=>{if(e.target!==check){check.checked=false;retry=null;local.textContent="";}});
+  form.addEventListener("submit",async e=>{
+   e.preventDefault();if(busy||!active(g)||!check.checked)return;
+   const n=count.valueAsNumber,sha=evidence.value.trim();
+   if(!qty(n,dispatch?0.001:0)||!SHA.test(sha)){local.textContent="सही मात्रा और 64-अक्षर प्रमाण दें।";return;}
+   if(n>row.quantity){check.checked=false;local.textContent="मात्रा भेजे गए रिकॉर्ड से ज्यादा है। अलग जाँच कराएँ।";return;}
+   if(!dispatch&&(condition.value===""||condition.value==="INTACT"&&n!==row.quantity)){check.checked=false;local.textContent="कम मात्रा को पूरी और ठीक न मानें; सही हालत चुनें।";return;}
+   if(!retry)retry=crypto.randomUUID();
+   const method=dispatch?"dispatch_city_inventory_custody":"receive_city_inventory_custody";
+   const args={}; // exact signature below; no caller actor/owner.
+   if(dispatch)Object.assign(args,{p_transfer_id:retry,p_route_id:row.route_id,p_source_lot_id:row.source_lot_id,p_quantity:n,p_evidence_sha256:sha,p_confirmed:true});
+   else Object.assign(args,{p_transfer_id:row.transfer_id,p_received_quantity:n,p_received_intact:condition.value==="INTACT",p_evidence_sha256:sha,p_confirmed:true});
+   busy=true;refresh.disabled=true;fs.disabled=true;
+   try{
+    await verify(who);if(!active(g))return;const saved=await config.callRpc(method,args);await verify(who);if(!active(g))return;
+    if(!saved||saved.transfer_id!==(dispatch?retry:row.transfer_id)||
+     (dispatch?(saved.status!=="DISPATCHED"||saved.quantity!==n):
+      (!["AVAILABLE","QUARANTINE","SHORT_QUARANTINE"].includes(saved.status)||saved.received_quantity!==n||Math.abs(saved.missing_quantity-(row.quantity-n))>0.000001||
+       (n<row.quantity&&saved.status!=="SHORT_QUARANTINE")||condition.value==="NOT_INTACT"&&saved.status==="AVAILABLE")))throw Error("unverified result");
+    busy=false;refresh.disabled=false;await load();
+    if(!disposed&&status.textContent==="सर्वर के वर्तमान स्टॉक रिकॉर्ड दिख रहे हैं।")status.textContent="आवाजाही सर्वर पर दर्ज हुई। नया रिकॉर्ड ऊपर है।";
+   }catch{if(active(g)){try{await verify(who);}catch{fail();return;}check.checked=false;local.textContent="सर्वर की पुष्टि नहीं मिली। वही प्रमाण जाँचकर फिर पुष्टि करें या नया रिकॉर्ड खोलें।";}}
+   finally{busy=false;if(!disposed)refresh.disabled=false;fs.disabled=false;}
+  });
+  card.append(form);region.append(card);
+ }
+ refresh.addEventListener("click",load);void load();return {dispose(){disposed=true;generation++;clear();panel.replaceChildren();}};
+}

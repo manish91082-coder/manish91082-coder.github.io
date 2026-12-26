@@ -893,6 +893,10 @@
 .gs-v26-image-card .gs-image-info small{overflow-wrap:anywhere;line-height:1.35}
 .gs-v26-image-card .gs-pill{white-space:normal;line-height:1.3}
 .gs-product-image-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center;background:linear-gradient(145deg,#f4f7ef,#f7ead9);color:#52666b;font-size:12px;font-weight:800}
+.gs-p0-sample-image{margin:0 0 .6rem}
+.gs-p0-sample-image img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:.5rem}
+.gs-p0-sample-image figcaption{margin-top:.3rem;font-size:.8rem;color:#465a54}
+.gs-p0-sample-placeholder{display:grid;place-items:center;aspect-ratio:4/3;padding:.75rem;margin:0 0 .6rem;text-align:center;color:#465a54;background:#f0f3ef;border:1px solid #d4ddd5;border-radius:.5rem;font-size:.85rem;overflow-wrap:anywhere}
 .gs-v26-aggregation-exception{display:flex;flex-direction:column;gap:7px}
 
 
@@ -925,6 +929,12 @@
 .hero.hero-compact .hero-actions .primary-button,.hero.hero-compact .hero-actions .secondary-button,.hero.hero-compact .hero-actions .soft-button{min-height:38px!important;padding:8px 12px!important;font-size:12px!important}
 .hero.hero-compact .hero-meta{gap:10px!important;margin-top:10px!important;font-size:11px!important}
 .hero.hero-compact .hero-meta i{width:19px!important;height:19px!important}
+@media(max-width:760px){
+ .hero.hero-compact > [data-home-collections]{padding:8px 0!important}
+ .hero.hero-compact > [data-home-collections] .section-head-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ .hero.hero-compact > [data-home-collections] :is(.section-kicker,.section-intro){display:none}
+ .hero.hero-compact > [data-home-collections] .section-head-row>a{padding-inline:10px}
+}
 .hero.hero-compact .gs-home-photo-stage{height:236px!important;min-height:0!important;padding:13px!important;gap:9px!important;border-radius:18px!important}
 .gs-home-photo-stage .gs-photo-stage-heading span{font-size:9.5px!important}
 .gs-home-photo-stage .gs-photo-stage-heading b{font-size:17px!important;line-height:1.25!important}
@@ -1929,3 +1939,317 @@
   text-align:left!important;white-space:normal!important;overflow-wrap:anywhere!important;
   box-shadow:0 1px 5px rgba(0,0,0,.22)!important;pointer-events:none!important;
 }
+
+
+/* GramSetu exact-SKU image renderer v2: every product frame is fixed 4:3.
+   Text, labels and provenance disclosure remain outside the image element. */
+.product-art.gs-product-image-frame{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:4/3!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:#f5f6f2!important;
+  border-radius:14px!important;
+}
+.product-art.gs-product-image-frame:before,
+.product-art.gs-product-image-frame:after{display:none!important;content:none!important}
+.product-art.gs-product-image-frame .gs-product-photo{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  padding:6px!important;
+  margin:0!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  background:#fff!important;
+  opacity:1!important;
+  z-index:1!important;
+}
+.product-art.gs-product-image-frame .art-icon,
+.product-art.gs-product-image-frame .art-label,
+.product-art.gs-product-image-frame .ref-label{display:none!important}
+.product-art.gs-product-image-frame.gs-product-image-pending{
+  background:linear-gradient(135deg,#f5f6f2,#edf1ea)!important;
+}
+.gs-product-image-status{
+  display:block!important;
+  margin:5px 11px 0!important;
+  color:#66736b!important;
+  font-size:10px!important;
+  line-height:1.35!important;
+  font-weight:650!important;
+}
+.product-card .gs-product-image-status[data-image-status="AI_CONCEPT_DISCLOSURE"]{
+  color:#355b78!important;
+}
+.product-detail-art + .gs-product-image-status[data-image-status="AI_CONCEPT_DISCLOSURE"],
+.product-detail-art + .gs-product-image-status[data-image-status="SOURCE_UNAVAILABLE"]{
+  color:#355b78!important;
+  font-size:13px!important;
+  margin-bottom:10px!important;
+}
+.gs-image-disclosure-listen{
+  display:block;
+  min-height:44px;
+  margin:4px 0;
+  padding:4px 10px;
+  border:1px solid currentColor;
+  border-radius:8px;
+  color:#173f6b;
+  background:#fff;
+}
+.product-art.gs-product-image-frame.gs-generated-concept{outline:1px solid rgba(23,63,107,.12)!important}
+
+
+/* Staging-only controls; never displayed on the normal public demo URL. */
+.gs-staging-backend-panel{
+  margin:14px 0;padding:15px;border:1px solid rgba(23,63,107,.18);
+  border-radius:16px;background:#f7faf8;display:grid;gap:12px;
+}
+.gs-staging-heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.gs-staging-heading b{font-size:13px;color:#173f6b;letter-spacing:.03em}
+.gs-staging-heading p{margin:5px 0 0;font-size:12px;line-height:1.5;color:#596a62}
+.gs-staging-heading>span{font-size:9px;font-weight:850;letter-spacing:.08em;color:#8b5620;background:#fff1d8;padding:6px 8px;border-radius:999px}
+.gs-staging-auth-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.gs-staging-auth-grid form{display:grid;gap:7px;padding:10px;border:1px solid #e1e9e3;border-radius:11px;background:#fff}
+.gs-staging-auth-grid form b{font-size:12px}
+.gs-staging-auth-grid label{display:grid;gap:4px;font-size:10px;color:#596a62}
+.gs-staging-auth-grid input{width:100%;min-width:0;border:1px solid #d6dfd9;border-radius:7px;padding:8px;font:inherit;font-size:12px;background:#fff}
+.gs-staging-auth-grid .gs-action{font-size:11px;padding:8px}
+.gs-staging-session-row{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:11px;color:#385e4b}
+.gs-staging-message{font-size:11px;line-height:1.45;color:#355b78}
+.gs-staging-message[data-tone="error"]{color:#9c3434}
+@media(max-width:720px){.gs-staging-auth-grid{grid-template-columns:1fr}.gs-staging-heading{flex-direction:column}}
+
+
+/* Account-scoped browser-local staging drafts and fictional test-data controls. */
+.gs-staging-test-tools{
+  display:grid;gap:8px;padding:10px 11px;border:1px dashed rgba(23,63,107,.26);
+  border-radius:11px;background:#fffef9;
+}
+.gs-staging-test-tools-copy{display:grid;gap:3px}
+.gs-staging-test-tools-copy b{font-size:11px;letter-spacing:.035em;color:#173f6b}
+.gs-staging-test-tools-copy small,.gs-staging-draft-status{font-size:10px;line-height:1.45;color:#596a62}
+.gs-staging-test-tools-actions{display:flex;flex-wrap:wrap;gap:7px}
+.gs-staging-test-tools-actions .gs-action{font-size:10px;padding:7px 10px;min-height:34px}
+.gs-staging-draft-status[data-tone="error"]{color:#9c3434}
+.gs-staging-draft-status[data-tone="success"]{color:#216b4b}
+@media(max-width:600px){
+  .gs-staging-test-tools-actions{display:grid;grid-template-columns:1fr 1fr}
+  .gs-staging-test-tools-actions [data-gs-demo-fill-all]{grid-column:1/-1}
+  .gs-staging-test-tools-actions .gs-action{min-height:40px}
+}
+
+
+/* Read-only applicant-owned Neon staging application status. */
+.gs-staging-applications{display:grid;gap:12px;margin:12px 0;padding:16px;border:1px solid rgba(23,63,107,.15);background:linear-gradient(180deg,#fbfdfb,#fff);border-radius:16px}
+.gs-staging-applications-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.gs-staging-applications-head h3{margin:2px 0;font-size:17px;color:#173f6b}
+.gs-staging-applications-head p{margin:4px 0 0;font-size:11px;line-height:1.45}
+.gs-staging-application-list{display:grid;gap:8px}
+.gs-staging-application-row{padding:11px 12px;border:1px solid #e3ebe5;border-radius:11px;background:#fff}
+.gs-staging-application-main{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gs-staging-application-main>div{display:grid;gap:3px}
+.gs-staging-application-main b{font-size:12px;color:#173f6b}
+.gs-staging-application-main small,.gs-staging-application-reference{font-size:10px;color:#68766f}
+.gs-staging-application-row p{margin:7px 0;font-size:11px;color:#596a62}
+.gs-staging-application-reference{overflow-wrap:anywhere}
+.gs-staging-applications-empty{padding:13px;border-radius:10px;background:#f4f7f4;color:#53645b;font-size:12px}
+.gs-staging-applications-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #e8eee9;padding-top:9px}
+.gs-staging-applications-foot .gs-muted{font-size:10px;line-height:1.4}
+@media(max-width:600px){.gs-staging-applications{padding:12px}.gs-staging-applications-head,.gs-staging-applications-foot{align-items:stretch;flex-direction:column}.gs-staging-applications-head .gs-action,.gs-staging-applications-foot .gs-action{width:100%}.gs-staging-application-main{align-items:flex-start;flex-direction:column}}
+
+
+/* Registration forms wait for the authoritative MP LGD directory before exposing dependent selects. */
+.gs-registration-master-gate{display:grid;gap:8px;margin:12px 0;padding:20px;border:1px solid rgba(23,63,107,.16);border-radius:16px;background:#fbfdfb}
+.gs-registration-master-gate h3{margin:0;color:#173f6b;font-size:17px}
+.gs-registration-master-gate p{margin:0;color:#596a62;font-size:12px;line-height:1.55}
+
+.gs-assisted-request [hidden]{display:none}
+.gs-assisted-request .gs-form-field label{font-size:.9rem}
+.gs-assisted-request .gs-form-field select,.gs-assisted-request .gs-form-field input{font-size:1rem;min-height:44px}
+.gs-assisted-request .gs-action{min-height:44px}
+.gs-assisted-request [role="status"]:empty{display:none}
+@media(max-width:760px) {
+  .gs-assisted-request :is(select, input, button, [tabindex="-1"]) {
+    scroll-margin-block:124px calc(80px + env(safe-area-inset-bottom));
+  }
+}
+[data-gs-transfer-rows] li{overflow-wrap:anywhere}
+
+[data-gs-return-custody-fixture] { overflow-wrap: anywhere; }
+[data-gs-return-custody-fixture] fieldset { min-inline-size: 0; }
+[data-gs-return-custody-fixture] select {
+  display: block;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+}
+
+[data-gs-assisted-checkout] select {
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+[data-gs-assisted-checkout] dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 12px;
+  overflow-wrap: anywhere;
+}
+[data-gs-assisted-checkout] dd { margin: 0; }
+[data-gs-order-draft-result], [data-gs-sandbox-order-result] { overflow-wrap: anywhere; }
+
+[data-gs-gaon-lifecycle-fixture] {
+  overflow-wrap: anywhere;
+}
+[data-gs-gaon-lifecycle-fixture] input {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+[data-gs-gaon-lifecycle-fixture] dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0,1fr);
+  gap: 4px 12px;
+}
+[data-gs-gaon-lifecycle-fixture] dd { margin: 0; }
+
+[data-gs-franchise-pickup-fixture] form { margin-block: 12px; }
+[data-gs-franchise-pickup-fixture] label { display: block; margin-block-end: 8px; }
+[data-gs-franchise-pickup-fixture] select { display: block; max-width: 100%; }
+[data-gs-franchise-pickup-fixture] input[type=number] { max-width: 6em; }
+[data-gs-franchise-pickup-fixture] dl { display: grid; gap: 4px; }
+[data-gs-franchise-pickup-fixture] dd { margin: 0 0 8px; }
+[data-gs-franchise-pickup-fixture] dd,
+[data-gs-franchise-pickup-fixture] [role=status] { overflow-wrap: anywhere; }
+
+[data-gs-franchise-orders-fixture] dd,
+[data-gs-franchise-orders-fixture] [role=status] { overflow-wrap: anywhere; }
+[data-gs-franchise-orders-fixture] dl { display: grid; gap: 4px; }
+[data-gs-franchise-orders-fixture] dd { margin: 0 0 8px; }
+[data-gs-franchise-orders-fixture] section + section { margin-block-start: 16px; }
+
+[data-gs-franchise-return-work] dd,
+[data-gs-franchise-return-work] [role=status] { overflow-wrap: anywhere; }
+[data-gs-franchise-return-work] dd { margin: 0 0 8px; }
+[data-gs-franchise-return-work] label { display: block; margin-block-end: 8px; }
+[data-gs-franchise-return-work] input { display: block; max-width: 100%; min-width: 0; }
+[data-gs-franchise-return-work] section + section { margin-block-start: 16px; }
+
+[data-gs-pickup-finance] dd { margin: 0 0 8px; overflow-wrap: anywhere; }
+[data-gs-pickup-finance] dl { display: grid; gap: 4px; }
+[data-gs-pickup-finance] section + section { margin-block-start: 16px; }
+[data-gs-pickup-finance] select { max-width: 100%; }
+
+[data-gs-pickup-operations] dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  column-gap: 12px;
+  row-gap: 4px;
+}
+[data-gs-pickup-operations] dd { margin: 0; }
+[data-gs-pickup-operations] section + section { margin-block-start: 16px; }
+
+/* City incoming stock: controls stay in document flow, not inline wrapping
+   across the sticky header or fixed mobile shortcuts. */
+html:has([data-gs-city-inbound-fixture]) {
+  scroll-behavior:auto;
+  scroll-padding-block-start:140px;
+}
+[data-gs-city-inbound-fixture] form[data-inbound-form] {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:12px;
+  max-inline-size:760px;
+  margin-block:12px 16px;
+}
+[data-gs-city-inbound-fixture] form[data-inbound-form] label {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:5px;
+  min-inline-size:0;
+}
+[data-gs-city-inbound-fixture] form[data-inbound-form] label:has(input[type=checkbox]) {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  min-block-size:44px;
+  padding:8px 4px;
+  cursor:pointer;
+}
+[data-gs-city-inbound-fixture] form[data-inbound-form] input:not([type=checkbox]),
+[data-gs-city-inbound-fixture] form[data-inbound-form] select {
+  display:block;
+  inline-size:100%;
+  min-inline-size:0;
+  max-inline-size:100%;
+  min-block-size:44px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:8px 9px;
+  font:inherit;
+  background:#fff;
+}
+[data-gs-city-inbound-fixture] form[data-inbound-form] input[type=checkbox] {
+  flex:0 0 24px;
+  inline-size:24px;
+  block-size:24px;
+  margin:0;
+}
+[data-gs-city-inbound-fixture] form[data-inbound-form] button,
+[data-gs-city-inbound-fixture] [data-inbound-refresh] {
+  min-block-size:44px;
+  max-inline-size:100%;
+}
+[data-gs-city-inbound-fixture] form[data-inbound-form] label,
+[data-gs-city-inbound-fixture] input,[data-gs-city-inbound-fixture] select,
+[data-gs-city-inbound-fixture] button {
+  scroll-margin-block:16px;
+}
+
+/* Inline verified availability is visually distinct from research references. */
+.gs-rich-collection-discovery{margin:1rem auto;padding:clamp(.75rem,2vw,1.35rem);max-width:1380px;background:#f4faf7;border:1px solid #c8ded0;border-radius:18px;box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+.gs-rich-collection-discovery h2{margin:.1rem 0 .45rem;font-size:clamp(1.2rem,2vw,1.65rem)}
+.gs-rich-collection-discovery p{margin:.35rem 0;line-height:1.5}
+.gs-collection-query{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.6rem;align-items:end;margin:.8rem 0}
+.gs-collection-query label{display:grid;gap:.3rem;min-width:0;font-weight:600}
+.gs-collection-query label[hidden]{display:none}
+.gs-collection-query input,.gs-collection-query select{box-sizing:border-box;min-width:0;width:100%;font:inherit;min-height:44px;padding:.4rem;border:1px solid #8aa698;border-radius:8px;background:white;color:#17372b}
+.gs-collection-query button,.gs-collection-actions .gs-action{min-height:44px;padding:.4rem .7rem}.gs-collection-query button{background:#176744;border-color:#176744;color:white;font-weight:700}.gs-collection-query button:disabled{opacity:.65}
+.gs-collection-offer-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:.65rem;align-items:start}
+.gs-collection-offer{min-width:0;overflow-wrap:anywhere;padding:.85rem;background:white}
+.gs-collection-offer h3{font-size:1.05rem;margin:.55rem 0 .25rem}
+.gs-collection-offer p{font-size:.9rem}.gs-collection-price{font-weight:700;color:#165b39}
+.gs-collection-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.7rem}
+.gs-collection-status{font-weight:650;min-height:1.6em;margin:.6rem 0;color:#17372b}
+@media(max-width:600px){.gs-rich-collection-discovery{margin:.75rem .5rem;padding:.75rem;border-radius:12px}.gs-collection-query{grid-template-columns:1fr}.gs-collection-query button{width:100%}.gs-collection-offer-grid{grid-template-columns:1fr}}
+
+@media(max-width:760px){.hero .gs-rich-collection-discovery{width:100%;margin:.4rem 0;grid-column:1/-1}}
+
+.gs-collection-offer>div{min-width:0}.gs-collection-offer>div+div{margin-top:.45rem}
+@media(min-width:761px){.gs-collection-offer-grid:has(>article:only-child){grid-template-columns:1fr}.gs-collection-offer-grid:has(>article:only-child)>article{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:1rem;align-items:start}.gs-collection-offer-grid:has(>article:only-child)>article>div+div{margin-top:0;border-left:1px solid #dceae1;padding-left:1rem}}
+
+/* V9: owned category artwork, rendered with the first rich home render.
+   Scope these refinements to rich only; original legacy picture UI unchanged. */
+.hero.hero-compact.gs-rich-hero .gs-rich-concept-stage{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:9px!important;height:auto!important;min-height:0!important;padding:13px!important;border:1px solid #a5c3b6!important;border-radius:17px!important;background:linear-gradient(140deg,#eef5ee,#fff7e8)!important;color:#173d31!important;overflow:visible!important;box-shadow:0 8px 25px rgba(24,62,47,.08)!important;min-width:0!important}
+.gs-rich-concept-stage:before,.gs-rich-concept-stage:after{display:none!important}
+.gs-concept-stage-heading{display:flex;gap:6px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;padding:0 2px;color:#173d31;font-size:12px;font-weight:750;line-height:1.35}
+.gs-concept-stage-heading b{font-size:15px;color:#173d31;font-weight:850}
+.gs-concept-stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
+.gs-concept-tile{display:flex;flex-direction:column;min-width:0;color:#183a32;background:#fff;border:1px solid #b9d1c3;border-radius:12px;text-decoration:none;overflow:hidden;box-shadow:0 2px 4px rgba(21,61,45,.08)}
+.gs-concept-art{display:block;aspect-ratio:240/116;line-height:0;overflow:hidden}.gs-concept-art svg{display:block;width:100%;height:100%}
+.gs-concept-copy{position:relative;display:grid;gap:4px;padding:8px 24px 10px 9px;min-height:56px;box-sizing:border-box;color:#173d31;overflow-wrap:anywhere}
+.gs-concept-copy strong{display:block;font-size:clamp(12px,1vw,15px);font-weight:850;line-height:1.35;color:#173d31}
+.gs-concept-copy small{font-size:10px;font-weight:600;color:#37594c;line-height:1.35}
+.gs-concept-copy span{position:absolute;right:7px;bottom:9px;color:#176744;font-size:15px;font-weight:900}
+.gs-concept-tile:hover{border-color:#176744;text-decoration:none}.gs-concept-tile:focus-visible{outline:3px solid #173f6b;outline-offset:3px}
+.gs-concept-disclosure{margin:0;padding:3px 2px 0;font-size:11px;font-weight:700;line-height:1.4;color:#294c40;text-align:center;white-space:normal}
+.gs-rich-site-header>.gs-form-note{margin:5px 0 4px!important;padding:6px 12px!important;line-height:1.4!important;color:#62471e!important;background:#faf4e8!important}
+@media(min-width:761px){.site-header.gs-rich-site-header .header-main{min-height:52px!important;padding-block:6px!important}.hero.hero-compact.gs-rich-hero{padding-top:10px!important;padding-bottom:7px!important;gap:16px!important}.hero.hero-compact.gs-rich-hero .hero-actions{margin-top:10px!important}.hero.hero-compact.gs-rich-hero .hero-meta{margin-top:8px!important}}
+@media(max-width:760px){.hero.hero-compact.gs-rich-hero .gs-rich-concept-stage{padding:9px!important;gap:6px!important;width:100%;grid-column:1/-1}.gs-concept-stage-grid{gap:5px}.gs-concept-stage-heading{font-size:10.5px}.gs-concept-stage-heading b{font-size:12px}.gs-concept-copy{padding:6px 5px;min-height:48px;gap:2px}.gs-concept-copy strong{font-size:11px}.gs-concept-copy small{font-size:9px}.gs-concept-copy span{display:none}.gs-concept-disclosure{font-size:10px}.hero.hero-compact.gs-rich-hero .home-task-actions a{min-height:40px!important;padding:7px 9px!important}.gs-rich-site-header>.gs-form-note{font-size:11px!important;padding:5px 9px!important;line-height:1.35!important}}
+@media(prefers-reduced-motion:reduce){.gs-rich-concept-stage,.gs-rich-concept-stage *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

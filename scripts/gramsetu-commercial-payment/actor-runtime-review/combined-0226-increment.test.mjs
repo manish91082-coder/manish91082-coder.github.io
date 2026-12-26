@@ -1,0 +1,355 @@
+/** Exact 132+0205–0212 closed stack; one disposable local replay, no hosted access. */
+import assert from 'node:assert/strict';import {PGlite} from '@electric-sql/pglite';import {pgcrypto} from '@electric-sql/pglite/contrib/pgcrypto';import {readFile,mkdtemp,rm,cp} from 'node:fs/promises';import {createHash} from 'node:crypto';import {execFileSync} from 'node:child_process';import {tmpdir} from 'node:os';import {join} from 'node:path';import {fileURLToPath} from 'node:url';
+const baselineRoot=new URL('../../../gramsetu/marketplace/db/',import.meta.url),DB='gramsetu_stock_test_918273645abc',D=await mkdtemp(join(tmpdir(),'gs-0212-review-'));
+const first=await PGlite.create(D);await first.exec('CREATE DATABASE '+DB);await first.close();let db=await PGlite.create(D,{database:DB,extensions:{pgcrypto}});let checkpoint23=null;
+const sha=x=>createHash('sha256').update(x).digest('hex');
+const v=async(q,p=[])=>Object.values((await db.query(q,p)).rows[0])[0],deny=async(q,p=[])=>assert.rejects(()=>db.query(q,p),e=>e.code==='42501');
+const A='11111111-1111-4111-8111-111111111111',B='22222222-2222-4222-8222-222222222222';
+const catalog=async()=>({f:(await db.query("SELECT p.oid::regprocedure::text sig,p.prosrc body,pg_get_functiondef(p.oid) def,p.proacl::text acl,pg_get_userbyid(p.proowner) owner,p.prosecdef,p.provolatile,p.proparallel,p.proconfig,p.proisstrict,p.proleakproof,p.procost,p.prorows,p.prorettype::regtype::text result FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='marketplace' ORDER BY sig")).rows,p:(await db.query("SELECT * FROM pg_policies WHERE schemaname='marketplace' ORDER BY tablename,policyname")).rows});
+const role=async r=>{await db.exec('RESET SESSION AUTHORIZATION');await db.exec('SET SESSION AUTHORIZATION '+r)};
+let closed=false;
+try{
+ await db.exec(`CREATE ROLE authenticated NOLOGIN;CREATE ROLE anonymous NOLOGIN;CREATE SCHEMA neon_auth;CREATE TABLE neon_auth."user"(id uuid PRIMARY KEY,"emailVerified" boolean,email text);CREATE SCHEMA auth;CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;`);
+ const baseline=JSON.parse(await readFile(new URL('./baseline-sha256.json',import.meta.url),'utf8'));
+ const files=(await readFile(new URL('checks/p0_checkout_replay_order.txt',baselineRoot),'utf8')).trim().split(/\r?\n/).filter(Boolean);
+ assert.equal(baseline.commit,'7b8e179e8fdbce47b08e1633dc6b1db4e3424154');assert.equal(baseline.files.length,132);
+ assert(files.length>=132);assert.deepEqual(files.slice(0,132),baseline.files.map(x=>x.path));
+ for(const [i,f] of files.slice(0,132).entries()){
+  assert.match(f,/^(?:[a-zA-Z0-9_-]+\/)*[0-9]{4}_[a-zA-Z0-9_-]+\.sql$/);
+  const b=await readFile(new URL(f,baselineRoot));assert.equal(sha(b),baseline.files[i].sha256,'Baseline content drift '+f);
+  await db.exec(b.toString());if((i+1)%30===0)console.log('replayed',i+1);
+ }
+ const manifest=JSON.parse(await readFile(new URL('./stack-sha256.json',import.meta.url),'utf8'));
+ const expectedManifest=[{"path":"0205_city_commercial_server_actor_runtime.sql","sha256":"e2c0d0cc5ac015e1b5959044d48ece432a8244600a41a643e73cab2cc745c470"},{"path":"0206_city_commercial_core_actor_wiring.sql","sha256":"632ca4bde5d4c4d97b277d19e292f31e42abeb262f38bb055e41932d67438173"},{"path":"0207_city_commercial_delivery_membership_documents.sql","sha256":"651309c40e2958c639611acfb5ed5817623b31f0fea902d6d8fa5db1464790c6"},{"path":"0208_city_commercial_source_inbound.sql","sha256":"aef9d4f703fca828d0160b5f1d2b806f25914cf28e8447d53a10663f653b73fb"},{"path":"0209_city_operational_actor_runtime.sql","sha256":"51c1ceed15ff0d71cae177c70bca4637707a0393a56e06bc79fbe6d9f07630e4"},{"path":"0210_city_operational_actor_wiring.sql","sha256":"6a1f4769b011d5e00df29beab247459aae250ce3e5bd281392db34a978aad317"},{"path":"0211_city_commercial_home_online_admission_foundation.sql","sha256":"06637a04f0e627fd227d8aaa2d4ed99ada4736b04cd00be585ba47378e0a65de"},{"path":"0212_city_catalogue_stock_operational_wiring.sql","sha256":"14cc1f8c1fbfbdf2286dbcaf3e8106e4ae4d2fd22cbbf82207c1f84f183fcfcd"}];
+ assert.deepEqual(manifest,expectedManifest);
+ const sqls=[];for(const x of manifest){const s=await readFile(new URL('./'+x.path,import.meta.url),'utf8');assert.equal(sha(s),x.sha256);sqls.push(s);}
+ for(let i=0;i<4;i++){await db.exec(sqls[i]);console.log('replayed',manifest[i].path,manifest[i].sha256)}
+ assert.equal(await v('SELECT gramsetu_actor_private.reviewed_actor_wiring()'),false);
+ assert.equal(await v('SELECT gramsetu_actor_private.live_core_cutover_enabled()'),false);
+ assert.equal(await v('SELECT count(*)::int FROM gramsetu_actor_private.binding'),0);
+
+ {
+ const before=await catalog(),contract=JSON.parse(await readFile(new URL('./0209-operational-first-tranche.json',import.meta.url),'utf8')),sql=sqls[4];
+ assert.equal(Object.keys(contract).length,14);console.log('0209 SHA',sha(sql));
+ const tamper=before.f.find(x=>x.sig==='marketplace.issue_my_city_commercial_membership_document(uuid,uuid,uuid,boolean)');
+ await db.exec(tamper.def.replace(tamper.body,tamper.body+'\n-- local source drift\n'));
+ await assert.rejects(()=>db.exec(sql),/0209 canonical source drift/);await db.exec('ROLLBACK');await db.exec(tamper.def);
+ await db.exec(sql);const after=await catalog();assert.equal(after.f.length,before.f.length);assert.deepEqual(after.p,before.p);
+ const underlying=new Set([...Object.values(contract).map(x=>x.signature.replace('gramsetu_ops_runtime.','marketplace.')),'marketplace.current_auth_user_id()']);
+ let aclAdds=0;for(const old of before.f){const n=after.f.find(x=>x.sig===old.sig);const {acl,...meta}=n,{acl:prior,...priorMeta}=old;assert.deepEqual(meta,priorMeta,'canonical source/meta changed '+old.sig);
+ if(underlying.has(old.sig)){assert(acl.includes('gs_ops_wrapper_owner=X/'));assert.equal(acl.replace(/,gs_ops_wrapper_owner=X\/[^,}]+/,''),prior);aclAdds++}else assert.equal(acl,prior)
+ }
+ assert.equal(aclAdds,15);
+ assert.equal(await v('SELECT gramsetu_ops_private.reviewed_wiring()'),false);assert.equal(await v('SELECT count(*)::int FROM gramsetu_ops_private.lane_binding'),0);assert.equal(await v('SELECT count(*)::int FROM gramsetu_ops_private.operation_grants'),0);assert.equal(await v('SELECT count(*)::int FROM marketplace.city_commercial_live_launch_releases'),0);
+ const common=['gramsetu_ops_runtime.bind_actor(uuid,uuid,text,text,text,uuid,text,bigint,text)','gramsetu_ops_runtime.challenge(uuid)','gramsetu_ops_runtime.confirm_actor()'];
+ for(const r of ['gs_ops_applicant_rpc','gs_ops_verifier_rpc','gs_ops_activator_rpc']){
+  const expected=[...common,...Object.values(contract).filter(x=>x.lanes.includes(r)).map(x=>x.signature)].sort();
+  const actual=(await db.query("SELECT p.oid::regprocedure::text sig FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname NOT IN('pg_catalog','information_schema','pg_toast') AND n.nspname!~'^pg_(toast_)?temp_[0-9]+$' AND has_schema_privilege($1,n.oid,'USAGE') AND has_function_privilege($1,p.oid,'EXECUTE') ORDER BY 1",[r])).rows.map(x=>x.sig);assert.deepEqual(actual,expected);
+  const digest=sha(JSON.stringify(expected));assert.equal(await v('SELECT gramsetu_ops_private.effective_allowlist_sha($1)',[r]),digest);console.log('EXACT OPS ACL SHA',r,digest,'count',expected.length);
+  assert.equal(await v('SELECT rolcanlogin FROM pg_roles WHERE rolname=$1',[r]),false);await role(r);
+  await deny('SELECT * FROM gramsetu_ops_private.operation_grants');await deny('SELECT * FROM marketplace.orders');await deny('SELECT marketplace.read_my_city_commercial_enrollments()');await deny('SELECT gramsetu_actor_runtime.challenge()');await deny('SELECT gramsetu_ops_runtime.challenge($1)',[A]);
+  await db.exec('BEGIN');await db.query("SELECT set_config('request.jwt.claim.sub',$1,true)",[A]);await db.query("SELECT set_config('gramsetu.ops_actor',$1,true)",[B]);await deny("SELECT gramsetu_ops_runtime.bind_actor($1,$2,$3,'read_my_city_commercial_enrollments','self_list',NULL,$4,$5,$6)",[A,B,'a'.repeat(64),'b'.repeat(64),Math.floor(Date.now()/1000)+10,'c'.repeat(64)]);await db.exec('ROLLBACK');
+  await deny('SELECT gramsetu_ops_runtime.confirm_actor()');await role('postgres');
+ }
+ // Existing shopping roles cannot access operations; all six-wrapper ACLs unchanged.
+ for(const [r,digest] of [['gs_live_customer_rpc','989e10fc42d02c43e17c3cf44acab851a77f3aacbd32dbb7f9748406ef2ddc8c'],['gs_live_seller_rpc','b5f6c552d9beca0ccc9787144a4d23189a5d3649a170c08d9306393226d10c59']]){
+  assert.equal(await v('SELECT gramsetu_actor_private.effective_allowlist_sha($1)',[r]),digest);await role(r);await deny('SELECT gramsetu_ops_runtime.challenge($1)',[A]);await role('postgres')
+ }
+ await db.query('INSERT INTO neon_auth."user"(id,"emailVerified") VALUES($1,false),($2,true)',[A,B]);
+ assert.equal(await v("SELECT gramsetu_ops_private.staff_lane_current($1,'gs_ops_applicant_rpc')",[A]),false);assert.equal(await v("SELECT gramsetu_ops_private.staff_lane_current($1,'gs_ops_applicant_rpc')",[B]),true);assert.equal(await v("SELECT gramsetu_ops_private.staff_lane_current($1,'gs_ops_verifier_rpc')",[B]),false);
+ // Evaluate actual table CHECK predicates for every mutation, and typed assignment lane
+ // split from the exact stored function body; never enable or replace closed wiring.
+ const checks=(await db.query("SELECT pg_get_expr(conbin,conrelid) AS expr FROM pg_constraint WHERE conrelid='gramsetu_ops_private.operation_grants'::regclass AND contype='c'")).rows.map(x=>x.expr);
+ const digestCheck=checks.find(x=>x.includes('approved_args_sha256 IS NOT NULL'));
+ assert(digestCheck && digestCheck.includes('read_city_commercial_enrollment_policy'));
+ const readOnly=new Set(['read_city_commercial_enrollment_policy','read_my_city_commercial_enrollments','read_my_city_commercial_actor_activations','list_my_city_commercial_membership_documents','read_my_city_commercial_membership_document','list_my_city_commercial_enrollment_review_work']);
+ let mutationCount=0;
+ for(const n of Object.keys(contract)){
+  const q='SELECT '+digestCheck+' FROM (SELECT $1::text AS operation,$2::text AS approved_args_sha256) t';
+  assert.equal(await v(q,[n,null]),readOnly.has(n),n+' exact digest guard');
+  assert.equal(await v(q,[n,'a'.repeat(64)]),true);
+  if(!readOnly.has(n))mutationCount++;
+ }
+ assert.equal(mutationCount,8);
+ const act=(await db.query("SELECT prosrc FROM pg_proc WHERE oid='gramsetu_ops_runtime.act_my_city_commercial_enrollment_review(uuid,uuid,text,boolean)'::regprocedure")).rows[0].prosrc;
+ const pred=act.match(/IF p_confirmed IS DISTINCT FROM true OR NOT coalesce\((.*),false\) THEN RAISE EXCEPTION '0209 assignment lane action denied'/)[1];
+ for(const lane of ['gs_ops_verifier_rpc','gs_ops_activator_rpc','gs_ops_applicant_rpc']){
+  await role(lane);
+  for(const action of ['ATTEST','BIND_PENDING','ACTIVATE','OTHER',null]){
+   const expected=lane==='gs_ops_verifier_rpc'?action==='ATTEST':lane==='gs_ops_activator_rpc'?['BIND_PENDING','ACTIVATE'].includes(action):false;
+   assert.equal(await v('SELECT coalesce(('+pred.replaceAll('p_action','$1::text')+'),false)',[action]),expected,lane+' / '+action);
+  }
+  await role('postgres');
+ }
+ console.log('PASS actual catalog mutation-digest CHECK expression (8 write route names, 6 read names), stored typed action predicate all 15 role/action combinations; no wiring enabled.');
+ await role('authenticated');await db.exec('BEGIN');await db.query("SELECT set_config('request.jwt.claim.sub',$1,true)",[A]);assert.equal(await v('SELECT marketplace.current_auth_user_id()'),A);await deny('SELECT gramsetu_ops_runtime.challenge($1)',[A]);await db.exec('ROLLBACK');
+ console.log('PASS exact 132+0205+0206+0207+0208+0209 default-closed combined: canonical 492 function source/owner/config unchanged, 47 policies unchanged, only 15 exact NOLOGIN ops wrapper-owner EXECUTE additions, stale doc hash rejects, empty registry and no LIVE release, exact lane ACL digests, unverified account/staff denial, cross-commerce role denial, legacy auth unchanged. Full exact combined local replay; no hosted activation.');
+ }
+ await db.exec('SET SESSION AUTHORIZATION postgres');
+ {
+ const before=await catalog(),expected=JSON.parse(await readFile(new URL('./0210-expected-bodies.json',import.meta.url),'utf8')),sql=sqls[5];
+ const tamper=before.f.find(x=>x.sig==='marketplace.submit_registration(text,text,jsonb,jsonb,uuid)');
+ await db.exec(tamper.def.replace(tamper.body,tamper.body+'\n-- local drift\n'));await assert.rejects(()=>db.exec(sql),/0210 exact source\/owner\/ACL drift/);await db.exec('ROLLBACK');await db.exec(tamper.def);
+ await db.exec(sql);const after=await catalog();assert.equal(after.f.length,before.f.length);assert.deepEqual(after.p,before.p);
+ let n=0;for(const a of before.f){const b=after.f.find(x=>x.sig===a.sig);let {def,body,...meta}=b,{def:oldDef,body:oldBody,...oldMeta}=a;if(['marketplace.attest_city_commercial_business_role(uuid,text,uuid,boolean)','marketplace.bind_city_commercial_pending_role(uuid,uuid,boolean)','marketplace.activate_city_commercial_business_role(uuid,uuid,boolean)'].includes(a.sig)){assert(oldMeta.acl.includes('gs_ops_wrapper_owner=X/'));assert.equal(meta.acl,oldMeta.acl.replace(/,gs_ops_wrapper_owner=X\/[^,}]+/,''));delete oldMeta.acl;delete meta.acl}assert.deepEqual(meta,oldMeta);if(expected[a.sig]){assert.equal(body,expected[a.sig]);assert.equal(def,oldDef.replace(oldBody,()=>body));n++}else{assert.equal(body,oldBody);assert.equal(def,oldDef)}}
+ assert.equal(n,17);for(const [lane,shaExpected] of [['gs_ops_applicant_rpc','516a60a2b05acf2079006ab77e3b0b5cf6121198c3aabfe3520ee4b1be674441'],['gs_ops_verifier_rpc','14442927ed3bc2f6c1ac58bdf23cced2017dce1cfdb4d483885320864ab19072'],['gs_ops_activator_rpc','5eba87f7313a7ba3a1b6297f2ddcfb5848908eab73bc3f42e19c8f6773b81026']])assert.equal(await v('SELECT gramsetu_ops_private.effective_allowlist_sha($1)',[lane]),shaExpected);
+ for(const r of ['gs_ops_applicant_rpc','gs_ops_verifier_rpc','gs_ops_activator_rpc']){assert.equal(await v('SELECT rolcanlogin FROM pg_roles WHERE rolname=$1',[r]),false);await role(r);await deny('SELECT marketplace.current_auth_user_id()');await deny('SELECT gramsetu_ops_runtime.challenge($1)',[A]);await role('postgres')}
+ await role('authenticated');await db.exec('BEGIN');await db.query("SELECT set_config('request.jwt.claim.sub',$1,true)",[A]);await db.query("SELECT set_config('gramsetu.ops_actor',$1,true)",[B]);assert.equal(await v('SELECT marketplace.current_auth_user_id()'),A);await db.exec('ROLLBACK');await role('postgres');
+ assert.equal(await v('SELECT gramsetu_ops_private.reviewed_wiring()'),false);assert.equal(await v('SELECT count(*)::int FROM gramsetu_ops_private.operation_grants'),0);
+ console.log('PASS 132+0205–0210 exact native source drift, 17 body-only changes, 492 canonical metadata/ACL and 47 policy legacy parity, ops runtime denied/no login/empty and legacy actor unchanged',sha(sql));
+ }
+
+ await db.exec('SET SESSION AUTHORIZATION postgres');
+ await db.exec(sqls[6]);
+ {
+ const q=async s=>(await db.query(s)).rows[0];
+ const tables=['city_commercial_home_online_admission_reviews','city_commercial_home_online_admission_revocations','city_commercial_home_address_access_reviews','city_commercial_home_action_review_packets','city_commercial_home_action_packet_applications','city_commercial_home_online_private_revocations'];
+ for(const t of tables)for(const role of ['anonymous','authenticated','gs_live_customer_rpc','gs_live_seller_rpc']) {
+  assert.equal((await q("SELECT has_table_privilege('"+role+"','marketplace."+t+"','SELECT,INSERT,UPDATE,DELETE,TRUNCATE') AS allowed")).allowed,false);
+ }
+ for(const role of ['anonymous','authenticated','gs_live_customer_rpc','gs_live_seller_rpc']) assert.equal((await q("SELECT has_function_privilege('"+role+"','marketplace.assess_home_online_admission_foundation(uuid,text)','EXECUTE') AS allowed")).allowed,false);
+ assert.equal((await q("SELECT marketplace.assess_home_online_admission_foundation(gen_random_uuid(),repeat('a',40)) AS assessment")).assessment.allowed,false);
+ await db.exec("CREATE TEMP TABLE qa_0211_checkout(mode text);CREATE TRIGGER qa_live_guard BEFORE INSERT ON qa_0211_checkout FOR EACH ROW EXECUTE FUNCTION marketplace.guard_home_online_live_checkout_closed();");
+ await assert.rejects(db.exec("INSERT INTO qa_0211_checkout VALUES('live')"),e=>e.code==='42501');
+ await db.exec("INSERT INTO qa_0211_checkout VALUES('test')");
+ assert.equal((await q("SELECT count(*)::int AS n FROM qa_0211_checkout")).n,1);
+ console.log('PASS 0211 default closed, private table/function grants absent, direct hypothetical LIVE append denied, TEST unchanged');
+ }
+ {
+ const catalog=async()=>({f:(await db.query("SELECT p.oid::regprocedure::text sig,p.prosrc body,pg_get_functiondef(p.oid) def,p.proacl::text acl,pg_get_userbyid(p.proowner) owner,p.prosecdef,p.provolatile,p.proparallel,p.proconfig,p.proisstrict,p.proleakproof,p.procost,p.prorows,p.prorettype::regtype::text result FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='marketplace' ORDER BY sig")).rows,p:(await db.query("SELECT * FROM pg_policies WHERE schemaname='marketplace' ORDER BY tablename,policyname")).rows});
+ const before=await catalog(),expected=JSON.parse(await readFile(new URL('./0212-expected-bodies.json',import.meta.url),'utf8')),manifest=JSON.parse(await readFile(new URL('./0212-external-route-manifest.json',import.meta.url),'utf8')),sql=sqls[7];
+ const v=async(q,p=[])=>Object.values((await db.query(q,p)).rows[0])[0],deny=async(q,p=[])=>assert.rejects(()=>db.query(q,p),e=>e.code==='42501');
+ const tamper=before.f.find(x=>x.sig==='marketplace.receive_city_commercial_source_inventory(uuid,uuid,uuid,uuid,integer,boolean)');
+ await db.exec(tamper.def.replace(tamper.body,()=>tamper.body+'\n-- drift\n'));await assert.rejects(()=>db.exec(sql),/0212 exact source/);await db.exec('ROLLBACK');await db.exec(tamper.def);
+ await db.exec(sql);const after=await catalog();assert.equal(after.f.length,before.f.length);assert.deepEqual(after.p,before.p);
+ const added=new Set(Object.values(manifest).map(x=>x.canonical_signature));let n=0,g=0;
+ for(const a of before.f){const b=after.f.find(x=>x.sig===a.sig);let {def,body,...meta}=b,{def:oldDef,body:oldBody,...oldMeta}=a;if(added.has(a.sig)){assert(meta.acl.includes('gs_ops_wrapper_owner=X/'));assert.equal(meta.acl.replace(/,gs_ops_wrapper_owner=X\/[^,}]+/,''),oldMeta.acl);delete meta.acl;delete oldMeta.acl;g++}assert.deepEqual(meta,oldMeta);if(expected[a.sig]){assert.equal(body,expected[a.sig]);assert.equal(def,oldDef.replace(oldBody,()=>body));n++}else{assert.equal(body,oldBody);assert.equal(def,oldDef)}}
+ assert.equal(n,12);assert.equal(g,15);
+ const ck=(await db.query("SELECT pg_get_constraintdef(oid) AS d FROM pg_constraint WHERE conrelid='gramsetu_ops_private.operation_grants'::regclass AND contype='c'")).rows.map(r=>r.d).find(d=>d.includes('approved_args_sha256')&&d.includes('operation = ANY'));
+ assert(ck&&ck.includes('approved_args_sha256 IS NOT NULL'));
+ for(const name of Object.keys(manifest))assert(!ck.includes("'"+name+"'"),'new read/write digest exception '+name);
+ console.log('PASS exact argument digest required for all 15 new read/write operations');
+
+ const common=['gramsetu_ops_runtime.bind_actor(uuid,uuid,text,text,text,uuid,text,bigint,text)','gramsetu_ops_runtime.challenge(uuid)','gramsetu_ops_runtime.confirm_actor()'];
+ const lanes=[...new Set(Object.values(manifest).flatMap(x=>x.lanes))];
+ for(const r of lanes){
+  const expectedSignatures=[...common,...Object.values(manifest).filter(x=>x.lanes.includes(r)).map(x=>x.signature)].sort();
+  const actual=(await db.query("SELECT p.oid::regprocedure::text sig FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname NOT IN('pg_catalog','information_schema','pg_toast') AND n.nspname!~'^pg_(toast_)?temp_[0-9]+$' AND has_schema_privilege($1,n.oid,'USAGE') AND has_function_privilege($1,p.oid,'EXECUTE') ORDER BY 1",[r])).rows.map(x=>x.sig);assert.deepEqual(actual,expectedSignatures);
+  const digest=sha(JSON.stringify(expectedSignatures));assert.equal(await v('SELECT gramsetu_ops_private.effective_allowlist_sha($1)',[r]),digest);assert.equal(await v('SELECT rolcanlogin FROM pg_roles WHERE rolname=$1',[r]),false);
+  await db.exec('SET SESSION AUTHORIZATION '+r);await deny('SELECT * FROM marketplace.inventory_lots');await deny('SELECT * FROM gramsetu_ops_private.operation_grants');await deny('SELECT gramsetu_ops_runtime.challenge($1)',['11111111-1111-4111-8111-111111111111']);await deny('SELECT marketplace.current_auth_user_id()');await db.exec('SET SESSION AUTHORIZATION postgres');
+  console.log('ACL',r,digest);
+ }
+ for(const [r,h] of [['gs_ops_applicant_rpc','516a60a2b05acf2079006ab77e3b0b5cf6121198c3aabfe3520ee4b1be674441'],['gs_ops_verifier_rpc','14442927ed3bc2f6c1ac58bdf23cced2017dce1cfdb4d483885320864ab19072'],['gs_ops_activator_rpc','5eba87f7313a7ba3a1b6297f2ddcfb5848908eab73bc3f42e19c8f6773b81026']])assert.equal(await v('SELECT gramsetu_ops_private.effective_allowlist_sha($1)',[r]),h);
+ assert.equal(await v('SELECT gramsetu_ops_private.reviewed_wiring()'),false);assert.equal(await v('SELECT count(*)::int FROM gramsetu_ops_private.operation_grants'),0);assert.equal(await v('SELECT count(*)::int FROM gramsetu_ops_private.lane_binding'),0);
+ await db.exec('SET SESSION AUTHORIZATION authenticated');await db.exec('BEGIN');await db.query("SELECT set_config('request.jwt.claim.sub',$1,true)",['11111111-1111-4111-8111-111111111111']);await db.query("SELECT set_config('gramsetu.ops_actor',$1,true)",['22222222-2222-4222-8222-222222222222']);assert.equal(await v('SELECT marketplace.current_auth_user_id()'),'11111111-1111-4111-8111-111111111111');await db.exec('ROLLBACK');await db.exec('SET SESSION AUTHORIZATION postgres');
+ console.log('PASS exact 132+0205–0212 closed: 12 canonical body changes, 15 exact NOLOGIN wrapper owner canonical grants, all other metadata/ACL and policies unchanged, 8 lanes exact, existing 3 lanes unchanged, old AUTH actor unchanged with forged GUC, all registries empty',sha(sql),before.f.length,before.p.length);
+ }
+ await db.exec('SET SESSION AUTHORIZATION postgres');
+ assert.equal(await v('SELECT gramsetu_ops_private.reviewed_wiring()'),false);
+ assert.equal(await v('SELECT gramsetu_actor_private.reviewed_actor_wiring()'),false);
+ assert.equal(await v('SELECT count(*)::int FROM gramsetu_ops_private.lane_binding'),0);
+ for(const [lane,h] of [['gs_live_customer_rpc','989e10fc42d02c43e17c3cf44acab851a77f3aacbd32dbb7f9748406ef2ddc8c'],['gs_live_seller_rpc','b5f6c552d9beca0ccc9787144a4d23189a5d3649a170c08d9306393226d10c59']]){
+  assert.equal(await v('SELECT gramsetu_actor_private.effective_allowlist_sha($1)',[lane]),h);
+  assert.equal(await v('SELECT rolcanlogin FROM pg_roles WHERE rolname=$1',[lane]),false);
+ }
+ console.log('PASS final closed core lane hashes and NOLOGIN unchanged');
+
+ const extRoot=new URL('./increment-0213-0214/',import.meta.url);
+ const sql13=await readFile(new URL('0213_city_payment_buyer_preflight.sql',extRoot),'utf8');
+ const sql14=await readFile(new URL('0214_city_commercial_home_admission_null_safe.sql',extRoot),'utf8');
+ assert.equal(sha(sql13),'3ad0d30ed33619f7402f189cf41167763b9ec482efb53e5dc2f3e20587b0bf4f');
+ assert.equal(sha(sql14),'8982209aeb19ec05cc96c7f7fdba2c7390b03a1ca543dd16f8d24e3e1d49ebc2');
+ const before13=await catalog();
+ await db.exec(sql13);assert.deepEqual(await catalog(),before13);
+ const preflightLane='gs_payment_buyer_preflight';
+ const pfSigs=['gramsetu_payment_buyer_runtime.authorize(uuid,text,uuid,text,text,text,bigint,text)','gramsetu_payment_buyer_runtime.challenge()'];
+ assert.equal(await v('SELECT rolcanlogin FROM pg_roles WHERE rolname=$1',[preflightLane]),false);
+ assert.equal(await v('SELECT gramsetu_payment_buyer_private.reviewed_wiring()'),false);
+ assert.equal(await v('SELECT count(*)::int FROM gramsetu_payment_buyer_private.binding'),0);
+ assert.equal(await v('SELECT gramsetu_actor_private.effective_allowlist_sha($1)',[preflightLane]),sha(JSON.stringify(pfSigs)));
+ const pfAcl=(await db.query("SELECT p.oid::regprocedure::text sig FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname NOT IN('pg_catalog','information_schema','pg_toast') AND n.nspname!~'^pg_(toast_)?temp_[0-9]+$' AND has_schema_privilege($1,n.oid,'USAGE') AND has_function_privilege($1,p.oid,'EXECUTE') ORDER BY 1",[preflightLane])).rows.map(r=>r.sig);
+ assert.deepEqual(pfAcl,pfSigs);
+ await role(preflightLane);await deny('SELECT gramsetu_payment_buyer_runtime.challenge()');await deny('SELECT * FROM gramsetu_payment_buyer_private.binding');await deny('SELECT * FROM marketplace.orders');await role('postgres');
+ for(const r of ['authenticated','anonymous']){await role(r);await deny('SELECT gramsetu_payment_buyer_runtime.challenge()');await role('postgres');}
+ console.log('PASS 0213 exact default closed; canonical metadata parity, only two callable private SQL signatures, no login, registry empty, legacy roles denied');
+ const old14=before13.f.find(r=>r.sig==='marketplace.assess_home_online_admission_foundation(uuid,text)');
+ assert(old14);await db.exec(sql14);
+ const after14=await catalog(),new14=after14.f.find(r=>r.sig===old14.sig);
+ assert(new14&&new14.body!==old14.body);
+ assert.equal(new14.body,old14.body.replace("IF oldassessment->>'review_status' NOT IN","IF coalesce(oldassessment->>'review_status','') NOT IN"));
+ assert.deepEqual(after14.f.map(r=>r.sig===old14.sig?{...r,body:old14.body,def:old14.def}:r),before13.f);assert.deepEqual(after14.p,before13.p);
+ const status14=await v("SELECT marketplace.assess_home_online_admission_foundation('11111111-1111-4111-8111-111111111111','aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')");
+ assert.equal(status14.review_status,'MISSING_CURRENT_REVIEW');
+ for(const k of ['allowed','live_home_enabled','address_access_enabled','action_packet_apply_enabled'])assert.equal(status14[k],false);
+ console.log('PASS 0214 exact null-safe body-only change, canonical metadata and policies unchanged, admission remains false');
+
+ const nextRoot=new URL('./increment-0215-0217/',import.meta.url);
+ const f15=await readFile(new URL('0215_city_reviewed_packet_actions.sql',nextRoot),'utf8'),f16=await readFile(new URL('0216_city_commercial_cash_channels_foundation.sql',nextRoot),'utf8'),f17=await readFile(new URL('0217_city_refund_status_runtime.sql',nextRoot),'utf8');
+ assert.equal(sha(f15),'0f25fe6ecf9a9de5f6cbeba116f6d177ee9358c3c4bc56b4241f54d17f4af059');assert.equal(sha(f16),'928212bd09d9d8ad14d740b8d2ba1a5e07ee1119c195fae7a0659cbb58f98f91');assert.equal(sha(f17),'ed603ce00f8a8ed207be61ecccf40a98b475e2c61526b1813e2811fa6fda07b9');
+ const c15=await catalog();await db.exec(f15);assert.deepEqual(await catalog(),c15);
+ assert.equal(await v('SELECT gramsetu_ops_private.reviewed_wiring()'),false);
+ assert.equal(await v('SELECT count(*)::int FROM gramsetu_ops_private.reviewed_packet_actions'),0);
+ assert.equal(await v('SELECT count(*)::int FROM gramsetu_ops_private.operation_grants'),0);
+ const signatures=async r=>(await db.query("SELECT p.oid::regprocedure::text sig FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname NOT IN('pg_catalog','information_schema','pg_toast') AND n.nspname!~'^pg_(toast_)?temp_[0-9]+$' AND has_schema_privilege($1,n.oid,'USAGE') AND has_function_privilege($1,p.oid,'EXECUTE') ORDER BY 1",[r])).rows.map(x=>x.sig);
+ const issuer='gs_ops_packet_issuer';assert.deepEqual(await signatures(issuer),['gramsetu_ops_private.issue_reviewed_packet_action(uuid,uuid)']);
+ assert.equal(await v('SELECT rolcanlogin FROM pg_roles WHERE rolname=$1',[issuer]),false);
+ for(const [r,h] of [['gs_ops_source_receive_rpc','1385e5607496d7aa6f9992b3ae0b3f67e98eeff22d400aae53e0c794725c1fa1'],['gs_ops_source_inspect_rpc','d09f16e4a7ee0d7eae05628eb28a749a6fa0873b67059231d65c94bed04b0794'],['gs_ops_custody_dispatch_rpc','8a0e81c8d8083bfbc73833b86ad881cc2c2f70097c4c9337dcd9de6f832c439c'],['gs_ops_custody_receive_rpc','3d9c1e411cac60fa96583447a785d0073d2135a577406eae05592395512ff5b9']]){
+ assert.equal(await v('SELECT rolcanlogin FROM pg_roles WHERE rolname=$1',[r]),false);assert.equal(sha(JSON.stringify(await signatures(r))),h);assert.equal(await v('SELECT gramsetu_ops_private.effective_allowlist_sha($1)',[r]),h);
+ await role(r);await deny('SELECT * FROM gramsetu_ops_private.reviewed_packet_actions');await role('postgres');
+ }
+ await role(issuer);await deny("SELECT gramsetu_ops_private.issue_reviewed_packet_action('11111111-1111-4111-8111-111111111111','11111111-1111-4111-8111-111111111111')");await role('postgres');
+ console.log('PASS 0215 exact default closed, canonical parity, sole issuer signature, four exact lanes, raw data denied');
+ await db.exec(f16);
+ const cashTables=['city_commercial_cash_channel_reviews','city_commercial_cash_channel_revocations','city_commercial_cash_channel_action_reviews','city_commercial_cash_channel_action_revocations'];
+ for(const t of cashTables){assert.equal(await v("SELECT relrowsecurity AND relforcerowsecurity FROM pg_class WHERE oid=to_regclass($1)",['marketplace.'+t]),true);assert.equal(await v("SELECT count(*)::int FROM marketplace."+t),0);
+ for(const r of ['anonymous','authenticated','gs_live_customer_rpc','gs_live_seller_rpc'])assert.equal(await v("SELECT has_table_privilege($1,$2,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE')",[r,'marketplace.'+t]),false);}
+ for(const r of ['anonymous','authenticated','gs_live_customer_rpc','gs_live_seller_rpc'])assert.equal(await v("SELECT has_function_privilege($1,'marketplace.assess_city_commercial_cash_channel_foundation(uuid,text)','EXECUTE')",[r]),false);
+ const cash=await v("SELECT marketplace.assess_city_commercial_cash_channel_foundation(gen_random_uuid(),repeat('a',40))");for(const k of ['allowed','real_cash_enabled','home_cod_enabled','receipt_issuance_enabled','ledger_posting_enabled'])assert.equal(cash[k],false);
+ await db.exec("CREATE TEMP TABLE qa_0216_cash(order_id uuid); CREATE TRIGGER qa_0216_guard BEFORE INSERT ON qa_0216_cash FOR EACH ROW EXECUTE FUNCTION marketplace.guard_cash_center_live_append_closed()");
+ await deny("INSERT INTO qa_0216_cash VALUES(gen_random_uuid())");
+ console.log('PASS 0216 default closed, four private FORCE-RLS tables, missing-order append denied');
+ const c17=await catalog();await db.exec(f17);assert.deepEqual(await catalog(),c17);
+ const rr='gs_refund_status_read';const rrSig=['gramsetu_refund_read_runtime.challenge()','gramsetu_refund_read_runtime.status(uuid,text,uuid,uuid,text,text,text,bigint,text)'];assert.deepEqual(await signatures(rr),rrSig);
+ assert.equal(await v('SELECT rolcanlogin FROM pg_roles WHERE rolname=$1',[rr]),false);assert.equal(await v('SELECT gramsetu_refund_read_private.reviewed_wiring()'),false);assert.equal(await v('SELECT count(*)::int FROM gramsetu_refund_read_private.binding'),0);assert.equal(await v('SELECT count(*)::int FROM gramsetu_refund_read_private.staff_scope'),0);
+ await role(rr);await deny('SELECT gramsetu_refund_read_runtime.challenge()');await deny('SELECT * FROM marketplace.refunds');await deny('SELECT * FROM gramsetu_refund_read_private.staff_scope');await role('postgres');
+ console.log('PASS 0217 exact default closed, canonical parity, two signatures only, NOLOGIN, empty private registries, no raw data');
+
+ const f18=await readFile(new URL('./increment-0218/0218_city_reviewed_packet_atomic_guard.sql',import.meta.url),'utf8');
+ assert.equal(sha(f18),'2ee78f63fe3438ec7f061be4548cebf4b31684d24a64f8c1c099865b14a0fb48');
+ const c18=await catalog();
+ const opCatalog=async()=> (await db.query("SELECT p.oid::regprocedure::text sig,p.prosrc body,pg_get_functiondef(p.oid) def,p.proacl::text acl,pg_get_userbyid(p.proowner) owner,p.prosecdef,p.provolatile,p.proparallel,p.proconfig,p.proisstrict,p.proleakproof,p.procost,p.prorows,p.prorettype::regtype::text result FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname IN('gramsetu_ops_runtime','gramsetu_ops_private') ORDER BY sig")).rows;
+ const pc18=await opCatalog();
+ const triggerCatalog=async()=> (await db.query("SELECT tgname,pg_get_triggerdef(oid) def,tgenabled FROM pg_trigger WHERE tgname IN('custody_packet_revocation_lock','inbound_packet_revocation_lock') ORDER BY tgname")).rows;
+ const tr18=await triggerCatalog();assert.equal(tr18.length,2);
+ const beforeACL={};for(const r of ['gs_ops_source_receive_rpc','gs_ops_source_inspect_rpc','gs_ops_custody_dispatch_rpc','gs_ops_custody_receive_rpc','gs_ops_packet_issuer'])beforeACL[r]=await signatures(r);
+ await db.exec(f18);assert.deepEqual(await catalog(),c18);assert.deepEqual(await triggerCatalog(),tr18);
+ const after18=await opCatalog();
+ const expectedChanges=['gramsetu_ops_runtime.dispatch_city_inventory_custody(uuid,uuid,uuid,integer,boolean)','gramsetu_ops_runtime.inspect_city_commercial_source_inventory(uuid,uuid,integer,integer,boolean)','gramsetu_ops_runtime.receive_city_commercial_source_inventory(uuid,uuid,uuid,uuid,integer,boolean)','gramsetu_ops_runtime.receive_city_inventory_custody(uuid,integer,boolean,boolean)'];
+ assert.equal(after18.length,pc18.length+1);
+ for(const old of pc18){const now=after18.find(r=>r.sig===old.sig);assert(now);
+ if(expectedChanges.includes(old.sig)){assert.notEqual(now.body,old.body);assert.equal(now.body.replace(/PERFORM gramsetu_ops_private.require_current_reviewed_packet\('[a-z_]+',v_actor\); /,''),old.body);assert.deepEqual({...now,body:old.body,def:old.def},old);}else assert.deepEqual(now,old);}
+ const guard=after18.find(r=>r.sig==='gramsetu_ops_private.require_current_reviewed_packet(text,uuid)');assert(guard&&guard.prosecdef&&guard.provolatile==='v');
+ assert.equal(await v("SELECT has_function_privilege('gs_ops_wrapper_owner','gramsetu_ops_private.require_current_reviewed_packet(text,uuid)','EXECUTE')"),true);
+ for(const [r,sigs] of Object.entries(beforeACL)){assert.deepEqual(await signatures(r),sigs);assert.equal(await v("SELECT has_function_privilege($1,'gramsetu_ops_private.require_current_reviewed_packet(text,uuid)','EXECUTE')",[r]),false);assert.equal(await v('SELECT rolcanlogin FROM pg_roles WHERE rolname=$1',[r]),false);}
+ for(const r of ['anonymous','authenticated'])assert.equal(await v("SELECT has_function_privilege($1,'gramsetu_ops_private.require_current_reviewed_packet(text,uuid)','EXECUTE')",[r]),false);
+ assert.equal(await v('SELECT gramsetu_ops_private.reviewed_wiring()'),false);assert.equal(await v('SELECT count(*)::int FROM gramsetu_ops_private.reviewed_packet_actions'),0);
+ console.log('PASS 0218 exact reviewed four typed bodies only + one private helper owner grant, prior runtime ACL/revocation triggers and canonical metadata unchanged');
+
+ const f19=await readFile(new URL('./increment-0219/0219_city_commercial_home_failed_attempt_test.sql',import.meta.url),'utf8');
+ assert.equal(sha(f19),'db9afeb87fd50e8d2835cc5fbcc1f32a4e1be43e8b3b2185fb151b1de46f7b2c');
+ const c19=await catalog();await db.exec(f19);const a19=await catalog();assert.deepEqual(a19.p,c19.p);assert.equal(a19.f.length,c19.f.length+4);
+ const dest19='marketplace.read_my_city_commercial_home_destination(uuid)';
+ for(const old of c19.f){const now=a19.f.find(r=>r.sig===old.sig);assert(now);if(old.sig===dest19){assert.equal(now.body.replace("IF NOT FOUND OR EXISTS(SELECT 1 FROM marketplace.city_commercial_home_recovery_events WHERE order_id=p_order AND operation='FAILED_ATTEMPT') THEN RETURN NULL; END IF;","IF NOT FOUND THEN RETURN NULL; END IF;"),old.body);assert.deepEqual({...now,body:old.body,def:old.def},old);}else assert.deepEqual(now,old);}
+ const recoveryTables=['city_commercial_home_recovery_packets','city_commercial_home_recovery_packet_revocations','city_commercial_home_recovery_events'];
+ for(const t of recoveryTables){assert.equal(await v("SELECT relrowsecurity AND relforcerowsecurity FROM pg_class WHERE oid=to_regclass($1)",['marketplace.'+t]),true);assert.equal(await v('SELECT count(*)::int FROM marketplace.'+t),0);
+ for(const r of ['anonymous','authenticated','gs_live_customer_rpc','gs_live_seller_rpc'])assert.equal(await v("SELECT has_table_privilege($1,$2,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE')",[r,'marketplace.'+t]),false);}
+ const recoveryFunctions=['marketplace.apply_my_city_commercial_home_recovery_packet(uuid,uuid,boolean)','marketplace.read_my_city_commercial_home_recovery(uuid)'];
+ for(const f of recoveryFunctions){assert.equal(await v("SELECT has_function_privilege('authenticated',$1,'EXECUTE')",[f]),true);for(const r of ['anonymous','gs_live_customer_rpc','gs_live_seller_rpc'])assert.equal(await v("SELECT has_function_privilege($1,$2,'EXECUTE')",[r,f]),false);}
+ assert.equal(await v("SELECT count(*)::int FROM pg_trigger WHERE tgname IN('home_failed_attempt_handover_guard','home_recovery_packet_revoke_lock') AND tgenabled='O'"),2);
+ await role('authenticated');await deny("SELECT * FROM marketplace.city_commercial_home_recovery_packets");await deny("SELECT marketplace.apply_my_city_commercial_home_recovery_packet('11111111-1111-4111-8111-111111111111','11111111-1111-4111-8111-111111111111',true)");await role('postgres');
+ console.log('PASS 0219 exact one destination body-only change + four new functions, three FORCE-RLS private tables, two pinned enabled guards and only legacy authenticated TEST RPC grants');
+
+ const f20=await readFile(new URL('./increment-0220/0220_city_packet_read_committed_guard.sql',import.meta.url),'utf8');
+ assert.equal(sha(f20),'5868f8c70b62d9755432a0b69bdca9a6e4d18b19cf53990ddaf073efd2308863');
+ const c20=await catalog(),o20=await opCatalog();await db.exec(f20);assert.deepEqual(await catalog(),c20);assert.deepEqual(await triggerCatalog(),tr18);
+ const a20=await opCatalog();assert.equal(a20.length,o20.length);
+ const sig20='gramsetu_ops_private.require_current_reviewed_packet(text,uuid)';
+ for(const old of o20){const now=a20.find(r=>r.sig===old.sig);assert(now);if(old.sig===sig20){assert.notEqual(now.body,old.body);assert(now.body.includes("current_setting('transaction_isolation',true) IS DISTINCT FROM 'read committed'"));assert(now.body.includes("WHEN 'dispatch_city_inventory_custody' THEN 'gs_ops_custody_dispatch_rpc'"));assert.deepEqual({...now,body:old.body,def:old.def},old);}else assert.deepEqual(now,old);}
+ for(const [r,sigs] of Object.entries(beforeACL))assert.deepEqual(await signatures(r),sigs);
+ assert.equal(await v('SELECT gramsetu_ops_private.reviewed_wiring()'),false);
+ console.log('PASS 0220 exact one helper body-only change, READ COMMITTED/exact physical lane gate, all ACL/canonical metadata/trigger parity preserved');
+
+ const f21=await readFile(new URL('./increment-0221/0221_city_commercial_collection_page.sql',import.meta.url),'utf8');
+ const f22=await readFile(new URL('./increment-0222/0222_city_refund_status_discovery.sql',import.meta.url),'utf8');
+ assert.equal(sha(f21),'a63745d72b9f80f51dd59e03063430bd8f4b7ea159e571950112f9a4b039ba15');assert.equal(sha(f22),'e26d47c776c68e939ecea52351391793e652ac753ed59cf88ec0f60e622564d8');
+ const c21=await catalog();await db.exec(f21);const a21=await catalog();assert.deepEqual(a21.p,c21.p);assert.equal(a21.f.length,c21.f.length+2);
+ const new21=['marketplace.city_commercial_collection_cursor(text,text,text,text,text,uuid)','marketplace.list_city_commercial_pickup_collection_page(text,text,text,text,text,text,integer)'];
+ assert.deepEqual(a21.f.filter(r=>!new21.includes(r.sig)),c21.f);
+ for(const r of ['anonymous','authenticated']){assert.equal(await v("SELECT has_function_privilege($1,$2,'EXECUTE')",[r,new21[0]]),false);assert.equal(await v("SELECT has_function_privilege($1,$2,'EXECUTE')",[r,new21[1]]),true);}
+ await role('anonymous');await deny('SELECT * FROM marketplace.city_commercial_offer_scopes');await deny("SELECT marketplace.city_commercial_collection_cursor('456001','ALL','test','','ANY','11111111-1111-4111-8111-111111111111')");
+ const browse21=await v("SELECT marketplace.list_city_commercial_pickup_collection_page('456001','ALL','test','','ANY',NULL,12)");
+ assert.deepEqual(browse21,{offers:[],limited:false,next_cursor:null});await role('postgres');
+ console.log('PASS 0221 exact additive two functions only, prior canonical metadata/RLS unchanged, private helper/table denied, empty public query safe');
+ const c22=await catalog();await db.exec(f22);assert.deepEqual(await catalog(),c22);
+ const discovery='gs_refund_status_discovery';const dsig=['gramsetu_refund_discovery_runtime.challenge()','gramsetu_refund_discovery_runtime.list_status(uuid,text,text,integer,bigint,text)','gramsetu_refund_discovery_runtime.read_status(uuid,text,text,integer,text,bigint,text)'];
+ assert.deepEqual(await signatures(discovery),dsig);
+ assert.equal(await v('SELECT gramsetu_actor_private.effective_allowlist_sha($1)',[discovery]),sha(JSON.stringify(dsig)));
+ assert.equal(await v('SELECT rolcanlogin FROM pg_roles WHERE rolname=$1',[discovery]),false);
+ assert.equal(await v('SELECT gramsetu_refund_discovery_private.reviewed_wiring()'),false);
+ assert.equal(await v('SELECT count(*)::int FROM gramsetu_refund_discovery_private.binding'),0);
+ await role(discovery);await deny('SELECT gramsetu_refund_discovery_runtime.challenge()');await deny('SELECT * FROM marketplace.refunds');await deny('SELECT * FROM gramsetu_refund_discovery_private.binding');await deny('SELECT gramsetu_refund_read_runtime.challenge()');await role('postgres');
+ for(const r of ['anonymous','authenticated']){await role(r);await deny('SELECT gramsetu_refund_discovery_runtime.challenge()');await role('postgres');}
+ console.log('PASS 0222 exact default closed, three callable signatures only, no login, empty registry, no raw record/0217 runtime access, canonical parity');
+
+ const f23=await readFile(new URL('./increment-0223/0223_city_test_aftercare_typed.sql',import.meta.url),'utf8');
+ assert.equal(sha(f23),'bd0b23cb3fae16e65feb5a6eefd33bd8dde4c4a9e29228ac3e10691fe8fbfe83');
+ const manifest23=JSON.parse(await readFile(new URL('./increment-0223/0223-route-manifest.json',import.meta.url),'utf8')),lanes23=JSON.parse(await readFile(new URL('./increment-0223/0223-lane-acls.json',import.meta.url),'utf8'));
+ assert.equal(Object.keys(manifest23).length,15);assert.equal(lanes23.length,5);
+ const c23=await catalog(),o23=await opCatalog();await db.exec(f23);const a23=await catalog(),p23=await opCatalog();
+ assert.equal(a23.f.length,c23.f.length);assert.deepEqual(a23.p,c23.p);
+ const changedSupport=new Set(['marketplace.list_my_city_commercial_support(integer)','marketplace.read_my_city_commercial_support_case(uuid)','marketplace.open_my_city_commercial_support(uuid,uuid,text,text,boolean)','marketplace.act_my_city_commercial_support(uuid,uuid,integer,text,text,uuid,boolean)','marketplace.list_city_commercial_support_assignees(uuid)','marketplace.guard_city_commercial_support_ticket_update()']);
+ const newLanes=lanes23.map(x=>x.lane),newLaneList=newLanes.map(x=>",'"+x+"'").join('');
+ const delegated=new Set(Object.values(manifest23).map(v=>v.canonical_signature));delegated.add('marketplace.current_auth_user_id()');
+ const parseAcl=x=>new Set((x||'{}').slice(1,-1).split(',').filter(Boolean));
+ for(const old of c23.f){const rec=a23.f.find(x=>x.sig===old.sig);assert(rec);let b=old.body;
+  if(changedSupport.has(old.sig)){assert.equal((b.match(/auth\.uid\(\)/g)||[]).length,1);b=b.replace('auth.uid()','marketplace.current_auth_user_id()');}
+  if(old.sig==='marketplace.current_auth_user_id()'){b=b.replace("'gs_ops_custody_receive_rpc')","'gs_ops_custody_receive_rpc'"+newLaneList+")");}
+  assert.equal(rec.body,b,'canonical body '+old.sig);
+  const acl=parseAcl(rec.acl),oldAcl=parseAcl(old.acl);if(delegated.has(old.sig))oldAcl.add('gs_ops_aftercare_wrapper_owner=X/'+old.owner);assert.deepEqual([...acl].sort(),[...oldAcl].sort(),'canonical ACL '+old.sig);
+  assert.deepEqual({...rec,body:old.body,def:old.def,acl:old.acl},old);
+ }
+ for(const l of lanes23){const expected=['gramsetu_ops_runtime.challenge(uuid)','gramsetu_ops_runtime.bind_actor(uuid,uuid,text,text,text,uuid,text,bigint,text)','gramsetu_ops_runtime.confirm_actor()',...Object.values(manifest23).filter(v=>v.lanes.includes(l.lane)).map(v=>v.signature)].sort();
+  const actual=await signatures(l.lane);assert.deepEqual(actual,expected);assert.equal(sha(JSON.stringify(actual)),l.sha);assert.equal(await v('SELECT gramsetu_ops_private.effective_allowlist_sha($1)',[l.lane]),l.sha);
+  assert.equal(await v("SELECT NOT(rolcanlogin OR rolinherit OR rolbypassrls OR rolsuper OR rolcreaterole OR rolcreatedb OR rolreplication) FROM pg_roles WHERE rolname=$1",[l.lane]),true);
+  for(const rel of ['marketplace.orders','marketplace.support_tickets','marketplace.refunds','gramsetu_ops_private.operation_grants'])assert.equal(await v("SELECT has_table_privilege($1,$2,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE')",[l.lane,rel]),false);
+  await role(l.lane);await deny('SELECT * FROM marketplace.support_tickets');await deny('SELECT * FROM marketplace.refunds');await deny("SELECT gramsetu_ops_runtime.challenge('11111111-1111-4111-8111-111111111111')");await role('postgres');
+ }
+ assert.equal(await v('SELECT rolcanlogin FROM pg_roles WHERE rolname=$1',['gs_ops_aftercare_wrapper_owner']),false);
+ assert.equal(await v("SELECT has_schema_privilege('gs_ops_aftercare_wrapper_owner','gramsetu_ops_runtime','CREATE')"),false);
+ assert.equal(await v('SELECT gramsetu_ops_private.reviewed_aftercare_test_wiring()'),false);
+ assert.equal(await v('SELECT gramsetu_ops_private.reviewed_wiring()'),false);
+ assert.equal(await v('SELECT count(*)::int FROM gramsetu_ops_private.operation_grants'),0);
+ assert.deepEqual(await triggerCatalog(),tr18);
+ for(const old of o23){const rec=p23.find(x=>x.sig===old.sig);assert(rec);if(['gramsetu_ops_private.current_lane()','gramsetu_ops_private.staff_lane_current(uuid,text)','gramsetu_ops_private.current_grant(uuid)'].includes(old.sig)){assert.notEqual(rec.body,old.body);assert.deepEqual({...rec,body:old.body,def:old.def},old);}else if(old.sig==='gramsetu_ops_private.verify_bound(text,text,uuid,jsonb)'){assert.equal(rec.body,old.body);const acl=parseAcl(old.acl);acl.add('gs_ops_aftercare_wrapper_owner=X/'+old.owner);assert.deepEqual([...parseAcl(rec.acl)].sort(),[...acl].sort());assert.deepEqual({...rec,acl:old.acl},old);}else if(['gramsetu_ops_runtime.challenge(uuid)','gramsetu_ops_runtime.bind_actor(uuid,uuid,text,text,text,uuid,text,bigint,text)','gramsetu_ops_runtime.confirm_actor()'].includes(old.sig)){assert.equal(rec.body,old.body);const acl=parseAcl(old.acl);for(const l of newLanes)acl.add(l+'=X/'+old.owner);assert.deepEqual([...parseAcl(rec.acl)].sort(),[...acl].sort());assert.deepEqual({...rec,acl:old.acl},old);}else assert.deepEqual(rec,old);}
+ assert.equal(p23.length,o23.length+19);
+ console.log('PASS 0223 exact five lanes, 15 scoped typed wrappers, six support auth.uid substitutions + identity lane extension; only exact NOLOGIN owner grants, legacy canonical ACL/metadata otherwise unchanged, no raw access/default false');
+
+ // Preserve one closed prior-state checkpoint for exact legacy 0221 test authorization.
+ await db.close();closed=true;
+ checkpoint23=await mkdtemp(join(tmpdir(),'gs-0212-review-'));await cp(D,checkpoint23,{recursive:true,errorOnExist:false});
+ db=await PGlite.create(D,{database:DB,extensions:{pgcrypto}});closed=false;
+ const f24=await readFile(new URL('./increment-0224/0224_city_commercial_public_collection_runtime.sql',import.meta.url),'utf8');
+ assert.equal(sha(f24),'7559229a03a06893242b6360f98b8a132d12cb19a694b304dad581dc5dddd8cd');
+ const c24=await catalog();await db.exec(f24);const a24=await catalog();
+ assert.equal(a24.f.length,c24.f.length);assert.deepEqual(a24.p,c24.p);
+ const generic24='marketplace.list_city_commercial_pickup_collection_page(text,text,text,text,text,text,integer)';
+ for(const old of c24.f){const now=a24.f.find(r=>r.sig===old.sig);if(old.sig===generic24){assert.equal(now.body,old.body);const oldAcl=parseAcl(old.acl);oldAcl.delete('anonymous=X/'+old.owner);oldAcl.delete('authenticated=X/'+old.owner);assert.deepEqual([...parseAcl(now.acl)].sort(),[...oldAcl].sort());assert.deepEqual({...now,acl:old.acl},old);}else assert.deepEqual(now,old);}
+ const role24='gs_public_collection_rpc',sig24='gramsetu_public_collection_runtime.collection_page(uuid,text,text,text,text,text,text,text,integer)';
+ assert.deepEqual(await signatures(role24),[sig24]);assert.equal(await v("SELECT NOT(rolcanlogin OR rolinherit OR rolbypassrls OR rolsuper OR rolcreaterole OR rolcreatedb OR rolreplication) FROM pg_roles WHERE rolname=$1",[role24]),true);
+ for(const t of ['review_bindings','review_scopes']){assert.equal(await v("SELECT relrowsecurity AND relforcerowsecurity FROM pg_class WHERE oid=to_regclass($1)",['gramsetu_public_collection_runtime.'+t]),true);assert.equal(await v('SELECT count(*)::int FROM gramsetu_public_collection_runtime.'+t),0);for(const r of [role24,'anonymous','authenticated'])assert.equal(await v("SELECT has_table_privilege($1,$2,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE')",[r,'gramsetu_public_collection_runtime.'+t]),false);}
+ for(const r of ['anonymous','authenticated',role24])assert.equal(await v("SELECT has_function_privilege($1,$2,'EXECUTE')",[r,generic24]),false);
+ await role(role24);await deny('SELECT * FROM marketplace.city_commercial_offer_scopes');await deny("SELECT gramsetu_public_collection_runtime.collection_page('11111111-1111-4111-8111-111111111111',repeat('a',64),'456001','ALL','test','','ANY',NULL,12)");await role('postgres');
+ console.log('PASS 0224 exact server-only collection route, one NOLOGIN signature, old generic 0221 grant revoked, prior canonical metadata/body/RLS parity, empty scopes/default denied');
+ const prev25=await catalog();
+ const s25=await readFile(new URL('./increment-0225/0225_city_signed_test_profile.sql',import.meta.url));assert.equal(sha(s25),'2634a6def32f39a260c43fcca670367495b469cf619b348352ab3862de954616');
+ await db.exec(s25.toString());
+ assert.deepEqual((await catalog()).p,prev25.p);
+ for(const x of ['authority_keys','profiles','profile_revocations','core_keys'])assert.equal(await v('SELECT count(*)::int FROM gramsetu_test_private.'+x),0);
+ for(const x of ['gs_live_customer_rpc','gs_live_seller_rpc','gs_ops_packet_issuer','gs_payment_buyer_preflight','gs_refund_status_read','gs_refund_status_discovery']){
+ assert.equal(await v('SELECT rolcanlogin FROM pg_roles WHERE rolname=$1',[x]),false);
+ assert.equal(await v("SELECT has_schema_privilege($1,'gramsetu_test_private','USAGE')",[x]),false);
+ }
+ for(const f of ['gramsetu_actor_private.reviewed_actor_wiring','gramsetu_ops_private.reviewed_wiring','gramsetu_actor_private.live_core_cutover_enabled'])assert.equal(await v('SELECT '+f+'()'),false);
+ console.log('PASS 0225 exact default closed registry and role ACL');
+ await db.close();closed=true;
+ const env={PATH:process.env.PATH||'/usr/bin:/bin',GS_LOCAL_DB_DIR:D,GS_REVIEW_TEMP_ROOT:tmpdir(),PYTHONDONTWRITEBYTECODE:'1',PYTHONUNBUFFERED:'1'};
+ execFileSync('python3',[fileURLToPath(new URL('./increment-0225/0225-actual-core-final.py',import.meta.url))],{env,stdio:'inherit',timeout:300000});
+ db=await PGlite.create(D,{database:DB,extensions:{pgcrypto}});closed=false;
+ const p26=await catalog(),s26=await readFile(new URL('./increment-0226/0226_city_signed_test_payment_aftercare.sql',import.meta.url));assert.equal(sha(s26),'08eeb3ef1e491918292438619af3d14e78f7d848f034ed5bc5f26038ac07af82');await db.exec(s26.toString());assert.deepEqual(await catalog(),p26);
+ for(const [roleName,namespace] of [['gs_payment_buyer_preflight','gramsetu_payment_buyer_private'],['gs_refund_status_read','gramsetu_refund_read_private'],['gs_refund_status_discovery','gramsetu_refund_discovery_private']]){
+ assert.equal(await v('SELECT '+namespace+'.reviewed_wiring()'),false);assert.equal(await v('SELECT count(*)::int FROM '+namespace+'.binding'),0);assert.equal(await v('SELECT rolcanlogin FROM pg_roles WHERE rolname=$1',[roleName]),false);
+ }
+ console.log('PASS 0226 exact prior canonical source/ACL/RLS preserved and three native closed bindings');
+ await db.close();closed=true;
+ execFileSync('python3',[fileURLToPath(new URL('./increment-0226/exercise_increment_0226.py',import.meta.url))],{env,stdio:'inherit',timeout:300000});
+}catch(e){console.error("COMBINED FAILED",e.code||"",e.message);process.exitCode=1;}finally{if(!closed)await db.close();if(checkpoint23)await rm(checkpoint23,{recursive:true,force:true});await rm(D,{recursive:true,force:true});}

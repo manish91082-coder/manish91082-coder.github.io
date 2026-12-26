@@ -1,0 +1,32 @@
+{
+  "baseSource": "ccbef46f28315c0eec73a9c640e77781ff9c5298",
+  "baseTree": "c8a99ee97d3db2e303617ac9e3159fe5d3f9f3bb",
+  "baseArchiveSha256": "52e4f31ff26a4d84c00378307ee0266de28376d8b2216eabccbee9535fc47ae1",
+  "baseManifestSha256": "30d559e0a9fb780142e922dd046021737f5f72f54ee3e9431f6f665702d52915",
+  "original0180MigrationSha256": "c6137b7d5f24d965a2ac44873ccf059f23b3563d07ea9eacb4ebdfa01247f8d9",
+  "originalGuardFunctionSha256": "9b44be05bf2805f4de4aa2fda579de5b4dad3faaf80683d44fa2472a2beb53b1",
+  "threeBranchGuardFunctionSha256": "bf45d74214184c8ab946dd0d9cda394bed7b368dd08f3a25088d5c0eb4cab4d2",
+  "terminalRc": 0,
+  "nativeRawLogSha256": "568a0625cd1d25f6d4cb26c360e8ac907a8a20a11485195b2c75deb6c56634ce",
+  "scope": "LOCAL_DISPOSABLE_SIGNED_TEST_ONLY",
+  "productionReady": false,
+  "deployable": false,
+  "assertions": [
+    "Exact existing 132 canonical migrations plus 0205 through 0247 and existing signed mixed reservation compiled",
+    "Only effective HOME boundary function changed in disposable TEST; original restored exactly then derivative reapplied; all other canonical function definitions, ACL and RLS unchanged",
+    "Independent current Verifier/Ops signed profile, exact seller member, actor/session/nonce/role, order/hold/slot/lot, immutable reason, separate read-only signed buyer receipt. No raw role rights",
+    "Direct unauthorized status/stock/slot changes denied; wrong seller/buyer/foreign owner, false confirmation, buyer cancellation reason, expired/MAC/reviewer/revoked profile/current member denied",
+    "Actual accepted home order and canonical mock intent CLAIMED refuses decline; exact order/payment/hold unchanged, nested rollback; no provider network",
+    "Actual pickup sibling independently seller accepted, HOME exact pending seller refusal stock-unavailable -> SELLER_REJECTED, one stock release movement and matching slot release; no buyer cancellation row/payment, immutable reason, exact signed replay and conflicting reason/request deny",
+    "Pickup sibling exact order/checkout/lot/slot/hold/acceptance/payments full JSON unchanged; no current HOME payment eligibility, buyer-only readback, original grant revoke denies mutation while buyer read remains",
+    "Full nested rollback; existing original mixed atomic two orders/holds, second-line failure and independent dual acceptance still pass; whole fixture rollback zero orders/payments/profiles/decisions/nonces"
+  ],
+  "limitations": [
+    "No actual host or browser HOME-decline route/UI; new typed local TEST native operation only",
+    "Original response historical base ccbef, not latest successor SHA",
+    "Existing 0180 production SQL file untouched; diagnostic guard replacement only in disposable DB, not live migration",
+    "Optional separately scoped HOME COD schema presence denies this test lane; no cash aftercare/decline combination claimed",
+    "PGlite local serial fixture, no concurrent mixed/decline actual PG17 stress, no actual provider TEST/live/real stock/cash/merchant/payment/financial or field action",
+    "Original unrelated public disclosure/POS dashboards skipped and downstream unrelated payment happy path not run; prior independent evidence retained."
+  ]
+}

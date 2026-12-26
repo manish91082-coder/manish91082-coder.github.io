@@ -1,0 +1,46 @@
+{
+  "classification": "SOURCE_ONLY_UNREVIEWED_REISSUE_CANDIDATES",
+  "source_sha": "059632e23da2faede05c0d057bf1ef6523926a1b",
+  "source_tree": "54cf71d8b6fbb27a2cb31dc9dd726a1375bff456",
+  "archive_sha256": "ebd38852591f293624f307b9bc15898040b4d4ec0f3877f283edd9d1629bd104",
+  "manifest_sha256": "2c2e583899a01a59f8db5b3df6c424cbed6d3d87eaca129f01f5ec1287e8a007",
+  "dispatcher_manifest_sha256": "b05a38d85c9d6504125e853a87bcaedc77e47fd11f2b14fa130978f5b1524722",
+  "packages": {
+    "review-vercel-payment-v59": "49707ae1432345b062656cc40838cda21df7515b0f6ed148d4f76b1059f40359",
+    "review-payment-pg-v59": "646e7153b801e4840d680fff8603648896dff5481f6ff965adb9efa198408c81",
+    "review-vercel-payment-pg-v59": "36df70e6821b925cd3689b997ca8cc186f30fe35ab34fa79d01e250405777fa4"
+  },
+  "production_ready": false,
+  "approved": false,
+  "independent_admission_verified": false,
+  "canonical_local_tests": {
+    "pass": 51,
+    "fail": 0,
+    "log_sha256": "5042212bf16a315c11a28fe7e1da43e7d1af22377977803126a760fab11f4acf"
+  },
+  "final_source_candidate_tests": {
+    "review-vercel-payment-v59": {
+      "pass": 4,
+      "fail": 0,
+      "log_sha256": "8e936f14ef5babb1cfeed50efe4d7268ab9191dc08c74df8a172fef19d2daff7"
+    },
+    "review-payment-pg-v59": {
+      "pass": 2,
+      "fail": 0,
+      "log_sha256": "8eeac28f21ab02edfa4cd7145ece108475382014d5b863fbdf85c02941550184"
+    },
+    "review-vercel-payment-pg-v59": {
+      "pass": 2,
+      "fail": 0,
+      "log_sha256": "f67b59c7fcdc87a4e7b0f356e00f4f8bc4264416a7c1f99bebf4615266568533"
+    }
+  },
+  "recipe_negative_tests": {
+    "tree": "1e7103f7f5b22c6fe800c03fce9e2c3d4d744a477de2241875c0a9d1d5e13cef",
+    "archive": "c5ec9a1bbd3e33aa4039620321d04cfc63db795238b585d35fc478929564a292",
+    "dispatcher": "5545d2b020cab3ebbac1e16a87a96deacf6f71962440f19034ce9cea773d83f7"
+  },
+  "unchanged_historical_native_acl_local_replay": "not rerun in this light lane; native ACL source and exact role/SQL pins unchanged; new native-acl.mjs only source archive/manifest identity rebind; actual strict scoped pg protocol tests passed",
+  "initial_failures": "source archive subset lacked independent evidence/media/packager/vendor files; corrected exact copies, no source/security modifications, first provisional join lacked packager copy then passed",
+  "actual_host_or_authority": false
+}

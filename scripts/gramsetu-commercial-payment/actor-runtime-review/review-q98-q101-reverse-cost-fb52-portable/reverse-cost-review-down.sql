@@ -1,0 +1,10 @@
+BEGIN;
+DO $$ BEGIN IF current_database() !~ '^gramsetu_stock_test_[0-9a-f]{12}$' OR EXISTS(SELECT 1 FROM gs_reverse_cost_review.liabilities) OR EXISTS(SELECT 1 FROM gs_reverse_cost_review.reviews) THEN RAISE EXCEPTION 'nonempty_or_non_disposable_rollback_denied'; END IF; END $$;
+DROP FUNCTION gs_reverse_cost_review.approve(uuid,uuid,bigint,boolean) RESTRICT;
+DROP FUNCTION gs_reverse_cost_review.record_review(uuid,uuid,uuid,uuid,text,bigint,text,text,uuid,uuid,integer) RESTRICT;
+DROP FUNCTION gs_reverse_cost_review.current_independent(uuid,text,uuid,uuid,uuid,uuid,uuid) RESTRICT;
+DROP FUNCTION gs_reverse_cost_review.context(uuid) RESTRICT;
+DROP TABLE gs_reverse_cost_review.liabilities RESTRICT;
+DROP TABLE gs_reverse_cost_review.reviews RESTRICT;
+DROP SCHEMA gs_reverse_cost_review RESTRICT;
+COMMIT;

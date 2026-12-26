@@ -1,0 +1,9 @@
+--- a/gramsetu/marketplace/rich-city-build.js
++++ b/gramsetu/marketplace/rich-city-build.js
+@@ -111,3 +111,6 @@
+ 
+ // Separate independently signed local TEST mixed native group status; default closed.
+ export const RICH_CITY_MIXED_NATIVE_V2_UI_BUILD=null;
++
++// Independently assigned exact-return reverse cost status; local TEST only.
++export const RICH_CITY_REVERSE_COST_READ_UI_BUILD=null;

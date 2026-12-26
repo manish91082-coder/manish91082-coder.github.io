@@ -1,0 +1,47 @@
+{
+  "all_14_local_dependency_versions_verified": true,
+  "all_8_package_source_members_verified": 101,
+  "archive_sha256": "9d288108bdcc2b63ed83155733b39570bd56bd90bbc9ca63e9a16b3b780f91cb",
+  "broker_checks": 10,
+  "closed_assets": 153,
+  "closed_manifest_sha256": "ed67cbb564efaa857ca5a910deabe36a3f012210547886db29e23e44f0946ee9",
+  "composition_external_attempts": 0,
+  "deployable": false,
+  "eight_package_sha": "8dcbd35a5ad79d6b4fb3c9b7f52acb631555a3f1",
+  "entry_checks": 12,
+  "independent_admission_verified": false,
+  "node_tests": {
+    "composition": 1,
+    "dispatcher": 13,
+    "enrollment": 2,
+    "paymentpg": 2,
+    "provider": 4,
+    "providerpg": 2
+  },
+  "null_flags": 41,
+  "package_source_snapshot_not_application": true,
+  "prior_failure_preserved": {
+    "e831_archive_denied_as_different_exact_source": "3e241997c729ad137315c98e21ab9ae17d1c27cf239933b235eb6877a869d415"
+  },
+  "private_structural_files": 337,
+  "production_ready": false,
+  "runtime_inventory_files": 181,
+  "runtime_syntax_checks": 53,
+  "sanitized_evidence_log_digests_only": {
+    "broker": "9e30f7d9c62bd328e17a855e3980b96ad0dbcc9c80063e4d83ac3be313fbc2aa",
+    "composition": "22d8268d07e76844f37f9e51e243051546083133bb7e6ee9df6a9dc0e414c343",
+    "dispatcher": "0addae87d222c7784c1a21366bc79b83fa4b29e9c6eafeaf502747ffeb3f55c9",
+    "enrollment": "2891c2efcb959e6bede41b0c3b7714fa348d12a7aa8e63d480ed42f86b76c794",
+    "entry": "35a19b68ac1695bad07111bb8c5d240dc01bfde4f45dcaabfff66cb2b223dc6e",
+    "paymentpg": "bc4c6e3c5bc9fc9ed22a5cf6d00ca63a22c6ce7194a4f6f6c0dabcbf75c38bad",
+    "provider": "f0c74c0f1e2bbe58537c918b2ec20a6f5f3a23715e509091240743d99ca39093",
+    "providerpg": "6c7bd484d5a47a087271170c75d0ac96aa8ac0828c4ba6bfb0b89d771551d6bc",
+    "stage": "706304014a6a6cf2d6952e299afbe8a4c748fcca1e8637e70092bcc6d049a2a0"
+  },
+  "single_pg_client_module": true,
+  "source_sha": "228657b4e85f687e938498c32c74105810166740",
+  "source_tree": "03afd740decf7abf8d90e31597528a718cf8afbb",
+  "stage_adversarial_denials": 9,
+  "staging_ready": false,
+  "version": "GS_V60_EXACT_2286_LOCAL_ACCEPTANCE_V1"
+}

@@ -1,0 +1,336 @@
+# City MVP current local evidence / hosted gaps (not a release score)
+Checkpoint exact 08f654279c6596e310c7023c5c4270fb4725dad9; all original E01–E15,
+117 decisions and 47 dashboard options remain mandatory. This index only links
+specific synthetic local or CI proof to its applicable acceptance family.
+A local component PASS, even on the actual database and UI, is not a whole
+case PASS and never represents actual managed identity, real provider TEST,
+physical-device/field or commercial approval. Historical hosted evidence is
+not current-build acceptance. Source-only candidates awaiting review are
+described separately; this document does not authorize staging or deployment.
+
+The exact 9a8 actor-runtime CI run 51733515738 has completed successful
+individual jobs: actual integrated city chain 159927791141 (checkout and
+seller acceptance, simulated capture, pack/independent counter handover,
+receipt, native return/finance and controlled action UI); producer/listing E04
+159927791090; native guest/offers/role documents 159927791198. All eight exact 9a8 CI workflows completed successfully, including Browser
+51733515748 and genuine PostgreSQL17 two-backend scope 51733515730. Hosted-only
+jobs remained skipped. Historical 7d4c54c achieved all eight exact CI workflows
+success, including Browser 51735859621. Historical 2f10619 is a separate
+85-path review-source commit, all terminal: seven of eight workflows green;
+actor contract-mocks job 159943049739 cancelled two approved-text assertions
+because Node22 had no referenced event-loop handle for the timeout test.
+All other fourteen actor-required jobs passed. Test-only correction preserves
+timeout and denial assertions; exact 08f6542 Node22 contract-mocks
+159950666256 passed including fixed approved-text tests. No authorization
+or runtime timeout changed. At this checkpoint 08f6542 whole CI still running;
+hosted-only jobs remain distinct.
+Exact 7d4c54c closed archive was reproducibly built (128 inputs, 129 members;
+SHA256 b80d4b2a4a22a5aec6403799a53ef3e59d2759e786c5606ca7259512d800dbbd;
+manifest SHA256 e65ec54dc77970defb7a66082f75087433099091b500720ec6a9e807aa3dfc53)
+and opened in actual Chromium at 390/1440 widths, with 47+ links and no
+private API/network activation. It is explicitly NOT a deployable package.
+Exact 2f10619 closed archive similarly verified at both real Chromium widths:
+128 input files/129 members; archive SHA256
+6deb7c8f19e6f4c1095e9e7bca5a0997d279df666494714a14429a5e284bd4d7;
+manifest SHA256 58fba9b6d5702fcce548b95252bee8719601c8f6c1c7d501626cf10b418d1e1e.
+This is still default-closed, not a deployable or current hosted packet.
+Exact 08f6542 archive likewise reproduced 128 input files/129 members;
+SHA256 3a88d39d1895ba0291ca1fd83b08797cd2bec1b032ddc90c4d0a8d6f27e4b768;
+manifest SHA256 71e1f0438c486b79428aa6bca71f0437d0c8113beedf5ae99bce3e63f0ad7106.
+Actual Chromium closed archive verified at 320/360/390/768/1024/1440: no horizontal page overflow, mobile search at least 44px and four bottom shortcuts at least 44px. Pinned axe-core 4.10.3 home automated WCAG2A/AA/2.1AA checks returned zero violations at 390/1440, no runtime/CSP change; this is not actual device, low-literacy or field certification.
+
+
+Review sources: `scripts/gramsetu-commercial-payment/actor-runtime-review/`.
+The project [acceptance contract](SAME-BUILD-ACCEPTANCE.md) and independent
+[57 benchmark inventory](snapshots/BENCHMARK-57-INDEX.csv) remain authoritative.
+
+| Case | Current exact local evidence (partial, as applicable) | Remaining exact acceptance boundary |
+|---|---|---|
+| E01 | Default-closed rich archive actual Chromium390/1440 discovery, four shortcuts, three collections and 47 links; `review-rich-native-catalogue` actual canonical 0224 read, Ujjain price/fees, recall/disabled/unverified origin excluded, outside PIN empty. Current-source 7d4 signed local loopback HTTPS combined catalogue, two real native pack prices and both browser widths, no foreign requests or writes. | Exact no-host-login approved public guest deployment, verified images/stock, first-time Hindi/easy-mode and actual low-literacy/mobile field evidence. |
+| E02 | Exact isolated canonical buyer/actor/role identity fixture, enrollment/terms reads and `review-e03-membership` owner documents. Exact 7d4 local HTTPS managed-auth protocol with synthetic signed JWT, two-field cookie session and approved Hindi text loaders; no token in browser response. | Current genuine hosted managed signup/signin/session/recovery/revocation and separate hosted account-switch/access tests; no real credentials in local fixture. |
+| E03 | `review-e03-membership` actual 15 agreement/card/certificate documents across five synthetic roles, fresh reload/download, wrong owner, expiry/revocation and rollback. | Delivery partner E03 native UI now separately proves application, consent, independent verification and Ops approval, three documents/expiry and outsider denial. Genuine hosted role acceptance and actual verified business docs/rights remain. |
+| E04 | `review-e04-browser-native` actual signed synthetic seller browser draft; same-SKU native producer consent, independent reviewer/Ops publication and 3/4 inspected stock; ₹25 role views and terminal denial. | Exact hosted signer/artifact/evidence transport; producer/reviewer publish UI admission; actual maker provenance, image rights, inspected lot and legal sales clearance. |
+| E05 | `review-0251` independent two sellers, immutable ₹60 receipt and ₹30 accepted-only after decline; exact release-once. `review-0250` actual PG17 two-backend scope revocation, unaffected scope. Earlier same native hold/slot/replay, last-unit and POS regressions retained. | Integrated signed batch UI/host admission and actual safe quote and stock service across all supported live modes. |
+| E06 | `review-integrated-checkout`: guest → buyer bag, signed synthetic slot and quote, explicit order submit, independent seller accept, one stock/slot hold and foreign denial. 0256 hardened native signed HTTP core and 0257 read independently tested on historical 7b8e profile; 0257-v8 exact canonical ACCEPT aftercare path independently rerun, not an alias. Exact historical 7d4 separately reissued synthetic profile: review-current-native-host-7d4 actual loopback HTTPS Chromium canonical V8 bridge signed slots, ₹30 quote, Hindi terms, exact submit/replay, independent seller ACCEPT, empty queue, owner fresh reload and outsider denial; native five role/ACL audits, stock/slot each −1, zero payment and full rollback before original 100 native stages. Actual DOM guest and bridge RPC, not full customer checkout click path; not hosted. `review-integrated-delivery` uses simulated capture only. | Real managed current buyer session/current signed host route group, genuine India payment-provider TEST account/request/callback/authoritative GET/native ledger and actual TEST refund, no fake credentials or capture. |
+| E07 | `review-integrated-delivery` mobile/desktop, same canonical order, simulated ₹30 capture, controlled pack, independent counter handover with buyer-displayed proof, fresh receipt and outsider denial; one exact order/payment/pack/receipt, rollback. Separate signed aftercare HTTP native preissued grant receipt/read, return worklist, approve/receive and restore. Historical exact 7d4 same-running local HTTPS paid native browser candidate on actual pinned hardened ingress: one ₹30 simulated provider session/replay/capture, independent signed pack/counter handover, owner non-tax TEST receipt, outsider null, independently signed native 0231 return request, then browser seller approval/counter physical receive/owner read and receipt reload. Ten role/effective ACL audits, one actual stock+slot decrement, no refund, branch rollback then original 100-stage exit0. Canonical V8 bridge RPC, not full private widget path or hosted proof. | Exact hosted authentication/role, genuine provider TEST, applicable fiscal invoice issuer and actual tested handover/device/field. |
+| E08 | Isolated `review-home-evaluator` typed native status 18 allows/54 negative; signed HOME admission still closed. Existing native HOME/POS/COD/center-cash fixtured core and held-queue corrected. 0254 independently reviewed ₹29/₹30 cash mismatch/match through receipt; 0255 same-order HOME ₹32 simulated capture, courier and destination-bound handover, proof-redacted controlled UI and rollback. Current 2f source detached HOME COD lifecycle uses exact canonical order and independent seller/courier, synthetic cash receipt and atomic handover, stock/slot one, independent depot/Finance per-order match-not-settled and shortage-open. No provider capture or real cash; original online regressions remain. Exact 2f current daily candidate actual four orders each variant, 3×₹32/₹96 cap fourth denied, two COD deliveries and natural reviewed day matched-not-settled/shortage; affected COD lane only frozen, unrelated online still eligible; correction + retest does not automatically reopen. COD refund review is separate after actual physical quarantine, once-only synthetic receipt on matched day, denied in shortage day; no real refund/disbursement or closure. | Current actual hosted HOME and cash/POS UI/native workflow, genuine provider TEST, actual partner capacity/cash deposit reconciliation, physical-device/field and payment approvals. |
+| E09 | `review-0252` and `review-0253`: actual same-order wrong item request/independent seller approval/center quarantine through controlled UI with fresh signed native queue, no sellable restock, simulated ₹25 original-method refund on ₹30 capture, four balanced postings, ₹5 retained fee. Q48 separate actual delivered center cash return/quarantine and private synthetic ₹25 disbursement on original ₹30 liability, exact immutable receipt/replay, role/expiry/revocation and owner readback; canonical refund denied and no real cash/payment mutation. Exact historical 7d4 same-running browser/native simulated original-method refund review extends paid branch: independent native Finance approved ₹25 on ₹30 capture, ₹5 retained, one worker refund POST/replay, owner and Finance opaque status, revoked Finance denied while owner read and original receipt retained. Twelve actual role/ACL audits, payment PARTIALLY_REFUNDED, return CLOSED, order RETURN_REQUESTED, quarantine unavailable, all native invariants and original 100-stage rollback PASS. This is not browser Finance approval or genuine provider. | Genuine provider sandbox refund, exact signed hosted action/role/review, actual merchant bank settlement; capability and actual return exceptions independently approved. |
+| E10 | Existing exact 0231 100-stage canonical same-order support/assignment/resolution and aftercare retained; native owner/scope/replay checks. | Full actual hosted support/complaint/recheck and local voice/photo usability, production support staffing and field evidence. |
+| E11 | Original 47 source route inventory and actual read-only/role-native controlled views; E03/E04, stock scope, buyer/seller/Finance and pickup/aftercare paths above. | Per original dashboard actual authorized role/action/readback in one deployed exact build; no generic empty panel accepted. |
+| E12 | `review-0233-browser-native` actual controlled 3 eligible offer/box, explicit re-review and recalled/revoked/stale/foreign denied with zero mutations. Separate 57 benchmark dispositions hashed, no unapproved activation. | Exact signed current offer/limited pricing/stock host, actual approved internal AI activities, offer application and independently measured category/consent/trust outcomes. |
+| E13 | Current local native source/ACL/profile parity, exact synthetic signed challenge/actor/PIN/slot guard, V8 terminal 401/403 clears old data and manual recheck. Actual 0250 PG17 contention; new HOME COD real PG17 socket-only A–F source validates exact 179 SQL and fixture transformations including parent expiry/preflight but actual contention CI not yet run. Scoped signed local host manifest and exact route current checks, synthetic cookie/JWT actual browser; separate current source profile/issuer mapping not yet verified on a hosted instance. | Real issuer/session generation/revocation, scoped signed native protected host, actual managed identity, deployed same-origin/ACL/rate/revoke proof. |
+| E14 | Existing default-closed artifact/recovery and backup/restore regression; exact isolated rollbacks preserve stock/slot/ledger, late failure/readback and actor-denial paths. | Actual authorized host deployment, backup/restore, incident monitoring, support/ops handover and recovery on same approved build. |
+| E15 | Original reverse-market tests preserved; Gaon received-reload test now diagnostic/synchronized without retries. Historical shared two-direction hosted synthetic evidence kept separate. | Exact current native CI and real same-deployment Gaon journey preservation, genuine hosted and field; no claim that City progress completes the original wider Goal. |
+
+## Payment modes and refund evidence — separate Q11 / Q48 / Q49 gates
+Customer payment choices must be independently eligible, visible before commitment,
+and allow qualified non-UPI customers to buy. Never use another payment mode as a
+fallback without an explicit customer choice. Stop only the affected failed or
+unverified mode; retain independently valid service and original records.
+
+| Mode | Verified local evidence | What remains |
+|---|---|---|
+| Online (pickup or HOME) | The controlled City chain and 0255 HOME use simulated TEST capture only; original-method simulated refund 0252/0253. | Genuine authorized India payment-provider TEST on the exact managed-login host, signed callback and authoritative provider/ledger reconciliation and actual TEST refund. |
+| Authorized center cash | 0254 controlled buyer explicit choice, separate collector/count and Finance mismatch ₹29 versus due ₹30 / verified matched ₹30, separate counter handover and TEST liability receipt. Native 0190 deposit and independent review; entire isolated rollback. | Current scoped hosted authentication and separate center cash authorization, actual field cash custody and daily reconciliation; Q48 current native private review proves distinct synthetic Ops identity event, Finance, assigned receiver, exact ₹25 full nonfood return on ₹30 original liability, one synthetic receipt and balanced review postings. Actual signed identity/custody, hosted approval and real cash refund operations remain separate. |
+| Home COD | 0216 stays nonauthorizing; 7d4 nonpayable intent and exact 2f detached lifecycle separately exercise native accepted unpaid order, exact reviewed route/courier/amount, one synthetic collection/receipt/handover, depot count and independent Finance matched-not-settled/shortage-open, replay and revoke, zero canonical provider capture/payment. Exact 2f standalone daily/refund native candidate extends this to four actual canonical orders, three ₹32 orders/₹96 review cap, fourth denied; two actual synthetic custody deliveries, natural shift exact match or shortage. Affected COD only frozen, additional online still eligible, correction/retest append-only without automatic reopen. Physical return quarantined both cases, matched exact original receipt synthetic refund evidence once, shortage denied; disbursement disabled, zero canonical refunds/payments. Verified online HOME in PIN 456001 before COD review; 456002 is outside coverage, not a second serviceable area. | Actual signed current hosted route/issuer and UI, real independent actual daily across-order bank/physical controls, separately approved future recovery/reopen, actual hosted COD-specific refund/disbursement, PostgreSQL concurrent scope/cap/replay, actual device/field evidence. Remain closed wherever unverified. |
+
+Proposed separate franchise brochure fees/terms are not customer checkout policy.
+No real money, public commercial acceptance, actual merchant or current live
+host authorization is established by any of the synthetic payment-mode results.
+
+## Local review progress, actual commissioning remains open
+The 7d4c54c source includes delivery-role staff cap correction (typed native 30
+versus legacy 50), separately verified center cash and HOME browser-native tests,
+and hardened contract-mock payment preflight and exact historical archive binder. New review-only source adds direct TLS ingress bounds and loopback browser-native signed order/acceptance (historical 7d4), current 2f HOME COD lifecycle; no actual deployed host, merchant or real cash.
+The latter two prove fail-closed configuration and scoped route contracts, not a
+current active merchant, server mount, or hosted user session. Exact current CI
+will be recorded after it completes; all E01–E15 remain pending whole-case proof.
+Independently verified customer/merchant information belongs to the approved
+secure owner handoff in CITY-COMMERCIAL-OWNER-INPUTS.md; never include password,
+OTP, private signing key, real payment credential or private customer records
+in source, archive or chat.
+
+### 25 December continuation: historical proofs, current DOM candidate, host boundary
+
+* Exact 08f6542 all eight GitHub workflows passed (Browser 51740695429,
+  Actor 51740695366 including Node22 timeout test correction; hosted jobs
+  remained skipped). Draft continuation checkpoint 7f23149 includes 93 reviewed
+  source/test changes. Its HOME PostgreSQL 17 contention job 159960167718 failed
+  at socket-directory preflight, before migrations or races; exact source
+  validation succeeded. The amended fixture parses comma-delimited values and
+  requires the two exact container socket directories, with wrong/extra/duplicate
+  negatives. Real contention proof requires the next exact CI; this is not a
+  business-logic failure or a PostgreSQL PASS.
+* E03: independently rerun exact 08f signed local six-role enrollment through
+  actual browser UI and canonical native operations (Buyer, Producer, Seller,
+  Franchise, Distributor, Delivery Partner), 18 private card/agreement/certificate
+  documents, independent Verifier/Ops approval, owner/outsider/stale-generation
+  denials, revoked Delivery card/certificate, preserved agreement receipt, zero
+  order/payment, exact rollback. `review-six-role-enrollment-08f` manifest
+  5baa01ccf33abe05800a65ef0cc5c922335709210878c8f8a3a283e383145144.
+  Synthetic local issuer/account; not genuine hosted signup/email/OTP/KYC.
+* E06/E07/E09/E10: exact 08f reissued closed archive and independent current
+  signed browser/native support loop, same order with simulated ₹30 capture,
+  pack and counter handover, complaint and independent reviewers through nine
+  append-only events, physical return/quarantine, simulated ₹25 refund with ₹5
+  retained, owner/Finance read and revocation, fresh receipt, fourteen separate
+  native lanes with full effective ACL, exact rollback and original 100-stage
+  continuation. `review-current-native-support-08f` manifest
+  72e84cd756cc828b9c6877fb85e9bbfd9f52e362228843bad84dd1b9a965df18.
+  This was a combined browser/native fixture (not every operation via an actual
+  UI control), local synthetic managed identity and simulated provider only.
+* E01/E05: detached signed TEST guest pickup-offer lane independently reviewed,
+  exact 0155 canonical definition/ACL preserved, one scoped public offer at
+  PIN 456001, current priced/slot/stock quote, exact scope/limit/expiry/revocation
+  and negative controls; source manifest 21102765bc7dd01a524cad91774f87049ac49588ab2730c1ac055e038fc6c8c9.
+  No sale or activated host from this lane alone. PIN 456002 is deliberately
+  out of coverage; it is not evidence for unaffected online HOME eligibility.
+  The separately tested serviceable online-after-shortage scenario remains the
+  appropriate evidence, with actual deployment and settlement gates open.
+* Prepared exact 380ffc6 source (not remote branch) added narrow TEST-only
+  reviewed private seller/return/Ops routes and a `.invalid`-origin-only
+  simulated payment dialog; actual clickable browser locally repeated guest
+  catalogue/bag/slot/terms, login, order, seller accept, simulated payment,
+  pack, proof, counter handover; not a complete acceptance run. Explicit
+  fixture navigation/read-completion and single disposable connection concurrency
+  barriers required correction. Keep these failed runs as evidence, not PASS.
+  New exact prepared 9045071 source preserves optional absent flag default-closed
+  behavior for old fixture builds. New independent 904 closed archive SHA
+  f3811141c2c94d4f6d1b4b40d740f72e7cd7e3e943a9e0aa6d74dea83702d62a;
+  manifest e827a0bc9efccdca245c07bcf05cc3433f987f3b9fb1b0452d11cf13b10d4f17.
+  Full independently reissued current DOM + native rollback remains pending.
+* E13/E14: strict pg client review package `review-pg-transport` manifest
+  65e5bb1655bec0536a15ffea874afba310d02f1d7a8ef3cdfecdd1eef68097c0;
+  exact pg 8.23.1, direct endpoint, verify-full TLS + SCRAM-PLUS cryptographic
+  offline protocol proof, no pre-auth SQL queue, bound role and deadline each
+  query/commit, preserve in-flight ambiguous outcomes and close on expiry.
+  All tests use ephemeral synthetic protocol frames; no real network/Neon
+  credentials or hosted role/transport activation.
+* Historical CI commands that pin prior UI bytes must run in expressly labeled
+  historical 08f source worktree with exact trigger frozen review harness only;
+  preserve original package pins and 19-flag archive assembler bytes. The
+  separate current archive assembler v2 requires 20 exact named null flags,
+  legacy invariants, and negatives. Current source DOM tests are separate from
+  historical acceptance; no replacement of old evidence or release gates.
+
+The revised 904 candidate independently passed current exact-source closed
+archive deterministic tests (including legacy invariants), six Chromium
+viewports and automated axe scope at 390/1440. All 30 legacy generated
+browser-fixture suites passed after the optional namespace default-closed
+compatibility correction, plus the original legacy entry test. These are
+browser/mock-transport compatibility results, not 30 accepted production
+journeys. Separately, the strict pg transport fresh locked portable run
+independently passed all three offline protocol groups. No hosted credential
+or actual payment was used. The 904 signed native current DOM run is pending
+full complaint, return, refund and rollback evidence.
+
+Exact 7f23149 CI is terminal: eight of nine workflows passed, including
+Browser 51743641510 (hosted-only jobs skipped), Database 51743641472,
+Image 51743641457, Rich 51743641568 and Actor 51743641566; only the HOME
+PG17 socket-directory preflight failed as documented above. Corrective
+source is pending exact new CI, not a rerun of uncorrected code.
+
+### Exact revised 904 current DOM result — completed local isolated case
+
+The final independently reissued 904507184a9e7e62ed56741269e3828c036eaabf
+candidate passed the **complete current local signed browser/native chain**
+at 390 and 1440 widths, all 15 distinct native role and full effective ACL
+audits, exact single order/capture/pack/handover/receipt/support case/return/
+quarantine/refund invariants, exact stock/slot/ledger rollback, and original
+100-stage canonical continuation (exit 0). This supersedes the earlier
+partial/rerun-pending entries for local DOM only; it does not replace any
+hosted, actual-device, provider or commercial gate.
+
+Actual browser controls: account sign-in, guest offer, bag, pickup slot,
+₹30 quote and terms, checkout, seller acceptance, explicitly simulated local
+payment confirmation, seller pack, owner one-time pickup proof, independent
+counter handover, receipt, buyer complaint, Ops assignment, two separately
+assigned independent Support reviewers, buyer escalation and closure,
+separate seller approval and counted counter physical return/quarantine,
+owner and Finance refund status and reload. The separate independently
+reviewed native fixture issued the return authorization and approved/ran the
+simulated ₹25 original-method refund, with ₹5 fee retained. Finance and
+revoked/foreign/owner access and receipt persistence were verified. Do not
+claim a real payment or browser-created authorization/Finance worker.
+
+Final manifests: `review-rich-dispatcher-dom-904` SHA256SUMS
+`d59d8360ba9db379bf77d74016c72a4f1b251c27d1ff2e09ade9582aabca59ec`;
+`review-current-native-dom-904` SHA256SUMS
+`b0b3056a21359f4a1dc934f1e5aaf890b915a610c7556dd0521faff515ecaa47`.
+The archived 904 runtime source is an exact ancestor of the evidence commit;
+current independent CI additionally requires unchanged marketplace and
+production payment source bytes before reproducing the exact 904 signed
+archive/profile. Human and physical evidence remain separate. The synthetic
+local PGlite fixture uses a bounded serialized connection lease to preserve
+role isolation; no claim of real concurrent hosted PostgreSQL or provider.
+Failed earlier 380/904 fixture runs (required count, stale page, overlapping
+single test connection, actual Finance account login barrier) remain recorded
+in final source README, with no runtime/security or approval relaxation.
+
+### Protected host and exact PostgreSQL CI follow-up
+
+Draft 1a69ffa contains the full reviewed 904 local source evidence, no runtime
+source diff from the independently reviewed 904 pin. An independent root
+repeat of the final 904 test (all fifteen native roles plus original 100-stage
+continuation and rollback) exited 0; nine dispatcher units also passed.
+
+Current HOME PostgreSQL job 159971142242 passed socket-preflight, exact 179
+SQL migrations and canonical producer consent/publication/source intake.
+It failed before the race cases on a missing Python public-disclosure
+fixture import; the next correction explicitly registers exact pinned fixture
+modules and checks all deferred repository-local imports by AST. The role,
+SQL and race handling remain unchanged; no PG17 HOME race PASS claimed.
+
+Protected Vercel ingress packages `review-vercel-protected-ingress-08f`
+manifest bd73eae79ecec55956d0e482ecb866b79058841ab779d618fcd6792c03ed6829
+and `review-vercel-protected-ingress-904` manifest
+748b111adfdaff24e37144f9d53c8a62d26a91349257361dc55ccc5121996b45
+were independently verified, fresh offline tests five of five each passed.
+Actual Node request/response framing, bounded raw body/headers/cookies,
+workload signed identity and independent nonce-specific protection observation,
+re-check workload expiry after AFTER observation, closed paths and exact
+reviewed pg constructor prove local safety only. POST failures after dispatch
+produce sanitized outcome-unknown/readback required (no retries or private
+response). Exact 904 denies the local simulated payment callback, arbitrary
+Client and uncommissioned enrollment routes. No actual Vercel viewer identity,
+Neon password, provider protection attestation, real DB connection or payment
+was used. Actual isolated provider readback and owner secure commissioning
+remain separate. Same-host six-role native enrollment extension is work in
+progress, retaining prior independent 08f proof.
+
+Draft 1a69ffa mandatory **current 904 native DOM CI job 159971143206**
+completed successfully. This independently reproduces the current local
+signed browser/native case and rollback; it remains local synthetic evidence.
+Two distinct historical UI harness jobs remain failed and must be preserved:
+159971143176 reported an unhandled loopback proxy ECONNRESET followed by
+ERR_PROXY_CONNECTION_FAILED; 159971143504 passed historical handover/receipt
+native calls then encountered a browser assertion before support staging.
+These failures are not relabeled as PASS or as current 904 defects. Investigate
+and fix their exact fixture boundaries without altering authorization or
+old acceptance assertions. Separate the historical six-role enrollment
+mandatory job so a preceding support failure cannot suppress its execution.
+The HOME PG17 import correction remains a third separate still-open native CI
+failure; real PG17 contention is not established by local PGlite evidence.
+
+The two historical CI failures have separately reviewed, deterministic
+fixture-only corrections under `review-historical-ci-harness`, SHA256SUMS
+`6d946b842e6f18fdabfe044f53025801117004be9fc8d43f0df96a00b98fe784`.
+The original exact input files/manifests remain byte-identical; derived
+separate proxy and support-browser harness files are exact-hash pinned,
+written only in the owned temporary historical worktree. The corrected
+historical 7d4 signed-order and historical 08f support native/browser
+reruns both independently exited 0 through the original 100-stage
+continuations and exact rollback. Historical new CI is still required.
+The separate mandatory historical six-role enrollment CI runs regardless
+of support outcome. No native scope, business rule or current DOM source
+changed. The original failed historical CI evidence is retained.
+
+The exact 1a69ffa Actor Runtime aggregate is terminal: 20 of 22 mandatory
+constituent jobs passed, including the current 904 native DOM job and
+historical paid/refund, shared local transport, producer and guest offer
+reviews. The two historical failures specified above correctly failed the
+aggregate. The corrected historical local reruns are not a replacement for
+fresh exact GitHub CI. New separate mandatory enrollment and protected
+host-ingress offline coverage retain all prior required commands.
+
+### Same-host combined commerce + enrollment; protected TEST commissioning
+
+The independently reissued exact 904 native/browser fixture completed
+commerce and all six fresh applicant journeys in the same local reviewed
+HTTPS host/database/savepoint, through seller/stock, delivery, support,
+return and simulated original-method refund, then actual Buyer, Producer,
+Seller, Franchise, Distributor and Delivery registration/activation,
+independent Verifier/Ops actions, 18 owner-bound private documents and
+actual downloads, Delivery revocation and outsider denial. E02/E03/E11
+now have combined local evidence in addition to the earlier separate
+08f fixtures. All 18 distinct native role and full effective ACL audits,
+canonical commerce and enrollment/document invariants and exact rollback,
+plus the original 100-stage continuation, passed exit 0 independently.
+This is local synthetic managed authentication and simulated payment only;
+no actual account signup/email/OTP/KYC, hosted issuer or provider.
+
+Combined host manifest `5fbde0ba0d392110b8d05380867824a8751ce4cbe1aa8c137bb393c4cd9718fa`
+(`review-rich-dispatcher-enrollment-904`), independent original native
+manifest `5d8c8cf2b16011edf7c385e9d07861c4f65c842b57f7989994e4412a85f28347`
+(`review-current-native-enrollment-904`). The first root canonical-directory
+reproduction failed before the browser because the native fixture's import
+and two SOURCE-PINS referenced the historical detached directory name.
+The separately frozen `review-current-native-enrollment-904-portable`
+manifest `cc35c822d3b6f86b99fd0edf61132241fd00a7cf13e573e03176da6413a0f7d1`
+corrects exactly those three paths to the selected host package. Original
+source and manifest preserved; root exact pins and 18-role contract
+emission passed. The new mandatory CI uses the corrected package and
+exact 904 runtime diff gate; portable root full rerun is pending.
+
+Separately verified strict TEST three-role enrollment PG protocol package
+`review-enrollment-pg-904`, manifest
+`4335101f5b18f764be985c7dbdc8e97b0a941480c4b7a860b3cebfd123f5d82f`:
+exact APP13/VER6/OPS6 native ACL, independently signed actor/policy/terms/
+document scope, typed challenge/bind/one operation/confirm/commit,
+strict TLS/SCRAM-PLUS and current deadline/no blind retry, no generic
+Client/DSN access. Fresh offline actual cryptographic protocol 2/2 and
+combined dispatcher/enrollment units 12/12 passed independently. No real
+DB connect or hosted enrollment mounting from this package alone.
+
+Protected TEST payment commissioning `review-vercel-payment-904` manifest
+`24e612e5061782acf6101116cb23c09e247f62b9f14be6016743d2e57227dbac`
+independent local raw Node ingress→exact 904 dispatcher→canonical runtime,
+synthetic payment order/checkout/status, fixed signed distinct webhook-only
+host and raw HMAC/merchant/alias/duplicate checks, internal refund bound to
+signed internal paymentId/refundId/providerPaymentId/amount/currency and
+independent authoritative REFUNDED re-read before finalize. Mismatch
+cannot issue/repeat a provider POST or finalize; unknown post-commit
+outcome requires readback. Offline protocol groups 4/4 passed. Actual
+constructor remains deliberately closed until dedicated reviewed role
+transport, authorized merchant TEST, viewer and distinct webhook-only
+endpoint admission, secure credentials and actual provider test evidence.
+Workload authentication is not viewer identity. No shared alias/bypass,
+real provider POST or refund, live credential or deployment. No claim of
+commercial launch.
+
+Exact 1a69ffa remains terminal seven of nine workflow passes, with old
+Actor aggregate failure (20/22 required; two historical fixture failures
+corrected and rerun independently) and HOME PG17 fixture import failure
+(corrected source; real race proof pending). Current 904 full mandatory
+DOM CI 159971143206 passed. Fresh exact new CI is required for all
+corrected/new independent gates. Hosted-only browser jobs were skipped.

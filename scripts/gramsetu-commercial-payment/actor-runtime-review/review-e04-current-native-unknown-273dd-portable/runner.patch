@@ -1,0 +1,15 @@
+--- review-0247/run.mjs
++++ review-0247/run.mjs
+@@ -15,10 +15,10 @@
+  const sql=await readFile(new URL('./0247_city_home_recovery_work_projection.sql',import.meta.url));assert.equal(sha(sql),'c877fe7cf0258f8876c5ce535f79179549701fd8a039a4be0c36c1d3dcd057e3');
+  await db.close();db=null;
+  const run=expected=>execFileSync('python3',[fileURLToPath(new URL('./focused.py',import.meta.url))],{env:{PATH:process.env.PATH,GS_LOCAL_DB_DIR:D,GS_REVIEW_TEMP_ROOT:tmpdir(),TMPDIR:tmpdir(),PYTHONUNBUFFERED:'1',PYTHONDONTWRITEBYTECODE:'1',GS_EXPECT_HOME_RECOVERY_0247:expected},stdio:'inherit',timeout:300000});
+- run('0');db=await PGlite.create(D,{database:DB,extensions:{pgcrypto}});
++ db=await PGlite.create(D,{database:DB,extensions:{pgcrypto}});
+  const catalogue=async()=>({functions:(await db.query("SELECT p.oid::regprocedure::text sig,pg_get_functiondef(p.oid) def,pg_get_userbyid(p.proowner) owner,p.proacl::text acl,p.proconfig,p.provolatile,p.prosecdef FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname IN('marketplace','gramsetu_test_private','gramsetu_actor_private','gramsetu_ops_private') AND p.prokind IN('f','p') ORDER BY 1")).rows,policies:(await db.query("SELECT * FROM pg_policies ORDER BY schemaname,tablename,policyname")).rows,tables:(await db.query("SELECT n.nspname,c.relname,c.relacl::text acl,c.relrowsecurity,c.relforcerowsecurity,pg_get_userbyid(c.relowner) owner FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname LIKE 'gramsetu%' OR n.nspname='marketplace' ORDER BY 1,2")).rows});
+  const target='marketplace.list_my_city_commercial_home_work(text,integer)',before=await catalogue(),old=before.functions.find(x=>x.sig===target);assert.equal(sha(old.def),'ab070a23f9a96c8d26b6501e82ef3842510d6fedfef9c28c2717105d7af9854c');
+  await db.exec(sql.toString());const after=await catalogue(),fresh=after.functions.find(x=>x.sig===target);assert.equal(sha(fresh.def),'48548ec800501aaff12fa78029b894e96b185abc3698f5cb2570a391d45bb8fe');assert.deepEqual({...old,def:null},{...fresh,def:null});
+  assert.deepEqual(before.functions.filter(x=>x.sig!==target),after.functions.filter(x=>x.sig!==target));assert.deepEqual(before.policies,after.policies);assert.deepEqual(before.tables,after.tables);console.log('PASS 0247 one read-only function body changed, owner/ACL/config/RLS/other functions unchanged');
+- await db.close();db=null;run('1');console.log('PASS exact 0247 prior vs corrected native fixture and rollback');
++ await db.close();db=null;execFileSync('python3',[fileURLToPath(new URL('../increment-0228/e04-browser-native.py',import.meta.url))],{env:{...process.env,GS_LOCAL_DB_DIR:D,GS_REVIEW_TEMP_ROOT:tmpdir(),TMPDIR:tmpdir(),PYTHONUNBUFFERED:'1',PYTHONDONTWRITEBYTECODE:'1'},stdio:'inherit',timeout:300000});console.log('PASS exact E04 integrated source fixture rollback');
+ }catch(e){console.error('FAIL',e.code||'',e.message);process.exitCode=1}finally{if(db)await db.close();await rm(D,{recursive:true,force:true})}

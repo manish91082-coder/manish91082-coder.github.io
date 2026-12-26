@@ -1,0 +1,78 @@
+{
+  "externalPins": {
+    "baselineManifest": "c27335e2dd0a4f88341c8015e51904dda4bc1cb781a2929623df84d7c3c00290",
+    "buyerFixture": "2d992870887b59134809c81ab1b96af1b777f8e8b1707ab7d27778576e8e3509",
+    "chromiumExecutable": "6c82af1bb96955970f0ff50884bcbd75f200222414dc136076ada667bf4628d1",
+    "pglitePackageJson": "4dfd10d21cedce8ebb9576a9fc975d2027efe3e4d94d2d8365c04c6b19561001",
+    "playwrightPackageJson": "388159d9169e9aa04bd24a92fb102321e7aca1af8c5ce9fc130f354af148587a",
+    "pythonDBBridge": "dabaedfbf9d497c4d0729d77398b354897afd253f62e10734a4e3c36458fb651",
+    "pythonLocalErrors": "6ad607f8bca62acbe32ce823fdd64fd914bf5fdf0ca1e6ec9424370960909195"
+  },
+  "mode": "DETACHED_TEST_SOURCE_ONLY",
+  "portableFiles": {
+    "native-address-status-bridge.py": "f2b74378feea1e6a2dd3a2103188726fe0404516da8a56c74171df4561ebdfad",
+    "native-status-browser.test.mjs": "dab27f8964c1a16a07c4873fd5aa06694ff2e3887367accf5b58b0c8a4d6f47c",
+    "pending-address-contract-v3.sql": "4bdebd569e66014b9e7ed9ec2996f6811bb9195086eb94f1344daaa56fdb8f3c",
+    "pending-address-handler.mjs": "d760d0ddabb1534852bdcd91bde8b8cf163064884cab87d5230891decf845ef5",
+    "pending-address-status-handler.mjs": "42b401a4067be85916a5cc21eecd032d7f36dd85e32e053a74672da5134eb3e5",
+    "pending-address-status-ui.mjs": "2e4e3a5889b05fb8f438ccf72279ce788ce39a2fd165ec14bb4dc3e4f2edb18a",
+    "pending-address-status.sql": "b19ec7790191fcd3451de91011a18cfe1386f32a884cee994f672097653d1713",
+    "pending-address-ui.mjs": "253544892bb8c8d035830123f15be135e51144269fa26483cda5fde3454fc46b",
+    "pending-address.mjs": "9912a172e973c306c36b4088fa3d71ce337224d994b5e64e74336a029e9e2259",
+    "portable-db-adapter.mjs": "217ac43ff61ffbdc160d25af90db2c9907f3aed694c1e1a59ee00f25f46316ea",
+    "verify-native-status.mjs": "87f4579f3f6860998f98cdf76b9786eb26161834aebe35abc44f1ffd373fe2a7"
+  },
+  "portableReplay": {
+    "encrypted": 9,
+    "exitCode": 0,
+    "hostedAcceptance": false,
+    "liveData": false,
+    "missingEnvironmentDenied": true,
+    "native": "PGlite 0.6.4",
+    "revisions": 15,
+    "revoked": 6,
+    "rollback": true,
+    "unchangedCanonicalTableDigests": 12,
+    "widths": [
+      1440,
+      390,
+      320
+    ]
+  },
+  "productionReady": false,
+  "sourceEvidence": {
+    "originalFiles": {
+      "native-address-status-bridge.py": "f2b74378feea1e6a2dd3a2103188726fe0404516da8a56c74171df4561ebdfad",
+      "native-status-browser.test.mjs": "f939242e382db516f616ebbbe1fdaafaca6b4fc7af13d9c6c25927055a361a93",
+      "pending-address-contract-v3.sql": "4bdebd569e66014b9e7ed9ec2996f6811bb9195086eb94f1344daaa56fdb8f3c",
+      "pending-address-handler.mjs": "d760d0ddabb1534852bdcd91bde8b8cf163064884cab87d5230891decf845ef5",
+      "pending-address-status-handler.mjs": "42b401a4067be85916a5cc21eecd032d7f36dd85e32e053a74672da5134eb3e5",
+      "pending-address-status-ui.mjs": "2e4e3a5889b05fb8f438ccf72279ce788ce39a2fd165ec14bb4dc3e4f2edb18a",
+      "pending-address-status.sql": "b19ec7790191fcd3451de91011a18cfe1386f32a884cee994f672097653d1713",
+      "pending-address-ui.mjs": "253544892bb8c8d035830123f15be135e51144269fa26483cda5fde3454fc46b",
+      "pending-address.mjs": "9912a172e973c306c36b4088fa3d71ce337224d994b5e64e74336a029e9e2259",
+      "verify-native-status.mjs": "a7d24b0abbae0c2a67810d82f2f68377cc3beafa77450c25a84fab7858fe3035"
+    },
+    "originalV3Terminal": "RC0 actual 1440/390/320 and native status proof",
+    "priorExportReference": "6eb3f10a0b12686c86c6b6815a8db04aa4592bb6; exact byte pins in runner, not reliance on Git identity alone",
+    "sourceBase": "7b8e179e8fdbce47b08e1633dc6b1db4e3424154 canonical baseline; ordered closed actor runtime 0205\u20130245"
+  },
+  "transforms": {
+    "native-status-browser.test.mjs": {
+      "from": "f939242e382db516f616ebbbe1fdaafaca6b4fc7af13d9c6c25927055a361a93",
+      "reason": "resolve Playwright from explicit dependency root only",
+      "to": "dab27f8964c1a16a07c4873fd5aa06694ff2e3887367accf5b58b0c8a4d6f47c"
+    },
+    "portable-db-adapter.mjs": {
+      "from": "30397a3c678e0fbc47abd5693788983213917e05d48196258888461e2d2b6920",
+      "reason": "derived existing 0210 local adapter with PGlite imports via explicit dependency root; strict isolated directory guard unchanged",
+      "to": "217ac43ff61ffbdc160d25af90db2c9907f3aed694c1e1a59ee00f25f46316ea"
+    },
+    "verify-native-status.mjs": {
+      "from": "a7d24b0abbae0c2a67810d82f2f68377cc3beafa77450c25a84fab7858fe3035",
+      "reason": "explicit source/dependency/browser paths; pinned helper copy and temp adapter; no SQL/business logic changes",
+      "to": "87f4579f3f6860998f98cdf76b9786eb26161834aebe35abc44f1ffd373fe2a7"
+    }
+  },
+  "version": "GS_PENDING_ADDRESS_V3_PORTABLE_REVIEW_V1"
+}

@@ -1,0 +1,56 @@
+{
+  "deployment_ready": false,
+  "entry_diff_sha256": "5cdd875dcefeb3ffcb6f2fcc351288d470ce69a3e83ebe2af0c17adf05294290",
+  "historical_entry_sha256": "167c216a1d5db7d3c1b1b3da49a1b29b7fdf72cd03d6897a6224c8fa01a47b82",
+  "identity": {
+    "archive_sha256": "ebd38852591f293624f307b9bc15898040b4d4ec0f3877f283edd9d1629bd104",
+    "closed_manifest_sha256": "2c2e583899a01a59f8db5b3df6c424cbed6d3d87eaca129f01f5ec1287e8a007",
+    "group": "protected-bootstrap",
+    "source_sha": "059632e23da2faede05c0d057bf1ef6523926a1b",
+    "source_tree": "54cf71d8b6fbb27a2cb31dc9dd726a1375bff456"
+  },
+  "independent_admission_verified": false,
+  "package_source_sha": "d503f9df88fdb98b037b1f49a3c27263cf083d38",
+  "package_source_tree": "7afa79ea16a715b21b8bc8e6fb1e44981b15931d",
+  "runtime_inventory_created": false,
+  "source_entry_sha256": "6cc1fb3d4d522dbf514af084a2fee3c1fa3eba19f7b5537a4dda020d73c9da9a",
+  "stage_private_function_created": false,
+  "state": "CURRENT_ENTRY_SOURCE_DELTA_ONLY_PENDING_RUNTIME_CLOSURE_AND_INDEPENDENT_REVIEW",
+  "verified_seven_source_manifests": {
+    "enrollment-pg": {
+      "manifest_sha256": "617f6620169fec2d5376917007510259be21a4f331c0a0abe4a314d06a60774f",
+      "members": 15,
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-pg-v59"
+    },
+    "first-party-broker": {
+      "manifest_sha256": "22e585954d2c1bd44689f69f740be5a995b84420d1688a7d8ad046f5d1bda19d",
+      "members": 7,
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-v59-first-party-broker"
+    },
+    "payment-pg": {
+      "manifest_sha256": "646e7153b801e4840d680fff8603648896dff5481f6ff965adb9efa198408c81",
+      "members": 13,
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-payment-pg-v59"
+    },
+    "rich-dispatcher": {
+      "manifest_sha256": "b05a38d85c9d6504125e853a87bcaedc77e47fd11f2b14fa130978f5b1524722",
+      "members": 24,
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed"
+    },
+    "vercel-enrollment-payment": {
+      "manifest_sha256": "d87682bdc53a968c9d3453d3ea23b8a9080f26261cc9a95b21070258c5a3ceb1",
+      "members": 20,
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v59"
+    },
+    "vercel-payment": {
+      "manifest_sha256": "49707ae1432345b062656cc40838cda21df7515b0f6ed148d4f76b1059f40359",
+      "members": 8,
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-v59"
+    },
+    "vercel-payment-pg": {
+      "manifest_sha256": "36df70e6821b925cd3689b997ca8cc186f30fe35ab34fa79d01e250405777fa4",
+      "members": 9,
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-pg-v59"
+    }
+  }
+}

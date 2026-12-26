@@ -1,0 +1,404 @@
+{
+  "list_my_city_commercial_customer_receipt_orders": {
+    "lanes": [
+      "gs_ops_aftercare_buyer_rpc"
+    ],
+    "resource_kind": "self_list",
+    "resource_key": null,
+    "params": [
+      [
+        "p_limit",
+        "integer"
+      ]
+    ],
+    "result": "jsonb",
+    "derived_evidence": false,
+    "canonical_signature": "marketplace.list_my_city_commercial_customer_receipt_orders(integer)",
+    "signature": "gramsetu_ops_runtime.list_my_city_commercial_customer_receipt_orders(integer)",
+    "canonical_sha256": "e5a345e46317781ca0f7ec80ed9a51883bb1938a279bcfc092901b979b739c49"
+  },
+  "read_my_city_commercial_customer_receipt": {
+    "lanes": [
+      "gs_ops_aftercare_buyer_rpc"
+    ],
+    "resource_kind": "aftercare_order",
+    "resource_key": "p_order",
+    "params": [
+      [
+        "p_order",
+        "uuid"
+      ]
+    ],
+    "result": "jsonb",
+    "derived_evidence": false,
+    "canonical_signature": "marketplace.read_my_city_commercial_customer_receipt(uuid)",
+    "signature": "gramsetu_ops_runtime.read_my_city_commercial_customer_receipt(uuid)",
+    "canonical_sha256": "d0fdc41480703ebe413701615a0ce7532729c107f2301b2a0db325f7fc2f94a4"
+  },
+  "list_my_city_commercial_support": {
+    "lanes": [
+      "gs_ops_aftercare_buyer_rpc",
+      "gs_ops_aftercare_support_rpc",
+      "gs_ops_aftercare_assign_rpc"
+    ],
+    "resource_kind": "self_list",
+    "resource_key": null,
+    "params": [
+      [
+        "p_limit",
+        "integer"
+      ]
+    ],
+    "result": "jsonb",
+    "derived_evidence": false,
+    "canonical_signature": "marketplace.list_my_city_commercial_support(integer)",
+    "signature": "gramsetu_ops_runtime.list_my_city_commercial_support(integer)",
+    "canonical_sha256": "223fbe3031fab7551d6179a73f34f32b40c7cf6193d2a720c35391810e199ba8"
+  },
+  "read_my_city_commercial_support_case": {
+    "lanes": [
+      "gs_ops_aftercare_buyer_rpc",
+      "gs_ops_aftercare_support_rpc"
+    ],
+    "resource_kind": "aftercare_ticket",
+    "resource_key": "p_ticket_id",
+    "params": [
+      [
+        "p_ticket_id",
+        "uuid"
+      ]
+    ],
+    "result": "jsonb",
+    "derived_evidence": false,
+    "canonical_signature": "marketplace.read_my_city_commercial_support_case(uuid)",
+    "signature": "gramsetu_ops_runtime.read_my_city_commercial_support_case(uuid)",
+    "canonical_sha256": "8c631c275c01cca5bbaaaeb544ac0a43b5063af0f8e70a9cf62e778a0f141d7d"
+  },
+  "open_my_city_commercial_support": {
+    "lanes": [
+      "gs_ops_aftercare_buyer_rpc"
+    ],
+    "resource_kind": "aftercare_order",
+    "resource_key": "p_order_id",
+    "params": [
+      [
+        "p_request_id",
+        "uuid"
+      ],
+      [
+        "p_order_id",
+        "uuid"
+      ],
+      [
+        "p_category",
+        "text"
+      ],
+      [
+        "p_message",
+        "text"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "result": "uuid",
+    "derived_evidence": false,
+    "canonical_signature": "marketplace.open_my_city_commercial_support(uuid,uuid,text,text,boolean)",
+    "signature": "gramsetu_ops_runtime.open_my_city_commercial_support(uuid,uuid,text,text,boolean)",
+    "canonical_sha256": "e11d1ddc065ae85199759925e2d9ae949b53cc9cf6cdc9882af05f8930597b52"
+  },
+  "act_my_city_commercial_support": {
+    "lanes": [
+      "gs_ops_aftercare_buyer_rpc",
+      "gs_ops_aftercare_support_rpc",
+      "gs_ops_aftercare_assign_rpc"
+    ],
+    "resource_kind": "aftercare_ticket",
+    "resource_key": "p_ticket_id",
+    "params": [
+      [
+        "p_ticket_id",
+        "uuid"
+      ],
+      [
+        "p_request_id",
+        "uuid"
+      ],
+      [
+        "p_expected_revision",
+        "integer"
+      ],
+      [
+        "p_action",
+        "text"
+      ],
+      [
+        "p_message",
+        "text"
+      ],
+      [
+        "p_assignee_id",
+        "uuid"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "result": "jsonb",
+    "derived_evidence": false,
+    "canonical_signature": "marketplace.act_my_city_commercial_support(uuid,uuid,integer,text,text,uuid,boolean)",
+    "signature": "gramsetu_ops_runtime.act_my_city_commercial_support(uuid,uuid,integer,text,text,uuid,boolean)",
+    "canonical_sha256": "f6019e634a08894db5019cc79571b20aae2a0d0a3f9745bf28f16225e72efd97"
+  },
+  "list_city_commercial_support_assignees": {
+    "lanes": [
+      "gs_ops_aftercare_assign_rpc"
+    ],
+    "resource_kind": "aftercare_ticket",
+    "resource_key": "p_ticket_id",
+    "params": [
+      [
+        "p_ticket_id",
+        "uuid"
+      ]
+    ],
+    "result": "jsonb",
+    "derived_evidence": false,
+    "canonical_signature": "marketplace.list_city_commercial_support_assignees(uuid)",
+    "signature": "gramsetu_ops_runtime.list_city_commercial_support_assignees(uuid)",
+    "canonical_sha256": "4b4232c6984d4e053008ece5cb0377c286db7ef19b98028cecc44ce5d8a0c764"
+  },
+  "list_my_city_commercial_return_work": {
+    "lanes": [
+      "gs_ops_aftercare_buyer_rpc",
+      "gs_ops_aftercare_seller_rpc",
+      "gs_ops_aftercare_counter_rpc"
+    ],
+    "resource_kind": "self_list",
+    "resource_key": null,
+    "params": [
+      [
+        "p_operation",
+        "text"
+      ],
+      [
+        "p_limit",
+        "integer"
+      ]
+    ],
+    "result": "jsonb",
+    "derived_evidence": false,
+    "canonical_signature": "marketplace.list_my_city_commercial_return_work(text,integer)",
+    "signature": "gramsetu_ops_runtime.list_my_city_commercial_return_work(text,integer)",
+    "canonical_sha256": "61338612eaa426fb8c88ee7bf256b8eb7ea71879c63cedaaa72c2207d6e2145b"
+  },
+  "request_my_city_commercial_return": {
+    "lanes": [
+      "gs_ops_aftercare_buyer_rpc"
+    ],
+    "resource_kind": "aftercare_order",
+    "resource_key": "p_order_id",
+    "params": [
+      [
+        "p_order_id",
+        "uuid"
+      ],
+      [
+        "p_return_id",
+        "uuid"
+      ],
+      [
+        "p_quantity",
+        "integer"
+      ],
+      [
+        "p_reason_code",
+        "text"
+      ],
+      [
+        "p_note",
+        "text"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "result": "uuid",
+    "derived_evidence": false,
+    "canonical_signature": "marketplace.request_my_city_commercial_return(uuid,uuid,integer,text,text,boolean)",
+    "signature": "gramsetu_ops_runtime.request_my_city_commercial_return(uuid,uuid,integer,text,text,boolean)",
+    "canonical_sha256": "41a2334b5eaf379f9aeac66fc812becde1cfe4beee1b8a1e9a63377fcf2cf023"
+  },
+  "read_my_city_commercial_return": {
+    "lanes": [
+      "gs_ops_aftercare_buyer_rpc"
+    ],
+    "resource_kind": "aftercare_return",
+    "resource_key": "p_return_id",
+    "params": [
+      [
+        "p_return_id",
+        "uuid"
+      ]
+    ],
+    "result": "jsonb",
+    "derived_evidence": false,
+    "canonical_signature": "marketplace.read_my_city_commercial_return(uuid)",
+    "signature": "gramsetu_ops_runtime.read_my_city_commercial_return(uuid)",
+    "canonical_sha256": "fd1749743ca83bffc2d45617eaee9f2cd9c142344f8871f34c8e25561f61a449"
+  },
+  "approve_city_commercial_return": {
+    "lanes": [
+      "gs_ops_aftercare_seller_rpc"
+    ],
+    "resource_kind": "aftercare_return",
+    "resource_key": "p_return_id",
+    "params": [
+      [
+        "p_order_id",
+        "uuid"
+      ],
+      [
+        "p_return_id",
+        "uuid"
+      ],
+      [
+        "p_request_id",
+        "uuid"
+      ],
+      [
+        "p_quantity",
+        "integer"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "result": "uuid",
+    "derived_evidence": true,
+    "canonical_signature": "marketplace.approve_city_commercial_return(uuid,uuid,uuid,integer,text,boolean)",
+    "signature": "gramsetu_ops_runtime.approve_city_commercial_return(uuid,uuid,uuid,integer,boolean)",
+    "canonical_sha256": "443537d0045102d9256a41d64ab4f1e03c55430299533a75c9abb08a25d0f686"
+  },
+  "receive_city_commercial_return": {
+    "lanes": [
+      "gs_ops_aftercare_counter_rpc"
+    ],
+    "resource_kind": "aftercare_return",
+    "resource_key": "p_return_id",
+    "params": [
+      [
+        "p_order_id",
+        "uuid"
+      ],
+      [
+        "p_return_id",
+        "uuid"
+      ],
+      [
+        "p_request_id",
+        "uuid"
+      ],
+      [
+        "p_quantity",
+        "integer"
+      ],
+      [
+        "p_condition",
+        "text"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "result": "uuid",
+    "derived_evidence": true,
+    "canonical_signature": "marketplace.receive_city_commercial_return(uuid,uuid,uuid,integer,text,text,boolean)",
+    "signature": "gramsetu_ops_runtime.receive_city_commercial_return(uuid,uuid,uuid,integer,text,boolean)",
+    "canonical_sha256": "253e4ad8a74129d52f3e7071edc553ddb7ea2d1680b54dd36a47be01fe5adf88"
+  },
+  "list_my_city_commercial_operations_work": {
+    "lanes": [
+      "gs_ops_aftercare_seller_rpc",
+      "gs_ops_aftercare_counter_rpc"
+    ],
+    "resource_kind": "self_list",
+    "resource_key": null,
+    "params": [
+      [
+        "p_operation",
+        "text"
+      ],
+      [
+        "p_limit",
+        "integer"
+      ]
+    ],
+    "result": "jsonb",
+    "derived_evidence": false,
+    "canonical_signature": "marketplace.list_my_city_commercial_operations_work(text,integer)",
+    "signature": "gramsetu_ops_runtime.list_my_city_commercial_operations_work(text,integer)",
+    "canonical_sha256": "43a9e6e5a56cdd1a60b2c4c223f24e8cfc5831258d29c0ee8a21a71f470b6831"
+  },
+  "pack_city_commercial_pickup": {
+    "lanes": [
+      "gs_ops_aftercare_seller_rpc"
+    ],
+    "resource_kind": "aftercare_order",
+    "resource_key": "p_order_id",
+    "params": [
+      [
+        "p_order_id",
+        "uuid"
+      ],
+      [
+        "p_request_id",
+        "uuid"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "result": "jsonb",
+    "derived_evidence": true,
+    "canonical_signature": "marketplace.pack_city_commercial_pickup(uuid,uuid,text,boolean)",
+    "signature": "gramsetu_ops_runtime.pack_city_commercial_pickup(uuid,uuid,boolean)",
+    "canonical_sha256": "9e8cdc4841a3f93b6eea932ad58fb1564f07689783e032e03d2e48611dc2150f"
+  },
+  "handover_city_commercial_pickup": {
+    "lanes": [
+      "gs_ops_aftercare_counter_rpc"
+    ],
+    "resource_kind": "aftercare_order",
+    "resource_key": "p_order_id",
+    "params": [
+      [
+        "p_order_id",
+        "uuid"
+      ],
+      [
+        "p_handover_id",
+        "uuid"
+      ],
+      [
+        "p_raw_proof",
+        "text"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "result": "jsonb",
+    "derived_evidence": false,
+    "canonical_signature": "marketplace.handover_city_commercial_pickup(uuid,uuid,text,boolean)",
+    "signature": "gramsetu_ops_runtime.handover_city_commercial_pickup(uuid,uuid,text,boolean)",
+    "canonical_sha256": "342bcff9456074cf755af3f5164dc5059c5437b932821bc8d5f795935c8a036a"
+  }
+}

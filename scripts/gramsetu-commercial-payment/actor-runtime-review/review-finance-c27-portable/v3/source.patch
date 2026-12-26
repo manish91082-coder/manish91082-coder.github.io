@@ -1,0 +1,202 @@
+--- a/gramsetu/marketplace/rich-city-shell.js
++++ b/gramsetu/marketplace/rich-city-shell.js
+@@ -20,6 +20,8 @@
+ import {createOpsHealthClient,mountOpsHealthSummary} from './rich-ops-health.mjs';
+ import {createSavedAddressClient,mountSavedAddressSummary} from './rich-saved-addresses.mjs';
+ import * as reviewedBuild from './rich-city-build.js';
++import {createFinanceSettlementClient,settlementLane} from './rich-finance-settlement-client.mjs';
++import {mountCityCommercialFinance} from './city-commercial-finance.js';
+ import {createBeneficiaryStatementClient} from './beneficiary-statement-client.mjs';
+ import {mountRichBeneficiaryStatement} from './rich-beneficiary-statement.mjs';
+ import {createDashboardSummary,DASHBOARD_ROUTES} from './dashboard-readonly-summary.mjs';
+@@ -158,7 +160,7 @@
+  }
+ 
+  const statementRoutes=new Map([['/workspace/seller/billing','seller'],['/workspace/franchise/billing','franchise'],['/workspace/partner/settlement','counter'],['/workspace/producer/settlements','producer'],['/workspace/finance/settlements','finance'],['/workspace/ops/finance','finance']]);
+- let statementReaders=new Map(),savedAddressReader=null,opsHealthReader=null,wishlistClient=null,opsWorkClient=null,mediaMetadataReader=null,opsAuditReader=null,trainingReceiptClient=null,opsSystemReader=null,opsAIReader=null,legacyMetadataReader=null;
++ let financeSettlementClients=new Map(),statementReaders=new Map(),savedAddressReader=null,opsHealthReader=null,wishlistClient=null,opsWorkClient=null,mediaMetadataReader=null,opsAuditReader=null,trainingReceiptClient=null,opsSystemReader=null,opsAIReader=null,legacyMetadataReader=null;
+  const legacyMetadataAllowed=p=>p==='/workspace/ops/legacy-images'&&privateAllowed()&&actorValid(current?.actor)&&typeof legacyMetadataReader==='function';
+  const opsAIAllowed=p=>p==='/workspace/ops/ai'&&privateAllowed()&&actorValid(current?.actor)&&typeof opsAIReader==='function';
+  const opsSystemAllowed=p=>p==='/workspace/ops/system'&&privateAllowed()&&actorValid(current?.actor)&&typeof opsSystemReader==='function';
+@@ -171,6 +173,8 @@
+  const wishlistAllowed=p=>p==='/workspace/customer/wishlist'&&privateAllowed()&&actorValid(current?.actor)&&!!wishlistClient;
+  const opsHealthAllowed=p=>p==='/workspace/ops/overview'&&privateAllowed()&&actorValid(current?.actor)&&typeof opsHealthReader==='function';
+  const savedAddressAllowed=p=>p==='/workspace/customer/addresses'&&privateAllowed()&&actorValid(current?.actor)&&typeof savedAddressReader==='function';
++ const settlementAllowed=p=>settlementLane(p)&&privateAllowed()&&actorValid(current?.actor)&&financeSettlementClients.get(p)?.isCurrent()===true;
++ function appendSettlement(host,p){const cfg=financeSettlementClients.get(p)?.config;if(!settlementAllowed(p)||!cfg)return;const target=node('section',null,{'data-rich-finance-settlement':'true'});host.append(target);const previous=panelMount;const finance=mountCityCommercialFinance(target,settlementLane(p)==='finance'?'finance':'operations',settlementLane(p)==='finance'?'settlements':'finance',cfg);panelMount={dispose(){previous?.dispose?.();finance.dispose();}};}
+  const statementAllowed=p=>statementRoutes.has(p)&&privateAllowed()&&actorValid(current?.actor)&&statementReaders.has(statementRoutes.get(p));
+  const profileAllowed=p=>p==='/workspace/producer/profile'&&opsGroup('dashboardRead',['read_my_city_commercial_actor_activations','read_my_city_commercial_enrollments']);
+  const partnerApplicationAllowed=p=>p==='/workspace/partner/application'&&opsGroup('partnerApplicationRead',['read_my_city_commercial_enrollments'])&&JSON.parse(RICH_CITY_BUILD.routeManifestJson).version==='GS_VILLAGE_CITY_ROUTE_MANIFEST_V8';
+@@ -182,7 +186,7 @@
+  const packetAllowed=p=>!!(packetUi&&privateAllowed()&&actorValid(current?.actor)&&packetRoutes.has(p)&&routeAllowed('operations','list_my_reviewed_packet_actions')&&routeAllowed('packet','action')&&typeof cfg.listApprovedStockPackets==='function'&&typeof cfg.actApprovedStockPacket==='function');
+  function disposePanel(){panelMount?.dispose?.();panelMount=null;}
+  function clearPrivate(reason){
+-  serial++;checkoutPin='';collectionMount?.clearCheckout?.();disposePanel();packetPending=new Set();buyerMount?.dispose?.();buyerMount=null;buyerHost=null;current=null;cfg=null;artifactLoaders=null;statementReaders=new Map();savedAddressReader=null;opsHealthReader=null;wishlistClient=null;opsWorkClient=null;mediaMetadataReader=null;opsAuditReader=null;trainingReceiptClient=null;opsSystemReader=null;opsAIReader=null;legacyMetadataReader=null;audience='unavailable';configureCityCommercialSupport({enabled:false});configureCityCommercialCatalogue({enabled:false});configureCityCommercialEnrollment({enabled:false});configureCityCommercialEnrollmentReview({enabled:false});configureCityCommercialMembershipDocuments({enabled:false});
++  serial++;checkoutPin='';collectionMount?.clearCheckout?.();disposePanel();packetPending=new Set();buyerMount?.dispose?.();buyerMount=null;buyerHost=null;current=null;cfg=null;artifactLoaders=null;financeSettlementClients=new Map();statementReaders=new Map();savedAddressReader=null;opsHealthReader=null;wishlistClient=null;opsWorkClient=null;mediaMetadataReader=null;opsAuditReader=null;trainingReceiptClient=null;opsSystemReader=null;opsAIReader=null;legacyMetadataReader=null;audience='unavailable';configureCityCommercialSupport({enabled:false});configureCityCommercialCatalogue({enabled:false});configureCityCommercialEnrollment({enabled:false});configureCityCommercialEnrollmentReview({enabled:false});configureCityCommercialMembershipDocuments({enabled:false});
+   // Clear credentials, receipts, custody proof and any private panel immediately,
+   // not only on the next RPC. No cached view is restored without fresh bind.
+   if(mountedHost?.isConnected){mountedHost.replaceChildren(node('p',reason==='private_request_denied'?'निजी रिकॉर्ड उपलब्ध नहीं हैं। अनुमति या खाते की स्थिति फिर जाँचें।':'खाते की स्थिति फिर जाँची जा रही है।',{role:'status'}));if(reason==='private_request_denied'){const retry=node('button','स्थिति फिर जाँचें',{class:'gs-action',type:'button'});retry.addEventListener('click',()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed')));mountedHost.append(retry);}}
+@@ -204,6 +208,7 @@
+     if(opsUi&&v.audience==='protected'&&actorValid(v.actor)){
+       try{const loaders=await createOperationalArtifactLoader({...opsUi.artifactConfig,sourceSha:RICH_CITY_BUILD.sourceSha,origin:RICH_CITY_BUILD.origin,mode:'test',expectedActor:v.actor,getSession:v.config.getSession});if(current===v&&!document.hidden)artifactLoaders=loaders;}catch{artifactLoaders=null;}
+     }
++    if(reviewedBuild.RICH_CITY_FINANCE_SETTLEMENT_UI_BUILD&&v.audience==='protected'&&actorValid(v.actor)){const clients=new Map();try{const only=await createFinanceSettlementClient({build:RICH_CITY_BUILD,approval:reviewedBuild.RICH_CITY_FINANCE_SETTLEMENT_UI_BUILD,actor:v.actor,getSession:v.config.getSession});clients.set(only.path,only);}catch{}if(current===v&&!document.hidden)financeSettlementClients=clients;}
+     if(reviewedBuild.RICH_CITY_STATEMENT_UI_BUILD&&v.audience==='protected'&&actorValid(v.actor)){const readers=new Map();for(const role of statementRoutes.values()){try{readers.set(role,await createBeneficiaryStatementClient({build:RICH_CITY_BUILD,approval:reviewedBuild.RICH_CITY_STATEMENT_UI_BUILD,role,actor:v.actor,getSession:v.config.getSession}));}catch{}}if(current===v&&!document.hidden)statementReaders=readers;}
+     if(reviewedBuild.RICH_CITY_SAVED_ADDRESS_UI_BUILD&&v.audience==='protected'&&actorValid(v.actor)){try{const reader=await createSavedAddressClient({build:RICH_CITY_BUILD,approval:reviewedBuild.RICH_CITY_SAVED_ADDRESS_UI_BUILD,actor:v.actor,getSession:v.config.getSession});if(current===v&&!document.hidden)savedAddressReader=reader;}catch{}}
+     if(reviewedBuild.RICH_CITY_OPS_HEALTH_UI_BUILD&&v.audience==='protected'&&actorValid(v.actor)){try{const reader=await createOpsHealthClient({build:RICH_CITY_BUILD,approval:reviewedBuild.RICH_CITY_OPS_HEALTH_UI_BUILD,actor:v.actor,getSession:v.config.getSession});if(current===v&&!document.hidden)opsHealthReader=reader;}catch{}}
+@@ -228,14 +233,15 @@
+  if(['seller','producer','verifier','ops'].includes(id)){const target='/workspace/'+(id==='ops'?'operations':id)+'/catalogue';card.append(link(target,'जाँचा उत्पाद कार्यक्षेत्र'+(catalogueAllowed(target)?' · नियंत्रित पढ़ना':' · अभी बंद')));}
+  if(['seller','franchise','distributor'].includes(id)){const target='/workspace/'+id+'/inventory';card.append(link(target,'स्टॉक रिकॉर्ड'+(stockAllowed(target)?' · नियंत्रित पढ़ना':' · अभी बंद')));}
+  for(const [target,[,label]] of careRoutes)if(target.startsWith('/workspace/'+id+'/')||target==='/workspace/support/tickets'&&id==='ops')card.append(link(target,label+(careAllowed(target)?' · नियंत्रित टेस्ट':' · अभी बंद')));
+- if(id==='finance')card.append(link('/workspace/finance/settlements','आवंटित वित्त विवरण'+(statementAllowed('/workspace/finance/settlements')?' · नियंत्रित पढ़ना':linkedFinanceRefundAllowed('/workspace/finance/settlements')?' · धनवापसी स्थिति की अलग जाँच':' · अभी बंद')));
++ if(id==='finance')card.append(link('/workspace/finance/settlements','आवंटित वित्त विवरण'+(settlementAllowed('/workspace/finance/settlements')?' · नियंत्रित लेखा समीक्षा':statementAllowed('/workspace/finance/settlements')?' · नियंत्रित पढ़ना':linkedFinanceRefundAllowed('/workspace/finance/settlements')?' · धनवापसी स्थिति की अलग जाँच':' · अभी बंद')));
+  if(id==='finance'||id==='customer'){const target='/workspace/'+id+'/refund-status';card.append(link(target,'धनवापसी की सर्वर पुष्टि'+(refundAllowed(target)?' · नियंत्रित पढ़ना':' · अभी बंद')));}
+  for(const [target,[,label]] of packetRoutes)if(target.startsWith('/workspace/'+id+'/'))card.append(link(target,label+(packetAllowed(target)?' · नियंत्रित आवंटित कार्य':' · अभी बंद')));
+  if(id==='verifier')card.append(link('/workspace/verifier/enrollment','स्वतंत्र आवेदन जाँच'+(staffAllowed('/workspace/verifier/enrollment')?' · नियंत्रित टेस्ट':' · अभी बंद')));
++ if(id==='ops'&&settlementAllowed('/workspace/ops/finance'))card.append(link('/workspace/ops/finance','स्वतंत्र लेखा समीक्षा · नियंत्रित टेस्ट'));
+  if(id==='ops')card.append(link('/workspace/operations/enrollment','स्वतंत्र संचालन पुष्टि'+(staffAllowed('/workspace/operations/enrollment')?' · नियंत्रित टेस्ट':' · अभी बंद')));
+  grid.append(card);}host.append(grid);}
+  async function mount(p,host){
+-  if(!host||p!==lastPath)return;mountedHost=host;await ensureBinding();if(!host.isConnected||p!==lastPath||document.hidden)return;const token=serial,active=()=>token===serial&&host.isConnected&&p===lastPath&&!document.hidden;
++  if(!host||p!==lastPath)return;mountedHost=host;await ensureBinding();if(!host.isConnected||p!==lastPath||document.hidden)return;const token=serial,active=()=>token===serial&&host.isConnected&&p===lastPath&&!document.hidden;for(const [path,client] of financeSettlementClients){if(!await client.check())financeSettlementClients.delete(path);}if(!active())return;
+   if(p==='/workspaces'||p==='/join'||p==='/franchise'){
+    heading(host,'GramSetu के कार्य क्षेत्र','हर भूमिका अलग सत्यापित अधिकारों से खुलेगी। आवेदन और कार्य अभी केवल स्वीकृत परीक्षण क्षमता में।');roleInfo(host);return;
+   }
+@@ -293,7 +299,8 @@
+   if(wishlistAllowed(p)){const view=current;heading(host,'मेरी पसंद के उत्पाद संदर्भ · नियंत्रित परीक्षण','केवल अपना निजी पसंद रिकॉर्ड। खरीद, स्टॉक आरक्षण या वास्तविक भुगतान नहीं।');const target=node('section');host.append(target);panelMount=mountRichWishlist(target,{client:wishlistClient,isCurrent:()=>active()&&current===view});return;}
+   if(opsHealthAllowed(p)){const view=current;heading(host,'संचालन के प्राथमिक संकेत · नियंत्रित परीक्षण','सिर्फ आवंटित सीमित पिकअप समीक्षा। कोई वैश्विक अलर्ट, संचालन अधिकार या भुगतान कार्रवाई नहीं।');const target=node('section');host.append(target);panelMount=mountOpsHealthSummary(target,{readHealth:opsHealthReader,isCurrent:()=>active()&&current===view});return;}
+   if(savedAddressAllowed(p)){const view=current;heading(host,'मेरे जाँचे डिलीवरी पते · नियंत्रित परीक्षण','यह निजी रीड-ओनली क्षेत्र समीक्षा है। किसी पते पर नया ऑर्डर या होम डिलीवरी सक्रिय नहीं।');const target=node('section');host.append(target);panelMount=mountSavedAddressSummary(target,{readPage:savedAddressReader,isCurrent:()=>active()&&current===view});return;}
+-  if(statementAllowed(p)){const view=current,role=statementRoutes.get(p);heading(host,'अपने खाते का वित्त विवरण · नियंत्रित परीक्षण','सिर्फ अधिकृत निजी विवरण; वास्तविक भुगतान या निकासी नहीं।');appendFinanceRefundLink(host,p);const target=node('section');host.append(target);panelMount=mountRichBeneficiaryStatement(target,{role:role.toUpperCase(),readPage:statementReaders.get(role),isCurrent:()=>active()&&current===view});return;}
++  if(statementAllowed(p)){const view=current,role=statementRoutes.get(p);heading(host,'अपने खाते का वित्त विवरण · नियंत्रित परीक्षण','सिर्फ अधिकृत निजी विवरण; वास्तविक भुगतान या निकासी नहीं।');appendFinanceRefundLink(host,p);const target=node('section');host.append(target);panelMount=mountRichBeneficiaryStatement(target,{role:role.toUpperCase(),readPage:statementReaders.get(role),isCurrent:()=>active()&&current===view});appendSettlement(host,p);return;}
++  if(settlementAllowed(p)){heading(host,'वित्तीय समीक्षा · नियंत्रित परीक्षण','निजी मंज़ूर TEST प्रमाण का लेखा मिलान मात्र। कोई पैसा जारी नहीं।');appendFinanceRefundLink(host,p);appendSettlement(host,p);return;}
+   if(linkedFinanceRefundAllowed(p)){heading(host,'वित्त रिकॉर्ड की नियंत्रित जाँच','वित्त विवरण की अलग सेवा अभी उपलब्ध नहीं है। कोई भुगतान, निकासी या धनवापसी कार्रवाई सक्रिय नहीं।');appendFinanceRefundLink(host,p);return;}
+ 
+   if(partnerApplicationAllowed(p)){
+--- a/gramsetu/marketplace/rich-city-build.js
++++ b/gramsetu/marketplace/rich-city-build.js
+@@ -68,3 +68,6 @@
+ 
+ // Independent signed local TEST-only catalogue actions; default closed.
+ export const RICH_CITY_CATALOGUE_ACTION_UI_BUILD=null;
++
++// Separately reviewed local synthetic settlement UI; default closed.
++export const RICH_CITY_FINANCE_SETTLEMENT_UI_BUILD=null;
+--- /dev/null
++++ b/gramsetu/marketplace/rich-finance-settlement-client.mjs
+@@ -0,0 +1,55 @@
++// Independent signed capability before creating any role-specific client.
++import {validateFinanceQueue} from './city-commercial-finance.js';
++const SHA=/^[a-f0-9]{64}$/,UUID=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/,COMMIT=/^[a-f0-9]{40}$/,SIG=/^[a-f0-9]{128}$/;
++const exact=(v,k)=>v&&Object.getPrototypeOf(v)===Object.prototype&&Object.keys(v).length===k.length&&k.every(x=>Object.hasOwn(v,x));
++const ROUTES=Object.freeze({'/workspace/finance/settlements':'finance','/workspace/ops/finance':'ops'});
++const enc=x=>new TextEncoder().encode(x);
++const hex=x=>Array.from(x,b=>b.toString(16).padStart(2,'0')).join('');
++const unhex=x=>Uint8Array.from(x.match(/../g),b=>parseInt(b,16));
++const need=v=>{if(!v)throw Error('GS_SETTLEMENT_UI_CLOSED');};
++export function settlementLane(path){return Object.hasOwn(ROUTES,path)?ROUTES[path]:null;}
++export async function createFinanceSettlementClient({build,approval,actor,getSession,origin=location.origin,fetchImpl=fetch,clock=Date.now}={}){
++ need(build?.mode==='test'&&build.origin===origin&&origin.startsWith('https://')&&COMMIT.test(build.sourceSha)&&SHA.test(build.routeManifestSha256)&&UUID.test(actor)&&typeof getSession==='function'&&typeof fetchImpl==='function');
++ need(exact(approval,['version','manifestJson','manifestSha256'])&&approval.version==='GS_RICH_FINANCE_SETTLEMENT_UI_V3'&&typeof approval.manifestJson==='string'&&approval.manifestJson.length<=4096&&SHA.test(approval.manifestSha256));
++ need(hex(new Uint8Array(await crypto.subtle.digest('SHA-256',enc(approval.manifestJson))))===approval.manifestSha256);
++ const pin=JSON.parse(approval.manifestJson);
++ need(exact(pin,['version','mode','sourceSha','origin','routeManifestSha256','hostReviewSha256','capabilityPublicKey'])&&pin.version==='GS_FINANCE_SETTLEMENT_LOCAL_ROUTE_V3'&&pin.mode==='test'&&pin.sourceSha===build.sourceSha&&pin.origin===origin&&pin.routeManifestSha256===build.routeManifestSha256&&SHA.test(pin.hostReviewSha256)&&SHA.test(pin.capabilityPublicKey));
++ const publicKey=await crypto.subtle.importKey('raw',unhex(pin.capabilityPublicKey),'Ed25519',false,['verify']);
++ const session=async()=>need((await getSession())?.user?.id===actor);
++ const endpoint=origin+'/api/gramsetu/finance-settlement/';
++ async function request(path,body,max=65536){
++  const url=endpoint+path;await session();const r=await fetchImpl(url,{method:'POST',credentials:'same-origin',cache:'no-store',redirect:'error',headers:{'Content-Type':'application/json','X-GramSetu-Expected-Actor':actor},body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});
++  need(r.ok&&r.url===url&&!r.redirected&&/^application\/json(?:;\s*charset=utf-8)?$/i.test(r.headers.get('content-type')||'')&&r.body);
++  const reader=r.body.getReader(),parts=[];let n=0;try{for(;;){const {done,value}=await reader.read();if(done)break;n+=value.length;if(n>max){await reader.cancel();throw Error('GS_SETTLEMENT_SIZE');}parts.push(value);}}finally{reader.releaseLock();}
++  const bytes=new Uint8Array(n);let off=0;for(const p of parts){bytes.set(p,off);off+=p.length;}
++  const result=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));await session();return result;
++ }
++ async function capability(){
++  const nonce=hex(crypto.getRandomValues(new Uint8Array(32)));
++  const envelope=await request('capability',{nonce},4096);
++  need(exact(envelope,['payload','signature'])&&typeof envelope.payload==='string'&&envelope.payload.length<=3072&&SIG.test(envelope.signature)&&await crypto.subtle.verify('Ed25519',publicKey,unhex(envelope.signature),enc(envelope.payload)));
++  const c=JSON.parse(envelope.payload),now=clock();
++  need(exact(c,['version','mode','origin','sourceSha','routeManifestSha256','actor','role','path','packetId','orderId','netMinor','statementReference','sessionGeneration','nonce','expiresAtMs'])&&c.version==='GS_FINANCE_SETTLEMENT_CAPABILITY_V3'&&c.mode==='test'&&c.origin===origin&&c.sourceSha===build.sourceSha&&c.routeManifestSha256===build.routeManifestSha256&&c.actor===actor&&['finance','ops'].includes(c.role)&&settlementLane(c.path)===c.role&&UUID.test(c.packetId)&&UUID.test(c.orderId)&&Number.isSafeInteger(c.netMinor)&&c.netMinor>0&&/^setl_[A-Za-z0-9]{1,100}$/.test(c.statementReference)&&SHA.test(c.sessionGeneration)&&c.nonce===nonce&&Number.isSafeInteger(c.expiresAtMs)&&c.expiresAtMs>now&&c.expiresAtMs<=now+60000);
++  return {c,envelope};
++ }
++ const first=await capability();let current=first,busy=false,closed=false;
++ const role=first.c.role,path=first.c.path;
++ const same=c=>['actor','role','path','packetId','orderId','netMinor','statementReference','sessionGeneration'].every(k=>c[k]===first.c[k]);
++ async function check(){if(closed)return false;try{const fresh=await capability();need(same(fresh.c));current=fresh;return true;}catch{closed=true;return false;}}
++ function isCurrent(){return !closed&&current.c.expiresAtMs>clock();}
++ let packet=null,uncertain=false;
++ async function callRpc(name,args){
++  const list=name==='list_my_city_commercial_settlement_packets';
++  const action=list?'list':name==='prepare_my_city_commercial_settlement_packet'&&role==='finance'?'prepare':name==='confirm_my_city_commercial_settlement_packet'&&role==='ops'?'confirm':null;
++  need(!busy&&!uncertain&&isCurrent()&&action&&((list&&exact(args,['p_mode','p_limit'])&&args.p_mode==='test'&&args.p_limit===30)||(!list&&exact(args,['p_packet_id','p_mode','p_confirmed'])&&args.p_mode==='test'&&args.p_confirmed===true&&args.p_packet_id===first.c.packetId&&args.p_packet_id===packet)));
++  busy=true;let dispatched=false;try{
++   need(await check());
++   dispatched=!list;const result=await request(role+'/'+action,list?{capability:current.envelope}:{capability:current.envelope,packetId:args.p_packet_id,confirmed:true});
++   need(await check());
++   if(list){need(validateFinanceQueue(result,'test',actor)&&result.rows.length<=1&&result.rows.every(row=>row.role===(role==='finance'?'FINANCE':'OPERATIONS_ADMIN')&&row.packetId===first.c.packetId&&row.netMinor===first.c.netMinor&&row.statementReference===first.c.statementReference&&row.orderCount===1&&(!row.batch||row.batch.lines.every(line=>line.orderId===first.c.orderId))));packet=result.rows[0]?.packetId??null;}
++   else need(UUID.test(result));
++   return result;
++  }catch(e){packet=null;if(dispatched){uncertain=true;closed=true;const err=Error('Settlement outcome unknown; do not retry');err.code='GS_SETTLEMENT_OUTCOME_UNKNOWN';throw err;}throw e;}finally{busy=false;}
++ }
++ return Object.freeze({path,check,isCurrent,config:Object.freeze({enabled:true,mode:'test',reviewedOrderId:first.c.orderId,getSession:async()=>{await session();need(isCurrent());return {user:{id:actor}};},callRpc})});
++}
+--- a/gramsetu/marketplace/city-commercial-finance.js
++++ b/gramsetu/marketplace/city-commercial-finance.js
+@@ -56,16 +56,17 @@
+ export function mountCityCommercialFinance(panel,role,tab,config){
+  panel.replaceChildren();
+  if(!cityCommercialFinanceEnabled(role,tab,config))return {dispose(){panel.replaceChildren();}};
+- let generation=0,busy=false,disposed=false;
++ let generation=0,busy=false,disposed=false,unknown=false;
+  const refresh=text("button","लेखा काम फिर देखें");refresh.type="button";refresh.className="gs-action";
+  const status=text("p","");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
+  const grid=document.createElement("div");grid.className="gs-grid";
+  panel.append(text("h3","वित्त और लेखा मिलान"),text("p",config.mode==="test"?"सुरक्षित परीक्षण। कोई वास्तविक बैंक जमा या पैसा जारी नहीं।":"सिर्फ़ आपके लिए पहले अलग निजी समीक्षा में मंज़ूर प्रमाण। इस स्क्रीन से विक्रेता या किसी बैंक खाते में पैसा नहीं भेजा जाता।"),refresh,status,grid);
+  const active=g=>!disposed&&panel.isConnected&&generation===g;
+  const check=async expected=>{const actor=actorOf(await config.getSession(true));if(!actor||expected&&actor!==expected)throw Error("scope");return actor;};
++ function unknownResult(){unknown=true;grid.replaceChildren();refresh.disabled=true;status.textContent="नतीजा अज्ञात — लेखा दर्ज हो चुका हो सकता है। दोबारा न भेजें। नए अधिकृत सत्र में केवल वर्तमान रिकॉर्ड जाँचें।";}
+  function fail(){grid.replaceChildren();status.textContent="लेखा रिकॉर्ड नहीं खुला। अनुमति और कनेक्शन जाँचें।";}
+  async function load(expected=null,expectedResult=null){
+-  if(busy||disposed)return;
++  if(busy||disposed||unknown)return;
+   busy=true;refresh.disabled=true;const g=++generation;grid.replaceChildren();status.textContent="सर्वर से लेखा कार्य खुल रहा है…";
+   try{
+    const actor=await check(expected);
+@@ -76,12 +77,12 @@
+    if(!data.rows.length)grid.append(text("p","अभी कोई निजी समीक्षा का मंज़ूर रिकॉर्ड नहीं। कोई बैंक जानकारी या मनमाना प्रमाण यहाँ दर्ज न करें।"));
+    for(const row of data.rows)render(row,actor,g);
+    status.textContent=expectedResult?"सर्वर ने नया लेखा रिकॉर्ड मिलाया। पैसा जारी नहीं हुआ।":"सर्वर के वर्तमान वित्त रिकॉर्ड दिख रहे हैं।";
+-  }catch{if(active(g))fail();}
+-  finally{busy=false;if(!disposed)refresh.disabled=false;}
++  }catch{if(active(g)){if(expectedResult)unknownResult();else fail();}}
++  finally{busy=false;if(!disposed)refresh.disabled=unknown;}
+  }
+  function render(row,actor,g){
+   const card=document.createElement("article");card.className="gs-card";card.dataset.settlementPacket=row.packetId;
+-  card.append(text("h4",STATES[row.state]),details(row),text("p","बैंक/विक्रेता को भुगतान: इस प्रणाली ने जारी नहीं किया।"));
++  card.append(text("h4",STATES[row.state]),...(config.reviewedOrderId?[text("p","समीक्षित ऑर्डर: "+config.reviewedOrderId)]:[]),details(row),text("p","बैंक/विक्रेता को भुगतान: इस प्रणाली ने जारी नहीं किया।"));
+   const operation=row.state==="READY_FOR_FINANCE"?"prepare":row.state==="READY_FOR_OPS"?"confirm":null;
+   if(operation){
+    const fieldset=document.createElement("fieldset"),form=document.createElement("form"),label=text("label",""),checkbox=document.createElement("input");
+@@ -90,17 +91,17 @@
+    const submit=text("button",operation==="prepare"?"लेखा समीक्षा दर्ज करें":"स्वतंत्र लेखा पुष्टि करें");submit.type="submit";submit.className="gs-action";
+    const local=text("p","");local.setAttribute("role","status");fieldset.append(submit,local);form.append(fieldset);card.append(form);
+    form.addEventListener("submit",async e=>{
+-    e.preventDefault();if(busy||!active(g)||!checkbox.checked)return;
+-    busy=true;refresh.disabled=true;fieldset.disabled=true;
++    e.preventDefault();if(busy||unknown||!active(g)||!checkbox.checked)return;
++    busy=true;refresh.disabled=true;fieldset.disabled=true;let completed=false;
+     try{
+      await check(actor);if(!active(g))return;
+      const rpc=operation==="prepare"?"prepare_my_city_commercial_settlement_packet":"confirm_my_city_commercial_settlement_packet";
+-     const result=await config.callRpc(rpc,{p_packet_id:row.packetId,p_mode:config.mode,p_confirmed:true});
++     const result=await config.callRpc(rpc,{p_packet_id:row.packetId,p_mode:config.mode,p_confirmed:true});completed=true;
+      await check(actor);if(!active(g))return;
+      if(typeof result!=="string"||!UUID.test(result)||(operation==="confirm"&&result!==row.batchId))throw Error("invalid");
+      busy=false;refresh.disabled=false;await load(actor,{packetId:row.packetId,batchId:result,operation});
+-    }catch{if(active(g)){try{await check(actor);}catch{fail();return;}checkbox.checked=false;local.textContent="सर्वर पुष्टि नहीं मिली। खाते की स्थिति नए सिरे से जाँचें। पैसा न भेजें।";}}
+-    finally{busy=false;if(!disposed)refresh.disabled=false;fieldset.disabled=false;}
++    }catch(error){if(active(g)){if(completed||error?.code==="GS_SETTLEMENT_OUTCOME_UNKNOWN"){unknownResult();return;}try{await check(actor);}catch{fail();return;}checkbox.checked=false;local.textContent="सर्वर पुष्टि नहीं मिली। खाते की स्थिति नए सिरे से जाँचें। पैसा न भेजें।";}}
++    finally{busy=false;if(!disposed)refresh.disabled=unknown;fieldset.disabled=unknown;}
+    });
+   }
+   grid.append(card);

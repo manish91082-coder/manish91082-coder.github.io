@@ -1,0 +1,2 @@
+# Detached review 0227: signed TEST delivery role
+Exact SQL45158d05eb88bedd627072e669e4d6a5dae08af0f456f4bba0d33810e5ceefb8. Three typed routes for exact delivery applicant status/submit and independently assigned operations approval. Canonical 0165 controls admission; role card/agreement/certificate owner private, no LIVE/home activation. Signed local synthetic actor and trusted fixture inputs only. Original fixture path/SQLSTATE handling adapted to portable local runner; no actual managed session or deployment.

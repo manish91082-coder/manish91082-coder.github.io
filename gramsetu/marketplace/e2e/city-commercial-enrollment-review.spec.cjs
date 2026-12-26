@@ -1,0 +1,32 @@
+const {test,expect}=require("@playwright/test");
+const id=n=>String(n).repeat(8)+"-"+String(n).repeat(4)+"-4"+String(n).repeat(3)+"-8"+String(n).repeat(3)+"-"+String(n).repeat(12);
+const VER=id(1),OPS=id(2),OTHER=id(3),AS=id(4),EN=id(5);
+async function boot(page,opts={}){
+ await page.goto("/gramsetu/marketplace/");
+ await page.evaluate(async({VER,OPS,OTHER,AS,EN,opts})=>{
+  const m=await import("/gramsetu/marketplace/city-commercial-enrollment-review.js"),t=document.createElement("main");t.id="review-qa";document.body.append(t);
+  const q=window.qa={user:opts.ops?OPS:VER,writes:[],attested:!!opts.ops,bound:false,active:false,proof:false,fail:!!opts.fail};
+  const rows=()=>q.user===OTHER?[]:[{assignment_id:AS,enrollment_id:EN,role:"SELLER",organisation_display_name:"QA seller",district:"Ujjain",pincode:"456001",application_status:q.attested?"APPROVED_IN_PRINCIPLE":"SUBMITTED",is_reviewer:q.user===VER,is_operations:q.user===OPS,attested:q.attested,pending_bound:q.bound,activation_recorded:q.active,capability_current:q.active,identity_ready:q.proof,site_ready:q.proof,can_attest:q.user===VER&&!q.attested,can_bind:q.user===OPS&&q.attested&&!q.bound,can_activate:q.user===OPS&&q.bound&&q.proof&&!q.active}];
+  m.configureCityCommercialEnrollmentReview({enabled:opts.enabled!==false,getSession:async()=>({user:{id:q.user}}),callRpc:async(name,args)=>{
+   if(name==="list_my_city_commercial_enrollment_review_work")return rows();
+   if(name==="act_my_city_commercial_enrollment_review"){q.writes.push(args);if(args.p_action==="ATTEST"&&q.user===VER)q.attested=true;else if(args.p_action==="BIND_PENDING"&&q.user===OPS)q.bound=true;else if(args.p_action==="ACTIVATE"&&q.user===OPS&&q.proof)q.active=true;else throw Error("denied");if(q.fail)throw Error("unknown");return {assignment_id:AS,enrollment_id:EN,action:args.p_action,sale_ready:false};}
+   throw Error("denied");
+  }});
+  await m.mountCityCommercialEnrollmentReview(opts.ops?"/workspace/operations/enrollment":"/workspace/verifier/enrollment",t);
+ },{VER,OPS,OTHER,AS,EN,opts});return page.locator("#review-qa");
+}
+test("default off and exact reviewer explicit confirmation; no private keys",async({page})=>{
+ let p=await boot(page,{enabled:false});await expect(p.locator("section")).toHaveCount(0);p=await boot(page);
+ await expect(p.getByRole("button",{name:"लंबित संस्था दर्ज करें"})).toHaveCount(0);
+ await p.getByRole("button",{name:"स्वतंत्र पुष्टि दर्ज करें"}).click();expect(await page.evaluate(()=>qa.writes.length)).toBe(0);
+ await p.locator("input[type=checkbox]").check();await p.getByRole("button",{name:"स्वतंत्र पुष्टि दर्ज करें"}).click();await expect(p.getByText(/स्वतंत्र पुष्टि दर्ज,/)).toBeVisible();
+ expect(await page.evaluate(()=>Object.keys(qa.writes[0]).sort())).toEqual(["p_action","p_assignment","p_confirmed","p_request_id"]);
+ await page.evaluate(OTHER=>{qa.user=OTHER;window.dispatchEvent(new Event("gramsetu:staging-session-changed"));},OTHER);await expect(p.getByText(/QA seller/)).toHaveCount(0);
+});
+test("Ops pending first, activate only after verified proof",async({page})=>{
+ const p=await boot(page,{ops:true});await p.locator("input[type=checkbox]").check();await p.getByRole("button",{name:"लंबित संस्था दर्ज करें"}).click();await expect(p.getByText(/प्रारंभिक संस्था लंबित/)).toBeVisible();await expect(p.getByRole("button",{name:"भूमिका क्षमता सत्यापित करें"})).toHaveCount(0);
+ await page.evaluate(()=>qa.proof=true);await p.getByRole("button",{name:"स्थिति फिर जाँचें"}).click();await p.locator("input[type=checkbox]").check();await p.getByRole("button",{name:"भूमिका क्षमता सत्यापित करें"}).click();await expect(p.getByText(/वर्तमान क्षमता सत्यापित/)).toBeVisible();
+});
+test("unknown response reconciles existing state without new write",async({page})=>{
+ const p=await boot(page,{fail:true});await p.locator("input[type=checkbox]").check();await p.getByRole("button",{name:"स्वतंत्र पुष्टि दर्ज करें"}).click();await expect(p.getByRole("status")).toHaveText(/पुष्टि नहीं मिली/);await p.getByRole("button",{name:"स्वतंत्र पुष्टि दर्ज करें"}).click();await expect(p.getByText(/स्वतंत्र पुष्टि दर्ज,/)).toBeVisible();expect(await page.evaluate(()=>qa.writes.length)).toBe(1);
+});

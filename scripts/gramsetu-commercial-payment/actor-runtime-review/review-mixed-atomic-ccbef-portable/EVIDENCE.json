@@ -1,0 +1,29 @@
+{
+  "sourceSha": "ccbef46f28315c0eec73a9c640e77781ff9c5298",
+  "treeSha": "c8a99ee97d3db2e303617ac9e3159fe5d3f9f3bb",
+  "archiveSha256": "52e4f31ff26a4d84c00378307ee0266de28376d8b2216eabccbee9535fc47ae1",
+  "manifestSha256": "30d559e0a9fb780142e922dd046021737f5f72f54ee3e9431f6f665702d52915",
+  "nativeTerminalRc": 0,
+  "nativeRawLogSha256": "e5317f732e4dbfec51cbe1e98af45f1d380dc662eb702eb762841bafc8f8b04a",
+  "mode": "LOCAL_SIGNED_DISPOSABLE_TEST_ONLY",
+  "productionReady": false,
+  "deployable": false,
+  "canonicalAssertions": [
+    "132 canonical migrations plus 0205 through 0247 exact original fixture hashes compiled; marketplace function definitions/RLS unchanged",
+    "Default-empty dedicated NOLOGIN role, no direct canonical writes or raw general grants; sole typed challenge/execute",
+    "Independent current Verifier and Operations HMAC profiles, exact actor, source/archive/manifest, session/transport nonce, per-line and group reviewed quote confirmations",
+    "One atomic canonical pickup batch (one line) and existing HOME contract (one line), separate exact seller ownership/lot and slot, two distinct canonical orders and holds, total 6200 INR minor units, no payment",
+    "Forced real second HOME provenance insert failure after trigger verified actual first pickup reservation and both exact holds already exist; entire canonical snapshot rolled back",
+    "Wrong actor/session/expired/MAC/nonce/revoked profile/independent signature/changed exact quote/duplicate ids/revoked address and contract deny",
+    "Exact signed replay same owner, independent new read-only signed session, foreign exact group NO_MATCH, original revoked while successor read still correct; no blind retries",
+    "Separate fresh seller accepts canonical pickup and HOME each; buyer cannot approve; wrong seller denied; no cash or payment",
+    "Full disposable nested rollback: zero orders, reservations, payments, HOME holds, groups, profiles and nonces"
+  ],
+  "limitations": [
+    "Single explicit TEST quantity1 per lane, distinct legal seller and physical stock lot only, exact one eligible pickup stock lot, conservative lock timeout/NOWAIT; no actual concurrent mixed PG17 stress test; lock/refactor audit required before any broad operational activation",
+    "Native PGlite/disposable synthetic profile and keys; not hosted managed identity or browser mounted mixed checkout",
+    "No actual provider TEST, payment capture, combined multi-merchant charge, bank settlement, physical fulfilment/return, live commerce or public deployment",
+    "Current reviewed read-only mixed UI remains separate prior proof. This test backend has no production/shell/route wiring.",
+    "Unrelated public disclosure/POS dashboards skipped; original downstream unrelated payment fixture not executed, earlier independent evidence retained."
+  ]
+}

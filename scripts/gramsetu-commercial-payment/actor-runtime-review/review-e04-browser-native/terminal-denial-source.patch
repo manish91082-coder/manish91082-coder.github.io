@@ -1,0 +1,47 @@
+--- a/gramsetu/marketplace/rich-city-shell.js
++++ b/gramsetu/marketplace/rich-city-shell.js
+@@ -175,11 +175,11 @@
+  const dashboardRoute=(p,n)=>n==='list_my_city_commercial_operations_work'?(p==='/workspace/seller/overview'?routeAllowed('private',n)&&!routeAllowed('aftercare',n):p==='/workspace/franchise/overview'&&routeAllowed('aftercare',n)):routeAllowed('operations',n);
+  const packetAllowed=p=>!!(packetUi&&privateAllowed()&&actorValid(current?.actor)&&packetRoutes.has(p)&&routeAllowed('operations','list_my_reviewed_packet_actions')&&routeAllowed('packet','action')&&typeof cfg.listApprovedStockPackets==='function'&&typeof cfg.actApprovedStockPacket==='function');
+  function disposePanel(){panelMount?.dispose?.();panelMount=null;}
+- function clearPrivate(){
++ function clearPrivate(reason){
+   serial++;checkoutPin='';collectionMount?.clearCheckout?.();disposePanel();packetPending=new Set();buyerMount?.dispose?.();buyerMount=null;buyerHost=null;current=null;cfg=null;artifactLoaders=null;statementReaders=new Map();savedAddressReader=null;opsHealthReader=null;wishlistClient=null;opsWorkClient=null;mediaMetadataReader=null;opsAuditReader=null;trainingReceiptClient=null;opsSystemReader=null;opsAIReader=null;legacyMetadataReader=null;audience='unavailable';configureCityCommercialSupport({enabled:false});configureCityCommercialCatalogue({enabled:false});configureCityCommercialEnrollment({enabled:false});configureCityCommercialEnrollmentReview({enabled:false});configureCityCommercialMembershipDocuments({enabled:false});
+   // Clear credentials, receipts, custody proof and any private panel immediately,
+   // not only on the next RPC. No cached view is restored without fresh bind.
+-  if(mountedHost?.isConnected){mountedHost.replaceChildren(node('p','खाते की स्थिति फिर जाँची जा रही है।',{role:'status'}));}
++  if(mountedHost?.isConnected){mountedHost.replaceChildren(node('p',reason==='private_request_denied'?'निजी रिकॉर्ड उपलब्ध नहीं हैं। अनुमति या खाते की स्थिति फिर जाँचें।':'खाते की स्थिति फिर जाँची जा रही है।',{role:'status'}));if(reason==='private_request_denied'){const retry=node('button','स्थिति फिर जाँचें',{class:'gs-action',type:'button'});retry.addEventListener('click',()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed')));mountedHost.append(retry);}}
+  }
+  function resetIdentity(){clearPrivate();}
+  function prepare(p){if(p!=='/commercial-city')checkoutPin='';const next=collectionContext(p)?.key||null;if(collectionMount&&next!==collectionKey){collectionPin=collectionMount.readPin();collectionMount.dispose();collectionMount=null;collectionHost=null;collectionKey=null;}serial++;disposePanel();if(!buyerRoutes.has(p))buyerMount?.hide?.();lastPath=p;mountedHost=null;}
+--- a/gramsetu/marketplace/rich-shell-binding-v8.mjs
++++ b/gramsetu/marketplace/rich-shell-binding-v8.mjs
+@@ -5,7 +5,7 @@
+ const deny=()=>{throw Error('GS_PRIVATE_VIEW_CLOSED');};
+ export async function createRichShellBinding({config,origin,fetchImpl,clock,onClearPrivate,onAudienceChange=()=>{}}={}){
+  if(typeof onClearPrivate!=='function')throw Error('GS_PRIVATE_DISPOSAL_REQUIRED');let generation=0,active=null;
+- const bridge=await createVillageCityBrowserBridge({config,origin,fetchImpl,clock,onIdentityChange:()=>{generation++;active=null;onClearPrivate();}});
++ const bridge=await createVillageCityBrowserBridge({config,origin,fetchImpl,clock,onIdentityChange:event=>{generation++;active=null;onClearPrivate(event?.reason);}});
+  function capabilityConfig(){const g=bridge.groupEnabled,guest=n=>bridge.enabledRoute('guest',n),controlled=bridge.serverCheckoutOnly;return Object.freeze({enabled:bridge.enabled,mode:bridge.mode,serverCheckoutOnly:controlled,
+   publicMediaEnabled:!controlled&&guest('list_city_commercial_offer_media'),batchBagEnabled:!controlled&&g('batch'),supportEnabled:!controlled&&g('support'),membershipDocumentsEnabled:!controlled&&g('membership'),homeTestEnabled:!controlled&&g('homeTest'),homeAftercareTestEnabled:!controlled&&g('homeReturnTest'),centerCashTestEnabled:!controlled&&g('cashTest'),posTestReviewEnabled:!controlled&&g('posTest'),fiscalQaEnabled:!controlled&&g('fiscalQa'),customerReceiptsEnabled:!controlled&&g('receipt'),enrollmentReviewEnabled:!controlled&&g('enrollmentReview'),catalogueImportEnabled:!controlled&&g('catalogue'),opsHealthEnabled:!controlled&&g('opsHealth'),
+   // Byte transfer/evidence/fiscal artifacts and actual provider checkout require
+--- a/gramsetu/marketplace/village-city-browser-bridge-v8.mjs
++++ b/gramsetu/marketplace/village-city-browser-bridge-v8.mjs
+@@ -42,7 +42,7 @@
+  for(const role of ['owner','finance'])assert(m.routes.refundStatus.includes(role+'-list')===m.routes.refundStatus.includes(role+'-read'));
+  assert(m.routes.auth.includes('session')&&!m.routes.private.some(n=>m.routes.operations.includes(n)));for(const [id,a] of Object.entries(m.offerArtifacts))assert(UUID.test(id)&&exact(a,['revision','sha256'])&&Number.isSafeInteger(a.revision)&&a.revision>0&&SHA.test(a.sha256));
+  const enabled=Object.fromEntries(Object.entries(m.routes).map(([k,v])=>[k,new Set(v)]));const tokenSet=new WeakSet();let actor=null,epoch=0,seq=0,applied=0,authBusy=false,audience='unavailable',freshQueue=Promise.resolve();
+- function invalidate(next=null){actor=next;epoch++;try{onIdentityChange(Object.freeze({actor,epoch}));}catch{}return epoch;}
++ function invalidate(next=null,reason){actor=next;epoch++;try{onIdentityChange(Object.freeze(reason?{actor,epoch,reason}:{actor,epoch}));}catch{}return epoch;}
+  function enabledRoute(lane,name){return Object.hasOwn(enabled,lane)&&enabled[lane].has(name);}
+  async function fetchRoute(path,text,{guest=false,who=null,timeout=12000,method='POST'}={}){
+   const url=origin+path,signal=AbortSignal.timeout(timeout);const response=await fetchImpl(url,{method,credentials:guest?'omit':'same-origin',redirect:'error',cache:'no-store',mode:'same-origin',signal,headers:{...(method==='POST'?{'Content-Type':'application/json'}:{}),...(who?{'X-GramSetu-Expected-Actor':who}:{})},...(method==='POST'?{body:text}:{})});assert(response&&!response.redirected&&response.url===url,'GS_RESPONSE_INVALID');return response;
+@@ -70,7 +70,7 @@
+  async function callRpc(name,args={},token){
+   assert(name!=='list_my_reviewed_packet_actions'&&!blocked.has(name),'GS_ROUTE_CLOSED');const guest=enabledRoute('guest',name),operational=enabledRoute('operations',name),aftercare=enabledRoute('aftercare',name);assert(guest||operational||aftercare||enabledRoute('private',name),'GS_ROUTE_CLOSED');const text=argBody(name,args,operational,aftercare);
+   if(!guest)await confirmAction(token);const r=await fetchRoute(aftercare?'/api/gramsetu/aftercare/private/'+name:operational?'/api/gramsetu/ops/private/'+name:'/api/gramsetu/rpc/'+(guest?'guest/':'private/')+name,text,{guest,who:guest?null:token.actor});
+-  if(!r.ok){if(!guest&&(r.status===401||r.status===403)){invalidate();audience='unavailable';}throw Error(r.status===503?'GS_READBACK_REQUIRED':'GS_REQUEST_DENIED');}
++  if(!r.ok){if(!guest&&(r.status===401||r.status===403)){invalidate(null,'private_request_denied');audience='unavailable';}throw Error(r.status===503?'GS_READBACK_REQUIRED':'GS_REQUEST_DENIED');}
+   const v=await readJson(r,98304);assert(exact(v,['value']),'GS_RESPONSE_INVALID');if(!guest)await confirmAction(token);return v.value;
+  }
+  async function listApprovedStockPackets(args,t){

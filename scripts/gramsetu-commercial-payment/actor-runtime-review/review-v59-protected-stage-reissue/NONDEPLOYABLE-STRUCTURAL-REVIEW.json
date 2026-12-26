@@ -1,0 +1,1697 @@
+{
+  "version": "GS_V59_NONDEPLOYABLE_STRUCTURAL_STAGE_V1",
+  "source_sha": "059632e23da2faede05c0d057bf1ef6523926a1b",
+  "source_tree": "54cf71d8b6fbb27a2cb31dc9dd726a1375bff456",
+  "package_source_sha": "d503f9df88fdb98b037b1f49a3c27263cf083d38",
+  "package_source_tree": "7afa79ea16a715b21b8bc8e6fb1e44981b15931d",
+  "archive_sha256": "ebd38852591f293624f307b9bc15898040b4d4ec0f3877f283edd9d1629bd104",
+  "closed_manifest_sha256": "2c2e583899a01a59f8db5b3df6c424cbed6d3d87eaca129f01f5ec1287e8a007",
+  "review_inventory_sha256": "80927a4a505faed805c414debf23ceb0e90e5b60a0694ef5f0ff1fbf58718eee",
+  "bootstrap_source_manifest_sha256": "be20fe011a4c28a24f1f72764cca6a135a8e9a8676b6c8a18da6ed00f3f29def",
+  "source_files": 181,
+  "closed_assets": 151,
+  "files": {
+    "_protected-review/closed/aftercare-route-arg-shapes-0223.mjs": {
+      "sha256": "6341a96ed882b660ff8eff141e3e82ab8969de6cc190241e1a26b23f79d04cfc",
+      "size": 3248,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/app.js": {
+      "sha256": "e3e99e1f1004d5482cff85141423f9f90266076149248bedda603ba086632457",
+      "size": 137983,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/assisted-checkout-fixture.js": {
+      "sha256": "7bc9bedfc7b897a620a4ee645cbf31988643e9b26312f97a772b3cb8d81f3cf9",
+      "size": 13659,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/assisted-intake-fixture.js": {
+      "sha256": "2274dc8fc3640a58dff162b7c3a0527795e073c2d383476046cf5bf1374c0fcc",
+      "size": 16914,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/assisted-request.js": {
+      "sha256": "7055c11aba84356821a26efd8cf5bea6d67824e7d2fd083a55866624f5927f79",
+      "size": 9024,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/assisted-sandbox-order-fixture.js": {
+      "sha256": "db38dd538daebe6730908aa3a32baad4b03776b68d9988ccf15973a5127e20c1",
+      "size": 12055,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/backend.js": {
+      "sha256": "f31af2684c63eba7e35881a8d7a86443b14f8d788a1cd39ebb82f1f3783b714c",
+      "size": 19468,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/beneficiary-statement-client.mjs": {
+      "sha256": "2029d4487948ef476e3f795959de1be7cd4de6dc7459a64e6f5f420d2f3cca31",
+      "size": 3085,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/catalogue-image-index-v1.json": {
+      "sha256": "051fd73acefb7d8dc7ad3bea44b8130c8411fd44f8c1667287413488d8475866",
+      "size": 1968374,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/catalogue-v0.5.json": {
+      "sha256": "18a52914c3c8acc586bf97536993ba7df0593deadedb9e6cdca38e779f8127c0",
+      "size": 3188449,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-commercial-aftercare.js": {
+      "sha256": "344798c3625e393abdfef97e9899385d9abac94751cbaab37ee144748c3f741a",
+      "size": 21163,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-commercial-assigned-stock.mjs": {
+      "sha256": "a41dcede67133ed6433ea4c78bb836db91a8ce337ea1f46fffeb5469b9c3f9b1",
+      "size": 6262,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-commercial-bag.js": {
+      "sha256": "544387f34f91b29a6d49780f0657536dee242750b85840a34f85650e66cf4e62",
+      "size": 19384,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-commercial-buyer.js": {
+      "sha256": "975659ee209c215b860d27641338563c545f25f7883bc1e3e3f7786f196dbeb2",
+      "size": 58972,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-commercial-catalogue.js": {
+      "sha256": "2b0ff03be6bf05d4ca7f76b82c4f47520abc63bf6cede45543906090ea73af58",
+      "size": 26889,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-commercial-center-cash-reviewed.js": {
+      "sha256": "6e0547abbcc9fe60491331aa456aee619e602f61faae8c5aa80cbb9bdaec23a6",
+      "size": 11688,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-commercial-collection-discovery.mjs": {
+      "sha256": "46326af463fa45f8eee5f085d0a758eac5a877015f63d20aacbe6b7f3e387fb9",
+      "size": 13261,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-commercial-customer-receipts.js": {
+      "sha256": "24ed22d143e3153307196d8ede74458804327e7fbdc49a2a715d000072c5bab0",
+      "size": 8115,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-commercial-enrollment-review.js": {
+      "sha256": "40dad911a3af13c851c518b3d1e62700a6de161c7be28d0686dcd4c40019c972",
+      "size": 11991,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-commercial-enrollment.js": {
+      "sha256": "dd1c54d4b8f5567f251e679d84d3ed66a395f505bd874d6b04319f136690f104",
+      "size": 20592,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-commercial-finance.js": {
+      "sha256": "c95b8813ff76b7a8b7592f875fc2a938d303f75e3aae326da17a135853b764b3",
+      "size": 14327,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-commercial-home-returns.js": {
+      "sha256": "bf7dd726b8db881d0859a51f3726df97c230b5c812bf37cf2de0838fae1e25ef",
+      "size": 14239,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-commercial-home.js": {
+      "sha256": "357eb183d89cb316b0e5fb038869a44be89ca6f70b3073ef3e3d0f1ca603a389",
+      "size": 22064,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-commercial-membership-documents.js": {
+      "sha256": "02107d2ed58952b183494dde325c4a43c9bcd0c99f76cf284a7e36144e151f22",
+      "size": 17284,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-commercial-operations.js": {
+      "sha256": "4e43b60256623f4b54f91462cc8837ddba76549e99978c46b22f00d35f0e185c",
+      "size": 17127,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-commercial-public-disclosure.js": {
+      "sha256": "6dbea96afb43af2c123bded81b71c74654fce20f6668a4045ed1799245965f33",
+      "size": 12157,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-commercial-refund-discovery.mjs": {
+      "sha256": "ba09a126ee145908e9333854a6bc6f22fd60c7167ebfa4865ad448f1d2145633",
+      "size": 5665,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-commercial-stock.js": {
+      "sha256": "b2f1e762885522131e4339a921fd4cc3c26ff5ad58a7f412599520b0ead298df",
+      "size": 17203,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-commercial-support.js": {
+      "sha256": "927234643d9a99da8a633129902ed5c6f51413d7ac5a308efb23563162796765",
+      "size": 28983,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-franchise-title-test.js": {
+      "sha256": "be74486c05a2ee5191591fe9c0c52e2d6584e547399148ced0d26c6f5f0f983f",
+      "size": 7306,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-inbound-fixture.js": {
+      "sha256": "ff9e4b3155885dd638fec4c3cd41abaa601e09f258dcc0bec50a04820b48ef42",
+      "size": 16672,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-mvp-transport.js": {
+      "sha256": "057ca1e1a09cfc5f8e31ee631760a43b7e61a75519eb83d8590611fae4e677c6",
+      "size": 2721,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-payment-statement.js": {
+      "sha256": "474a509b0254042adf6848daf14d61fb3585a22034ba8211d9d9964db25df201",
+      "size": 4530,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-pos-fixture.js": {
+      "sha256": "eef6dbf9e19e22e26b5c11a32cffc5914aa1bb3f8695c2e94325c9ae5b34c49c",
+      "size": 18604,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-pos-review.js": {
+      "sha256": "adb2a5939f97fc8319b3bad2eb8997162fce8a245de9b76bbd4a59a01418605a",
+      "size": 9211,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-slot-replacement-client.js": {
+      "sha256": "1a233887e582f98d20c938ea5debf039894a28d0216635f66e89f4a7c2120ad3",
+      "size": 4130,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-stock-interest-fixture.js": {
+      "sha256": "de04d11b927f707607566fa43595c1a6495c3297ba2de4d9e7e43d9acd322aaf",
+      "size": 7245,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-variant-evidence-fixture.js": {
+      "sha256": "5a5bf9fdd638ccf76830b01eb522c31665c80237de838da7d592659deafaa1a3",
+      "size": 10278,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/city-variant-fixture.js": {
+      "sha256": "befc893c66c5ddf103a58a39bfceae3aabf31a41fbbdde9995f39028809910c5",
+      "size": 8452,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/cod-shift-fixture.js": {
+      "sha256": "1b3bc839ed0ca42fe1ee1c5d9b62d185763d26997cf8adef484c2bf320bbd705",
+      "size": 10501,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/collection-page-client.mjs": {
+      "sha256": "a810d78577764acebce307702cf678a4736050fb162675ca255f2427ab605e06",
+      "size": 1915,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/collection-page-contract.mjs": {
+      "sha256": "e807641ab8f90210f4ed27ca399ece7caa0f741f600af40df8af83eaa8a512c8",
+      "size": 5913,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/customer-data-request-fixture.js": {
+      "sha256": "43849260f03f271111b049a2ec1c6a0a5b0d8b224a9d2adb3cc2aa299a12a9fc",
+      "size": 7072,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/dashboard-readonly-summary.mjs": {
+      "sha256": "d3364d17ccc3b9f0ff33b0220122cfe38072a6a1adfae32bd57b277bb2ed48a3",
+      "size": 7948,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/demand-signals-fixture.js": {
+      "sha256": "fc528cf467f8cf29d2bc8f3b932cbed3d0fa26e6c0dda562d2805520fd6cf272",
+      "size": 3705,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/experience.css": {
+      "sha256": "49c876ff8c1798dd9c28829dedff4424da09a5384923501559a982c67d0a791c",
+      "size": 143779,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/experience.js": {
+      "sha256": "ddb2135c5c853236017b7a5c2385d3374d6d0391006d0eadaa2aae9431926e7c",
+      "size": 396621,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/fixture-api.js": {
+      "sha256": "9d51b7f3e935ea1ebb06d7401d66d9c1dd6108df2b193f865383417037423a86",
+      "size": 949,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/franchise-orders-fixture.js": {
+      "sha256": "ada7d8644edb0bca7a7c48874d8c8d8b8af299da6f6cc5df2e9e71af762d37c8",
+      "size": 21997,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/franchise-pickup-fixture.js": {
+      "sha256": "4baf73dbfce7a85af1166868c6e3c66b98d77c2cb551126f6bb7ef072a0be549",
+      "size": 20090,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/franchise-return-work-fixture.js": {
+      "sha256": "ed20426d79655745cfdf1c297ee3c52e5767e9330f0f033125c8ab4d6025f93d",
+      "size": 20004,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/gaon-collective-quotes.js": {
+      "sha256": "6ff68b8c7db38309346ba025c3a66f2ad24560db863d4a8be25be27f89f5a9bf",
+      "size": 10045,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/gaon-lifecycle-fixture.js": {
+      "sha256": "bd160f47b9af0ca6a52a030649488a56e622b3550f64b21ea9db0da4d64ef48b",
+      "size": 21494,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/gaon-pickup-waitlist.js": {
+      "sha256": "85dd9037e9808fc56604244874365882e476ce03d44b10b84ef41c4b09a46024",
+      "size": 6445,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/gaon-supplies-transport.js": {
+      "sha256": "ea80203e643e30f8c7b999bb0be55ea03eee2ca3c2980bfaf7a9dd9fb292dfee",
+      "size": 976,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/gaon-walkin-fixture.js": {
+      "sha256": "ddc43409d3c619231ea5796e0d644b0ec4026486ecbfdec92f0a6b7cebd6f161",
+      "size": 5163,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/icon.svg": {
+      "sha256": "8cc09db23f77abb36d3b5caa09894dd4c5dabcbb84a8cff103f2516b143f2957",
+      "size": 857,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/image-review-manifest.json": {
+      "sha256": "890cbec0288251019de1c67832da3be1a98a0c9fe986a1e1ef7ec36966fe06fd",
+      "size": 23563,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/index.html": {
+      "sha256": "8b8d0f587711dd53588bf84cde45422d96f787799e79521ecdc09e64f824f1e4",
+      "size": 2395,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/legacy-hosted-image-manifest.json": {
+      "sha256": "cdcf15b0ce1deb71f04a7895e24b75094f910e187a5257ad260d2e5c4a073983",
+      "size": 621598,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/listing-queue-fixture.js": {
+      "sha256": "e8a947def85e45ab34b38e6c77cf1c84185eeeb6aa12ce50187d13a3fa7ea047",
+      "size": 25921,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/local-discovery-fixture.js": {
+      "sha256": "597f469587061d5b71b6838288548458a430760674b364f28a9f104f9d16c6d3",
+      "size": 3363,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/local-hindi-speech.js": {
+      "sha256": "e0660f87076f15082c5a1d831593f258b3923f07e508a7dc442350a1047802d0",
+      "size": 1311,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/manifest.webmanifest": {
+      "sha256": "3af9ecd9c7412f3469be1b95122a06d16a18d90409203a9a7d61c56516329d04",
+      "size": 610,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/mp-administrative-master-v1.json": {
+      "sha256": "bc5fa89b398883a2775023f25d28e88a0e3aa13bce90700aaed6af78d388db61",
+      "size": 77075,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/operational-artifact-loader.mjs": {
+      "sha256": "b0239889eee6a5b3ded922ee7f14b3e9a1b837c74cae0a5ebf06b7a516b460c3",
+      "size": 4152,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/ops-route-arg-shapes-0210.mjs": {
+      "sha256": "a6620ab9131677f329ef97e4f35bddf066b65e6283b63bb7d8de3406322b3f48",
+      "size": 2135,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/ops-route-arg-shapes-0212.mjs": {
+      "sha256": "4cce5cf6e971435e3be7363de88caeea1fdba9c26201750f9de32a3599b76b70",
+      "size": 5670,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/ops-route-arg-shapes-0227.mjs": {
+      "sha256": "b3ef191a2f4f6d533a8553c8f36a4392d828bf2508d420bc08fc08c693de64bc",
+      "size": 922,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/p0-box-suggestions.js": {
+      "sha256": "2b16a41d77589f03089ccabd3067c0672bd224fb67065e813f555db1932f3121",
+      "size": 11655,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/p0-campaign-calendar.js": {
+      "sha256": "f8bfa7ce4204e9cc0c284edead4af2619518c9f39de7ee20e893d3136ec89878",
+      "size": 9054,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/p0-city-catalogue.js": {
+      "sha256": "27c456ee3522fa088098677432a45a07b60084f84661522d8a28da2850277bc3",
+      "size": 17072,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/p0-intake-queue.js": {
+      "sha256": "7665931660098d89a0ea45303551c75a8e7513bd7246cd32d70be884e8ce286e",
+      "size": 17180,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/p0-offer-funding.js": {
+      "sha256": "8119df0c8530ae10fac236ee3c29cfdb9b749e579179aefb28334e16fd9bd9f1",
+      "size": 5803,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/p0-offer-hub.js": {
+      "sha256": "1b8dba83fddc522e40c83acb03bdffc7572a167c77e0ecff1fdee94513bf1469",
+      "size": 7829,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/p0-offer-preview.js": {
+      "sha256": "3ab35a7e47e0edac4635def7669f95c24a60a46e54837acb3e289a15874816c3",
+      "size": 6359,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/p0-pickup-transport.js": {
+      "sha256": "9f2806160c9bfab99820a19dac35916b00aeab55845b007a73cdf77c680d1d34",
+      "size": 794,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/p0-role-intake.js": {
+      "sha256": "4af1b32807757a1b966df06225e27289d7881efe5a95211cf970b7686be74391",
+      "size": 19858,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/p0-split-pickup.js": {
+      "sha256": "ecf7296623b26ff3f976252048aaf762b7248a47872505bfff393df3658d96d6",
+      "size": 8005,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/p0-test-documents.js": {
+      "sha256": "c08366a95c23685ca0caddeb33129e895548cb0cebb07a0d90fb66b62ad20476",
+      "size": 7711,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/pickup-finance-fixture.js": {
+      "sha256": "6f705721d027bdb135e16af210739533d33982c8a451ad46d2d55050206a24cd",
+      "size": 16272,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/pickup-notice-fixture.js": {
+      "sha256": "7a40c63f14e4c5f9a2520bbe612368d8c482235858649572b8f4c03ef6f2e8c7",
+      "size": 4679,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/pickup-operations-fixture.js": {
+      "sha256": "001c208c7b230726ddc1c71cce0d23af752c8c2eb9710c2e22647b0824bab09f",
+      "size": 4806,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/pickup-pincode.js": {
+      "sha256": "3534acbef622877201997bb9c8510ac8fe2104cb94a113402885e28ef66dfa5f",
+      "size": 195,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/pickup-ratings-fixture.js": {
+      "sha256": "e1a05b0b28bdc577673d2dd20d27e9f09c305b2f4ab4b1d459c49464c83c940b",
+      "size": 11761,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/pickup-window-review.js": {
+      "sha256": "5cd8fc6a3796ab5345a3a128db5c7fd7046b5fb547d935095e23a6b702b8203a",
+      "size": 10579,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/pilot-pickup-fixture.js": {
+      "sha256": "1b85a7409e8d690370bb0ffbce6dda1d7c128a6633cd36972b2b109b84b245d0",
+      "size": 4337,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/product-image-manifest-v2.json": {
+      "sha256": "ba020546c53826e397f6b832a67de214a2c858b6574088fff21a5ab26a733f39",
+      "size": 2912478,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/product-media-manifest-v1.json": {
+      "sha256": "b75e7410a320a0b607f9b16a0af5c1e71a916e3a11f1ba84ff47f1343f04b2af",
+      "size": 1427524,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/registration-ocr.js": {
+      "sha256": "b71279edc586f699d58af87a8310f7853c745f8a012b67850a5a4a9d5f0a251a",
+      "size": 2512,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/registrations.js": {
+      "sha256": "f2222719a6a3fe0185f7eaa11cb5cabb80fc6eab5b0318e9e271cb0115eb131d",
+      "size": 131353,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rental-fixture.js": {
+      "sha256": "2f0945147dd204114843e5a84348f412396ff769f172d3b537393b5ebf159b0b",
+      "size": 22809,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/repair-quote-fixture.js": {
+      "sha256": "eea1170035ba3223b129b481ef3298de0f4bb4ab54f2e1e43da118cc49af87b4",
+      "size": 32758,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/return-custody-fixture.js": {
+      "sha256": "b686da659c0133f55b415e5133d97e57c50138d401eace0d7035b0ad6ec6a3c2",
+      "size": 10250,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/review-manifest.json": {
+      "sha256": "2c2e583899a01a59f8db5b3df6c424cbed6d3d87eaca129f01f5ec1287e8a007",
+      "size": 31322,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-batch-action-test.mjs": {
+      "sha256": "03981594bbbebcf20a7d37f9779f8fdfea9029e6722ab541b1004534e6ad52de",
+      "size": 20083,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-batch-aftercare-review.mjs": {
+      "sha256": "7ce5c28460161019a6062cb0e65e68dc151e9b9980a87ce91cc0d1b6abb30477",
+      "size": 19123,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-batch-current-status-test.mjs": {
+      "sha256": "22980c72f76b8d4fa83ad95096123ceeb9b087fc6f480a2eb7477d117e9360d0",
+      "size": 3985,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-beneficiary-statement.mjs": {
+      "sha256": "b1d3888cdc556367f9f1f06c5e92645a9b56c884cf1462fce221828cec27acfb",
+      "size": 8473,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-catalogue-action-review.mjs": {
+      "sha256": "008c3dafbd140feda9025fb2a795b41294388f94a1fec22a3ba5ba3da9d4d8c9",
+      "size": 4692,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-city-build.js": {
+      "sha256": "1c783fe8ce42c1c53c6ffa637f91c0f9ebc551f330f36de0d7513d5ef9f9ceee",
+      "size": 5032,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-city-entry.js": {
+      "sha256": "047f88516b5f06d5193deef9c8be74105dfc2e7f20edb02eea4132fa2c1ba3e5",
+      "size": 776,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-city-shell.js": {
+      "sha256": "1e7cd0882923a26b6b5c479dc7dbf9ae5f78d9d8833d2347c86bb5b97042eff7",
+      "size": 129907,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-e08-cash-client.mjs": {
+      "sha256": "79c9ded42a4776c63af956df05e7246ae34f9bdd7e5ad7db1534a75841783df9",
+      "size": 5759,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-finance-settlement-client.mjs": {
+      "sha256": "735ee36fe5d51d1ab3cb0929cfd001d54e1e00a2fc26f115068acfb6b704601b",
+      "size": 6785,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-home-buyer-write-test.mjs": {
+      "sha256": "c0fc12f78d71ee2562da39d11abaf85d86bf4306f4f3ed75db0b5f7e105be442",
+      "size": 4476,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-home-cod-test.mjs": {
+      "sha256": "839e1c32344402b4724821abe47a8d3b156b1d42447ceb4a2d51aced1d9bf8fa",
+      "size": 8018,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-home-concepts.mjs": {
+      "sha256": "8f8603ecb85c837bbb025af61d4ad578924ff1f38dd6730e22ff5e0ae110058f",
+      "size": 5524,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-home-scoped.mjs": {
+      "sha256": "78be91c2a9243a608fdf1512e5ef1957fe07ded318918fda93eed45814ed5036",
+      "size": 5056,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-home-staff-write-test.mjs": {
+      "sha256": "8e1644b8b4c5b35d23611218cd375b1425461ca9e98428d9e71f3d2822610a9f",
+      "size": 4549,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-legacy-image-metadata.mjs": {
+      "sha256": "895c81ba14e93e2a5481f85acf90ee57d1602ab52e635dc27203e66819daca5e",
+      "size": 8138,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-media-metadata.mjs": {
+      "sha256": "5c0481a9c36392f8cbc4a4bfacc19238be8b553a572ff2b903a77b651140c167",
+      "size": 8053,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-mixed-atomic-test.mjs": {
+      "sha256": "4f142763621ad99df1572d194a4d2c9e5ac2c59574e94ce5472a235aca0b12df",
+      "size": 11953,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-mixed-bag-review.mjs": {
+      "sha256": "691b000c307d1ba9dad71395ba932bad3e0f7b6a5aab968a9753e68f5bc584af",
+      "size": 11231,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-mixed-payable-test.mjs": {
+      "sha256": "b2b115dd06e67019bd561eca7f6880d8faeeb220ddd3e60c2108bae4e3923e36",
+      "size": 12274,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-ops-ai.mjs": {
+      "sha256": "adb399e761a52d7804c28b6cde0c70a397a53f2d28abbbf0c39878ad91a867de",
+      "size": 7338,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-ops-audit.mjs": {
+      "sha256": "409efd498fb65e2caff71da8aa22333facd508458583effb4bd9fe0a6464ede1",
+      "size": 6903,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-ops-health.mjs": {
+      "sha256": "b85cc7bc4408d25f0c94982f4d2ee70aeb1618d36c7ec83fc76f69a1fa78a152",
+      "size": 9429,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-ops-system.mjs": {
+      "sha256": "f7824ab76a8c7e4c7d2543f6d633e40e7e45eba31056d490f3f6d4beb8aa4fc6",
+      "size": 7923,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-ops-work.mjs": {
+      "sha256": "0b7b660dc0a6c909647588106d4462ce33d9514f1c5c237f83fb521820296ee5",
+      "size": 8944,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-pending-address-status.mjs": {
+      "sha256": "2e4e3a5889b05fb8f438ccf72279ce788ce39a2fd165ec14bb4dc3e4f2edb18a",
+      "size": 15992,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-pending-address-write.mjs": {
+      "sha256": "253544892bb8c8d035830123f15be135e51144269fa26483cda5fde3454fc46b",
+      "size": 11957,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-pickup-request-recovery.mjs": {
+      "sha256": "e884f733e24a4a8cfec56d2af08363e8be67531e7e1b2f2b2200e12eca26a06d",
+      "size": 5670,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-role-summary.mjs": {
+      "sha256": "f847cdc0d8f9b36bd5d6f03000cb8514cf169c3978204edea94504dfad7336f1",
+      "size": 11693,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-saved-addresses.mjs": {
+      "sha256": "93930b4180454b03ab87a4c83ea40cd5691a5989002e15183aa4e999edc4e5c3",
+      "size": 7343,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-shell-binding-v3.mjs": {
+      "sha256": "226b000082836033e853c367f7c168bbd9ec1e271a8bd234befc848d7448f343",
+      "size": 4296,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-shell-binding-v4.mjs": {
+      "sha256": "5a271c6826a632e2bfd92e1ea8c1c8cdaeccbdd6db32bffd3b6e5486502b3cc9",
+      "size": 4296,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-shell-binding-v5.mjs": {
+      "sha256": "e321908e5bb6e1c68638839546217e9368f8b086a35ec402f12de653de323232",
+      "size": 4462,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-shell-binding-v6.mjs": {
+      "sha256": "dc3d4dfa5770b7d22d883b4f436dc1f942ab41df74fc39bf045a4abd0b27d429",
+      "size": 4462,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-shell-binding-v7.mjs": {
+      "sha256": "5e9b75cfca94cc42e2ca320f0815cea5cae03502fa255b8fd3ccd336de27b9e6",
+      "size": 4782,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-shell-binding-v8.mjs": {
+      "sha256": "3f55fb2bc77a0e1e5c9bba8d6e66e7a4ef1df4fef2a9e58c6a6f4421bee09f54",
+      "size": 8627,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-training-receipt.mjs": {
+      "sha256": "f7e5f3f88e040fc07310c8c0f8d2425874be33b93d17a2ecacddadc25bfd1e5c",
+      "size": 12468,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/rich-wishlist.mjs": {
+      "sha256": "e6d828c86476ed06ba29faf27769fa12b61428f26eb3d63b0507178ee4d3c020",
+      "size": 10399,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/route-arg-shapes.mjs": {
+      "sha256": "853b29a1661422b640ff47bc456e28b360678f4fbd5919d8f21bceb42d89f886",
+      "size": 17933,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/route-inventory.mjs": {
+      "sha256": "6222d3c66611364d1bb4894946538b35693f0b17abd6be1b06f008968c2a6bee",
+      "size": 5459,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/styles.css": {
+      "sha256": "04bdeed129da9af9b17040759f81dd92c12dc0847f490e70844103fcf5a88053",
+      "size": 62150,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/support-triage-fixture.js": {
+      "sha256": "90f910298b20ca249edfe25bb4d1e2fb2c85de6e40eeb7f6edd1c275eb65a55b",
+      "size": 27514,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/training-content-v1.mjs": {
+      "sha256": "42c5ffd97779d206403512c3dd36b80419e95fbe4f3dfefb0918968ab965fe87",
+      "size": 21017,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/training-practice-engine.mjs": {
+      "sha256": "1346ed0e030dbac3cd7e66c6f4b6d88cffac1ebf49a7eba4a35d27b83e2b85b0",
+      "size": 2295,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/training-practice-panel.mjs": {
+      "sha256": "9f8b6b5e59cec3c2a53f51c1e97f5ddaac0bc55511037cb515a138f57f936147",
+      "size": 6032,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/training-practice-rich.css": {
+      "sha256": "47024abcc7828f1a8ba4710c937481503e3f33a1c26bb4007f351acc71b29b13",
+      "size": 2170,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/transfer-reconciliation-fixture.js": {
+      "sha256": "87bfff4e84b27c62b5ed8a9d8e91db88b997dee6e2c8b458877ca32355c47a06",
+      "size": 6840,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/v26-image-candidates.json": {
+      "sha256": "160221f0bb9dbbcac218c6454a0854a96ba522a972db613be54f91655467b747",
+      "size": 22528,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/village-city-browser-bridge-v3.mjs": {
+      "sha256": "4082112877e22eb34e6e81ca6729ec7a54c52e170a4e4bcb942d4824ddf79d80",
+      "size": 15219,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/village-city-browser-bridge-v4.mjs": {
+      "sha256": "dfed566db8c8ab2397ff7885abb12be9c9b1f89268e04a0168764e1c0a7e5ec1",
+      "size": 15238,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/village-city-browser-bridge-v5.mjs": {
+      "sha256": "fcaaf685089f4f5d8fa0e25b1f2d0b495c2eda2319c926ed76b1b6da014ebe89",
+      "size": 17896,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/village-city-browser-bridge-v6.mjs": {
+      "sha256": "9f95d3d8cdc767d52ae0b6fa9e3ea7778c9a17f8bb98dc965f825093ca7afdfe",
+      "size": 18302,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/village-city-browser-bridge-v7.mjs": {
+      "sha256": "c643e3a24e160a941ce6de21c4ed2e72934cd17f747516dd20bb4499d0bf5da9",
+      "size": 20420,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/village-city-browser-bridge-v8.mjs": {
+      "sha256": "2265e2eddbbb09f4351634a60c9111f9aea740ab9480fdc58d488288567d80e8",
+      "size": 21177,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/wholesale-rfq-fixture.js": {
+      "sha256": "13a3f967344c0176ef320cd3a057895bce5db34d3a27e084100f257c53e7be51",
+      "size": 29077,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "_protected-review/closed/workspace-suggestions-fixture.js": {
+      "sha256": "744d7406d2d56c3fbdb6de3b1402ac19caff3fb232e7919e5f32078d19000c1c",
+      "size": 5796,
+      "class": "CLOSED_PRIVATE_ASSET"
+    },
+    "gramsetu/marketplace/aftercare-route-arg-shapes-0223.mjs": {
+      "sha256": "6341a96ed882b660ff8eff141e3e82ab8969de6cc190241e1a26b23f79d04cfc",
+      "size": 3248,
+      "class": "RUNTIME_IMPORT"
+    },
+    "gramsetu/marketplace/db/proposed/0144_commercial_payment_bridge.sql": {
+      "sha256": "ac245f410bcdbd7416f1ab4430633a5e0b6e2c57bc55a0785af6081efe76db19",
+      "size": 50301,
+      "class": "ATTESTATION_ONLY"
+    },
+    "gramsetu/marketplace/db/proposed/0151_commercial_payment_runtime_boundary.sql": {
+      "sha256": "793efdef35e6e6214039fe54ab195e01aa6a027599cbee23370f3611fc298367",
+      "size": 7047,
+      "class": "ATTESTATION_ONLY"
+    },
+    "gramsetu/marketplace/db/proposed/0153_city_commercial_refund_authorization.sql": {
+      "sha256": "dabb90b30ded4b72560688d2db9ea1935db2727517985fa131daf9ccdd241021",
+      "size": 26876,
+      "class": "ATTESTATION_ONLY"
+    },
+    "gramsetu/marketplace/db/proposed/0158_commercial_runtime_rate_limits.sql": {
+      "sha256": "168cf1e5d9bc641896a29af6748cab0ac735df097c0f42fa2dc05c6d309c1407",
+      "size": 4583,
+      "class": "ATTESTATION_ONLY"
+    },
+    "gramsetu/marketplace/db/proposed/0160_city_commercial_pickup_cancellation.sql": {
+      "sha256": "3914076bc930dde18865aaa2fd5dd5131505155462a965abb26ddf2229fb4d2f",
+      "size": 24315,
+      "class": "ATTESTATION_ONLY"
+    },
+    "gramsetu/marketplace/operational-artifact-loader.mjs": {
+      "sha256": "b0239889eee6a5b3ded922ee7f14b3e9a1b837c74cae0a5ebf06b7a516b460c3",
+      "size": 4152,
+      "class": "RUNTIME_IMPORT"
+    },
+    "gramsetu/marketplace/ops-route-arg-shapes-0212.mjs": {
+      "sha256": "4cce5cf6e971435e3be7363de88caeea1fdba9c26201750f9de32a3599b76b70",
+      "size": 5670,
+      "class": "RUNTIME_IMPORT"
+    },
+    "gramsetu/marketplace/ops-route-arg-shapes-0227.mjs": {
+      "sha256": "b3ef191a2f4f6d533a8553c8f36a4392d828bf2508d420bc08fc08c693de64bc",
+      "size": 922,
+      "class": "RUNTIME_IMPORT"
+    },
+    "gramsetu/marketplace/rich-shell-binding-v8.mjs": {
+      "sha256": "3f55fb2bc77a0e1e5c9bba8d6e66e7a4ef1df4fef2a9e58c6a6f4421bee09f54",
+      "size": 8627,
+      "class": "RUNTIME_IMPORT"
+    },
+    "gramsetu/marketplace/route-arg-shapes.mjs": {
+      "sha256": "853b29a1661422b640ff47bc456e28b360678f4fbd5919d8f21bceb42d89f886",
+      "size": 17933,
+      "class": "RUNTIME_IMPORT"
+    },
+    "gramsetu/marketplace/route-inventory.mjs": {
+      "sha256": "6222d3c66611364d1bb4894946538b35693f0b17abd6be1b06f008968c2a6bee",
+      "size": 5459,
+      "class": "RUNTIME_IMPORT"
+    },
+    "gramsetu/marketplace/village-city-browser-bridge-v8.mjs": {
+      "sha256": "2265e2eddbbb09f4351634a60c9111f9aea740ab9480fdc58d488288567d80e8",
+      "size": 21177,
+      "class": "RUNTIME_IMPORT"
+    },
+    "package-lock.json": {
+      "sha256": "20faf8d06233f43533bc69c0f4c46bfdd864942e947aca61a68002f0a8364682",
+      "size": 5717,
+      "class": "LOCKED_DEPENDENCY_METADATA"
+    },
+    "package.json": {
+      "sha256": "ac5ab47ee2449d248d1af944a816bb467c98af9cf35612a291acd583b1f2c18f",
+      "size": 204,
+      "class": "LOCKED_DEPENDENCY_METADATA"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/0209_city_operational_actor_runtime.sql": {
+      "sha256": "51c1ceed15ff0d71cae177c70bca4637707a0393a56e06bc79fbe6d9f07630e4",
+      "size": 40786,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/0210_city_operational_actor_wiring.sql": {
+      "sha256": "6a1f4769b011d5e00df29beab247459aae250ce3e5bd281392db34a978aad317",
+      "size": 100227,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/0210-operational-external-routes.json": {
+      "sha256": "eed2fa46a28cf50d50c4049d05b58374d6c859670641fad6a298669234e6cf93",
+      "size": 6104,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/baseline-sha256.json": {
+      "sha256": "c27335e2dd0a4f88341c8015e51904dda4bc1cb781a2929623df84d7c3c00290",
+      "size": 29843,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/bounds.mjs": {
+      "sha256": "5259399e1056f4dbc4b577c10baa67372e554b963a5ecb08c36c6536affa86ba",
+      "size": 2376,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/0213_city_payment_buyer_preflight.sql": {
+      "sha256": "3ad0d30ed33619f7402f189cf41167763b9ec482efb53e5dc2f3e20587b0bf4f",
+      "size": 16886,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0224-hardening/collection-committed-runner.mjs": {
+      "sha256": "3f1fd2bf7c702b9c71bb72e5d461ee770c9f2a536d0955a3b8ac95f9d85164e5",
+      "size": 4480,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0224-hardening/collection-page-contract.mjs": {
+      "sha256": "ef385f6c718707f0e2b488f3088e62e440fe9ae4dc598d7fc0eb55b6575245e4",
+      "size": 122,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0224-hardening/guest-collection-route.mjs": {
+      "sha256": "e2f6d56ab80eff394f6e9ac74ab48b80dece5cd31024632d1ed59640d89a7913",
+      "size": 9356,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0224/collection-page-contract.mjs": {
+      "sha256": "f7c00ea9e59e6613a1addb2542a5a36db914832900c8864d8640a5d6210cd139",
+      "size": 4083,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0226/0226_city_signed_test_payment_aftercare.sql": {
+      "sha256": "08eeb3ef1e491918292438619af3d14e78f7d848f034ed5bc5f26038ac07af82",
+      "size": 49868,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0226/payment-buyer-preflight.mjs": {
+      "sha256": "7cc5d620e8bb3e229eaa0a4061aed29e74e7c023d9026a88cf00c8a93fee0400",
+      "size": 5757,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0226/refund-status-discovery.mjs": {
+      "sha256": "bf39fe9dbbcfc4bb6071623da01bbd4a27fc8e9f5bbadb0da4f7ef1b216e9ba0",
+      "size": 9681,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0227/0227_city_delivery_test_operational.sql": {
+      "sha256": "45158d05eb88bedd627072e669e4d6a5dae08af0f456f4bba0d33810e5ceefb8",
+      "size": 15151,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/live-native-driver.mjs": {
+      "sha256": "e7237e39dc6f2611f3fab761fcfff0aa1c5bfc98a36aed590a3e26a14b9a13e8",
+      "size": 5101,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/live-rpc-contract.mjs": {
+      "sha256": "60aa67a6dc731e0e41013303a703c71a148239fa047f220bb83848d005ed4d8e",
+      "size": 17567,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/package-lock.json": {
+      "sha256": "333c10ba7359a41236aaf715d190c0eefd6dc1b6bb1e1a0276fc2a42a30546ca",
+      "size": 628,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-0256-hardened/core-test-assembly.mjs": {
+      "sha256": "39b6f65ce8af616c35306f22e954b3429a228e3b0d6f63c710a23e13eccc6135",
+      "size": 12181,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-0256-hardened/pinned-test-driver.mjs": {
+      "sha256": "393a223ab30334fc86bd5414b61b61035b0695e75400ab45d660ac20957d0b26",
+      "size": 4219,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-0257-v8/pickup-read-http.mjs": {
+      "sha256": "789e02dbff5ec4ae7ab4f43fb659024713e904cbaf85429eb2f62097219c3124",
+      "size": 9945,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-0257-v8/pinned-pickup-read-driver.mjs": {
+      "sha256": "24f9f11415a95e84be126b8dcfba5d8c0b0d97b49a817a3466fca65a03dc9672",
+      "size": 4176,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-current-native-enrollment-904-portable/derive-enrollment-acl.mjs": {
+      "sha256": "ee95a615c505b63a23bc750e7537c83a45d61796d0481dfda17af32885ce5b88",
+      "size": 8967,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-pg-v59/adapter.mjs": {
+      "sha256": "486a66fe5e0b63e10360b3aeb90e51d206c333927e158a70226a602f7d29e0e1",
+      "size": 21287,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-pg-v59/adapter.test.mjs": {
+      "sha256": "61d42c86a77ead3d35ad234a5087247c44e6e062b543aab4c7162de7d5234142",
+      "size": 15671,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-pg-v59/ORIGIN-904-README.md": {
+      "sha256": "f947118aa7cf18e9cc69378cb289ae46cf9edc3b300ee5283552abfbb0a24d07",
+      "size": 8984,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-pg-v59/ORIGIN-904-SHA256SUMS": {
+      "sha256": "4335101f5b18f764be985c7dbdc8e97b0a941480c4b7a860b3cebfd123f5d82f",
+      "size": 748,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-pg-v59/ORIGIN-C27-README.md": {
+      "sha256": "9434dc656c481deb0ec2e98b618d4422922069b5d9113ad012bfb5c99f26a8f3",
+      "size": 351,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-pg-v59/ORIGIN-C27-SHA256SUMS": {
+      "sha256": "78c8a555b64465ac3b1227e6bccc7fd15455a5c9bf564a2fc0ffd498cf6f98b6",
+      "size": 923,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-pg-v59/package-lock.json": {
+      "sha256": "20faf8d06233f43533bc69c0f4c46bfdd864942e947aca61a68002f0a8364682",
+      "size": 5717,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-pg-v59/package.json": {
+      "sha256": "ac5ab47ee2449d248d1af944a816bb467c98af9cf35612a291acd583b1f2c18f",
+      "size": 204,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-pg-v59/README.md": {
+      "sha256": "032bbe4a2316de013e4dce4c006aa260a2d25efcbe03e6455b998d2d66450cb0",
+      "size": 778,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-pg-v59/REVIEW-IDENTITY.json": {
+      "sha256": "914cfe47a981a751014636aaf724f2d8fde170d2b77df414c03392727f738ab6",
+      "size": 336,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-pg-v59/run-review.sh": {
+      "sha256": "f9a644482f79b95c4307a576ec106d0fcfe6e56ef15b75bfa981d6c96ed51d84",
+      "size": 537,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-pg-v59/SHA256SUMS": {
+      "sha256": "617f6620169fec2d5376917007510259be21a4f331c0a0abe4a314d06a60774f",
+      "size": 1270,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-pg-v59/SOURCE-PINS.sha256": {
+      "sha256": "fc110c9b00b0ed7285dfa14e13222299f53c5b7d005acff171c2680a9d3adbd0",
+      "size": 1407,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-pg-v59/SOURCE-REBIND.json": {
+      "sha256": "cd62f88b7c10788a3368de7752d416cbbfab3ed1b50bbeb0e3d430731bfa0224",
+      "size": 1443,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-pg-v59/strict-enrollment-roles.patch": {
+      "sha256": "36937275c218f018920710ab15631e34362b0deee95925bc18731df433149a0c",
+      "size": 1618,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-pg-v59/strict-pg-client.mjs": {
+      "sha256": "8dbac9d5f24a9cd69f9f34c1a8b26c131319569abaf74555eb92088658172060",
+      "size": 7545,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-fulfilment-aftercare-http/aftercare-http.mjs": {
+      "sha256": "7aec19124653219538edbeebbd4b1e82332f66aba446ff8198e47c0ec36b98ee",
+      "size": 14574,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-fulfilment-aftercare-http/pinned-aftercare-driver.mjs": {
+      "sha256": "10bbb63b25e0f98843c7b25bfc497eb30080b6ebd6cd02da4406a18e788f0831",
+      "size": 4087,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-payment-pg-v59/adapter.mjs": {
+      "sha256": "5f3e4c97e348c5595c603a3271eac51f1bc1aa16c2acadb4952475772674c28c",
+      "size": 21458,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-payment-pg-v59/native-acl.mjs": {
+      "sha256": "4c0a0e6a81d6f9cc310aee7a60396198af6d02127e807f573a4b0caf6554f3b4",
+      "size": 9636,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-payment-pg-v59/ORIGIN-904-README.md": {
+      "sha256": "a00e58943484480d2c8e9fffcb21be18c68e90a978a699bdeb4bbd1e5801911e",
+      "size": 7454,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-payment-pg-v59/ORIGIN-904-SHA256SUMS": {
+      "sha256": "18bd0a87356fbbaa8c592aab64f21b582978725ccd05f1347498fc4f42a1f1df",
+      "size": 818,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-payment-pg-v59/package-lock.json": {
+      "sha256": "20faf8d06233f43533bc69c0f4c46bfdd864942e947aca61a68002f0a8364682",
+      "size": 5717,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-payment-pg-v59/package.json": {
+      "sha256": "ac5ab47ee2449d248d1af944a816bb467c98af9cf35612a291acd583b1f2c18f",
+      "size": 204,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-payment-pg-v59/README.md": {
+      "sha256": "e65174ae858fb08a7ffc235114c192022b254d580bedb0082bc0bf61d873ba51",
+      "size": 864,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-payment-pg-v59/REVIEW-IDENTITY.json": {
+      "sha256": "e79da67ffb19d95eed33e5beb4209765097a1e52123e33149891492cb9b6c5f4",
+      "size": 333,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-payment-pg-v59/run-review.sh": {
+      "sha256": "feab1725ce68076a03e05710ef48524c9552ec3b49d195ca5596c378db75b2f3",
+      "size": 629,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-payment-pg-v59/SHA256SUMS": {
+      "sha256": "646e7153b801e4840d680fff8603648896dff5481f6ff965adb9efa198408c81",
+      "size": 1080,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-payment-pg-v59/SOURCE-PINS.sha256": {
+      "sha256": "ca87b522f1481cf092039bc09bdb6941ad7cce4846e55381fb6afd87bf486a05",
+      "size": 2977,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-payment-pg-v59/strict-payment-roles.patch": {
+      "sha256": "da825b8c04883a2449b9b441de0ae677e7aa7c47823c2a2d9161d4bca15b12b1",
+      "size": 1689,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-payment-pg-v59/strict-pg-client.mjs": {
+      "sha256": "e409cd9c529b84008dea1ae703dbf3dead53b605d7549b1d1c25b472fcb6a98c",
+      "size": 7616,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-payment-pg-v59/test.mjs": {
+      "sha256": "1c52c8777f8362602ad0c698daad74bd023c66bf7de4dc94dc1ad64b552ba2c3",
+      "size": 14051,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-pg-transport/adapter.mjs": {
+      "sha256": "eda30fc37421ffab3ff00a4436eeeafaf0ba6b2dbb2c2eeef8289dc1a1f9c935",
+      "size": 11016,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-pg-transport/adapter.test.mjs": {
+      "sha256": "693ed94d4f542807b3d3c2b21a386f99a5d0322c86fa49e433660a8beba55c95",
+      "size": 15603,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-pg-transport/package-lock.json": {
+      "sha256": "20faf8d06233f43533bc69c0f4c46bfdd864942e947aca61a68002f0a8364682",
+      "size": 5717,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-pg-transport/package.json": {
+      "sha256": "ac5ab47ee2449d248d1af944a816bb467c98af9cf35612a291acd583b1f2c18f",
+      "size": 204,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-pg-transport/README.md": {
+      "sha256": "0025602d3a89f299dc259e8e8e85fa7873ab86a27bbc67bbf414dcde2e9d049a",
+      "size": 12359,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-pg-transport/run-review.sh": {
+      "sha256": "a8b0d61db3edaf952cd2c7130d46c502e3e1728f7d47069a1e88f55d062707b5",
+      "size": 753,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-pg-transport/SHA256SUMS": {
+      "sha256": "65e5bb1655bec0536a15ffea874afba310d02f1d7a8ef3cdfecdd1eef68097c0",
+      "size": 652,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-pg-transport/SOURCE-PINS.sha256": {
+      "sha256": "20f232275773ed5da81622ace0834a9254eb042904846d4d1c70a85ccfce6a3b",
+      "size": 1631,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-pg-transport/strict-pg-client.mjs": {
+      "sha256": "eade20f79a048b99800f70700b3c35701a9f0fdd40efacb74f6cf112a7617e7f",
+      "size": 7955,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-protected-bootstrap-v59/server-entry.mjs": {
+      "sha256": "6cc1fb3d4d522dbf514af084a2fee3c1fa3eba19f7b5537a4dda020d73c9da9a",
+      "size": 25189,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/bounds.mjs": {
+      "sha256": "5259399e1056f4dbc4b577c10baa67372e554b963a5ecb08c36c6536affa86ba",
+      "size": 2376,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/browser-dom-driver.py": {
+      "sha256": "f495a320553f1057d6639f503eb3c9f0d077528fda2f4894670c37b6e4c75df7",
+      "size": 31405,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/browser-support-host.mjs": {
+      "sha256": "9ecd607c35fa9f9b5c6d60ec6a7456fd2c4957b2e5e09baac0513ad1d536830e",
+      "size": 32457,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/enrollment-driver.test.mjs": {
+      "sha256": "0635baa29b30cd54f997804563a956568712e060a2ccb00a5535cc68b57ca912",
+      "size": 2347,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/enrollment-http.mjs": {
+      "sha256": "b7aaafba444c9dc3db7bc2992a558fdf9c715f3e7bec4f62d785a1c8e02fd675",
+      "size": 23326,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/enrollment-http.test.mjs": {
+      "sha256": "ab3469e58323b23cfe4e68fd3c964d77e3cf6d8458e986e67cdfa0e08a5ff986",
+      "size": 5617,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/enrollment-routes.json": {
+      "sha256": "6615ddf0b4603724611e0de359ba8ce6089ca73b94677bf8d1d5e4e0a8b8d542",
+      "size": 4385,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/host-binder/approved-text-handler.mjs": {
+      "sha256": "c6f1e8120355170a85ad565dd336122f842972508b25d9833d64bb82d62b6f8a",
+      "size": 10742,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/host-binder/rich-reviewed-host-binding.mjs": {
+      "sha256": "ef843a3feb5d5857d821cab75c795c5c36a94f00d3d82882a02821f790d96569",
+      "size": 22188,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/host-binder/rich-text-deployment.mjs": {
+      "sha256": "cf8c750c59f582bd7f6d13087e9c4bcd38345fcc48e4af670897777f112398bd",
+      "size": 7494,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/live-native-driver.mjs": {
+      "sha256": "e7237e39dc6f2611f3fab761fcfff0aa1c5bfc98a36aed590a3e26a14b9a13e8",
+      "size": 5101,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/live-rpc-contract.mjs": {
+      "sha256": "60aa67a6dc731e0e41013303a703c71a148239fa047f220bb83848d005ed4d8e",
+      "size": 17567,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/ORIGIN-904-README.md": {
+      "sha256": "5af6ecea2afa0877b18e4fe4fcf239c3d96c7696fab6d32880517e4901a2c090",
+      "size": 3510,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/ORIGIN-904-SHA256SUMS": {
+      "sha256": "5fbde0ba0d392110b8d05380867824a8751ce4cbe1aa8c137bb393c4cd9718fa",
+      "size": 1729,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/ORIGIN-C27-README.md": {
+      "sha256": "585d115505227aa45f8fb8ac42a21828d8034b19c812fc701ac838bc327754d5",
+      "size": 364,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/ORIGIN-C27-SHA256SUMS": {
+      "sha256": "a91ab47e7a8370066c0218b827ba6a9f20213a998b4e8a5e3c06dae680e89229",
+      "size": 1904,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/pickup-offer-http.mjs": {
+      "sha256": "c806c26a4980e6dd417ea720d8e341ba32b95931998e3643d8eea92272cbc118",
+      "size": 9059,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/pinned-enrollment-driver.mjs": {
+      "sha256": "1234285e56eb7bf31dd17685d74e1e78010402bce086a3e601571f7a194ae5fe",
+      "size": 6071,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/pinned-pickup-offer-driver.mjs": {
+      "sha256": "0d545dc6c68bc3f4a33817507b4c733b0697f686d01aafb95dfb6a7133592b86",
+      "size": 3787,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/README.md": {
+      "sha256": "d102880bf82f1873f43d30decd0e6ce8c6de8d493082f0937ee8a647e068a806",
+      "size": 592,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/refund-discovery-driver.mjs": {
+      "sha256": "ee9cd8618cc995654efd1f91febd3c0f99feef86422ce95779a5a95d6dd322f2",
+      "size": 4908,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/REVIEW-IDENTITY.json": {
+      "sha256": "4f2057bb12378bb9eeae14000b1b000e243bc3b78b9ccd5a125a146961a658eb",
+      "size": 326,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/rich-test-host-dispatcher.mjs": {
+      "sha256": "0cd6b0fbcd72f6d32f1ba64272d47ccf790494f405f844118412c55a56b31a21",
+      "size": 46419,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/SHA256SUMS": {
+      "sha256": "b05a38d85c9d6504125e853a87bcaedc77e47fd11f2b14fa130978f5b1524722",
+      "size": 2166,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed/test.mjs": {
+      "sha256": "d7409d5e85233ceb24204f6211a70d716eaf02c3fb2d679971b896a7c7f94197",
+      "size": 27050,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-refund-local/refund-discovery-driver.mjs": {
+      "sha256": "ee9cd8618cc995654efd1f91febd3c0f99feef86422ce95779a5a95d6dd322f2",
+      "size": 4908,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-test-payment-commissioning/rich-test-payment-server.mjs": {
+      "sha256": "497698945072f002150c7a2e4b882accffc7c98bdf8135517004988a9ce03975",
+      "size": 7746,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-v59-first-party-broker/broker-server.mjs": {
+      "sha256": "98717529d3b0e1514e4d5c2917ff0e8b1f26224ec01db84f7ef8ff34422499b9",
+      "size": 11631,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-v59-first-party-broker/contract.mjs": {
+      "sha256": "101a338e663370aadc894d53a7a74ab9f72e7fca13c988c3b67ab739e6724431",
+      "size": 4624,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-v59-first-party-broker/rate-worker.mjs": {
+      "sha256": "d66927be894f57552634dd0fcb4107878ffd1761c31c7708b7689c9f1f457a14",
+      "size": 494,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-v59-first-party-broker/README.md": {
+      "sha256": "9b527ec2184667e38948ee46cf1dbe33af5390a08bbbb06a1163d381585ce233",
+      "size": 752,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-v59-first-party-broker/REVIEW-IDENTITY.json": {
+      "sha256": "a56738ae81967bfe75064f50d391236e4517123c3bba3284b17bf1db0caf7f35",
+      "size": 341,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-v59-first-party-broker/SHA256SUMS": {
+      "sha256": "22e585954d2c1bd44689f69f740be5a995b84420d1688a7d8ad046f5d1bda19d",
+      "size": 569,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-v59-first-party-broker/SOURCE-PINS.sha256": {
+      "sha256": "9618623292239f01be59fd57a0c13427da4b09db93b755f5ee2ec286a9485e48",
+      "size": 1132,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-v59-first-party-broker/store.mjs": {
+      "sha256": "ff335ce0f260deabae8f877390d4729efbb8dc93d5be631a213518af55ddcbed",
+      "size": 25645,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-904/composition.mjs": {
+      "sha256": "cb009ce8caaf14e589fd43828e370249cfa98bda70af65f5b82f9be081f99f54",
+      "size": 11228,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-904/dispatcher-overlay.patch": {
+      "sha256": "2d0da4719d96a3baa8473c9b0887336fd35ed7b5c619a334f2a874187f03c377",
+      "size": 12289,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-904/dispatcher.mjs": {
+      "sha256": "e1f12f3abf8df3190120aa2bff68c6b649f2d26d08acc5fc13270625b25c878f",
+      "size": 47876,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-904/enrollment-host-policy.mjs": {
+      "sha256": "a23bff48822eee0a2813ae3b965d6301d5b0c6bce6999881394f5c4fefacc03e",
+      "size": 9144,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-904/ingress.mjs": {
+      "sha256": "bf697a7d9f6c233e07c7e00318d9e779329e24ce15745ec1971e9f3dbbc51029",
+      "size": 9770,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-904/platform-admission.mjs": {
+      "sha256": "789619ef78e3b45f1cb2470da4eb1cfe18cb77dbdafb322663a538b7c7024274",
+      "size": 8029,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-904/README.md": {
+      "sha256": "afacf71495925ec66e3ec01043e5bb9329de5ca7563df919e48ecc913a77bd05",
+      "size": 6018,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-904/refund-discovery-driver.mjs": {
+      "sha256": "ee9cd8618cc995654efd1f91febd3c0f99feef86422ce95779a5a95d6dd322f2",
+      "size": 4908,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-904/run-review.sh": {
+      "sha256": "93bef663576b596e9c935aa8c390d45e5bfae9ac566b9f876dd8e5d414128769",
+      "size": 1210,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-904/SHA256SUMS": {
+      "sha256": "01ece9b14faafeccfe06075eebb13f81fe983aef29fbf042c1277c0c4db58c03",
+      "size": 924,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-904/SOURCE-PINS.sha256": {
+      "sha256": "97ca08234eb92628977d8dbff397a5cce9bb80d62c0b0a279d8d6443e8d33805",
+      "size": 1200,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-904/test.mjs": {
+      "sha256": "5827a2c13e2b0228bbe68ccff664a31d9e9548b984f98a556668434f57d689f7",
+      "size": 29453,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v59/composition-overlay.patch": {
+      "sha256": "8ec6be785b1c0f25d97ad0387d69c8aeb2c115ae15f05711d2cdf02fca020f97",
+      "size": 8914,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v59/composition.mjs": {
+      "sha256": "9cd9b8a05ead308f59eab498a681af0909832497181f6c35d6cd9431c6c9b46a",
+      "size": 15847,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v59/dispatcher-overlay.patch": {
+      "sha256": "d41eec22ae3b18299360e620975980376e2e4a0a2316bbaa9e1b632703d01734",
+      "size": 22406,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v59/dispatcher.mjs": {
+      "sha256": "5ecaa6915a295c66c005ea4fea8cb8ee0f03a12f627df9c3806e5c5746d601ab",
+      "size": 50758,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v59/enrollment-host-policy.mjs": {
+      "sha256": "de6940e9963e6dc2594b617b56058d060ddc5c815f257fef871cf6e1386ee375",
+      "size": 9144,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v59/ingress.mjs": {
+      "sha256": "bf697a7d9f6c233e07c7e00318d9e779329e24ce15745ec1971e9f3dbbc51029",
+      "size": 9770,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v59/ORIGIN-904-README.md": {
+      "sha256": "4316dba510d39cc9faf192ada3bd833d449f94067bfb114859b5b92bfdca50b0",
+      "size": 5010,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v59/ORIGIN-904-SHA256SUMS": {
+      "sha256": "3338aa6c2f9be73d808fdc6b563935b7d31314be6666696f909eb8f9c6c6a0a8",
+      "size": 1016,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v59/ORIGIN-C27-composition-overlay.patch": {
+      "sha256": "dcd552dff9debdbbac2a3f3403073e211aaab1878bf11ee41e3036b3b33f9fe8",
+      "size": 16303,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v59/ORIGIN-C27-dispatcher-overlay.patch": {
+      "sha256": "4a92008fa2d669b96cadb372328482728f2333c885fd196485665d4d119ce8b6",
+      "size": 5011,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v59/ORIGIN-C27-README.md": {
+      "sha256": "232e93883d12feafdc9b1111bcd00a73476696183dbd202c770701eaf6a35a1a",
+      "size": 363,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v59/ORIGIN-C27-SHA256SUMS": {
+      "sha256": "c3a3666649df1db3fa8de159a9f4cee324d570b8a0918a9da191f05877b3db1b",
+      "size": 1191,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v59/ORIGIN-C27-SOURCE-PINS.sha256": {
+      "sha256": "3e10c80364edfdc427b2c3107d007de2ab4cdb858a95c8c95d392bc0d4ba2134",
+      "size": 1214,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v59/platform-admission.mjs": {
+      "sha256": "789619ef78e3b45f1cb2470da4eb1cfe18cb77dbdafb322663a538b7c7024274",
+      "size": 8029,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v59/README.md": {
+      "sha256": "b761b7380af2de2b8df195923a64dfcd1a948933965f2eacacaba63f72597526",
+      "size": 685,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v59/refund-discovery-driver.mjs": {
+      "sha256": "ee9cd8618cc995654efd1f91febd3c0f99feef86422ce95779a5a95d6dd322f2",
+      "size": 4908,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v59/REVIEW-IDENTITY.json": {
+      "sha256": "b35afe7723e4da264ad5a0b07335d61f1d3c821f71dcabd2c7e1385f33641f63",
+      "size": 336,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v59/run-review.sh": {
+      "sha256": "f75f7605ff67fb5ce8224d048c15b6fcbf6127e30a99a345dabd96ee02b7dc6f",
+      "size": 1074,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v59/SHA256SUMS": {
+      "sha256": "d87682bdc53a968c9d3453d3ea23b8a9080f26261cc9a95b21070258c5a3ceb1",
+      "size": 1754,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v59/SOURCE-PINS.sha256": {
+      "sha256": "77e2e3820bf39e30676723f175775184c976332f954222de831393ca9c0be7c7",
+      "size": 2044,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v59/test.mjs": {
+      "sha256": "74a32824a6cf10dc1ee840f948d172213295ae15f9f732dfaa0d24258e6c76d4",
+      "size": 39821,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-pg-v59/ORIGIN-904-README.md": {
+      "sha256": "de0031a37a75217dd3430a3f4ba3c36459cdcf18a78210c5b8310046dfc8489a",
+      "size": 4167,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-pg-v59/ORIGIN-904-SHA256SUMS": {
+      "sha256": "15c76aa6871fe08a698b0c99f7bef77f993d14b80090be7a19133104b25cfd02",
+      "size": 502,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-pg-v59/payment-admission-overlay.patch": {
+      "sha256": "24c7cde6ea770480564bfea508db53e14db8e298d48f5f76146dda94b02d95b4",
+      "size": 8889,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-pg-v59/payment-admission.mjs": {
+      "sha256": "c13a37eea24a7f3e5ce27ea4a313e15c513676c9af159c47a1e2023eb1a0e18a",
+      "size": 29368,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-pg-v59/README.md": {
+      "sha256": "71e00f1eacf1f9b9d81705f5ae3f512859e36f3b2cda394748abb06cf08106ca",
+      "size": 871,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-pg-v59/REVIEW-IDENTITY.json": {
+      "sha256": "ff2b8b2985ce73683089c5c0a2757e3941e1f9be62bcfad01f52210278abf187",
+      "size": 340,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-pg-v59/run-review.sh": {
+      "sha256": "024fa3ac5ea348e2f9f7562f47dfc599800a689b071c2379abdb7a325f3f7460",
+      "size": 791,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-pg-v59/SHA256SUMS": {
+      "sha256": "36df70e6821b925cd3689b997ca8cc186f30fe35ab34fa79d01e250405777fa4",
+      "size": 764,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-pg-v59/SOURCE-PINS.sha256": {
+      "sha256": "a5fdc22771de683341af8caa5f7a09c7fc8854f001b9af2096d17cf30a6952d4",
+      "size": 1476,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-pg-v59/test.mjs": {
+      "sha256": "ede01fb752d58904751e2bb557aeed91a7d970c0c88515fcb89a19ca445360d3",
+      "size": 20094,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-v59/ORIGIN-904-README.md": {
+      "sha256": "7c97febb0148ea366198452195134504c59fdfb1afa81072b2f4cbff072f94b9",
+      "size": 9153,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-v59/ORIGIN-904-SHA256SUMS": {
+      "sha256": "24e612e5061782acf6101116cb23c09e247f62b9f14be6016743d2e57227dbac",
+      "size": 404,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-v59/payment-admission.mjs": {
+      "sha256": "92df3badc314827206617779306cb8f7cf231cb1062ba51daf44dc7f05058fb6",
+      "size": 26043,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-v59/README.md": {
+      "sha256": "a775a12582aae1f59ce98019f3fc7d35ef3aac98479d90d5d2b8ddca68300d6e",
+      "size": 868,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-v59/REVIEW-IDENTITY.json": {
+      "sha256": "6ceeadbb9b6f2c0126d976a053d71b557a77befd4bfaa1b77cfc50bf32831878",
+      "size": 337,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-v59/run-review.sh": {
+      "sha256": "fe214d6f54ad792206c3427f2c22237329428a70b635c7fa49c8925364edd2c2",
+      "size": 419,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-v59/SHA256SUMS": {
+      "sha256": "49707ae1432345b062656cc40838cda21df7515b0f6ed148d4f76b1059f40359",
+      "size": 666,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-v59/SOURCE-PINS.sha256": {
+      "sha256": "a5fdc22771de683341af8caa5f7a09c7fc8854f001b9af2096d17cf30a6952d4",
+      "size": 1476,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-v59/test.mjs": {
+      "sha256": "beef615026251810ece2ad0458380815b212feba731a83dabc99c7f80fe346d4",
+      "size": 23978,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-protected-ingress-904/composition.mjs": {
+      "sha256": "985fd3f9e7320b3e5c9463aa1217095f8753bdfd8e7bc2ac9770d791e9267ebf",
+      "size": 7677,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-protected-ingress-904/ingress.mjs": {
+      "sha256": "bf697a7d9f6c233e07c7e00318d9e779329e24ce15745ec1971e9f3dbbc51029",
+      "size": 9770,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-protected-ingress-904/platform-admission.mjs": {
+      "sha256": "789619ef78e3b45f1cb2470da4eb1cfe18cb77dbdafb322663a538b7c7024274",
+      "size": 8029,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-protected-ingress-904/README.md": {
+      "sha256": "2241629efb4972e137eb6e723f2128138fbcda6c0b519cb9ee969d5a5d7c47c4",
+      "size": 11550,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-protected-ingress-904/run-review.sh": {
+      "sha256": "d240cbb06150cea258a032221bfe80e57aadb8fd6f79871dabf4b2c113bfbee5",
+      "size": 920,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-protected-ingress-904/SHA256SUMS": {
+      "sha256": "748b111adfdaff24e37144f9d53c8a62d26a91349257361dc55ccc5121996b45",
+      "size": 565,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-protected-ingress-904/SOURCE-PINS.sha256": {
+      "sha256": "43c874965eca44905baa23f58373bbafa3d5fae63ebc940c079ffe6e4824a97e",
+      "size": 478,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-protected-ingress-904/test.mjs": {
+      "sha256": "42232fc24d02cd9252ffb755ec53b23a7e4d5816cf9488d14887b6cd2aeb5bba",
+      "size": 23294,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/auth-proxy.mjs": {
+      "sha256": "bfc9626c1879fd0a4edac27ba22f1d38cb61defe7af8fcaff991ca2b9ee79f46",
+      "size": 10976,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/neon-auth.mjs": {
+      "sha256": "7d6d8d4a210840fc4ca5d7f7ee53daf89923c8612c4a1d404da44af49de7778e",
+      "size": 9678,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/postgres-port.mjs": {
+      "sha256": "779ac628393859c9d666fd262af15ed74cc883fd3d537f609437264a2e28ee70",
+      "size": 3306,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/rate-limiter.mjs": {
+      "sha256": "1daca32a8a0136d9c135384851dea3ab0d9bfaa0b0c6a3f6c4dfbcf5a80659e6",
+      "size": 1433,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/razorpay.mjs": {
+      "sha256": "c06855b5c2f5b76a02b8fe622bb1ce8666d3a7dfb0969bad6ef9a5d44e9e780c",
+      "size": 15078,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/refund-worker.mjs": {
+      "sha256": "9e9787f33030794b547527f26f8be382770e0010cd33154c19b74c8ede10b325",
+      "size": 9324,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/gramsetu-commercial-payment/reviewed-host-binding.mjs": {
+      "sha256": "b577d9a9c0fba1224eeda662d51c9b826444446225b2819af89082df83d55586",
+      "size": 8530,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/gramsetu-commercial-payment/runtime.mjs": {
+      "sha256": "43eb59d28bf71b25c4c97a038162c4fb4dff24c6ffb5da678d486793239bca15",
+      "size": 11023,
+      "class": "RUNTIME_IMPORT"
+    },
+    "scripts/package_gramsetu_rich_city_closed_v5_9.py": {
+      "sha256": "c0c0fcbeba268277afc50f74483ecdb376da673dd5c7b89b8afa1718177ebf37",
+      "size": 9813,
+      "class": "ATTESTATION_ONLY"
+    },
+    "scripts/rich-city-closed-source-allowlist-v5-9.json": {
+      "sha256": "acff1f4c16097314702e28b26443aa0e7860005242ed0855d822f864545e0933",
+      "size": 5200,
+      "class": "ATTESTATION_ONLY"
+    }
+  },
+  "deployable": false,
+  "staging_ready": false,
+  "production_ready": false,
+  "independent_admission_verified": false,
+  "dependencies_installed": false,
+  "public_static_files": 0,
+  "platform_config_created": false
+}

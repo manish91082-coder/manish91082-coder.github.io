@@ -1,0 +1,19 @@
+{
+  "base_source": "de901ef326ea687c9266c51774e3838e59cd53b0",
+  "base_tree": "949c79872ce3ebafd4242b22835a2d2410b2d2c6",
+  "pos_only_detached_source": "5c4045e0a4b7ba59f6feacca661fe614f8289b29",
+  "staged_e11": {
+    "city-commercial-home.js": "f8339b7843397456b7db57adb836534f5d6189ec1e75ac1bd261f2445ba67353",
+    "rich-home-scoped.mjs": "5bc07eddcb96c501240580d0dbee5ea06ff15783dc59795827267c90d85c9cf2"
+  },
+  "archive_sha256": "9d51fa6433d52d95fd9131aba73d6d522f1352e7a27328bd147674bd018cf422",
+  "closed_manifest_sha256": "0b53c09ef3ba8cc63b7b282d168500096fe87078793703d775c4d9ac82072d16",
+  "closed_browser_log_sha256": "4279af6bdcaabdb4cae2f1eba6a1e1319f197059bf972f26cf07b7f498c2e479",
+  "first_conflict_readiness_failure_log_sha256": "babfadf8ffeb7ac37fb321872c332161c73396e359399e8f46d0c5b37beb6fa5",
+  "final_original_browser_log_sha256": "1af8641334a431bbeda999195134b5a1f549241553661ca1761e34d4c9a84035",
+  "actual_default_closed_browser": "PASS desktop/mobile with all POS targets closed, zero API/foreign requests",
+  "actual_current_original_browser": "PASS signed synthetic local TLS, all scoped role/mutation/readback/conflict checks",
+  "native_joined_proof": "historical exact72975 same module, separate current source test does not reassert native",
+  "source_only": true,
+  "production_ready": false
+}

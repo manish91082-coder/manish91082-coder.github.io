@@ -1,0 +1,1 @@
+{"name":"gramsetu-private-checkout-template","version":"0.0.1","private":true,"type":"module","dependencies":{"pg":"8.16.3"}}
