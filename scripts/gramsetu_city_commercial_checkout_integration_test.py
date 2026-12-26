@@ -30,7 +30,7 @@ def exercise_city_commercial_checkout(db):
             except psycopg.Error as e:assert e.sqlstate==code,repr(e)
             else:raise AssertionError('unexpected allowed '+sql)
     def digest(label):return sha256(('explicit synthetic integrated QA '+label).encode()).hexdigest()
-    with city_commercial_fixture(db) as f:
+    with city_commercial_fixture(db, include_second_franchise=True) as f:
         buyer,other,customer,producer,source,seller,ss,franchise,fs,partner,verifier,ops=(f[x] for x in ('buyer_user','other_user','buyer_customer_profile','producer_org','producer_site','seller_org','seller_site','franchise_org','franchise_site','franchise_partner','verifier','ops'))
         family=val("INSERT INTO marketplace.catalogue_families(family_name,category_code,category_group,record_class) VALUES('QA woven pack commercial fixture','ART','handicraft','OWNER_SUPPLIED_PROFILE') RETURNING id")
         sku=val("""INSERT INTO marketplace.product_skus(catalogue_family_id,sku_code,product_name,category_code,category_group,net_quantity,quantity_unit,product_status)
@@ -93,6 +93,8 @@ def exercise_city_commercial_checkout(db):
         cards=val("SELECT marketplace.list_city_commercial_pickup_offers('456001',12)");assert len(cards)==1 and cards[0]['id']==str(scope)
         db.execute('RESET ROLE')
         exercise_city_commercial_collection_browse(db,scope)
+        with db.transaction(force_rollback=True):
+            exercise_same_pin_centres(db,f,seller,ss,sku,source_lot,supply,scope,slot,lot)
         policy=val("INSERT INTO marketplace.city_commercial_return_policies(offer_scope_id,terms_sha256,general_days,wrong_damaged_days,return_collection_fee_minor,pickup_fee_refund_rule,approval_evidence_sha256,verified_by,approved_by,verified_at,approved_at,valid_until) VALUES(%s,%s,3,7,0,'NONE',%s,%s,%s,clock_timestamp(),clock_timestamp(),clock_timestamp()+interval '1 day') RETURNING id",(scope,digest('terms'),digest('return policy'),verifier,ops))
         settlement_finance=uuid4()
         db.execute('INSERT INTO neon_auth."user"(id) VALUES(%s)',(settlement_finance,))
@@ -270,3 +272,111 @@ def exercise_city_commercial_checkout(db):
         exercise_city_commercial_aftercare_browser(db,dict(order=str(order),buyer=str(buyer),seller=str(f['seller_user']),counter=str(f['counter_user']),other=str(other)),'REFUND_READBACK')
         exercise_city_commercial_settlement(db,order,pay,buyer,settlement_contract,after_refund=True)
         print('PASS real-capable disposable City producer→seller supply, custody, exact scope, buyer checkout, seller approval, verified mock provider canonical capture, paid pickup proof and rollback; no live money')
+
+
+def exercise_same_pin_centres(db, fixture, seller, source_site, sku, source_lot, supply, scope, slot, lot):
+    """Decision #30: two independently approved centres can serve the same PIN."""
+    def value(query, args=()):
+        return db.execute(query, args).fetchone()[0]
+
+    def scoped(user, query, args=()):
+        with db.transaction():
+            role = "authenticated" if user else "anonymous"
+            db.execute(f"SET LOCAL ROLE {role}")
+            value("SELECT set_config('request.jwt.claim.sub',%s,true)", (str(user) if user else "",))
+            result = value(query, args)
+            db.execute("RESET ROLE")
+            return result
+
+    buyer = fixture["buyer_user"]
+    org, site, partner, member = (
+        fixture["second_franchise_"+key] for key in ("org","site","partner","member")
+    )
+    receiver = uuid4()
+    db.execute('INSERT INTO neon_auth."user"(id) VALUES(%s)', (receiver,))
+    receiver_member = value("""INSERT INTO marketplace.organisation_members
+      (organisation_id,user_id,member_role,membership_status)
+      VALUES(%s,%s,'INVENTORY_OPERATOR','ACTIVE') RETURNING id""", (org,receiver))
+    pin = "456001"
+    digest = sha256(b"synthetic independently checked second centre").hexdigest()
+    transfer_route = value("""INSERT INTO marketplace.inventory_transfer_routes
+      (stock_owner_id,product_sku_id,source_location_id,destination_location_id,authorisation_status)
+      VALUES(%s,%s,%s,%s,'VERIFIED') RETURNING id""", (seller,sku,source_site,site))
+    for operator, direction in ((fixture["seller_member"],"DISPATCH"),(receiver_member,"RECEIVE")):
+        db.execute("""INSERT INTO marketplace.city_inventory_custody_authorizations
+          (route_id,organisation_member_id,direction,approval_evidence_sha256,valid_until)
+          VALUES(%s,%s,%s,%s,clock_timestamp()+interval '1 day')""", (transfer_route,operator,direction,digest))
+    transfer = uuid4()
+    scoped(fixture["seller_user"], "SELECT marketplace.dispatch_city_inventory_custody(%s,%s,%s,1,%s,true)",
+           (transfer,transfer_route,source_lot,digest))
+    scoped(receiver, "SELECT marketplace.receive_city_inventory_custody(%s,1,true,%s,true)", (transfer,digest))
+    second_lot = value("SELECT destination_lot_id FROM marketplace.inventory_transfer_receipts WHERE transfer_id=%s", (transfer,))
+    db.execute("""INSERT INTO marketplace.city_commercial_lot_evidence
+      (lot_id,origin_supply_link_id,transfer_id,inspection_evidence_sha256,verified_by,approved_by,verified_at,approved_at)
+      VALUES(%s,%s,%s,%s,%s,%s,clock_timestamp(),clock_timestamp())""",
+      (second_lot,supply,transfer,digest,fixture["verifier"],fixture["ops"]))
+    approval = value("""INSERT INTO marketplace.partner_pickup_site_approvals
+      (seller_organisation_id,product_sku_id,pickup_location_id,pickup_partner_id,approval_status)
+      VALUES(%s,%s,%s,%s,'VERIFIED') RETURNING id""", (seller,sku,site,partner))
+    area = value("""INSERT INTO marketplace.service_areas
+      (organisation_id,partner_profile_id,district,pincode,service_status,daily_capacity)
+      VALUES(%s,%s,'Ujjain',%s,'ACTIVE',10) RETURNING id""", (org,partner,pin))
+    route = value("""INSERT INTO marketplace.fulfilment_routes
+      (inventory_location_id,service_area_id,route_status,distance_m,eta_minutes,is_local_route,packaging_verified)
+      VALUES(%s,%s,'VERIFIED',100,5,true,true) RETURNING id""", (site,area))
+    second_slot = value("""INSERT INTO marketplace.assisted_pickup_slots
+      (pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
+      VALUES(%s,clock_timestamp()-interval '1 minute',clock_timestamp()+interval '20 minutes',1,1) RETURNING id""", (site,))
+    second_scope = value("""INSERT INTO marketplace.city_commercial_offer_scopes
+      (listing_id,origin_supply_link_id,pickup_approval_id,route_id,merchant_scope_id,counter_member_id,
+       mode,revision,category_class,pincode,terms_sha256,approval_evidence_sha256,required_compliance_types,
+       required_accepted_types,unit_price_minor,tax_per_unit_minor,pickup_fee_minor,max_quantity,verified_by,
+       approved_by,verified_at,approved_at,valid_until,sales_enabled,fulfilment_enabled)
+      SELECT listing_id,origin_supply_link_id,%s,%s,merchant_scope_id,%s,mode,revision,category_class,pincode,
+       terms_sha256,%s,required_compliance_types,required_accepted_types,unit_price_minor,tax_per_unit_minor,
+       pickup_fee_minor,max_quantity,verified_by,approved_by,verified_at,approved_at,valid_until,true,true
+      FROM marketplace.city_commercial_offer_scopes WHERE id=%s RETURNING id""", (approval,route,member,digest,scope))
+
+    def offers():
+        result = scoped(None,"SELECT marketplace.list_city_commercial_pickup_collection_offers(%s,'MP_ART_HANDLOOM','test',12)",(pin,))
+        assert result["limited"] is False
+        return {item["id"]:item for item in result["offers"]}
+
+    def quantities():
+        return db.execute("""SELECT
+         (SELECT sum(quantity_available) FROM marketplace.inventory_lots WHERE id IN (%s,%s)),
+         (SELECT sum(remaining_capacity) FROM marketplace.assisted_pickup_slots WHERE id IN (%s,%s)),
+         (SELECT count(*) FROM marketplace.stock_reservations),
+         (SELECT count(*) FROM marketplace.orders),(SELECT count(*) FROM marketplace.payments)
+         """, (lot,second_lot,slot,second_slot)).fetchone()
+
+    available = offers()
+    first, second = available[str(scope)], available[str(second_scope)]
+    assert set(available)=={str(scope),str(second_scope)}
+    assert first["sku_code"]==second["sku_code"]
+    assert first["location_name"]!=second["location_name"]
+    baseline = quantities()
+    quote = "SELECT marketplace.read_my_city_commercial_pickup_quote(%s,%s,1)"
+    assert scoped(buyer,quote,(scope,slot))["pickup_site_name"]==first["location_name"]
+    second_quote = scoped(buyer,quote,(second_scope,second_slot))
+    assert second_quote["pickup_site_name"]==second["location_name"]
+    # The public listing and a shared PIN never make another centre's slot valid.
+    for selected_scope, foreign_slot in ((scope,second_slot),(second_scope,slot)):
+        try:
+            scoped(buyer,quote,(selected_scope,foreign_slot))
+        except psycopg.Error as error:
+            assert error.sqlstate=="55000"
+        else:
+            raise AssertionError("Quote accepted a slot from another centre")
+
+    with db.transaction(force_rollback=True):
+        db.execute("UPDATE marketplace.inventory_locations SET location_status='SUSPENDED' WHERE id=%s",
+                   (fixture["franchise_site"],))
+        assert offers()=={str(second_scope):second}
+        assert scoped(buyer,"SELECT marketplace.list_my_city_commercial_pickup_slots(%s)",(scope,))==[]
+        assert scoped(buyer,quote,(second_scope,second_slot))==second_quote
+        assert quantities()==baseline
+
+    assert offers()==available
+    assert quantities()==baseline
+    print("PASS #30 shared PIN and SKU: two independent centres, distinct slots, scoped suspension and unchanged stock and orders")

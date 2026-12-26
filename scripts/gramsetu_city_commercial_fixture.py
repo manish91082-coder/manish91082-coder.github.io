@@ -14,13 +14,14 @@ from psycopg.types.json import Jsonb
 
 
 @contextmanager
-def city_commercial_fixture(db, *, include_distributor=False, seller_kind="SELLER"):
+def city_commercial_fixture(db, *, include_distributor=False, include_second_franchise=False, seller_kind="SELLER"):
     """Yield flat scoped UUIDs; caller's operations are also rolled back on exit.
 
     Call from trusted native QA runner with no pre-existing active commercial
     policies. Optional distributor exercises the independently scoped role; existing
     fixture consumers keep exactly the original actors by default. Set seller_kind
     to SHG or FPO to exercise a group shop through the same reviewed intake.
+    A second franchise can share the test PIN but has its own enrollment and site.
     """
     def value(sql, params=()):
         return db.execute(sql, params).fetchone()[0]
@@ -45,15 +46,15 @@ def city_commercial_fixture(db, *, include_distributor=False, seller_kind="SELLE
     def digest(name):
         return sha256(("SYNTHETIC QA ONLY "+run+" "+name).encode()).hexdigest()
 
-    def payload(role):
+    def payload(role, label):
         kind = {"PRODUCER":"SHG", "SELLER":seller_kind,
                 "FRANCHISE":"FRANCHISE_OPERATOR","DISTRIBUTOR":"LOCAL_PARTNER"}[role]
         return {
             "application_type":"PARTNER" if role=="DISTRIBUTOR" else role, "schema_version":"gramsetu-registration/1.2",
             "client_state":"SUBMITTED",
-            "organisation":{"organisation_type":kind,"public_name":"QA synthetic "+role},
+            "organisation":{"organisation_type":kind,"public_name":"QA synthetic "+label},
             "applicant":{"representative_name":"QA synthetic"},
-            "operating_site":{"site_name":"QA synthetic site "+role,
+            "operating_site":{"site_name":"QA synthetic site "+label,
                               "village":"QA synthetic village",
                               "state":"Madhya Pradesh","district":"Ujjain","pincode":"456001"},
             "profile":{"producer_type":"SHG","activity_types":["MADE","PACKED"]} if role=="PRODUCER" else {"partner_type":"DISTRIBUTOR"} if role=="DISTRIBUTOR" else {},
@@ -67,7 +68,12 @@ def city_commercial_fixture(db, *, include_distributor=False, seller_kind="SELLE
         if value("SELECT EXISTS(SELECT 1 FROM marketplace.city_commercial_enrollment_policies WHERE enabled)"):
             raise RuntimeError("commercial_fixture_requires_no_existing_active_policies")
         business_roles=("PRODUCER","SELLER","FRANCHISE")+(("DISTRIBUTOR",) if include_distributor else ())
-        ids = {role:uuid4() for role in ("buyer_user","other_user","verifier","ops")+tuple(role.lower()+"_user" for role in business_roles)}
+        business_actors = [(role, role.lower()) for role in business_roles]
+        if include_second_franchise:
+            business_actors.append(("FRANCHISE", "second_franchise"))
+        actor_keys = ["buyer_user","other_user","verifier","ops"]
+        actor_keys.extend(prefix+"_user" for _, prefix in business_actors)
+        ids = {key:uuid4() for key in actor_keys}
         for user in ids.values():
             db.execute('INSERT INTO neon_auth."user"(id) VALUES(%s)', (user,))
         db.execute("""INSERT INTO marketplace.platform_roles(user_id,platform_role)
@@ -104,10 +110,10 @@ def city_commercial_fixture(db, *, include_distributor=False, seller_kind="SELLE
                         prefix+"_identity_proof":proof,prefix+"_activation":activation,
                         prefix+"_policy":policies["BUYER"][0]})
 
-        for role in business_roles:
-            prefix=role.lower()
+        for role, prefix in business_actors:
             user=ids[prefix+"_user"]
-            form=payload(role)
+            label=role if prefix==role.lower() else "SECOND "+role
+            form=payload(role,label)
             eid,proof=enroll(user,role,form)
             actor(user)
             intake=UUID(next(v["intake_id"] for v in value("SELECT marketplace.read_my_city_commercial_enrollments()")
@@ -116,7 +122,7 @@ def city_commercial_fixture(db, *, include_distributor=False, seller_kind="SELLE
             value("SELECT marketplace.review_registration(%s,'STARTED_REVIEW','REVIEW_STARTED',%s,'{}'::jsonb)",(intake,uuid4()))
             value("SELECT marketplace.review_registration(%s,'APPROVED_IN_PRINCIPLE','PRELIMINARY_REVIEW_PASSED',%s,'{}'::jsonb)",(intake,uuid4()))
             admin()
-            manifest_hash=digest(role+" private evidence")
+            manifest_hash=digest(label+" private evidence")
             manifest=value("""INSERT INTO marketplace.city_commercial_evidence_manifests
                 (enrollment_id,manifest_sha256,private_storage_reference,expires_at)
                 VALUES(%s,%s,%s,clock_timestamp()+interval '1 day') RETURNING id""",
@@ -129,7 +135,7 @@ def city_commercial_fixture(db, *, include_distributor=False, seller_kind="SELLE
             review=value("""INSERT INTO marketplace.city_commercial_activation_site_reviews
                 (enrollment_id,evidence_manifest_id,verifier_id,site_evidence_sha256,site_name,state,district,village,pincode,verified_at,expires_at)
                 VALUES(%s,%s,%s,%s,%s,'Madhya Pradesh','Ujjain','QA synthetic village','456001',clock_timestamp(),clock_timestamp()+interval '1 day') RETURNING id""",
-                         (eid,manifest,ids["verifier"],digest(role+" site evidence"),form["operating_site"]["site_name"]))
+                         (eid,manifest,ids["verifier"],digest(label+" site evidence"),form["operating_site"]["site_name"]))
             actor(ids["ops"])
             result=value("SELECT marketplace.activate_city_commercial_business_role(%s,%s,true)",(eid,uuid4()))
             admin()
@@ -145,7 +151,7 @@ def city_commercial_fixture(db, *, include_distributor=False, seller_kind="SELLE
                 ids["producer_site"]=UUID(result["producer_site_id"])
                 ids["producer_producer_site"]=ids["producer_site"]
             if role=="FRANCHISE":
-                ids["franchise_partner"]=UUID(result["partner_profile_id"])
+                ids[prefix+"_partner"]=UUID(result["partner_profile_id"])
         ids.update(counter_user=ids["franchise_user"],counter_member=ids["franchise_member"],
                    counter_site=ids["franchise_site"],counter_partner=ids["franchise_partner"],
                    buyer_profile=ids["buyer_customer_profile"],other_profile=ids["other_customer_profile"],
