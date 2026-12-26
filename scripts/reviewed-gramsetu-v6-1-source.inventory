@@ -199,7 +199,7 @@
     },
     "gramsetu/marketplace/city-commercial-aftercare.js": {
       "mode": "100644",
-      "sha256": "c1a3e71edafa726f13e4255f5fcf9e702da1869ab0692c688fbf4731db4e7ba0"
+      "sha256": "70e601f3c747bfe3172a0c49216eebd5d03f8526cdc05ca7d3b576a3dfb39043"
     },
     "gramsetu/marketplace/city-commercial-app.js": {
       "mode": "100644",
@@ -447,7 +447,7 @@
     },
     "gramsetu/marketplace/db/checks/p0_checkout_replay_order.txt": {
       "mode": "100644",
-      "sha256": "f544a03b741481e5ae88a6f7bd226f9f9ed749badc73a216307af7794de5566f"
+      "sha256": "04f10e1c1146958a219cb651045e13e2c01b644ffd93061e9e3c7d8945f20d9c"
     },
     "gramsetu/marketplace/db/checks/p0_checkout_schema.sql": {
       "mode": "100644",
@@ -1280,6 +1280,10 @@
     "gramsetu/marketplace/db/proposed/0208_city_verified_pickup_rating_targets.sql": {
       "mode": "100644",
       "sha256": "6757fb7dd35a846928d7c21031801e56f7ed7dee90595946b00861a7b2ad9950"
+    },
+    "gramsetu/marketplace/db/proposed/0209_city_approved_return_centre_read.sql": {
+      "mode": "100644",
+      "sha256": "0bd75235d11ff11dc168d1d83cfd2f3f042005e73f16a7246ab5925f8c6b6a35"
     },
     "gramsetu/marketplace/demand-signals-fixture.js": {
       "mode": "100644",
