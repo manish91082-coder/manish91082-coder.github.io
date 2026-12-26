@@ -14,12 +14,13 @@ from psycopg.types.json import Jsonb
 
 
 @contextmanager
-def city_commercial_fixture(db, *, include_distributor=False):
+def city_commercial_fixture(db, *, include_distributor=False, seller_kind="SELLER"):
     """Yield flat scoped UUIDs; caller's operations are also rolled back on exit.
 
     Call from trusted native QA runner with no pre-existing active commercial
     policies. Optional distributor exercises the independently scoped role; existing
-    fixture consumers keep exactly the original actors by default. The caller may change SET LOCAL ROLE during the context.
+    fixture consumers keep exactly the original actors by default. Set seller_kind
+    to SHG or FPO to exercise a group shop through the same reviewed intake.
     """
     def value(sql, params=()):
         return db.execute(sql, params).fetchone()[0]
@@ -45,7 +46,7 @@ def city_commercial_fixture(db, *, include_distributor=False):
         return sha256(("SYNTHETIC QA ONLY "+run+" "+name).encode()).hexdigest()
 
     def payload(role):
-        kind = {"PRODUCER":"SHG", "SELLER":"SELLER",
+        kind = {"PRODUCER":"SHG", "SELLER":seller_kind,
                 "FRANCHISE":"FRANCHISE_OPERATOR","DISTRIBUTOR":"LOCAL_PARTNER"}[role]
         return {
             "application_type":"PARTNER" if role=="DISTRIBUTOR" else role, "schema_version":"gramsetu-registration/1.2",
