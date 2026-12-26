@@ -40,17 +40,22 @@ export function mountPilotPickupAvailability(panel) {
   const label = available => available ? "परीक्षण में पात्र" : "इस पिन कोड में अभी ऑर्डर नहीं ले रहे";
   let version = 0;
 
+  function setWaiting(waiting) {
+    if (waiting) submit.setAttribute("aria-disabled","true");
+    else submit.removeAttribute("aria-disabled");
+  }
+
   pincode.addEventListener("input", () => {
     version++;
     stockInterest?.clear();
-    submit.disabled = false;
+    setWaiting(false);
     pincode.removeAttribute("aria-invalid");
     results.hidden = true;
     status.textContent = "";
   });
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (submit.disabled) return;
+    if (submit.getAttribute("aria-disabled") === "true") return;
     const pin = normalizePickupPincode(pincode.value);
     if (!pin) {
       pincode.setAttribute("aria-invalid","true");
@@ -61,7 +66,7 @@ export function mountPilotPickupAvailability(panel) {
     const request = ++version;
     stockInterest?.clear();
     results.hidden = true;
-    submit.disabled = true;
+    setWaiting(true);
     status.textContent = "क्षेत्र की जाँच हो रही है।";
     try {
       const response = await callFixtureRpc(flag,"__franchise_pickup_fixture__","check_pilot_pickup_availability",{p_pincode:pin});
@@ -78,7 +83,7 @@ export function mountPilotPickupAvailability(panel) {
     } catch {
       if (panel.isConnected && version === request) status.textContent = "अभी उपलब्धता की पुष्टि नहीं हो पाई। फिर कोशिश करें।";
     } finally {
-      if (panel.isConnected && version === request) submit.disabled = false;
+      if (panel.isConnected && version === request) setWaiting(false);
     }
   });
 }

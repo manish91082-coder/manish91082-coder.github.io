@@ -2140,11 +2140,19 @@ test.describe("pilot pickup while catalogue loads", () => {
 test("guest pickup area checks accept Hindi and mixed PIN digits without an account", async ({page,baseURL}) => {
   test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL),"Synthetic pickup is loopback-only");
   const reads = [];
-  await page.route("**/__franchise_pickup_fixture__/*",route=>{
+  let reportOpen = false;
+  let requestArrived, releaseRequest;
+  const delayedStarted = new Promise(resolve=>{requestArrived=resolve;});
+  const delayedRelease = new Promise(resolve=>{releaseRequest=resolve;});
+  await page.route("**/__franchise_pickup_fixture__/*",async route=>{
     expect(new URL(route.request().url()).pathname.split("/").at(-1)).toBe("check_pilot_pickup_availability");
     const {p_pincode:pin} = route.request().postDataJSON();
     reads.push(pin);
-    return route.fulfill({json:{pincode:pin,orders_open:false,city_pickup:pin==="456001",village_supplies:pin==="456002"}});
+    if (pin === "456003") {
+      requestArrived();
+      await delayedRelease;
+    }
+    return route.fulfill({json:{pincode:pin,orders_open:reportOpen,city_pickup:pin==="456001",village_supplies:pin==="456002"}});
   });
   await page.goto("./?gs_pilot_pickup=fixture#/browse/village-origin");
   await page.getByRole("link",{name:"पिकअप क्षेत्र की जाँच"}).press("Enter");
@@ -2171,6 +2179,38 @@ test("guest pickup area checks accept Hindi and mixed PIN digits without an acco
   await expect(results.locator("[data-city]")).toContainText("अभी ऑर्डर नहीं");
   await expect(results.locator("[data-village]")).toHaveText("परीक्षण में पात्र");
   expect(reads).toEqual(["456001","456002"]);
+
+  await pin.fill("456003");
+  await check.press("Enter");
+  await delayedStarted;
+  const lateReply = page.waitForResponse(response =>
+    response.url().endsWith("/check_pilot_pickup_availability") &&
+    response.request().postDataJSON().p_pincode === "456003"
+  );
+  try {
+    await expect(check).toBeFocused();
+    await expect(check).toHaveAttribute("aria-disabled","true");
+    await page.keyboard.press("Enter");
+    await expect(check).toBeFocused();
+
+    reportOpen = true;
+    await pin.fill("456001");
+    await check.press("Enter");
+    await expect(status).toContainText("अभी उपलब्धता की पुष्टि नहीं हो पाई");
+    await expect(results).toBeHidden();
+    await expect(check).toBeEnabled();
+    await expect(check).toBeFocused();
+  } finally {
+    reportOpen = false;
+    releaseRequest();
+  }
+  await (await lateReply).finished();
+  await expect(results).toBeHidden();
+  await expect(status).toContainText("अभी उपलब्धता की पुष्टि नहीं हो पाई");
+  await page.keyboard.press("Enter");
+  await expect(results.locator("[data-city]")).toHaveText("परीक्षण में पात्र");
+  await expect(check).toBeFocused();
+  expect(reads).toEqual(["456001","456002","456003","456001","456001"]);
 });
 
 test("AI assistance, help, policy and verification pages render", async ({ page }) => {
