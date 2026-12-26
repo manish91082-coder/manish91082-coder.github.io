@@ -10,15 +10,18 @@ async function boot(page,options={}){
  await page.goto("/gramsetu/marketplace/");
  await page.evaluate(async ({offers,TERMS,U,OTHER,S1,S2,L1,L2,MER1,MER2,SITE,options})=>{
   const mod=await import("/gramsetu/marketplace/city-commercial-bag.js"),target=document.createElement("main");target.id="bag-qa";document.body.append(target);
-  const state=window.qa={user:U,calls:[],mod,target,options,receipt:null,submitted:null};
+  const state=window.qa={user:U,calls:[],mod,target,options,receipt:null,submitted:null,quoteVersion:1,quoteUnavailable:false};
   const config={enabled:options.enabled!==false,mode:"test",getSession:async()=>({user:{id:state.user}}),loadApprovedOfferTerms:async()=>options.badTerms?"wrong":TERMS,
    callRpc:async(name,args={})=>{
     state.calls.push({name,args:JSON.parse(JSON.stringify(args))});
     if(name==="list_my_city_commercial_pickup_slots")return [{slot_id:args.p_scope===S1?L1:L2,opens_at:"2026-12-24T12:00:00Z",closes_at:"2026-12-24T13:00:00Z"}];
     if(name==="read_my_city_commercial_pickup_quote"){
-     const o=offers.find(x=>x.id===args.p_scope),seller=o.id===S1?MER1:MER2;return {offer_scope_id:o.id,pickup_slot_id:args.p_slot,quantity:args.p_quantity,mode:"test",sale_model:o.sale_model,
+     if(state.quoteUnavailable)throw Error("offer unavailable");
+     const o=offers.find(x=>x.id===args.p_scope),seller=o.id===S1?MER1:MER2;
+     const price=o.unit_price_minor+(o.id===S1&&state.quoteVersion===2?500:0);
+     return {offer_scope_id:o.id,pickup_slot_id:args.p_slot,quantity:args.p_quantity,mode:"test",sale_model:o.sale_model,
       seller_id:seller,seller_of_record_id:seller,stock_owner_id:seller,invoice_issuer_id:seller,refund_owner_id:seller,sku_id:o.id,pickup_location_id:SITE,
-      terms_sha256:options.sha,revision:1,currency:"INR",unit_price_minor:o.unit_price_minor,subtotal_minor:o.unit_price_minor*args.p_quantity,tax_minor:0,pickup_fee_minor:o.pickup_fee_minor,total_minor:o.unit_price_minor*args.p_quantity+o.pickup_fee_minor,
+      terms_sha256:options.sha,revision:state.quoteVersion,currency:"INR",unit_price_minor:price,subtotal_minor:price*args.p_quantity,tax_minor:0,pickup_fee_minor:o.pickup_fee_minor,total_minor:price*args.p_quantity+o.pickup_fee_minor,
       product_name:o.product_name,seller_name:o.public_name,pickup_site_name:"QA counter",opens_at:"2026-12-24T12:00:00Z",closes_at:"2026-12-24T13:00:00Z"};
     }
     if(name==="submit_my_city_commercial_pickup_batch"){
@@ -70,6 +73,44 @@ test("separate exact quote/terms, explicit confirmation, no charge, receipt and 
  const verified=await page.evaluate(async()=>{qa.options.packed=true;const raw=await qa.mod.readCityCommercialBagPickupProof(qa.receipt.orders[0].order_id);return raw?Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw))),x=>x.toString(16).padStart(2,"0")).join(""):null;});
  expect(payload.p_entries.some(x=>x.proof_sha256===verified)).toBe(true);
 });
+test("stale reviewed price keeps the bag and needs a fresh review and confirmation",async({page})=>{
+ const p=await boot(page);
+ const pack=p.getByRole("spinbutton",{name:"पैक की संख्या QA woven"});
+ const confirm=p.getByRole("button",{name:"सभी ऑर्डर एक साथ पुष्टि करें"});
+ const check=p.locator('[data-commercial-batch-reviewed] input[type=checkbox]');
+ const reviewed=p.locator("[data-commercial-batch-reviewed]");
+ const slot=p.getByRole("combobox",{name:"केंद्र का समय QA woven"});
+ await pack.fill("2");
+ await pack.press("Tab");
+ await review(p);
+ await expect(reviewed).toContainText(/₹80(?:[.,]00)?/);
+ await check.check();
+ await page.evaluate(()=>{qa.quoteVersion=2;});
+ await confirm.click();
+ await expect(p.getByRole("status")).toHaveText(/पुराने दाम या समय की पुष्टि नहीं हुई/);
+ await expect(confirmedReceipt(p)).toHaveCount(0);
+ await expect(pack).toHaveValue("2");
+ await expect(slot).toHaveValue(L1);
+ expect(await page.evaluate(()=>qa.calls.filter(x=>x.name.startsWith("submit_")))).toHaveLength(0);
+
+ await page.evaluate(()=>{qa.quoteUnavailable=true;});
+ await p.getByRole("button",{name:"सभी दाम और शर्तें जाँचें"}).click();
+ await expect(p.getByRole("status")).toHaveText(/काम की स्थिति अभी स्पष्ट नहीं/);
+ await expect(pack).toHaveValue("2");
+ await page.evaluate(()=>{qa.quoteUnavailable=false;});
+ await p.getByRole("button",{name:"सभी दाम और शर्तें जाँचें"}).click();
+ await expect(reviewed).toContainText(/₹90(?:[.,]00)?/);
+ await expect(check).not.toBeChecked();
+ await confirm.click();
+ expect(await page.evaluate(()=>qa.calls.filter(x=>x.name.startsWith("submit_")))).toHaveLength(0);
+ await check.check();
+ await confirm.click();
+ await expect(confirmedReceipt(p)).toBeVisible();
+ const writes=await page.evaluate(()=>qa.calls.filter(x=>x.name.startsWith("submit_")));
+ expect(writes).toHaveLength(1);
+ expect(writes[0].args.p_entries[0]).toMatchObject({offer_scope_id:S1,pickup_slot_id:L1,quantity:2,reviewed_quote:{total_minor:6500,revision:2}});
+});
+function confirmedReceipt(panel){return panel.locator("[data-commercial-batch-receipt]");}
 test("unknown outcome requires explicit read then byte-identical retry, no new request",async({page})=>{
  const p=await boot(page,{unknownFirst:true});await review(p);await p.locator('[data-commercial-batch-reviewed] input[type=checkbox]').check();
  await p.getByRole("button",{name:"सभी ऑर्डर एक साथ पुष्टि करें"}).click();await expect(p.getByRole("button",{name:"सर्वर से खरीदारी जाँचें"})).toBeVisible();

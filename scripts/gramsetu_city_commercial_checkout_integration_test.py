@@ -91,6 +91,37 @@ def exercise_city_commercial_checkout(db):
         secret=secrets.token_hex(32);proof=sha256(secret.encode()).hexdigest();request=uuid4()
         submit='SELECT marketplace.submit_my_city_commercial_pickup(%s,%s,%s,1,%s,%s,%s)'
         tamper=dict(quote,total_minor=1);deny(submit,(request,scope,slot,Jsonb(tamper),proof,True),'55000')
+        checkout_state="""SELECT (SELECT count(*) FROM marketplace.orders),
+            (SELECT count(*) FROM marketplace.stock_reservations),
+            (SELECT count(*) FROM marketplace.payments),
+            (SELECT count(*) FROM marketplace.commercial_payment_intents),
+            (SELECT count(*) FROM marketplace.inventory_movements),
+            (SELECT count(*) FROM marketplace.outbox_events),
+            (SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s),
+            (SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s),
+            (SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s)"""
+        trusted()
+        state_args=(lot,source_lot,slot)
+        ready_state=db.execute(checkout_state,state_args).fetchone()
+        assert ready_state[-3:]==(1,1,1)
+        for reason,change in (
+            ('lot quarantined',"UPDATE marketplace.inventory_lots SET lot_status='QUARANTINE' WHERE id=%s"),
+            ('lot evidence revoked',"UPDATE marketplace.city_commercial_lot_evidence SET revoked_at=clock_timestamp() WHERE lot_id=%s"),
+        ):
+            with db.transaction(force_rollback=True):
+                assert db.execute(change,(lot,)).rowcount==1
+                assert val('SELECT marketplace.city_commercial_offer_scope_is_current(%s,true)',(scope,)) is False
+                db.execute('SET LOCAL ROLE anonymous')
+                assert val("SELECT marketplace.list_city_commercial_pickup_offers('456001',12)")==[]
+                actor(buyer)
+                deny('SELECT marketplace.read_my_city_commercial_pickup_quote(%s,%s,1)',(scope,slot),'55000')
+                deny(submit,(request,scope,slot,Jsonb(quote),proof,True),'55000')
+                trusted()
+                assert db.execute(checkout_state,state_args).fetchone()==ready_state
+            assert db.execute(checkout_state,state_args).fetchone()==ready_state
+            print(f'PASS {reason}: listing, fresh quote and cached checkout denied; no order, hold, payment or slot change')
+        actor(buyer)
+        assert val('SELECT marketplace.read_my_city_commercial_pickup_quote(%s,%s,1)',(scope,slot))==quote
         order=val(submit,(request,scope,slot,Jsonb(quote),proof,True));assert val(submit,(request,scope,slot,Jsonb(quote),proof,True))==order
         deny(submit,(request,scope,slot,Jsonb(quote),digest('changed proof'),True),'22023')
         actor(other);deny('SELECT marketplace.read_my_city_commercial_pickup_quote(%s,%s,1)',(scope,slot),'55000') # last unit held

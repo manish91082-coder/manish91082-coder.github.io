@@ -5,6 +5,64 @@ const root=path.join(__dirname,'..'),origin='https://gs-server-rpc.invalid',wron
 const A='11111111-1111-4111-8111-111111111111',B='22222222-2222-4222-8222-222222222222',marker='TEST_ONLY_HTTPONLY';
 const build={enabled:true,mode:'test',sourceSha:'a'.repeat(40),origin,authMode:'same_origin',authUrl:origin+'/api/gramsetu/auth',rpcMode:'same_origin_server',enrollment:'managed',paymentEnabled:false};
 const mime=f=>/\.m?js$/.test(f)?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.svg')?'image/svg+xml':'text/html; charset=utf-8';
+async function checkoutScriptBoundary(browser,viewport){
+ const approvedScript='https://checkout.razorpay.com/v1/checkout.js';
+ const syntheticPrivate='LOCAL_CHECKOUT_PRIVATE_MARKER';
+ const checkout={mode:'test',currency:'INR',amountMinor:3000,providerOrderId:'order_LOCALFIXTURE',keyId:'rzp_test_LOCALFIXTURE'};
+ const page=await browser.newPage({viewport,serviceWorkers:'block'}),outbound=[];
+ const context=page.context();
+ await context.addCookies([{name:marker,value:syntheticPrivate,url:origin,httpOnly:true,secure:true,sameSite:'Strict'}]);
+ const testBuild={enabled:true,mode:'test',sourceSha:build.sourceSha,origin,authMode:'same_origin',
+  authUrl:origin+'/api/gramsetu/auth',anonymousAuthUrl:'https://qa-auth.neon.tech/qa/auth',
+  dataApiUrl:'https://qa-data.neon.tech/qa/rest/v1',enrollment:'managed',paymentEnabled:true};
+ let config=testBuild;
+ await page.route('**/*',async route=>{
+  const request=route.request(),url=new URL(request.url());
+  if(url.origin!==origin){
+   outbound.push(request.url());
+   assert.equal(request.url(),approvedScript);
+   assert.equal(request.method(),'GET');
+   const headers=await request.allHeaders();
+   for(const name of ['referer','cookie','authorization','x-gramsetu-expected-actor'])assert.equal(headers[name],undefined);
+   assert.equal(request.postData(),null);
+   return route.fulfill({contentType:'text/javascript',body:
+    'window.Razorpay=class{constructor(options){window.checkoutOptions=options;}open(){window.checkoutOptions.modal.ondismiss();}}'});
+  }
+  if(url.pathname==='/gramsetu/marketplace/')return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Checkout boundary fixture</title>'});
+  if(url.pathname.endsWith('/city-commercial-build.js'))return route.fulfill({contentType:'text/javascript',body:'export const CITY_COMMERCIAL_BUILD = '+JSON.stringify(config)+';'});
+  assert.equal(url.pathname,'/gramsetu/marketplace/city-commercial-transport.js');
+  return route.fulfill({contentType:'text/javascript',body:fs.readFileSync(path.join(root,'city-commercial-transport.js'))});
+ });
+ const openPage=()=>page.goto(base+'?fixture='+syntheticPrivate);
+ const call=options=>page.evaluate(async value=>(await import('./city-commercial-transport.js')).commercialConfig().openPaymentCheckout(value),options);
+ try{
+  config={...build,paymentEnabled:true};
+  await openPage();
+  assert.equal(await page.evaluate(async()=> (await import('./city-commercial-transport.js')).commercialConfig()),null);
+  assert.deepEqual(outbound,[]);
+  config=testBuild;
+  await openPage();
+  for(const wrong of [{mode:'live'},{currency:'USD'},{keyId:'rzp_live_LOCALFIXTURE'},{providerOrderId:'https://another.invalid/order'},{amountMinor:99},{amountMinor:3000.5}]){
+   await assert.rejects(call({...checkout,...wrong}),/COMMERCIAL_PAYMENT_DISABLED/);
+  }
+  assert.deepEqual(outbound,[]);
+  assert.equal(await call({...checkout,checkoutUrl:'https://another.invalid/',email:syntheticPrivate,contact:syntheticPrivate,authToken:syntheticPrivate}),null);
+  assert.deepEqual(outbound,[approvedScript]);
+  const passed=await page.evaluate(()=>{
+   const options=window.checkoutOptions;
+   return {keys:Object.keys(options).sort(),key:options.key,order_id:options.order_id,amount:options.amount,currency:options.currency,name:options.name,
+    stored:JSON.stringify([localStorage,sessionStorage])};
+  });
+  assert.deepEqual(passed.keys,['amount','currency','handler','key','modal','name','order_id']);
+  assert.equal(passed.key,checkout.keyId);
+  assert.equal(passed.order_id,checkout.providerOrderId);
+  assert.equal(passed.amount,checkout.amountMinor);
+  assert.equal(passed.currency,'INR');
+  assert.equal(passed.name,'GramSetu');
+  assert(![syntheticPrivate,checkout.providerOrderId,checkout.keyId].some(value=>passed.stored.includes(value)));
+  console.log('PASS reviewed checkout script fixed URL, no outbound referrer or auth, minimal SDK fields, fail closed before loading; width',viewport.width);
+ }finally{await page.close();}
+}
 (async()=>{const browser=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});try{
 for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  const page=await browser.newPage({viewport,serviceWorkers:'block'}),api=[],outbound=[],errs=[];let config=build,badSession='',badRpc='',race=false;
@@ -110,6 +168,7 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  for(const bad of [{mode:'live'},{rpcMode:'unknown'},{paymentEnabled:true},{batchBagEnabled:true},{enrollment:'email_verified'},{authUrl:wrong+'/api/gramsetu/auth'}]){config={...build,...bad};await page.goto(base);await page.getByRole('alert').getByText(/सत्यापित hostname/).waitFor();}
  assert.equal(api.length,beforeBad);assert.deepEqual(outbound,[]);assert.deepEqual(errs,[]);
  await page.close();console.log('PASS server checkout cookie-only routes, malformed request/response denial, actor changes, feature/origin isolation; width',viewport.width);
+ await checkoutScriptBoundary(browser,viewport);
 }
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});
 

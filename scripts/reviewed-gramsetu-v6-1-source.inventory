@@ -39,7 +39,7 @@
     },
     ".github/workflows/gramsetu-rich-shell-integration-qa.yml": {
       "mode": "100644",
-      "sha256": "bd48e405236fc0713335b7ff4f8dec030586d0e82701dd533a98d27cc6137a19"
+      "sha256": "854a4bcf6198a9ab005cecce51fb6cd685c674ae6baa5a35ffb9be7bc7fa9347"
     },
     "gramsetu/marketplace/BACKEND-PARALLEL-IMPLEMENTATION-PLAN-v1.0.md": {
       "mode": "100644",
@@ -215,7 +215,7 @@
     },
     "gramsetu/marketplace/city-commercial-bag.js": {
       "mode": "100644",
-      "sha256": "544387f34f91b29a6d49780f0657536dee242750b85840a34f85650e66cf4e62"
+      "sha256": "3c12c79924a20b9ada541430dbafff7be9948edb6c130917685e7c26cfc1a67e"
     },
     "gramsetu/marketplace/city-commercial-build.js": {
       "mode": "100644",
@@ -223,7 +223,7 @@
     },
     "gramsetu/marketplace/city-commercial-buyer.js": {
       "mode": "100644",
-      "sha256": "975659ee209c215b860d27641338563c545f25f7883bc1e3e3f7786f196dbeb2"
+      "sha256": "6c3fd5703c0921d7190936fe2227c9f26dd7cb4697d44dcdff369b5f315761b6"
     },
     "gramsetu/marketplace/city-commercial-catalogue-import.js": {
       "mode": "100644",
@@ -263,7 +263,7 @@
     },
     "gramsetu/marketplace/city-commercial-enrollment-review.js": {
       "mode": "100644",
-      "sha256": "40dad911a3af13c851c518b3d1e62700a6de161c7be28d0686dcd4c40019c972"
+      "sha256": "2c1360bbb6b6d74adccd5ab50646689e7d907d429fbb7b4fa477956c27eccc8e"
     },
     "gramsetu/marketplace/city-commercial-enrollment.js": {
       "mode": "100644",
@@ -355,7 +355,7 @@
     },
     "gramsetu/marketplace/city-commercial-transport.js": {
       "mode": "100644",
-      "sha256": "6d1ab9aa15e8aba46cbb6e604eeef418b570adc28091ca66b14e31b283409994"
+      "sha256": "dfc286e3869f86cc6dc15a3e8e5503ae58d7ba806d5f1afca15e4528b77d9126"
     },
     "gramsetu/marketplace/city-commercial.css": {
       "mode": "100644",
@@ -1307,7 +1307,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-bag.spec.cjs": {
       "mode": "100644",
-      "sha256": "2f76ccc1736667b993ff2eca34d73e7656251a274d8efe70ff3d6c50f0b2e906"
+      "sha256": "e42e03b43c5b4af3b08873e2ef077d986d878548e60edd98669dc07d8b955a64"
     },
     "gramsetu/marketplace/e2e/city-commercial-buyer-offline-restore.cjs": {
       "mode": "100644",
@@ -1319,7 +1319,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-buyer-restore.cjs": {
       "mode": "100644",
-      "sha256": "283d2d3432fa2f31c022885c9b985297574e20dc885c39d0ab4a4a24e9df06cd"
+      "sha256": "a2e3009eff63b0030fbf68d01f7028a111cb518324068f99c7b05d3c9100be2d"
     },
     "gramsetu/marketplace/e2e/city-commercial-cancel-buyer-restore.cjs": {
       "mode": "100644",
@@ -1371,7 +1371,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-enrollment-review.spec.cjs": {
       "mode": "100644",
-      "sha256": "80a6305288b207f97b52a2237ec0fd3e34ec05333ad755398e470a55febc2b85"
+      "sha256": "6bb6f1e4d0732d9ed73343a9b49ebf5004cbf8d24f0a9abfcfbcdc07391e8129"
     },
     "gramsetu/marketplace/e2e/city-commercial-enrollment.spec.cjs": {
       "mode": "100644",
@@ -1431,7 +1431,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-server-transport-restore.cjs": {
       "mode": "100644",
-      "sha256": "f2363e12d4e9e766c71cf0ce158a6115b643232a46b0b3de17de85c21052c1de"
+      "sha256": "16832c9ce2cdd0fee682e9979ff507ea2def1887f5303046fc349c14bcdc70db"
     },
     "gramsetu/marketplace/e2e/city-commercial-settlement-restore.cjs": {
       "mode": "100644",
@@ -1607,7 +1607,7 @@
     },
     "gramsetu/marketplace/e2e/playwright.config.cjs": {
       "mode": "100644",
-      "sha256": "b905e4ca3e29f1c3b6a357ce319497609139dc90101885e1711424d0e982af3a"
+      "sha256": "987537707731138587b49518b89c68ffffb11e7f362809062f1cf4c0515eadb8"
     },
     "gramsetu/marketplace/e2e/playwright.webkit.config.cjs": {
       "mode": "100644",
@@ -1755,7 +1755,7 @@
     },
     "gramsetu/marketplace/e2e/rich-city-original-finance-refund-nav-restore.cjs": {
       "mode": "100644",
-      "sha256": "03eb041ae154a36b3dfe6fa24b18d56ea87aab4f30bbff01c88fba210cc5914e"
+      "sha256": "833a7999c1f8880a67fcedb613efdf5e4be1f900991cd6589e788b933a46ffb1"
     },
     "gramsetu/marketplace/e2e/rich-city-partner-application-v18-restore.cjs": {
       "mode": "100644",
@@ -1803,7 +1803,7 @@
     },
     "gramsetu/marketplace/e2e/rich-city-shell-two-tab-restore.cjs": {
       "mode": "100644",
-      "sha256": "3259e363b8f7b49ac3d2ce7ab4b25f12c64470c90b7a10d4b55e319821f2b260"
+      "sha256": "3d3ac7b6ad9c8c8b06b55b29c08cdbe2227f904d21fcf01170b6ff557868f11c"
     },
     "gramsetu/marketplace/e2e/rich-city-staff-next-work-restore.cjs": {
       "mode": "100644",
@@ -1863,7 +1863,7 @@
     },
     "gramsetu/marketplace/e2e/rich-pickup-payment-recovery.test.cjs": {
       "mode": "100644",
-      "sha256": "08135c84dbba3ad71a24a6fb035f0267700fcd5639f0f455cb8f3837517e81f6"
+      "sha256": "3b71455510a7eb5026831b734d44645f6e1cdae7483c3a94be9996ca0e822eca"
     },
     "gramsetu/marketplace/e2e/rich-pickup-recovery-busy.test.cjs": {
       "mode": "100644",

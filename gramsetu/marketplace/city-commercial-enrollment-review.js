@@ -17,6 +17,7 @@ export async function mountCityCommercialEnrollmentReview(path,target){
  const listLimit=a.typedOperational===true?30:50;
  const list=()=>a.callRpc("list_my_city_commercial_enrollment_review_work",{p_limit:listLimit});
  const deliveryProjection=r=>r?.role==="DELIVERY"&&["admission_recorded","admission_current","transport_ready","can_approve_delivery"].every(k=>typeof r[k]==="boolean")&&r.can_activate===false&&r.home_delivery_active===false&&r.activation_recorded===r.admission_recorded&&r.capability_current===r.admission_current&&(!r.admission_current||r.admission_recorded&&r.transport_ready)&&(!r.can_approve_delivery||r.is_operations===true&&r.is_reviewer!==true&&r.admission_recorded===false&&r.attested===true&&r.pending_bound===true&&r.identity_ready===true&&r.site_ready===true&&r.transport_ready===true);
+ const activationReady=r=>r?.can_activate===true&&r.identity_ready===true&&r.site_ready===true;
  const valid=rows=>Array.isArray(rows)&&rows.length<=listLimit&&rows.every(r=>ID.test(r?.assignment_id||"")&&ID.test(r.enrollment_id||"")&&Object.hasOwn(names,r.role));
  async function load(){
   const v=++epoch;body.replaceChildren();status.textContent="आवंटित स्थिति जाँच रहे हैं…";
@@ -26,16 +27,20 @@ export async function mountCityCommercialEnrollmentReview(path,target){
    for(const r of rows.filter(r=>(r.role==="DELIVERY"?a.deliveryReview:!a.onlyDelivery)&&(reviewerRoute?r.is_reviewer===true:r.is_operations===true))){
     const card=n("article","");card.className="gs-card";card.append(n("h3",names[r.role]+" · "+r.organisation_display_name),n("p",String(r.district||"")+" · "+String(r.pincode||"")),n("p","आवेदन: "+r.application_status),n("p",r.role==="DELIVERY"?(a.deliveryApprove&&deliveryProjection(r)?r.admission_current?"डिलीवरी की स्वतंत्र भूमिका वर्तमान में जाँची गई। होम सेवा बंद।":r.admission_recorded?"पहले दर्ज डिलीवरी भूमिका अब वर्तमान नहीं। नई अधिकृत समीक्षा जरूरी।":r.can_approve_delivery?"स्वतंत्र पहचान, स्थल और परिवहन की जाँच उपलब्ध। अलग मंज़ूरी बाकी।":r.pending_bound?"परिवहन या अन्य स्वतंत्र जाँच की पुष्टि बाकी।":r.attested?"स्वतंत्र पुष्टि दर्ज, अलग संचालन मंज़ूरी बाकी।":"अलग निजी समीक्षा का प्रमाण आवंटित।":r.pending_bound?"प्रारंभिक संस्था लंबित; डिलीवरी की स्वतंत्र अंतिम मंज़ूरी इस स्क्रीन पर अभी बंद है।":r.attested?"स्वतंत्र पुष्टि दर्ज, अलग संचालन मंज़ूरी बाकी।":"अलग निजी समीक्षा का प्रमाण आवंटित।"):r.capability_current?"वर्तमान क्षमता सत्यापित — बिक्री नहीं।":r.activation_recorded?"पहले की क्षमता अभी चालू नहीं।":r.pending_bound?"प्रारंभिक संस्था लंबित; स्थल/पहचान की अलग जाँच।":r.attested?"स्वतंत्र पुष्टि दर्ज, अलग संचालन मंज़ूरी बाकी।":"अलग निजी समीक्षा का प्रमाण आवंटित।"));
     if(r.pending_bound&&!r.activation_recorded)card.append(n("p","पहचान: "+(r.identity_ready?"जाँची":"लंबित")+" · स्थल: "+(r.site_ready?"जाँचा":"लंबित")));
+    if(!reviewerRoute&&r.role!=="DELIVERY"&&r.pending_bound&&!r.activation_recorded&&r.identity_ready===true&&r.site_ready===false){
+     card.append(n("p","आवेदन की जगह की पुष्टि बाकी है। अधिकृत समीक्षक से जगह और पिनकोड मिलवाएँ, फिर ‘स्थिति फिर जाँचें’ दबाएँ।"));
+    }
     body.append(card);
     const actions=[["ATTEST","can_attest","मैंने अलग अधिकृत निजी समीक्षा के वास्तविक प्रमाण को जाँचा है।","स्वतंत्र पुष्टि दर्ज करें","attested"],["BIND_PENDING","can_bind","स्वतंत्र पुष्टि जाँचकर प्रारंभिक संस्था बनाने की मंज़ूरी।","लंबित संस्था दर्ज करें","pending_bound"],["ACTIVATE","can_activate","चालू पहचान और स्थल प्रमाण जाँचे; केवल वास्तविक भूमिका क्षमता की मंज़ूरी।","भूमिका क्षमता सत्यापित करें","capability_current"]];
     if(r.role==="DELIVERY"&&a.deliveryApprove&&deliveryProjection(r))actions.push(["APPROVE_DELIVERY","can_approve_delivery","चालू स्वतंत्र पहचान, स्थल और परिवहन समीक्षा की पुष्टि है। यह वास्तविक मार्ग, होम डिलीवरी, बिक्री या भुगतान की मंज़ूरी नहीं।","डिलीवरी भूमिका की अलग पुष्टि", "admission_recorded"]);
     for(const [action,flag,confirmation,label,readback] of actions){
      if(r[flag]!==true||reviewerRoute!==(action==="ATTEST")||r.role==="DELIVERY"&&action==="ACTIVATE")continue;
+     if(action==="ACTIVATE"&&!activationReady(r))continue;
      const form=n("form",""),l=n("label",confirmation),check=document.createElement("input");check.type="checkbox";check.required=true;l.prepend(check);const b=n("button",label);b.type="submit";form.append(l,b);card.append(form);
      form.onsubmit=async ev=>{ev.preventDefault();if(!check.checked||busy||!live(v))return;if(!navigator.onLine){status.textContent="ऑफ़लाइन: काम जमा नहीं हुआ।";return;}
       busy=true;b.disabled=true;const key=r.assignment_id+":"+action;
       try{if(await identity()!==user||!live(v))return;const prior=await list();if(!valid(prior)||await identity()!==user||!live(v))return;const current=prior.find(x=>x.assignment_id===r.assignment_id&&x.enrollment_id===r.enrollment_id&&x.role===r.role&&(reviewerRoute?x.is_reviewer===true:x.is_operations===true));
-       if(action==="APPROVE_DELIVERY"&&!deliveryProjection(current))throw Error("scope");if(current?.[readback]===true){pending.delete(key);await load();return;}if(current?.[flag]!==true)throw Error("scope");
+       if(action==="APPROVE_DELIVERY"&&!deliveryProjection(current))throw Error("scope");if(current?.[readback]===true){pending.delete(key);await load();return;}if(action==="ACTIVATE"&&current&&!activationReady(current)){await load();return;}if(current?.[flag]!==true)throw Error("scope");
        const request=pending.get(key)||crypto.randomUUID();pending.set(key,request);
        const dedicated=action==="APPROVE_DELIVERY",result=await a.callRpc(dedicated?"approve_my_city_commercial_delivery_assignment":"act_my_city_commercial_enrollment_review",{p_assignment:r.assignment_id,p_request_id:request,p_confirmed:true,...(dedicated?{}:{p_action:action})});
        if(!live(v)||await identity()!==user||!live(v))return;

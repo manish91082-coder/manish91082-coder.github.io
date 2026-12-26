@@ -46,6 +46,10 @@ function validQuote(q,e){
  &&["unit_price_minor","subtotal_minor","tax_minor","pickup_fee_minor","total_minor"].every(k=>amount(q[k]))
  &&q.total_minor>=100&&q.subtotal_minor===q.quantity*q.unit_price_minor&&q.total_minor===q.subtotal_minor+q.tax_minor+q.pickup_fee_minor;
 }
+function sameQuote(a,b){
+ return a&&Object.keys(a).length===Object.keys(b).length&&
+  Object.entries(b).every(([key,value])=>Object.hasOwn(a,key)&&a[key]===value);
+}
 function receiptValid(r,d){
  if(!r||!ID.test(r.batch_id||"")||r.batch_request_id!==d.id||r.order_count!==d.items.length||r.currency!=="INR"||r.mode!==config?.mode||r.payment_model!=="SEPARATE_CANONICAL_ORDER_PAYMENTS"||r.total_minor!==d.total||r.total_pickup_fee_minor!==d.fee||!Array.isArray(r.orders)||r.orders.length!==d.items.length)return false;
  if(new Set(r.orders.map(x=>x?.order_id)).size!==d.items.length)return false;
@@ -95,6 +99,22 @@ export function mountCityCommercialBag(path,target){
  }
  async function submit(id,g,c){
   const d=pending;if(!d||d.submitted&&!d.checkedAbsent||offline()||epoch!==g||config!==c)return;
+  if(!d.submitted){
+   // Reconfirm the reviewed terms before the first write. Uncertain writes retain their original retry contract.
+   try{
+    for(const {quote} of d.items){
+     const current=await rpc("read_my_city_commercial_pickup_quote",{p_scope:quote.offer_scope_id,p_slot:quote.pickup_slot_id,p_quantity:quote.quantity});
+     if(!await stable(id,g,c)||pending!==d)return;
+     if(!sameQuote(current,quote))throw Error("QUOTE_CHANGED");
+    }
+   }catch{
+    if(await stable(id,g,c)&&pending===d){
+     pending=null;
+     notice("पुराने दाम या समय की पुष्टि नहीं हुई। सामान और मात्रा थैले में हैं। नए दाम और शर्तें फिर जाँचें।");
+    }
+    return;
+   }
+  }
   d.submitted=true;d.checkedAbsent=false;
   const payload=d.items.map(i=>({request_id:i.request,offer_scope_id:i.quote.offer_scope_id,pickup_slot_id:i.quote.pickup_slot_id,quantity:i.quote.quantity,reviewed_quote:i.quote,proof_sha256:i.proof.hash}));
   try{
@@ -135,7 +155,7 @@ export function mountCityCommercialBag(path,target){
   }
   for(const e of entries.values()){
    const card=el("article",null,{class:"gs-card","data-commercial-bag-entry":e.offer.id});
-   card.append(el("h3",e.offer.product_name),el("p",e.offer.public_name+" · प्रति पैक "+money(e.offer.unit_price_minor)));
+   card.append(el("h3",e.offer.product_name),el("p",e.offer.public_name+" · जोड़ते समय प्रति पैक "+money(e.offer.unit_price_minor)));
    const q=el("input",null,{type:"number",min:"1",max:String(e.offer.max_quantity),value:String(e.quantity),inputmode:"numeric","aria-label":"पैक की संख्या "+e.offer.product_name});
    q.addEventListener("change",()=>{const n=Number(q.value);if(busy||!Number.isInteger(n)||n<1||n>e.offer.max_quantity){q.value=String(e.quantity);return;}e.quantity=n;pending=null;notify();});
    const s=el("select",null,{"aria-label":"केंद्र का समय "+e.offer.product_name});s.append(el("option","समय चुनें",{value:""}));

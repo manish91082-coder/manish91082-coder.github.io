@@ -1,0 +1,39 @@
+# City protected TEST runner और बाकी प्रमाण
+
+Candidate **576c2e66084f9beeff7a79f32e85168787af1a9e** स्थानीय समीक्षा के लिए है। Draft PR #48 का HEAD **b0c666776ae1c6bd5ae48ca1f807bf5108b6a093** है। Vercel का पिछला deployment check build rate limit दिखाता है। इस समीक्षा में कोई hosted case pass घोषित नहीं है।
+
+## कौन-सा runner कहाँ लागू है
+
+- पुराने City runner में source **3dd6c3e74beb1d75baafa6bc36fa8c0524abae5d**, generated Vercel origin और एक isolated Neon child hard-pinned हैं। Receipt mode में checkout write बंद है। Fresh-checkout mode में app-shell और signed-in role के साथ JavaScript RPCs चलते हैं। दर्ज synthetic tender वास्तविक provider TEST capture का प्रमाण नहीं देता।
+- मौजूदा commercial host adapter और reviewed binding की स्थानीय जाँच ने private config, exact origin/deployment, asset checksums, TEST approval, mock callback और expiry की रक्षा जाँची। Protected artifact और approved payment artifact अलग हैं। इस समीक्षा में कोई TEST approval issue नहीं हुआ।
+- Vercel और GitHub canonical workflow बने रहेंगे। मंज़ूर zero-cost fallback पर स्थानीय synthetic QA, source snapshots और versioned evidence रखे जा सकते हैं। Provider की सीमा लौटने पर उसी reviewed version को canonical workflow में verify करें। [Owner clarification](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8094123909)
+
+## E01–E15 hosted rehearsal
+
+| Case | पुराने runner की सीमा | Current exact candidate पर दर्ज करना है |
+| --- | --- | --- |
+| E01 | संरक्षित shell में guest catalogue और exact SKU का मिलान | सामान्य catalogue, चार बड़े रास्ते, shortcuts, आसान मोड और unavailable PIN। Host login के बिना public entry की जाँच केवल अलग release approval के बाद। |
+| E02 | Issued identities से login, reload और sign-out | Buyer consent/card read-back, cross-tab account switch, revoked session और offline draft। |
+| E03 | Assigned seller/verifier/Ops के मौजूदा records | वास्तविक form और documents से managed applications, separate review, duplicate/rejected/suspended cases। |
+| E04 | पहले से reviewed variant और accepted-inbound lineage पढ़ता है | Source, rights, inspected lot और counter custody का current DB/receipt मिलान, role और write audit सहित। |
+| E05 | One fixture, exact same-request replay | अलग parallel last-unit और slot runs, failed replacement पर पुरानी booking और stock सुरक्षित। |
+| E06 | Synthetic tender और direct test RPC flow | UI catalogue → bag → terms → seller approve → actual provider TEST → verified callback और ledger। |
+| E07 | Delivered receipt reload, seller/counter readback, unrelated buyer deny | Assigned counter handover और independent TEST read-back, Buyer A के fresh login और Buyer B के deny के साथ। |
+| E08 | Home/COD/centre-cash absent | अलग scoped rehearsal, shift discrepancy और reconciliation सहित। |
+| E09 | Cancellation/return/refund absent | Separate eligible synthetic order, quarantine और original-method TEST reversal का accounting। |
+| E10 | Support intake/read-back absent | Buyer complaint copy, assigned Support और route-appropriate status/receipt। |
+| E11 | कुछ City routes और छह roles | All 47 original tabs plus अतिरिक्त roles का scoped route/action proof। |
+| E12 | Recommendation, offer और finance promotion नहीं चलाता | Current authorized scope में offer validity, opt controls और finance evidence। |
+| E13 | Historical exact origin/actor, narrow RPC allowlist | Current same-origin browser, revoked session, wrong-role DB deny और independent auth/rate evidence। |
+| E14 | Historical receipt reload | Sales stop के दौरान receipt/support/refund read, backup/restore और candidate-only rollback। |
+| E15 | Historical City-only build | उसी app में अलग integrated Gaon Saathi suite, City scope से अलग evidence। |
+
+Hosted runner शुरू करने से पहले approved generated hostname, deployment ID, full SHA, reviewed asset/package digests, managed-isolated account bindings और private TEST merchant review मिलाएँ। पहले existing receipt read-only खोलें। Fresh order केवल पहले से मंज़ूर exact fixture पर चलाएँ। हर PASS को उसी source/deployment और evidence layer से जोड़ें। Field device notes अलग card में हैं। [Same-build acceptance](SAME-BUILD-ACCEPTANCE.md) · [Field test card](CITY-FIELD-TEST-CARD.md)
+
+## Commercial PROTECTED_TEST packet की read-only पहचान
+
+स्थानीय helper [check_gramsetu_protected_preview.mjs](../../scripts/check_gramsetu_protected_preview.mjs) को मंज़ूर candidate record, independently observed Vercel deployment metadata, reviewed manifest bytes और authorized runner का read-only asset reader दें। Provider से READY state, Preview environment, generated deployment origin, Git SHA और deployment ID independently मिलाएँ। Manifest digest मंज़ूर review record से आए। Unsupported provider fields पर guess करने के बजाय evidence लंबित रखें।
+
+Asset reader को उसी verified origin और marketplace asset path पर सीमित रखें। Redirect reject करें, status/size पढ़ें, access mechanism सिर्फ approved exact origin को भेजें, और probe logs में headers या response body न लिखें। Helper हर manifest asset का hash मिलाता है और build में managed enrollment, same-origin auth और payment disabled जाँचता है। आज की स्थानीय binder जाँच में 37 assets मिले। यह PROTECTED_TEST static packet की पहचान है। Rich City routes, Vercel protection, real role login और genuine provider TEST capture अपने अलग प्रमाण माँगते हैं। Historical protected runner के pins यथावत हैं।
+
+साथ का [offline test](../../scripts/test_gramsetu_protected_preview.mjs) गलत SHA, deployment, alias, manifest, asset bytes और unsafe build state पर fail-closed व्यवहार जाँचता है। कोई production flag या deployment action इस helper में नहीं है।

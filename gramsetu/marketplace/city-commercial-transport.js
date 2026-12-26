@@ -193,7 +193,7 @@ let checkoutPromise;
 async function openPaymentCheckout(o){
  if(!cityCommercialBuildEnabled()||config.paymentEnabled!==true||config.authMode!=='same_origin'||o.mode!==config.mode||o.currency!=='INR'||!Number.isSafeInteger(o.amountMinor)||o.amountMinor<100||!/^order_[A-Za-z0-9]+$/.test(o.providerOrderId)||!new RegExp('^rzp_'+config.mode+'_[A-Za-z0-9]+$').test(o.keyId))throw Error('COMMERCIAL_PAYMENT_DISABLED');
  // Load only the provider's fixed checkout script after the buyer chooses payment.
- if(!checkoutPromise)checkoutPromise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=()=>typeof window.Razorpay==='function'?resolve():reject(Error('PAYMENT_LOAD'));s.onerror=()=>reject(Error('PAYMENT_LOAD'));document.head.append(s);});
+ if(!checkoutPromise)checkoutPromise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.referrerPolicy='no-referrer';s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=()=>typeof window.Razorpay==='function'?resolve():reject(Error('PAYMENT_LOAD'));s.onerror=()=>reject(Error('PAYMENT_LOAD'));document.head.append(s);});
  await checkoutPromise;
  return new Promise((resolve,reject)=>{try{new window.Razorpay({key:o.keyId,order_id:o.providerOrderId,amount:o.amountMinor,currency:'INR',name:'GramSetu',handler:r=>resolve({providerPaymentId:r.razorpay_payment_id,providerOrderId:r.razorpay_order_id,signature:r.razorpay_signature}),modal:{ondismiss:()=>resolve(null)}}).open();}catch{reject(Error('PAYMENT_OPEN'));}});
 }
