@@ -8,7 +8,7 @@ def install_home_return_policy(db,contract,verifier,ops,rule='NONE'):
     return db.execute("""INSERT INTO marketplace.city_commercial_home_return_policies(contract_id,home_terms_sha256,general_days,wrong_damaged_days,collection_fee_minor,delivery_fee_refund_rule,approval_sha256,verified_by,approved_by,valid_until)
        SELECT id,home_terms_sha256,3,7,0,%s,%s,%s,%s,clock_timestamp()+interval '1 day' FROM marketplace.city_commercial_home_contracts WHERE id=%s RETURNING id""",(rule,sha256(b'QA RETURN POLICY').hexdigest(),verifier,ops,contract)).fetchone()[0]
 
-def exercise_city_commercial_home_return_refund(db,f,already_settled=False):
+def exercise_city_commercial_home_return_refund(db,f,already_settled=False,*,cost_case=None):
     def run(s,*a):return db.execute(s,a)
     def one(s,*a):return run(s,*a).fetchone()[0]
     def trusted():run('RESET ROLE')
@@ -39,7 +39,7 @@ def exercise_city_commercial_home_return_refund(db,f,already_settled=False):
     calc='SELECT marketplace.city_commercial_settlement_calculation(%s,0,0)'
     packet_mode=one("SELECT to_regprocedure('marketplace.apply_my_city_commercial_home_return_packet(uuid,boolean)') IS NOT NULL")
     from gramsetu_city_commercial_home_return_browser_test import ENABLED,run_phase
-    browser_enabled=ENABLED and packet_mode and not already_settled and ct['rule']=='NONE'
+    browser_enabled=cost_case is None and ENABLED and packet_mode and not already_settled and ct['rule']=='NONE'
     ret=None
     last_browser_snapshot=None
     def snapshot():
@@ -141,16 +141,17 @@ def exercise_city_commercial_home_return_refund(db,f,already_settled=False):
         actor(buyer);row=next(x for x in one("SELECT marketplace.list_my_city_commercial_home_return_work('BUYER',20)")['rows'] if x['orderId']==str(order))
         assert row['action']=='REQUEST_RETURN' and row['packet'] is None
         actor(other);assert not any(x['orderId']==str(order) for x in one("SELECT marketplace.list_my_city_commercial_home_return_work('BUYER',20)")['rows']);trusted()
-    ret=uuid4();actor(other);deny(req,order,ret,1,'WRONG_ITEM')
-    actor(buyer);deny(req,order,ret,2,'WRONG_ITEM')
+    reason,condition=cost_case[:2] if cost_case else ('WRONG_ITEM','WRONG_ITEM')
+    ret=uuid4();actor(other);deny(req,order,ret,1,reason)
+    actor(buyer);deny(req,order,ret,2,reason)
     if browser_enabled:browser('DENY',other);browser('BUYER',buyer)
-    actor(buyer);assert one(req,order,ret,1,'WRONG_ITEM')==ret;assert one(req,order,ret,1,'WRONG_ITEM')==ret;replay_unchanged(buyer);deny(req,order,ret,1,'DAMAGED')
+    actor(buyer);assert one(req,order,ret,1,reason)==ret;assert one(req,order,ret,1,reason)==ret;replay_unchanged(buyer);deny(req,order,ret,1,'CHANGE_OF_MIND' if reason!='CHANGE_OF_MIND' else 'DAMAGED')
 
     actor(other);assert one('SELECT marketplace.read_my_city_commercial_home_return(%s)',order) is None;deny(app,order,ret,uuid4(),1,digest('review'))
     actor(fin);deny(quote,ret,'FINANCE');trusted();deny(calc,order)
     actor(seller);r=uuid4();h=digest('review');deny(app,order,ret,r,2,h);assert packet_apply('SELLER_REVIEW',seller,r,h,qty=1)==ret;assert packet_apply('SELLER_REVIEW',seller,r,h,qty=1)==ret
-    actor(seller);deny(recv,order,ret,uuid4(),1,'WRONG_ITEM',digest('received'))
-    actor(center);r=uuid4();h=digest('received');deny(recv,order,ret,r,2,'WRONG_ITEM',h);assert packet_apply('CENTER_RECEIPT',center,r,h,qty=1,condition='WRONG_ITEM')==ret;assert packet_apply('CENTER_RECEIPT',center,r,h,qty=1,condition='WRONG_ITEM')==ret
+    actor(seller);deny(recv,order,ret,uuid4(),1,condition,digest('received'))
+    actor(center);r=uuid4();h=digest('received');deny(recv,order,ret,r,2,condition,h);assert packet_apply('CENTER_RECEIPT',center,r,h,qty=1,condition=condition)==ret;assert packet_apply('CENTER_RECEIPT',center,r,h,qty=1,condition=condition)==ret
     trusted();assert one('SELECT marketplace.city_commercial_home_return_received_current(%s)',ret) is True
     assert one("SELECT count(*) FROM marketplace.return_receipts WHERE return_id=%s",ret)==1
     assert one("SELECT count(*) FROM marketplace.partner_assignments WHERE order_id=%s AND assignment_type='COLLECTION' AND assignment_status='COMPLETED'",order)==1
@@ -159,6 +160,13 @@ def exercise_city_commercial_home_return_refund(db,f,already_settled=False):
     deny("UPDATE marketplace.inventory_lots SET quantity_available=1,lot_status='AVAILABLE' WHERE id=%s",lot)
     assert one("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s",ct['lot'])==stock
     assert one("SELECT count(*) FROM marketplace.refunds WHERE order_id=%s",order)==0
+    if cost_case:
+        from gramsetu_city_test_home_return_cost import exercise_city_test_home_return_cost
+        baseline=snapshot()
+        exercise_city_test_home_return_cost(db, ret, ct['seller'], buyer, f['verifier'], ops, h, *cost_case[2:])
+        assert snapshot()==baseline
+        assert one("SELECT count(*) FROM marketplace.city_commercial_checkout_orders WHERE order_id=%s",order)==0
+        return
     if browser_enabled:
         browser('READ',buyer);trusted()
         print('PASS actual native same delivered home order browser wrong-item request, foreign/packet denial, independent seller/center reviewed packets, exact quarantine and fresh buyer read; no new finance before existing native refund stage')

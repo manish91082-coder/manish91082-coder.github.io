@@ -3,6 +3,7 @@ from uuid import uuid4
 from hashlib import sha256
 from psycopg.types.json import Jsonb
 import psycopg
+import os
 
 def exercise_city_commercial_home_checkout(db,f):
     def run(s,*a):return db.execute(s,a)
@@ -62,6 +63,16 @@ def exercise_city_commercial_home_checkout(db,f):
         from gramsetu_city_test_home_return_options import exercise_city_test_home_return_options
         with db.transaction(force_rollback=True):
             exercise_city_test_home_return_options(db,o,buyer,other,verifier,ops)
+        if os.environ.get("GRAMSETU_TEST_HOME_RETURN_COST_ONLY")=="1":
+            cases=(
+                ("CHANGE_OF_MIND","INTACT","CHANGE_OF_MIND","GRAMSETU"),
+                ("WRONG_ITEM","WRONG_ITEM","SUPPLIER_CONFIRMED","SUPPLIER"),
+                ("DAMAGED","DAMAGED","UNRESOLVED","HOLD"),
+            )
+            for case in cases:
+                with db.transaction(force_rollback=True):
+                    exercise_city_commercial_home_return_refund(db,dict(paid,verifier=verifier),cost_case=case)
+            return
         from gramsetu_city_commercial_ops_health_test import exercise_city_commercial_ops_health
         exercise_city_commercial_ops_health(db,dict(paid,ops=ops),'HOME_DELIVERED')
         from gramsetu_city_commercial_customer_receipt_test import exercise_city_commercial_customer_receipt

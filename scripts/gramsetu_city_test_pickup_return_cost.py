@@ -64,7 +64,7 @@ def exercise_city_test_pickup_return_cost(db, order, pickup_approval, fixture):
             assert original_ledger[:3]==after_receipt[:3]
             denied(ops,ret)
             resolved=finding!="UNRESOLVED"
-            db.execute("""INSERT INTO marketplace.city_test_pickup_return_cost_reviews
+            db.execute("""INSERT INTO marketplace.city_test_return_cost_reviews
               (return_id,supplier_id,verifier_id,ops_id,finding,receipt_sha256,finding_sha256,cost_sha256,cost_minor,
                approved_at,expires_at)
               VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,clock_timestamp(),clock_timestamp()+interval '1 hour')""",
@@ -80,12 +80,12 @@ def exercise_city_test_pickup_return_cost(db, order, pickup_approval, fixture):
             if resolved:
                 try:
                     with db.transaction():
-                        db.execute("UPDATE marketplace.city_test_pickup_return_cost_reviews SET cost_minor=126 WHERE return_id=%s",(ret,))
+                        db.execute("UPDATE marketplace.city_test_return_cost_reviews SET cost_minor=126 WHERE return_id=%s",(ret,))
                 except psycopg.Error as error:
                     assert error.sqlstate=="55000",str(error)
                 else:
                     raise AssertionError("review evidence was overwritten")
-            db.execute("UPDATE marketplace.city_test_pickup_return_cost_reviews SET revoked_at=clock_timestamp() WHERE return_id=%s",(ret,))
+            db.execute("UPDATE marketplace.city_test_return_cost_reviews SET revoked_at=clock_timestamp() WHERE return_id=%s",(ret,))
             denied(ops,ret)
             assert ledger()==after_receipt
     print("PASS #101 exact received pickup: GramSetu mind change, confirmed supplier, disputed or mismatched hold; zero buyer deduction and no ledger writes")
