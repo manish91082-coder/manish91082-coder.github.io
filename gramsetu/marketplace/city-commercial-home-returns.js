@@ -29,6 +29,13 @@ export function validHomeReturnRow(r,role){
  return int(p.amountMinor)&&p.amountMinor>0&&p.quantity===null&&p.condition===null;
 }
 export function validHomeReturnQueue(q,role,actor){return q?.mode==='test'&&q.role===role&&same(q.actorId,actor)&&Array.isArray(q.rows)&&q.rows.length<=20&&q.rows.every(r=>validHomeReturnRow(r,role))&&new Set(q.rows.map(x=>x.orderId.toLowerCase())).size===q.rows.length;}
+export function validHomeReturnOptions(value) {
+ const fields=['eligible','centreAvailable','homeAvailable','buyerCollectionFeeMinor','bookingEnabled','testOnly'];
+ return value&&Object.keys(value).length===fields.length&&fields.every(key=>Object.hasOwn(value,key))&&
+  value.testOnly===true&&value.bookingEnabled===false&&value.buyerCollectionFeeMinor===0&&
+  ['eligible','centreAvailable','homeAvailable'].every(key=>typeof value[key]==='boolean')&&
+  (value.eligible||!value.centreAvailable&&!value.homeAvailable);
+}
 const N=(tag,value,attrs={})=>{const n=document.createElement(tag);if(value!=null)n.textContent=String(value);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;};
 function detail(el,items){const d=N('dl');for(const [k,v] of items)d.append(N('dt',k),N('dd',v));el.append(d);}
 function consent(form,label){const l=N('label'),c=N('input',null,{type:'checkbox',required:''});l.append(c,document.createTextNode(label));form.append(l);return c;}
@@ -53,6 +60,7 @@ export function mountCityCommercialHomeReturns(panel,role,tab,config){
   const form=N('form'),reason=N('select',null,{required:''}),reasonLabel=N('label','वापसी का कारण'),qty=N('input',null,{type:'number',min:'1',max:String(row.orderQuantity),value:'1',required:'',step:'1'}),qtyLabel=N('label','कितने पैक लौटाने हैं');
   for(const [k,v] of Object.entries(REASONS))if(k!=='CHANGE_OF_MIND'||Date.parse(row.changeMindDeadline)>=Date.now())reason.append(N('option',v,{value:k}));
   reasonLabel.append(reason);qtyLabel.append(qty);form.append(qtyLabel,reasonLabel,N('p','फिलहाल एक मंज़ूर केंद्र पर वापसी का रास्ता। अन्य मामलों के लिए मदद केंद्र से संपर्क करें।'));const c=consent(form,'मैं सही मात्रा और कारण के साथ वापसी अनुरोध दर्ज करना चाहता/चाहती हूँ।');
+  if(typeof config.readHomeReturnOptions==='function')mountOptions(form,row,actor,g,reason,qty);
   const button=N('button','वापसी अनुरोध भेजें',{type:'submit',class:'gs-action'});form.append(button);card.append(form);
   form.oninput=()=>{if(document.activeElement!==c)c.checked=false;};
   form.onsubmit=async e=>{e.preventDefault();if(busy||!active(g)||!c.checked)return;const n=Number(qty.value),why=reason.value;if(!Number.isInteger(n)||n<1||n>row.orderQuantity||!Object.hasOwn(REASONS,why)||Date.parse(why==='CHANGE_OF_MIND'?row.changeMindDeadline:row.returnDeadline)<Date.now())return;
@@ -70,6 +78,44 @@ export function mountCityCommercialHomeReturns(panel,role,tab,config){
   };
  }
  grid.append(card);}
+ function mountOptions(form,row,actor,g,reason,qty){
+  const check=N('button','वापसी के विकल्प जाँचें',{type:'button',class:'gs-action'});
+  const result=N('p','',{role:'status','aria-live':'polite'});
+  let revision=0,checking=false;
+  function selectionChanged(){
+   revision++;
+   result.textContent='कारण या मात्रा बदली है। विकल्प फिर जाँचें।';
+  }
+  reason.addEventListener('input',selectionChanged);
+  qty.addEventListener('input',selectionChanged);
+  check.onclick=async()=>{
+   if(checking||busy||!active(g))return;
+   const quantity=Number(qty.value),why=reason.value;
+   if(!Object.hasOwn(REASONS,why)||!Number.isInteger(quantity)||quantity<1||quantity>row.orderQuantity){
+    result.textContent='वापसी का कारण और सही मात्रा चुनें।';return;
+   }
+   const checkedRevision=revision;
+   const current=()=>!busy&&active(g)&&result.isConnected&&revision===checkedRevision;
+   checking=true;check.disabled=true;result.textContent='सर्वर पर वापसी के विकल्प जाँचे जा रहे हैं…';
+   try{
+    await verify(actor);
+    if(!current())return;
+    const options=await config.readHomeReturnOptions({p_order:row.orderId,p_reason:why,p_quantity:quantity});
+    await verify(actor);
+    if(!current())return;
+    if(!validHomeReturnOptions(options))throw Error('options');
+    if(!options.eligible){result.textContent='इस कारण या मात्रा के लिए वापसी की अलग जाँच चाहिए।';return;}
+    const centre=options.centreAvailable?'स्वीकृत केंद्र पर वापसी शुल्क ₹0 है।':'केंद्र की वापसी अभी उपलब्ध नहीं है।';
+    const home=options.homeAvailable?'टेस्ट में घर से वापसी उपलब्ध है। वापसी शुल्क ₹0 है। यहाँ बुकिंग नहीं होती।':'घर से वापसी अभी उपलब्ध नहीं है।';
+    result.textContent=centre+' '+home;
+   }catch{
+    if(!active(g)||!result.isConnected)return;
+    try{await verify(actor);}catch{fail();return;}
+    if(current())result.textContent='वापसी के विकल्प सत्यापित नहीं हुए। फिर जाँचें।';
+   }finally{checking=false;if(active(g)&&check.isConnected)check.disabled=false;}
+  };
+  form.append(check,result);
+ }
  async function mutate(form,c,actor,g,action){busy=true;refresh.disabled=true;const controls=[...form.elements];for(const n of controls)n.disabled=true;try{await verify(actor);if(!active(g))return;const result=await action();busy=false;refresh.disabled=false;await load(actor,result);}catch{if(active(g)){try{await verify(actor);c.checked=false;status.textContent='सर्वर पुष्टि नहीं मिली। नया रिकॉर्ड फिर जाँचें।';}catch{fail();}}}finally{for(const n of controls)n.disabled=false;busy=false;if(!disposed)refresh.disabled=false;}}
  refresh.onclick=()=>load();void load();return {dispose(){disposed=true;generation++;drafts.clear();panel.replaceChildren();}};
 }

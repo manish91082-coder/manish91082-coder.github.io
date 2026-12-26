@@ -303,11 +303,11 @@
     },
     "gramsetu/marketplace/city-commercial-home-returns.js": {
       "mode": "100644",
-      "sha256": "bf7dd726b8db881d0859a51f3726df97c230b5c812bf37cf2de0838fae1e25ef"
+      "sha256": "624ff568a11d3d628eab2c2b6930b067eb0c0c75d84e062cefcc1b7f3f782d39"
     },
     "gramsetu/marketplace/city-commercial-home-returns.test.mjs": {
       "mode": "100644",
-      "sha256": "9283af95040e8389ae73e1235d37f10e3f80d3248f52e9012224b6d583e7ea9d"
+      "sha256": "d1ddaea8148574fcf894690994a281551c32551134b151456d09acab98bea1a6"
     },
     "gramsetu/marketplace/city-commercial-home.js": {
       "mode": "100644",
@@ -1480,6 +1480,10 @@
     "gramsetu/marketplace/e2e/city-commercial-home-restore.cjs": {
       "mode": "100644",
       "sha256": "690f90be480b08e98e6c20a483338463dbedaf3d5cdcaea15e23bd0e095be915"
+    },
+    "gramsetu/marketplace/e2e/city-commercial-home-return-options-restore.cjs": {
+      "mode": "100644",
+      "sha256": "ed2e73882c5bece07a39615d2eb823cff4f98fbd8421c621ca6f945a84bd4ccc"
     },
     "gramsetu/marketplace/e2e/city-commercial-home-return-restore.cjs": {
       "mode": "100644",
