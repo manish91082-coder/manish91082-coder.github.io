@@ -249,12 +249,17 @@ def exercise_city_commercial_checkout(db):
         with db.transaction(force_rollback=True):
             exercise_city_commercial_pickup_reauth(db,dict(order=order,buyer=buyer,other=other,proof=secret))
         old_secret=secret;secret=exercise_city_commercial_buyer_workflow(db,dict(order=order,buyer=buyer,other=other,scope=scope,slot=slot,proof=secret))
+        actor(buyer)
+        assert val("SELECT marketplace.read_my_city_test_buy_again_offer(%s)",(order,))["status"]=="UNAVAILABLE"
+        trusted()
         exercise_city_commercial_pickup_paid_order(db,{'order_id':str(order),'seller_user_id':str(f['seller_user']),'counter_user_id':str(f['counter_user']),'seller_member_id':str(f['seller_member']),'counter_member_id':str(f['counter_member']),'other_user_id':str(other),'pickup_approval_id':str(site_approval),'pickup_raw_proof':secret,'old_pickup_raw_proof':old_secret})
         for member,direction in ((f['seller_member'],'PACK'),(f['counter_member'],'HANDOVER')):
             db.execute("INSERT INTO marketplace.city_commercial_pickup_staff_authorizations(pickup_approval_id,organisation_member_id,operation,approval_evidence_sha256,valid_until) VALUES(%s,%s,%s,%s,clock_timestamp()+interval '1 day')",(site_approval,member,direction,digest(direction)))
         browser_fixture.update(secret=secret,hash=sha256(secret.encode()).hexdigest())
         exercise_city_commercial_operations_browser(db,browser_fixture,'FULFIL')
         assert val("SELECT order_status FROM marketplace.orders WHERE id=%s",(order,))=='DELIVERED'
+        with db.transaction(force_rollback=True):
+            exercise_city_test_buy_again(db,f,order,scope,slot,source_lot,route_transfer,receiver,supply)
         assert val("SELECT count(*) FROM marketplace.assisted_pickup_handovers WHERE stock_reservation_id=(SELECT stock_reservation_id FROM marketplace.city_commercial_checkout_orders WHERE order_id=%s)",(order,))==1
         assert val('SELECT count(*) FROM marketplace.payments WHERE order_id=%s',(order,))==1
         with db.transaction(force_rollback=True):
@@ -488,3 +493,79 @@ def exercise_city_test_commercial_stock_interest(db, fixture, scope, lot, slot):
         assert stock_and_ledger()==baseline
         print("PASS #72 native browser journal: one grant and one withdrawal for the browser buyer, commerce unchanged")
     assert db.execute(journal_query,(scope,)).fetchall()==[]
+
+def exercise_city_test_buy_again(db, fixture, order, scope, slot, source_lot, transfer_route, receiver, supply):
+    """A historical receipt leads to a new reviewed offer, with no checkout writes."""
+    buyer, other, seller = (fixture[key] for key in ("buyer_user","other_user","seller_user"))
+    read = "SELECT marketplace.read_my_city_test_buy_again_offer(%s)"
+
+    def value(query, params=()):
+        return db.execute(query,params).fetchone()[0]
+
+    def scoped(user, query, params):
+        with db.transaction():
+            db.execute("SELECT set_config('request.jwt.claim.sub',%s,true)",(str(user) if user else "",))
+            db.execute("SET LOCAL ROLE "+("authenticated" if user else "anonymous"))
+            result=value(query,params)
+            db.execute("RESET ROLE")
+            return result
+
+    for outsider in (None,other,seller):
+        try:
+            scoped(outsider,read,(order,))
+        except psycopg.Error as error:
+            assert error.sqlstate=="42501"
+        else:
+            raise AssertionError("Foreign buyer unexpectedly read buy-again offer")
+
+    sold_out=scoped(buyer,read,(order,))
+    assert sold_out==dict(actor_id=str(buyer),mode="test",order_id=str(order),status="UNAVAILABLE",offer=None)
+    history=value("SELECT reviewed_quote FROM marketplace.city_commercial_checkout_orders WHERE order_id=%s",(order,))
+    assert history["unit_price_minor"]==2500
+
+    # Refill from a separately received and inspected synthetic unit.
+    transfer=uuid4()
+    digest=sha256(b"synthetic re-order custody evidence").hexdigest()
+    scoped(seller,"SELECT marketplace.dispatch_city_inventory_custody(%s,%s,%s,1,%s,true)",(transfer,transfer_route,source_lot,digest))
+    scoped(receiver,"SELECT marketplace.receive_city_inventory_custody(%s,1,true,%s,true)",(transfer,digest))
+    new_lot=value("SELECT destination_lot_id FROM marketplace.inventory_transfer_receipts WHERE transfer_id=%s",(transfer,))
+    db.execute("""INSERT INTO marketplace.city_commercial_lot_evidence
+     (lot_id,origin_supply_link_id,transfer_id,inspection_evidence_sha256,verified_by,approved_by,verified_at,approved_at)
+     VALUES(%s,%s,%s,%s,%s,%s,clock_timestamp(),clock_timestamp())""",
+     (new_lot,supply,transfer,digest,fixture["verifier"],fixture["ops"]))
+    assert scoped(buyer,read,(order,))["offer"]["id"]==str(scope)
+
+    # The listing and approved offer both carry the new price. The receipt never changes.
+    db.execute("""UPDATE marketplace.seller_listings SET unit_price=31 WHERE id=
+      (SELECT listing_id FROM marketplace.city_commercial_offer_scopes WHERE id=%s)""",(scope,))
+    new_scope=value("""INSERT INTO marketplace.city_commercial_offer_scopes
+     (listing_id,origin_supply_link_id,pickup_approval_id,route_id,merchant_scope_id,counter_member_id,mode,
+      revision,category_class,pincode,terms_sha256,approval_evidence_sha256,required_compliance_types,
+      required_accepted_types,unit_price_minor,tax_per_unit_minor,pickup_fee_minor,max_quantity,
+      verified_by,approved_by,verified_at,approved_at,valid_until,sales_enabled,fulfilment_enabled)
+     SELECT listing_id,origin_supply_link_id,pickup_approval_id,route_id,merchant_scope_id,counter_member_id,mode,
+      revision+1,category_class,pincode,%s,%s,required_compliance_types,required_accepted_types,
+      3100,tax_per_unit_minor,pickup_fee_minor,max_quantity,verified_by,approved_by,
+      clock_timestamp(),clock_timestamp(),valid_until,true,true
+     FROM marketplace.city_commercial_offer_scopes WHERE id=%s RETURNING id""",(digest,digest,scope))
+
+    def state():
+        return db.execute("""SELECT
+         (SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s),
+         (SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s),
+         (SELECT count(*) FROM marketplace.orders),(SELECT count(*) FROM marketplace.stock_reservations),
+         (SELECT count(*) FROM marketplace.inventory_movements),(SELECT count(*) FROM marketplace.payments)
+         """,(new_lot,slot)).fetchone()
+
+    baseline=state()
+    found=scoped(buyer,read,(order,))
+    assert found["status"]=="AVAILABLE" and found["actor_id"]==str(buyer) and found["order_id"]==str(order)
+    assert found["offer"]["id"]==str(new_scope) and found["offer"]["revision"]==2
+    assert found["offer"]["unit_price_minor"]==3100 and found["offer"]["location_name"]==history["pickup_site_name"]
+    assert not {"pickup_slot_id","terms_sha256","p_raw_proof","old_price","order_id"}&found["offer"].keys()
+    assert value("SELECT reviewed_quote FROM marketplace.city_commercial_checkout_orders WHERE order_id=%s",(order,))==history
+    assert state()==baseline
+    db.execute("UPDATE marketplace.city_commercial_offer_scopes SET sales_enabled=false WHERE id=%s",(new_scope,))
+    assert scoped(buyer,read,(order,))==sold_out
+    assert state()==baseline
+    print("PASS #72 delivered owner buy-again review: actual restock, current price and revision only, foreign denial and zero commerce writes")

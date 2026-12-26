@@ -451,7 +451,7 @@
     },
     "gramsetu/marketplace/db/checks/p0_checkout_replay_order.txt": {
       "mode": "100644",
-      "sha256": "3486921e3c1e8e36ef437fcf4ee645901022e61ff5464ba49713027e016a2d0e"
+      "sha256": "f13577016905d3342ebc446c219ba6c074b17e8c95802e5977238047c63f0227"
     },
     "gramsetu/marketplace/db/checks/p0_checkout_schema.sql": {
       "mode": "100644",
@@ -1332,6 +1332,10 @@
     "gramsetu/marketplace/db/proposed/0220_city_test_commercial_stock_interest_options.sql": {
       "mode": "100644",
       "sha256": "248c34290542b68d8d783d7dcf399af43af343aed6d593ce0c3e62247cf47680"
+    },
+    "gramsetu/marketplace/db/proposed/0221_city_test_buy_again_offer.sql": {
+      "mode": "100644",
+      "sha256": "2d6cd92e416ab16316fadb0e8b4792e25f427c868e5e95eab136f22ff2d0a3bc"
     },
     "gramsetu/marketplace/demand-signals-fixture.js": {
       "mode": "100644",
