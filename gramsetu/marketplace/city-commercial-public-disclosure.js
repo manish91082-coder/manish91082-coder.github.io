@@ -60,21 +60,29 @@ export function hasReviewedFoodLabelRoute(config,category){
  return config?.mode==="test"&&typeof config.readFoodLabel==="function"&&
   (category==="VILLAGE_FOOD"||category==="MP_FOOD_SPECIALTY");
 }
+function reviewedFoodNotice(present,mayContact){
+ const validText=text=>text===null||typeof text==="string"&&text.trim().length>0&&text.length<=500&&!/[\u0000-\u001f\u007f]/.test(text);
+ return validText(present)&&validText(mayContact)&&(present||mayContact)?{present,mayContact}:null;
+}
+export function hasQuoteFoodLabel(quote){
+ return Object.hasOwn(quote,"food_label_present_hi")||Object.hasOwn(quote,"food_label_may_contact_hi");
+}
+export function reviewedFoodLabelFromQuote(quote){
+ return reviewedFoodNotice(quote.food_label_present_hi,quote.food_label_may_contact_hi);
+}
 export async function readReviewedFoodLabel(read,scope,revision){
  if(typeof read!=="function"||!ID.test(scope)||!Number.isSafeInteger(revision)||revision<1)return null;
  try{
   const value=await read(scope,revision);
-  const validText=text=>text===null||typeof text==="string"&&text.trim().length>0&&text.length<=500&&!/[\u0000-\u001f\u007f]/.test(text);
-  if(value?.status!=="REVIEWED_NOTICE"||Object.keys(value).length!==3||
-    !validText(value.present_hi)||!validText(value.may_contact_hi)||!(value.present_hi||value.may_contact_hi))return null;
-  return {present:value.present_hi,mayContact:value.may_contact_hi};
+  if(value?.status!=="REVIEWED_NOTICE"||Object.keys(value).length!==3)return null;
+  return reviewedFoodNotice(value.present_hi,value.may_contact_hi);
  }catch{return null;}
 }
 export function sameReviewedFoodLabel(a,b){
  return !!a&&!!b&&a.present===b.present&&a.mayContact===b.mayContact;
 }
 export function appendCityFoodLabelNotice(target,category,label=null,readLabel=null){
- if(category!=="VILLAGE_FOOD"&&category!=="MP_FOOD_SPECIALTY")return;
+ if(!label&&category!=="VILLAGE_FOOD"&&category!=="MP_FOOD_SPECIALTY")return;
  const notice=n("div","");
  const text=n("p","");
  const update=value=>{

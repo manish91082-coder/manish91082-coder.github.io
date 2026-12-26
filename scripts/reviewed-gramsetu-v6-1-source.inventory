@@ -215,7 +215,7 @@
     },
     "gramsetu/marketplace/city-commercial-bag.js": {
       "mode": "100644",
-      "sha256": "ed7637f9562413bb619e68ce094d260f57b615ca50c88357275e27879ea2e6f1"
+      "sha256": "f176ebdc0a8d6c3812035d603d012980a1eeeab2739116f9c08a291f2010cbb0"
     },
     "gramsetu/marketplace/city-commercial-build.js": {
       "mode": "100644",
@@ -223,7 +223,7 @@
     },
     "gramsetu/marketplace/city-commercial-buyer.js": {
       "mode": "100644",
-      "sha256": "5739e750debb5b9c93cb4430b807b0dcf123c1d6b2ad468add862d78a7e50322"
+      "sha256": "a61183da1edd8db49084462c98e365d432c728dcc93eb377e438ce9c0113fa8e"
     },
     "gramsetu/marketplace/city-commercial-catalogue-import.js": {
       "mode": "100644",
@@ -339,7 +339,7 @@
     },
     "gramsetu/marketplace/city-commercial-public-disclosure.js": {
       "mode": "100644",
-      "sha256": "1dd68b248e73510562433ac7887748533af4d4d43f8db9ff6d08b341fcc411de"
+      "sha256": "fea1cdb9e4c814baf7ed7c83201d30c8df4436b32d09367fab32b956ff5cb17a"
     },
     "gramsetu/marketplace/city-commercial-refund-discovery.mjs": {
       "mode": "100644",
@@ -447,7 +447,7 @@
     },
     "gramsetu/marketplace/db/checks/p0_checkout_replay_order.txt": {
       "mode": "100644",
-      "sha256": "ce3b178a3fba5206e47fe63e3aae45339ac62d650e5ee8becda3a0a290e2f3fc"
+      "sha256": "fb805dc2ea69f029d89112d6256e5796b710ca4aab43babfba97888cb8c1b336"
     },
     "gramsetu/marketplace/db/checks/p0_checkout_schema.sql": {
       "mode": "100644",
@@ -1271,7 +1271,11 @@
     },
     "gramsetu/marketplace/db/proposed/0206_city_food_pack_label_read.sql": {
       "mode": "100644",
-      "sha256": "3333cb7575d65adac276f10967e2acc13aeba8f203150491835a7f8e90f7ff5a"
+      "sha256": "7bc9323ec7a7366babefdd65b7cb6c2e3fe1a9bda38131d59e678c9a7e257c18"
+    },
+    "gramsetu/marketplace/db/proposed/0207_city_food_quote_consent.sql": {
+      "mode": "100644",
+      "sha256": "077264182f04ecb7b6e48132e0046260c738ec02a7e842673a6a7dbe66decd56"
     },
     "gramsetu/marketplace/demand-signals-fixture.js": {
       "mode": "100644",
@@ -1315,7 +1319,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-bag.spec.cjs": {
       "mode": "100644",
-      "sha256": "7a1e1bfc2cb8a912efc97f1b3faea529486bf5eaff5a34ccb1451b2874b2d3ef"
+      "sha256": "dc36a6dfbfccbe969861fe9b41f2cf0b6da58281517570dda5249ff19355a01f"
     },
     "gramsetu/marketplace/e2e/city-commercial-buyer-offline-restore.cjs": {
       "mode": "100644",

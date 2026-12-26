@@ -22,6 +22,7 @@ async function boot(page,options={}){
      return {offer_scope_id:o.id,pickup_slot_id:args.p_slot,quantity:args.p_quantity,mode:"test",sale_model:o.sale_model,
       seller_id:seller,seller_of_record_id:seller,stock_owner_id:seller,invoice_issuer_id:seller,refund_owner_id:seller,sku_id:o.id,pickup_location_id:SITE,
       terms_sha256:options.sha,revision:state.quoteVersion,currency:"INR",unit_price_minor:price,subtotal_minor:price*args.p_quantity,tax_minor:0,pickup_fee_minor:o.pickup_fee_minor,total_minor:price*args.p_quantity+o.pickup_fee_minor,
+      ...(options.boundFood&&o.id===S1?{food_label_present_hi:state.label.present_hi,food_label_may_contact_hi:state.label.may_contact_hi}:{}),
       product_name:o.product_name,seller_name:o.public_name,pickup_site_name:"QA counter",opens_at:"2026-12-24T12:00:00Z",closes_at:"2026-12-24T13:00:00Z"};
     }
     if(name==="submit_my_city_commercial_pickup_batch"){
@@ -203,5 +204,25 @@ test("reviewed food notice changes invalidate the exact bag approval without a w
  await expect(p.locator("[data-commercial-bag-entry]")).toHaveCount(2);
  await p.getByRole("button",{name:"सभी दाम और शर्तें जाँचें"}).click();
  await expect(p.getByText(/जाँची एलर्जी जानकारी नहीं मिली/)).toBeVisible();
+ expect(await page.evaluate(()=>qa.calls.some(x=>x.name.startsWith("submit_")))).toBe(false);
+});
+
+
+test("food consent displays both canonical quote fields and rejects a changed quote",async({page})=>{
+ const p=await boot(page,{food:true,reviewedFood:true,boundFood:true});
+ await review(p);
+ const reviewed=p.locator("[data-commercial-batch-reviewed]");
+ const label=reviewed.locator("[data-city-food-label-status=reviewed]");
+ await expect(label).toContainText("मौजूद है: दूध");
+ await expect(label).toContainText("संपर्क में आ सकता है: मूंगफली");
+ expect(await page.evaluate(()=>qa.labelReads)).toEqual([]);
+ await reviewed.getByRole("checkbox").check();
+ await page.evaluate(()=>{qa.label.may_contact_hi="सोया";});
+ await reviewed.getByRole("button",{name:"सभी ऑर्डर एक साथ पुष्टि करें"}).click();
+ await expect(p.getByText(/एलर्जी की जानकारी बदली है या पुष्टि नहीं मिली/)).toBeVisible();
+ await expect(p.locator("[data-commercial-bag-entry]")).toHaveCount(2);
+ await p.getByRole("button",{name:"सभी दाम और शर्तें जाँचें"}).click();
+ await expect(label).toContainText("संपर्क में आ सकता है: सोया");
+ await expect(reviewed.getByRole("checkbox")).not.toBeChecked();
  expect(await page.evaluate(()=>qa.calls.some(x=>x.name.startsWith("submit_")))).toBe(false);
 });

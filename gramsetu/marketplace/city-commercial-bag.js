@@ -1,6 +1,6 @@
 // Commercial multi-item bag, enabled only by the trusted deployment adapter.
 // All private data/proofs live in current account's memory; no browser persistence.
-import {appendCityFoodLabelNotice,hasReviewedFoodLabelRoute,readReviewedFoodLabel,sameReviewedFoodLabel} from "./city-commercial-public-disclosure.js";
+import {appendCityFoodLabelNotice,hasQuoteFoodLabel,hasReviewedFoodLabelRoute,readReviewedFoodLabel,reviewedFoodLabelFromQuote,sameReviewedFoodLabel} from "./city-commercial-public-disclosure.js";
 const ID=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/,SHA=/^[0-9a-f]{64}$/;
 const MODELS=new Set(["INDEPENDENT_SELLER_ONLINE","FRANCHISE_RETAIL_OWNED"]);
 const allow=new Set(["list_my_city_commercial_pickup_slots","read_my_city_commercial_pickup_quote","submit_my_city_commercial_pickup_batch","read_my_city_commercial_pickup_batch","list_my_city_commercial_orders"]);
@@ -123,8 +123,9 @@ export function mountCityCommercialBag(path,target){
     for(const {quote,labelRequired,foodLabel} of d.items){
      const current=await rpc("read_my_city_commercial_pickup_quote",{p_scope:quote.offer_scope_id,p_slot:quote.pickup_slot_id,p_quantity:quote.quantity});
      if(!await stable(id,g,c)||!live()||pending!==d)return;
+     if(hasQuoteFoodLabel(quote)&&(!current||!sameReviewedFoodLabel(reviewedFoodLabelFromQuote(current),foodLabel)))throw Error("LABEL_CHANGED");
      if(!sameQuote(current,quote))throw Error("QUOTE_CHANGED");
-     if(labelRequired){
+     if(labelRequired&&!hasQuoteFoodLabel(quote)){
       const label=await readReviewedFoodLabel(c.readFoodLabel,quote.offer_scope_id,quote.revision);
       if(!await stable(id,g,c)||!live()||pending!==d)return;
       if(!sameReviewedFoodLabel(label,foodLabel))throw Error("LABEL_CHANGED");
@@ -167,8 +168,9 @@ export function mountCityCommercialBag(path,target){
    const verified=typeof terms==="string"&&terms.trim()&&terms.length<=256000&&await digest(terms)===q.terms_sha256;
    if(!await stable(id,g,c)||!live())return;
    if(!verified){notice(`${productName} की खरीद शर्तें सत्यापित नहीं हुईं। दाम और शर्तें फिर जाँचें।`);return;}
-   const category=entry.offer.category_class,labelRequired=hasReviewedFoodLabelRoute(c,category);
-   const foodLabel=labelRequired?await readReviewedFoodLabel(c.readFoodLabel,q.offer_scope_id,q.revision):null;
+   const category=entry.offer.category_class,boundLabel=hasQuoteFoodLabel(q);
+   const labelRequired=boundLabel||hasReviewedFoodLabelRoute(c,category);
+   const foodLabel=boundLabel?reviewedFoodLabelFromQuote(q):labelRequired?await readReviewedFoodLabel(c.readFoodLabel,q.offer_scope_id,q.revision):null;
    if(labelRequired&&(!await stable(id,g,c)||!live()))return;
    if(labelRequired&&!foodLabel){notice(`${productName} की जाँची एलर्जी जानकारी नहीं मिली। फिर जाँचें।`);return;}
    items.push({quote:q,terms,category,labelRequired,foodLabel,request:crypto.randomUUID(),proof:await proof()});total+=q.total_minor;fee+=q.pickup_fee_minor;
@@ -190,7 +192,7 @@ export function mountCityCommercialBag(path,target){
    wrapper.append(el("h3",d.items.length+" अलग ऑर्डर · कुल "+money(d.total)),el("p","कुल केंद्र शुल्क "+money(d.fee)+" शामिल है। कोई भुगतान अभी नहीं होगा।"));
    for(const {quote:q,terms,category,foodLabel} of d.items){const card=el("article",null,{class:"gs-card"});
     card.append(el("h4",q.product_name+" · "+q.seller_name),el("p",q.quantity+" पैक · सामान "+money(q.subtotal_minor)+" + कर "+money(q.tax_minor)+" + केंद्र "+money(q.pickup_fee_minor)+" = "+money(q.total_minor)),el("p","केंद्र: "+q.pickup_site_name+" · "+date(q.opens_at)+" से "+date(q.closes_at)),el("p",q.sale_model==="FRANCHISE_RETAIL_OWNED"?"फ़्रेंचाइज़ स्वयं विक्रेता व बिल देने वाली है।":"स्वतंत्र विक्रेता बिल देगा; केंद्र सामान सौंपेगा।"),el("h5","खरीद/वापसी की स्वीकृत शर्तें"),el("p",terms));appendCityFoodLabelNotice(card,category,foodLabel);wrapper.append(card);}
-   const check=el("input",null,{type:"checkbox"}),label=el("label","सभी अलग दाम, केंद्र के समय और शर्तें पढ़कर स्वीकार करता/करती हूँ।");label.prepend(check);
+   const check=el("input",null,{type:"checkbox"}),label=el("label",d.items.some(item=>item.labelRequired)?"मैंने पैक की एलर्जी चेतावनी, सभी अलग दाम, केंद्र के समय और शर्तें देखकर पुष्टि की।":"सभी अलग दाम, केंद्र के समय और शर्तें पढ़कर स्वीकार करता/करती हूँ।");label.prepend(check);
    wrapper.append(label,btn("सभी ऑर्डर एक साथ पुष्टि करें",()=>{if(!check.checked){notice("पहले सभी शर्तों की पुष्टि करें।");return;}void run(submit);}),btn("थैले में बदलाव करें",()=>{if(!busy){pending=null;void render();}}));body.append(wrapper);return;
   }
   body.append(el("p","थैले में जोड़े गए पैक। ऑर्डर की पुष्टि से पहले स्टॉक आरक्षित नहीं होता।"));

@@ -83,7 +83,7 @@ BEGIN
  JOIN marketplace.platform_roles approver ON approver.user_id=review.approved_by
   AND approver.platform_role='OPERATIONS_ADMIN' AND approver.revoked_at IS NULL AND approver.granted_at<=review.approved_at
  WHERE review.offer_scope_id=p_scope AND review.revoked_at IS NULL
-  AND review.approved_at<=statement_timestamp() AND review.valid_until>statement_timestamp()
+  AND review.approved_at<=clock_timestamp() AND review.valid_until>clock_timestamp()
  FOR SHARE OF review,sku,spec,verifier,approver;
  IF NOT FOUND THEN RETURN unknown; END IF;
  RETURN jsonb_build_object('status','REVIEWED_NOTICE','present_hi',label.present_hi,'may_contact_hi',label.may_contact_hi);

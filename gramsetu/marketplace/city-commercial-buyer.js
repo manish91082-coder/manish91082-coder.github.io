@@ -1,4 +1,4 @@
-import {appendCityFoodLabelNotice,hasReviewedFoodLabelRoute,readReviewedFoodLabel,sameReviewedFoodLabel,mountCityCommercialPublicOfferDisclosure} from './city-commercial-public-disclosure.js';
+import {appendCityFoodLabelNotice,hasQuoteFoodLabel,hasReviewedFoodLabelRoute,readReviewedFoodLabel,reviewedFoodLabelFromQuote,sameReviewedFoodLabel,mountCityCommercialPublicOfferDisclosure} from './city-commercial-public-disclosure.js';
 // Commercial City UI is explicitly injected by its approved build, never query/localStorage enabled.
 // Proof raw bytes are held only in the current buyer's memory; never logged, serialized or persisted.
 let configuration=null;
@@ -147,7 +147,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  const currentControls=()=>{if(!valid(x)||bag!==item||!qty.isConnected||!select.isConnected)return false;if(editRevision!==revision||Number(qty.value)!==n||select.value!==slot){notice('मात्रा या समय बदला है। कुल दाम और शर्तें फिर देखें।');return false;}return true;};
  const id=await session(x);if(!id||id!==user||!currentControls())return;if(!Number.isInteger(n)||n<1||n>item.max_quantity||!uuid.test(slot)){notice('सही पैक और समय चुनें।');return;}let q;try{q=await rpc('read_my_city_commercial_pickup_quote',{p_scope:item.id,p_slot:slot,p_quantity:n});}catch(err){if(currentControls())throw err;return;}if(!currentControls())return;if(q?.mode!==cfg.mode||q?.sale_model!==item.sale_model||!validQuote(q,item.id,slot,n))throw Error('QUOTE_INVALID');
  if(!validOfferLabel(q.pickup_site_name,300)){notice('लेने के केंद्र की पुष्टि नहीं हुई। कुल दाम और शर्तें फिर देखें।');return;}
- if(typeof cfg.loadApprovedOfferTerms!=='function'){notice('सत्यापित खरीद शर्तें अभी उपलब्ध नहीं हैं।');return;}let terms;try{terms=await cfg.loadApprovedOfferTerms({scopeId:item.id,revision:q.revision,sha256:q.terms_sha256});}catch(err){if(currentControls())throw err;return;}if(!currentControls())return;if(typeof terms!=='string'||!terms.trim()||terms.length>256000||await sha256Text(terms)!==q.terms_sha256){notice('खरीद शर्तों का सत्यापन नहीं हुआ। ऑर्डर बंद है।');return;}const labelRequired=hasReviewedFoodLabelRoute(cfg,item.category_class);const foodLabel=labelRequired?await readReviewedFoodLabel(cfg.readFoodLabel,item.id,q.revision):null;if(await session(x)!==id||!currentControls())return;const proof=await makeProof();if(!currentControls())return;const draft={request:crypto.randomUUID(),scope:item.id,slot,qty:n,quote:q,proof,labelRequired,foodLabel};pending=draft;
+ if(typeof cfg.loadApprovedOfferTerms!=='function'){notice('सत्यापित खरीद शर्तें अभी उपलब्ध नहीं हैं।');return;}let terms;try{terms=await cfg.loadApprovedOfferTerms({scopeId:item.id,revision:q.revision,sha256:q.terms_sha256});}catch(err){if(currentControls())throw err;return;}if(!currentControls())return;if(typeof terms!=='string'||!terms.trim()||terms.length>256000||await sha256Text(terms)!==q.terms_sha256){notice('खरीद शर्तों का सत्यापन नहीं हुआ। ऑर्डर बंद है।');return;}const boundLabel=hasQuoteFoodLabel(q),labelRequired=boundLabel||hasReviewedFoodLabelRoute(cfg,item.category_class);const foodLabel=boundLabel?reviewedFoodLabelFromQuote(q):labelRequired?await readReviewedFoodLabel(cfg.readFoodLabel,item.id,q.revision):null;if(await session(x)!==id||!currentControls())return;const proof=await makeProof();if(!currentControls())return;const draft={request:crypto.randomUUID(),scope:item.id,slot,qty:n,quote:q,proof,labelRequired,foodLabel};pending=draft;
  const breakdown=node('dl',null);
  for(const [label,value] of [['प्रति पैक दाम',money(q.unit_price_minor)],['पैकों की संख्या',String(q.quantity)],['सामान का दाम',money(q.subtotal_minor)],['कर',money(q.tax_minor)],['केंद्र शुल्क',money(q.pickup_fee_minor)],['कुल देने हैं',money(q.total_minor)]]){
   breakdown.append(node('dt',label),node('dd',value));
@@ -157,7 +157,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   `सामान का दाम ${money(q.subtotal_minor)}। कर ${money(q.tax_minor)}। केंद्र शुल्क ${money(q.pickup_fee_minor)}। कुल देने हैं ${money(q.total_minor)}`]);
  appendCityFoodLabelNotice(confirmed,item.category_class,foodLabel);
  if(labelRequired&&!foodLabel){pending=null;notice('पैक की जाँची एलर्जी जानकारी नहीं मिली। फिर जाँचें।');return;}
- const check=node('input',null,{type:'checkbox'});const lab=node('label','मैंने उत्पाद, पैक की संख्या, कुल दाम, केंद्र, लेने का समय और खरीद-वापसी की शर्तें देखकर पुष्टि की।');lab.prepend(check);const send=button('ऑर्डर भेजें',()=>guarded(async y=>{if(!check.checked){notice('पहले अपनी पुष्टि करें।');return;}if(pending!==draft||editRevision!==revision||Number(qty.value)!==n||select.value!==slot||bag!==item){if(!pending?.submitted){pending=null;confirmed.replaceChildren();notice('मात्रा या समय बदला है। कुल दाम और शर्तें फिर देखें।');}return;}qty.disabled=true;select.disabled=true;check.disabled=true;send.disabled=true;try{
+ const check=node('input',null,{type:'checkbox'});const lab=node('label',labelRequired?'मैंने पैक की एलर्जी चेतावनी, मात्रा, कुल दाम, केंद्र, समय और खरीद-वापसी की शर्तें देखकर पुष्टि की।':'मैंने उत्पाद, पैक की संख्या, कुल दाम, केंद्र, लेने का समय और खरीद-वापसी की शर्तें देखकर पुष्टि की।');lab.prepend(check);const send=button('ऑर्डर भेजें',()=>guarded(async y=>{if(!check.checked){notice('पहले अपनी पुष्टि करें।');return;}if(pending!==draft||editRevision!==revision||Number(qty.value)!==n||select.value!==slot||bag!==item){if(!pending?.submitted){pending=null;confirmed.replaceChildren();notice('मात्रा या समय बदला है। कुल दाम और शर्तें फिर देखें।');}return;}qty.disabled=true;select.disabled=true;check.disabled=true;send.disabled=true;try{
   const result=await submit(y,draft);
   if(result==='REVIEW_AGAIN'||result==='REVIEW_LABEL_AGAIN'){
    changed();
@@ -176,9 +176,10 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   }catch{}
   if(!valid(e)||await session(e)!==id||draft!==pending||offline())return;
   const reviewed=draft.quote;
+  if(hasQuoteFoodLabel(reviewed)&&(!current||!sameReviewedFoodLabel(reviewedFoodLabelFromQuote(current),draft.foodLabel)))return 'REVIEW_LABEL_AGAIN';
   if(!current||Object.keys(current).length!==Object.keys(reviewed).length||
    !Object.entries(reviewed).every(([key,value])=>Object.hasOwn(current,key)&&current[key]===value))return 'REVIEW_AGAIN';
-  if(draft.labelRequired){
+  if(draft.labelRequired&&!hasQuoteFoodLabel(reviewed)){
    const label=await readReviewedFoodLabel(cfg.readFoodLabel,draft.scope,reviewed.revision);
    if(!valid(e)||await session(e)!==id||draft!==pending||offline())return;
    if(!sameReviewedFoodLabel(label,draft.foodLabel))return 'REVIEW_LABEL_AGAIN';
