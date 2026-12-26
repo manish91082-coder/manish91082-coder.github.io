@@ -6,7 +6,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from check_gramsetu_release_packet import EVIDENCE, check_packet, fingerprint
+from check_gramsetu_release_packet import CITY_MVP, EVIDENCE, check_packet, fingerprint
 
 
 class ReleasePacketTest(unittest.TestCase):
@@ -62,6 +62,59 @@ class ReleasePacketTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout)
         verdict = json.loads(result.stdout)
         self.assertEqual(verdict["status"], "PACKET_COMPLETE_FOR_MANUAL_RELEASE_REVIEW")
+        self.assertIs(verdict["production_ready"], False)
+
+    def prepare_city_rehearsal(self):
+        candidate = self.packet["candidate"]
+        candidate["milestone"] = CITY_MVP
+        candidate["scope"] = candidate["scope"][:1]
+        candidate_key = fingerprint(candidate)
+        self.packet["evidence"] = [row for row in self.packet["evidence"] if row["journey"] == "CITY_FRANCHISE"]
+        for row in self.packet["evidence"]:
+            row["candidate_fingerprint"] = candidate_key
+        for approval in self.packet["approvals"]:
+            approval["candidate_fingerprint"] = candidate_key
+            approval["evidence_fingerprint"] = fingerprint(self.packet["evidence"])
+
+    def test_city_only_is_explicit_and_cannot_satisfy_the_integrated_gate(self):
+        self.prepare_city_rehearsal()
+        self.assertEqual(check_packet(self.packet, self.roster, self.commit, self.deployment,
+                                      self.now, milestone=CITY_MVP), [])
+        errors = self.check()
+        self.assertTrue(any("milestone" in issue for issue in errors))
+        self.assertTrue(any("Gaon Saathi" in issue for issue in errors))
+        self.assertTrue(any("Hosted E2E and field rehearsal" in issue for issue in errors))
+
+    def test_city_rehearsal_still_requires_named_milestone_field_proof_and_two_people(self):
+        self.prepare_city_rehearsal()
+        self.packet["candidate"].pop("milestone")
+        self.packet["evidence"] = [row for row in self.packet["evidence"] if row["kind"] != "FIELD_REHEARSAL"]
+        self.packet["approvals"] = self.packet["approvals"][:1]
+        errors = check_packet(self.packet, self.roster, self.commit, self.deployment, self.now, milestone=CITY_MVP)
+        self.assertTrue(any("milestone" in issue for issue in errors))
+        self.assertTrue(any("field rehearsal" in issue for issue in errors))
+        self.assertTrue(any("Independent written" in issue for issue in errors))
+
+    def test_city_rehearsal_cli_reports_a_non_release_status(self):
+        self.prepare_city_rehearsal()
+        now = datetime.now(timezone.utc)
+        for row in self.packet["evidence"]:
+            row["completed_at"] = (now - timedelta(hours=1)).isoformat()
+        for approval in self.packet["approvals"]:
+            approval["approved_at"] = now.isoformat()
+            approval["evidence_fingerprint"] = fingerprint(self.packet["evidence"])
+        with tempfile.TemporaryDirectory() as directory:
+            packet, roster = (Path(directory) / name for name in ("packet.json", "roster.json"))
+            packet.write_text(json.dumps(self.packet), encoding="utf-8")
+            roster.write_text(json.dumps(self.roster), encoding="utf-8")
+            result = subprocess.run([sys.executable, str(Path(__file__).with_name("check_gramsetu_release_packet.py")),
+                                     str(packet), str(roster), "--expected-commit", self.commit,
+                                     "--expected-deployment", self.deployment, "--milestone", CITY_MVP],
+                                    capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        verdict = json.loads(result.stdout)
+        self.assertEqual(verdict["status"], "CITY_MVP_PACKET_COMPLETE_FOR_MANUAL_REHEARSAL")
+        self.assertEqual(verdict["milestone"], CITY_MVP)
         self.assertIs(verdict["production_ready"], False)
 
     def test_missing_field_evidence_and_missing_second_approval_are_independent(self):

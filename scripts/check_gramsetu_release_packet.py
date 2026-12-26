@@ -11,6 +11,8 @@ from pathlib import Path
 JOURNEYS = {"CITY_FRANCHISE", "GAON_SAATHI"}
 EVIDENCE = {(kind, journey) for kind in ("HOSTED_E2E", "FIELD_REHEARSAL") for journey in JOURNEYS}
 ROLES = {"TECH", "OPERATIONS"}
+INTEGRATED = "INTEGRATED"
+CITY_MVP = "CITY_MVP"
 
 
 def fingerprint(value):
@@ -32,13 +34,19 @@ def timestamp(value):
     return result if result.utcoffset() is not None else None
 
 
-def check_packet(packet, reviewer_roster, expected_commit, expected_deployment, now):
+def check_packet(packet, reviewer_roster, expected_commit, expected_deployment, now, *, milestone=INTEGRATED):
+    if milestone not in (INTEGRATED, CITY_MVP):
+        return ["Select a supported release milestone."]
+    required_journeys = {"CITY_FRANCHISE"} if milestone == CITY_MVP else JOURNEYS
+    required_evidence = {key for key in EVIDENCE if key[1] in required_journeys}
     if not isinstance(packet, dict) or not isinstance(reviewer_roster, dict):
         return ["Packet and trusted reviewer roster must be JSON objects."]
     errors = []
     candidate = packet.get("candidate")
     if not isinstance(candidate, dict):
         return ["Candidate is missing."]
+    if candidate.get("milestone", INTEGRATED) != milestone:
+        errors.append("Candidate milestone must match the independently selected milestone.")
     if not label(candidate.get("version")):
         errors.append("Candidate version is missing.")
     if not re.fullmatch(r"[0-9a-f]{40}", expected_commit) or candidate.get("commit") != expected_commit:
@@ -63,8 +71,9 @@ def check_packet(packet, reviewer_roster, expected_commit, expected_deployment, 
         if key in keys:
             errors.append(f"Scope row {position} repeats the same journey, PIN and service.")
         keys.add(key)
-    if {key[0] for key in keys} != JOURNEYS:
-        errors.append("The pilot scope must cover city franchise and Gaon Saathi.")
+    if {key[0] for key in keys} != required_journeys:
+        required_scope = "city franchise only" if milestone == CITY_MVP else "city franchise and Gaon Saathi"
+        errors.append(f"The pilot scope must cover {required_scope}.")
 
     candidate_key = fingerprint(candidate)
     evidence = packet.get("evidence")
@@ -77,7 +86,7 @@ def check_packet(packet, reviewer_roster, expected_commit, expected_deployment, 
             continue
         key = item["kind"], item["journey"]
         reviewed_at = timestamp(item.get("completed_at"))
-        if (key not in EVIDENCE or item.get("result") != "PASS" or item.get("candidate_fingerprint") != candidate_key
+        if (key not in required_evidence or item.get("result") != "PASS" or item.get("candidate_fingerprint") != candidate_key
             or not reviewed_at or reviewed_at > now):
             errors.append(f"Evidence row {position} must be passing, dated and tied to the exact candidate.")
             continue
@@ -86,7 +95,7 @@ def check_packet(packet, reviewer_roster, expected_commit, expected_deployment, 
         evidence_keys.add(key)
         evidence_refs.add(item["reference"])
         evidence_times.append(reviewed_at)
-    if evidence_keys != EVIDENCE:
+    if evidence_keys != required_evidence:
         errors.append("Hosted E2E and field rehearsal reports are required for each journey.")
 
     approvals = packet.get("approvals")
@@ -140,6 +149,7 @@ def main():
     parser.add_argument("reviewer_roster", type=Path)
     parser.add_argument("--expected-commit", required=True)
     parser.add_argument("--expected-deployment", required=True)
+    parser.add_argument("--milestone", choices=(INTEGRATED, CITY_MVP), default=INTEGRATED)
     args = parser.parse_args()
     fingerprints = {}
     try:
@@ -149,11 +159,14 @@ def main():
         if isinstance(packet, dict) and isinstance(packet.get("evidence"), list):
             fingerprints["evidence_fingerprint"] = fingerprint(packet["evidence"])
         errors = check_packet(packet, read_json(args.reviewer_roster), args.expected_commit,
-                              args.expected_deployment, datetime.now(timezone.utc))
+                              args.expected_deployment, datetime.now(timezone.utc), milestone=args.milestone)
     except (OSError, ValueError) as error:
         errors = [f"Release packet could not be checked: {error}"]
-    print(json.dumps({"status": "INCOMPLETE" if errors else "PACKET_COMPLETE_FOR_MANUAL_RELEASE_REVIEW",
-                      "production_ready": False, "issues": errors, **fingerprints}, ensure_ascii=False, indent=2))
+    complete_status = ("CITY_MVP_PACKET_COMPLETE_FOR_MANUAL_REHEARSAL" if args.milestone == CITY_MVP
+                       else "PACKET_COMPLETE_FOR_MANUAL_RELEASE_REVIEW")
+    print(json.dumps({"status": "INCOMPLETE" if errors else complete_status,
+                      "milestone": args.milestone, "production_ready": False,
+                      "issues": errors, **fingerprints}, ensure_ascii=False, indent=2))
     return int(bool(errors))
 
 

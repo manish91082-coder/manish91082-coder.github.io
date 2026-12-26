@@ -48,8 +48,8 @@ Keep the packet and trusted reviewer roster in the approved private release reco
 
 | Packet section | Required fields |
 | --- | --- |
-| `candidate` | `version`, `commit`, `deployment`, and `scope`. Each scope row contains `journey` (`CITY_FRANCHISE` or `GAON_SAATHI`), `pin`, `locality`, `service`, `payment_method` and integer `daily_limit`. |
-| `evidence` | Four rows, one `HOSTED_E2E` and one `FIELD_REHEARSAL` for each `journey`. Each includes `result` (`PASS`), `completed_at` with timezone, the original report `reference`, and `candidate_fingerprint`. |
+| `candidate` | `version`, `commit`, `deployment`, and `scope`. For the City MVP rehearsal include `milestone: CITY_MVP` and only City rows. Each scope row contains `journey` (`CITY_FRANCHISE` or `GAON_SAATHI`), `pin`, `locality`, `service`, `payment_method` and integer `daily_limit`. |
+| `evidence` | One `HOSTED_E2E` and one `FIELD_REHEARSAL` per required journey. The City MVP rehearsal requires two City rows. The integrated release requires four rows across both journeys. Each includes `result` (`PASS`), `completed_at` with timezone, the original report `reference`, and `candidate_fingerprint`. |
 | `approvals` | Two written confirmations after the evidence dates. Each includes `role`, `reviewer_id`, `name`, `decision` (`APPROVED`), `approved_at` with timezone, the original `written_reference`, `candidate_fingerprint` and `evidence_fingerprint`. |
 
 Run the local checker from the repository root with the privately stored JSON files. The roster has the form `{"person-id":{"role":"TECH","name":"Approved reviewer name"}}` and includes the operations reviewer under their own ID.
@@ -58,6 +58,8 @@ Run the local checker from the repository root with the privately stored JSON fi
 python scripts/check_gramsetu_release_packet.py "$release_packet_path" "$approved_reviewer_roster_path" \
   --expected-commit "$verified_commit_sha" --expected-deployment "$verified_preview_deployment"
 ```
+
+The default invocation checks the integrated two-journey packet. For the first Village-to-City milestone, pass `--milestone CITY_MVP` explicitly to rehearse the City packet offline. Set the candidate milestone before collecting or approving evidence. A City packet cannot satisfy the integrated checker. City rehearsal still requires exact hosted and field reports and two independent written approvals. Business, merchant, commercial rights and separate owner approvals remain required before activation.
 
 The checker outputs the fingerprints used for matching. Capture the candidate fingerprint before collecting evidence, then give both reviewers the finished evidence fingerprint before they approve. Recheck original reports, written records and reviewer identity through the approved private process. The check confirms document consistency. First live release still requires the separate owner decision and other applicable approvals.
 
