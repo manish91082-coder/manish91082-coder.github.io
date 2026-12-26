@@ -2716,6 +2716,15 @@ test("example image disclosure supports keyboard and local Hindi without opening
   await page.evaluate(() => { location.hash = "#/"; });
   await expect(page.getByRole("button", {name:"चित्र की जानकारी सुनें"})).toHaveCount(0);
   await expect(page.locator(".home-product-discovery .gs-product-image-status").first()).toContainText("उदाहरण चित्र");
+  const cardArt = page.locator('.home-product-discovery a.product-art[data-product-id="MP-0005"]');
+  await expect(cardArt).toHaveAccessibleName(/का विवरण खोलें/);
+  await expect(cardArt).toHaveAccessibleDescription(/AI-निर्मित अवधारणा/);
+  await cardArt.focus();
+  await cardArt.locator("img").evaluate(node=>{node.src="data:image/png;base64,not-a-valid-image";});
+  await expect(cardArt).toHaveAccessibleDescription("तस्वीर उपलब्ध नहीं · सही स्रोत की प्रतीक्षा");
+  await expect(cardArt).toBeFocused();
+  await cardArt.press("Enter");
+  await expect(page).toHaveURL(/#\/product\/MP-0005$/);
 });
 
 test("Alirajpur Mahua uses its own label-free concept and linked Hindi product evidence", async ({page}) => {

@@ -163,7 +163,7 @@
     },
     "gramsetu/marketplace/app.js": {
       "mode": "100644",
-      "sha256": "0e7c352820ca2c40ab36e98bd6b9050efe38e68eb4ce54c07064c059e9daea16"
+      "sha256": "25bbe1223ae47d416087d3e48ea118a26ff6ba3812dc30671133c863f4d66f61"
     },
     "gramsetu/marketplace/assisted-checkout-fixture.js": {
       "mode": "100644",
@@ -1703,7 +1703,7 @@
     },
     "gramsetu/marketplace/e2e/marketplace.spec.cjs": {
       "mode": "100644",
-      "sha256": "45b16e6ff206ace1be9163934ace67b975a7a274b9a13b8285a1780f515a772a"
+      "sha256": "e2a0ec7af5a2f8376ca8f450a476167aaf8e48cf4d00ec0936dd7abac7890a49"
     },
     "gramsetu/marketplace/e2e/neon-discovery-smoke.mjs": {
       "mode": "100644",
@@ -2095,7 +2095,7 @@
     },
     "gramsetu/marketplace/experience.js": {
       "mode": "100644",
-      "sha256": "d247e8c921d29977b19368f4ee2ccbaa88c7b294e7f9346fa991c24b0aa6bdde"
+      "sha256": "5448ef31c882b280030e2c9c2c2c42ea375f69e74b093cf657ab585b4ef4a699"
     },
     "gramsetu/marketplace/fixture-api.js": {
       "mode": "100644",

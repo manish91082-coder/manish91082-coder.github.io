@@ -2786,11 +2786,20 @@ function renderRoleDemo(role,sub,district,region,recs) {
     return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
   }
   // GRAMSETU_STOREFRONT_IMAGE_RENDERER_V1_2026-12-16
+  var catalogueImageStatusSequence = 0;
+  function linkCatalogueImageStatus(node, status) {
+    if (!node.matches("a[href]")) return;
+    if (!status.id) status.id = "gs-catalogue-image-status-" + (++catalogueImageStatusSequence);
+    node.setAttribute("aria-describedby", status.id);
+  }
   function appendCatalogueProductImage(node, record) {
     if (!node || !record) return;
     var productId = String(record.product_id || record.id || node.getAttribute("data-product-id") || "");
     var priorStatus = node.nextElementSibling;
-    if (priorStatus && priorStatus.classList.contains("gs-product-image-status")) priorStatus.remove();
+    if (priorStatus && priorStatus.classList.contains("gs-product-image-status")) {
+      if (node.getAttribute("aria-describedby") === priorStatus.id) node.removeAttribute("aria-describedby");
+      priorStatus.remove();
+    }
     node.innerHTML = "";
     node.classList.remove("gs-has-legacy-photo","gs-category-reference-only","gs-generated-concept");
     node.classList.add("gs-product-image-frame");
@@ -2859,6 +2868,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
         var hadDisclosureFocus = label.contains(document.activeElement);
         label.textContent = "तस्वीर उपलब्ध नहीं · सही स्रोत की प्रतीक्षा";
         label.setAttribute("data-image-status","SOURCE_UNAVAILABLE");
+        linkCatalogueImageStatus(node, label);
         if (hadDisclosureFocus) {
           label.tabIndex = -1;
           label.focus({preventScroll:true});
@@ -2913,6 +2923,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
         }
       }
       node.insertAdjacentElement("afterend", status);
+      linkCatalogueImageStatus(node, status);
     }
   }
   function decorateCatalogueProductImages() {
