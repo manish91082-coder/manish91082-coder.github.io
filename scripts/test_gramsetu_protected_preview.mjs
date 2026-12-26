@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { checkCurrentCityProtectedPreview, checkProtectedPreview, createCityPreviewAssetReader,
   createVercelCityPreviewObserver } from './check_gramsetu_protected_preview.mjs';
@@ -395,4 +400,73 @@ test('observed Vercel source cannot substitute for a different reviewed manifest
   const observer = createVercelCityPreviewObserver(f.ports);
   await assert.rejects(checkCurrentCityProtectedPreview({ ...f.run.options, observeDeployment: observer }), /DEPLOYMENT_MISMATCH/);
   assert.deepEqual(f.run.events, []);
+});
+
+function runMetadataCommand(mutate = () => {}) {
+  const f = vercelControlPlaneFixture();
+  const review = f.run.options.expected;
+  const observed = {
+    observedAtMs: Date.now(),
+    detail: f.detail,
+    previewLookup: {
+      filters: { projectId: review.projectId, branch: review.gitRef.slice('refs/heads/'.length),
+        target: 'preview', sha: review.sourceSha },
+      rows: [f.row],
+    },
+  };
+  const input = { review, manifestBytes: f.run.options.manifestBytes, observed };
+  mutate(input);
+  const folder = mkdtempSync(join(tmpdir(), 'gramsetu-metadata-test-'));
+  try {
+    const reviewPath = join(folder, 'binding.json');
+    const manifestPath = join(folder, 'manifest.json');
+    const observationPath = join(folder, 'observation.json');
+    writeFileSync(reviewPath, JSON.stringify(input.review));
+    writeFileSync(manifestPath, input.manifestBytes);
+    writeFileSync(observationPath, JSON.stringify(input.observed));
+    const cli = fileURLToPath(new URL('./check_gramsetu_city_preview_metadata.mjs', import.meta.url));
+    return spawnSync(process.execPath, [cli, reviewPath, manifestPath, observationPath], { encoding: 'utf8' });
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+}
+
+test('metadata command reports only identity parity with zero asset reads', () => {
+  const run = runMetadataCommand();
+  assert.equal(run.status, 0, run.stderr);
+  assert.deepEqual(JSON.parse(run.stdout), { check: 'METADATA_MATCH_ONLY', sourceSha: 'a'.repeat(40),
+    deploymentId: 'dpl_SyntheticExample', assetCount: 2, assetReads: 0, productionReady: false });
+});
+
+test('metadata command fails closed on empty or incorrectly filtered Preview inventory', () => {
+  for (const mutate of [
+    ({ observed }) => { observed.previewLookup.rows = []; },
+    ({ observed }) => { observed.previewLookup.filters.target = 'production'; },
+    ({ observed }) => { delete observed.previewLookup.filters.sha; },
+  ]) {
+    const run = runMetadataCommand(mutate);
+    assert.equal(run.status, 1);
+    assert.equal(run.stdout, '');
+    const result = JSON.parse(run.stderr);
+    assert.equal(result.check, 'PREFLIGHT_BLOCKED');
+    assert.equal(result.assetReads, 0);
+  }
+});
+
+test('metadata command refuses older source, stale capture, and modified reviewed manifest', () => {
+  for (const [mutate, reason] of [
+    [({ observed }) => {
+      const sha = 'c'.repeat(40);
+      observed.detail.meta.githubCommitSha = sha;
+      observed.previewLookup.rows[0].meta.githubCommitSha = sha;
+      observed.previewLookup.filters.sha = sha;
+    }, 'DEPLOYMENT_MISMATCH'],
+    [({ observed }) => { observed.observedAtMs -= 61_000; }, 'DEPLOYMENT_OBSERVATION_STALE'],
+    [input => { input.manifestBytes[0] = 0; }, 'MANIFEST_DIGEST_MISMATCH'],
+  ]) {
+    const run = runMetadataCommand(mutate);
+    assert.equal(run.status, 1);
+    assert.equal(run.stdout, '');
+    assert.deepEqual(JSON.parse(run.stderr), { check: 'PREFLIGHT_BLOCKED', reason, assetReads: 0, productionReady: false });
+  }
 });

@@ -38,16 +38,7 @@ function json(bytes, code) {
   }
 }
 
-export async function checkProtectedPreview({ expected, deployment, manifestBytes, readAsset } = {}) {
-  if (!object(expected) || !matches(commit, expected.sourceSha) ||
-      !matches(/^dpl_[A-Za-z0-9]+$/u, expected.deploymentId) ||
-      !matches(generatedOrigin, expected.origin) || !matches(sha256, expected.manifestSha256) ||
-      typeof readAsset !== 'function') fail('EXPECTED_PREVIEW_REQUIRED');
-
-  if (!object(deployment) || deployment.deploymentId !== expected.deploymentId ||
-      deployment.origin !== expected.origin || deployment.sourceSha !== expected.sourceSha ||
-      deployment.target !== 'preview' || deployment.state !== 'READY') fail('DEPLOYMENT_MISMATCH');
-
+function inspectedManifest(expected, manifestBytes) {
   if (!(manifestBytes instanceof Uint8Array) || manifestBytes.byteLength > manifestLimit ||
       digest(manifestBytes) !== expected.manifestSha256) fail('MANIFEST_DIGEST_MISMATCH');
 
@@ -61,6 +52,20 @@ export async function checkProtectedPreview({ expected, deployment, manifestByte
   if (entries.length > maximumAssets || !Object.hasOwn(manifest.files, 'index.html') ||
       !Object.hasOwn(manifest.files, buildName) ||
       entries.some(([name, hash]) => !safeAsset.test(name) || !matches(sha256, hash))) fail('UNSAFE_ASSET_LIST');
+  return { manifest, entries };
+}
+
+export async function checkProtectedPreview({ expected, deployment, manifestBytes, readAsset } = {}) {
+  if (!object(expected) || !matches(commit, expected.sourceSha) ||
+      !matches(/^dpl_[A-Za-z0-9]+$/u, expected.deploymentId) ||
+      !matches(generatedOrigin, expected.origin) || !matches(sha256, expected.manifestSha256) ||
+      typeof readAsset !== 'function') fail('EXPECTED_PREVIEW_REQUIRED');
+
+  if (!object(deployment) || deployment.deploymentId !== expected.deploymentId ||
+      deployment.origin !== expected.origin || deployment.sourceSha !== expected.sourceSha ||
+      deployment.target !== 'preview' || deployment.state !== 'READY') fail('DEPLOYMENT_MISMATCH');
+
+  const { manifest, entries } = inspectedManifest(expected, manifestBytes);
 
   async function reviewedAsset(name, hash) {
     let bytes;
@@ -98,6 +103,44 @@ const cityRepository = 'manish91082-coder/manish91082-coder.github.io';
 const cityRef = 'refs/heads/gramsetu-city-operational-mvp-20261223';
 const observationWindowMs = 60_000;
 
+function currentBinding(expected) {
+  if (!object(expected) || expected.repository !== cityRepository || expected.gitRef !== cityRef ||
+      !matches(/^prj_[A-Za-z0-9]+$/u, expected.projectId) ||
+      !matches(commit, expected.sourceSha) || !matches(/^dpl_[A-Za-z0-9]+$/u, expected.deploymentId) ||
+      !matches(generatedOrigin, expected.origin) || !matches(sha256, expected.manifestSha256)) {
+    fail('CURRENT_CITY_BINDING_REQUIRED');
+  }
+  return Object.freeze({ ...expected });
+}
+
+async function observeCurrentDeployment(binding, observeDeployment, clock) {
+  if (typeof observeDeployment !== 'function' || typeof clock !== 'function') fail('CURRENT_CITY_BINDING_REQUIRED');
+  const context = Object.freeze({ deploymentId: binding.deploymentId, projectId: binding.projectId });
+  let result;
+  try {
+    result = await observeDeployment(context, { signal: AbortSignal.timeout(15_000) });
+  } catch {
+    fail('DEPLOYMENT_OBSERVATION_FAILED');
+  }
+  const now = clock();
+  if (!object(result) || !Number.isSafeInteger(now) || !Number.isSafeInteger(result.observedAtMs) ||
+      result.observedAtMs > now || now - result.observedAtMs > observationWindowMs) fail('DEPLOYMENT_OBSERVATION_STALE');
+  if (result.deploymentId !== binding.deploymentId || result.projectId !== binding.projectId ||
+      result.origin !== binding.origin || result.sourceSha !== binding.sourceSha ||
+      result.repository !== cityRepository || result.gitRef !== cityRef ||
+      result.target !== 'preview' || result.state !== 'READY') fail('DEPLOYMENT_MISMATCH');
+  return result;
+}
+
+/** Validate a reviewed manifest and observed identity without any asset port. */
+export async function preflightCityPreviewMetadata({ expected, manifestBytes, observeDeployment, clock = Date.now } = {}) {
+  const binding = currentBinding(expected);
+  const { entries } = inspectedManifest(binding, manifestBytes);
+  await observeCurrentDeployment(binding, observeDeployment, clock);
+  return { check: 'METADATA_MATCH_ONLY', sourceSha: binding.sourceSha, deploymentId: binding.deploymentId,
+    assetCount: entries.length, assetReads: 0, productionReady: false };
+}
+
 /**
  * Check the current branch's payment-disabled commercial packet. The caller
  * supplies a separately reviewed binding and an authenticated control-plane
@@ -107,32 +150,9 @@ export async function checkCurrentCityProtectedPreview({
   enabled = false, expected, manifestBytes, observeDeployment, readAsset, clock = Date.now,
 } = {}) {
   if (enabled !== true) fail('PREVIEW_CHECK_DISABLED');
-  if (!object(expected) || expected.repository !== cityRepository || expected.gitRef !== cityRef ||
-      !matches(/^prj_[A-Za-z0-9]+$/u, expected.projectId) ||
-      !matches(commit, expected.sourceSha) || !matches(/^dpl_[A-Za-z0-9]+$/u, expected.deploymentId) ||
-      !matches(generatedOrigin, expected.origin) || !matches(sha256, expected.manifestSha256) ||
-      typeof observeDeployment !== 'function' || typeof readAsset !== 'function') fail('CURRENT_CITY_BINDING_REQUIRED');
-
-  const binding = Object.freeze({ ...expected });
-  const context = Object.freeze({ deploymentId: binding.deploymentId, projectId: binding.projectId });
-  async function observe() {
-    let result;
-    try {
-      result = await observeDeployment(context, { signal: AbortSignal.timeout(15_000) });
-    } catch {
-      fail('DEPLOYMENT_OBSERVATION_FAILED');
-    }
-    const now = clock();
-    if (!object(result) || !Number.isSafeInteger(now) || !Number.isSafeInteger(result.observedAtMs) ||
-        result.observedAtMs > now || now - result.observedAtMs > observationWindowMs) fail('DEPLOYMENT_OBSERVATION_STALE');
-    if (result.deploymentId !== binding.deploymentId || result.projectId !== binding.projectId ||
-        result.origin !== binding.origin || result.sourceSha !== binding.sourceSha ||
-        result.repository !== cityRepository || result.gitRef !== cityRef ||
-        result.target !== 'preview' || result.state !== 'READY') fail('DEPLOYMENT_MISMATCH');
-    return result;
-  }
-
-  const deployment = await observe();
+  if (typeof readAsset !== 'function') fail('CURRENT_CITY_BINDING_REQUIRED');
+  const binding = currentBinding(expected);
+  const deployment = await observeCurrentDeployment(binding, observeDeployment, clock);
   const result = await checkProtectedPreview({
     expected: binding, deployment, manifestBytes,
     readAsset: (name, { maxBytes }) => readAsset({
@@ -140,7 +160,7 @@ export async function checkCurrentCityProtectedPreview({
       maxBytes, redirect: 'error', signal: AbortSignal.timeout(15_000),
     }),
   });
-  await observe();
+  await observeCurrentDeployment(binding, observeDeployment, clock);
   return { ...result, repository: cityRepository, gitRef: cityRef, projectId: binding.projectId };
 }
 
