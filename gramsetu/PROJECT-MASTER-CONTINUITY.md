@@ -3258,3 +3258,7 @@ The offer form associates invalid PIN and search instructions with the relevant 
 ### City seller and counter keyboard queue refresh
 
 “काम फिर देखें” keeps keyboard focus while the server queue is loading, exposes its busy availability through the disabled accessibility state, and ignores repeat activation until the read finishes. When offline, the native control remains disabled and private rows clear through the existing flow. The synthetic rich-shell regression holds a seller or assigned counter read in flight, checks focus and duplicate activation, then checks focus and operation counts after the result. Hosted and physical assistive-technology acceptance remain separate release gates.
+
+### City partner application refresh and Hindi count announcement
+
+The read-only partner application chooser keeps focus on “स्थिति फिर जाँचें” during a read, rejects another activation while the read is active, and announces separate distributor and delivery application counts from the validated current-account result. The individual cards retain each application's terms status. The synthetic browser test checks the result after a keyboard refresh and page reload, the existing scope and route denials, and absence of submission. Hosted and physical Hindi assistive-technology acceptance remain pending.

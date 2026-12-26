@@ -420,12 +420,18 @@ export async function createRichCityShell(){
 
   if(partnerApplicationAllowed(p)){
    heading(host,'पार्टनर पंजीकरण · मेरे आवेदन','गाँव से शहर के इस नियंत्रित परीक्षण में वितरक और डिलीवरी पार्टनर अलग भूमिकाएँ हैं। कोई सामान्य पार्टनर भूमिका स्वतः नहीं बनती।');
-   const view=current,target=node('section'),status=node('p','अपने आवेदन जाँचे जा रहे हैं।',{role:'status','aria-live':'polite'}),refreshButton=node('button','स्थिति फिर जाँचें',{type:'button',class:'gs-action'}),records=node('div'),options=node('div');host.append(target);target.append(status,refreshButton,records,options);let seq=0;
-   async function load(){const v=++seq;records.replaceChildren();options.replaceChildren();refreshButton.disabled=true;status.textContent='अपने आवेदन जाँचे जा रहे हैं।';const same=async()=>active()&&current===view&&v===seq&&(await view.config.getSession())?.user?.id===view.actor&&active()&&current===view&&v===seq;
+   const view=current,target=node('section'),status=node('p','अपने आवेदन जाँचे जा रहे हैं।',{role:'status','aria-live':'polite'}),refreshButton=node('button','स्थिति फिर जाँचें',{type:'button',class:'gs-action'}),records=node('div'),options=node('div');host.append(target);target.append(status,refreshButton,records,options);let seq=0,busy=false;
+   async function load(){
+    if(busy)return;
+    busy=true;
+    const v=++seq;
+    records.replaceChildren();options.replaceChildren();refreshButton.setAttribute('aria-disabled','true');status.textContent='अपने आवेदन जाँचे जा रहे हैं।';const same=async()=>active()&&current===view&&v===seq&&(await view.config.getSession())?.user?.id===view.actor&&active()&&current===view&&v===seq;
     try{if(!await same())return;const rows=await view.config.callRpc('read_my_city_commercial_enrollments',{});if(!await same())return;if(!Array.isArray(rows)||rows.length>40)throw Error('scope');
      const roles={DISTRIBUTOR:'वितरक',DELIVERY:'डिलीवरी पार्टनर'},relevant=rows.filter(x=>x&&Object.hasOwn(roles,x.role));
      if(relevant.some(x=>!actorValid(x.enrollment_id)||!actorValid(x.policy_id)||typeof x.policy_current!=='boolean'||(x.intake_status!==null&&typeof x.intake_status!=='string'))||new Set(relevant.map(x=>x.enrollment_id)).size!==relevant.length)throw Error('scope');
+     const counts=[];
      for(const [role,label] of Object.entries(roles)){const card=node('article',null,{class:'gs-card'}),own=relevant.filter(x=>x.role===role);card.append(node('h2',label));
+      counts.push(label+' के '+own.length);
       if(!own.length)card.append(node('p','अपने खाते में इस भूमिका का आवेदन नहीं मिला।'));
       for(const row of own)card.append(node('p',['REJECTED','WITHDRAWN'].includes(row.intake_status)?'आवेदन वापस / अस्वीकृत।':row.policy_current?'आवेदन का रिकॉर्ड मिला। स्वतंत्र भूमिका की मंज़ूरी अलग जाँची जाएगी।':'स्वीकृत शर्तों की नई जाँच आवश्यक।'));
       const path=role==='DELIVERY'?'/apply/delivery':'/apply/distributor',canApply=role==='DELIVERY'?deliveryDedicated():applicantAllowed(path);
@@ -434,8 +440,8 @@ export async function createRichCityShell(){
       if(role==='DELIVERY'&&deliveryAllowed('/workspace/delivery/overview'))card.append(link('/workspace/delivery/overview','डिलीवरी की स्वतंत्र भूमिका जाँच'));
       if(role==='DISTRIBUTOR'&&dashboardAllowed('/workspace/distributor/overview'))card.append(link('/workspace/distributor/overview','वितरक की स्वतंत्र भूमिका जाँच'));
       records.append(card);}
-     status.textContent='अपने खाते के सीमित भूमिका आवेदन पढ़े गए। इससे भूमिका, स्टॉक, मार्ग या भुगतान की मंज़ूरी नहीं मिलती।';
-    }catch{if(active()&&v===seq){records.replaceChildren();options.replaceChildren();status.textContent='अपने पार्टनर आवेदन की वर्तमान पुष्टि नहीं मिली।';}}finally{if(active()&&v===seq)refreshButton.disabled=false;}}
+     status.textContent='अपने खाते में '+counts.join(' और ')+' आवेदन मिले। भूमिका की मंज़ूरी अलग से जाँची जाएगी।';
+    }catch{if(active()&&v===seq){records.replaceChildren();options.replaceChildren();status.textContent='अपने पार्टनर आवेदन की वर्तमान पुष्टि नहीं मिली।';}}finally{if(active()&&v===seq){busy=false;refreshButton.removeAttribute('aria-disabled');}}}
    refreshButton.onclick=()=>void load();panelMount={dispose(){seq++;records.replaceChildren();options.replaceChildren();}};void load();return;
   }
   if(partnerNetworkAllowed(p)){heading(host,'पार्टनर नेटवर्क · केवल आवंटित समीक्षा','वितरक, फ़्रेंचाइज़ और डिलीवरी के सिर्फ़ आपके आवंटित आवेदन।');
