@@ -16,7 +16,10 @@ function fixture(fiscal=false,badDigest=false){
   if(url===data+'/rpc/read_my_city_external_fiscal_document'){assert.equal(fiscal,true);assert.deepEqual(JSON.parse(o.body),{p_order:order});const pdf=Buffer.from('%PDF-1.4\nQA BYTES NOT A REAL FISCAL DOCUMENT\n%%EOF');return json({orderId:order,documentId:release,externalIssuerReviewed:true,governmentValidatedByGramSetu:false,kind:'BILL_OF_SUPPLY',currency:'INR',totalMinor:3000,mime:'application/pdf',sha256:badDigest?'a'.repeat(64):hash(pdf),bytesBase64:pdf.toString('base64')});}
   assert.equal(url,data+'/rpc/read_my_city_pickup_aftercare');
   const q=JSON.parse(o.body);assert.deepEqual(q.p_binding,b);assert.ok(q.p_order===null||q.p_order===order);assert.equal(q.p_limit,50);
-  return json({read_only:true,orders:[{order_id:order,order_number:'QA1',product_name:'<script>unsafe</script>',amount_minor:3000,currency:'INR',payment_status:'CAPTURED',order_status:'DELIVERED',payment_receipt:{receipt_kind:'CANONICAL_PAYMENT_CAPTURE_RECORD'},returns:[],complaints:[]}]});
+  return json({read_only:true,orders:[{order_id:order,order_number:'QA1',product_name:'<script>unsafe</script>',amount_minor:3000,currency:'INR',payment_status:'CAPTURED',order_status:'DELIVERED',payment_receipt:{
+   receipt_kind:'CANONICAL_PAYMENT_CAPTURE_RECORD',captured_minor:3000,refunded_minor:2500,
+   recorded_at:'2023-11-14T22:13:20.000Z'
+  },returns:[],complaints:[{ticket_id:'QA-PRIVATE-CASE',status:'OPEN'}]}]});
  }};
  return {args,calls,off:()=>active=false,logout:()=>session=false,changeSession:()=>sessionId='replacement',changeActor:()=>{actor='44444444-4444-4444-8444-444444444444';jwt=token(actor);},invalidateSessionId:()=>sessionId='',duringData:fn=>onData=fn,jwt};
 }
@@ -51,4 +54,44 @@ test('different verified actor under same session id cannot get old private reco
 test('missing fresh session id is denied without releasing private history',async()=>{
  const f=fixture(),h=createOwnerAftercareReadHost(f.args);f.duringData(()=>f.invalidateSessionId());
  const r=await h(req(path+'read',{},'order='+order));assert.equal(r.status,401);assert.ok(!(await r.text()).includes('QA1'));
+});
+
+test('revoked read grant discards an in-flight receipt and stops refresh and replay before upstream calls', async () => {
+ const f=fixture(), h=createOwnerAftercareReadHost(f.args);
+ const read=()=>req(path+'read',{},'order='+order);
+ const original=await h(read());
+ assert.equal(original.status,200);
+ assert.equal(original.headers.get('cache-control'),'private, no-store');
+ const record=await original.text();
+ assert.match(record,/मूल सत्यापित भुगतान: ₹30\.00 · दर्ज धनवापसी: ₹25\.00/);
+ assert.match(record,/QA-PRIVATE-CASE/);
+
+ f.duringData(f.off);
+ const interrupted=await h(read());
+ const callsAfterRevocation=f.calls.slice();
+ assert.equal(callsAfterRevocation.filter(([service])=>service==='db').length,2);
+ for(const response of [interrupted,await h(new Request(origin+path)),await h(read())]){
+  assert.equal(response.status,503);
+  assert.equal(response.headers.get('cache-control'),'private, no-store');
+  assert.doesNotMatch(await response.text(),/QA1|QA-PRIVATE-CASE|₹30\.00|₹25\.00/);
+ }
+ assert.deepEqual(f.calls,callsAfterRevocation);
+ assert.ok(f.calls.filter(([service])=>service==='db').every(([,url])=>
+  url===data+'/rpc/read_my_city_pickup_aftercare'));
+});
+
+test('revoked read grant during the ownership lookup prevents the fiscal attachment read and replay', async () => {
+ const f=fixture(true), h=createOwnerAftercareReadHost(f.args);
+ f.duringData(f.off);
+ for(const response of [
+  await h(req(path+'fiscal',{},'order='+order)),
+  await h(req(path+'fiscal',{},'order='+order))
+ ]){
+  assert.equal(response.status,503);
+  assert.equal(response.headers.get('content-disposition'),null);
+  assert.doesNotMatch(await response.text(),/QA1|QA-PRIVATE-CASE|%PDF/);
+ }
+ assert.deepEqual(f.calls.filter(([service])=>service==='db'),[
+  ['db',data+'/rpc/read_my_city_pickup_aftercare','POST']
+ ]);
 });

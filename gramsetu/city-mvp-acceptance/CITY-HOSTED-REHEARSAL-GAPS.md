@@ -63,3 +63,9 @@ Tech और Operations की अलग समीक्षा एक ही exac
 स्थानीय जाँच में दो अलग खरीदारों ने एक ही उपलब्ध slot माँगा। पहला बदलाव commit होने पर प्रतीक्षा में रहे खरीदार की मूल booking, stock और payment सुरक्षित रहे। पहला बदलाव rollback होने पर उपलब्ध slot दूसरे को मिला। अलग signed TEST client जाँच में account बदलने के बाद पिछला quote और लंबित बदलाव की प्रतिक्रिया पुराने खाते से आगे नहीं गई। केवल वही response स्वीकार होता है जो पुष्टि किए गए नए slot से मेल खाए।
 
 Database जाँच पुराने native sandbox slot RPC पर है। वर्तमान protected Preview पर अलग उपयुक्त synthetic booking से frontend confirmation, exact slot/quote, सफल बदलाव, failure पर मूल booking और replay अलग दर्ज करें। Delivered order या वास्तविक ग्राहक की booking उपयोग न करें।
+
+## पुराने भुगतान रिकॉर्ड और पढ़ने की अनुमति
+
+स्थानीय signed TEST में पहले से दर्ज ₹30 का भुगतान, ₹25 की धनवापसी और खरीदार की शिकायत केवल समीक्षा की अनुमति वाले session में लौटे। Database से जवाब आते समय अनुमति हटने पर रिकॉर्ड नहीं खुला। अगले refresh और उसी request को दोहराने पर सेवा ने Auth या Database तक request नहीं भेजी। विक्रेता का PDF लेने से पहले अनुमति हटने पर PDF पढ़ने वाली request भी नहीं गई। हर जवाब में `private, no-store` रहा।
+
+मंज़ूर hosted rehearsal में अलग synthetic buyer के पहले से मौजूद order पर यही क्रम चलाएँ। खरीद, payment या refund दोबारा शुरू किए बिना मूल receipt और ledger मिलाएँ। पढ़ने की अनुमति हटाने के बाद मूल और fresh browser session दोनों में exact record की access जाँचें। यहां दर्ज स्थानीय TEST से hosted या merchant प्रमाण पूरे नहीं होते।
