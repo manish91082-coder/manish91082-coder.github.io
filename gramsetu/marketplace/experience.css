@@ -2259,3 +2259,5 @@ html:has([data-gs-city-inbound-fixture]) {
     position: relative;
   }
 }
+
+[data-enrollment-reference]{overflow-wrap:anywhere}

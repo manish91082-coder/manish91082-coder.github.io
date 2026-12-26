@@ -96,6 +96,12 @@ export async function renderCityCommercialEnrollment(path,target=document.queryS
       line.textContent=text;
       row.append(line);
     };
+    const reference=document.createElement("p"), identifier=document.createElement("bdi");
+    identifier.dir="ltr";
+    identifier.dataset.enrollmentReference="";
+    identifier.textContent=e.enrollment_id;
+    reference.append(role==="BUYER"?"खरीदार पंजीकरण संदर्भ: ":"आवेदन संदर्भ: ",identifier);
+    row.append(reference);
     records.append(row);
     if(role!=="BUYER"){
       const known=Object.hasOwn(intakeLabels,e.intake_status);
