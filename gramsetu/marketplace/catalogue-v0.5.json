@@ -44,7 +44,7 @@
       "homecare": 16
     },
     "generated_images_local": 64,
-    "product_image_references": 1197,
+    "product_image_references": 1196,
     "craft_image_refs": 9,
     "source_register_count": 25,
     "category_image_resolved": 16,
@@ -1615,8 +1615,8 @@
       "category": "स्थानीय अनुभव एवं पर्यटन",
       "district": "Narmadapuram",
       "kind": "service",
-      "description": "ODOP में पर्यटन; डिजिटल local experience listing प्रस्ताव, tangible product SKU नहीं।",
-      "image": "pantry-value-add",
+      "description": "नर्मदापुरम की प्रकृति और ग्रामीण अनुभव से जुड़ी पर्यटन सेवा का प्रस्तावित संदर्भ।",
+      "image": null,
       "proof": "District / state product reference",
       "delivery": "service",
       "price_status": "Verified seller quote required",
@@ -1629,9 +1629,8 @@
       "is_local_speciality": false,
       "is_gi_claim": false,
       "image_evidence": {
-        "match_status": "RECONCILIATION_REQUIRED",
-        "source_reconciliation_pending": true,
-        "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
+        "match_status": "NOT_APPLICABLE",
+        "visual_scope": "Service reference outside the retail product photo review."
       }
     },
     {

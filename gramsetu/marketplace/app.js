@@ -62,7 +62,8 @@ const route=()=>{const raw=location.hash.replace(/^#\/?/,"");const [path,q=""]=r
 const go=p=>location.hash="#/"+String(p||"").replace(/^\/+/,"");
 const toast=m=>{const host=$("toast-region");if(!host)return;const n=document.createElement("div");n.className="toast";n.textContent=m;host.append(n);setTimeout(()=>n.remove(),4000)};
 const divFor=p=>p.category_group==="local-food"||p.is_local_speciality===true||String(p.record_type||"").includes("Local speciality")?"local-food":p.category_group==="crafts"||p.category_group==="textiles"||String(p.record_type||"").includes("handicraft")?"arts-crafts":"village-origin";
-const productRecords=()=>S.records.filter(p=>p.category_group!=="services"&&p.kind!=="service");
+const isCatalogueService=p=>p.category_group==="services"||p.kind==="service";
+const productRecords=()=>S.records.filter(p=>!isCatalogueService(p));
 const records=id=>productRecords().filter(p=>divFor(p)===id);
 function localityInfo(value){
  const raw=String(value??"").trim();
@@ -367,8 +368,22 @@ function browse(r){
  <div class="result-line"><span>${fmt(list.length)} उत्पाद-संदर्भ मिले</span><a href="#/browse/${id}">फ़िल्टर साफ़ करें</a></div><p class="locality-coverage-note">जिला फ़िल्टर केवल जिले के नाम से exact-match वाले रिकॉर्ड दिखाता है। क्लस्टर, क्षेत्रीय, बहु-स्थान और स्थान-पुष्टि लंबित रिकॉर्ड स्वतः किसी जिले में नहीं जोड़े जाते।</p>${catalogueResults(list,"browse/"+id,r.params)}
  ${notice("यह केवल catalogue reference है। इसे cart preview में रखा जा सकता है, लेकिन seller, exact sellable SKU, कीमत, stock, compliance और serviceability की पुष्टि के बिना वास्तविक checkout या payment नहीं होगा।")}</div>`;
 }
+function serviceReference(p){
+ const sourceUrl=String(p.source_url||"").trim();
+ const sourceLink=/^https?:\/\//i.test(sourceUrl)
+  ? `<a class="secondary-button" href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">मूल पर्यटन संदर्भ खोलें</a>`
+  : "";
+ return `<div class="page-shell" data-catalogue-service-reference>
+  ${header("पर्यटन सेवा का संदर्भ",esc(p.name_hi||p.name),esc(p.description_hi||p.description||""))}
+  <div class="notice-panel">अभी इस अनुभव के संचालक, दाम, तारीख या बुकिंग की पुष्टि उपलब्ध नहीं है।</div>
+  <div class="hero-actions">${sourceLink}<a class="secondary-button" href="#/">सेतु मार्केट पर लौटें</a></div>
+ </div>`;
+}
 function product(id){
- const p=productRecords().find(x=>x.id===id);if(!p)return notFound();const d=divFor(p),m=DIV[d];
+ const p=S.records.find(x=>x.id===id);
+ if(!p)return notFound();
+ if(isCatalogueService(p))return serviceReference(p);
+ const d=divFor(p),m=DIV[d];
  const has=(value)=>value!==undefined&&value!==null&&String(value).trim()!=="";
  const descriptionEvidence=(Array.isArray(p.description_evidence)?p.description_evidence:[]).map(item=>({url:item.url||item.source_url||"",title:item.source_title||item.publisher||"मूल संदर्भ",checkedOn:item.checked_on||""})).filter(item=>/^https?:\/\//i.test(item.url));
  const descriptionStatusLabel=p.description_status==="SOURCE_BACKED"?"स्रोत-आधारित संदर्भ उपलब्ध":p.description_status==="NEEDS_REVIEW"?"विवरण समीक्षा में":"विवरण पर शोध जारी";

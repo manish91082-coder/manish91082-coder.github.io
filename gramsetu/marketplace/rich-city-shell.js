@@ -644,7 +644,8 @@ export async function createRichCityShell(){
  const guestNarrow=window.matchMedia('(max-width:760px)');guestNarrow.addEventListener('change',()=>{if(lastPath==='/'&&collectionHost){const target=document.querySelector('#app-main');if(target)placeAvailability(target,lastPath);}});
  function decoratePublic(p,root){
   if(p==='/'||p.startsWith('/browse/')||p.startsWith('/product/')||p==='/search'){
-   const target=root.querySelector('#app-main');if(!target)return;
+   const target=root.querySelector('#app-main');
+   if(!target||target.querySelector('[data-catalogue-service-reference]'))return;
    const scope=collectionContext(p);
    if(collectionClient&&scope){
     if(!collectionHost){collectionHost=node('section',null,{class:'gs-rich-collection-discovery','data-rich-city-availability':'true','aria-labelledby':'gs-collection-availability-title'});collectionKey=scope.key;collectionMount=mountCityCollectionDiscovery(collectionHost,{mode:collectionUi.mode,readPage:collectionClient,initialPin:collectionPin,collection:scope.collection,search:scope.search,checkoutPath:'#/commercial-city',canCheckout:checkoutReady,checkoutNeedsSignIn,onCheckout:pin=>{if(!checkoutReady()||!/^[1-9][0-9]{5}$/.test(pin))return false;checkoutPin=pin;return true;}});}

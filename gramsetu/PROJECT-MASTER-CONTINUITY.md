@@ -3266,3 +3266,7 @@ The read-only partner application chooser keeps focus on “स्थिति �
 ### City catalogue description evidence reconciliation
 
 Catalogue and media manifest now agree on the Hindi wording for `CRAFT-0005` and `CRAFT-0006`. Both retain review status and require maker evidence before any named tradition or commercial claim. `KBR-01-007` now links the retained FSSAI dairy compendium for the category context, with no verified formulation, culture quantity or health claim. This updates three descriptions and no image or rights record. See the separate offer-readiness checkpoint for the 17-product shortlist and outstanding exact-pack, seller, stock, pickup and commercial rights evidence.
+
+### Narmadapuram tourism reference in the product catalogue
+
+The existing detail route opens `MP-0030` as a tourism service reference and links the retained state source. The view has no product photo, booking, cart, seller application or availability control. The service remains outside the retail catalogue, product photo review and order flow. The placeholder pantry image was removed from its source row. The independent packed-app browser regression also checks the search exclusion and a normal product detail route.
