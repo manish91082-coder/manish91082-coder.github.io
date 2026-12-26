@@ -153,6 +153,7 @@ Run on an actual iPhone with current Safari and iOS; a Chromium mobile emulator 
 - [ ] Catalogue references are not misread as verified producers, active sellers or orderable stock.
 - [ ] Exact-SKU staging previews, the held AI concept and pending images have clear states. A pending product must not display a different SKU or a category image.
 - [ ] No image is represented as rights-cleared or seller-photo-verified without evidence.
+- [ ] For each image used on a sellable City listing, match the reviewed original and asset digest to the actual seller, SKU and pack revision. Attach the rights holder's commercial permission, including channel, territory, term, and any attribution or alteration conditions. Keep this evidence separate from the product description sources and the staging image review.
 - [ ] Local profile drafts are not public. Public Producer/Seller detail pages remain NOT_FOUND_OR_NOT_PUBLISHED until future consent, verification and publication gates pass.
 - [ ] No demo step suggests that an identity, origin, seller, product, territory or finance review is a real approval.
 - [ ] No real price, inventory, payment, order, dispatch, settlement, email, SMS or WhatsApp transaction is enabled.
