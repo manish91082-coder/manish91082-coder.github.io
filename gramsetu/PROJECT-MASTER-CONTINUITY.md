@@ -3290,3 +3290,7 @@ The stock dashboard gives separate empty messages for the account's batch, dispa
 ### Legacy City custody dispatch preserves uncertain requests
 
 The older City runtime can mount the manual dispatch form under an admitted config. The rich stock view stays read-only and its independently assigned actions use their separate server-issued handles. In the manual form, an uncertain dispatch retains its original transfer ID, quantity and evidence in the current app instance. An explicit retry uses those same arguments. Editing, refreshing the stock list or remounting the form in that instance cannot mint a replacement request. A matching authorized history row or validated acknowledgement clears the pending attempt. The browser test uses a synthetic route only. Persistence across full browser reload and new devices requires a separate server-side reconciliation mechanism.
+
+### City assigned stock confirmation uses a fresh server allocation
+
+The independently assigned stock action now rereads the authorized queue before writing. A completed or absent packet sends no action, and a changed quantity, label or site opens a fresh unchecked confirmation. The exact owner and opaque handle gates still apply. The synthetic component regression reproduces the previously stale checked form, then verifies zero calls for a completed packet and one explicit call after accepting the latest quantity. Hosted acceptance remains separate.

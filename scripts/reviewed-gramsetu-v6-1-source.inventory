@@ -211,7 +211,7 @@
     },
     "gramsetu/marketplace/city-commercial-assigned-stock.mjs": {
       "mode": "100644",
-      "sha256": "a41dcede67133ed6433ea4c78bb836db91a8ce337ea1f46fffeb5469b9c3f9b1"
+      "sha256": "87c408d027b82cd62fc36be1dca4af6b337779f071e41701d67bf8e7119087af"
     },
     "gramsetu/marketplace/city-commercial-bag.js": {
       "mode": "100644",
@@ -1279,7 +1279,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-0212-ui-local.cjs": {
       "mode": "100644",
-      "sha256": "35d618f8271de957f3aadb7afcea29e7a1a05cdb6a6b9011599ffcdb6aae02e7"
+      "sha256": "a3ae7855dac14d1fa92dd3f119f2fe755884317093cd4880c3fae0a816faad30"
     },
     "gramsetu/marketplace/e2e/city-commercial-accepted-buyer-restore.cjs": {
       "mode": "100644",
@@ -1635,7 +1635,7 @@
     },
     "gramsetu/marketplace/e2e/rich-city-0215-packet-restore.cjs": {
       "mode": "100644",
-      "sha256": "31b48610ede9a0d75cbdaf1b4b40f0957f62c1be3104a968a988eaa147321aae"
+      "sha256": "e722cc29ffbb69db4a566ff33d66ffe1890f96149cf56f7de709688b3893d898"
     },
     "gramsetu/marketplace/e2e/rich-city-aftercare-review-restore.cjs": {
       "mode": "100644",
