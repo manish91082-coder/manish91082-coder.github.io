@@ -14,10 +14,18 @@ async function boot(page,options={}){
   const config={enabled:options.enabled!==false,mode:"test",getSession:async()=>({user:{id:state.user}}),loadApprovedOfferTerms:async()=>options.badTerms?"wrong":TERMS,
    callRpc:async(name,args={})=>{
     state.calls.push({name,args:JSON.parse(JSON.stringify(args))});
-    if(name==="list_my_city_commercial_pickup_slots")return [
-     {slot_id:args.p_scope===S1?L1:L2,opens_at:"2026-12-24T12:00:00Z",closes_at:"2026-12-24T13:00:00Z"},
-     {slot_id:ALTERNATE,opens_at:"2026-12-24T14:00:00Z",closes_at:"2026-12-24T15:00:00Z"}
-    ];
+    if(name==="list_my_city_commercial_pickup_slots"){
+     const first={slot_id:args.p_scope===S1?L1:L2,opens_at:"2026-12-24T12:00:00Z",closes_at:"2026-12-24T13:00:00Z"};
+     const other={slot_id:ALTERNATE,opens_at:"2026-12-24T14:00:00Z",closes_at:"2026-12-24T15:00:00Z"};
+     const stateForItem=args.p_scope===S1?state.slotResponse:null;
+     if(stateForItem==="failed")throw Error("slot read failed");
+     if(stateForItem==="empty")return [];
+     if(stateForItem==="removed")return [other];
+     if(stateForItem==="moved")return [{...first,closes_at:"2026-12-24T13:30:00Z"},other];
+     if(stateForItem==="invalid")return [first,{...first,closes_at:"2026-12-24T13:30:00Z"}];
+     if(stateForItem==="reversed")return [{...first,closes_at:"2026-12-24T11:30:00Z"}];
+     return [first,other];
+    }
     if(name==="read_my_city_commercial_pickup_quote"){
      if(state.holdQuote){
       state.holdQuote=false;
@@ -87,6 +95,55 @@ async function preSubmitReviewFeedback(page) {
  console.log('PASS missing pickup time, quote mismatch and unverified terms keep the bag and require fresh consent');
 }
 
+async function refreshPickupSlots(page) {
+ const panel=await boot(page);
+ const cards=panel.locator('[data-commercial-bag-entry]');
+ const first=cards.first();
+ const second=cards.last();
+ const status=panel.getByRole('status');
+ const refresh=first.getByRole('button',{name:'केंद्र के समय जाँचें'});
+ const chooser=first.locator('select');
+ const state=response=>page.evaluate(value=>{qa.slotResponse=value;},response);
+ await expect(cards).toHaveCount(2);
+ await first.locator('input').fill('2');
+ await first.locator('input').dispatchEvent('change');
+ await refresh.click();
+ await chooser.selectOption(L1);
+ await second.getByRole('button',{name:'केंद्र के समय जाँचें'}).click();
+ await second.locator('select').selectOption(L2);
+ await refresh.click();
+ await expect(status).toHaveText('QA woven का चुना समय अभी उपलब्ध है।',{timeout:5000});
+ await expect(chooser).toHaveValue(L1);
+ for(const response of ['moved','removed']){
+  await state(response);
+  await refresh.click();
+  await expect(status).toHaveText('QA woven का चुना समय बदल गया है। उपलब्ध समय फिर चुनें।');
+  await expect(chooser).toHaveValue('');
+  await chooser.selectOption(response==='moved'?L1:ALTERNATE);
+ }
+ for(const response of ['failed','invalid','reversed','empty']){
+  await state(response);
+  await refresh.click();
+  await expect(status).toHaveText(response==='empty'
+   ?'QA woven के लिए अभी केंद्र का समय उपलब्ध नहीं है।'
+   :'QA woven के समय की पुष्टि नहीं मिली। केंद्र के समय फिर जाँचें।');
+  await expect(chooser.locator('option')).toHaveCount(1);
+  await expect(chooser).toHaveValue('');
+  await expect(first.locator('input')).toHaveValue('2');
+  await expect(second.locator('select')).toHaveValue(L2);
+  await state(null);
+  await refresh.click();
+  await chooser.selectOption(L1);
+ }
+ await state('failed');
+ await refresh.click();
+ await expect(chooser).toHaveValue('');
+ await panel.getByRole('button',{name:'सभी दाम और शर्तें जाँचें'}).click();
+ await expect(status).toHaveText('QA woven के लिए पहले लेने का समय चुनें।');
+ assert.equal(await page.evaluate(()=>qa.calls.filter(call=>call.name.startsWith('submit_')||call.name==='read_my_city_commercial_pickup_quote').length),0);
+ console.log('PASS failed, empty, moved and removed pickup times block stale checkout and preserve the rest of the bag');
+}
+
 async function leaveDuringRecheck(page) {
  const panel=await boot(page);
  await review(panel);
@@ -127,4 +184,4 @@ async function leaveDuringRecheck(page) {
 
 (async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});try{for(const width of [390,1440]){let c=await b.newContext({viewport:{width,height:900},serviceWorkers:'block'});try{await c.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin!=='https://offline-q05.invalid'||r.request().method()!=='GET')return r.abort();if(u.pathname==='/gramsetu/marketplace/')return r.fulfill({contentType:'text/html',body:'<!doctype html><html lang="hi"><body></body></html>'});if(u.pathname==='/gramsetu/marketplace/city-commercial-bag.js')return r.fulfill({contentType:'text/javascript',body:fs.readFileSync(path.join(__dirname,'../city-commercial-bag.js'),'utf8')});return r.abort();});let page=await c.newPage(),p=await boot(page,{unknownFirst:true});await expect(p.locator('[data-commercial-bag-entry]')).toHaveCount(2);const first=p.locator('[data-commercial-bag-entry]').first();await first.locator('input').fill('2');await first.locator('input').dispatchEvent('change');await review(p);await expect(p.locator('[data-commercial-batch-reviewed]')).toHaveCount(1);await p.locator('[data-commercial-batch-reviewed] input').check();const before=await page.evaluate(()=>qa.calls.length);await c.setOffline(true);await expect(p.getByRole('status')).toContainText('नेटवर्क नहीं है');await expect(p.locator('[data-commercial-batch-reviewed]')).toHaveCount(0);await expect(p.locator('[data-commercial-bag-entry]')).toHaveCount(0);assert.equal(await page.evaluate(()=>qa.calls.length),before);await c.setOffline(false);await expect(p.getByRole('status')).toContainText('नेटवर्क लौटा');assert.equal(await page.evaluate(()=>qa.calls.length),before);await expect(p.locator('[data-commercial-bag-entry]')).toHaveCount(0);await p.getByRole('button',{name:'सुरक्षित थैला फिर खोलें'}).click();await expect(first.locator('input')).toHaveValue('2');await p.getByRole('button',{name:'सभी दाम और शर्तें जाँचें'}).click();await expect(p.locator('[data-commercial-batch-reviewed]')).toHaveCount(1);assert.equal(await p.locator('[data-commercial-batch-reviewed] input').isChecked(),false);await p.locator('[data-commercial-batch-reviewed] input').check();await p.getByRole('button',{name:'सभी ऑर्डर एक साथ पुष्टि करें'}).click();await expect(p.getByRole('button',{name:'सर्वर से खरीदारी जाँचें'})).toBeVisible();assert.equal(await page.evaluate(()=>qa.calls.filter(x=>x.name.startsWith('submit_')).length),1);await c.setOffline(true);await expect(p.getByRole('button',{name:'सर्वर से खरीदारी जाँचें'})).toHaveCount(0);assert.equal(await page.evaluate(()=>qa.calls.filter(x=>x.name==='read_my_city_commercial_pickup_batch').length),0);await c.setOffline(false);await expect(p.getByRole('status')).toContainText('नेटवर्क लौटा');await expect(p.getByRole('button',{name:'वही अनुरोध फिर भेजें'})).toHaveCount(0);await p.getByRole('button',{name:'सुरक्षित थैला फिर खोलें'}).click();await p.getByRole('button',{name:'सर्वर से खरीदारी जाँचें'}).click();await expect(p.getByRole('button',{name:'वही अनुरोध फिर भेजें'})).toBeVisible();await c.setOffline(true);await expect(p.getByRole('button',{name:'वही अनुरोध फिर भेजें'})).toHaveCount(0);await c.setOffline(false);await p.getByRole('button',{name:'सुरक्षित थैला फिर खोलें'}).click();await expect(p.getByRole('button',{name:'वही अनुरोध फिर भेजें'})).toHaveCount(0);await p.getByRole('button',{name:'सर्वर से खरीदारी जाँचें'}).click();await p.getByRole('button',{name:'वही अनुरोध फिर भेजें'}).click();await expect(p.locator('[data-commercial-batch-receipt]')).toHaveCount(1);const writes=await page.evaluate(()=>qa.calls.filter(x=>x.name.startsWith('submit_')).map(x=>x.args));assert.equal(writes.length,2);assert.deepEqual(writes[0],writes[1]);
  // Account change during known outage clears all previous bag and receipt state.
- p=await boot(page);await expect(p.locator('[data-commercial-bag-entry]')).toHaveCount(2);await c.setOffline(true);await page.evaluate(({OTHER})=>{qa.user=OTHER;window.dispatchEvent(new Event('gramsetu:staging-session-changed'));},{OTHER});await expect(p.locator('[data-commercial-bag-entry]')).toHaveCount(0);await c.setOffline(false);await p.getByRole('button',{name:'सुरक्षित थैला फिर खोलें'}).click();await expect(p.locator('[data-commercial-bag-entry]')).toHaveCount(0);p=await boot(page);await expect(p.locator('[data-commercial-bag-entry]')).toHaveCount(2);await c.setOffline(true);await expect(p.locator('[data-commercial-bag-entry]')).toHaveCount(0);await page.evaluate(()=>{qa.user=null;});await c.setOffline(false);await p.getByRole('button',{name:'सुरक्षित थैला फिर खोलें'}).click();await expect(p.getByRole('status')).toContainText('पुराना थैला हटा दिया गया');assert.equal(await page.evaluate(()=>qa.mod.cityCommercialBagCount()),0);assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);await leaveDuringRecheck(page);await preSubmitReviewFeedback(page);console.log('PASS '+width+' dropped unmounted confirmation, current quantity and slot, Q05 real offline/reconnect, retained quantity+slot draft, fresh consent, explicit readback, same-id replay, revoked retry after reconnect, account clear, no persistence');}finally{await c.close();}}}finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1});
+ p=await boot(page);await expect(p.locator('[data-commercial-bag-entry]')).toHaveCount(2);await c.setOffline(true);await page.evaluate(({OTHER})=>{qa.user=OTHER;window.dispatchEvent(new Event('gramsetu:staging-session-changed'));},{OTHER});await expect(p.locator('[data-commercial-bag-entry]')).toHaveCount(0);await c.setOffline(false);await p.getByRole('button',{name:'सुरक्षित थैला फिर खोलें'}).click();await expect(p.locator('[data-commercial-bag-entry]')).toHaveCount(0);p=await boot(page);await expect(p.locator('[data-commercial-bag-entry]')).toHaveCount(2);await c.setOffline(true);await expect(p.locator('[data-commercial-bag-entry]')).toHaveCount(0);await page.evaluate(()=>{qa.user=null;});await c.setOffline(false);await p.getByRole('button',{name:'सुरक्षित थैला फिर खोलें'}).click();await expect(p.getByRole('status')).toContainText('पुराना थैला हटा दिया गया');assert.equal(await page.evaluate(()=>qa.mod.cityCommercialBagCount()),0);assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);await leaveDuringRecheck(page);await preSubmitReviewFeedback(page);await refreshPickupSlots(page);console.log('PASS '+width+' dropped unmounted confirmation, current quantity and slot, Q05 real offline/reconnect, retained quantity+slot draft, fresh consent, explicit readback, same-id replay, revoked retry after reconnect, account clear, no persistence');}finally{await c.close();}}}finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -192,10 +192,27 @@ export function mountCityCommercialBag(path,target){
    for(const slot of e.slots)s.append(el("option",date(slot.opens_at)+" से "+date(slot.closes_at),{value:slot.slot_id}));
    s.value=e.slot;s.addEventListener("change",()=>{if(!busy){e.slot=s.value;pending=null;}});
    card.append(q,s,btn("केंद्र के समय जाँचें",()=>void run(async(id,g,c)=>{
-    const slots=await rpc("list_my_city_commercial_pickup_slots",{p_scope:e.offer.id});if(!await stable(id,g,c)||entries.get(e.offer.id)!==e)return;
-    if(!Array.isArray(slots)||slots.some(x=>!ID.test(x.slot_id)||!Number.isFinite(Date.parse(x.opens_at))||!Number.isFinite(Date.parse(x.closes_at))))throw Error("SLOT_INVALID");
-    e.slots=slots;if(!slots.some(x=>x.slot_id===e.slot))e.slot="";notice(slots.length?"केंद्र का समय चुनें।":"अभी केंद्र का समय उपलब्ध नहीं।");
-   })),btn("थैले से हटाएँ",()=>{if(!busy){entries.delete(e.offer.id);pending=null;notify();void render();}}));body.append(card);
+    let slots;
+    try{slots=await rpc("list_my_city_commercial_pickup_slots",{p_scope:e.offer.id});}catch{}
+    if(!await stable(id,g,c)||!live()||entries.get(e.offer.id)!==e)return;
+    const selected=e.slots.find(slot=>slot.slot_id===e.slot);
+    const valid=Array.isArray(slots)&&slots.every(slot=>ID.test(slot?.slot_id||"")&&
+     typeof slot.opens_at==="string"&&typeof slot.closes_at==="string"&&Date.parse(slot.opens_at)<Date.parse(slot.closes_at))&&
+     new Set(slots.map(slot=>slot.slot_id)).size===slots.length;
+    if(!valid){
+     e.slot="";e.slots=[];
+     notice(`${product_name} के समय की पुष्टि नहीं मिली। केंद्र के समय फिर जाँचें।`);
+     return;
+    }
+    e.slots=slots;
+    const currentSlot=slots.find(slot=>slot.slot_id===e.slot);
+    const kept=selected&&currentSlot&&selected.opens_at===currentSlot.opens_at&&selected.closes_at===currentSlot.closes_at;
+    if(!kept)e.slot="";
+    if(!slots.length)notice(`${product_name} के लिए अभी केंद्र का समय उपलब्ध नहीं है।`);
+    else if(kept)notice(`${product_name} का चुना समय अभी उपलब्ध है।`);
+    else if(selected)notice(`${product_name} का चुना समय बदल गया है। उपलब्ध समय फिर चुनें।`);
+    else notice(`${product_name} के लिए केंद्र का समय चुनें।`);
+   },`${product_name} के समय की पुष्टि नहीं मिली। केंद्र के समय फिर जाँचें।`)),btn("थैले से हटाएँ",()=>{if(!busy){entries.delete(e.offer.id);pending=null;notify();void render();}}));body.append(card);
   }
   body.append(btn("सभी दाम और शर्तें जाँचें",()=>void run(review,"दाम और शर्तें अभी नहीं जाँची जा सकीं। थैला फिर खोलकर कोशिश करें।")),el("a","और सामान जोड़ें",{href:"#/commercial-city"}));
  }
