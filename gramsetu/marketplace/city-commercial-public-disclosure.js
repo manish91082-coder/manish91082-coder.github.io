@@ -54,3 +54,33 @@ export async function mountCityCommercialComplaintCopy(path,target){
  }
  refresh.onclick=load;const sessionChanged=()=>{if(!section.isConnected)return;body.replaceChildren();user=null;void load();};window.addEventListener("gramsetu:staging-session-changed",sessionChanged);await load();return {dispose(){++epoch;body.replaceChildren();window.removeEventListener("gramsetu:staging-session-changed",sessionChanged);section.remove();}};
 }
+
+// These offer reads do not carry a reviewed label for this exact pack.
+export function appendCityFoodLabelNotice(target,category){
+ if(category!=="VILLAGE_FOOD"&&category!=="MP_FOOD_SPECIALTY")return;
+ const message="इस पैक की सामग्री और एलर्जी की जानकारी यहाँ सत्यापित नहीं है। खरीदने से पहले इसी पैक का जाँचा हुआ लेबल देखें।";
+ const notice=n("div","");
+ notice.dataset.cityFoodLabelStatus="unknown";
+ notice.append(n("p",message));
+ const listen=n("button","एलर्जी की जानकारी सुनें");
+ listen.type="button";
+ listen.className="gs-action";
+ const status=n("p","");
+ status.setAttribute("role","status");
+ listen.addEventListener("click",async()=>{
+  status.textContent="";
+  const failed="एलर्जी की जानकारी सुनाई नहीं जा सकी। संदेश ऊपर लिखा है।";
+  try{
+   const {readWithLocalHindiVoice}=await import("./local-hindi-speech.js");
+   if(!listen.isConnected)return;
+   const started=readWithLocalHindiVoice(message,event=>{
+    if(listen.isConnected&&event?.type==="error"&&!["canceled","interrupted"].includes(event.error))status.textContent=failed;
+   });
+   if(!started)status.textContent="इस डिवाइस पर स्थानीय हिंदी आवाज़ उपलब्ध नहीं है। संदेश ऊपर लिखा है।";
+  }catch{
+   if(listen.isConnected)status.textContent=failed;
+  }
+ });
+ notice.append(listen,status);
+ target.append(notice);
+}

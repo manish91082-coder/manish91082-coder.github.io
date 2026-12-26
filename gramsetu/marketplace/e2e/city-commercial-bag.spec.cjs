@@ -38,7 +38,7 @@ async function boot(page,options={}){
   state.offers=offers;
   if(options.enabled!==false){for(const o of offers)await mod.addCityCommercialOfferToBag(o);}
   state.mount=mod.mountCityCommercialBag("/workspace/customer/cart",target);
- },{offers,TERMS,U,OTHER,S1,S2,L1,L2,MER1,MER2,SITE,options:{...options,sha:sha(TERMS)}});
+ },{offers:options.food?[{...offers[0],category_class:"VILLAGE_FOOD"},offers[1]]:offers,TERMS,U,OTHER,S1,S2,L1,L2,MER1,MER2,SITE,options:{...options,sha:sha(TERMS)}});
  return page.locator("#bag-qa");
 }
 async function review(p){
@@ -151,4 +151,32 @@ test("actual disposable SQL bridge multi-item legal seller cart and exact fee re
  await expect(p.locator("[data-commercial-batch-reviewed]")).toBeVisible();
  await p.locator('[data-commercial-batch-reviewed] input[type=checkbox]').check();await p.getByRole("button",{name:"सभी ऑर्डर एक साथ पुष्टि करें"}).click();
  await expect(p.locator("[data-commercial-batch-receipt]")).toBeVisible();await expect(p.getByRole("link",{name:"मेरे ऑर्डर और अलग रसीदें खोलें"})).toBeVisible();
+});
+
+test("food label status remains visible before batch consent and uses only a local Hindi voice",async({page})=>{
+ await page.addInitScript(()=>{
+  const local={lang:"hi-IN",localService:true},remote={lang:"hi-IN",localService:false};
+  window.foodSpeech={local:false,heard:[]};
+  window.SpeechSynthesisUtterance=class {constructor(text){this.text=text;}};
+  Object.defineProperty(window,"speechSynthesis",{value:{
+   getVoices:()=>window.foodSpeech.local?[remote,local]:[remote],
+   cancel(){},
+   speak(utterance){window.foodSpeech.heard.push({text:utterance.text,local:utterance.voice.localService});}
+  }});
+ });
+ const p=await boot(page,{food:true});
+ const note=p.locator("[data-city-food-label-status=unknown]");
+ await expect(note).toHaveCount(1);
+ await expect(note).toContainText("इस पैक की सामग्री और एलर्जी की जानकारी यहाँ सत्यापित नहीं है");
+ await review(p);
+ const reviewed=p.locator("[data-commercial-batch-reviewed]");
+ await expect(reviewed.locator("[data-city-food-label-status=unknown]")).toHaveCount(1);
+ const listen=reviewed.getByRole("button",{name:"एलर्जी की जानकारी सुनें"});
+ await listen.click();
+ await expect(reviewed.getByText("इस डिवाइस पर स्थानीय हिंदी आवाज़ उपलब्ध नहीं है। संदेश ऊपर लिखा है।")).toBeVisible();
+ expect(await page.evaluate(()=>foodSpeech.heard)).toEqual([]);
+ await page.evaluate(()=>{foodSpeech.local=true;});
+ await listen.click();
+ await expect.poll(()=>page.evaluate(()=>foodSpeech.heard)).toEqual([{text:"इस पैक की सामग्री और एलर्जी की जानकारी यहाँ सत्यापित नहीं है। खरीदने से पहले इसी पैक का जाँचा हुआ लेबल देखें।",local:true}]);
+ expect(await page.evaluate(()=>qa.calls.some(x=>x.name.startsWith("submit_")))).toBe(false);
 });

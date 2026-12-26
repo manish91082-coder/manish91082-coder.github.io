@@ -1,4 +1,4 @@
-import {mountCityCommercialPublicOfferDisclosure} from './city-commercial-public-disclosure.js';
+import {appendCityFoodLabelNotice,mountCityCommercialPublicOfferDisclosure} from './city-commercial-public-disclosure.js';
 // Commercial City UI is explicitly injected by its approved build, never query/localStorage enabled.
 // Proof raw bytes are held only in the current buyer's memory; never logged, serialized or persisted.
 let configuration=null;
@@ -131,6 +131,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  appendPriceReadout(card,'पैक का भाव सुनें',[item.product_name,
   `${cfg.reviewOnly?'उदाहरण दाम। ':''}${item.net_quantity} ${item.quantity_unit}, ${money(item.unit_price_minor)} प्रति पैक`,
   comparison,`कर ${money(item.tax_per_unit_minor)} प्रति पैक। केंद्र शुल्क ${money(item.pickup_fee_minor)}`],item.product_name);
+ appendCityFoodLabelNotice(card,item.category_class);
  cards.append(card);if(cfg.reviewOnly){card.append(node('p','केवल देखने के लिए · खरीद उपलब्ध नहीं',{'role':'note'}));continue;}if(cfg.pickupCheckoutEnabled===false){const needsSignIn=cfg.pickupCheckoutSignInRequired===true;card.append(node('p',needsSignIn?'खरीद के लिए अधिकृत खाते में साइन इन करें। उपलब्धता केवल देखें।':'खरीद की पूरी जाँची क्षमता अभी उपलब्ध नहीं। उपलब्धता केवल देखें।',{'role':'note'}));if(needsSignIn)card.append(node('a','साइन इन करें',{href:'#/account',class:'gs-action'}));continue;}if(cfg.mode==='live'){const disclosure=node('div',null);card.append(disclosure);const disclosed=await mountCityCommercialPublicOfferDisclosure(item,disclosure);if(!valid(e)||pin.value!==requestedPin)return;if(!disclosed)continue;}card.append(button('थैले में जोड़ें',()=>guarded(async x=>{const id=await session(x);if(!valid(x))return;if(cfg.mode==='live'){const previous=card.querySelector('[data-city-public-offer]');previous?.parentElement?.remove();const current=node('div',null);card.append(current);if(!await mountCityCommercialPublicOfferDisclosure(item,current)||!valid(x)){card.querySelector('button')?.remove();notice('वर्तमान विक्रेता जानकारी उपलब्ध नहीं।');return;}}if(!id){notice('पहले साइन इन करें।');cards.prepend(login());return;}if(cfg.batchBagEnabled===true){
   const added=await (await import("./city-commercial-bag.js")).addCityCommercialOfferToBag(item,1);
   if(!valid(x))return;
@@ -154,6 +155,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  confirmed.replaceChildren(node('h3','आपका पूरा हिसाब'),node('p',item.product_name+' · '+n+' पैक · '+item.net_quantity+' '+item.quantity_unit+' प्रति पैक'),node('p','लेने का केंद्र: '+q.pickup_site_name),breakdown,node('p',`समय: ${time(q.opens_at)} से ${time(q.closes_at)}`),node('p','विक्रेता की मंज़ूरी के बाद ही भुगतान शुरू होगा।'),node('h4','खरीद और वापसी की मंज़ूर शर्तें'),node('p',terms));const comparison=appendComparisonPrice(confirmed,item,q.unit_price_minor);
  appendPriceReadout(confirmed,'कुल हिसाब सुनें',[item.product_name,`${n} पैक। ${money(q.unit_price_minor)} प्रति पैक`,comparison,
   `सामान का दाम ${money(q.subtotal_minor)}। कर ${money(q.tax_minor)}। केंद्र शुल्क ${money(q.pickup_fee_minor)}। कुल देने हैं ${money(q.total_minor)}`]);
+ appendCityFoodLabelNotice(confirmed,item.category_class);
  const check=node('input',null,{type:'checkbox'});const lab=node('label','मैंने उत्पाद, पैक की संख्या, कुल दाम, केंद्र, लेने का समय और खरीद-वापसी की शर्तें देखकर पुष्टि की।');lab.prepend(check);const send=button('ऑर्डर भेजें',()=>guarded(async y=>{if(!check.checked){notice('पहले अपनी पुष्टि करें।');return;}if(pending!==draft||editRevision!==revision||Number(qty.value)!==n||select.value!==slot||bag!==item){if(!pending?.submitted){pending=null;confirmed.replaceChildren();notice('मात्रा या समय बदला है। कुल दाम और शर्तें फिर देखें।');}return;}qty.disabled=true;select.disabled=true;check.disabled=true;send.disabled=true;try{
   if(await submit(y,draft)==='REVIEW_AGAIN'){
    changed();
