@@ -3204,3 +3204,7 @@ The original `producer/orders` route now identifies its approved supply-consent 
 ### City E11 operations partner review
 
 The original `/workspace/ops/partners` route uses the typed 30-record enrollment review request. It shows the existing enrollment review link when an assigned partner has an available operation and the independently configured review route is enabled. The link opens the existing queue, which reloads actor and assignments. Chromium with intercepted synthetic responses covers scoped lists, a missing action, a disabled write route, an unrelated account and a normal click without a mutation. Hosted managed-role acceptance and genuine hosted TEST payment remain open.
+
+### City E11 assigned pickup orders and transport
+
+Original `ops/orders` and `ops/logistics` screens link to each other only after the current screen has fresh assigned data and the other read route is independently enabled. Each destination fetches its own assignment-scoped data. An empty, denied or stale view clears the records and link. The link carries no order reference; the reviewed work references identify display rows and grant no operation. Desktop/mobile Chromium uses intercepted synthetic responses. Exact hosted acceptance remains pending.

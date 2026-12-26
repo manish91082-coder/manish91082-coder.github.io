@@ -382,7 +382,15 @@ export async function createRichCityShell(){
   if(opsSystemAllowed(p)){const view=current;heading(host,'मेरी आवंटित TEST प्रोफ़ाइल की स्थिति','सिर्फ सीमित पिकअप स्थिति पढ़ना। वास्तविक सेटिंग, वैश्विक सिस्टम स्वास्थ्य या प्रशासनिक कार्रवाई नहीं।');const target=node('section');host.append(target);panelMount=mountOpsSystem(target,{reader:opsSystemReader,isCurrent:()=>active()&&current===view});return;}
   if(opsAuditAllowed(p)){const view=current;heading(host,'आवंटित ऑर्डर की दर्ज गतिविधि · नियंत्रित परीक्षण','चार संभावित जर्नल घटनाओं का सुरक्षित पढ़ना; संपूर्ण ऑडिट नहीं।');const target=node('section');host.append(target);panelMount=mountOpsAudit(target,{reader:opsAuditReader,isCurrent:()=>active()&&current===view});return;}
   if(mediaMetadataAllowed(p)){const view=current;heading(host,'चित्र समीक्षा · केवल दर्ज विवरण · नियंत्रित परीक्षण','केवल एक आवंटित प्रकाशन का सुरक्षित मेटाडेटा; वास्तविक फोटो, अधिकार प्रमाण और स्वीकृति कार्रवाई अलग और बंद।');const target=node('section');host.append(target);panelMount=mountMediaMetadata(target,{reader:mediaMetadataReader,isCurrent:()=>active()&&current===view});return;}
-  if(opsWorkAllowed(p)){const view=current,action=opsWorkRoutes.get(p);heading(host,action==='orders'?'आवंटित पिकअप ऑर्डर · नियंत्रित परीक्षण':'आवंटित पिकअप परिवहन और माल की स्थिति · नियंत्रित परीक्षण','केवल अधिकृत सीमित रिकॉर्ड का पढ़ना। कोई वास्तविक कार्रवाई या वैश्विक नियंत्रण नहीं।');const target=node('section');host.append(target);panelMount=mountOpsWork(target,{action,reader:opsWorkClient[action],isCurrent:()=>active()&&current===view});return;}
+  if(opsWorkAllowed(p)){
+   const view=current,action=opsWorkRoutes.get(p);
+   const relatedPath=action==='orders'?'/workspace/ops/logistics':'/workspace/ops/orders';
+   const relatedLabel=action==='orders'?'पिकअप परिवहन की स्थिति देखें':'आवंटित पिकअप ऑर्डर देखें';
+   heading(host,action==='orders'?'आवंटित पिकअप ऑर्डर · नियंत्रित परीक्षण':'आवंटित पिकअप परिवहन और माल की स्थिति · नियंत्रित परीक्षण','केवल आवंटित रिकॉर्ड की जाँची हुई स्थिति।');
+   const target=node('section');host.append(target);
+   panelMount=mountOpsWork(target,{action,reader:opsWorkClient[action],isCurrent:()=>active()&&current===view,relatedLink:opsWorkAllowed(relatedPath)?link(relatedPath,relatedLabel):null});
+   return;
+  }
   if(wishlistAllowed(p)){const view=current;heading(host,'मेरी पसंद के उत्पाद संदर्भ · नियंत्रित परीक्षण','केवल अपना निजी पसंद रिकॉर्ड। खरीद, स्टॉक आरक्षण या वास्तविक भुगतान नहीं।');appendCustomerNav(host,p);const target=node('section');host.append(target);panelMount=mountRichWishlist(target,{client:wishlistClient,isCurrent:()=>active()&&current===view});return;}
   if(opsHealthAllowed(p)){const view=current;heading(host,'संचालन के प्राथमिक संकेत · नियंत्रित परीक्षण','सिर्फ आवंटित सीमित पिकअप समीक्षा। कोई वैश्विक अलर्ट, संचालन अधिकार या भुगतान कार्रवाई नहीं।');const target=node('section');host.append(target);panelMount=mountOpsHealthSummary(target,{readHealth:opsHealthReader,isCurrent:()=>active()&&current===view});return;}
   if(savedAddressAllowed(p)){

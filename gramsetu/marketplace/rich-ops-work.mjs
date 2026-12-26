@@ -18,13 +18,14 @@ export async function createOpsWorkClient({build,approval,actor,getSession,origi
 }
 const n=(tag,t)=>{const e=document.createElement(tag);if(t!=null)e.textContent=String(t);return e;};
 const yn=v=>v?'दर्ज है':'दर्ज नहीं';
-export function mountOpsWork(target,{action,reader,isCurrent}){
+export function mountOpsWork(target,{action,reader,isCurrent,relatedLink}){
  need(actions.includes(action)&&typeof reader==='function'&&typeof isCurrent==='function');let disposed=false,epoch=0;
  const intro=n('p','केवल मौजूदा हस्ताक्षरित परीक्षण प्रोफ़ाइल के स्वीकृत पिकअप ऑफ़र, स्लॉट और व्यापारी से जुड़े आवंटित रिकॉर्ड। पूरे नेटवर्क की सूची नहीं। राशि, निजी विवरण, नया काम या होम सेवा नहीं। संदर्भ चिह्न किसी कार्रवाई की पहचान संख्या नहीं है।');
  const status=n('p');status.setAttribute('role','status');status.setAttribute('aria-live','polite');const cards=n('section'),refresh=n('button','सर्वर स्थिति फिर देखें');refresh.type='button';refresh.className='gs-action';target.replaceChildren(intro,status,cards,refresh);
  async function load(){const v=++epoch;cards.replaceChildren();status.textContent='आवंटित रिकॉर्ड जाँचे जा रहे हैं।';refresh.disabled=true;const live=()=>!disposed&&target.isConnected&&v===epoch&&isCurrent();
  try{const page=validateOpsWork(await reader(),action);if(!live())return;status.textContent='सर्वर जाँच '+new Intl.DateTimeFormat('hi-IN',{timeZone:'Asia/Kolkata',dateStyle:'short',timeStyle:'medium'}).format(new Date(page.asOf))+' · इस सीमित प्रोफ़ाइल के '+page.totalOrders+' ऑर्डर।';if(page.truncated)cards.append(n('p','अधिक रिकॉर्ड हैं; केवल पहले 20 इस समीक्षा में।'));if(!page.rows.length)cards.append(n('p','इस स्वीकृत सीमित प्रोफ़ाइल में इस समय कोई आवंटित रिकॉर्ड नहीं मिला।'));
  for(const row of page.rows){const card=n('article');card.className='gs-card';card.append(n('h2',row.workRef),n('p','ऑर्डर: '+orderLabels[row.orderState]));if(action==='logistics'){const dl=n('dl');for(const [k,v] of [['आरक्षण',reserveLabels[row.reservationState]],['माल की स्थिति',lotLabels[row.lotState]],['विक्रेता पुष्टि',yn(row.sellerAccepted)],['पैक प्रमाण',yn(row.packedRecorded)],['सामान सौंपने का प्रमाण',yn(row.handoverRecorded)]])dl.append(n('dt',k),n('dd',v));card.append(dl);}cards.append(card);}
+ if(page.rows.length&&relatedLink)cards.append(relatedLink);
  }catch{if(live()){cards.replaceChildren();status.textContent='आवंटित रिकॉर्ड की वर्तमान पुष्टि नहीं मिली। इसे खाली या सुरक्षित स्थिति न मानें।';}}finally{if(live())refresh.disabled=false;}}
  refresh.onclick=()=>void load();void load();return{dispose(){disposed=true;epoch++;target.replaceChildren();}};
 }
