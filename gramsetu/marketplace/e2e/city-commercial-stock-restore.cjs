@@ -75,11 +75,14 @@ const ack=page=>expect(page.getByText("आवाजाही सर्वर प
    await expect(lot(seller.page,fixture.independent)).toBeVisible();await expect(lot(seller.page,fixture.child)).toHaveCount(0);
    await expect(lot(seller.page,fixture.titleSource).getByText("बैच बंद")).toBeVisible();
    await expect(lot(seller.page,fixture.titleSource).getByText("मालिकाना हस्तांतरण में गई मात्रा")).toBeVisible();
+   if(stage==="PURCHASE_REVOKED"){
+    await expect(lot(seller.page,fixture.independent).getByText("इस समय सूची और बैच की सर्वर जाँच पास; ऑर्डर पर फिर जाँच होगी")).toBeVisible();
+   }
    await seller.close();
    const retailer=await open(browser,fixture.retailer,"seller","inventory",true);
    await expect(lot(retailer.page,fixture.child).getByText("जाँची थोक खरीद का मालिकाना रिकॉर्ड")).toBeVisible();
    await expect(lot(retailer.page,fixture.independent)).toHaveCount(0);
-   await expect(lot(retailer.page,fixture.child).getByText(stage==="REVOKED"?"बिक्री की पुष्टि बाकी — सिर्फ़ स्टॉक रिकॉर्ड":"इस समय सूची और बैच की सर्वर जाँच पास; ऑर्डर पर फिर जाँच होगी")).toBeVisible();
+   await expect(lot(retailer.page,fixture.child).getByText((stage==="REVOKED"||stage==="PURCHASE_REVOKED")?"बिक्री की पुष्टि बाकी — सिर्फ़ स्टॉक रिकॉर्ड":"इस समय सूची और बैच की सर्वर जाँच पास; ऑर्डर पर फिर जाँच होगी")).toBeVisible();
    await expect(retailer.page.locator("[data-commercial-stock-work]")).toHaveCount(0);
    await retailer.close();
    const counter=await open(browser,fixture.counter,"franchise","operations",true);

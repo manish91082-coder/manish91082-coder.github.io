@@ -176,6 +176,15 @@ def exercise_city_commercial_franchise_owned_retail(db):
         cards=val("SELECT marketplace.list_city_commercial_pickup_offers('456001',12)")
         assert len(cards)==2 and {c['sale_model'] for c in cards}=={'INDEPENDENT_SELLER_ONLINE','FRANCHISE_RETAIL_OWNED'}
         trusted()
+        # Revoke the purchase evidence without turning off the offer. The stock
+        # dashboard must withhold resale eligibility but preserve ownership history.
+        with db.transaction(force_rollback=True):
+            db.execute("UPDATE marketplace.city_commercial_wholesale_purchase_evidence SET revoked_at=clock_timestamp() WHERE id=%s",(purchase,))
+            assert val("SELECT sales_enabled FROM marketplace.city_commercial_offer_scopes WHERE id=%s",(scope_f,)) is True
+            assert val("SELECT marketplace.city_commercial_offer_scope_is_current(%s,true)",(scope_f,)) is False
+            assert val("SELECT marketplace.city_commercial_offer_scope_is_current(%s,true)",(scope,)) is True
+            exercise_city_commercial_stock_browser(db,stock_fixture,'PURCHASE_REVOKED')
+
         settlement_s=settlement_contract_fixture(db,scope,finance,ops)
         settlement_f=settlement_contract_fixture(db,scope_f,finance,ops)
         with db.transaction(force_rollback=True):
