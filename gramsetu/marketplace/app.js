@@ -161,11 +161,31 @@ function catalogueProductLocality(product){
   ? '<span class="locality-identity locality-identity--compact"><small class="locality-scope locality-scope--pending">निर्माण स्थान की पुष्टि बाकी</small></span>'
   : localityMarkup(product.district,true);
 }
+function descriptionEvidenceFor(product){
+ if(product.description_status!=="SOURCE_BACKED"||!Array.isArray(product.description_evidence))return [];
+ const evidence=[];
+ for(const item of product.description_evidence){
+  const value=item?.url||item?.source_url;
+  if(typeof value!=="string")continue;
+  try{
+   const url=new URL(value);
+   if(!["https:","http:"].includes(url.protocol)||url.username||url.password)continue;
+   evidence.push({url:url.href,title:item.source_title||item.publisher||"मूल संदर्भ",checkedOn:item.checked_on||""});
+  }catch{continue;}
+ }
+ return evidence;
+}
 function card(p){
  const d=divFor(p),tone=d==="local-food"?"food":d==="arts-crafts"?"craft":"";
  const title=p.name_hi||p.name||"उत्पाद";
  const description=p.description_hi||p.description||"इस उत्पाद का विवरण उपलब्ध नहीं है।";
- const descriptionStatus=p.description_status==="SOURCE_BACKED"?`<small class="description-evidence-status is-source-backed">स्रोत-आधारित संदर्भ · उत्पाद सत्यापन बाकी</small>`:p.description_status==="NEEDS_REVIEW"?`<small class="description-evidence-status is-needs-review">विवरण समीक्षा में</small>`:`<small class="description-evidence-status is-research-pending">विवरण पर शोध जारी</small>`;
+ const descriptionStatus=descriptionEvidenceFor(p).length
+  ? `<small class="description-evidence-status is-source-backed">स्रोत-आधारित संदर्भ · उत्पाद सत्यापन बाकी</small>`
+  : p.description_status==="SOURCE_BACKED"
+  ? `<small class="description-evidence-status is-needs-review">स्रोत लिंक अभी उपलब्ध नहीं</small>`
+  : p.description_status==="NEEDS_REVIEW"
+  ? `<small class="description-evidence-status is-needs-review">विवरण समीक्षा में</small>`
+  : `<small class="description-evidence-status is-research-pending">विवरण पर शोध जारी</small>`;
  return `<article class="product-card" data-product-id="${esc(p.id)}" data-division="${d}"><a class="product-art ${tone}" data-product-id="${esc(p.id)}" href="#/product/${encodeURIComponent(p.id)}" aria-label="${esc(title)} की उत्पाद-छवि और विवरण खोलें"></a><div class="product-info"><div class="product-meta"><span>${esc(p.id)}</span>${catalogueProductLocality(p)}</div><h3>${esc(title)}</h3><p>${esc(description.slice(0,220))}</p>${descriptionStatus}<span class="status-pending">विक्रेता पुष्टि बाकी</span><div class="product-actions"><small>कीमत और स्टॉक<br>पुष्टि बाकी</small><a href="#/product/${encodeURIComponent(p.id)}">विवरण देखें →</a></div></div></article>`;
 }
 function cards(rows,limit=48){return rows.length?`<div class="product-grid">${rows.slice(0,limit).map(card).join("")}</div>`:`<div class="empty-state">🔎<br><b>अभी इस खोज में कोई रिकॉर्ड नहीं मिला।</b><p>दूसरा नाम या जिला चुनें। इससे यह साबित नहीं होता कि वहाँ उत्पादक नहीं हैं।</p></div>`}
@@ -390,9 +410,9 @@ function product(id){
  if(isCatalogueService(p))return serviceReference(p);
  const d=divFor(p),m=DIV[d];
  const has=(value)=>value!==undefined&&value!==null&&String(value).trim()!=="";
- const descriptionEvidence=(Array.isArray(p.description_evidence)?p.description_evidence:[]).map(item=>({url:item.url||item.source_url||"",title:item.source_title||item.publisher||"मूल संदर्भ",checkedOn:item.checked_on||""})).filter(item=>/^https?:\/\//i.test(item.url));
- const descriptionStatusLabel=p.description_status==="SOURCE_BACKED"?"स्रोत-आधारित संदर्भ उपलब्ध":p.description_status==="NEEDS_REVIEW"?"विवरण समीक्षा में":"विवरण पर शोध जारी";
- const descriptionResearchMarkup=p.description_status==="SOURCE_BACKED"?`<div class="description-evidence-panel"><strong>${descriptionStatusLabel}</strong><p>ये स्रोत उत्पाद-परिवार, कला-परंपरा या दर्ज संदर्भ का समर्थन करते हैं। ये इस विशेष वस्तु, निर्माता, गाँव, बैच, सामग्री या विक्रेता की स्वतंत्र पुष्टि नहीं हैं।</p><div class="description-evidence-links">${descriptionEvidence.map(item=>`<span><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)} ↗</a>${/^\d{4}-\d{2}-\d{2}$/.test(item.checkedOn)?` <small>स्रोत जाँचा <time datetime="${item.checkedOn}">${item.checkedOn}</time></small>`:""}</span>`).join("")}</div></div>`:`<p class="description-status-note">${descriptionStatusLabel}; उत्पाद के वास्तविक विनिर्देश, निर्माता और उपलब्धता की पुष्टि बाकी है।</p>`;
+ const descriptionEvidence=descriptionEvidenceFor(p);
+ const descriptionStatusLabel=descriptionEvidence.length?"स्रोत-आधारित संदर्भ उपलब्ध":p.description_status==="SOURCE_BACKED"?"स्रोत लिंक अभी उपलब्ध नहीं":p.description_status==="NEEDS_REVIEW"?"विवरण समीक्षा में":"विवरण पर शोध जारी";
+ const descriptionResearchMarkup=descriptionEvidence.length?`<div class="description-evidence-panel"><strong>${descriptionStatusLabel}</strong><p>ये स्रोत उत्पाद-परिवार, कला-परंपरा या दर्ज संदर्भ का समर्थन करते हैं। ये इस विशेष वस्तु, निर्माता, गाँव, बैच, सामग्री या विक्रेता की स्वतंत्र पुष्टि नहीं हैं।</p><div class="description-evidence-links">${descriptionEvidence.map(item=>`<span><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)} ↗</a>${/^\d{4}-\d{2}-\d{2}$/.test(item.checkedOn)?` <small>स्रोत जाँचा <time datetime="${item.checkedOn}">${item.checkedOn}</time></small>`:""}</span>`).join("")}</div></div>`:`<p class="description-status-note">${descriptionStatusLabel}; उत्पाद के वास्तविक विनिर्देश, निर्माता और उपलब्धता की पुष्टि बाकी है।</p>`;
  const sourceLink=has(p.source_url)&&/^https?:\/\//i.test(String(p.source_url).trim());
  const sourceName=has(p.source_name), evidenceNote=has(p.evidence_note), sourceStatus=has(p.source_status);
  const categorySource=p.source_reference_scope==="CATEGORY_REFERENCE";

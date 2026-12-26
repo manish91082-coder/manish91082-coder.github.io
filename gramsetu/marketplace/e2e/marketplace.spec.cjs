@@ -2576,6 +2576,28 @@ test("source-backed Hindi descriptions and evidence links are joined by exact pr
   await expect(links.first()).toHaveAttribute("href", /^https:\/\//);
 });
 
+test("catalogue keeps the product visible when its description evidence is unavailable", async ({page}) => {
+  const id = "CRAFT-0001";
+  let description;
+  await page.route("**/catalogue-v0.5.json", async route => {
+    const response = await route.fetch();
+    const payload = await response.json();
+    const row = payload.records.find(record => record.id === id);
+    description = row.description_hi;
+    row.description_evidence = [null, {source_url:"not an absolute web URL"}, {source_url:"https://"}];
+    await route.fulfill({response,json:payload});
+  });
+  await openApp(page);
+  await page.evaluate(product => {location.hash = "#/search?q="+product;}, id);
+  const card = page.locator('.product-card[data-product-id="'+id+'"]');
+  await expect(card.locator(".description-evidence-status")).toHaveText("स्रोत लिंक अभी उपलब्ध नहीं");
+  await expect(card.locator(".is-source-backed")).toHaveCount(0);
+  await card.locator('a[href="#/product/'+id+'"]').first().click();
+  await expect(page.locator(".description-status-note")).toContainText("स्रोत लिंक अभी उपलब्ध नहीं");
+  await expect(page.locator(".description-evidence-panel a")).toHaveCount(0);
+  await expect(page.locator("#app-main")).toContainText(description);
+});
+
 test("consumer product cards use exact-SKU photos or honest pending states only", async ({ page }) => {
   await openApp(page);
   const manifest=await page.evaluate(async()=>fetch("./product-image-manifest-v2.json",{cache:"no-store"}).then(r=>r.json()));
