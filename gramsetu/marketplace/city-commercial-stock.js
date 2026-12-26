@@ -90,6 +90,9 @@ export function mountCityCommercialStock(panel,role,tab,config){
   if(row.view_scope==="OWNER"&&row.reviewable_available_quantity===0){
    card.append(el("p","इस बैच में बिक्री की जाँच के लिए उपलब्ध मात्रा 0 है।"));
   }
+  if(row.view_scope==="OWNER"&&row.recorded_available_quantity>0&&row.sale_scope_status==="OFFER_REVIEW_REQUIRED"){
+   card.append(el("p","इस बैच में माल दर्ज है। बिक्री की पुष्टि होने तक इसे बिक्री के लिए उपलब्ध न मानें।"));
+  }
   region.append(card);
  }
  function renderHistory(region,row){
