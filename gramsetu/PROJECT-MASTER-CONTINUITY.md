@@ -10,6 +10,8 @@ The private 26 December handoff archive matches its published digest. The unfini
 
 Cycle operating rule ([A-EFFICIENCY-01](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8089536530)). Start from the current SHA, active milestone, unresolved task IDs, exact failure evidence and next action. Read only the relevant source and logs. Use the fewest independent work lanes needed and focus iteration tests on the changed behavior. Keep the mandatory integrated release checks and their exact evidence. Copy compact checkpoints into this ledger and the queue, and use higher reasoning only when supported and needed. Keep all release conditions and the existing Goal intact.
 
+The [City coverage crosswalk](city-mvp-acceptance/LOCAL-REVIEW-EVIDENCE-CROSSWALK.md#city-evidence-through-application-commit-f73801eb) ties local results through application commit `f73801eb` to the 117/57/47 inventories. It preserves source-specific test evidence and the open exact-build and release checks.
+
 ## GramSetu v2.2 execution ledger
 
 ### Local speech, OCR and notification draft boundaries
