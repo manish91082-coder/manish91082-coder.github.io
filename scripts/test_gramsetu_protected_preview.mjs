@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
-import { checkCurrentCityProtectedPreview, checkProtectedPreview, createCityPreviewAssetReader } from './check_gramsetu_protected_preview.mjs';
+import { checkCurrentCityProtectedPreview, checkProtectedPreview, createCityPreviewAssetReader,
+  createVercelCityPreviewObserver } from './check_gramsetu_protected_preview.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -313,4 +314,85 @@ test('current verifier checks a streamed, payment-disabled packet via the scoped
     assetOrigin + '/gramsetu/marketplace/city-commercial-build.js', assetOrigin + assetPath,
   ]);
   assert.deepEqual(run.events, ['observe', 'observe']);
+});
+
+function vercelControlPlaneFixture() {
+  const run = currentBranchFixture();
+  const scope = run.options.expected;
+  const meta = {
+    githubCommitSha: scope.sourceSha, githubCommitRef: scope.gitRef.slice('refs/heads/'.length),
+    githubOrg: 'manish91082-coder', githubRepo: 'manish91082-coder.github.io',
+  };
+  const detail = {
+    id: scope.deploymentId, url: new URL(scope.origin).hostname, project: { id: scope.projectId },
+    source: 'git', state: 'READY', readyState: 'READY', target: null, meta,
+  };
+  const row = { id: detail.id, url: detail.url, state: 'READY', target: null, meta: { ...meta } };
+  const events = [];
+  const ports = {
+    clock: run.options.clock,
+    getDeployment: async (query, { signal }) => {
+      assert.deepEqual(query, { idOrUrl: scope.deploymentId, withGitRepoInfo: true });
+      assert.ok(signal instanceof AbortSignal);
+      events.push('detail');
+      return detail;
+    },
+    listDeployments: async (query, { signal }) => {
+      assert.deepEqual(query, { projectId: scope.projectId, branch: meta.githubCommitRef,
+        sha: meta.githubCommitSha, target: 'preview', limit: 20 });
+      assert.ok(signal instanceof AbortSignal);
+      events.push('list');
+      return [row];
+    },
+  };
+  return { run, detail, row, ports, events, context: { projectId: scope.projectId, deploymentId: scope.deploymentId },
+    options: { signal: new AbortController().signal } };
+}
+
+test('reconciles Vercel Git detail with authenticated Preview inventory even when both targets are null', async () => {
+  const f = vercelControlPlaneFixture();
+  const observed = await createVercelCityPreviewObserver(f.ports)(f.context, f.options);
+  assert.deepEqual(observed, { ...f.run.metadata, observedAtMs: f.ports.clock() });
+  assert.deepEqual(f.events, ['detail', 'list']);
+});
+
+test('missing or contradictory project, source, target, repo, SHA or Git ref fails before Preview lookup', async () => {
+  for (const mutate of [
+    d => { delete d.project; }, d => { d.project = { id: 'prj_other' }; },
+    d => { d.source = 'cli'; }, d => { delete d.target; }, d => { d.target = 'production'; },
+    d => { d.meta.githubRepo = 'other'; }, d => { delete d.meta.githubOrg; },
+    d => { delete d.meta.githubCommitRef; }, d => { d.meta.githubCommitRef = 'main'; },
+    d => { delete d.meta.githubCommitSha; }, d => { d.state = 'ERROR'; },
+    d => { d.gitSource = { type: 'github', ref: 'main', sha: d.meta.githubCommitSha }; },
+  ]) {
+    const f = vercelControlPlaneFixture();
+    mutate(f.detail);
+    await assert.rejects(createVercelCityPreviewObserver(f.ports)(f.context, f.options), /VERCEL_.*MISMATCH/);
+    assert.deepEqual(f.events, ['detail']);
+  }
+});
+
+test('Preview-filtered inventory must independently have one exact matching deployment', async () => {
+  for (const rows of [
+    () => [],
+    row => [row, row],
+    row => [{ ...row, url: 'wrong.invalid' }],
+    row => [{ ...row, state: 'ERROR' }],
+    row => [{ ...row, meta: { ...row.meta, githubCommitSha: 'b'.repeat(40) } }],
+    row => [{ ...row, target: undefined }],
+  ]) {
+    const f = vercelControlPlaneFixture();
+    const observe = createVercelCityPreviewObserver({ ...f.ports, listDeployments: async () => rows(f.row) });
+    await assert.rejects(observe(f.context, f.options), /VERCEL_PREVIEW_NOT_OBSERVED/);
+  }
+});
+
+test('observed Vercel source cannot substitute for a different reviewed manifest target', async () => {
+  const f = vercelControlPlaneFixture();
+  const observedSha = 'c'.repeat(40);
+  f.detail.meta.githubCommitSha = observedSha;
+  f.row.meta.githubCommitSha = observedSha;
+  const observer = createVercelCityPreviewObserver(f.ports);
+  await assert.rejects(checkCurrentCityProtectedPreview({ ...f.run.options, observeDeployment: observer }), /DEPLOYMENT_MISMATCH/);
+  assert.deepEqual(f.run.events, []);
 });

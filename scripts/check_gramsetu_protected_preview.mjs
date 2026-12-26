@@ -207,3 +207,68 @@ export function createCityPreviewAssetReader({ origin, fetchAsset } = {}) {
     }
   };
 }
+
+/**
+ * Reconcile two authenticated Vercel control-plane results. The list port must
+ * honor the Preview, project, branch, and SHA filters forwarded by this reader.
+ */
+export function createVercelCityPreviewObserver({ getDeployment, listDeployments, clock = Date.now } = {}) {
+  if (typeof getDeployment !== 'function' || typeof listDeployments !== 'function' ||
+      typeof clock !== 'function') fail('VERCEL_OBSERVER_REQUIRED');
+
+  return async function observeDeployment(context, { signal } = {}) {
+    if (!object(context) || !matches(/^dpl_[A-Za-z0-9]+$/u, context.deploymentId) ||
+        !matches(/^prj_[A-Za-z0-9]+$/u, context.projectId) ||
+        !(signal instanceof AbortSignal) || signal.aborted) fail('VERCEL_OBSERVATION_SCOPE_REQUIRED');
+
+    const { deploymentId, projectId } = context;
+    const observedAtMs = clock();
+    if (!Number.isSafeInteger(observedAtMs)) fail('VERCEL_OBSERVATION_CLOCK_INVALID');
+
+    const [owner, repo] = cityRepository.split('/');
+    const branch = cityRef.slice('refs/heads/'.length);
+    const sameGit = (meta, sha) => object(meta) && meta.githubOrg === owner &&
+      meta.githubRepo === repo && meta.githubCommitRef === branch && meta.githubCommitSha === sha;
+    // Vercel's Git Preview detail and filtered inventory may show target:null.
+    // Require the matching row from the explicitly preview-filtered query.
+    const candidateTarget = target => target === null || target === 'preview';
+
+    let detail;
+    try {
+      detail = await getDeployment({ idOrUrl: deploymentId, withGitRepoInfo: true }, { signal });
+    } catch {
+      fail('VERCEL_DEPLOYMENT_READ_FAILED');
+    }
+    const sourceSha = detail?.meta?.githubCommitSha;
+    const origin = typeof detail?.url === 'string' ? 'https://' + detail.url : '';
+    if (signal.aborted || !object(detail) || detail.id !== deploymentId ||
+        detail.project?.id !== projectId || detail.source !== 'git' ||
+        detail.readyState !== 'READY' || (Object.hasOwn(detail, 'state') && detail.state !== 'READY') ||
+        !candidateTarget(detail.target) || !matches(generatedOrigin, origin) ||
+        !matches(commit, sourceSha) || !sameGit(detail.meta, sourceSha)) fail('VERCEL_DEPLOYMENT_MISMATCH');
+
+    // If returned, the explicit Git source must agree with the provider's
+    // GitHub metadata rather than replacing a contradictory field.
+    if (Object.hasOwn(detail, 'gitSource') &&
+        (!object(detail.gitSource) || detail.gitSource.type !== 'github' ||
+         detail.gitSource.sha !== sourceSha || ![branch, cityRef].includes(detail.gitSource.ref))) {
+      fail('VERCEL_GIT_SOURCE_MISMATCH');
+    }
+
+    let rows;
+    try {
+      rows = await listDeployments({ projectId, branch, sha: sourceSha, target: 'preview', limit: 20 }, { signal });
+    } catch {
+      fail('VERCEL_PREVIEW_LOOKUP_FAILED');
+    }
+    if (signal.aborted || !Array.isArray(rows)) fail('VERCEL_PREVIEW_NOT_OBSERVED');
+    const matchesById = rows.filter(row => object(row) && row.id === deploymentId);
+    const row = matchesById[0];
+    if (matchesById.length !== 1 || row.url !== detail.url || row.state !== 'READY' ||
+        !candidateTarget(row.target) || !sameGit(row.meta, sourceSha) ||
+        (Object.hasOwn(row, 'projectId') && row.projectId !== projectId)) fail('VERCEL_PREVIEW_NOT_OBSERVED');
+
+    return { deploymentId, projectId, origin, sourceSha, repository: cityRepository, gitRef: cityRef,
+      target: 'preview', state: 'READY', observedAtMs };
+  };
+}
