@@ -11,14 +11,20 @@ export function pickupRatingsFixtureEnabled(role, tab) {
 
 export function mountPickupRatingsFixture(panel) {
   if (!fixtureEnabled(flag)) return;
-  const rpc = (name, args) => callFixtureRpc(flag, "__franchise_pickup_fixture__", name, args);
+  return mountPickupRatings(panel,{rpc:(name,args)=>callFixtureRpc(flag,"__franchise_pickup_fixture__",name,args)});
+}
+
+export function mountPickupRatings(panel,{rpc,orderId=null,isCurrent=()=>true}) {
+  if(typeof rpc!=="function"||(orderId!==null&&!uuid.test(orderId)))return;
+  let disposed=false;
+  const live=()=>!disposed&&panel.isConnected&&isCurrent();
   panel.innerHTML = `
     <h3 id="pickup-ratings-heading">पिकअप पर निजी राय</h3>
     <p>सामान और केंद्र की सेवा की राय अलग दर्ज करें। यह परीक्षण रिकॉर्ड सार्वजनिक नहीं होगा।</p>
-    <form data-rating-lookup>
+    ${orderId===null?`<form data-rating-lookup>
       <label>परीक्षण ऑर्डर कोड <input class="gs-field" name="order" required autocomplete="off" maxlength="36"></label>
       <button class="gs-action" type="submit">राय देने के विकल्प देखें</button>
-    </form>
+    </form>`:""}
     <label hidden data-rating-selection>सामान <select class="gs-field"></select></label>
     <div data-rating-forms></div>
     <p role="status"></p>`;
@@ -106,7 +112,7 @@ export function mountPickupRatingsFixture(panel) {
     }
     const capture = { button, listeners: new AbortController(), recognizer: null };
     voiceCapture = capture;
-    const isCurrent = () => voiceCapture === capture && form.isConnected;
+    const isCurrent = () => voiceCapture === capture && form.isConnected && live();
     for (const event of ["gramsetu:staging-session-changed", "hashchange", "pagehide"]) {
       window.addEventListener(event, cancelVoiceInput, { signal: capture.listeners.signal });
     }
@@ -152,12 +158,13 @@ export function mountPickupRatingsFixture(panel) {
   }
 
   async function load(order, selectionId, successMessage) {
+    if(!live())return;
     const request = ++generation;
     clear();
     status.textContent = "आपके पिकअप की पुष्टि देख रहे हैं।";
     try {
       const result = await rpc("read_my_verified_pickup_rating_panel", {p_order_id:order});
-      if (!panel.isConnected || request !== generation) return;
+      if (!live() || request !== generation) return;
       if (!result) {
         status.textContent = "इस खाते में राय देने के लिए पूरा पिकअप नहीं मिला।";
         return;
@@ -177,13 +184,14 @@ export function mountPickupRatingsFixture(panel) {
       renderForms();
       status.textContent = successMessage;
     } catch {
-      if (panel.isConnected && request === generation) {
+      if (live() && request === generation) {
         status.textContent = "पिकअप की राय उपलब्ध नहीं है। अपना खाता जाँचें।";
       }
     }
   }
 
   async function save(form, target, aspect) {
+    if(!live()||!current||form.querySelector("fieldset").disabled)return;
     if (voiceCapture) {
       status.textContent = "पहले बोलना पूरा करें या रद्द करें और लिखित मसौदा देखें।";
       voiceCapture.button.focus();
@@ -208,23 +216,23 @@ export function mountPickupRatingsFixture(panel) {
         p_text: text || null,
         p_text_confirmed: form.elements.confirmed.checked
       });
-      if (!panel.isConnected || request !== generation) return;
+      if (!live() || request !== generation) return;
       if (!uuid.test(saved)) throw new Error("Invalid pickup rating receipt");
       await load(order, target.order_line_id, "आपकी निजी राय दर्ज है।");
     } catch {
-      if (!panel.isConnected || request !== generation) return;
+      if (!live() || request !== generation) return;
       fields.forEach(fieldset => { fieldset.disabled = false; });
       select.disabled = false;
       status.textContent = "राय दर्ज होने की पुष्टि नहीं मिली। पिकअप की जानकारी दोबारा देखें।";
     }
   }
 
-  lookup.elements.order.addEventListener("input", () => {
+  lookup?.elements.order.addEventListener("input", () => {
     ++generation;
     clear();
     status.textContent = "";
   });
-  lookup.addEventListener("submit", event => {
+  lookup?.addEventListener("submit", event => {
     event.preventDefault();
     const order = lookup.elements.order.value.trim().toLowerCase();
     if (uuid.test(order)) void load(order, "", "");
@@ -234,4 +242,11 @@ export function mountPickupRatingsFixture(panel) {
     if (voiceCapture) status.textContent = "";
     renderForms();
   });
+  if(orderId!==null)void load(orderId,"","");
+  return {dispose(){
+    disposed=true;
+    ++generation;
+    clear();
+    panel.replaceChildren();
+  }};
 }

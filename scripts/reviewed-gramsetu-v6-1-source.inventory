@@ -223,7 +223,7 @@
     },
     "gramsetu/marketplace/city-commercial-buyer.js": {
       "mode": "100644",
-      "sha256": "a61183da1edd8db49084462c98e365d432c728dcc93eb377e438ce9c0113fa8e"
+      "sha256": "eaae2a4fa165742caff8238cba729f225d315ffa402c97b6a393df4dd424b16a"
     },
     "gramsetu/marketplace/city-commercial-catalogue-import.js": {
       "mode": "100644",
@@ -2107,7 +2107,7 @@
     },
     "gramsetu/marketplace/ops-route-arg-shapes-0227.mjs": {
       "mode": "100644",
-      "sha256": "ee295334d9fd6036f1580146c2adab50ecd99d3ef848a3a438d719d7b13ce6df"
+      "sha256": "58af39f9aec6f3e6394354b80f79fe90033f3f46f66c77663cf02fee9e7aade1"
     },
     "gramsetu/marketplace/p0-box-suggestions.js": {
       "mode": "100644",
@@ -2171,7 +2171,7 @@
     },
     "gramsetu/marketplace/pickup-ratings-fixture.js": {
       "mode": "100644",
-      "sha256": "e1a05b0b28bdc577673d2dd20d27e9f09c305b2f4ab4b1d459c49464c83c940b"
+      "sha256": "617e9da3067710e37731071238d7e74fcdb9713ed44a796397a5c860cd1fe971"
     },
     "gramsetu/marketplace/pickup-window-review.js": {
       "mode": "100644",
@@ -4511,7 +4511,7 @@
     },
     "gramsetu/marketplace/rich-shell-binding-v8.mjs": {
       "mode": "100644",
-      "sha256": "cc93a8591823c4b2038b348aaf2015362e7b5b6af7f2aec5bcf521375645fbd5"
+      "sha256": "29253e845d8daea38002105e586179d6d3ab70f1446d57f8d9a21290bee3e026"
     },
     "gramsetu/marketplace/rich-shell-binding.mjs": {
       "mode": "100644",
@@ -4591,7 +4591,7 @@
     },
     "gramsetu/marketplace/village-city-browser-bridge-v8.mjs": {
       "mode": "100644",
-      "sha256": "9ad76664e8387399157c1554f0c0691f158c2a904f42289d35438f248a9f0bef"
+      "sha256": "15ba9597d36e15cb262ec8595d36711b5f8eba07a996c045f853ea3ab508f36c"
     },
     "gramsetu/marketplace/village-city-browser-bridge.mjs": {
       "mode": "100644",
