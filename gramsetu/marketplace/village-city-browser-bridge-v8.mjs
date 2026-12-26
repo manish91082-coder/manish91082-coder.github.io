@@ -15,7 +15,12 @@ function checkJson(v,depth=0,seen=new Set()){
  else{assert(Object.keys(v).length<=80,'GS_BODY_INVALID');for(const k of Reflect.ownKeys(v)){const d=Object.getOwnPropertyDescriptor(v,k);assert(typeof k==='string'&&/^[A-Za-z_][A-Za-z0-9_]{0,79}$/.test(k)&&!['__proto__','constructor','prototype','toJSON'].includes(k)&&d.enumerable&&Object.hasOwn(d,'value'),'GS_BODY_INVALID');checkJson(d.value,depth+1,seen);}}
  seen.delete(v);
 }
+const foodLabelRoute='read_city_food_pack_label';
 function argBody(name,args,operational=false,aftercare=false){
+ if(name===foodLabelRoute){
+  assert(!operational&&!aftercare&&exact(args,['p_scope','p_revision'])&&typeof args.p_scope==='string'&&UUID.test(args.p_scope)&&Number.isSafeInteger(args.p_revision)&&args.p_revision>0,'GS_ARGUMENTS_INVALID');
+  return JSON.stringify(args);
+ }
  const shapes=aftercare?AFTERCARE_ARG_SHAPES:operational?OPS_ARG_SHAPES:ARG_SHAPES;assert(plain(args)&&Object.hasOwn(shapes,name),'GS_ARGUMENTS_INVALID');checkJson(args);const schema=shapes[name];assert(Object.keys(args).every(k=>schema.some(p=>p.name===k))&&schema.every(p=>p.optional||Object.hasOwn(args,p.name)),'GS_ARGUMENTS_INVALID');
  for(const p of schema){if(!Object.hasOwn(args,p.name))continue;const v=args[p.name];if(v===null){/* nullable business semantics independently enforced by server */continue;}const ok=p.type==='uuid'?typeof v==='string'&&UUID.test(v):p.type==='uuid[]'?Array.isArray(v)&&v.every(x=>typeof x==='string'&&UUID.test(x)):p.type==='integer'?Number.isSafeInteger(v):p.type==='bigint'?Number.isSafeInteger(v)||typeof v==='string'&&/^-?\d{1,19}$/.test(v):p.type==='numeric'?Number.isSafeInteger(v)||typeof v==='string'&&/^-?\d{1,12}(?:\.\d{1,6})?$/.test(v):p.type==='text'?safeText(v):p.type==='boolean'?typeof v==='boolean':p.type==='jsonb'?plain(v)||Array.isArray(v):false;assert(ok,'GS_ARGUMENTS_INVALID');}
  // Delivery must use separately reviewed exact 0227 wrappers, never generic submit.
@@ -30,7 +35,7 @@ function argBody(name,args,operational=false,aftercare=false){
 const safeOrigin=x=>{try{const u=new URL(x);return u.protocol==='https:'&&u.origin===x&&!u.username&&!u.password;}catch{return false;}};
 export const PHYSICAL_PACKET_OPS=Object.freeze(['receive_city_commercial_source_inventory','inspect_city_commercial_source_inventory','dispatch_city_inventory_custody','receive_city_inventory_custody']);
 const blocked=new Set([...PHYSICAL_PACKET_OPS,'resolve_my_reviewed_packet_action']);
-const known={guest:new Set(GUEST),private:new Set(PRIVATE.filter(n=>!blocked.has(n)&&!Object.hasOwn(AFTERCARE_ARG_SHAPES,n))),operations:new Set([...Object.keys(OPS_ARG_SHAPES).filter(n=>!blocked.has(n)),'list_my_reviewed_packet_actions']),auth:new Set(AUTH),payment:new Set(PAYMENT),packet:new Set(['action']),aftercare:new Set(Object.keys(AFTERCARE_ARG_SHAPES)),refundStatus:new Set(['owner-list','owner-read','finance-list','finance-read'])};
+const known={guest:new Set([...GUEST,foodLabelRoute]),private:new Set(PRIVATE.filter(n=>!blocked.has(n)&&!Object.hasOwn(AFTERCARE_ARG_SHAPES,n))),operations:new Set([...Object.keys(OPS_ARG_SHAPES).filter(n=>!blocked.has(n)),'list_my_reviewed_packet_actions']),auth:new Set(AUTH),payment:new Set(PAYMENT),packet:new Set(['action']),aftercare:new Set(Object.keys(AFTERCARE_ARG_SHAPES)),refundStatus:new Set(['owner-list','owner-read','finance-list','finance-read'])};
 export async function createVillageCityBrowserBridge({config,origin=globalThis.location?.origin,fetchImpl=globalThis.fetch,clock=Date.now,onIdentityChange=()=>{}}={}){
  // Only explicit new config; no legacy `same_origin_server`, no test→live flip.
  assert(exact(config,['enabled','rpcMode','mode','origin','sourceSha','authUrl','routeManifestJson','routeManifestSha256'])&&config.enabled===true&&config.rpcMode==='same_origin_village_city_v8'&&config.mode==='test'&&safeOrigin(origin)&&config.origin===origin&&COMMIT.test(config.sourceSha)&&config.authUrl===origin+'/api/gramsetu/auth'&&safeText(config.routeManifestJson,65536)&&SHA.test(config.routeManifestSha256)&&typeof fetchImpl==='function'&&typeof onIdentityChange==='function');

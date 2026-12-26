@@ -1,6 +1,6 @@
 // Inline rich-home read-only guest discovery: exact PIN and independent approved
 // offer pages, never mixed with research references or automatically ordered.
-import {appendCityFoodLabelNotice} from './city-commercial-public-disclosure.js';
+import {appendCityFoodLabelNotice,readReviewedFoodLabel} from './city-commercial-public-disclosure.js';
 import {validateCollectionPageArgs,validateCollectionPageResult,collectionComparablePrice} from './collection-page-contract.mjs';
 const choices={ALL:'सभी श्रेणियाँ',VILLAGE_ORIGIN:'गाँव के उत्पाद',MP_LOCAL_FOOD:'प्रदेश के खास स्वाद',MP_ART_HANDLOOM:'कला, हस्तशिल्प और हैंडलूम',VILLAGE_COW_BASED:'गौ-आधारित उत्पाद (गाँव की अलग श्रेणी)'};
 const origins={ANY:'सभी पुष्ट गतिविधियाँ',GROWN:'गाँव में उगा',MADE_OR_PROCESSED:'गाँव में बना / प्रसंस्कृत',PACKED:'गाँव में पैक हुआ'};
@@ -13,7 +13,7 @@ const money=n=>new Intl.NumberFormat('hi-IN',{style:'currency',currency:'INR'}).
 const el=(tag,value,attrs={})=>{const n=document.createElement(tag);if(value!==null)n.textContent=value;for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;};
 const options=(select,values)=>{for(const [value,label] of Object.entries(values)){const o=el('option',label,{value});select.append(o);}};
 const field=(text,input)=>{const label=el('label',text);label.append(input);return label;};
-export function mountCityCollectionDiscovery(panel,{mode='test',readPage,initialPin='',collection='ALL',search='',checkoutPath=null,canCheckout=null,checkoutNeedsSignIn=null,onCheckout=null}={}){
+export function mountCityCollectionDiscovery(panel,{mode='test',readPage,readFoodLabel,initialPin='',collection='ALL',search='',checkoutPath=null,canCheckout=null,checkoutNeedsSignIn=null,onCheckout=null}={}){
  panel.replaceChildren();if(mode!=='test'||typeof readPage!=='function')return {dispose(){panel.replaceChildren();},readPin(){return '';}};
  let disposed=false,serial=0,busy=false,context=null,cursor=null,seen=new Set(),seenCursors=new Set();
  const title=el('h2','इस क्षेत्र में कौन से उत्पाद उपलब्ध हैं?',{id:'gs-collection-availability-title'}),note=el('p','नियंत्रित परीक्षण के जाँचे ऑफ़र। ये नीचे के शोध-संदर्भ नहीं हैं; वास्तविक बिक्री या पैसा यहाँ शुरू नहीं होगा।'),scope=el('p','पिन कोड के अनुसार ही जाँच होगी। पास का पिन स्वतः नहीं चुना जाएगा।');
@@ -57,7 +57,7 @@ export function mountCityCollectionDiscovery(panel,{mode='test',readPage,initial
  });
 
  function card(item){const c=el('article',null,{class:'gs-card gs-collection-offer'}),identity=el('div',null,{class:'gs-offer-identity'}),price=el('div',null,{class:'gs-offer-price-group'}),availability=el('div',null,{class:'gs-offer-availability'});identity.append(el('span',categories[item.category_class],{class:'gs-demo-chip'}),el('h3',item.product_name),el('p','पैक कोड: '+item.sku_code),el('p',item.public_name+' · '+item.district+' · '+item.village),el('p','मूल गतिविधि: '+activities[item.activity_claim]));price.append(el('p',item.net_quantity+' '+item.quantity_unit+' प्रति पैक · '+money(item.unit_price_minor),{class:'gs-collection-price'}),el('p','कर '+money(item.tax_per_unit_minor)+' / पैक · केंद्र शुल्क '+money(item.pickup_fee_minor)),el('p','एक पैक और केंद्र का कुल संकेत: '+money(item.unit_price_minor+item.tax_per_unit_minor+item.pickup_fee_minor)));const comparable=collectionComparablePrice(item);price.append(el('p',comparable?'बराबर मात्रा का भाव: '+(comparable.lessThanPaisa?money(1)+' से कम':money(comparable.minor))+' / '+comparable.baseLabel+' (कर सहित, केंद्र शुल्क अलग)':'इस इकाई या मात्रा के लिए बराबर भाव उपलब्ध नहीं।',{'data-comparable-price':'true'}));availability.append(el('p','इस जाँच में अधिकतम '+item.max_quantity+' पैक; ऑर्डर करते समय फिर जाँच होगी।'),el('p','केंद्र: '+item.location_name),el('small','इस पैक की सत्यापित फ़ोटो यहाँ उपलब्ध नहीं है।'));c.append(identity,price,availability);
-  appendCityFoodLabelNotice(c,item.category_class);
+  appendCityFoodLabelNotice(c,item.category_class,null,typeof readFoodLabel==='function'?()=>readReviewedFoodLabel(readFoodLabel,item.id,item.revision):null);
   return c;}
  async function load(append,trigger=null){if(busy||disposed)return;originGate();if(append&&!sameSelection(context)){invalidate();return;}let request;const g=++serial;busy=true;submit.setAttribute('aria-disabled','true');
   const restoreFocus=append&&trigger!==null&&document.activeElement===trigger;

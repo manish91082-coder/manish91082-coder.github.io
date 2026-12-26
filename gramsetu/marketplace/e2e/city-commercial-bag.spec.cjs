@@ -34,6 +34,11 @@ async function boot(page,options={}){
     if(name==="list_my_city_commercial_orders")return state.user===U&&state.options.packed&&state.receipt?state.receipt.orders.map(x=>({order_id:x.order_id,mode:"test",order_status:"PACKED",payment_status:"CAPTURED"})):[];
     throw Error("unexpected RPC");
    }};
+  if(options.reviewedFood){
+   state.label={status:"REVIEWED_NOTICE",present_hi:"दूध",may_contact_hi:"मूंगफली"};
+   state.labelReads=[];
+   config.readFoodLabel=async(scope,revision)=>{state.labelReads.push({scope,revision});return state.label;};
+  }
   mod.configureCityCommercialBag(config);
   state.offers=offers;
   if(options.enabled!==false){for(const o of offers)await mod.addCityCommercialOfferToBag(o);}
@@ -178,5 +183,25 @@ test("food label status remains visible before batch consent and uses only a loc
  await page.evaluate(()=>{foodSpeech.local=true;});
  await listen.click();
  await expect.poll(()=>page.evaluate(()=>foodSpeech.heard)).toEqual([{text:"इस पैक की सामग्री और एलर्जी की जानकारी यहाँ सत्यापित नहीं है। खरीदने से पहले इसी पैक का जाँचा हुआ लेबल देखें।",local:true}]);
+ expect(await page.evaluate(()=>qa.calls.some(x=>x.name.startsWith("submit_")))).toBe(false);
+});
+
+
+test("reviewed food notice changes invalidate the exact bag approval without a write",async({page})=>{
+ const p=await boot(page,{food:true,reviewedFood:true});
+ await review(p);
+ const reviewed=p.locator("[data-commercial-batch-reviewed]");
+ const label=reviewed.locator("[data-city-food-label-status=reviewed]");
+ await expect(label).toContainText("मौजूद है: दूध");
+ await expect(label).toContainText("संपर्क में आ सकता है: मूंगफली");
+ expect(await page.evaluate(()=>qa.labelReads)).toEqual([{scope:S1,revision:1}]);
+ await reviewed.getByRole("checkbox").check();
+ await page.evaluate(()=>{qa.label={status:"UNKNOWN",present_hi:null,may_contact_hi:null};});
+ await reviewed.getByRole("button",{name:"सभी ऑर्डर एक साथ पुष्टि करें"}).click();
+ await expect(p.getByText(/एलर्जी की जानकारी बदली/)).toBeVisible();
+ await expect(reviewed).toHaveCount(0);
+ await expect(p.locator("[data-commercial-bag-entry]")).toHaveCount(2);
+ await p.getByRole("button",{name:"सभी दाम और शर्तें जाँचें"}).click();
+ await expect(p.getByText(/जाँची एलर्जी जानकारी नहीं मिली/)).toBeVisible();
  expect(await page.evaluate(()=>qa.calls.some(x=>x.name.startsWith("submit_")))).toBe(false);
 });

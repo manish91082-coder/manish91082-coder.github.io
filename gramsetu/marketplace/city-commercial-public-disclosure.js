@@ -55,13 +55,51 @@ export async function mountCityCommercialComplaintCopy(path,target){
  refresh.onclick=load;const sessionChanged=()=>{if(!section.isConnected)return;body.replaceChildren();user=null;void load();};window.addEventListener("gramsetu:staging-session-changed",sessionChanged);await load();return {dispose(){++epoch;body.replaceChildren();window.removeEventListener("gramsetu:staging-session-changed",sessionChanged);section.remove();}};
 }
 
-// These offer reads do not carry a reviewed label for this exact pack.
-export function appendCityFoodLabelNotice(target,category){
+const unknownFoodLabel="इस पैक की सामग्री और एलर्जी की जानकारी यहाँ सत्यापित नहीं है। खरीदने से पहले इसी पैक का जाँचा हुआ लेबल देखें।";
+export function hasReviewedFoodLabelRoute(config,category){
+ return config?.mode==="test"&&typeof config.readFoodLabel==="function"&&
+  (category==="VILLAGE_FOOD"||category==="MP_FOOD_SPECIALTY");
+}
+export async function readReviewedFoodLabel(read,scope,revision){
+ if(typeof read!=="function"||!ID.test(scope)||!Number.isSafeInteger(revision)||revision<1)return null;
+ try{
+  const value=await read(scope,revision);
+  const validText=text=>text===null||typeof text==="string"&&text.trim().length>0&&text.length<=500&&!/[\u0000-\u001f\u007f]/.test(text);
+  if(value?.status!=="REVIEWED_NOTICE"||Object.keys(value).length!==3||
+    !validText(value.present_hi)||!validText(value.may_contact_hi)||!(value.present_hi||value.may_contact_hi))return null;
+  return {present:value.present_hi,mayContact:value.may_contact_hi};
+ }catch{return null;}
+}
+export function sameReviewedFoodLabel(a,b){
+ return !!a&&!!b&&a.present===b.present&&a.mayContact===b.mayContact;
+}
+export function appendCityFoodLabelNotice(target,category,label=null,readLabel=null){
  if(category!=="VILLAGE_FOOD"&&category!=="MP_FOOD_SPECIALTY")return;
- const message="इस पैक की सामग्री और एलर्जी की जानकारी यहाँ सत्यापित नहीं है। खरीदने से पहले इसी पैक का जाँचा हुआ लेबल देखें।";
  const notice=n("div","");
- notice.dataset.cityFoodLabelStatus="unknown";
- notice.append(n("p",message));
+ const text=n("p","");
+ const update=value=>{
+  const parts=[];
+  if(value?.present)parts.push("मौजूद है: "+value.present);
+  if(value?.mayContact)parts.push("संपर्क में आ सकता है: "+value.mayContact);
+  notice.dataset.cityFoodLabelStatus=parts.length?"reviewed":"unknown";
+  text.textContent=parts.length?parts.join("। ")+"।":unknownFoodLabel;
+ };
+ update(label);
+ notice.append(text);
+ if(typeof readLabel==="function"){
+  text.setAttribute("aria-live","polite");
+  const load=n("button","पैक की जाँची जानकारी देखें");
+  load.type="button";
+  load.className="gs-action";
+  load.addEventListener("click",async()=>{
+   load.disabled=true;
+   const value=await readLabel();
+   if(!load.isConnected)return;
+   update(value);
+   load.disabled=false;
+  });
+  notice.append(load);
+ }
  const listen=n("button","एलर्जी की जानकारी सुनें");
  listen.type="button";
  listen.className="gs-action";
@@ -73,7 +111,7 @@ export function appendCityFoodLabelNotice(target,category){
   try{
    const {readWithLocalHindiVoice}=await import("./local-hindi-speech.js");
    if(!listen.isConnected)return;
-   const started=readWithLocalHindiVoice(message,event=>{
+   const started=readWithLocalHindiVoice(text.textContent,event=>{
     if(listen.isConnected&&event?.type==="error"&&!["canceled","interrupted"].includes(event.error))status.textContent=failed;
    });
    if(!started)status.textContent="इस डिवाइस पर स्थानीय हिंदी आवाज़ उपलब्ध नहीं है। संदेश ऊपर लिखा है।";

@@ -215,7 +215,7 @@
     },
     "gramsetu/marketplace/city-commercial-bag.js": {
       "mode": "100644",
-      "sha256": "27be008583822b47abac7fce6f861550d3f87a9d20f21b4d71022ef3fde81147"
+      "sha256": "ed7637f9562413bb619e68ce094d260f57b615ca50c88357275e27879ea2e6f1"
     },
     "gramsetu/marketplace/city-commercial-build.js": {
       "mode": "100644",
@@ -223,7 +223,7 @@
     },
     "gramsetu/marketplace/city-commercial-buyer.js": {
       "mode": "100644",
-      "sha256": "b40353b94f0e7d11222d48a373f13cfc6172cb7384fbac383d7a30387dd79db8"
+      "sha256": "5739e750debb5b9c93cb4430b807b0dcf123c1d6b2ad468add862d78a7e50322"
     },
     "gramsetu/marketplace/city-commercial-catalogue-import.js": {
       "mode": "100644",
@@ -243,7 +243,7 @@
     },
     "gramsetu/marketplace/city-commercial-collection-discovery.mjs": {
       "mode": "100644",
-      "sha256": "0df09e45ffd4c20d7bb78e00c65c73fec2b391e3e5b8beb5e36b2f1bbcf2766b"
+      "sha256": "4c496d30f9a3462d73ea7b6395286471946a085a9271e570dc87a2a279ddc4da"
     },
     "gramsetu/marketplace/city-commercial-customer-receipts.js": {
       "mode": "100644",
@@ -339,7 +339,7 @@
     },
     "gramsetu/marketplace/city-commercial-public-disclosure.js": {
       "mode": "100644",
-      "sha256": "45034bd5a157ee0fd9f565967e357d86b22469559698f447366185a63ad0d061"
+      "sha256": "1dd68b248e73510562433ac7887748533af4d4d43f8db9ff6d08b341fcc411de"
     },
     "gramsetu/marketplace/city-commercial-refund-discovery.mjs": {
       "mode": "100644",
@@ -1315,7 +1315,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-bag.spec.cjs": {
       "mode": "100644",
-      "sha256": "3765052b89629af1ed32efae1cd02557577ce4f0e6f40aa2f15dd20938c621e2"
+      "sha256": "7a1e1bfc2cb8a912efc97f1b3faea529486bf5eaff5a34ccb1451b2874b2d3ef"
     },
     "gramsetu/marketplace/e2e/city-commercial-buyer-offline-restore.cjs": {
       "mode": "100644",
@@ -4375,7 +4375,7 @@
     },
     "gramsetu/marketplace/rich-city-shell.js": {
       "mode": "100644",
-      "sha256": "aa504580b0e4780ba7a82d3c60456b80c1eba6f6a91ef5b1364a58585bb98082"
+      "sha256": "d054ef79f6ffbec07f2edd585aba0a59d995f00c9d15e518b3e71f2176998c21"
     },
     "gramsetu/marketplace/rich-e08-cash-client.mjs": {
       "mode": "100644",
@@ -4503,7 +4503,7 @@
     },
     "gramsetu/marketplace/rich-shell-binding-v8.mjs": {
       "mode": "100644",
-      "sha256": "3f55fb2bc77a0e1e5c9bba8d6e66e7a4ef1df4fef2a9e58c6a6f4421bee09f54"
+      "sha256": "cc93a8591823c4b2038b348aaf2015362e7b5b6af7f2aec5bcf521375645fbd5"
     },
     "gramsetu/marketplace/rich-shell-binding.mjs": {
       "mode": "100644",
@@ -4583,7 +4583,7 @@
     },
     "gramsetu/marketplace/village-city-browser-bridge-v8.mjs": {
       "mode": "100644",
-      "sha256": "2265e2eddbbb09f4351634a60c9111f9aea740ab9480fdc58d488288567d80e8"
+      "sha256": "9ad76664e8387399157c1554f0c0691f158c2a904f42289d35438f248a9f0bef"
     },
     "gramsetu/marketplace/village-city-browser-bridge.mjs": {
       "mode": "100644",
