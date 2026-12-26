@@ -31,7 +31,9 @@ test("default-off and pending card/certificate never available",async({page})=>{
  p=await boot(page,{kind:"MEMBERSHIP_CERTIFICATE",pendingCertificate:true});await expect(p.getByText(/भूमिका लंबित/)).toBeVisible();await expect(p.getByRole("button",{name:"दस्तावेज़ जारी करें"})).toHaveCount(0);
 });
 test("actual-shaped approved agreement receipt downloads safe printable HTML; owner switch clears",async({page})=>{
- const p=await boot(page);await p.getByRole("button",{name:"दस्तावेज़ जारी करें"}).click();
+ const p=await boot(page);
+ await expect(p.locator("[data-enrollment-reference]")).toHaveText(EN);
+ await p.getByRole("button",{name:"दस्तावेज़ जारी करें"}).click();
  expect(await page.evaluate(()=>qa.calls.filter(x=>x.name.startsWith("issue_")).length)).toBe(0);
  await p.locator("input[type=checkbox]").check();await p.getByRole("button",{name:"दस्तावेज़ जारी करें"}).click();
  await expect(p.getByText(TEMPLATE,{exact:true})).toBeVisible();await expect(p.getByText(TERMS,{exact:true})).toBeVisible();
@@ -40,6 +42,7 @@ test("actual-shaped approved agreement receipt downloads safe printable HTML; ow
  expect(html).toContain("यह सरकारी प्रमाणपत्र");expect(html).toContain(DOC);expect(html).toContain(TERMS);expect(html).toContain("&lt;script&gt;");
  expect(html).not.toContain("<script>");expect(html).not.toContain(U);expect(html).not.toContain(EN);expect(html).not.toContain(POL);
  await page.evaluate(({OTHER})=>{qa.user=OTHER;window.dispatchEvent(new Event("gramsetu:staging-session-changed"));},{OTHER});await expect(p.getByText(TERMS,{exact:true})).toHaveCount(0);
+ await expect(p.locator("[data-enrollment-reference]")).toHaveCount(0);
 });
 test("rapid printable activation rechecks and downloads once",async({page})=>{
  const panel=await boot(page,{existing:true});
@@ -88,6 +91,7 @@ test("dedicated role document workspaces show and issue only that owner's select
  const p=await boot(page,{role:"SELLER",extraRole:"BUYER",kind:"ROLE_CARD",path:"/workspace/seller/documents"});
  await expect(p.getByRole("heading",{name:"विक्रेता",exact:true})).toBeVisible();
  await expect(p.getByRole("heading",{name:"खरीदार",exact:true})).toHaveCount(0);
+ await expect(p.locator("[data-enrollment-reference]")).toHaveText([EN]);
  await expect(p.getByRole("button",{name:"दस्तावेज़ जारी करें"})).toHaveCount(1);
  await p.locator("input[type=checkbox]").check();await p.getByRole("button",{name:"दस्तावेज़ जारी करें"}).click();
  await expect(p.getByRole("button",{name:"प्रिंट योग्य HTML डाउनलोड करें"})).toBeVisible();
@@ -98,6 +102,7 @@ test("dedicated role document workspaces show and issue only that owner's select
  }
  const missing=await boot(page,{role:"SELLER",extraRole:"BUYER",path:"/workspace/franchise/documents"});
  await expect(missing.getByText(/इस भूमिका का स्वीकृत पंजीकरण/)).toBeVisible();await expect(missing.getByRole("button",{name:"दस्तावेज़ जारी करें"})).toHaveCount(0);
+ await expect(missing.locator("[data-enrollment-reference]")).toHaveCount(0);
  const combined=await boot(page,{role:"SELLER",extraRole:"BUYER"});await expect(combined.getByRole("heading",{name:"विक्रेता",exact:true})).toBeVisible();await expect(combined.getByRole("heading",{name:"खरीदार",exact:true})).toBeVisible();
  const mismatch=await boot(page,{role:"SELLER",extraRole:"BUYER",path:"/workspace/seller/documents",membershipRole:"BUYER"});await expect(mismatch.getByRole("status")).toHaveText(/भूमिका का चयन मेल नहीं/);expect(await page.evaluate(()=>qa.calls)).toHaveLength(0);
 });

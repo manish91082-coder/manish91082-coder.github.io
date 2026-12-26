@@ -72,6 +72,9 @@ export function mountCityCommercialMembershipDocuments(path,target){
    if(!rows.length)body.append(el("p",selectedRole?"इस भूमिका का स्वीकृत पंजीकरण अभी नहीं मिला।":"अभी कोई स्वीकृत पंजीकरण नहीं मिला।"));
    for(const row of rows){
     const card=el("article",null,{class:"gs-card"});card.append(el("h3",roles[row.role]),el("p",row.role_current===true?"ग्रामसेतु की भूमिका वर्तमान में जाँची गई।":"भूमिका लंबित या वर्तमान नहीं। सिर्फ शर्तों की पावती उपलब्ध हो सकती है।"),el("p","शर्तों का संस्करण: "+row.terms_version));
+    const reference=el("p",row.role==="BUYER"?"खरीदार पंजीकरण संदर्भ: ":"आवेदन संदर्भ: ");
+    reference.append(el("bdi",row.enrollment_id,{dir:"ltr","data-enrollment-reference":""}));
+    card.append(reference);
     for(const t of row.templates){
      if(!ID.test(t.document_policy_id||"")||!Object.hasOwn(kinds,t.kind)||!SHA.test(t.template_sha256||"")||typeof t.template_version!=="string")throw Error("TEMPLATE_INVALID");
      const item=el("div",null,{"data-membership-kind":t.kind});item.append(el("h4",kinds[t.kind]),el("p","प्रारूप: "+t.template_version));

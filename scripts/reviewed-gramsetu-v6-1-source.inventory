@@ -319,7 +319,7 @@
     },
     "gramsetu/marketplace/city-commercial-membership-documents.js": {
       "mode": "100644",
-      "sha256": "e40cdd49bb42930ee661bc2991664cfad1196338018c98810431413662ce3424"
+      "sha256": "4d6e41b8028ad8467fcf9b8726a9df6e2b57668d24fdbfd14d93947e25c652ac"
     },
     "gramsetu/marketplace/city-commercial-operations.js": {
       "mode": "100644",
@@ -1515,7 +1515,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-membership-documents.spec.cjs": {
       "mode": "100644",
-      "sha256": "dbcc16b6753f95d88f50226dca02bc197a32f245b8215d581ab6a2f71bbb98c7"
+      "sha256": "86172de68f191750e85fccd2e42c2bb97110703ab2d1b566a769ba011403d7c1"
     },
     "gramsetu/marketplace/e2e/city-commercial-operations-restore.cjs": {
       "mode": "100644",
