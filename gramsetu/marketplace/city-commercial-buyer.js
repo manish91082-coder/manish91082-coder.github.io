@@ -12,7 +12,8 @@ const activities={GROWN:'उगाया',HARVESTED:'कटाई की',MADE:'
 const orderStates=new Set(['ORDER_CREATED','SELLER_ACCEPTED','PAYMENT_PENDING','PACKED','DELIVERED','CANCELLED','SELLER_REJECTED','RETURN_REQUESTED','RETURNED','REFUND_PENDING','REFUNDED','DISPUTED','PAYMENT_FAILED','CANCEL_REQUESTED']);
 const labels={ORDER_CREATED:'विक्रेता की मंज़ूरी बाकी',SELLER_ACCEPTED:'विक्रेता ने स्वीकार किया',PAYMENT_PENDING:'भुगतान / तैयारी जारी',PACKED:'पैक तैयार',DELIVERED:'सामान सौंपा गया',CANCELLED:'रद्द',SELLER_REJECTED:'विक्रेता ने मना किया',RETURN_REQUESTED:'वापसी अनुरोध',RETURNED:'वापस लिया',REFUND_PENDING:'रिफंड बाकी',REFUNDED:'रिफंड हुआ',DISPUTED:'जाँच जारी',PAYMENT_FAILED:'भुगतान विफल',CANCEL_REQUESTED:'रद्द करने का अनुरोध'};
 const money=n=>Number.isSafeInteger(n)&&n>=0?new Intl.NumberFormat('hi-IN',{style:'currency',currency:'INR'}).format(n/100):'जाँच आवश्यक';
-const time=v=>{const d=new Date(typeof v==='string'&&!/Z|[+-]\d\d:\d\d$/.test(v)?v+'Z':v);return Number.isFinite(d.valueOf())?new Intl.DateTimeFormat('hi-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(d):'समय उपलब्ध नहीं';};
+const orderTime=v=>new Date(typeof v==='string'&&!/Z|[+-]\d\d:\d\d$/.test(v)?v+'Z':v);
+const time=v=>{const d=orderTime(v);return Number.isFinite(d.valueOf())?new Intl.DateTimeFormat('hi-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(d):'समय उपलब्ध नहीं';};
 const node=(tag,txt,attrs={})=>{const e=document.createElement(tag);if(txt!==null)e.textContent=String(txt);for(const [k,v] of Object.entries(attrs)){if(k==='class')e.className=v;else e.setAttribute(k,v);}return e;};
 const button=(txt,fn)=>{const b=node('button',txt,{type:'button',class:'gs-action'});b.addEventListener('click',fn);return b;};
 const isAmount=n=>Number.isSafeInteger(n)&&n>=0&&n<=999999999999;
@@ -178,6 +179,20 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  async function renderOrders(e){invalidateQuote=null;snapshotDraft=null;discardUnsubmitted();const id=await session(e);if(!valid(e))return;dropRecoveryAction();content.replaceChildren();if(!id){content.append(login());notice('निजी ऑर्डर बिना साइन इन नहीं दिखेंगे।');return;}
  await renderPickupRecovery(e,id);if(!valid(e))return;const rows=await rpc('list_my_city_commercial_orders',{p_limit:20});if(!valid(e)||await session(e)!==id)return;if(!Array.isArray(rows)||rows.some(o=>!uuid.test(o.order_id)||!orderStates.has(o.order_status)||!isAmount(o.amount_minor)||o.currency!=='INR'))throw Error('ORDERS_INVALID');notice(rows.length?'आपके सर्वर से जुड़े ऑर्डर।':'अभी कोई ऑर्डर नहीं मिला।');content.append(button('स्थिति फिर जाँचें',refresh));
  for(const o of rows.filter(r=>r.mode===cfg.mode)){const card=node('article',null,{class:'gs-card','data-commercial-order':o.order_id});card.append(node('h3',o.product_name),node('p',`${o.seller_name} · ${o.quantity} पैक · ${money(o.amount_minor)}`),node('p',`${labels[o.order_status]} · ${o.order_number}`),node('p','लेने का केंद्र: '+o.pickup_site_name),node('p','भुगतान: '+({NOT_STARTED:'अभी शुरू नहीं',CREATED:'तैयार',PENDING:'पुष्टि बाकी',AUTHORIZED:'अधिकृत, संग्रह बाकी',CAPTURED:'प्राप्त',FAILED:'विफल',CANCELLED:'रद्द',REFUNDED:'वापस हुआ',PARTIALLY_REFUNDED:'आंशिक वापस'}[o.payment_status]||'जाँच आवश्यक')));
+ if(o.order_status==='PACKED'&&o.payment_status==='CAPTURED'){
+  const pickup=node('div',null,{'data-commercial-pickup-next':'true'});
+  const opens=orderTime(o.opens_at),closes=orderTime(o.closes_at);
+  if(typeof o.opens_at==='string'&&typeof o.closes_at==='string'&&opens<closes){
+   const window=node('p','बुकिंग में दर्ज समय: ');
+   window.append(node('time',time(o.opens_at),{datetime:opens.toISOString()}),' से ',node('time',time(o.closes_at),{datetime:closes.toISOString()}));
+   pickup.append(window,node('p','केंद्र जाने से पहले अपना एकबारगी प्रमाण तैयार रखें। समय बीत गया हो तो पहले स्थिति फिर जाँचें।'));
+  }else pickup.append(node('p','दर्ज समय की पुष्टि उपलब्ध नहीं है। केंद्र जाने से पहले स्थिति फिर जाँचें।'));
+  card.append(pickup);
+ }else if(o.order_status==='PAYMENT_PENDING'&&o.payment_status==='CAPTURED'){
+  card.append(node('p','भुगतान मिला। केंद्र जाने से पहले पैक तैयार होने की पुष्टि देखें।',{'data-commercial-pickup-next':'true'}));
+ }else if(o.order_status==='DELIVERED'){
+  card.append(node('p','सामान सौंपने का रिकॉर्ड दर्ज है। अब केंद्र जाने की ज़रूरत नहीं है।',{'data-commercial-pickup-next':'true'}));
+ }
  if(['ORDER_CREATED','SELLER_ACCEPTED','PAYMENT_PENDING'].includes(o.order_status)){
  const old=cancelRequests.get(o.order_id),box=node('section',null,{'data-commercial-cancel':'true'}),lab=node('label','रद्द करने का कारण'),reason=node('select',null,{required:''});
  for(const [v,t] of [['CHANGED_MIND','मन बदल गया'],['DUPLICATE_ORDER','दोहरा ऑर्डर'],['OTHER','अन्य कारण']])reason.append(node('option',t,{value:v}));lab.append(reason);if(old){reason.value=old.reason;reason.disabled=true;}

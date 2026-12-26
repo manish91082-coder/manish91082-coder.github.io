@@ -223,7 +223,7 @@
     },
     "gramsetu/marketplace/city-commercial-buyer.js": {
       "mode": "100644",
-      "sha256": "6c3fd5703c0921d7190936fe2227c9f26dd7cb4697d44dcdff369b5f315761b6"
+      "sha256": "83d459b5928c621767951c1f5f78235579a273f202e31a4e6443aa6b854322d0"
     },
     "gramsetu/marketplace/city-commercial-catalogue-import.js": {
       "mode": "100644",
@@ -247,7 +247,7 @@
     },
     "gramsetu/marketplace/city-commercial-customer-receipts.js": {
       "mode": "100644",
-      "sha256": "24ed22d143e3153307196d8ede74458804327e7fbdc49a2a715d000072c5bab0"
+      "sha256": "95c586690410c89b5926ad079645a4c6c6f1cd391a4161b626a2fe502c0a8ec3"
     },
     "gramsetu/marketplace/city-commercial-customer-receipts.test.mjs": {
       "mode": "100644",
@@ -1319,7 +1319,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-buyer-restore.cjs": {
       "mode": "100644",
-      "sha256": "a2e3009eff63b0030fbf68d01f7028a111cb518324068f99c7b05d3c9100be2d"
+      "sha256": "2942f1226cfb2188561366a012e92b122cceca7f4597073ae312b98ed65b8d27"
     },
     "gramsetu/marketplace/e2e/city-commercial-cancel-buyer-restore.cjs": {
       "mode": "100644",
@@ -1351,7 +1351,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-customer-receipt.cjs": {
       "mode": "100644",
-      "sha256": "af91bdf0206dfd6a9430706c6a60464df841eb5bfd2e89f36c60620435303473"
+      "sha256": "9046b29fdb7e9501aa844d7fb1c3c2df389a082290ee0474caf927a11bcc2048"
     },
     "gramsetu/marketplace/e2e/city-commercial-delivery-restore.cjs": {
       "mode": "100644",

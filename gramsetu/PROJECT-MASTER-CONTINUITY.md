@@ -3274,3 +3274,7 @@ The existing detail route opens `MP-0030` as a tourism service reference and lin
 ### City seller product family search follows the current query
 
 Editing the search clears the family selection and invalidates a pending result. The search keeps the typed product draft, announces empty and failed searches separately, and requires a fresh selection from the current result before submission. The synthetic V13 rich-shell regression intercepts the earlier query while the seller edits it and checks that it cannot restore obsolete choices. Search performs no write. Existing seller role and server readback gates apply to the separate draft submission.
+
+### Buyer pickup instructions from fresh City order readback
+
+The owner order view distinguishes payment captured while packing is pending, a paid packed order with its booked window, and recorded handover. A missing or malformed booked window asks the buyer to check status before travelling. The payment receipt points to My Orders for current fulfilment, while the original payment document text and download remain stable. The synthetic Chromium regression exercises those transitions through fresh reads, with no additional write or open pickup proof after handover.

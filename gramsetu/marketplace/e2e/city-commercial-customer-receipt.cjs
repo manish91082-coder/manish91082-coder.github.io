@@ -1,10 +1,11 @@
 // Real DOM + disposable DB RPC adapter; no backend exposed outside loopback.
 const { chromium }=require('playwright');const assert=require('node:assert/strict');
-(async()=>{const url=process.env.GS_RECEIPT_TEST_URL, f=JSON.parse(process.env.GS_RECEIPT_TEST_FIXTURE);const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+(async()=>{const url=process.env.GS_RECEIPT_TEST_URL, f=JSON.parse(process.env.GS_RECEIPT_TEST_FIXTURE);const browser=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE,args:['--no-sandbox']});
 try{for(const width of [360,1280]){const ctx=await browser.newContext({viewport:{width,height:800},acceptDownloads:true});const page=await ctx.newPage();await page.goto(url);
 await page.evaluate(async f=>{const m=await import('/city-commercial-customer-receipts.js');window.currentActor=f.buyer;
  const cfg={enabled:true,customerReceiptsEnabled:true,mode:'test',getSession:async()=>({user:{id:window.currentActor}}),callRpc:async(name,args)=>{const r=await fetch('/rpc/'+name,{method:'POST',headers:{'Content-Type':'application/json','X-Test-Actor':window.currentActor},body:JSON.stringify(args)});if(!r.ok)throw Error('rpc');return r.json();}};
  window.demo=m.mountCityCommercialCustomerReceipts(document.querySelector('main'),'customer','orders',cfg);},f);
+ await page.getByText(/सामान लेने या डिलीवरी की ताज़ा स्थिति मेरे ऑर्डर में देखें/).waitFor();
  const card=page.locator('article').filter({hasText:f.order_number});await card.getByRole('button',{name:'पावती खोलें'}).click();await card.getByText('यह टैक्स इनवॉइस नहीं है।',{exact:false}).waitFor();
  assert(await card.locator('pre').textContent().then(s=>s.includes('QA-RECEIPT-')&&s.includes('मूल प्राप्त भुगतान')&&s.includes('ऑर्डर में दर्ज कर राशि')));
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));

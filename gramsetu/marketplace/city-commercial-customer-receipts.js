@@ -25,7 +25,7 @@ export function customerReceiptsEnabled(role,tab,c){return role==='customer'&&ta
 export function mountCityCommercialCustomerReceipts(panel,role,tab,c){
  panel.replaceChildren();if(!customerReceiptsEnabled(role,tab,c))return{dispose(){panel.replaceChildren();}};
  let generation=0,disposed=false,owner=null,busy=false;
- const text=N('p','मूल प्राप्त भुगतान की पावती। यह टैक्स इनवॉइस नहीं है। रिफंड या शिकायत अलग देखें।'),status=N('p','',{role:'status','aria-live':'polite'}),grid=N('div',null,{class:'gs-grid'}),refresh=N('button','पावती सूची फिर देखें',{type:'button',class:'gs-action'});
+ const text=N('p','मूल प्राप्त भुगतान की पावती। यह टैक्स इनवॉइस नहीं है। रिफंड या शिकायत अलग देखें। सामान लेने या डिलीवरी की ताज़ा स्थिति मेरे ऑर्डर में देखें।'),status=N('p','',{role:'status','aria-live':'polite'}),grid=N('div',null,{class:'gs-grid'}),refresh=N('button','पावती सूची फिर देखें',{type:'button',class:'gs-action'});
  panel.append(N('h3','मेरी भुगतान पावती'),text,refresh,status,grid);
  const alive=g=>!disposed&&panel.isConnected&&g===generation;
  async function session(expected=null){const id=actorOf(await c.getSession(true));if(!id||expected&&id!==expected)throw Error('scope');if(owner&&owner!==id)grid.replaceChildren();owner=id;return id;}
