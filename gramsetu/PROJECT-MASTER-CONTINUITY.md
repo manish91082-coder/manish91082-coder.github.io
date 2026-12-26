@@ -3294,3 +3294,7 @@ The older City runtime can mount the manual dispatch form under an admitted conf
 ### City assigned stock confirmation uses a fresh server allocation
 
 The independently assigned stock action now rereads the authorized queue before writing. A completed or absent packet sends no action, and a changed quantity, label or site opens a fresh unchecked confirmation. The exact owner and opaque handle gates still apply. The synthetic component regression reproduces the previously stale checked form, then verifies zero calls for a completed packet and one explicit call after accepting the latest quantity. Hosted acceptance remains separate.
+
+### City field card reconciled with local QA
+
+The operator card keeps first-time Hindi teach-back, physical Android TalkBack and iPhone VoiceOver, one assigned counter handover and the approved pickup exception walkthrough. It references local browser evidence under its exact issue checkpoints and leaves physical acceptance pending. The interrupted Support/private-photo review remains BLOCKED_PENDING_OPENAI_REVIEW. Actual-device and hosted test outcomes will be recorded only for the observed approved build.
