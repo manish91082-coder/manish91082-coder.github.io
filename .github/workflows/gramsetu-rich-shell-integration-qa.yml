@@ -158,6 +158,7 @@ jobs:
           node gramsetu/marketplace/e2e/city-p0-box-selection-restore.cjs
           node gramsetu/marketplace/e2e/city-commercial-bag-offline-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-mixed-payment-pause-restore.cjs
+          node gramsetu/marketplace/e2e/rich-city-center-cash-session-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-search-scope-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-customer-nav-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-producer-next-work-restore.cjs

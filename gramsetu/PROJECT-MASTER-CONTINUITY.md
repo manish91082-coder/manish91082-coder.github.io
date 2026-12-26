@@ -3232,3 +3232,7 @@ The exact reviewed mixed-payment component passed Chromium at 1440 and 390 using
 ### City E07 counter handover after missing acknowledgement
 
 The assigned counter form keeps an unresolved handover closed until a new server queue read. If the same order is still eligible, a manually confirmed retry keeps the original handover ID and requires the proof again. If the order is absent, there is no action and the UI does not claim completion from that absence. Chromium interception tests both a lost response before commit and a lost response after commit, as well as the fresh buyer receipt and denial after switching to an unrelated account. The prior component test reproduced an enabled retry before refreshing. Hosted counter and field verification remain pending.
+
+### City E08 counter count acknowledgement and session isolation
+
+The reviewed counter cash component checks acknowledgement stage against the assigned operation. The COUNTED form cannot accept a Finance acknowledgement even if the order and packet IDs match. Unknown acknowledgements keep the exact pending readback reference. Success text is published by the verified queue read, so switching users during the refresh clears private records and cannot show an old success. Synthetic Chromium reproduces the prior acceptance of the wrong stage and verifies one count request, exact readback, no count replay, retained discrepancy and no stale success for a different actor. Hosted cash reconciliation and field acceptance remain open.
