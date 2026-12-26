@@ -93,3 +93,53 @@ export async function checkProtectedPreview({ expected, deployment, manifestByte
   return { sourceSha: expected.sourceSha, deploymentId: expected.deploymentId,
     checks: 'PROTECTED_TEST_ASSET_IDENTITY', assetCount: entries.length, productionReady: false };
 }
+
+const cityRepository = 'manish91082-coder/manish91082-coder.github.io';
+const cityRef = 'refs/heads/gramsetu-city-operational-mvp-20261223';
+const observationWindowMs = 60_000;
+
+/**
+ * Check the current branch's payment-disabled commercial packet. The caller
+ * supplies a separately reviewed binding and an authenticated control-plane
+ * reader. Neither this wrapper nor the static packet grants runner access.
+ */
+export async function checkCurrentCityProtectedPreview({
+  enabled = false, expected, manifestBytes, observeDeployment, readAsset, clock = Date.now,
+} = {}) {
+  if (enabled !== true) fail('PREVIEW_CHECK_DISABLED');
+  if (!object(expected) || expected.repository !== cityRepository || expected.gitRef !== cityRef ||
+      !matches(/^prj_[A-Za-z0-9]+$/u, expected.projectId) ||
+      !matches(commit, expected.sourceSha) || !matches(/^dpl_[A-Za-z0-9]+$/u, expected.deploymentId) ||
+      !matches(generatedOrigin, expected.origin) || !matches(sha256, expected.manifestSha256) ||
+      typeof observeDeployment !== 'function' || typeof readAsset !== 'function') fail('CURRENT_CITY_BINDING_REQUIRED');
+
+  const binding = Object.freeze({ ...expected });
+  const context = Object.freeze({ deploymentId: binding.deploymentId, projectId: binding.projectId });
+  async function observe() {
+    let result;
+    try {
+      result = await observeDeployment(context, { signal: AbortSignal.timeout(15_000) });
+    } catch {
+      fail('DEPLOYMENT_OBSERVATION_FAILED');
+    }
+    const now = clock();
+    if (!object(result) || !Number.isSafeInteger(now) || !Number.isSafeInteger(result.observedAtMs) ||
+        result.observedAtMs > now || now - result.observedAtMs > observationWindowMs) fail('DEPLOYMENT_OBSERVATION_STALE');
+    if (result.deploymentId !== binding.deploymentId || result.projectId !== binding.projectId ||
+        result.origin !== binding.origin || result.sourceSha !== binding.sourceSha ||
+        result.repository !== cityRepository || result.gitRef !== cityRef ||
+        result.target !== 'preview' || result.state !== 'READY') fail('DEPLOYMENT_MISMATCH');
+    return result;
+  }
+
+  const deployment = await observe();
+  const result = await checkProtectedPreview({
+    expected: binding, deployment, manifestBytes,
+    readAsset: (name, { maxBytes }) => readAsset({
+      method: 'GET', origin: binding.origin, pathname: '/gramsetu/marketplace/' + name,
+      maxBytes, redirect: 'error', signal: AbortSignal.timeout(15_000),
+    }),
+  });
+  await observe();
+  return { ...result, repository: cityRepository, gitRef: cityRef, projectId: binding.projectId };
+}
