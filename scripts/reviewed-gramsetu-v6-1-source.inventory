@@ -39,7 +39,7 @@
     },
     ".github/workflows/gramsetu-rich-shell-integration-qa.yml": {
       "mode": "100644",
-      "sha256": "a41e5fd9e338f7ac73f06fc7ec2ffa9f464c67130e73d52edb8fee749e2e7126"
+      "sha256": "331caefc149564eea6e9ad0ee54a4c929dad86492d397e6f7a2f783710bd1c01"
     },
     "gramsetu/marketplace/BACKEND-PARALLEL-IMPLEMENTATION-PLAN-v1.0.md": {
       "mode": "100644",
@@ -1836,6 +1836,10 @@
     "gramsetu/marketplace/e2e/rich-city-support-consent-restore.cjs": {
       "mode": "100644",
       "sha256": "ae9895d7be9bde85293f441f48031624a478dfc6d9052e32d11fc493144af4b0"
+    },
+    "gramsetu/marketplace/e2e/rich-city-support-private-download-restore.cjs": {
+      "mode": "100644",
+      "sha256": "74dcf6e87933d997e9635d26885a5416b9a56abe6e1d6dda8c74c51528afb47a"
     },
     "gramsetu/marketplace/e2e/rich-city-training-practice-v19-restore.cjs": {
       "mode": "100644",
