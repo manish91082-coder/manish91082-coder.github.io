@@ -143,3 +143,67 @@ export async function checkCurrentCityProtectedPreview({
   await observe();
   return { ...result, repository: cityRepository, gitRef: cityRef, projectId: binding.projectId };
 }
+
+/**
+ * HTTP byte reader for the vetted Preview. The caller supplies its already
+ * authorized fetch port. The reader does not obtain or forward credentials.
+ */
+export function createCityPreviewAssetReader({ origin, fetchAsset } = {}) {
+  if (!matches(generatedOrigin, origin) || typeof fetchAsset !== 'function') fail('ASSET_READER_SCOPE_REQUIRED');
+
+  return async function readAsset(request = {}) {
+    if (!object(request)) fail('ASSET_REQUEST_DENIED');
+    const { method, origin: requestedOrigin, pathname, maxBytes, redirect, signal } = request;
+    const prefix = '/gramsetu/marketplace/';
+    if (method !== 'GET' || requestedOrigin !== origin || redirect !== 'error' ||
+        typeof pathname !== 'string' || !pathname.startsWith(prefix) ||
+        !safeAsset.test(pathname.slice(prefix.length)) ||
+        !Number.isSafeInteger(maxBytes) || maxBytes < 1 || maxBytes > assetLimit ||
+        !(signal instanceof AbortSignal)) fail('ASSET_REQUEST_DENIED');
+
+    const deadline = AbortSignal.any([signal, AbortSignal.timeout(15_000)]);
+    const url = origin + pathname;
+    let response;
+    let reader;
+    let complete = false;
+    let cancelWait;
+    try {
+      deadline.throwIfAborted();
+      const stopped = new Promise((_, reject) => {
+        cancelWait = () => reject(new Error('ASSET_READ_INTERRUPTED'));
+        deadline.addEventListener('abort', cancelWait, { once: true });
+      });
+      response = await Promise.race([stopped, fetchAsset(url, {
+        method: 'GET', redirect: 'error', cache: 'no-store', credentials: 'omit',
+        referrerPolicy: 'no-referrer', signal: deadline,
+      })]);
+      if (!(response instanceof Response) || response.status !== 200 ||
+          response.redirected || response.url !== url || !response.body) fail('ASSET_RESPONSE_DENIED');
+
+      const length = response.headers.get('content-length');
+      if (length !== null && (!/^[0-9]+$/u.test(length) || Number(length) > maxBytes)) fail('ASSET_BODY_LIMIT');
+      reader = response.body.getReader();
+      const bytes = Buffer.allocUnsafe(maxBytes);
+      let size = 0;
+      for (;;) {
+        const part = await Promise.race([stopped, reader.read()]);
+        if (part.done) break;
+        if (size + part.value.byteLength > maxBytes) fail('ASSET_BODY_LIMIT');
+        bytes.set(part.value, size);
+        size += part.value.byteLength;
+      }
+      deadline.throwIfAborted();
+      complete = true;
+      return bytes.subarray(0, size);
+    } catch {
+      fail('ASSET_HTTP_READ_FAILED');
+    } finally {
+      if (cancelWait) deadline.removeEventListener('abort', cancelWait);
+      if (!complete && response instanceof Response) {
+        const cancellation = reader ? reader.cancel() : response.body?.cancel();
+        cancellation?.catch(() => {});
+      }
+      reader?.releaseLock();
+    }
+  };
+}

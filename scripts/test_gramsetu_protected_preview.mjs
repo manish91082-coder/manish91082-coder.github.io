@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
-import { checkCurrentCityProtectedPreview, checkProtectedPreview } from './check_gramsetu_protected_preview.mjs';
+import { checkCurrentCityProtectedPreview, checkProtectedPreview, createCityPreviewAssetReader } from './check_gramsetu_protected_preview.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -194,4 +194,123 @@ test('observation errors are redacted and an invalid final observation cannot re
   };
   await assert.rejects(checkCurrentCityProtectedPreview(run.options), /DEPLOYMENT_MISMATCH/);
   assert.equal(run.events.at(-1), 'observe');
+});
+
+const assetOrigin = 'https://gramsetu-marketplace-preview-123456789-manish91082-1603.vercel.app';
+const assetPath = '/gramsetu/marketplace/index.html';
+
+function assetRequest(changes = {}) {
+  return {
+    method: 'GET', origin: assetOrigin, pathname: assetPath, redirect: 'error',
+    maxBytes: 64, signal: new AbortController().signal, ...changes,
+  };
+}
+
+function assetResponse(body, init, facts = {}) {
+  const response = new Response(body, init);
+  Object.defineProperty(response, 'url', { value: facts.url ?? assetOrigin + assetPath });
+  Object.defineProperty(response, 'redirected', { value: facts.redirected ?? false });
+  return response;
+}
+
+test('asset reader issues only a scoped, uncached GET with no caller headers or referrer', async () => {
+  const read = createCityPreviewAssetReader({ origin: assetOrigin, fetchAsset: async (url, options) => {
+    assert.equal(url, assetOrigin + assetPath);
+    assert.equal(options.method, 'GET');
+    assert.equal(options.redirect, 'error');
+    assert.equal(options.cache, 'no-store');
+    assert.equal(options.credentials, 'omit');
+    assert.equal(options.referrerPolicy, 'no-referrer');
+    assert.equal(options.headers, undefined);
+    assert.ok(options.signal instanceof AbortSignal);
+    return assetResponse('reviewed');
+  } });
+  assert.equal((await read(assetRequest({ headers: { Cookie: 'ignored' } }))).toString(), 'reviewed');
+});
+
+test('foreign origin, path escapes, query, redirects, method and invalid caps never dispatch', async () => {
+  let calls = 0;
+  const read = createCityPreviewAssetReader({ origin: assetOrigin, fetchAsset: async () => { calls++; } });
+  for (const change of [
+    { origin: 'https://foreign.invalid' }, { method: 'POST' }, { redirect: 'follow' },
+    { pathname: '/api/gramsetu/auth' }, { pathname: '/gramsetu/marketplace/../index.html' },
+    { pathname: '/gramsetu/marketplace/%2e%2e/index.html' }, { pathname: assetPath + '?secret=1' },
+    { pathname: assetPath + '#section' }, { maxBytes: 0 }, { maxBytes: 6 * 1024 * 1024 },
+  ]) await assert.rejects(read(assetRequest(change)), /ASSET_REQUEST_DENIED/);
+  assert.equal(calls, 0);
+});
+
+test('rejects redirect responses, wrong final URL, partial or unauthorized responses without returning bytes', async () => {
+  for (const response of [
+    assetResponse('redirect', { status: 302, headers: { location: 'https://foreign.invalid/' } }),
+    assetResponse('redirected', {}, { redirected: true }),
+    assetResponse('wrong URL', {}, { url: 'https://foreign.invalid/index.html' }),
+    assetResponse('partial', { status: 206 }),
+    assetResponse('blocked', { status: 401 }),
+  ]) {
+    const read = createCityPreviewAssetReader({ origin: assetOrigin, fetchAsset: async () => response });
+    await assert.rejects(read(assetRequest()), { message: 'ASSET_HTTP_READ_FAILED' });
+  }
+});
+
+test('header cap and missing or understated content length cannot allow an oversize body', async () => {
+  for (const length of ['100', 'invalid', null, '1']) {
+    let canceled = false;
+    const stream = new ReadableStream({
+      start(controller) { controller.enqueue(new Uint8Array(8)); },
+      cancel() { canceled = true; },
+    });
+    const response = assetResponse(stream, length === null ? {} : { headers: { 'content-length': length } });
+    const read = createCityPreviewAssetReader({ origin: assetOrigin, fetchAsset: async () => response });
+    await assert.rejects(read(assetRequest({ maxBytes: 4 })), /ASSET_HTTP_READ_FAILED/);
+    assert.equal(canceled, true);
+  }
+});
+
+test('abort stops a pending fetch and a stalled body without returning partial data or private errors', async () => {
+  const controller = new AbortController();
+  const read = createCityPreviewAssetReader({ origin: assetOrigin, fetchAsset: () => new Promise(() => {}) });
+  const beforeHeaders = read(assetRequest({ signal: controller.signal }));
+  controller.abort('private fixture detail');
+  await assert.rejects(beforeHeaders, { message: 'ASSET_HTTP_READ_FAILED' });
+
+  const duringBody = new AbortController();
+  let canceled = false;
+  let startRead;
+  const requested = new Promise(resolve => { startRead = resolve; });
+  const stream = new ReadableStream({
+    pull() { startRead(); return new Promise(() => {}); },
+    cancel() { canceled = true; },
+  });
+  const stalled = createCityPreviewAssetReader({ origin: assetOrigin, fetchAsset: async () => assetResponse(stream) });
+  const pending = stalled(assetRequest({ signal: duringBody.signal }));
+  await requested;
+  duringBody.abort();
+  await assert.rejects(pending, { message: 'ASSET_HTTP_READ_FAILED' });
+  assert.equal(canceled, true);
+
+  const privateFailure = createCityPreviewAssetReader({
+    origin: assetOrigin, fetchAsset: async () => { throw new Error('private connector detail'); },
+  });
+  await assert.rejects(privateFailure(assetRequest()), { message: 'ASSET_HTTP_READ_FAILED' });
+});
+
+test('current verifier checks a streamed, payment-disabled packet via the scoped asset reader', async () => {
+  const packet = fixture();
+  const run = currentBranchFixture();
+  const requested = [];
+  const readAsset = createCityPreviewAssetReader({
+    origin: assetOrigin,
+    fetchAsset: async url => {
+      requested.push(url);
+      const name = new URL(url).pathname.split('/').at(-1);
+      return assetResponse(packet.files[name], {}, { url });
+    },
+  });
+  const result = await checkCurrentCityProtectedPreview({ ...run.options, readAsset });
+  assert.equal(result.assetCount, 2);
+  assert.deepEqual(requested, [
+    assetOrigin + '/gramsetu/marketplace/city-commercial-build.js', assetOrigin + assetPath,
+  ]);
+  assert.deepEqual(run.events, ['observe', 'observe']);
 });
