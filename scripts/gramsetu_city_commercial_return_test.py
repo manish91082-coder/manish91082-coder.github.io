@@ -52,6 +52,9 @@ def exercise_city_commercial_return(db,fixture):
     if "approved_queue" in fixture:
         actor(buyer)
         fixture["approved_queue"].update(one("SELECT marketplace.list_my_city_commercial_return_work('BUYER',20)"))
+    if "before_receipt" in fixture:
+        run("RESET ROLE")
+        fixture["before_receipt"](ret)
     actor(counter);reject('55000',receipt,order,ret,receive,2,'WRONG_ITEM',evidence,True)
     reject('22023',receipt,order,ret,receive,1,'WRONG_ITEM',evidence,False)
     assert one(receipt,order,ret,receive,1,'WRONG_ITEM',evidence,True)==one(receipt,order,ret,receive,1,'WRONG_ITEM',evidence,True)

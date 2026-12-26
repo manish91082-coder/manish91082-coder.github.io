@@ -366,6 +366,10 @@ def exercise_city_commercial_pickup_batch(db, *, mixed_food=False, payout_schedu
             seller_member=f["seller_member"],counter_member=f["counter_member"])
         if verify_return_ui:
             return_fixture["approved_queue"]={}
+        if os.environ.get("GRAMSETU_TEST_REFUND_RECEIPT_GATE")=="1":
+            from gramsetu_city_test_refund_receipt_gate import exercise_city_test_refund_receipt_gate
+            exercise_city_test_refund_receipt_gate(db,return_fixture,merchant,finance,ops)
+            return
         exercise_city_commercial_return(db,return_fixture)
         assert val("SELECT return_collection_fee_minor FROM marketplace.city_commercial_return_policies WHERE id=%s",
                    (return_policy,))==0

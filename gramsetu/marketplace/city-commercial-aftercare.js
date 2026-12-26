@@ -26,6 +26,7 @@ function validCase(r,max){
  return !!r&&UUID.test(r.return_id)&&Object.hasOwn(returnStates,r.status)&&Object.hasOwn(reasons,r.reason_code)&&count(r.requested_quantity,1,max)&&
  (r.approved_quantity===null||count(r.approved_quantity,1,r.requested_quantity))&&
  (r.received_quantity===null||count(r.received_quantity,1,r.approved_quantity??r.requested_quantity))&&Object.hasOwn(refundStates,r.refund_state)&&
+ (r.refund_state!=="REFUNDED_VERIFIED"||(r.status==="CLOSED"&&r.received_quantity!==null&&r.received_quantity===r.approved_quantity))&&
  (!Object.hasOwn(r,"approved_return_centre")||r.approved_return_centre===null||validText(r.approved_return_centre));
 }
 function validRow(r,op){
@@ -93,6 +94,9 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
     record.append(text("h5",returnStates[item.status]));
     details(record,[["कारण",reasons[item.reason_code]],["अनुरोधित पैक",item.requested_quantity],["स्वीकृत पैक",item.approved_quantity??"जाँच बाकी"],
      ["वापस मिले पैक",item.received_quantity??"मिलना बाकी"],["धनवापसी",refundStates[item.refund_state]]]);
+    if(item.received_quantity===null&&["REQUESTED","UNDER_REVIEW","APPROVED","PICKUP_PENDING"].includes(item.status)){
+     record.append(text("p","सामान मिलने और मात्रा की जाँच के बाद धनवापसी की समीक्षा होगी।"));
+    }
     if(["APPROVED","PICKUP_PENDING"].includes(item.status)){
      if(item.approved_return_centre)details(record,[["स्वीकृत वापसी केंद्र",item.approved_return_centre],["केंद्र पर वापसी शुल्क","₹0"]]);
      else record.append(text("p","वापसी केंद्र की पुष्टि बाकी है। पुष्टि मिलने तक सामान लेकर न जाएँ।"));

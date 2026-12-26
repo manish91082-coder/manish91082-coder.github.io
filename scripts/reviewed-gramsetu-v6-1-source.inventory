@@ -199,7 +199,7 @@
     },
     "gramsetu/marketplace/city-commercial-aftercare.js": {
       "mode": "100644",
-      "sha256": "e913426f6330ac1da99fd9b5d55dc356851593866e313f494fa8acf31af1d79a"
+      "sha256": "59c5393803193405183a2a7a01765736ad9c46353bbf82122545f7e45aa780f6"
     },
     "gramsetu/marketplace/city-commercial-app.js": {
       "mode": "100644",
@@ -1532,6 +1532,10 @@
     "gramsetu/marketplace/e2e/city-commercial-quote-slot-busy.test.cjs": {
       "mode": "100644",
       "sha256": "2e781de32e8b4a0a0880f59daabb96a937a91960144baf22b97a8f42ed9ce35f"
+    },
+    "gramsetu/marketplace/e2e/city-commercial-refund-receipt-gate-restore.cjs": {
+      "mode": "100644",
+      "sha256": "34a60460bfdbf12d0a77caea723e385763f51724ce32fd4e2f37dc9b6c048a9c"
     },
     "gramsetu/marketplace/e2e/city-commercial-server-transport-restore.cjs": {
       "mode": "100644",
