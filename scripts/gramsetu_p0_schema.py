@@ -204,6 +204,7 @@ def replay_p0_checkout_schema(db):
     exercise_city_commercial_delivery_admission(db)
     exercise_city_commercial_catalogue_evidence_runtime(db)
     exercise_city_commercial_pickup_batch(db)
+    exercise_city_commercial_pickup_batch(db, mixed_food=True)
     exercise_city_commercial_support(db)
     exercise_city_commercial_membership_documents(db)
     exercise_city_commercial_private_evidence_intake(db)
