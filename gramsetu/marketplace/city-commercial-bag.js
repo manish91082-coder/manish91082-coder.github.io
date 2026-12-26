@@ -154,9 +154,14 @@ export function mountCityCommercialBag(path,target){
    const check=el("input",null,{type:"checkbox"}),label=el("label","सभी अलग दाम, केंद्र के समय और शर्तें पढ़कर स्वीकार करता/करती हूँ।");label.prepend(check);
    wrapper.append(label,btn("सभी ऑर्डर एक साथ पुष्टि करें",()=>{if(!check.checked){notice("पहले सभी शर्तों की पुष्टि करें।");return;}void run(submit);}),btn("थैले में बदलाव करें",()=>{if(!busy){pending=null;void render();}}));body.append(wrapper);return;
   }
+  body.append(el("p","थैले में जोड़े गए पैक। ऑर्डर की पुष्टि से पहले स्टॉक आरक्षित नहीं होता।"));
   for(const e of entries.values()){
    const card=el("article",null,{class:"gs-card","data-commercial-bag-entry":e.offer.id});
-   card.append(el("h3",e.offer.product_name),el("p",e.offer.public_name+" · जोड़ते समय प्रति पैक "+money(e.offer.unit_price_minor)));
+   const {product_name,public_name,net_quantity,quantity_unit,unit_price_minor}=e.offer;
+   card.append(el("h3",product_name),el("p",public_name+" · जोड़ते समय प्रति पैक "+money(unit_price_minor)));
+   if(Number.isFinite(net_quantity)&&net_quantity>0&&typeof quantity_unit==="string"&&quantity_unit.trim()){
+    card.append(el("p",`पैक का माप: ${net_quantity} ${quantity_unit}`));
+   }
    const q=el("input",null,{type:"number",min:"1",max:String(e.offer.max_quantity),value:String(e.quantity),inputmode:"numeric","aria-label":"पैक की संख्या "+e.offer.product_name});
    q.addEventListener("change",()=>{const n=Number(q.value);if(busy||!Number.isInteger(n)||n<1||n>e.offer.max_quantity){q.value=String(e.quantity);return;}e.quantity=n;pending=null;notify();});
    const s=el("select",null,{"aria-label":"केंद्र का समय "+e.offer.product_name});s.append(el("option","समय चुनें",{value:""}));

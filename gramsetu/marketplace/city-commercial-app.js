@@ -78,14 +78,23 @@ export async function startCityCommercialApp(root){
  }
  function clearPrivate(){homeProofs.clear();if(buyerMount){buyerMount.dispose();buyerMount=null;}clearParts();buyer.replaceChildren();}
  async function render(){
-  if(disposed)return;const g=++epoch,r=path();current=r;clearParts();for(const a of category.querySelectorAll('a')){if(a.getAttribute('href')==='#'+r)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
+  if(disposed)return;const g=++epoch,r=path(),previous=current;current=r;clearParts();for(const a of category.querySelectorAll('a')){if(a.getAttribute('href')==='#'+r)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
   if(audience==='unavailable'){buyerMount?.dispose();buyerMount=null;buyer.replaceChildren();buyer.hidden=true;title('सेवा की स्थिति अभी सत्यापित नहीं हुई','उत्पाद, खाता या ऑर्डर की उपलब्धता की पुष्टि नहीं हुई। कनेक्शन जाँचें और फिर खोलें।');const retry=N('button','फिर से जाँचें',{type:'button',class:'gs-action'});retry.onclick=()=>location.reload();panel().append(retry);return;}
   if(reviewOnly&&!['/','/commercial-city','/browse/village-origin','/browse/local-food','/browse/arts-crafts','/help'].includes(r)){
    buyerMount?.dispose();buyerMount=null;buyer.replaceChildren();buyer.hidden=true;title('यह सुविधा अभी बंद है','इस नियंत्रित समीक्षा में केवल उत्पाद देख सकते हैं। खाता, ऑर्डर, पंजीकरण और भुगतान उपलब्ध नहीं हैं।');panel().append(link('/commercial-city','उत्पाद देखें'),link('/help','समीक्षा की जानकारी'));return;
   }
   if(reviewOnly&&r==='/help'){buyerMount?.dispose();buyerMount=null;buyer.replaceChildren();buyer.hidden=true;title('समीक्षा की जानकारी','यह काल्पनिक उज्जैन उत्पादों की केवल देखने वाली नियंत्रित समीक्षा है। वास्तविक बिक्री, साइन इन, ऑर्डर और भुगतान उपलब्ध नहीं हैं।');panel().append(link('/commercial-city','उत्पाद देखें'));return;}
   const bagRoute=cityCommercialBagEnabled(r);
-  if(bagRoute){buyerMount?.hide?.();buyer.hidden=true;title('मेरा थैला','हर विक्रेता का स्पष्ट हिसाब, दाम और समय देखकर पुष्टि करें।');parts.push(mountCityCommercialBag(r,panel()));return;}
+  if(bagRoute){
+   buyerMount?.hide?.();buyer.hidden=true;
+   title('मेरा थैला','हर विक्रेता का स्पष्ट हिसाब, दाम और समय देखकर पुष्टि करें।');
+   parts.push(mountCityCommercialBag(r,panel()));
+   if(previous!==null&&previous!==r){
+    const heading=intro.querySelector('h1');
+    heading.tabIndex=-1;heading.focus();
+   }
+   return;
+  }
   const buy=cityCommercialBuyerEnabled(r);buyer.hidden=!buy;
   if(buy){
    title(r.includes('/orders')?'मेरे ऑर्डर':'सेतु मार्केट',reviewOnly?'पिन कोड से नियंत्रित समीक्षा के काल्पनिक उत्पाद देखें। खरीद अभी उपलब्ध नहीं।':r.startsWith('/browse/')?'संग्रह चुनकर पिन कोड से उपलब्ध सामान देखें।':'सही कीमत, सत्यापित स्टॉक और स्पष्ट लेने का समय।');
