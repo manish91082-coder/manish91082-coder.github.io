@@ -1,10 +1,10 @@
-import {BUY_AGAIN_OP} from './ops-route-arg-shapes-0227.mjs';
 import {appendCityFoodLabelNotice,hasQuoteFoodLabel,hasReviewedFoodLabelRoute,readReviewedFoodLabel,reviewedFoodLabelFromQuote,sameReviewedFoodLabel,mountCityCommercialPublicOfferDisclosure} from './city-commercial-public-disclosure.js';
 // Commercial City UI is explicitly injected by its approved build, never query/localStorage enabled.
 // Proof raw bytes are held only in the current buyer's memory; never logged, serialized or persisted.
 let configuration=null;
 const uuid=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
 const sha=/^[0-9a-f]{64}$/;
+const BUY_AGAIN_OP='read_my_city_test_buy_again_offer';
 const allow=new Set([BUY_AGAIN_OP,'list_city_commercial_pickup_offers','list_city_commercial_pickup_collection_offers','list_city_commercial_offer_media','list_my_city_commercial_pickup_slots','read_my_city_commercial_pickup_quote','submit_my_city_commercial_pickup','list_my_city_commercial_orders','reissue_my_city_commercial_pickup_proof','request_my_city_commercial_cancel','read_my_city_commercial_cancel','read_my_verified_pickup_rating_panel','record_my_verified_pickup_rating']);
 const collections={'/browse/village-origin':new Set(['VILLAGE_NONFOOD','VILLAGE_FOOD','VILLAGE_COW_BASED']),'/browse/local-food':new Set(['MP_FOOD_SPECIALTY']),'/browse/arts-crafts':new Set(['MP_ART_HANDLOOM'])};
 const collectionKeys={'/browse/village-origin':'VILLAGE_ORIGIN','/browse/local-food':'MP_LOCAL_FOOD','/browse/arts-crafts':'MP_ART_HANDLOOM'};
