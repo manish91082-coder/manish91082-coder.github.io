@@ -89,7 +89,7 @@ function el(tag,text,attrs={}){const n=document.createElement(tag);if(text!==nul
 function btn(text,fn){const n=el("button",text,{type:"button",class:"gs-action"});n.addEventListener("click",fn);return n;}
 export function mountCityCommercialBag(path,target){
  if(!cityCommercialBagEnabled(path)||!target)return{dispose(){}};
- const section=el("section",null,{class:"gs-card","data-city-commercial-bag":"true"}),status=el("p","",{role:"status","aria-live":"polite"}),body=el("div",null);
+ const section=el("section",null,{class:"gs-card","data-city-commercial-bag":"true"}),status=el("p","",{role:"status","aria-live":"polite",tabindex:"-1"}),body=el("div",null);
  section.append(el("h2","मेरा खरीदारी थैला"),status,body);target.replaceChildren(section);
  let disposed=false,localVersion=0,networkLocked=offline();
  const live=()=>!disposed&&section.isConnected;
@@ -120,8 +120,10 @@ export function mountCityCommercialBag(path,target){
   const d=pending;if(!d||d.submitted&&!d.checkedAbsent||offline()||epoch!==g||config!==c)return;
   if(!d.submitted){
    // Reconfirm the reviewed terms before the first write. Uncertain writes retain their original retry contract.
+   let affectedQuote;
    try{
     for(const {quote,labelRequired,foodLabel} of d.items){
+     affectedQuote=quote;
      const current=await rpc("read_my_city_commercial_pickup_quote",{p_scope:quote.offer_scope_id,p_slot:quote.pickup_slot_id,p_quantity:quote.quantity});
      if(!await stable(id,g,c)||!live()||pending!==d)return;
      if(hasQuoteFoodLabel(quote)&&(!current||!sameReviewedFoodLabel(reviewedFoodLabelFromQuote(current),foodLabel)))throw Error("LABEL_CHANGED");
@@ -135,7 +137,10 @@ export function mountCityCommercialBag(path,target){
    }catch(error){
     if(await stable(id,g,c)&&pending===d){
      pending=null;
-     notice(error.message==="LABEL_CHANGED"?"एलर्जी की जानकारी बदली है या पुष्टि नहीं मिली। सामान और मात्रा थैले में हैं। सभी दाम और शर्तें फिर जाँचें।":"पुराने दाम या समय की पुष्टि नहीं हुई। सामान और मात्रा थैले में हैं। "+quoteRecovery);
+     const item=affectedQuote.product_name+" · "+affectedQuote.seller_name;
+     const reason=error.message==="LABEL_CHANGED"?"एलर्जी की जानकारी बदली है या पुष्टि नहीं मिली। सामान और मात्रा थैले में हैं। सभी दाम और शर्तें फिर जाँचें।":"पुराने दाम या समय की पुष्टि नहीं हुई। सामान और मात्रा थैले में हैं। "+quoteRecovery;
+     notice(item+" — "+reason);
+     if(body.contains(document.activeElement))status.focus();
     }
     return;
    }
