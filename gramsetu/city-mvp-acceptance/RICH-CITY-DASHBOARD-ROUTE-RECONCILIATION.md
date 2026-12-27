@@ -1,8 +1,8 @@
 # Rich City route source reconciliation
 
-Source inspected at local `a813ffbed06598c87292bd6132687ab246345b42` with targeted applicant-route coverage added in the reconciliation checkpoint. The original [47 dashboard choices](DASHBOARD-47.csv) remain the acceptance inventory. Its baseline status describes an earlier commercial router. This comparison traces the rich City shell's mounted branches, rather than role menu text, and shows 47 guarded route branches including the 38 marked missing in the older router.
+Source inspected at local `a813ffbed06598c87292bd6132687ab246345b42` with targeted applicant-route coverage added in the reconciliation checkpoint. The original [47 dashboard choices](DASHBOARD-47.csv) remain the acceptance inventory. Its baseline status describes an earlier commercial router. The comparison traces 47 guarded branches in the rich City shell, including the 38 marked missing in the older router.
 
-A guard can require protected audience, an exact route manifest, a separately reviewed adapter and an assigned account. The table identifies implemented source scope and existing test files, not live eligibility, full function completion or a pass for each file. Read-only and limited capabilities remain open for their wider actions. All 47 hosted outcomes remain unverified. The two new exact applicant cases use synthetic intercepted browser traffic. Support/private-photo remains BLOCKED_PENDING_OPENAI_REVIEW. Source references to that area are navigation evidence only.
+A guard can require protected audience, an exact route manifest, a separately reviewed adapter and an assigned account. The table records existing source scope and test references. Read-only and limited capabilities remain open for their wider actions. All 47 hosted outcomes remain unverified. The two new exact applicant cases use synthetic intercepted browser traffic. Support/private-photo remains BLOCKED_PENDING_OPENAI_REVIEW. Source references to that area are navigation evidence only.
 
 | Original workspace path | Mount guard in rich City shell | Current reviewed scope | Browser source or gap |
 | --- | --- | --- | --- |

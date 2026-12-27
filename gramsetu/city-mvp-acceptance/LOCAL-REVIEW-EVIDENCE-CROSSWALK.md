@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through de46ea5c
+## City local evidence through ab910898
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -75,6 +75,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E11/T09 · historical wishlist proposal storage | `76e51d57d7b1e67a65992b1bae8f9879dccee045` | Proposed 0229 passed native PostgreSQL owner isolation, two seller offers saving one SKU, withdrawn offer denial and safe removal. Stock, order and payment snapshots stayed identical. UI and hosted grants remain pending. [Native proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110314083) |
 | E11/T09 · historical wishlist proposal reference | `2043e2e7b0c13b8423b4afc5eeec0430fae0cbf0` | Proposed 0229 resolves a reviewed public offer to one saved SKU without a client product UUID. Native readback shows a label only while a reviewed TEST offer remains, with neutral removal afterward. No hosted grant. [Native proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110357618) |
 | E11/T09 · canonical reviewed wishlist | `de46ea5c64eb8ddbaf949fc0f81468dec9d166e9` | The rich City route already has reviewed 0237. Removed the separate unapplied 0229 proposal. Local rich-shell Chromium at 1440 and 390 passed focus through refresh and confirmation, uncertain retry, removal and stale actor clearing. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110431913) |
+| E03/E11 · original workspace applicants and route scope | `ab910898bd49f795ff72c54d8840daa120abed06` | Traced all 47 guarded rich City nodes. Direct producer and franchise applicant paths at both widths restored the owner record after reload and hid it from another actor. [Exact browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110504649) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
