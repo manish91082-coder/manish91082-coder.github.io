@@ -76,8 +76,19 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   ];
   qa.calls=[];
   qa.panel.dispose();
-  qa.m.configureCityCommercialBuyer({...qa.config,readPaymentStatus:()=>{throw Error('unexpected read');},
-   startPayment:()=>{throw Error('unexpected start');},openPaymentCheckout:()=>{throw Error('unexpected checkout');},
+  qa.starts=0;qa.opens=0;
+  const delay=async phase=>{
+   if(qa.phase!==phase)return;
+   qa.phase=null;
+   await new Promise(resolve=>{qa.resume=resolve;});
+  };
+  qa.m.configureCityCommercialBuyer({...qa.config,
+   getSession:async()=>{await delay('session');return qa.config.getSession();},
+   callRpc:async(name,args)=>{await delay('orders');return qa.config.callRpc(name,args);},
+   readPaymentStatus:async()=>({orderId:O,status:'PENDING',amountMinor:3000,currency:'INR'}),
+   startPayment:async()=>{qa.starts++;await delay('started');return {orderId:O,checkout:{
+    keyId:'rzp_test_LOCAL',providerOrderId:'order_LOCALTEST',amountMinor:3000,currency:'INR',mode:'test'}};},
+   openPaymentCheckout:async()=>{qa.opens++;return null;},
    confirmPaymentCheckout:()=>{throw Error('unexpected confirm');}});
   qa.panel=qa.m.mountCityCommercialBuyer('/workspace/customer/orders',qa.target);
  },{O,L});
@@ -100,6 +111,37 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await declineGuidance.getByText(/केंद्र न जाएँ/).waitFor();
  assert.deepEqual(await page.evaluate(()=>qa.calls.map(call=>call.name)),['list_my_city_commercial_orders','list_my_city_commercial_orders']);
  console.log('PASS declined unpaid order remains visibly non-payable next to an eligible accepted order',viewport.width);
+  const hideAndReturn=event=>page.evaluate(event=>{
+   if(event==='pagehide'){
+    window.dispatchEvent(new Event('pagehide'));window.dispatchEvent(new Event('pageshow'));
+   }else{
+    Object.defineProperty(document,'hidden',{configurable:true,value:true});
+    document.dispatchEvent(new Event('visibilitychange'));
+    delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));
+   }
+  },event);
+ const pay=accepted.getByRole('button',{name:start});
+ const delayedClick=async(phase,event)=>{
+  await page.evaluate(phase=>{qa.phase=phase;qa.resume=null;},phase);
+  await pay.press('Enter');
+  await page.waitForFunction(()=>!!qa.resume,null,{timeout:3000});
+  await hideAndReturn(event);
+  await page.evaluate(()=>qa.resume());
+  await page.waitForFunction(()=>!document.querySelector('[data-city-commercial-buyer] [aria-disabled=true]'),null,{timeout:3000});
+ };
+ for(const phase of ['orders','session'])for(const event of ['pagehide','visibilitychange']){
+  await delayedClick(phase,event);
+  assert.deepEqual(await page.evaluate(()=>[qa.starts,qa.opens]),[0,0],phase+' '+event);
+  assert.equal(await pay.count(),1);
+ }
+ const beforeStart=await page.evaluate(()=>qa.calls.length);
+ await delayedClick('started','pagehide');
+ assert.deepEqual(await page.evaluate(()=>[qa.starts,qa.opens,qa.calls.length]),[1,0,beforeStart+1]);
+ assert.equal(await pay.count(),0);
+ await accepted.getByRole('button',{name:'सिर्फ भुगतान की सर्वर स्थिति जाँचें'}).press('Enter');
+ await accepted.getByText(/सर्वर पुष्टि: पुष्टि बाकी/).waitFor({timeout:3000});
+ assert.deepEqual(await page.evaluate(()=>[qa.starts,qa.opens]),[1,0]);
+ console.log('PASS hidden delayed order/session cancels start, hidden after dispatch readback only',viewport.width);
  // The fresh buyer mount obtains a batch from its existing order list.
  const receiptLabel='मूल खरीदारी विवरण देखें';
  assert.equal(await page.getByRole('button',{name:receiptLabel}).count(),0);
