@@ -120,13 +120,15 @@ async function run(browser,width,direct=false){
  await panel.getByRole('heading',{name:'फ़्रेंचाइज़ · QA assigned franchise'}).waitFor();
  assert.equal(partnerReads(),readsBefore+2);
 
+ const oldPartnerRefresh=await partnerRefresh.elementHandle();
  const denied=holdPartnerRead(403);
  try{
   await partnerRefresh.press('Enter');await denied.seen;
  }finally{denied.release();}
  await panel.getByText('निजी रिकॉर्ड उपलब्ध नहीं हैं। अनुमति या खाते की स्थिति फिर जाँचें।').waitFor();
  assert.equal(await assignedPartners.count(),0);
- assert.equal(await partnerRefresh.count(),0);
+ assert.equal(await oldPartnerRefresh.evaluate(element=>element.isConnected),false);
+ assert.equal(await partnerRefresh.count(),1);
  await p.reload();
  await panel.getByRole('heading',{name:'फ़्रेंचाइज़ · QA assigned franchise'}).waitFor();
 
