@@ -109,12 +109,19 @@ export function mountCityCommercialHomeReturns(panel,role,tab,config){
   check.onclick=async()=>{
    if(checking||busy||!active(g))return;
    const quantity=Number(qty.value),why=reason.value;
-   if(!Object.hasOwn(REASONS,why)||!Number.isInteger(quantity)||quantity<1||quantity>row.orderQuantity){
-    result.textContent='वापसी का कारण और सही मात्रा चुनें।';return;
+   if(!Object.hasOwn(REASONS,why)){
+    result.textContent='वापसी का कारण चुनें।';
+    reason.focus();
+    return;
+   }
+   if(!Number.isInteger(quantity)||quantity<1||quantity>row.orderQuantity){
+    result.textContent='वापसी के लिए 1 से '+row.orderQuantity+' तक पूरे पैक चुनें।';
+    qty.focus();
+    return;
    }
    const checkedRevision=revision;
    const current=()=>!busy&&active(g)&&result.isConnected&&revision===checkedRevision;
-   checking=true;check.disabled=true;result.textContent='सर्वर पर वापसी के विकल्प जाँचे जा रहे हैं…';
+   checking=true;check.setAttribute("aria-disabled","true");result.textContent='सर्वर पर वापसी के विकल्प जाँचे जा रहे हैं…';
    try{
     await verify(actor);
     if(!current())return;
@@ -130,7 +137,7 @@ export function mountCityCommercialHomeReturns(panel,role,tab,config){
     if(!active(g)||!result.isConnected)return;
     try{await verify(actor);}catch{fail();return;}
     if(current())result.textContent='वापसी के विकल्प सत्यापित नहीं हुए। फिर जाँचें।';
-   }finally{checking=false;if(active(g)&&check.isConnected)check.disabled=false;}
+   }finally{checking=false;if(active(g)&&check.isConnected)check.removeAttribute("aria-disabled");}
   };
   form.append(check,result);
  }

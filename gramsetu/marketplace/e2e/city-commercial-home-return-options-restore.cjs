@@ -95,19 +95,31 @@ const options = { eligible: true, centreAvailable: true, homeAvailable: true,
         assert.deepEqual(await page.evaluate(() => qa.calls), []);
         const available = page.getByText(/टेस्ट में घर से वापसी उपलब्ध है/);
         await page.getByLabel('वापसी का कारण').selectOption('DAMAGED');
-        await page.getByLabel('कितने पैक लौटाने हैं').fill('2');
-        await check.click();
+        const optionQuantity = page.getByLabel('कितने पैक लौटाने हैं');
+        await optionQuantity.fill('3');
+        await check.press('Enter');
+        await expect(page.getByText('वापसी के लिए 1 से 2 तक पूरे पैक चुनें।')).toBeVisible();
+        await expect(optionQuantity).toBeFocused();
+        assert.deepEqual(await page.evaluate(() => qa.calls), []);
+        await optionQuantity.fill('2');
+        await check.press('Enter');
         await expect(available).toContainText('वापसी शुल्क ₹0 है। यहाँ बुकिंग नहीं होती।');
         assert.deepEqual(await page.evaluate(() => qa.calls), [{p_order:order,p_reason:'DAMAGED',p_quantity:2}]);
         await expect(page.getByRole('button', { name: /बुकिंग/ })).toHaveCount(0);
 
         await page.evaluate(() => { qa.defer = true; });
-        await check.click();
+        await check.press('Enter');
         await page.waitForFunction(() => typeof qa.release === 'function');
-        await page.getByLabel('कितने पैक लौटाने हैं').fill('1');
+        await expect(check).toHaveAttribute('aria-disabled','true');
+        await expect(check).toBeFocused();
+        await check.press('Enter');
+        assert.equal(await page.evaluate(() => qa.calls.length), 2);
+        await optionQuantity.fill('1');
         await page.evaluate(() => { qa.release(); qa.release = null; qa.defer = false; });
         await expect(check).toBeEnabled();
+        await expect(optionQuantity).toBeFocused();
         await expect(available).toHaveCount(0);
+        console.log(`PASS return-option keyboard focus, invalid quantity and deduplicated reads at ${width}px`);
         await expect(page.getByText('कारण या मात्रा बदली है। विकल्प फिर जाँचें।')).toBeVisible();
 
         await page.evaluate(() => { qa.options = {...qa.options,homeAvailable:false}; });
