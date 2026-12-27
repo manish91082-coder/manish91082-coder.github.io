@@ -20,6 +20,7 @@ async function run(browser,width){
  const ctx=await browser.newContext({viewport:{width,height:860},serviceWorkers:'block'});
  const calls=[],writes=[],errors=[];
  let actor=BUYER,routes=[],following=false,closed=false,revision=null,loseResponse=false,mismatch=false;
+ let holdList;
  const config=()=>{
   const manifest={version:'GS_VILLAGE_CITY_ROUTE_MANIFEST_V8',mode:'test',origin,sourceSha,audience:'full_synthetic',reviewSha256:'b'.repeat(64),
    routes:{guest:[],private:['list_my_city_commercial_orders'],operations:routes,auth:['session'],payment:[],packet:[],aftercare:[],refundStatus:[]},offerArtifacts:{}};
@@ -53,6 +54,7 @@ async function run(browser,width){
      return route.fulfill({response});
     }
     if(name===list){
+     if(holdList) await holdList;
      assert.equal(args.p_limit,12);
      assert([null,CURSOR].includes(args.p_after));
      const eligible=actor===BUYER&&args.p_pin===PIN;
@@ -165,10 +167,27 @@ async function run(browser,width){
  await panel.getByText('सही छह अंकों का पिन कोड डालें।',{exact:true}).waitFor();
  assert.equal(calls.length,0);
  await pin.fill('४५६००१');
- await search.click();
+ await pin.press('Tab');
+ assert(await search.evaluate(button => button === document.activeElement));
+ let releaseList;
+ holdList = new Promise(resolve => { releaseList = resolve; });
+ try {
+  await page.keyboard.press('Enter');
+  await panel.getByText('सर्वर से अनुरोध देख रहे हैं…',{exact:true}).waitFor();
+  assert.equal(await search.getAttribute('aria-disabled'),'true');
+  assert(await search.evaluate(button => button === document.activeElement));
+  await page.keyboard.press('Enter');
+ } finally {
+  releaseList();
+  holdList = undefined;
+ }
  await more.waitFor();
+ assert.equal(calls.length,1);
  assert.equal(calls.at(-1).args.p_pin,PIN);
- await more.click();
+ await page.keyboard.press('Tab');
+ assert(await more.evaluate(button => button === document.activeElement));
+ await page.keyboard.press('Enter');
+ assert(await search.evaluate(button => button === document.activeElement));
  await panel.getByText('उज्जैन परीक्षण केंद्र',{exact:true}).waitFor();
  assert(await grant.isDisabled());
  assert.equal(writes.length,0);
@@ -176,6 +195,7 @@ async function run(browser,width){
  loseResponse=true;
  await grant.click();
  await panel.getByText(/अनुरोध की पुष्टि नहीं मिली/).waitFor();
+ assert(await search.evaluate(button => button === document.activeElement));
  assert.equal(writes.length,1);
  assert.equal(await panel.getByText('सर्वर पर अनुरोध दर्ज हुआ।',{exact:true}).count(),0);
  assert.equal(await grant.count(),0);

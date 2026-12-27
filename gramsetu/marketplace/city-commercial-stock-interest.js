@@ -45,10 +45,19 @@ export function mountCityStockInterest(section, {actor, getSession, isCurrent, c
   const active = (version, requested) => !disposed && isCurrent() && version === generation &&
     normalizePickupPincode(pin.value) === requested && navigator.onLine !== false;
 
+  function setSearchUnavailable(unavailable) {
+    search.setAttribute('aria-disabled', String(unavailable));
+  }
+
+  function clearResults() {
+    if (results.contains(document.activeElement)) search.focus();
+    results.replaceChildren();
+  }
+
   function clear() {
     generation++;
-    results.replaceChildren();
-    search.disabled = navigator.onLine === false;
+    clearResults();
+    setSearchUnavailable(navigator.onLine === false);
     status.textContent = navigator.onLine === false ? 'इंटरनेट जुड़ने पर अनुरोध फिर देखें।' : '';
   }
 
@@ -60,8 +69,8 @@ export function mountCityStockInterest(section, {actor, getSession, isCurrent, c
 
   async function page(requested, after = null, savedNotice = '') {
     const version = ++generation;
-    search.disabled = true;
-    results.replaceChildren();
+    setSearchUnavailable(true);
+    clearResults();
     status.textContent = 'सर्वर से अनुरोध देख रहे हैं…';
     try {
       if (!await verify(version, requested)) return;
@@ -101,10 +110,7 @@ export function mountCityStockInterest(section, {actor, getSession, isCurrent, c
     } catch {
       if (active(version, requested)) status.textContent = 'अनुरोध की स्थिति नहीं मिली। फिर देखें।';
     } finally {
-      if (active(version, requested)) {
-        search.disabled = false;
-        if (document.activeElement === document.body) search.focus();
-      }
+      if (active(version, requested)) setSearchUnavailable(false);
     }
   }
 
@@ -143,8 +149,8 @@ export function mountCityStockInterest(section, {actor, getSession, isCurrent, c
 
   async function save(row, follow, requested, after) {
     const version = ++generation;
-    results.replaceChildren();
-    search.disabled = true;
+    setSearchUnavailable(true);
+    clearResults();
     status.textContent = 'अनुरोध की पुष्टि कर रहे हैं…';
     try {
       if (!await verify(version, requested)) return;
@@ -161,17 +167,16 @@ export function mountCityStockInterest(section, {actor, getSession, isCurrent, c
     } catch {
       if (active(version, requested)) {
         status.textContent = 'अनुरोध की पुष्टि नहीं मिली। नई स्थिति देखने के लिए अनुरोध देखें दबाएँ।';
-        search.focus();
       }
     } finally {
-      if (active(version, requested)) search.disabled = false;
+      if (active(version, requested)) setSearchUnavailable(false);
     }
   }
 
   pin.addEventListener('input', clear);
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (search.disabled) return;
+    if (search.getAttribute('aria-disabled') === 'true') return;
     const requested = normalizePickupPincode(pin.value);
     if (!requested) {
       clear();
@@ -182,6 +187,7 @@ export function mountCityStockInterest(section, {actor, getSession, isCurrent, c
     pin.value = requested;
     page(requested);
   });
+  setSearchUnavailable(navigator.onLine === false);
   window.addEventListener('offline', clear);
   window.addEventListener('online', clear);
   return {dispose() {
