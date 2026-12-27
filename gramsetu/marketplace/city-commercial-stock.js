@@ -60,7 +60,9 @@ export function mountCityCommercialStock(panel,role,tab,config){
  async function verify(expected){const who=actor(await config.getSession(true));if(!who||expected&&who!==expected)throw Error("scope changed");return who;}
  function fail(){clear();status.textContent="स्टॉक की मौजूदा मात्रा की पुष्टि नहीं हुई। अनुमति या कनेक्शन जाँचकर स्टॉक फिर देखें।";}
  async function load(){
-  if(busy||disposed)return;busy=true;refresh.disabled=true;const g=++generation;clear();status.textContent="सर्वर से स्टॉक रिकॉर्ड खुल रहे हैं…";
+  if(busy||disposed)return;
+  busy=true;refresh.setAttribute("aria-disabled","true");refresh.setAttribute("aria-busy","true");
+  const g=++generation;clear();status.textContent="सर्वर से स्टॉक रिकॉर्ड खुल रहे हैं…";
   try{
    const who=await verify(),data=await config.callRpc("list_my_city_commercial_stock_dashboard",{p_limit:20});
    await verify(who);if(!active(g))return;
@@ -104,7 +106,10 @@ export function mountCityCommercialStock(panel,role,tab,config){
    }
    status.textContent=pendingStatus.join(" ")||"सर्वर के वर्तमान स्टॉक रिकॉर्ड दिख रहे हैं।";
    return data.history;
-  }catch{if(active(g))fail();}finally{busy=false;if(!disposed)refresh.disabled=false;}
+  }catch{if(active(g))fail();}finally{
+   busy=false;
+   if(!disposed){refresh.removeAttribute("aria-disabled");refresh.removeAttribute("aria-busy");}
+  }
  }
  function renderLot(region,row){
   const card=document.createElement("article");card.className="gs-card";card.dataset.commercialStockLot=row.lot_id;
