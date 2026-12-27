@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 6c8fa717
+## City local evidence through 20db45ef
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -174,6 +174,8 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E04/E11/E13 | Seller and franchise overview expiry consistency | `12c454d96bd3af053c4ae57598e9c154dbfd8da0` | Ten projection tests and desktop/mobile Chromium verify that an impossible expiry withholds the affected quantity and sale assurance. Valid and absent dates, independent lots and proven zero remain correct. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114706795) |
 | E02/E11/E13 | Contradictory City enrollment status | `34671a1f9bdf46a15667a5d1aea0e5402b3125cf` | Fourteen route tests and both Hindi Chromium widths verify hold and clean read recovery without a duplicate submission. Separate activation reads retain their scope. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114785326) |
 | E05/E08/E13 | Original payment receipt identity | `6c8fa71758b7ffd53d1e57406216a1ac1224026e` | Four Node tests, disposable PostgreSQL and both Chromium widths verify mixed-case duplicate denial, clean review recovery, exact original download and separate fresh-account denial. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114798093) |
+| E01/E04/E13 | Pending consumer tonic, extract and oil descriptions | `e214a167848da51bea2ffa944a3b13f65bdaff42` | Eight exact Hindi routes at 390/1440 px, reload, description parity, research label and no substitute media, ordering or writes. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114844287) |
+| E01/E04/E13 | Pending garden and farm descriptions | `20db45ef710b261225fe9c13aef94b327edb10a7` | Eight more exact Hindi routes at 390/1440 px, reload, data parity and explicit evidence boundaries for product labels and performance. No sales action or writes. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114861765) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
