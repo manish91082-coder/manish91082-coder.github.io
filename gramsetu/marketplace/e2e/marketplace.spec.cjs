@@ -5628,6 +5628,33 @@ test("storefront category results paginate without losing their active filters",
   await expect(page.locator(".catalogue-range")).toContainText("दिखाए जा रहे 1–48 / 100");
 });
 
+test("catalogue search and biogas filter exclude references with category review pending", async ({ page }) => {
+  const pendingSku = "KBR-04-031";
+  const energySku = "KBR-04-009";
+  const card = sku => page.locator(`.product-card[data-product-id="${sku}"]`);
+  const search = query => page.goto("./#/search?division=village-origin&q=" + encodeURIComponent(query));
+  const biogas = sku => page.goto("./#/browse/village-origin?category=biogas&q=" + encodeURIComponent(sku));
+
+  await openApp(page);
+  await search(pendingSku);
+  await expect(card(pendingSku)).toBeVisible();
+
+  await biogas(pendingSku);
+  await expect(page.locator("#browse-search input[name=q]")).toHaveValue(pendingSku);
+  await expect(page.locator(".empty-state")).toBeVisible();
+  await expect(card(pendingSku)).toHaveCount(0);
+
+  await search(pendingSku + " biogas");
+  await expect(page.locator("#search-page-form input[name=q]")).toHaveValue(pendingSku + " biogas");
+  await expect(page.locator(".empty-state")).toBeVisible();
+  await expect(card(pendingSku)).toHaveCount(0);
+
+  await biogas(energySku);
+  await expect(card(energySku)).toBeVisible();
+  await search(energySku + " biogas");
+  await expect(card(energySku)).toBeVisible();
+});
+
 test("global catalogue search supports division and district filters with result paging", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/search?division=local-food"; });
