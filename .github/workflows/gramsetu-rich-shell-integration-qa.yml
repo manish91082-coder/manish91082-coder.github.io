@@ -137,6 +137,7 @@ jobs:
           node gramsetu/marketplace/e2e/rich-city-shell-two-tab-restore.cjs
           node gramsetu/marketplace/e2e/gaon-receipt-reload-sync.cjs
           node gramsetu/marketplace/e2e/rich-city-operations-offline-restore.cjs
+          node gramsetu/marketplace/e2e/rich-city-made-to-order-restore.cjs
           node gramsetu/marketplace/e2e/rich-enrollment-hindi-pin-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-support-consent-restore.cjs
           # Private-photo browser validation is BLOCKED_PENDING_OPENAI_REVIEW.
