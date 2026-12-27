@@ -1849,6 +1849,10 @@
       "mode": "100644",
       "sha256": "b0fa4430ef81f22c8d0cba258948185e7b0ab5cf1cb74639afddbb29b87304d0"
     },
+    "gramsetu/marketplace/e2e/rich-city-locality-operator-restore.cjs": {
+      "mode": "100644",
+      "sha256": "995d26cc93df1aac94c04227886e78c567a41ce986d57ec768a62deae7ad5bc1"
+    },
     "gramsetu/marketplace/e2e/rich-city-made-to-order-restore.cjs": {
       "mode": "100644",
       "sha256": "e91d915c73e59e5a61101b8746dbf44da2f2c7ab0d4724b60fab0d60a2929f7e"
@@ -2091,7 +2095,7 @@
     },
     "gramsetu/marketplace/experience.css": {
       "mode": "100644",
-      "sha256": "76f1d51164fba0ec50bd0eaf639a951d86eaef7cf89cb7a63d1ba3223b08acaf"
+      "sha256": "087c2897f6f0b2f200d3f1a95d96c884aaf42d6f8347d5afdce7b7830856ac28"
     },
     "gramsetu/marketplace/experience.js": {
       "mode": "100644",
@@ -4487,11 +4491,11 @@
     },
     "gramsetu/marketplace/rich-catalogue-action-review.mjs": {
       "mode": "100644",
-      "sha256": "008c3dafbd140feda9025fb2a795b41294388f94a1fec22a3ba5ba3da9d4d8c9"
+      "sha256": "2dcb01379a014423f7dd9fb9ac817d5c1194b30efadac8acc8a8688b11ada3d2"
     },
     "gramsetu/marketplace/rich-city-build.js": {
       "mode": "100644",
-      "sha256": "d41fca939a4256e8397aec83e72280d2ec66d0178e51704ea282e64727ff000a"
+      "sha256": "2d88bc55b9740c98f000da34bb7028ad96a2d2b2f6329943781844a410be2fcd"
     },
     "gramsetu/marketplace/rich-city-entry.js": {
       "mode": "100644",
@@ -4503,7 +4507,7 @@
     },
     "gramsetu/marketplace/rich-city-shell.js": {
       "mode": "100644",
-      "sha256": "db6294045680f388448886212962e538a84f97e3c98f286d5efe782bc33e085f"
+      "sha256": "b35c74d94c2362b17076033ca01c7270eff9f6f6a4ac5279377e94b2ecfe4270"
     },
     "gramsetu/marketplace/rich-e08-cash-client.mjs": {
       "mode": "100644",
