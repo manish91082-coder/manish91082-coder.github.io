@@ -24,12 +24,11 @@
   में `city-commercial-bag.spec.cjs` का “actual disposable SQL bridge multi-item legal seller cart and exact fee receipt”
   टेस्ट `desktop-chromium` और `mobile-chromium` में अलग-अलग `SKIPPED` था।
   इस run में SQL bridge fixture दिया नहीं गया था।
-- Native recall और हिंदी थैले में सुधार का संयुक्त प्रमाण अभी खुला है।
-  अगली स्थानीय जाँच में checkout review के बाद अलग synthetic lot पर recall
-  दर्ज करें, पहले की पुष्टि हटती हुई देखें, और दूसरे seller की booking
-  नई सहमति तक सुरक्षित रहते हुए जाँचें। दोनों प्रकार के skipped परिणाम
-  [QA निर्देश](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107715285)
-  में अलग रखे हैं।
+- स्थानीय `66431680` पर बाद की जाँच में वही दो SQL-bridge टेस्ट पास हुए।
+  अलग recall जाँच में PostgreSQL ने पुराने review पर submit रुकते देखा।
+  हिंदी थैले में दूसरा slot चुना रहा। नई साफ़ सहमति के बाद सिर्फ़ शेष pack
+  का batch, order और reservation बना। दोनों hosted jobs अभी खुले हैं।
+  [स्थानीय प्रमाण](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107862645)
 
 ## कौन-सा runner कहाँ लागू है
 
