@@ -117,6 +117,3 @@ export const RICH_CITY_OFFER_PREVIEW_UI_BUILD=null;
 
 // Independently assigned exact-return reverse cost status; local TEST only.
 export const RICH_CITY_REVERSE_COST_READ_UI_BUILD=null;
-
-// Independent exact-build operator assignment for TEST locality review.
-export const RICH_CITY_CATALOGUE_LOCALITY_UI_BUILD=null;
