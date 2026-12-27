@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through b988d40e
+## City local evidence through 58873d39
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -155,6 +155,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E01/E04 | Eight catalogue kit descriptions | `706d3278220de4c0ae6a49861e93b53730e2875d` | Chromium verifies eight scope-specific Hindi details at 390/1440, including reload, pending evidence, no substitute photo and no order action. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113510094) |
 | E04/E11/E13 | Listing publication acknowledgement and exact readback | `e9292278c9ffaf81ee35a131c9e55cc021e96d7c` | Scoped Chromium confirms that a partial or differently linked result cannot clear the publication request. A matching SKU and listing restores the prepared state. Seller source-receipt and draft controls pass separately. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113606337) |
 | E11/E13 | Canonical UTC on original Ops work queues | `b988d40effdab95a55982303de16334ed677101f` | Chromium rejects an impossible calendar timestamp, retains scoped denial and restores the row after a canonical current response. Exact 340-member private structural review refreshed. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113672354) |
+| E01/E05/E06/E13 | First pickup PIN and bag selection | `58873d3934d56efad1695f2acb74de86584467e9` | Synthetic Chromium prevents stale offers from opening pickup or adding to the bag after a PIN change during account verification. Guest and signed-in route gates, cart and receipt tests remain separate from hosted acceptance. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113775973) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
