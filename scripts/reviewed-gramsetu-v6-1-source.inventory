@@ -231,7 +231,7 @@
     },
     "gramsetu/marketplace/city-commercial-catalogue.js": {
       "mode": "100644",
-      "sha256": "f20c279e7cb83fd8628b804b197bd0ab69754580177735b01fa3e59b930e544c"
+      "sha256": "68694ead664a5fece38b1c8b43a73ee6d6f590c3a74e167f504b56b007ce1227"
     },
     "gramsetu/marketplace/city-commercial-center-cash-reviewed.js": {
       "mode": "100644",
@@ -2027,7 +2027,7 @@
     },
     "gramsetu/marketplace/e2e/rich-current-seller-source-next.cjs": {
       "mode": "100644",
-      "sha256": "04d093783ec0b2877251948b0a1115bd8a7c706570f98305c59c74f5d2929425"
+      "sha256": "d79886af7466a61e2e7588eb341acb76407f0f26be2e818941db15dedc78238b"
     },
     "gramsetu/marketplace/e2e/rich-enrollment-hindi-pin-restore.cjs": {
       "mode": "100644",

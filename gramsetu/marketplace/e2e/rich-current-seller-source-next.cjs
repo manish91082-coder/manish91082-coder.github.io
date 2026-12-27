@@ -7,14 +7,14 @@ const kinds={seller:'SELLER_PAYABLE',franchise:'FRANCHISE_SELLER_PAYABLE',counte
 const ops=['read_my_city_commercial_actor_activations','read_my_city_commercial_enrollments','list_my_city_commercial_catalogue_work','read_my_city_commercial_catalogue_permissions','list_my_city_commercial_stock_dashboard','read_my_city_commercial_delivery_status','list_my_reviewed_packet_actions'];
 async function run(browser,width){
  const packetExpiry=new Date(Date.now()+600000).toISOString();
- const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});let actor=A,gate=false,badDigest=false,revoked=false,staleAfter=false,activationReads=0,badRow=false,statementDenied=false,packetGate=false,applied=false,wrongStock=false,listingMode='draft',foreign=false,permitReads=0;const calls=[];
+ const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});let actor=A,gate=false,badDigest=false,revoked=false,staleAfter=false,activationReads=0,badRow=false,statementDenied=false,packetGate=false,applied=false,wrongStock=false,listingMode='draft',foreign=false,permitReads=0,holdListing=null;const calls=[];
  await ctx.route('**/*',async r=>{const q=r.request(),u=new URL(q.url());if(u.origin!==origin)return r.abort();const json=(v,status=200)=>r.fulfill({status,contentType:'application/json',body:JSON.stringify(v)});if(u.pathname.startsWith('/api/')){const h=await q.allHeaders();assert.equal(h.authorization,undefined);if(u.pathname==='/api/gramsetu/auth/session')return json({userId:actor,expiresAtMs:Date.now()+60000});if(h['x-gramsetu-expected-actor']!==actor)return json({code:'AUTH_REQUIRED'},401);assert.equal(q.method(),'POST');const args=q.postDataJSON();calls.push([u.pathname,actor,args]);
  const sm=/^\/api\/gramsetu\/beneficiary-statements\/(seller|franchise|counter|producer|finance)\/list$/.exec(u.pathname);
  if(sm){const role=sm[1];assert.deepEqual(Object.keys(args),['offset']);if(actors[role]!==actor||statementDenied)return json({error:'statement_unavailable'},403);const row={label:'GS-ST-ABCDEF012345',kind:kinds[role],state:role==='producer'?'NO_DIRECT_PRODUCER_ALLOCATION':'REVIEWED_STATEMENT_MATCH',amountMinor:role==='producer'?null:12000,currency:'INR',reviewCurrent:role!=='producer',paidBySystem:false};if(role==='finance')Object.assign(row,{capturedMinor:13000,refundedMinor:0,providerFeeMinor:1000,providerFeeTaxMinor:0,sellerPayableMinor:10000,counterPayableMinor:500,commissionPayableMinor:500,merchantServicePayableMinor:500,taxLiabilityMinor:500});if(badRow)row.providerId='secret-provider';return json({testOnly:true,scope:'PICKUP_AND_EXACT_WHOLESALE',rows:args.offset===0?[row]:[],nextOffset:args.offset===0?20:null,wholesale:args.offset===0&&['seller','franchise'].includes(role)?[{label:'GS-WH-ABCDEF012345',kind:role==='seller'?'SUPPLIER_PAID_EVIDENCE':'FRANCHISE_PURCHASE_EVIDENCE',state:'RECORDED_PAID_TITLE',amountMinor:33000,currency:'INR',paidBySystem:false}]:[],wholesaleTruncated:false,payoutsEnabled:false});}
  const m=u.pathname.split('/').at(-1),role=actor===A?'PRODUCER':actor===S?'SELLER':actor===F?'FRANCHISE':actor===D?'DISTRIBUTOR':'OTHER';
  if(m===ops[0]){activationReads++;return json({value:role==='OTHER'?[]:[{role,activation_id:uid(9),capability_current:!revoked&&!(staleAfter&&activationReads>1)}]});}
  if(m===ops[1])return json({value:role==='OTHER'?[]:[{role,policy_current:true,review_attested:true,private_evidence_current:true,intake_status:'APPROVED',membership_status:'ACTIVE',private_secret:'never display'}]});
- if(m===ops[2])return json({value:[{draft_id:draft,product_name:'QA authored craft',variant_name:'कपड़ा',producer_name:'QA producer',seller_name:'QA seller',pack_quantity:1,pack_unit:'piece',price_minor:2500,producer_confirmed:listingMode!=='draft',reviewed:listingMode!=='draft',sku_id:listingMode==='draft'?null:uid(22),listing_id:listingMode==='draft'?null:listingMode==='bad'?'invalid':uid(23)}]});
+ if(m===ops[2]){if(holdListing)await holdListing;return json({value:[{draft_id:draft,product_name:'QA authored craft',variant_name:'कपड़ा',producer_name:'QA producer',seller_name:'QA seller',pack_quantity:1,pack_unit:'piece',price_minor:2500,producer_confirmed:listingMode!=='draft',reviewed:listingMode!=='draft',sku_id:listingMode==='draft'?null:uid(22),listing_id:listingMode==='draft'?null:listingMode==='bad'?'invalid':uid(23)}]});}
  if(m===ops[3]){assert.deepEqual(args,{p_draft:draft});permitReads++;return json({value:{draft_id:draft,is_author:actor===S&&!revoked&&!(foreign&&permitReads>1)}});}
  if(m===ops[4])return json({value:{actor_id:wrongStock?X:actor,mode:'test',lots:[{product_name:'QA lot',location_name:'QA site',view_scope:'CUSTODY',reviewable_available_quantity:2,active_held_quantity:1,sale_scope_status:'TEST',private_secret:'never display'}],dispatch:[],receive:[]}});
  if(m===ops[6]){assert.deepEqual(args,{p_limit:20});return json({value:actor===S&&!revoked?[{action_handle:uid(42),operation:'receive_city_commercial_source_inventory',label_hi:'QA Ujjain source receipt',planned_quantity:1,accepted_quantity:null,site_label_hi:'QA site',expires_at:packetExpiry,status:applied?'ALREADY_APPLIED':'PENDING'}]:[]});}
@@ -33,6 +33,27 @@ async function run(browser,width){
  packetGate=true;await p.reload();await p.getByText('अपने खाते की स्थिति सर्वर से जाँची गई।').waitFor();assert.equal(await nav.count(),0);
  listingMode='bad';await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();await p.getByText('सूची की पूर्ण पुष्टि नहीं मिली। स्टॉक या बिक्री की मंज़ूरी नहीं।').waitFor();assert.equal(await nav.count(),0);
  listingMode='published';await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();await nav.waitFor();assert.equal(await nav.getByRole('link').count(),1);assert.equal(action(),0);
+ const refresh=p.getByRole('button',{name:'स्थिति फिर जाँचें'});
+ const listingReads=()=>calls.filter(([url])=>url.endsWith('/'+ops[2])).length;
+ const beforeRefresh=listingReads();
+ let releaseListing;
+ holdListing=new Promise(resolve=>{releaseListing=resolve;});
+ listingMode='bad';
+ await refresh.focus();
+ await p.keyboard.press('Enter');
+ try{
+  await p.getByText('स्थिति जाँची जा रही है…',{exact:true}).waitFor();
+  assert.equal(await nav.count(),0);
+  assert.equal(await refresh.evaluate(button=>document.activeElement===button),true);
+  assert.equal(await refresh.getAttribute('aria-disabled'),'true');
+  await p.keyboard.press('Enter');
+  await p.keyboard.press('Space');
+ }finally{const release=releaseListing;holdListing=null;release();}
+ await p.getByText('सूची की पूर्ण पुष्टि नहीं मिली। स्टॉक या बिक्री की मंज़ूरी नहीं।').waitFor();
+ assert.equal(await nav.count(),0);
+ assert.equal(listingReads(),beforeRefresh+1);
+ assert.equal(await refresh.evaluate(button=>document.activeElement===button),true);
+ listingMode='published';
  permitReads=0;foreign=true;await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();await p.getByText('अपने खाते की स्थिति सर्वर से जाँची गई।').waitFor();assert.equal(await nav.count(),0);foreign=false;
  await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();await nav.waitFor();await nav.getByRole('link',{name:'मूल स्थल पर माल प्राप्ति का आवंटन जाँचें'}).click();
  await p.getByRole('heading',{name:'QA Ujjain source receipt'}).waitFor();assert.equal(action(),0);await panel.locator('input[type=checkbox]').check();await panel.getByRole('button',{name:'जाँचा काम दर्ज करें'}).click();await panel.getByText('सर्वर ने यह काम दर्ज होने की पुष्टि की।').waitFor();assert.equal(action(),1);

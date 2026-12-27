@@ -51,6 +51,7 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
  target.append(section);
  if(a.roleProjection)section.append(node("p",a.roleProjection==="seller"?"इस अधिकृत पन्ने पर सिर्फ़ अपने बनाए उत्पाद प्रारूप। अन्य भूमिका के रिकॉर्ड यहाँ नहीं दिखेंगे।":"इस अधिकृत पन्ने पर सिर्फ़ अपने वर्तमान उत्पादक संबंध वाले आपूर्ति प्रारूप, पहले दी गई सहमति सहित। यह ग्राहक ऑर्डर की सूची नहीं।"));
  const status=section.querySelector("[role=status]"),author=section.querySelector("[data-author]"),work=section.querySelector("[data-work]");
+ const refreshButton=section.querySelector("[data-refresh]");
  let epoch=0,user=null,busy=false,pending=null;
  const live=v=>section.isConnected&&v===epoch&&adapter===a;
  const session=async()=>{const id=(await a.getSession())?.user?.id;return uuid.test(id||"")?id:null;};
@@ -59,7 +60,7 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
  const rpc=(name,args={})=>{if(!allowed.has(name)||!capability(name)||!authorRoleAllowed&&["read_my_city_commercial_catalogue_context","submit_city_commercial_catalogue_draft"].includes(name))throw Error("RPC_DENIED");return a.callRpc(name,args);};
  async function currentSeller(){const rows=await rpc("read_my_city_commercial_actor_activations");return Array.isArray(rows)&&rows.some(r=>r?.role==="SELLER"&&r.capability_current===true&&uuid.test(r.activation_id||""));}
  async function mutate(version,key,payload,search=""){
-  if(busy||!live(version)||!user)return;busy=true;section.querySelector("[data-refresh]").disabled=true;
+  if(busy||!live(version)||!user)return;busy=true;refreshButton.disabled=true;
   try{
    if(await session()!==user||!live(version))return;
    if(a.sellerDraft&&key==="submit_city_commercial_catalogue_draft"){
@@ -92,7 +93,7 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
    if(typeof out==="string"? !uuid.test(out):!out||!uuid.test(out.sku_id)||!uuid.test(out.listing_id)||out.sale_ready!==false)throw Error("UNVERIFIED_RESULT");
    if(!(a.sellerDraft&&key==="submit_city_commercial_catalogue_draft"))pending=null;await refresh();
   }catch{if(live(version)){author.replaceChildren();work.replaceChildren();status.textContent="काम की पुष्टि नहीं मिली। पहले स्थिति फिर जाँचें; अपने आप दोबारा नहीं भेजा जाएगा।";}}
-  finally{busy=false;if(section.isConnected)section.querySelector("[data-refresh]").disabled=false;}
+  finally{busy=false;if(section.isConnected)refreshButton.disabled=false;}
  }
  function confirmForm(label,button,fn){
   const f=document.createElement("form"),l=node("label",label),c=document.createElement("input");c.type="checkbox";c.required=true;l.prepend(c);f.append(l);
@@ -100,7 +101,8 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
   f.addEventListener("submit",e=>{e.preventDefault();if(c.checked&&!busy){f.inert=true;void fn().finally(()=>{if(f.isConnected)f.inert=false;});}});return f;
  }
  async function refresh(){
-  const version=++epoch;author.replaceChildren();work.replaceChildren();status.textContent="स्थिति जाँची जा रही है…";
+  const version=++epoch;refreshButton.setAttribute("aria-disabled","true");
+  author.replaceChildren();work.replaceChildren();status.textContent="स्थिति जाँची जा रही है…";
   try{
    const uid=await session();if(!live(version))return;if(uid!==user){user=uid;pending=null;}
    if(!uid){status.textContent="अपना अधिकृत खाता खोलें।";return;}
@@ -230,7 +232,10 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
    if(a.roleProjection&&!displayed)work.append(node("p","प्राप्त सीमित सर्वर सूची में इस भूमिका से जुड़ा कोई जाँचा उत्पाद प्रारूप नहीं मिला।"));
    status.textContent=a.sellerDraft&&sellerDraftUnresolved.has(uid)?unknownDraftMessage:"अपने खाते की स्थिति सर्वर से जाँची गई।";
   }catch{if(live(version)){author.replaceChildren();work.replaceChildren();status.textContent="अधिकृत सूची उपलब्ध नहीं। कोई काम नहीं भेजा गया।";}}
+  finally{if(live(version))refreshButton.removeAttribute("aria-disabled");}
  }
- panels.set(section,refresh);section.querySelector("[data-refresh]").addEventListener("click",()=>{if(!busy)void refresh();});await refresh();
+ panels.set(section,refresh);refreshButton.addEventListener("click",()=>{
+  if(!busy&&refreshButton.getAttribute("aria-disabled")!=="true")void refresh();
+ });await refresh();
 }
 if(typeof window!=="undefined")window.addEventListener("gramsetu:staging-session-changed",()=>{for(const panel of document.querySelectorAll("[data-city-commercial-catalogue]"))void panels.get(panel)?.();});
