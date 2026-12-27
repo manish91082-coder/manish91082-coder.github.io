@@ -26,7 +26,7 @@ async function boot(page,options={}){
      const o=offers.find(x=>x.id===args.p_scope),seller=o.id===S1?MER1:MER2;
      const price=o.unit_price_minor+(o.id===S1&&state.quoteVersion===2?500:0);
      return {offer_scope_id:o.id,pickup_slot_id:args.p_slot,quantity:args.p_quantity,mode:"test",sale_model:o.sale_model,
-      seller_id:seller,seller_of_record_id:seller,stock_owner_id:seller,invoice_issuer_id:seller,refund_owner_id:seller,sku_id:o.id,pickup_location_id:SITE,
+      seller_id:seller,seller_of_record_id:seller,stock_owner_id:seller,invoice_issuer_id:seller,refund_owner_id:seller,sku_id:o.id,pickup_location_id:o.id===S1&&state.quoteSiteChanged?OTHER:SITE,
       terms_sha256:options.sha,revision:state.quoteVersion,currency:"INR",unit_price_minor:price,subtotal_minor:price*args.p_quantity,tax_minor:0,pickup_fee_minor:o.pickup_fee_minor,total_minor:price*args.p_quantity+o.pickup_fee_minor,
       ...(options.boundFood&&o.id===S1?{food_label_present_hi:state.label.present_hi,food_label_may_contact_hi:state.label.may_contact_hi}:{}),
       product_name:o.product_name,seller_name:o.public_name,pickup_site_name:"QA counter",...window};
@@ -144,7 +144,7 @@ test("stale reviewed price keeps the bag and needs a fresh review and confirmati
  expect(writes).toHaveLength(1);
  expect(writes[0].args.p_entries[0]).toMatchObject({offer_scope_id:S1,pickup_slot_id:L1,quantity:2,reviewed_quote:{total_minor:6500,revision:2}});
 });
-test("changed pickup window clears only the affected choice before fresh checkout confirmation",async({page})=>{
+async function assertChangedPickup(page,change){
  const p=await boot(page);
  const pack=p.getByRole("spinbutton",{name:"पैक की संख्या QA woven"});
  const changed=p.getByRole("combobox",{name:"केंद्र का समय QA woven"});
@@ -156,7 +156,7 @@ test("changed pickup window clears only the affected choice before fresh checkou
  await pack.press("Tab");
  await review(p);
  await check.check();
- await page.evaluate(()=>{qa.quoteTimeChanged=true;});
+ await page.evaluate(flag=>{qa[flag]=true;},change.flag);
  await confirm.click();
  await expect(p.getByRole("status")).toHaveText(/केंद्र या समय बदल गया/);
  await expect(changed).toHaveValue("");
@@ -177,10 +177,14 @@ test("changed pickup window clears only the affected choice before fresh checkou
  const sent=await writes();
  expect(sent).toHaveLength(1);
  expect(sent[0].args.p_entries).toEqual(expect.arrayContaining([
-  expect.objectContaining({offer_scope_id:S1,quantity:2,reviewed_quote:expect.objectContaining({opens_at:"2026-12-24T14:00:00Z"})}),
+  expect.objectContaining({offer_scope_id:S1,quantity:2,reviewed_quote:expect.objectContaining({opens_at:change.opens,pickup_location_id:change.site})}),
   expect.objectContaining({offer_scope_id:S2,pickup_slot_id:L2})
  ]));
-});
+}
+test("changed pickup window clears only the affected choice before fresh checkout confirmation",({page})=>
+ assertChangedPickup(page,{flag:"quoteTimeChanged",opens:"2026-12-24T14:00:00Z",site:SITE}));
+test("changed pickup centre identity clears only the affected choice before fresh checkout confirmation",({page})=>
+ assertChangedPickup(page,{flag:"quoteSiteChanged",opens:"2026-12-24T12:00:00Z",site:OTHER}));
 function confirmedReceipt(panel){return panel.locator("[data-commercial-batch-receipt]");}
 test("unknown outcome requires explicit read then byte-identical retry, no new request",async({page})=>{
  const p=await boot(page,{unknownFirst:true});await review(p);await p.locator('[data-commercial-batch-reviewed] input[type=checkbox]').check();

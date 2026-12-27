@@ -184,7 +184,9 @@ export function mountCityCommercialBag(path,target){
      const current=await rpc("read_my_city_commercial_pickup_quote",{p_scope:quote.offer_scope_id,p_slot:quote.pickup_slot_id,p_quantity:quote.quantity});
      if(!await stable(id,g,c)||!live()||pending!==d)return;
      const entry=entries.get(quote.offer_scope_id);
-     if(entry&&validQuote(current,entry)&&!quoteMatchesPickup(current,entry))throw Error("PICKUP_CHANGED");
+     if(entry&&validQuote(current,entry)&&(
+      current.pickup_location_id!==quote.pickup_location_id||!quoteMatchesPickup(current,entry)
+     ))throw Error("PICKUP_CHANGED");
      if(hasQuoteFoodLabel(quote)&&(!current||!sameReviewedFoodLabel(reviewedFoodLabelFromQuote(current),foodLabel)))throw Error("LABEL_CHANGED");
      if(!sameQuote(current,quote))throw Error("QUOTE_CHANGED");
      if(labelRequired&&!hasQuoteFoodLabel(quote)){
