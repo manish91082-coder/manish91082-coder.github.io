@@ -8,7 +8,10 @@ async function boot(page,opts={}){
   const q=window.qa={user:opts.ops?OPS:VER,writes:[],attested:!!opts.ops,bound:false,active:false,proof:false,siteProof:false,fail:!!opts.fail};
   const rows=()=>q.user===OTHER?[]:[{assignment_id:AS,enrollment_id:EN,role:"SELLER",organisation_display_name:"QA seller",district:"Ujjain",pincode:"456001",application_status:q.attested?"APPROVED_IN_PRINCIPLE":"SUBMITTED",is_reviewer:q.user===VER,is_operations:q.user===OPS,attested:q.attested,pending_bound:q.bound,activation_recorded:q.active,capability_current:q.active,identity_ready:q.proof,site_ready:q.siteProof,can_attest:q.user===VER&&!q.attested,can_bind:q.user===OPS&&q.attested&&!q.bound,can_activate:q.user===OPS&&q.bound&&q.proof&&q.siteProof&&!q.active}];
   m.configureCityCommercialEnrollmentReview({enabled:opts.enabled!==false,getSession:async()=>({user:{id:q.user}}),callRpc:async(name,args)=>{
-   if(name==="list_my_city_commercial_enrollment_review_work")return rows();
+   if(name==="list_my_city_commercial_enrollment_review_work"){
+    if(q.holdReads)return new Promise((resolve,reject)=>q.heldReads.push({resolve:()=>resolve(rows()),reject}));
+    return rows();
+   }
    if(name==="act_my_city_commercial_enrollment_review"){q.writes.push(args);if(args.p_action==="ATTEST"&&q.user===VER)q.attested=true;else if(args.p_action==="BIND_PENDING"&&q.user===OPS)q.bound=true;else if(args.p_action==="ACTIVATE"&&q.user===OPS&&q.proof&&q.siteProof)q.active=true;else throw Error("denied");if(q.fail)throw Error("unknown");return {assignment_id:AS,enrollment_id:EN,action:args.p_action,sale_ready:false};}
    throw Error("denied");
   }});
@@ -60,3 +63,36 @@ test("Ops rechecks the applicant site before showing or sending activation",asyn
 test("unknown response reconciles existing state without new write",async({page})=>{
  const p=await boot(page,{fail:true});await p.locator("input[type=checkbox]").check();await p.getByRole("button",{name:"स्वतंत्र पुष्टि दर्ज करें"}).click();await expect(p.getByRole("status")).toHaveText(/पुष्टि नहीं मिली/);await p.getByRole("button",{name:"स्वतंत्र पुष्टि दर्ज करें"}).click();await expect(p.getByText(/स्वतंत्र पुष्टि दर्ज,/)).toBeVisible();expect(await page.evaluate(()=>qa.writes.length)).toBe(1);
 });
+
+for (const role of ["verifier", "operations"]) {
+ test(`${role} enrollment refresh holds keyboard focus and retries a failed read once`, async ({page}) => {
+  const panel = await boot(page, {ops:role === "operations"});
+  const refresh = panel.getByRole("button", {name:"स्थिति फिर जाँचें"});
+  const status = panel.getByRole("status");
+  await page.evaluate(() => {
+   qa.holdReads = true;
+   qa.heldReads = [];
+  });
+
+  await refresh.focus();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Space");
+  await page.keyboard.press("Enter");
+  expect(await page.evaluate(() => qa.heldReads.length)).toBe(1);
+  await expect(refresh).toBeFocused();
+  await expect(refresh).toHaveAttribute("aria-disabled", "true");
+
+  await page.evaluate(() => qa.heldReads.shift().reject(new Error("synthetic read failure")));
+  await expect(status).toHaveText("आवंटित समीक्षा उपलब्ध नहीं।");
+  await expect(refresh).not.toHaveAttribute("aria-disabled", "true");
+  await expect(refresh).toBeFocused();
+
+  await page.keyboard.press("Space");
+  await expect.poll(() => page.evaluate(() => qa.heldReads.length)).toBe(1);
+  await page.evaluate(() => qa.heldReads.shift().resolve());
+  await expect(panel.getByRole("heading", {name:"विक्रेता · QA seller"})).toBeVisible();
+  await expect(refresh).not.toHaveAttribute("aria-disabled", "true");
+  await expect(refresh).toBeFocused();
+  expect(await page.evaluate(() => qa.writes)).toEqual([]);
+ });
+}
