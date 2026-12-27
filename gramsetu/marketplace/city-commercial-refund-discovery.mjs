@@ -8,7 +8,7 @@ const offsetOK=n=>Number.isSafeInteger(n)&&n>=0&&n<=1000&&n%20===0;
 const rowOK=r=>exact(r,['handle','orderLabel','state','amountMinor','recordedRefundMinor','currency','kind','canonicalRecorded'])&&SHA.test(r.handle)&&/^GS-REF-[A-F0-9]{12}$/.test(r.orderLabel)&&Object.hasOwn(states,r.state)&&Number.isSafeInteger(r.amountMinor)&&r.amountMinor>0&&r.currency==='INR'&&['RETURN','CANCELLATION'].includes(r.kind)&&r.recordedRefundMinor===(r.state==='REFUNDED'?r.amountMinor:0)&&r.canonicalRecorded===(r.state==='REFUNDED');
 const el=(tag,value)=>{const n=document.createElement(tag);n.textContent=value;return n;};
 export function mountCityRefundDiscovery(panel,{mode,role,expectedActor,getSession,listRefundStatus,readRefundStatus}={}){
- panel.replaceChildren();let generation=0,disposed=false,busy=false;const status=el('p','');status.role='status';const content=document.createElement('div'),refresh=el('button','स्थिति फिर जाँचें');refresh.type='button';panel.append(el('h3',role==='FINANCE_STATUS'?'आवंटित धनवापसी रिकॉर्ड':'मेरी धनवापसी की स्थिति'),el('p','केवल नियंत्रित परीक्षण का सत्यापित लेखा रिकॉर्ड। यह स्क्रीन धनवापसी शुरू, मंज़ूर या भेज नहीं सकती।'),refresh,status,content);
+ panel.replaceChildren();let generation=0,disposed=false,busy=false,currentOffset=0;const status=el('p','');status.role='status';const content=document.createElement('div'),refresh=el('button','स्थिति फिर जाँचें');refresh.type='button';panel.append(el('h3',role==='FINANCE_STATUS'?'आवंटित धनवापसी रिकॉर्ड':'मेरी धनवापसी की स्थिति'),el('p','केवल नियंत्रित परीक्षण का सत्यापित लेखा रिकॉर्ड। यह स्क्रीन धनवापसी शुरू, मंज़ूर या भेज नहीं सकती।'),refresh,status,content);
  const active=g=>!disposed&&generation===g&&panel.isConnected;
  async function verify(){if(mode!=='test'||!['OWNER','FINANCE_STATUS'].includes(role)||!UUID.test(expectedActor||'')||typeof listRefundStatus!=='function'||typeof readRefundStatus!=='function'||(await getSession())?.user?.id!==expectedActor)throw Error('REFUND_SCOPE');}
  const fail=(restoreFocus=false)=>{
@@ -22,7 +22,11 @@ export function mountCityRefundDiscovery(panel,{mode,role,expectedActor,getSessi
    :'लेखे में दर्ज धनवापसी: '+money(r.recordedRefundMinor);
   box.append(el('p',r.kind==='RETURN'?'वापसी का मामला':'ऑर्डर रद्द होने का मामला'),el('p',states[r.state]),el('p','मंज़ूर राशि: '+money(r.amountMinor)),el('p',recorded));
  }
- async function load(offset){if(busy||disposed||!offsetOK(offset))return;busy=true;refresh.setAttribute('aria-disabled','true');const g=++generation;content.replaceChildren();status.textContent='सर्वर की स्थिति जाँची जा रही है…';try{await verify();const page=await listRefundStatus({offset});await verify();if(!active(g))return;if(!exact(page,['rows','nextOffset'])||!Array.isArray(page.rows)||page.rows.length>20||!page.rows.every(rowOK)||new Set(page.rows.map(x=>x.handle)).size!==page.rows.length||(page.nextOffset!==null&&(page.nextOffset!==offset+20||!offsetOK(page.nextOffset))))throw Error('INVALID_PAGE');
+ async function load(offset,origin){
+  if(busy||disposed||!offsetOK(offset))return;
+  busy=true;currentOffset=offset;
+  if(origin===document.activeElement)refresh.focus({preventScroll:true});
+  refresh.setAttribute('aria-disabled','true');const g=++generation;content.replaceChildren();status.textContent='सर्वर की स्थिति जाँची जा रही है…';try{await verify();const page=await listRefundStatus({offset});await verify();if(!active(g))return;if(!exact(page,['rows','nextOffset'])||!Array.isArray(page.rows)||page.rows.length>20||!page.rows.every(rowOK)||new Set(page.rows.map(x=>x.handle)).size!==page.rows.length||(page.nextOffset!==null&&(page.nextOffset!==offset+20||!offsetOK(page.nextOffset))))throw Error('INVALID_PAGE');
  status.textContent=page.rows.length?'जाँचे रिकॉर्ड उपलब्ध हैं।':'इस पेज पर कोई अधिकृत रिकॉर्ड नहीं।';
  for(const row of page.rows){
   const card=document.createElement('article'),detail=document.createElement('div'),open=el('button','अभी की स्थिति खोलें');
@@ -57,7 +61,7 @@ export function mountCityRefundDiscovery(panel,{mode,role,expectedActor,getSessi
    finally{busy=false;open.removeAttribute('aria-disabled');}
   };
  }
- if(page.nextOffset!==null){const next=el('button','और रिकॉर्ड देखें');next.type='button';next.onclick=()=>void load(page.nextOffset);content.append(next);}if(offset>0){const back=el('button','पिछला पेज');back.type='button';back.onclick=()=>void load(offset-20);content.append(back);}
+ if(page.nextOffset!==null){const next=el('button','और रिकॉर्ड देखें');next.type='button';next.onclick=()=>void load(page.nextOffset,next);content.append(next);}if(offset>0){const back=el('button','पिछला पेज');back.type='button';back.onclick=()=>void load(offset-20,back);content.append(back);}
  }catch{if(active(g))fail();}finally{busy=false;refresh.removeAttribute('aria-disabled');}}
- refresh.onclick=()=>void load(0);void load(0);return {dispose(){disposed=true;generation++;panel.replaceChildren();}};
+ refresh.onclick=()=>void load(currentOffset);void load(0);return {dispose(){disposed=true;generation++;panel.replaceChildren();}};
 }
