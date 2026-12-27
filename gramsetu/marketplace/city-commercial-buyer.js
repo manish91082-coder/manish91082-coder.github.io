@@ -89,6 +89,11 @@ function appendPriceReadout(target,label,priceParts,productName=""){
  target.append(listen,status);
 }
 function validQuote(q,scope,slot,qty){return q&&q.offer_scope_id===scope&&q.pickup_slot_id===slot&&q.quantity===qty&&sha.test(q.terms_sha256)&&q.currency==='INR'&&isAmount(q.unit_price_minor)&&isAmount(q.subtotal_minor)&&isAmount(q.tax_minor)&&isAmount(q.pickup_fee_minor)&&isAmount(q.total_minor)&&q.total_minor>=100&&q.subtotal_minor===q.quantity*q.unit_price_minor&&q.total_minor===q.subtotal_minor+q.tax_minor+q.pickup_fee_minor&&['INDEPENDENT_SELLER_ONLINE','FRANCHISE_RETAIL_OWNED'].includes(q.sale_model)&&uuid.test(q.seller_of_record_id||'')&&q.seller_of_record_id===q.stock_owner_id&&q.seller_of_record_id===q.invoice_issuer_id&&q.seller_of_record_id===q.refund_owner_id;}
+const pickupQuoteRecovery={
+ REVIEW_AGAIN:'पुराने दाम या समय की पुष्टि नहीं हुई। आपका सामान और मात्रा सुरक्षित हैं। कुल दाम और शर्तें फिर देखें।',
+ REVIEW_LABEL_AGAIN:'एलर्जी की जानकारी बदली है या पुष्टि नहीं मिली। सामान सुरक्षित है। कुल दाम और शर्तें फिर देखें।',
+ REVIEW_PICKUP_AGAIN:'लेने के केंद्र की जानकारी बदली है। सामान और मात्रा सुरक्षित हैं। केंद्र का समय फिर जाँचें और चुनें।'
+};
 function pickupPriceBreakdown(q){
  const breakdown=node('dl',null);
  for(const [label,value] of [['प्रति पैक दाम',money(q.unit_price_minor)],['पैकों की संख्या',String(q.quantity)],['सामान का दाम',money(q.subtotal_minor)],['कर',money(q.tax_minor)],['केंद्र शुल्क',money(q.pickup_fee_minor)],['कुल देने हैं',money(q.total_minor)]]){
@@ -195,14 +200,15 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  const check=node('input',null,{type:'checkbox'});const lab=node('label',labelRequired?'मैंने पैक की एलर्जी चेतावनी, मात्रा, कुल दाम, केंद्र, समय और खरीद-वापसी की शर्तें देखकर पुष्टि की।':'मैंने उत्पाद, पैक की संख्या, कुल दाम, केंद्र, लेने का समय और खरीद-वापसी की शर्तें देखकर पुष्टि की।');lab.prepend(check);const send=button('ऑर्डर भेजें',()=>guarded(async y=>{if(!check.checked){notice('पहले अपनी पुष्टि करें।');return;}if(pending!==draft||editRevision!==revision||Number(qty.value)!==n||select.value!==slot||bag!==item){if(!pending?.submitted){pending=null;confirmed.replaceChildren();notice('मात्रा या समय बदला है। कुल दाम और शर्तें फिर देखें।');}return;}const focusedSend=document.activeElement===send;
  qty.disabled=true;select.disabled=true;check.disabled=true;send.disabled=true;try{
   const result=await submit(y,draft);
-  if(result==='REVIEW_AGAIN'||result==='REVIEW_LABEL_AGAIN'){
+  if(Object.hasOwn(pickupQuoteRecovery,result)){
    const restoreFocus=focusedSend&&(document.activeElement===document.body||document.activeElement===send);
+   if(result==='REVIEW_PICKUP_AGAIN'){requireNewSlot=true;slotsReady=false;}
    changed();
-   notice(result==='REVIEW_LABEL_AGAIN'?'एलर्जी की जानकारी बदली है या पुष्टि नहीं मिली। सामान सुरक्षित है। कुल दाम और शर्तें फिर देखें।':'पुराने दाम या समय की पुष्टि नहीं हुई। आपका सामान और मात्रा सुरक्षित हैं। कुल दाम और शर्तें फिर देखें।');
+   notice(pickupQuoteRecovery[result]);
    if(restoreFocus){status.tabIndex=-1;status.focus();}
   }
  }finally{
-  if(!draft.submitted&&valid(y)&&bag===item){qty.disabled=false;select.disabled=false;check.disabled=false;send.disabled=false;}
+  if(!draft.submitted&&valid(y)&&bag===item){qty.disabled=false;select.disabled=!slotsReady;check.disabled=false;send.disabled=false;}
  }}));confirmed.append(lab,send);
  if(counterAssistance){
   const aid=button('काउंटर सहायता का मसौदा बनाएँ',()=>guarded(async y=>{
@@ -250,6 +256,8 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   }catch{}
   if(!valid(e)||await session(e)!==id||draft!==pending||offline())return;
   const reviewed=draft.quote;
+  if(current&&(current.pickup_location_id!==reviewed.pickup_location_id||
+   current.pickup_site_name!==reviewed.pickup_site_name))return 'REVIEW_PICKUP_AGAIN';
   if(hasQuoteFoodLabel(reviewed)&&(!current||!sameReviewedFoodLabel(reviewedFoodLabelFromQuote(current),draft.foodLabel)))return 'REVIEW_LABEL_AGAIN';
   if(!current||Object.keys(current).length!==Object.keys(reviewed).length||
    !Object.entries(reviewed).every(([key,value])=>Object.hasOwn(current,key)&&current[key]===value))return 'REVIEW_AGAIN';
