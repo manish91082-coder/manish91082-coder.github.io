@@ -14,7 +14,7 @@ const mime={".js":"text/javascript",".mjs":"text/javascript",".css":"text/css","
 
 async function run(browser,width){
  const ctx=await browser.newContext({viewport:{width,height:860},serviceWorkers:"block"});
- let actor=BUYER,admit=false,lost=true,revoked=false,hold=null;
+ let actor=BUYER,admit=false,lost=true,revoked=false,hold=null,failList=false;
  const writes=[],calls=[],errors=[];
  const prefix={expected_units:3,counted_units:1,product_name:"सिंथेटिक कपड़ा",buyer_choice:null};
  let row={...prefix,order_id:ORDER,order_number:"QA-CHOICE",choice_until:new Date(Date.now()+120000).toISOString(),status:"CHOICE_PENDING"};
@@ -45,6 +45,7 @@ async function run(browser,width){
      const value=actor===BUYER&&args.p_role==="BUYER"?[row,expired,liveExpiry]:
       actor===FINANCE&&args.p_role==="FINANCE"?(revoked?[]:[expired]):[];
      if(hold){const h=hold;hold=null;h.seen();await h.wait;}
+     if(failList){failList=false;return json({error:"synthetic unavailable"},503);}
      return json({value});
     }
     assert.equal(name,operations.choose);
@@ -76,6 +77,29 @@ async function run(browser,width){
  await choice.getByText("ऑर्डर में 3 इकाइयाँ · पिकअप पर 1 गिनी गईं",{exact:true}).waitFor();
  await defaulted.getByText(/धनवापसी जारी होने की पुष्टि बाकी/).waitFor();
  assert.equal(await defaulted.getByRole("button").count(),0);
+ const refreshBuyer=buyer.getByRole("button",{name:"कम सामान की स्थिति फिर देखें"});
+ const initialReads=calls.length;
+ let refreshSeen,finishRefresh;
+ const refreshStarted=new Promise(resolve=>{refreshSeen=resolve;});
+ hold={seen:refreshSeen,wait:new Promise(resolve=>{finishRefresh=resolve;})};
+ failList=true;
+ try{
+  await refreshBuyer.press("Enter");await refreshStarted;
+  assert.equal(await refreshBuyer.getAttribute("aria-disabled"),"true");
+  assert(await refreshBuyer.evaluate(el=>el===document.activeElement));
+  assert.equal(await choice.getByRole("button",{name:"पसंद दर्ज करें"}).isDisabled(),true);
+  await refreshBuyer.press("Enter");
+  assert.equal(calls.length,initialReads+1);
+ }finally{finishRefresh();}
+ await buyer.getByText(/कम सामान की मौजूदा स्थिति की पुष्टि नहीं मिली/).waitFor();
+ assert(await refreshBuyer.evaluate(el=>el===document.activeElement));
+ assert.equal(await buyer.locator("form").count(),0);
+ assert.equal(writes.length,0);
+ await refreshBuyer.press("Enter");
+ await choice.getByRole("button",{name:"पसंद दर्ज करें"}).waitFor();
+ assert.equal(await choice.getByRole("checkbox").isChecked(),false);
+ assert.equal(calls.length,initialReads+2);
+ console.log("PASS failed shortage refresh removes stale choices and an explicit read restores an unconfirmed form",width);
  liveExpiry.choice_until=new Date(Date.now()+1200).toISOString();
  await buyer.getByRole("button",{name:"कम सामान की स्थिति फिर देखें"}).click();
  await changing.getByRole("button",{name:"पसंद दर्ज करें"}).waitFor();

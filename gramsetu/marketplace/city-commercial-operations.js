@@ -453,16 +453,25 @@ export function mountCityPickupShortage(panel,{role,actor,getSession,isCurrent,c
   dispose();return false;
  }
  function setBusy(value){
-  busy=value;refresh.disabled=value;
+  busy=value;
+  if(value)refresh.setAttribute("aria-disabled","true");
+  else refresh.removeAttribute("aria-disabled");
   for(const fieldset of cards.querySelectorAll("fieldset"))fieldset.disabled=value||Date.parse(fieldset.dataset.choiceUntil)<=Date.now();
  }
  async function run(task){
   if(busy||!live())return;
   setBusy(true);
   try{if(await sameActor())await task();}
-  catch{if(live())status.textContent=pending.size?
+  catch{
+   if(live()&&task===reload){
+    const focusRemoved=cards.contains(document.activeElement);
+    clearTimeout(deadlineTimer);cards.replaceChildren();
+    status.textContent="कम सामान की मौजूदा स्थिति की पुष्टि नहीं मिली। नई सूची खोलने के लिए फिर देखें।";
+    if(focusRemoved)refresh.focus();
+   }else if(live())status.textContent=pending.size?
     "पसंद दर्ज होने की पुष्टि नहीं मिली। स्थिति फिर देखें या वही पसंद फिर भेजें।":
-    "कम सामान की स्थिति अभी नहीं खुली। फिर देखें।";}
+    "कम सामान की स्थिति अभी नहीं खुली। फिर देखें।";
+  }
   finally{if(live())setBusy(false);}
  }
  async function read(){
