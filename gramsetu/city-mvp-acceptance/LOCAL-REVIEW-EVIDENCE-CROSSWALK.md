@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through d45ce693
+## City local evidence through cd5f8203
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -100,6 +100,8 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E08/E13 | Finance review queue keyboard | `5dd3def6fb87214ce1f10993cec9694496f1cfa6` | Synthetic Chromium confirms pending queue read focus, duplicate Enter suppression, independent confirmation and alternate-account isolation. Five Finance contract tests pass. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111298704) |
 
 | E07 | Counter handover after order details change | `d45ce693868654c6cbce00a78efe31e0633cec3a` | Synthetic Rich City Chromium at 320, 390 and 1440 verifies that changed quantity requires fresh physical confirmation without a write. Training revocation and offline regressions pass. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111347788) |
+
+| E04/E11 | Seller stock and custody overview | `cd5f8203fe7f23ef12a103d27cc75565df74476c` | Synthetic Rich City Chromium separates custody, quarantine and reviewed owner stock. Ten projection tests pass and related receipt fixtures pass with unchanged runtime bytes. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111451521) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
