@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 2afadce7
+## City local evidence through e58136e5
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -180,6 +180,8 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E01/E04/E13 | Pending hygiene catalogue descriptions | `48a41ccd49f4ed23b887201bc932641fd481e197` | Eight exact Hindi product references at 390/1440, reload, research label and no substitute media, ordering or writes. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114961628) |
 | E04/E11/E13 | Unique seller catalogue work list | `9ff9a690fa01dd0abdac698941012cfbcd619493` | Rich seller Chromium at 390/1440 verifies conflicting duplicate denial before permissions and valid refresh recovery. The draft and source receipt regressions pass. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114989857) |
 | E06/E13 | Verified pickup time control | `2afadce7ef04097bd9d5a8f47c074f29499f8e46` | Eight Chromium scenarios at 390/1440 px verify delayed success, empty/unavailable response, explicit retry and account change. Wait state suppresses premature selection, quote and order. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115031605) |
+| E01/E04/E13 | Pending pack and export claims | `0f663b95358c61865ec19d4e43394ac04d1ca0c3` | Eight exact Hindi product detail routes at 390/1440, reload, pending evidence and no substitute media, purchase action or writes. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115065543) |
+| E06/E07/E13 | Order history mode and page bounds | `e58136e5c7a72e9fbf04f659c70f2bcde33c177a` | Buyer Chromium at 390/1440 verifies empty active mode, malformed mode, oversized result and explicit mixed-mode recovery. Existing pickup, Q90 and seven Node validations pass. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115092904) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
