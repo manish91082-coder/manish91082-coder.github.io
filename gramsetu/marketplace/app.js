@@ -553,7 +553,7 @@ function districts(){
  <button type="button" class="secondary-button" data-action="clear-district-search">खोज साफ़ करें</button>
  <p id="district-search-status" role="status"></p>
  <p class="locality-coverage-note">यह exact-name directory view है। राज्य/क्लस्टर, क्षेत्रीय, बहु-स्थान और पुष्टि लंबित references को किसी एक जिले में नहीं बाँटा गया है। 0 का अर्थ यह नहीं कि उस जिले में उत्पादक या उत्पाद मौजूद नहीं हैं।</p>
- <div class="district-grid" id="all-districts" style="grid-template-columns:repeat(4,1fr);gap:12px">${S.districts.map(d=>`<a class="district-chip" data-directory-district="${esc(d)}" href="#/district?name=${encodeURIComponent(d)}">${districtHindiNames.has(d)?`${esc(districtHindiNames.get(d))} · `:""}${esc(d)}<small>${fmt(products.filter(p=>p.district===d).length)} रिकॉर्ड: जिला नाम का exact match · देखें →</small></a>`).join("")}</div>
+ <div class="district-grid" id="all-districts">${S.districts.map(d=>`<a class="district-chip" data-directory-district="${esc(d)}" href="#/district?name=${encodeURIComponent(d)}">${districtHindiNames.has(d)?`${esc(districtHindiNames.get(d))} · `:""}${esc(d)}<small>${fmt(products.filter(p=>p.district===d).length)} रिकॉर्ड: जिला नाम का exact match · देखें →</small></a>`).join("")}</div>
  ${notice("जिला directory में किसी नाम का होना active seller, franchise, ODOP coverage, inventory या delivery availability का प्रमाण नहीं है।")}</div>`;
 }
 function district(r){

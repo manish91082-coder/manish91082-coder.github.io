@@ -188,6 +188,13 @@ img,svg{max-width:100%}
 .district-chip{border:1px solid rgba(255,255,255,.21);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;padding:10px 8px;text-align:center;font-size:12px;font-weight:750}
 .district-chip:hover{background:rgba(255,255,255,.18);border-color:var(--saffron)}
 .district-chip small{display:block;color:#C9D7DC;font-size:9px;font-weight:600;margin-top:3px}
+#all-districts{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#all-districts .district-chip{background:var(--paper);color:var(--ink);border-color:var(--line);overflow-wrap:anywhere}
+#all-districts .district-chip small{color:var(--ink)}
+#all-districts .district-chip:hover,#all-districts .district-chip:focus-visible{border-color:var(--green)}
+#all-districts .district-chip:focus-visible{outline-color:var(--green)}
+@media(max-width:600px){#all-districts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 .culture-ribbon{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
 .culture-note{border:1px solid var(--line);border-radius:16px;padding:17px;background:#fff;position:relative;overflow:hidden}
 .culture-note:after{content:"";position:absolute;right:-25px;bottom:-28px;width:86px;height:86px;border:1px solid currentColor;opacity:.15;transform:rotate(45deg);box-shadow:0 0 0 10px rgba(255,255,255,.15),0 0 0 20px rgba(255,255,255,.1)}

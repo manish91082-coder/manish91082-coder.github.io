@@ -30,6 +30,22 @@ const visibleDistricts=page.locator('[data-directory-district]:visible');
 await visibleDistricts.first().waitFor();
 const directoryCount=await visibleDistricts.count();
 assert(directoryCount>=55);
+const districtContrast=await visibleDistricts.first().evaluate(link=>{
+ const luminance=rgb=>rgb.slice(0,3).map(v=>v/255).map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4)
+  .reduce((total,v,i)=>total+v*[0.2126,0.7152,0.0722][i],0);
+ const rgb=color=>color.match(/[\d.]+/g).map(Number);
+ const card=getComputedStyle(link),background=rgb(card.backgroundColor);
+ const body=rgb(getComputedStyle(document.body).backgroundColor);
+ const alpha=background[3]??1;
+ const backdrop=luminance(background.slice(0,3).map((value,i)=>value*alpha+body[i]*(1-alpha)));
+ return [card.color,getComputedStyle(link.querySelector('small')).color].map(color=>{
+  const text=luminance(rgb(color));
+  return (Math.max(text,backdrop)+0.05)/(Math.min(text,backdrop)+0.05);
+ });
+});
+assert(districtContrast.every(ratio=>ratio>=4.5),'district directory text contrast: '+districtContrast);
+assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+
 for(const [input,key,caption] of [
  ['आगर मालवा','Agar Malwa','आगर मालवा'],['भोपाल','Bhopal','भोपाल'],['इंदौर','Indore','इंदौर'],
  ['ग्वालियर','Gwalior','ग्वालियर'],['जबलपुर','Jabalpur','जबलपुर'],['देवास','Dewas','देवास'],
