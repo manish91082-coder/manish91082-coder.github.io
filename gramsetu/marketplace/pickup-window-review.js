@@ -6,6 +6,12 @@ const time = new Intl.DateTimeFormat("hi-IN", {
 const pickupAccessDenied = error => [401,403].includes(error.status) || ["28000","42501"].includes(error.code);
 const stalePickupReview = error => error.status === 409 || error.code === "55000";
 
+function focusPickupResult(trigger, result) {
+  if (document.activeElement === trigger || document.activeElement === document.body) {
+    result.focus();
+  }
+}
+
 export function formatPickupWindow(opens,closes) {
   const start = new Date(opens);
   const end = new Date(closes);
@@ -98,9 +104,7 @@ export function mountPickupWindowReview(card,{orderId,total,rpc,listRpc,replaceR
       }, "बदलाव की पुष्टि नहीं मिली। मौजूदा समय देखने के लिए ऑर्डर फिर खोलें।");
     });
     review.append(form);
-    if (document.activeElement === button || document.activeElement === document.body) {
-      select.focus();
-    }
+    focusPickupResult(button,select);
     return "नया समय चुनें। पुष्टि से पहले मौजूदा बुकिंग बनी रहेगी।";
   }, "समय के विकल्प नहीं खुल सके। कोई बदलाव नहीं भेजा गया।"));
   card.append(button,review);
@@ -187,7 +191,7 @@ export function mountPickupCentreReview(card,{orderId,rpc,run,listRpc,replaceRpc
     });
     heading.tabIndex = -1;
     section.append(heading, current, ...options);
-    heading.focus();
+    focusPickupResult(button,heading);
     if (!options.length) return "अभी कोई दूसरा केंद्र उपलब्ध नहीं है। आपकी बुकिंग जस की तस है।";
     onComparison?.(terms);
     return replaceRpc ? "नया केंद्र चुनने से पहले समय, शुल्क और कुल रकम देख लें।" :

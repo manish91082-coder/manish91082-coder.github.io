@@ -10006,6 +10006,9 @@ test("city alternate pickup quote requires confirmation and preserves booking on
     product_name:"परीक्षण थैला",quantity:1,pickup_site:current.site,opens_at:current.opens_at.split("+")[0],
     closes_at:current.closes_at.split("+")[0],grand_total:27,currency:"INR",payment_status:"CAPTURED",can_start_payment:false};
   let reads = 0;
+  let firstReadStarted, releaseFirstRead;
+  const firstRead = new Promise(resolve => { firstReadStarted = resolve; });
+  const firstReadGate = new Promise(resolve => { releaseFirstRead = resolve; });
   let moved = false;
   const requests = [];
   await page.route("**/__franchise_pickup_fixture__/*", async route => {
@@ -10028,6 +10031,10 @@ test("city alternate pickup quote requires confirmation and preserves booking on
     if (name === "list_my_franchise_alternate_pickup_quotes") {
       expect(args).toEqual({p_order_id: order});
       reads += 1;
+      if (reads === 1) {
+        firstReadStarted();
+        await firstReadGate;
+      }
       return route.fulfill({json:{current,options:reads===1 ? [] : [reads===2 ? alternate : changed]}});
     }
     expect(name).toBe("replace_my_franchise_pickup_centre");
@@ -10049,8 +10056,19 @@ test("city alternate pickup quote requires confirmation and preserves booking on
   const otherDraft = panel.getByLabel("वापसी का कारण");
   await otherDraft.fill("दूसरे ऑर्डर का अधूरा मसौदा");
   const compare = panel.getByRole("button", { name: "दूसरे केंद्र के विकल्प देखें" });
-  await compare.press("Enter");
+  const search = page.getByRole("searchbox", {name: "उत्पाद या जगह खोजें"});
+  try {
+    await compare.press("Enter");
+    await firstRead;
+    await search.focus();
+    await expect(search).toBeFocused();
+  } finally {
+    releaseFirstRead();
+  }
   await expect(panel.getByRole("status")).toContainText("अभी कोई दूसरा केंद्र उपलब्ध नहीं है");
+  await expect(search).toBeFocused();
+  await expect(orderDetails).toContainText("मौजूदा केंद्र");
+  expect(requests).toHaveLength(0);
   await compare.press("Enter");
   await expect(panel.getByRole("heading", {name: "मौजूदा बुकिंग"})).toBeFocused();
   await expect(panel.getByText(/पहला संचालक/)).toContainText("शुल्क ₹2.00 · कुल ₹27.00");
