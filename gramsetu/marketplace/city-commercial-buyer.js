@@ -471,16 +471,29 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  if(cfg.mode==='test'&&cfg.slotReplacementEnabled===true&&o.order_status==='SELLER_ACCEPTED'&&o.payment_status==='NOT_STARTED'&&!paymentAttempts.has(o.order_id)){
   slotPaymentAllowed=false;
   const box=node('section',null,{'data-city-slot-replacement':'true'});card.append(box);
-  box.append(node('h4','केंद्र पर सामान लेने का समय'),node('p',`अभी का समय: ${time(o.opens_at)} से ${time(o.closes_at)}`));
-  const hold=node('p','समय और भुगतान की सुरक्षित जाँच जारी है।');box.append(hold);
+  const showWindow=row=>`अभी का समय: ${time(row.opens_at)} से ${time(row.closes_at)}`;
+  const savedWindow=node('p','');
+  const hold=node('p','समय और भुगतान की सुरक्षित जाँच जारी है।',{role:'status'});
+  box.append(node('h4','केंद्र पर सामान लेने का समय'),savedWindow,hold);
   let a=null;
   try{if(typeof cfg.readSlotReplacement==='function')a=await cfg.readSlotReplacement({orderId:o.order_id});}catch{}
   if(!valid(e)||await session(e)!==id||offline())return;
   if(a?.orderId===o.order_id&&a.status==='PROFILE_REVIEW_REQUIRED'&&a.paymentAllowed===false&&uuid.test(a.slotId||'')){
-   hold.textContent='नया समय सर्वर पर दर्ज है। नए समय की अलग सुरक्षित मंज़ूरी तक भुगतान और सामान सौंपना बंद है।';
+   // The first order list can predate the replacement status. Read the order again
+   // before presenting its times as the current booking.
+   let updatedOrder=null;
+   try{
+    const currentOrders=await rpc('list_my_city_commercial_orders',{p_limit:20});
+    updatedOrder=Array.isArray(currentOrders)?currentOrders.find(row=>row?.order_id===o.order_id&&row.mode===cfg.mode):null;
+   }catch{}
+   if(!valid(e)||await session(e)!==id||offline())return;
+   if(updatedOrder?.order_status==='SELLER_ACCEPTED'&&updatedOrder.payment_status==='NOT_STARTED'&&orderTime(updatedOrder.opens_at)<orderTime(updatedOrder.closes_at)){
+    savedWindow.textContent=showWindow(updatedOrder);
+    hold.textContent='नया समय सर्वर पर दर्ज है। नए समय की अलग सुरक्षित मंज़ूरी तक भुगतान और सामान सौंपना बंद है।';
+   }else hold.textContent='दर्ज समय की पुष्टि अभी नहीं मिली। स्थिति फिर जाँचें। भुगतान और सामान सौंपना बंद है।';
   }else if(a?.orderId===o.order_id&&a.status==='AVAILABLE'&&a.paymentAllowed===true&&uuid.test(a.packetId||'')&&uuid.test(a.requestId||'')&&validQuote(a.quote,a.quote?.offer_scope_id,a.quote?.pickup_slot_id,o.quantity)&&uuid.test(a.quote.offer_scope_id||'')&&uuid.test(a.quote.pickup_slot_id||'')&&a.quote.total_minor===o.amount_minor&&a.quote.pickup_site_name===o.pickup_site_name&&typeof a.terms==='string'&&a.terms.length<=4096&&await sha256Text(a.terms)===a.quote.terms_sha256&&typeof cfg.applySlotReplacement==='function'){
    if(!valid(e)||await session(e)!==id||offline())return;
-   slotPaymentAllowed=true;hold.textContent='पुराना समय सुरक्षित है। नया समय चुनना वैकल्पिक है।';
+   slotPaymentAllowed=true;savedWindow.textContent=showWindow(o);hold.textContent='पुराना समय सुरक्षित है। नया समय चुनना वैकल्पिक है।';
    const picked=node('div',null);let choosing=false;
    const choose=button('दूसरा समय देखें',()=>guarded(async x=>{
     if(await session(x)!==id||!valid(x)||offline())return;
@@ -512,7 +525,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
    }));
    box.append(choose,picked);
   }else if(a?.orderId===o.order_id&&['UNAVAILABLE','NOT_APPLICABLE'].includes(a.status)&&a.paymentAllowed===true){
-   slotPaymentAllowed=true;hold.textContent='नया समय उपलब्ध नहीं। पुराना समय सुरक्षित है।';
+   slotPaymentAllowed=true;savedWindow.textContent=showWindow(o);hold.textContent='नया समय उपलब्ध नहीं। पुराना समय सुरक्षित है।';
   }else hold.textContent='नए समय की सुरक्षित स्थिति उपलब्ध नहीं। भुगतान करने से पहले स्थिति फिर जाँचें।';
  }
  mountPayment(card,o,id,slotPaymentAllowed);

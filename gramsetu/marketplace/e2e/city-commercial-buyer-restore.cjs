@@ -35,7 +35,12 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   case 'list_my_city_commercial_pickup_slots':return [{slot_id:SL,opens_at:qs.opens_at,closes_at:qs.closes_at},{slot_id:SL2,opens_at:'2026-12-23T19:00:00',closes_at:'2026-12-23T21:00:00'}];
   case 'read_my_city_commercial_pickup_quote':if(state.quoteUnavailable)throw Error('commercial_pickup_offer_unavailable');if(state.holdQuote){state.holdQuote=false;await new Promise(r=>{state.releaseQuote=r;});}return {...qs,pickup_slot_id:args.p_slot,quantity:args.p_quantity,unit_price_minor:state.price,subtotal_minor:state.price*args.p_quantity,tax_minor:state.taxPerPack*args.p_quantity,total_minor:(state.price+state.taxPerPack)*args.p_quantity+500,pickup_site_name:state.quoteCenter,opens_at:args.p_slot===SL2?'2026-12-23T19:00:00':qs.opens_at,closes_at:args.p_slot===SL2?'2026-12-23T21:00:00':qs.closes_at};
   case 'submit_my_city_commercial_pickup':state.rows=[{order_id:O,order_number:'QA-order',order_status:'PACKED',payment_status:'CAPTURED',amount_minor:3000,currency:'INR',quantity:1,product_name:'कपड़ा',seller_name:'कारीगर',pickup_site_name:'केंद्र',mode:'test',proof_reissue_possible:true}];if(state.lostOnce){state.lostOnce=false;throw Error('QA response lost after commit');}return O;
-  case 'list_my_city_commercial_orders':return state.user===U?structuredClone(state.rows):[];
+  case 'list_my_city_commercial_orders':{
+   if(state.user!==U)return [];
+   if(state.staleSlotProjection){const stale=state.staleSlotProjection;state.staleSlotProjection=null;return [stale];}
+   if(state.failSlotProjection){state.failSlotProjection=false;throw Error('Synthetic fresh order projection unavailable');}
+   return structuredClone(state.rows);
+  }
   default:throw Error('unexpected '+name);}}};
   state.config=config;m.configureCityCommercialBuyer({...config,enabled:false});m.mountCityCommercialBuyer('/',target);if(target.childNodes.length)throw Error('default off failed');
   m.configureCityCommercialBuyer(config);state.panel=m.mountCityCommercialBuyer('/',target);
@@ -304,7 +309,10 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    readSlotReplacement:async input=>{
     qa.slotReads++;
     if(input.orderId!==O)throw Error('Unexpected order');
-    if(qa.slotChanged)return {status:'PROFILE_REVIEW_REQUIRED',orderId:O,slotId:SL2,paymentAllowed:false};
+    if(qa.slotChanged){
+     if(qa.failNextSlotProjection){qa.failNextSlotProjection=false;qa.failSlotProjection=true;}
+     return {status:'PROFILE_REVIEW_REQUIRED',orderId:O,slotId:SL2,paymentAllowed:false};
+    }
     return qa.slotAvailable?available:{status:'UNAVAILABLE',orderId:O,paymentAllowed:true};
    },
    applySlotReplacement:async input=>{
@@ -312,6 +320,7 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
     qa.slotAvailable=false;
     if(qa.commitSlotBeforeLoss){
      qa.slotChanged=true;
+     qa.staleSlotProjection={...qa.rows[0]};
      qa.rows[0]={...qa.rows[0],opens_at:available.quote.opens_at,closes_at:available.quote.closes_at};
     }
     throw Error('Synthetic response lost');
@@ -373,6 +382,17 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  assert.equal(await pay.count(),0);
  assert.deepEqual(await page.evaluate(()=>[qa.slotReads,qa.slotWrites.length,qa.slotWrites[1]?.confirmed,qa.paymentCalls]),[6,2,true,0]);
  console.log('PASS Q90 replacement recorded before synthetic response loss, explicit readback and remount show the new window with payment closed',viewport.width);
+ await page.evaluate(()=>{qa.failNextSlotProjection=true;});
+ await reread();
+ await slotPanel.getByText(/दर्ज समय की पुष्टि अभी नहीं मिली/).waitFor();
+ assert.equal(await slotOld.count(),0);
+ assert.equal(await pay.count(),0);
+ await reread();
+ await reviewRequired.waitFor();
+ assert.equal(await slotOld.textContent(),offeredTime);
+ assert.equal(await pay.count(),0);
+ assert.deepEqual(await page.evaluate(()=>[qa.slotReads,qa.slotWrites.length,qa.paymentCalls]),[8,2,0]);
+ console.log('PASS Q90 stale first order projection is refreshed, failed fresh read hides time and payment, explicit retry restores verified time',viewport.width);
  await page.evaluate(()=>qa.panel.dispose());
  await page.close(); console.log('PASS commercial buyer mock browser',viewport.width);
 }}finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exit(1)});
