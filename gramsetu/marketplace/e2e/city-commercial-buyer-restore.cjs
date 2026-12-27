@@ -294,5 +294,46 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await page.evaluate(({Other})=>{qa.user=Other;window.dispatchEvent(new Event('gramsetu:staging-session-changed'));},{Other});await page.getByText('अभी कोई ऑर्डर नहीं मिला।').waitFor();assert.equal(await page.getByRole('button',{name:'पिछला वही अनुरोध फिर भेजें'}).count(),0);await page.evaluate(()=>qa.panel.navigate('/'));await page.getByLabel('अपना पिन कोड').waitFor();
  assert.equal(await page.locator('[data-commercial-proof]').count(),0);assert.equal(await page.getByText('पैक तैयार · QA-order').count(),0);
  await page.evaluate(()=>qa.panel.dispose());assert.equal(await page.locator('[data-city-commercial-buyer]').count(),0);
+ await page.evaluate(({U,S,SL2,O,L,T,H})=>{
+  qa.user=U;
+  qa.rows=[{order_id:O,order_number:'QA-unpaid',order_status:'SELLER_ACCEPTED',payment_status:'NOT_STARTED',amount_minor:3000,currency:'INR',quantity:1,product_name:'कपड़ा',seller_name:'कारीगर',pickup_site_name:'केंद्र',mode:'test',opens_at:'2026-12-27T11:00:00+05:30',closes_at:'2026-12-27T12:00:00+05:30'}];
+  qa.slotReads=0;qa.slotWrites=[];qa.paymentCalls=0;qa.slotAvailable=false;
+  const available={status:'AVAILABLE',orderId:O,packetId:L,requestId:SL2,paymentAllowed:true,terms:T,quote:{offer_scope_id:S,pickup_slot_id:SL2,quantity:1,currency:'INR',unit_price_minor:2500,subtotal_minor:2500,tax_minor:0,pickup_fee_minor:500,total_minor:3000,sale_model:'INDEPENDENT_SELLER_ONLINE',seller_of_record_id:S,stock_owner_id:S,invoice_issuer_id:S,refund_owner_id:S,terms_sha256:H,pickup_site_name:'केंद्र',opens_at:'2026-12-27T14:00:00+05:30',closes_at:'2026-12-27T15:00:00+05:30'}};
+  const unexpectedPayment=async()=>{qa.paymentCalls++;throw Error('Unexpected payment action');};
+  qa.m.configureCityCommercialBuyer({...qa.config,slotReplacementEnabled:true,
+   readSlotReplacement:async input=>{qa.slotReads++;if(input.orderId!==O)throw Error('Unexpected order');return qa.slotAvailable?available:{status:'UNAVAILABLE',orderId:O,paymentAllowed:true};},
+   applySlotReplacement:async input=>{qa.slotWrites.push(input);qa.slotAvailable=false;throw Error('Synthetic response lost without committing a change');},
+   readPaymentStatus:unexpectedPayment,startPayment:unexpectedPayment,openPaymentCheckout:unexpectedPayment,confirmPaymentCheckout:unexpectedPayment});
+  qa.panel=qa.m.mountCityCommercialBuyer('/workspace/customer/orders',qa.target);
+ },{U,S,SL2,O,L,T,H});
+ const slotPanel=page.locator('[data-city-slot-replacement]');
+ const slotOld=slotPanel.getByText(/^अभी का समय:/);
+ const pay=order.getByRole('button',{name:'सुरक्षित भुगतान खोलें'});
+ await slotPanel.getByText('नया समय उपलब्ध नहीं। पुराना समय सुरक्षित है।',{exact:true}).waitFor();
+ const previousTime=await slotOld.textContent();
+ await pay.waitFor();
+ await page.evaluate(()=>{qa.slotAvailable=true;});
+ await reread();
+ await slotPanel.getByRole('button',{name:'दूसरा समय देखें'}).press('Enter');
+ const newWindow=slotPanel.getByRole('heading',{name:/^नया समय:/});
+ await newWindow.waitFor();
+ assert(await newWindow.evaluate(el=>el===document.activeElement));
+ assert.equal(await slotOld.textContent(),previousTime);
+ assert.equal(await pay.count(),0);
+ assert.equal(await page.evaluate(()=>qa.slotWrites.length),0);
+ const confirmSlot=slotPanel.getByRole('button',{name:'नए समय की पुष्टि करें'});
+ await slotPanel.getByRole('checkbox').check();
+ await confirmSlot.press('Enter');
+ const slotRetry=slotPanel.getByRole('button',{name:'समय की स्थिति फिर जाँचें'});
+ await slotRetry.waitFor();
+ assert(await slotRetry.evaluate(el=>el===document.activeElement));
+ assert.equal(await pay.count(),0);
+ await slotRetry.press('Enter');
+ await slotPanel.getByText('नया समय उपलब्ध नहीं। पुराना समय सुरक्षित है।',{exact:true}).waitFor();
+ assert.equal(await slotOld.textContent(),previousTime);
+ await pay.waitFor();
+ assert.deepEqual(await page.evaluate(()=>[qa.slotReads,qa.slotWrites.length,qa.slotWrites[0]?.confirmed,qa.paymentCalls]),[3,1,true,0]);
+ console.log('PASS Q90 unavailable time retains prior window, and uncertain synthetic response needs explicit readback with focused recovery',viewport.width);
+ await page.evaluate(()=>qa.panel.dispose());
  await page.close(); console.log('PASS commercial buyer mock browser',viewport.width);
 }}finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exit(1)});

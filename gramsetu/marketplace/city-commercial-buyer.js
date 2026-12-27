@@ -484,22 +484,31 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
    const picked=node('div',null);let choosing=false;
    const choose=button('दूसरा समय देखें',()=>guarded(async x=>{
     if(await session(x)!==id||!valid(x)||offline())return;
+    const focusReview=document.activeElement===choose;
     choosing=true;card.querySelector('[data-city-slot-payment]')?.remove();choose.disabled=true;
     const q=a.quote;
-    picked.replaceChildren(node('p',`नया समय: ${time(q.opens_at)} से ${time(q.closes_at)}`),node('p','वही केंद्र: '+q.pickup_site_name),node('p',`सामान ${money(q.subtotal_minor)} + कर ${money(q.tax_minor)} + केंद्र ${money(q.pickup_fee_minor)} = ${money(q.total_minor)}`),node('p','पहले का माल, दाम और समय तब तक सुरक्षित हैं जब तक सर्वर नया समय स्वीकार नहीं करता।'),node('h4','मंज़ूर शर्तें'),node('p',a.terms));
+    const newWindow=node('h5',`नया समय: ${time(q.opens_at)} से ${time(q.closes_at)}`,{tabindex:'-1'});
+    picked.replaceChildren(newWindow,node('p','वही केंद्र: '+q.pickup_site_name),node('p',`सामान ${money(q.subtotal_minor)} + कर ${money(q.tax_minor)} + केंद्र ${money(q.pickup_fee_minor)} = ${money(q.total_minor)}`),node('p','पहले का माल, दाम और समय तब तक सुरक्षित हैं जब तक सर्वर नया समय स्वीकार नहीं करता।'),node('h4','मंज़ूर शर्तें'),node('p',a.terms));
     const check=node('input',null,{type:'checkbox'}),label=node('label','मैंने नया समय, वही केंद्र, कुल दाम और शर्तें पढ़कर पुष्टि की।');label.prepend(check);
     const change=button('नए समय की पुष्टि करें',()=>guarded(async y=>{
      if(!choosing||!check.checked){notice('पहले नए समय की पुष्टि करें।');return;}
      if(await session(y)!==id||!valid(y)||offline())return;
-     check.disabled=true;change.disabled=true;
+     check.disabled=true;change.setAttribute('aria-disabled','true');
      try{
       const result=await cfg.applySlotReplacement({orderId:o.order_id,packetId:a.packetId,requestId:a.requestId,quote:q,confirmed:true});
       if(!valid(y)||await session(y)!==id||offline())return;
       if(result?.status!=='PROFILE_REVIEW_REQUIRED'||result.orderId!==o.order_id||result.slotId!==q.pickup_slot_id||result.paymentAllowed!==false)throw Error('SLOT_REPLACE_UNCERTAIN');
       await renderOrders(y);if(valid(y))notice('नया समय दर्ज है। अलग सुरक्षित मंज़ूरी तक भुगतान न करें।');
-     }catch{if(valid(y)){notice('समय बदलने की स्थिति अभी स्पष्ट नहीं है। नया अनुरोध या भुगतान न करें; सर्वर की स्थिति फिर जाँचें।');picked.replaceChildren(button('समय की स्थिति फिर जाँचें',refresh));}}
+     }catch{if(valid(y)){
+      const focusRetry=picked.contains(document.activeElement);
+      const retry=button('समय की स्थिति फिर जाँचें',refresh);
+      notice('समय बदलने की स्थिति अभी स्पष्ट नहीं है। नया अनुरोध या भुगतान न करें; सर्वर की स्थिति फिर जाँचें।');
+      picked.replaceChildren(retry);
+      if(focusRetry)retry.focus();
+     }}
     }));
     picked.append(label,change,button('पुराना समय जाँचें',refresh));
+    if(focusReview)newWindow.focus();
    }));
    box.append(choose,picked);
   }else if(a?.orderId===o.order_id&&['UNAVAILABLE','NOT_APPLICABLE'].includes(a.status)&&a.paymentAllowed===true){
