@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 1eb5101b
+## City local evidence through 31175928
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -82,6 +82,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E01/E04 · incorrect legacy energy descriptions | `6f224a4ac317b2d74729d1628895dd6c30f94c3c` | Reviewed 57 pending records with inherited biogas text. Corrected only Hindi descriptions on 43 confirmed non-energy references. All 43 exact pages passed at both widths with pending and no-image states. [Catalogue proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110713127) |
 | E01/E04 · buyer catalogue category review | `70f41c70e2831cb2872026e6460fb0772c457a94` | 44 explicit review flags keep unconfirmed biogas classification out of customer discovery. Exact-ID and genuine energy controls passed at both widths. Source-only reference cart shows pending category. [Catalogue proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110784060) |
 | E01/E04 · standard browser category regression | `1eb5101b070292e4191a5328e37b7a0eb2caa058` | Regular marketplace CI spec caught the original incorrect filter with old app bytes. Both configured Chromium projects passed the new case locally against exact current source. [Browser case proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110828342) |
+| E11 · original Ops orders and logistics | `3117592801de0cbe0bef6f946e4000ead1a19884` | Scoped refresh retained keyboard focus and held one read through delay and failure. Explicit retry restored assigned records. Rich V20 integrated cases passed at both widths. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110868393) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
