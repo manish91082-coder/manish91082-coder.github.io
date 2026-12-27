@@ -32,6 +32,24 @@ Candidate **576c2e66084f9beeff7a79f32e85168787af1a9e** स्थानीय स
 
 Hosted runner शुरू करने से पहले approved generated hostname, deployment ID, full SHA, reviewed asset/package digests, managed-isolated account bindings और private TEST merchant review मिलाएँ। पहले existing receipt read-only खोलें। Fresh order केवल पहले से मंज़ूर exact fixture पर चलाएँ। हर PASS को उसी source/deployment और evidence layer से जोड़ें। Field device notes अलग card में हैं। [Same-build acceptance](SAME-BUILD-ACCEPTANCE.md) · [Field test card](CITY-FIELD-TEST-CARD.md)
 
+## E11 dashboard route rehearsal
+
+[47 मूल dashboard विकल्प](DASHBOARD-47.csv) और rich shell के `sourceOptions` में
+सभी नाम और routes मिलते हैं। [Route crosswalk](V7-DASHBOARD-47-CURRENT-CROSSWALK.md)
+हर विकल्प की वर्तमान शर्त बताता है। स्थानीय Chromium में Producer की सिर्फ़
+आपूर्ति सहमति, Seller और Franchise के अलग खुदरा और थोक विवरण, Delivery की
+लंबित route मंज़ूरी, Counter का खुदरा आवंटन और Finance के सीमित हिसाब की जाँच
+अलग भूमिकाओं से चली। Franchise का अगला पेज असफल होने पर दोबारा जाँच उसी पेज
+पर गई। इस प्रमाण को local role-route QA में दर्ज करें।
+
+Hosted rehearsal में हर मंज़ूर route के लिए exact Preview SHA, actor का
+सत्यापित scope, dashboard से link, सीधे URL से प्रवेश, अपेक्षित रिकॉर्ड या
+स्थिति और refresh का परिणाम दर्ज करें। अलग synthetic खाते से उसी URL का
+परिणाम भी दर्ज करें। जिसका scope अभी मंज़ूर नहीं है, उसकी स्थिति कारण के
+साथ लिखें। `Support/private-photo` review की स्थिति
+`BLOCKED_PENDING_OPENAI_REVIEW` है। सभी 47 मूल विकल्पों के hosted परिणाम
+अभी `UNVERIFIED` हैं।
+
 ## Commercial PROTECTED_TEST packet की read-only पहचान
 
 स्थानीय helper [check_gramsetu_protected_preview.mjs](../../scripts/check_gramsetu_protected_preview.mjs) को मंज़ूर candidate record, independently observed Vercel deployment metadata, reviewed manifest bytes और authorized runner का read-only asset reader दें। Provider से READY state, Preview environment, generated deployment origin, Git SHA और deployment ID independently मिलाएँ। Manifest digest मंज़ूर review record से आए। Unsupported provider fields पर guess करने के बजाय evidence लंबित रखें।

@@ -5,10 +5,15 @@ const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','
 const kinds={seller:'SELLER_PAYABLE',franchise:'FRANCHISE_SELLER_PAYABLE',counter:'COUNTER_PAYABLE',producer:'PRODUCER_NO_DIRECT_ALLOCATION',finance:'FINANCE_ASSIGNED_ORDER'},actors={seller:S,franchise:F,counter:C,producer:A,finance:FIN};
 const ops=['read_my_city_commercial_actor_activations','read_my_city_commercial_enrollments','list_my_city_commercial_catalogue_work','read_my_city_commercial_catalogue_permissions','list_my_city_commercial_stock_dashboard','read_my_city_commercial_delivery_status'];
 async function run(browser,width){
- const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});let actor=A,gate=false,badDigest=false,revoked=false,staleAfter=false,activationReads=0,badRow=false,statementDenied=false;const calls=[];
+ const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});let actor=A,gate=false,badDigest=false,revoked=false,staleAfter=false,activationReads=0,badRow=false,statementDenied=false;const calls=[];let heldStatementPage=null;
  await ctx.route('**/*',async r=>{const q=r.request(),u=new URL(q.url());if(u.origin!==origin)return r.abort();const json=(v,status=200)=>r.fulfill({status,contentType:'application/json',body:JSON.stringify(v)});if(u.pathname.startsWith('/api/')){const h=await q.allHeaders();assert.equal(h.authorization,undefined);if(u.pathname==='/api/gramsetu/auth/session')return json({userId:actor,expiresAtMs:Date.now()+60000});if(h['x-gramsetu-expected-actor']!==actor)return json({code:'AUTH_REQUIRED'},401);assert.equal(q.method(),'POST');const args=q.postDataJSON();calls.push([u.pathname,actor,args]);
  const sm=/^\/api\/gramsetu\/beneficiary-statements\/(seller|franchise|counter|producer|finance)\/list$/.exec(u.pathname);
- if(sm){const role=sm[1];assert.deepEqual(Object.keys(args),['offset']);if(actors[role]!==actor||statementDenied)return json({error:'statement_unavailable'},403);const row={label:'GS-ST-ABCDEF012345',kind:kinds[role],state:role==='producer'?'NO_DIRECT_PRODUCER_ALLOCATION':'REVIEWED_STATEMENT_MATCH',amountMinor:role==='producer'?null:12000,currency:'INR',reviewCurrent:role!=='producer',paidBySystem:false};if(role==='finance')Object.assign(row,{capturedMinor:13000,refundedMinor:0,providerFeeMinor:1000,providerFeeTaxMinor:0,sellerPayableMinor:10000,counterPayableMinor:500,commissionPayableMinor:500,merchantServicePayableMinor:500,taxLiabilityMinor:500});if(badRow)row.providerId='secret-provider';return json({testOnly:true,scope:'PICKUP_AND_EXACT_WHOLESALE',rows:args.offset===0?[row]:[],nextOffset:args.offset===0?20:null,wholesale:args.offset===0&&['seller','franchise'].includes(role)?[{label:'GS-WH-ABCDEF012345',kind:role==='seller'?'SUPPLIER_PAID_EVIDENCE':'FRANCHISE_PURCHASE_EVIDENCE',state:'RECORDED_PAID_TITLE',amountMinor:33000,currency:'INR',paidBySystem:false}]:[],wholesaleTruncated:false,payoutsEnabled:false});}
+ if(sm){const role=sm[1];assert.deepEqual(Object.keys(args),['offset']);if(actors[role]!==actor||statementDenied)return json({error:'statement_unavailable'},403);
+  if(role==='franchise'&&args.offset===20&&heldStatementPage){
+   const held=heldStatementPage;heldStatementPage=null;
+   held.started();await held.release;
+   return json({error:'temporarily_unavailable'},503);
+  }const row={label:'GS-ST-ABCDEF012345',kind:kinds[role],state:role==='producer'?'NO_DIRECT_PRODUCER_ALLOCATION':'REVIEWED_STATEMENT_MATCH',amountMinor:role==='producer'?null:12000,currency:'INR',reviewCurrent:role!=='producer',paidBySystem:false};if(role==='finance')Object.assign(row,{capturedMinor:13000,refundedMinor:0,providerFeeMinor:1000,providerFeeTaxMinor:0,sellerPayableMinor:10000,counterPayableMinor:500,commissionPayableMinor:500,merchantServicePayableMinor:500,taxLiabilityMinor:500});if(badRow)row.providerId='secret-provider';return json({testOnly:true,scope:'PICKUP_AND_EXACT_WHOLESALE',rows:args.offset===0?[row]:[],nextOffset:args.offset===0?20:null,wholesale:args.offset===0&&['seller','franchise'].includes(role)?[{label:'GS-WH-ABCDEF012345',kind:role==='seller'?'SUPPLIER_PAID_EVIDENCE':'FRANCHISE_PURCHASE_EVIDENCE',state:'RECORDED_PAID_TITLE',amountMinor:33000,currency:'INR',paidBySystem:false}]:[],wholesaleTruncated:false,payoutsEnabled:false});}
  const m=u.pathname.split('/').at(-1),role=actor===A?'PRODUCER':actor===S?'SELLER':actor===F?'FRANCHISE':actor===D?'DELIVERY':'OTHER';
  if(m===ops[0]){activationReads++;return json({value:role==='OTHER'?[]:[{role,activation_id:uid(9),capability_current:!revoked&&!(staleAfter&&activationReads>1)}]});}
  if(m===ops[1])return json({value:role==='OTHER'?[]:[{role,policy_current:true,review_attested:true,private_evidence_current:true,intake_status:'APPROVED',membership_status:'ACTIVE',private_secret:'never display'}]});
@@ -24,11 +29,35 @@ async function run(browser,width){
  const p=await ctx.newPage(),panel=p.locator('[data-rich-city-panel]'),errors=[];p.on('pageerror',e=>errors.push(e.message));
  async function route(hash){await p.goto(base+'#'+hash);}async function switchActor(a,hash){actor=a;await p.evaluate(()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed')));assert.equal(await panel.getByText('GS-ST-ABCDEF012345').count(),0);await route(hash);await p.reload();}
  await route('/workspace/producer/overview');await p.getByRole('heading',{name:'यह सुविधा अभी उपलब्ध नहीं है'}).waitFor();assert.equal(calls.length,0);gate=true;await p.reload();await p.getByText('QA supply only').waitFor();assert(!(await panel.innerText()).includes(draft));assert(!(await panel.innerText()).includes('never display'));
- await route('/workspace/producer/orders');await p.getByText('ये आपूर्ति सहमति रिकॉर्ड हैं, खरीदार के ऑर्डर अथवा बिक्री नहीं।').waitFor();revoked=true;await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();await p.getByText('इस भूमिका की वर्तमान मंज़ूरी प्रमाणित नहीं।').waitFor();assert.equal(await panel.getByText('QA supply only').count(),0);revoked=false;
+ await route('/workspace/producer/orders');await p.getByRole('heading',{name:'उत्पादक ऑर्डर · आपूर्ति सहमति',exact:true}).waitFor();await p.getByText('अपने उत्पादों की आपूर्ति सहमति और कैटलॉग की स्थिति देखें। खरीदार ऑर्डर की सूची अभी उपलब्ध नहीं है।',{exact:true}).waitFor();await p.getByText('QA supply only').waitFor();assert.equal(await panel.locator('form,input').count(),0);revoked=true;await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();await p.getByText('इस भूमिका की वर्तमान मंज़ूरी प्रमाणित नहीं।').waitFor();assert.equal(await panel.getByText('QA supply only').count(),0);revoked=false;
  activationReads=0;staleAfter=true;await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();await p.getByText('इस भूमिका की वर्तमान मंज़ूरी प्रमाणित नहीं।').waitFor();assert.equal(await panel.getByText('QA supply only').count(),0);staleAfter=false;
  await route('/workspace/producer/verification');await p.getByRole('heading',{name:'आवेदन और स्वतंत्र पुष्टि'}).waitFor();await route('/workspace/producer/settlements');await p.getByText('इस ऑर्डर में उत्पादक को सीधा आवंटन नहीं').waitFor();assert.equal(await panel.getByText('राशि उपलब्ध नहीं / लागू नहीं').count(),1);assert.equal(await panel.locator('form,input').count(),0);
  await switchActor(S,'/workspace/seller/overview');await p.getByText('QA lot').waitFor();assert(!calls.some(x=>x[1]===S&&x[0].endsWith('list_my_city_commercial_operations_work')));await route('/workspace/seller/billing');await p.getByText('GS-ST-ABCDEF012345').waitFor();await p.getByText('GS-WH-ABCDEF012345').waitFor();await p.getByText('नीचे का थोक प्रमाण खुदरा देय से अलग है। इसे जोड़कर नया देय या भुगतान न मानें।').waitFor();badRow=true;await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();await p.getByText('अधिकृत वित्त विवरण की वर्तमान पुष्टि नहीं मिली। इसे शून्य देय न मानें।').waitFor();assert.equal(await panel.getByText('GS-ST-ABCDEF012345').count(),0);badRow=false;
- await switchActor(F,'/workspace/franchise/overview');await p.getByText('QA lot').waitFor();await p.getByRole('heading',{name:'आज के आवंटित ऑर्डर कार्य'}).waitFor();await route('/workspace/franchise/billing');await p.getByText('GS-WH-ABCDEF012345').waitFor();await p.getByRole('button',{name:'और रिकॉर्ड देखें'}).click();await p.getByText('इस सीमित जाँचे विवरण में कोई रिकॉर्ड नहीं।').waitFor();assert.equal(await panel.getByText('GS-WH-ABCDEF012345').count(),0);
+ await switchActor(F,'/workspace/franchise/overview');await p.getByText('QA lot').waitFor();await p.getByRole('heading',{name:'आज के आवंटित ऑर्डर कार्य'}).waitFor();
+ await route('/workspace/franchise/billing');await p.getByText('GS-WH-ABCDEF012345').waitFor();
+ const more=panel.getByRole('button',{name:'और रिकॉर्ड देखें'}),refreshFinance=panel.getByRole('button',{name:'स्थिति फिर जाँचें'});
+ const franchiseOffsets=()=>calls.filter(([path,who])=>path.endsWith('/beneficiary-statements/franchise/list')&&who===F).map(([, ,args])=>args.offset);
+ let startFinanceRead,resolveFinanceRead;
+ const startedFinanceRead=new Promise(resolve=>{startFinanceRead=resolve;});
+ heldStatementPage={started:startFinanceRead,release:new Promise(resolve=>{resolveFinanceRead=resolve;})};
+ try{
+  await more.press('Enter');await startedFinanceRead;
+  assert.equal(await more.getAttribute('aria-disabled'),'true');
+  assert(await more.evaluate(el=>el===document.activeElement));
+  await more.press('Enter');
+  assert.deepEqual(franchiseOffsets(),[0,20]);
+ }finally{resolveFinanceRead();}
+ await panel.getByText('अधिकृत वित्त विवरण की वर्तमान पुष्टि नहीं मिली। इसे शून्य देय न मानें।').waitFor();
+ assert(await refreshFinance.evaluate(el=>el===document.activeElement));
+ assert.equal(await panel.getByText('GS-WH-ABCDEF012345').count(),0);
+ await refreshFinance.press('Enter');
+ await p.getByText('इस सीमित जाँचे विवरण में कोई रिकॉर्ड नहीं।').waitFor();
+ assert.equal(await panel.getByText('GS-WH-ABCDEF012345').count(),0);
+ assert.deepEqual(franchiseOffsets(),[0,20,20]);
+ await panel.getByRole('button',{name:'पिछला पेज'}).press('Enter');
+ await p.getByText('GS-WH-ABCDEF012345').waitFor();
+ assert.deepEqual(franchiseOffsets(),[0,20,20,0]);
+ console.log('PASS franchise billing route retries the same failed page with keyboard focus',width);
  await switchActor(D,'/workspace/partner/overview');await p.getByText('456001',{exact:true}).waitFor();await route('/workspace/partner/coverage');await p.getByText('मार्ग मंज़ूरी बाकी — होम डिलीवरी बंद').waitFor();
  await switchActor(C,'/workspace/partner/settlement');await p.getByText('GS-ST-ABCDEF012345').waitFor();await p.getByText('केवल अधिकृत स्थानीय केंद्र का खुदरा आवंटन; यह डिलीवरी की कमाई नहीं है।').waitFor();
  await switchActor(FIN,'/workspace/finance/settlements');await p.getByText('विक्रेता देय',{exact:true}).waitFor();statementDenied=true;await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();await p.getByText('अधिकृत वित्त विवरण की वर्तमान पुष्टि नहीं मिली। इसे शून्य देय न मानें।').waitFor();assert.equal(await panel.getByText('GS-ST-ABCDEF012345').count(),0);statementDenied=false;
