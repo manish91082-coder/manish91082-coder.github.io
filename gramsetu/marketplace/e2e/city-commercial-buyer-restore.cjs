@@ -483,6 +483,15 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
 
  // A centre can close after rendering. Recheck the exact paid order before revealing proof.
  const reveal=order.getByRole('button',{name:'केंद्र पर देने का एकबारगी प्रमाण दिखाएँ'});
+ // The older projection has no pickup_site_active. A fresh negative
+ // eligibility decision must prevent reveal, even if the card is stale.
+ await page.evaluate(()=>{qa.rows[0].proof_reissue_possible=false;});
+ const previous=await reveal.elementHandle();
+ await reveal.press('Enter');
+ await previous.waitForElementState('hidden',{timeout:4000});
+ assert.equal(await order.locator('[data-commercial-proof]').count(),0);
+ await page.evaluate(()=>{qa.rows[0].proof_reissue_possible=true;});
+ await reread();
  const oldReveal=await reveal.elementHandle();
  await page.evaluate(()=>{qa.rows[0].pickup_site_active=true;});
  await reread();
@@ -501,6 +510,29 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await reveal.click();
  await order.locator('[data-commercial-proof]').waitFor();
  assert.equal(await order.locator('[data-commercial-proof]').textContent(),proof);
+ const conceal=order.getByRole('button',{name:'प्रमाण छिपाएँ',exact:true});
+ const beforeConceal=await listReads();
+ await conceal.press('Enter',{timeout:2500});
+ assert.equal(await order.locator('[data-commercial-proof]').count(),0);
+ assert(await reveal.evaluate(button=>button===document.activeElement));
+ assert.equal(await listReads(),beforeConceal);
+ await reveal.press('Enter');
+ await order.locator('[data-commercial-proof]').waitFor();
+ await page.evaluate(()=>window.dispatchEvent(new Event('pagehide')));
+ assert.equal(await order.locator('[data-commercial-proof]').count(),0);
+ await page.evaluate(()=>{qa.holdOrders=true;qa.releaseOrders=null;});
+ await reveal.press('Enter');
+ await page.waitForFunction(()=>typeof qa.releaseOrders==='function');
+ await page.evaluate(()=>{
+  window.dispatchEvent(new Event('pagehide'));
+  qa.holdOrders=false;qa.releaseOrders();
+ });
+ await page.waitForFunction(()=>!document.querySelector('[aria-disabled=true]'));
+ assert.equal(await order.locator('[data-commercial-proof]').count(),0);
+ assert.equal(await listReads(),beforeConceal+2);
+ await reveal.press('Enter');
+ await order.locator('[data-commercial-proof]').waitFor();
+ console.log('PASS keyboard proof concealment, pagehide during read, fresh explicit reveal',viewport.width);
  await page.evaluate(()=>{qa.rows[0].pickup_site_active=false;qa.rows[0].proof_reissue_possible=false;});
  await reread();
  await order.getByText(/अभी केंद्र न जाएँ/).waitFor();

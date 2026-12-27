@@ -83,10 +83,10 @@ function sameQuote(a,b){
 function receiptValid(r,d){
  if(!r||!ID.test(r.batch_id||"")||r.batch_request_id!==d.id||r.order_count!==d.items.length||r.currency!=="INR"||r.mode!==config?.mode||r.payment_model!=="SEPARATE_CANONICAL_ORDER_PAYMENTS"||r.total_minor!==d.total||r.total_pickup_fee_minor!==d.fee||!Array.isArray(r.orders)||r.orders.length!==d.items.length)return false;
  if(new Set(r.orders.map(x=>x?.order_id)).size!==d.items.length)return false;
- return d.items.every(i=>{const x=r.orders.find(x=>x?.entry_request_id===i.request);return x&&ID.test(x.order_id||"")&&x.offer_scope_id===i.quote.offer_scope_id&&x.seller_id===i.quote.seller_id&&x.pickup_slot_id===i.quote.pickup_slot_id&&x.total_minor===i.quote.total_minor&&x.pickup_fee_minor===i.quote.pickup_fee_minor&&x.separate_payment_obligation===true;});
+ return d.items.every(i=>{const x=r.orders.find(x=>x?.entry_request_id===i.request);return x&&typeof x.order_id==="string"&&ID.test(x.order_id)&&x.offer_scope_id===i.quote.offer_scope_id&&x.seller_id===i.quote.seller_id&&x.pickup_slot_id===i.quote.pickup_slot_id&&x.total_minor===i.quote.total_minor&&x.pickup_fee_minor===i.quote.pickup_fee_minor&&x.separate_payment_obligation===true;});
 }
 function indexUniqueBuyerOrders(rows){
- if(!Array.isArray(rows)||rows.length>50||rows.some(row=>!ID.test(row?.order_id||"")))return null;
+ if(!Array.isArray(rows)||rows.length>50||rows.some(row=>typeof row?.order_id!=="string"||!ID.test(row.order_id)))return null;
  const byOrder=new Map(rows.map(row=>[row.order_id,row]));
  return byOrder.size===rows.length?byOrder:null;
 }
@@ -112,17 +112,30 @@ function currentBatchAmounts(receipt,rows){
 }
 function finish(r,d){
  if(!receiptValid(r,d))throw Error("BATCH_RECEIPT_INVALID");
- for(const i of d.items){const x=r.orders.find(x=>x.entry_request_id===i.request);proofs.set(x.order_id,i.proof.raw);}
+ // Keep only the confirmed handover fields with each in-memory proof. A later
+ // bag can replace lastReceipt while this buyer still has a pickup pending.
+ for(const i of d.items){
+  const x=r.orders.find(x=>x.entry_request_id===i.request);
+  const {quantity,sale_model,pickup_site_name,opens_at,closes_at}=i.quote;
+  proofs.set(x.order_id,Object.freeze({raw:i.proof.raw,seller:x.seller_id,total:x.total_minor,
+   quantity,sale_model,pickup_site_name,opens_at,closes_at}));
+ }
  lastReceipt={...r,orders:r.orders.map(x=>({...x}))};entries.clear();pending=null;notify();
 }
 export async function readCityCommercialBagPickupProof(orderId){
- if(offline())return null;const c=config,id=await account(),generation=epoch;if(!id||!ID.test(orderId||"")||!proofs.has(orderId))return null;
+ if(offline()||typeof orderId!=="string"||!ID.test(orderId))return null;
  try{
+  const c=config,id=await account(),generation=epoch,proof=proofs.get(orderId);
+  if(!id||!proof||c!==config||offline())return null;
   const rows=await rpc("list_my_city_commercial_orders",{p_limit:50});
-  if(await account()!==id||config!==c||epoch!==generation)return null;
+  if(await account()!==id||config!==c||epoch!==generation||offline()||proofs.get(orderId)!==proof)return null;
   const order=indexUniqueBuyerOrders(rows)?.get(orderId);
-  return order?.mode===c.mode&&order.order_status==="PACKED"&&order.payment_status==="CAPTURED"&&order.pickup_site_active!==false
-   ?proofs.get(orderId)||null:null;
+  if(!order||order.mode!==c.mode||order.order_status!=="PACKED"||order.payment_status!=="CAPTURED"||
+   order.pickup_site_active!==true||order.seller_of_record_id!==proof.seller||
+   order.currency!=="INR"||order.amount_minor!==proof.total||order.quantity!==proof.quantity||
+   order.sale_model!==proof.sale_model||order.pickup_site_name!==proof.pickup_site_name||
+   !samePickupWindow(order,proof))return null;
+  return proof.raw;
  }catch{return null;}
 }
 function el(tag,text,attrs={}){const n=document.createElement(tag);if(text!==null)n.textContent=String(text);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;}

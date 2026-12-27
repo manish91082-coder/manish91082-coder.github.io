@@ -47,7 +47,15 @@ async function boot(page,options={}){
     }
     if(name==="list_my_city_commercial_orders"){
      if(state.user!==U||!state.options.packed||!state.receipt)return [];
-     const rows=state.receipt.orders.map(x=>({order_id:x.order_id,mode:"test",order_status:"PACKED",payment_status:"CAPTURED",pickup_site_active:!state.closedPickup}));
+     const rows=state.receipt.orders.map(x=>{
+      const entry=state.calls.find(c=>c.name==="submit_my_city_commercial_pickup_batch").args.p_entries.find(e=>e.request_id===x.entry_request_id);
+      const {quantity,sale_model,pickup_site_name,opens_at,closes_at}=entry.reviewed_quote;
+      return {order_id:x.order_id,mode:"test",order_status:"PACKED",payment_status:"CAPTURED",pickup_site_active:!state.closedPickup,
+       seller_of_record_id:x.seller_id,amount_minor:x.total_minor,currency:"INR",quantity,sale_model,pickup_site_name,opens_at,closes_at};
+     });
+     if(state.proofPatch)Object.assign(rows[0],state.proofPatch);
+     if(state.omitActive)delete rows[0].pickup_site_active;
+     if(state.holdProof)await new Promise(resolve=>{state.releaseProof=resolve;});
      if(state.duplicatePickup)rows.push({...rows[0],order_status:"CANCELLED"});
      return rows;
     }
@@ -159,7 +167,7 @@ test("separate exact quote/terms, explicit confirmation, no charge, receipt and 
  expect(payload.p_entries.every(x=>/^[a-f0-9]{64}$/.test(x.proof_sha256)&&!("raw" in x))).toBe(true);
  expect(await page.evaluate(()=>qa.calls.every(x=>!x.name.includes("payment")))).toBe(true);
  const denied=await page.evaluate(()=>qa.mod.readCityCommercialBagPickupProof(qa.receipt.orders[0].order_id));expect(denied).toBeNull();
- for(const state of ["duplicatePickup","closedPickup"]){
+ for(const state of ["duplicatePickup","closedPickup","omitActive"]){
   const withheld=await page.evaluate(async state=>{
    qa.options.packed=true;qa[state]=true;
    try{return (await qa.mod.readCityCommercialBagPickupProof(qa.receipt.orders[0].order_id))===null;}
@@ -167,8 +175,27 @@ test("separate exact quote/terms, explicit confirmation, no charge, receipt and 
   },state);
   expect(withheld,state).toBe(true);
  }
+ for(const patch of [{pickup_site_active:null},{pickup_site_active:"false"},{seller_of_record_id:OTHER},
+  {currency:"USD"},{amount_minor:1},{quantity:99},{sale_model:"INVALID"},{pickup_site_name:"another centre"},
+  {opens_at:"2026-12-24T12:00:00.000001Z"},{closes_at:"invalid"},{order_status:"DELIVERED"},{payment_status:"REFUNDED"}]){
+  expect(await page.evaluate(async patch=>{
+   qa.proofPatch=patch;
+   try{return (await qa.mod.readCityCommercialBagPickupProof(qa.receipt.orders[0].order_id))===null;}
+   finally{qa.proofPatch=null;}
+  },patch),Object.keys(patch)[0]).toBe(true);
+ }
  const verified=await page.evaluate(async()=>{qa.options.packed=true;const raw=await qa.mod.readCityCommercialBagPickupProof(qa.receipt.orders[0].order_id);return raw?Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw))),x=>x.toString(16).padStart(2,"0")).join(""):null;});
- expect(payload.p_entries.some(x=>x.proof_sha256===verified)).toBe(true);
+ expect(verified).toBe(payload.p_entries[0].proof_sha256);
+ await page.evaluate(()=>{
+  qa.holdProof=true;
+  qa.pendingProof=qa.mod.readCityCommercialBagPickupProof(qa.receipt.orders[0].order_id).then(value=>value===null);
+ });
+ await page.waitForFunction(()=>Boolean(qa.releaseProof));
+ expect(await page.evaluate(async other=>{
+  qa.user=other;qa.releaseProof();
+  return await qa.pendingProof;
+ },OTHER)).toBe(true);
+ expect(await page.evaluate(()=>qa.calls.filter(x=>x.name.startsWith("submit_")).length)).toBe(1);
 });
 test("a recalled pack invalidates confirmation and the other pack can still be ordered",async({page})=>{
  const p=await boot(page,{food:true,reviewedFood:true,boundFood:true});
