@@ -417,6 +417,53 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   })),status,offerDetails);
   card.append(box);
  }
+ // This review component has no transport fallback or write capability.
+ function mountTestBatchReceipt(card,order,actor){
+  const panel=node('section',null,{'data-test-batch-receipt':'true'});
+  const details=node('div',null,{'aria-live':'polite'});
+  let reading=false;
+  const action=button('मूल खरीदारी विवरण देखें',async()=>{
+   if(reading||busy||networkLocked||offline()||!panel.isConnected)return;
+   const e=epoch;
+   const current=()=>valid(e)&&panel.isConnected&&!networkLocked&&!offline()&&actor===user;
+   reading=true;
+   action.setAttribute('aria-disabled','true');
+   details.textContent='मूल खरीदारी का विवरण जाँच रहे हैं…';
+   try{
+    if(await session(e)!==actor||!current())return;
+    const receipt=await cfg.readTestBatchReceipt(order.order_id);
+    if(!current()||await session(e)!==actor||!current())return;
+    if(receipt===null){details.textContent='इस ऑर्डर का संयुक्त खरीदारी विवरण नहीं मिला।';return;}
+    if(!validTestBatchReceipt(receipt,order))throw Error('BATCH_RECEIPT_INVALID');
+    details.replaceChildren(
+     node('p',receipt.order_count+' अलग ऑर्डर · दर्ज करते समय कुल '+money(receipt.total_minor)),
+     node('p','मूल केंद्र शुल्क '+money(receipt.total_pickup_fee_minor)+' इस राशि में शामिल है।'),
+     node('p','यह मूल खरीदारी का विवरण है। मौजूदा भुगतान स्थिति हर ऑर्डर पर अलग देखें।')
+    );
+   }catch{if(current())details.textContent='मूल खरीदारी का विवरण सत्यापित नहीं हुआ। फिर जाँचें।';}
+   finally{reading=false;action.removeAttribute('aria-disabled');}
+  });
+  panel.append(action,details);
+  card.append(panel);
+ }
+ function validTestBatchReceipt(receipt,order){
+  if(!exactKeys(receipt,['batch_id','order_count','total_minor','total_pickup_fee_minor','currency','mode','payment_model','orders'])||
+   !uuid.test(receipt.batch_id||'')||receipt.mode!=='test'||receipt.currency!=='INR'||
+   receipt.payment_model!=='SEPARATE_CANONICAL_ORDER_PAYMENTS'||!Array.isArray(receipt.orders)||
+   receipt.orders.length<1||receipt.orders.length>12||receipt.orders.length!==receipt.order_count)return false;
+  const seen=new Set();
+  let total=0,fee=0,requested=false;
+  for(const item of receipt.orders){
+   if(!exactKeys(item,['order_id','total_minor','pickup_fee_minor','separate_payment_obligation'])||
+    !uuid.test(item.order_id||'')||seen.has(item.order_id)||!isAmount(item.total_minor)||item.total_minor<100||
+    !isAmount(item.pickup_fee_minor)||item.pickup_fee_minor>item.total_minor||item.separate_payment_obligation!==true)return false;
+   seen.add(item.order_id);
+   total+=item.total_minor;
+   fee+=item.pickup_fee_minor;
+   if(item.order_id===order.order_id&&item.total_minor===order.amount_minor)requested=true;
+  }
+  return requested&&receipt.total_minor===total&&receipt.total_pickup_fee_minor===fee;
+ }
  async function renderOrders(e){invalidateQuote=null;snapshotDraft=null;discardUnsubmitted();const id=await session(e);if(!valid(e))return;dropRecoveryAction();dropRatings();content.replaceChildren();if(!id){content.append(login());notice('निजी ऑर्डर बिना साइन इन नहीं दिखेंगे।');return;}
  if(counterAssistance){const assist=node('div',null);content.append(assist);renderCounterLookup(assist,id);}
  await renderPickupRecovery(e,id);if(!valid(e))return;const rows=await rpc('list_my_city_commercial_orders',{p_limit:20});if(!valid(e)||await session(e)!==id)return;if(!Array.isArray(rows)||rows.some(o=>!uuid.test(o.order_id)||!orderStates.has(o.order_status)||!isAmount(o.amount_minor)||o.currency!=='INR'))throw Error('ORDERS_INVALID');notice(rows.length?'आपके सर्वर से जुड़े ऑर्डर।':'अभी कोई ऑर्डर नहीं मिला।');content.append(button('स्थिति फिर जाँचें',refresh));
@@ -532,6 +579,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
    slotPaymentAllowed=true;savedWindow.textContent=showWindow(o);hold.textContent='नया समय उपलब्ध नहीं। पुराना समय सुरक्षित है।';
   }else hold.textContent='नए समय की सुरक्षित स्थिति उपलब्ध नहीं। भुगतान करने से पहले स्थिति फिर जाँचें।';
  }
+ if(cfg.mode==='test'&&typeof cfg.readTestBatchReceipt==='function')mountTestBatchReceipt(card,o,id);
  mountPayment(card,o,id,slotPaymentAllowed);
  if(!closed&&o.order_status==='PACKED'&&o.payment_status==='CAPTURED'){const raw=proofs.get(o.order_id);if(raw){const show=button('केंद्र पर देने का एकबारगी प्रमाण दिखाएँ',()=>guarded(async x=>{const current=await session(x);if(valid(x)&&current===id&&await pickupSiteStillActive(o,id,x)&&proofs.get(o.order_id)===raw&&!card.querySelector('[data-commercial-proof]'))card.append(node('output',raw,{'aria-label':'आपका एकबारगी पिकअप प्रमाण','data-commercial-proof':'true'}));}));card.append(show);}else {if(cfg.batchBagEnabled===true)card.append(button('थैले का एकबारगी प्रमाण दिखाएँ',()=>guarded(async x=>{const current=await session(x);if(!valid(x)||current!==id||!await pickupSiteStillActive(o,id,x))return;const code=await (await import("./city-commercial-bag.js")).readCityCommercialBagPickupProof(o.order_id);if(!valid(x)||await session(x)!==id)return;if(code&&!card.querySelector('[data-commercial-proof]'))card.append(node('output',code,{'aria-label':'आपका एकबारगी पिकअप प्रमाण','data-commercial-proof':'true'}));else if(!code)notice('इस सत्र में प्रमाण नहीं मिला। सुरक्षित नया प्रमाण माँगें।');})));if(o.proof_reissue_possible===true&&typeof cfg.authorizeProofReissue==='function'){
  const f=node('form',null),eLabel=node('label','अपने खाते का ईमेल'),email=node('input',null,{type:'email',required:'',autocomplete:'username',maxlength:'254'}),pLabel=node('label','पासवर्ड दोबारा भरें'),pw=node('input',null,{type:'password',required:'',autocomplete:'current-password',maxlength:'128'});eLabel.append(email);pLabel.append(pw);f.append(node('p','नया प्रमाण माँगने के लिए खाते की सुरक्षित पुष्टि आवश्यक है। पुराना प्रमाण अमान्य हो जाएगा।'),eLabel,pLabel,node('button','सुरक्षित नया प्रमाण माँगें',{type:'submit',class:'gs-action'}));card.append(f);
@@ -567,5 +615,5 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  window.addEventListener('gramsetu:staging-session-changed',onSessionChanged);
  function navigate(next,{initialPin=""}={}){if(!cityCommercialBuyerEnabled(next))return;dropRecoveryAction();dropQuoteAction();dropRatings();discardUnsubmitted();if(next!==path)clearTransferredPin();path=next;epoch++;busy=false;if(networkLocked){content.replaceChildren();showReconnect();return;}if(typeof initialPin==='string'&&validPin(initialPin)){lastPin=initialPin;transferredPin=true;}for(const n of section.querySelectorAll('[data-commercial-proof]'))n.remove();title.textContent=path.includes('/orders')?'मेरे वास्तविक ऑर्डर':collectionTitles[path]||'शहर के केंद्र से सामान लें';if(path.includes('/orders')||path.endsWith('/overview')||path==='/workspace/customer')guarded(renderOrders);else if(path.endsWith('/cart')&&bag)guarded(async e=>{const id=await session(e);if(valid(e)&&id&&bag)await showBag(e);else renderGuest();});else renderGuest();}
  navigate(path);if(offline())networkLost();
- return{navigate,hide(){dropRecoveryAction();dropQuoteAction();dropRatings();epoch++;busy=false;discardUnsubmitted();clearTransferredPin();for(const n of section.querySelectorAll('[data-commercial-proof]'))n.remove();},dispose(){disposed=true;epoch++;clear();window.removeEventListener('gramsetu:staging-session-changed',onSessionChanged);window.removeEventListener('offline',networkLost);window.removeEventListener('online',networkBack);section.remove();}};
+ return{navigate,hide(){dropRecoveryAction();dropQuoteAction();dropRatings();epoch++;busy=false;discardUnsubmitted();clearTransferredPin();for(const n of section.querySelectorAll('[data-commercial-proof],[data-test-batch-receipt]'))n.remove();},dispose(){disposed=true;epoch++;clear();window.removeEventListener('gramsetu:staging-session-changed',onSessionChanged);window.removeEventListener('offline',networkLost);window.removeEventListener('online',networkBack);section.remove();}};
 }

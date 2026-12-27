@@ -93,6 +93,68 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await declined.getByText('इस ऑर्डर के लिए कोई भुगतान देय नहीं है।').waitFor();
  assert.deepEqual(await page.evaluate(()=>qa.calls.map(call=>call.name)),['list_my_city_commercial_orders','list_my_city_commercial_orders']);
  console.log('PASS declined unpaid order remains visibly non-payable next to an eligible accepted order',viewport.width);
+ // The fresh buyer mount obtains a batch from its existing order list.
+ const receiptLabel='मूल खरीदारी विवरण देखें';
+ assert.equal(await page.getByRole('button',{name:receiptLabel}).count(),0);
+ await page.reload();
+ await page.evaluate(async ({U,O,L,Other})=>{
+  const app=await import('/buyer.js');
+  const fixture={batch_id:Other,order_count:2,total_minor:5500,total_pickup_fee_minor:500,currency:'INR',
+   mode:'test',payment_model:'SEPARATE_CANONICAL_ORDER_PAYMENTS',
+   orders:[
+    {order_id:O,total_minor:3000,pickup_fee_minor:500,separate_payment_obligation:true},
+    {order_id:L,total_minor:2500,pickup_fee_minor:0,separate_payment_obligation:true}
+   ]};
+  const qa=window.qa={actor:U,calls:[],response:fixture,hold:false};
+  const order={order_id:O,order_number:'fresh receipt',order_status:'SELLER_ACCEPTED',payment_status:'NOT_STARTED',
+   amount_minor:3000,currency:'INR',quantity:1,product_name:'कपड़ा',seller_name:'कारीगर',pickup_site_name:'केंद्र',mode:'test'};
+  app.configureCityCommercialBuyer({enabled:true,mode:'test',getSession:async()=>({user:{id:qa.actor}}),
+   callRpc:async name=>{if(name!=='list_my_city_commercial_orders')throw Error('unexpected write');return qa.actor===U?[order]:[];},
+   readTestBatchReceipt:async orderId=>{
+    qa.calls.push(orderId);
+    if(qa.hold)await new Promise(resolve=>{qa.release=resolve;});
+    if(qa.fail)throw Error('fixture unavailable');
+    return qa.response;
+   }});
+  qa.panel=app.mountCityCommercialBuyer('/workspace/customer/orders',document.querySelector('#target'));
+ },{U,O,L,Other});
+ const receiptAction=page.getByRole('button',{name:receiptLabel});
+ const totals=page.getByText(/दर्ज करते समय कुल.*55/);
+ await receiptAction.waitFor({timeout:3000});
+ assert.deepEqual(await page.evaluate(()=>qa.calls),[]);
+ await page.evaluate(()=>{qa.hold=true;});
+ await receiptAction.press('Enter');
+ await page.waitForFunction(()=>Boolean(qa.release));
+ assert.equal(await receiptAction.evaluate(el=>el===document.activeElement),true);
+ await receiptAction.press('Enter');
+ await page.evaluate(()=>{qa.hold=false;qa.release();});
+ await totals.waitFor();
+ assert.deepEqual(await page.evaluate(()=>qa.calls),[O]);
+ assert.equal(await page.getByText(/मूल केंद्र शुल्क.*5/).count(),1);
+ assert.equal(await page.getByRole('button',{name:'सुरक्षित भुगतान खोलें'}).count(),0);
+ await page.evaluate(()=>{qa.validResponse=qa.response;qa.response={...qa.response,total_minor:9999};});
+ await receiptAction.press('Enter');
+ const unavailable=page.getByText('मूल खरीदारी का विवरण सत्यापित नहीं हुआ। फिर जाँचें।');
+ await unavailable.waitFor();
+ assert.equal(await totals.count(),0);
+ await page.evaluate(()=>{qa.response={...qa.validResponse,orders:qa.validResponse.orders.map((x,i)=>i===0?{...x,order_id:qa.validResponse.batch_id}:x)};});
+ await receiptAction.press('Enter');
+ await unavailable.waitFor();
+ await page.evaluate(()=>{qa.response=qa.validResponse;});
+ await receiptAction.press('Enter');
+ await totals.waitFor();
+ await page.getByRole('button',{name:'स्थिति फिर जाँचें'}).press('Enter');
+ await receiptAction.waitFor();
+ assert.equal(await totals.count(),0);
+ await page.evaluate(()=>{qa.hold=true;qa.release=null;});
+ await receiptAction.press('Enter');
+ await page.waitForFunction(()=>Boolean(qa.release));
+ await page.evaluate(actor=>{qa.actor=actor;window.dispatchEvent(new Event('gramsetu:staging-session-changed'));qa.release();},Other);
+ await page.getByText('अभी कोई ऑर्डर नहीं मिला।').waitFor();
+ assert.equal(await totals.count(),0);
+ assert.equal(await receiptAction.count(),0);
+ assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
+ console.log('PASS opt-in buyer batch receipt refresh, amount checks, keyboard read deduplication and session switch',viewport.width);
  await page.evaluate(()=>qa.panel.dispose());assert.equal(await page.locator('[data-city-commercial-buyer]').count(),0);
  await page.close(); console.log('PASS commercial buyer mock browser',viewport.width);
 }}finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exit(1)});
