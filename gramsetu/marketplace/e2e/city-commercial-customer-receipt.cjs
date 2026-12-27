@@ -9,6 +9,48 @@ await page.evaluate(async f=>{const m=await import('/city-commercial-customer-re
  const card=page.locator('article').filter({hasText:f.order_number});await card.getByRole('button',{name:'पावती खोलें'}).click();await card.getByText('यह टैक्स इनवॉइस नहीं है।',{exact:false}).waitFor();
  assert(await card.locator('pre').textContent().then(s=>s.includes('QA-RECEIPT-')&&s.includes('मूल प्राप्त भुगतान')&&s.includes('ऑर्डर में दर्ज कर राशि')));
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+ const original=await card.locator('pre').textContent();
+ const refresh=page.getByRole('button',{name:'पावती सूची फिर देखें'});
+ let listReads=0,failList=true,failDetail=false;
+ let sawList,finishList;
+ const listStarted=new Promise(resolve=>{sawList=resolve;});
+ const listReleased=new Promise(resolve=>{finishList=resolve;});
+ await page.route('**/rpc/list_my_city_commercial_customer_receipt_orders',async route=>{
+  listReads++;
+  if(!failList)return route.continue();
+  failList=false;sawList();
+  await listReleased;
+  return route.fulfill({status:503,json:{error:'synthetic unavailable'}});
+ });
+ await page.route('**/rpc/read_my_city_commercial_customer_receipt',async route=>{
+  if(!failDetail)return route.continue();
+  failDetail=false;
+  return route.fulfill({status:503,json:{error:'synthetic unavailable'}});
+ });
+ const unavailable=page.getByText('पावती सत्यापित नहीं हुई।',{exact:false});
+ try{
+  await refresh.press('Enter');await listStarted;
+  assert.equal(await refresh.getAttribute('aria-disabled'),'true');
+  assert(await refresh.evaluate(button=>button===document.activeElement));
+  assert.equal(await page.locator('pre').count(),0);
+  await refresh.press('Enter');
+  assert.equal(listReads,1);
+ }finally{finishList();}
+ await unavailable.waitFor();
+ assert(await refresh.evaluate(button=>button===document.activeElement));
+ assert.equal(await page.getByText('अभी कोई सत्यापित प्राप्त भुगतान नहीं है।',{exact:true}).count(),0);
+ await refresh.press('Enter');
+ failDetail=true;
+ await card.getByRole('button',{name:'पावती खोलें'}).press('Enter');
+ await unavailable.waitFor();
+ assert(await refresh.evaluate(button=>button===document.activeElement));
+ assert.equal(await page.getByRole('button',{name:'पावती डाउनलोड करें (TXT)'}).count(),0);
+ await refresh.press('Enter');
+ await card.getByRole('button',{name:'पावती खोलें'}).press('Enter');
+ await card.locator('pre').waitFor();
+ assert.equal(await card.locator('pre').textContent(),original);
+ assert.equal(listReads,3);
+ console.log('PASS receipt refresh and detail failures, explicit retry, exact original amount and keyboard focus',width);
  const [download]=await Promise.all([page.waitForEvent('download'),card.getByRole('button',{name:'पावती डाउनलोड करें (TXT)'}).click()]);assert(download.suggestedFilename().startsWith('QA-RECEIPT-')&&download.suggestedFilename().endsWith('.txt'));
  await page.evaluate(actor=>window.currentActor=actor,f.other);await card.getByRole('button',{name:'पावती डाउनलोड करें (TXT)'}).click();await page.getByText('पावती सत्यापित नहीं हुई।',{exact:false}).waitFor();assert.equal(await page.locator('pre').count(),0);
  await page.getByRole('button',{name:'पावती सूची फिर देखें'}).click();await page.getByText('अभी कोई सत्यापित प्राप्त भुगतान नहीं है।').waitFor();assert.equal(await page.locator('article').count(),0);await ctx.close();}
