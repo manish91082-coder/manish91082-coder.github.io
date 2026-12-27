@@ -20918,7 +20918,7 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "जैविक पौध वृद्धि प्रोत्साहक",
-      "description_hi": "“जैविक पौध वृद्धि प्रोत्साहक” यह गोमूत्र-आधारित उत्पाद है। वास्तविक संरचना, प्रसंस्करण, शुद्ध मात्रा, भंडारण, उपयोग-विधि और आवश्यक सावधानियाँ निर्माता के दस्तावेज़ से पुष्टि होने पर ही जोड़ी जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
+      "description_hi": "पौधों की वृद्धि से जुड़ा कैटलॉग संदर्भ। उत्पाद की सामग्री, निर्माता और लेबल की पुष्टि बाकी है। पौधों की वृद्धि पर असर का प्रमाण उपलब्ध नहीं है।",
       "description_status": "RESEARCH_PENDING"
     },
     {
@@ -20947,7 +20947,7 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "तरल जैव उर्वरक",
-      "description_hi": "“तरल जैव उर्वरक” यह गोमूत्र-आधारित उत्पाद है। वास्तविक संरचना, प्रसंस्करण, शुद्ध मात्रा, भंडारण, उपयोग-विधि और आवश्यक सावधानियाँ निर्माता के दस्तावेज़ से पुष्टि होने पर ही जोड़ी जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
+      "description_hi": "तरल जैव उर्वरक के नाम से दर्ज कैटलॉग संदर्भ। वास्तविक उत्पाद की सामग्री, बैच, पैक पर दर्ज जानकारी और लागू बिक्री अनुमति की पुष्टि बाकी है।",
       "description_status": "RESEARCH_PENDING"
     },
     {
@@ -20976,7 +20976,7 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "जैविक फसल टॉनिक",
-      "description_hi": "“जैविक फसल टॉनिक” यह गोमूत्र-आधारित उत्पाद है। वास्तविक संरचना, प्रसंस्करण, शुद्ध मात्रा, भंडारण, उपयोग-विधि और आवश्यक सावधानियाँ निर्माता के दस्तावेज़ से पुष्टि होने पर ही जोड़ी जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
+      "description_hi": "फसल टॉनिक के नाम से दर्ज कैटलॉग संदर्भ। निर्माता, सामग्री और किन फसलों के लिए उत्पाद दर्ज है, इसकी पुष्टि बाकी है। फसल की उपज पर असर का प्रमाण उपलब्ध नहीं है।",
       "description_status": "RESEARCH_PENDING"
     },
     {
@@ -21092,7 +21092,7 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "बीज उपचार घोल",
-      "description_hi": "“बीज उपचार घोल” यह गोमूत्र-आधारित उत्पाद है। वास्तविक संरचना, प्रसंस्करण, शुद्ध मात्रा, भंडारण, उपयोग-विधि और आवश्यक सावधानियाँ निर्माता के दस्तावेज़ से पुष्टि होने पर ही जोड़ी जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
+      "description_hi": "बीज उपचार घोल के नाम से दर्ज कैटलॉग संदर्भ। सामग्री, निर्माता, पैक की चेतावनियाँ और किन बीजों के लिए उत्पाद दर्ज है, इसकी पुष्टि बाकी है।",
       "description_status": "RESEARCH_PENDING"
     },
     {
@@ -21235,7 +21235,7 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "मिट्टी सक्रियक",
-      "description_hi": "“मिट्टी सक्रियक” यह गोमूत्र-आधारित उत्पाद है। वास्तविक संरचना, प्रसंस्करण, शुद्ध मात्रा, भंडारण, उपयोग-विधि और आवश्यक सावधानियाँ निर्माता के दस्तावेज़ से पुष्टि होने पर ही जोड़ी जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
+      "description_hi": "मिट्टी सक्रियक के नाम से दर्ज कैटलॉग संदर्भ। सामग्री और निर्माता की पुष्टि बाकी है। मिट्टी में अपेक्षित बदलाव या खेत में असर का प्रमाण उपलब्ध नहीं है।",
       "description_status": "RESEARCH_PENDING"
     },
     {
@@ -21840,7 +21840,7 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "हर्बल पौध संरक्षक",
-      "description_hi": "“हर्बल पौध संरक्षक” यह गोमूत्र-आधारित उत्पाद है। वास्तविक संरचना, प्रसंस्करण, शुद्ध मात्रा, भंडारण, उपयोग-विधि और आवश्यक सावधानियाँ निर्माता के दस्तावेज़ से पुष्टि होने पर ही जोड़ी जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
+      "description_hi": "हर्बल पौध संरक्षक के नाम से दर्ज कैटलॉग संदर्भ। सामग्री, लेबल और लागू बिक्री अनुमति की पुष्टि बाकी है। पौधों की सुरक्षा पर असर का प्रमाण उपलब्ध नहीं है।",
       "description_status": "RESEARCH_PENDING"
     },
     {
@@ -21869,7 +21869,7 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "हर्बल गार्डन टॉनिक",
-      "description_hi": "“हर्बल गार्डन टॉनिक” यह गोमूत्र-आधारित उत्पाद है। वास्तविक संरचना, प्रसंस्करण, शुद्ध मात्रा, भंडारण, उपयोग-विधि और आवश्यक सावधानियाँ निर्माता के दस्तावेज़ से पुष्टि होने पर ही जोड़ी जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
+      "description_hi": "बगीचे के लिए हर्बल टॉनिक के नाम से दर्ज कैटलॉग संदर्भ। निर्माता, सामग्री, पैक की मात्रा और लेबल की पुष्टि बाकी है।",
       "description_status": "RESEARCH_PENDING"
     },
     {
@@ -21956,7 +21956,7 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "जैविक कच्चा पदार्थ कॉन्सन्ट्रेट",
-      "description_hi": "“जैविक कच्चा पदार्थ कॉन्सन्ट्रेट” यह गोमूत्र-आधारित उत्पाद है। वास्तविक संरचना, प्रसंस्करण, शुद्ध मात्रा, भंडारण, उपयोग-विधि और आवश्यक सावधानियाँ निर्माता के दस्तावेज़ से पुष्टि होने पर ही जोड़ी जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
+      "description_hi": "सांद्र कच्चे पदार्थ के नाम से दर्ज कैटलॉग संदर्भ। सामग्री, सांद्रता, पैक और निर्माता की पुष्टि बाकी है। कैटलॉग में दर्ज ‘जैविक’ दर्जे की पुष्टि भी बाकी है।",
       "description_status": "RESEARCH_PENDING"
     },
     {
