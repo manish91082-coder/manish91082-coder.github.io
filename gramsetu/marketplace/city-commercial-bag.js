@@ -264,14 +264,23 @@ export function mountCityCommercialBag(path,target){
   const version=++localVersion;if(!live())return;
   if(networkLocked||offline()){body.replaceChildren(el("p","थैले की जानकारी सुरक्षित रूप से छिपी है। नेटवर्क लौटने पर अपना खाता फिर जाँचें।"));if(!offline())body.append(btn("सुरक्षित थैला फिर खोलें",()=>void reopen()));return;}
   const id=localOnly?user:await account();if(!live()||version!==localVersion)return;
-  const restoreFocus=focusOrigin===document.activeElement;
-  const restoreScope=restoreFocus?focusOrigin.closest('[data-commercial-bag-entry]')?.dataset.commercialBagEntry:null;
+  const restoreFocus=focusOrigin&&focusOrigin===document.activeElement;
+  const previousCard=restoreFocus?focusOrigin.closest('[data-commercial-bag-entry]'):null;
+  const restoreScope=previousCard?.dataset.commercialBagEntry;
+  const removedEntry=restoreScope&&!entries.has(restoreScope);
+  const nearbyScope=removedEntry?(previousCard.nextElementSibling?.dataset.commercialBagEntry||
+   previousCard.previousElementSibling?.dataset.commercialBagEntry):null;
   const restoreReview=restoreFocus&&!restoreScope;
   body.replaceChildren();
   if(!id){body.append(el("p","खरीदारी के लिए अपने खाते में साइन इन करें।"));return;}
   if(lastReceipt&&!localOnly&&!offline())body.append(receipt(id));
   if(pending?.submitted){body.append(el("p","पिछली खरीदारी की स्थिति पहले जाँचें। नया ऑर्डर अभी नहीं भेजें।"),btn("सर्वर से खरीदारी जाँचें",()=>void run(checkPending)));if(pending.checkedAbsent)body.append(btn("वही अनुरोध फिर भेजें",()=>void run(submit)));return;}
-  if(!entries.size){body.append(el("p","थैला खाली है।"),el("a","सामान खोजें",{href:"#/commercial-city"}));return;}
+  if(!entries.size){
+   const browse=el("a","सामान खोजें",{href:"#/commercial-city"});
+   body.append(el("p","थैला खाली है।"),browse);
+   if(removedEntry)browse.focus();
+   return;
+  }
   if(pending){const d=pending;const wrapper=el("section",null,{"data-commercial-batch-reviewed":"true"});
    const heading=el("h3",d.items.length+" अलग ऑर्डर · कुल "+money(d.total),{tabindex:"-1"});
    wrapper.append(heading,el("p","कुल केंद्र शुल्क "+money(d.fee)+" शामिल है। कोई भुगतान अभी नहीं होगा।"));
@@ -328,9 +337,15 @@ export function mountCityCommercialBag(path,target){
     else if(selected)notice(`${product_name} का चुना समय बदल गया है। उपलब्ध समय फिर चुनें।`);
     else notice(`${product_name} के लिए केंद्र का समय चुनें।`);
    },`${product_name} के समय की पुष्टि नहीं मिली। केंद्र के समय फिर जाँचें।`,refreshSlots));
-   card.append(q,s,refreshSlots,btn("थैले से हटाएँ",()=>{if(!busy){entries.delete(e.offer.id);pending=null;notify();void render();}}));
+   const remove=btn("थैले से हटाएँ",()=>{
+    if(busy)return;
+    entries.delete(e.offer.id);pending=null;notify();
+    void render(false,remove);
+   });
+   card.append(q,s,refreshSlots,remove);
    body.append(card);
    if(restoreScope===e.offer.id)refreshSlots.focus({preventScroll:true});
+   if(nearbyScope===e.offer.id)q.focus({preventScroll:true});
   }
   const reviewButton=btn("सभी दाम और शर्तें जाँचें",()=>void run(review,"दाम और शर्तें अभी नहीं जाँची जा सकीं। थैला फिर खोलकर कोशिश करें।",reviewButton));
   body.append(reviewButton,el("a","और सामान जोड़ें",{href:"#/commercial-city"}));

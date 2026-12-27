@@ -73,6 +73,18 @@ test("default off, two in-memory items survive route mount and clear on account 
  await page.evaluate(({OTHER})=>{qa.user=OTHER;window.dispatchEvent(new Event("gramsetu:staging-session-changed"));},{OTHER});
  await expect(p.locator("[data-commercial-bag-entry]")).toHaveCount(0);await expect(p.getByText(/थैला खाली/)).toBeVisible();
 });
+test("keyboard focus moves to the remaining item or the empty bag action after removal",async({page})=>{
+ const p=await boot(page);
+ const first=p.locator(`[data-commercial-bag-entry="${S1}"]`);
+ const second=p.locator(`[data-commercial-bag-entry="${S2}"]`);
+ await first.getByRole("button",{name:"थैले से हटाएँ"}).press("Enter");
+ await expect(first).toHaveCount(0);
+ await expect(second.getByRole("spinbutton")).toBeFocused({timeout:2500});
+ await second.getByRole("button",{name:"थैले से हटाएँ"}).press("Enter");
+ await expect(second).toHaveCount(0);
+ await expect(p.getByRole("link",{name:"सामान खोजें"})).toBeFocused();
+ expect(await page.evaluate(()=>qa.calls.filter(call=>call.name.startsWith("submit_")))).toHaveLength(0);
+});
 test("keyboard focus follows an unsuccessful or completed bag review without submitting",async({page})=>{
  const p=await boot(page);
  for(const card of await p.locator("[data-commercial-bag-entry]").all()){
