@@ -14369,9 +14369,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोबर पेंट बेस” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पेंट बनाने की आधार सामग्री की इस श्रेणी का एक प्रकाशित उदाहरण है। अध्ययन में कीटाणुरहित किए गए गोबर को प्रायोगिक पेंट का आधार बनाया गया। कैटलॉग की इस वस्तु की वास्तविक सामग्री, सुरक्षा, उपयोग, पैक और विक्रेता की पुष्टि अलग से बाकी है।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The experimental paint used sterilized cow dung as its base (Paint Composition and Ingredients, p. 1467). This verifies a product-form reference only; the listed material, formulation, safety, pack, seller and availability require separate evidence.",
+          "source_url": "https://doi.org/10.31788/rjc.2025.1839326",
+          "source_title": "गोबर को पेंट का आधार बनाने पर प्रकाशित अध्ययन",
+          "evidence_type": "PUBLISHED_RESEARCH_PRODUCT_FORM_REFERENCE",
+          "checked_on": "2026-12-27"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
