@@ -25,6 +25,32 @@ async function run(browser,width,corrected){const ctx=await browser.newContext({
  const reference=panel.locator('[data-enrollment-reference]');
  const enrollment=rows.find(row=>row.role===role).enrollment_id;
  assert.equal(await reference.textContent(),enrollment);
+ const originalApplicantRoutes={
+  PRODUCER:'/workspace/producer/application',
+  FRANCHISE:'/workspace/franchise/application'
+ };
+ const originalPath=originalApplicantRoutes[role];
+ if(originalPath){
+  await page.goto(base+'#'+originalPath);
+  await page.reload();
+  await panel.getByText('सर्वर से अपना आवेदन मिल गया।').waitFor({timeout:8000});
+  assert.equal(await reference.textContent(),enrollment);
+  assert.equal(await form.count(),0);
+  assert.equal(writes.length,before+1);
+  actor=B;
+  await page.evaluate(()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed')));
+  await reference.waitFor({state:'detached',timeout:8000});
+  await page.reload();
+  await panel.getByText('जाँची शर्तें उपलब्ध हैं। पढ़कर अलग-अलग पुष्टि करें।').waitFor({timeout:8000});
+  assert.equal(await reference.count(),0);
+  actor=A;
+  await page.evaluate(()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed')));
+  await page.reload();
+  await panel.getByText('सर्वर से अपना आवेदन मिल गया।').waitFor({timeout:8000});
+  assert.equal(await reference.textContent(),enrollment);
+  assert.equal(writes.length,before+1);
+  console.log('PASS original dashboard applicant route, reload and actor isolation',originalPath,width);
+ }
  if(role==='SELLER'){
   assert.equal(await form.count(),0);
   assert.equal(writes.length,before+1);
