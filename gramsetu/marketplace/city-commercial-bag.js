@@ -324,8 +324,12 @@ export function mountCityCommercialBag(path,target){
     card.append(el("p",`पैक का माप: ${net_quantity} ${quantity_unit}`));
    }
    appendCityFoodLabelNotice(card,e.offer.category_class);
-   const q=el("input",null,{type:"number",min:"1",max:String(e.offer.max_quantity),value:String(e.quantity),inputmode:"numeric","aria-label":"पैक की संख्या "+e.offer.product_name});
    const quantityLimit=e.offer.max_quantity===1?"इस सामान का सिर्फ़ 1 पैक चुन सकते हैं।":`इस सामान के 1 से ${e.offer.max_quantity} तक पैक चुनें।`;
+   const quantityHelp=el("p",quantityLimit,{id:`commercial-bag-quantity-${e.offer.id}`});
+   const q=el("input",null,{
+    type:"number",min:"1",max:String(e.offer.max_quantity),value:String(e.quantity),inputmode:"numeric",
+    "aria-label":"पैक की संख्या "+product_name,"aria-describedby":quantityHelp.id
+   });
    const invalidQuantity=`${product_name}। ${quantityLimit} पिछली संख्या रखी गई है।`;
    q.addEventListener("change",()=>{
     const n=Number(q.value);
@@ -368,7 +372,7 @@ export function mountCityCommercialBag(path,target){
     entries.delete(e.offer.id);pending=null;notify();
     void render(false,remove);
    });
-   card.append(q,s,refreshSlots,remove);
+   card.append(q,quantityHelp,s,refreshSlots,remove);
    body.append(card);
    if(restoreScope===e.offer.id)refreshSlots.focus({preventScroll:true});
    if(nearbyScope===e.offer.id)q.focus({preventScroll:true});

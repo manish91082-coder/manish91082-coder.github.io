@@ -1,5 +1,6 @@
 /** Exact commercial app composition; controlled mocked approved catalogue and accounts. */
 const {chromium}=require('playwright');
+const {expect}=require('@playwright/test');
 const {readFileSync,existsSync}=require('node:fs');const path=require('node:path'),assert=require('node:assert/strict');
 const id=n=>String(n).repeat(8)+'-'+String(n).repeat(4)+'-4'+String(n).repeat(3)+'-8'+String(n).repeat(3)+'-'+String(n).repeat(12);
 const root=path.join(__dirname,'..'),fallback=process.env.GRAMSETU_COMMERCIAL_BASE||root;
@@ -53,6 +54,9 @@ async function run(b,width){const page=await b.newPage({viewport:{width,height:9
  await page.getByText('थैले में जोड़े गए पैक। ऑर्डर की पुष्टि से पहले स्टॉक आरक्षित नहीं होता।',{exact:true}).waitFor();
  assert.equal(calls.some(x=>/^(submit_|read_my_city_commercial_pickup_quote|list_my_city_commercial_pickup_slots)/.test(x)),false);
  const quantity=first.getByRole('spinbutton');
+ const firstLimit='इस सामान का सिर्फ़ 1 पैक चुन सकते हैं।';
+ await expect(first.getByText(firstLimit,{exact:true})).toBeVisible();
+ await expect(quantity).toHaveAccessibleDescription(firstLimit);
  for(const invalid of ['2','0','0.5']){
   await quantity.fill(invalid);
   await quantity.press('Tab');
@@ -85,6 +89,10 @@ async function run(b,width){const page=await b.newPage({viewport:{width,height:9
  assert.equal(await first.getByRole('spinbutton').inputValue(),'1');
  const recoveredOffer=page.locator('[data-commercial-bag-entry="'+S2+'"]');
  assert.equal(await recoveredOffer.getByRole('spinbutton').inputValue(),'1');
+ const secondLimit='इस सामान के 1 से 4 तक पैक चुनें।';
+ await expect(recoveredOffer.getByText(secondLimit,{exact:true})).toBeVisible();
+ await expect(recoveredOffer.getByRole('spinbutton')).toHaveAccessibleDescription(secondLimit);
+ await expect(quantity).toHaveAccessibleDescription(firstLimit);
  assert.match(await recoveredOffer.innerText(),/QA craft/);
  assert.match(await recoveredOffer.innerText(),/₹43(?:\.00)?/);
  assert.equal(await page.getByRole('link',{name:'मेरा थैला (2)',exact:true}).count(),1);assert.equal(await page.locator('a[href="#/workspace/customer/cart"]').filter({hasText:'मेरा थैला (2)'}).count(),2);
