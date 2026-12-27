@@ -17639,8 +17639,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर चारकोल",
-      "description_hi": "“गोबर चारकोल” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "यह गोबर से बने कार्बन-युक्त ठोस पदार्थ की श्रेणी का संदर्भ है। एक प्रकाशित प्रयोग में गोबर से छिद्रयुक्त बायोचार बनाकर जाँचा गया। कैटलॉग में दर्ज इस वस्तु की सामग्री, ग्रेड, ईंधन के रूप में उपयुक्तता, पैक और विक्रेता की पुष्टि अलग से बाकी है।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published experiment examined porous biochar made from cow dung. This supports the product-family description only. It does not verify commercial charcoal grade, composition, fuel suitability, packaging, seller or availability.",
+          "source_url": "https://doi.org/10.3390/ma16247667",
+          "source_title": "गोबर से बायोचार पर प्रकाशित अध्ययन",
+          "evidence_type": "PUBLISHED_RESEARCH_PRODUCT_FORM_REFERENCE",
+          "checked_on": "2026-12-27"
+        }
+      ]
     },
     {
       "id": "KBR-02-040",
