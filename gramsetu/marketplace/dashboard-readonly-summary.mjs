@@ -23,8 +23,10 @@ const qty=v=>Number.isFinite(v)&&v>=0?v:null;
 function stockSummary(row) {
  const viewScope=['OWNER','CUSTODY'].includes(row?.view_scope)?row.view_scope:null;
  const lotStatus=['AVAILABLE','QUARANTINE','RESERVED','RECALLED','EXPIRED','CLOSED'].includes(row?.lot_status)?row.lot_status:null;
+ const recorded=qty(row?.recorded_available_quantity);
  const quantity=qty(row?.reviewable_available_quantity);
- const available=lotStatus==='AVAILABLE'||quantity===0?quantity:null;
+ const coherent=recorded!==null&&quantity!==null&&quantity<=recorded;
+ const available=coherent&&(lotStatus==='AVAILABLE'||quantity===0)?quantity:null;
  const saleScopeStatus=viewScope==='CUSTODY'?'CUSTODY_ONLY_NO_SALE_AUTHORITY':
   viewScope==='OWNER'&&lotStatus==='AVAILABLE'&&available>0&&row.sale_scope_status==='CURRENT_OFFER_VERIFIED'
    ?'CURRENT_OFFER_VERIFIED':'OFFER_REVIEW_REQUIRED';
