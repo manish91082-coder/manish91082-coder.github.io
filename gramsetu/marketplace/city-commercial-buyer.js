@@ -30,7 +30,7 @@ const isAmount=n=>Number.isSafeInteger(n)&&n>=0&&n<=999999999999;
 function validOrderList(rows){
  return Array.isArray(rows)&&rows.every(row=>typeof row?.order_id==='string'&&uuid.test(row.order_id)&&
   orderStates.has(row.order_status)&&isAmount(row.amount_minor)&&row.currency==='INR')&&
-  new Set(rows.map(row=>row.order_id.toLowerCase())).size===rows.length;
+  new Set(rows.map(row=>row.order_id)).size===rows.length;
 }
 // Hindi-entry convenience; keep serviceability checks on exact canonical PIN in backend.
 const canonicalPin=v=>v.trim().replace(/[०-९]/g,d=>String(d.charCodeAt(0)-0x0966));

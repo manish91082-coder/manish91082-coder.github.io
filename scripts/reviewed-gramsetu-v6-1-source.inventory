@@ -223,7 +223,7 @@
     },
     "gramsetu/marketplace/city-commercial-buyer.js": {
       "mode": "100644",
-      "sha256": "501744e51a56c097d8c684696d9d7552952e249b70813d11dda8a969d5322ff9"
+      "sha256": "46ac4ec741949a5dc8b1ec091c33bb0cebfae8eda3420857ce598bd18bbf7a7d"
     },
     "gramsetu/marketplace/city-commercial-catalogue-import.js": {
       "mode": "100644",
@@ -1423,7 +1423,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-buyer-restore.cjs": {
       "mode": "100644",
-      "sha256": "ee1cd4f3ae140aaba5a7a99838d3e1fb9af563472898ba2a13af8ea1e0683d5b"
+      "sha256": "c6eb53756942f7ab1c0b182492e65367206d948ac35cf6ecb78a14ff3346f23d"
     },
     "gramsetu/marketplace/e2e/city-commercial-cancel-buyer-restore.cjs": {
       "mode": "100644",
