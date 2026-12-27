@@ -67,6 +67,32 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  // A disappeared saved slot may not silently select a different slot.
  await page.evaluate(({U})=>{qa.user=U;window.dispatchEvent(new Event('gramsetu:staging-session-changed'));},{U});await page.getByLabel('अपना पिन कोड').fill('456001');await page.getByRole('button',{name:'सामान खोजें'}).click();await page.getByRole('button',{name:'थैले में जोड़ें'}).click();await quote.waitFor();await page.waitForFunction(()=>!document.querySelector('[data-city-commercial-buyer] button[aria-busy="true"]'));assert.equal(await slot.inputValue(),SL);
  const beforeStale=await page.evaluate(()=>qa.calls.length);await page.context().setOffline(true);await page.getByText('नेटवर्क नहीं है।',{exact:false}).waitFor();await page.evaluate(()=>qa.staleSlot=true);await page.context().setOffline(false);await page.getByRole('button',{name:'सुरक्षित थैला फिर खोलें'}).click();await quote.waitFor();assert.equal(await quote.isDisabled(),true);assert.equal(await page.evaluate(()=>qa.calls.length),beforeStale);await page.getByRole('button',{name:'केंद्र के समय फिर जाँचें'}).click();await page.getByText('पहले उपलब्ध केंद्र का समय चुनें।',{exact:true}).waitFor();assert.equal(await slot.inputValue(),'');assert.equal(await quote.isDisabled(),true);assert.equal(await page.getByRole('button',{name:'ऑर्डर भेजें'}).count(),0);assert.equal(await page.evaluate(()=>qa.calls.length),beforeStale+1);await slot.selectOption(SL2);await quote.click();await page.getByText(T,{exact:true}).waitFor();assert.equal(await page.getByRole('checkbox').isChecked(),false);assert.equal(await page.evaluate(()=>qa.calls.length),beforeStale+2);assert.equal(await page.evaluate(()=>qa.calls.at(-1).args.p_slot),SL2);
+ // A declined, unpaid order is historical. Only the accepted order remains payable.
+ await page.evaluate(({O,L})=>{
+  const prior=qa.rows[0];
+  qa.rows=[
+   {...prior,order_id:O,order_number:'QA-accepted',order_status:'SELLER_ACCEPTED',payment_status:'NOT_STARTED'},
+   {...prior,order_id:L,order_number:'QA-declined',amount_minor:2500,order_status:'SELLER_REJECTED',payment_status:'NOT_STARTED'}
+  ];
+  qa.calls=[];
+  qa.panel.dispose();
+  qa.m.configureCityCommercialBuyer({...qa.config,readPaymentStatus:()=>{throw Error('unexpected read');},
+   startPayment:()=>{throw Error('unexpected start');},openPaymentCheckout:()=>{throw Error('unexpected checkout');},
+   confirmPaymentCheckout:()=>{throw Error('unexpected confirm');}});
+  qa.panel=qa.m.mountCityCommercialBuyer('/workspace/customer/orders',qa.target);
+ },{O,L});
+ const declined=page.locator('[data-commercial-order="'+L+'"]');
+ const accepted=page.locator('[data-commercial-order="'+O+'"]');
+ await declined.getByText(/मूल राशि.*25/).waitFor({timeout:3000});
+ await declined.getByText('इस ऑर्डर के लिए कोई भुगतान देय नहीं है।').waitFor();
+ const start='सुरक्षित भुगतान खोलें';
+ assert.equal(await declined.getByRole('button',{name:start}).count(),0);
+ await accepted.getByRole('button',{name:start}).waitFor();
+ const refreshOrders=page.getByRole('button',{name:'स्थिति फिर जाँचें'});
+ await refreshOrders.press('Enter');
+ await declined.getByText('इस ऑर्डर के लिए कोई भुगतान देय नहीं है।').waitFor();
+ assert.deepEqual(await page.evaluate(()=>qa.calls.map(call=>call.name)),['list_my_city_commercial_orders','list_my_city_commercial_orders']);
+ console.log('PASS declined unpaid order remains visibly non-payable next to an eligible accepted order',viewport.width);
  await page.evaluate(()=>qa.panel.dispose());assert.equal(await page.locator('[data-city-commercial-buyer]').count(),0);
  await page.close(); console.log('PASS commercial buyer mock browser',viewport.width);
 }}finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exit(1)});
