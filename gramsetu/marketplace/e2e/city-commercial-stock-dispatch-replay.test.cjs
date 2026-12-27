@@ -21,14 +21,16 @@ async function run(browser,width){
    const lot='00000002-1111-4111-8111-111111111111';
    const route='00000003-1111-4111-8111-111111111111';
    const work={route_id:route,source_lot_id:lot,transfer_id:null,lot_code:'QA-LOT',product_name:'QA product',owner_name:'QA owner',source_site:'QA origin',destination_site:'QA counter',quantity:3,status:'DISPATCH_READY'};
-   window.qa={writes:[],publishHistory:false,acknowledgeDispatch:false,overrideHistoryQuantity:null,hideWork:false};
+   window.qa={reads:0,writes:[],publishHistory:false,acknowledgeDispatch:false,overrideHistoryQuantity:null,hideWork:false};
    const config={enabled:true,mode:'test',getSession:async()=>({user:{id:actor}}),callRpc:async(name,args)=>{
     if(name==='list_my_city_commercial_stock_dashboard'){
+     qa.reads++;
      const history=qa.publishHistory?[{transfer_id:qa.writes.at(-1).p_transfer_id,product_name:work.product_name,owner_name:work.owner_name,source_site:work.source_site,destination_site:work.destination_site,dispatched_quantity:qa.overrideHistoryQuantity??qa.writes.at(-1).p_quantity,received_quantity:0,missing_quantity:0,status:'IN_TRANSIT'}]:[];
      return {mode:'test',actor_id:actor,lots:[],dispatch:qa.hideWork?[]:[work],receive:[],history};
     }
     if(name!=='dispatch_city_inventory_custody')throw Error('Unexpected call');
     qa.writes.push(args);
+    if(qa.writes.length===1)await new Promise(resolve=>{qa.finishFirstWrite=resolve;});
     if(qa.acknowledgeDispatch)return {transfer_id:args.p_transfer_id,status:'DISPATCHED',quantity:args.p_quantity};
     throw Error('Synthetic response lost');
    }};
@@ -40,11 +42,24 @@ async function run(browser,width){
   });
   const card=page.locator('[data-commercial-stock-section=dispatch] article');
   const quantity=card.locator('[name=quantity]'), evidence=card.locator('[name=evidence]');
-  const send=()=>card.getByRole('button',{name:'माल भेजना दर्ज करें'}).click();
+  const submit=card.getByRole('button',{name:'माल भेजना दर्ज करें'});
+  const send=()=>submit.click();
   const confirm=()=>card.locator('[name=confirmed]').check();
   const uncertain=card.getByText(/सर्वर की पुष्टि नहीं मिली/);
-  const refresh=()=>page.getByRole('button',{name:'स्टॉक फिर देखें'}).click();
-  await quantity.fill('1');await evidence.fill('a'.repeat(64));await confirm();await send();await uncertain.waitFor();
+  const refreshButton=page.getByRole('button',{name:'स्टॉक फिर देखें'});
+  const refresh=()=>refreshButton.click();
+  await quantity.fill('1');await evidence.fill('a'.repeat(64));await confirm();
+  await submit.focus();await page.keyboard.press('Enter');
+  await page.waitForFunction(()=>Boolean(qa.finishFirstWrite));
+  assert.equal(await refreshButton.evaluate(el=>el===document.activeElement),true);
+  assert.equal(await refreshButton.getAttribute('aria-disabled'),'true');
+  assert.equal(await refreshButton.getAttribute('aria-busy'),'true');
+  await page.keyboard.press('Enter');
+  assert.deepEqual(await page.evaluate(()=>[qa.writes.length,qa.reads]),[1,1]);
+  await page.evaluate(()=>qa.finishFirstWrite());
+  await uncertain.waitFor();
+  assert.equal(await refreshButton.evaluate(el=>el===document.activeElement),true);
+  assert.equal(await refreshButton.getAttribute('aria-disabled'),null);
   assert.equal(await quantity.getAttribute('readonly'),'', 'an uncertain dispatch must lock the original quantity');
   await refresh();await uncertain.waitFor();
   await page.evaluate(()=>remount());await uncertain.waitFor();
@@ -74,7 +89,6 @@ async function run(browser,width){
   await page.evaluate(()=>{qa.publishHistory=false;qa.acknowledgeDispatch=true;});
   await quantity.fill('2');await evidence.fill('b'.repeat(64));await confirm();await send();
   await page.getByText('माल भेजने की पुष्टि मिली। दर्ज मात्रा का मिलान अभी बाकी है। स्टॉक फिर देखें।',{exact:true}).waitFor();
-  const submit=card.getByRole('button',{name:'माल भेजना दर्ज करें'});
   const assertReadOnly=async()=>{
    assert.equal(await quantity.inputValue(),'2');
    assert.equal(await quantity.getAttribute('readonly'),'');

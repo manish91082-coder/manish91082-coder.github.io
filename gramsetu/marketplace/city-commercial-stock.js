@@ -57,11 +57,19 @@ export function mountCityCommercialStock(panel,role,tab,config){
  const content=document.createElement("div");content.className="gs-grid";panel.append(refresh,status,content);
  const active=g=>!disposed&&panel.isConnected&&generation===g;
  const clear=()=>content.replaceChildren();
+ function setBusy(value){
+  busy=value;
+  if(disposed)return;
+  for(const name of ["aria-disabled","aria-busy"]){
+   if(value)refresh.setAttribute(name,"true");
+   else refresh.removeAttribute(name);
+  }
+ }
  async function verify(expected){const who=actor(await config.getSession(true));if(!who||expected&&who!==expected)throw Error("scope changed");return who;}
  function fail(){clear();status.textContent="स्टॉक की मौजूदा मात्रा की पुष्टि नहीं हुई। अनुमति या कनेक्शन जाँचकर स्टॉक फिर देखें।";}
  async function load(){
   if(busy||disposed)return;
-  busy=true;refresh.setAttribute("aria-disabled","true");refresh.setAttribute("aria-busy","true");
+  setBusy(true);
   const g=++generation;clear();status.textContent="सर्वर से स्टॉक रिकॉर्ड खुल रहे हैं…";
   try{
    const who=await verify(),data=await config.callRpc("list_my_city_commercial_stock_dashboard",{p_limit:20});
@@ -107,8 +115,7 @@ export function mountCityCommercialStock(panel,role,tab,config){
    status.textContent=pendingStatus.join(" ")||"सर्वर के वर्तमान स्टॉक रिकॉर्ड दिख रहे हैं।";
    return data.history;
   }catch{if(active(g))fail();}finally{
-   busy=false;
-   if(!disposed){refresh.removeAttribute("aria-disabled");refresh.removeAttribute("aria-busy");}
+   setBusy(false);
   }
  }
  function renderLot(region,row){
@@ -214,7 +221,9 @@ export function mountCityCommercialStock(panel,role,tab,config){
    const args=dispatch?(pending?.args??{p_transfer_id:crypto.randomUUID(),p_route_id:row.route_id,p_source_lot_id:row.source_lot_id,p_quantity:n,p_evidence_sha256:sha,p_confirmed:true})
     :{p_transfer_id:row.transfer_id,p_received_quantity:n,p_received_intact:condition.value==="INTACT",p_evidence_sha256:sha,p_confirmed:true};
    let attempt;
-   busy=true;refresh.disabled=true;fs.disabled=true;
+   setBusy(true);
+   if(fs.contains(document.activeElement))refresh.focus();
+   fs.disabled=true;
    try{
     await verify(who);
     if(!active(g))return;
@@ -238,7 +247,7 @@ export function mountCityCommercialStock(panel,role,tab,config){
      attempt.acknowledged=true;
      attempt.sending=false;
     }else pendingReceipts.set(receiptKey,{who,args,receipt:saved});
-    busy=false;const history=await load();
+    setBusy(false);const history=await load();
     if(!disposed&&status.textContent==="सर्वर के वर्तमान स्टॉक रिकॉर्ड दिख रहे हैं।"){
      const reflected=history?.some(entry=>entry.transfer_id===saved.transfer_id&&(dispatch?
       sameQty(entry.dispatched_quantity,saved.quantity):matchesReceipt(entry,saved)));
@@ -255,7 +264,7 @@ export function mountCityCommercialStock(panel,role,tab,config){
     }
    }finally{
     if(attempt)attempt.sending=false;
-    busy=false;if(!disposed)refresh.disabled=false;fs.disabled=false;
+    setBusy(false);fs.disabled=false;
    }
   });
   card.append(form);region.append(card);
