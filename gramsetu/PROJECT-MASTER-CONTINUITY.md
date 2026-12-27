@@ -12,8 +12,8 @@ Cycle operating rule ([A-EFFICIENCY-01](https://github.com/manish91082-coder/man
 
 The [City coverage crosswalk](city-mvp-acceptance/LOCAL-REVIEW-EVIDENCE-CROSSWALK.md#city-evidence-through-application-commit-f73801eb) ties local results through application commit `f73801eb` to the 117/57/47 inventories. It preserves source-specific test evidence and the open exact-build and release checks.
 
-The [current City checkout, catalogue, custody and return evidence](city-mvp-acceptance/LOCAL-REVIEW-EVIDENCE-CROSSWALK.md#city-local-evidence-through-f60dd5e2)
-maps the exact local commits through `f60dd5e2` to E01, E02, E03, E04–E09, E11, E13 and E14.
+The [current City checkout, catalogue, custody and return evidence](city-mvp-acceptance/LOCAL-REVIEW-EVIDENCE-CROSSWALK.md#city-local-evidence-through-134e8a97)
+maps the exact local commits through `134e8a97` to E01, E02, E03, E04–E09, E11, E13 and E14.
 Current remote CI belongs to draft PR #48 at `b0c6667`. The other release gates
 are listed with the local evidence. The wider Saved Goal remains active.
 The [47-dashboard rich City route reconciliation](city-mvp-acceptance/RICH-CITY-DASHBOARD-ROUTE-RECONCILIATION.md) records current mount guards and read-only scope. All 47 hosted outcomes remain open.
