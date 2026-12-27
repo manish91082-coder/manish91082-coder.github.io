@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 885,
-    "description_research_pending_count": 309,
+    "source_backed_description_count": 886,
+    "description_research_pending_count": 308,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 335,
+    "description_evidence_url_count": 336,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -17563,8 +17563,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर ईंधन ब्लॉक",
-      "description_hi": "“गोबर ईंधन ब्लॉक” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "यह गोबर से बने ठोस ईंधन ब्लॉक का कैटलॉग संदर्भ है। प्रकाशित स्रोत में गोबर की ब्रिकेट का ईंधन के रूप में अध्ययन है। इस पैक की सामग्री, वज़न, धुएँ का स्तर, सुरक्षित उपयोग, विक्रेता और उपलब्धता की पुष्टि अलग से बाकी है।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The publisher and DOI catalogue describe a study of cow-dung briquettes as fuel. This supports the solid fuel form only. It does not verify this product, smoke levels, pack details, safe use, supplier or stock.",
+          "source_url": "https://doi.org/10.67509/ceci5911",
+          "source_title": "ईंधन के रूप में गोबर की ब्रिकेट पर प्रकाशित अध्ययन",
+          "evidence_type": "PUBLISHED_RESEARCH_PRODUCT_FORM_REFERENCE",
+          "checked_on": "2026-12-27"
+        }
+      ]
     },
     {
       "id": "KBR-02-038",
@@ -17592,7 +17601,7 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "स्मोकलेस फ्यूल केक",
-      "description_hi": "“स्मोकलेस फ्यूल केक” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
+      "description_hi": "यह गोबर से बने ठोस ईंधन केक का कैटलॉग संदर्भ है। “स्मोकलेस” नाम में दर्ज दावा है। इस पैक से कितना धुआँ निकलता है, इसकी माप या स्वतंत्र जाँच उपलब्ध नहीं है। सामग्री, वज़न, सुरक्षित उपयोग, विक्रेता और उपलब्धता की पुष्टि बाकी है।",
       "description_status": "RESEARCH_PENDING"
     },
     {
