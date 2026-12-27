@@ -13,7 +13,7 @@ A guard can require protected audience, an exact route manifest, a separately re
 | `customer/addresses` | `savedAddressAllowed` | Own saved address summary, read only | rich-city-saved-address-v15-restore.cjs |
 | `customer/support` | `careAllowed` | Own assigned complaint view when admitted, review hold remains | rich-city-aftercare-review-restore.cjs [reference only, held work excluded] |
 | `producer/overview` | `dashboardAllowed` | Own role and current eligibility summary | rich-city-dashboard-v11-restore.cjs |
-| `producer/profile` | `profileAllowed` | Own producer role summary, profile editing still open | rich-city-seller-draft-v13-restore.cjs [route reference only] |
+| `producer/profile` | `profileAllowed` | Own producer role summary, profile editing still open | rich-city-dashboard-v11-restore.cjs [targeted local proof at aff11a2f] |
 | `producer/application` | `applicantAllowed` | Scoped producer enrollment with reviewed terms | rich-enrollment-hindi-pin-restore.cjs |
 | `producer/products` | `catalogueAllowed` | Own catalogue work and permissions | rich-city-0212-read-restore.cjs |
 | `producer/orders` | `dashboardAllowed` | Own supply consent and next work, buyer orders not available here | rich-city-producer-next-work-restore.cjs |
