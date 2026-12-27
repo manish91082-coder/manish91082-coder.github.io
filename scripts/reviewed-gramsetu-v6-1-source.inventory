@@ -267,7 +267,7 @@
     },
     "gramsetu/marketplace/city-commercial-enrollment.js": {
       "mode": "100644",
-      "sha256": "d5ccfa64b538dfd27605fea8f3e37df39921d4fffb3dd34069898ab19bc46092"
+      "sha256": "f2e15a6b127e768fe5aefa6f001e3823d55ae8e0865c7afe5ada2fc58a732d0b"
     },
     "gramsetu/marketplace/city-commercial-entry.js": {
       "mode": "100644",
@@ -1483,7 +1483,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-enrollment.spec.cjs": {
       "mode": "100644",
-      "sha256": "ab1d91edab6c50d30c856c9daa7d932abf510ec81f9176e09fe9d71d8b066c0b"
+      "sha256": "154f8020ed1f9dd05d46e0d0236d20288d74f6c726807d87fb9f8389cb06f605"
     },
     "gramsetu/marketplace/e2e/city-commercial-evidence-intake.spec.cjs": {
       "mode": "100644",

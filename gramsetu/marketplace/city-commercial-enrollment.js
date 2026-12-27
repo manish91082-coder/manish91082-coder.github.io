@@ -126,7 +126,15 @@ export async function renderCityCommercialEnrollment(path,target=document.queryS
       const enrolled=ownRows(rawE,role),dedicated=adapter.deliveryDedicated&&role==="DELIVERY",active=dedicated?rawA:ownRows(rawA,role);
       if(!Array.isArray(active)||active.some(a=>!a||!enrolled.some(e=>e.enrollment_id===a.enrollment_id)||(dedicated?typeof a.admission_current!=="boolean"||a.home_delivery_active!==false||(a.admission_id!==null&&!ids.test(a.admission_id))||(a.admission_current&&!ids.test(a.admission_id)):!ids.test(a.activation_id)||typeof a.capability_current!=="boolean")))throw Error("COMMERCIAL_ACTIVATION_INVALID");
       enrolled.forEach(e=>showRow(e,active.find(a=>a.enrollment_id===e.enrollment_id)));
-      if(pending&&enrolled.some(e=>e.policy_id===pending.policyId))pending=null;
+      if(pending){
+        const recorded=enrolled.some(e=>e.policy_id===pending.policyId&&
+          (!pending.acknowledgedId||e.enrollment_id.toLowerCase()===pending.acknowledgedId));
+        if(recorded)pending=null;
+        else if(pending.acknowledgedId){
+          status.textContent="सर्वर ने आवेदन स्वीकार किया। अपना रिकॉर्ड मिलना बाकी है। स्थिति फिर जाँचें।";
+          return;
+        }
+      }
       if(!policy||policy.role!==role){status.textContent=adapter.mode==="test"?"इस भूमिका का नियंत्रित परीक्षण पंजीकरण अभी बंद है।":"इस भूमिका का वास्तविक पंजीकरण अभी बंद है।";return;}
       if(!ids.test(policy.policy_id)||!hashes.test(policy.terms_sha256)||!hashes.test(policy.privacy_sha256)||typeof policy.terms_version!=="string"||!policy.terms_version||typeof policy.privacy_version!=="string"||!policy.privacy_version)throw Error("COMMERCIAL_POLICY_INVALID");
       const existing=enrolled.find(e=>e.policy_id===policy.policy_id);
@@ -166,11 +174,13 @@ export async function renderCityCommercialEnrollment(path,target=document.queryS
         if(pending&&pending.policyId===policy.policy_id&&pending.snapshot!==snapshot){status.textContent="पिछले आवेदन की स्थिति स्पष्ट नहीं। विवरण बदलकर दोबारा न भेजें; अधिकृत सहायता लें।";return;}
         pending??={policyId:policy.policy_id,snapshot,request:crypto.randomUUID()};
         if(pending.policyId!==policy.policy_id){status.textContent="शर्तें बदली हैं; पहले पुराने आवेदन की स्थिति स्पष्ट करें।";return;}
-        await mutate(version,f,()=>rpc(role==="DELIVERY"?"submit_city_commercial_delivery_enrollment":"submit_city_commercial_enrollment",{...(role==="DELIVERY"?{}:{p_role:role}),p_policy_id:policy.policy_id,p_terms_sha256:policy.terms_sha256,p_privacy_sha256:policy.privacy_sha256,p_payload:payload,p_consent:consent,p_request_id:pending.request,p_confirmed:true}),"आवेदन की सर्वर से दोबारा जाँच की जा रही है।");
+        const attempt=pending;
+        await mutate(version,f,()=>rpc(role==="DELIVERY"?"submit_city_commercial_delivery_enrollment":"submit_city_commercial_enrollment",{...(role==="DELIVERY"?{}:{p_role:role}),p_policy_id:policy.policy_id,p_terms_sha256:policy.terms_sha256,p_privacy_sha256:policy.privacy_sha256,p_payload:payload,p_consent:consent,p_request_id:attempt.request,p_confirmed:true}),"आवेदन की सर्वर से दोबारा जाँच की जा रही है।",
+          response=>{attempt.acknowledgedId=response.toLowerCase();});
       });
     }catch{if(safe(version)){body.replaceChildren();status.textContent="जाँची हुई शर्तें या निजी रिकॉर्ड उपलब्ध नहीं हैं। अभी आवेदन नहीं भेजा जा सकता।";}}
   }
-  async function mutate(version,f,operation,label){
+  async function mutate(version,f,operation,label,onAcknowledged){
     if(busy||!safe(version)||!user)return;
     busy=true;f.inert=true;section.querySelector("[data-refresh]").disabled=true;
     try{
@@ -178,6 +188,10 @@ export async function renderCityCommercialEnrollment(path,target=document.queryS
       const response=await operation();
       if(!safe(version))return;
       if(!ids.test(response))throw Error("UNVERIFIED_MUTATION_RESPONSE");
+      if(onAcknowledged){
+        if(await currentUser()!==user||!safe(version))return;
+        onAcknowledged(response);
+      }
       status.textContent=label;
       await refresh();
     }catch{

@@ -9,11 +9,11 @@ async function boot(page,role="BUYER",mode="ready",route="/apply/"+role.toLowerC
  await page.evaluate(async({U,OTHER,P,E,A,C,TERMS,PRIVACY,policy,mode,route})=>{
    const module=await import("/gramsetu/marketplace/city-commercial-enrollment.js");
    const target=document.createElement("main");target.id="commercial-qa";document.body.append(target);
-   const state=window.qa={calls:[],user:U,policy:mode==="closed"?null:policy,enrollments:[],activations:[],mod:module,target,mode};
+   const state=window.qa={calls:[],user:U,policy:mode==="closed"?null:policy,enrollments:mode==="registered"?[{role:policy.role,enrollment_id:E,policy_id:P,policy_current:true,intake_status:null}]:[],activations:[],mod:module,target,mode};
    const config={enabled:mode!=="disabled",getSession:async()=>({user:{id:state.user}}),loadApprovedArtifacts:async()=>({termsText:mode==="mismatch"?"wrong":TERMS,privacyText:PRIVACY}),callRpc:async(name,args={})=>{
      state.calls.push({name,args});
      if(name==="read_city_commercial_enrollment_policy")return state.policy;
-     if(name==="read_my_city_commercial_enrollments")return state.user===U?state.enrollments:[];
+     if(name==="read_my_city_commercial_enrollments")return state.user===U&&!state.staleEnrollment?state.enrollments:[];
      if(name==="read_my_city_commercial_actor_activations")return state.user===U?state.activations:[];
      if(name==="submit_city_commercial_enrollment"){
        if(state.mode==="unknown"){state.mode="ready";throw Error("transport");}
@@ -52,6 +52,28 @@ test("buyer accepts exact approved text separately, actual server read then own 
  await expect(p.getByText(/क्षमता की वर्तमान जाँच पास/)).toBeVisible();
  await page.evaluate(({OTHER})=>{qa.user=OTHER;window.dispatchEvent(new Event("gramsetu:staging-session-changed"));},{OTHER});
  await expect(p.getByText(/क्षमता की वर्तमान जाँच पास/)).toHaveCount(0);await expect(p.locator("[name=terms]")).toBeVisible();
+});
+test("acknowledged buyer enrollment waits for the matching server record without resubmitting",async({page})=>{
+ const panel=await boot(page);
+ await agree(panel);
+ await page.evaluate(()=>{qa.staleEnrollment=true;});
+ await panel.getByRole("button",{name:"पुष्टि करके आवेदन भेजें"}).click();
+ const waiting="सर्वर ने आवेदन स्वीकार किया। अपना रिकॉर्ड मिलना बाकी है। स्थिति फिर जाँचें।";
+ await expect(panel.getByRole("status")).toHaveText(waiting);
+ await expect(panel.locator("form")).toHaveCount(0);
+ await page.evaluate(({A})=>{qa.staleEnrollment=false;qa.enrollments[0].enrollment_id=A;},{A});
+ await panel.getByRole("button",{name:"स्थिति फिर जाँचें"}).click();
+ await expect(panel.getByRole("status")).toHaveText(waiting);
+ await expect(panel.locator("form")).toHaveCount(0);
+ await page.evaluate(({E})=>{qa.enrollments[0].enrollment_id=E;},{E});
+ await panel.getByRole("button",{name:"स्थिति फिर जाँचें"}).click();
+ await expect(panel.locator("[data-enrollment-reference]")).toHaveText(E);
+ await expect(panel.getByRole("button",{name:"खरीदार प्रोफ़ाइल बनाएँ"})).toBeVisible();
+ expect(await page.evaluate(()=>qa.calls.filter(x=>x.name.startsWith("submit_")))).toHaveLength(1);
+ const fresh=await boot(page,"BUYER","registered");
+ await expect(fresh.locator("[data-enrollment-reference]")).toHaveText(E);
+ await expect(fresh.locator("[name=terms]")).toHaveCount(0);
+ expect(await page.evaluate(()=>qa.calls.filter(x=>x.name.startsWith("submit_")))).toHaveLength(0);
 });
 test("seller exact payload and no automatic role promotion, unknown result explicit read then same ID retry",async({page})=>{
  const p=await boot(page,"SELLER","unknown");
