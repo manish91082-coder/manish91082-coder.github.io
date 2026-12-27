@@ -17,3 +17,10 @@ test('receipt timestamps require a real calendar date and explicit offset',()=>{
  assert(validReceiptRows([{...row,createdAt:'2028-02-29T05:30:00.123456+05:30'}],'test'));
  assert(!validCustomerReceipt({...equivalent,issuedAt:'2026-12-23T05:29:59+05:30'},row,'test'));
 });
+
+test('receipt list rejects conflicting rows for the same UUID in different case',()=>{
+ const duplicate={...row,orderId:row.orderId.toUpperCase(),orderNumber:'QA-OTHER'};
+ assert(validReceiptRows([duplicate],'test'));
+ assert.equal(validReceiptRows([row,duplicate],'test'),false);
+ assert(validReceiptRows([row,{...duplicate,orderId:id}],'test'));
+});

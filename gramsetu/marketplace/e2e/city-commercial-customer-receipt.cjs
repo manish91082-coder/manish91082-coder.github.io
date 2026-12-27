@@ -40,12 +40,25 @@ try{for(const width of [360,1280]){
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
  const original=await card.locator('pre').textContent();
  const refresh=page.getByRole('button',{name:'पावती सूची फिर देखें'});
- let listReads=0,failList=true,failDetail=false,detailVariant=null;
+ let listReads=0,failList=true,duplicateList=false,failDetail=false,detailVariant=null;
  let sawList,finishList;
  const listStarted=new Promise(resolve=>{sawList=resolve;});
  const listReleased=new Promise(resolve=>{finishList=resolve;});
  await page.route('**/rpc/list_my_city_commercial_customer_receipt_orders',async route=>{
   listReads++;
+  if(duplicateList){
+   duplicateList=false;
+   const response=await route.fetch();
+   assert(response.ok());
+   const rows=await response.json();
+   const row=rows.find(item=>item.orderNumber===f.order_number);
+   assert(row);
+   const lowerOrderId=row.orderId.toLowerCase();
+   const upperOrderId=row.orderId.toUpperCase();
+   assert.notEqual(lowerOrderId,upperOrderId);
+   const otherRows=rows.filter(item=>item!==row);
+   return route.fulfill({response,json:[...otherRows,{...row,orderId:lowerOrderId},{...row,orderId:upperOrderId,orderNumber:'QA-CONFLICT'}]});
+  }
   if(!failList)return route.continue();
   failList=false;sawList();
   await listReleased;
@@ -121,6 +134,18 @@ try{for(const width of [360,1280]){
  await card.locator('pre').waitFor();
  assert.equal(await card.locator('pre').textContent(),original);
  console.log('PASS reordered receipt revalidation downloads identical bytes and changed payment is denied',width);
+
+ duplicateList=true;
+ await refresh.press('Enter');
+ await unavailable.waitFor();
+ assert.equal(await page.locator('article,pre').count(),0);
+ assert.equal(await page.getByRole('button',{name:/पावती खोलें|पावती डाउनलोड करें/}).count(),0);
+ assert.equal(unexpectedDownloads,0);
+ await refresh.press('Enter');
+ await card.getByRole('button',{name:'पावती खोलें'}).press('Enter');
+ await card.locator('pre').waitFor();
+ assert.equal(await card.locator('pre').textContent(),original);
+ console.log('PASS ambiguous mixed-case order UUID clears receipts and clean retry restores original',width);
 
  await page.evaluate(actor=>window.currentActor=actor,f.other);
  await card.getByRole('button',{name:'पावती डाउनलोड करें (TXT)'}).click();
