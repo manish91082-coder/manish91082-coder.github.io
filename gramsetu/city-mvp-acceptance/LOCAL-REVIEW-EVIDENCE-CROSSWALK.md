@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 9ff9a690
+## City local evidence through 2afadce7
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -179,6 +179,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E06/E13 | Stock-interest current readback | `3cf4fa9d141c254a228823a16e439133857c4dbb` | Synthetic Chromium at 390/1440 px verifies that an acknowledgement followed by a stale list suppresses success and action cards until explicit recheck, without another write. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114898199) |
 | E01/E04/E13 | Pending hygiene catalogue descriptions | `48a41ccd49f4ed23b887201bc932641fd481e197` | Eight exact Hindi product references at 390/1440, reload, research label and no substitute media, ordering or writes. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114961628) |
 | E04/E11/E13 | Unique seller catalogue work list | `9ff9a690fa01dd0abdac698941012cfbcd619493` | Rich seller Chromium at 390/1440 verifies conflicting duplicate denial before permissions and valid refresh recovery. The draft and source receipt regressions pass. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114989857) |
+| E06/E13 | Verified pickup time control | `2afadce7ef04097bd9d5a8f47c074f29499f8e46` | Eight Chromium scenarios at 390/1440 px verify delayed success, empty/unavailable response, explicit retry and account change. Wait state suppresses premature selection, quote and order. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115031605) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
