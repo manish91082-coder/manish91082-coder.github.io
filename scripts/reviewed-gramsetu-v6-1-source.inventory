@@ -1415,7 +1415,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-buyer-restore.cjs": {
       "mode": "100644",
-      "sha256": "0003c1eac20caef41483f1689a8147848042cf1ea569454d392b9e0544ac41e2"
+      "sha256": "5c41946325ca8d04dc527d76bc21c1168519ac9f63f8ecaabc07eb79dfc2eca9"
     },
     "gramsetu/marketplace/e2e/city-commercial-cancel-buyer-restore.cjs": {
       "mode": "100644",

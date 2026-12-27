@@ -297,12 +297,25 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await page.evaluate(({U,S,SL2,O,L,T,H})=>{
   qa.user=U;
   qa.rows=[{order_id:O,order_number:'QA-unpaid',order_status:'SELLER_ACCEPTED',payment_status:'NOT_STARTED',amount_minor:3000,currency:'INR',quantity:1,product_name:'कपड़ा',seller_name:'कारीगर',pickup_site_name:'केंद्र',mode:'test',opens_at:'2026-12-27T11:00:00+05:30',closes_at:'2026-12-27T12:00:00+05:30'}];
-  qa.slotReads=0;qa.slotWrites=[];qa.paymentCalls=0;qa.slotAvailable=false;
+  qa.slotReads=0;qa.slotWrites=[];qa.paymentCalls=0;qa.slotAvailable=false;qa.commitSlotBeforeLoss=false;qa.slotChanged=false;
   const available={status:'AVAILABLE',orderId:O,packetId:L,requestId:SL2,paymentAllowed:true,terms:T,quote:{offer_scope_id:S,pickup_slot_id:SL2,quantity:1,currency:'INR',unit_price_minor:2500,subtotal_minor:2500,tax_minor:0,pickup_fee_minor:500,total_minor:3000,sale_model:'INDEPENDENT_SELLER_ONLINE',seller_of_record_id:S,stock_owner_id:S,invoice_issuer_id:S,refund_owner_id:S,terms_sha256:H,pickup_site_name:'केंद्र',opens_at:'2026-12-27T14:00:00+05:30',closes_at:'2026-12-27T15:00:00+05:30'}};
   const unexpectedPayment=async()=>{qa.paymentCalls++;throw Error('Unexpected payment action');};
   qa.m.configureCityCommercialBuyer({...qa.config,slotReplacementEnabled:true,
-   readSlotReplacement:async input=>{qa.slotReads++;if(input.orderId!==O)throw Error('Unexpected order');return qa.slotAvailable?available:{status:'UNAVAILABLE',orderId:O,paymentAllowed:true};},
-   applySlotReplacement:async input=>{qa.slotWrites.push(input);qa.slotAvailable=false;throw Error('Synthetic response lost without committing a change');},
+   readSlotReplacement:async input=>{
+    qa.slotReads++;
+    if(input.orderId!==O)throw Error('Unexpected order');
+    if(qa.slotChanged)return {status:'PROFILE_REVIEW_REQUIRED',orderId:O,slotId:SL2,paymentAllowed:false};
+    return qa.slotAvailable?available:{status:'UNAVAILABLE',orderId:O,paymentAllowed:true};
+   },
+   applySlotReplacement:async input=>{
+    qa.slotWrites.push(input);
+    qa.slotAvailable=false;
+    if(qa.commitSlotBeforeLoss){
+     qa.slotChanged=true;
+     qa.rows[0]={...qa.rows[0],opens_at:available.quote.opens_at,closes_at:available.quote.closes_at};
+    }
+    throw Error('Synthetic response lost');
+   },
    readPaymentStatus:unexpectedPayment,startPayment:unexpectedPayment,openPaymentCheckout:unexpectedPayment,confirmPaymentCheckout:unexpectedPayment});
   qa.panel=qa.m.mountCityCommercialBuyer('/workspace/customer/orders',qa.target);
  },{U,S,SL2,O,L,T,H});
@@ -334,6 +347,32 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await pay.waitFor();
  assert.deepEqual(await page.evaluate(()=>[qa.slotReads,qa.slotWrites.length,qa.slotWrites[0]?.confirmed,qa.paymentCalls]),[3,1,true,0]);
  console.log('PASS Q90 unavailable time retains prior window, and uncertain synthetic response needs explicit readback with focused recovery',viewport.width);
+ await page.evaluate(()=>{qa.slotAvailable=true;qa.commitSlotBeforeLoss=true;});
+ await reread();
+ await slotPanel.getByRole('button',{name:'दूसरा समय देखें'}).press('Enter');
+ const offeredTime=(await newWindow.textContent()).replace(/^नया समय:/,'अभी का समय:');
+ assert.notEqual(offeredTime,previousTime);
+ await slotPanel.getByRole('checkbox').check();
+ await confirmSlot.press('Enter');
+ await slotRetry.waitFor();
+ assert.equal(await slotOld.textContent(),previousTime);
+ assert.equal(await pay.count(),0);
+ const reviewRequired=slotPanel.getByText(/नया समय सर्वर पर दर्ज है/);
+ assert.equal(await reviewRequired.count(),0);
+ await slotRetry.press('Enter');
+ await reviewRequired.waitFor();
+ assert.equal(await slotOld.textContent(),offeredTime);
+ assert.equal(await pay.count(),0);
+ assert.equal(await slotPanel.getByRole('button',{name:'दूसरा समय देखें'}).count(),0);
+ await page.evaluate(()=>{
+  qa.panel.dispose();
+  qa.panel=qa.m.mountCityCommercialBuyer('/workspace/customer/orders',qa.target);
+ });
+ await reviewRequired.waitFor();
+ assert.equal(await slotOld.textContent(),offeredTime);
+ assert.equal(await pay.count(),0);
+ assert.deepEqual(await page.evaluate(()=>[qa.slotReads,qa.slotWrites.length,qa.slotWrites[1]?.confirmed,qa.paymentCalls]),[6,2,true,0]);
+ console.log('PASS Q90 replacement recorded before synthetic response loss, explicit readback and remount show the new window with payment closed',viewport.width);
  await page.evaluate(()=>qa.panel.dispose());
  await page.close(); console.log('PASS commercial buyer mock browser',viewport.width);
 }}finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exit(1)});
