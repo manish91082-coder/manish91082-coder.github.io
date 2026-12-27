@@ -63,12 +63,18 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
  const status=text("p","");status.role="status";status.setAttribute("aria-live","polite");
  const rows=document.createElement("div");rows.className="gs-grid";
  panel.append(refresh,status,rows);
+ function setBusy(value){
+  busy=value;
+  if(disposed)return;
+  if(value)refresh.setAttribute("aria-disabled","true");
+  else refresh.removeAttribute("aria-disabled");
+ }
  const active=g=>!disposed&&panel.isConnected&&generation===g;
  const clear=()=>rows.replaceChildren();
  async function verify(expected){const who=actor(await config.getSession(true));if(op==="BUYER"&&who!==ownerActor){pendingBuyer.clear();ownerActor=who;}if(!who||expected&&who!==expected)throw Error("scope changed");return who;}
  function fail(){clear();status.textContent="वापसी का रिकॉर्ड नहीं खुला। अनुमति या कनेक्शन जाँचें। मदद लेने का विकल्प खुला रखें।";}
  async function load(){
-  if(busy||disposed)return;busy=true;refresh.disabled=true;const g=++generation;clear();status.textContent="सर्वर से वापसी के रिकॉर्ड खुल रहे हैं…";
+  if(busy||disposed)return;setBusy(true);const g=++generation;clear();status.textContent="सर्वर से वापसी के रिकॉर्ड खुल रहे हैं…";
   try{
    const who=await verify();if(!active(g))return;
    const data=await config.callRpc("list_my_city_commercial_return_work",{p_operation:op,p_limit:20});
@@ -83,7 +89,7 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
    status.textContent=data.rows.some(row=>receiptAcknowledged(who,row))
     ?"प्राप्ति सर्वर पर दर्ज हुई। कार्यसूची का मिलान बाकी है। फिर देखें।"
     :"सर्वर के वर्तमान वापसी रिकॉर्ड दिख रहे हैं।";
-  }catch{if(active(g))fail();}finally{busy=false;if(!disposed)refresh.disabled=false;}
+  }catch{if(active(g))fail();}finally{setBusy(false);}
  }
  function render(row,who,g){
   const orderKey=row.order_id.toLowerCase();let frozenBuyer=op==="BUYER"?pendingBuyer.get(orderKey):null;
@@ -175,7 +181,9 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
    if(op==="BUYER"){method="request_my_city_commercial_return";args=frozenBuyer??{p_order_id:row.order_id,p_return_id:retry,p_quantity:n,p_reason_code:reason.value,p_note:note.value.trim()||null,p_confirmed:true};expected=args.p_return_id;}
    else if(op==="REVIEW"){method="approve_city_commercial_return";expected=row.return_id;args={p_order_id:row.order_id,p_return_id:row.return_id,p_request_id:retry,p_quantity:n,...(serverStaffEvidence?{}:{p_evidence_sha256:evidence.value.trim()}),p_confirmed:true};}
    else {method="receive_city_commercial_return";expected=row.return_id;args={p_order_id:row.order_id,p_return_id:row.return_id,p_request_id:retry,p_quantity:n,p_condition:condition.value,...(serverStaffEvidence?{}:{p_evidence_sha256:evidence.value.trim()}),p_confirmed:true};}
-   busy=true;refresh.disabled=true;fs.disabled=true;
+   const moveFocus=form.contains(document.activeElement);
+   setBusy(true);fs.disabled=true;
+   if(moveFocus)refresh.focus();
    try{
     await verify(who);if(!active(g))return;
     if(op!=="BUYER"&&!staffConsentCurrent()){askForStaffConsent();return;}
@@ -183,11 +191,11 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
     const saved=await config.callRpc(method,args);await verify(who);if(!active(g))return;
     if(typeof saved!=="string"||saved.toLowerCase()!==expected.toLowerCase())throw Error("result invalid");
     if(op==="RECEIVE")acknowledgedReceipts.add(receiptKey(who,row));
-    busy=false;refresh.disabled=false;await load();
+    setBusy(false);await load();
     if(active(g+1)&&status.textContent==="सर्वर के वर्तमान वापसी रिकॉर्ड दिख रहे हैं।")status.textContent=op==="BUYER"&&pendingBuyer.has(orderKey)?pendingNotice:"काम सर्वर पर दर्ज हुआ। नया वापसी रिकॉर्ड ऊपर है।";
    }catch{
     if(active(g)){try{await verify(who);}catch{fail();return;}check.checked=false;buyerConsent=null;staffConsent=null;if(frozenBuyer){lockBuyer();local.textContent="सर्वर की पुष्टि नहीं मिली। "+pendingNotice;}else local.textContent="सर्वर की पुष्टि नहीं मिली। वही विवरण फिर जाँचें और दोबारा पुष्टि करें, या नया रिकॉर्ड खोलें।";}
-   }finally{busy=false;if(!disposed)refresh.disabled=false;fs.disabled=false;}
+   }finally{setBusy(false);fs.disabled=false;}
   });
   card.append(form);rows.append(card);
  }

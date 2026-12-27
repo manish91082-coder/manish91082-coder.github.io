@@ -15,7 +15,7 @@ async function run(browser, width) {
   const errors = [];
   const holdAck = Promise.withResolvers();
   const entered = Promise.withResolvers();
-  let received = false, staleReceive = false;
+  let received = false, staleReceive = false, heldQueue = null, queueReads = 0;
   page.on('pageerror', error => errors.push(error.message));
   await page.route('**/*', route => {
     const url = new URL(route.request().url());
@@ -28,6 +28,13 @@ async function run(browser, width) {
     const info = { order_id: order, order_number: 'QA-RETURN-ORDER', product_name_snapshot: 'QA return pack', location_name: 'QA counter' };
     if (method === 'list_my_city_commercial_return_work') {
       assert.equal(args.p_limit, 20);
+      queueReads++;
+      if (heldQueue) {
+        const gate = heldQueue;
+        heldQueue = null;
+        gate.started.resolve();
+        await gate.release.promise;
+      }
       let rows = [];
       if (args.p_operation === 'RECEIVE' && actor === counter && (!received || staleReceive)) {
         rows = [{ ...info, return_id: returned, status: 'APPROVED', reason_code: 'WRONG_ITEM', requested_quantity: 1 }];
@@ -76,6 +83,23 @@ async function run(browser, width) {
   const condition = form.getByRole('combobox');
   const send = form.getByRole('button', { name: 'वापस मिला सामान अलग दर्ज करें' });
   const refresh = page.getByRole('button', { name: 'वापसी के रिकॉर्ड फिर देखें' });
+  await form.waitFor();
+  const beforeRefresh = queueReads;
+  const gate = {started:Promise.withResolvers(),release:Promise.withResolvers()};
+  heldQueue = gate;
+  try {
+    await refresh.press('Enter');
+    await gate.started.promise;
+    assert.equal(await refresh.evaluate(el => document.activeElement === el),true,'return work refresh keeps keyboard focus while loading');
+    assert.equal(await refresh.getAttribute('aria-disabled'),'true');
+    await page.keyboard.press('Space');
+    assert.equal(queueReads,beforeRefresh+1);
+  } finally {
+    gate.release.resolve();
+  }
+  await form.waitFor();
+  assert.equal(await refresh.evaluate(el => document.activeElement === el),true);
+  assert.equal(await refresh.getAttribute('aria-disabled'),null);
   await form.getByRole('spinbutton').fill('1');
   await condition.selectOption('INTACT');
   await check.check();
@@ -86,8 +110,12 @@ async function run(browser, width) {
   assert.equal(await check.isChecked(), false);
 
   await check.check();
-  await send.click();
+  await send.press('Enter');
   await entered.promise;
+  assert.equal(await refresh.evaluate(el => document.activeElement === el),true);
+  assert.equal(await refresh.getAttribute('aria-disabled'),'true');
+  await page.keyboard.press('Enter');
+  assert.equal(writes.length,1);
   await page.evaluate(actor => {
     window.actor = actor;
     window.dispatchEvent(new Event('gramsetu:staging-session-changed'));
@@ -95,7 +123,7 @@ async function run(browser, width) {
   await page.getByText(/खाता या सत्र बदल गया/).waitFor();
   assert.equal(await page.locator('article').count(), 0);
   holdAck.resolve();
-  await page.waitForFunction(() => !document.querySelector('[data-aftercare-refresh]').disabled);
+  await page.waitForFunction(() => !document.querySelector('[data-aftercare-refresh]')?.hasAttribute('aria-disabled'));
   assert.equal(await page.getByText(/काम सर्वर पर दर्ज हुआ/).count(), 0);
   await refresh.click();
   await page.getByText('अभी आपके लिए कोई अधिकृत वापसी का काम नहीं।').waitFor();
