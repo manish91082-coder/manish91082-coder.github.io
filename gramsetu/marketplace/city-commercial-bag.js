@@ -145,12 +145,12 @@ export function mountCityCommercialBag(path,target){
   }
   card.append(el("a","मेरे ऑर्डर और अलग रसीदें खोलें",{href:"#/workspace/customer/orders"}));return card;
  }
- async function run(operation,failureMessage="काम की स्थिति अभी स्पष्ट नहीं। पहले स्थिति फिर जाँचें; दोहरा ऑर्डर या भुगतान न करें।"){
+ async function run(operation,failureMessage="काम की स्थिति अभी स्पष्ट नहीं। पहले स्थिति फिर जाँचें; दोहरा ऑर्डर या भुगतान न करें।",slotRefresh=null){
   if(busy||!live()||networkLocked)return;if(offline()){notice("नेटवर्क नहीं है। थैला इसी टैब में है; फिर जुड़ने पर खुद जाँचें।");return;}busy=true;const c=config;
   for(const control of body.querySelectorAll("input, select"))control.disabled=true;
   try{const id=await account(),g=epoch;if(!id||!live()||c!==config){notice("पहले अपना अधिकृत खाता खोलें।");return;}await operation(id,g,c);}
   catch{notice(failureMessage);}
-  finally{busy=false;if(live())void render();}
+  finally{busy=false;if(live())void render(false,slotRefresh);}
  }
  const stable=async(id,g,c)=>!offline()&&await account()===id&&!offline()&&epoch===g&&config===c;
  async function checkPending(id,g,c){
@@ -239,10 +239,12 @@ export function mountCityCommercialBag(path,target){
   if(new Set(keys).size!==keys.length){notice("उसी विक्रेता और केंद्र का वही सामान दो बार चुना गया है। थैला फिर जाँचें।");return;}
   pending={id:crypto.randomUUID(),items,total,fee,submitted:false,checkedAbsent:false};notice("हर ऑर्डर की मात्रा, पूरा दाम, समय और शर्तें पढ़कर पुष्टि करें।");
  }
- async function render(localOnly=false){
+ async function render(localOnly=false,slotRefresh=null){
   const version=++localVersion;if(!live())return;
   if(networkLocked||offline()){body.replaceChildren(el("p","थैले की जानकारी सुरक्षित रूप से छिपी है। नेटवर्क लौटने पर अपना खाता फिर जाँचें।"));if(!offline())body.append(btn("सुरक्षित थैला फिर खोलें",()=>void reopen()));return;}
-  const id=localOnly?user:await account();if(!live()||version!==localVersion)return;body.replaceChildren();
+  const id=localOnly?user:await account();if(!live()||version!==localVersion)return;
+  const restoreScope=slotRefresh===document.activeElement?slotRefresh?.closest('[data-commercial-bag-entry]')?.dataset.commercialBagEntry:null;
+  body.replaceChildren();
   if(!id){body.append(el("p","खरीदारी के लिए अपने खाते में साइन इन करें।"));return;}
   if(lastReceipt&&!localOnly&&!offline())body.append(receipt(id));
   if(pending?.submitted){body.append(el("p","पिछली खरीदारी की स्थिति पहले जाँचें। नया ऑर्डर अभी नहीं भेजें।"),btn("सर्वर से खरीदारी जाँचें",()=>void run(checkPending)));if(pending.checkedAbsent)body.append(btn("वही अनुरोध फिर भेजें",()=>void run(submit)));return;}
@@ -280,7 +282,7 @@ export function mountCityCommercialBag(path,target){
    const s=el("select",null,{"aria-label":"केंद्र का समय "+e.offer.product_name});s.append(el("option","समय चुनें",{value:""}));
    for(const slot of e.slots)s.append(el("option",date(slot.opens_at)+" से "+date(slot.closes_at),{value:slot.slot_id}));
    s.value=e.slot;s.addEventListener("change",()=>{if(!busy){e.slot=s.value;pending=null;}});
-   card.append(q,s,btn("केंद्र के समय जाँचें",()=>void run(async(id,g,c)=>{
+   const refreshSlots=btn("केंद्र के समय जाँचें",()=>void run(async(id,g,c)=>{
     let slots;
     try{slots=await rpc("list_my_city_commercial_pickup_slots",{p_scope:e.offer.id});}catch{}
     if(!await stable(id,g,c)||!live()||entries.get(e.offer.id)!==e)return;
@@ -301,7 +303,10 @@ export function mountCityCommercialBag(path,target){
     else if(kept)notice(`${product_name} का चुना समय अभी उपलब्ध है।`);
     else if(selected)notice(`${product_name} का चुना समय बदल गया है। उपलब्ध समय फिर चुनें।`);
     else notice(`${product_name} के लिए केंद्र का समय चुनें।`);
-   },`${product_name} के समय की पुष्टि नहीं मिली। केंद्र के समय फिर जाँचें।`)),btn("थैले से हटाएँ",()=>{if(!busy){entries.delete(e.offer.id);pending=null;notify();void render();}}));body.append(card);
+   },`${product_name} के समय की पुष्टि नहीं मिली। केंद्र के समय फिर जाँचें।`,refreshSlots));
+   card.append(q,s,refreshSlots,btn("थैले से हटाएँ",()=>{if(!busy){entries.delete(e.offer.id);pending=null;notify();void render();}}));
+   body.append(card);
+   if(restoreScope===e.offer.id)refreshSlots.focus({preventScroll:true});
   }
   body.append(btn("सभी दाम और शर्तें जाँचें",()=>void run(review,"दाम और शर्तें अभी नहीं जाँची जा सकीं। थैला फिर खोलकर कोशिश करें।")),el("a","और सामान जोड़ें",{href:"#/commercial-city"}));
  }

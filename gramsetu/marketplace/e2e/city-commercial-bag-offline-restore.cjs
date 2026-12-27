@@ -175,9 +175,11 @@ async function refreshPickupSlots(page) {
  await chooser.selectOption(L1);
  await second.getByRole('button',{name:'केंद्र के समय जाँचें'}).click();
  await second.locator('select').selectOption(L2);
- await refresh.click();
+ await refresh.focus();
+ await page.keyboard.press('Enter');
  await expect(status).toHaveText('QA woven का चुना समय अभी उपलब्ध है।',{timeout:5000});
  await expect(chooser).toHaveValue(L1);
+ await expect(refresh).toBeFocused();
  for(const response of ['moved','removed']){
   await state(response);
   await refresh.click();
@@ -187,12 +189,14 @@ async function refreshPickupSlots(page) {
  }
  for(const response of ['failed','invalid','reversed','empty']){
   await state(response);
-  await refresh.click();
+  await refresh.focus();
+  await page.keyboard.press('Enter');
   await expect(status).toHaveText(response==='empty'
    ?'QA woven के लिए अभी केंद्र का समय उपलब्ध नहीं है।'
    :'QA woven के समय की पुष्टि नहीं मिली। केंद्र के समय फिर जाँचें।');
   await expect(chooser.locator('option')).toHaveCount(1);
   await expect(chooser).toHaveValue('');
+  await expect(refresh).toBeFocused();
   await expect(first.locator('input')).toHaveValue('2');
   await expect(second.locator('select')).toHaveValue(L2);
   await state(null);

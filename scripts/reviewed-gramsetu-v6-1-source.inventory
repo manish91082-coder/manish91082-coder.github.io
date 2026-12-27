@@ -215,7 +215,7 @@
     },
     "gramsetu/marketplace/city-commercial-bag.js": {
       "mode": "100644",
-      "sha256": "7cdbf1ee963def980d44cf58d412f7a057efac77d4a6e8251be8e97514a2bf04"
+      "sha256": "a0df5edcff1f654b015b574b772a7cb96e892de25ba593c28418b0be62f428e0"
     },
     "gramsetu/marketplace/city-commercial-build.js": {
       "mode": "100644",
@@ -1407,7 +1407,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-bag-offline-restore.cjs": {
       "mode": "100644",
-      "sha256": "3e166ab63e48be7cb321bcdd416fda7e43bf78f29c6864aa7382e7bc4876acb1"
+      "sha256": "9f5924993fad6126d7078156946cbbd49dc026139fc21642c7fc3671b02229a9"
     },
     "gramsetu/marketplace/e2e/city-commercial-bag.spec.cjs": {
       "mode": "100644",
