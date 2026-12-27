@@ -46,9 +46,24 @@ export function mountCityCommercialDelivery(panel,role,tab,config){
    for(const row of rows){
     const card=document.createElement("article");card.className="gs-card";card.dataset.deliveryEnrollment=row.enrollment_id;
     card.append(N("h4",intake[row.intake_status]),N("p",admissionMessage(row)));
-    if(row.admission_id){const dl=document.createElement("dl");for(const [k,v] of [["सत्यापित परिवहन प्रकार",modes[row.transport_mode]],["दर्ज अधिकतम दैनिक क्षमता",row.max_daily_deliveries],["दर्ज अधिकतम भार",row.max_load_grams+" ग्राम"]])dl.append(N("dt",k),N("dd",v));card.append(dl);}
+    if(row.admission_id){
+     const dl=document.createElement("dl");
+     const current=row.admission_current;
+     const details=[
+      [current?"सत्यापित परिवहन प्रकार":"पिछली जाँच का परिवहन प्रकार",modes[row.transport_mode]],
+      [current?"दर्ज अधिकतम दैनिक क्षमता":"पिछली जाँच में दर्ज दैनिक क्षमता",row.max_daily_deliveries],
+      [current?"दर्ज अधिकतम भार":"पिछली जाँच में दर्ज अधिकतम भार",row.max_load_grams+" ग्राम"]
+     ];
+     for(const [label,value] of details)dl.append(N("dt",label),N("dd",value));
+     card.append(dl);
+    }
     if(row.coverage.length){const section=document.createElement("section");section.append(N("h5","समीक्षित क्षेत्र"));
-     for(const c of row.coverage){const line=document.createElement("article");line.dataset.deliveryPin=c.pincode;line.append(N("p",c.district+" · "+c.pincode),N("p",coverageStates[c.status]),N("p","समीक्षित दैनिक क्षमता: "+c.daily_capacity+" (सेवा का वादा नहीं)"));section.append(line);}
+     for(const c of row.coverage){
+      const line=document.createElement("article");line.dataset.deliveryPin=c.pincode;
+      const capacityLabel=c.status==="REVIEW_REQUIRED"?"पिछली जाँच की दैनिक क्षमता: ":"समीक्षित दैनिक क्षमता: ";
+      line.append(N("p",c.district+" · "+c.pincode),N("p",coverageStates[c.status]),N("p",capacityLabel+c.daily_capacity+" (सेवा का वादा नहीं)"));
+      section.append(line);
+     }
      card.append(section);
     }else card.append(N("p","अभी कोई समीक्षित डिलीवरी क्षेत्र नहीं।"));
     records.append(card);

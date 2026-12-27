@@ -35,6 +35,7 @@ const fixture=JSON.parse(process.env.GRAMSETU_DELIVERY_FIXTURE),stage=process.en
   if(stage==="VERIFIED"){
    await expect(card.getByText("डिलीवरी साथी की क्षमता सत्यापित; सेवा शुरू नहीं।")).toBeVisible();
    await expect(card.locator("[data-delivery-pin='456001']").getByText("क्षेत्र की समीक्षा पास, सेवा शुरू नहीं")).toBeVisible();
+   await expect(card.getByText("सत्यापित परिवहन प्रकार",{exact:true})).toBeVisible();
   }else if(stage==="REVOKED"){
    await expect(card.getByText("पुरानी क्षमता की नई जाँच जरूरी; सेवा शुरू नहीं।")).toBeVisible();
    await expect(card.locator("[data-delivery-pin='456001']").getByText("नई जाँच जरूरी")).toBeVisible();
@@ -52,6 +53,12 @@ const fixture=JSON.parse(process.env.GRAMSETU_DELIVERY_FIXTURE),stage=process.en
    await page.reload();
    await mount();
    await checkTerminalState();
+  }
+  if(stage==="REVOKED"||stage==="WITHDRAWN"){
+   assert.equal(await card.getByText("सत्यापित परिवहन प्रकार",{exact:true}).count(),0);
+   await expect(card.getByText("पिछली जाँच का परिवहन प्रकार",{exact:true})).toBeVisible();
+   await expect(card.getByText("पिछली जाँच में दर्ज दैनिक क्षमता",{exact:true})).toBeVisible();
+   await expect(card.locator("[data-delivery-pin='456001']").getByText("पिछली जाँच की दैनिक क्षमता: 6 (सेवा का वादा नहीं)",{exact:true})).toBeVisible();
   }
   const refresh=page.getByRole("button",{name:"स्थिति फिर देखें"});
   const before=reads;
