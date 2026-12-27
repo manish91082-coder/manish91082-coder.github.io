@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 6c257791
+## City local evidence through e841c08a
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -50,6 +50,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E01/E04 · Hindi incense powder reference | `92a3c9eed9df792d6b4187786661f23a77574a60` | Sourced the raw powder form for KBR-02-022. KBR-02-111 remains pending and identifies export grade as unverified. Packaged Chromium at both widths checked the exact description, DOI and missing image. [Catalogue proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8108711408) |
 | E08 · acknowledged center cash queue | `a25d4e0e7aceff88889309a692aae6a37e898b1b` | Direct confirmation or exact readback kept the same stale cash packet read-only during queue refresh. Synthetic Chromium verified no second write, discrepancy message and actor isolation. Native same-scenario evidence follows. Hosted checks remain open. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8108796049) |
 | E08 · native counted cash and stale queue | `6c257791c20e051eb691cd8c2da021ccd3db14a8` | Disposable PostgreSQL and two Chromium widths verified exactly one count during stale list replay. Finance recorded the discrepancy, leaving payment pending, stock held, fulfilment closed and no capture or settlement allocation. [Native and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8108883493) |
+| E08 · matched Center Cash receipt and payout boundary | `e841c08a1c8d8b9267a469290e11aefe4f226499` | PostgreSQL 17.12 and Chromium verified exact ₹30 TEST match, independent handover, owner-only receipt in a fresh context, and independently matched deposit with no payout. Finance and buyer screens stayed read-only after matching. [Native and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8108966275) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
