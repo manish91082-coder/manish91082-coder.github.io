@@ -26,7 +26,14 @@ async function mount(page,config){
      return {sku_id:c.publication.sku,listing_id:c.publication.listing,sale_ready:false};
     }
     throw Error("not approved");
-   },loadApprovedSupplyTerms:async()=>c.terms,
+   },loadApprovedSupplyTerms:async()=>{
+    qa.termsReads=(qa.termsReads??0)+1;
+    if(qa.holdTerms){
+     qa.holdTerms=false;
+     await new Promise(resolve=>{qa.releaseTerms=resolve;});
+    }
+    return qa.c.terms;
+   },
    loadReviewedEvidence:c.evidence?async()=>({...c.evidence,mediaBytes:Uint8Array.from(atob(c.evidence.mediaBase64),x=>x.charCodeAt(0))}):undefined});
   await mod.renderCityCommercialCatalogue("/catalogue/commercial",target);
  },config);
@@ -54,6 +61,34 @@ test("wrong supply terms and missing reviewer evidence cannot confirm",async({pa
  await p.getByRole("button",{name:"वास्तविक प्रमाण खोलें"}).click();await expect(p.getByText(/वास्तविक प्रमाण सत्यापित नहीं हुए/)).toBeVisible();
  await expect(p.getByRole("button",{name:"स्वतंत्र समीक्षा दर्ज करें"})).toHaveCount(0);
  expect(await page.evaluate(()=>qa.calls.filter(x=>x.name==="review_city_commercial_catalogue"))).toEqual([]);
+});
+test("producer keeps keyboard focus while opening and retrying approved supply terms",async({page})=>{
+ const row={draft_id:id(3),policy_id:id(2),product_name:"QA",variant_name:"blue",producer_name:"P",seller_name:"S",pack_quantity:1,pack_unit:"piece",price_minor:2500,supply_terms_sha256:sha(TERMS)};
+ const p=await mount(page,{user:id(1),enabled:true,context:{policy:null,seller_sites:[],sources:[],families:[]},rows:[row],permissions:{draft_id:row.draft_id,can_producer_confirm:true},terms:"altered"});
+ const open=p.getByRole("button",{name:"स्वीकृत आपूर्ति शर्तें पढ़ें"});
+ const confirm=p.getByRole("button",{name:"उत्पादक पुष्टि दर्ज करें"});
+ await page.evaluate(()=>{qa.holdTerms=true;});
+ await open.press("Enter");
+ await page.waitForFunction(()=>Boolean(qa.releaseTerms));
+ try{
+  await expect(open).toBeFocused({timeout:2000});
+  await expect(open).toHaveAttribute("aria-disabled","true");
+  await page.keyboard.press("Enter");
+  expect(await page.evaluate(()=>qa.termsReads)).toBe(1);
+  await expect(confirm).toHaveCount(0);
+ }finally{await page.evaluate(()=>qa.releaseTerms());}
+ await expect(p.getByText(/स्वीकृत शर्तें नहीं मिलीं/)).toBeVisible();
+ await expect(open).toBeFocused();
+ await expect(open).toBeEnabled();
+ await page.evaluate(terms=>{qa.c.terms=terms;},TERMS);
+ await page.keyboard.press("Enter");
+ await expect(p.getByText(TERMS,{exact:true})).toBeVisible();
+ await expect(open).toBeFocused();
+ await expect(confirm).toHaveCount(1);
+ await expect(p.getByRole("checkbox")).not.toBeChecked();
+ await page.keyboard.press("Enter");
+ expect(await page.evaluate(()=>qa.termsReads)).toBe(2);
+ expect(await page.evaluate(()=>qa.calls.filter(x=>x.name==="confirm_city_commercial_catalogue_producer"))).toHaveLength(0);
 });
 test("actual disposable SQL browser author→producer→verifier→Ops, no commerce",async({page,request})=>{
  test.skip(!FIX,"explicit local disposable SQL bridge only");

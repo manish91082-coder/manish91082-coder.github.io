@@ -250,13 +250,29 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
     card.append(node("p",(row.listing_id||row.sku_id)&&!validPublication?"सूची की पूर्ण पुष्टि नहीं मिली। स्टॉक या बिक्री की मंज़ूरी नहीं।":validPublication?"सूची तैयार है। स्टॉक, मार्ग, ऑफ़र और बिक्री की अलग मंज़ूरी बाकी।":row.reviewed?"स्वतंत्र जाँच पूरी। अलग संचालन मंज़ूरी बाकी।":row.producer_confirmed?"उत्पादक की पुष्टि दर्ज। प्रमाण की स्वतंत्र जाँच बाकी।":"उत्पादक की पुष्टि बाकी।"));
     work.append(card);
     if((a.actionDraft===null||a.actionDraft===row.draft_id)&&capability("confirm_city_commercial_catalogue_producer")&&permissions.can_producer_confirm===true&&!row.producer_confirmed){
-     const show=node("button","स्वीकृत आपूर्ति शर्तें पढ़ें");show.type="button";card.append(show);
-     show.addEventListener("click",async()=>{show.disabled=true;try{
-      if(typeof a.loadApprovedSupplyTerms!=="function")throw Error("TERMS_UNAVAILABLE");
-      const text=await exactText(await a.loadApprovedSupplyTerms({policyId:exactId(row.policy_id),termsSha256:row.supply_terms_sha256}),row.supply_terms_sha256);
-      if(!live(version)||await session()!==user||!live(version))return;
-      const pre=node("pre",text);pre.style.whiteSpace="pre-wrap";card.append(pre,confirmForm("मैं ये जाँची हुई आपूर्ति शर्तें स्वीकार करता/करती हूँ।","उत्पादक पुष्टि दर्ज करें",()=>mutate(version,"confirm_city_commercial_catalogue_producer",{p_draft:row.draft_id,...(a.ops0212?{}:{p_terms_sha256:row.supply_terms_sha256})})));
-     }catch{if(live(version)){card.append(node("p","स्वीकृत शर्तें नहीं मिलीं। पुष्टि बंद है।"));show.disabled=false;}}});
+     const show=node("button","स्वीकृत आपूर्ति शर्तें पढ़ें"),termsStatus=node("p","");
+     show.type="button";
+     termsStatus.setAttribute("role","status");
+     card.append(show,termsStatus);
+     show.addEventListener("click",async()=>{
+      if(!live(version)||show.hasAttribute("aria-disabled"))return;
+      show.setAttribute("aria-disabled","true");
+      termsStatus.textContent="आपूर्ति शर्तें खोली जा रही हैं…";
+      try{
+       if(typeof a.loadApprovedSupplyTerms!=="function")throw Error("TERMS_UNAVAILABLE");
+       const text=await exactText(await a.loadApprovedSupplyTerms({policyId:exactId(row.policy_id),termsSha256:row.supply_terms_sha256}),row.supply_terms_sha256);
+       if(!live(version)||await session()!==user||!live(version))return;
+       const pre=node("pre",text);
+       pre.style.whiteSpace="pre-wrap";
+       card.append(pre,confirmForm("मैं ये जाँची हुई आपूर्ति शर्तें स्वीकार करता/करती हूँ।","उत्पादक पुष्टि दर्ज करें",()=>mutate(version,"confirm_city_commercial_catalogue_producer",{p_draft:row.draft_id,...(a.ops0212?{}:{p_terms_sha256:row.supply_terms_sha256})})));
+       termsStatus.textContent="स्वीकृत आपूर्ति शर्तें खुल गईं।";
+      }catch{
+       if(live(version)){
+        termsStatus.textContent="स्वीकृत शर्तें नहीं मिलीं। पुष्टि बंद है।";
+        show.removeAttribute("aria-disabled");
+       }
+      }
+     });
     }
     if((a.actionDraft===null||a.actionDraft===row.draft_id)&&capability("review_city_commercial_catalogue")&&permissions.can_review===true&&row.producer_confirmed&&!row.reviewed&&uuid.test(row.manifest_id||"")){
      const show=node("button","वास्तविक प्रमाण खोलें");show.type="button";card.append(show);
