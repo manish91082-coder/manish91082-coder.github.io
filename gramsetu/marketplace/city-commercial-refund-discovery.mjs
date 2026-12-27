@@ -42,6 +42,12 @@ export function mountCityRefundDiscovery(panel,{mode,role,expectedActor,getSessi
     await verify();
     if(!active(g))return;
     if(!rowOK(current)||current.handle!==row.handle||current.orderLabel!==row.orderLabel)throw Error('INVALID_ROW');
+    if(current.amountMinor!==row.amountMinor||current.kind!==row.kind){
+     content.replaceChildren(el('p','धनवापसी की राशि या मामले का प्रकार बदल गया है। ताज़ा सूची फिर जाँचें।'));
+     status.textContent='पहले देखे रिकॉर्ड से नई जानकारी का मिलान नहीं हुआ।';
+     if(document.activeElement===document.body)refresh.focus();
+     return;
+    }
     detail.append(el('h5','ताज़ा सर्वर पुष्टि'));
     summary(detail,current);
     status.textContent='इस रिकॉर्ड की ताज़ा स्थिति दिख रही है।';
