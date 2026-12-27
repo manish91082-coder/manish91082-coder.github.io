@@ -23,7 +23,7 @@ async function mountReceiptPage(page,url,actor){
 const receiptCard=(page,orderNumber)=>page.locator('article').filter({hasText:orderNumber});
 async function downloadReceipt(page,card){
  const [download]=await Promise.all([
-  page.waitForEvent('download'),
+  page.waitForEvent('download',{timeout:6000}),
   card.getByRole('button',{name:'पावती डाउनलोड करें (TXT)'}).click()
  ]);
  return {name:download.suggestedFilename(),content:await readFile(await download.path(),'utf8')};
@@ -40,7 +40,7 @@ try{for(const width of [360,1280]){
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
  const original=await card.locator('pre').textContent();
  const refresh=page.getByRole('button',{name:'पावती सूची फिर देखें'});
- let listReads=0,failList=true,failDetail=false;
+ let listReads=0,failList=true,failDetail=false,detailVariant=null;
  let sawList,finishList;
  const listStarted=new Promise(resolve=>{sawList=resolve;});
  const listReleased=new Promise(resolve=>{finishList=resolve;});
@@ -52,9 +52,20 @@ try{for(const width of [360,1280]){
   return route.fulfill({status:503,json:{error:'synthetic unavailable'}});
  });
  await page.route('**/rpc/read_my_city_commercial_customer_receipt',async route=>{
-  if(!failDetail)return route.continue();
-  failDetail=false;
-  return route.fulfill({status:503,json:{error:'synthetic unavailable'}});
+  if(failDetail){
+   failDetail=false;
+   return route.fulfill({status:503,json:{error:'synthetic unavailable'}});
+  }
+  if(!detailVariant)return route.continue();
+  const variant=detailVariant;
+  detailVariant=null;
+  const response=await route.fetch();
+  assert(response.ok());
+  const original=await response.json();
+  const value=variant==='reordered'
+   ?Object.fromEntries(Object.entries(original).reverse())
+   :{...original,taxMinor:original.taxMinor+100,captureMinor:original.captureMinor+100};
+  return route.fulfill({response,json:value});
  });
  const unavailable=page.getByText('पावती सत्यापित नहीं हुई।',{exact:false});
  try{
@@ -80,12 +91,25 @@ try{for(const width of [360,1280]){
  assert.equal(await card.locator('pre').textContent(),original);
  assert.equal(listReads,3);
  console.log('PASS receipt refresh and detail failures, explicit retry, exact original amount and keyboard focus',width);
+ detailVariant='reordered';
  const download=await downloadReceipt(page,card);
  const documentNumber=original.split('\n').find(line=>line.startsWith('पावती: ')).slice('पावती: '.length);
  assert.match(documentNumber,/^QA-RECEIPT-/);
  assert.deepEqual(download,{name:documentNumber+'.txt',content:original});
  let unexpectedDownloads=0;
  page.on('download',()=>{unexpectedDownloads++;});
+ detailVariant='changed';
+ await card.getByRole('button',{name:'पावती डाउनलोड करें (TXT)'}).press('Enter');
+ await unavailable.waitFor();
+ assert.equal(await page.locator('pre').count(),0);
+ assert.equal(unexpectedDownloads,0);
+ assert(await refresh.evaluate(button=>button===document.activeElement));
+ await refresh.press('Enter');
+ await card.getByRole('button',{name:'पावती खोलें'}).press('Enter');
+ await card.locator('pre').waitFor();
+ assert.equal(await card.locator('pre').textContent(),original);
+ console.log('PASS reordered receipt revalidation downloads identical bytes and changed payment is denied',width);
+
  await page.evaluate(actor=>window.currentActor=actor,f.other);
  await card.getByRole('button',{name:'पावती डाउनलोड करें (TXT)'}).click();
  await unavailable.waitFor();
