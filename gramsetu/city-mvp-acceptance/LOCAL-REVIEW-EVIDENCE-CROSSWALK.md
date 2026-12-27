@@ -8,6 +8,32 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
+## City local evidence through 74f6a48e
+
+The table records the exact tested commits. Each row contributes to an existing
+acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
+or 47 dashboard options. Draft PR #48 is at remote commit
+`b0c666776ae1c6bd5ae48ca1f807bf5108b6a093`. Its GitHub CI results apply to that
+commit. These newer source checkpoints await GitHub CI and hosted validation.
+
+| Acceptance case | Exact tested commit | Local result |
+| --- | --- | --- |
+| E04/E05/E06 · seller offer and stock expiry | `3697ac769d6129af216b8fb1436c8e850462bdb4` | Disposable PostgreSQL 17.12 rejected the stale quote when the lot reached its expiry date in India. The other seller's offer for the same SKU remained visible and quotable. No order, reservation or payment change. [Native proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8106821001) |
+| E06 · single-offer checkout | `bb35dec779690982c81f36afb676e5dee8521f93` | Synthetic Chromium retained quantity and pickup choice when a fresh quote failed, removed stale consent and focused the Hindi notice. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8106828678) |
+| E06 · multi-seller bag | `cbf7f8887e0ef22b969a3372224c45c28b830b36` | At 390 and 1440 px, an unavailable second seller left both selections in the bag. The notice identified and focused the affected offer. Removing that offer required new consent. Zero order-submit calls. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8106869652) |
+| E01 · Hindi catalogue | `683a127e3bab0c41166a64fd97aa322b7801986a` | Six desktop/mobile Chromium checks verified exact-ID illustrative media disclosure, a missing-image state and the catalogue-link accessible description after image failure. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8106904120) |
+| E04/E11 · seller dashboard | `c747494d53894daf73e152fa26e0e863662d8fec` | Enter in family search issued only a scoped read and retained the filled seller draft. The explicit submit control still performed the authorized write. Desktop, mobile-width and direct-route synthetic checks passed. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8106946079) |
+| E09 · return deadlines | `b930f948319f44af1a05485cef8cf9b74e49d6b0` | Both return deadlines produced Hindi feedback, cleared stale consent and retained quantity. Zero write attempts. [Browser and unit proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8106968388) |
+| E09 · return list | `03525c468dc586d8391d9b1000e92c590e160829` | Keyboard refresh retained focus on success and failure, suppressed duplicate reads and recovered on explicit retry. [Browser and unit proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8106998404) |
+| E09 · return options | `74f6a48e4a434dbc041dec883df37702170c0922` | An invalid pack count moved focus to the input without an RPC. Repeated activation while waiting sent one scoped read. A response to an older selection stayed hidden. The exact closed archive and private source-only restore passed. [Browser and unit proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107015345) |
+
+Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
+and refund, media rights, physical-device and field checks and commercial release
+approval remain open. The 17 [shortlisted photos](CITY-SHORTLIST-PHOTO-EVIDENCE.md)
+have historical source evidence and still await commercial rights and seller-pack
+verification. The Support/private-photo review remains
+`BLOCKED_PENDING_OPENAI_REVIEW`. The release flag remains `production_ready=false`.
+
 The exact 9a8 actor-runtime CI run 51733515738 has completed successful
 individual jobs: actual integrated city chain 159927791141 (checkout and
 seller acceptance, simulated capture, pack/independent counter handover,
