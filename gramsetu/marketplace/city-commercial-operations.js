@@ -36,6 +36,10 @@ const allowed={
  PACK:{order:"PAYMENT_PENDING",ready:"PAYMENT_AND_SCOPE_VERIFIED",blocked:"PAYMENT_OR_SCOPE_REVIEW_REQUIRED",title:"पैकिंग के लिए ऑर्डर",action:"पैकिंग दर्ज करें",rpc:"pack_city_commercial_pickup"},
  HANDOVER:{order:"PACKED",ready:"PAYMENT_AND_SCOPE_VERIFIED",blocked:"PAYMENT_OR_SCOPE_REVIEW_REQUIRED",title:"केंद्र से सामान सौंपें",action:"सामान सौंपना दर्ज करें",rpc:"handover_city_commercial_pickup"},
 };
+const acknowledgement={
+ PACK:{queue:"सर्वर ने पैकिंग की पुष्टि की। कार्यसूची का मिलान बाकी है। काम फिर देखें।",row:"इस ऑर्डर की पैकिंग की पुष्टि मिल चुकी है। इसे फिर दर्ज न करें।"},
+ HANDOVER:{queue:"सर्वर ने सामान सौंपने की पुष्टि की। कार्यसूची का मिलान बाकी है। काम फिर देखें।",row:"इस ऑर्डर का सामान सौंपने की पुष्टि मिल चुकी है। ग्राहक का प्रमाण फिर न माँगें।"},
+};
 const labels={
  CHECKOUT_VERIFIED:"ऑर्डर और रखे गए माल की सर्वर जाँच पास",
  CHECKOUT_REVIEW_REQUIRED:"ऑर्डर/माल की जाँच बाकी",
@@ -74,7 +78,7 @@ export function mountCityCommercialOperations(panel,role,tab,config){
  if(!cityCommercialOperationsEnabled(role,tab,config))return {dispose(){panel.replaceChildren();}};
  const operations=opsFor(role,tab,config);let generation=0,busy=false,disposed=false,currentActor=null;
  // Keep only unresolved operation identity in this mounted view; no private disk.
- const pending=new Map(),acknowledgedPacks=new Set();
+ const pending=new Map(),acknowledgedWork=new Set();
  const workKey=(actor,row,op)=>actor+'|'+row.order_id.toLowerCase()+'|'+op;
  const heading=text("h3","आज का काम");const note=text("p",config.serverCheckoutOnly===true?
   "इस सीमित परीक्षण में सिर्फ़ बिना भुगतान के ऑर्डर की मंज़ूरी है। पैकिंग और सामान सौंपने का काम अभी बंद है।":config.mode==="test"?
@@ -95,7 +99,7 @@ export function mountCityCommercialOperations(panel,role,tab,config){
  };
  const offlineStatus="इंटरनेट बंद है। निजी काम हटाए गए; काम फिर देखने तक कोई अनुरोध नहीं भेजें।";
  const unknownStatus="सर्वर की पुष्टि नहीं मिली। काम फिर देखें; सूची की अनुपस्थिति से अंतिम नतीजा साबित नहीं होता।";
- function invalidate(message,forget=false){generation++;busy=false;clear();if(forget){currentActor=null;pending.clear();acknowledgedPacks.clear();}status.textContent=message;refreshState();}
+ function invalidate(message,forget=false){generation++;busy=false;clear();if(forget){currentActor=null;pending.clear();acknowledgedWork.clear();}status.textContent=message;refreshState();}
  function offline(){invalidate(pending.size?unknownStatus:offlineStatus);}
  function online(){if(!disposed){status.textContent='फिर ऑनलाइन हैं। काम फिर देखें; अपने-आप कोई काम नहीं भेजा गया।';refreshState();}}
  function visibility(){if(document.hidden)invalidate('निजी काम हटाए गए। लौटकर काम फिर देखें।');else if(!disposed){status.textContent='काम फिर देखें।';refreshState();}}
@@ -114,7 +118,7 @@ export function mountCityCommercialOperations(panel,role,tab,config){
   busy=true;refreshState();const g=++generation;clear();status.textContent="सर्वर से नया रिकॉर्ड खुल रहा है…";
   try{
    const actor=await verifyActor();if(!active(g)||!reachable())return;
-   if(currentActor&&currentActor!==actor){pending.clear();acknowledgedPacks.clear();}currentActor=actor;
+   if(currentActor&&currentActor!==actor){pending.clear();acknowledgedWork.clear();}currentActor=actor;
    const data=[];
    for(const op of operations){
     const response=await config.callRpc("list_my_city_commercial_operations_work",{p_operation:op,p_limit:20});
@@ -127,9 +131,8 @@ export function mountCityCommercialOperations(panel,role,tab,config){
     for(const row of response.rows)render(section,row,op,actor,g);
     regions.append(section);
    }
-   const packingStillListed=data.some(([op,response])=>op==="PACK"&&response.rows.some(row=>acknowledgedPacks.has(workKey(actor,row,op))));
-   status.textContent=packingStillListed?
-    "सर्वर ने पैकिंग की पुष्टि की। कार्यसूची का मिलान बाकी है। काम फिर देखें।":
+   const stillListed=data.find(([op,response])=>response.rows.some(row=>acknowledgedWork.has(workKey(actor,row,op))))?.[0];
+   status.textContent=stillListed?acknowledgement[stillListed].queue:
     pending.size?"सर्वर के वर्तमान रिकॉर्ड दिख रहे हैं। पहले अनुरोध की अंतिम पुष्टि अलग से बाकी हो सकती है।":"सर्वर के वर्तमान रिकॉर्ड दिख रहे हैं।";
   }catch{if(active(g))fail();}
   finally{if(active(g)){busy=false;refreshState();}}
@@ -138,8 +141,8 @@ export function mountCityCommercialOperations(panel,role,tab,config){
   const item=allowed[op],card=document.createElement("article");card.className="gs-card";card.dataset.commercialOrder=row.order_id;
   card.append(text("h5",row.product_name_snapshot));makeDetail(card,row);
   const key=workKey(actor,row,op);
-  if(op==="PACK"&&acknowledgedPacks.has(key)){
-   card.append(text("p","इस ऑर्डर की पैकिंग की पुष्टि मिल चुकी है। इसे फिर दर्ज न करें।"));section.append(card);return;
+  if(acknowledgedWork.has(key)){
+   card.append(text("p",acknowledgement[op].row));section.append(card);return;
   }
   if(row.training_status==="REVIEW_REQUIRED"){
    card.append(text("p","इस केंद्र पर सामान सौंपने से पहले प्रशिक्षण की अलग मंज़ूरी चाहिए।"));section.append(card);return;
@@ -218,7 +221,7 @@ export function mountCityCommercialOperations(panel,role,tab,config){
     }
     if(op==="ACCEPT"?!equal(saved):!equal(saved?.order_id)||
      (op==="PACK"?(saved.pack_recorded!==true||saved.request_id!==retry.id):(saved.handover_recorded!==true||saved.handover_id!==retry.id)))throw Error("Result invalid");
-    if(op==="PACK")acknowledgedPacks.add(key);
+    if(Object.hasOwn(acknowledgement,op))acknowledgedWork.add(key);
     pending.delete(key);busy=false;refreshState();await load();
     if(!disposed&&generation===g+1&&currentActor===actor&&reachable()&&status.textContent==="सर्वर के वर्तमान रिकॉर्ड दिख रहे हैं।"){
       status.textContent="काम सर्वर पर दर्ज हुआ। नया रिकॉर्ड ऊपर है।";
@@ -241,7 +244,7 @@ export function mountCityCommercialOperations(panel,role,tab,config){
   card.append(form);section.append(card);
  }
  refresh.addEventListener("click",load);void load();
- return {dispose(){disposed=true;generation++;pending.clear();acknowledgedPacks.clear();currentActor=null;window.removeEventListener('offline',offline);window.removeEventListener('online',online);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('gramsetu:staging-session-changed',session);clear();panel.replaceChildren();}};
+ return {dispose(){disposed=true;generation++;pending.clear();acknowledgedWork.clear();currentActor=null;window.removeEventListener('offline',offline);window.removeEventListener('online',online);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('gramsetu:staging-session-changed',session);clear();panel.replaceChildren();}};
 }
 
 const enquiryStates={
