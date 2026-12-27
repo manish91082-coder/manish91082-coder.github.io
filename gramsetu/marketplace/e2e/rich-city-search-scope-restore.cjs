@@ -126,5 +126,16 @@ await early.locator('[data-directory-district="Dindori"]').waitFor({state:'attac
 assert.equal(await earlyDistrictSearch.inputValue(),'डिंडौरी','catalogue hydration keeps the query typed into the loading directory');
 assert.equal(await earlyDistrictSearch.evaluate(input=>input===document.activeElement),true);
 assert.deepEqual(await early.locator('[data-directory-district]:visible').evaluateAll(links=>links.map(link=>link.dataset.directoryDistrict)),['Dindori']);
+for(const key of ['Narsingpur','constructor',marker,'आगर मालवा','']){
+ await page.goto(base+'#/district?name='+encodeURIComponent(key));
+ await page.getByRole('heading',{name:'जिला निर्देशिका में नहीं मिला'}).waitFor({timeout:2500});
+ assert.equal(await page.locator('[data-gs-query-injection],.product-card,.region-theme-card').count(),0);
+ assert.equal(await page.getByRole('link',{name:'जिला सूची खोलें'}).getAttribute('href'),'#/districts');
+}
+await page.getByRole('link',{name:'जिला सूची खोलें'}).click();
+await page.locator('[data-directory-district="Narsinghpur"]').click();
+await page.getByRole('heading',{name:'नरसिंहपुर · Narsinghpur से जुड़े उत्पाद'}).waitFor();
+assert.equal(await page.locator('.product-card').count(),5);
+
 assert.equal(unexpected,0);assert.deepEqual(errors,[]);await ctx.close();console.log('PASS exact rich guest route search/markup isolation/accessibility',width);}
 (async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});try{for(const w of [1440,390])await run(b,w);}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1)});

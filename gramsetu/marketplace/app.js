@@ -602,7 +602,11 @@ function districts(){
  ${notice("जिला directory में किसी नाम का होना active seller, franchise, ODOP coverage, inventory या delivery availability का प्रमाण नहीं है।")}</div>`;
 }
 function district(r){
- const d=r.params.get("name")||"",list=productRecords().filter(p=>p.district===d);
+ const d=r.params.get("name")||"";
+ if(!(S.districts.length?S.districts.includes(d):districtHindiNames.has(d))){
+  return `<div class="page-shell">${header("जिला विशेष","जिला निर्देशिका में नहीं मिला","उत्पाद-संदर्भ देखने के लिए मध्य प्रदेश की सूची से जिला चुनें।",nav("districts","जिला सूची खोलें","secondary-button"))}</div>`;
+ }
+ const list=productRecords().filter(p=>p.district===d);
  return `<div class="page-shell region-${REGION[d]||"other"}">${header("जिला विशेष",esc(catalogueDistrictLabel(d))+" से जुड़े उत्पाद",`${esc(catalogueDistrictLabel(d))} के ${fmt(list.length)} ऐसे catalogue records जिनका district field इस नाम से exact match करता है।`,`<a class="secondary-button" href="#/districts">← सभी जिले</a>`)}
  <div class="region-theme-card region-${REGION[d]||"other"}"><b>📍 ${esc(d)} · ${esc(RNAME[REGION[d]||"other"])}</b><p>जिले के हिसाब से रंग और सजावटी pattern बदलता है। यह सांस्कृतिक प्रेरणा है, प्रामाणिक craft pattern का दावा नहीं।</p><div class="culture-pattern"></div></div>
  <p class="locality-coverage-note">यहाँ केवल exact district-name matches हैं। क्षेत्रीय, क्लस्टर, multi-locality और location-to-confirm references को इस जिले में auto-assign नहीं किया गया है। खाली परिणाम का मतलब स्थानीय उत्पादक/उत्पाद का न होना नहीं है।</p>
