@@ -209,13 +209,15 @@ async function run(browser,width){
  await page.evaluate(async ({seller,entry})=>{
   const {mountCityCommercialOperations}=await import('/gramsetu/marketplace/city-commercial-operations.js');
   const target=document.createElement('section');target.id='qa-decisions';document.body.prepend(target);
-  const qa=window.decisionQA={writes:[],entry,rows:[entry]};
+  const qa=window.decisionQA={writes:[],entry,reads:0,rows:[entry]};
   qa.mount=()=>{
    qa.actor=seller;qa.panel?.dispose();
    qa.panel=mountCityCommercialOperations(target,'seller','orders',{
     enabled:true,mode:'test',reviewedTestOperations:['ACCEPT'],getSession:async()=>({user:{id:seller}}),
     callRpc:async(name,args)=>{
      if(name==='list_my_city_commercial_operations_work'){
+      qa.reads++;
+      if(qa.hold){qa.hold=false;await new Promise(resolve=>{qa.release=resolve;});}
       if(qa.fail)throw Error('synthetic unavailable');
       return {actor_id:qa.actor,mode:'test',operation:'ACCEPT',rows:qa.rows};
      }
@@ -228,8 +230,46 @@ async function run(browser,width){
   };
  },{seller:S,entry:row('ACCEPT')});
  const decisions=page.locator('#qa-decisions');
+ for(const invalid of ['2026-02-30T10:00:00Z','2025-02-29T10:00:00Z','2026-12-24','2026-12-24T24:00:00Z',
+   '2026-12-24T10:00:00+14:01','2026-12-24T10:00:00.0000001Z','array-id']){
+  await page.evaluate(invalid=>{
+   const q=decisionQA;
+   q.rows=[invalid==='array-id'?{...q.entry,order_id:[q.entry.order_id]}:{...q.entry,opens_at:invalid}];q.mount();
+  },invalid);
+  await page.waitForFunction(()=>!document.querySelector('#qa-decisions [aria-disabled=true]'));
+  assert.equal(await decisions.getByRole('checkbox').count(),0,invalid);
+ }
  for(const decline of [false,true]){
   const action=decisions.getByRole('button',{name:decline?'ऑर्डर अस्वीकार करें':'ऑर्डर स्वीकार करें',exact:true});
+  for(const event of ['pagehide','visibilitychange']){
+   await page.evaluate(()=>{
+    const q=decisionQA;q.fail=false;q.rows=[{...q.entry,opens_at:'2024-02-29T12:00:00+05:30'}];q.writes=[];q.mount();
+   });
+   await action.waitFor({timeout:4000});
+   await page.evaluate(()=>{decisionQA.hold=true;decisionQA.release=null;});
+   const confirm=decisions.getByRole('checkbox').nth(decline?1:0);
+   await confirm.check();await action.press('Enter');
+   await page.waitForFunction(()=>!!decisionQA.release,null,{timeout:4000});
+   await page.evaluate(async event=>{
+    if(event==='pagehide'){
+     window.dispatchEvent(new Event(event));window.dispatchEvent(new Event('pageshow'));
+    }else{
+     Object.defineProperty(document,'hidden',{configurable:true,value:true});
+     document.dispatchEvent(new Event(event));delete document.hidden;document.dispatchEvent(new Event(event));
+    }
+    decisionQA.release();
+    await new Promise(resolve=>setTimeout(resolve,0));
+   },event);
+   assert.deepEqual(await page.evaluate(()=>decisionQA.writes),[],event);
+   assert.equal(await action.count(),0);
+   const reads=await page.evaluate(()=>decisionQA.reads);
+   await decisions.locator('[data-commercial-refresh]').press('Enter');await action.waitFor({timeout:4000});
+   assert.equal(await confirm.isChecked(),false);
+   assert.equal(await page.evaluate(()=>decisionQA.reads),reads+1);
+   await confirm.check();await action.press('Enter');
+   await page.waitForFunction(()=>decisionQA.writes.length===1);
+   assert((await page.evaluate(()=>decisionQA.reads))>=reads+2);
+  }
   for(const patch of [{quantity:2},{location_name:'Moved'},{product_name_snapshot:'Other'},
    {opens_at:'2026-12-24T00:00:00.000001Z'},{verification_status:'CHECKOUT_REVIEW_REQUIRED'},'missing','failed','foreign','duplicate','mutated','valid']){
    await page.evaluate(()=>{const q=decisionQA;q.fail=false;q.rows=[{...q.entry}];q.writes=[];q.mount();});

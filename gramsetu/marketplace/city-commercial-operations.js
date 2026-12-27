@@ -57,27 +57,41 @@ export function cityCommercialOperationsEnabled(role,tab,config){
 const text=(tag,content)=>{const el=document.createElement(tag);el.textContent=String(content);return el;};
 const actorOf=s=>{const id=s?.user?.id??s?.user_id;return typeof id==="string"&&UUID.test(id)?id.toLowerCase():null;};
 const safeString=v=>typeof v==="string"&&v.trim().length>0&&v.length<=300;
+// SQL emits UTC without a suffix or an explicit offset. Reject rollover dates
+// before parsing and retain the last three PostgreSQL fractional digits.
+function workTime(value){
+ if(typeof value!=="string")return null;
+ const parts=/^(\d{4}-\d{2}-\d{2})T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.(\d{1,6}))?(Z|[+-](?:(?:0\d|1[0-3]):[0-5]\d|14:00))?$/.exec(value);
+ if(!parts||parts[1].startsWith("0000"))return null;
+ const day=new Date(parts[1]+"T00:00:00Z");
+ if(!Number.isFinite(day.valueOf())||day.toISOString().slice(0,10)!==parts[1])return null;
+ const ms=Date.parse(parts[3]?value:value+"Z");
+ return Number.isFinite(ms)?{ms,sub:Number((parts[2]||"").padEnd(6,"0").slice(3))}:null;
+}
+function validWorkWindow(row){
+ const start=workTime(row.opens_at),end=workTime(row.closes_at);
+ return start&&end&&(start.ms<end.ms||start.ms===end.ms&&start.sub<end.sub);
+}
 function validRow(row,op){
  const item=allowed[op];
- return row&&UUID.test(row.order_id)&&safeString(row.order_number)&&safeString(row.product_name_snapshot)&&
+ return row&&typeof row.order_id==="string"&&UUID.test(row.order_id)&&safeString(row.order_number)&&safeString(row.product_name_snapshot)&&
   Number.isInteger(row.quantity)&&row.quantity>0&&row.quantity<=100&&safeString(row.location_name)&&
   row.order_status===item.order&&[item.ready,item.blocked].includes(row.verification_status)&&
   (row.parcel_check_required===undefined||typeof row.parcel_check_required==="boolean"&&op!=="ACCEPT")&&
   (row.training_status===undefined||op==="HANDOVER"&&["NOT_REQUIRED","VERIFIED","REVIEW_REQUIRED"].includes(row.training_status))&&
-  typeof row.opens_at==="string"&&typeof row.closes_at==="string"&&
-  Number.isFinite(Date.parse(row.opens_at))&&Number.isFinite(Date.parse(row.closes_at))&&Date.parse(row.opens_at)<Date.parse(row.closes_at);
+  validWorkWindow(row);
 }
 const timeFmt=new Intl.DateTimeFormat("hi-IN",{timeZone:"Asia/Kolkata",dateStyle:"short",timeStyle:"short"});
 function makeDetail(card,row){
  const detail=document.createElement("dl");
  for(const [name,value] of [["ऑर्डर",row.order_number],["पैक",row.quantity],["केंद्र",row.location_name],
-  ["समय",timeFmt.format(new Date(row.opens_at))+" से "+timeFmt.format(new Date(row.closes_at))],
+  ["समय",timeFmt.format(workTime(row.opens_at).ms)+" से "+timeFmt.format(workTime(row.closes_at).ms)],
   ["सर्वर जाँच",labels[row.verification_status]]])detail.append(text("dt",name),text("dd",value));
  card.append(detail);
 }
 function handoverDetails(row){
  return JSON.stringify([row.quantity,row.location_name,row.product_name_snapshot,row.order_number,
-  Date.parse(row.opens_at),Date.parse(row.closes_at),row.parcel_check_required===true]);
+  workTime(row.opens_at),workTime(row.closes_at),row.parcel_check_required===true]);
 }
 export function mountCityCommercialOperations(panel,role,tab,config){
  panel.replaceChildren();
@@ -116,9 +130,10 @@ export function mountCityCommercialOperations(panel,role,tab,config){
  function invalidate(message,forget=false){generation++;busy=false;clear();if(forget){currentActor=null;pending.clear();acknowledgedWork.clear();}status.textContent=message;refreshState();}
  function offline(){invalidate(pending.size?unknownStatus:offlineStatus);}
  function online(){if(!disposed){status.textContent='फिर ऑनलाइन हैं। काम फिर देखें; अपने-आप कोई काम नहीं भेजा गया।';refreshState();}}
- function visibility(){if(document.hidden)invalidate('निजी काम हटाए गए। लौटकर काम फिर देखें।');else if(!disposed){status.textContent='काम फिर देखें।';refreshState();}}
+ function leavePage(){invalidate('निजी काम हटाए गए। लौटकर काम फिर देखें।');}
+ function visibility(){if(document.hidden)leavePage();else if(!disposed){status.textContent='काम फिर देखें।';refreshState();}}
  function session(){invalidate('खाता या सत्र बदल गया। निजी काम हटाए गए।',true);}
- window.addEventListener('offline',offline);window.addEventListener('online',online);document.addEventListener('visibilitychange',visibility);window.addEventListener('gramsetu:staging-session-changed',session);
+ window.addEventListener('offline',offline);window.addEventListener('online',online);window.addEventListener('pagehide',leavePage);document.addEventListener('visibilitychange',visibility);window.addEventListener('gramsetu:staging-session-changed',session);
  const verifyActor=async expected=>{const actor=actorOf(await config.getSession(true));if(!actor||expected&&actor!==expected)throw Error("Scope changed");return actor;};
  const fail=()=>{clear();status.textContent="काम का रिकॉर्ड नहीं खुला। अनुमति या कनेक्शन जाँचें, फिर खोलें।";};
  function validateQueue(data,op,actor){
@@ -398,7 +413,7 @@ export function mountCityCommercialOperations(panel,role,tab,config){
   });
  }
  refresh.addEventListener("click",load);void load();
- return {dispose(){disposed=true;generation++;pending.clear();acknowledgedWork.clear();currentActor=null;window.removeEventListener('offline',offline);window.removeEventListener('online',online);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('gramsetu:staging-session-changed',session);clear();panel.replaceChildren();}};
+ return {dispose(){disposed=true;generation++;pending.clear();acknowledgedWork.clear();currentActor=null;window.removeEventListener('offline',offline);window.removeEventListener('online',online);window.removeEventListener('pagehide',leavePage);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('gramsetu:staging-session-changed',session);clear();panel.replaceChildren();}};
 }
 
 const enquiryStates={
