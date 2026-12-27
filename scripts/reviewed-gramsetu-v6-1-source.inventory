@@ -1907,7 +1907,7 @@
     },
     "gramsetu/marketplace/e2e/rich-city-ops-work-v20-restore.cjs": {
       "mode": "100644",
-      "sha256": "21941472b71e6dc773d2570297891810cc61fec8d5b46738971a02b0f67af6f6"
+      "sha256": "9f8094b6ae678978057102d31949c2ebaccc57acdd0a2397edf05b8c26901dd7"
     },
     "gramsetu/marketplace/e2e/rich-city-original-counter-nav-restore.cjs": {
       "mode": "100644",
@@ -4591,7 +4591,7 @@
     },
     "gramsetu/marketplace/rich-ops-work.mjs": {
       "mode": "100644",
-      "sha256": "bcc8fadcc1f182b9217dba917b259dacd63fb4018bd32ec8d83e0189e18776ad"
+      "sha256": "7ec476a87dfdbe9c494bce02528375fb52524639a94446a0ca345b10ac992936"
     },
     "gramsetu/marketplace/rich-pending-address-status.mjs": {
       "mode": "100644",

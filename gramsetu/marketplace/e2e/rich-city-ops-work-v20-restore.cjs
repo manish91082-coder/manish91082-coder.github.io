@@ -45,8 +45,41 @@ async function run(browser,width){
  await keyboardRetry('logistics');
  zero=true;await refresh.click();await p.getByText('इस स्वीकृत सीमित प्रोफ़ाइल में इस समय कोई आवंटित रिकॉर्ड नहीं मिला।').waitFor();assert.equal(await toOrders.count(),0);zero=false;invalid=true;await refresh.click();await fail.waitFor();assert.equal(await panel.locator('article').count(),0);assert(!(await panel.innerText()).includes('FORBIDDEN_RAW'));invalid=false;
  stale=true;await refresh.click();await fail.waitFor();assert.equal(await panel.locator('article').count(),0);stale=false;
+
  revoked=true;await refresh.click();await fail.waitFor();assert.equal(await panel.locator('article').count(),0);assert.equal(await toOrders.count(),0);revoked=false;
  let seen,release;held={seen:()=>seen(),wait:new Promise(r=>release=r)};const pending=new Promise(r=>seen=r);await refresh.click();await pending;actor=F;await p.evaluate(()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed')));assert.equal(await panel.locator('article').count(),0);release();await p.reload();await fail.waitFor();assert.equal(await panel.locator('article').count(),0);
  actor=null;await p.evaluate(()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed')));await p.reload();await p.getByRole('heading',{name:'यह सुविधा अभी उपलब्ध नहीं है'}).waitFor();actor=X;await p.reload();await fail.waitFor();const count=calls.length;for(const path of ['/workspace/ops/orders/extra','/workspace/ops/logistics/extra','/workspace/ops/overview']){await p.goto(base+'#'+path);await p.getByRole('heading',{name:'यह सुविधा अभी उपलब्ध नहीं है'}).waitFor();}assert.equal(calls.length,count);assert.deepEqual(errors,[]);await ctx.close();console.log('PASS V20 signed pickup only Ops distinct order/logistics safe row, fresh scoped navigation, zero not global, stale/foreign/revoked/held response deny',width);
 }
-(async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});try{for(const w of [1440,390])await run(b,w);}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1);});
+async function checkCalendar(browser,width){
+ const page=await browser.newPage({viewport:{width,height:900},serviceWorkers:'block'});
+ try{
+  await page.route('**/*',route=>{
+   const url=new URL(route.request().url());
+   if(url.origin!==origin)return route.abort();
+   if(url.pathname==='/')return route.fulfill({contentType:'text/html',body:'<main></main>'});
+   if(url.pathname==='/rich-ops-work.mjs')return route.fulfill({contentType:'text/javascript',path:path.join(root,'rich-ops-work.mjs')});
+   return route.abort();
+  });
+  await page.goto(origin);
+  await page.clock.setFixedTime(new Date('2026-03-02T12:00:00.000Z'));
+  await page.evaluate(async()=>{
+   const {mountOpsWork}=await import('/rich-ops-work.mjs');
+   window.qaAsOf='2026-03-02T12:00:00.000Z';
+   mountOpsWork(document.querySelector('main'),{action:'orders',isCurrent:()=>true,reader:async()=>({
+    testOnly:true,scope:'SIGNED_PICKUP_ONLY',readOnly:true,asOf:window.qaAsOf,totalOrders:1,
+    rows:[{workRef:'GS-OPS-ABCDEF0123456789ABCDEF01',orderState:'DELIVERED'}],truncated:false
+   })});
+  });
+  const row=page.getByRole('heading',{name:'GS-OPS-ABCDEF0123456789ABCDEF01'});
+  const refresh=page.getByRole('button',{name:'सर्वर स्थिति फिर देखें'});
+  await row.waitFor();
+  await page.evaluate(()=>{window.qaAsOf='2026-02-30T12:00:00.000Z';});
+  await refresh.click();
+  await page.getByRole('status').filter({hasText:/आवंटित रिकॉर्ड की वर्तमान पुष्टि नहीं मिली/}).waitFor({timeout:2500});
+  assert.equal(await row.count(),0);
+  await page.evaluate(()=>{window.qaAsOf='2026-03-02T12:00:00.000Z';});
+  await refresh.click();await row.waitFor();
+  console.log('PASS malformed UTC calendar rejected and exact current refresh recovered',width);
+ }finally{await page.close();}
+}
+(async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});try{for(const w of [1440,390]){await checkCalendar(b,w);await run(b,w);}}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1);});
