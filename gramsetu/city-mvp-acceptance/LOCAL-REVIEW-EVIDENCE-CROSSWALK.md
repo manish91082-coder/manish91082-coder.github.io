@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 576690c1
+## City local evidence through 39ef701d
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -204,6 +204,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E05/E07 | Dispatch keyboard recovery | `ccf9f21de68cca0bc54b8be080a626e7a53db732` | Synthetic Chromium 390/1440 retained keyboard recovery, prohibited repeat requests while pending, and required the exact quantity to clear the original dispatch. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8116528732) |
 | E06/E07 | Seller decline keyboard recovery | `ddf237de6209d42885c4a3c6278596978e6718fa` | Focused synthetic browser checks passed at 390/1440, with the seller decision and counter operation suite passing at 320/390/1440. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8116590869) |
 | E02 | Membership document status refresh | `576690c11992dac7a06d526565c989cf8ef4d07a` | Keyboard retry stays available, stale cards are cleared, and mobile/desktop Chromium pass the 22-test document regression. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8116653660) |
+| E02 | Membership refresh across account change | `39ef701d79d74f2a641fa1088311af8b5b95c354` | Two local Chromium cases passed. The old result cannot render stale cards or change the current pending state. The exact test source was restored privately. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8116728627) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release

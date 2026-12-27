@@ -21,6 +21,11 @@
 | Host & data | Eligible commercial plan/domain, current capacity and zero-cost limits, private storage/scanning/retention policy, email auth, rollback/monitoring and secure key provisioning; no Vercel Hobby for real commerce | owner + Tech + actual vendor |
 | Policies and field | Actual refund/cancellation terms, customer grievance contact/NCH participation, privacy/consent, self-audit and ranking explanation, physical handover and recall, Hindi device testing and accessible field users | Ops + Tech + responsible counsel |
 
+
+### Verified Vercel plan
+
+On 27 December 2026, Vercel team metadata identified the current protected Preview project’s team as Hobby. Vercel restricts Hobby to personal or non-commercial use. The City commercial release requires a host plan that permits commercial use, a verified project and domain, and owner approval for any incremental cost. The deployment limit and exact synthetic TEST runtime are separate checks. [Hobby plan](https://vercel.com/docs/plans/hobby) · [Vercel terms](https://vercel.com/legal/terms) · [QA evidence](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8116728627)
+
 ## 3. Exact scope go/no-go
 - Local SQL/QA, browser emulation, mock provider, synthetic hosted test and real commercial test are **different evidence layers**. Do not publish an assurance until exact candidate scope tuple (PIN/service/category/payment mode/daily cap), canonical legal seller, real product and source evidence, actual order/payment/fulfilment/refund tests, exact deployment & rollback, active support and independent approvals match.
 - Reviewed live candidate cannot enable any service beyond independently approved scoped release. Pickup-online first technical commissioning is a safe **proposal**, not a replacement for user-approved home/center/POS MVP. Home/cash/POS remain explicitly off if real runtime/evidence incomplete. A public test pilot never becomes real commerce by flag flip. No real provider charges or payout by automation absent applicable authority.
