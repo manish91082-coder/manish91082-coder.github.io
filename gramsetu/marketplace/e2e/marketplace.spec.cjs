@@ -9849,6 +9849,7 @@ test("city pickup window changes only after customer confirmation", async ({ pag
   const nextOption = {...option,slot_id:"aa6b2551-6831-49df-8fd2-a1f748206612",
     opens_at:"2026-12-19T12:00:00Z",closes_at:"2026-12-19T12:15:00Z"};
   let offered = option;
+  let failPickupList = false;
   const row = {
     order_id: order, status: "ORDER_CREATED", product_name: "स्कूल की कॉपियाँ", quantity: 1,
     pickup_site: "परीक्षण शहर केंद्र", opens_at: option.current_opens_at.slice(0,-1),
@@ -9868,6 +9869,7 @@ test("city pickup window changes only after customer confirmation", async ({ pag
     }
     if (name === "list_my_franchise_pickup_slot_changes") {
       expect(route.request().postDataJSON()).toEqual({p_order_id: order});
+      if (failPickupList) return route.fulfill({status:503,json:{error:"synthetic pickup read unavailable"}});
       return route.fulfill({ json: offered ? [offered] : [] });
     }
     expect(name).toBe("replace_my_franchise_pickup_slot");
@@ -9898,6 +9900,17 @@ test("city pickup window changes only after customer confirmation", async ({ pag
   await expect(panel.getByText(/इसी केंद्र पर लेने का शुल्क/)).toContainText("₹2.00");
   expect(replacements).toHaveLength(0);
   const confirm = panel.getByRole("button", { name: "नए समय की पुष्टि करें" });
+  failPickupList = true;
+  await change.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("समय के विकल्प नहीं खुल सके। कोई बदलाव नहीं भेजा गया।",{timeout:3000});
+  await expect(confirm).toHaveCount(0);
+  await expect(currentTime).toHaveText(oldTime);
+  await expect(otherDraft).toHaveValue("दूसरे ऑर्डर का अधूरा मसौदा");
+  expect(replacements).toHaveLength(0);
+  failPickupList = false;
+  await change.press("Enter");
+  await expect(panel.getByLabel("नया समय चुनें")).toHaveValue("");
+  await panel.getByLabel("नया समय चुनें").selectOption("0");
   await confirm.press("Enter");
   await expect(panel.getByRole("status")).toContainText("समय के विकल्प बदल गए");
   await expect(confirm).toHaveCount(0);
@@ -10930,6 +10943,7 @@ test("Gaon Saathi pickup window changes only after buyer confirmation", async ({
   const nextOption = {...option,slot_id:"aa6b2551-6831-49df-8fd2-a1f748206612",
     opens_at:"2026-12-19T12:00:00Z",closes_at:"2026-12-19T12:15:00Z"};
   let offered = option;
+  let failPickupList = false;
   const row = {
     order_id:order, order_status:"ORDER_CREATED", product_name:"परीक्षण कॉपी", quantity:3,
     pickup_location:"परीक्षण गाँव केंद्र", pickup_opens_at:option.current_opens_at,
@@ -10951,6 +10965,7 @@ test("Gaon Saathi pickup window changes only after buyer confirmation", async ({
     }
     if (name === "list_my_gaon_saathi_pickup_slot_changes") {
       expect(route.request().postDataJSON()).toEqual({p_order_id:order});
+      if (failPickupList) return route.fulfill({status:503,json:{error:"synthetic pickup read unavailable"}});
       return route.fulfill({json:offered ? [offered] : []});
     }
     expect(name).toBe("replace_my_gaon_saathi_pickup_slot");
@@ -10989,6 +11004,16 @@ test("Gaon Saathi pickup window changes only after buyer confirmation", async ({
   await expect(panel.getByText(/इसी केंद्र पर लेने का शुल्क/)).toContainText("₹3.75");
   expect(replacements).toHaveLength(0);
   const confirm = panel.getByRole("button",{name:"नए समय की पुष्टि करें"});
+  failPickupList = true;
+  await change.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("समय के विकल्प नहीं खुल सके। कोई बदलाव नहीं भेजा गया।",{timeout:3000});
+  await expect(confirm).toHaveCount(0);
+  await expect(time).toHaveText(oldTime);
+  expect(replacements).toHaveLength(0);
+  failPickupList = false;
+  await change.press("Enter");
+  await expect(options).toHaveValue("");
+  await options.selectOption("0");
   await confirm.press("Enter");
   await expect(panel.getByRole("status")).toContainText("समय के विकल्प बदल गए");
   await expect(confirm).toHaveCount(0);

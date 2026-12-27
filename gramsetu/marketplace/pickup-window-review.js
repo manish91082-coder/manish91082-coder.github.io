@@ -22,10 +22,10 @@ export function mountPickupWindowReview(card,{orderId,total,rpc,listRpc,replaceR
   const params = {p_order_id: orderId};
 
   button.addEventListener("click", () => run(async () => {
+    review.replaceChildren();
     const options = await rpc(listRpc,params);
     if (!card.isConnected) return "";
     if (!Array.isArray(options) || options.length > 20) throw new Error("Invalid pickup options");
-    review.replaceChildren();
     if (!options.length) return "अभी दूसरा समय उपलब्ध नहीं है। मौजूदा बुकिंग बनी हुई है।";
 
     const form = document.createElement("form");
@@ -88,7 +88,7 @@ export function mountPickupWindowReview(card,{orderId,total,rpc,listRpc,replaceR
     review.append(form);
     select.focus();
     return "";
-  }));
+  }, "समय के विकल्प नहीं खुल सके। कोई बदलाव नहीं भेजा गया।"));
   card.append(button,review);
 }
 
