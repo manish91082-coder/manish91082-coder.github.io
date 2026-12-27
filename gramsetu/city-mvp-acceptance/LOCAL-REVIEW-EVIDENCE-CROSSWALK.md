@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 88eee8fb
+## City local evidence through 9b7b1fde
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -92,6 +92,8 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E06/E13 | Hindi stock-interest focus | `28cda3fe95277ca908e4fd3a7fa151cdd7797872` | Desktop and mobile Chromium with synthetic RPCs verify keyboard focus during reads, duplicate Enter suppression, pagination, uncertain write readback and alternate-account isolation. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111151752) |
 
 | E11/E13 | Delivery application decisions | `88eee8fb3ab44f6b08666890b1d0a274c7a08276` | Synthetic mobile Chromium distinguishes rejected and withdrawn Hindi statuses on reload and clears on account change. Rich City enrollment, review and documents also pass on desktop and mobile. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111194982) |
+
+| E09 | Cancellation and refund status | `9b7b1fde406a7aeb6500ecec644290a83ba4a2d4` | Synthetic Chromium verifies pending reload, inconsistent dispositions, completed refund, alternate-account isolation and packing race. Wider buyer regression also passes. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111230158) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
