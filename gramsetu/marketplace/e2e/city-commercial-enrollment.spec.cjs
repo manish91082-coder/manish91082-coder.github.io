@@ -13,7 +13,14 @@ async function boot(page,role="BUYER",mode="ready",route="/apply/"+role.toLowerC
    const config={enabled:mode!=="disabled",getSession:async()=>({user:{id:state.user}}),loadApprovedArtifacts:async()=>({termsText:mode==="mismatch"?"wrong":TERMS,privacyText:PRIVACY}),callRpc:async(name,args={})=>{
      state.calls.push({name,args});
      if(name==="read_city_commercial_enrollment_policy")return state.policy;
-     if(name==="read_my_city_commercial_enrollments")return state.user===U&&!state.staleEnrollment?state.enrollments:[];
+     if(name==="read_my_city_commercial_enrollments"){
+       const rows=state.user===U&&!state.staleEnrollment?state.enrollments:[];
+       if(state.holdEnrollmentRead){
+         state.holdEnrollmentRead=false;
+         await new Promise(resolve=>{state.releaseEnrollmentRead=resolve;});
+       }
+       return rows;
+     }
      if(name==="read_my_city_commercial_actor_activations")return state.user===U?state.activations:[];
      if(name==="submit_city_commercial_enrollment"){
        if(state.mode==="unknown"){state.mode="ready";throw Error("transport");}
@@ -135,4 +142,39 @@ test("producer, franchise and distributor send distinct actual contract role and
    expect(args.p_payload.profile).toEqual(role==="PRODUCER"?{producer_type:"SHG",activity_types:["MADE"]}:role==="DISTRIBUTOR"?{partner_type:"DISTRIBUTOR"}:{});
    expect(await page.evaluate(()=>qa.calls.every(x=>!x.name.startsWith("activate_")))).toBe(true);
  }
+});
+
+test("keyboard refresh coalesces repeated reads and yields to an account switch",async({page})=>{
+ const panel=await boot(page,"BUYER","registered");
+ const reference=panel.locator("[data-enrollment-reference]");
+ const refresh=panel.getByRole("button",{name:"स्थिति फिर जाँचें"});
+ const reads=()=>page.evaluate(()=>qa.calls.filter(x=>x.name==="read_my_city_commercial_enrollments").length);
+ await expect(reference).toHaveText(E);
+ await page.evaluate(()=>{qa.holdEnrollmentRead=true;});
+ await refresh.focus();
+ await page.keyboard.press("Enter");
+ await expect.poll(reads).toBe(2);
+ await page.keyboard.press("Enter");
+ await page.keyboard.press("Space");
+ expect(await reads()).toBe(2);
+ await expect(refresh).toBeFocused();
+ await expect(refresh).toHaveAttribute("aria-disabled","true");
+ await expect(reference).toHaveCount(0);
+ await page.evaluate(()=>qa.releaseEnrollmentRead());
+ await expect(reference).toHaveText(E);
+ await expect(refresh).toBeEnabled();
+
+ await page.evaluate(()=>{qa.holdEnrollmentRead=true;});
+ await page.keyboard.press("Enter");
+ await expect.poll(reads).toBe(3);
+ await page.evaluate(other=>{
+   qa.user=other;
+   window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
+ },OTHER);
+ await expect(panel.locator("[name=terms]")).toBeVisible();
+ await expect(refresh).toBeEnabled();
+ await page.evaluate(()=>qa.releaseEnrollmentRead());
+ await expect(reference).toHaveCount(0);
+ expect(await reads()).toBe(4);
+ expect(await page.evaluate(()=>qa.calls.filter(x=>/^(submit|activate)_/.test(x.name)))).toEqual([]);
 });

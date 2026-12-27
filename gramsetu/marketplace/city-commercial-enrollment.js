@@ -85,6 +85,7 @@ export async function renderCityCommercialEnrollment(path,target=document.queryS
   section.querySelector("h2").textContent=titles[role]+(adapter.mode==="test"?" का नियंत्रित परीक्षण पंजीकरण":" का वास्तविक पंजीकरण");
   target.append(section);
   const status=section.querySelector("[role=status]"),records=section.querySelector("[data-records]"),body=section.querySelector("[data-body]");
+  const refreshButton=section.querySelector("[data-refresh]");
   let epoch=0,user=null,busy=false,pending=null;
   const safe=version=>section.isConnected&&version===epoch&&adapter===transport;
   const rpc=(name,args={})=>{if(!Object.hasOwn(verbs,name))throw Error("COMMERCIAL_RPC_NOT_ALLOWED");return adapter.callRpc(name,args);};
@@ -116,7 +117,9 @@ export async function renderCityCommercialEnrollment(path,target=document.queryS
     else if(e.intake_status==="APPROVED_IN_PRINCIPLE")addText("पहचान, स्थल और स्वतंत्र संचालन पुष्टि बाकी।");
   }
   async function refresh(){
-    const version=++epoch;body.replaceChildren();records.replaceChildren();status.textContent="स्थिति जाँची जा रही है…";
+    const version=++epoch;
+    refreshButton.setAttribute("aria-disabled","true");
+    body.replaceChildren();records.replaceChildren();status.textContent="स्थिति जाँची जा रही है…";
     try{
       const next=await currentUser();if(!safe(version))return;
       if(next!==user){user=next;pending=null;}
@@ -179,10 +182,11 @@ export async function renderCityCommercialEnrollment(path,target=document.queryS
           response=>{attempt.acknowledgedId=response.toLowerCase();});
       });
     }catch{if(safe(version)){body.replaceChildren();status.textContent="जाँची हुई शर्तें या निजी रिकॉर्ड उपलब्ध नहीं हैं। अभी आवेदन नहीं भेजा जा सकता।";}}
+    finally{if(safe(version))refreshButton.removeAttribute("aria-disabled");}
   }
   async function mutate(version,f,operation,label,onAcknowledged){
     if(busy||!safe(version)||!user)return;
-    busy=true;f.inert=true;section.querySelector("[data-refresh]").disabled=true;
+    busy=true;f.inert=true;refreshButton.disabled=true;
     try{
       if(await currentUser()!==user||!safe(version))return;
       const response=await operation();
@@ -198,10 +202,12 @@ export async function renderCityCommercialEnrollment(path,target=document.queryS
       // Unknown outcome: do not automatically retry or claim success. Explicit
       // refresh checks existing server record before enabling a manual retry.
       if(safe(version)){body.replaceChildren();status.textContent="काम का परिणाम अभी सत्यापित नहीं हुआ। पहले स्थिति फिर जाँचें। बिना जाँच दोबारा आवेदन या भुगतान न करें।";}
-    }finally{if(section.isConnected){busy=false;section.querySelector("[data-refresh]").disabled=false;if(f.isConnected)f.inert=false;}}
+    }finally{if(section.isConnected){busy=false;refreshButton.disabled=false;if(f.isConnected)f.inert=false;}}
   }
   panels.set(section,refresh);
-  section.querySelector("[data-refresh]").addEventListener("click",()=>{if(!busy)void refresh();});
+  refreshButton.addEventListener("click",()=>{
+    if(!busy&&refreshButton.getAttribute("aria-disabled")!=="true")void refresh();
+  });
   await refresh();
 }
 if(typeof window!=="undefined")window.addEventListener("gramsetu:staging-session-changed",()=>{
