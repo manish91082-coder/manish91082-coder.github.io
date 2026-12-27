@@ -20,6 +20,17 @@ const arr=(value,cap)=>{if(!Array.isArray(value)||value.length>cap)throw Error('
 const display=v=>typeof v==='string'&&v.length<=300?v:'';
 const id=v=>typeof v==='string'&&UUID.test(v);
 const qty=v=>Number.isFinite(v)&&v>=0?v:null;
+function stockSummary(row) {
+ const viewScope=['OWNER','CUSTODY'].includes(row?.view_scope)?row.view_scope:null;
+ const lotStatus=['AVAILABLE','QUARANTINE','RESERVED','RECALLED','EXPIRED','CLOSED'].includes(row?.lot_status)?row.lot_status:null;
+ const quantity=qty(row?.reviewable_available_quantity);
+ const available=lotStatus==='AVAILABLE'||quantity===0?quantity:null;
+ const saleScopeStatus=viewScope==='CUSTODY'?'CUSTODY_ONLY_NO_SALE_AUTHORITY':
+  viewScope==='OWNER'&&lotStatus==='AVAILABLE'&&available>0&&row.sale_scope_status==='CURRENT_OFFER_VERIFIED'
+   ?'CURRENT_OFFER_VERIFIED':'OFFER_REVIEW_REQUIRED';
+ return {productName:display(row?.product_name),location:display(row?.location_name),viewScope,lotStatus,
+  available,held:qty(row?.active_held_quantity),saleScopeStatus};
+}
 const currentRole=(rows,role)=>arr(rows,40).some(x=>x?.role===role&&x.capability_current===true&&id(x.activation_id));
 const pickupCoverage=(rows,role)=>{
  const entries=arr(rows,40).filter(x=>x?.role===role&&x.capability_current===true);
@@ -86,7 +97,7 @@ export function createDashboardSummary({rpc,getCurrent,enabledRoute}={}){
      const v=await call('list_my_city_commercial_stock_dashboard',{p_limit:20});
      if(v?.actor_id!==initial.actor||v.mode!=='test')throw Error('ACTOR');
      const lots=arr(v.lots,20),dispatch=arr(v.dispatch,20),receive=arr(v.receive,20);
-     return {status:'CURRENT_SCOPED_READ',bounded:[lots,dispatch,receive].some(a=>a.length===20),rows:lots.map(x=>({productName:display(x.product_name),location:display(x.location_name),viewScope:x.view_scope==='OWNER'?'OWNER':'CUSTODY',available:qty(x.reviewable_available_quantity),held:qty(x.active_held_quantity),saleScopeStatus:display(x.sale_scope_status)})),dispatchCount:dispatch.length,receiveCount:receive.length};
+     return {status:'CURRENT_SCOPED_READ',bounded:[lots,dispatch,receive].some(a=>a.length===20),rows:lots.map(stockSummary),dispatchCount:dispatch.length,receiveCount:receive.length};
     });
     if(role!=='DISTRIBUTOR')panels.orders=await scoped(async()=>{
      const operation=role==='SELLER'?'ACCEPT':'HANDOVER',v=await call('list_my_city_commercial_operations_work',{p_operation:operation,p_limit:20});

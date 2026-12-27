@@ -23,7 +23,11 @@ async function run(browser,width){
  if(m===ops[1])return json({value:role==='OTHER'?[]:[{role,policy_current:true,review_attested:true,private_evidence_current:true,intake_status:'APPROVED',membership_status:'ACTIVE',private_secret:'never display'}]});
  if(m===ops[2]){assert.equal(actor,A);return json({value:[{draft_id:draft,product_name:'QA supply only',variant_name:'कपड़ा',producer_confirmed:false,private_secret:'never display'}]});}
  if(m===ops[3]){assert.equal(actor,A);assert.deepEqual(args,{p_draft:draft});return json({value:{draft_id:draft,can_producer_confirm:true}});}
- if(m===ops[4])return json({value:{actor_id:actor,mode:'test',lots:[{product_name:'QA lot',location_name:'QA site',view_scope:'CUSTODY',reviewable_available_quantity:2,active_held_quantity:1,sale_scope_status:'TEST',private_secret:'never display'}],dispatch:[],receive:[]}});
+ if(m===ops[4])return json({value:{actor_id:actor,mode:'test',lots:[
+  {product_name:'QA lot',location_name:'QA site',view_scope:'CUSTODY',lot_status:'AVAILABLE',reviewable_available_quantity:2,active_held_quantity:1,sale_scope_status:'CURRENT_OFFER_VERIFIED',private_secret:'never display'},
+  {product_name:'QA quarantine lot',location_name:'QA site',view_scope:'OWNER',lot_status:'QUARANTINE',reviewable_available_quantity:8,active_held_quantity:0,sale_scope_status:'CURRENT_OFFER_VERIFIED'},
+  {product_name:'QA verified lot',location_name:'QA site',view_scope:'OWNER',lot_status:'AVAILABLE',reviewable_available_quantity:2,active_held_quantity:1,sale_scope_status:'CURRENT_OFFER_VERIFIED'}
+ ],dispatch:[],receive:[]}});
  if(m===ops[5])return json({value:actor===D?[{admission_current:!revoked,coverage:[{district:'उज्जैन',pincode:'456001',daily_capacity:3,status:'REVIEWED_PENDING_ROUTE'}],home_delivery_active:false}]:[]});
  if(m==='list_my_city_commercial_operations_work'){assert.equal(actor,F);assert.equal(args.p_operation,'HANDOVER');return json({value:{actor_id:actor,mode:'test',operation:'HANDOVER',rows:[]}});}
  throw Error('unexpected '+m);}
@@ -71,7 +75,15 @@ async function run(browser,width){
  await route('/workspace/producer/orders');await p.getByRole('heading',{name:'उत्पादक ऑर्डर · आपूर्ति सहमति',exact:true}).waitFor();await p.getByText('अपने उत्पादों की आपूर्ति सहमति और कैटलॉग की स्थिति देखें। खरीदार ऑर्डर की सूची अभी उपलब्ध नहीं है।',{exact:true}).waitFor();await p.getByText('QA supply only').waitFor();assert.equal(await panel.locator('form,input').count(),0);revoked=true;await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();await p.getByText('इस भूमिका की वर्तमान मंज़ूरी प्रमाणित नहीं।').waitFor();assert.equal(await panel.getByText('QA supply only').count(),0);revoked=false;
  activationReads=0;staleAfter=true;await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();await p.getByText('इस भूमिका की वर्तमान मंज़ूरी प्रमाणित नहीं।').waitFor();assert.equal(await panel.getByText('QA supply only').count(),0);staleAfter=false;
  await route('/workspace/producer/verification');await p.getByRole('heading',{name:'आवेदन और स्वतंत्र पुष्टि'}).waitFor();await route('/workspace/producer/settlements');await p.getByText('इस ऑर्डर में उत्पादक को सीधा आवंटन नहीं').waitFor();assert.equal(await panel.getByText('राशि उपलब्ध नहीं / लागू नहीं').count(),1);assert.equal(await panel.locator('form,input').count(),0);
- await switchActor(S,'/workspace/seller/overview');await p.getByText('QA lot').waitFor();assert(!calls.some(x=>x[1]===S&&x[0].endsWith('list_my_city_commercial_operations_work')));await route('/workspace/seller/billing');await p.getByText('GS-ST-ABCDEF012345').waitFor();await p.getByText('GS-WH-ABCDEF012345').waitFor();await p.getByText('नीचे का थोक प्रमाण खुदरा देय से अलग है। इसे जोड़कर नया देय या भुगतान न मानें।').waitFor();badRow=true;await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();await p.getByText('अधिकृत वित्त विवरण की वर्तमान पुष्टि नहीं मिली। इसे शून्य देय न मानें।').waitFor();assert.equal(await panel.getByText('GS-ST-ABCDEF012345').count(),0);badRow=false;
+ await switchActor(S,'/workspace/seller/overview');await p.getByText('QA lot',{exact:true}).waitFor();
+ await p.getByRole('row').filter({hasText:'QA lot'}).getByText('अभिरक्षा मात्र; बिक्री का अधिकार नहीं',{exact:true}).waitFor();
+ const quarantine=p.getByRole('row').filter({hasText:'QA quarantine lot'});
+ await quarantine.getByText('जाँच के लिए अलग',{exact:true}).waitFor();
+ assert.equal(await quarantine.getByText('8',{exact:true}).count(),0);
+ assert.equal(await quarantine.getByText('बिक्री की पुष्टि बाकी',{exact:true}).count(),1);
+ await p.getByRole('row').filter({hasText:'QA verified lot'}).getByText('वर्तमान बिक्री जाँच पास; ऑर्डर पर फिर जाँच होगी',{exact:true}).waitFor();
+ assert.equal(await panel.getByText('CURRENT_OFFER_VERIFIED',{exact:true}).count(),0);
+ assert(!calls.some(x=>x[1]===S&&x[0].endsWith('list_my_city_commercial_operations_work')));await route('/workspace/seller/billing');await p.getByText('GS-ST-ABCDEF012345').waitFor();await p.getByText('GS-WH-ABCDEF012345').waitFor();await p.getByText('नीचे का थोक प्रमाण खुदरा देय से अलग है। इसे जोड़कर नया देय या भुगतान न मानें।').waitFor();badRow=true;await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();await p.getByText('अधिकृत वित्त विवरण की वर्तमान पुष्टि नहीं मिली। इसे शून्य देय न मानें।').waitFor();assert.equal(await panel.getByText('GS-ST-ABCDEF012345').count(),0);badRow=false;
  await switchActor(F,'/workspace/franchise/overview');await p.getByText('QA lot').waitFor();await p.getByRole('heading',{name:'आज के आवंटित ऑर्डर कार्य'}).waitFor();
  await route('/workspace/franchise/billing');await p.getByText('GS-WH-ABCDEF012345').waitFor();
  const more=panel.getByRole('button',{name:'और रिकॉर्ड देखें'}),refreshFinance=panel.getByRole('button',{name:'स्थिति फिर जाँचें'});

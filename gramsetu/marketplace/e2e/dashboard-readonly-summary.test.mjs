@@ -7,7 +7,7 @@ function setup({role='PRODUCER',revoked=false,swap=false,foreign=false,missing=[
  if(n==='read_my_city_commercial_enrollments')return [{role,policy_current:true,private_evidence_current:true,review_attested:true,membership_status:'ACTIVE',intake_status:'APPROVED',private_secret:'never'}];
  if(n==='list_my_city_commercial_catalogue_work'){if(swap)epoch='2';return [{draft_id:draft,product_name:'QA cloth',producer_confirmed:false,sale_ready:false,private_secret:'never'}];}
  if(n==='read_my_city_commercial_catalogue_permissions')return {draft_id:draft,can_producer_confirm:!foreign};
- if(n==='list_my_city_commercial_stock_dashboard')return {actor_id:foreign?other:actor,mode:'test',lots:[{product_name:'QA cloth',reviewable_available_quantity:2,active_held_quantity:1,view_scope:'CUSTODY',private_secret:'never'}],dispatch:[],receive:[]};
+ if(n==='list_my_city_commercial_stock_dashboard')return {actor_id:foreign?other:actor,mode:'test',lots:[{product_name:'QA cloth',lot_status:'AVAILABLE',reviewable_available_quantity:2,active_held_quantity:1,view_scope:'CUSTODY',private_secret:'never'}],dispatch:[],receive:[]};
  if(n==='list_my_city_commercial_operations_work')return {actor_id:actor,mode:'test',operation:a.p_operation,rows:[]};
  if(n==='read_my_city_commercial_delivery_status')return [{admission_current:!revoked,coverage:[{district:'Ujjain',pincode:'456001',daily_capacity:3,status:'REVIEWED_PENDING_ROUTE'},{district:'other',pincode:'456002',status:'REVIEW_REQUIRED'}],home_delivery_active:false}];
  throw Error('unexpected '+n);}});return {summary,calls};
