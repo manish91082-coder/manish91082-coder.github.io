@@ -77,6 +77,17 @@ async function run(browser,width){
  assert.equal(await card('PACK').locator('form').count(),0);
  assert.equal(mutations.length,4);
  show.PACK=false;keepPackListed=false;
+ // A delayed seller approval read can regress farther back than the packing queue.
+ data.ACCEPT[0]=P;show.ACCEPT=true;
+ await refresh.click();
+ try{
+  await card('ACCEPT').waitFor();
+  assert.equal(await card('ACCEPT').locator('form').count(),0);
+  await packReadback.waitFor({timeout:3000});
+  assert.equal(await card('ACCEPT').getByText('इस ऑर्डर की पैकिंग की पुष्टि मिल चुकी है। इसे फिर दर्ज न करें।',{exact:true}).count(),1);
+  assert.equal(await card('ACCEPT').getByRole('button',{name:'ऑर्डर स्वीकार करें'}).count(),0);
+  assert.equal(mutations.length,4);
+ }finally{data.ACCEPT[0]=A;show.ACCEPT=false;}
  console.log('PASS acknowledged seller packing does not become writable when an old queue row stays or returns',width);
  // Exact same-ID explicit online HANDOVER replay, proof never retained.
  actor=C;await page.evaluate(()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed')));await open('/workspace/franchise/pickup-proof');await status();await checkKeyboardRefresh(1);await card('HANDOVER').waitFor();drop='HANDOVER';await card('HANDOVER').locator('[name=proof]').fill(proof);await click('HANDOVER','सामान सौंपना दर्ज करें');await card('HANDOVER').getByText(/सर्वर की पुष्टि नहीं मिली/).waitFor();assert.equal(await card('HANDOVER').locator('[name=proof]').inputValue(),'');assert.equal(mutations.length,5);

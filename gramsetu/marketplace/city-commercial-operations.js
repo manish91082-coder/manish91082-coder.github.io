@@ -82,8 +82,13 @@ export function mountCityCommercialOperations(panel,role,tab,config){
  const pending=new Map(),acknowledgedWork=new Set();
  const workKey=(actor,row,op)=>actor+'|'+row.order_id.toLowerCase()+'|'+op;
  const declineEnabled=config.mode==="test"&&config.serverCheckoutOnly!==true&&typeof config.declineTestOrder==="function";
- const acknowledgedOperation=(actor,row,op)=>op==="ACCEPT"&&acknowledgedWork.has(workKey(actor,row,"DECLINE"))?"DECLINE":
-  acknowledgedWork.has(workKey(actor,row,op))?op:null;
+ function acknowledgedOperation(actor,row,op){
+  if(op==="ACCEPT"){
+   if(acknowledgedWork.has(workKey(actor,row,"DECLINE")))return "DECLINE";
+   if(acknowledgedWork.has(workKey(actor,row,"PACK")))return "PACK";
+  }
+  return acknowledgedWork.has(workKey(actor,row,op))?op:null;
+ }
  const heading=text("h3","आज का काम");const note=text("p",config.serverCheckoutOnly===true?
   "इस सीमित परीक्षण में सिर्फ़ बिना भुगतान के ऑर्डर की मंज़ूरी है। पैकिंग और सामान सौंपने का काम अभी बंद है।":config.mode==="test"?
   "व्यावसायिक प्रक्रिया का सुरक्षित परीक्षण। इस स्क्रीन से वास्तविक भुगतान, रिफंड या कमाई जारी नहीं होती।":
