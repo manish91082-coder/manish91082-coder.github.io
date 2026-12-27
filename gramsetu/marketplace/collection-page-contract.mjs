@@ -3,7 +3,7 @@ export const COLLECTION_PAGE_RPC='list_city_commercial_pickup_collection_page';
 export const COLLECTION_PAGE_PATH='/api/gramsetu/rpc/guest/'+COLLECTION_PAGE_RPC;
 const PIN=/^[1-9][0-9]{5}$/,HEX=/^[a-f0-9]{64}$/,UUID=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
 const OPAQUE=/^v1\.[A-Za-z0-9_-]{100,180}\.[A-Za-z0-9_-]{43}$/;
-const C={ALL:['VILLAGE_NONFOOD','VILLAGE_FOOD','VILLAGE_COW_BASED','MP_FOOD_SPECIALTY','MP_ART_HANDLOOM'],VILLAGE_ORIGIN:['VILLAGE_NONFOOD','VILLAGE_FOOD','VILLAGE_COW_BASED'],MP_LOCAL_FOOD:['MP_FOOD_SPECIALTY'],MP_ART_HANDLOOM:['MP_ART_HANDLOOM'],VILLAGE_COW_BASED:['VILLAGE_COW_BASED']};
+const C={ALL:['VILLAGE_NONFOOD','VILLAGE_FOOD','VILLAGE_COW_BASED','MP_FOOD_SPECIALTY','MP_ART_HANDLOOM'],VILLAGE_ORIGIN:['VILLAGE_NONFOOD','VILLAGE_FOOD','VILLAGE_COW_BASED','MP_ART_HANDLOOM'],MP_LOCAL_FOOD:['MP_FOOD_SPECIALTY'],MP_ART_HANDLOOM:['MP_ART_HANDLOOM'],VILLAGE_COW_BASED:['VILLAGE_COW_BASED']};
 const O={ANY:['GROWN','HARVESTED','MADE','PROCESSED','PACKED','ASSEMBLED'],GROWN:['GROWN'],MADE_OR_PROCESSED:['MADE','PROCESSED'],PACKED:['PACKED']};
 const fields=['p_pin','p_collection','p_mode','p_search','p_origin','p_cursor','p_limit'];
 const card=['id','revision','mode','sale_model','category_class','unit_price_minor','tax_per_unit_minor','pickup_fee_minor','max_quantity','product_name','sku_code','net_quantity','quantity_unit','public_name','district','village','activity_claim','location_name'];

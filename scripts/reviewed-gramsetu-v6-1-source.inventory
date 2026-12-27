@@ -223,7 +223,7 @@
     },
     "gramsetu/marketplace/city-commercial-buyer.js": {
       "mode": "100644",
-      "sha256": "4e260a5e22bca5b1e61b1a40a7f4f7a6928f22fc0c2c257a743835f81b703187"
+      "sha256": "ccc6bc6d1a862b0f36fdb31210f4f0ff17c846b69a908d6ba12b13ef078b4316"
     },
     "gramsetu/marketplace/city-commercial-catalogue-import.js": {
       "mode": "100644",
@@ -427,7 +427,7 @@
     },
     "gramsetu/marketplace/collection-page-contract.mjs": {
       "mode": "100644",
-      "sha256": "e807641ab8f90210f4ed27ca399ece7caa0f741f600af40df8af83eaa8a512c8"
+      "sha256": "34b11d0ef9a074aeaae158a4204d5657511d5a153967631b7b56ef75315dd4c7"
     },
     "gramsetu/marketplace/customer-data-request-fixture.js": {
       "mode": "100644",
@@ -1839,7 +1839,7 @@
     },
     "gramsetu/marketplace/e2e/rich-city-guest-collection-v8-restore.cjs": {
       "mode": "100644",
-      "sha256": "452098c85c6af47c9f43d3f1a705fa6b2a2f8d5d7348e91a08562d5dbea80853"
+      "sha256": "ac0976f5ea7c969924440243e56249e187d8e58e92a7216272d9a22fffb06d37"
     },
     "gramsetu/marketplace/e2e/rich-city-guest-price-q34-restore.cjs": {
       "mode": "100644",
