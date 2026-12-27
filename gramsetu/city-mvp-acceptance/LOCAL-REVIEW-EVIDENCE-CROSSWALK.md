@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 6f224a4a
+## City local evidence through 70f41c70
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -80,6 +80,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E01/E04 · Panchagavya stock solution | `da23f098b2c9e32126de6ff51f129a4f5afa89b6` | University extension supports KBR-05-001 liquid stock-solution context. Exact Hindi detail, dated link and pending image state passed packaged Chromium at 390 and 1440 px. [Catalogue proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110618965) |
 | E01/E04 · plant biostimulant category | `0c8cfbf04fdd26f72a6c72d05a1ccf1c6d9289f2` | KBR-04-050 now describes the agricultural category using the dated review. Exact detail, DOI and pending image state passed at 390 and 1440 px with no writes. Product-specific verification remains pending. [Catalogue proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110672045) |
 | E01/E04 · incorrect legacy energy descriptions | `6f224a4ac317b2d74729d1628895dd6c30f94c3c` | Reviewed 57 pending records with inherited biogas text. Corrected only Hindi descriptions on 43 confirmed non-energy references. All 43 exact pages passed at both widths with pending and no-image states. [Catalogue proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110713127) |
+| E01/E04 · buyer catalogue category review | `70f41c70e2831cb2872026e6460fb0772c457a94` | 44 explicit review flags keep unconfirmed biogas classification out of customer discovery. Exact-ID and genuine energy controls passed at both widths. Source-only reference cart shows pending category. [Catalogue proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110784060) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
