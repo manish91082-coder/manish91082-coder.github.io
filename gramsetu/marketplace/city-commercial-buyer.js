@@ -390,7 +390,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  }
  function renderBuyAgain(card, order, actor) {
   const box = node('section', null, {'data-city-buy-again':'true'});
-  const status = node('p', '', {role:'status'});
+  const status = node('p', '', {role:'status',tabindex:'-1'});
   const offerDetails = node('div', null);
   let reviewed = null;
   const match = ['id','revision','sale_model','category_class','product_name','sku_code','public_name',
@@ -416,6 +416,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
    offerDetails.append(node('p',offer.product_name+' · '+offer.net_quantity+' '+offer.quantity_unit+' प्रति पैक'),
     node('p','आज का पैक भाव '+money(offer.unit_price_minor)+' · कर '+money(offer.tax_per_unit_minor)+' · केंद्र शुल्क '+money(offer.pickup_fee_minor)),
     node('p','लेने का केंद्र: '+offer.location_name),
+    node('p',`इस जाँच में अधिकतम ${offer.max_quantity} पैक।`),
     node('p','थैले में नया समय और पूरी खरीद की शर्तें जाँचें।'),
     button(bag?'इस पैक से थैला बदलें':'एक पैक थैले में जोड़ें',()=>guarded(async e=>{
      if (reviewed!==offer || !offerDetails.isConnected) return;
@@ -423,8 +424,10 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
       const fresh = await currentOffer(e);
       if (fresh===undefined) return;
       if (!fresh || match.some(key=>fresh[key]!==offer[key])) {
+       const moveFocus = offerDetails.contains(document.activeElement);
        show(fresh);
-       if (fresh) status.textContent='ऑफ़र बदल गया है। नया भाव और केंद्र देखकर फिर पुष्टि करें।';
+       if (fresh) status.textContent='ऑफ़र बदल गया है। नया पैक, भाव और केंद्र देखकर फिर पुष्टि करें।';
+       if (moveFocus) status.focus();
        return;
       }
       bag = {...fresh,requirePickupSelection:true};
@@ -432,9 +435,12 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
       snapshotDraft = null;
       location.hash='/workspace/customer/cart';
      } catch {
+      if (!valid(e) || !box.isConnected) return;
+      const moveFocus = offerDetails.contains(document.activeElement);
       reviewed = null;
       offerDetails.replaceChildren();
       status.textContent='नया ऑफ़र नहीं खुला। फिर खरीदें दबाकर दोबारा देखें।';
+      if (moveFocus) status.focus();
      }
     })));
   }

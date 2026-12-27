@@ -22,11 +22,11 @@ const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','
 async function run(browser,width){
  const ctx=await browser.newContext({viewport:{width,height:860},serviceWorkers:'block'});
  const calls=[],errors=[];
- let actor=BUYER,admit=false,price=3100,revision=2,unavailable=false,hold=null;
+ let actor=BUYER,admit=false,price=3100,revision=2,unavailable=false,hold=null,packSize=250,maxQuantity=2;
  const opens=new Date(Date.now()+180000).toISOString(),closes=new Date(Date.now()+1200000).toISOString();
  const offer=()=>({id:SCOPE,revision,mode:'test',sale_model:'INDEPENDENT_SELLER_ONLINE',category_class:'MP_ART_HANDLOOM',
-  unit_price_minor:price,tax_per_unit_minor:0,pickup_fee_minor:500,max_quantity:2,product_name:'परीक्षण बुना पैक',
-  sku_code:'TEST-SKU',public_name:'जाँचा गया परीक्षण विक्रेता',net_quantity:250,quantity_unit:'g',location_name:'उज्जैन केंद्र'});
+  unit_price_minor:price,tax_per_unit_minor:0,pickup_fee_minor:500,max_quantity:maxQuantity,product_name:'परीक्षण बुना पैक',
+  sku_code:'TEST-SKU',public_name:'जाँचा गया परीक्षण विक्रेता',net_quantity:packSize,quantity_unit:'g',location_name:'उज्जैन केंद्र'});
  const config=()=>{
   const manifest={version:'GS_VILLAGE_CITY_ROUTE_MANIFEST_V8',mode:'test',origin,sourceSha,audience:'full_synthetic',reviewSha256:'b'.repeat(64),
    routes:{guest:['list_city_commercial_pickup_offers'],private:['list_my_city_commercial_orders','list_my_city_commercial_pickup_slots',
@@ -155,11 +155,21 @@ async function run(browser,width){
 
  price=3400;
  revision=3;
- await add.click();
- await order.getByText(/ऑफ़र बदल गया है/).waitFor();
+ packSize=300;
+ maxQuantity=1;
+ await add.focus();
+ await page.keyboard.press('Enter');
+ const changed=order.getByText(/ऑफ़र बदल गया है/);
+ await changed.waitFor();
+ assert.equal(await changed.evaluate(element=>document.activeElement===element),true);
  await order.getByText(/₹34\.00/).waitFor();
+ await order.getByText(/300 g प्रति पैक/).waitFor();
+ await order.getByText('इस जाँच में अधिकतम 1 पैक।',{exact:true}).waitFor();
  assert(page.url().endsWith('#'+orders));
- await add.click();
+ assert.equal(calls.some(call=>call.name==='list_my_city_commercial_pickup_slots'),false);
+ await page.keyboard.press('Tab');
+ assert.equal(await add.evaluate(element=>document.activeElement===element),true);
+ await page.keyboard.press('Enter');
  await page.waitForURL('**#'+cart);
  const buyer=page.locator('[data-city-commercial-buyer]');
  const slots=buyer.getByLabel('केंद्र पर लेने का समय');
