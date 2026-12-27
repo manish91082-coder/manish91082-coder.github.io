@@ -3,6 +3,14 @@
 const ID=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const routes=new Set(["/workspace/verifier/enrollment","/workspace/operations/enrollment"]);
 const names={SELLER:"विक्रेता",PRODUCER:"उत्पादक",FRANCHISE:"फ़्रेंचाइज़",DISTRIBUTOR:"वितरक",DELIVERY:"डिलीवरी पार्टनर"};
+const intakeLabels = new Map([
+  ["SUBMITTED", "आवेदन दर्ज"],
+  ["UNDER_REVIEW", "जाँच चल रही है"],
+  ["NEEDS_INFORMATION", "अधिक जानकारी चाहिए"],
+  ["APPROVED_IN_PRINCIPLE", "प्रारंभिक मंज़ूरी"],
+  ["REJECTED", "आवेदन अस्वीकृत"],
+  ["WITHDRAWN", "आवेदन वापस लिया गया"]
+]);
 let adapter;
 export function configureCityCommercialEnrollmentReview({enabled=false,getSession,callRpc,deliveryReview=false,deliveryApprove=false,onlyDelivery=false,typedOperational=false}={}){adapter=enabled===true&&typeof getSession==="function"&&typeof callRpc==="function"?{getSession,callRpc,deliveryReview,deliveryApprove,onlyDelivery,typedOperational}:null;}
 export const cityCommercialEnrollmentReviewEnabled=path=>Boolean(adapter&&routes.has(path));
@@ -36,7 +44,7 @@ export async function mountCityCommercialEnrollmentReview(path,target){
    const rows=await list();if(!live(v)||await identity()!==user||!live(v))return;if(!valid(rows))throw Error("scope");
    const reviewerRoute=path.includes("/verifier/");
    for(const r of rows.filter(r=>(r.role==="DELIVERY"?a.deliveryReview:!a.onlyDelivery)&&(reviewerRoute?r.is_reviewer===true:r.is_operations===true))){
-    const card=n("article","");card.className="gs-card";card.append(n("h3",names[r.role]+" · "+r.organisation_display_name),n("p",String(r.district||"")+" · "+String(r.pincode||"")),n("p","आवेदन: "+r.application_status),n("p",r.role==="DELIVERY"?(a.deliveryApprove&&deliveryProjection(r)?r.admission_current?"डिलीवरी की स्वतंत्र भूमिका वर्तमान में जाँची गई। होम सेवा बंद।":r.admission_recorded?"पहले दर्ज डिलीवरी भूमिका अब वर्तमान नहीं। नई अधिकृत समीक्षा जरूरी।":r.can_approve_delivery?"स्वतंत्र पहचान, स्थल और परिवहन की जाँच उपलब्ध। अलग मंज़ूरी बाकी।":r.pending_bound?"परिवहन या अन्य स्वतंत्र जाँच की पुष्टि बाकी।":r.attested?"स्वतंत्र पुष्टि दर्ज, अलग संचालन मंज़ूरी बाकी।":"अलग निजी समीक्षा का प्रमाण आवंटित।":r.pending_bound?"प्रारंभिक संस्था लंबित; डिलीवरी की स्वतंत्र अंतिम मंज़ूरी इस स्क्रीन पर अभी बंद है।":r.attested?"स्वतंत्र पुष्टि दर्ज, अलग संचालन मंज़ूरी बाकी।":"अलग निजी समीक्षा का प्रमाण आवंटित।"):r.capability_current?"वर्तमान क्षमता सत्यापित — बिक्री नहीं।":r.activation_recorded?"पहले की क्षमता अभी चालू नहीं।":r.pending_bound?"प्रारंभिक संस्था लंबित; स्थल/पहचान की अलग जाँच।":r.attested?"स्वतंत्र पुष्टि दर्ज, अलग संचालन मंज़ूरी बाकी।":"अलग निजी समीक्षा का प्रमाण आवंटित।"));
+    const card=n("article","");card.className="gs-card";card.append(n("h3",names[r.role]+" · "+r.organisation_display_name),n("p",String(r.district||"")+" · "+String(r.pincode||"")),n("p","आवेदन: "+(intakeLabels.get(r.application_status)??"स्थिति की पुष्टि बाकी")),n("p",r.role==="DELIVERY"?(a.deliveryApprove&&deliveryProjection(r)?r.admission_current?"डिलीवरी की स्वतंत्र भूमिका वर्तमान में जाँची गई। होम सेवा बंद।":r.admission_recorded?"पहले दर्ज डिलीवरी भूमिका अब वर्तमान नहीं। नई अधिकृत समीक्षा जरूरी।":r.can_approve_delivery?"स्वतंत्र पहचान, स्थल और परिवहन की जाँच उपलब्ध। अलग मंज़ूरी बाकी।":r.pending_bound?"परिवहन या अन्य स्वतंत्र जाँच की पुष्टि बाकी।":r.attested?"स्वतंत्र पुष्टि दर्ज, अलग संचालन मंज़ूरी बाकी।":"अलग निजी समीक्षा का प्रमाण आवंटित।":r.pending_bound?"प्रारंभिक संस्था लंबित; डिलीवरी की स्वतंत्र अंतिम मंज़ूरी इस स्क्रीन पर अभी बंद है।":r.attested?"स्वतंत्र पुष्टि दर्ज, अलग संचालन मंज़ूरी बाकी।":"अलग निजी समीक्षा का प्रमाण आवंटित।"):r.capability_current?"वर्तमान क्षमता सत्यापित — बिक्री नहीं।":r.activation_recorded?"पहले की क्षमता अभी चालू नहीं।":r.pending_bound?"प्रारंभिक संस्था लंबित; स्थल/पहचान की अलग जाँच।":r.attested?"स्वतंत्र पुष्टि दर्ज, अलग संचालन मंज़ूरी बाकी।":"अलग निजी समीक्षा का प्रमाण आवंटित।"));
     if(r.pending_bound&&!r.activation_recorded)card.append(n("p","पहचान: "+(r.identity_ready?"जाँची":"लंबित")+" · स्थल: "+(r.site_ready?"जाँचा":"लंबित")));
     if(!reviewerRoute&&r.role!=="DELIVERY"&&r.pending_bound&&!r.activation_recorded&&r.identity_ready===true&&r.site_ready===false){
      card.append(n("p","आवेदन की जगह की पुष्टि बाकी है। अधिकृत समीक्षक से जगह और पिनकोड मिलवाएँ, फिर ‘स्थिति फिर जाँचें’ दबाएँ।"));

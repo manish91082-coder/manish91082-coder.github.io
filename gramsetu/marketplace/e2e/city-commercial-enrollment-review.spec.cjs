@@ -6,7 +6,7 @@ async function boot(page,opts={}){
  await page.evaluate(async({VER,OPS,OTHER,AS,EN,opts})=>{
   const m=await import("/gramsetu/marketplace/city-commercial-enrollment-review.js"),t=document.createElement("main");t.id="review-qa";document.body.append(t);
   const q=window.qa={user:opts.ops?OPS:VER,writes:[],attested:!!opts.ops,bound:false,active:false,proof:false,siteProof:false,fail:!!opts.fail};
-  const rows=()=>q.user===OTHER?[]:[{assignment_id:AS,enrollment_id:EN,role:"SELLER",organisation_display_name:"QA seller",district:"Ujjain",pincode:"456001",application_status:q.attested?"APPROVED_IN_PRINCIPLE":"SUBMITTED",is_reviewer:q.user===VER,is_operations:q.user===OPS,attested:q.attested,pending_bound:q.bound,activation_recorded:q.active,capability_current:q.active,identity_ready:q.proof,site_ready:q.siteProof,can_attest:q.user===VER&&!q.attested,can_bind:q.user===OPS&&q.attested&&!q.bound,can_activate:q.user===OPS&&q.bound&&q.proof&&q.siteProof&&!q.active}];
+  const rows=()=>q.user===OTHER?[]:[{assignment_id:AS,enrollment_id:EN,role:"SELLER",organisation_display_name:"QA seller",district:"Ujjain",pincode:"456001",application_status:opts.applicationStatus??(q.attested?"APPROVED_IN_PRINCIPLE":"SUBMITTED"),is_reviewer:q.user===VER,is_operations:q.user===OPS,attested:q.attested,pending_bound:q.bound,activation_recorded:q.active,capability_current:q.active,identity_ready:q.proof,site_ready:q.siteProof,can_attest:q.user===VER&&!q.attested,can_bind:q.user===OPS&&q.attested&&!q.bound,can_activate:q.user===OPS&&q.bound&&q.proof&&q.siteProof&&!q.active}];
   m.configureCityCommercialEnrollmentReview({enabled:opts.enabled!==false,getSession:async()=>({user:{id:q.user}}),callRpc:async(name,args)=>{
    if(name==="list_my_city_commercial_enrollment_review_work"){
     if(q.holdReads)return new Promise((resolve,reject)=>q.heldReads.push({resolve:()=>resolve(rows()),reject}));
@@ -18,6 +18,19 @@ async function boot(page,opts={}){
   await m.mountCityCommercialEnrollmentReview(opts.ops?"/workspace/operations/enrollment":"/workspace/verifier/enrollment",t);
  },{VER,OPS,OTHER,AS,EN,opts});return page.locator("#review-qa");
 }
+test("staff application states use readable Hindi without implying approval", async ({page}) => {
+ const verifier = await boot(page);
+ await expect(verifier.getByText("आवेदन: आवेदन दर्ज", {exact:true})).toBeVisible();
+
+ const operations = await boot(page,{ops:true});
+ await expect(operations.getByText("आवेदन: प्रारंभिक मंज़ूरी", {exact:true})).toBeVisible();
+ await expect(operations.getByText("वर्तमान क्षमता सत्यापित", {exact:false})).toHaveCount(0);
+
+ const futureState = await boot(page,{applicationStatus:"FUTURE_REVIEW_STATE"});
+ await expect(futureState.getByText("आवेदन: स्थिति की पुष्टि बाकी", {exact:true})).toBeVisible();
+ await expect(futureState.getByText("FUTURE_REVIEW_STATE", {exact:false})).toHaveCount(0);
+ expect(await page.evaluate(() => qa.writes)).toEqual([]);
+});
 test("default off and exact reviewer explicit confirmation; no private keys",async({page})=>{
  let p=await boot(page,{enabled:false});await expect(p.locator("section")).toHaveCount(0);p=await boot(page);
  await expect(p.getByRole("button",{name:"लंबित संस्था दर्ज करें"})).toHaveCount(0);

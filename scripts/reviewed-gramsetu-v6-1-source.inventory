@@ -151,7 +151,7 @@
     },
     "gramsetu/marketplace/REQUIREMENTS-EVIDENCE.md": {
       "mode": "100644",
-      "sha256": "317cefaf1a1b2d30525360faea3c71944b2e81af0a4b23909529a97e40bcfcbd"
+      "sha256": "dd5638f067865603e935f508d88c0661c6bf70104cb6c5fb6ed903db297bece0"
     },
     "gramsetu/marketplace/RESUME-HANDOFF.md": {
       "mode": "100644",
@@ -263,7 +263,7 @@
     },
     "gramsetu/marketplace/city-commercial-enrollment-review.js": {
       "mode": "100644",
-      "sha256": "60e50d6497a68e7d132e526460325f0b8a95eca611a891e7b4c736505f3543be"
+      "sha256": "7ea5b1974f70fcb820bf5ab39720c341735deeaef7a10eff32f9bd2e5db7d1de"
     },
     "gramsetu/marketplace/city-commercial-enrollment.js": {
       "mode": "100644",
@@ -1479,7 +1479,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-enrollment-review.spec.cjs": {
       "mode": "100644",
-      "sha256": "2c6a98368562ff95b026bd4dad15def926eace4668ad9e53c08fd63abed55081"
+      "sha256": "9760c8097dd59a3427a3d69137b0317d0aa20b04e66bd741e7c287a66d64d9d4"
     },
     "gramsetu/marketplace/e2e/city-commercial-enrollment.spec.cjs": {
       "mode": "100644",
