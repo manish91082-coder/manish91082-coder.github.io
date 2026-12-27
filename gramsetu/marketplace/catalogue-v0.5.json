@@ -16830,8 +16830,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर पाउडर",
-      "description_hi": "“गोबर पाउडर” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "यह गोबर के पाउडर रूप का कैटलॉग संदर्भ है। एक प्रकाशित प्रयोग में गोबर का पाउडर नमूने की सामग्री के रूप में दर्ज है। यहाँ सूचीबद्ध पैक की सामग्री, शुद्धता, उपयोग, वजन और विक्रेता की पुष्टि अलग से बाकी है।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The cited primary study identifies cow dung powder as an experimentally used physical form. It does not validate the advertised product's formulation, purity, fitness for use, weight, seller, stock, or rights.",
+          "source_url": "https://doi.org/10.1038/s41598-024-52826-6",
+          "source_title": "गोबर पाउडर दर्ज करने वाला प्रकाशित प्रयोग",
+          "evidence_type": "PUBLISHED_RESEARCH_PRODUCT_FORM_REFERENCE",
+          "checked_on": "2026-12-27"
+        }
+      ]
     },
     {
       "id": "KBR-02-018",
@@ -16859,7 +16868,7 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर ग्रैन्यूल",
-      "description_hi": "“गोबर ग्रैन्यूल” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
+      "description_hi": "यह गोबर से बने दानों का कैटलॉग संदर्भ है। दानों का आकार, सामग्री, पैक और प्रस्तावित उपयोग की पुष्टि बाकी है। पाउडर या बायोचार पर उपलब्ध अध्ययन इन दानों के विनिर्देश की पुष्टि नहीं करते।",
       "description_status": "RESEARCH_PENDING"
     },
     {
@@ -19983,7 +19992,7 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर थर्मल इंसुलेशन शीट",
-      "description_hi": "“गोबर थर्मल इंसुलेशन शीट” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
+      "description_hi": "यह गोबर-आधारित तापरोधी शीट का कैटलॉग संदर्भ है। इस शीट की सामग्री, मोटाई, तापरोध और आग से जुड़े प्रदर्शन की स्वतंत्र पुष्टि अभी उपलब्ध नहीं है।",
       "description_status": "RESEARCH_PENDING"
     },
     {
