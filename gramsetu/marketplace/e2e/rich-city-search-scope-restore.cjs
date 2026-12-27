@@ -21,6 +21,28 @@ assert.equal(await page.locator('.product-card').count(),0,'exact SKU must not r
 await page.goto(base+'#/search?q='+encodeURIComponent('MP–९९९९'));await waitReady();
 assert.equal(await page.locator('.product-card').count(),0);
 await page.goto(base+'#/search?q='+encodeURIComponent('आगर मालवा संतरा'));await waitReady();assert(await page.locator('.product-card').count()>0);
+await page.goto(base+'#/search?district=Alirajpur');await waitReady();
+const catalogueIds=()=>page.locator('.product-card').evaluateAll(cards=>cards.map(card=>card.dataset.productId));
+const alirajpurIds=await catalogueIds();
+assert(alirajpurIds.length>0,'Alirajpur fixtures are present');
+const districtFilter=page.locator('#search-page-form select[name=district]');
+assert.equal(await districtFilter.locator('option:checked').innerText(),'आलीराजपुर · Alirajpur');
+await page.locator('#search-page-form [name=q]').fill('आलीराजपुर');
+await page.locator('#search-page-form button').click();
+await page.waitForURL(url=>url.hash.includes('q=')&&url.hash.includes('district=Alirajpur'));
+await waitReady();
+assert.deepEqual(await catalogueIds(),alirajpurIds,'Hindi district name finds the existing scoped products');
+await page.reload();await waitReady();
+assert.equal(await districtFilter.inputValue(),'Alirajpur');
+assert.deepEqual(await catalogueIds(),alirajpurIds);
+await page.goto(base+'#/browse/village-origin?district=Agar+Malwa');
+const browseDistrict=page.locator('#division-district');
+await browseDistrict.locator('option[value="Agar Malwa"]').waitFor({state:'attached'});
+assert.equal(await browseDistrict.locator('option:checked').innerText(),'आगर मालवा · Agar Malwa');
+await browseDistrict.selectOption({label:'आलीराजपुर · Alirajpur'});
+await page.waitForURL(url=>url.hash.includes('district=Alirajpur'));
+assert.equal(await browseDistrict.inputValue(),'Alirajpur');
+
 await page.goto(base+'#/search?district='+encodeURIComponent(marker));await waitReady();assert.equal(await page.locator('[data-gs-query-injection]').count(),0);assert.equal(await page.locator('.product-card').count(),0);assert.match(await page.locator('[data-invalid-search-scope]').innerText(),/जिला निर्देशिका में नहीं मिला/);await page.locator('#search-page-form button').click();assert.equal(await page.locator('[data-invalid-search-scope]').count(),1);assert.equal(await page.locator('.product-card').count(),0);await page.locator('#search-page-form select[name=district]').selectOption('Ujjain');await page.locator('#search-page-form button').click();await page.waitForURL(/district=Ujjain/);await page.locator('.product-card').first().waitFor();assert.equal(await page.locator('[data-invalid-search-scope]').count(),0);assert(await page.locator('.product-card').count()>0);
 for(const bad of ['invalid','__proto__','constructor','toString']){await page.goto(base+'#/search?division='+encodeURIComponent(bad));await waitReady();assert.equal(await page.locator('.product-card').count(),0,bad);assert.match(await page.locator('[data-invalid-search-scope]').innerText(),/विभाग उपलब्ध नहीं/);assert.equal(await page.locator('[data-rich-city-availability]').count(),0);assert.equal(await page.locator('[aria-labelledby=related-catalogue-title]').count(),0);}
 collectionEnabled=true;await page.goto(base+'#/search?division=arts-crafts');await page.reload();await page.locator('[data-rich-city-availability]').waitFor();assert.equal(await page.locator('[data-rich-city-availability] select[name=collection]').inputValue(),'MP_ART_HANDLOOM');await page.goto(base+'#/search?division=constructor');await page.locator('[data-invalid-search-scope]').waitFor();assert.equal(await page.locator('[data-rich-city-availability]').count(),0);for(const route of ['search?district=Ujjain','browse/village-origin?district=Agar+Malwa','browse/village-origin?category=produce']){await page.goto(base+'#/'+route);await page.locator('[data-rich-city-discovery-note]').waitFor();assert(await page.locator('.product-card').count()>0,route);assert.equal(await page.locator('[data-rich-city-availability]').count(),0);assert.equal(await page.locator('[data-invalid-search-scope]').count(),0);assert.equal(await page.locator('[data-city-commercial-buyer]').count(),0);}for(const route of ['search?district='+encodeURIComponent(marker),'browse/village-origin?district=unknown','browse/village-origin?category=local-food','browse/village-origin?category=constructor']){await page.goto(base+'#/'+route);await page.locator('[data-invalid-search-scope]').waitFor();assert.equal(await page.locator('.product-card').count(),0,route);assert.equal(await page.locator('[data-rich-city-availability]').count(),0);assert.equal(await page.locator('[data-gs-query-injection]').count(),0);assert.equal(await page.locator('[data-city-commercial-buyer]').count(),0);}assert.equal(unexpected,0);await page.goto(base+'#/browse/village-origin');await page.locator('#browse-search').waitFor();assert.equal(await page.getByRole('searchbox',{name:'इस विभाग में नाम, उत्पाद या जगह खोजें'}).count(),1);assert.equal(await page.getByRole('button',{name:'इस विभाग में खोजें'}).count(),1);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
@@ -82,6 +104,6 @@ await districtSearch.fill('आगर मालवा');
 await visibleDistricts.click();
 await page.waitForURL('**/#/district?name=Agar%20Malwa');
 await page.reload();
-await page.getByRole('heading',{name:'Agar Malwa से जुड़े उत्पाद'}).waitFor();
+await page.getByRole('heading',{name:'आगर मालवा · Agar Malwa से जुड़े उत्पाद'}).waitFor();
 assert.equal(unexpected,0);assert.deepEqual(errors,[]);await ctx.close();console.log('PASS exact rich guest route search/markup isolation/accessibility',width);}
 (async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});try{for(const w of [1440,390])await run(b,w);}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1)});

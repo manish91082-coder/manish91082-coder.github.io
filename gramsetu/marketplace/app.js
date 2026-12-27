@@ -377,7 +377,7 @@ function matchesCatalogueQuery(p,q){
   return normalizeCatalogueQuery(p.id)===code;
  }
  const legacyCategory=p.catalogue_category_review_pending===true?[]:[p.category,discoveryCategoryGroup(p)];
- const hay=normalizeCatalogueQuery([p.name,p.name_hi,p.district,p.description,p.description_hi,p.id,p.record_type,...legacyCategory].join(' '));
+ const hay=normalizeCatalogueQuery([p.name,p.name_hi,p.district,districtHindiNames.get(p.district),p.description,p.description_hi,p.id,p.record_type,...legacyCategory].join(' '));
  return needle.split(' ').every(word=>hay.includes(word));
 }
 function browse(r){
@@ -397,7 +397,7 @@ function browse(r){
  ${offerHubEnabled()?nav("offers","परीक्षण ऑफ़र","secondary-button"):""}
  ${boxSuggestionsEnabled()?nav("box-suggestions","परीक्षण बॉक्स","secondary-button"):""}
  <div class="category-grid">${cats.map(tile).join("")}</div>
- ${invalidStatus}<div class="product-toolbar"><div><p class="eyebrow ${meta.tone}">CATALOGUE DISCOVERY</p><h2>${cat?esc(GROUP[cat]?.[0]||cat):"उत्पाद और स्थानीय संदर्भ"}</h2><p>${fmt(list.length)} खोज-संदर्भ · लाइव ऑफर नहीं</p></div><div class="filter-tools"><form id="browse-search" class="search-field" role="search" aria-label="इस विभाग में उत्पाद खोजें"><input class="field" type="search" name="q" aria-label="इस विभाग में नाम, उत्पाद या जगह खोजें" value="${esc(q)}" placeholder="नाम, उत्पाद या जगह खोजें…"><button type="submit" aria-label="इस विभाग में खोजें">⌕</button></form><select class="field filter-select" id="division-district" aria-label="जिला फ़िल्टर">${invalidDistrict?'<option value="" disabled selected>सही जिला चुनें</option>':""}<option value="">सभी जिले</option>${S.districts.map(d=>`<option value="${esc(d)}" ${dist===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div></div>
+ ${invalidStatus}<div class="product-toolbar"><div><p class="eyebrow ${meta.tone}">CATALOGUE DISCOVERY</p><h2>${cat?esc(GROUP[cat]?.[0]||cat):"उत्पाद और स्थानीय संदर्भ"}</h2><p>${fmt(list.length)} खोज-संदर्भ · लाइव ऑफर नहीं</p></div><div class="filter-tools"><form id="browse-search" class="search-field" role="search" aria-label="इस विभाग में उत्पाद खोजें"><input class="field" type="search" name="q" aria-label="इस विभाग में नाम, उत्पाद या जगह खोजें" value="${esc(q)}" placeholder="नाम, उत्पाद या जगह खोजें…"><button type="submit" aria-label="इस विभाग में खोजें">⌕</button></form><select class="field filter-select" id="division-district" aria-label="जिला फ़िल्टर">${invalidDistrict?'<option value="" disabled selected>सही जिला चुनें</option>':""}<option value="">सभी जिले</option>${S.districts.map(d=>`<option value="${esc(d)}" ${dist===d?"selected":""}>${esc(catalogueDistrictLabel(d))}</option>`).join("")}</select></div></div>
  <div class="result-line"><span>${fmt(list.length)} उत्पाद-संदर्भ मिले</span><a href="#/browse/${id}">फ़िल्टर साफ़ करें</a></div><p class="locality-coverage-note">जिला फ़िल्टर केवल जिले के नाम से exact-match वाले रिकॉर्ड दिखाता है। क्लस्टर, क्षेत्रीय, बहु-स्थान और स्थान-पुष्टि लंबित रिकॉर्ड स्वतः किसी जिले में नहीं जोड़े जाते।</p>${catalogueResults(list,"browse/"+id,r.params)}
  ${notice("यह केवल catalogue reference है। इसे cart preview में रखा जा सकता है, लेकिन seller, exact sellable SKU, कीमत, stock, compliance और serviceability की पुष्टि के बिना वास्तविक checkout या payment नहीं होगा।")}</div>`;
 }
@@ -498,14 +498,14 @@ function searchPage(r){
  if(q)list=list.filter(p=>matchesCatalogueQuery(p,q));
  if(division&&divisionKnown)list=list.filter(p=>divFor(p)===division);
  if(districtName&&districtKnown)list=list.filter(p=>p.district===districtName);
- const context=[q?`आपने खोजा: “${esc(q)}”`:"सभी उत्पाद-संदर्भ",division&&divisionKnown?esc(DIV[division].short):"",districtName&&districtKnown?esc(districtName):""].filter(Boolean).join(" · ");
+ const context=[q?`आपने खोजा: “${esc(q)}”`:"सभी उत्पाद-संदर्भ",division&&divisionKnown?esc(DIV[division].short):"",districtName&&districtKnown?esc(catalogueDistrictLabel(districtName)):""].filter(Boolean).join(" · ");
  const invalidStatus=invalidDivision||invalidDistrict?`<p role="status" data-invalid-search-scope class="locality-coverage-note">${invalidDivision?"यह उत्पाद विभाग उपलब्ध नहीं है। ":""}${invalidDistrict?(S.districts.length?"यह जिला निर्देशिका में नहीं मिला। ":"जिला सूची अभी उपलब्ध नहीं है। "):""}सही विकल्प चुनकर फिर खोजें; इस चयन के परिणाम नहीं दिखाए जाएँगे।</p>`:"";
  return `<div class="page-shell">${header("खोज","आपकी खोज के नतीजे",context+" · service-only references इस product search में शामिल नहीं हैं.")}
  ${invalidStatus}<form id="search-page-form" class="product-toolbar" role="search" aria-label="कैटलॉग में उत्पाद खोजें">
   <input class="field" type="search" name="q" aria-label="उत्पाद या जगह खोजें" style="flex:1;min-width:220px" value="${esc(q)}" placeholder="उत्पाद, जिला या स्थानीय नाम">
   <div class="filter-tools">
    <select class="field" name="division" aria-label="उत्पाद विभाग फ़िल्टर">${invalidDivision?'<option value="" disabled selected>सही विभाग चुनें</option>':""}<option value="">सभी विभाग</option>${Object.entries(DIV).map(([id,meta])=>`<option value="${id}" ${division===id?"selected":""}>${esc(meta.short)}</option>`).join("")}</select>
-   <select class="field" name="district" aria-label="जिला फ़िल्टर">${invalidDistrict?'<option value="" disabled selected>सही जिला चुनें</option>':""}<option value="">सभी जिले</option>${S.districts.map(d=>`<option value="${esc(d)}" ${districtName===d?"selected":""}>${esc(d)}</option>`).join("")}</select>
+   <select class="field" name="district" aria-label="जिला फ़िल्टर">${invalidDistrict?'<option value="" disabled selected>सही जिला चुनें</option>':""}<option value="">सभी जिले</option>${S.districts.map(d=>`<option value="${esc(d)}" ${districtName===d?"selected":""}>${esc(catalogueDistrictLabel(d))}</option>`).join("")}</select>
   </div>
   <button class="primary-button">खोजें</button>
   <a class="secondary-button" href="#/search">फ़िल्टर साफ़ करें</a>
@@ -571,6 +571,10 @@ const districtHindiNames = new Map([
  ["Umaria","उमरिया"],
  ["Vidisha","विदिशा"],
 ]);
+function catalogueDistrictLabel(district){
+ const hindi=districtHindiNames.get(district);
+ return hindi?`${hindi} · ${district}`:district;
+}
 const districtSearchKey = value => value.normalize("NFC").replace(/[\u200C\u200D]/gu,"").trim().replace(/\s+/gu," ").toLowerCase();
 
 function filterDistrictDirectory(value){
@@ -594,12 +598,12 @@ function districts(){
  <button type="button" class="secondary-button" data-action="clear-district-search">खोज साफ़ करें</button>
  <p id="district-search-status" role="status"></p>
  <p class="locality-coverage-note">यह exact-name directory view है। राज्य/क्लस्टर, क्षेत्रीय, बहु-स्थान और पुष्टि लंबित references को किसी एक जिले में नहीं बाँटा गया है। 0 का अर्थ यह नहीं कि उस जिले में उत्पादक या उत्पाद मौजूद नहीं हैं।</p>
- <div class="district-grid" id="all-districts">${S.districts.map(d=>`<a class="district-chip" data-directory-district="${esc(d)}" href="#/district?name=${encodeURIComponent(d)}">${districtHindiNames.has(d)?`${esc(districtHindiNames.get(d))} · `:""}${esc(d)}<small>${fmt(products.filter(p=>p.district===d).length)} रिकॉर्ड: जिला नाम का exact match · देखें →</small></a>`).join("")}</div>
+ <div class="district-grid" id="all-districts">${S.districts.map(d=>`<a class="district-chip" data-directory-district="${esc(d)}" href="#/district?name=${encodeURIComponent(d)}">${esc(catalogueDistrictLabel(d))}<small>${fmt(products.filter(p=>p.district===d).length)} रिकॉर्ड: जिला नाम का exact match · देखें →</small></a>`).join("")}</div>
  ${notice("जिला directory में किसी नाम का होना active seller, franchise, ODOP coverage, inventory या delivery availability का प्रमाण नहीं है।")}</div>`;
 }
 function district(r){
  const d=r.params.get("name")||"",list=productRecords().filter(p=>p.district===d);
- return `<div class="page-shell region-${REGION[d]||"other"}">${header("जिला विशेष",esc(d)+" से जुड़े उत्पाद",`${esc(d)} के ${fmt(list.length)} ऐसे catalogue records जिनका district field इस नाम से exact match करता है।`,`<a class="secondary-button" href="#/districts">← सभी जिले</a>`)}
+ return `<div class="page-shell region-${REGION[d]||"other"}">${header("जिला विशेष",esc(catalogueDistrictLabel(d))+" से जुड़े उत्पाद",`${esc(catalogueDistrictLabel(d))} के ${fmt(list.length)} ऐसे catalogue records जिनका district field इस नाम से exact match करता है।`,`<a class="secondary-button" href="#/districts">← सभी जिले</a>`)}
  <div class="region-theme-card region-${REGION[d]||"other"}"><b>📍 ${esc(d)} · ${esc(RNAME[REGION[d]||"other"])}</b><p>जिले के हिसाब से रंग और सजावटी pattern बदलता है। यह सांस्कृतिक प्रेरणा है, प्रामाणिक craft pattern का दावा नहीं।</p><div class="culture-pattern"></div></div>
  <p class="locality-coverage-note">यहाँ केवल exact district-name matches हैं। क्षेत्रीय, क्लस्टर, multi-locality और location-to-confirm references को इस जिले में auto-assign नहीं किया गया है। खाली परिणाम का मतलब स्थानीय उत्पादक/उत्पाद का न होना नहीं है।</p>
  ${catalogueResults(list,"district",r.params)}</div>`;
