@@ -7,7 +7,8 @@ const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','
 const originals=[['/workspace/franchise/operations','/workspace/franchise/pickup-proof'],['/workspace/partner/tasks','/workspace/partner/pickup-proof'],['/workspace/partner/deliveries','/workspace/partner/pickup-proof']];
 async function run(browser,width,commitOnLost){
  const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});let actor=C,stock=true,read=false,write=false,delivered=false;const calls=[],errors=[];
- const time=new Date().toISOString();
+ const now=Date.now(),time=new Date(now).toISOString();
+ const opensAt=new Date(now-60000).toISOString(),closesAt=new Date(now+600000).toISOString();
  const receiptIdentity={orderId:O,orderNumber:'QA-ONLY-ORDER',productName:'QA Ujjain item',mode:'test'};
  const receiptRow={...receiptIdentity,createdAt:time};
  const receipt={id:D,...receiptIdentity,taxInvoice:false,testOnly:true,documentNumber:'QA-RECEIPT-'+D,sku:'QA-SKU',sellerName:'QA seller',journey:'PICKUP',currency:'INR',method:'ONLINE',quantity:1,unitMinor:2500,subtotalMinor:2500,taxMinor:100,fulfilmentMinor:0,captureMinor:2600,capturedAt:time,issuedAt:time};
@@ -18,7 +19,7 @@ async function run(browser,width,commitOnLost){
    if(h['x-gramsetu-expected-actor']!==actor)return json({code:'AUTH_REQUIRED'},401);
    const n=u.pathname.split('/').at(-1),a=q.postDataJSON();assert.equal(q.method(),'POST');calls.push({n,actor,a});
    if(n===methods.stock){assert(stock);assert.deepEqual(a,{p_limit:20});assert.equal(u.pathname,'/api/gramsetu/ops/private/'+n);return json({value:{mode:'test',actor_id:actor,lots:[],dispatch:[],receive:[],history:[]}});}
-   if(n===methods.queue){assert(read);assert.equal(u.pathname,'/api/gramsetu/aftercare/private/'+n);assert.deepEqual(a,{p_operation:'HANDOVER',p_limit:20});return json({value:{operation:'HANDOVER',mode:'test',actor_id:actor,rows:actor===C&&!delivered?[{order_id:O,order_number:'QA-ONLY-ORDER',product_name_snapshot:'QA Ujjain item',location_name:'QA Ujjain counter',quantity:1,order_status:'PACKED',verification_status:'PAYMENT_AND_SCOPE_VERIFIED',opens_at:new Date(Date.now()-60000).toISOString(),closes_at:new Date(Date.now()+600000).toISOString()}]:[]}});}
+   if(n===methods.queue){assert(read);assert.equal(u.pathname,'/api/gramsetu/aftercare/private/'+n);assert.deepEqual(a,{p_operation:'HANDOVER',p_limit:20});return json({value:{operation:'HANDOVER',mode:'test',actor_id:actor,rows:actor===C&&!delivered?[{order_id:O,order_number:'QA-ONLY-ORDER',product_name_snapshot:'QA Ujjain item',location_name:'QA Ujjain counter',quantity:1,order_status:'PACKED',verification_status:'PAYMENT_AND_SCOPE_VERIFIED',opens_at:opensAt,closes_at:closesAt}]:[]}});}
    if(n===methods.handover){assert(write&&actor===C&&!delivered);assert.equal(u.pathname,'/api/gramsetu/aftercare/private/'+n);assert.deepEqual(Object.keys(a).sort(),['p_confirmed','p_handover_id','p_order_id','p_raw_proof']);assert.equal(a.p_order_id,O);assert.equal(a.p_raw_proof,proof);assert.equal(a.p_confirmed,true);const attempts=calls.filter(x=>x.n===methods.handover);
     if(attempts.length===1){delivered=commitOnLost;return json({code:'ACK_LOST'},503);}
     assert.deepEqual(a,attempts[0].a);delivered=true;return json({value:{order_id:O,handover_recorded:true,handover_id:a.p_handover_id}});}
