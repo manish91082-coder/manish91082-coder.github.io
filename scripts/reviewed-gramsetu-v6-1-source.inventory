@@ -231,7 +231,7 @@
     },
     "gramsetu/marketplace/city-commercial-catalogue.js": {
       "mode": "100644",
-      "sha256": "68694ead664a5fece38b1c8b43a73ee6d6f590c3a74e167f504b56b007ce1227"
+      "sha256": "3872c34654ff894f3225e7cdf376afb8a0ad5d949a51ef3f932fc1ed375a20eb"
     },
     "gramsetu/marketplace/city-commercial-center-cash-reviewed.js": {
       "mode": "100644",
@@ -1443,7 +1443,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-catalogue.spec.cjs": {
       "mode": "100644",
-      "sha256": "9e671a07b09336ff1e64e8bb7b00f979f845f4deafd2bfb06198b866caccb193"
+      "sha256": "8b2c760085b1a033e029fe8edef1f57f04ba508f8e2b1134a9f57aee3ef3fc4f"
     },
     "gramsetu/marketplace/e2e/city-commercial-center-cash-restore.cjs": {
       "mode": "100644",
@@ -1739,7 +1739,7 @@
     },
     "gramsetu/marketplace/e2e/playwright.config.cjs": {
       "mode": "100644",
-      "sha256": "987537707731138587b49518b89c68ffffb11e7f362809062f1cf4c0515eadb8"
+      "sha256": "bee2152f868fbd16dacadd56ace70680985db36dfffaf28ee9049bbd99c0f088"
     },
     "gramsetu/marketplace/e2e/playwright.webkit.config.cjs": {
       "mode": "100644",

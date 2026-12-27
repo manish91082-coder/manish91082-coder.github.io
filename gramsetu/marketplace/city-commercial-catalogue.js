@@ -2,6 +2,8 @@ const uuid=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i,hash=/^[0-9a-f]{64}$
 const routes=new Set(["/workspace/seller/catalogue","/workspace/producer/catalogue","/workspace/operations/catalogue","/workspace/verifier/catalogue","/catalogue/commercial"]);
 const allowed=new Set(["read_my_city_commercial_actor_activations","read_my_city_commercial_catalogue_context","list_my_city_commercial_catalogue_work","read_my_city_commercial_catalogue_permissions","read_city_commercial_catalogue_review_evidence","submit_city_commercial_catalogue_draft","confirm_city_commercial_catalogue_producer","review_city_commercial_catalogue","publish_city_commercial_catalogue"]);
 const panels=new WeakMap();
+const cataloguePublished=row=>row.producer_confirmed===true&&row.reviewed===true&&
+ uuid.test(row.sku_id||"")&&uuid.test(row.listing_id||"");
 // Current controlled seller authoring only. A same-document fence is scoped
 // to the authenticated actor and one exact draft ID. Store no form text or
 // local/session-storage records; a hard reload is NOT durable recovery.
@@ -83,6 +85,7 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
    }
    const signature=JSON.stringify({key,payload});
    if(pending&&pending.signature!==signature){status.textContent="पिछले काम का परिणाम स्पष्ट नहीं। पहले स्थिति जाँचें और वही विवरण रखें।";return;}
+   if(pending?.publication){status.textContent="सूची दर्ज होने की सर्वर पुष्टि मिली। ताज़ा सूची फिर जाँचें।";return;}
    if(!pending)pending={signature,request:crypto.randomUUID()};
    const args={...payload,p_confirmed:true};
    if(key==="submit_city_commercial_catalogue_draft")args.p_draft=pending.request;
@@ -90,8 +93,14 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
    const out=await rpc(key,args);
    if(!live(version))return;
    if(a.sellerDraft&&key==="submit_city_commercial_catalogue_draft"&&out!==args.p_draft)throw Error("DRAFT_RESPONSE_MISMATCH");
-   if(typeof out==="string"? !uuid.test(out):!out||!uuid.test(out.sku_id)||!uuid.test(out.listing_id)||out.sale_ready!==false)throw Error("UNVERIFIED_RESULT");
-   if(!(a.sellerDraft&&key==="submit_city_commercial_catalogue_draft"))pending=null;await refresh();
+   if(key==="publish_city_commercial_catalogue"){
+    if(!out||!uuid.test(out.sku_id)||!uuid.test(out.listing_id)||out.sale_ready!==false)throw Error("UNVERIFIED_RESULT");
+    pending.publication={sku:out.sku_id,listing:out.listing_id};
+   }else{
+    if(typeof out!=="string"||!uuid.test(out))throw Error("UNVERIFIED_RESULT");
+    pending=null;
+   }
+   await refresh();
   }catch{if(live(version)){author.replaceChildren();work.replaceChildren();status.textContent="काम की पुष्टि नहीं मिली। पहले स्थिति फिर जाँचें; अपने आप दोबारा नहीं भेजा जाएगा।";}}
   finally{busy=false;if(section.isConnected)refreshButton.disabled=false;}
  }
@@ -112,8 +121,14 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
    if(!live(version)||await session()!==user||!live(version))return;
    if(!context||!Array.isArray(context.seller_sites)||!Array.isArray(context.sources)||!Array.isArray(context.families)||!Array.isArray(rows))throw Error("SCOPED_READ_INVALID");
    // Resolve unknown writes only through actual own queue after explicit read.
-   if(pending&&!a.roleProjection){const old=JSON.parse(pending.signature);const matching=rows.find(r=>r.draft_id===(old.payload.p_draft||pending.request));
-   if(matching&&(old.key==="submit_city_commercial_catalogue_draft"||(old.key==="confirm_city_commercial_catalogue_producer"&&matching.producer_confirmed)||(old.key==="review_city_commercial_catalogue"&&matching.reviewed)||(old.key==="publish_city_commercial_catalogue"&&matching.listing_id)))pending=null;}
+   if(pending&&!a.roleProjection){
+    const old=JSON.parse(pending.signature);
+    const matches=rows.filter(row=>row?.draft_id===(old.payload.p_draft||pending.request));
+    const matching=matches.length===1?matches[0]:null;
+    if(matching&&(old.key==="submit_city_commercial_catalogue_draft"||
+       old.key==="confirm_city_commercial_catalogue_producer"&&matching.producer_confirmed===true||
+       old.key==="review_city_commercial_catalogue"&&matching.reviewed===true))pending=null;
+   }
    // A bounded current queue may omit a committed record. Absence or a
    // full/ambiguous queue is not proof of non-commit and never releases a fence.
    if(a.sellerDraft&&sellerDraftUnresolved.has(uid)){
@@ -196,11 +211,15 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
     if(a.roleProjection==="seller"&&permissions.is_author!==true||a.roleProjection==="producer"&&permissions.can_producer_confirm!==true)continue;
     if(a.roleProjection==="seller"&&pending){const old=JSON.parse(pending.signature);if(old.key==="submit_city_commercial_catalogue_draft"&&row.draft_id===pending.request)pending=null;}
     displayed++;
-    const validPublication=row.producer_confirmed===true&&row.reviewed===true&&uuid.test(row.sku_id||'')&&uuid.test(row.listing_id||'');
+    const waiting=pending&&!a.roleProjection?JSON.parse(pending.signature):null;
+    const waitingForPublication=waiting?.key==="publish_city_commercial_catalogue"&&waiting.payload.p_draft===row.draft_id;
+    const receipt=waitingForPublication?pending.publication:null;
+    const validPublication=cataloguePublished(row)&&(!receipt||receipt.listing===row.listing_id&&receipt.sku===row.sku_id);
+    if(waitingForPublication&&validPublication&&rows.filter(candidate=>candidate?.draft_id===row.draft_id).length===1)pending=null;
     if(a.roleProjection==='seller'&&permissions.is_author===true&&validPublication)publishedDraft=row.draft_id;
     const card=document.createElement("article");card.className="gs-card";card.append(node("h3",row.product_name+" · "+row.variant_name),node("p",row.producer_name+" → "+row.seller_name),node("p","पैक: "+row.pack_quantity+" "+row.pack_unit+" · ₹"+Number(row.price_minor)/100));
     if(typeof permissions.materials==="string")card.append(node("p","सामग्री: "+permissions.materials),node("p","उत्पत्ति: "+permissions.producer_site_name+" · "+permissions.activity_claim));
-    card.append(node("p",a.roleProjection==="seller"&&row.listing_id&&!validPublication?"सूची की पूर्ण पुष्टि नहीं मिली। स्टॉक या बिक्री की मंज़ूरी नहीं।":row.listing_id?"सूची तैयार है। स्टॉक, मार्ग, ऑफ़र और बिक्री की अलग मंज़ूरी बाकी।":row.reviewed?"स्वतंत्र जाँच पूरी। अलग संचालन मंज़ूरी बाकी।":row.producer_confirmed?"उत्पादक की पुष्टि दर्ज। प्रमाण की स्वतंत्र जाँच बाकी।":"उत्पादक की पुष्टि बाकी।"));
+    card.append(node("p",(row.listing_id||row.sku_id)&&!validPublication?"सूची की पूर्ण पुष्टि नहीं मिली। स्टॉक या बिक्री की मंज़ूरी नहीं।":validPublication?"सूची तैयार है। स्टॉक, मार्ग, ऑफ़र और बिक्री की अलग मंज़ूरी बाकी।":row.reviewed?"स्वतंत्र जाँच पूरी। अलग संचालन मंज़ूरी बाकी।":row.producer_confirmed?"उत्पादक की पुष्टि दर्ज। प्रमाण की स्वतंत्र जाँच बाकी।":"उत्पादक की पुष्टि बाकी।"));
     work.append(card);
     if((a.actionDraft===null||a.actionDraft===row.draft_id)&&capability("confirm_city_commercial_catalogue_producer")&&permissions.can_producer_confirm===true&&!row.producer_confirmed){
      const show=node("button","स्वीकृत आपूर्ति शर्तें पढ़ें");show.type="button";card.append(show);
@@ -221,7 +240,7 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
       card.append(rendered,confirmForm("उत्पत्ति, वास्तविक चित्र, अधिकार और श्रेणी की जाँच कर ली है।","स्वतंत्र समीक्षा दर्ज करें",()=>mutate(version,"review_city_commercial_catalogue",{p_draft:row.draft_id,p_manifest:row.manifest_id})));
      }catch{if(live(version)){card.append(node("p","वास्तविक प्रमाण सत्यापित नहीं हुए। समीक्षा बंद है।"));show.disabled=false;}}});
     }
-    if((a.actionDraft===null||a.actionDraft===row.draft_id)&&capability("publish_city_commercial_catalogue")&&permissions.can_publish===true&&row.reviewed&&!row.listing_id)card.append(confirmForm("स्वतंत्र समीक्षा के आधार पर सूची तैयार करें; बिक्री स्वतः चालू नहीं होगी।","संचालन सूची मंज़ूर करें",()=>mutate(version,"publish_city_commercial_catalogue",{p_draft:row.draft_id})));
+    if((a.actionDraft===null||a.actionDraft===row.draft_id)&&capability("publish_city_commercial_catalogue")&&permissions.can_publish===true&&row.reviewed===true&&!row.listing_id&&!row.sku_id)card.append(confirmForm("स्वतंत्र समीक्षा के आधार पर सूची तैयार करें; बिक्री स्वतः चालू नहीं होगी।","संचालन सूची मंज़ूर करें",()=>mutate(version,"publish_city_commercial_catalogue",{p_draft:row.draft_id})));
    }
    // These are independent work queues, not a claim of stock or an allocation for this listing.
    if(publishedDraft&&typeof a.sellerNextWork==='function'){

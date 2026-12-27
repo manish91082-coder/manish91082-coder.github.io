@@ -16,8 +16,15 @@ async function mount(page,config){
     if(c.actual){const response=await fetch("/qa/rpc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({actor:qa.user,name,args})});if(!response.ok)throw Error("RPC failed");return response.json();}
     if(name==="read_my_city_commercial_catalogue_context")return c.context;
     if(name==="list_my_city_commercial_catalogue_work")return c.rows||[];
-    if(name==="read_my_city_commercial_catalogue_permissions")return c.permissions;
+    if(name==="read_my_city_commercial_catalogue_permissions")return c.permissionsByDraft?.[args.p_draft]??c.permissions;
     if(name==="read_city_commercial_catalogue_review_evidence")return c.meta;
+    if(name==="publish_city_commercial_catalogue"&&c.publication){
+     if(args.p_draft===c.publication.firstDraft)throw Error("Synthetic acknowledgement lost");
+     if(!c.holdPublication)Object.assign(c.rows.find(row=>row.draft_id===args.p_draft),{
+      sku_id:c.publication.sku,listing_id:c.publication.listing
+     });
+     return {sku_id:c.publication.sku,listing_id:c.publication.listing,sale_ready:false};
+    }
     throw Error("not approved");
    },loadApprovedSupplyTerms:async()=>c.terms,
    loadReviewedEvidence:c.evidence?async()=>({...c.evidence,mediaBytes:Uint8Array.from(atob(c.evidence.mediaBase64),x=>x.charCodeAt(0))}):undefined});
@@ -62,4 +69,53 @@ test("actual disposable SQL browser author→producer→verifier→Ops, no comme
  await expect(p.getByText(FIX.evidence.originText,{exact:true})).toBeVisible();await expect(p.getByAltText("जाँचा वास्तविक उत्पाद चित्र")).toBeVisible();
  await p.locator("form input[type=checkbox]").check();await p.getByRole("button",{name:"स्वतंत्र समीक्षा दर्ज करें"}).click();await expect(p.getByText(/स्वतंत्र जाँच पूरी/)).toBeVisible();
  p=await mount(page,{...base,user:FIX.ops});await p.locator("form input[type=checkbox]").check();await p.getByRole("button",{name:"संचालन सूची मंज़ूर करें"}).click();await expect(p.getByText(/सूची तैयार है/)).toBeVisible();
+});
+
+test("incomplete publication cannot clear an unresolved Ops acknowledgement",async({page})=>{
+ const firstDraft=id(3),secondDraft=id(4),sku=id(5),listing=id(6);
+ const rows=[{draft_id:firstDraft,product_name:"QA first publication"},
+             {draft_id:secondDraft,product_name:"QA second publication"}].map(row=>({
+  ...row,variant_name:"blue", producer_name:"QA producer",seller_name:"QA seller",
+  pack_quantity:1,pack_unit:"piece",price_minor:2500,producer_confirmed:true,reviewed:true,
+  sku_id:null,listing_id:null,sale_ready:false
+ }));
+ const permissionsByDraft=Object.fromEntries(rows.map(row=>[row.draft_id,{draft_id:row.draft_id,can_publish:true}]));
+ const panel=await mount(page,{user:id(1),enabled:true,context:{policy:null,seller_sites:[],sources:[],families:[]},
+  rows,permissionsByDraft,publication:{firstDraft,sku,listing}});
+ const card=name=>panel.locator("article").filter({has:page.getByRole("heading",{name})});
+ const first=card(/QA first publication/),second=card(/QA second publication/);
+ const publish=name=>name.getByRole("button",{name:"संचालन सूची मंज़ूर करें"});
+ const refresh=panel.getByRole("button",{name:"स्थिति फिर जाँचें"});
+ const writes=()=>page.evaluate(()=>qa.calls.filter(({name})=>name==="publish_city_commercial_catalogue"));
+ await first.getByRole("checkbox").check();
+ await publish(first).click();
+ await expect(panel.getByRole("status")).toHaveText(/काम की पुष्टि नहीं मिली/);
+ expect(await writes()).toHaveLength(1);
+ await page.evaluate(value=>{qa.c.rows[0].listing_id=value;},listing);
+ await refresh.click();
+ await expect(first.getByText(/सूची की पूर्ण पुष्टि नहीं मिली/)).toBeVisible({timeout:3000});
+ await expect(first.getByText(/सूची तैयार है/)).toHaveCount(0);
+ await second.getByRole("checkbox").check();
+ await publish(second).click();
+ await expect(panel.getByRole("status")).toHaveText(/पिछले काम का परिणाम स्पष्ट नहीं/);
+ expect(await writes()).toHaveLength(1);
+ await page.evaluate(value=>{qa.c.rows[0].sku_id=value;},sku);
+ await refresh.click();
+ await expect(first.getByText(/सूची तैयार है.*बिक्री की अलग मंज़ूरी बाकी/)).toBeVisible();
+ await page.evaluate(()=>{qa.c.holdPublication=true;});
+ await second.getByRole("checkbox").check();
+ await publish(second).click();
+ await expect(panel.getByRole("status")).toHaveText(/अपने खाते की स्थिति सर्वर से जाँची गई/);
+ await second.getByRole("checkbox").check();
+ await publish(second).click();
+ await expect(panel.getByRole("status")).toHaveText(/ताज़ा सूची फिर जाँचें/);
+ expect(await writes()).toHaveLength(2);
+ await page.evaluate(({other,sku})=>Object.assign(qa.c.rows[1],{listing_id:other,sku_id:sku}),{other:id(7),sku});
+ await refresh.click();
+ await expect(second.getByText(/सूची की पूर्ण पुष्टि नहीं मिली/)).toBeVisible();
+ await page.evaluate(value=>{qa.c.rows[1].listing_id=value;},listing);
+ await refresh.click();
+ await expect(second.getByText(/सूची तैयार है.*बिक्री की अलग मंज़ूरी बाकी/)).toBeVisible();
+ const final=await writes();
+ expect(final.map(({args})=>args.p_draft)).toEqual([firstDraft,secondDraft]);
 });

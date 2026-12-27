@@ -17,7 +17,7 @@ module.exports = defineConfig({
     "**/city-commercial-catalogue-import.spec.cjs",
     "**/city-commercial-public-disclosure.spec.cjs",
     "**/city-commercial-enrollment-review.spec.cjs",
-    ...(loopback ? ["**/city-commercial-enrollment.spec.cjs"] : [])
+    ...(loopback ? ["**/city-commercial-enrollment.spec.cjs", "**/city-commercial-catalogue.spec.cjs"] : [])
   ],
   timeout: 60000,
   expect: { timeout: 10000 },
