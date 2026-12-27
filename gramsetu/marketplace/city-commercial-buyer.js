@@ -309,13 +309,25 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   const reviewedRead=cfg.mode==='test'&&typeof cfg.readPaymentStatus==='function',reviewed=reviewedRead&&typeof cfg.startPayment==='function'&&typeof cfg.openPaymentCheckout==='function'&&typeof cfg.confirmPaymentCheckout==='function';
   const box=node('section',null,{'data-city-payment-state':'true'}),state=node('p','',{'role':'status','aria-live':'polite'});box.append(state);card.append(box);
   const showState=()=>{const v=paymentAttempts.get(o.order_id);state.textContent=v?.amountMinor===o.amount_minor&&Object.hasOwn(paymentStates,v.status)?'भुगतान की सर्वर पुष्टि: '+paymentStates[v.status]+'। दोबारा भुगतान न करें।':'भुगतान की अलग सर्वर पुष्टि जरूरी है। नया भुगतान न खोलें।';};
-  const remember=(v)=>{paymentAttempts.set(o.order_id,{amountMinor:o.amount_minor,status:v.status});};
+  async function showVerifiedPayment(v,x){
+   if(!paymentStatusOK(v,o))throw Error('PAYMENT_STATUS_INVALID');
+   paymentAttempts.set(o.order_id,{amountMinor:o.amount_minor,status:v.status});
+   showState();
+   if(!['CAPTURED','PARTIALLY_REFUNDED','REFUNDED'].includes(v.status))return;
+   if(box.contains(document.activeElement))status.focus();
+   try{
+    await renderOrders(x);
+    if(valid(x))notice('भुगतान की सर्वर पुष्टि: '+paymentStates[v.status]+'। दोबारा भुगतान न करें।');
+   }catch{
+    if(valid(x))notice('सर्वर पुष्टि मिली; ऑर्डर सूची फिर खोलें। दोबारा भुगतान न करें।');
+   }
+  }
   const read=button('सिर्फ भुगतान की सर्वर स्थिति जाँचें',()=>guarded(async x=>{
    if(await session(x)!==id||!valid(x)||!box.isConnected||offline())return;
-   read.disabled=true;state.textContent='अलग भुगतान रिकॉर्ड जाँचा जा रहा है…';
-   try{const v=await cfg.readPaymentStatus({orderId:o.order_id});if(!valid(x)||await session(x)!==id||!box.isConnected||offline())return;if(!paymentStatusOK(v,o))throw Error('PAYMENT_STATUS_INVALID');remember(v);showState();}
+   read.setAttribute('aria-disabled','true');state.textContent='अलग भुगतान रिकॉर्ड जाँचा जा रहा है…';
+   try{const v=await cfg.readPaymentStatus({orderId:o.order_id});if(!valid(x)||await session(x)!==id||!box.isConnected||offline())return;await showVerifiedPayment(v,x);}
    catch{if(valid(x)&&box.isConnected)state.textContent='भुगतान की पक्की पुष्टि नहीं मिली। दोबारा भुगतान न करें; अधिकृत मदद लें।';}
-   finally{if(valid(x)&&read.isConnected)read.disabled=false;}
+   finally{if(read.isConnected)read.removeAttribute('aria-disabled');}
   }));
   if(needsRead){if(reviewedRead){showState();box.append(read);}else state.textContent='भुगतान की अलग सर्वर पुष्टि अभी स्वीकृत नहीं है। दोबारा भुगतान न करें।';return;}
   if(!reviewed){state.textContent='भुगतान सेवा अभी सक्रिय नहीं है।';return;}
@@ -334,8 +346,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
     if(!exactKeys(result,['providerPaymentId','providerOrderId','signature'])||!/^pay_[A-Za-z0-9]{1,100}$/.test(result.providerPaymentId||'')||result.providerOrderId!==prepared.checkout.providerOrderId||!sha.test(result.signature||''))throw Error('PAYMENT_CALLBACK_INVALID');
     const v=await cfg.confirmPaymentCheckout({orderId:o.order_id,providerPaymentId:result.providerPaymentId,providerOrderId:result.providerOrderId,signature:result.signature});
     if(!valid(x)||await session(x)!==id||!box.isConnected||offline())return;
-    if(!paymentStatusOK(v,o))throw Error('PAYMENT_STATUS_INVALID');remember(v);showState();
-    if(v.status==='CAPTURED'||v.status==='PARTIALLY_REFUNDED'||v.status==='REFUNDED'){try{await renderOrders(x);if(valid(x))notice('भुगतान की सर्वर पुष्टि: '+paymentStates[v.status]+'। दोबारा भुगतान न करें।');}catch{if(valid(x))notice('सर्वर पुष्टि मिली; ऑर्डर सूची फिर खोलें। दोबारा भुगतान न करें।');}}
+    await showVerifiedPayment(v,x);
    }catch{if(valid(x)&&box.isConnected)state.textContent='भुगतान की स्थिति अभी स्पष्ट नहीं है। सिर्फ सर्वर स्थिति जाँचें; दोबारा भुगतान न खोलें।';}
   }));box.append(pay);
   if(cfg.slotReplacementEnabled===true)pay.setAttribute('data-city-slot-payment','true');

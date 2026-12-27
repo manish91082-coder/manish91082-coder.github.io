@@ -15,12 +15,19 @@ const modules = new Set(['city-commercial-buyer.js', 'city-commercial-public-dis
     for (const width of [390, 1440]) {
       const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: 'block' });
       try {
-        let rows = fixture.before;
+        let rows = fixture.before, reads = 0, holdStatus;
+        let status = 'PENDING';
+        const readyAmount = fixture.before.find(row => row.order_id === fixture.ready).amount_minor;
         await context.route('**/*', async route => {
           const url = new URL(route.request().url());
           if (url.origin !== origin || route.request().method() !== 'GET') return route.abort();
           if (url.pathname === '/') return route.fulfill({ contentType: 'text/html', body: '<html lang="hi"><main></main></html>' });
           if (url.pathname === '/orders.json') return route.fulfill({ json: rows, headers: { 'Cache-Control': 'no-store' } });
+          if (url.pathname === '/payment-status.json') {
+            reads++;
+            if (holdStatus) await holdStatus;
+            return route.fulfill({ json: { orderId: fixture.ready, status, amountMinor: readyAmount, currency: 'INR' } });
+          }
           const file = url.pathname.slice(1);
           if (!modules.has(file)) return route.abort();
           return route.fulfill({ contentType: 'text/javascript', body: readFileSync(path.join(__dirname, '..', file)) });
@@ -41,7 +48,7 @@ const modules = new Set(['city-commercial-buyer.js', 'city-commercial-public-dis
                 window.paymentStarts.push(orderId);
                 throw Error('Checkout intentionally stops before provider');
               },
-              readPaymentStatus: async () => { throw Error('No payment created'); },
+              readPaymentStatus: async () => (await fetch('/payment-status.json', { cache: 'no-store' })).json(),
               openPaymentCheckout: async () => { throw Error('Unexpected provider action'); },
               confirmPaymentCheckout: async () => { throw Error('Unexpected payment confirmation'); }
             });
@@ -62,7 +69,26 @@ const modules = new Set(['city-commercial-buyer.js', 'city-commercial-public-dis
         await expect(ready.getByRole('button', { name: 'सिर्फ भुगतान की सर्वर स्थिति जाँचें' })).toBeVisible();
         assert.deepEqual(await page.evaluate(() => window.paymentStarts), [fixture.ready]);
 
+        const read = ready.getByRole('button', { name: 'सिर्फ भुगतान की सर्वर स्थिति जाँचें' });
+        let release;
+        holdStatus = new Promise(resolve => { release = resolve; });
+        try {
+          await read.press('Enter');
+          await expect(read).toBeFocused();
+          await expect(read).toHaveAttribute('aria-disabled', 'true');
+          await page.keyboard.press('Enter');
+        } finally { release(); holdStatus = null; }
+        await expect(ready.getByText(/पुष्टि बाकी। दोबारा भुगतान न करें/)).toBeVisible();
+        assert.equal(reads, 1);
+        await expect(pay).toHaveCount(0);
+
+        status = 'CAPTURED';
         rows = fixture.after;
+        await read.press('Enter');
+        await expect(ready.getByText('भुगतान: प्राप्त')).toBeVisible();
+        await expect(waiting.getByText('भुगतान: अभी शुरू नहीं')).toBeVisible();
+        assert.equal(reads, 2);
+        assert.deepEqual(await page.evaluate(() => window.paymentStarts), [fixture.ready]);
         await page.reload();
         await expect(ready.getByText('सामान सौंपने का रिकॉर्ड दर्ज है। अब केंद्र जाने की ज़रूरत नहीं है।')).toBeVisible();
         await expect(ready.getByText('भुगतान: प्राप्त')).toBeVisible();
