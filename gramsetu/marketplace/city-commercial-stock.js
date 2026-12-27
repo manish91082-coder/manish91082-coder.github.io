@@ -95,9 +95,14 @@ export function mountCityCommercialStock(panel,role,tab,config){
     for(const row of rows){if(key==="lots")renderLot(region,row);else if(key==="history")renderHistory(region,row);else renderWork(region,row,key==="dispatch"?"DISPATCH":"RECEIVE",who,g);}
     content.append(region);
    }
-   const receiptAwaitingReadback=[...pendingReceipts.values()].some(pending=>pending.who===who);
-   status.textContent=receiptAwaitingReadback?"प्राप्ति की पुष्टि मिली। दर्ज मात्रा का मिलान अभी बाकी है। स्टॉक फिर देखें।":
-    "सर्वर के वर्तमान स्टॉक रिकॉर्ड दिख रहे हैं।";
+   const pendingStatus=[];
+   if([...pendingDispatches.values()].some(pending=>pending.who===who&&pending.acknowledged)){
+    pendingStatus.push("माल भेजने की पुष्टि मिली। दर्ज मात्रा का मिलान अभी बाकी है। स्टॉक फिर देखें।");
+   }
+   if([...pendingReceipts.values()].some(pending=>pending.who===who)){
+    pendingStatus.push("प्राप्ति की पुष्टि मिली। दर्ज मात्रा का मिलान अभी बाकी है। स्टॉक फिर देखें।");
+   }
+   status.textContent=pendingStatus.join(" ")||"सर्वर के वर्तमान स्टॉक रिकॉर्ड दिख रहे हैं।";
    return data.history;
   }catch{if(active(g))fail();}finally{busy=false;if(!disposed)refresh.disabled=false;}
  }
