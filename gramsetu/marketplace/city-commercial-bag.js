@@ -74,19 +74,25 @@ function receiptValid(r,d){
  return d.items.every(i=>{const x=r.orders.find(x=>x?.entry_request_id===i.request);return x&&ID.test(x.order_id||"")&&x.offer_scope_id===i.quote.offer_scope_id&&x.seller_id===i.quote.seller_id&&x.pickup_slot_id===i.quote.pickup_slot_id&&x.total_minor===i.quote.total_minor&&x.pickup_fee_minor===i.quote.pickup_fee_minor&&x.separate_payment_obligation===true;});
 }
 // Informational TEST totals only, drawn from the same immutable receipt and
-// the buyer's current canonical order list before payment starts.
+// the buyer's current canonical order list. Keep paid fulfilment out of unpaid totals.
 function currentBatchAmounts(receipt,rows){
  if(!Array.isArray(rows)||rows.length>50||rows.some(row=>!ID.test(row?.order_id||"")))return null;
  const byOrder=new Map(rows.map(row=>[row.order_id,row]));
  if(byOrder.size!==rows.length)return null;
  const totals={ORDER_CREATED:0,SELLER_ACCEPTED:0,SELLER_REJECTED:0};
+ let paidFulfilment=0;
  for(const order of receipt.orders){
   const row=byOrder.get(order.order_id);
   if(row?.mode!=="test"||row.currency!==receipt.currency||row.seller_of_record_id!==order.seller_id||
-   row.amount_minor!==order.total_minor||row.payment_status!=="NOT_STARTED"||!Object.hasOwn(totals,row.order_status))return null;
+   row.amount_minor!==order.total_minor)return null;
+  if(row.payment_status==="CAPTURED"&&["PACKED","DELIVERED"].includes(row.order_status)){
+   paidFulfilment++;
+   continue;
+  }
+  if(row.payment_status!=="NOT_STARTED"||!Object.hasOwn(totals,row.order_status))return null;
   totals[row.order_status]+=row.amount_minor;
  }
- return totals;
+ return {totals,paidFulfilment};
 }
 function finish(r,d){
  if(!receiptValid(r,d))throw Error("BATCH_RECEIPT_INVALID");
@@ -129,12 +135,14 @@ export function mountCityCommercialBag(path,target){
      if(!await stable(id,g,c)||!current())return;
      const rows=await rpc("list_my_city_commercial_orders",{p_limit:50});
      if(!await stable(id,g,c)||!current())return;
-     const totals=currentBatchAmounts(r,rows);
-     if(!totals)throw Error("BATCH_STATUS_UNAVAILABLE");
+     const readback=currentBatchAmounts(r,rows);
+     if(!readback)throw Error("BATCH_STATUS_UNAVAILABLE");
+     const {totals,paidFulfilment}=readback;
      details.replaceChildren(
-      el("p","विक्रेता से स्वीकृत ऑर्डर की राशि: "+money(totals.SELLER_ACCEPTED)),
+      el("p","विक्रेता से स्वीकृत ऑर्डर की राशि: "+money(totals.SELLER_ACCEPTED)+" · भुगतान शुरू नहीं हुआ"),
       el("p","मंज़ूरी बाकी: "+money(totals.ORDER_CREATED)),
       el("p","मना किए गए ऑर्डर की मूल राशि: "+money(totals.SELLER_REJECTED)+" · देय नहीं"));
+     if(paidFulfilment)details.append(el("p",`${paidFulfilment} ऑर्डर का भुगतान दर्ज है। उसकी अलग स्थिति और रसीद मेरे ऑर्डर में देखें।`));
     }catch{
      if(current())details.textContent="विक्रेताओं की वर्तमान स्थिति सत्यापित नहीं हुई। मेरे ऑर्डर में दोबारा जाँचें।";
     }finally{

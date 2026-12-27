@@ -316,7 +316,16 @@ async function partialApprovalReadback(page) {
  await page.evaluate(()=>{qa.orderRows.push(qa.missingOrder);qa.orderRows[0].payment_status='CAPTURED';});
  await refresh.press('Enter');
  await expect(receipt.getByText('विक्रेताओं की वर्तमान स्थिति सत्यापित नहीं हुई। मेरे ऑर्डर में दोबारा जाँचें।')).toBeVisible();
- await page.evaluate(()=>{qa.orderRows[0].payment_status='NOT_STARTED';qa.failOrders=true;});
+ for(const next of ['PACKED','DELIVERED']){
+  await page.evaluate(next=>{qa.orderRows[0].order_status=next;},next);
+  await refresh.press('Enter');
+  await expect(receipt.getByText('1 ऑर्डर का भुगतान दर्ज है। उसकी अलग स्थिति और रसीद मेरे ऑर्डर में देखें।',{exact:true})).toBeVisible();
+  await expect(receipt.getByText(/दर्ज करते समय कुल.*55/)).toBeVisible();
+  await expect(receipt.getByText(/मना किए गए ऑर्डर की मूल राशि.*25.*देय नहीं/)).toBeVisible();
+  await expect(approved).toHaveCount(0);
+  await expect(receipt.getByRole('button',{name:/भुगतान/})).toHaveCount(0);
+ }
+ await page.evaluate(()=>{qa.orderRows[0].order_status='SELLER_ACCEPTED';qa.orderRows[0].payment_status='NOT_STARTED';qa.failOrders=true;});
  await refresh.press('Enter');
  await expect(receipt.getByText('विक्रेताओं की वर्तमान स्थिति सत्यापित नहीं हुई। मेरे ऑर्डर में दोबारा जाँचें।')).toBeVisible();
  await page.evaluate(()=>{qa.failOrders=false;});
