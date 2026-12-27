@@ -79,7 +79,21 @@ async function run(browser,width){
  show.PACK=false;keepPackListed=false;
  console.log('PASS acknowledged seller packing does not become writable when an old queue row stays or returns',width);
  // Exact same-ID explicit online HANDOVER replay, proof never retained.
- actor=C;await page.evaluate(()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed')));await open('/workspace/franchise/pickup-proof');await status();await checkKeyboardRefresh(1);await card('HANDOVER').waitFor();drop='HANDOVER';await card('HANDOVER').locator('[name=proof]').fill(proof);await click('HANDOVER','सामान सौंपना दर्ज करें');await card('HANDOVER').getByText(/सर्वर की पुष्टि नहीं मिली/).waitFor();assert.equal(await card('HANDOVER').locator('[name=proof]').inputValue(),'');assert.equal(mutations.length,5);await refresh.click();await status();assert.equal(mutations.length,5);await card('HANDOVER').locator('[name=proof]').fill(proof);
+ actor=C;await page.evaluate(()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed')));await open('/workspace/franchise/pickup-proof');await status();await checkKeyboardRefresh(1);await card('HANDOVER').waitFor();drop='HANDOVER';await card('HANDOVER').locator('[name=proof]').fill(proof);await click('HANDOVER','सामान सौंपना दर्ज करें');await card('HANDOVER').getByText(/सर्वर की पुष्टि नहीं मिली/).waitFor();assert.equal(await card('HANDOVER').locator('[name=proof]').inputValue(),'');assert.equal(mutations.length,5);
+ assert.equal(await refresh.evaluate(button=>document.activeElement===button),true,'uncertain handover must focus the queue refresh');
+ assert.equal(await card('HANDOVER').locator('button[type=submit]').isDisabled(),true);
+ // The refreshed server list omits a held order. Its absence cannot confirm handover.
+ show.HANDOVER=false;
+ await refresh.press('Enter');await status();
+ assert.equal(await card('HANDOVER').count(),0);
+ assert.equal(await panel.getByText('काम सर्वर पर दर्ज हुआ। नया रिकॉर्ड ऊपर है।',{exact:true}).count(),0);
+ assert.equal(mutations.length,5);
+ assert.equal(await refresh.evaluate(button=>document.activeElement===button),true);
+ // A separately verified eligible row may explicitly retry the original request.
+ show.HANDOVER=true;
+ await refresh.press('Enter');await status();assert.equal(mutations.length,5);
+ await card('HANDOVER').locator('[name=proof]').fill(proof);
+ console.log('PASS uncertain handover focuses refresh and a missing row does not allow resubmission or imply completion',width);
  keepHandoverListed=true;
  await click('HANDOVER','सामान सौंपना दर्ज करें');
  const handoverReadback=panel.getByText('सर्वर ने सामान सौंपने की पुष्टि की। कार्यसूची का मिलान बाकी है। काम फिर देखें।',{exact:true});

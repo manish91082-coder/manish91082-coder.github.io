@@ -230,8 +230,10 @@ export function mountCityCommercialOperations(panel,role,tab,config){
     if(active(g)){try{await verifyActor(actor);}catch{if(active(g))invalidate('काम का रिकॉर्ड नहीं खुला। अनुमति या कनेक्शन जाँचें, फिर खोलें।',true);return;}
      if(!active(g))return;
      confirmed.checked=false;
-     if(op==="PACK"&&retry.awaitingQueue){
-      local.textContent="सर्वर की पुष्टि नहीं मिली। पैकिंग फिर दर्ज करने से पहले काम की नई सूची देखें।";
+     if(retry.awaitingQueue){
+      local.textContent=op==="PACK"
+       ?"सर्वर की पुष्टि नहीं मिली। पैकिंग फिर दर्ज करने से पहले काम की नई सूची देखें।"
+       :"सर्वर की पुष्टि नहीं मिली। सामान सौंपने का रिकॉर्ड फिर दर्ज करने से पहले काम की नई सूची देखें।";
       refresh.focus();
      }else local.textContent="सर्वर की पुष्टि नहीं मिली। काम फिर देखें; केवल उसी अनुरोध को स्पष्ट पुष्टि से दोबारा भेज सकते हैं।";}
    }finally{
