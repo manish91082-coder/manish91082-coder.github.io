@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 44fb55e7
+## City local evidence through 1ef8f120
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -108,6 +108,8 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E09 | Counter return custody after acknowledgement | `42db6ba098043c754a44161f38bd2ad7c9c92aa1` | Synthetic Chromium checks stale queue suppression, fresh consent after condition change, late response isolation and buyer quarantine with independent Finance review. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111532537) |
 
 | E01/E04 | Gift and retail kit evidence | `44fb55e7941a09c8c360ad4fbbf435ec8b62d403` | Chromium verifies 15 Hindi detail pages retain pending claim and image evidence, no substitute image and no purchase or write. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111566728) |
+
+| E05 | Decision 97 split pickup acknowledgement | `1ef8f1202a4e967d4a4c7067710868ae3d11f5b6` | Loopback Chromium verifies one submission, stale readback without duplicate action, reload with the other portion pending and local Hindi speech. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111616634) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
