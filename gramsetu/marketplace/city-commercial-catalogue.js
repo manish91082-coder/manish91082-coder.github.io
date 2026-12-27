@@ -61,7 +61,7 @@ async function renderedEvidence(meta,loader){
 export async function renderCityCommercialCatalogue(path,target=document.querySelector(".page-shell")){
  if(!cityCommercialCatalogueEnabled(path)||!target||target.querySelector("[data-city-commercial-catalogue]"))return;
  const a=adapter;if(a.roleProjection!==null&&(!["seller","producer"].includes(a.roleProjection)||path!=="/workspace/"+a.roleProjection+"/catalogue"||a.ops0212!==true))return;const section=document.createElement("section");section.dataset.cityCommercialCatalogue="true";section.className="gs-card";
- section.innerHTML='<h2>उत्पाद सूची की स्वतंत्र जाँच</h2><p role="status" aria-live="polite"></p><button class="gs-action" type="button" data-refresh>स्थिति फिर जाँचें</button><div data-author></div><div data-work></div>';
+ section.innerHTML='<h2>उत्पाद सूची की स्वतंत्र जाँच</h2><p role="status" aria-live="polite" tabindex="-1"></p><button class="gs-action" type="button" data-refresh>स्थिति फिर जाँचें</button><div data-author></div><div data-work></div>';
  target.append(section);
  if(a.roleProjection)section.append(node("p",a.roleProjection==="seller"?"इस अधिकृत पन्ने पर सिर्फ़ अपने बनाए उत्पाद प्रारूप। अन्य भूमिका के रिकॉर्ड यहाँ नहीं दिखेंगे।":"इस अधिकृत पन्ने पर सिर्फ़ अपने वर्तमान उत्पादक संबंध वाले आपूर्ति प्रारूप, पहले दी गई सहमति सहित। यह ग्राहक ऑर्डर की सूची नहीं।"));
  const status=section.querySelector("[role=status]"),author=section.querySelector("[data-author]"),work=section.querySelector("[data-work]");
@@ -119,10 +119,23 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
   }catch{if(live(version)){author.replaceChildren();work.replaceChildren();status.textContent="काम की पुष्टि नहीं मिली। पहले स्थिति फिर जाँचें; अपने आप दोबारा नहीं भेजा जाएगा।";}}
   finally{busy=false;if(section.isConnected)refreshButton.disabled=false;}
  }
- function confirmForm(label,button,fn){
+ function confirmForm(label,button,fn,{followStatus=false}={}){
   const f=document.createElement("form"),l=node("label",label),c=document.createElement("input");c.type="checkbox";c.required=true;l.prepend(c);f.append(l);
   const b=node("button",button);b.type="submit";b.className="gs-action";f.append(b);
-  f.addEventListener("submit",e=>{e.preventDefault();if(c.checked&&!busy){f.inert=true;void fn().finally(()=>{if(f.isConnected)f.inert=false;});}});return f;
+  f.addEventListener("submit",e=>{
+   e.preventDefault();
+   if(!c.checked||busy)return;
+   if(followStatus){
+    status.textContent="उत्पादक की पुष्टि जाँची जा रही है…";
+    if(f.contains(document.activeElement))status.focus();
+   }
+   f.inert=true;
+   void fn().finally(()=>{
+    if(f.isConnected)f.inert=false;
+    if(followStatus&&section.isConnected&&document.activeElement===status)refreshButton.focus();
+   });
+  });
+  return f;
  }
  async function refresh(){
   const version=++epoch;refreshButton.setAttribute("aria-disabled","true");
@@ -264,7 +277,7 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
        if(!live(version)||await session()!==user||!live(version))return;
        const pre=node("pre",text);
        pre.style.whiteSpace="pre-wrap";
-       card.append(pre,confirmForm("मैं ये जाँची हुई आपूर्ति शर्तें स्वीकार करता/करती हूँ।","उत्पादक पुष्टि दर्ज करें",()=>mutate(version,"confirm_city_commercial_catalogue_producer",{p_draft:row.draft_id,...(a.ops0212?{}:{p_terms_sha256:row.supply_terms_sha256})})));
+       card.append(pre,confirmForm("मैं ये जाँची हुई आपूर्ति शर्तें स्वीकार करता/करती हूँ।","उत्पादक पुष्टि दर्ज करें",()=>mutate(version,"confirm_city_commercial_catalogue_producer",{p_draft:row.draft_id,...(a.ops0212?{}:{p_terms_sha256:row.supply_terms_sha256})}),{followStatus:true}));
        termsStatus.textContent="स्वीकृत आपूर्ति शर्तें खुल गईं।";
       }catch{
        if(live(version)){

@@ -18,6 +18,10 @@ async function mount(page,config){
     if(name==="list_my_city_commercial_catalogue_work")return c.rows||[];
     if(name==="read_my_city_commercial_catalogue_permissions")return c.permissionsByDraft?.[args.p_draft]??c.permissions;
     if(name==="read_city_commercial_catalogue_review_evidence")return c.meta;
+    if(name==="confirm_city_commercial_catalogue_producer" && c.unknownProducerConfirmation){
+     await new Promise(resolve=>{qa.releaseConfirmation=resolve;});
+     throw Error("Synthetic producer acknowledgement lost");
+    }
     if(name==="publish_city_commercial_catalogue"&&c.publication){
      if(args.p_draft===c.publication.firstDraft)throw Error("Synthetic acknowledgement lost");
      if(!c.holdPublication)Object.assign(c.rows.find(row=>row.draft_id===args.p_draft),{
@@ -89,6 +93,28 @@ test("producer keeps keyboard focus while opening and retrying approved supply t
  await page.keyboard.press("Enter");
  expect(await page.evaluate(()=>qa.termsReads)).toBe(2);
  expect(await page.evaluate(()=>qa.calls.filter(x=>x.name==="confirm_city_commercial_catalogue_producer"))).toHaveLength(0);
+});
+test("producer can reach status refresh after an uncertain keyboard confirmation",async({page})=>{
+ const row={draft_id:id(3),policy_id:id(2),product_name:"QA",variant_name:"blue",producer_name:"P",seller_name:"S",pack_quantity:1,pack_unit:"piece",price_minor:2500,supply_terms_sha256:sha(TERMS)};
+ const p=await mount(page,{user:id(1),enabled:true,context:{policy:null,seller_sites:[],sources:[],families:[]},rows:[row],permissions:{draft_id:row.draft_id,can_producer_confirm:true},terms:TERMS,unknownProducerConfirmation:true});
+ await p.getByRole("button",{name:"स्वीकृत आपूर्ति शर्तें पढ़ें"}).press("Enter");
+ await p.getByRole("checkbox").check();
+ const status=p.getByRole("status").first();
+ const refresh=p.getByRole("button",{name:"स्थिति फिर जाँचें"});
+ await p.getByRole("button",{name:"उत्पादक पुष्टि दर्ज करें"}).press("Enter");
+ await page.waitForFunction(()=>Boolean(qa.releaseConfirmation));
+ try{
+  await expect(status).toBeFocused({timeout:2000});
+  await expect(refresh).toBeDisabled();
+  await page.keyboard.press("Enter");
+  expect(await page.evaluate(()=>qa.calls.filter(x=>x.name==="confirm_city_commercial_catalogue_producer"))).toHaveLength(1);
+ }finally{await page.evaluate(()=>qa.releaseConfirmation());}
+ await expect(status).toContainText("काम की पुष्टि नहीं मिली।");
+ await expect(refresh).toBeFocused();
+ await expect(p.getByRole("button",{name:"उत्पादक पुष्टि दर्ज करें"})).toHaveCount(0);
+ await page.keyboard.press("Enter");
+ await expect(p.getByRole("button",{name:"स्वीकृत आपूर्ति शर्तें पढ़ें"})).toBeVisible();
+ expect(await page.evaluate(()=>qa.calls.filter(x=>x.name==="confirm_city_commercial_catalogue_producer"))).toHaveLength(1);
 });
 test("actual disposable SQL browser author→producer→verifier→Ops, no commerce",async({page,request})=>{
  test.skip(!FIX,"explicit local disposable SQL bridge only");
