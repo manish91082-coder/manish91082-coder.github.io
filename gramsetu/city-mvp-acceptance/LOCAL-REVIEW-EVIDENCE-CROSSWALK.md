@@ -10,10 +10,11 @@ described separately; this document does not authorize staging or deployment.
 
 ## Current City local evidence
 
-Draft PR #48 was read back at `f0a5858b`, with the exact protected Preview READY
-and source-only CI passed. The local cancellation checkpoint is newer than that
-Preview. Each row applies to the exact source shown. Actual hosted identity,
-merchant TEST checkout, refunds, and field/accessibility acceptance remain open.
+Independent protected desktop UI acceptance belongs to `f0a5858b`. The later
+draft checkpoint `470dd17d` has its own READY protected Preview and passing
+source-only CI. Each local result applies to the exact source shown.
+Actual hosted identity, merchant TEST checkout, refunds, and field and
+assistive-technology acceptance remain open.
 The canonical inventories retain 117 decisions, 57 benchmark suggestions, and
 47 dashboard options.
 
@@ -25,6 +26,8 @@ The canonical inventories retain 117 decisions, 57 benchmark suggestions, and
 | E01 · Hindi district search | `832aa88ba2231dc56b2996b0a6b94d51590d03c0` | Hindi and English names find the same canonical routes for Ujjain, Ratlam and Sagar. The clear action restores focus. Desktop and emulated mobile checks include all 55 district routes. [Evidence](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8122242471) |
 | E01 · catalogue photo notice | `5064e06ed519d39917beea51cb43bb1e0cdd7ee3` | Missing photos and AI concepts have accurate Hindi notices. Image eligibility and publication clearance stay pending. [Evidence](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8122307264) |
 | E09 · buyer cancels before packing, decision 88 | `7910de3444a3e6015ebd0b10c45261eef57b1837` | Both widths announce the in-flight or uncertain result, preserve a user's chosen focus, and replay only the identical confirmed request. Refund claims still require verified readback. [Evidence](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8122508271) |
+| E07 · seller packing and counter handover | `86edeaa4a146890f9408fa04050c5c8e9335db88` (UI), `26ea6d59a7d2956fb5da0b6418d4a26cd1e5d9e7` (native regression) | The pending action retains keyboard focus on work refresh. Exact same-ID replay and acknowledged stale queues remain safe. Disposable PostgreSQL and separate-role browser verified one synthetic capture, pack and delivery, with no refund or extra packing. [Evidence](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8122797299) |
+| E01 · food and non-food photo guidance | `26ea6d59a7d2956fb5da0b6418d4a26cd1e5d9e7` | Fourteen desktop and emulated-mobile Chromium checks verified applicable Hindi guidance, food allergy information and unchanged product provenance. [Evidence](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8122826627) |
 
 ## City local evidence through 39ef701d
 
