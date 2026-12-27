@@ -37,6 +37,8 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   case 'submit_my_city_commercial_pickup':state.rows=[{order_id:O,order_number:'QA-order',order_status:'PACKED',payment_status:'CAPTURED',amount_minor:3000,currency:'INR',quantity:1,product_name:'कपड़ा',seller_name:'कारीगर',pickup_site_name:'केंद्र',mode:'test',proof_reissue_possible:true}];if(state.lostOnce){state.lostOnce=false;throw Error('QA response lost after commit');}return O;
   case 'list_my_city_commercial_orders':{
    if(state.user!==U)return [];
+   if(state.holdOrders)await new Promise(resolve=>{state.releaseOrders=resolve;});
+   if(state.failOrders)throw Error('Synthetic order list unavailable');
    if(state.staleSlotProjection){const stale=state.staleSlotProjection;state.staleSlotProjection=null;return [stale];}
    if(state.failSlotProjection){state.failSlotProjection=false;throw Error('Synthetic fresh order projection unavailable');}
    return structuredClone(state.rows);
@@ -257,7 +259,32 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await page.evaluate(()=>qa.panel.navigate('/workspace/customer/orders'));await page.getByText('पैक तैयार · QA-order').waitFor();
  const order=page.locator('[data-commercial-order]');
  const pickup=order.locator('[data-commercial-pickup-next]');
- const reread=()=>page.getByRole('button',{name:'स्थिति फिर जाँचें',exact:true}).click();
+ const orderRefresh=page.getByRole('button',{name:'स्थिति फिर जाँचें',exact:true});
+ const reread=()=>orderRefresh.click();
+ const listReads=()=>page.evaluate(()=>qa.calls.filter(c=>c.name==='list_my_city_commercial_orders').length);
+ const beforeRefresh=await listReads();
+ await page.evaluate(()=>{qa.holdOrders=true;qa.failOrders=true;});
+ await orderRefresh.focus();
+ await page.keyboard.press('Enter');
+ await page.waitForFunction(()=>typeof qa.releaseOrders==='function');
+ try{
+  assert.equal(await order.count(),0);
+  assert.equal(await orderRefresh.count(),1);
+  assert.equal(await orderRefresh.evaluate(button=>document.activeElement===button),true);
+  assert.equal(await orderRefresh.getAttribute('aria-disabled'),'true');
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Space');
+  assert.equal(await listReads(),beforeRefresh+1);
+ }finally{await page.evaluate(()=>{qa.holdOrders=false;qa.releaseOrders();});}
+ await page.getByText('ऑर्डर की ताज़ा स्थिति नहीं मिली। स्थिति फिर जाँचें।',{exact:true}).waitFor({timeout:5000});
+ assert.equal(await order.count(),0);
+ assert.equal(await orderRefresh.evaluate(button=>document.activeElement===button),true);
+ await page.evaluate(()=>{qa.failOrders=false;});
+ await page.keyboard.press('Enter');
+ await order.getByText('पैक तैयार · QA-order',{exact:true}).waitFor();
+ assert.equal(await listReads(),beforeRefresh+2);
+ assert.equal(await orderRefresh.evaluate(button=>document.activeElement===button),true);
+ console.log('PASS buyer order refresh keeps focus through a delayed failure and explicit retry',viewport.width);
  await page.evaluate(()=>{
   Object.assign(qa.rows[0],{opens_at:'2026-12-26T17:00:00+05:30',closes_at:'2026-12-26T19:00:00+05:30'});
  });
