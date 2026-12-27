@@ -11,7 +11,7 @@ const el=(tag,label)=>{const n=document.createElement(tag);n.textContent=label;r
 const actor=s=>s?.user?.id;
 const expiryLabel=new Intl.DateTimeFormat('hi-IN',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Kolkata'});
 export function mountAssignedCityStock(panel,{kind,config,expectedActor,listApprovedStockPackets,actApprovedStockPacket,clock=Date.now,pendingHandles=new Set()}={}){
- const completed=pendingHandles;let generation=0,busy=false,closed=false;panel.replaceChildren();
+ const completed=pendingHandles;let generation=0,busy=false,loading=false,closed=false;panel.replaceChildren();
  const status=el('p','');status.role='status';status.tabIndex=-1;const cards=document.createElement('div'),refresh=el('button','स्थिति फिर जाँचें');refresh.type='button';panel.append(el('h3',titles[kind]||'जाँचा आवंटन'),status,refresh,cards);
  const active=g=>!closed&&generation===g&&panel.isConnected;
  const valid=p=>exact(p,['action_handle','operation','label_hi','planned_quantity','accepted_quantity','site_label_hi','expires_at','status'])&&p.operation===codes[kind]&&uuid(p.action_handle)&&qty(p.planned_quantity)&&(p.accepted_quantity===null||qty(p.accepted_quantity)&&p.accepted_quantity<=p.planned_quantity)&&text(p.label_hi)&&text(p.site_label_hi)&&typeof p.expires_at==='string'&&Number.isFinite(Date.parse(p.expires_at))&&Date.parse(p.expires_at)>clock()&&['PENDING','ALREADY_APPLIED'].includes(p.status);
@@ -30,7 +30,9 @@ export function mountAssignedCityStock(panel,{kind,config,expectedActor,listAppr
   return rows;
  }
  async function load(){
-  if(busy||closed)return;
+  if(busy||loading||closed)return;
+  loading=true;
+  refresh.setAttribute('aria-disabled','true');
   const g=++generation;
   cards.replaceChildren();
   status.textContent='जाँचे आवंटन खुल रहे हैं…';
@@ -38,6 +40,7 @@ export function mountAssignedCityStock(panel,{kind,config,expectedActor,listAppr
    const rows=await readCurrentRows(g);
    if(rows&&active(g))render(rows,g);
   }catch{if(active(g))fail();}
+  finally{loading=false;if(!closed)refresh.removeAttribute('aria-disabled');}
  }
  function render(rows,g,changed=false){
   cards.replaceChildren();
