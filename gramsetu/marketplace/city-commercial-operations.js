@@ -462,19 +462,21 @@ export function mountCityMadeToOrder(panel,{role,actor,getSession,isCurrent,call
  function submitEstimate(card,row){
   formFor(card,"लिखित अनुमान","अनुमान दर्ज करें",fieldset=>{
    const total=makeOrderInput(fieldset,"कुल रकम (रुपये)",{inputmode:"decimal",pattern:"[0-9०-९]{1,9}([.][0-9०-९]{1,2})?",required:""});
-   const days=makeOrderInput(fieldset,"बनाने का अनुमानित समय (दिन)",{type:"number",min:"1",max:"180",step:"1",required:""});
-   const minutes=makeOrderInput(fieldset,"अनुमान कितने मिनट तक मान्य है?",{type:"number",min:"1",max:"1440",step:"1",required:""});
+   const days=makeOrderInput(fieldset,"बनाने का अनुमानित समय (दिन)",{inputmode:"numeric",pattern:"[0-9०-९]{1,3}",title:"1 से 180 दिन",required:""});
+   const minutes=makeOrderInput(fieldset,"अनुमान कितने मिनट तक मान्य है?",{inputmode:"numeric",pattern:"[0-9०-९]{1,4}",title:"1 से 1440 मिनट",required:""});
+   const asciiDigits=value=>value.replace(/[०-९]/g,digit=>String(digit.charCodeAt(0)-0x0966));
    return ()=>{
-    const amount=total.value.replace(/[०-९]/g,digit=>String(digit.charCodeAt(0)-0x0966));
-    const [units,decimals=""]=amount.split(".");
+    const [units,decimals=""]=asciiDigits(total.value).split(".");
     return {p_enquiry:row.enquiry_id,p_total_minor:Number(units)*100+Number(decimals.padEnd(2,"0")),
-     p_lead_days:days.valueAsNumber,validityMinutes:minutes.valueAsNumber,p_confirmed:true};
+     p_lead_days:Number(asciiDigits(days.value)),validityMinutes:Number(asciiDigits(minutes.value)),p_confirmed:true};
    };
   },args=>submit(estimate,row.enquiry_id,args));
  }
  async function submit(method,key,args){
   if(buyer?!whole(args.p_quantity,100):!whole(args.p_total_minor,99999999999)||!whole(args.p_lead_days,180)||!whole(args.validityMinutes,1440)){
-   status.textContent="मात्रा, रकम या समय ठीक करके फिर पुष्टि करें।";return;
+   status.textContent=buyer?"मात्रा, रकम या समय ठीक करके फिर पुष्टि करें।":
+    "रकम जाँचें। बनाने का समय 1 से 180 दिन और अनुमान की वैधता 1 से 1440 मिनट रखें। फिर पुष्टि करें।";
+   return;
   }
   const signature=JSON.stringify(args);
   let attempt=pending.get(key);

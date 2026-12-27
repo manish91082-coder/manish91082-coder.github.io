@@ -56,6 +56,8 @@ async function run(browser,width){
     }
     assert.equal(actor,SELLER);assert.equal(args.p_enquiry,ENQUIRY);
     assert.equal(args.p_total_minor,4575);assert.equal(args.p_lead_days,8);
+    const remaining=Date.parse(args.p_valid_until)-Date.now();
+    assert(remaining<=15*60000&&remaining>14*60000,"seller validity remains 15 minutes");
     row={...row,status:"ESTIMATE_READY",estimate:{total_minor:args.p_total_minor,lead_days:args.p_lead_days,valid_until:args.p_valid_until,currency:"INR"}};
     return json({value:ENQUIRY});
    }
@@ -97,14 +99,33 @@ async function run(browser,width){
  const reply=seller.locator("[data-make-enquiry]");
  const amount=reply.getByLabel("कुल रकम (रुपये)");
  await amount.fill("४५.७५६");
- await reply.getByLabel("बनाने का अनुमानित समय (दिन)").fill("8");
- await reply.getByLabel("अनुमान कितने मिनट तक मान्य है?").fill("15");
+ const leadDays=reply.getByLabel("बनाने का अनुमानित समय (दिन)");
+ const validity=reply.getByLabel("अनुमान कितने मिनट तक मान्य है?");
+ const confirmEstimate=reply.getByRole("checkbox");
+ const sendEstimate=reply.getByRole("button",{name:"अनुमान दर्ज करें"});
+ await leadDays.fill("8");
+ await validity.fill("15");
  await reply.getByRole("checkbox").check();
  await reply.getByRole("button",{name:"अनुमान दर्ज करें"}).click();
  assert.equal(await amount.evaluate(input=>input.validity.patternMismatch),true);
  assert.equal(writes.length,2);
  await amount.fill("४५.७५");
  assert.equal(await amount.evaluate(input=>input.validity.valid),true,"Hindi digits must be accepted as rupees and paise");
+ for(const [days,minutes] of [["१८१","१५"],["८","१४४१"]]){
+  await leadDays.fill(days);
+  await validity.fill(minutes);
+  await confirmEstimate.check();
+  await sendEstimate.click();
+  await reply.locator('input[type="checkbox"]:not(:checked)').waitFor({timeout:4000});
+  await seller.getByText("रकम जाँचें। बनाने का समय 1 से 180 दिन और अनुमान की वैधता 1 से 1440 मिनट रखें। फिर पुष्टि करें।",{exact:true}).waitFor({timeout:4000});
+  assert.equal(writes.length,2,"out-of-range duration sends no estimate");
+  assert.equal(await confirmEstimate.isChecked(),false);
+ }
+ await leadDays.fill("८");
+ await validity.fill("१५");
+ assert.equal(await leadDays.inputValue(),"८");
+ assert.equal(await validity.inputValue(),"१५");
+ assert.equal(await confirmEstimate.isChecked(),false);
  await reply.getByRole("checkbox").check();
  await reply.getByRole("button",{name:"अनुमान दर्ज करें"}).click();
  await seller.getByText("लिखित अनुमान सर्वर में दर्ज हुआ।",{exact:true}).waitFor();
