@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 431171fd
+## City local evidence through 5dd3def6
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -96,6 +96,8 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E09 | Cancellation and refund status | `9b7b1fde406a7aeb6500ecec644290a83ba4a2d4` | Synthetic Chromium verifies pending reload, inconsistent dispositions, completed refund, alternate-account isolation and packing race. Wider buyer regression also passes. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111230158) |
 
 | E06/E07 | Buyer pickup after seller decline | `431171fd9787327b6d435d7753430fb5e9f3a2b8` | Synthetic Chromium verifies historical centre, skip-pickup guidance on refresh, no unpaid payment or pickup action, and isolated accepted order. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111263462) |
+
+| E08/E13 | Finance review queue keyboard | `5dd3def6fb87214ce1f10993cec9694496f1cfa6` | Synthetic Chromium confirms pending queue read focus, duplicate Enter suppression, independent confirmation and alternate-account isolation. Five Finance contract tests pass. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111298704) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
