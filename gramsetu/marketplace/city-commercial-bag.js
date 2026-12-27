@@ -44,7 +44,8 @@ export async function addCityCommercialOfferToBag(offer,quantity=1){
  const id=await account();if(!id||offline()||c!==config||busy||pending?.submitted)return false;
  const old=entries.get(offer.id),next=(old?.quantity??0)+quantity;
  if(next>offer.max_quantity||(!old&&entries.size>=12))return false;
- entries.set(offer.id,{offer:Object.freeze({...offer}),quantity:next,slot:old?.slot||"",slots:old?.slots||[]});pending=null;lastReceipt=null;notify();return cityCommercialBagCount();
+ const retainPickup=old&&old.offer.revision===offer.revision&&old.offer.location_name===offer.location_name;
+ entries.set(offer.id,{offer:Object.freeze({...offer}),quantity:next,slot:retainPickup?old.slot:"",slots:retainPickup?old.slots:[]});pending=null;lastReceipt=null;notify();return cityCommercialBagCount();
 }
 async function digest(text){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text))),b=>b.toString(16).padStart(2,"0")).join("");}
 async function proof(){const raw=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,"0")).join("");return {raw,hash:await digest(raw)};}
