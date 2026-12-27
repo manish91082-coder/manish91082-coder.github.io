@@ -39,7 +39,7 @@
     },
     ".github/workflows/gramsetu-rich-shell-integration-qa.yml": {
       "mode": "100644",
-      "sha256": "ddc6f24ed3527304325fa4a23f3921c3b7e1cf59c80a7f9a0eca4b8886487bd8"
+      "sha256": "fe76e3daad6692dcea0d82ba362975bfca70360b263c81a76ff090750d3dd8e6"
     },
     "gramsetu/marketplace/BACKEND-PARALLEL-IMPLEMENTATION-PLAN-v1.0.md": {
       "mode": "100644",

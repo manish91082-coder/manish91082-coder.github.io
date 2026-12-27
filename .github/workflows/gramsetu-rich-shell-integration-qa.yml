@@ -626,6 +626,7 @@ jobs:
           node gramsetu/marketplace/e2e/rich-city-closed-archive.cjs
           node gramsetu/marketplace/e2e/rich-city-closed-v6-1-routes.cjs
           node gramsetu/marketplace/e2e/rich-city-saved-address-v6-1-packaged-dormant.cjs
+          node gramsetu/marketplace/e2e/rich-city-counter-assistance-restore.cjs
           python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m["source_sha"]==sys.argv[2] and m["version"]=="GS_RICH_CLOSED_REVIEW_V6_1" and len(m["files"])==155 and m["production_ready"] is False and m["deployable"] is False and m["server_runtime_included"] is False' "$GS_CLOSED_ARCHIVE_ROOT/review-manifest.json" "$EXPECTED_SHA"
 
 
