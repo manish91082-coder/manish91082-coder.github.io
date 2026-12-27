@@ -81,7 +81,7 @@ export async function renderCityCommercialEnrollment(path,target=document.queryS
   const section=document.createElement("section");
   section.className="gs-card";
   section.dataset.cityCommercialEnrollment=role;
-  section.innerHTML='<h2></h2><p role="status" aria-live="polite"></p><button type="button" class="gs-action" data-refresh>स्थिति फिर जाँचें</button><div data-records></div><div data-body></div>';
+  section.innerHTML='<h2></h2><p role="status" aria-live="polite" tabindex="-1"></p><button type="button" class="gs-action" data-refresh>स्थिति फिर जाँचें</button><div data-records></div><div data-body></div>';
   section.querySelector("h2").textContent=titles[role]+(adapter.mode==="test"?" का नियंत्रित परीक्षण पंजीकरण":" का वास्तविक पंजीकरण");
   target.append(section);
   const status=section.querySelector("[role=status]"),records=section.querySelector("[data-records]"),body=section.querySelector("[data-body]");
@@ -189,7 +189,11 @@ export async function renderCityCommercialEnrollment(path,target=document.queryS
   }
   async function mutate(version,f,operation,label,onAcknowledged){
     if(busy||!safe(version)||!user)return;
-    busy=true;f.inert=true;refreshButton.disabled=true;
+    busy=true;
+    const recoverFocus=f.contains(document.activeElement);
+    status.textContent="सर्वर की पुष्टि का इंतज़ार है…";
+    if(recoverFocus)status.focus();
+    f.inert=true;refreshButton.disabled=true;
     try{
       if(await currentUser()!==user||!safe(version))return;
       const response=await operation();
@@ -205,7 +209,13 @@ export async function renderCityCommercialEnrollment(path,target=document.queryS
       // Unknown outcome: do not automatically retry or claim success. Explicit
       // refresh checks existing server record before enabling a manual retry.
       if(safe(version)){body.replaceChildren();status.textContent="काम का परिणाम अभी सत्यापित नहीं हुआ। पहले स्थिति फिर जाँचें। बिना जाँच दोबारा आवेदन या भुगतान न करें।";}
-    }finally{if(section.isConnected){busy=false;refreshButton.disabled=false;if(f.isConnected)f.inert=false;}}
+    }finally{
+      if(section.isConnected){
+        busy=false;refreshButton.disabled=false;
+        if(f.isConnected)f.inert=false;
+        if(recoverFocus&&adapter===transport&&document.activeElement===status)refreshButton.focus();
+      }
+    }
   }
   panels.set(section,refresh);
   refreshButton.addEventListener("click",()=>{

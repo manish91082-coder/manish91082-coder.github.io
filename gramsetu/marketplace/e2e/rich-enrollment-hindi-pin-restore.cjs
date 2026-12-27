@@ -19,7 +19,9 @@ async function run(browser,width,corrected){const ctx=await browser.newContext({
   await panel.getByText(/काम का परिणाम अभी सत्यापित नहीं हुआ/).waitFor();
   assert.equal(await form.count(),0);
   assert.equal(writes.length,before+1);
-  await panel.getByRole('button',{name:'स्थिति फिर जाँचें'}).press('Enter');
+  const retry=panel.getByRole('button',{name:'स्थिति फिर जाँचें'});
+  assert.equal(await retry.evaluate(button=>button===document.activeElement),true,'seller can recover an unknown result from keyboard focus');
+  await page.keyboard.press('Enter');
  }
  await panel.getByText('सर्वर से अपना आवेदन मिल गया।').waitFor({timeout:10000});
  const reference=panel.locator('[data-enrollment-reference]');
@@ -72,4 +74,4 @@ async function run(browser,width,corrected){const ctx=await browser.newContext({
  }assert.equal(writes.length,before+1);assert.equal(writes.at(-1).role,role);assert.equal(await panel.getByText(/क्षमता की वर्तमान जाँच पास/).count(),0);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);console.log('PASS exact current rich',role,'Hindi PIN→ASCII, invalids/consent blocked, own readback and separate contact consent boundary',width);}
  if(corrected){gate=false;await page.goto(base+'#/apply/seller');await page.reload();await page.getByRole('heading',{name:'यह सुविधा अभी उपलब्ध नहीं है'}).waitFor();assert.equal(await page.locator('[data-city-commercial-enrollment] form').count(),0);assert.equal(await page.locator('[data-enrollment-reference]').count(),0);assert.equal(writes.length,roles.length);gate=true;actor=null;await page.reload();await page.getByRole('heading',{name:'यह सुविधा अभी उपलब्ध नहीं है'}).waitFor();assert.equal(await page.locator('[data-city-commercial-enrollment] form').count(),0);assert.equal(await page.locator('[data-enrollment-reference]').count(),0);assert.equal(writes.length,roles.length);}
  assert.deepEqual(errors,[]);await ctx.close();}
-(async()=>{assert.equal(sha(fs.readFileSync(path.join(root,'city-commercial-enrollment.js'))),'752a887730c5939b46a2c7376bd993b2e26f81b8ec63d3853693d67f92f339b2');const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE,args:['--no-sandbox']});try{for(const width of [390,1440]){await run(b,width,true);}}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1)});
+(async()=>{assert.equal(sha(fs.readFileSync(path.join(root,'city-commercial-enrollment.js'))),'033d58271269a0b12ee09b58eabe3f1aac7d6b711ae405a7e95849187bef2d4e');const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE,args:['--no-sandbox']});try{for(const width of [390,1440]){await run(b,width,true);}}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1)});
