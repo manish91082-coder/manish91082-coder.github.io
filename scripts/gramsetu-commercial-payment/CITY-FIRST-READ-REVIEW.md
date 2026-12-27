@@ -15,7 +15,13 @@ The route wall rejects payment, checkout, fulfilment, receipt issuance and all
 other business mutations before their ports can run. It also rejects app
 sign-in and sign-out in this first read slice. A separately admitted managed
 Auth path must issue the session cookie for the synthetic actor. The existing
-read-only owner query does not mint a receipt.
+read-only owner query does not mint a receipt. In the Rich shell, the exact
+two guest routes, owner summary and session-only manifest selects a read
+view. It shows a PIN and collection picker and the signed-in owner's test
+order status. Checkout, payment, cancellation and pickup actions are absent.
+Ignore in-flight results for the previously selected collection and clear the
+old summary when the managed actor changes. Other reviewed route manifests
+retain their existing UI capabilities.
 
 ## Independently reviewed runtime bindings
 

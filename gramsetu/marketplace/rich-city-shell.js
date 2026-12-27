@@ -342,7 +342,7 @@ export async function createRichCityShell(){
   if(practiceAllowed(p)){heading(host,'भूमिका अभ्यास · केवल सीखने की समीक्षा','यह स्थानीय प्रश्न अभ्यास है, आधिकारिक प्रशिक्षण पूरा नहीं होता; कोई सर्वर रिकॉर्ड, प्रमाणपत्र या काम की अनुमति नहीं।');const target=node('section');host.append(target);panelMount=mountTrainingPractice(target,{path:p,reviewedPractice:true});return;}
   if(audience==='unavailable'||!cfg){blocked(host,'सर्वर की स्वीकृत व्यावसायिक क्षमता की पुष्टि नहीं हुई। कैटलॉग शोध संदर्भ उपलब्ध हैं, खरीद या खाता सक्रिय नहीं।');return;}
   if((p==='/commercial-city'||privateAllowed()&&buyerRoutes.has(p))&&buyerAllowed(p)){
-   heading(host,p==='/commercial-city'?'वर्तमान उत्पाद उपलब्धता':'मेरा थैला और ऑर्डर',audience==='public'?'नियंत्रित देखने का परीक्षण। वास्तविक खरीद नहीं।':'नियंत्रित शहर पिकअप परीक्षण। पैसा, डिलीवरी और वास्तविक बिक्री अभी बंद।');
+   heading(host,p==='/commercial-city'?'वर्तमान उत्पाद उपलब्धता':cfg.firstReadOnly?'परीक्षण ऑर्डर की स्थिति':'मेरा थैला और ऑर्डर',audience==='public'?'नियंत्रित देखने का परीक्षण। वास्तविक खरीद नहीं।':'नियंत्रित शहर पिकअप परीक्षण। पैसा, डिलीवरी और वास्तविक बिक्री अभी बंद।');
    if(p.startsWith('/workspace/customer'))appendCustomerNav(host,p);
    if(p.startsWith('/workspace/customer'))for(const target of ['/workspace/customer/receipts','/workspace/customer/returns','/workspace/customer/support'])host.append(link(target,careRoutes.get(target)[1]+(careAllowed(target)?' · नियंत्रित टेस्ट':' · अभी बंद')));
    if(p.startsWith('/workspace/customer'))host.append(link('/workspace/customer/refund-status','धनवापसी की सर्वर पुष्टि'+(refundAllowed('/workspace/customer/refund-status')?' · नियंत्रित पढ़ना':' · अभी बंद')));

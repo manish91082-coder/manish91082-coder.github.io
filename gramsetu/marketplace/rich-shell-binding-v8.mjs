@@ -8,12 +8,20 @@ export async function createRichShellBinding({config,origin,fetchImpl,clock,onCl
  if(typeof onClearPrivate!=='function')throw Error('GS_PRIVATE_DISPOSAL_REQUIRED');let generation=0,active=null,closePayment=null;
  const localApproval=(()=>{try{const a=localPaymentApproval,actual=origin??globalThis.location?.origin;return a&&Object.getPrototypeOf(a)===Object.prototype&&Object.keys(a).sort().join(',')==='mode,origin,reviewSha256,routeManifestSha256,sourceSha,version'&&a.version==='GS_RICH_LOCAL_TEST_PAYMENT_UI_V1'&&a.mode==='test'&&a.origin===actual&&/^https:\/\/[a-z0-9-]+\.invalid$/.test(actual)&&a.sourceSha===config.sourceSha&&a.routeManifestSha256===config.routeManifestSha256&&/^[a-f0-9]{64}$/.test(a.reviewSha256)&&JSON.parse(config.routeManifestJson).audience==='full_synthetic'?Object.freeze({...a}):null;}catch{return null}})();
  const bridge=await createVillageCityBrowserBridge({config,origin,fetchImpl,clock,onIdentityChange:event=>{generation++;active=null;closePayment?.();onClearPrivate(event?.reason);}});
+ const manifest=JSON.parse(config.routeManifestJson);
+ const routes=manifest.routes;
+ const firstReadOnly=routes.guest.length===2&&
+  ['list_city_commercial_pickup_offers','list_city_commercial_pickup_collection_offers'].every(n=>routes.guest.includes(n))&&
+  routes.private.length===1&&routes.private[0]==='list_my_city_commercial_orders'&&
+  routes.auth.length===1&&routes.auth[0]==='session'&&
+  ['operations','payment','packet','aftercare','refundStatus'].every(lane=>routes[lane].length===0)&&
+  Object.keys(manifest.offerArtifacts).length===0;
  const readFoodLabel=bridge.enabledRoute('guest','read_city_food_pack_label')
   ? (scope,revision)=>bridge.callRpc('read_city_food_pack_label',{p_scope:scope,p_revision:revision})
   : undefined;
  function capabilityConfig(){const g=bridge.groupEnabled,guest=n=>bridge.enabledRoute('guest',n),controlled=bridge.serverCheckoutOnly;
   const pickupRatingsEnabled=bridge.mode==='test'&&!controlled&&['read_my_verified_pickup_rating_panel','record_my_verified_pickup_rating'].every(name=>bridge.enabledRoute('operations',name));
-  return Object.freeze({enabled:bridge.enabled,mode:bridge.mode,serverCheckoutOnly:controlled,
+  return Object.freeze({enabled:bridge.enabled,mode:bridge.mode,serverCheckoutOnly:controlled,firstReadOnly,
   readFoodLabel,counterAssistanceOps:!controlled&&[COUNTER_ASSIST_OPS.start,COUNTER_ASSIST_OPS.read,COUNTER_ASSIST_OPS.submit].every(name=>bridge.enabledRoute('operations',name))?COUNTER_ASSIST_OPS:null,parcelChecksEnabled:!controlled&&bridge.enabledRoute('operations','confirm_city_test_pickup_parcels'),pickupRatingsEnabled,loadPickupRatings:pickupRatingsEnabled?()=>import('./pickup-ratings-fixture.js'):undefined,
   publicMediaEnabled:!controlled&&guest('list_city_commercial_offer_media'),batchBagEnabled:!controlled&&g('batch'),supportEnabled:!controlled&&g('support'),membershipDocumentsEnabled:!controlled&&g('membership'),homeTestEnabled:!controlled&&g('homeTest'),homeAftercareTestEnabled:!controlled&&g('homeReturnTest'),centerCashTestEnabled:!controlled&&g('cashTest'),posTestReviewEnabled:!controlled&&g('posTest'),fiscalQaEnabled:!controlled&&g('fiscalQa'),customerReceiptsEnabled:!controlled&&g('receipt'),enrollmentReviewEnabled:!controlled&&g('enrollmentReview'),catalogueImportEnabled:!controlled&&g('catalogue'),opsHealthEnabled:!controlled&&g('opsHealth'),
   // Byte transfer/evidence/fiscal artifacts and actual provider checkout require

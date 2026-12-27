@@ -39,7 +39,7 @@
     },
     ".github/workflows/gramsetu-rich-shell-integration-qa.yml": {
       "mode": "100644",
-      "sha256": "c947ebe20ab073c35922f845d6ec1af494073d613f54e1af866af10fc3dddeae"
+      "sha256": "b68a0f56e0684f1bea6bcb511df648e517a628927bd5f1a232c394716a09026a"
     },
     "gramsetu/marketplace/BACKEND-PARALLEL-IMPLEMENTATION-PLAN-v1.0.md": {
       "mode": "100644",
@@ -223,7 +223,7 @@
     },
     "gramsetu/marketplace/city-commercial-buyer.js": {
       "mode": "100644",
-      "sha256": "19c0d19611e00870e2711d0b37ce6215dd15dd7eb5b87d6b9c51f1138cf070b9"
+      "sha256": "9bcf0bde476ab83ab3d091b7a36402def4bc06dda8cd01906a938dbbe323a7f3"
     },
     "gramsetu/marketplace/city-commercial-catalogue-import.js": {
       "mode": "100644",
@@ -1844,6 +1844,10 @@
     "gramsetu/marketplace/e2e/rich-city-delivery-v10-restore.cjs": {
       "mode": "100644",
       "sha256": "b22642ad789691c13d63eb12a265c10591f9bfb604b5bbaf0fd77b8f542e44c3"
+    },
+    "gramsetu/marketplace/e2e/rich-city-first-read-review.cjs": {
+      "mode": "100644",
+      "sha256": "8e730486bf40949e75ed48692b4f551b26043bda0ffbe64c9ca3a2d72c3cd8fc"
     },
     "gramsetu/marketplace/e2e/rich-city-guest-collection-v8-restore.cjs": {
       "mode": "100644",
@@ -4515,7 +4519,7 @@
     },
     "gramsetu/marketplace/rich-city-shell.js": {
       "mode": "100644",
-      "sha256": "3fbbe398f97acd2a66b37383ef1399a7e8f34c0641e1d771fe065e4b83034b4b"
+      "sha256": "88872e2615d622389eedb60a760554ec75fbb62e0b39ae7817e492fda6dacd9a"
     },
     "gramsetu/marketplace/rich-e08-cash-client.mjs": {
       "mode": "100644",
@@ -4643,7 +4647,7 @@
     },
     "gramsetu/marketplace/rich-shell-binding-v8.mjs": {
       "mode": "100644",
-      "sha256": "81ce727c6adfe460a27366953c71e213f3afc57455f5c1882e6882c342547f86"
+      "sha256": "334cadf1d91a2c6bf72b7aecdf556f4741556a65c34794e3d54f173169c5576a"
     },
     "gramsetu/marketplace/rich-shell-binding.mjs": {
       "mode": "100644",
@@ -4759,7 +4763,7 @@
     },
     "scripts/gramsetu-commercial-payment/CITY-FIRST-READ-REVIEW.md": {
       "mode": "100644",
-      "sha256": "5e14cf8cfa90a675ed0b9b16a8c4404fa7d11554a429bcac9f6f3c20e6a89b5b"
+      "sha256": "4e9eb5ffa6d8575d6222b37cd3b0cfb041018e733440b47e9b23805efab06ec6"
     },
     "scripts/gramsetu-commercial-payment/CLOUDFLARE-WORKER.md": {
       "mode": "100644",
