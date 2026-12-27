@@ -52,6 +52,7 @@ def included(n):
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-v6-durable-joined-portable/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-pos-durable-fence-v60-portable/'):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-v6-durable-fence-portable/'):return True
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-sqlite-startup-v1/'):return True
  if any(n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/'+p+'/') for p in ('review-dormant-pos-mixed-v60-portable','review-pos-dormant-registration-de901-portable','review-mixed-native-ui-v2-059632e-portable','review-pos-v60-exact778-portable')):return True
  if any(n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/'+p+'/') for p in ('review-mixed-native-059632e-transport-portable','review-pos-reviewed-72975-portable','review-pos-reviewed-72975-joined-portable')):return True
  if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-e11-partner-tasks-059-portable/'):return True

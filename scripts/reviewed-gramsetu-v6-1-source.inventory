@@ -7521,6 +7521,26 @@
       "mode": "100644",
       "sha256": "d4b1c30d8604d2e3e1c539191df7d236807f4dcf1d9eace4c6366692c035fc4f"
     },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-sqlite-startup-v1/README.md": {
+      "mode": "100644",
+      "sha256": "d618033bb7da7f972a79bb662edf753791467b99a17c1cbbd38830bb3a88db19"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-sqlite-startup-v1/SHA256SUMS": {
+      "mode": "100644",
+      "sha256": "82f4b9fa0a6ef29e164a6300400016a4b0a7c9ac51d48d8fc76e8259b2d7e7f6"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-sqlite-startup-v1/fence.patch": {
+      "mode": "100644",
+      "sha256": "f64f9e2d4f02f80e845ed644f4c17e83dc93a3fe89ae524313c7da349c85299f"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-sqlite-startup-v1/non-wal.test.inc.mjs": {
+      "mode": "100644",
+      "sha256": "ec194e1c718b1712fdb8406aa20b75a96c7589a0bc810466d87a18738493b230"
+    },
+    "scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-sqlite-startup-v1/run.sh": {
+      "mode": "100644",
+      "sha256": "282c6d482176b7365462da787e3f2e6470914a070eaef156ce100634b7bfb391"
+    },
     "scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-v6-durable-e831-evidence/REBIND-PINS.json": {
       "mode": "100644",
       "sha256": "6ccad1fe0baa7237b0e160109eb3cd3b1232fe360a4e07660066c202442cbbc6"
@@ -10843,7 +10863,7 @@
     },
     "scripts/verify_gramsetu_reviewed_v6_1_source.py": {
       "mode": "100644",
-      "sha256": "915deb96fd133376861f272c0b2e184d83ecf3884f667cb811b566a513459656"
+      "sha256": "2cfa0a7aa47694e29e1dc3607dc964bf1a207f015b64dc3aadc4362ec23d72fb"
     }
   }
 }
