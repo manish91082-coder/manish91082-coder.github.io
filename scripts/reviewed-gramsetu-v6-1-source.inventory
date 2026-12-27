@@ -1451,7 +1451,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-customer-receipt.cjs": {
       "mode": "100644",
-      "sha256": "84c6cfd95e74b0fb5305b5524bf3acc7344207c025146bb3504c8ee8e684b951"
+      "sha256": "7ce3f6f2e892df0cae56e39945e7d391cc6fff833569949dd4806154bf09ddf7"
     },
     "gramsetu/marketplace/e2e/city-commercial-delivery-restore.cjs": {
       "mode": "100644",

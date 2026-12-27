@@ -1,12 +1,41 @@
 // Real DOM + disposable DB RPC adapter; no backend exposed outside loopback.
-const { chromium }=require('playwright');const assert=require('node:assert/strict');
+const { chromium }=require('playwright');
+const assert=require('node:assert/strict');
+const { readFile }=require('node:fs/promises');
+
+async function mountReceiptPage(page,url,actor){
+ await page.goto(url);
+ await page.evaluate(async actor=>{
+  const module=await import('/city-commercial-customer-receipts.js');
+  window.currentActor=actor;
+  const config={enabled:true,customerReceiptsEnabled:true,mode:'test',
+   getSession:async()=>({user:{id:window.currentActor}}),
+   async callRpc(name,args){
+    const response=await fetch('/rpc/'+name,{method:'POST',headers:{'Content-Type':'application/json','X-Test-Actor':window.currentActor},body:JSON.stringify(args)});
+    if(!response.ok)throw Error('Receipt request failed');
+    return response.json();
+   }
+  };
+  module.mountCityCommercialCustomerReceipts(document.querySelector('main'),'customer','orders',config);
+ },actor);
+}
+
+const receiptCard=(page,orderNumber)=>page.locator('article').filter({hasText:orderNumber});
+async function downloadReceipt(page,card){
+ const [download]=await Promise.all([
+  page.waitForEvent('download'),
+  card.getByRole('button',{name:'पावती डाउनलोड करें (TXT)'}).click()
+ ]);
+ return {name:download.suggestedFilename(),content:await readFile(await download.path(),'utf8')};
+}
+
 (async()=>{const url=process.env.GS_RECEIPT_TEST_URL, f=JSON.parse(process.env.GS_RECEIPT_TEST_FIXTURE);const browser=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE,args:['--no-sandbox']});
-try{for(const width of [360,1280]){const ctx=await browser.newContext({viewport:{width,height:800},acceptDownloads:true});const page=await ctx.newPage();await page.goto(url);
-await page.evaluate(async f=>{const m=await import('/city-commercial-customer-receipts.js');window.currentActor=f.buyer;
- const cfg={enabled:true,customerReceiptsEnabled:true,mode:'test',getSession:async()=>({user:{id:window.currentActor}}),callRpc:async(name,args)=>{const r=await fetch('/rpc/'+name,{method:'POST',headers:{'Content-Type':'application/json','X-Test-Actor':window.currentActor},body:JSON.stringify(args)});if(!r.ok)throw Error('rpc');return r.json();}};
- window.demo=m.mountCityCommercialCustomerReceipts(document.querySelector('main'),'customer','orders',cfg);},f);
+try{for(const width of [360,1280]){
+ const options={viewport:{width,height:800},acceptDownloads:true};
+ const ctx=await browser.newContext(options),page=await ctx.newPage();
+ await mountReceiptPage(page,url,f.buyer);
  await page.getByText(/सामान लेने या डिलीवरी की ताज़ा स्थिति मेरे ऑर्डर में देखें/).waitFor();
- const card=page.locator('article').filter({hasText:f.order_number});await card.getByRole('button',{name:'पावती खोलें'}).click();await card.getByText('यह टैक्स इनवॉइस नहीं है।',{exact:false}).waitFor();
+ const card=receiptCard(page,f.order_number);await card.getByRole('button',{name:'पावती खोलें'}).click();await card.getByText('यह टैक्स इनवॉइस नहीं है।',{exact:false}).waitFor();
  assert(await card.locator('pre').textContent().then(s=>s.includes('QA-RECEIPT-')&&s.includes('मूल प्राप्त भुगतान')&&s.includes('ऑर्डर में दर्ज कर राशि')));
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
  const original=await card.locator('pre').textContent();
@@ -51,8 +80,42 @@ await page.evaluate(async f=>{const m=await import('/city-commercial-customer-re
  assert.equal(await card.locator('pre').textContent(),original);
  assert.equal(listReads,3);
  console.log('PASS receipt refresh and detail failures, explicit retry, exact original amount and keyboard focus',width);
- const [download]=await Promise.all([page.waitForEvent('download'),card.getByRole('button',{name:'पावती डाउनलोड करें (TXT)'}).click()]);assert(download.suggestedFilename().startsWith('QA-RECEIPT-')&&download.suggestedFilename().endsWith('.txt'));
- await page.evaluate(actor=>window.currentActor=actor,f.other);await card.getByRole('button',{name:'पावती डाउनलोड करें (TXT)'}).click();await page.getByText('पावती सत्यापित नहीं हुई।',{exact:false}).waitFor();assert.equal(await page.locator('pre').count(),0);
- await page.getByRole('button',{name:'पावती सूची फिर देखें'}).click();await page.getByText('अभी कोई सत्यापित प्राप्त भुगतान नहीं है।').waitFor();assert.equal(await page.locator('article').count(),0);await ctx.close();}
+ const download=await downloadReceipt(page,card);
+ const documentNumber=original.split('\n').find(line=>line.startsWith('पावती: ')).slice('पावती: '.length);
+ assert.match(documentNumber,/^QA-RECEIPT-/);
+ assert.deepEqual(download,{name:documentNumber+'.txt',content:original});
+ let unexpectedDownloads=0;
+ page.on('download',()=>{unexpectedDownloads++;});
+ await page.evaluate(actor=>window.currentActor=actor,f.other);
+ await card.getByRole('button',{name:'पावती डाउनलोड करें (TXT)'}).click();
+ await unavailable.waitFor();
+ assert.equal(await page.locator('pre').count(),0);
+ await refresh.click();
+ await page.getByText('अभी कोई सत्यापित प्राप्त भुगतान नहीं है।').waitFor();
+ assert.equal(await page.locator('article').count(),0);
+ assert.equal(unexpectedDownloads,0);
+ await ctx.close();
+
+ const foreignContext=await browser.newContext(options);
+ try{
+  const foreignPage=await foreignContext.newPage();
+  await mountReceiptPage(foreignPage,url,f.other);
+  await foreignPage.getByText('अभी कोई सत्यापित प्राप्त भुगतान नहीं है।').waitFor();
+  assert.equal(await foreignPage.locator('article,pre').count(),0);
+  assert.equal(await foreignPage.getByRole('button',{name:/पावती खोलें|पावती डाउनलोड करें/}).count(),0);
+ }finally{await foreignContext.close();}
+
+ const ownerContext=await browser.newContext(options);
+ try{
+  const ownerPage=await ownerContext.newPage();
+  await mountReceiptPage(ownerPage,url,f.buyer);
+  const reopened=receiptCard(ownerPage,f.order_number);
+  await reopened.getByRole('button',{name:'पावती खोलें'}).click();
+  await reopened.locator('pre').waitFor();
+  assert.equal(await reopened.locator('pre').textContent(),original);
+  assert.deepEqual(await downloadReceipt(ownerPage,reopened),download);
+ }finally{await ownerContext.close();}
+ console.log('PASS fresh owner and foreign contexts, exact original receipt and byte-identical TXT',width);
+}
  console.log('PASS actual owner-only receipt browser at 360/1280, TXT download, account switch denial and no spill');
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exit(1)});
