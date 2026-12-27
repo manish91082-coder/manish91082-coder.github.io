@@ -13,7 +13,7 @@ ALTER TABLE marketplace.city_test_wishlist_items FORCE ROW LEVEL SECURITY;
 REVOKE ALL ON marketplace.city_test_wishlist_items FROM PUBLIC, anonymous, authenticated;
 
 CREATE FUNCTION marketplace.list_my_city_test_wishlist(p_expected_actor uuid)
-RETURNS uuid[] LANGUAGE plpgsql STABLE SECURITY DEFINER
+RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER
 SET search_path = pg_catalog, marketplace, pg_temp AS $$
 DECLARE
   buyer_id uuid;
@@ -35,12 +35,27 @@ BEGIN
     RAISE EXCEPTION 'city_test_wishlist_buyer_required' USING ERRCODE = '42501';
   END IF;
 
-  -- The catalogue remains the authority for display and availability.
-  RETURN ARRAY(
-    SELECT item.product_sku_id FROM marketplace.city_test_wishlist_items item
+  -- A saved SKU stays removable when its public catalogue reference is withdrawn.
+  RETURN coalesce((
+    SELECT jsonb_agg(jsonb_build_object(
+      'item_id', item.product_sku_id,
+      'sku_code', visible.sku_code,
+      'product_name', visible.product_name
+    ) ORDER BY item.saved_at DESC, item.product_sku_id)
+    FROM marketplace.city_test_wishlist_items item
+    LEFT JOIN LATERAL (
+      SELECT sku.sku_code, sku.product_name
+      FROM marketplace.product_skus sku
+      WHERE sku.id = item.product_sku_id AND EXISTS (
+        SELECT 1 FROM marketplace.seller_listings listing
+        JOIN marketplace.city_commercial_offer_scopes scope ON scope.listing_id = listing.id
+        WHERE listing.product_sku_id = sku.id AND scope.mode = 'test' AND scope.sales_enabled
+          AND scope.revoked_at IS NULL AND scope.valid_until > statement_timestamp()
+          AND marketplace.city_commercial_offer_scope_is_current(scope.id, false)
+      )
+    ) visible ON true
     WHERE item.customer_profile_id = buyer_id
-    ORDER BY item.saved_at DESC, item.product_sku_id
-  );
+  ), '[]'::jsonb);
 END
 $$;
 
@@ -51,13 +66,15 @@ RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER
 SET search_path = pg_catalog, marketplace, pg_temp AS $$
 DECLARE
   buyer_id uuid;
+  sku_id uuid;
   actor_id uuid := marketplace.current_auth_user_id();
 BEGIN
   IF NOT marketplace.commercial_payment_mode_matches_database('test')
       OR actor_id IS NULL OR actor_id IS DISTINCT FROM p_expected_actor THEN
     RAISE EXCEPTION 'city_test_wishlist_buyer_required' USING ERRCODE = '42501';
   END IF;
-  IF p_sku IS NULL OR p_saved IS NULL OR p_saved IS DISTINCT FROM (p_offer_scope IS NOT NULL) THEN
+  IF p_saved IS NULL OR p_saved IS DISTINCT FROM (p_offer_scope IS NOT NULL)
+      OR (NOT p_saved AND p_sku IS NULL) THEN
     RAISE EXCEPTION 'city_test_wishlist_intent_required' USING ERRCODE = '22023';
   END IF;
 
@@ -73,18 +90,19 @@ BEGIN
     RETURN false;
   END IF;
 
-  IF NOT EXISTS (
-    SELECT 1 FROM marketplace.city_commercial_offer_scopes scope
-    JOIN marketplace.seller_listings listing ON listing.id = scope.listing_id
-    WHERE scope.id = p_offer_scope AND scope.mode = 'test'
-      AND scope.sales_enabled AND listing.product_sku_id = p_sku
-  ) OR marketplace.city_commercial_offer_scope_is_current(p_offer_scope, false) IS DISTINCT FROM true THEN
+  -- Resolve the public offer reference server-side. Never require an internal SKU ID to save.
+  SELECT listing.product_sku_id INTO sku_id
+  FROM marketplace.city_commercial_offer_scopes scope
+  JOIN marketplace.seller_listings listing ON listing.id = scope.listing_id
+  WHERE scope.id = p_offer_scope AND scope.mode = 'test' AND scope.sales_enabled;
+  IF NOT FOUND OR (p_sku IS NOT NULL AND p_sku IS DISTINCT FROM sku_id)
+      OR marketplace.city_commercial_offer_scope_is_current(p_offer_scope, false) IS DISTINCT FROM true THEN
     RAISE EXCEPTION 'city_test_wishlist_reference_unavailable' USING ERRCODE = '42501';
   END IF;
 
   IF EXISTS (
     SELECT 1 FROM marketplace.city_test_wishlist_items
-    WHERE customer_profile_id = buyer_id AND product_sku_id = p_sku
+    WHERE customer_profile_id = buyer_id AND product_sku_id = sku_id
   ) THEN
     RETURN true;
   END IF;
@@ -93,7 +111,7 @@ BEGIN
   END IF;
 
   INSERT INTO marketplace.city_test_wishlist_items(customer_profile_id, product_sku_id)
-  VALUES (buyer_id, p_sku);
+  VALUES (buyer_id, sku_id);
   RETURN true;
 END
 $$;
