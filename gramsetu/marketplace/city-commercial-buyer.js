@@ -143,7 +143,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  // active guarded operation. A visible enabled button otherwise drops clicks
  // while the bag's asynchronous slot load is still in flight.
  const dropQuoteAction=()=>{if(quoteAction){quoteAction.action.disabled=true;quoteAction.retry.disabled=true;quoteAction=null;}};
- const syncQuoteAction=()=>{const q=quoteAction;if(!q)return;if(!q.action.isConnected){quoteAction=null;return;}const blocked=busy||disposed||networkLocked||offline()||q.actor!==user||q.item!==bag||cfg!==configuration||pending?.submitted===true;const available=q.ready();const ready=available&&uuid.test(q.slot.value);q.action.disabled=blocked||!ready;q.action.setAttribute('aria-busy',busy?'true':'false');q.retry.disabled=blocked;q.retry.hidden=available||pending?.submitted===true;q.wait.hidden=!busy&&ready;q.wait.textContent=busy?'केंद्र का समय या दाम जाँच रहे हैं। पूरी जाँच के बाद ही आगे बढ़ें।':ready?'':available?'पहले उपलब्ध केंद्र का समय चुनें।':'पहले केंद्र के उपलब्ध समय की नई जाँच करें।';};
+ const syncQuoteAction=()=>{const q=quoteAction;if(!q)return;if(!q.action.isConnected){quoteAction=null;return;}const blocked=busy||disposed||networkLocked||offline()||q.actor!==user||q.item!==bag||cfg!==configuration||pending?.submitted===true;const available=q.ready();const ready=available&&uuid.test(q.slot.value);q.action.disabled=blocked||!ready;q.action.setAttribute('aria-busy',busy?'true':'false');q.retry.disabled=blocked;q.retry.hidden=pending?.submitted===true;q.wait.hidden=!busy&&ready;q.wait.textContent=busy?'केंद्र का समय या दाम जाँच रहे हैं। पूरी जाँच के बाद ही आगे बढ़ें।':ready?'':available?'पहले उपलब्ध केंद्र का समय चुनें।':'पहले केंद्र के उपलब्ध समय की नई जाँच करें।';};
  const discardUnsubmitted=()=>{if(pending&&pending.submitted!==true)pending=null;};
  const clearTransferredPin=()=>{if(!transferredPin)return;transferredPin=false;lastPin='';const input=section.querySelector('input[name=pin]');if(input)input.value='';};
  let ratingsMount=null,ratingsGeneration=0;
@@ -243,7 +243,8 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  notice('दाम और समय जाँचें और पुष्टि करें।');}));const wait=node('p','',{role:'status','aria-live':'polite'}),retry=button('केंद्र के समय फिर जाँचें',()=>guarded(async x=>{if(await session(x)===user&&user&&valid(x)&&bag===item)await loadSlots(x);}));quoteButton.disabled=true;retry.disabled=true;content.append(name,label,slotLabel,quoteButton,wait,retry,confirmed,button('दूसरा सामान देखें',()=>{if(!busy&&!pending?.submitted){dropQuoteAction();bag=null;pending=null;renderGuest();}}));quoteAction={action:quoteButton,retry,wait,slot:select,actor:user,item,ready:()=>slotsReady};syncQuoteAction();
  for(const control of [qty,select]){control.addEventListener('input',changed);control.addEventListener('change',changed);}
  async function loadSlots(x){
-  const old=requireNewSlot?'':select.value;slotsReady=false;select.disabled=true;changed();syncQuoteAction();notice('केंद्र के उपलब्ध समय जाँच रहे हैं…');
+  const old=requireNewSlot?'':select.value,previousWindow=windows.get(old);
+  slotsReady=false;select.disabled=true;changed();syncQuoteAction();notice('केंद्र के उपलब्ध समय जाँच रहे हैं…');
   const slots=await rpc('list_my_city_commercial_pickup_slots',{p_scope:item.id});
   if(!valid(x)||bag!==item||!select.isConnected)return;
   if(!Array.isArray(slots)||slots.some(s=>!s||!uuid.test(s.slot_id)||!(pickupTime(s.opens_at)<pickupTime(s.closes_at)))||
@@ -253,9 +254,13 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
    windows.set(s.slot_id,{opens:pickupTime(s.opens_at),closes:pickupTime(s.closes_at)});
    select.append(node('option',`${time(s.opens_at)} से ${time(s.closes_at)}`,{value:s.slot_id}));
   }
-  if(windows.has(old))select.value=old;
+  const currentWindow=windows.get(old);
+  const windowChanged=previousWindow&&currentWindow&&
+   (previousWindow.opens!==currentWindow.opens||previousWindow.closes!==currentWindow.closes);
+  if(currentWindow&&!windowChanged)select.value=old;
   else if((old||item.requirePickupSelection||requireNewSlot)&&slots.length){
-   select.prepend(node('option',old?'पुराना समय उपलब्ध नहीं · नया समय चुनें':'केंद्र का समय चुनें',{value:'',disabled:''}));
+   const prompt=windowChanged?'पुराना समय बदल गया · नया समय चुनें':old?'पुराना समय उपलब्ध नहीं · नया समय चुनें':'केंद्र का समय चुनें';
+   select.prepend(node('option',prompt,{value:'',disabled:''}));
    select.value='';
   }
   slotsReady=slots.length>0;select.disabled=!slotsReady;if(slotsReady)requireNewSlot=false;changed();syncQuoteAction();

@@ -35,7 +35,7 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  },loadApprovedOfferTerms:async()=>{if(state.holdTerms){state.holdTerms=false;await new Promise(r=>{state.releaseTerms=r;});}return state.wrong?'wrong':T;},callRpc:async(name,args)=>{state.calls.push({name,args});switch(name){
   case 'list_city_commercial_pickup_offers':{const card={id:S,sku_code:'QA-CITY-CLOTH',mode:'test',sale_model:'INDEPENDENT_SELLER_ONLINE',product_name:'कपड़ा',public_name:'कारीगर',district:'उज्जैन',village:'गाँव',net_quantity:state.measuredPack?250:1,quantity_unit:state.measuredPack?'ग्राम':'piece',unit_price_minor:2500,tax_per_unit_minor:0,pickup_fee_minor:500,max_quantity:2,location_name:'केंद्र'};return [card,{...card,id:L,mode:'live',product_name:'गलत मोड'},...(state.comparisonOffers??[]).map(offer=>({...card,...offer}))];}
   case 'list_city_commercial_offer_media':return state.media??[];
-  case 'list_my_city_commercial_pickup_slots':return state.noSlots?[]:[{slot_id:SL,opens_at:qs.opens_at+'Z',closes_at:qs.closes_at+'Z'},{slot_id:SL2,opens_at:'2026-12-23T19:00:00',closes_at:'2026-12-23T21:00:00'}];
+  case 'list_my_city_commercial_pickup_slots':return state.noSlots?[]:[{slot_id:SL,opens_at:state.slotOpensOverride??qs.opens_at+'Z',closes_at:qs.closes_at+'Z'},{slot_id:SL2,opens_at:'2026-12-23T19:00:00',closes_at:'2026-12-23T21:00:00'}];
   case 'read_my_city_commercial_pickup_quote':if(state.quoteUnavailable)throw Error('commercial_pickup_offer_unavailable');if(state.holdQuote){state.holdQuote=false;await new Promise(r=>{state.releaseQuote=r;});}return {...qs,pickup_slot_id:args.p_slot,quantity:args.p_quantity,unit_price_minor:state.price,subtotal_minor:state.price*args.p_quantity,tax_minor:state.taxPerPack*args.p_quantity,total_minor:(state.price+state.taxPerPack)*args.p_quantity+500,pickup_site_name:state.quoteCenter,pickup_location_id:state.quoteCenterId??L,opens_at:state.quoteOpens??(args.p_slot===SL2?'2026-12-23T19:00:00':qs.opens_at),closes_at:args.p_slot===SL2?'2026-12-23T21:00:00':qs.closes_at};
   case 'submit_my_city_commercial_pickup':state.rows=[{order_id:O,order_number:'QA-order',order_status:'PACKED',payment_status:'CAPTURED',amount_minor:3000,currency:'INR',quantity:1,product_name:'कपड़ा',seller_name:'कारीगर',pickup_site_name:'केंद्र',mode:'test',proof_reissue_possible:true}];if(state.lostOnce){state.lostOnce=false;throw Error('QA response lost after commit');}return O;
   case 'list_my_city_commercial_orders':{
@@ -208,6 +208,30 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await quote.click();await page.waitForFunction(()=>typeof qa.releaseQuote==='function');await qty.fill('2');await page.evaluate(()=>qa.releaseQuote());await page.getByText('मात्रा या समय बदला है। कुल दाम और शर्तें फिर देखें।').waitFor({timeout:5000});assert.equal(await page.getByRole('button',{name:'ऑर्डर भेजें'}).count(),0);
  await page.evaluate(()=>{qa.holdTerms=true;});await quote.click();await page.waitForFunction(()=>typeof qa.releaseTerms==='function');await slot.selectOption(SL2);await slot.selectOption(SL);await page.evaluate(()=>qa.releaseTerms());await page.getByText('मात्रा या समय बदला है। कुल दाम और शर्तें फिर देखें।').waitFor({timeout:5000});assert.equal(await page.getByRole('button',{name:'ऑर्डर भेजें'}).count(),0);
  await qty.fill('1');await quote.click();await page.getByText(T).waitFor();assert.equal(await page.getByText('कपड़ा · 1 पैक · 1 piece प्रति पैक',{exact:true}).count(),1);
+ const refreshSlotList=page.getByRole('button',{name:'केंद्र के समय फिर जाँचें'});
+ await refreshSlotList.click();
+ await page.getByText('अपनी मात्रा और समय चुनें।',{exact:true}).waitFor();
+ assert.equal(await slot.inputValue(),SL,'a confirmed same window keeps the selected slot');
+ assert.equal(await page.getByRole('button',{name:'ऑर्डर भेजें'}).count(),0);
+ await page.evaluate(()=>{qa.slotOpensOverride='2026-12-23T18:00:00Z';});
+ await refreshSlotList.click();
+ await page.getByText('अपनी मात्रा और समय चुनें।',{exact:true}).waitFor();
+ assert.equal(await slot.inputValue(),'','same identifier with changed hours must be chosen again');
+ assert.equal(await slot.getByRole('option',{name:'पुराना समय बदल गया · नया समय चुनें'}).count(),1);
+ assert.equal(await qty.inputValue(),'1');
+ assert.equal(await quote.isDisabled(),true);
+ assert.equal(await page.getByRole('button',{name:'ऑर्डर भेजें'}).count(),0);
+ assert.equal(await page.evaluate(()=>qa.calls.filter(c=>c.name.startsWith('submit_')).length),0);
+ await slot.selectOption(SL);
+ await page.evaluate(()=>{qa.quoteOpens='2026-12-23T18:00:00';});
+ await quote.click();
+ await page.getByText(T).waitFor();
+ assert.equal(await page.getByRole('checkbox').isChecked(),false);
+ await page.evaluate(()=>{delete qa.slotOpensOverride;delete qa.quoteOpens;});
+ await refreshSlotList.click();
+ await page.getByText('अपनी मात्रा और समय चुनें।',{exact:true}).waitFor();
+ await slot.selectOption(SL);
+ console.log('PASS same slot identifier with changed opening time requires new choice and consent',viewport.width);
  for(const invalidTime of ['2026-12-23T18:00:00','missing']){
   await page.evaluate(value=>{qa.quoteOpens=value;},invalidTime);
   await qty.fill('2');await quote.click();
