@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 8c3969a8
+## City local evidence through e0bd1420
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -71,6 +71,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E07/E13 · first read-only slice | `af86b0162bf82cd5a5a3ff550ce1318fb085be2e` | Exact 0212 SQL in disposable PostgreSQL 17.12 kept the owner order visible after pickup closure, hid it from another buyer and denied missing identity or invalid limit. Four read-only calls. 0195 may issue a receipt and 0228 has no runtime grant. [Local proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110065337) |
 | E01/E04 · local food catalogue reference | `b96375fa1a949acbeec035b91dd33a2276b63bc4` | Khachrod is a documented locality. LOCAL-0098 keeps its product evidence pending. The exact Hindi detail and reload at 390 and 1440 px display pending source and no substitute image or writes. [Packaged catalogue proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110144550) |
 | E11 · Verifier and Operations enrollment refresh | `8c3969a8e016a06f7db39471f7855394a0ab234a` | Keyboard activation during a pending read sends one scoped refresh. Focus survives failure and retry. Ten enrollment suite checks on desktop/mobile plus four standalone viewport cases passed with synthetic data. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110210779) |
+| E03/E11 · staff enrollment confirmation | `e0bd1420fed91694a2e3f5f3ca94d68f9503e756` | Delayed confirmation and uncertain readback preserve keyboard context. Explicit retry reads the recorded result without a second write. All 14 desktop/mobile Chromium enrollment cases passed in the local synthetic suite. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110250419) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
