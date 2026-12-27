@@ -101,6 +101,13 @@ test("keyboard focus follows an unsuccessful or completed bag review without sub
  const reviewed=p.locator("[data-commercial-batch-reviewed]");
  await expect(reviewed.getByRole("heading",{name:/2 अलग ऑर्डर/})).toBeFocused();
  await expect(reviewed.getByRole("checkbox")).not.toBeChecked();
+ await reviewed.getByRole("checkbox").check();
+ await reviewed.getByRole("button",{name:"थैले में बदलाव करें"}).press("Enter");
+ await expect(reviewed).toHaveCount(0);
+ await expect(reviewButton).toBeFocused({timeout:2500});
+ await page.keyboard.press("Enter");
+ await expect(reviewed.getByRole("heading",{name:/2 अलग ऑर्डर/})).toBeFocused();
+ await expect(reviewed.getByRole("checkbox")).not.toBeChecked();
  expect(await page.evaluate(()=>qa.calls.filter(call=>call.name.startsWith("submit_")))).toHaveLength(0);
 });
 test("separate exact quote/terms, explicit confirmation, no charge, receipt and proof only packed owner",async({page})=>{
@@ -110,8 +117,10 @@ test("separate exact quote/terms, explicit confirmation, no charge, receipt and 
  await p.getByRole("button",{name:"सभी ऑर्डर एक साथ पुष्टि करें"}).click();
  expect(await page.evaluate(()=>qa.calls.filter(x=>x.name.startsWith("submit_")).length)).toBe(0);
  await p.locator('[data-commercial-batch-reviewed] input[type=checkbox]').check();
- await p.getByRole("button",{name:"सभी ऑर्डर एक साथ पुष्टि करें"}).click();
- await expect(p.locator("[data-commercial-batch-receipt]")).toBeVisible();
+ await p.getByRole("button",{name:"सभी ऑर्डर एक साथ पुष्टि करें"}).press("Enter");
+ const receipt=p.locator("[data-commercial-batch-receipt]");
+ await expect(receipt).toBeVisible();
+ await expect(receipt.getByRole("heading",{name:"सर्वर पर दर्ज खरीदारी"})).toBeFocused({timeout:2500});
  const payload=await page.evaluate(()=>qa.calls.find(x=>x.name==="submit_my_city_commercial_pickup_batch").args);
  expect(payload.p_entries).toHaveLength(2);expect(new Set(payload.p_entries.map(x=>x.proof_sha256)).size).toBe(2);
  expect(payload.p_entries.every(x=>/^[a-f0-9]{64}$/.test(x.proof_sha256)&&!("raw" in x))).toBe(true);
@@ -231,9 +240,16 @@ test("changed pickup centre identity clears only the affected choice before fres
 function confirmedReceipt(panel){return panel.locator("[data-commercial-batch-receipt]");}
 test("unknown outcome requires explicit read then byte-identical retry, no new request",async({page})=>{
  const p=await boot(page,{unknownFirst:true});await review(p);await p.locator('[data-commercial-batch-reviewed] input[type=checkbox]').check();
- await p.getByRole("button",{name:"सभी ऑर्डर एक साथ पुष्टि करें"}).click();await expect(p.getByRole("button",{name:"सर्वर से खरीदारी जाँचें"})).toBeVisible();
+ await p.getByRole("button",{name:"सभी ऑर्डर एक साथ पुष्टि करें"}).press("Enter");
+ const checkStatus=p.getByRole("button",{name:"सर्वर से खरीदारी जाँचें"});
+ await expect(checkStatus).toBeFocused();
  await expect(p.getByRole("button",{name:"वही अनुरोध फिर भेजें"})).toHaveCount(0);
- await p.getByRole("button",{name:"सर्वर से खरीदारी जाँचें"}).click();await p.getByRole("button",{name:"वही अनुरोध फिर भेजें"}).click();await expect(p.locator("[data-commercial-batch-receipt]")).toBeVisible();
+ await page.keyboard.press("Enter");
+ const retry=p.getByRole("button",{name:"वही अनुरोध फिर भेजें"});
+ await expect(retry).toBeVisible();
+ await expect(checkStatus).toBeFocused();
+ await retry.press("Enter");
+ await expect(p.locator("[data-commercial-batch-receipt]").getByRole("heading",{name:"सर्वर पर दर्ज खरीदारी"})).toBeFocused();
  const writes=await page.evaluate(()=>qa.calls.filter(x=>x.name==="submit_my_city_commercial_pickup_batch"));expect(writes).toHaveLength(2);expect(writes[0].args).toEqual(writes[1].args);
 });
 test("incorrect artifact terms or malformed receipt never shows committed order",async({page})=>{

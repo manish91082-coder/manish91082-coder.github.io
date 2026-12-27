@@ -127,10 +127,11 @@ export function mountCityCommercialBag(path,target){
  const live=()=>!disposed&&section.isConnected;
  const notice=text=>{if(live())status.textContent=text;};
  const quoteRecovery="फिर जाँचें। पैक उपलब्ध न हो तो उसे थैले से हटाकर बाकी सामान की खरीद जारी रखें।";
- function receipt(id){
+ function receipt(id,restoreFocus=false){
   const r=lastReceipt,c=config,g=epoch;
   const card=el("section",null,{class:"gs-card","data-commercial-batch-receipt":"true"});
-  card.append(el("h3","सर्वर पर दर्ज खरीदारी"),el("p",r.order_count+" अलग ऑर्डर · दर्ज करते समय कुल "+money(r.total_minor)),el("p","कुल केंद्र शुल्क "+money(r.total_pickup_fee_minor)+" इसमें शामिल है। हर ऑर्डर का भुगतान अलग होगा; विक्रेता की मंज़ूरी के बाद।"));
+  const heading=el("h3","सर्वर पर दर्ज खरीदारी",{tabindex:"-1"});
+  card.append(heading,el("p",r.order_count+" अलग ऑर्डर · दर्ज करते समय कुल "+money(r.total_minor)),el("p","कुल केंद्र शुल्क "+money(r.total_pickup_fee_minor)+" इसमें शामिल है। हर ऑर्डर का भुगतान अलग होगा; विक्रेता की मंज़ूरी के बाद।"));
   for(const x of r.orders)card.append(el("p","ऑर्डर "+x.order_id+" · "+money(x.total_minor)+" (केंद्र "+money(x.pickup_fee_minor)+")"));
   if(c.mode==="test"){
    const details=el("div",null,{"aria-live":"polite"});
@@ -162,7 +163,9 @@ export function mountCityCommercialBag(path,target){
    });
    card.append(refresh,details);
   }
-  card.append(el("a","मेरे ऑर्डर और अलग रसीदें खोलें",{href:"#/workspace/customer/orders"}));return card;
+  card.append(el("a","मेरे ऑर्डर और अलग रसीदें खोलें",{href:"#/workspace/customer/orders"}));
+  body.append(card);
+  if(restoreFocus)heading.focus();
  }
  async function run(operation,failureMessage="काम की स्थिति अभी स्पष्ट नहीं। पहले स्थिति फिर जाँचें; दोहरा ऑर्डर या भुगतान न करें।",focusOrigin=null){
   if(busy||!live()||networkLocked)return;if(offline()){notice("नेटवर्क नहीं है। थैला इसी टैब में है; फिर जुड़ने पर खुद जाँचें।");return;}busy=true;const c=config;
@@ -273,8 +276,17 @@ export function mountCityCommercialBag(path,target){
   const restoreReview=restoreFocus&&!restoreScope;
   body.replaceChildren();
   if(!id){body.append(el("p","खरीदारी के लिए अपने खाते में साइन इन करें।"));return;}
-  if(lastReceipt&&!localOnly&&!offline())body.append(receipt(id));
-  if(pending?.submitted){body.append(el("p","पिछली खरीदारी की स्थिति पहले जाँचें। नया ऑर्डर अभी नहीं भेजें।"),btn("सर्वर से खरीदारी जाँचें",()=>void run(checkPending)));if(pending.checkedAbsent)body.append(btn("वही अनुरोध फिर भेजें",()=>void run(submit)));return;}
+  if(lastReceipt&&!localOnly&&!offline())receipt(id,restoreReview&&!pending&&!entries.size);
+  if(pending?.submitted){
+   const checkStatus=btn("सर्वर से खरीदारी जाँचें",()=>void run(checkPending,undefined,checkStatus));
+   body.append(el("p","पिछली खरीदारी की स्थिति पहले जाँचें। नया ऑर्डर अभी नहीं भेजें।"),checkStatus);
+   if(pending.checkedAbsent){
+    const retry=btn("वही अनुरोध फिर भेजें",()=>void run(submit,undefined,retry));
+    body.append(retry);
+   }
+   if(restoreReview)checkStatus.focus();
+   return;
+  }
   if(!entries.size){
    const browse=el("a","सामान खोजें",{href:"#/commercial-city"});
    body.append(el("p","थैला खाली है।"),browse);
@@ -287,7 +299,16 @@ export function mountCityCommercialBag(path,target){
    for(const {quote:q,terms,category,foodLabel} of d.items){const card=el("article",null,{class:"gs-card"});
     card.append(el("h4",q.product_name+" · "+q.seller_name),el("p",q.quantity+" पैक · सामान "+money(q.subtotal_minor)+" + कर "+money(q.tax_minor)+" + केंद्र "+money(q.pickup_fee_minor)+" = "+money(q.total_minor)),el("p","केंद्र: "+q.pickup_site_name+" · "+date(q.opens_at)+" से "+date(q.closes_at)),el("p",q.sale_model==="FRANCHISE_RETAIL_OWNED"?"फ़्रेंचाइज़ स्वयं विक्रेता व बिल देने वाली है।":"स्वतंत्र विक्रेता बिल देगा; केंद्र सामान सौंपेगा।"),el("h5","खरीद/वापसी की स्वीकृत शर्तें"),el("p",terms));appendCityFoodLabelNotice(card,category,foodLabel);wrapper.append(card);}
    const check=el("input",null,{type:"checkbox"}),label=el("label",d.items.some(item=>item.labelRequired)?"मैंने पैक की एलर्जी चेतावनी, सभी अलग दाम, केंद्र के समय और शर्तें देखकर पुष्टि की।":"सभी अलग दाम, केंद्र के समय और शर्तें पढ़कर स्वीकार करता/करती हूँ।");label.prepend(check);
-   wrapper.append(label,btn("सभी ऑर्डर एक साथ पुष्टि करें",()=>{if(!check.checked){notice("पहले सभी शर्तों की पुष्टि करें।");return;}void run(submit);}),btn("थैले में बदलाव करें",()=>{if(!busy){pending=null;void render();}}));body.append(wrapper);if(restoreReview)heading.focus();return;
+   const confirm=btn("सभी ऑर्डर एक साथ पुष्टि करें",()=>{
+    if(!check.checked){notice("पहले सभी शर्तों की पुष्टि करें।");return;}
+    void run(submit,undefined,confirm);
+   });
+   const editBag=btn("थैले में बदलाव करें",()=>{
+    if(busy)return;
+    pending=null;
+    void render(false,editBag);
+   });
+   wrapper.append(label,confirm,editBag);body.append(wrapper);if(restoreReview)heading.focus();return;
   }
   body.append(el("p","थैले में जोड़े गए पैक। ऑर्डर की पुष्टि से पहले स्टॉक आरक्षित नहीं होता।"));
   for(const e of entries.values()){
