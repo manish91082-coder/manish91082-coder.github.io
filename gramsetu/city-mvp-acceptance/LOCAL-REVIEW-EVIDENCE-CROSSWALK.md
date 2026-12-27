@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through f17192b7
+## City local evidence through 92a3c9ee
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -47,6 +47,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E04 · native operator browser and route | `71fab60342221c246315a9aeb1df28e1498975a1` | Loopback TLS Chromium ran proposal, lost-response readback, approval and revocation through the scoped operations route and native PostgreSQL. Outsider and wrong request/supply were denied before SQL. The same Art offer remained. Hosted binding and acceptance are still open. [Native and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8108385619) |
 | E04 · protected managed-session binding candidate | `231d9852e926bf90f4bf43d196b3c557d393bb92` | Actual V8 Chromium and managed-session verifier used synthetic provider endpoints and native disposable PostgreSQL. Exact deployment and branch drift, route changes, rate/binding denial and session replacement closed the operation. Protected hosted acceptance is open. [Native and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8108527356) |
 | E01/E04 · evidence boundaries for Hindi solid-fuel references | `f17192b702c811af95d330f0c8601a3585bb219c` | KBR-02-037 cites a published product-form reference. KBR-02-038 retains the research hold and identifies “smokeless” as unverified. Both Chromium sizes confirmed exact descriptions, separately held references and missing-image state. No pack claim or media rights were approved. [Catalogue evidence](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8108656386) |
+| E01/E04 · Hindi incense powder reference | `92a3c9eed9df792d6b4187786661f23a77574a60` | Sourced the raw powder form for KBR-02-022. KBR-02-111 remains pending and identifies export grade as unverified. Packaged Chromium at both widths checked the exact description, DOI and missing image. [Catalogue proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8108711408) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
