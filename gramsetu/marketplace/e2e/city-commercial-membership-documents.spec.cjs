@@ -158,3 +158,31 @@ test("dedicated role document workspaces show and issue only that owner's select
  const combined=await boot(page,{role:"SELLER",extraRole:"BUYER"});await expect(combined.getByRole("heading",{name:"विक्रेता",exact:true})).toBeVisible();await expect(combined.getByRole("heading",{name:"खरीदार",exact:true})).toBeVisible();
  const mismatch=await boot(page,{role:"SELLER",extraRole:"BUYER",path:"/workspace/seller/documents",membershipRole:"BUYER"});await expect(mismatch.getByRole("status")).toHaveText(/भूमिका का चयन मेल नहीं/);expect(await page.evaluate(()=>qa.calls)).toHaveLength(0);
 });
+
+test("membership document rejects impossible and ambiguous server timestamps", async ({page})=>{
+ const p=await boot(page,{existing:true,role:"SELLER",kind:"ROLE_CARD"});
+ const open=p.getByRole("button",{name:"दस्तावेज़ खोलें"});
+ const download=p.getByRole("button",{name:"प्रिंट योग्य HTML डाउनलोड करें"});
+ const downloads=[];
+ page.on("download",file=>downloads.push(file.suggestedFilename()));
+ for(const issued_at of ["2026-02-30T12:00:00Z","2026-12-24T12:10:00","2026-12-24T11:59:59Z"]){
+  await page.evaluate(value=>{qa.metadataOverride={issued_at:value};},issued_at);
+  await open.click();
+  await expect(p.getByRole("status")).toHaveText(/सत्यापित नहीं/,{timeout:3000});
+  await expect(download).toHaveCount(0);
+ }
+ await page.evaluate(()=>{
+  qa.row.accepted_at="2026-03-02T12:00:00Z";
+  qa.metadataOverride={accepted_at:"2026-02-30T12:00:00Z",issued_at:"2026-03-02T12:10:00Z"};
+ });
+ await open.click();
+ await expect(p.getByRole("status")).toHaveText(/सत्यापित नहीं/);
+ await page.evaluate(()=>{qa.metadataOverride={accepted_at:"2026-03-02T17:30:00+05:30",issued_at:"2026-03-02T12:10:00Z"};});
+ await open.click();
+ await expect(download).toBeVisible();
+ await page.evaluate(()=>{qa.metadataOverride.issued_at="2026-02-30T12:10:00Z";});
+ await download.click();
+ await expect(p.getByRole("status")).toHaveText(/डाउनलोड नहीं हुआ/);
+ expect(downloads).toEqual([]);
+ expect(await page.evaluate(()=>qa.calls.filter(x=>x.name.startsWith("issue_")))).toEqual([]);
+});
