@@ -1703,6 +1703,8 @@
       "district": "Narmadapuram",
       "kind": "service",
       "description": "नर्मदापुरम की प्रकृति और ग्रामीण अनुभव से जुड़ी पर्यटन सेवा का प्रस्तावित संदर्भ।",
+      "description_hi": "यह नर्मदापुरम में प्रकृति और ग्रामीण जीवन से जुड़े संभावित अनुभव का कैटलॉग संदर्भ है। जिला पर्यटन पेज सामान्य जानकारी देता है। इस अनुभव के आयोजक, मार्ग, सुरक्षा, शुल्क और उपलब्धता की पुष्टि बाकी है।",
+      "description_status": "RESEARCH_PENDING",
       "image": null,
       "proof": "Official district tourism information; proposed experience verification pending",
       "delivery": "service",
