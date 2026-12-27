@@ -114,8 +114,17 @@ async function run(browser,width){
  assert.equal(await panel.getByText('काम सर्वर पर दर्ज हुआ। नया रिकॉर्ड ऊपर है।',{exact:true}).count(),0);
  assert.equal(mutations.length,5);
  assert.equal(await refresh.evaluate(button=>document.activeElement===button),true);
- // A separately verified eligible row may explicitly retry the original request.
+ // A changed work row cannot reuse a request for the earlier physical handover.
  show.HANDOVER=true;
+ handoverQuantity=2;
+ await refresh.press('Enter');await status();
+ const changedWork=card('HANDOVER');
+ await changedWork.getByText('ऑर्डर का विवरण बदल गया है। पहले भेजे गए अनुरोध की स्थिति जाँचें। ग्राहक से प्रमाण फिर न माँगें।',{exact:true}).waitFor({timeout:3000});
+ assert.equal(await changedWork.locator('form,[name=proof]').count(),0);
+ assert.equal(mutations.length,5);
+ handoverQuantity=1;
+ console.log('PASS uncertain handover does not permit a retry against changed work details',width);
+ // A separately verified eligible row may explicitly retry the original request.
  await refresh.press('Enter');await status();assert.equal(mutations.length,5);
  await card('HANDOVER').locator('[name=proof]').fill(proof);
  console.log('PASS uncertain handover focuses refresh and a missing row does not allow resubmission or imply completion',width);

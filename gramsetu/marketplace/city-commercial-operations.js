@@ -75,6 +75,10 @@ function makeDetail(card,row){
   ["सर्वर जाँच",labels[row.verification_status]]])detail.append(text("dt",name),text("dd",value));
  card.append(detail);
 }
+function handoverDetails(row){
+ return JSON.stringify([row.quantity,row.location_name,row.product_name_snapshot,row.order_number,
+  Date.parse(row.opens_at),Date.parse(row.closes_at)]);
+}
 export function mountCityCommercialOperations(panel,role,tab,config){
  panel.replaceChildren();
  if(!cityCommercialOperationsEnabled(role,tab,config))return {dispose(){panel.replaceChildren();}};
@@ -177,9 +181,13 @@ export function mountCityCommercialOperations(panel,role,tab,config){
   if(needsParcel&&(config.mode!=="test"||config.parcelChecksEnabled!==true)){
    card.append(text("p","इस ऑर्डर की पार्सल जाँच अभी उपलब्ध नहीं है। सामान न सौंपें।"));section.append(card);return;
   }
+  const unresolved=pending.get(key);
+  if(op==="HANDOVER"&&unresolved&&unresolved.handoverDetails!==handoverDetails(row)){
+   card.append(text("p","ऑर्डर का विवरण बदल गया है। पहले भेजे गए अनुरोध की स्थिति जाँचें। ग्राहक से प्रमाण फिर न माँगें।"));
+   section.append(card);return;
+  }
   const form=document.createElement("form");form.className="gs-review-form";
   const fieldset=document.createElement("fieldset");fieldset.append(text("legend",item.title));form.append(fieldset);
-  const unresolved=pending.get(key);
   if((op==="PACK"||op==="HANDOVER")&&unresolved&&!unresolved.inFlight)unresolved.awaitingQueue=false;
   const parcel=needsParcel?parcelFields(fieldset):null;
   let input=null;const serverPackEvidence=!parcel&&op==="PACK"&&config.mode==="test"&&config.reviewedTestOperations?.includes("PACK");
@@ -211,7 +219,9 @@ export function mountCityCommercialOperations(panel,role,tab,config){
    if(prior&&prior.observed!==observed){
     confirmed.checked=false;local.textContent="पहले अनुरोध की वही पार्सल जाँच दें। नया अनुरोध नहीं भेजा गया।";return;
    }
-   const retry=prior??{id:crypto.randomUUID(),observed,...(op==="PACK"&&!serverPackEvidence?{evidence:value}:{})};
+   const retry=prior??{id:crypto.randomUUID(),observed,
+    ...(op==="HANDOVER"?{handoverDetails:handoverDetails(row)}:{}),
+    ...(op==="PACK"&&!serverPackEvidence?{evidence:value}:{})};
    const args={p_order_id:row.order_id,p_confirmed:true};
    if(parcel){
     Object.assign(args,observation,{p_request_id:retry.id,p_operation:op,
@@ -227,11 +237,7 @@ export function mountCityCommercialOperations(panel,role,tab,config){
      await verifyActor(actor);if(!active(g)||!reachable())return;
      if(!validateQueue(current,op,actor))throw Error("Refreshed queue invalid");
      const exact=current.rows.find(candidate=>candidate.order_id===row.order_id);
-     const detailsChanged=exact&&(
-      exact.quantity!==row.quantity||exact.location_name!==row.location_name||
-      exact.product_name_snapshot!==row.product_name_snapshot||exact.order_number!==row.order_number||
-      Date.parse(exact.opens_at)!==Date.parse(row.opens_at)||Date.parse(exact.closes_at)!==Date.parse(row.closes_at)
-     );
+     const detailsChanged=exact&&handoverDetails(exact)!==handoverDetails(row);
      if(exact?.training_status!=="VERIFIED"||exact.verification_status!==item.ready||
         exact.parcel_check_required!==row.parcel_check_required||detailsChanged){
       busy=false;refreshState();await load();
