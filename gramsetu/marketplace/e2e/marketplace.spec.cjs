@@ -24,6 +24,34 @@ async function openApp(page) {
   });
 }
 
+test("District directory searches Hindi and English without changing district routes", async ({page}) => {
+  await openApp(page);
+  await page.goto("./#/districts");
+  const search = page.getByRole("searchbox", {name:"जिला का नाम खोजें"});
+  const links = page.locator("#all-districts a:visible");
+  await expect(links).toHaveCount(55);
+  for (const [hindi, canonical] of [["उज्जैन", "Ujjain"], ["रतलाम", "Ratlam"], ["सागर", "Sagar"]]) {
+    const href = "#/district?name=" + canonical;
+    await search.fill("  " + hindi.normalize("NFD") + "  ");
+    await expect(links).toHaveCount(1);
+    await expect(links.first()).toHaveAttribute("href", href);
+    await search.fill(canonical.toUpperCase());
+    await expect(links).toHaveCount(1);
+    await expect(links.first()).toHaveAttribute("href", href);
+  }
+  await search.fill("रिकॉर्ड");
+  await expect(links).toHaveCount(0);
+  await expect(page.locator("#district-search-status")).toHaveText(/कोई जिला नहीं मिला/);
+  await page.getByRole("button", {name:"खोज साफ़ करें"}).click();
+  await expect(search).toBeFocused();
+  await expect(search).toHaveValue("");
+  await expect(links).toHaveCount(55);
+  await search.fill("उज्जैन");
+  await links.first().click();
+  await expect(page).toHaveURL(/#\/district\?name=Ujjain$/);
+  await expect(page.getByRole("heading", {name:"Ujjain से जुड़े उत्पाद"})).toBeVisible();
+});
+
 test("Gaon Saathi collective written quote shows each farmer only their current terms", async ({browser,baseURL},testInfo) => {
   test.skip(!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(baseURL), "Collective quote fixtures require loopback.");
   const draftA = "00000000-0000-4000-8000-000000000029";

@@ -510,12 +510,32 @@ function searchPage(r){
  <div class="result-line"><span>${fmt(list.length)} उत्पाद-संदर्भ मिले</span><span>दिखाए गए परिणाम पृष्ठों में बाँटे गए हैं</span></div><p class="locality-coverage-note">जिला फ़िल्टर केवल जिले के नाम से exact-match वाले रिकॉर्ड दिखाता है। क्षेत्र/क्लस्टर/बहु-स्थान references raw location search से मिलेंगे, लेकिन किसी एक जिले में नहीं जोड़े जाते।</p>
  ${catalogueResults(list,"search",r.params)}${q?relatedCatalogueReferences(list,districtName||S.district):""}</div>`;
 }
+// These aliases label existing district keys. They do not assign new locations or coverage.
+const districtHindiNames = new Map([["Ujjain","उज्जैन"],["Ratlam","रतलाम"],["Sagar","सागर"]]);
+const districtSearchKey = value => value.normalize("NFC").trim().replace(/\s+/gu," ").toLowerCase();
+
+function filterDistrictDirectory(value){
+ const query=districtSearchKey(value);
+ let matches=0;
+ for(const link of $("all-districts").querySelectorAll("[data-directory-district]")){
+  const district=link.dataset.directoryDistrict;
+  const names=[district,districtHindiNames.get(district)??""];
+  link.hidden=!names.some(name=>districtSearchKey(name).includes(query));
+  if(!link.hidden)matches++;
+ }
+ $("district-search-status").textContent=!query||!S.districts.length?"":matches
+  ? `${fmt(matches)} जिले मिले।`
+  : "कोई जिला नहीं मिला। नाम की वर्तनी जाँचें या खोज साफ़ करें।";
+}
+
 function districts(){
  const products=productRecords();
  return `<div class="page-shell">${header("MP DISTRICT DIRECTORY","अपना जिला चुनें","मध्य प्रदेश की 55 जिलों की निर्देशिका। नीचे की संख्या केवल catalogue में जिले के नाम से exact-match वाले रिकॉर्ड हैं, verified sellers नहीं.")}
  <input id="district-search" class="field" type="search" aria-label="जिला का नाम खोजें" placeholder="जैसे उज्जैन, रतलाम, सागर…" style="max-width:420px">
+ <button type="button" class="secondary-button" data-action="clear-district-search">खोज साफ़ करें</button>
+ <p id="district-search-status" role="status"></p>
  <p class="locality-coverage-note">यह exact-name directory view है। राज्य/क्लस्टर, क्षेत्रीय, बहु-स्थान और पुष्टि लंबित references को किसी एक जिले में नहीं बाँटा गया है। 0 का अर्थ यह नहीं कि उस जिले में उत्पादक या उत्पाद मौजूद नहीं हैं।</p>
- <div class="district-grid" id="all-districts" style="grid-template-columns:repeat(4,1fr);gap:12px">${S.districts.map(d=>`<a class="district-chip" href="#/district?name=${encodeURIComponent(d)}">${esc(d)}<small>${fmt(products.filter(p=>p.district===d).length)} रिकॉर्ड: जिला नाम का exact match · देखें →</small></a>`).join("")}</div>
+ <div class="district-grid" id="all-districts" style="grid-template-columns:repeat(4,1fr);gap:12px">${S.districts.map(d=>`<a class="district-chip" data-directory-district="${esc(d)}" href="#/district?name=${encodeURIComponent(d)}">${esc(d)}<small>${fmt(products.filter(p=>p.district===d).length)} रिकॉर्ड: जिला नाम का exact match · देखें →</small></a>`).join("")}</div>
  ${notice("जिला directory में किसी नाम का होना active seller, franchise, ODOP coverage, inventory या delivery availability का प्रमाण नहीं है।")}</div>`;
 }
 function district(r){
@@ -940,6 +960,13 @@ function action(key,el){
   if(message&&!readWithLocalHindiVoice(message))toast("इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। एलर्जी की स्थिति ऊपर लिखी है।");
   return
  }
+ if(key==="clear-district-search"){
+  const input=$("district-search");
+  input.value="";
+  filterDistrictDirectory(input.value);
+  input.focus();
+  return;
+ }
  if(key==="district"){setDistrict(el.value);return}
  if(key==="ai"){const q=$("ai-query")?.value.trim();if(!q){toast("पहले लिखें या बोलें।");return}if($("ai-result"))$("ai-result").textContent="आपका सवाल: "+q+"। यह demo assistant अभी page खोज/navigation करता है, business AI backend नहीं।";voiceCommand(q);return}
  if(key==="shortcuts"){showShortcuts();return} if(key==="read-page"){speakPage();return} if(key==="install"){toast("Browser menu से Install app या Add to Home screen चुनें।");return}
@@ -963,7 +990,9 @@ function init(){
   if(e.target.matches('[data-action="district"]'))setDistrict(e.target.value);
   if(e.target.id==="division-district"){const id=route().path.split("/")[2],u=new URLSearchParams(route().params);if(e.target.value)u.set("district",e.target.value);else u.delete("district");u.delete("page");const query=u.toString();go("browse/"+id+(query?"?"+query:""))}
  });
- root.addEventListener("input",e=>{if(e.target.id==="district-search"){const q=e.target.value.toLowerCase();document.querySelectorAll("#all-districts a").forEach(a=>a.hidden=!a.textContent.toLowerCase().includes(q))}});
+ root.addEventListener("input",e=>{
+  if(e.target.id==="district-search")filterDistrictDirectory(e.target.value);
+ });
  $("modal-root").addEventListener("click",e=>{if(e.target.classList.contains("modal-backdrop")||e.target.closest('[data-action="close-modal"]'))$("modal-root").innerHTML=""});
  document.addEventListener("keydown",e=>{
   if(e.key==="Escape")$("modal-root").innerHTML="";
