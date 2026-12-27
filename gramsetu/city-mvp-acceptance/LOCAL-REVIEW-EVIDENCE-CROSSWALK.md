@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 234c982d
+## City local evidence through f60dd5e2
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -166,6 +166,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E05/E07/E13 | Buyer order duplicate identity | `03957c36133cf7277adee32a05f9c7b7f81ce12f` | Chromium at 390 and 1440 rejects conflicting rows for one order, using the same canonical UUID, preserves refresh focus and recovers one card on a unique response with no new write. Existing buyer and seven pack and pricing checks pass. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114267431) |
 | E05/E07/E13 | Batch pickup latest order eligibility | `2f3d5393f5411e661e1690d3c0cc5ecb1cd49d25` | Twenty-four synthetic bag tests pass across desktop and mobile. Conflicting rows and a closed pickup site withhold proof until a unique eligible response. Existing offline recovery and partial receipt totals pass at both widths. Two opt-in SQL bridge cases were skipped. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114336320) |
 | E01/E04/E13 | Three pending décor descriptions | `234c982d8ae13bbab8526154ce55fc9ff1d7ef06` | Closed Chromium at 390 and 1440 verifies exact Hindi descriptions and pending evidence, no substitute photo or purchase action, and zero writes. Active catalogue and image manifest descriptions match. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114368577) |
+| E01/E04/E13 | Catalogue source-link validation | `f60dd5e2c9da9686b552bce05959919c50a57144` | Eight Chromium checks at desktop and mobile widths verify invalid and valid product, description and service references. Static parity preserves 399 direct source destinations and 909 evidence entries. Tourism remains reference-only. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114441945) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
