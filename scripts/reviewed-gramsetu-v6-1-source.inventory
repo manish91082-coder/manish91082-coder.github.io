@@ -1373,6 +1373,10 @@
       "mode": "100644",
       "sha256": "37ccc57c878e41bf154af7244d5a1336107dd0a3ef64f0ed01bed6e5409c9060"
     },
+    "gramsetu/marketplace/e2e/city-center-cash-native-stale-queue.cjs": {
+      "mode": "100644",
+      "sha256": "a932412cb94b2f927f14bab6abce6b9d2691cf09aa2edb31e259e7ec8658b564"
+    },
     "gramsetu/marketplace/e2e/city-commercial-0212-ui-local.cjs": {
       "mode": "100644",
       "sha256": "a3ae7855dac14d1fa92dd3f119f2fe755884317093cd4880c3fae0a816faad30"
