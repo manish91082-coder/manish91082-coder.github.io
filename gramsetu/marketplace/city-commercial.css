@@ -274,6 +274,10 @@
 @media(max-width:360px){
   #app-root #app-main > .page-header:has(> .gs-grid[aria-label="चार मुख्य रास्ते"]){padding-block:8px;gap:3px}
   #app-root [data-city-commercial-buyer] form:has(input[name="pin"]){gap:8px}
+  #app-root:not(.gs-easy-mode) #app-main > .page-header:has(> .gs-grid[aria-label="चार मुख्य रास्ते"]) + .panel
+    [data-city-commercial-buyer] form:has(input[name="pin"]){
+    grid-template-columns:minmax(0,1fr) auto;
+  }
 }
 @media(min-width:1080px){
   #app-root #app-main > .page-header:has(> .gs-grid[aria-label="चार मुख्य रास्ते"]) + .panel [data-commercial-offers]{

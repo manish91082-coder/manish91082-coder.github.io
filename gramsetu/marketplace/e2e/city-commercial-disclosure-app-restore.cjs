@@ -38,7 +38,7 @@ async function run(browser,width,mode,approved){
  // actual guest SDK route, public disclosure is not login gated.
  actor=null;await p.goto(base+'#/commercial-city');await p.locator('input[name=pin]').fill('456001');await p.getByRole('button',{name:'सामान खोजें'}).click();await p.getByText('QA art',{exact:true}).first().waitFor();
  if(mode==='live'){
-  if(approved){await p.getByText('QA seller_legal_name',{exact:true}).waitFor();assert.equal(await p.getByRole('button',{name:'थैले में जोड़ें'}).count(),1);allowed=false;await p.getByRole('button',{name:'थैले में जोड़ें'}).click();await p.getByText('वर्तमान विक्रेता जानकारी उपलब्ध नहीं।',{exact:true}).waitFor();assert.equal(await p.getByRole('button',{name:'थैले में जोड़ें'}).count(),0);}
+  if(approved){await p.getByText('QA seller_legal_name',{exact:true}).waitFor();const readPrice=p.getByRole('button',{name:'पैक का भाव सुनें'});const speechControls=await readPrice.count();assert.equal(await p.getByRole('button',{name:'थैले में जोड़ें'}).count(),1);allowed=false;await p.getByRole('button',{name:'थैले में जोड़ें'}).click();await p.getByText('वर्तमान विक्रेता जानकारी उपलब्ध नहीं।',{exact:true}).waitFor();assert.equal(await p.getByRole('button',{name:'थैले में जोड़ें'}).count(),0);assert.equal(await readPrice.count(),speechControls,'the separate price readout remains available');}
   else{await p.getByText(/अभी खरीद उपलब्ध नहीं/).waitFor();assert.equal(await p.getByRole('button',{name:'थैले में जोड़ें'}).count(),0);}
   assert.ok(calls.includes('read_city_commercial_public_entity')&&calls.includes('read_city_commercial_public_offer_disclosure'));
   const previousCalls=calls.length;

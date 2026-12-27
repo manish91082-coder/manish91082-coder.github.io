@@ -5,7 +5,7 @@ const origin='https://gs-layout.invalid',url=origin+'/gramsetu/marketplace/';
 const actor='11111111-1111-4111-8111-111111111111';
 const cfg={enabled:true,mode:'test',sourceSha:'a'.repeat(40),origin,authMode:'same_origin',authUrl:origin+'/api/gramsetu/auth',anonymousAuthUrl:'https://example.neonauth.neon.tech/qa/auth',dataApiUrl:'https://example.apirest.neon.tech/qa/rest/v1',enrollment:'email_verified',passwordResetEnabled:true,supportEnabled:true,privateEvidenceIntakeEnabled:true,membershipDocumentsEnabled:true};
 const products=['रतलामी सेव','हाथकरघा दरी','तिल की रेवड़ी','मिट्टी का दीया','गुड़','कोदो चावल'].map((name,i)=>({id:`44444444-4444-4444-8444-44444444444${i}`,mode:'test',sale_model:'INDEPENDENT_SELLER_ONLINE',product_name:name,public_name:'परीक्षण विक्रेता',unit_price_minor:5000+i*2000,tax_per_unit_minor:0,pickup_fee_minor:1000,max_quantity:10,net_quantity:250,quantity_unit:'ग्राम',district:'उज्जैन',village:'परीक्षण ग्राम',location_name:'परीक्षण केंद्र'}));
-const mime=f=>f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.svg')?'image/svg+xml':'text/html; charset=utf-8';
+const mime=f=>(f.endsWith('.js')||f.endsWith('.mjs'))?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.svg')?'image/svg+xml':'text/html; charset=utf-8';
 (async()=>{
 const browser=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});
 try{
@@ -27,6 +27,7 @@ for(const width of [320,390,760,800,1440]){
  if(u.pathname==='/api/gramsetu/auth/session')return actorOn?json({userId:actor,accessToken:'fixture-only',expiresAtMs:Date.now()+60000}):json(null,401);
  const f=u.pathname.split('/').pop()||'city-commercial-index.html';
  if(f==='city-commercial-build.js')return r.fulfill({contentType:'text/javascript',body:'export const CITY_COMMERCIAL_BUILD='+JSON.stringify(cfg)});
+ if(f==='neon-browser-sdk-0.10.3.mjs')return r.fulfill({contentType:'text/javascript',body:'export function createClient(){return {rpc:async(name,args)=>({data:await fetch("https://example.apirest.neon.tech/qa/rest/v1/rpc/"+name,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(args)}).then(r=>r.json()),error:null})}}'});
  if(!/^[a-z0-9.-]+$/i.test(f))return r.abort();
  const file=[path.join(wave,f),path.join(base,f)].find(fs.existsSync);
  return file?r.fulfill({contentType:mime(f),body:fs.readFileSync(file)}):r.fulfill({status:404});
