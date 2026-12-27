@@ -5,13 +5,19 @@ const acceptedAt='2026-12-24T12:00:00Z',issuedAt='2026-12-24T12:10:00Z';
 const methods=['read_city_commercial_enrollment_policy','read_my_city_commercial_enrollments','read_my_city_commercial_delivery_status','submit_city_commercial_delivery_enrollment','list_my_city_commercial_membership_documents','read_my_city_commercial_membership_document','issue_my_city_commercial_membership_document','list_my_city_commercial_enrollment_review_work','act_my_city_commercial_enrollment_review','approve_my_city_commercial_delivery_assignment'];
 const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.html':'text/html;charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg'};
 async function run(browser,width){
- const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});let actor=A,gate=false,submitted=false,attested=false,bound=false,admission=false,issued=false,expired=false,missing=false,lostResponse=false,requests=[];const calls=[];
+ const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});let actor=A,gate=false,submitted=false,attested=false,bound=false,admission=false,issued=false,expired=false,missing=false,lostResponse=false,requests=[],holdDeliveryRead=null;const calls=[];
  const row=()=>({enrollment_id:E,policy_id:POL,role:'DELIVERY',policy_current:true,intake_status:'SUBMITTED'}),status=()=>({enrollment_id:E,intake_status:'SUBMITTED',admission_id:admission?uid(10):null,admission_current:admission,transport_mode:null,max_daily_deliveries:null,max_load_grams:null,home_delivery_active:false,coverage:[]}),assignment=()=>({assignment_id:AS,enrollment_id:E,role:'DELIVERY',organisation_display_name:'काल्पनिक डिलीवरी',district:'उज्जैन',pincode:'456001',application_status:'APPROVED_IN_PRINCIPLE',is_reviewer:actor===V,is_operations:actor===O,attested,pending_bound:bound,activation_recorded:false,capability_current:false,identity_ready:true,site_ready:true,can_attest:actor===V&&!attested,can_bind:actor===O&&attested&&!bound,can_activate:actor===O&&bound});
  await ctx.route('**/*',async r=>{const q=r.request(),u=new URL(q.url());if(u.origin!==origin)return r.abort();const json=(v,status=200)=>r.fulfill({status,contentType:'application/json',body:JSON.stringify(v)});if(u.pathname.startsWith('/api/')){const h=await q.allHeaders();assert.equal(h.authorization,undefined);if(u.pathname==='/api/gramsetu/auth/session')return json({userId:actor,expiresAtMs:Date.now()+60000});if(h['x-gramsetu-expected-actor']!==actor)return json({code:'AUTH_REQUIRED'},401);assert.equal(q.method(),'POST');const args=q.postDataJSON();calls.push([u.pathname,actor,args]);if(u.pathname.startsWith('/api/gramsetu/ops/artifacts/text/')){assert.equal(actor,A);assert.deepEqual(args,{});const t={ [termsSha]:terms,[privacySha]:privacy,[templateSha]:template}[u.pathname.split('/').at(-1)];assert.ok(t);return r.fulfill({status:200,contentType:'text/plain',body:t});}
  const m=u.pathname.split('/').at(-1);assert(u.pathname.startsWith('/api/gramsetu/ops/private/')&&methods.includes(m));
  if(m===methods[0])return json({value:{role:'DELIVERY',policy_id:POL,terms_version:'T1',privacy_version:pv,terms_sha256:termsSha,privacy_sha256:privacySha}});
  if(m===methods[1])return json({value:actor===A&&submitted?[row()]:[]});
- if(m===methods[2])return json({value:actor===A&&submitted?[status()]:[]});
+ if(m===methods[2]){
+  if(holdDeliveryRead){
+   const hold=holdDeliveryRead;holdDeliveryRead=null;
+   hold.started();await hold.ready;
+  }
+  return json({value:actor===A&&submitted?[status()]:[]});
+ }
  if(m===methods[3]){assert.equal(actor,A);assert.equal(args.p_policy_id,POL);assert.equal(args.p_terms_sha256,termsSha);assert.equal(args.p_privacy_sha256,privacySha);assert.equal(args.p_confirmed,true);assert.equal(args.p_payload.profile.partner_type,'DELIVERY');assert.equal(args.p_payload.application_type,'DELIVERY');assert.equal(args.p_payload.operating_site.pincode,'456001');assert(!Object.hasOwn(args,'p_role'));requests.push(args.p_request_id);if(expired)return json({code:'DENIED'},403);submitted=true;if(lostResponse)return r.abort();return json({value:E});}
  if(m===methods[4])return json({value:actor===A&&submitted?[{...row(),role_current:admission,accepted_at:acceptedAt,privacy_version:pv,terms_version:'T1',terms_sha256:termsSha,templates:[{document_policy_id:DP,kind:'ROLE_CARD',template_version:'D1',template_sha256:templateSha,can_issue:admission,document_id:issued?DOC:null}]}]:[]});
  if(m===methods[5]){assert.equal(actor,A);assert.deepEqual(args,{p_document_id:DOC});return json({value:{document_id:DOC,kind:'ROLE_CARD',role:'DELIVERY',template_version:'D1',template_sha256:templateSha,policy_id:POL,terms_version:'T1',privacy_version:pv,terms_sha256:termsSha,official_government_credential:false,digital_signature:false,status:'CURRENT_GRAMSETU_ROLE',issued_at:issuedAt,accepted_at:acceptedAt}});}
@@ -29,6 +35,26 @@ async function run(browser,width){
  const apply=panel.getByRole('link',{name:'नया परीक्षण डिलीवरी आवेदन खोलें',exact:true});
  assert.equal(await apply.count(),1,'an admitted empty delivery dashboard must provide the existing test application link');
  assert.equal(requests.length,0);
+ const refresh=panel.getByRole('button',{name:'स्थिति फिर जाँचें',exact:true});
+ const statusReads=()=>calls.filter(([name])=>name.endsWith('/'+methods[2])).length;
+ const beforeRefresh=statusReads();
+ let started,release;
+ const observed=new Promise(resolve=>{started=resolve;});
+ const ready=new Promise(resolve=>{release=resolve;});
+ holdDeliveryRead={started,ready};
+ try{
+  await refresh.press('Enter');
+  await observed;
+  await panel.getByText('अपना रिकॉर्ड जाँचा जा रहा है।',{exact:true}).waitFor();
+  assert.equal(await refresh.evaluate(button=>document.activeElement===button),true,'delivery refresh must retain keyboard focus while loading');
+  assert.equal(await refresh.getAttribute('aria-disabled'),'true');
+  await p.keyboard.press('Space');
+  assert.equal(statusReads(),beforeRefresh+1);
+ }finally{release();}
+ await apply.waitFor();
+ assert.equal(await refresh.evaluate(button=>document.activeElement===button),true);
+ assert.equal(await refresh.getAttribute('aria-disabled'),null);
+ assert.equal(statusReads(),beforeRefresh+1);
  await panel.getByText(/नया आवेदन केवल परीक्षण के लिए है/).waitFor();
  await apply.press('Enter');
  await p.getByText('जाँची शर्तें उपलब्ध हैं। पढ़कर अलग-अलग पुष्टि करें।').waitFor();

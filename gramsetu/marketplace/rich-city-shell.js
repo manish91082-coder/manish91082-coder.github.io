@@ -370,8 +370,12 @@ export async function createRichCityShell(){
     'केवल अपने खाते के जाँचे आवेदन और स्वतंत्र भूमिका स्थिति। नया आवेदन केवल परीक्षण के लिए है। वास्तविक डिलीवरी और भुगतान बंद हैं।':
     'केवल अपने खाते के जाँचे आवेदन और स्वतंत्र भूमिका स्थिति। नया आवेदन, काम का आवंटन, नकद, वास्तविक डिलीवरी और वापसी कार्रवाई अभी सक्रिय नहीं।');
    const state=node('p','अपना रिकॉर्ड जाँचा जा रहा है।',{role:'status','aria-live':'polite'}),rows=node('section'),refreshButton=node('button','स्थिति फिर जाँचें',{class:'gs-action',type:'button'});host.append(state,rows,refreshButton,link('/workspace/delivery/documents','निजी दस्तावेज़'+(membershipAllowed('/workspace/delivery/documents')?' · नियंत्रित पढ़ना':' · अभी बंद')),link('/workspace/delivery/deliveries','आवंटित डिलीवरी · अभी बंद'),link('/workspaces','सभी कार्य क्षेत्र'));
-   const view=cfg,actor=current.actor;let version=0;
-   const load=async()=>{const v=++version;rows.replaceChildren();state.textContent='अपना रिकॉर्ड जाँचा जा रहा है।';refreshButton.disabled=true;const same=async()=>active()&&v===version&&(await view.getSession())?.user?.id===actor&&active()&&v===version;
+   const view=cfg,actor=current.actor;let version=0,loading=false;
+   const load=async()=>{
+    if(loading||!active())return;
+    loading=true;refreshButton.setAttribute('aria-disabled','true');
+    const v=++version;rows.replaceChildren();state.textContent='अपना रिकॉर्ड जाँचा जा रहा है।';
+    const same=async()=>active()&&v===version&&(await view.getSession())?.user?.id===actor&&active()&&v===version;
     try{if(!await same())return;const [applications,documents,dedicated]=await Promise.all([...deliveryRPC.map(n=>view.callRpc(n,{})),canApply?view.callRpc('read_my_city_commercial_delivery_status',{}):Promise.resolve(null)]);if(!await same())return;
      if(dedicated!==null&&(!Array.isArray(dedicated)||dedicated.some(x=>!actorValid(x?.enrollment_id)||typeof x.admission_current!=='boolean'||x.home_delivery_active!==false||!Array.isArray(x.coverage)||x.coverage.some(c=>!c||typeof c.district!=='string'||!(/^[1-9][0-9]{5}$/.test(c.pincode))||!['REVIEWED_PENDING_ROUTE','REVIEW_REQUIRED'].includes(c.status)))))throw Error('DELIVERY_STATUS_INVALID');
      if(!Array.isArray(applications)||!Array.isArray(documents))throw Error('DELIVERY_RECORD_UNAVAILABLE');
@@ -384,7 +388,7 @@ export async function createRichCityShell(){
       rows.append(link('/apply/delivery','नया परीक्षण डिलीवरी आवेदन खोलें'));
      }else state.textContent='अपने खाते में डिलीवरी आवेदन का रिकॉर्ड नहीं मिला। नया पंजीकरण अभी बंद है।';
     }catch{if(active()&&v===version){rows.replaceChildren();state.textContent='आवेदन की वर्तमान स्थिति सत्यापित नहीं हुई।';}}
-    finally{if(active()&&v===version)refreshButton.disabled=false;}};
+    finally{if(active()&&v===version){loading=false;refreshButton.removeAttribute('aria-disabled');}}};
    refreshButton.onclick=()=>void load();panelMount={dispose(){version++;rows.replaceChildren();}};await load();return;
   }
   if(applicantAllowed(p)){const application=applicantRoutes.get(p),[role,label]=applicantDocumentRoles.get(application);heading(host,'पंजीकरण · नियंत्रित परीक्षण','जाँची हुई शर्तें और निजता सूचना मिलने पर ही आवेदन। कोई वास्तविक व्यवसाय सक्रियता नहीं।');const target=node('section'),docs=node('section',null,{'data-rich-enrollment-documents':'true','aria-label':label+' के निजी दस्तावेज़'}),documentPath='/workspace/'+role+'/documents';docs.append(node('h2',label+' के निजी दस्तावेज़'),node('p','आवेदन के बाद स्वीकृत शर्तों की पावती, कार्ड या प्रमाणपत्र की अलग पात्रता सर्वर से जाँची जाएगी। ये सरकारी प्रमाणपत्र नहीं हैं।'));if(membershipAllowed(documentPath))docs.append(link(documentPath,label+' के जाँचे दस्तावेज़ खोलें'));else docs.append(node('p','निजी दस्तावेज़ की अलग सेवा इस परीक्षण में अभी उपलब्ध नहीं है।'));host.append(target,docs);configureCityCommercialEnrollment({...cfg,...artifactLoaders,enabled:true,mode:'test'});panelMount={dispose(){configureCityCommercialEnrollment({enabled:false});target.replaceChildren();docs.replaceChildren();}};await renderCityCommercialEnrollment(application,target);return;}
