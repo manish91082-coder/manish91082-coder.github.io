@@ -71,6 +71,8 @@ export function mountCityCommercialMembershipDocuments(path,target){
  const reload=btn("स्थिति फिर जाँचें",()=>{if(!busy&&!refreshing)void refresh();});
  section.append(reload);
  const live=v=>!disposed&&section.isConnected&&epoch===v&&cfg===c;
+ const issuedDocumentKeys=c.issuedDocumentKeys??new Set();
+ const issueKey=(id,row,t)=>[id,row.enrollment_id,t.document_policy_id].join(":");
  const rpc=(name,args={})=>{if(!allowed.has(name))throw Error("DOCUMENT_RPC_DENIED");return c.callRpc(name,args);};
  const session=async()=>{const id=(await c.getSession())?.user?.id;return ID.test(id||"")?id:null;};
  const same=async(v,id)=>live(v)&&await session()===id&&live(v);
@@ -96,11 +98,18 @@ export function mountCityCommercialMembershipDocuments(path,target){
      if(!ID.test(t.document_policy_id||"")||!Object.hasOwn(kinds,t.kind)||!SHA.test(t.template_sha256||"")||typeof t.template_version!=="string")throw Error("TEMPLATE_INVALID");
      const item=el("div",null,{"data-membership-kind":t.kind});item.append(el("h4",kinds[t.kind]),el("p","प्रारूप: "+t.template_version));
      if(t.document_id&&!ID.test(t.document_id))throw Error("DOCUMENT_ID_INVALID");
+     const key=issueKey(id,row,t);
+     if(t.document_id){
+      issuedDocumentKeys.add(key);
+      if(pending?.key===key)pending=null;
+     }
      if(t.can_issue!==true||(t.kind!=="AGREEMENT_RECEIPT"&&row.role_current!==true)){
       item.append(el("p","यह दस्तावेज़ वर्तमान मंज़ूरी में उपलब्ध नहीं है।"));
       card.append(item);continue;
      }
-     if(!t.document_id&&c.membershipReadOnly===true){item.append(el("p","नया दस्तावेज़ जारी करना अभी उपलब्ध नहीं है।"));}
+     if(!t.document_id&&issuedDocumentKeys.has(key)){
+      item.append(el("p","पहले जारी दस्तावेज़ नई सूची में नहीं मिला। नया दस्तावेज़ न माँगें। स्थिति फिर जाँचें।"));
+     }else if(!t.document_id&&c.membershipReadOnly===true){item.append(el("p","नया दस्तावेज़ जारी करना अभी उपलब्ध नहीं है।"));}
      else if(!t.document_id){const f=el("form",null),check=el("input",null,{type:"checkbox",required:""}),lab=el("label","मैं यह निजी ग्रामसेतु दस्तावेज़ माँगता/माँगती हूँ।");lab.prepend(check);f.append(lab,el("button","दस्तावेज़ जारी करें",{type:"submit",class:"gs-action"}));item.append(f);
       f.addEventListener("submit",ev=>{ev.preventDefault();if(!check.checked||busy)return;void open(v,id,row,t,item,true);});
      }else item.append(btn("दस्तावेज़ खोलें",()=>{if(!busy)void open(v,id,row,t,item,false);}));
@@ -129,18 +138,20 @@ export function mountCityCommercialMembershipDocuments(path,target){
     terms=await exactText(await c.loadApprovedAgreementTerms({policyId:row.policy_id,termsVersion:row.terms_version,sha256:row.terms_sha256}),row.terms_sha256);
    }
    if(!await same(v,id))return;
+   const key=issueKey(id,row,t);
    let docId=t.document_id;
    if(issue){
-    const key=row.enrollment_id+":"+t.document_policy_id;
+    if(issuedDocumentKeys.has(key)){notice("पहले जारी दस्तावेज़ के लिए स्थिति फिर जाँचें।");return;}
     if(pending&&pending.key!==key){notice("पिछला अनुरोध पहले स्थिति जाँचकर पूरा करें।");return;}
     pending??={key,request:crypto.randomUUID()};
     docId=await rpc("issue_my_city_commercial_membership_document",{p_enrollment_id:row.enrollment_id,p_document_policy_id:t.document_policy_id,p_request_id:pending.request,p_confirmed:true});
     if(!ID.test(docId||""))throw Error("ISSUE_UNKNOWN");
    }
    if(!await same(v,id))return;
+   if(issue)issuedDocumentKeys.add(key);
    const m=await rpc("read_my_city_commercial_membership_document",{p_document_id:docId});
    if(!await same(v,id)||!validRecord(m,docId,t,row))throw Error("DOCUMENT_SCOPE_INVALID");
-   pending=null;
+   if(pending?.key===key)pending=null;
    if(m.status==="INACTIVE"||(m.kind==="AGREEMENT_RECEIPT"?m.status!=="ACCEPTANCE_RECEIPT":m.status!=="CURRENT_GRAMSETU_ROLE")){notice("दस्तावेज़ वर्तमान मंज़ूरी में नहीं है। डाउनलोड बंद है।");return;}
    // Recheck dynamic status immediately before generating a file on explicit
    // download. No object URL created until the current read succeeds.
