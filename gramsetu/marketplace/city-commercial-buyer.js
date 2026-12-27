@@ -179,11 +179,23 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  content.append(node('p','पहले लाइव चरण में खाद्य उत्पादों की खरीद अभी उपलब्ध नहीं है।',{'role':'note'}),node('a','सभी उपलब्ध उत्पाद देखें',{href:'#/commercial-city',class:'gs-action'}));return;}
  const hint=node('p',reviewOnly?'काल्पनिक उत्पाद केवल देखने के लिए हैं। ऑर्डर नहीं किया जा सकता।':cfg.mode==='test'?'नियंत्रित परीक्षण। असली पैसा या सामान नहीं।':'अपना 6 अंकों का पिन कोड डालें। शहर के केंद्र से मिलने वाला सत्यापित सामान ही दिखेगा।',{id:'gs-browse-pin-help'});const form=node('form',null,{novalidate:''});const label=node('label','अपना पिन कोड');const pin=node('input',null,{inputmode:'numeric',maxlength:'32',pattern:'[1-9][0-9]{5}',required:'',name:'pin',placeholder:'6 अंक','aria-describedby':'gs-browse-pin-help'});pin.value=lastPin;
  const b=node('button','सामान खोजें',{type:'submit',class:'gs-action'});
+ const pinError=node('div','',{id:'gs-browse-pin-error',role:'status'});
  const cards=node('div',null,{'data-commercial-offers':'true'});
  let selectionRevision=0;
  const clearResults=()=>{selectionRevision++;cards.replaceChildren();notice('');};
- pin.addEventListener('input',()=>{transferredPin=false;pin.value=canonicalPin(pin.value);lastPin=pin.value;clearResults();});
- label.append(pin);form.append(label);
+ const clearPinError=()=>{
+  pinError.textContent='';
+  pin.removeAttribute('aria-invalid');
+  pin.setAttribute('aria-describedby','gs-browse-pin-help');
+ };
+ pin.addEventListener('input',()=>{
+  transferredPin=false;
+  pin.value=canonicalPin(pin.value);
+  lastPin=pin.value;
+  clearPinError();
+  clearResults();
+ });
+ label.append(pin);form.append(label,pinError);
  let collection=null;
  if(cfg.firstReadOnly&&path==='/commercial-city'){
   const scopeLabel=node('label','संग्रह चुनें');
@@ -195,7 +207,21 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   form.append(scopeLabel);
  }
  form.append(b);content.append(hint,form,cards);
- form.addEventListener('submit',ev=>{ev.preventDefault();if(busy)return;const requestedPin=canonicalPin(pin.value);pin.value=requestedPin;lastPin=requestedPin;if(!validPin(requestedPin)){cards.replaceChildren();notice('कृपया सही 6 अंकों का पिन कोड डालें।');return;}
+ form.addEventListener('submit',ev=>{
+ ev.preventDefault();
+ if(busy)return;
+ const requestedPin=canonicalPin(pin.value);
+ pin.value=requestedPin;
+ lastPin=requestedPin;
+ if(!validPin(requestedPin)){
+  clearResults();
+  pin.setAttribute('aria-invalid','true');
+  pin.setAttribute('aria-describedby','gs-browse-pin-help gs-browse-pin-error');
+  pinError.textContent='कृपया सही 6 अंकों का पिन कोड डालें।';
+  pin.focus();
+  return;
+ }
+ clearPinError();
  const scope=collection?.value||path,revision=selectionRevision;
  const sameSearch=()=>pin.value===requestedPin&&revision===selectionRevision;
  guarded(async e=>{if(!reviewOnly)await session(e);
