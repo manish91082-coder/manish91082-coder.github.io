@@ -85,6 +85,32 @@ test("keyboard focus moves to the remaining item or the empty bag action after r
  await expect(p.getByRole("link",{name:"सामान खोजें"})).toBeFocused();
  expect(await page.evaluate(()=>qa.calls.filter(call=>call.name.startsWith("submit_")))).toHaveLength(0);
 });
+test("keyboard review guides the buyer to the missing pickup choice",async({page})=>{
+ const p=await boot(page);
+ const first=p.locator(`[data-commercial-bag-entry="${S1}"]`);
+ const second=p.locator(`[data-commercial-bag-entry="${S2}"]`);
+ const reviewButton=p.getByRole("button",{name:"सभी दाम और शर्तें जाँचें"});
+ const checkTimes=card=>card.getByRole("button",{name:"केंद्र के समय जाँचें"});
+ const slot=card=>card.getByRole("combobox");
+
+ await reviewButton.press("Enter");
+ await expect(p.getByRole("status")).toHaveText("QA woven के लिए पहले लेने का समय चुनें।");
+ await expect(checkTimes(first)).toBeFocused({timeout:2500});
+ await checkTimes(first).press("Enter");
+ await slot(first).selectOption({index:1});
+ await checkTimes(second).press("Enter");
+
+ await reviewButton.press("Enter");
+ await expect(p.getByRole("status")).toHaveText("QA retail के लिए पहले लेने का समय चुनें।");
+ await expect(slot(second)).toBeFocused({timeout:2500});
+ await expect(slot(first)).toHaveValue(L1);
+ expect(await page.evaluate(()=>qa.calls.filter(call=>call.name.includes("pickup_quote")||call.name.startsWith("submit_")))).toHaveLength(0);
+
+ await slot(second).selectOption({index:1});
+ await reviewButton.press("Enter");
+ await expect(p.getByRole("heading",{name:/2 अलग ऑर्डर/})).toBeFocused();
+ expect(await page.evaluate(()=>qa.calls.filter(call=>call.name.startsWith("submit_")))).toHaveLength(0);
+});
 test("keyboard focus follows an unsuccessful or completed bag review without submitting",async({page})=>{
  const p=await boot(page);
  for(const card of await p.locator("[data-commercial-bag-entry]").all()){
