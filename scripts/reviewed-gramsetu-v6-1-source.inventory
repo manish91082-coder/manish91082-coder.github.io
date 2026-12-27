@@ -39,7 +39,7 @@
     },
     ".github/workflows/gramsetu-rich-shell-integration-qa.yml": {
       "mode": "100644",
-      "sha256": "331caefc149564eea6e9ad0ee54a4c929dad86492d397e6f7a2f783710bd1c01"
+      "sha256": "dee23c818cd562d452bad2838b3af3a9fed42b9231e48fa219b1348efe052332"
     },
     "gramsetu/marketplace/BACKEND-PARALLEL-IMPLEMENTATION-PLAN-v1.0.md": {
       "mode": "100644",
@@ -1819,7 +1819,7 @@
     },
     "gramsetu/marketplace/e2e/rich-city-closed-v6-1-routes.cjs": {
       "mode": "100644",
-      "sha256": "7e2ca8f56cfe333ccba85c7250c99868ddb69ac46eda9f56fa8b75ec5f9d1e34"
+      "sha256": "a1f2d25f843b979845b053c278355f710fea81d9a60281ebe21cac01a2b694cb"
     },
     "gramsetu/marketplace/e2e/rich-city-counter-assistance-restore.cjs": {
       "mode": "100644",
@@ -10775,7 +10775,7 @@
     },
     "scripts/test_gramsetu_rich_city_closed_v6_1.py": {
       "mode": "100644",
-      "sha256": "513d89ee9df10300fb920c36faad93726fff26c5df50e5f66a571a26ac820b97"
+      "sha256": "65513f55346a37857dcbbe519efef4687b2afc7d4c699eac8e75248614937864"
     },
     "scripts/verify_gramsetu_reviewed_v4_source.sh": {
       "mode": "100755",

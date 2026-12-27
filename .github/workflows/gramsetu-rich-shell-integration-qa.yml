@@ -135,7 +135,7 @@ jobs:
           node gramsetu/marketplace/e2e/rich-city-operations-offline-restore.cjs
           node gramsetu/marketplace/e2e/rich-enrollment-hindi-pin-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-support-consent-restore.cjs
-          node gramsetu/marketplace/e2e/rich-city-support-private-download-restore.cjs
+          # Private-photo browser validation is BLOCKED_PENDING_OPENAI_REVIEW.
           GS_PLAYWRIGHT_ESM="$PWD/gramsetu/marketplace/e2e/node_modules/playwright/index.mjs" GS_TEST_CHROMIUM="$(cd gramsetu/marketplace/e2e && node -e 'console.log(require("playwright").chromium.executablePath())')" node scripts/gramsetu-commercial-payment/auth-cookie-order.browser.mjs
           node gramsetu/marketplace/e2e/rich-city-shell-legacy-restore.cjs
           node --test gramsetu/marketplace/e2e/village-city-browser-bridge-v3-ops.test.mjs gramsetu/marketplace/e2e/operational-artifact-loader.test.mjs
@@ -159,6 +159,7 @@ jobs:
           node gramsetu/marketplace/e2e/rich-city-offer-preview-restore.cjs
           node gramsetu/marketplace/e2e/city-p0-box-selection-restore.cjs
           node gramsetu/marketplace/e2e/city-commercial-bag-offline-restore.cjs
+          node gramsetu/marketplace/e2e/city-commercial-buyer-offline-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-mixed-payment-pause-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-center-cash-session-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-search-scope-restore.cjs
@@ -501,7 +502,7 @@ jobs:
           protected_provider="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-protected-provider-port-42fe-portable"
           (cd "$protected_provider"; echo "3333f5358833cc02d1793be6c4814d79b70b921b19eca8efbc5b738b77b561e2  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
           GS_SOURCE_ROOT="$PWD" GS_PROVIDER_EXACT_ROOT="$PWD/scripts/gramsetu-commercial-payment" node --test "$protected_provider/bounded-razorpay-test-fetch.test.mjs" "$protected_provider/protected-provider-port-integration.test.mjs"
-          (cd "$support_photo"; GRAMSETU_PLAYWRIGHT_PATH="$GITHUB_WORKSPACE/gramsetu/marketplace/e2e/node_modules/playwright" node browser-review.mjs)
+          # Keep the historical private-photo checksums above. The browser review is on hold.
           busy_review="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-pickup-recovery-busy-495a-portable"
           (cd "$busy_review"; echo "6ba95815c56d4df5913c9a3ede9de0165fe85bc83f5153d64f123895673145bc  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
           buyer_base=6fb96c959eec04e383549c2bc5b451204e1801d8
@@ -620,7 +621,7 @@ jobs:
           node gramsetu/marketplace/e2e/rich-city-closed-archive.cjs
           node gramsetu/marketplace/e2e/rich-city-closed-v6-1-routes.cjs
           node gramsetu/marketplace/e2e/rich-city-saved-address-v6-1-packaged-dormant.cjs
-          python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m["source_sha"]==sys.argv[2] and m["version"]=="GS_RICH_CLOSED_REVIEW_V6_1" and len(m["files"])==154 and m["production_ready"] is False and m["deployable"] is False and m["server_runtime_included"] is False' "$GS_CLOSED_ARCHIVE_ROOT/review-manifest.json" "$EXPECTED_SHA"
+          python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m["source_sha"]==sys.argv[2] and m["version"]=="GS_RICH_CLOSED_REVIEW_V6_1" and len(m["files"])==155 and m["production_ready"] is False and m["deployable"] is False and m["server_runtime_included"] is False' "$GS_CLOSED_ARCHIVE_ROOT/review-manifest.json" "$EXPECTED_SHA"
 
 
   v5-4-current-source-and-role-review:

@@ -24,17 +24,17 @@ class Tests(unittest.TestCase):
   prior_path=v5.HERE/'rich-city-closed-source-allowlist-v6-0.json'
   prior=json.loads((prior_path if prior_path.is_file() else B/'HISTORICAL-V6-0-ALLOWLIST.json').read_text())
   diff=set(spec['modules'])-set(prior['modules'])
-  self.assertEqual(diff,set(['rich-offer-preview.mjs', 'rich-reverse-cost-read.mjs']))
+  self.assertEqual(diff,{'rich-offer-preview.mjs','rich-reverse-cost-read.mjs','city-commercial-stock-interest.js'})
   self.assertFalse(set(prior['modules'])-set(spec['modules']));self.assertEqual(spec['assets'],prior['assets'])
   with tempfile.TemporaryDirectory() as d:
    d=pathlib.Path(d);a=d/'a.zip'; b=d/'b.zip'; p=d/'p.zip';q=d/'q.zip'
    self.assertEqual(v5.build(ROOT,SHA,a),v5.build(ROOT,SHA,b));self.assertEqual(a.read_bytes(),b.read_bytes())
    self.assertEqual(pv.build(ROOT,SHA,p),pv.build(ROOT,SHA,q));self.assertEqual(p.read_bytes(),q.read_bytes())
    pre='gramsetu/marketplace/'
-   names=set(spec['modules']+spec['assets']);self.assertEqual(len(names),154)
+   names=set(spec['modules']+spec['assets']);self.assertEqual(len(names),155)
    with zipfile.ZipFile(a) as z:
     expected={pre+n for n in names-{'rich-city-index.html'}}|{pre+'index.html',pre+'review-manifest.json'}
-    self.assertEqual(len(z.namelist()),155);self.assertEqual(set(z.namelist()),expected)
+    self.assertEqual(len(z.namelist()),156);self.assertEqual(set(z.namelist()),expected)
     self.assertTrue(all(i.date_time==(2026,1,1,0,0,0) and i.external_attr>>16==0o100644 for i in z.infolist()))
     manifest=json.loads(z.read(pre+'review-manifest.json'));self.assertEqual(manifest['source_sha'],SHA);self.assertEqual(manifest['version'],'GS_RICH_CLOSED_REVIEW_V6_1')
     self.assertFalse(manifest['deployable']);self.assertFalse(manifest['private_visual_supplement_included']);self.assertFalse(manifest['external_connections_allowed']);self.assertFalse(manifest['server_runtime_included'])

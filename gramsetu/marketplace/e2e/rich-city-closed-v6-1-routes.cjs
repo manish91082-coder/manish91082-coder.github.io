@@ -5,7 +5,7 @@ const expected=process.env.GS_EXPECTED_SOURCE_SHA;
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'review-manifest.json'),'utf8'));
 assert.match(expected,/^[a-f0-9]{40}$/);assert.equal(manifest.source_sha,expected);assert.equal(manifest.version,'GS_RICH_CLOSED_REVIEW_V6_1');
 assert.equal(manifest.production_ready,false);assert.equal(manifest.deployable,false);assert.equal(manifest.server_runtime_included,false);
-const names=Object.keys(manifest.files).sort();assert.equal(names.length,154);assert.deepEqual(fs.readdirSync(root).sort(),[...names,'review-manifest.json'].sort());
+const names=Object.keys(manifest.files).sort();assert.equal(names.length,155);assert.deepEqual(fs.readdirSync(root).sort(),[...names,'review-manifest.json'].sort());
 for(const n of names)assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,n))).digest('hex'),manifest.files[n]);
 const build=fs.readFileSync(path.join(root,'rich-city-build.js'),'utf8'),flags=[...build.matchAll(/^export const (RICH_CITY_[A-Z0-9_]+)\s*=\s*null;$/gm)].map(x=>x[1]);
 assert.equal(flags.length,43);assert.equal(new Set(flags).size,43);
