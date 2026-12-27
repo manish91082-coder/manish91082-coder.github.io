@@ -189,11 +189,13 @@ function card(p){
  return `<article class="product-card" data-product-id="${esc(p.id)}" data-division="${d}"><a class="product-art ${tone}" data-product-id="${esc(p.id)}" href="#/product/${encodeURIComponent(p.id)}" aria-label="${esc(title)} का विवरण खोलें"></a><div class="product-info"><div class="product-meta"><span>${esc(p.id)}</span>${catalogueProductLocality(p)}</div><h3>${esc(title)}</h3><p>${esc(description.slice(0,220))}</p>${descriptionStatus}<span class="status-pending">विक्रेता पुष्टि बाकी</span><div class="product-actions"><small>कीमत और स्टॉक<br>पुष्टि बाकी</small><a href="#/product/${encodeURIComponent(p.id)}">विवरण देखें →</a></div></div></article>`;
 }
 function cards(rows,limit=48){return rows.length?`<div class="product-grid">${rows.slice(0,limit).map(card).join("")}</div>`:`<div class="empty-state">🔎<br><b>अभी इस खोज में कोई रिकॉर्ड नहीं मिला।</b><p>दूसरा नाम या जिला चुनें। इससे यह साबित नहीं होता कि वहाँ उत्पादक नहीं हैं।</p></div>`}
+// Legacy category codes remain in the source for lineage and collection placement.
+const discoveryCategoryGroup=product=>product.catalogue_category_review_pending===true?null:product.category_group;
 function relatedCatalogueReferences(matches,district){
  if(!matches.length || !S.districts.includes(district))return "";
  const matchedIds=new Set(matches.map(product=>product.id));
- const categoryKey=product=>`${divFor(product)}:${product.category_group}`;
- const categories=new Set(matches.filter(product=>product.category_group).map(categoryKey));
+ const categoryKey=product=>`${divFor(product)}:${discoveryCategoryGroup(product)}`;
+ const categories=new Set(matches.filter(discoveryCategoryGroup).map(categoryKey));
  const suggestions=productRecords().filter(product=>product.district===district &&
   !matchedIds.has(product.id) && categories.has(categoryKey(product))).slice(0,3);
  if(!suggestions.length)return "";
@@ -369,7 +371,8 @@ function normalizeCatalogueQuery(v){return String(v??'').normalize('NFKC').toLoc
 function matchesCatalogueQuery(p,q){
  const needle=normalizeCatalogueQuery(q);if(!needle)return true;
  if(normalizeCatalogueQuery(p.id)===needle)return true;
- const hay=normalizeCatalogueQuery([p.name,p.name_hi,p.district,p.category,p.description,p.description_hi,p.id,p.record_type,p.category_group].join(' '));
+ const legacyCategory=p.catalogue_category_review_pending===true?[]:[p.category,discoveryCategoryGroup(p)];
+ const hay=normalizeCatalogueQuery([p.name,p.name_hi,p.district,p.description,p.description_hi,p.id,p.record_type,...legacyCategory].join(' '));
  return needle.split(' ').every(word=>hay.includes(word));
 }
 function browse(r){
@@ -377,7 +380,7 @@ function browse(r){
  const cat=r.params.get("category")||"",dist=r.params.get("district")||"",q=r.params.get("q")||"";
  const invalidCategory=Boolean(cat&&(!Object.hasOwn(GROUP,cat)||GROUP[cat][2]!==id)),invalidDistrict=Boolean(dist&&!S.districts.includes(dist));
  const invalidStatus=invalidCategory||invalidDistrict?`<p role="status" data-invalid-search-scope class="locality-coverage-note">${invalidCategory?"यह श्रेणी इस विभाग में उपलब्ध नहीं है। ":""}${invalidDistrict?(S.districts.length?"यह जिला निर्देशिका में नहीं मिला। ":"जिला सूची अभी उपलब्ध नहीं है। "):""}सही विकल्प चुनें या फ़िल्टर साफ़ करें; इस चयन के परिणाम नहीं दिखाए जाएँगे।</p>`:"";
- let list=invalidCategory||invalidDistrict?[]:records(id);if(cat)list=list.filter(p=>p.category_group===cat);if(dist)list=list.filter(p=>p.district===dist);
+ let list=invalidCategory||invalidDistrict?[]:records(id);if(cat)list=list.filter(p=>discoveryCategoryGroup(p)===cat);if(dist)list=list.filter(p=>p.district===dist);
  if(q)list=list.filter(p=>matchesCatalogueQuery(p,q));
  const cats=S.cats.filter(c=>c.id!=="women"&&GROUP[c.group||c.id]?.[2]===id);
  const discovery=localDiscoveryCatalogueParams(r.params);

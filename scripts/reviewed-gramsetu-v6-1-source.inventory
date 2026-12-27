@@ -163,7 +163,7 @@
     },
     "gramsetu/marketplace/app.js": {
       "mode": "100644",
-      "sha256": "25bbe1223ae47d416087d3e48ea118a26ff6ba3812dc30671133c863f4d66f61"
+      "sha256": "9ab29eb7d05af1c8c5e09d230f60abebd84a79706392e5d7ee67b1487ba72934"
     },
     "gramsetu/marketplace/assisted-checkout-fixture.js": {
       "mode": "100644",
@@ -195,7 +195,7 @@
     },
     "gramsetu/marketplace/catalogue-v0.5.json": {
       "mode": "100644",
-      "sha256": "7f410eb637ffb773985615a27a8a7072b316aac81cdb8f6000e03e8611edf90d"
+      "sha256": "2cddb40a724d17614e0ca9d6f9723f4497dd2c9c32d1e2246058cd469cc92cd8"
     },
     "gramsetu/marketplace/city-commercial-aftercare.js": {
       "mode": "100644",
@@ -2107,7 +2107,7 @@
     },
     "gramsetu/marketplace/experience.js": {
       "mode": "100644",
-      "sha256": "5448ef31c882b280030e2c9c2c2c42ea375f69e74b093cf657ab585b4ef4a699"
+      "sha256": "f9b0992b12db054b21f306a37f139b588167535066921a555f4f5fe7df122213"
     },
     "gramsetu/marketplace/fixture-api.js": {
       "mode": "100644",

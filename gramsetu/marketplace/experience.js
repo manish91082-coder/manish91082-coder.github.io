@@ -1940,7 +1940,7 @@ import { readWithLocalHindiVoice } from "./local-hindi-speech.js";
     var lineMarkup = records.map(function (entry) {
       var record = entry.record, item = entry.item;
       var district = record.district || "स्थान की पुष्टि बाकी";
-      var categoryName = record.category || record.category_group || "कैटलॉग संदर्भ";
+      var categoryName = record.catalogue_category_review_pending === true ? "श्रेणी की पुष्टि बाकी" : (record.category || record.category_group || "कैटलॉग संदर्भ");
       return '<article class="gs-cart-line" data-cart-line data-product-id="' + esc(record.id) + '">' +
         '<a class="gs-cart-art-link" href="#/product/' + encodeURIComponent(record.id) + '" aria-label="' + esc(record.name) + ' का product reference खोलें">' +
           '<div class="product-art gs-cart-product-art" data-product-id="' + esc(record.id) + '"></div></a>' +
