@@ -154,6 +154,23 @@ async function run(browser,width){
  assert.equal(writes.length,3);
  await buyer.getByText("₹45.75",{exact:true}).waitFor();
 
+ const enquiryCard=buyer.locator("[data-make-enquiry]");
+ const previousEstimate=row.estimate;
+ await enquiryCard.getByText("अनुमान की वैधता",{exact:true}).waitFor({timeout:4000});
+ for(const history of [
+  {status:"EXPIRED",validUntil:new Date(Date.now()-60000).toISOString(),message:"इस अनुमान की वैधता खत्म हो गई है।"},
+  {status:"UNAVAILABLE",validUntil:previousEstimate.valid_until,message:"पूछताछ का यह विकल्प अभी उपलब्ध नहीं है।"},
+ ]){
+  row={...row,status:history.status,estimate:{...previousEstimate,valid_until:history.validUntil}};
+  await refresh.click();
+  await enquiryCard.getByText("पुराना अनुमान · अभी लागू नहीं",{exact:true}).waitFor({timeout:4000});
+  await enquiryCard.getByText(history.message,{exact:true}).waitFor({timeout:4000});
+  await enquiryCard.getByText("पहले दर्ज वैधता",{exact:true}).waitFor({timeout:4000});
+  assert.equal(await enquiryCard.getByText("अनुमान की वैधता",{exact:true}).count(),0);
+  await enquiryCard.getByText("₹45.75",{exact:true}).waitFor({timeout:4000});
+  assert.equal(writes.length,3);
+ }
+
  let seen,release;
  const started=new Promise(resolve=>{seen=resolve;});
  const wait=new Promise(resolve=>{release=resolve;});

@@ -381,7 +381,7 @@ const enquiryStates={
  ENQUIRED:"विक्रेता का अनुमान अभी बाकी है।",
  ESTIMATE_READY:"विक्रेता का लिखित अनुमान मिला।",
  EXPIRED:"इस अनुमान की वैधता खत्म हो गई है।",
- UNAVAILABLE:"यह पूछताछ विकल्प अभी उपलब्ध नहीं है।",
+ UNAVAILABLE:"पूछताछ का यह विकल्प अभी उपलब्ध नहीं है।",
 };
 const rupees=new Intl.NumberFormat("hi-IN",{style:"currency",currency:"INR"});
 const whole=(value,max)=>Number.isSafeInteger(value)&&value>0&&value<=max;
@@ -397,9 +397,11 @@ function makeOrderInput(fieldset,label,attributes){
  wrapper.append(input);fieldset.append(wrapper);
  return input;
 }
-function renderEstimate(card,estimate){
+function renderEstimate(card,estimate,current){
+ if(!current)card.append(text("p","पुराना अनुमान · अभी लागू नहीं"));
  const details=document.createElement("dl");
- for(const [label,value] of [["कुल अनुमान",rupees.format(estimate.total_minor/100)],["बनाने का अनुमानित समय",estimate.lead_days+" दिन"],["अनुमान की वैधता",timeFmt.format(new Date(estimate.valid_until))]]){
+ const validityLabel=current?"अनुमान की वैधता":"पहले दर्ज वैधता";
+ for(const [label,value] of [["कुल अनुमान",rupees.format(estimate.total_minor/100)],["बनाने का अनुमानित समय",estimate.lead_days+" दिन"],[validityLabel,timeFmt.format(new Date(estimate.valid_until))]]){
   details.append(text("dt",label),text("dd",value));
  }
  card.append(details);
@@ -527,7 +529,7 @@ export function mountCityMadeToOrder(panel,{role,actor,getSession,isCurrent,call
   for(const row of rows){
    const card=text("article","");card.className="gs-card";card.dataset.makeEnquiry=row.enquiry_id;
    card.append(text("h4",row.product_name),text("p",row.seller_name+" · "+row.sku_code+" · मात्रा "+row.quantity),text("p",enquiryStates[row.status]));
-   if(row.estimate)renderEstimate(card,row.estimate);
+   if(row.estimate)renderEstimate(card,row.estimate,row.status==="ESTIMATE_READY");
    if(!buyer&&row.status==="ENQUIRED")submitEstimate(card,row);
    records.append(card);
   }
