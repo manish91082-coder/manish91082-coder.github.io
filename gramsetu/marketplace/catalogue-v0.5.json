@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 890,
-    "description_research_pending_count": 304,
+    "source_backed_description_count": 891,
+    "description_research_pending_count": 303,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 341,
+    "description_evidence_url_count": 342,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -25398,8 +25398,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "बायो स्टिमुलेंट",
-      "description_hi": "“बायो स्टिमुलेंट” यह जैव-गैस या उससे जुड़ी ऊर्जा सामग्री/प्रणाली का संदर्भ है। क्षमता, उपयोग की सामग्री, गैस उत्पादन, तकनीकी विनिर्देश, स्थापना, सुरक्षा और रखरखाव की जानकारी वास्तविक प्रणाली के अनुसार दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पौधों के लिए बायोस्टिमुलेंट कृषि में इस्तेमाल होने वाले तैयार मिश्रणों की एक श्रेणी है। इस कैटलॉग प्रविष्टि की सामग्री, रूप, उपयोग, असर और लागू भारतीय बिक्री अनुमति की पुष्टि बाकी है।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The peer-reviewed literature describes formulated plant biostimulants as an agricultural product category. Formula, physical form, efficacy and Indian sale authorization for this catalogue entry remain unverified.",
+          "source_url": "https://doi.org/10.3389/fpls.2016.02049",
+          "source_title": "पौधों के बायोस्टिमुलेंट पर Frontiers in Plant Science की समीक्षा",
+          "evidence_type": "PEER_REVIEWED_PRODUCT_CATEGORY_REFERENCE",
+          "checked_on": "2026-12-27"
+        }
+      ]
     },
     {
       "id": "KBR-04-051",
