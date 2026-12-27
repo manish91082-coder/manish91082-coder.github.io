@@ -3331,3 +3331,11 @@ Before confirming a City pickup order, the buyer sees separate Hindi labels for 
 - The original producer, seller, franchise, distributor and delivery partner application URLs passed direct entry, reload and account switching at 390 and 1440 pixels with synthetic records at `db6deeff3266163271f31ed8fa94e1a4fae502d8`. The applicant readback returned the saved reference to its owner and did not resubmit on reload. The distributor coverage supplements the original dashboard choices. Existing acceptance tracker states still require same-build hosted evidence where specified. [Applicant route evidence](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8120450398)
 
 The open release evidence includes admitted hosted enrollment and checkout, genuine merchant TEST payment, commercial media rights, and physical Hindi accessibility and field acceptance. Support/private-photo remains `BLOCKED_PENDING_OPENAI_REVIEW`. Draft PR #48 remains the City MVP delivery branch and `production_ready=false`.
+
+### City Hindi catalogue and assigned stock checkpoint
+
+Draft PR #48 was observed at `c1d2c827` on 2026-12-27T17:07:01Z. Its exact Vercel Preview was READY and redirected an anonymous Marketplace request to Vercel. Its observed CI states are recorded in Master Status. [Remote evidence](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8125643551)
+
+The local source checkpoint `d55a341b` applies verified Hindi labels to all 55 district keys in catalogue search and filters, clarifies eleven research-pending kit descriptions, and announces server verification and submission for an assigned stock action. Desktop and mobile Chromium covered exact district scope, packaged detail pages, and held stock verification, duplicate suppression and readback. Its source bundle restored to the expected tree. [Catalogue QA](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8125721210) · [Assigned-stock QA](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8125773189)
+
+Protected engineering Preview, authenticated hosted acceptance, merchant TEST payment, commercial media rights and physical field acceptance have separate evidence. Release gates are listed in Master Status.

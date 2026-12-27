@@ -1,6 +1,6 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.333",
+  "status_version": "0.5.334",
   "active_commercial_delivery": {
     "branch": "gramsetu-city-operational-mvp-20261223",
     "draft_pr": 48,
@@ -29,44 +29,50 @@
     },
     "latest_verified_ui_source": {
       "verified_on": "2026-12-27",
-      "sha": "5064e06ed519d39917beea51cb43bb1e0cdd7ee3",
+      "sha": "d55a341bdff36190a636ab6d2448176542378ad9",
       "browser_cases_passed": {
-        "district_directory": 10,
-        "catalogue_photo_disclosure_and_provenance": 16
+        "hindi_district_keys": 55,
+        "packaged_catalogue_detail_routes": 11,
+        "assigned_stock_viewports": 2
       },
       "private_source_restore": "PASS",
-      "source_inventory_files": 2707,
+      "source_inventory_files": 2725,
       "closed_archive_entries": 156,
       "evidence": [
-        "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8122242471",
-        "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8122307264"
+        "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8125721210",
+        "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8125773189"
       ]
     },
     "remote_draft_checkpoint": {
       "observed_on": "2026-12-27",
-      "sha": "ebc17da55ccadf926a46791752f47603a5740ee9",
+      "observed_at_utc": "2026-12-27T17:07:01Z",
+      "sha": "c1d2c827cd3795aab8c78fc1f57cd3bd76e3e65c",
       "is_draft": true,
-      "preview_deployment": "dpl_3a8RoP5hspdhmmboRJ8T27FqjG3E",
+      "preview_deployment": "dpl_FfuGsAQSHRRRZi44vn9ntXLHYHSa",
       "preview_anonymous_http_status": 302,
       "checks": {
         "browser": {
-          "run_id": 52119736151,
+          "run_id": 52141437586,
           "state": "IN_PROGRESS"
         },
         "database": {
-          "run_id": 52119736140,
-          "state": "SUCCESS"
+          "run_id": 52141437637,
+          "state": "IN_PROGRESS"
         },
         "rich_shell": {
-          "run_id": 52119736164,
+          "run_id": 52141437591,
           "state": "IN_PROGRESS"
         },
         "source_only": {
-          "run_id": 52119736146,
+          "run_id": 52141437647,
           "state": "SUCCESS"
+        },
+        "actor_runtime": {
+          "run_id": 52141437658,
+          "state": "IN_PROGRESS"
         }
       },
-      "evidence": "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8122035839"
+      "evidence": "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8125643551"
     },
     "historical_rate_limited_draft_checkpoint": {
       "observed_on": "2026-12-27",
@@ -83,7 +89,7 @@
       "observed_team_plan": "HOBBY",
       "commercial_host_eligible": false,
       "matching_remote_preview_found": true,
-      "last_observed_ready_preview_sha": "ebc17da55ccadf926a46791752f47603a5740ee9",
+      "last_observed_ready_preview_sha": "c1d2c827cd3795aab8c78fc1f57cd3bd76e3e65c",
       "terms": "https://vercel.com/legal/terms",
       "evidence": "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8116728627"
     },
