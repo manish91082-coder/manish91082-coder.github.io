@@ -13,8 +13,16 @@ const activities={GROWN:'उगाया',HARVESTED:'कटाई की',MADE:'
 const orderStates=new Set(['ORDER_CREATED','SELLER_ACCEPTED','PAYMENT_PENDING','PACKED','DELIVERED','CANCELLED','SELLER_REJECTED','RETURN_REQUESTED','RETURNED','REFUND_PENDING','REFUNDED','DISPUTED','PAYMENT_FAILED','CANCEL_REQUESTED']);
 const labels={ORDER_CREATED:'विक्रेता की मंज़ूरी बाकी',SELLER_ACCEPTED:'विक्रेता ने स्वीकार किया',PAYMENT_PENDING:'भुगतान / तैयारी जारी',PACKED:'पैक तैयार',DELIVERED:'सामान सौंपा गया',CANCELLED:'रद्द',SELLER_REJECTED:'विक्रेता ने मना किया',RETURN_REQUESTED:'वापसी अनुरोध',RETURNED:'वापस लिया',REFUND_PENDING:'रिफंड बाकी',REFUNDED:'रिफंड हुआ',DISPUTED:'जाँच जारी',PAYMENT_FAILED:'भुगतान विफल',CANCEL_REQUESTED:'रद्द करने का अनुरोध'};
 const money=n=>Number.isSafeInteger(n)&&n>=0?new Intl.NumberFormat('hi-IN',{style:'currency',currency:'INR'}).format(n/100):'जाँच आवश्यक';
-const orderTime=v=>new Date(typeof v==='string'&&!/Z|[+-]\d\d:\d\d$/.test(v)?v+'Z':v);
-const pickupTime=v=>typeof v==='string'?orderTime(v).valueOf():NaN;
+// Pickup quotes can carry UTC without an offset; validate the calendar before parsing.
+const pickupTimestamp=/^(\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,6})?(Z|[+-]\d{2}:[0-5]\d)?$/;
+function orderTime(value){
+ const parts=typeof value==='string'?pickupTimestamp.exec(value):null;
+ if(!parts||parts[1]==='0000')return new Date(NaN);
+ const [,year,month,day,offset]=parts;
+ if(Number(day)>new Date(Date.UTC(Number(year),Number(month),0)).getUTCDate())return new Date(NaN);
+ return new Date(offset?value:value+'Z');
+}
+const pickupTime=value=>orderTime(value).valueOf();
 const time=v=>{const d=orderTime(v);return Number.isFinite(d.valueOf())?new Intl.DateTimeFormat('hi-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(d):'समय उपलब्ध नहीं';};
 const node=(tag,txt,attrs={})=>{const e=document.createElement(tag);if(txt!==null)e.textContent=String(txt);for(const [k,v] of Object.entries(attrs)){if(k==='class')e.className=v;else e.setAttribute(k,v);}return e;};
 const button=(txt,fn)=>{const b=node('button',txt,{type:'button',class:'gs-action'});b.addEventListener('click',fn);return b;};

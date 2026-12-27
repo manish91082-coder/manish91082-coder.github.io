@@ -292,6 +292,14 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await pickup.getByText(/बुकिंग में दर्ज समय/).waitFor({timeout:6000});
  assert.equal(await pickup.locator('time').count(),2);
  assert.equal(await pickup.locator('time').last().getAttribute('datetime'),'2026-12-26T13:30:00.000Z');
+ const labelledWindow=await pickup.locator('time').allTextContents();
+ await page.evaluate(()=>{
+  Object.assign(qa.rows[0],{opens_at:'2026-12-26T11:30:00',closes_at:'2026-12-26T13:30:00'});
+ });
+ await reread();
+ await pickup.getByText(/बुकिंग में दर्ज समय/).waitFor();
+ assert.deepEqual(await pickup.locator('time').allTextContents(),labelledWindow);
+ assert.equal(await pickup.locator('time').last().getAttribute('datetime'),'2026-12-26T13:30:00.000Z');
  const pickupWindow=async (starts,ends)=>{
   await page.evaluate(([opens,closes])=>{
    const now=Date.now();
@@ -337,10 +345,19 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  assert.equal(await order.locator('[data-commercial-proof]').count(),0);
  await page.evaluate(()=>{qa.rows[0].pickup_site_active=true;qa.rows[0].proof_reissue_possible=true;});
 
- await page.evaluate(()=>{qa.rows[0].closes_at='invalid';});
- await reread();
- await pickup.getByText(/दर्ज समय की पुष्टि उपलब्ध नहीं/).waitFor();
- assert.equal(await pickup.locator('time').count(),0);
+ for(const broken of [
+  ['2026-02-30T10:00:00Z','2026-02-30T11:00:00Z'],
+  ['2026-12-26','2026-12-27'],
+  ['2026-12-26T13:30:00Z','2026-12-26T11:30:00Z'],
+  ['2026-12-26T11:30:00Z','invalid']
+ ]){
+  await page.evaluate(([opens_at,closes_at])=>{Object.assign(qa.rows[0],{opens_at,closes_at});},broken);
+  await reread();
+  await pickup.getByText(/दर्ज समय की पुष्टि उपलब्ध नहीं/).waitFor({timeout:4500});
+  assert.equal(await pickup.locator('time').count(),0);
+  assert.equal(await pickup.getByText(/केंद्र जाएँ/).count(),0);
+ }
+ console.log('PASS buyer pickup accepts equivalent explicit-offset and canonical UTC times, hides invalid calendar and date-only windows',viewport.width);
  await page.evaluate(()=>{qa.rows[0].order_status='PAYMENT_PENDING';});
  await reread();
  await pickup.getByText(/पैक तैयार होने की पुष्टि/).waitFor();
