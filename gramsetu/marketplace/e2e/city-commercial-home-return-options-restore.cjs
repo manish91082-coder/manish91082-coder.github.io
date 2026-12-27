@@ -41,7 +41,11 @@ const options = { eligible: true, centreAvailable: true, homeAvailable: true,
           window.panel = app.mountCityCommercialHomeReturns(document.querySelector('main'), 'customer', 'orders', {
             enabled: true, mode: 'test', homeTestEnabled: true, homeAftercareTestEnabled: true,
             getSession: async () => ({ user: { id: qa.actor } }),
-            callRpc: async name => {
+            callRpc: async (name, args) => {
+              if (name === 'request_my_city_commercial_home_return' && qa.acknowledge) {
+                qa.writes.push(args);
+                return args.p_return;
+              }
               if (name !== 'list_my_city_commercial_home_return_work') { qa.writes.push(name); throw Error('Unexpected write'); }
               qa.reads++;
               if (qa.holdList) {
@@ -54,7 +58,7 @@ const options = { eligible: true, centreAvailable: true, homeAvailable: true,
                   };
                 });
               }
-              return { actorId: qa.actor, role: 'BUYER', mode: 'test', rows: [row] };
+              return { actorId: qa.actor, role: 'BUYER', mode: 'test', rows: [qa.returnRow ? { ...row, ...qa.returnRow } : row] };
             },
             ...(reviewed ? { readHomeReturnOptions: async args => {
               qa.calls.push(args);
@@ -162,6 +166,41 @@ const options = { eligible: true, centreAvailable: true, homeAvailable: true,
         assert.deepEqual(await page.evaluate(() => qa.writes), []);
         console.log(`PASS expired return deadlines report Hindi feedback and send no write at ${width}px`);
         console.log(`PASS #98 Hindi TEST-only return availability, altered selection and account switch at ${width}px`);
+        await mount(false);
+        await expect(submit).toBeVisible();
+        await page.evaluate(() => { qa.acknowledge = true; });
+        await reason.selectOption('DAMAGED');
+        await consent.check();
+        await submit.press('Enter');
+        const pending = page.getByText('वापसी अनुरोध सर्वर ने स्वीकार किया। अपडेट किया हुआ रिकॉर्ड फिर देखें।');
+        await expect(pending).toBeVisible({ timeout: 3000 });
+        await expect(refresh).toBeFocused();
+        await expect(submit).toHaveCount(0);
+        await refresh.press('Enter');
+        await expect(pending).toBeVisible();
+        await expect(submit).toHaveCount(0);
+        assert.equal(await page.evaluate(() => qa.writes.length), 1);
+        await page.evaluate(() => {
+          const sent = qa.writes[0];
+          qa.returnRow = {
+            action: 'NONE', returnId: sent.p_return, returnQuantity: sent.p_quantity,
+            returnReason: sent.p_reason, returnStatus: 'REQUESTED'
+          };
+        });
+        await refresh.press('Enter');
+        await expect(page.getByText('वापसी अनुरोध दर्ज', { exact: true })).toBeVisible();
+        await expect(pending).toHaveCount(0);
+        await page.evaluate(() => { qa.returnRow = null; });
+        await refresh.press('Enter');
+        await expect(pending).toBeVisible();
+        await expect(submit).toHaveCount(0);
+        assert.equal(await page.evaluate(() => qa.writes.length), 1);
+        await page.evaluate(actor => { qa.actor = actor; }, randomUUID());
+        await refresh.press('Enter');
+        await expect(submit).toBeVisible();
+        await expect(pending).toHaveCount(0);
+        console.log(`PASS acknowledged home return stays read-only on stale list and refresh, scoped to the buyer at ${width}px`);
+
       } finally { await context.close(); }
     }
   } finally { await browser.close(); }

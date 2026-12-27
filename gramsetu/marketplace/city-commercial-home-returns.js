@@ -42,20 +42,25 @@ function consent(form,label){const l=N('label'),c=N('input',null,{type:'checkbox
 export function mountCityCommercialHomeReturns(panel,role,tab,config){
  panel.replaceChildren();if(!homeReturnEnabled(role,tab,config))return {dispose(){panel.replaceChildren();}};
  const r=roleFor(role,tab);let generation=0,busy=false,disposed=false,owner=null;const drafts=new Map();
+ const acknowledgedRequests=new Set();
  const refresh=N('button','वापसी फिर देखें',{type:'button',class:'gs-action'}),status=N('p','',{role:'status','aria-live':'polite'}),grid=N('div',null,{class:'gs-grid'});
  panel.append(N('h3','घर डिलीवरी की वापसी · नियंत्रित परीक्षण'),N('p','सिर्फ़ जाँचे गए टेस्ट रिकॉर्ड। मंज़ूर केंद्र पर वास्तविक प्राप्ति के बाद ही रिफंड की अलग समीक्षा। इस स्क्रीन से कोई वास्तविक पैसा नहीं भेजा जाता।'),refresh,status,grid);
  const active=g=>!disposed&&generation===g&&panel.isConnected;
- async function verify(expected){const a=actorOf(await config.getSession(true));if(!a||expected&&a!==expected){drafts.clear();owner=null;throw Error('scope');}if(owner&&a!==owner)drafts.clear();owner=a;return a;}
+ function clearBuyerState(){drafts.clear();acknowledgedRequests.clear();}
+ async function verify(expected){const a=actorOf(await config.getSession(true));if(!a||expected&&a!==expected){clearBuyerState();owner=null;throw Error('scope');}if(owner&&a!==owner)clearBuyerState();owner=a;return a;}
+ const awaitingReadback=row=>row.action==='REQUEST_RETURN'&&acknowledgedRequests.has(row.orderId.toLowerCase());
  function fail(){grid.replaceChildren();status.textContent='वापसी रिकॉर्ड सत्यापित नहीं हुआ। अनुमति और कनेक्शन फिर जाँचें।';}
  async function rpc(name,args,actor,g){await verify(actor);if(!active(g))throw Error('scope');const result=await config.callRpc(name,args);await verify(actor);if(!active(g))throw Error('scope');return result;}
  async function load(expected=null,result=null){if(busy||disposed)return;busy=true;refresh.setAttribute("aria-disabled","true");const g=++generation;grid.replaceChildren();status.textContent='सर्वर के रिकॉर्ड खुल रहे हैं…';try{
  const actor=await verify(expected),q=await rpc('list_my_city_commercial_home_return_work',{p_role:r,p_limit:20},actor,g);if(!validHomeReturnQueue(q,r,actor)||config.richHomeReadOnly&&q.rows.some(v=>v.action!=='NONE'||v.packet!==null))throw Error('queue');
- if(result){const row=q.rows.find(x=>same(x.orderId,result.orderId));if(!row||!same(row.returnId,result.returnId)||result.packetId&&row.action==='APPLY_PACKET'&&same(row.packet?.packetId,result.packetId))throw Error('stale');}
+ if(result){const row=q.rows.find(x=>same(x.orderId,result.orderId));if(!row||(!same(row.returnId,result.returnId)&&!awaitingReadback(row))||result.packetId&&row.action==='APPLY_PACKET'&&same(row.packet?.packetId,result.packetId))throw Error('stale');}
  if(!q.rows.length)grid.append(N('p','अभी कोई अधिकृत वापसी रिकॉर्ड नहीं।'));
  for(const row of q.rows)render(row,actor,g);
- status.textContent=result?'सर्वर ने नया वापसी रिकॉर्ड सत्यापित किया। कोई वास्तविक पैसा नहीं भेजा गया।':'वर्तमान रिकॉर्ड सर्वर से सत्यापित हैं।';
+ status.textContent=q.rows.some(awaitingReadback)?'वापसी अनुरोध सर्वर ने स्वीकार किया। अपडेट किया हुआ रिकॉर्ड फिर देखें।':result?'सर्वर ने नया वापसी रिकॉर्ड सत्यापित किया। कोई वास्तविक पैसा नहीं भेजा गया।':'वर्तमान रिकॉर्ड सर्वर से सत्यापित हैं।';
  }catch{if(active(g))fail();}finally{busy=false;if(!disposed)refresh.removeAttribute("aria-disabled");}}
- function render(row,actor,g){const card=N('article',null,{class:'gs-card'});card.append(N('h4',row.productName));detail(card,[['ऑर्डर',row.orderId],['मूल पैक',row.orderQuantity],['डिलीवरी',date(row.deliveredAt)],['वापसी',RETURN[row.returnStatus]],['रिफंड',REFUND[row.refundStatus]],...(row.returnId?[['वापसी मात्रा',row.returnQuantity],['कारण',REASONS[row.returnReason]]]:[]),...(row.refundAmountMinor===null?[]:[['टेस्ट रिफंड राशि',rupee(row.refundAmountMinor)]])]);
+ function render(row,actor,g){const card=N('article',null,{class:'gs-card'});card.append(N('h4',row.productName));
+ if(awaitingReadback(row)){grid.append(card);return;}
+ detail(card,[['ऑर्डर',row.orderId],['मूल पैक',row.orderQuantity],['डिलीवरी',date(row.deliveredAt)],['वापसी',RETURN[row.returnStatus]],['रिफंड',REFUND[row.refundStatus]],...(row.returnId?[['वापसी मात्रा',row.returnQuantity],['कारण',REASONS[row.returnReason]]]:[]),...(row.refundAmountMinor===null?[]:[['टेस्ट रिफंड राशि',rupee(row.refundAmountMinor)]])]);
  if(row.action==='REQUEST_RETURN'){
   const form=N('form'),reason=N('select',null,{required:''}),reasonLabel=N('label','वापसी का कारण'),qty=N('input',null,{type:'number',min:'1',max:String(row.orderQuantity),value:'1',required:'',step:'1'}),qtyLabel=N('label','कितने पैक लौटाने हैं');
   for(const [k,v] of Object.entries(REASONS))if(k!=='CHANGE_OF_MIND'||Date.parse(row.changeMindDeadline)>=Date.now())reason.append(N('option',v,{value:k}));
@@ -83,7 +88,7 @@ export function mountCityCommercialHomeReturns(panel,role,tab,config){
     return;
    }
    const key=row.orderId,signature=JSON.stringify([n,why]);let draft=drafts.get(key);if(!draft||draft.signature!==signature){draft={signature,id:crypto.randomUUID()};drafts.set(key,draft);}
-   await mutate(form,c,actor,g,async()=>{const id=await rpc('request_my_city_commercial_home_return',{p_order:key,p_return:draft.id,p_quantity:n,p_reason:why,p_confirmed:true},actor,g);if(!same(id,draft.id))throw Error('invalid');drafts.delete(key);return {orderId:key,returnId:id};});
+   await mutate(form,c,actor,g,async()=>{const id=await rpc('request_my_city_commercial_home_return',{p_order:key,p_return:draft.id,p_quantity:n,p_reason:why,p_confirmed:true},actor,g);if(!same(id,draft.id))throw Error('invalid');acknowledgedRequests.add(key.toLowerCase());drafts.delete(key);return {orderId:key,returnId:id};});
   };
  }else if(row.action==='AWAITING_PRIVATE_REVIEW')card.append(N('p','निजी प्रमाण की स्वतंत्र समीक्षा अभी बाकी है। यहाँ कोई प्रमाण कोड दर्ज न करें।'));
  else if(row.action==='APPLY_PACKET'){
@@ -141,6 +146,6 @@ export function mountCityCommercialHomeReturns(panel,role,tab,config){
   };
   form.append(check,result);
  }
- async function mutate(form,c,actor,g,action){busy=true;refresh.setAttribute("aria-disabled","true");const controls=[...form.elements];for(const n of controls)n.disabled=true;try{await verify(actor);if(!active(g))return;const result=await action();busy=false;await load(actor,result);}catch{if(active(g)){try{await verify(actor);c.checked=false;status.textContent='सर्वर पुष्टि नहीं मिली। नया रिकॉर्ड फिर जाँचें।';}catch{fail();}}}finally{for(const n of controls)n.disabled=false;busy=false;if(!disposed)refresh.removeAttribute("aria-disabled");}}
- refresh.onclick=()=>load();void load();return {dispose(){disposed=true;generation++;drafts.clear();panel.replaceChildren();}};
+ async function mutate(form,c,actor,g,action){busy=true;refresh.setAttribute("aria-disabled","true");const restoreFocus=r==='BUYER'&&form.contains(document.activeElement);const controls=[...form.elements];for(const n of controls)n.disabled=true;try{await verify(actor);if(!active(g))return;const result=await action();if(restoreFocus&&(document.activeElement===document.body||form.contains(document.activeElement)))refresh.focus();busy=false;await load(actor,result);}catch{if(active(g)){try{await verify(actor);c.checked=false;status.textContent='सर्वर पुष्टि नहीं मिली। नया रिकॉर्ड फिर जाँचें।';}catch{fail();}}}finally{for(const n of controls)n.disabled=false;busy=false;if(!disposed)refresh.removeAttribute("aria-disabled");}}
+ refresh.onclick=()=>load();void load();return {dispose(){disposed=true;generation++;clearBuyerState();panel.replaceChildren();}};
 }
