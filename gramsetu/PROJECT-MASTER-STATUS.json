@@ -1,6 +1,6 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.331",
+  "status_version": "0.5.332",
   "active_commercial_delivery": {
     "branch": "gramsetu-city-operational-mvp-20261223",
     "draft_pr": 48,
@@ -16,13 +16,15 @@
     "open_historical_browser_jobs": [160524299370, 160524299327],
     "local_checkpoint": {
       "verified_on": "2026-12-27",
-      "application_sha": "ddd131e3d818ff3a1eff3586ee15ac199d2200cc",
-      "evidence_tracker_sha": "30d56859263b0c38432ed297c3304adff5d42be3",
-      "integrated_browser_sha": "2a4a5a5a13c0234ebc47c32c65be3ca4a6accfaa",
-      "integrated_browser_cases_passed": 11,
-      "exact_evidence_references": 154,
+      "application_sha": "39ef701d79d74f2a641fa1088311af8b5b95c354",
+      "evidence_tracker_sha": "3a6a1c6acde407c24673af7c25d4385630542fc2",
+      "integrated_browser_sha": "576690c11992dac7a06d526565c989cf8ef4d07a",
+      "integrated_browser_cases_passed": 22,
+      "focused_browser_cases_passed": 2,
+      "exact_evidence_references": 168,
       "private_source_restore": "PASS",
-      "runtime_integration_evidence": "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115520788",
+      "runtime_integration_evidence": "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8116653660",
+      "focused_browser_evidence": "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8116728627",
       "catalogue_recovery_evidence": "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115370423"
     },
     "remote_draft_checkpoint": {
@@ -33,6 +35,16 @@
       "failed_checks": 1,
       "failed_check": "VERCEL_RATE_LIMIT",
       "recorded_retry_threshold_utc": "2026-12-27T09:22:51Z"
+    },
+    "hosting_eligibility": {
+      "platform": "Vercel",
+      "preview_project": "gramsetu-marketplace-preview",
+      "observed_team_plan": "HOBBY",
+      "commercial_host_eligible": false,
+      "matching_remote_preview_found": false,
+      "last_observed_ready_preview_sha": "99a7ec9ec162d178840ba579110b172620ec4458",
+      "terms": "https://vercel.com/legal/terms",
+      "evidence": "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8116728627"
     },
     "release_gates": {
       "exact_hosted_acceptance": "PENDING",
