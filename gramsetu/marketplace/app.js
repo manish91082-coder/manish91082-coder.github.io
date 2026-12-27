@@ -1098,9 +1098,17 @@ function init(){
      (path==="/notification-privacy" && root.querySelector("[data-pickup-notice]")) ||
      (path==="/easy" && root.querySelector("[data-easy-mode]")))return;
   const oldMain=root.querySelector("#app-main"),focused=document.activeElement;
+  const oldDistrictSearch=path==="/districts"?$("district-search"):null;
+  const districtQuery=oldDistrictSearch?.value;
   const restoreMain=Boolean(oldMain&&focused===oldMain);
   const restoreHeading=Boolean(richCity&&oldMain&&focused===oldMain.querySelector("h1"));
   render();
+  const districtSearch=oldDistrictSearch?$("district-search"):null;
+  if(districtSearch){
+   districtSearch.value=districtQuery;
+   filterDistrictDirectory(districtQuery);
+   if(focused===oldDistrictSearch)districtSearch.focus({preventScroll:true});
+  }
   if(restoreMain)root.querySelector("#app-main")?.focus({preventScroll:true});
   else if(restoreHeading)focusRichRoute();
  });

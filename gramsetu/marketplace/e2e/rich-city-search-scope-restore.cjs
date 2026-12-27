@@ -105,5 +105,26 @@ await visibleDistricts.click();
 await page.waitForURL('**/#/district?name=Agar%20Malwa');
 await page.reload();
 await page.getByRole('heading',{name:'आगर मालवा · Agar Malwa से जुड़े उत्पाद'}).waitFor();
+let catalogueRequested,finishCatalogue;
+const requested=new Promise(resolve=>{catalogueRequested=resolve;});
+const released=new Promise(resolve=>{finishCatalogue=resolve;});
+const early=await ctx.newPage();
+early.on('pageerror',e=>errors.push(e.message));
+await early.route('**/catalogue-v0.5.json',async request=>{
+ catalogueRequested();
+ await released;
+ await request.fallback();
+});
+const earlyDistrictSearch=early.getByRole('searchbox',{name:'जिला का नाम खोजें'});
+try{
+ await early.goto(base+'#/districts',{waitUntil:'domcontentloaded'});
+ await requested;
+ await earlyDistrictSearch.fill('डिंडौरी');
+ assert.equal(await early.locator('[data-directory-district]').count(),0);
+}finally{finishCatalogue();}
+await early.locator('[data-directory-district="Dindori"]').waitFor({state:'attached'});
+assert.equal(await earlyDistrictSearch.inputValue(),'डिंडौरी','catalogue hydration keeps the query typed into the loading directory');
+assert.equal(await earlyDistrictSearch.evaluate(input=>input===document.activeElement),true);
+assert.deepEqual(await early.locator('[data-directory-district]:visible').evaluateAll(links=>links.map(link=>link.dataset.directoryDistrict)),['Dindori']);
 assert.equal(unexpected,0);assert.deepEqual(errors,[]);await ctx.close();console.log('PASS exact rich guest route search/markup isolation/accessibility',width);}
 (async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});try{for(const w of [1440,390])await run(b,w);}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1)});
