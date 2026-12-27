@@ -235,7 +235,7 @@
     },
     "gramsetu/marketplace/city-commercial-center-cash-reviewed.js": {
       "mode": "100644",
-      "sha256": "7539b930169044fe86eb10f2a22ee7f0299d5fb7cf7ea0e927e637c3846173bb"
+      "sha256": "1fff1db93de4c10f328888ec48cf0b69a2ee25611e6fd5eae347aadcd3ae35bc"
     },
     "gramsetu/marketplace/city-commercial-center-cash.js": {
       "mode": "100644",
@@ -1375,7 +1375,7 @@
     },
     "gramsetu/marketplace/e2e/city-center-cash-native-stale-queue.cjs": {
       "mode": "100644",
-      "sha256": "a932412cb94b2f927f14bab6abce6b9d2691cf09aa2edb31e259e7ec8658b564"
+      "sha256": "feb39638e56bb4176fbcc862c0f32f8df5b7da6c1474c5b6b5bb0a1659a3a185"
     },
     "gramsetu/marketplace/e2e/city-commercial-0212-ui-local.cjs": {
       "mode": "100644",

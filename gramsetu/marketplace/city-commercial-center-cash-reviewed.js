@@ -47,9 +47,12 @@ const active=g=>!disposed&&panel.isConnected&&g===generation;const retry=new Map
   }
   card.append(details);
   rows.append(card);
+  if(r==='FINANCE'&&row.state==='MATCHED_TEST'){
+   card.append(N('p','टेस्ट नकद का मिलान दर्ज है। विक्रेता भुगतान की पुष्टि अलग रिकॉर्ड में होगी।',{role:'note'}));
+  }
   if(r==='BUYER'&&row.state==='MATCHED_TEST'){
    const output=N('p','',{role:'status'}),b=N('button','टेस्ट नकद पावती देखें',{type:'button',class:'gs-action'});card.append(b,output);
-   b.onclick=async()=>{b.disabled=true;output.textContent='पावती जाँच रहे हैं…';try{await verify(actor);if(!active(g))return;const x=await config.callRpc('read_my_city_commercial_center_cash_liability_receipt',{p_order:row.order_id});await verify(actor);if(!active(g))return;if(x===null){output.textContent='पावती की स्वतंत्र समीक्षा बाकी है।';return;}if(x.order_id!==row.order_id||x.test_only!==true||x.tax_invoice!==false||x.real_cash!==false||x.payout_created!==false||x.currency!=='INR'||x.amount_minor!==row.total_minor||typeof x.receipt_number!=='string'||!/^QA-CENTER-CASH-[0-9a-f-]{36}$/.test(x.receipt_number))throw Error('INVALID_RECEIPT');output.textContent='टेस्ट पावती '+x.receipt_number+' · '+currency(x.amount_minor)+' · असली भुगतान या टैक्स इनवॉइस नहीं।';}catch{if(active(g))output.textContent='पावती उपलब्ध नहीं। अपने खाते में फिर जाँचें।';}finally{b.disabled=false;}};
+   b.onclick=async()=>{b.disabled=true;output.textContent='पावती जाँच रहे हैं…';try{await verify(actor);if(!active(g))return;const x=await config.callRpc('read_my_city_commercial_center_cash_liability_receipt',{p_order:row.order_id});await verify(actor);if(!active(g))return;if(x===null){output.textContent='पावती की स्वतंत्र समीक्षा बाकी है।';return;}if(x.order_id!==row.order_id||x.test_only!==true||x.tax_invoice!==false||x.real_cash!==false||x.payout_created!==false||x.currency!=='INR'||x.amount_minor!==row.total_minor||typeof x.receipt_number!=='string'||!/^QA-CENTER-CASH-[0-9a-f-]{36}$/.test(x.receipt_number))throw Error('INVALID_RECEIPT');output.textContent='टेस्ट पावती '+x.receipt_number+' · '+currency(x.amount_minor)+' · टेस्ट रिकॉर्ड, टैक्स इनवॉइस नहीं। इस पावती से विक्रेता भुगतान जारी नहीं हुआ।';}catch{if(active(g))output.textContent='पावती उपलब्ध नहीं। अपने खाते में फिर जाँचें।';}finally{b.disabled=false;}};
   }
   if(!actionable)return;
   if(alreadyRecorded){
