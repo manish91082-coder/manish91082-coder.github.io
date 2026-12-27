@@ -5,9 +5,11 @@ for(const endpoint of [base,gateway])assert(endpoint.protocol==="http:"&&endpoin
 const fixture=JSON.parse(process.env.GRAMSETU_COMMERCIAL_OPS_FIXTURE),stage=process.env.GRAMSETU_COMMERCIAL_OPS_STAGE;
 const methods=new Set(["session","list_my_city_commercial_operations_work","accept_city_commercial_pickup_order","pack_city_commercial_pickup","handover_city_commercial_pickup"]);
 const changes=[];
+const stalePackQueue=stage==="FULFIL_STALE_PACK_QUEUE";
 async function open(browser,actor,role,tab,mobile=false,dropMethod=null){
  const ctx=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1280,height:900},isMobile:mobile,hasTouch:mobile});
  const page=await ctx.newPage();let switchTo=null,drop=dropMethod;
+ let previousPackRow=null,staleReadsRemaining=0;
  await page.route("**/*",async route=>{
   const req=route.request(),url=new URL(req.url());
   if(url.origin!==base.origin){return route.abort();}
@@ -21,6 +23,25 @@ async function open(browser,actor,role,tab,mobile=false,dropMethod=null){
   // pinned by this test harness, not supplied by app requests.
   const response=await route.fetch({url:new URL(method,gateway).href,headers:{"content-type":"application/json","x-fixture-actor":switchTo??actor},maxRedirects:0});
   if(method===drop&&response.ok()){drop=null;return route.fulfill({status:503,body:"{}","contentType":"application/json"});}
+  if(stalePackQueue&&role==="seller"&&actor===fixture.seller&&response.ok()){
+   if(method==="pack_city_commercial_pickup"){
+    const saved=await response.json();
+    assert.equal(saved.order_id,fixture.order);
+    assert.equal(saved.request_id,args.p_request_id);
+    assert.equal(saved.pack_recorded,true);
+    staleReadsRemaining=2;
+   }
+   if(method==="list_my_city_commercial_operations_work"&&args.p_operation==="PACK"){
+    const queue=await response.json();
+    if(staleReadsRemaining){
+     assert(previousPackRow);
+     assert.equal(queue.rows.length,0,"the canonical queue must no longer offer a completed pack");
+     staleReadsRemaining--;
+     return route.fulfill({response,json:{...queue,rows:[previousPackRow]}});
+    }
+    previousPackRow=queue.rows.find(row=>row.order_id===fixture.order)??previousPackRow;
+   }
+  }
   return route.fulfill({response});
  });
  const mount=()=>page.evaluate(async({role,tab})=>{
@@ -56,21 +77,31 @@ const card=(page,op)=>page.locator("[data-commercial-operation='"+op+"'] [data-c
     await expect(x.page.getByText("काम सर्वर पर दर्ज हुआ। नया रिकॉर्ड ऊपर है।")).toBeVisible();
     await x.page.reload();await x.mount();await expect(x.page.getByText("सर्वर के वर्तमान रिकॉर्ड दिख रहे हैं।")).toBeVisible();await expect(card(x.page,"ACCEPT")).toHaveCount(0);await x.close();
     console.log("PASS actual commercial seller acceptance via browser, lost response exact retry, cross-role denial");
-  }else if(stage==="FULFIL"){
-    const x=await open(browser,fixture.seller,"seller","orders",false,"pack_city_commercial_pickup");
+  }else if(stage==="FULFIL"||stalePackQueue){
+    const x=await open(browser,fixture.seller,"seller","orders",false,stalePackQueue?null:"pack_city_commercial_pickup");
     const pack=card(x.page,"PACK");await expect(pack).toBeVisible();await expect(pack.getByText("भुगतान और मौजूदा माल की सर्वर जाँच पास")).toBeVisible();
     await pack.locator("input[name=evidence]").fill("f".repeat(64));await pack.locator("input[name=confirmed]").check();
     await pack.locator("input[name=evidence]").fill("a".repeat(64));await expect(pack.locator("input[name=confirmed]")).not.toBeChecked();
     await pack.locator("input[name=confirmed]").check();await pack.getByRole("button",{name:"पैकिंग दर्ज करें"}).click();
-    await expect(pack.getByText(/सर्वर की पुष्टि नहीं मिली/)).toBeVisible();
-    await expect(pack.getByRole("button",{name:"पैकिंग दर्ज करें"})).toBeDisabled();
     const refresh=x.page.getByRole("button",{name:"काम फिर देखें"});
-    await expect(refresh).toBeFocused();
+    if(stalePackQueue){
+      const readback=x.page.getByText("सर्वर ने पैकिंग की पुष्टि की। कार्यसूची का मिलान बाकी है। काम फिर देखें।",{exact:true});
+      await expect(readback).toBeVisible();
+      await expect(pack.locator("form")).toHaveCount(0);
+      await refresh.click();
+      await expect(readback).toBeVisible();
+      await expect(pack.getByRole("button",{name:"पैकिंग दर्ज करें"})).toHaveCount(0);
+    }else{
+      await expect(pack.getByText(/सर्वर की पुष्टि नहीं मिली/)).toBeVisible();
+      await expect(pack.getByRole("button",{name:"पैकिंग दर्ज करें"})).toBeDisabled();
+      await expect(refresh).toBeFocused();
+    }
     await refresh.click();
     await expect(pack).toHaveCount(0);
     const calls=changes.filter(c=>c.method==="pack_city_commercial_pickup");
     assert.equal(calls.length,1);
-    await expect(x.page.getByText(/पहले अनुरोध की अंतिम पुष्टि अलग से बाकी हो सकती है/)).toBeVisible();
+    if(!stalePackQueue)await expect(x.page.getByText(/पहले अनुरोध की अंतिम पुष्टि अलग से बाकी हो सकती है/)).toBeVisible();
+    else console.log("PASS PostgreSQL acknowledged one pack; delayed copies of the previous queue offered no write");
     await x.close();
     const c=await open(browser,fixture.counter,"franchise","operations",true,"handover_city_commercial_pickup");
     const hand=card(c.page,"HANDOVER");await expect(hand).toBeVisible();
@@ -94,7 +125,9 @@ const card=(page,op)=>page.locator("[data-commercial-operation='"+op+"'] [data-c
     // Account switch while same panel remains mounted must clear stale records.
     c.switchActor(fixture.other);await c.page.locator("[data-commercial-refresh]").click();
     await expect(c.page.getByText("सर्वर के वर्तमान रिकॉर्ड दिख रहे हैं।")).toBeVisible();await expect(c.page.locator("[data-commercial-order]")).toHaveCount(0);await c.close();
-    console.log("PASS actual commercial desktop paid pack with lost response and fresh queue + mobile independent raw-proof handover, hash denied, exact retry, no proof persistence, role scope");
+    console.log(stalePackQueue?
+      "PASS actual desktop paid pack with stale queue + mobile independent handover, scoped proof and no persistence":
+      "PASS actual commercial desktop paid pack with lost response and fresh queue + mobile independent raw-proof handover, hash denied, exact retry, no proof persistence, role scope");
   }else throw Error("bad stage");
  }finally{await browser.close();}
 })().catch(e=>{console.error(String(e?.message??e).slice(0,500));process.exit(1);});
