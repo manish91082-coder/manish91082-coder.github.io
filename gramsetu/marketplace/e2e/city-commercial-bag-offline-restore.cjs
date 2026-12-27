@@ -21,6 +21,7 @@ async function boot(page,options={}){
      if(stateForItem==="failed")throw Error("slot read failed");
      if(stateForItem==="empty")return [];
      if(stateForItem==="removed")return [other];
+     if(stateForItem==="microMoved")return [{...first,closes_at:"2026-12-24T13:00:00.000001Z"},other];
      if(stateForItem==="moved")return [{...first,closes_at:"2026-12-24T13:30:00Z"},other];
      if(stateForItem==="invalid")return [first,{...first,closes_at:"2026-12-24T13:30:00Z"}];
      if(stateForItem==="reversed")return [{...first,closes_at:"2026-12-24T11:30:00Z"}];
@@ -144,15 +145,15 @@ async function quotePickupBinding(page) {
   await item.locator('select').selectOption({index:1});
  }
  const prices=panel.getByRole('button',{name:'सभी दाम और शर्तें जाँचें'});
- for(const patch of [{centre:' '},{centre:'QA wrong counter'},{closes:'invalid'},{closes:'2026-12-24T13:30:00Z'}]){
-  await page.evaluate(changes=>{Object.assign(qa,{centre:null,closes:null},changes);},patch);
+ for(const patch of [{centre:' '},{centre:'QA wrong counter'},{closes:'invalid'},{opens:'2026-12-24T12:00:00.000001'},{closes:'2026-12-24T18:30:00.000001+05:30'},{closes:'2026-12-24T13:30:00Z'}]){
+  await page.evaluate(changes=>{Object.assign(qa,{centre:null,opens:null,closes:null},changes);},patch);
   await prices.click();
   await expect(panel.getByRole('status')).toHaveText('QA woven के लिए चुने हुए केंद्र और समय की पुष्टि नहीं मिली। केंद्र का समय और दाम फिर जाँचें।',{timeout:5000});
   await expect(panel.locator('[data-commercial-batch-reviewed]')).toHaveCount(0);
   await expect(cards.first().locator('select')).toHaveValue(L1);
   await expect(cards.last().locator('select')).toHaveValue(L2);
  }
- await page.evaluate(()=>{qa.centre=null;qa.closes=null;});
+ await page.evaluate(()=>{qa.centre=null;qa.opens='2026-12-24T12:00:00.000000';qa.closes='2026-12-24T18:30:00.000+05:30';});
  await prices.click();
  const accepted=panel.locator('[data-commercial-batch-reviewed]');
  await expect(accepted.getByText(/केंद्र: QA counter/)).toHaveCount(2);
@@ -182,12 +183,12 @@ async function refreshPickupSlots(page) {
  await expect(status).toHaveText('QA woven का चुना समय अभी उपलब्ध है।',{timeout:5000});
  await expect(chooser).toHaveValue(L1);
  await expect(refresh).toBeFocused();
- for(const response of ['moved','removed']){
+ for(const response of ['microMoved','moved','removed']){
   await state(response);
   await refresh.click();
   await expect(status).toHaveText('QA woven का चुना समय बदल गया है। उपलब्ध समय फिर चुनें।');
   await expect(chooser).toHaveValue('');
-  await chooser.selectOption(response==='moved'?L1:ALTERNATE);
+  await chooser.selectOption(response==='removed'?ALTERNATE:L1);
  }
  for(const response of ['impossibleDay','overHour','failed','invalid','reversed','empty']){
   await state(response);

@@ -18,8 +18,16 @@ function slotTime(value){
  if(Number(day)>new Date(Date.UTC(Number(year),Number(month),0)).getUTCDate())return NaN;
  return Date.parse(offset?value:value+"Z");
 }
+// Preserve PostgreSQL precision when two instants share a millisecond.
+// NaN remains unordered so an invalid instant cannot match a selected slot.
+function compareSlotTime(a,b){
+ const delta=slotTime(a)-slotTime(b);
+ if(delta!==0)return delta;
+ const micros=value=>(/\.(\d+)/.exec(value)?.[1]??"").padEnd(6,"0");
+ return Number(micros(a))-Number(micros(b));
+}
 function samePickupWindow(a,b){
- return slotTime(a.opens_at)===slotTime(b.opens_at)&&slotTime(a.closes_at)===slotTime(b.closes_at);
+ return compareSlotTime(a.opens_at,b.opens_at)===0&&compareSlotTime(a.closes_at,b.closes_at)===0;
 }
 const date=v=>{const stamp=slotTime(v);return Number.isFinite(stamp)?new Intl.DateTimeFormat("hi-IN",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kolkata"}).format(stamp):"समय उपलब्ध नहीं";};
 function notify(){for(const fn of listeners)fn();if(typeof window!=="undefined")window.dispatchEvent(new Event("gramsetu:commercial-bag-changed"));}
@@ -358,7 +366,7 @@ export function mountCityCommercialBag(path,target){
     if(!await stable(id,g,c)||!live()||entries.get(e.offer.id)!==e)return;
     const selected=e.slots.find(slot=>slot.slot_id===e.slot);
     const valid=Array.isArray(slots)&&slots.every(slot=>ID.test(slot?.slot_id||"")&&
-     slotTime(slot.opens_at)<slotTime(slot.closes_at))&&
+     compareSlotTime(slot.opens_at,slot.closes_at)<0)&&
      new Set(slots.map(slot=>slot.slot_id)).size===slots.length;
     if(!valid){
      e.slot="";e.slots=[];
