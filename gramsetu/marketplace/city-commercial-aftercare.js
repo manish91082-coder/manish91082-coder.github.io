@@ -52,7 +52,9 @@ function details(card,rows){const dl=document.createElement("dl");for(const [lab
 export function mountCityCommercialAftercare(panel,role,tab,config){
  panel.replaceChildren();
  if(!cityCommercialAftercareEnabled(role,tab,config))return {dispose(){panel.replaceChildren();}};
- const op=operation(role,tab);let busy=false,generation=0,disposed=false,ownerActor=null;const pendingBuyer=new Map();
+ const op=operation(role,tab);let busy=false,generation=0,disposed=false,ownerActor=null;const pendingBuyer=new Map(),acknowledgedReceipts=new Set();
+ const receiptKey=(who,row)=>who+":"+row.return_id.toLowerCase();
+ const receiptAcknowledged=(who,row)=>op==="RECEIVE"&&acknowledgedReceipts.has(receiptKey(who,row));
  panel.append(text("h3",op==="BUYER"?"सामान वापसी और मदद":op==="REVIEW"?"वापसी की समीक्षा":"वापस आया माल अलग रखें"));
  panel.append(text("p",config.mode==="test"?"व्यावसायिक वापसी की सुरक्षित परीक्षण प्रक्रिया। वास्तविक धनवापसी या बिक्री योग्य स्टॉक जारी नहीं किया जाता।":
   "वापसी की मंज़ूरी और सामान मिलना अलग चरण हैं। धनवापसी की पुष्टि अपने हिसाब में सर्वर से ही मिलेगी।"));
@@ -78,13 +80,21 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
    if(!data.rows.length)rows.append(text("p",op==="BUYER"?"अभी कोई अधिकृत वापसी रिकॉर्ड नहीं मिला। पुराना ऑर्डर या समस्या होने पर मदद लें।":"अभी आपके लिए कोई अधिकृत वापसी का काम नहीं।"));
    for(const row of data.rows)render(row,who,g);
    if(op==="BUYER"&&pendingBuyer.size&&!data.rows.some(r=>pendingBuyer.has(r.order_id.toLowerCase())))rows.append(text("p","पिछले वापसी अनुरोध का प्रमाण इस सीमित सूची में नहीं मिला। स्थिति फिर जाँचें; नया अनुरोध अनुमान से न भेजें।"));
-   status.textContent="सर्वर के वर्तमान वापसी रिकॉर्ड दिख रहे हैं।";
+   status.textContent=data.rows.some(row=>receiptAcknowledged(who,row))
+    ?"प्राप्ति सर्वर पर दर्ज हुई। कार्यसूची का मिलान बाकी है। फिर देखें।"
+    :"सर्वर के वर्तमान वापसी रिकॉर्ड दिख रहे हैं।";
   }catch{if(active(g))fail();}finally{busy=false;if(!disposed)refresh.disabled=false;}
  }
  function render(row,who,g){
   const orderKey=row.order_id.toLowerCase();let frozenBuyer=op==="BUYER"?pendingBuyer.get(orderKey):null;
   const card=document.createElement("article");card.className="gs-card";card.dataset.aftercareOrder=row.order_id;if(row.return_id)card.dataset.aftercareReturn=row.return_id;
   card.append(text("h4",row.product_name_snapshot));
+  if(receiptAcknowledged(who,row)){
+   details(card,[["ऑर्डर",row.order_number],["वापसी केंद्र",row.location_name]]);
+   card.append(text("p","प्राप्ति फिर दर्ज न करें। सामान अलग रखें। धनवापसी की अलग जाँच होगी।"));
+   rows.append(card);
+   return;
+  }
   details(card,[["ऑर्डर",row.order_number],[op==="BUYER"?"मूल पिकअप केंद्र":"वापसी केंद्र",row.location_name],...(op==="BUYER"?[["मिले पैक",row.delivered_quantity],["बाकी लौटाने योग्य पैक",row.remaining_quantity],
    ["सामान्य अनुरोध तक",fmt.format(new Date(row.general_until))],["गलत/खराब सामान अनुरोध तक",fmt.format(new Date(row.wrong_damaged_until))]]:
    [["अनुरोधित पैक",row.requested_quantity],["कारण",reasons[row.reason_code]],["स्थिति",returnStates[row.status]]])]);
@@ -172,6 +182,7 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
     if(op==="BUYER"&&!frozenBuyer){frozenBuyer=Object.freeze({...args});pendingBuyer.set(orderKey,frozenBuyer);lockBuyer();}
     const saved=await config.callRpc(method,args);await verify(who);if(!active(g))return;
     if(typeof saved!=="string"||saved.toLowerCase()!==expected.toLowerCase())throw Error("result invalid");
+    if(op==="RECEIVE")acknowledgedReceipts.add(receiptKey(who,row));
     busy=false;refresh.disabled=false;await load();
     if(active(g+1)&&status.textContent==="सर्वर के वर्तमान वापसी रिकॉर्ड दिख रहे हैं।")status.textContent=op==="BUYER"&&pendingBuyer.has(orderKey)?pendingNotice:"काम सर्वर पर दर्ज हुआ। नया वापसी रिकॉर्ड ऊपर है।";
    }catch{
@@ -181,10 +192,10 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
   card.append(form);rows.append(card);
  }
  function sessionChanged(){
-  generation++;pendingBuyer.clear();ownerActor=null;clear();
+  generation++;pendingBuyer.clear();acknowledgedReceipts.clear();ownerActor=null;clear();
   status.textContent="खाता या सत्र बदल गया। अपने खाते के वापसी रिकॉर्ड फिर देखें।";
  }
  window.addEventListener("gramsetu:staging-session-changed",sessionChanged);
  refresh.addEventListener("click",load);void load();
- return {dispose(){disposed=true;generation++;pendingBuyer.clear();ownerActor=null;clear();window.removeEventListener("gramsetu:staging-session-changed",sessionChanged);panel.replaceChildren();}};
+ return {dispose(){disposed=true;generation++;pendingBuyer.clear();acknowledgedReceipts.clear();ownerActor=null;clear();window.removeEventListener("gramsetu:staging-session-changed",sessionChanged);panel.replaceChildren();}};
 }

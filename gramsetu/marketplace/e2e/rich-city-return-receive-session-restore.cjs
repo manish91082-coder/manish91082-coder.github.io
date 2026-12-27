@@ -15,7 +15,7 @@ async function run(browser, width) {
   const errors = [];
   const holdAck = Promise.withResolvers();
   const entered = Promise.withResolvers();
-  let received = false;
+  let received = false, staleReceive = false;
   page.on('pageerror', error => errors.push(error.message));
   await page.route('**/*', route => {
     const url = new URL(route.request().url());
@@ -29,7 +29,7 @@ async function run(browser, width) {
     if (method === 'list_my_city_commercial_return_work') {
       assert.equal(args.p_limit, 20);
       let rows = [];
-      if (args.p_operation === 'RECEIVE' && actor === counter && !received) {
+      if (args.p_operation === 'RECEIVE' && actor === counter && (!received || staleReceive)) {
         rows = [{ ...info, return_id: returned, status: 'APPROVED', reason_code: 'WRONG_ITEM', requested_quantity: 1 }];
       }
       if (args.p_operation === 'BUYER' && actor === buyer && received) {
@@ -108,6 +108,34 @@ async function run(browser, width) {
   await page.getByText('धनवापसी की अलग जाँच होगी').waitFor();
   assert.equal(await page.locator('form').count(), 0);
   assert.equal(writes.length, 1);
+
+  // Independent synthetic case: a confirmed receipt remains in the operator queue.
+  received = false;
+  staleReceive = true;
+  await open(counter, 'franchise', 'operations');
+  await form.getByRole('spinbutton').fill('1');
+  await condition.selectOption('WRONG_ITEM');
+  await check.check();
+  await send.click();
+  const acknowledged = page.getByText('प्राप्ति सर्वर पर दर्ज हुई। कार्यसूची का मिलान बाकी है। फिर देखें।',{exact:true});
+  await acknowledged.waitFor();
+  await page.getByText('प्राप्ति फिर दर्ज न करें। सामान अलग रखें। धनवापसी की अलग जाँच होगी।',{exact:true}).waitFor();
+  assert.equal(await form.count(), 0);
+  const oldCard = await page.locator('[data-aftercare-return]').elementHandle();
+  await refresh.click();
+  await oldCard.waitForElementState('hidden');
+  await acknowledged.waitFor();
+  assert.equal(await form.count(), 0);
+  assert.equal(writes.length, 2);
+  staleReceive = false;
+  await refresh.click();
+  await page.getByText('अभी आपके लिए कोई अधिकृत वापसी का काम नहीं।').waitFor();
+  staleReceive = true;
+  await refresh.click();
+  await acknowledged.waitFor();
+  assert.equal(await form.count(), 0);
+  assert.equal(writes.length, 2);
+  console.log('PASS acknowledged return receipt cannot be repeated when its queue row remains or reappears', width);
   assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
   assert.deepEqual(errors, []);
   await context.close();
