@@ -512,8 +512,16 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   let detail=null;
   try{detail=await rpc('read_my_city_commercial_cancel',{p_order:o.order_id});}catch{/* The verified order can still be shown without refund details. */}
   if(!valid(e)||await session(e)!==id)return;
-  if(detail&&detail.orderId===o.order_id&&detail.status===o.order_status){const info={NO_PROVIDER_INTENT:'भुगतान शुरू नहीं हुआ था। रद्द करने की पुष्टि हो गई।',FULL_REFUND_VERIFIED:'पूरी धनवापसी सर्वर पर सत्यापित है।',REVIEW_REQUIRED:'भुगतान/रद्द करने की अलग जाँच जारी है। अभी धनवापसी का दावा नहीं।'};card.append(node('p',Object.hasOwn(info,detail.paymentDisposition)?info[detail.paymentDisposition]:'जाँच जरूरी है।'));}
-  else card.append(node('p','धनवापसी की पुष्टि अभी उपलब्ध नहीं है। स्थिति फिर जाँचें।'));
+  const disposition=detail?.orderId===o.order_id&&detail.status===o.order_status?detail.paymentDisposition:null;
+  let message='धनवापसी की पुष्टि अभी उपलब्ध नहीं है। स्थिति फिर जाँचें।';
+  if(o.order_status==='CANCEL_REQUESTED'){
+   message='रद्द करने का अनुरोध दर्ज है। पुष्टि बाकी है। अभी धनवापसी की पुष्टि नहीं हुई है।';
+  }else if(disposition==='NO_PROVIDER_INTENT'){
+   message='भुगतान शुरू नहीं हुआ था। रद्द करने की पुष्टि हो गई।';
+  }else if(disposition==='FULL_REFUND_VERIFIED'){
+   message='पूरी धनवापसी सर्वर पर सत्यापित है।';
+  }
+  card.append(node('p',message));
  }
 
  // Detached review-only Q90. The feature is deliberately unavailable by default
