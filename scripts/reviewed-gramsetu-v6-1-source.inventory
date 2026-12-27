@@ -1711,7 +1711,7 @@
     },
     "gramsetu/marketplace/e2e/marketplace.spec.cjs": {
       "mode": "100644",
-      "sha256": "810b9629539674602d81aea37bec6ed08a4b9d010a81bffa186865566867f842"
+      "sha256": "af291f94e78cb14f7382767534d9c0d649fb7fd24d3324e490bd0864a6f380b0"
     },
     "gramsetu/marketplace/e2e/neon-discovery-smoke.mjs": {
       "mode": "100644",
@@ -2127,7 +2127,7 @@
     },
     "gramsetu/marketplace/gaon-collective-quotes.js": {
       "mode": "100644",
-      "sha256": "6ff68b8c7db38309346ba025c3a66f2ad24560db863d4a8be25be27f89f5a9bf"
+      "sha256": "2796d73087705582cc343d8d93230e0a20479283c1ee70e749296c72db39fcb1"
     },
     "gramsetu/marketplace/gaon-lifecycle-fixture.js": {
       "mode": "100644",

@@ -40,7 +40,8 @@ export function mountGaonCollectiveQuotes(host, role) {
   async function run(action, message = "") {
     if (busy) return;
     busy = true;
-    refresh.disabled = true;
+    refresh.setAttribute("aria-disabled", "true");
+    status.textContent = "लिखित भाव जाँच रहे हैं…";
     try {
       if (action) await action();
       await load();
@@ -56,7 +57,7 @@ export function mountGaonCollectiveQuotes(host, role) {
         : "भाव उपलब्ध नहीं है। खाते और केंद्र की अनुमति जाँचकर फिर देखें।";
     } finally {
       busy = false;
-      refresh.disabled = false;
+      refresh.removeAttribute("aria-disabled");
     }
   }
 
@@ -109,6 +110,7 @@ export function mountGaonCollectiveQuotes(host, role) {
     for (const row of suppliers) supplier.add(new Option(row.legal_name || row.id.slice(0,8),row.id));
     form.addEventListener("submit",event => {
       event.preventDefault();
+      if (busy) return;
       const data = new FormData(form);
       const demands = ["A","B"].map(key => ({
         id:data.get("draft" + key),
@@ -153,6 +155,7 @@ export function mountGaonCollectiveQuotes(host, role) {
         confirm.className = "gs-action primary";
         confirm.textContent = "अपने भाव और पिकअप की पुष्टि करें";
         confirm.addEventListener("click",() => {
+          if (busy) return;
           confirm.disabled = true;
           void run(() => rpc("accept_my_gaon_collective_quote",{
             p_quote_id:quote.quote_id,p_draft_id:quote.draft_id,p_total_minor:quote.total_minor,

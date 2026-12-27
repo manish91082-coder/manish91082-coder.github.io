@@ -32,7 +32,7 @@ test("Gaon Saathi collective written quote shows each farmer only their current 
   const pickupA = "2035-05-10T04:30:00.000Z";
   const pickupB = "2035-05-10T05:30:00.000Z";
   const validUntil = "2035-05-09T12:30:00.000Z";
-  const state = {quote:null,accepted:new Set(),writes:[],expired:false};
+  const state = {quote:null,accepted:new Set(),writes:[],expired:false,farmerReads:0};
   const contexts = [];
 
   async function open(actor) {
@@ -66,6 +66,13 @@ test("Gaon Saathi collective written quote shows each farmer only their current 
       const own = draft === draftA ? "a" : "b";
       const total = q?.["p_total_" + own];
       const pickup = q?.["p_pickup_" + own];
+      if (name === "list_my_gaon_collective_quotes" && actor === "farmer-a") {
+        state.farmerReads++;
+        if (state.holdFarmerRead) {
+          state.onFarmerRead();
+          await state.holdFarmerRead;
+        }
+      }
       if (name === "list_my_gaon_collective_quotes") return reply(q ? [{
         quote_id:q.id,draft_id:draft,item_code:"school-notebooks",quantity:own === "a" ? 2 : 3,
         total_minor:total,pickup_at:pickup,pickup_site:"परीक्षण गाँव साथी केंद्र",valid_until:q.p_valid_until,revision:q.revision,
@@ -115,8 +122,25 @@ test("Gaon Saathi collective written quote shows each farmer only their current 
     await expect(farmerA).toContainText("आपकी मंज़ूरी दर्ज है");
     await expect(farmerB).toContainText("आपकी मंज़ूरी बाकी है");
     await write(centre,"23");
-    await farmerA.getByRole("button",{name:"भाव फिर देखें"}).click();
+    const refresh = farmerA.getByRole("button",{name:"भाव फिर देखें"});
+    let releaseRead, signalRead;
+    const waiting = new Promise(resolve => {signalRead=resolve;});
+    state.holdFarmerRead = new Promise(resolve => {releaseRead=resolve;});
+    state.onFarmerRead = signalRead;
+    const beforeRefresh = state.farmerReads;
+    try {
+      await refresh.press("Enter");
+      await waiting;
+      await expect(refresh).toBeFocused({timeout:2500});
+      await expect(refresh).toHaveAttribute("aria-disabled","true");
+      await refresh.press("Enter");
+      expect(state.farmerReads).toBe(beforeRefresh+1);
+    } finally {
+      state.holdFarmerRead=null;
+      releaseRead();
+    }
     await expect(farmerA).toContainText("₹23");
+    await expect(refresh).toBeFocused();
     await expect(farmerA).toContainText("आपकी मंज़ूरी बाकी है");
     state.expired = true;
     await farmerA.getByRole("button",{name:"अपने भाव और पिकअप की पुष्टि करें"}).click();
