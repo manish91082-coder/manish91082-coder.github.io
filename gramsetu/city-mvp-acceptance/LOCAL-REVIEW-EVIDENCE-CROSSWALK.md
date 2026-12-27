@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through fdc6cc75
+## City local evidence through b631f27b
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -578,3 +578,4 @@ At exact checkpoint `883e939cc5fd5b1234467b6008f88c68b19d3282`, the disposable P
 The [proposed expiry read](../marketplace/db/proposed/0205_city_seller_compliance_expiry_read.sql) passed owner-scoped PostgreSQL readback at `47eb2e7e`. The seller's Today panel passed the Hindi date, account change and closed-route tests on the exact `b5b99b30` browser modules using a local synthetic V8 manifest and response. Hosted route admission and actual-device testing remain open. [Native read](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8101243087) · [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8101321515)
 
 At the same `b5b99b305b7f82e5e6897044b21e22b38939731a` application checkpoint, fresh disposable PostgreSQL 17.12 replayed 133 pinned migrations. A pending replacement did not restore an expired offer. A reviewed, effective replacement did not override an explicit sale stop. Direct seller, buyer and anonymous updates to the sale flag were denied. A privileged fixture change restored the affected listing and quote at its previous pickup capacity. The other offer and existing slot, stock, movement, hold, order and payment totals were preserved. All fixture rows rolled back. The test leaves the commercial City's staffed approval workflow, reconciliation of open orders and refunds, and hosted restoration open. The earlier pilot recovery proof remains separate. [Disposable restoration proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8101350866)
+| E01/E04/E13 | Pending artisan collection evidence | `b631f27b8a90e958c24126affe65d17f4a0b0f38` | Twenty Hindi detail routes pass at 390/1440 with reload, pending source notes and zero substitute media, purchase or writes. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115876182) |
