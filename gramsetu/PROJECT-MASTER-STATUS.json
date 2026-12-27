@@ -1,6 +1,6 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.334",
+  "status_version": "0.5.335",
   "active_commercial_delivery": {
     "branch": "gramsetu-city-operational-mvp-20261223",
     "draft_pr": 48,
@@ -29,50 +29,49 @@
     },
     "latest_verified_ui_source": {
       "verified_on": "2026-12-27",
-      "sha": "d55a341bdff36190a636ab6d2448176542378ad9",
+      "sha": "cba554974aa410608478f8c38b64d45bfa757f42",
       "browser_cases_passed": {
-        "hindi_district_keys": 55,
-        "packaged_catalogue_detail_routes": 11,
-        "assigned_stock_viewports": 2
+        "catalogue_search_and_district_viewports": 2,
+        "packaged_catalogue_detail_routes": 8,
+        "home_and_collection_viewports": 2
       },
       "private_source_restore": "PASS",
       "source_inventory_files": 2725,
       "closed_archive_entries": 156,
       "evidence": [
-        "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8125721210",
-        "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8125773189"
+        "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8126733570"
       ]
     },
     "remote_draft_checkpoint": {
       "observed_on": "2026-12-27",
-      "observed_at_utc": "2026-12-27T17:07:01Z",
-      "sha": "c1d2c827cd3795aab8c78fc1f57cd3bd76e3e65c",
+      "observed_at_utc": "2026-12-27T17:54:50Z",
+      "sha": "4a18cc0face7c5a1f530b6b9373e196c7c07871c",
       "is_draft": true,
-      "preview_deployment": "dpl_FfuGsAQSHRRRZi44vn9ntXLHYHSa",
+      "preview_deployment": "dpl_7Xmvn96KNZ7LEQonzPp4gK5SJRcP",
       "preview_anonymous_http_status": 302,
       "checks": {
         "browser": {
-          "run_id": 52141437586,
+          "run_id": 52147355619,
           "state": "IN_PROGRESS"
         },
         "database": {
-          "run_id": 52141437637,
+          "run_id": 52147355588,
           "state": "IN_PROGRESS"
         },
         "rich_shell": {
-          "run_id": 52141437591,
+          "run_id": 52147355653,
           "state": "IN_PROGRESS"
         },
         "source_only": {
-          "run_id": 52141437647,
+          "run_id": 52147355650,
           "state": "SUCCESS"
         },
         "actor_runtime": {
-          "run_id": 52141437658,
+          "run_id": 52147355733,
           "state": "IN_PROGRESS"
         }
       },
-      "evidence": "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8125643551"
+      "evidence": "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8126603764"
     },
     "historical_rate_limited_draft_checkpoint": {
       "observed_on": "2026-12-27",
@@ -89,9 +88,24 @@
       "observed_team_plan": "HOBBY",
       "commercial_host_eligible": false,
       "matching_remote_preview_found": true,
-      "last_observed_ready_preview_sha": "c1d2c827cd3795aab8c78fc1f57cd3bd76e3e65c",
+      "last_observed_ready_preview_sha": "4a18cc0face7c5a1f530b6b9373e196c7c07871c",
       "terms": "https://vercel.com/legal/terms",
       "evidence": "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8116728627"
+    },
+    "next_protected_runtime_gate": {
+      "id": "A-HOST-06",
+      "state": "PENDING_OWNER_SCOPE_AND_INDEPENDENT_REVIEW",
+      "required_viewer_protection": "ALL_DEPLOYMENTS_VERCEL_AUTHENTICATION",
+      "observed_shared_project_protection": "all_except_custom_domains",
+      "source_only_review_archive_sha256": "7bc6fbb84f6732411a626825dc4a4d4154f762977dc2a2920d72aa145a35289a",
+      "local_checks_passed": 6,
+      "private_source_restore": "PASS",
+      "hosted_probe_mounted": false,
+      "workload_verified": false,
+      "evidence": [
+        "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8126454651",
+        "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8126636496"
+      ]
     },
     "release_gates": {
       "exact_hosted_acceptance": "PENDING",

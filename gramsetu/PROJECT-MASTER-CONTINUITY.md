@@ -3339,3 +3339,11 @@ Draft PR #48 was observed at `c1d2c827` on 2026-12-27T17:07:01Z. Its exact Verce
 The local source checkpoint `d55a341b` applies verified Hindi labels to all 55 district keys in catalogue search and filters, clarifies eleven research-pending kit descriptions, and announces server verification and submission for an assigned stock action. Desktop and mobile Chromium covered exact district scope, packaged detail pages, and held stock verification, duplicate suppression and readback. Its source bundle restored to the expected tree. [Catalogue QA](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8125721210) · [Assigned-stock QA](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8125773189)
 
 Protected engineering Preview, authenticated hosted acceptance, merchant TEST payment, commercial media rights and physical field acceptance have separate evidence. Release gates are listed in Master Status.
+
+### City public search and protected runtime review
+
+Draft PR #48 was observed at `4a18cc0f` on 2026-12-27T17:54:50Z. The exact Vercel Preview returned a redirect to Vercel for an anonymous Marketplace request. The protected engineering Preview, observed CI states and hosted acceptance gates are recorded separately. [Remote evidence](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8126603764)
+
+Local `cba55497` retains an unsubmitted catalogue search during late hydration and removes the remaining eight unsupported assertions from the old Panchgavya description template. Chromium verified exact search, home, collections and packaged detail routes at 390 and 1440. The private source bundle restored to the expected tree. [Catalogue QA](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8126733570)
+
+A-HOST-06 requires independent approval of an exact isolated target with All Deployments Vercel Authentication and a trusted Tech/Ops observer. The source-only workload proof passed six local tests and an offline restore. Its immutable manifest is available for private review. [A-HOST-06 review](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8126636496)
