@@ -23,6 +23,25 @@ data.get(C).push(row(REVOKED,ops.cust,'QA revoked after listing',1));await p.get
 data.get(C).push(row(LOST,ops.cust,'QA uncertain before response',2));await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();mode='lost-before';await click('QA uncertain before response');await article('QA uncertain before response').getByText('पिछले प्रयास की पुष्टि बाकी। नई स्थिति जाँचें, दोबारा स्वतः नहीं भेजा जाएगा।').waitFor();assert.equal(actionCount(),6);await p.goto(base+'#/workspaces');await p.getByRole('heading',{name:'GramSetu के कार्य क्षेत्र'}).waitFor();await p.goto(base+'#'+url.cust);await article('QA uncertain before response').getByText('पिछले प्रयास की पुष्टि बाकी। नई स्थिति जाँचें, दोबारा स्वतः नहीं भेजा जाएगा।').waitFor();assert.equal(actionCount(),6);assert.equal(await article('QA uncertain before response').locator('form').count(),0);
 // Lost response after server applies: only list readback confirms result, no automatic retry.
 const lostAfter=id(18);data.get(C).push(row(lostAfter,ops.cust,'QA applied response lost',1));await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();mode='lost-after';await click('QA applied response lost');await article('QA applied response lost').getByText('सर्वर ने यह काम दर्ज होने की पुष्टि की।').waitFor();assert.equal(actionCount(),7);
+// The same session retains an observed applied outcome across stale reads and navigation.
+const appliedPacket=data.get(C).find(x=>x.action_handle===lostAfter);
+const oldApplied=await article('QA applied response lost').elementHandle();
+appliedPacket.status='PENDING';
+await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();
+await oldApplied.waitForElementState('hidden');
+await article('QA applied response lost').waitFor();
+assert.equal(await article('QA applied response lost').locator('form').count(),0,'a stale packet must not reopen work already confirmed by the server');
+await article('QA applied response lost').getByText('सर्वर ने पहले यह काम दर्ज होने की पुष्टि की थी। इसे फिर दर्ज न करें।',{exact:true}).waitFor();
+data.set(C,data.get(C).filter(x=>x.action_handle!==lostAfter));
+await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();
+await article('QA applied response lost').waitFor({state:'detached'});
+await p.goto(base+'#/workspaces');await p.getByRole('heading',{name:'GramSetu के कार्य क्षेत्र'}).waitFor();
+data.get(C).push(appliedPacket);
+await p.goto(base+'#'+url.cust);
+await article('QA applied response lost').getByText('सर्वर ने पहले यह काम दर्ज होने की पुष्टि की थी। इसे फिर दर्ज न करें।',{exact:true}).waitFor();
+assert.equal(await article('QA applied response lost').locator('form').count(),0);
+assert.equal(actionCount(),7);
+appliedPacket.status='ALREADY_APPLIED';
 // The fresh pre-action list drops a handle which expired after it was displayed.
 const stale=id(19);data.get(C).push(row(stale,ops.cust,'QA stale after projection',1));await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();await article('QA stale after projection').waitFor();data.get(C).find(x=>x.action_handle===stale).expires_at=new Date(Date.now()-60000).toISOString();await click('QA stale after projection');await article('QA stale after projection').waitFor({state:'detached'});assert.equal(actionCount(),7);data.set(C,data.get(C).filter(x=>x.action_handle!==stale));
 // A stale row fails closed. No submit even if fixture returns expired row.

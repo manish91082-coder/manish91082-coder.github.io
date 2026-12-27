@@ -10,8 +10,8 @@ const titles={RECEIVE:'मूल स्थल पर माल अलग रख�
 const el=(tag,label)=>{const n=document.createElement(tag);n.textContent=label;return n;};
 const actor=s=>s?.user?.id;
 const expiryLabel=new Intl.DateTimeFormat('hi-IN',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Kolkata'});
-export function mountAssignedCityStock(panel,{kind,config,expectedActor,listApprovedStockPackets,actApprovedStockPacket,clock=Date.now,pendingHandles=new Set()}={}){
- const completed=pendingHandles;let generation=0,busy=false,loading=false,closed=false;panel.replaceChildren();
+export function mountAssignedCityStock(panel,{kind,config,expectedActor,listApprovedStockPackets,actApprovedStockPacket,clock=Date.now,packetOutcomes=new Map()}={}){
+ let generation=0,busy=false,loading=false,closed=false;panel.replaceChildren();
  const status=el('p','');status.role='status';status.tabIndex=-1;const cards=document.createElement('div'),refresh=el('button','स्थिति फिर जाँचें');refresh.type='button';panel.append(el('h3',titles[kind]||'जाँचा आवंटन'),status,refresh,cards);
  const active=g=>!closed&&generation===g&&panel.isConnected;
  const valid=p=>exact(p,['action_handle','operation','label_hi','planned_quantity','accepted_quantity','site_label_hi','expires_at','status'])&&p.operation===codes[kind]&&uuid(p.action_handle)&&qty(p.planned_quantity)&&(p.accepted_quantity===null||qty(p.accepted_quantity)&&p.accepted_quantity<=p.planned_quantity)&&text(p.label_hi)&&text(p.site_label_hi)&&typeof p.expires_at==='string'&&Number.isFinite(Date.parse(p.expires_at))&&Date.parse(p.expires_at)>clock()&&['PENDING','ALREADY_APPLIED'].includes(p.status);
@@ -52,12 +52,15 @@ export function mountAssignedCityStock(panel,{kind,config,expectedActor,listAppr
    card.append(el('h4',p.label_hi),el('p',p.site_label_hi),el('p',p.accepted_quantity!==null?`गिनी/निर्धारित मात्रा ${p.planned_quantity} · स्वीकार ${p.accepted_quantity} · अलग ${p.planned_quantity-p.accepted_quantity}`:`निर्धारित मात्रा ${p.planned_quantity}`));
    cards.append(card);
    if(p.status==='ALREADY_APPLIED'){
-    completed.delete(p.action_handle);
+    packetOutcomes.set(p.action_handle,'ALREADY_APPLIED');
     card.append(el('p','सर्वर ने यह काम दर्ज होने की पुष्टि की।'));
     continue;
    }
-   if(completed.has(p.action_handle)){
-    card.append(el('p','पिछले प्रयास की पुष्टि बाकी। नई स्थिति जाँचें, दोबारा स्वतः नहीं भेजा जाएगा।'));
+   const outcome=packetOutcomes.get(p.action_handle);
+   if(outcome){
+    card.append(el('p',outcome==='ALREADY_APPLIED'?
+     'सर्वर ने पहले यह काम दर्ज होने की पुष्टि की थी। इसे फिर दर्ज न करें।':
+     'पिछले प्रयास की पुष्टि बाकी। नई स्थिति जाँचें, दोबारा स्वतः नहीं भेजा जाएगा।'));
     continue;
    }
    const expires=el('time',expiryLabel.format(new Date(p.expires_at)));
@@ -83,11 +86,11 @@ export function mountAssignedCityStock(panel,{kind,config,expectedActor,listAppr
      changedSelection=pending&&(!valid(p)||p.label_hi!==current.label_hi||p.site_label_hi!==current.site_label_hi||
       p.planned_quantity!==current.planned_quantity||p.accepted_quantity!==current.accepted_quantity||
       Date.parse(p.expires_at)!==Date.parse(current.expires_at));
-     if(!pending||changedSelection||completed.has(p.action_handle)){
+     if(!pending||changedSelection||packetOutcomes.has(p.action_handle)){
       inspected=rows;
       return;
      }
-     completed.add(p.action_handle);
+     packetOutcomes.set(p.action_handle,'AWAITING_READBACK');
      status.textContent='स्वतंत्र आवंटन का काम सर्वर पर दर्ज हो रहा है…';
      const result=await actApprovedStockPacket({p_handle:p.action_handle,p_confirmed:true});
      if(!exact(result,['status'])||!['APPLIED','ALREADY_APPLIED'].includes(result.status))throw Error('READBACK_REQUIRED');
