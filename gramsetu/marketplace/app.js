@@ -489,7 +489,7 @@ function product(id){
  </div>`;
 }
 function catalogueLoading(){
- return '<div class="page-shell"><h1 role="status">कैटलॉग खुल रहा है…</h1></div>';
+ return '<p role="status">कैटलॉग खुल रहा है…</p>';
 }
 function searchPage(r){
  const q=(r.params.get("q")||"").trim(),division=r.params.get("division")||"",districtName=r.params.get("district")||"";
@@ -504,9 +504,12 @@ function searchPage(r){
  if(districtName&&districtKnown)list=list.filter(p=>p.district===districtName);
  const context=[q?`आपने खोजा: “${esc(q)}”`:"सभी उत्पाद-संदर्भ",division&&divisionKnown?esc(DIV[division].short):"",districtName&&districtKnown?esc(catalogueDistrictLabel(districtName)):""].filter(Boolean).join(" · ");
  const invalidStatus=invalidDivision||invalidDistrict?`<p role="status" data-invalid-search-scope class="locality-coverage-note">${invalidDivision?"यह उत्पाद विभाग उपलब्ध नहीं है। ":""}${invalidDistrict?(S.districts.length?"यह जिला निर्देशिका में नहीं मिला। ":"जिला सूची अभी उपलब्ध नहीं है। "):""}सही विकल्प चुनकर फिर खोजें; इस चयन के परिणाम नहीं दिखाए जाएँगे।</p>`:"";
+ const queryField=`<form id="search-page-form" class="product-toolbar" role="search" aria-label="कैटलॉग में उत्पाद खोजें">
+  <input class="field" type="search" name="q" aria-label="उत्पाद या जगह खोजें" style="flex:1;min-width:220px" value="${esc(q)}" placeholder="उत्पाद, जिला या स्थानीय नाम">`;
+ if(!S.records.length)return `<div class="page-shell"><h1>उत्पाद खोजें</h1>${catalogueLoading()}
+  ${queryField}<button class="primary-button" ${division||districtName?"disabled":""}>खोजें</button></form></div>`;
  return `<div class="page-shell">${header("खोज","आपकी खोज के नतीजे",context+" · service-only references इस product search में शामिल नहीं हैं.")}
- ${invalidStatus}<form id="search-page-form" class="product-toolbar" role="search" aria-label="कैटलॉग में उत्पाद खोजें">
-  <input class="field" type="search" name="q" aria-label="उत्पाद या जगह खोजें" style="flex:1;min-width:220px" value="${esc(q)}" placeholder="उत्पाद, जिला या स्थानीय नाम">
+ ${invalidStatus}${queryField}
   <div class="filter-tools">
    <select class="field" name="division" aria-label="उत्पाद विभाग फ़िल्टर">${invalidDivision?'<option value="" disabled selected>सही विभाग चुनें</option>':""}<option value="">सभी विभाग</option>${Object.entries(DIV).map(([id,meta])=>`<option value="${id}" ${division===id?"selected":""}>${esc(meta.short)}</option>`).join("")}</select>
    <select class="field" name="district" aria-label="जिला फ़िल्टर">${invalidDistrict?'<option value="" disabled selected>सही जिला चुनें</option>':""}<option value="">सभी जिले</option>${S.districts.map(d=>`<option value="${esc(d)}" ${districtName===d?"selected":""}>${esc(catalogueDistrictLabel(d))}</option>`).join("")}</select>
@@ -600,6 +603,7 @@ function districts(){
  return `<div class="page-shell">${header("MP DISTRICT DIRECTORY","अपना जिला चुनें","मध्य प्रदेश की 55 जिलों की निर्देशिका। नीचे की संख्या केवल catalogue में जिले के नाम से exact-match वाले रिकॉर्ड हैं, verified sellers नहीं.")}
  <input id="district-search" class="field" type="search" aria-label="जिला का नाम खोजें" placeholder="जैसे उज्जैन, रतलाम, सागर…" style="max-width:420px">
  <button type="button" class="secondary-button" data-action="clear-district-search">खोज साफ़ करें</button>
+ ${S.records.length?"":catalogueLoading()}
  <p id="district-search-status" role="status"></p>
  <p class="locality-coverage-note">यह exact-name directory view है। राज्य/क्लस्टर, क्षेत्रीय, बहु-स्थान और पुष्टि लंबित references को किसी एक जिले में नहीं बाँटा गया है। 0 का अर्थ यह नहीं कि उस जिले में उत्पादक या उत्पाद मौजूद नहीं हैं।</p>
  <div class="district-grid" id="all-districts">${S.districts.map(d=>`<a class="district-chip" data-directory-district="${esc(d)}" href="#/district?name=${encodeURIComponent(d)}">${esc(catalogueDistrictLabel(d))}<small>${fmt(products.filter(p=>p.district===d).length)} रिकॉर्ड: जिला नाम का exact match · देखें →</small></a>`).join("")}</div>
@@ -830,7 +834,7 @@ function render(){
  else if(p==="/notification-privacy" && pickupNoticeEnabled())c=renderPickupNotice();
  else if((p==="/my-data-requests" || p==="/centre-data-request-help") && customerDataRequestEnabled())c=renderCustomerDataRequests(p==="/centre-data-request-help");
  else if(S.catalogueError && !S.records.length && p!=="/help")c=catalogueRecoveryPage();
- else if(!S.records.length && (p==="/search" || p==="/district" || p==="/districts" || p.startsWith("/browse/") || p.startsWith("/product/")))c=catalogueLoading();
+ else if(!S.records.length && (p==="/district" || p.startsWith("/browse/") || p.startsWith("/product/")))c=`<div class="page-shell">${catalogueLoading()}</div>`;
  else if(p==="/")c=home();
  else if(p==="/local-discovery" && localDiscoveryEnabled())c=localDiscovery(r);
  else if(p.startsWith("/browse/"))c=browse(r);
@@ -1111,11 +1115,14 @@ function init(){
   const oldMain=root.querySelector("#app-main"),focused=document.activeElement;
   const topSearch=$("global-search");
   const topDraft=topSearch?.value;
-  const selection=focused===topSearch && topSearch
-   ? [topSearch.selectionStart,topSearch.selectionEnd,topSearch.selectionDirection] : null;
+  const restoreSearchFocus=(previous,next)=>{
+   if(focused!==previous)return;
+   next.focus({preventScroll:true});
+   next.setSelectionRange(previous.selectionStart,previous.selectionEnd,previous.selectionDirection);
+  };
   const catalogueQuerySelector="#search-page-form input[name=q]";
   const oldQueryField=path==="/search"?root.querySelector(catalogueQuerySelector):null;
-  const catalogueDraft=oldQueryField?.defaultValue===(params.get("q")||"")?oldQueryField.value:null;
+  const catalogueDraft=oldQueryField?.defaultValue===(params.get("q")||"").trim()?oldQueryField.value:null;
   const oldDistrictSearch=path==="/districts"?$("district-search"):null;
   const districtQuery=oldDistrictSearch?.value;
   const restoreMain=Boolean(oldMain&&focused===oldMain);
@@ -1124,21 +1131,18 @@ function init(){
   const nextSearch=$("global-search");
   if(nextSearch && topDraft!==undefined){
    nextSearch.value=topDraft;
-   if(selection){
-    nextSearch.focus({preventScroll:true});
-    nextSearch.setSelectionRange(...selection);
-   }
+   restoreSearchFocus(topSearch,nextSearch);
   }
   const catalogueQuery=catalogueDraft!==null?root.querySelector(catalogueQuerySelector):null;
   if(catalogueQuery){
    catalogueQuery.value=catalogueDraft;
-   if(focused===oldQueryField)catalogueQuery.focus({preventScroll:true});
+   restoreSearchFocus(oldQueryField,catalogueQuery);
   }
   const districtSearch=oldDistrictSearch?$("district-search"):null;
   if(districtSearch){
    districtSearch.value=districtQuery;
    filterDistrictDirectory(districtQuery);
-   if(focused===oldDistrictSearch)districtSearch.focus({preventScroll:true});
+   restoreSearchFocus(oldDistrictSearch,districtSearch);
   }
   if(restoreMain)root.querySelector("#app-main")?.focus({preventScroll:true});
   else if(restoreHeading)focusRichRoute();

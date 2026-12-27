@@ -72,7 +72,7 @@ for (const [path, result] of [
   ["product/MP-0001", "[data-gs-action=cart-add-reference]"],
   ["browse/local-food", ".product-card"],
   ["district?name=Ujjain", ".product-card"],
-  ["districts", "#district-search"],
+  ["districts", "[data-directory-district=Ujjain]"],
   ["search?q=invalid", "[data-testid=catalogue-recovery-panel]"],
   ["search?q=offline", "[data-testid=catalogue-recovery-panel]"]
 ]) test("catalogue arrival on " + path, async ({page,baseURL}) => {

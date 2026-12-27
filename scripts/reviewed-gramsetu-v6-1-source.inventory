@@ -163,7 +163,7 @@
     },
     "gramsetu/marketplace/app.js": {
       "mode": "100644",
-      "sha256": "d868ca55f6c27e5ce0924d1716467f8b832569382d040554c6db4240c4db7d71"
+      "sha256": "7fcf09fecd38e1584cef88bbd8662a6ec56139bf5aa4bf9189e2f587332c3d44"
     },
     "gramsetu/marketplace/assisted-checkout-fixture.js": {
       "mode": "100644",
@@ -1375,7 +1375,7 @@
     },
     "gramsetu/marketplace/e2e/city-catalogue-recovery.spec.cjs": {
       "mode": "100644",
-      "sha256": "be45685b6191564ba7eee9003935eb6f17f89828535be3ee765b7c24607c2532"
+      "sha256": "ec2bc4f7c7a48f5954bc6fe3893f51b328ab05f48853f018a54339f8d28b661a"
     },
     "gramsetu/marketplace/e2e/city-center-cash-native-stale-queue.cjs": {
       "mode": "100644",
