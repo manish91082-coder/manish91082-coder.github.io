@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 444d95e3
+## City local evidence through 03957c36
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -163,7 +163,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E04/E11/E13 | Inventory quantity consistency on role overview | `1631c4487f795d1e5b4240b14a8130e090ddabf6` | Chromium at 390 and 1440 verifies that contradictory or missing recorded quantities are unavailable, valid zero remains zero, independent valid lots remain visible, and custody does not imply sale authority. Ten projection cases pass. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114103230) |
 | E05/E06/E13 | Single-item checkout centre change | `1465c3d604c1f3e807596d697f9514cc1f2a99bf` | Chromium at 390 and 1440 verifies that a changed centre label or location ID at unchanged price and time clears consent and requires fresh slot selection. The bag and quantity are preserved, keyboard focus reaches the notice, and no submit occurs in either change case. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114172599) |
 | E05/E06/E13 | Multi-seller bag pickup identity change | `ad271bad8c6afbef35ae39870f836d5b925eb5c4` | Twenty-four synthetic Chromium bag checks pass at desktop and mobile widths. An ID-only pickup change clears only the affected slot, preserves quantity and the second seller's choice, and requires fresh consent before one synthetic batch. Two opt-in native bridge variants were skipped in this run. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114224261) |
-| E05/E07/E13 | Buyer order duplicate identity | `444d95e33c0ad405c7c3818d2e5e954325feb9da` | Chromium at 390 and 1440 rejects conflicting rows for one order, even with different UUID casing, preserves refresh focus and recovers one card on a unique response with no new write. Existing buyer and seven pack and pricing checks pass. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114267431) |
+| E05/E07/E13 | Buyer order duplicate identity | `03957c36133cf7277adee32a05f9c7b7f81ce12f` | Chromium at 390 and 1440 rejects conflicting rows for one order, using the same canonical UUID, preserves refresh focus and recovers one card on a unique response with no new write. Existing buyer and seven pack and pricing checks pass. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114267431) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
