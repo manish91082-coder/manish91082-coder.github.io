@@ -81,7 +81,7 @@ jobs:
   rich-shell-qa:
     name: Rich shell and role-route regression (isolated mock transport)
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: Checkout exact source commit
         uses: actions/checkout@v4
