@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through d2a0f12e
+## City local evidence through 4b8954dd
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -149,6 +149,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E08/E11/E13 | City delivery dashboard account change | `11559f5a834dc317a47735de54b00e0a1c4375e8` | Synthetic Chromium refreshes only the final account after a held read or seller acceptance, suppresses old success and passes three-role recovery checks at 390/1440 px. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113127939) |
 | E06/E08/E13 | City HOME quote follows the buyer selection | `d1225567ff34e5303c09bd02e693213e3451e4ab` | Chromium at 390/1440 px discards old responses after quantity or address changes and accepts one explicit synthetic order with the fresh selection. A-HOST-03 structural package passed and independent runtime admission remains open. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113229687) |
 | E05/E06/E13 | Decision 90 invalid replacement window | `d2a0f12e41839e4ef56dacc9bbc8b3ec986f77dc` | Synthetic Chromium rejects impossible or reversed times and recovers after a valid read without another write. Prior booking preservation and uncertain-response regression passed. Exact hosted READ/APPLY routes remain unmounted. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113284031) |
+| E08/E13 | Centre cash queue, account change and buyer receipt | `4b8954dd425007addc06473b50e8da94b4b60aba` | Chromium verifies one synthetic write through stale count and exact readback, loads the last account only after a switch, and denies a mismatched receipt amount. The historical protected entry lacks the seven E08 client paths. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113333803) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
