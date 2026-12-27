@@ -372,7 +372,10 @@ function localDiscovery(r){
 function normalizeCatalogueQuery(v){return String(v??'').normalize('NFKC').toLocaleLowerCase('hi-IN').trim().replace(/\s+/g,' ');}
 function matchesCatalogueQuery(p,q){
  const needle=normalizeCatalogueQuery(q);if(!needle)return true;
- if(normalizeCatalogueQuery(p.id)===needle)return true;
+ const code=needle.replace(/[\u0966-\u096f]/g,d=>String(d.charCodeAt(0)-0x0966)).replace(/\s*[-\u2010-\u2015\u2212]\s*/g,'-');
+ if(/^(?:(?:mp|local|opp|craft)-[0-9]{4}|frd-[0-9]{3}|kbr-[0-9]{2}-[0-9]{3})$/.test(code)){
+  return normalizeCatalogueQuery(p.id)===code;
+ }
  const legacyCategory=p.catalogue_category_review_pending===true?[]:[p.category,discoveryCategoryGroup(p)];
  const hay=normalizeCatalogueQuery([p.name,p.name_hi,p.district,p.description,p.description_hi,p.id,p.record_type,...legacyCategory].join(' '));
  return needle.split(' ').every(word=>hay.includes(word));
