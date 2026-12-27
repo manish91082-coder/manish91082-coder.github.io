@@ -72,7 +72,7 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   const prior=qa.rows[0];
   qa.rows=[
    {...prior,order_id:O,order_number:'QA-accepted',order_status:'SELLER_ACCEPTED',payment_status:'NOT_STARTED'},
-   {...prior,order_id:L,order_number:'QA-declined',amount_minor:2500,order_status:'SELLER_REJECTED',payment_status:'NOT_STARTED'}
+   {...prior,order_id:L,order_number:'QA-declined',amount_minor:2500,order_status:'SELLER_REJECTED',payment_status:'NOT_STARTED',pickup_site_active:true}
   ];
   qa.calls=[];
   qa.panel.dispose();
@@ -84,13 +84,20 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  const declined=page.locator('[data-commercial-order="'+L+'"]');
  const accepted=page.locator('[data-commercial-order="'+O+'"]');
  await declined.getByText(/मूल राशि.*25/).waitFor({timeout:3000});
+ const declineGuidance=declined.locator('[data-commercial-pickup-next]');
  await declined.getByText('इस ऑर्डर के लिए कोई भुगतान देय नहीं है।').waitFor();
+ await declined.getByText(/^बुकिंग में दर्ज केंद्र:/).waitFor();
+ await declineGuidance.getByText('विक्रेता ने यह ऑर्डर स्वीकार नहीं किया। इस ऑर्डर के लिए केंद्र न जाएँ।',{exact:true}).waitFor();
+ assert.equal(await declined.locator('time,[data-commercial-proof],[data-commercial-cancel]').count(),0);
+ assert.equal(await accepted.locator('[data-commercial-pickup-next]').count(),0);
  const start='सुरक्षित भुगतान खोलें';
  assert.equal(await declined.getByRole('button',{name:start}).count(),0);
  await accepted.getByRole('button',{name:start}).waitFor();
  const refreshOrders=page.getByRole('button',{name:'स्थिति फिर जाँचें'});
+ const oldGuidance=await declineGuidance.elementHandle();
  await refreshOrders.press('Enter');
- await declined.getByText('इस ऑर्डर के लिए कोई भुगतान देय नहीं है।').waitFor();
+ await oldGuidance.waitForElementState('hidden');
+ await declineGuidance.getByText(/केंद्र न जाएँ/).waitFor();
  assert.deepEqual(await page.evaluate(()=>qa.calls.map(call=>call.name)),['list_my_city_commercial_orders','list_my_city_commercial_orders']);
  console.log('PASS declined unpaid order remains visibly non-payable next to an eligible accepted order',viewport.width);
  // The fresh buyer mount obtains a batch from its existing order list.
