@@ -6005,6 +6005,20 @@ test("City craft shortlist uses readable Hindi titles and keeps photo rights pen
   }
 });
 
+test("City shortlist labels general export guidance as a category reference", async ({ page }) => {
+  await openApp(page);
+  const provenance = page.locator(".provenance-panel");
+  for (const sku of ["MP-0087", "MP-0088", "MP-0091", "MP-0100", "MP-0154"]) {
+    await page.evaluate(id => { location.hash = "#/product/" + id; }, sku);
+    await expect(provenance).toContainText(sku);
+    await expect(provenance.getByRole("link", { name: "श्रेणी का संदर्भ खोलें ↗", exact: true }))
+      .toHaveAttribute("href", "https://invest.mp.gov.in/export-promotion/");
+    await expect(provenance.getByRole("link", { name: "मूल स्रोत खोलें ↗", exact: true })).toHaveCount(0);
+    await expect(page.locator(".description-evidence-panel")).toContainText("स्वतंत्र पुष्टि नहीं");
+    await expect(page.getByText("यह खरीदने योग्य listing नहीं है।", { exact: false })).toBeVisible();
+  }
+});
+
 test("dated research evidence does not turn a product reference into a sellable listing", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/product/MP-0062"; });

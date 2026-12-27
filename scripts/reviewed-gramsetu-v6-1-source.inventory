@@ -195,7 +195,7 @@
     },
     "gramsetu/marketplace/catalogue-v0.5.json": {
       "mode": "100644",
-      "sha256": "1cb5903cbe4d7ff0dace4fbe7bbf8a1c49356dfcaeb56a4b6cde90b508b2a632"
+      "sha256": "4378d3acb1330494dc1a81e0668b8115f0a5555fabbef70ab86c13fb81420489"
     },
     "gramsetu/marketplace/city-commercial-aftercare.js": {
       "mode": "100644",
@@ -1711,7 +1711,7 @@
     },
     "gramsetu/marketplace/e2e/marketplace.spec.cjs": {
       "mode": "100644",
-      "sha256": "af291f94e78cb14f7382767534d9c0d649fb7fd24d3324e490bd0864a6f380b0"
+      "sha256": "8212790f440183aabc8e5f454cd84da4cad124a70621195479038129ee086fc2"
     },
     "gramsetu/marketplace/e2e/neon-discovery-smoke.mjs": {
       "mode": "100644",
