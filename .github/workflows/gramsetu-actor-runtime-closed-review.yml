@@ -143,9 +143,10 @@ jobs:
           python3 "$GS_SOURCE_ROOT/scripts/package_gramsetu_rich_city_closed.py" --repo "$GS_SOURCE_ROOT" --sha "$PIN" --out "$scratch/review.zip"
           python3 -m zipfile -e "$scratch/review.zip" "$scratch/extract"
           (cd review-rich-artifact-binder && sha256sum -c SHA256SUMS && GS_CLOSED_ROOT="$scratch/extract/gramsetu/marketplace" node --test test.mjs)
-      - name: Exact approved text and offer handlers with canonical browser loaders (no host admission)
+      - name: Historical UI review — Exact approved text and offer handlers (no host admission)
         run: |
-          export GS_REPO_ROOT="$(git rev-parse --show-toplevel)"
+          cd "$GS_HIST_ACTOR"
+          export GS_REPO_ROOT="$GS_HIST_ROOT"
           (cd review-rich-approved-text && sha256sum -c SHA256SUMS && ./run-review.sh)
       - name: Historical UI review — Exact 7d4 text binder and combined protected TEST dispatcher (historical source)
         run: |
