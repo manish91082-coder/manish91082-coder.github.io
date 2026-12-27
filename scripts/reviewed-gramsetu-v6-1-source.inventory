@@ -1951,7 +1951,7 @@
     },
     "gramsetu/marketplace/e2e/rich-city-seller-payout-schedule-restore.cjs": {
       "mode": "100644",
-      "sha256": "e35bf86d7762b1c1ab5d6861c8c3bf3100ff988feff9c7391f0a66092191617a"
+      "sha256": "be8d3b4b9db0ecd509d1b596e4ad71ab8d7245665456cbe36857b8fb337c08f8"
     },
     "gramsetu/marketplace/e2e/rich-city-shell-bound-restore.cjs": {
       "mode": "100644",
@@ -4483,7 +4483,7 @@
     },
     "gramsetu/marketplace/rich-beneficiary-statement.mjs": {
       "mode": "100644",
-      "sha256": "bf81877eb6fe8d4a99cab8136a0d1b497849c72264a2e4e05529df114dca3d6b"
+      "sha256": "c385461afc26cef156263b0fed10adb8020ed3e440ee207e403dac65f70f6cdf"
     },
     "gramsetu/marketplace/rich-catalogue-action-review.mjs": {
       "mode": "100644",

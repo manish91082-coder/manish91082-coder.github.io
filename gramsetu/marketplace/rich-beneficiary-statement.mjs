@@ -43,7 +43,7 @@ function validatePayoutSchedule(value){
 
 export function mountRichBeneficiaryStatement(target,{role,readPage,isCurrent,readPayoutSchedule}){
  if(!Object.hasOwn(kinds,role)||typeof readPage!=='function'||typeof isCurrent!=='function')throw Error('STATEMENT_BINDING_REQUIRED');
- let disposed=false,epoch=0,offset=0,next=null;
+ let disposed=false,busy=false,epoch=0,offset=0,next=null;
  const intro=n('p',role==='PRODUCER'?'उत्पादक का सीधा खुदरा आवंटन अलग स्वीकृति के बिना नहीं है। इसे शून्य कमाई न समझें।':role==='COUNTER'?'केवल अधिकृत स्थानीय केंद्र का खुदरा आवंटन; यह डिलीवरी की कमाई नहीं है।':'अपने अधिकृत नियंत्रित परीक्षण का निजी वित्त विवरण।');
  const statusLine=n('p');statusLine.setAttribute('role','status');statusLine.setAttribute('aria-live','polite');const cards=n('section'),prev=n('button','पिछला पेज'),more=n('button','और रिकॉर्ड देखें'),refresh=n('button','स्थिति फिर जाँचें');for(const b of [prev,more,refresh]){b.type='button';b.className='gs-action';}target.replaceChildren(intro,statusLine,cards,prev,more,refresh);
  const renderRows=(title,rows,wholesale)=>{const card=n('section');card.className='gs-card';card.append(n('h2',title));if(!rows.length)card.append(n('p','इस सीमित जाँचे विवरण में कोई रिकॉर्ड नहीं।'));for(const row of rows){const article=n('article');article.append(n('h3',row.label),n('p',status[row.state]),n('p',money(row.amountMinor)));if(role==='FINANCE'&&!wholesale){const dl=n('dl'),labels=['संग्रह','रिफंड','प्रदाता शुल्क','प्रदाता शुल्क कर','विक्रेता देय','केंद्र देय','कमीशन देय','व्यापारी सेवा देय','कर देय'];finance.forEach((key,i)=>dl.append(n('dt',labels[i]),n('dd',money(row[key]))));article.append(dl);}
@@ -74,12 +74,26 @@ export function mountRichBeneficiaryStatement(target,{role,readPage,isCurrent,re
    }
   };
  }
- async function load(newOffset){const v=++epoch;cards.replaceChildren();statusLine.textContent='अधिकृत विवरण जाँच रहे हैं।';prev.disabled=more.disabled=refresh.disabled=true;const live=()=>!disposed&&target.isConnected&&epoch===v&&isCurrent();
- try{const page=validateStatementPage(await readPage({offset:newOffset}),role,newOffset);if(!live())return;offset=newOffset;next=page.nextOffset;
+ const navigation=[prev,more,refresh];
+ async function load(newOffset){
+ if(disposed||busy)return;
+ busy=true;offset=newOffset;const v=++epoch;
+ cards.replaceChildren();statusLine.textContent='अधिकृत विवरण जाँच रहे हैं।';
+ for(const control of navigation)control.setAttribute('aria-disabled','true');
+ const live=()=>!disposed&&target.isConnected&&epoch===v&&isCurrent();
+ try{const page=validateStatementPage(await readPage({offset:newOffset}),role,newOffset);if(!live())return;next=page.nextOffset;
  cards.append(renderRows(role==='PRODUCER'?'सीधे उत्पादक आवंटन की स्थिति':'खुदरा पिकअप आवंटन / देय विवरण',page.rows,false));
  if(newOffset===0&&['SELLER','FRANCHISE'].includes(role)){cards.append(n('p','नीचे का थोक प्रमाण खुदरा देय से अलग है। इसे जोड़कर नया देय या भुगतान न मानें।'),renderRows('अलग थोक साक्ष्य — नया भुगतान नहीं',page.wholesale,true));if(page.wholesaleTruncated)cards.append(n('p','थोक विवरण सीमित है; और रिकॉर्ड संभव हैं।'));}
  statusLine.textContent='वर्तमान अधिकृत परीक्षण विवरण जाँचा गया। कोई भुगतान या निकासी विकल्प नहीं।';
  }catch{if(live()){cards.replaceChildren();next=null;statusLine.textContent='अधिकृत वित्त विवरण की वर्तमान पुष्टि नहीं मिली। इसे शून्य देय न मानें।';}}
- finally{if(live()){prev.disabled=offset===0;more.disabled=next===null;refresh.disabled=false;}}}
+ finally{
+  busy=false;
+  if(live()){
+   const focused=document.activeElement;
+   for(const control of navigation)control.removeAttribute('aria-disabled');
+   prev.disabled=offset===0;more.disabled=next===null;
+   if((focused===prev&&prev.disabled)||(focused===more&&more.disabled))refresh.focus();
+  }
+ }}
  prev.onclick=()=>{if(offset>0)void load(offset-20);};more.onclick=()=>{if(next!==null)void load(next);};refresh.onclick=()=>void load(offset);void load(0);return{dispose(){disposed=true;epoch++;target.replaceChildren();}};
 }

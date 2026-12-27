@@ -28,25 +28,32 @@ const response = {
         });
         const page = await context.newPage();
         await page.goto(origin);
-        const mount = (enabled, role = 'SELLER') => page.evaluate(async ({ enabled, role, label, response }) => {
+        const mount = (enabled, role = 'SELLER', paginate = false) => page.evaluate(async ({ enabled, role, label, response, paginate }) => {
           const app = await import('/statement.mjs');
           window.statement?.dispose();
-          window.qa = { calls: [], response, current: true, defer: false };
+          window.qa = { calls: [], offsets: [], response, current: true, defer: false, failNextPage: paginate };
           window.statement = app.mountRichBeneficiaryStatement(document.querySelector('main'), {
             role, isCurrent: () => qa.current,
-            readPage: async () => ({
-              testOnly: true, scope: 'PICKUP_AND_EXACT_WHOLESALE', nextOffset: null, wholesale: [],
-              wholesaleTruncated: false, payoutsEnabled: false,
-              rows: [{label,kind:role==='SELLER'?'SELLER_PAYABLE':'FRANCHISE_SELLER_PAYABLE',
-                state:'REVIEWED_STATEMENT_MATCH',amountMinor:2000,currency:'INR',reviewCurrent:true,paidBySystem:false}]
-            }),
+            readPage: async ({ offset }) => {
+              qa.offsets.push(offset);
+              if (offset===20&&qa.failNextPage) {
+                qa.failNextPage=false;
+                await new Promise((resolve,reject)=>{qa.failHeldPage=()=>reject(Error('Synthetic unavailable'));});
+              }
+              return {
+                testOnly:true,scope:'PICKUP_AND_EXACT_WHOLESALE',nextOffset:paginate&&offset===0?20:null,wholesale:[],
+                wholesaleTruncated:false,payoutsEnabled:false,
+                rows:offset===0?[{label,kind:role==='SELLER'?'SELLER_PAYABLE':'FRANCHISE_SELLER_PAYABLE',
+                  state:'REVIEWED_STATEMENT_MATCH',amountMinor:2000,currency:'INR',reviewCurrent:true,paidBySystem:false}]:[]
+              };
+            },
             ...(enabled ? { readPayoutSchedule: async args => {
               qa.calls.push(args);
               if (qa.defer) return new Promise(resolve => { qa.release = () => resolve(qa.response); });
               return qa.response;
             }} : {})
           });
-        }, { enabled, role, label, response });
+        }, { enabled, role, label, response, paginate });
 
         const check = page.getByRole('button', { name:'टेस्ट भुगतान की संभावित तारीख देखें' });
         await mount(false);
@@ -93,6 +100,28 @@ const response = {
         await expect(date).toHaveCount(0);
         await expect(page.getByRole('button', {name:/भुगतान भेजें|निकासी करें/})).toHaveCount(0);
         console.log(`PASS #100 Hindi seller date, calendar, invalid response and stale scope at ${width}px`);
+
+        await mount(false,'FRANCHISE',true);
+        await expect(page.getByRole('heading',{name:label})).toBeVisible();
+        const more=page.getByRole('button',{name:'और रिकॉर्ड देखें'});
+        const refresh=page.getByRole('button',{name:'स्थिति फिर जाँचें'});
+        await more.press('Enter');
+        await page.waitForFunction(()=>typeof qa.failHeldPage==='function');
+        await expect(more).toBeFocused();
+        await expect(more).toHaveAttribute('aria-disabled','true');
+        await more.press('Enter');
+        assert.deepEqual(await page.evaluate(()=>qa.offsets),[0,20]);
+        await page.evaluate(()=>qa.failHeldPage());
+        await expect(page.getByRole('status')).toContainText('इसे शून्य देय न मानें।');
+        await expect(refresh).toBeFocused();
+        await expect(page.getByRole('heading',{name:label})).toHaveCount(0);
+        await refresh.press('Enter');
+        await expect(page.getByText('इस सीमित जाँचे विवरण में कोई रिकॉर्ड नहीं।')).toBeVisible();
+        assert.deepEqual(await page.evaluate(()=>qa.offsets),[0,20,20]);
+        await page.getByRole('button',{name:'पिछला पेज'}).press('Enter');
+        await expect(page.getByRole('heading',{name:label})).toBeVisible();
+        assert.deepEqual(await page.evaluate(()=>qa.offsets),[0,20,20,0]);
+        console.log(`PASS beneficiary page retry preserves requested offset and keyboard navigation at ${width}px`);
       } finally { await context.close(); }
     }
   } finally { await browser.close(); }
