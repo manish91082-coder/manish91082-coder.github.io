@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 3584abc2
+## City local evidence through 1548174a
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -144,6 +144,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E07/E13 | Receipt calendar dates and time-zone offsets | `9a105a69fc56e9abea159dc8c90010f87fe2d8ad` | Disposable native and Chromium evidence verifies scoped original receipt bytes and rejection of time-zone-less readback before explicit recovery. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8112862078) |
 | E05/E07/E13 | Buyer pickup calendar validation | `cd289053dee67957ff3b6f082fceee81dbe26c38` | Synthetic Chromium verifies equivalent UTC and explicit offset display, and suppresses guidance when a pickup window is invalid. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8112900736) |
 | E05/E13 | Multi-item bag pickup calendar validation | `3584abc259c55a1263b2a997622171a28fab8c4f` | Synthetic Chromium rejects impossible slots for one item, preserves the sibling selection and sends no quote or submit. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8112939200) |
+| E02/E13 | Hindi enrollment status refresh | `1548174aa8c25fedd068d58b00bab9e2e0e9f14a` | Synthetic Chromium keeps keyboard focus, suppresses extra reads, supersedes stale account responses and writes nothing. Integrated Hindi role enrollment passed on 390 and 1440 px. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113022414) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
