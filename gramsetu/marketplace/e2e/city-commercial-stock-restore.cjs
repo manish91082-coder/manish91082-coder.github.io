@@ -4,8 +4,8 @@ const base=new URL(process.env.GRAMSETU_COMMERCIAL_STOCK_FRONTEND),gateway=new U
 for(const e of [base,gateway])assert(e.protocol==="http:"&&e.hostname==="127.0.0.1"&&e.port&&!e.username&&!e.password&&!e.search&&!e.hash);
 const fixture=JSON.parse(process.env.GRAMSETU_COMMERCIAL_STOCK_FIXTURE),stage=process.env.GRAMSETU_COMMERCIAL_STOCK_STAGE;
 const methods=new Set(["session","list_my_city_commercial_stock_dashboard","dispatch_city_inventory_custody","receive_city_inventory_custody"]);const changes=[];
-async function open(browser,initialActor,role,tab,mobile=false,dropMethod=null){
- const ctx=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1280,height:900},isMobile:mobile,hasTouch:mobile});const page=await ctx.newPage();let actor=initialActor,drop=dropMethod;
+async function open(browser,initialActor,role,tab,mobile=false,dropMethod=null,delayReceiptHistory=false){
+ const ctx=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1280,height:900},isMobile:mobile,hasTouch:mobile});const page=await ctx.newPage();let actor=initialActor,drop=dropMethod;let staleReceipt=null,withholdReceiptHistory=false;
  await page.route("**/*",async route=>{
   const req=route.request(),url=new URL(req.url());if(url.origin!==base.origin)return route.abort();
   if(req.method()==="GET"&&["/","/city-commercial-stock.js"].includes(url.pathname))return route.continue();
@@ -14,6 +14,20 @@ async function open(browser,initialActor,role,tab,mobile=false,dropMethod=null){
   const args=req.postDataJSON();if(method==="dispatch_city_inventory_custody"||method==="receive_city_inventory_custody"){changes.push({method,id:args.p_transfer_id});if(method==="dispatch_city_inventory_custody")assert.equal(args.p_route_id,fixture.route);}
   const response=await route.fetch({url:new URL(method,gateway).href,headers:{"content-type":"application/json","x-fixture-actor":actor},maxRedirects:0});
   if(method===drop&&response.ok()){drop=null;return route.fulfill({status:503,body:"{}","contentType":"application/json"});}
+  if(delayReceiptHistory&&actor===initialActor&&response.ok()){
+   if(method==="receive_city_inventory_custody")withholdReceiptHistory=true;
+   if(method==="list_my_city_commercial_stock_dashboard"){
+    const dashboard=await response.json();
+    if(dashboard.receive.length&&dashboard.receive[0].transfer_id)staleReceipt=dashboard.receive[0];
+    if(withholdReceiptHistory){
+     assert(staleReceipt&&dashboard.history.some(row=>row.transfer_id===staleReceipt.transfer_id));
+     withholdReceiptHistory=false;
+     dashboard.receive=[staleReceipt];
+     dashboard.history=dashboard.history.filter(row=>row.transfer_id!==staleReceipt.transfer_id);
+     return route.fulfill({response,json:dashboard});
+    }
+   }
+  }
   return route.fulfill({response});
  });
  const mount=()=>page.evaluate(async({role,tab})=>{
@@ -43,7 +57,7 @@ const ack=page=>expect(page.getByText("आवाजाही सर्वर प
    await work.getByRole("button",{name:"माल भेजना दर्ज करें"}).click();await expect(work.getByText(/सर्वर की पुष्टि नहीं मिली/)).toBeVisible();
    await work.locator("input[name=confirmed]").check();await work.getByRole("button",{name:"माल भेजना दर्ज करें"}).click();await ack(seller.page);
    const ds=changes.filter(x=>x.method==="dispatch_city_inventory_custody");assert.equal(ds.length,2);assert.equal(ds[0].id,ds[1].id);const transfer=ds[0].id;await seller.close();
-   const counter=await open(browser,fixture.counter,"franchise","operations",true,"receive_city_inventory_custody");
+   const counter=await open(browser,fixture.counter,"franchise","operations",true,"receive_city_inventory_custody",isShort);
    const receive=counter.page.locator("[data-commercial-stock-section=receive] [data-commercial-stock-work='"+transfer+"']");await expect(receive).toBeVisible();
    counter.switchActor(fixture.other);await counter.page.locator("[data-commercial-stock-refresh]").click();await ready(counter.page);await expect(receive).toHaveCount(0);
    counter.switchActor(fixture.counter);await counter.page.locator("[data-commercial-stock-refresh]").click();await ready(counter.page);await expect(receive).toBeVisible();
@@ -51,9 +65,24 @@ const ack=page=>expect(page.getByText("आवाजाही सर्वर प
    await receive.locator("input[name=confirmed]").check();await receive.getByRole("button",{name:"माल प्राप्त करना दर्ज करें"}).click();
    await expect(receive.getByText(/मात्रा भेजे गए रिकॉर्ड से ज्यादा/)).toBeVisible();
    assert.equal(changes.filter(x=>x.method==="receive_city_inventory_custody").length,0);
-   await receive.locator("input[name=quantity]").fill("1");if(isHeld)await receive.locator("select[name=condition]").selectOption("NOT_INTACT");await receive.locator("input[name=confirmed]").check();
+   await receive.locator("input[name=quantity]").fill("1");
+   if(isShort){
+    await receive.locator("input[name=confirmed]").check();await receive.getByRole("button",{name:"माल प्राप्त करना दर्ज करें"}).click();
+    await expect(receive.getByText(/कम मात्रा को पूरी और ठीक न मानें/)).toBeVisible();
+    assert.equal(changes.filter(x=>x.method==="receive_city_inventory_custody").length,0);
+   }
+   if(isHeld)await receive.locator("select[name=condition]").selectOption("NOT_INTACT");await receive.locator("input[name=confirmed]").check();
    await receive.getByRole("button",{name:"माल प्राप्त करना दर्ज करें"}).click();await expect(receive.getByText(/सर्वर की पुष्टि नहीं मिली/)).toBeVisible();
-   await receive.locator("input[name=confirmed]").check();await receive.getByRole("button",{name:"माल प्राप्त करना दर्ज करें"}).click();await ack(counter.page);await expect(receive).toHaveCount(0);
+   await receive.locator("input[name=confirmed]").check();await receive.getByRole("button",{name:"माल प्राप्त करना दर्ज करें"}).click();
+   if(isShort){
+    await expect(counter.page.getByText("प्राप्ति की पुष्टि मिली। दर्ज मात्रा का मिलान अभी बाकी है। स्टॉक फिर देखें।",{exact:true})).toBeVisible();
+    await expect(receive.getByRole("button",{name:"माल प्राप्त करना दर्ज करें"})).toBeDisabled();
+    await expect(receive.locator("[name=quantity]")).toHaveValue("1");
+    await expect(counter.page.locator("[data-commercial-stock-history='"+transfer+"']")).toHaveCount(0);
+    await counter.page.locator("[data-commercial-stock-refresh]").click();
+    console.log("PASS acknowledged short receipt stayed read-only while the latest dashboard did not yet have its history row");
+   }else await ack(counter.page);
+   await expect(receive).toHaveCount(0);
    const rs=changes.filter(x=>x.method==="receive_city_inventory_custody");assert.equal(rs.length,2);assert.equal(rs[0].id,rs[1].id);
    const receipt=counter.page.locator("[data-commercial-stock-history='"+transfer+"']");
    const quantityAfter=label=>receipt.getByText(label,{exact:true}).locator("+ dd");
