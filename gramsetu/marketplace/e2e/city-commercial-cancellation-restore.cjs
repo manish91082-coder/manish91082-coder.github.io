@@ -4,7 +4,7 @@ const server=createServer((q,r)=>{const assets={'/buyer.js':modulePath,'/city-co
 const user='11111111-1111-4111-8111-111111111111',order='22222222-2222-4222-8222-222222222222';
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});try{for(const width of [1440,390]){
  const p=await b.newPage({viewport:{width,height:850}});await p.goto('http://127.0.0.1:'+server.address().port);
- const mount=(initialStatus='PAYMENT_PENDING')=>p.evaluate(async({user,order,initialStatus})=>{const m=await import('/buyer.js'),state=window.qa={user,status:initialStatus,calls:[],lose:true};m.configureCityCommercialBuyer({enabled:true,mode:'test',getSession:async()=>({user:{id:state.user}}),callRpc:async(n,a)=>{state.calls.push({n,a});if(n==='list_my_city_commercial_orders')return state.user===user?[{order_id:order,order_number:'QA',order_status:state.status,payment_status:state.status==='PACKED'?'CAPTURED':'AUTHORIZED',amount_minor:3000,currency:'INR',quantity:1,product_name:'कपड़ा',seller_name:'कारीगर',pickup_site_name:'केंद्र',mode:'test'}]:[];if(n==='request_my_city_commercial_cancel'){if(state.packRace){state.status='PACKED';throw Error('order already packed');}if(state.lose){state.lose=false;throw Error('ambiguous transport');}state.status='CANCEL_REQUESTED';return state.status;}if(n==='read_my_city_commercial_cancel'){if(state.failDetail)throw Error('offline');return{orderId:order,status:state.status,paymentDisposition:state.disposition??(state.status==='CANCELLED'?'FULL_REFUND_VERIFIED':'REVIEW_REQUIRED')};}throw Error('unexpected RPC');}});m.mountCityCommercialBuyer('/workspace/customer/orders',document.querySelector('#target'));},{user,order,initialStatus});
+ const mount=(initialStatus='PAYMENT_PENDING')=>p.evaluate(async({user,order,initialStatus})=>{const m=await import('/buyer.js'),state=window.qa={user,status:initialStatus,calls:[],lose:true};m.configureCityCommercialBuyer({enabled:true,mode:'test',getSession:async()=>({user:{id:state.user}}),callRpc:async(n,a)=>{state.calls.push({n,a});if(n==='list_my_city_commercial_orders')return state.user===user?[{order_id:order,order_number:'QA',order_status:state.status,payment_status:state.status==='PACKED'?'CAPTURED':'AUTHORIZED',amount_minor:3000,currency:'INR',quantity:1,product_name:'कपड़ा',seller_name:'कारीगर',pickup_site_name:'केंद्र',mode:'test'}]:[];if(n==='request_my_city_commercial_cancel'){if(state.packRace){state.status='PACKED';throw Error('order already packed');}if(state.lose){state.lose=false;throw Error('ambiguous transport');}if(!state.staleAfterAcknowledgement)state.status='CANCEL_REQUESTED';return 'CANCEL_REQUESTED';}if(n==='read_my_city_commercial_cancel'){if(state.failDetail)throw Error('offline');return{orderId:order,status:state.status,paymentDisposition:state.disposition??(state.status==='CANCELLED'?'FULL_REFUND_VERIFIED':'REVIEW_REQUIRED')};}throw Error('unexpected RPC');}});m.mountCityCommercialBuyer('/workspace/customer/orders',document.querySelector('#target'));},{user,order,initialStatus});
  await mount();
  await p.getByText('पैकिंग से पहले यह ऑर्डर रद्द करने का अनुरोध भेजें।',{exact:true}).waitFor();
  await p.getByRole('button',{name:'रद्द करने का अनुरोध भेजें'}).click();assert.equal(await p.evaluate(()=>qa.calls.filter(x=>x.n==='request_my_city_commercial_cancel').length),0);
@@ -39,6 +39,26 @@ const user='11111111-1111-4111-8111-111111111111',order='22222222-2222-4222-8222
  assert.equal(await p.locator('[data-commercial-cancel]').count(),0);
  assert.equal(await p.evaluate(()=>qa.calls.filter(x=>x.n==='request_my_city_commercial_cancel').length),1);
  assert.equal(await p.evaluate(()=>qa.calls.filter(x=>x.n==='read_my_city_commercial_cancel').length),0);
+ await p.reload();
+ await mount();
+ await p.evaluate(()=>{qa.lose=false;qa.staleAfterAcknowledgement=true;});
+ await p.getByRole('checkbox').check();
+ await p.getByRole('button',{name:'रद्द करने का अनुरोध भेजें'}).click();
+ const reconciling='रद्द करने के अनुरोध की पुष्टि मिली। ऑर्डर की नई स्थिति मिलने तक भुगतान न करें और केंद्र न जाएँ।';
+ await p.getByText(reconciling,{exact:true}).waitFor({timeout:3000});
+ assert.equal(await p.locator('[data-commercial-cancel]').count(),0);
+ assert.equal(await p.getByRole('button',{name:'सुरक्षित भुगतान खोलें'}).count(),0);
+ await p.evaluate(()=>{qa.status='PACKED';});
+ await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();
+ await p.getByText(reconciling,{exact:true}).waitFor();
+ assert.equal(await p.locator('[data-commercial-pickup-next]').count(),0);
+ assert.equal(await p.evaluate(()=>qa.calls.filter(x=>x.n==='request_my_city_commercial_cancel').length),1);
+ await p.evaluate(()=>{qa.status='CANCEL_REQUESTED';});
+ await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();
+ await p.getByText(pending,{exact:true}).waitFor();
+ assert.equal(await p.getByText(reconciling,{exact:true}).count(),0);
+ assert.equal(await p.evaluate(()=>qa.calls.filter(x=>x.n==='request_my_city_commercial_cancel').length),1);
+
  await p.reload();
  await mount('CANCEL_REQUESTED');
  await p.getByText(pending,{exact:true}).waitFor();

@@ -506,7 +506,15 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  async function renderOrders(e){invalidateQuote=null;snapshotDraft=null;discardUnsubmitted();const id=await session(e);if(!valid(e))return;dropRecoveryAction();dropRatings();content.replaceChildren();if(!id){content.append(login());notice('निजी ऑर्डर बिना साइन इन नहीं दिखेंगे।');return;}
  if(counterAssistance){const assist=node('div',null);content.append(assist);renderCounterLookup(assist,id);}
  await renderPickupRecovery(e,id);if(!valid(e))return;const rows=await rpc('list_my_city_commercial_orders',{p_limit:20});if(!valid(e)||await session(e)!==id)return;if(!Array.isArray(rows)||rows.some(o=>!uuid.test(o.order_id)||!orderStates.has(o.order_status)||!isAmount(o.amount_minor)||o.currency!=='INR'))throw Error('ORDERS_INVALID');notice(rows.length?'आपके सर्वर से जुड़े ऑर्डर।':'अभी कोई ऑर्डर नहीं मिला।');content.append(button('स्थिति फिर जाँचें',refresh));
- for(const o of rows.filter(r=>r.mode===cfg.mode)){const declined=o.order_status==='SELLER_REJECTED';const declinedUnpaid=declined&&o.payment_status==='NOT_STARTED';const card=node('article',null,{class:'gs-card','data-commercial-order':o.order_id});card.append(node('h3',o.product_name),node('p',`${o.seller_name} · ${o.quantity} पैक · ${declinedUnpaid?'मूल राशि ':''}${money(o.amount_minor)}`),node('p',`${labels[o.order_status]} · ${o.order_number}`),node('p',(declined?'बुकिंग में दर्ज केंद्र: ':'लेने का केंद्र: ')+o.pickup_site_name),node('p','भुगतान: '+({NOT_STARTED:'अभी शुरू नहीं',CREATED:'तैयार',PENDING:'पुष्टि बाकी',AUTHORIZED:'अधिकृत, संग्रह बाकी',CAPTURED:'प्राप्त',FAILED:'विफल',CANCELLED:'रद्द',REFUNDED:'वापस हुआ',PARTIALLY_REFUNDED:'आंशिक वापस'}[o.payment_status]||'जाँच आवश्यक')));
+ for(const o of rows.filter(r=>r.mode===cfg.mode)){
+ if(cancelRequests.get(o.order_id)?.acknowledged&&!['CANCELLED','CANCEL_REQUESTED'].includes(o.order_status)){
+  const card=node('article',null,{class:'gs-card','data-commercial-order':o.order_id});
+  card.append(node('h3',o.product_name),node('p',o.order_number),
+   node('p','रद्द करने के अनुरोध की पुष्टि मिली। ऑर्डर की नई स्थिति मिलने तक भुगतान न करें और केंद्र न जाएँ।'));
+  content.append(card);
+  continue;
+ }
+ const declined=o.order_status==='SELLER_REJECTED';const declinedUnpaid=declined&&o.payment_status==='NOT_STARTED';const card=node('article',null,{class:'gs-card','data-commercial-order':o.order_id});card.append(node('h3',o.product_name),node('p',`${o.seller_name} · ${o.quantity} पैक · ${declinedUnpaid?'मूल राशि ':''}${money(o.amount_minor)}`),node('p',`${labels[o.order_status]} · ${o.order_number}`),node('p',(declined?'बुकिंग में दर्ज केंद्र: ':'लेने का केंद्र: ')+o.pickup_site_name),node('p','भुगतान: '+({NOT_STARTED:'अभी शुरू नहीं',CREATED:'तैयार',PENDING:'पुष्टि बाकी',AUTHORIZED:'अधिकृत, संग्रह बाकी',CAPTURED:'प्राप्त',FAILED:'विफल',CANCELLED:'रद्द',REFUNDED:'वापस हुआ',PARTIALLY_REFUNDED:'आंशिक वापस'}[o.payment_status]||'जाँच आवश्यक')));
  if(declinedUnpaid)card.append(node('p','इस ऑर्डर के लिए कोई भुगतान देय नहीं है।'));
  if(o.order_status==='PACKED'&&cancelRequests.delete(o.order_id)){
   notice('ऑर्डर का पैक तैयार हो चुका है। रद्द करने का अनुरोध दर्ज नहीं हुआ।');
@@ -544,7 +552,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   if(!check.checked){notice('पहले रद्द करने की पुष्टि करें।');return;}
   const existing=cancelRequests.get(o.order_id);const draft=existing??{request:crypto.randomUUID(),reason:reason.value};if(!['CHANGED_MIND','DUPLICATE_ORDER','OTHER'].includes(draft.reason))return;cancelRequests.set(o.order_id,draft);
   try{const answer=await rpc('request_my_city_commercial_cancel',{p_order:o.order_id,p_request:draft.request,p_reason:draft.reason,p_confirmed:true});if(!valid(x)||await session(x)!==id)return;
-  if(!['CANCELLED','CANCEL_REQUESTED'].includes(answer))throw Error('CANCEL_INVALID');proofs.delete(o.order_id);cancelRequests.delete(o.order_id);await renderOrders(x);}
+  if(!['CANCELLED','CANCEL_REQUESTED'].includes(answer))throw Error('CANCEL_INVALID');proofs.delete(o.order_id);draft.acknowledged=true;await renderOrders(x);}
   catch(_){if(valid(x)){notice('रद्द करने की स्थिति अभी स्पष्ट नहीं है। पहले सर्वर की स्थिति जाँचें; दोबारा भुगतान न करें।');await renderOrders(x);}}
  }));box.append(lab,consent,action,node('p','यदि भुगतान या उसकी स्थिति अस्पष्ट है तो स्टॉक और पैसा अलग जाँच तक रुके रहेंगे।'));card.append(box);
  }
