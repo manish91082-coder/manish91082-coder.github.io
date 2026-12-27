@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 11559f5a
+## City local evidence through d1225567
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -147,6 +147,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E02/E13 | Hindi enrollment status refresh | `1548174aa8c25fedd068d58b00bab9e2e0e9f14a` | Synthetic Chromium keeps keyboard focus, suppresses extra reads, supersedes stale account responses and writes nothing. Integrated Hindi role enrollment passed on 390 and 1440 px. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113022414) |
 | E02/E13 | Membership document dates and fresh download check | `18d1c370089832a7f64707ff8b871fd69cba72f5` | Synthetic Chromium rejects impossible dates, missing offsets and issue before acceptance, preserves equivalent offsets and checks the date again before download. The new test issues no document. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113073211) |
 | E08/E11/E13 | City delivery dashboard account change | `11559f5a834dc317a47735de54b00e0a1c4375e8` | Synthetic Chromium refreshes only the final account after a held read or seller acceptance, suppresses old success and passes three-role recovery checks at 390/1440 px. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113127939) |
+| E06/E08/E13 | City HOME quote follows the buyer selection | `d1225567ff34e5303c09bd02e693213e3451e4ab` | Chromium at 390/1440 px discards old responses after quantity or address changes and accepts one explicit synthetic order with the fresh selection. A-HOST-03 structural package passed and independent runtime admission remains open. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113229687) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
