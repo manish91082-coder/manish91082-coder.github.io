@@ -133,7 +133,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  const cfg=configuration;const section=node('section',null,{class:'gs-card','data-city-commercial-buyer':'true'});target.replaceChildren(section);
  const orderTitle=cfg.firstReadOnly?'मेरे परीक्षण ऑर्डर':'मेरे वास्तविक ऑर्डर';
  const title=node('h2',path.includes('/orders')?orderTitle:'शहर के केंद्र से सामान लें');const status=node('p','',{role:'status','aria-live':'polite'});const content=node('div',null);section.append(title,status,content);
- let disposed=false,epoch=0,user=null,busy=false,bag=null,pending=null,proofs=new Map(),cancelRequests=new Map(),paymentAttempts=new Map(),lastPin=typeof initialPin==='string'&&validPin(initialPin)?initialPin:'';let transferredPin=Boolean(lastPin),invalidateQuote=null,networkLocked=false,offlineDraft=null,snapshotDraft=null,recoveryAction=null,quoteAction=null;const reconnect=node('div');section.insertBefore(reconnect,content);
+ let disposed=false,epoch=0,user=null,busy=false,bag=null,pending=null,proofs=new Map(),cancelRequests=new Map(),paymentAttempts=new Map(),lastPin=typeof initialPin==='string'&&validPin(initialPin)?initialPin:'';let transferredPin=Boolean(lastPin),invalidateQuote=null,networkLocked=false,offlineDraft=null,offlineCollection='',snapshotDraft=null,recoveryAction=null,quoteAction=null;const reconnect=node('div');section.insertBefore(reconnect,content);
  const counterOps=cfg.mode==='test'?cfg.counterAssistanceOps:null,counterAssistance=Boolean(counterOps),counterProofs=new Map();
  const counterMethods=counterOps?[counterOps.start,counterOps.read,counterOps.submit]:[];
  const offline=()=>typeof navigator!=="undefined"&&navigator.onLine===false;
@@ -175,7 +175,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  async function guarded(fn,onError){if(busy||disposed||networkLocked)return;if(offline()){notice('नेटवर्क नहीं है। थैला इसी टैब में है; फिर जुड़ने पर खुद जाँचें।');return;}busy=true;ordersRefresh.setAttribute('aria-disabled','true');syncRecoveryAction();syncQuoteAction();const e=++epoch;try{await fn(e);}catch(_){if(valid(e)){if(onError)onError();else notice('काम की स्थिति अभी स्पष्ट नहीं है। फिर जाँचें; दोहरा ऑर्डर या भुगतान न करें।');}}finally{if(valid(e)){busy=false;ordersRefresh.removeAttribute('aria-disabled');syncRecoveryAction();syncQuoteAction();}}}
  const refresh=()=>guarded(renderOrders);
  const ordersRefresh=button('स्थिति फिर जाँचें',refresh);
- function renderGuest(){const reviewOnly=cfg.reviewOnly||cfg.firstReadOnly;invalidateQuote=null;snapshotDraft=null;content.replaceChildren();notice('');if(cfg.mode==='live'&&path==='/browse/local-food'){
+ function renderGuest({restoredCollection=''}={}){const reviewOnly=cfg.reviewOnly||cfg.firstReadOnly;invalidateQuote=null;snapshotDraft=null;content.replaceChildren();notice('');if(cfg.mode==='live'&&path==='/browse/local-food'){
  content.append(node('p','पहले लाइव चरण में खाद्य उत्पादों की खरीद अभी उपलब्ध नहीं है।',{'role':'note'}),node('a','सभी उपलब्ध उत्पाद देखें',{href:'#/commercial-city',class:'gs-action'}));return;}
  const hint=node('p',reviewOnly?'काल्पनिक उत्पाद केवल देखने के लिए हैं। ऑर्डर नहीं किया जा सकता।':cfg.mode==='test'?'नियंत्रित परीक्षण। असली पैसा या सामान नहीं।':'अपना 6 अंकों का पिन कोड डालें। शहर के केंद्र से मिलने वाला सत्यापित सामान ही दिखेगा।',{id:'gs-browse-pin-help'});const form=node('form',null,{novalidate:''});const label=node('label','अपना पिन कोड');const pin=node('input',null,{inputmode:'numeric',maxlength:'32',pattern:'[1-9][0-9]{5}',required:'',name:'pin',placeholder:'6 अंक','aria-describedby':'gs-browse-pin-help'});pin.value=lastPin;
  const b=node('button','सामान खोजें',{type:'submit',class:'gs-action'});
@@ -202,6 +202,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   collection=node('select',null,{name:'collection'});
   collection.append(node('option','सभी संग्रह',{value:''}));
   for(const [scope,name] of Object.entries(collectionTitles))collection.append(node('option',name,{value:scope}));
+  collection.value=Object.hasOwn(collectionTitles,restoredCollection)?restoredCollection:'';
   collection.addEventListener('change',clearResults);
   scopeLabel.append(collection);
   form.append(scopeLabel);
@@ -838,13 +839,31 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  }
  content.append(card);}content.append(button('सामान खोजें',()=>{if(!busy){bag=null;renderGuest();}}));}
  const onSessionChanged=()=>{epoch++;busy=false;invalidateQuote=null;clear();user=null;content.replaceChildren();if(networkLocked){showReconnect();return;}if(path.includes('/orders')||path.endsWith('/overview')||path==='/workspace/customer')guarded(renderOrders);else renderGuest();};
- function showReconnect(){content.hidden=true;reconnect.replaceChildren(node('p','थैले और निजी रिकॉर्ड की जानकारी छिपी है।'));if(!offline())reconnect.append(button('सुरक्षित थैला फिर खोलें',()=>void reopen()));}
+ const guestReconnect=()=>cfg.firstReadOnly&&(path==='/'||path==='/commercial-city'||Object.hasOwn(collections,path));
+ function showReconnect(){
+  content.hidden=true;
+  if(guestReconnect()){
+   reconnect.replaceChildren(node('p','उपलब्धता की पिछली जानकारी हटा दी गई है।'));
+   if(!offline())reconnect.append(button('सामान की खोज फिर खोलें',()=>{
+    if(disposed||offline()||!networkLocked||!guestReconnect())return;
+    networkLocked=false;
+    content.hidden=false;
+    reconnect.replaceChildren();
+    renderGuest({restoredCollection:offlineCollection});
+    offlineCollection='';
+    content.querySelector('input[name="pin"]')?.focus();
+   }));
+   return;
+  }
+  reconnect.replaceChildren(node('p','थैले और निजी रिकॉर्ड की जानकारी छिपी है।'));
+  if(!offline())reconnect.append(button('सुरक्षित थैला फिर खोलें',()=>void reopen()));
+ }
  async function reopen(){if(disposed||offline()||busy||!networkLocked)return;busy=true;const e=++epoch;try{const id=await session(e);if(!valid(e)||offline())return;if(!id){clear();content.replaceChildren(login());notice('खाते की अनुमति नहीं मिली। पुराना थैला हटा दिया गया।');}else{const draft=offlineDraft;offlineDraft=null;const orders=path.includes('/orders')||path.endsWith('/overview')||path==='/workspace/customer'||pending?.submitted===true;networkLocked=false;content.hidden=false;reconnect.replaceChildren();if(orders){content.replaceChildren(node('p','निजी रिकॉर्ड फिर खोलने से पहले सर्वर की नई स्थिति जाँचें।'),button('मेरे ऑर्डर जाँचें',refresh));}else if(draft?.scope===bag?.id){await showBag(e,draft);}else renderGuest();notice('खाता फिर जाँचा गया। अब दाम या पिछली स्थिति खुद जाँचें।');}networkLocked=false;content.hidden=false;reconnect.replaceChildren();}catch{if(valid(e)){clear();user=null;content.replaceChildren(login());notice('खाते की पुष्टि नहीं मिली। पुराना थैला हटा दिया गया।');networkLocked=false;content.hidden=false;reconnect.replaceChildren();}}finally{if(valid(e)){busy=false;syncQuoteAction();}}}
- const networkLost=()=>{if(disposed)return;dropRecoveryAction();dropQuoteAction();dropRatings();if(!networkLocked&&pending?.submitted!==true)offlineDraft=snapshotDraft?.()??null;networkLocked=true;epoch++;busy=false;proofs.clear();counterProofs.clear();if(pending?.submitted===true){offlineDraft=null;}else discardUnsubmitted();snapshotDraft=null;invalidateQuote=null;content.replaceChildren();showReconnect();notice('नेटवर्क नहीं है। थैला इसी टैब में है; कोई ऑर्डर अपने-आप नहीं जाएगा।');};
- const networkBack=()=>{if(!disposed&&networkLocked){showReconnect();notice('नेटवर्क लौटा। पहले अपना खाता फिर जाँचें। कोई कार्रवाई अपने-आप नहीं होगी।');}};
+ const networkLost=()=>{if(disposed)return;if(!networkLocked&&guestReconnect())offlineCollection=content.querySelector('select[name="collection"]')?.value??'';dropRecoveryAction();dropQuoteAction();dropRatings();if(!networkLocked&&pending?.submitted!==true)offlineDraft=snapshotDraft?.()??null;networkLocked=true;epoch++;busy=false;proofs.clear();counterProofs.clear();if(pending?.submitted===true){offlineDraft=null;}else discardUnsubmitted();snapshotDraft=null;invalidateQuote=null;content.replaceChildren();showReconnect();notice(guestReconnect()?'नेटवर्क नहीं है। खोज के लिए फिर जुड़ें।':'नेटवर्क नहीं है। थैला इसी टैब में है; कोई ऑर्डर अपने-आप नहीं जाएगा।');};
+ const networkBack=()=>{if(!disposed&&networkLocked){showReconnect();notice(guestReconnect()?'नेटवर्क लौटा। उपलब्धता के लिए खोज फिर खोलें।':'नेटवर्क लौटा। पहले अपना खाता फिर जाँचें। कोई कार्रवाई अपने-आप नहीं होगी।');}};
  window.addEventListener('offline',networkLost);window.addEventListener('online',networkBack);
  window.addEventListener('gramsetu:staging-session-changed',onSessionChanged);
- function navigate(next,{initialPin=""}={}){if(!cityCommercialBuyerEnabled(next))return;dropRecoveryAction();dropQuoteAction();dropRatings();discardUnsubmitted();if(next!==path)clearTransferredPin();path=next;epoch++;busy=false;if(networkLocked){content.replaceChildren();showReconnect();return;}if(typeof initialPin==='string'&&validPin(initialPin)){lastPin=initialPin;transferredPin=true;}for(const n of section.querySelectorAll('[data-commercial-proof]'))n.remove();title.textContent=path.includes('/orders')?orderTitle:collectionTitles[path]||'शहर के केंद्र से सामान लें';if(path.includes('/orders')||path.endsWith('/overview')||path==='/workspace/customer')guarded(renderOrders);else if(path.endsWith('/cart')&&bag)guarded(async e=>{const id=await session(e);if(valid(e)&&id&&bag)await showBag(e);else renderGuest();});else renderGuest();}
+ function navigate(next,{initialPin=""}={}){if(!cityCommercialBuyerEnabled(next))return;dropRecoveryAction();dropQuoteAction();dropRatings();discardUnsubmitted();if(next!==path){clearTransferredPin();offlineCollection='';}path=next;epoch++;busy=false;if(networkLocked){content.replaceChildren();showReconnect();return;}if(typeof initialPin==='string'&&validPin(initialPin)){lastPin=initialPin;transferredPin=true;}for(const n of section.querySelectorAll('[data-commercial-proof]'))n.remove();title.textContent=path.includes('/orders')?orderTitle:collectionTitles[path]||'शहर के केंद्र से सामान लें';if(path.includes('/orders')||path.endsWith('/overview')||path==='/workspace/customer')guarded(renderOrders);else if(path.endsWith('/cart')&&bag)guarded(async e=>{const id=await session(e);if(valid(e)&&id&&bag)await showBag(e);else renderGuest();});else renderGuest();}
  navigate(path);if(offline())networkLost();
  return{navigate,hide(){dropRecoveryAction();dropQuoteAction();dropRatings();epoch++;busy=false;discardUnsubmitted();clearTransferredPin();for(const n of section.querySelectorAll('[data-commercial-proof],[data-test-batch-receipt]'))n.remove();},dispose(){disposed=true;epoch++;clear();window.removeEventListener('gramsetu:staging-session-changed',onSessionChanged);window.removeEventListener('offline',networkLost);window.removeEventListener('online',networkBack);section.remove();}};
 }

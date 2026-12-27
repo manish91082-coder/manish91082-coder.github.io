@@ -185,6 +185,25 @@ async function run(browser, createCityFirstReadReview, width) {
     await panel.getByText('इस पिन कोड में समीक्षा के लिए कोई काल्पनिक उत्पाद नहीं दिखा।', {exact: true}).waitFor();
     assert.equal(await panel.getByRole('heading', {name: offerName}).count(), 0);
 
+    const beforeOffline = calls.length;
+    await context.setOffline(true);
+    await panel.getByText('नेटवर्क नहीं है। खोज के लिए फिर जुड़ें।', {exact:true}).waitFor({timeout:4000});
+    assert.equal(await pin.count(), 0);
+    await context.setOffline(false);
+    const reconnect = panel.getByRole('button', {name:'सामान की खोज फिर खोलें'});
+    await reconnect.waitFor({timeout:4000});
+    assert.equal(calls.length, beforeOffline);
+    await reconnect.focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await pin.inputValue(), '456001');
+    assert.equal(await pin.evaluate(input => input === document.activeElement), true);
+    assert.equal(calls.length, beforeOffline);
+    assert.equal(await panel.getByLabel('संग्रह चुनें').inputValue(), '/browse/local-food');
+    await pin.press('Enter');
+    await panel.getByText('इस पिन कोड में समीक्षा के लिए कोई काल्पनिक उत्पाद नहीं दिखा।', {exact:true}).waitFor();
+    assert.deepEqual(calls.slice(beforeOffline), ['/api/gramsetu/rpc/guest/list_city_commercial_pickup_collection_offers']);
+    assert.equal(collections.at(-1),'MP_LOCAL_FOOD');
+
     actor = buyerA;
     await page.goto(base + '#/workspace/customer/orders');
     await page.reload();
@@ -197,8 +216,15 @@ async function run(browser, createCityFirstReadReview, width) {
     await card.getByText(order.order_number).waitFor({timeout: 7000});
     assert.equal(await card.locator('button, form, input').count(), 0);
 
+    await context.setOffline(true);
+    await panel.getByText('थैले और निजी रिकॉर्ड की जानकारी छिपी है।', {exact:true}).waitFor({timeout:4000});
+    assert.equal(await page.getByText(order.order_number).count(), 0);
     actor = buyerB;
     await page.evaluate(() => window.dispatchEvent(new StorageEvent('storage', {key: 'gramsetu-rich-account-session-v1'})));
+    await context.setOffline(false);
+    assert.equal(await panel.getByRole('button', {name:'सामान की खोज फिर खोलें'}).count(), 0);
+    assert.equal(await page.getByText(order.order_number).count(), 0);
+    await page.reload();
     await panel.getByText('अभी कोई ऑर्डर नहीं मिला।', {exact: true}).waitFor({timeout: 7000});
     assert.equal(await page.getByText(order.order_number).count(), 0);
     await page.goto(base + '#/workspace/customer/cart');

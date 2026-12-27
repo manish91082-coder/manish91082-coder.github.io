@@ -223,7 +223,7 @@
     },
     "gramsetu/marketplace/city-commercial-buyer.js": {
       "mode": "100644",
-      "sha256": "b13e51b15eb929750a8df62361f50164c0b2e83a8381eb6facac409c19259e87"
+      "sha256": "0f9c1b24e6f6c14b2f0992f20852ecf63d463dcf19a5480655707fa11def37f1"
     },
     "gramsetu/marketplace/city-commercial-catalogue-import.js": {
       "mode": "100644",
@@ -1847,7 +1847,7 @@
     },
     "gramsetu/marketplace/e2e/rich-city-first-read-review.cjs": {
       "mode": "100644",
-      "sha256": "e97e69c2957fcccd3d4d509a3c61bbb80c142d480441a0a0df29be54bf252269"
+      "sha256": "ee316c105d16bcdc1e50cc6222189667126759c9674f3f968b01cbf20188dc4e"
     },
     "gramsetu/marketplace/e2e/rich-city-guest-collection-v8-restore.cjs": {
       "mode": "100644",

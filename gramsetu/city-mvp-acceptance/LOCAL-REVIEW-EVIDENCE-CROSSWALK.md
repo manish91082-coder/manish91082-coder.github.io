@@ -8,7 +8,28 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## Current City local evidence
+## City TEST catalogue and owner status
+
+| Scope | Exact source | Verified evidence |
+| --- | --- | --- |
+| E01/E13 · City catalogue and own-order read | `7ff4c94969314c54821c96e145aa3292502cc2f1` | Synthetic desktop and emulated mobile showed PIN and collection lookup and the current actor's order summary. Previous collection results and failures cannot replace the active search. The cart route remains closed in this read slice. [Proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8123658628) |
+| E01 · paper-craft detail | `97b302c28fb68954952cd803b7380cedca7474ef` | Chromium at 390 and 1440 verified the Hindi title on detail and reload, the existing MoSPI reference and the non-orderable state. [Proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8123748196) |
+| E01/E13 · PIN keyboard and form error | `3de315f9e4751f2d0d59f101cfb1be7464eff98f` | Invalid PIN moved focus back to the input, linked the Hindi error, and sent no availability read. Enter with a valid Devanagari PIN worked. Scoped axe and both browser widths passed. Physical device and assistive-technology evidence is still open. [Proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8123814613) |
+
+Sweety accepted the exact read contract at `e2b8ef82401b6324eb2222f6885a935dcc8b450e`.
+The reviewed request wall and verifier are byte-identical at the three later
+source revisions listed above. Actual hosted admission needs the independently
+verified workload, ingress, issuer, scoped database roles and issued
+synthetic session for the same deployment. [Independent review](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8123511289)
+
+The earlier local mixed-store contention error was reproduced and corrected
+in an isolated candidate. The reviewed historical runner is still pinned.
+See [CI diagnosis](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8123894463) before changing that pin.
+These checks leave hosted identity, genuine merchant TEST, field, rights,
+and release evidence open. Support/private-photo remains
+`BLOCKED_PENDING_OPENAI_REVIEW`. `production_ready=false`.
+
+## Earlier City local evidence
 
 Independent protected desktop UI acceptance belongs to `f0a5858b`. The later
 draft checkpoint `470dd17d` has its own READY protected Preview and passing
