@@ -2,7 +2,18 @@
 
 मौजूदा candidate और hosted E01–E15 की execution checklist [City protected acceptance run](CITY-PROTECTED-ACCEPTANCE-RUN.md) में है। नीचे पुराने और स्थानीय rehearsal के प्रमाण सुरक्षित हैं।
 
-Candidate **576c2e66084f9beeff7a79f32e85168787af1a9e** स्थानीय समीक्षा के लिए है। Draft PR #48 का HEAD **b0c666776ae1c6bd5ae48ca1f807bf5108b6a093** है। Vercel का पिछला deployment check build rate limit दिखाता है। इस समीक्षा में कोई hosted case pass घोषित नहीं है।
+स्थानीय E11 परीक्षण **f7d74737172d14b0e561a7d59912c49bb9f6f366** पर दर्ज है। Draft PR #48 का remote HEAD **b0c666776ae1c6bd5ae48ca1f807bf5108b6a093** है। Remote SHA पर Vercel ने 26 दिसंबर 2026 को 09:22:51 UTC पर 24 घंटे बाद फिर कोशिश करने का संदेश दर्ज किया। Provider की स्थिति फिर देखकर ही नया build attempt तय करें। Protected City Preview access और receipt replay इसी remote SHA पर **SKIPPED** हैं।
+
+## Exact candidate और स्थानीय preflight
+
+| प्रमाण | वर्तमान सीमा |
+| --- | --- |
+| PR #48 का remote Git और CI | उसी remote SHA की जाँच। बाद के स्थानीय commits की CI अलग चलेगी। |
+| Exact स्थानीय closed review archive | SHA और asset hashes की स्थानीय पुष्टि। `deployable=false` और `server_runtime_included=false` हैं। |
+| पुराना protected host और receipt runner | अपने पिछले SHA और isolated fixture से बँधे हैं। नए candidate के लिए नया reviewed binding और स्वतंत्र observation चाहिए। |
+| Protected runtime और TEST payment | पहले exact deployment और managed actor scope सत्यापित करें। भुगतान बंद रखने वाले preflight के बाद वास्तविक merchant TEST के लिए अलग reviewed packet और canonical ledger readback चाहिए। |
+
+स्थानीय preflight, Vercel observation और hosted acceptance के निष्कर्ष अलग दर्ज करें। Existing E11 suite में पुराना producer-copy timeout FAIL था। संशोधित assertion और अधिकृत V11 regression ने स्थानीय `f7d74737` पर desktop और mobile-width Chromium में PASS दिया। दोनों skipped hosted jobs की स्थिति खुली है। `Support/private-photo` की स्थिति `BLOCKED_PENDING_OPENAI_REVIEW` है।
 
 ## कौन-सा runner कहाँ लागू है
 
