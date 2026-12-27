@@ -180,6 +180,7 @@ function descriptionEvidenceFor(product){
 function card(p){
  const d=divFor(p),tone=d==="local-food"?"food":d==="arts-crafts"?"craft":"";
  const title=p.name_hi||p.name||"उत्पाद";
+ const referenceOnly=p.marketplace_reference_only===true;
  const description=p.description_hi||p.description||"इस उत्पाद का विवरण उपलब्ध नहीं है।";
  const descriptionStatus=descriptionEvidenceFor(p).length
   ? `<small class="description-evidence-status is-source-backed">स्रोत-आधारित संदर्भ · उत्पाद सत्यापन बाकी</small>`
@@ -188,7 +189,7 @@ function card(p){
   : p.description_status==="NEEDS_REVIEW"
   ? `<small class="description-evidence-status is-needs-review">विवरण समीक्षा में</small>`
   : `<small class="description-evidence-status is-research-pending">विवरण पर शोध जारी</small>`;
- return `<article class="product-card" data-product-id="${esc(p.id)}" data-division="${d}"><a class="product-art ${tone}" data-product-id="${esc(p.id)}" href="#/product/${encodeURIComponent(p.id)}" aria-label="${esc(title)} का विवरण खोलें"></a><div class="product-info"><div class="product-meta"><span>${esc(p.id)}</span>${catalogueProductLocality(p)}</div><h3>${esc(title)}</h3><p>${esc(description.slice(0,220))}</p>${descriptionStatus}<span class="status-pending">विक्रेता पुष्टि बाकी</span><div class="product-actions"><small>कीमत और स्टॉक<br>पुष्टि बाकी</small><a href="#/product/${encodeURIComponent(p.id)}">विवरण देखें →</a></div></div></article>`;
+ return `<article class="product-card" data-product-id="${esc(p.id)}" data-division="${d}"><a class="product-art ${tone}" data-product-id="${esc(p.id)}" href="#/product/${encodeURIComponent(p.id)}" aria-label="${esc(title)} का विवरण खोलें"></a><div class="product-info"><div class="product-meta"><span>${esc(p.id)}</span>${catalogueProductLocality(p)}</div><h3>${esc(title)}</h3><p>${esc(description.slice(0,220))}</p>${descriptionStatus}<span class="status-pending">${referenceOnly?"केवल जिला संदर्भ":"विक्रेता पुष्टि बाकी"}</span><div class="product-actions"><small>${referenceOnly?"बिक्री उपलब्ध नहीं":"कीमत और स्टॉक<br>पुष्टि बाकी"}</small><a href="#/product/${encodeURIComponent(p.id)}">विवरण देखें →</a></div></div></article>`;
 }
 function cards(rows,limit=48){return rows.length?`<div class="product-grid">${rows.slice(0,limit).map(card).join("")}</div>`:`<div class="empty-state">🔎<br><b>अभी इस खोज में कोई रिकॉर्ड नहीं मिला।</b><p>दूसरा नाम या जिला चुनें। इससे यह साबित नहीं होता कि वहाँ उत्पादक नहीं हैं।</p></div>`}
 // Legacy category codes remain in the source for lineage and collection placement.
@@ -419,7 +420,7 @@ function product(id){
  const p=S.records.find(x=>x.id===id);
  if(!p)return notFound();
  if(isCatalogueService(p))return serviceReference(p);
- const d=divFor(p),m=DIV[d];
+ const d=divFor(p),m=DIV[d],referenceOnly=p.marketplace_reference_only===true;
  const has=(value)=>value!==undefined&&value!==null&&String(value).trim()!=="";
  const descriptionEvidence=descriptionEvidenceFor(p);
  const descriptionStatusLabel=descriptionEvidence.length?"स्रोत-आधारित संदर्भ उपलब्ध":p.description_status==="SOURCE_BACKED"?"स्रोत लिंक अभी उपलब्ध नहीं":p.description_status==="NEEDS_REVIEW"?"विवरण समीक्षा में":"विवरण पर शोध जारी";
@@ -456,20 +457,20 @@ function product(id){
  ];
  return `<div class="page-shell"><div class="result-line"><a href="#/browse/${d}">← ${m.short} पर लौटें</a><span class="pill pending">सिर्फ खोज-संदर्भ</span></div>
  <div class="split-section product-detail-hero" style="align-items:start"><div class="product-art product-detail-art ${m.tone}" data-product-id="${esc(p.id)}"></div>
- <div><p class="eyebrow ${m.tone}">${m.name}</p><h1 style="color:var(--blue);font-size:34px;margin:8px 0 14px">${esc(p.name_hi||p.name)}</h1><div class="product-meta"><span>${esc(p.id)}</span>${catalogueProductLocality(p)}</div><span class="status-pending" style="margin:14px 0">विक्रेता पुष्टि बाकी</span><p style="color:var(--muted)">${esc(p.description_hi||p.description||"इस रिकॉर्ड का विवरण उपलब्ध नहीं।")}</p>
+ <div><p class="eyebrow ${m.tone}">${m.name}</p><h1 style="color:var(--blue);font-size:34px;margin:8px 0 14px">${esc(p.name_hi||p.name)}</h1><div class="product-meta"><span>${esc(p.id)}</span>${catalogueProductLocality(p)}</div><span class="status-pending" style="margin:14px 0">${referenceOnly?"केवल जिला संदर्भ":"विक्रेता पुष्टि बाकी"}</span><p style="color:var(--muted)">${esc(p.description_hi||p.description||"इस रिकॉर्ड का विवरण उपलब्ध नहीं।")}</p>
  ${descriptionResearchMarkup}
- ${foodCatalogueGroups.has(p.category_group) ? `<section class="notice-panel" data-food-label-status aria-labelledby="food-label-heading">
+ ${!referenceOnly&&foodCatalogueGroups.has(p.category_group) ? `<section class="notice-panel" data-food-label-status aria-labelledby="food-label-heading">
   <strong id="food-label-heading">पैक की सामग्री, पोषण और एलर्जी</strong>
   <p data-food-label-message>इस कैटलॉग संदर्भ से किसी खास पैक की सामग्री, पोषण या एलर्जी की स्थिति सत्यापित नहीं है। इससे यह नहीं पता चलता कि पैक में कोई एलर्जी वाली सामग्री है या नहीं। खरीदने से पहले उसी पैक का जाँचा हुआ लेबल देखें।</p>
   <button class="secondary-button" type="button" data-action="read-food-label-status">एलर्जी की स्थिति सुनें</button>
  </section>` : ""}
- ${notice("यह खरीदने योग्य listing नहीं है। seller, exact item, origin, अनुपालन, कीमत, stock और delivery की पुष्टि बाकी है।")}
+ ${referenceOnly?notice("खरीद, बिक्री और इस संदर्भ से आवेदन उपलब्ध नहीं हैं।"):`${notice("यह खरीदने योग्य listing नहीं है। seller, exact item, origin, अनुपालन, कीमत, stock और delivery की पुष्टि बाकी है।")}
  <details class="accordion" data-stock-arrival-guidance>
   <summary>स्टॉक आने की सूचना</summary>
   <p>अभी इस संदर्भ पर स्टॉक की सूचना माँगने की सुविधा उपलब्ध नहीं है।</p>
   <p>सूचना अलग से माँगनी होगी। खेप पहुँचने, जाँच होने और आपके क्षेत्र में बिक्री के लिए खुलने की पुष्टि ज़रूरी है। ऐसी सूचना अग्रिम बुकिंग, ऑर्डर या भुगतान नहीं है।</p>
  </details>
- <div class="hero-actions"><a class="primary-button" href="#/apply/producer?product_id=${encodeURIComponent(p.id)}">मैं यह उत्पाद बनाता/बनाती हूँ</a><a class="secondary-button" href="#/apply/seller?product_id=${encodeURIComponent(p.id)}">मैं इसे बेचता/बेचती हूँ</a>${richCity?'<a class="primary-button" href="#/commercial-city">वर्तमान सत्यापित उपलब्धता देखें</a><p class="gs-form-note">संदर्भ को अपने आप उपलब्ध SKU या स्टॉक नहीं मानते।</p>':`<button class="primary-button" type="button" data-gs-action="cart-add-reference" data-gs-product-id="${esc(p.id)}">🛒 कार्ट preview में जोड़ें</button><a class="secondary-button" href="#/workspace/customer/cart">कार्ट देखें</a><button class="secondary-button" type="button" data-gs-action="xj-start" data-gs-product-id="${esc(p.id)}">इस संदर्भ से DEMO journey शुरू करें</button>`}</div></div></div>
+ <div class="hero-actions"><a class="primary-button" href="#/apply/producer?product_id=${encodeURIComponent(p.id)}">मैं यह उत्पाद बनाता/बनाती हूँ</a><a class="secondary-button" href="#/apply/seller?product_id=${encodeURIComponent(p.id)}">मैं इसे बेचता/बेचती हूँ</a>${richCity?'<a class="primary-button" href="#/commercial-city">वर्तमान सत्यापित उपलब्धता देखें</a><p class="gs-form-note">संदर्भ को अपने आप उपलब्ध SKU या स्टॉक नहीं मानते।</p>':`<button class="primary-button" type="button" data-gs-action="cart-add-reference" data-gs-product-id="${esc(p.id)}">🛒 कार्ट preview में जोड़ें</button><a class="secondary-button" href="#/workspace/customer/cart">कार्ट देखें</a><button class="secondary-button" type="button" data-gs-action="xj-start" data-gs-product-id="${esc(p.id)}">इस संदर्भ से DEMO journey शुरू करें</button>`}</div>`}</div></div>
  <section class="panel provenance-panel" aria-labelledby="provenance-heading" data-product-id="${esc(p.id)}">
   <div class="panel-head"><h3 id="provenance-heading">स्रोत और प्रमाण की पारदर्शिता</h3><span class="pill pending">कैटलॉग स्रोत</span></div>
   <p class="provenance-intro">यह पैनल उपलब्ध catalogue metadata दिखाता है। किसी स्रोत का नाम या URL अपने-आप उत्पाद की वास्तविक उत्पत्ति, वर्तमान उपलब्धता, विक्रेता या प्रमाणित दावे को सिद्ध नहीं करता।</p>

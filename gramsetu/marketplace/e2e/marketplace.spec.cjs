@@ -2715,6 +2715,26 @@ test("catalogue keeps the product visible when its description evidence is unava
   await expect(service.getByRole("link",{name:/पर्यटन/})).toHaveCount(0);
 });
 
+test("the Neemuch district culinary reference stays outside commerce", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/search?q=LOCAL-0061"; });
+  const card = page.locator('.product-card[data-product-id="LOCAL-0061"]');
+  await expect(card.locator(".status-pending")).toHaveText("केवल जिला संदर्भ");
+  await card.locator('a[href="#/product/LOCAL-0061"]').first().click();
+  const detail = page.locator(".product-detail-hero");
+  const checkReference = async () => {
+    await expect(detail.getByRole("heading", { name:"नीमच हरी अफीम पत्ती भाजी", exact:true })).toBeVisible();
+    await expect(detail).toContainText("खरीद, बिक्री और इस संदर्भ से आवेदन उपलब्ध नहीं हैं।");
+    await expect(detail.locator(".hero-actions, [data-food-label-status], [data-stock-arrival-guidance], .product-detail-art img")).toHaveCount(0);
+    await expect(page.locator(".provenance-links a")).toHaveAttribute("href", "https://neemuch.nic.in/en/culinary-delights/");
+  };
+  await checkReference();
+  await page.reload();
+  await checkReference();
+  await page.evaluate(() => { location.hash = "#/product/MP-0001"; });
+  await expect(detail.locator('a[href*="/apply/producer"]')).toBeVisible();
+});
+
 test("consumer product cards use exact-SKU photos or honest pending states only", async ({ page }) => {
   await openApp(page);
   const manifest=await page.evaluate(async()=>fetch("./product-image-manifest-v2.json",{cache:"no-store"}).then(r=>r.json()));

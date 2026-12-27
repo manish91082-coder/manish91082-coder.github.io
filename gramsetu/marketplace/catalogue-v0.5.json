@@ -11265,6 +11265,7 @@
       "delivery": "perishable",
       "price_status": "Local producer quote and pack/route pending",
       "listing_status": "Discovery reference only; marketplace listing disabled until independent review",
+      "marketplace_reference_only": true,
       "is_local_speciality": true,
       "is_gi_claim": false,
       "seller_verified": false,
@@ -11274,7 +11275,7 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "नीमच हरी अफीम पत्ती भाजी",
-      "description_hi": "“नीमच हरी अफीम पत्ती भाजी” यह मध्य प्रदेश के स्थानीय स्वाद या तैयार खाद्य उत्पाद का संदर्भ है। सामग्री, तैयारी या प्रसंस्करण का प्रकार, शुद्ध मात्रा, ताज़गी, पैक, भंडारण और लागू खाद्य-संबंधी जानकारी निर्माता से पुष्टि के बाद दर्ज होगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
+      "description_hi": "नीमच जिला प्रशासन के पाक-संस्कृति पेज में इस व्यंजन का उल्लेख है। यह केवल जिला संदर्भ है। बिक्री योग्य खाद्य श्रेणी और स्रोत की स्वतंत्र जाँच बाकी है।",
       "description_status": "RESEARCH_PENDING"
     },
     {
