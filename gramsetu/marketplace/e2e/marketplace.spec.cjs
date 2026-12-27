@@ -3208,28 +3208,42 @@ test("exact catalogue media is cached offline while archived image references st
   expect(featuredOffline.filter(image=>!image.ok),"Featured concept images must decode offline").toEqual([]);
 });
 
-test("catalogue card rejects cross-SKU and marked preview images without a substitute", async ({browser,baseURL}) => {
-  const context=await browser.newContext({baseURL,serviceWorkers:"block"});
+test("catalogue card rejects cross-SKU, marked and duplicate preview images without a substitute", async ({browser,baseURL},testInfo) => {
+  const {viewport,isMobile,hasTouch}=testInfo.project.use;
+  const context=await browser.newContext({baseURL,viewport,isMobile,hasTouch,serviceWorkers:"block"});
   const page=await context.newPage();
   const manifest=structuredClone(require("../product-image-manifest-v2.json"));
   const wrong=manifest.records.find(row=>row.product_id==="CRAFT-0018");
   const marked=manifest.records.find(row=>row.product_id==="CRAFT-0001");
   wrong.image.source_product_id=marked.product_id;
   marked.image.visible_text_or_brand=true;
-  const blocked=new Set([wrong,marked].map(row=>new URL(row.image.url,baseURL).pathname));
+  const duplicate=manifest.records.find(row=>row.product_id==="MP-0088");
+  const similarlyNamed=manifest.records.find(row=>row.product_id==="MP-0154");
+  expect(duplicate.name_hi).toBe(similarlyNamed.name_hi);
+  expect(duplicate.image.normalization_sha256).not.toBe(similarlyNamed.image.normalization_sha256);
+  manifest.records.push(structuredClone(duplicate));
+  const blocked=new Set([wrong,marked,duplicate].map(row=>new URL(row.image.url,baseURL).pathname));
   const attempted=[];
   page.on("request",request=>{
     if(blocked.has(new URL(request.url()).pathname))attempted.push(request.url());
   });
   try{
     await page.route("**/product-image-manifest-v2.json",route=>route.fulfill({json:manifest}));
-    for(const row of [wrong,marked]){
+    for(const row of [wrong,marked,duplicate]){
       await page.goto("./#/product/"+row.product_id);
       const frame=page.locator('.product-detail-art[data-product-id="'+row.product_id+'"]');
       await expect(frame).toHaveAttribute("data-image-status","IMAGE_PENDING");
       await expect(frame.locator("img")).toHaveCount(0);
       await expect(page.locator(".gs-product-image-status",{hasText:"इस उत्पाद की सही तस्वीर"})).toBeVisible();
     }
+    await page.goto("./#/product/"+similarlyNamed.product_id);
+    const other=page.locator('.product-detail-art[data-product-id="'+similarlyNamed.product_id+'"] img');
+    await expect(other).toHaveAttribute("src",similarlyNamed.image.url);
+    await expect(other).toHaveAttribute("data-image-source-sku",similarlyNamed.product_id);
+    await other.scrollIntoViewIfNeeded();
+    await expect.poll(()=>other.evaluate(img=>img.naturalWidth)).toBeGreaterThan(0);
+    expect(similarlyNamed.image).toMatchObject({rights_status:"REVIEW_PENDING",commercial_use_allowed:false});
+    await expect(page.getByText("यह खरीदने योग्य listing नहीं है।",{exact:false})).toBeVisible();
     expect(attempted).toEqual([]);
   }finally{
     await context.close();

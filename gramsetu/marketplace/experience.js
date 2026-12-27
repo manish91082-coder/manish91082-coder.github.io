@@ -3664,7 +3664,14 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var productImageManifest = data[6];
     state.productImageManifest = productImageManifest && productImageManifest.schema_version === "gramsetu-product-image-manifest/2.0" && Array.isArray(productImageManifest.records) ? productImageManifest : null;
     if (!state.productImageManifest) state.dataWarnings.push("Exact-SKU product image manifest");
-    state.productImageBySku = Object.fromEntries((state.productImageManifest && state.productImageManifest.records || []).map(function (x) { return [String(x.product_id), x]; }));
+    var imageBySku = Object.create(null);
+    (state.productImageManifest && state.productImageManifest.records || []).forEach(function (record) {
+      var id = record && record.product_id;
+      if (typeof id !== "string" || !id) return;
+      // A conflicting manifest entry must leave the SKU without a selected image.
+      imageBySku[id] = Object.hasOwn(imageBySku, id) ? null : record;
+    });
+    state.productImageBySku = imageBySku;
     state.images = Array.isArray(data[1].assets) ? data[1].assets : [];
     state.legacyImages = Array.isArray(data[2].assets) ? data[2].assets : [];
     state.mpMaster = data[3] && data[3].schema_version === "gramsetu-mp-administrative-master/1.0" ? data[3] : null;
