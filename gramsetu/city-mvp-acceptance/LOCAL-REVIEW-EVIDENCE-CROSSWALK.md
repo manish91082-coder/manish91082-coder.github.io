@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 9ab371b8
+## City local evidence through 5360b575
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -31,6 +31,10 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E04/E11 · seller dispatch | `1d18d119b29943f4a92476033c728d12d5dd683a` | Missing or mismatched transfer history kept acknowledged dispatch read-only. Separate disposable PostgreSQL 17.12 and Chromium run verified one transfer, one source movement, 3 to 2 stock, zero payments and exact replay on the first lost reply. [Native and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107218300) |
 | E04/E11 · counter receipt | `0aa1583de3a5f7d74ccd2e01ade7a321fe7f5edf` | Matching transfer, disposition and quantities were required for history confirmation. Chromium and disposable PostgreSQL 17.12 verified accepted, short-held and damaged-held receipts, wrong-actor denial and rollback with zero payments. Held stock had zero available quantity. [Native and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107284042) |
 | E04/E11 · assigned distributor stock | `9ab371b807bc4fe0e474ec73b9f10fc62da95772` | Scoped assignment refresh retained focus, ignored repeated activation, recovered on explicit retry and sent no write. Expiry renewal and role checks passed on desktop and mobile-width Chromium. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107313405) |
+| E07 · acknowledged seller packing | `5b971f3bdce0c971c757a8d219d81c4455dccc1a` | Chromium at 320, 390 and 1440 px kept an acknowledged pack read-only when delayed queue rows stayed or returned. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107379753) |
+| E07 · actual local packing and handover | `c4ea0ee30ca6922ec4b620c12784862d1f627fb3` | Disposable PostgreSQL 17.12 and loopback Chromium delivered the same synthetic order once. Two delayed copies of the pack queue offered no further write. There was one pack, one synthetic capture, one handover and zero refunds. [Native and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107412917) |
+| E07/E11 · acknowledged counter handover | `d19d6cf7f90ba95b2642c0a9f8157ca2405e09a5` | The delayed assigned row had no proof input or action after exact acknowledgement. Browser account, offline and authorization regressions passed, together with an actual local PostgreSQL fulfilment replay. [Browser and native proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107442283) |
+| E07 · buyer receipt after handover | `5360b575a7d499ce5f94951638311a6e51fc200a` | At 360 and 1280 px, simulated read failures cleared prior receipt content and retained an explicit retry with keyboard focus. Owner retry recovered the original payment amount and TXT. A separate buyer could not see it. PostgreSQL kept one issued receipt, one pack, one synthetic capture and one handover. [Native and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107485484) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
