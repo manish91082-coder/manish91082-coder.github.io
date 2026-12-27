@@ -67,7 +67,9 @@ export function mountCityCommercialMembershipDocuments(path,target){
  if(configuredRole&&(!Object.hasOwn(roles,configuredRole)||routeRole&&configuredRole!==routeRole)){status.textContent="भूमिका का चयन मेल नहीं खाता। दस्तावेज़ अभी उपलब्ध नहीं हैं।";return{dispose(){section.remove();}};}
  const selectedRole=routeRole||configuredRole;
  if(selectedRole)section.insertBefore(el("p","दस्तावेज़ भूमिका: "+roles[selectedRole]),status);
- let disposed=false,epoch=0,user=null,busy=false,pending=null;const urls=new Set();
+ let disposed=false,epoch=0,user=null,busy=false,refreshing=false,pending=null;const urls=new Set();
+ const reload=btn("स्थिति फिर जाँचें",()=>{if(!busy&&!refreshing)void refresh();});
+ section.append(reload);
  const live=v=>!disposed&&section.isConnected&&epoch===v&&cfg===c;
  const rpc=(name,args={})=>{if(!allowed.has(name))throw Error("DOCUMENT_RPC_DENIED");return c.callRpc(name,args);};
  const session=async()=>{const id=(await c.getSession())?.user?.id;return ID.test(id||"")?id:null;};
@@ -75,7 +77,9 @@ export function mountCityCommercialMembershipDocuments(path,target){
  const clearUrls=()=>{for(const u of urls)URL.revokeObjectURL(u);urls.clear();};
  const notice=s=>{if(!disposed)status.textContent=s;};
  async function refresh(){
-  const v=++epoch;clearUrls();body.replaceChildren();notice("दस्तावेज़ जाँचे जा रहे हैं…");
+  const v=++epoch;refreshing=true;
+  reload.setAttribute("aria-disabled","true");reload.setAttribute("aria-busy","true");
+  clearUrls();body.replaceChildren();notice("दस्तावेज़ जाँचे जा रहे हैं…");
   try{
    const id=await session();if(!live(v))return;if(id!==user){user=id;pending=null;}
    if(!id){notice("अपने सुरक्षित खाते में साइन इन करें।");return;}
@@ -105,9 +109,14 @@ export function mountCityCommercialMembershipDocuments(path,target){
     if(!row.templates.length)card.append(el("p","मंज़ूर दस्तावेज़ प्रारूप अभी नहीं है।"));
     body.append(card);
    }
-   body.append(el("p","निजी पहचान या बैंक दस्तावेज़ यहाँ अपलोड न करें। अपने फ़ोन के कीबोर्ड से बोलकर लिख सकते हैं; ऐप कोई आवाज़ रिकॉर्ड नहीं करता। OCR या फोटो पढ़ने के लिए सिर्फ अलग स्वीकृत सुरक्षित स्थानीय प्रक्रिया का उपयोग करें; बाहरी AI को निजी दस्तावेज़ न दें।"),btn("स्थिति फिर जाँचें",()=>{if(!busy)void refresh();}));
+   body.append(el("p","निजी पहचान या बैंक दस्तावेज़ यहाँ अपलोड न करें। अपने फ़ोन के कीबोर्ड से बोलकर लिख सकते हैं; ऐप कोई आवाज़ रिकॉर्ड नहीं करता। OCR या फोटो पढ़ने के लिए सिर्फ अलग स्वीकृत सुरक्षित स्थानीय प्रक्रिया का उपयोग करें; बाहरी AI को निजी दस्तावेज़ न दें।"));
    notice("अपने खाते की स्थिति सर्वर से जाँची गई।");
   }catch{if(live(v)){body.replaceChildren();notice("अनुमोदित दस्तावेज़ अभी उपलब्ध नहीं हैं।");}}
+  finally{
+   if(live(v)){
+    refreshing=false;reload.removeAttribute("aria-disabled");reload.removeAttribute("aria-busy");
+   }
+  }
  }
  async function open(v,id,row,t,item,issue){
   if(busy||!live(v)||issue&&c.membershipReadOnly===true)return;busy=true;

@@ -17,7 +17,12 @@ async function boot(page,opts={}){
     return {user:{id:qa.user}};
   },loadApprovedDocumentTemplate:async()=>opts.badTemplate?"wrong":TEMPLATE,
     loadApprovedAgreementTerms:async()=>opts.badTerms?"wrong":TERMS,callRpc:async(name,args={})=>{
-      qa.calls.push({name,args});if(name==="list_my_city_commercial_membership_documents")return qa.user===U?(opts.extraRole?[qa.row,otherRow]:[qa.row]):[];
+      qa.calls.push({name,args});
+      if(name==="list_my_city_commercial_membership_documents"){
+       if(qa.listGate)await qa.listGate;
+       if(qa.listFails)throw Error("Synthetic list read failed");
+       return qa.user===U?(opts.extraRole?[qa.row,otherRow]:[qa.row]):[];
+      }
       if(name==="issue_my_city_commercial_membership_document"){qa.doc=DOC;qa.t.document_id=DOC;return DOC;}
       if(name==="read_my_city_commercial_membership_document")return qa.user===U?{document_id:DOC,kind:t.kind,template_version:t.template_version,template_sha256:t.template_sha256,role:row.role,issued_at:"2026-12-24T12:10:00Z",accepted_at:row.accepted_at,organisation_display_name:opts.role==="SELLER"?"QA public seller":null,policy_id:POL,terms_version:row.terms_version,terms_sha256:row.terms_sha256,privacy_version:row.privacy_version,status:qa.revoked?"INACTIVE":t.kind==="AGREEMENT_RECEIPT"?"ACCEPTANCE_RECEIPT":"CURRENT_GRAMSETU_ROLE",official_government_credential:false,digital_signature:false,...qa.metadataOverride}:null;
       throw Error("denied");
@@ -51,6 +56,39 @@ test("inactive role blocks a stale card or certificate while a historical agreem
  const html=await fs.readFile(await (await download).path(),"utf8");
  expect(html).toContain("स्वीकृति की पावती; भूमिका मंज़ूरी का प्रमाण नहीं");
  expect(html).not.toContain("ग्रामसेतु की वर्तमान भूमिका जाँची गई");
+});
+test("keyboard status refresh keeps retry available and clears stale cards",async({page})=>{
+ const panel=await boot(page,{kind:"ROLE_CARD",existing:true});
+ const refresh=panel.getByRole("button",{name:"स्थिति फिर जाँचें"});
+ const open=panel.getByRole("button",{name:"दस्तावेज़ खोलें"});
+ await expect(open).toBeVisible();
+ await page.evaluate(()=>{
+  qa.listFails=true;
+  qa.listGate=new Promise(resolve=>{qa.releaseList=resolve;});
+ });
+ await refresh.focus();
+ await page.keyboard.press("Enter");
+ await expect(panel.getByRole("status")).toHaveText("दस्तावेज़ जाँचे जा रहे हैं…");
+ await expect(refresh).toBeFocused();
+ await expect(refresh).toHaveAttribute("aria-disabled","true");
+ await expect(open).toHaveCount(0);
+ await page.keyboard.press("Enter");
+ expect(await page.evaluate(()=>qa.calls.length)).toBe(2);
+
+ await page.evaluate(()=>qa.releaseList());
+ await expect(panel.getByRole("status")).toHaveText("अनुमोदित दस्तावेज़ अभी उपलब्ध नहीं हैं।");
+ await expect(refresh).toBeFocused();
+ await expect(refresh).toBeEnabled();
+ await expect(open).toHaveCount(0);
+
+ await page.evaluate(()=>{
+  qa.listGate=null;qa.listFails=false;qa.row.role_current=false;
+ });
+ await page.keyboard.press("Enter");
+ await expect(panel.getByText("यह दस्तावेज़ वर्तमान मंज़ूरी में उपलब्ध नहीं है।",{exact:true})).toBeVisible();
+ await expect(refresh).toBeFocused();
+ await expect(open).toHaveCount(0);
+ expect(await page.evaluate(()=>qa.calls.map(call=>call.name))).toEqual(Array(3).fill("list_my_city_commercial_membership_documents"));
 });
 test("actual-shaped approved agreement receipt downloads safe printable HTML; owner switch clears",async({page})=>{
  const p=await boot(page);
