@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through a758eff1
+## City local evidence through 2f35e6bf
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -42,6 +42,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E04/E05 · recall recovery and two-seller bag | `66431680e095f0166d1604577c4eb08248a09cd6` | Desktop and Mobile Chromium with disposable PostgreSQL verified that a recalled lot invalidated prior checkout consent. Fresh consent produced one batch, order and reservation for the remaining offer and no payment. The normal two-seller exact fee and foreign receipt denial passed separately in both browsers. [Native and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107862645) |
 | E04/E05 · origin activity and shared collection stock | `acd5c002b95b13f61c83fa4548dd1daae8f9b804` | Verified packing never matched the manufacture filter. The last-unit reservation removed both exact-SKU placements. The municipal example confirmed the remaining gap in rural-jurisdiction admission. Rich catalogue Chromium at 390 and 1440 px passed with neutral Hindi activity wording. [Native and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107976802) |
 | E04/E05 · verified rural placement candidate | `a758eff1d32fc36ec5814b429a804c9eaad01a2b` | Native disposable tests excluded municipal, unknown, expired, revoked and mismatched reviews from Village. Exact rural packing reused one Art offer ID, lot and reservation. Guest contract and desktop/mobile-width Chromium passed locally. Reviewed locality issuance and exact hosted assembly are still open. [Native and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8108072723) |
+| E04 · independent locality review workflow | `2f35e6bfe879b562e8cb7fd9c1a8fa5563b52056` | Disposable TEST SQL proved assigned verifier proposal, assigned Operations approval, role-scoped readback, exact retries, stale proposal denial and revocation. The Art offer survived locality revocation and stock was unchanged. Scoped operator form, runtime and hosted validation remain open. [Native proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8108163460) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
