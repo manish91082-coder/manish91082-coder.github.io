@@ -2640,6 +2640,8 @@ test("catalogue keeps the product visible when its description evidence is unava
     description = row.description_hi;
     row.description_evidence = [null, {source_url:"not an absolute web URL"}, {source_url:"https://"}, {source_url:"https://fixture@example.invalid/reference"}];
     row.source_url = "https://";
+    const service = payload.records.find(record => record.id === "MP-0030");
+    service.source_url = "https://example.invalid:abc/source";
     await route.fulfill({response,json:payload});
   });
   await openApp(page);
@@ -2655,6 +2657,10 @@ test("catalogue keeps the product visible when its description evidence is unava
   await expect(page.locator(".provenance-links a")).toHaveCount(0);
   await page.evaluate(() => {location.hash = "#/product/MP-0001";});
   await expect(page.locator('.provenance-links a')).toHaveAttribute("href","https://invest.mp.gov.in/export-promotion/");
+  await page.evaluate(() => {location.hash = "#/product/MP-0030";});
+  const service = page.locator("[data-catalogue-service-reference]");
+  await expect(service).toBeVisible();
+  await expect(service.getByRole("link",{name:"मूल पर्यटन संदर्भ खोलें"})).toHaveCount(0);
 });
 
 test("consumer product cards use exact-SKU photos or honest pending states only", async ({ page }) => {
@@ -6085,7 +6091,11 @@ test("service-only catalogue reference does not gain a product detail listing", 
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/product/MP-0030"; });
   await expect(page.locator(".provenance-panel")).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "यह रास्ता अभी उपलब्ध नहीं है" })).toBeVisible();
+  const service = page.locator("[data-catalogue-service-reference]");
+  await expect(service).toBeVisible();
+  await expect(service.locator(".notice-panel")).toContainText("बुकिंग की पुष्टि उपलब्ध नहीं");
+  await expect(service.getByRole("link",{name:"मूल पर्यटन संदर्भ खोलें"})).toHaveAttribute("href","https://invest.mp.gov.in/export-promotion/");
+  await expect(service.getByRole("button")).toHaveCount(0);
 });
 
 
