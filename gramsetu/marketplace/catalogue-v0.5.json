@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 887,
-    "description_research_pending_count": 307,
+    "source_backed_description_count": 890,
+    "description_research_pending_count": 304,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 337,
+    "description_evidence_url_count": 341,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -26913,8 +26913,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "पंचगव्य मूल घोल",
-      "description_hi": "“पंचगव्य मूल घोल” यह पंचगव्य-आधारित उत्पाद है। वास्तविक घटक, निर्माण-विधि, तरल या ठोस रूप, पैक, भंडारण, उपयोग-विधि और सावधानियाँ उपलब्ध उत्पाद-विनिर्देश के अनुसार दर्ज की जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "पंचगव्य मूल घोल कृषि में उपयोग के लिए तैयार किए जाने वाले पंचगव्य के तरल मिश्रण का संदर्भ है। निर्माता, इस बैच की सामग्री, घोल की सांद्रता, पैक और उपयोग निर्देश की पुष्टि बाकी है।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Tamil Nadu Agricultural University documents Panchagavya as an agricultural stock solution. Product-specific supplier, concentration and batch verification remain pending.",
+          "source_url": "https://agritech.tnau.ac.in/org_farm/orgfarm_panchakavya.html",
+          "source_title": "तमिलनाडु कृषि विश्वविद्यालय का पंचगव्य मूल घोल संदर्भ",
+          "evidence_type": "AGRICULTURAL_UNIVERSITY_EXTENSION",
+          "checked_on": "2026-12-27"
+        }
+      ]
     },
     {
       "id": "KBR-05-002",

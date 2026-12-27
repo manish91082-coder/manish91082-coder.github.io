@@ -22826,9 +22826,17 @@
       "category": "पंचगव्य उत्पाद",
       "category_group": "panchagavya",
       "division": null,
-      "description_hi": "“पंचगव्य मूल घोल” यह पंचगव्य-आधारित उत्पाद है। वास्तविक घटक, निर्माण-विधि, तरल या ठोस रूप, पैक, भंडारण, उपयोग-विधि और सावधानियाँ उपलब्ध उत्पाद-विनिर्देश के अनुसार दर्ज की जाएँगी। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "पंचगव्य मूल घोल कृषि में उपयोग के लिए तैयार किए जाने वाले पंचगव्य के तरल मिश्रण का संदर्भ है। निर्माता, इस बैच की सामग्री, घोल की सांद्रता, पैक और उपयोग निर्देश की पुष्टि बाकी है।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "Tamil Nadu Agricultural University documents Panchagavya as an agricultural stock solution. Product-specific supplier, concentration and batch verification remain pending.",
+          "source_url": "https://agritech.tnau.ac.in/org_farm/orgfarm_panchakavya.html",
+          "source_title": "तमिलनाडु कृषि विश्वविद्यालय का पंचगव्य मूल घोल संदर्भ",
+          "evidence_type": "AGRICULTURAL_UNIVERSITY_EXTENSION",
+          "checked_on": "2026-12-27"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
