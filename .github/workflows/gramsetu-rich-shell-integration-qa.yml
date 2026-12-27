@@ -7,6 +7,9 @@ on:
       - "gramsetu/marketplace/**"
       - "gramsetu/city-mvp-acceptance/**"
       - ".github/workflows/gramsetu-rich-shell-integration-qa.yml"
+      - "scripts/check_gramsetu_city_preview_metadata.mjs"
+      - "scripts/check_gramsetu_protected_preview.mjs"
+      - "scripts/test_gramsetu_protected_preview.mjs"
       - "scripts/package_gramsetu_rich_city_closed.py"
       - "scripts/package_gramsetu_rich_city_closed_v2.py"
       - "scripts/package_gramsetu_rich_city_closed_v4.py"
@@ -129,6 +132,7 @@ jobs:
           git rev-parse HEAD
           node --test gramsetu/marketplace/e2e/village-city-browser-bridge.test.mjs gramsetu/marketplace/e2e/rich-shell-binding.test.mjs
           node --test gramsetu/marketplace/e2e/city-slot-replacement-actor.test.mjs
+          node --test scripts/test_gramsetu_protected_preview.mjs
           node gramsetu/marketplace/e2e/rich-city-shell-bound-restore.cjs
           node gramsetu/marketplace/e2e/rich-city-shell-two-tab-restore.cjs
           node gramsetu/marketplace/e2e/gaon-receipt-reload-sync.cjs
