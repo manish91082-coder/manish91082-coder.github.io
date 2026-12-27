@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 7c7d3f5d
+## City local evidence through 8fb51bb1
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -114,6 +114,8 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E02 | Enrollment acknowledged server readback | `46d5628a7d3b3011d12be3ee7a9aa081257dbf15` | Synthetic Chromium requires the matching record before profile activation and verifies fresh-page readback without duplicate submit. Twenty-six enrollment and reviewer tests passed. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111664243) |
 
 | E02 | Inactive role and historical agreement documents | `7c7d3f5d6172ac81f629456962fde59505417aa8` | Fourteen synthetic Chromium tests verify inactive card/certificate suppression, historical agreement print, revoked status and role/account isolation. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111703247) |
+
+| E05 | Changed pickup window on City bag confirmation | `8fb51bb1897a38f4dc98737aee5effe4c62f8f74` | Twenty synthetic Chromium tests cover affected-only slot reset, fresh consent and one matching batch. Native SQL cases remain separate. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111747464) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
