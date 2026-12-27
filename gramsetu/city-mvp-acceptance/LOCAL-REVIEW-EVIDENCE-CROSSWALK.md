@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through ddf237de
+## City local evidence through 576690c1
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -203,6 +203,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E06/E07 | Counter draft keyboard and recovery | `6e4f1c967d88445413fe5f7fac905f23bd63631a` | Local 390/1440 Chromium retained lookup focus, retried the read, and recovered a lost synthetic review response without another submission. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8116429085) |
 | E05/E07 | Dispatch keyboard recovery | `ccf9f21de68cca0bc54b8be080a626e7a53db732` | Synthetic Chromium 390/1440 retained keyboard recovery, prohibited repeat requests while pending, and required the exact quantity to clear the original dispatch. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8116528732) |
 | E06/E07 | Seller decline keyboard recovery | `ddf237de6209d42885c4a3c6278596978e6718fa` | Focused synthetic browser checks passed at 390/1440, with the seller decision and counter operation suite passing at 320/390/1440. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8116590869) |
+| E02 | Membership document status refresh | `576690c11992dac7a06d526565c989cf8ef4d07a` | Keyboard retry stays available, stale cards are cleared, and mobile/desktop Chromium pass the 22-test document regression. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8116653660) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
