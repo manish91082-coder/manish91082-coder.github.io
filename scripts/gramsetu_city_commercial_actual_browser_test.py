@@ -169,7 +169,7 @@ def scoped_rpc(db,name,actor,guest,values):
 def bridge(db,case,fixture):
     """Same-origin local static module + precise QA RPC, serialized DB savepoints."""
     mutex=threading.Lock();calls=[]
-    modules={"bag":("city-commercial-bag.js",),"catalogue":("city-commercial-catalogue-import.js",),"accepted_buyer":("city-commercial-buyer.js","city-commercial-public-disclosure.js"),"cancel_buyer":("city-commercial-buyer.js","city-commercial-public-disclosure.js")}[case]
+    modules={"bag":("city-commercial-bag.js","city-commercial-public-disclosure.js"),"catalogue":("city-commercial-catalogue-import.js",),"accepted_buyer":("city-commercial-buyer.js","city-commercial-public-disclosure.js"),"cancel_buyer":("city-commercial-buyer.js","city-commercial-public-disclosure.js")}[case]
     static={name:(ROOT/"gramsetu/marketplace"/name).read_bytes() for name in modules}
     endpoint={"bag":"/qa/bag-rpc","catalogue":"/qa/rpc","accepted_buyer":"/qa/accepted-buyer-orders","cancel_buyer":"/qa/cancel-buyer-orders"}[case]
     class Handler(BaseHTTPRequestHandler):
