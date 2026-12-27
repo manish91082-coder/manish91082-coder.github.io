@@ -30,19 +30,19 @@ const options = { eligible: true, centreAvailable: true, homeAvailable: true,
         const mount = reviewed => page.evaluate(async ({ buyer, order, options, reviewed }) => {
           const app = await import('/returns.js');
           window.panel?.dispose();
-          window.qa = { actor: buyer, calls: [], defer: false, options };
+          window.qa = { actor: buyer, calls: [], writes: [], defer: false, options };
           const row = {
             orderId: order, productName: 'परीक्षण कपड़ा', orderQuantity: 2,
             deliveredAt: new Date(Date.now() - 60000).toISOString(),
             returnId: null, returnQuantity: null, returnReason: null, returnStatus: 'NO_RETURN',
             refundStatus: 'NONE', refundAmountMinor: null, returnDeadline: new Date(Date.now() + 86400000).toISOString(),
-            changeMindDeadline: new Date(Date.now() + 86400000).toISOString(), action: 'REQUEST_RETURN', packet: null, testOnly: true
+            changeMindDeadline: new Date(Date.now() + 60000).toISOString(), action: 'REQUEST_RETURN', packet: null, testOnly: true
           };
           window.panel = app.mountCityCommercialHomeReturns(document.querySelector('main'), 'customer', 'orders', {
             enabled: true, mode: 'test', homeTestEnabled: true, homeAftercareTestEnabled: true,
             getSession: async () => ({ user: { id: qa.actor } }),
             callRpc: async name => {
-              if (name !== 'list_my_city_commercial_home_return_work') throw Error('Unexpected write');
+              if (name !== 'list_my_city_commercial_home_return_work') { qa.writes.push(name); throw Error('Unexpected write'); }
               return { actorId: qa.actor, role: 'BUYER', mode: 'test', rows: [row] };
             },
             ...(reviewed ? { readHomeReturnOptions: async args => {
@@ -91,6 +91,32 @@ const options = { eligible: true, centreAvailable: true, homeAvailable: true,
         await page.evaluate(other => { qa.actor = other; qa.release(); }, randomUUID());
         await expect(page.getByRole('heading', { name: 'परीक्षण कपड़ा' })).toHaveCount(0);
         await expect(available).toHaveCount(0);
+        await mount(false);
+        const reason = page.getByLabel('वापसी का कारण');
+        const quantity = page.getByLabel('कितने पैक लौटाने हैं');
+        const consent = page.getByRole('checkbox');
+        const submit = page.getByRole('button', { name: 'वापसी अनुरोध भेजें' });
+        await expect(submit).toBeVisible();
+        const now = await page.evaluate(() => Date.now());
+        await reason.selectOption('CHANGE_OF_MIND');
+        await quantity.fill('2');
+        await consent.check();
+        await page.clock.setFixedTime(now + 120000);
+        await submit.press('Enter');
+        await expect(page.getByText(/मन बदलने पर वापसी का समय समाप्त/)).toBeVisible();
+        await expect(consent).not.toBeChecked();
+        await expect(reason.getByRole('option', { name: 'मन बदल गया' })).toHaveCount(0);
+        await expect(reason).toHaveValue('');
+        await expect(quantity).toHaveValue('2');
+        await reason.selectOption('DAMAGED');
+        await consent.check();
+        await page.clock.setFixedTime(now + 90000000);
+        await submit.press('Enter');
+        await expect(page.getByText('वापसी का समय समाप्त हो गया है। अनुरोध नहीं भेजा गया।', { exact: true })).toBeVisible();
+        await expect(consent).not.toBeChecked();
+        await expect(quantity).toHaveValue('2');
+        assert.deepEqual(await page.evaluate(() => qa.writes), []);
+        console.log(`PASS expired return deadlines report Hindi feedback and send no write at ${width}px`);
         console.log(`PASS #98 Hindi TEST-only return availability, altered selection and account switch at ${width}px`);
       } finally { await context.close(); }
     }

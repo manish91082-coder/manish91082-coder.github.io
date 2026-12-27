@@ -61,9 +61,27 @@ export function mountCityCommercialHomeReturns(panel,role,tab,config){
   for(const [k,v] of Object.entries(REASONS))if(k!=='CHANGE_OF_MIND'||Date.parse(row.changeMindDeadline)>=Date.now())reason.append(N('option',v,{value:k}));
   reasonLabel.append(reason);qtyLabel.append(qty);form.append(qtyLabel,reasonLabel,N('p','फिलहाल एक मंज़ूर केंद्र पर वापसी का रास्ता। अन्य मामलों के लिए मदद केंद्र से संपर्क करें।'));const c=consent(form,'मैं सही मात्रा और कारण के साथ वापसी अनुरोध दर्ज करना चाहता/चाहती हूँ।');
   if(typeof config.readHomeReturnOptions==='function')mountOptions(form,row,actor,g,reason,qty);
-  const button=N('button','वापसी अनुरोध भेजें',{type:'submit',class:'gs-action'});form.append(button);card.append(form);
-  form.oninput=()=>{if(document.activeElement!==c)c.checked=false;};
-  form.onsubmit=async e=>{e.preventDefault();if(busy||!active(g)||!c.checked)return;const n=Number(qty.value),why=reason.value;if(!Number.isInteger(n)||n<1||n>row.orderQuantity||!Object.hasOwn(REASONS,why)||Date.parse(why==='CHANGE_OF_MIND'?row.changeMindDeadline:row.returnDeadline)<Date.now())return;
+  const button=N('button','वापसी अनुरोध भेजें',{type:'submit',class:'gs-action'});
+  const feedback=N('p','',{role:'status','aria-live':'polite'});
+  form.append(button,feedback);card.append(form);
+  form.oninput=()=>{if(document.activeElement!==c){c.checked=false;feedback.textContent='';}};
+  form.onsubmit=async e=>{
+   e.preventDefault();
+   if(busy||!active(g)||!c.checked)return;
+   const n=Number(qty.value),why=reason.value;
+   if(!Number.isInteger(n)||n<1||n>row.orderQuantity||!Object.hasOwn(REASONS,why))return;
+   if(Date.parse(row.returnDeadline)<Date.now()){
+    c.checked=false;
+    feedback.textContent='वापसी का समय समाप्त हो गया है। अनुरोध नहीं भेजा गया।';
+    return;
+   }
+   if(why==='CHANGE_OF_MIND'&&Date.parse(row.changeMindDeadline)<Date.now()){
+    c.checked=false;
+    reason.querySelector('[value="CHANGE_OF_MIND"]').remove();
+    reason.selectedIndex=-1;
+    feedback.textContent='मन बदलने पर वापसी का समय समाप्त हो गया है। अनुरोध नहीं भेजा गया। अगर कोई दूसरा कारण लागू है, उसे चुनकर फिर पुष्टि करें।';
+    return;
+   }
    const key=row.orderId,signature=JSON.stringify([n,why]);let draft=drafts.get(key);if(!draft||draft.signature!==signature){draft={signature,id:crypto.randomUUID()};drafts.set(key,draft);}
    await mutate(form,c,actor,g,async()=>{const id=await rpc('request_my_city_commercial_home_return',{p_order:key,p_return:draft.id,p_quantity:n,p_reason:why,p_confirmed:true},actor,g);if(!same(id,draft.id))throw Error('invalid');drafts.delete(key);return {orderId:key,returnId:id};});
   };
