@@ -2845,6 +2845,48 @@ test("regional reference photo credits show creator, source, licence and local i
   }
 });
 
+test("six staging reference photos keep exact image, attribution and no selling status", async ({ page, baseURL }) => {
+  test.skip(!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(baseURL), "The tested photo references are staging-only.");
+  const commons = "https://commons.wikimedia.org/wiki/File:";
+  const cc = "https://creativecommons.org/";
+  const references = [
+    ["FRD-047", "Phadke09", "Pure_Ghee-Homemade-Maharashtra.jpg", "CC BY-SA 4.0", "licenses/by-sa/4.0/"],
+    ["KBR-01-015", "Ian Brown", "Homemade_Paneer_cut_into_pieces_for_cooking_Cheese_Fromage_India.jpg", "CC BY 2.0", "licenses/by/2.0/"],
+    ["OPP-0021", "Bean appreciator", "Yellow_split_peas,_2024-11-27.jpg", "CC0", "publicdomain/zero/1.0/"],
+    ["OPP-0025", "Thamizhpparithi Maari", "Roasted_Chickpea.jpg", "CC BY-SA 4.0", "licenses/by-sa/4.0/"],
+    ["OPP-0084", "Miansari66", "Khoya.JPG", "Public domain", null],
+    ["OPP-0085", "Biswarup Ganguly", "Chhena_Ball_-_Rasgulla_Preparation_-_Digha_-_East_Midnapore_-_2015-05-02_9554.JPG", "CC BY 3.0", "licenses/by/3.0/"]
+  ];
+  await openApp(page);
+  const data = await (await page.request.get(new URL("./product-image-manifest-v2.json", page.url()).href)).json();
+  for (const [sku, author, file, licence, licencePath] of references) {
+    const record = data.records.find(row => row.product_id === sku);
+    expect(record.image).toMatchObject({
+      source_product_id: sku, rights_status: "REVIEW_PENDING", commercial_use_allowed: false,
+      publication_scope: "FEATURE_BRANCH_STAGING_PREVIEW_ONLY"
+    });
+    await page.evaluate(id => { location.hash = "#/product/" + id; }, sku);
+    const photo = page.locator(`.product-detail-art[data-product-id="${sku}"]`);
+    const image = photo.locator("img");
+    await expect(image).toHaveAttribute("src", `./product-images/${sku}.webp`);
+    await expect(image).toHaveAttribute("data-image-source-sku", sku);
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate(element => element.naturalWidth)).toBeGreaterThan(0);
+    const credit = photo.locator("xpath=following-sibling::*[1]");
+    await expect(credit).toHaveAttribute("data-image-status", "PHOTO_SOURCE_CREDIT");
+    await expect(credit).toContainText(author);
+    await expect(credit).toContainText("आकार और फ़ॉर्मेट बदले गए");
+    await expect(credit.getByRole("link", { name: "मूल फोटो", exact: true })).toHaveAttribute("href", commons + file);
+    if (licencePath) {
+      await expect(credit.getByRole("link", { name: licence, exact: true })).toHaveAttribute("href", cc + licencePath);
+    } else {
+      await expect(credit).toContainText(licence);
+      await expect(credit.getByRole("link")).toHaveCount(1);
+    }
+    await expect(page.getByText("यह खरीदने योग्य listing नहीं है।", { exact: false })).toBeVisible();
+  }
+});
+
 async function readMarketplaceWorkerCacheName(page) {
   const response = await page.request.get(new URL("./sw.js", page.url()).href);
   expect(response.ok()).toBe(true);
