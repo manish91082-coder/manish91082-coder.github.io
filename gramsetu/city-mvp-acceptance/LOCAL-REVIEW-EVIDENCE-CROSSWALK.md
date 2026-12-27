@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 3c87c84a
+## City local evidence through d552c7bd
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -59,6 +59,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E06 · unpaid declined order on buyer Orders | `55dfda350af534dcf038d34fa99fed85756e83af` | Local Chromium at 390 and 1440 px verified original amount and no payment due for the declined order, separate payment control for the accepted order and no mutations on refresh. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109217799) |
 | E05 · native two-seller bag readback | `74cc560f49d3cbeb9ba3c5e2cef94b011c581ba7` | PostgreSQL 17.12 proved one exact seller stock and slot release on decline, accepted sibling holding stock and capacity, and scoped owner rows. Chromium at 390 and 1440 px used the native snapshots to verify the ₹60 original, ₹30 accepted and ₹30 declined. [Native and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109301853) |
 | E05 · owner batch receipt discovery proposal | `3c87c84a7cf70c489f158ba2c9204df153476690` | Native PostgreSQL 17.12 verified TEST-only discovery of one immutable receipt from either owned order, default ACL denial, disposable-only grant, foreign denial and read-only canonical side effects. [Native proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109389804) |
+| E05 · owner batch receipt on buyer Orders | `d552c7bd523806d43de05463aecd1cee5b43fc71` | Chromium at 390 and 1440 px verified the opt-in control, exact native ₹60 receipt replay from either order, deduplicated keyboard reads, refresh and account switching. [Native and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109461069) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
