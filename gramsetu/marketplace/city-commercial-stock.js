@@ -112,6 +112,10 @@ export function mountCityCommercialStock(panel,role,tab,config){
   }
  }
  function renderLot(region,row){
+  const date=row.expires_on===null?null:new Date(row.expires_on+"T00:00:00Z");
+  const validExpiry=date&&Number.isFinite(date.valueOf())&&date.toISOString().slice(0,10)===row.expires_on;
+  const invalidExpiry=row.expires_on!==null&&!validExpiry;
+  const saleState=invalidExpiry&&row.sale_scope_status==="CURRENT_OFFER_VERIFIED"?"OFFER_REVIEW_REQUIRED":row.sale_scope_status;
   const card=document.createElement("article");card.className="gs-card";card.dataset.commercialStockLot=row.lot_id;
   card.append(el("h5",row.product_name+" · "+row.lot_code));
   detail(card,[["स्थान",row.location_name],["मालिक",row.owner_name],
@@ -119,21 +123,20 @@ export function mountCityCommercialStock(panel,role,tab,config){
    ["मालिकाना स्रोत",row.ownership_model==="FRANCHISE_TITLE_OWNED"?"जाँची थोक खरीद का मालिकाना रिकॉर्ड":"मूल मालिक का रिकॉर्ड"],
    ["स्थिति",lotStates[row.lot_status]],["पहले दर्ज प्राप्त मात्रा",fmt(row.quantity_received)],
    ["रिकॉर्ड में शेष (बिक्री का वादा नहीं)",fmt(row.recorded_available_quantity)],
-   ["उपलब्ध बैच की शेष मात्रा",fmt(row.reviewable_available_quantity)],["ऑर्डर के लिए अभी अलग मात्रा",fmt(row.active_held_quantity)],
+   ["उपलब्ध बैच की शेष मात्रा",invalidExpiry?"पुष्टि बाकी":fmt(row.reviewable_available_quantity)],["ऑर्डर के लिए अभी अलग मात्रा",fmt(row.active_held_quantity)],
    ["समय निकला लेकिन वापसी मिलान बाकी",fmt(row.expired_unreleased_quantity)],["मालिकाना हस्तांतरण में गई मात्रा",fmt(row.title_out_quantity)],
-   ["बिक्री जाँच",saleStates[row.sale_scope_status]]]);
+   ["बिक्री जाँच",saleStates[saleState]]]);
   const expiry=el("p","बैच की समाप्ति तारीख: ");
-  const date=row.expires_on===null?null:new Date(row.expires_on+"T00:00:00Z");
-  if(date&&Number.isFinite(date.valueOf())&&date.toISOString().slice(0,10)===row.expires_on){
+  if(validExpiry){
    const time=el("time",lotDateFmt.format(date));
    time.dateTime=row.expires_on;
    expiry.append(time);
-  }else expiry.append("दर्ज नहीं है।");
+  }else expiry.append(invalidExpiry?"तारीख की पुष्टि बाकी है।":"दर्ज नहीं है।");
   card.append(expiry);
-  if(row.view_scope==="OWNER"&&row.reviewable_available_quantity===0){
+  if(row.view_scope==="OWNER"&&!invalidExpiry&&row.reviewable_available_quantity===0){
    card.append(el("p","इस बैच में बिक्री की जाँच के लिए उपलब्ध मात्रा 0 है।"));
   }
-  if(row.view_scope==="OWNER"&&row.recorded_available_quantity>0&&row.sale_scope_status==="OFFER_REVIEW_REQUIRED"){
+  if(row.view_scope==="OWNER"&&row.recorded_available_quantity>0&&saleState==="OFFER_REVIEW_REQUIRED"){
    card.append(el("p","इस बैच में माल दर्ज है। बिक्री की पुष्टि होने तक इसे बिक्री के लिए उपलब्ध न मानें।"));
   }
   region.append(card);
