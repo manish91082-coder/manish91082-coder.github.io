@@ -27,7 +27,7 @@ const options = { eligible: true, centreAvailable: true, homeAvailable: true,
         });
         const page = await context.newPage();
         await page.goto(origin);
-        const mount = reviewed => page.evaluate(async ({ buyer, order, options, reviewed }) => {
+        const mount = (reviewed, counter = false) => page.evaluate(async ({ buyer, order, options, reviewed, counter }) => {
           const app = await import('/returns.js');
           window.panel?.dispose();
           window.qa = { actor: buyer, calls: [], writes: [], reads: 0, holdList: false, defer: false, options };
@@ -38,7 +38,15 @@ const options = { eligible: true, centreAvailable: true, homeAvailable: true,
             refundStatus: 'NONE', refundAmountMinor: null, returnDeadline: new Date(Date.now() + 86400000).toISOString(),
             changeMindDeadline: new Date(Date.now() + 60000).toISOString(), action: 'REQUEST_RETURN', packet: null, testOnly: true
           };
-          window.panel = app.mountCityCommercialHomeReturns(document.querySelector('main'), 'customer', 'orders', {
+          if (counter) {
+            Object.assign(row, {
+              returnId: crypto.randomUUID(), returnQuantity: 1, returnReason: 'WRONG_ITEM',
+              returnStatus: 'APPROVED', refundStatus: 'REVIEW_REQUIRED', action: 'APPLY_PACKET',
+              packet: { packetId: crypto.randomUUID(), operation: 'CENTER_RECEIPT', quantity: 1, condition: 'WRONG_ITEM',
+                amountMinor: null, reviewedAt: new Date().toISOString(), validUntil: new Date(Date.now() + 60000).toISOString() }
+            });
+          }
+          window.panel = app.mountCityCommercialHomeReturns(document.querySelector('main'), counter ? 'franchise' : 'customer', counter ? 'returns' : 'orders', {
             enabled: true, mode: 'test', homeTestEnabled: true, homeAftercareTestEnabled: true,
             getSession: async () => ({ user: { id: qa.actor } }),
             callRpc: async (name, args) => {
@@ -58,7 +66,7 @@ const options = { eligible: true, centreAvailable: true, homeAvailable: true,
                   };
                 });
               }
-              return { actorId: qa.actor, role: 'BUYER', mode: 'test', rows: [qa.returnRow ? { ...row, ...qa.returnRow } : row] };
+              return { actorId: qa.actor, role: counter ? 'CENTER' : 'BUYER', mode: 'test', rows: [qa.returnRow ? { ...row, ...qa.returnRow } : row] };
             },
             ...(reviewed ? { readHomeReturnOptions: async args => {
               qa.calls.push(args);
@@ -66,7 +74,7 @@ const options = { eligible: true, centreAvailable: true, homeAvailable: true,
               return qa.options;
             }} : {})
           });
-        }, { buyer, order, options, reviewed });
+        }, { buyer, order, options, reviewed, counter });
 
         const refresh = page.getByRole('button', { name: 'वापसी फिर देखें' });
         await mount(false);
@@ -200,6 +208,25 @@ const options = { eligible: true, centreAvailable: true, homeAvailable: true,
         await expect(submit).toBeVisible();
         await expect(pending).toHaveCount(0);
         console.log(`PASS acknowledged home return stays read-only on stale list and refresh, scoped to the buyer at ${width}px`);
+
+        await mount(false, true);
+        const receive = page.getByRole('button', { name: 'केंद्र पर सही मात्रा की वास्तविक प्राप्ति दर्ज करें' });
+        await expect(receive).toBeVisible();
+        const reviewTime = await page.evaluate(() => Date.now());
+        await consent.check();
+        await page.clock.setFixedTime(reviewTime + 120000);
+        await receive.press('Enter');
+        await expect(page.getByText('इस समीक्षा की वैधता खत्म हो गई है। कोई कार्रवाई नहीं भेजी गई। वापसी फिर देखें।', { exact: true })).toBeVisible({ timeout: 3000 });
+        await expect(consent).not.toBeChecked();
+        await expect(receive).toBeDisabled();
+        await expect(refresh).toBeFocused();
+        assert.deepEqual(await page.evaluate(() => qa.writes), []);
+        await page.evaluate(() => { qa.returnRow = { action: 'AWAITING_PRIVATE_REVIEW', packet: null }; });
+        await refresh.press('Enter');
+        await expect(receive).toHaveCount(0);
+        await expect(page.getByText('निजी प्रमाण की स्वतंत्र समीक्षा अभी बाकी है। यहाँ कोई प्रमाण कोड दर्ज न करें।', { exact: true })).toBeVisible();
+        assert.deepEqual(await page.evaluate(() => qa.writes), []);
+        console.log(`PASS expired assigned return review sends no write and takes keyboard focus to refresh at ${width}px`);
 
       } finally { await context.close(); }
     }

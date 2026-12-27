@@ -95,8 +95,16 @@ export function mountCityCommercialHomeReturns(panel,role,tab,config){
   const p=row.packet,form=N('form');
   detail(form,[['निजी समीक्षा का निर्धारित काम',OP_LABEL[p.operation]],['समीक्षा समय',date(p.reviewedAt)],['वैधता',date(p.validUntil)],...(p.quantity===null?[]:[['जाँची मात्रा',p.quantity]]),...(p.condition===null?[]:[['जाँची स्थिति',CONDITIONS[p.condition]]]),...(p.amountMinor===null?[]:[['जाँची रिफंड राशि',rupee(p.amountMinor)]])]);
   const c=consent(form,p.operation==='CENTER_RECEIPT'?'स्वतंत्र निजी समीक्षा में दर्ज सही मात्रा वास्तव में केंद्र पर मिली है। उसे सुरक्षित अलग रखें।':'मैंने स्वतंत्र निजी प्रमाण के अनुसार निर्धारित समीक्षा पढ़ी है। केवल टेस्ट रिकॉर्ड दर्ज करें।');
-  form.append(N('button',OP_LABEL[p.operation],{type:'submit',class:'gs-action'}));card.append(form);
-  form.onsubmit=async e=>{e.preventDefault();if(busy||!active(g)||!c.checked||Date.parse(p.validUntil)<=Date.now())return;
+  const button=N('button',OP_LABEL[p.operation],{type:'submit',class:'gs-action'});
+  form.append(button);card.append(form);
+  form.onsubmit=async e=>{
+   e.preventDefault();if(busy||!active(g)||!c.checked)return;
+   if(Date.parse(p.validUntil)<=Date.now()){
+    c.checked=false;c.disabled=true;button.disabled=true;
+    status.textContent='इस समीक्षा की वैधता खत्म हो गई है। कोई कार्रवाई नहीं भेजी गई। वापसी फिर देखें।';
+    refresh.focus();
+    return;
+   }
    await mutate(form,c,actor,g,async()=>{const x=await rpc('apply_my_city_commercial_home_return_packet',{p_packet_id:p.packetId,p_confirmed:true},actor,g);if(!x||x.testOnly!==true||!same(x.packetId,p.packetId)||!same(x.returnId,row.returnId)||x.operation!==p.operation||!['RETURN_REVIEWED','RETURN_RECEIVED_QUARANTINE','AWAITING_INDEPENDENT_REFUND_REVIEW','REFUND_AUTHORIZED_NOT_PAID'].includes(x.status))throw Error('invalid');return {orderId:row.orderId,returnId:row.returnId,packetId:p.packetId};});
   };
  }
