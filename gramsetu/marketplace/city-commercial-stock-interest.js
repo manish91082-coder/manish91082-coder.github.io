@@ -67,7 +67,7 @@ export function mountCityStockInterest(section, {actor, getSession, isCurrent, c
     return active(version, requested) && session?.user?.id === actor;
   }
 
-  async function page(requested, after = null, savedNotice = '') {
+  async function page(requested, after = null, saved = null) {
     const version = ++generation;
     setSearchUnavailable(true);
     clearResults();
@@ -90,6 +90,16 @@ export function mountCityStockInterest(section, {actor, getSession, isCurrent, c
         }
         seen.add(row.offer_scope_id);
       }
+      if (saved) {
+        const latest = list.choices.find(row => row.offer_scope_id === saved.offer_scope_id);
+        const inconsistent = latest
+          ? latest.revision !== saved.revision || latest.following !== saved.following
+          : saved.following;
+        if (inconsistent) {
+          status.textContent = 'सर्वर ने अनुरोध स्वीकार किया, लेकिन नई स्थिति मेल नहीं खाती। फिर देखें।';
+          return;
+        }
+      }
       for (const row of list.choices) render(row, requested, after, version);
       if (list.next_after) {
         const more = element('button', 'अगले विकल्प देखें');
@@ -105,6 +115,7 @@ export function mountCityStockInterest(section, {actor, getSession, isCurrent, c
         first.addEventListener('click', () => page(requested));
         results.append(first);
       }
+      const savedNotice = saved && (saved.following ? 'सर्वर पर अनुरोध दर्ज हुआ।' : 'सर्वर पर अनुरोध वापस हुआ।');
       status.textContent = savedNotice || (list.choices.length ? 'सर्वर के वर्तमान रिकॉर्ड दिख रहे हैं।'
         : list.next_after ? 'इस हिस्से में विकल्प नहीं मिले। अगले विकल्प देख सकते हैं।' : 'इस पिन कोड में अभी कोई अनुरोध विकल्प नहीं है।');
     } catch {
@@ -163,7 +174,7 @@ export function mountCityStockInterest(section, {actor, getSession, isCurrent, c
         saved.following !== follow || !uuid.test(saved.revision) || saved.revision === row.revision) {
         throw Error('Invalid stock-interest update');
       }
-      await page(requested, after, follow ? 'सर्वर पर अनुरोध दर्ज हुआ।' : 'सर्वर पर अनुरोध वापस हुआ।');
+      await page(requested, after, saved);
     } catch {
       if (active(version, requested)) {
         status.textContent = 'अनुरोध की पुष्टि नहीं मिली। नई स्थिति देखने के लिए अनुरोध देखें दबाएँ।';

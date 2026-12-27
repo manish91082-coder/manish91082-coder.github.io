@@ -347,7 +347,7 @@
     },
     "gramsetu/marketplace/city-commercial-stock-interest.js": {
       "mode": "100644",
-      "sha256": "1044f5fd6ffa35786d6f82e18a776e2ed4073b88c87e0cb9f695ac180d921c4c"
+      "sha256": "6e6350bd972de9df78664281fe70b18617348261d3f7a2a08133df81f658c75c"
     },
     "gramsetu/marketplace/city-commercial-stock.js": {
       "mode": "100644",
@@ -1983,7 +1983,7 @@
     },
     "gramsetu/marketplace/e2e/rich-city-stock-interest-restore.cjs": {
       "mode": "100644",
-      "sha256": "534eaf8935c73d0f5656e8e54b83bca36d242868ad3fdd1a5c74f5834c2df435"
+      "sha256": "2a7812ea7c2899c27d9a01cf85546a5fc7379f99f5bcf4c92e8084f7f11366fb"
     },
     "gramsetu/marketplace/e2e/rich-city-support-consent-restore.cjs": {
       "mode": "100644",

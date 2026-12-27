@@ -20,7 +20,7 @@ async function run(browser,width){
  const ctx=await browser.newContext({viewport:{width,height:860},serviceWorkers:'block'});
  const calls=[],writes=[],errors=[];
  let actor=BUYER,routes=[],following=false,closed=false,revision=null,loseResponse=false,mismatch=false;
- let holdList;
+ let holdList,staleChoice;
  const config=()=>{
   const manifest={version:'GS_VILLAGE_CITY_ROUTE_MANIFEST_V8',mode:'test',origin,sourceSha,audience:'full_synthetic',reviewSha256:'b'.repeat(64),
    routes:{guest:[],private:['list_my_city_commercial_orders'],operations:routes,auth:['session'],payment:[],packet:[],aftercare:[],refundStatus:[]},offerArtifacts:{}};
@@ -60,7 +60,7 @@ async function run(browser,width){
      const eligible=actor===BUYER&&args.p_pin===PIN;
      const first=eligible&&args.p_after===null;
      const choices=eligible&&!first&&(!closed||following)?
-      [{...state(),pincode:mismatch?'456002':PIN,product_name:'परीक्षण कपड़ा',pickup_site_name:'उज्जैन परीक्षण केंद्र'}]:[];
+      [{...(staleChoice||state()),pincode:mismatch?'456002':PIN,product_name:'परीक्षण कपड़ा',pickup_site_name:'उज्जैन परीक्षण केंद्र'}]:[];
      return json({value:{actor_id:actor,pincode:args.p_pin,choices,next_after:first?CURSOR:null}});
     }
     assert.equal(name,review);
@@ -236,7 +236,25 @@ async function run(browser,width){
  assert.equal(calls.at(-1).actor,OTHER);
  assert.equal(await panel.getByText('परीक्षण कपड़ा').count(),0);
  assert.equal(writes.length,2);
+ actor=BUYER;
+ await open(orders);
+ await pin.fill(PIN);
+ await search.click();
+ await more.click();
+ await panel.getByRole('checkbox').check();
+ staleChoice=state();
+ await grant.click();
+ await panel.getByText('सर्वर ने अनुरोध स्वीकार किया, लेकिन नई स्थिति मेल नहीं खाती। फिर देखें।',{exact:true}).waitFor({timeout:3500});
+ assert.equal(writes.length,3);
+ assert.equal(await grant.count(),0);
+ assert.equal(await panel.getByText('सर्वर पर अनुरोध दर्ज हुआ।',{exact:true}).count(),0);
+ staleChoice=undefined;
+ await search.click();
+ await more.click();
+ await panel.getByText('आपका अनुरोध दर्ज है।',{exact:true}).waitFor();
+ assert.equal(writes.length,3);
  assert.deepEqual(errors,[]);
+ console.log('PASS acknowledged stock request with stale list is withheld until clean readback',width);
  await ctx.close();
  console.log('PASS stock-interest Hindi PIN, cursor, confirmation, lost response, withdrawal, scope and account isolation',width);
 }
