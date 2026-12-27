@@ -48,7 +48,7 @@ A guard can require protected audience, an exact route manifest, a separately re
 | `ops/orders` | `opsWorkAllowed` | Assigned read-only order queue | rich-city-ops-work-v20-restore.cjs |
 | `ops/logistics` | `opsWorkAllowed` | Assigned read-only logistics queue | rich-city-ops-work-v20-restore.cjs |
 | `ops/finance` | `statementAllowed or settlementAllowed or linkedFinanceRefundAllowed` | Separately guarded statements, reconciliation and refund links | rich-city-original-finance-refund-nav-restore.cjs [navigation] |
-| `ops/partners` | `partnerNetworkAllowed` | Assigned partner enrollment review summary | rich-city-seller-draft-v13-restore.cjs [route reference only] |
+| `ops/partners` | `partnerNetworkAllowed` | Assigned partner enrollment review summary | rich-city-seller-draft-v13-restore.cjs [targeted local proof at 10826d9c] |
 | `ops/ai` | `opsAIAllowed` | Isolated synthetic experiment, no external action | rich-city-ops-ai-v25-restore.cjs |
 | `ops/audit` | `opsAuditAllowed` | Assigned journal events readback | rich-city-ops-audit-v22-restore.cjs |
 | `ops/media-review` | `mediaMetadataAllowed` | Assigned metadata readback, private-photo review remains held | rich-city-media-metadata-v21-restore.cjs [reference only, held work excluded] |
