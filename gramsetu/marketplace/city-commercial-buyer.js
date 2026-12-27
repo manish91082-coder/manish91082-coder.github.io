@@ -710,11 +710,20 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  const old=cancelRequests.get(o.order_id),box=node('section',null,{'data-commercial-cancel':'true'}),lab=node('label','रद्द करने का कारण'),reason=node('select',null,{required:''});
  for(const [v,t] of [['CHANGED_MIND','मन बदल गया'],['DUPLICATE_ORDER','दोहरा ऑर्डर'],['OTHER','अन्य कारण']])reason.append(node('option',t,{value:v}));lab.append(reason);if(old){reason.value=old.reason;reason.disabled=true;}
  const check=node('input',null,{type:'checkbox'}),consent=node('label','पैकिंग से पहले यह ऑर्डर रद्द करने का अनुरोध भेजें।');consent.prepend(check);
+ let confirmationRevision=0;
+ reason.addEventListener('change',()=>{confirmationRevision++;check.checked=false;});
+ check.addEventListener('change',()=>{confirmationRevision++;});
  const action=button(old?'इसी रद्द अनुरोध की स्थिति जाँचें':'रद्द करने का अनुरोध भेजें',()=>guarded(async x=>{
-  if(await session(x)!==id||!valid(x))return;
   if(!check.checked){notice('पहले रद्द करने की पुष्टि करें।');return;}
+  const revision=confirmationRevision, confirmedReason=reason.value;
+  if(await session(x)!==id||!valid(x)||!box.isConnected)return;
+  if(confirmationRevision!==revision||reason.value!==confirmedReason||!check.checked){
+   check.checked=false;
+   notice('रद्द करने का कारण या पुष्टि बदल गई है। फिर पुष्टि करें।');
+   return;
+  }
   const existing=cancelRequests.get(o.order_id);
-  const draft=existing??{request:crypto.randomUUID(),reason:reason.value};
+  const draft=existing??{request:crypto.randomUUID(),reason:confirmedReason};
   if(!['CHANGED_MIND','DUPLICATE_ORDER','OTHER'].includes(draft.reason))return;
   cancelRequests.set(o.order_id,draft);
   const focusAction=document.activeElement===action;
