@@ -384,7 +384,7 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
      if(qa.failNextSlotProjection){qa.failNextSlotProjection=false;qa.failSlotProjection=true;}
      return {status:'PROFILE_REVIEW_REQUIRED',orderId:O,slotId:SL2,paymentAllowed:false};
     }
-    return qa.slotAvailable?available:{status:'UNAVAILABLE',orderId:O,paymentAllowed:true};
+    return qa.slotAvailable?{...available,quote:{...available.quote,...qa.slotQuoteOverride}}:{status:'UNAVAILABLE',orderId:O,paymentAllowed:true};
    },
    applySlotReplacement:async input=>{
     qa.slotWrites.push(input);
@@ -464,6 +464,27 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  assert.equal(await pay.count(),0);
  assert.deepEqual(await page.evaluate(()=>[qa.slotReads,qa.slotWrites.length,qa.paymentCalls]),[8,2,0]);
  console.log('PASS Q90 stale first order projection is refreshed, failed fresh read hides time and payment, explicit retry restores verified time',viewport.width);
+ const chooseOther=slotPanel.getByRole('button',{name:'दूसरा समय देखें'});
+ const unavailable=slotPanel.getByText(/नए समय की सुरक्षित स्थिति उपलब्ध नहीं/);
+ await page.evaluate(()=>{
+  qa.slotChanged=false;qa.slotAvailable=true;
+  qa.slotQuoteOverride={opens_at:'2026-02-30T11:00:00+05:30'};
+ });
+ await reread();
+ await unavailable.waitFor({timeout:3000});
+ assert.equal(await chooseOther.count(),0);
+ assert.equal(await pay.count(),0);
+ await page.evaluate(()=>{qa.slotQuoteOverride={opens_at:'2026-12-27T17:00:00+05:30',closes_at:'2026-12-27T16:00:00+05:30'};});
+ await reread();
+ await unavailable.waitFor({timeout:3000});
+ assert.equal(await chooseOther.count(),0);
+ assert.equal(await pay.count(),0);
+ await page.evaluate(()=>{qa.slotQuoteOverride=undefined;});
+ await reread();
+ await chooseOther.waitFor();
+ assert.deepEqual(await page.evaluate(()=>[qa.slotWrites.length,qa.paymentCalls]),[2,0]);
+ console.log('PASS Q90 rejects impossible and reversed replacement windows and recovers after a verified read',viewport.width);
+
  await page.evaluate(()=>qa.panel.dispose());
  await page.close(); console.log('PASS commercial buyer mock browser',viewport.width);
 }}finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exit(1)});

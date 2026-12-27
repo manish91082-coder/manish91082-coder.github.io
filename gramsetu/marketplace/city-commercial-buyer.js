@@ -630,7 +630,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
     savedWindow.textContent=showWindow(updatedOrder);
     hold.textContent='नया समय सर्वर पर दर्ज है। नए समय की अलग सुरक्षित मंज़ूरी तक भुगतान और सामान सौंपना बंद है।';
    }else hold.textContent='दर्ज समय की पुष्टि अभी नहीं मिली। स्थिति फिर जाँचें। भुगतान और सामान सौंपना बंद है।';
-  }else if(a?.orderId===o.order_id&&a.status==='AVAILABLE'&&a.paymentAllowed===true&&uuid.test(a.packetId||'')&&uuid.test(a.requestId||'')&&validQuote(a.quote,a.quote?.offer_scope_id,a.quote?.pickup_slot_id,o.quantity)&&uuid.test(a.quote.offer_scope_id||'')&&uuid.test(a.quote.pickup_slot_id||'')&&a.quote.total_minor===o.amount_minor&&a.quote.pickup_site_name===o.pickup_site_name&&typeof a.terms==='string'&&a.terms.length<=4096&&await sha256Text(a.terms)===a.quote.terms_sha256&&typeof cfg.applySlotReplacement==='function'){
+  }else if(a?.orderId===o.order_id&&a.status==='AVAILABLE'&&a.paymentAllowed===true&&uuid.test(a.packetId||'')&&uuid.test(a.requestId||'')&&validQuote(a.quote,a.quote?.offer_scope_id,a.quote?.pickup_slot_id,o.quantity)&&uuid.test(a.quote.offer_scope_id||'')&&uuid.test(a.quote.pickup_slot_id||'')&&pickupTime(a.quote.opens_at)<pickupTime(a.quote.closes_at)&&a.quote.total_minor===o.amount_minor&&a.quote.pickup_site_name===o.pickup_site_name&&typeof a.terms==='string'&&a.terms.length<=4096&&await sha256Text(a.terms)===a.quote.terms_sha256&&typeof cfg.applySlotReplacement==='function'){
    if(!valid(e)||await session(e)!==id||offline())return;
    slotPaymentAllowed=true;savedWindow.textContent=showWindow(o);hold.textContent='पुराना समय सुरक्षित है। नया समय चुनना वैकल्पिक है।';
    const picked=node('div',null);let choosing=false;
