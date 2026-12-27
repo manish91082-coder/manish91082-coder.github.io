@@ -8,6 +8,24 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
+## Current City local evidence
+
+Draft PR #48 was read back at `f0a5858b`, with the exact protected Preview READY
+and source-only CI passed. The local cancellation checkpoint is newer than that
+Preview. Each row applies to the exact source shown. Actual hosted identity,
+merchant TEST checkout, refunds, and field/accessibility acceptance remain open.
+The canonical inventories retain 117 decisions, 57 benchmark suggestions, and
+47 dashboard options.
+
+| Acceptance family | Exact source tested | Local browser result |
+| --- | --- | --- |
+| E01 · catalogue description evidence | `2df4cbd1f3bdef717737654b7ae2ea70fd0226de` | Eight export and sustainability references now state their specific evidence gaps. Both widths retained the original SKU and pending eligibility. [Evidence](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8121916974) |
+| E03 · Producer consent | `618a5046f684c1778e442f18ac2c1a20506aa165` | Keyboard focus returns to an explicit read after an uncertain acknowledgement. The synthetic path performed one write and reread the result. [Evidence](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8121960827) |
+| E06 · checkout recovery | `07d3f16e098da82e407b72fbac21ad1ef9cd9391` | An earlier negative order lookup expires after a newer failed read. The identical request remains available only after a current verified absence. [Evidence](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8122035839) |
+| E01 · Hindi district search | `832aa88ba2231dc56b2996b0a6b94d51590d03c0` | Hindi and English names find the same canonical routes for Ujjain, Ratlam and Sagar. The clear action restores focus. Desktop and emulated mobile checks include all 55 district routes. [Evidence](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8122242471) |
+| E01 · catalogue photo notice | `5064e06ed519d39917beea51cb43bb1e0cdd7ee3` | Missing photos and AI concepts have accurate Hindi notices. Image eligibility and publication clearance stay pending. [Evidence](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8122307264) |
+| E09 · buyer cancels before packing, decision 88 | `7910de3444a3e6015ebd0b10c45261eef57b1837` | Both widths announce the in-flight or uncertain result, preserve a user's chosen focus, and replay only the identical confirmed request. Refund claims still require verified readback. [Evidence](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8122508271) |
+
 ## City local evidence through 39ef701d
 
 The table records the exact tested commits. Each row contributes to an existing
