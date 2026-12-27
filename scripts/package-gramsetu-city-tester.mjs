@@ -62,7 +62,6 @@ const emptyImagePayloads = {
   "legacy-hosted-image-manifest.json": {assets: []},
   "catalogue-image-index-v1.json": {schema_version: "gramsetu-catalogue-image-index/1.0", version: "2.7.0", records: []},
   "v26-image-candidates.json": {assets: []},
-  "product-media-manifest-v1.json": {schema_version: "gramsetu-product-media-manifest/1.0", records: []},
   "product-image-manifest-v2.json": {schema_version: "gramsetu-product-image-manifest/2.0", records: []}
 };
 const catalogueFields = [
@@ -127,6 +126,9 @@ function withoutImageReads(source) {
     const requestLine = new RegExp(`^([ \\t]*)fetch\\("\\./${filePattern}"[^\\n]*?(,?)$`, "m");
     configured = replaceOnce(configured, requestLine,
       (_, indent, comma) => `${indent}Promise.resolve(${JSON.stringify(contents)})${comma}`, file);
+  }
+  if (configured.includes("product-media-manifest-v1.json")) {
+    throw new Error("Unexpected retired City Tester media manifest reference.");
   }
   return configured;
 }
