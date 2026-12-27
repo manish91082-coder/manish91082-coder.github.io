@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 1548174a
+## City local evidence through 18d1c370
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -145,6 +145,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E05/E07/E13 | Buyer pickup calendar validation | `cd289053dee67957ff3b6f082fceee81dbe26c38` | Synthetic Chromium verifies equivalent UTC and explicit offset display, and suppresses guidance when a pickup window is invalid. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8112900736) |
 | E05/E13 | Multi-item bag pickup calendar validation | `3584abc259c55a1263b2a997622171a28fab8c4f` | Synthetic Chromium rejects impossible slots for one item, preserves the sibling selection and sends no quote or submit. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8112939200) |
 | E02/E13 | Hindi enrollment status refresh | `1548174aa8c25fedd068d58b00bab9e2e0e9f14a` | Synthetic Chromium keeps keyboard focus, suppresses extra reads, supersedes stale account responses and writes nothing. Integrated Hindi role enrollment passed on 390 and 1440 px. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113022414) |
+| E02/E13 | Membership document dates and fresh download check | `18d1c370089832a7f64707ff8b871fd69cba72f5` | Synthetic Chromium rejects impossible dates, missing offsets and issue before acceptance, preserves equivalent offsets and checks the date again before download. The new test issues no document. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113073211) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
