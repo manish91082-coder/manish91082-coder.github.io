@@ -195,7 +195,7 @@
     },
     "gramsetu/marketplace/catalogue-v0.5.json": {
       "mode": "100644",
-      "sha256": "072e36e12e0e069c0a815420bb01a4925a390d8352320abbc55ec55a5d99c83c"
+      "sha256": "282e141a1d374ea65cc43b54707a74aac31925635c7e62edde91153727955348"
     },
     "gramsetu/marketplace/city-commercial-aftercare.js": {
       "mode": "100644",
@@ -2315,7 +2315,7 @@
     },
     "gramsetu/marketplace/product-image-manifest-v2.json": {
       "mode": "100644",
-      "sha256": "fda74cde30a618f14f7da7693867c8f931bb523fb724b4fb0cac0d2205dc2e80"
+      "sha256": "68969894476029a1b8419d8a8835700afa6b581984212dea716b75fcaecc9e9e"
     },
     "gramsetu/marketplace/product-image-review-allowlist-v1.json": {
       "mode": "100644",
