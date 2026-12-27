@@ -38,6 +38,12 @@ test('closed packet exact integrity, host/origin, no API, no synthetic or secret
  assert.equal((await h(req('/api/gramsetu/recovery/pickup/by-request','POST'))).status,503);
  assert.equal((await h(req('/api/gramsetu/payment/session','POST'))).status,503);
  assert.equal((await h(req('/api/gramsetu/auth/signin','POST'))).status,503);
+ for(const name of ['ops-route-arg-shapes-0212.mjs','ops-route-arg-shapes-0227.mjs']){
+  const module=await h(req('/gramsetu/marketplace/'+name));
+  assert.equal(module.status,200);
+  assert.match(module.headers.get('content-type'),/text\/javascript/);
+ }
+ assert.equal((await h(req('/gramsetu/marketplace/pickup-ratings-fixture.js'))).status,404);
  assert.equal((await h(req('/gramsetu/marketplace/experience.js'))).status,404);
  assert.equal((await h(req('/gramsetu/marketplace/../../scripts/gramsetu-commercial-payment/runtime.mjs'))).status,404);
  assert.equal((await h(req('/gramsetu/marketplace/','GET','https://wrong.invalid'))).status,403);

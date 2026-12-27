@@ -223,7 +223,7 @@
     },
     "gramsetu/marketplace/city-commercial-buyer.js": {
       "mode": "100644",
-      "sha256": "a9c74efb62509769d67c70744f2e7459ec2de863cc53cdd68aa77bbeef15b402"
+      "sha256": "4cd2043a022b507eb9b849d4a66924422981049f38cd44efff8772355d7c5d28"
     },
     "gramsetu/marketplace/city-commercial-catalogue-import.js": {
       "mode": "100644",
@@ -4643,7 +4643,7 @@
     },
     "gramsetu/marketplace/rich-shell-binding-v8.mjs": {
       "mode": "100644",
-      "sha256": "3df894cf92cf0d2a78bf9f477129a1712aa568a82f7c7307a770242302f36494"
+      "sha256": "81ce727c6adfe460a27366953c71e213f3afc57455f5c1882e6882c342547f86"
     },
     "gramsetu/marketplace/rich-shell-binding.mjs": {
       "mode": "100644",
@@ -10471,11 +10471,11 @@
     },
     "scripts/gramsetu-commercial-payment/host-adapter.mjs": {
       "mode": "100644",
-      "sha256": "f6337e85f196e7f5018c85ca8829ac6a7eac9ecbc5cb1b1dc771ec3efad0a3bf"
+      "sha256": "09e9ed21e9bc35f484eee445d54a9db99556a254cb573d3b200e0dbebda90674"
     },
     "scripts/gramsetu-commercial-payment/host-adapter.test.mjs": {
       "mode": "100644",
-      "sha256": "4c32b77b3a427c49e39ddfe62a9ac3d60749b2ebf621b47af3a8323ea5bee334"
+      "sha256": "55471559d7cfead73db74b67f0c077f2fe0734264002c54cb23c51abc579993d"
     },
     "scripts/gramsetu-commercial-payment/live-candidate-preflight.mjs": {
       "mode": "100644",
@@ -10575,7 +10575,7 @@
     },
     "scripts/package_gramsetu_city_commercial.py": {
       "mode": "100644",
-      "sha256": "baad88c4abf9f00ab9f0488df71cc807028f4a16d4f80d3c14d379cc95c8437e"
+      "sha256": "56fa5ba155041964ee294446abbc9cc28b144460dd26c6c5d89cb94367c4dd82"
     },
     "scripts/package_gramsetu_private_visual_v5.py": {
       "mode": "100644",

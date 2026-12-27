@@ -710,7 +710,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  const f=node('form',null),eLabel=node('label','अपने खाते का ईमेल'),email=node('input',null,{type:'email',required:'',autocomplete:'username',maxlength:'254'}),pLabel=node('label','पासवर्ड दोबारा भरें'),pw=node('input',null,{type:'password',required:'',autocomplete:'current-password',maxlength:'128'});eLabel.append(email);pLabel.append(pw);f.append(node('p','नया प्रमाण माँगने के लिए खाते की सुरक्षित पुष्टि आवश्यक है। पुराना प्रमाण अमान्य हो जाएगा।'),eLabel,pLabel,node('button','सुरक्षित नया प्रमाण माँगें',{type:'submit',class:'gs-action'}));card.append(f);
  f.addEventListener('submit',ev=>{ev.preventDefault();guarded(async x=>{const now=await session(x);if(!valid(x)||now!==id||offline()||!await pickupSiteStillActive(o,id,x)){pw.value='';return;}const requestId=crypto.randomUUID(),fresh=await makeProof(),credentials={orderId:o.order_id,requestId,email:email.value,password:pw.value};pw.value='';let yes;try{yes=await cfg.authorizeProofReissue(credentials);}finally{credentials.password='';}if(!valid(x)||yes?.approved!==true||yes.orderId!==o.order_id||yes.requestId!==requestId||await session(x)!==id)return;const order=await rpc('reissue_my_city_commercial_pickup_proof',{p_order_id:o.order_id,p_request_id:requestId,p_new_sha256:fresh.hash,p_confirmed:true});if(!valid(x)||await session(x)!==id||order!==o.order_id)throw Error('PROOF_REISSUE_INVALID');proofs.set(order,fresh.raw);await renderOrders(x);});});
  }else card.append(node('p','प्रमाण इस सत्र में उपलब्ध नहीं। सुरक्षित खाता पुनः-जाँच आवश्यक है।'));}}
- if(cfg.mode==='test'&&cfg.pickupRatingsEnabled===true&&['DELIVERED','RETURN_REQUESTED','RETURNED','REFUND_PENDING','REFUNDED','DISPUTED'].includes(o.order_status)){
+ if(cfg.mode==='test'&&cfg.pickupRatingsEnabled===true&&typeof cfg.loadPickupRatings==='function'&&['DELIVERED','RETURN_REQUESTED','RETURNED','REFUND_PENDING','REFUNDED','DISPUTED'].includes(o.order_status)){
   const target=node('section',null,{'data-city-pickup-ratings':'true'});
   const open=button('इस पिकअप पर निजी राय दें',async()=>{
    if(busy||offline()||networkLocked||user!==id||!target.isConnected)return;
@@ -724,7 +724,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
     return result;
    };
    try{
-    const {mountPickupRatings}=await import('./pickup-ratings-fixture.js');
+    const {mountPickupRatings}=await cfg.loadPickupRatings();
     if(isCurrent())ratingsMount=mountPickupRatings(target,{orderId:o.order_id,rpc:ratingRpc,isCurrent});
    }catch{if(isCurrent())notice('निजी राय अभी नहीं खोली जा सकी। फिर जाँचें।');}
   });

@@ -10,7 +10,7 @@ import re
 FILES = ('city-commercial-entry.js','city-commercial-easy.js','local-hindi-speech.js','city-commercial-app.js','city-commercial-build.js',
          'city-commercial-transport.js','city-commercial-enrollment.js','city-commercial-buyer.js','rich-pickup-request-recovery.mjs',
          'city-commercial-operations.js','city-commercial-aftercare.js','city-commercial-stock.js','city-commercial-catalogue.js','city-commercial-delivery.js','city-commercial-finance.js','city-commercial-bag.js','city-commercial-home.js','city-commercial-support.js','city-commercial-membership-documents.js','city-commercial-pos-review.js','city-commercial-home-returns.js','city-commercial-evidence-intake.js','city-commercial-center-cash.js','city-commercial-ops-health.js','city-commercial-catalogue-import.js','city-commercial-public-disclosure.js','city-commercial-customer-receipts.js','city-commercial-fiscal-qa.js','city-commercial-external-fiscal.js','city-commercial-enrollment-review.js','city-commercial.css',
-         'styles.css','experience.css','icon.svg')
+         'ops-route-arg-shapes-0227.mjs','ops-route-arg-shapes-0212.mjs','styles.css','experience.css','icon.svg')
 SDK='neon-browser-sdk-0.10.3.mjs'
 SDK_HASH='ad1e4fcf83c310b981c0125292b0dd15b0fa2b5014fcf20ceec3df06f5141034'
 NOTICE='neon-browser-sdk-NOTICES.txt'
@@ -29,8 +29,8 @@ def package(repo:Path,out:Path,source_sha:str):
     html=files['index.html'].read_text()
     if 'city-commercial-entry.js' not in html or any(x in html for x in ('experience.js','serviceWorker','sw.js','catalogue-v0.5')):raise ValueError('legacy/synthetic route leakage')
     for n,p in files.items():
-        if n.endswith('.js') and n!=SDK:
-            for imp in re.findall(r"""(?:from\s+|import\(\s*)['"](\./[^'"]+)['"]""",p.read_text()):
+        if n.endswith(('.js','.mjs')) and n!=SDK:
+            for imp in re.findall(r"""\b(?:from\s+|import\s*(?:\(\s*)?)['"](\./[^'"]+)['"]""",p.read_text()):
                 if imp[2:] not in files:raise ValueError('non-allowlisted module import: '+imp)
     m=out/'gramsetu/marketplace';m.mkdir(parents=True)
     for n,p in files.items():copyfile(p,m/n)
