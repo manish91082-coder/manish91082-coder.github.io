@@ -10,9 +10,13 @@ const offline=()=>typeof navigator!=="undefined"&&navigator.onLine===false;
 const amount=n=>Number.isSafeInteger(n)&&n>=0&&n<=999999999999;
 const money=n=>new Intl.NumberFormat("hi-IN",{style:"currency",currency:"INR"}).format(n/100);
 // The slot list includes a timezone. The canonical quote emits offset-less UTC.
+const pickupTimestamp=/^(\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,6})?(Z|[+-]\d{2}:[0-5]\d)?$/i;
 function slotTime(value){
- if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2})?$/i.test(value))return NaN;
- return Date.parse(/(?:Z|[+-]\d{2}:\d{2})$/i.test(value)?value:value+"Z");
+ const parts=typeof value==="string"?pickupTimestamp.exec(value):null;
+ if(!parts||parts[1]==="0000")return NaN;
+ const [,year,month,day,offset]=parts;
+ if(Number(day)>new Date(Date.UTC(Number(year),Number(month),0)).getUTCDate())return NaN;
+ return Date.parse(offset?value:value+"Z");
 }
 function samePickupWindow(a,b){
  return slotTime(a.opens_at)===slotTime(b.opens_at)&&slotTime(a.closes_at)===slotTime(b.closes_at);

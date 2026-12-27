@@ -24,6 +24,8 @@ async function boot(page,options={}){
      if(stateForItem==="moved")return [{...first,closes_at:"2026-12-24T13:30:00Z"},other];
      if(stateForItem==="invalid")return [first,{...first,closes_at:"2026-12-24T13:30:00Z"}];
      if(stateForItem==="reversed")return [{...first,closes_at:"2026-12-24T11:30:00Z"}];
+     if(stateForItem==="impossibleDay")return [{...first,opens_at:"2026-02-30T12:00:00Z",closes_at:"2026-02-30T13:00:00Z"}];
+     if(stateForItem==="overHour")return [{...first,opens_at:"2026-12-23T24:00:00Z"}];
      return [first,other];
     }
     if(name==="read_my_city_commercial_pickup_quote"){
@@ -187,7 +189,7 @@ async function refreshPickupSlots(page) {
   await expect(chooser).toHaveValue('');
   await chooser.selectOption(response==='moved'?L1:ALTERNATE);
  }
- for(const response of ['failed','invalid','reversed','empty']){
+ for(const response of ['impossibleDay','overHour','failed','invalid','reversed','empty']){
   await state(response);
   await refresh.focus();
   await page.keyboard.press('Enter');
@@ -209,7 +211,7 @@ async function refreshPickupSlots(page) {
  await panel.getByRole('button',{name:'सभी दाम और शर्तें जाँचें'}).click();
  await expect(status).toHaveText('QA woven के लिए पहले लेने का समय चुनें।');
  assert.equal(await page.evaluate(()=>qa.calls.filter(call=>call.name.startsWith('submit_')||call.name==='read_my_city_commercial_pickup_quote').length),0);
- console.log('PASS failed, empty, moved and removed pickup times block stale checkout and preserve the rest of the bag');
+ console.log('PASS malformed-calendar, failed, empty, moved and removed pickup times block stale checkout and preserve the rest of the bag');
 }
 
 async function reAddChangedOffer(page) {
