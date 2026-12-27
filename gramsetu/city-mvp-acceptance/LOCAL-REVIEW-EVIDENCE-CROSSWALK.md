@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 74f6a48e
+## City local evidence through 9ab371b8
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -26,6 +26,11 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E09 · return deadlines | `b930f948319f44af1a05485cef8cf9b74e49d6b0` | Both return deadlines produced Hindi feedback, cleared stale consent and retained quantity. Zero write attempts. [Browser and unit proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8106968388) |
 | E09 · return list | `03525c468dc586d8391d9b1000e92c590e160829` | Keyboard refresh retained focus on success and failure, suppressed duplicate reads and recovered on explicit retry. [Browser and unit proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8106998404) |
 | E09 · return options | `74f6a48e4a434dbc041dec883df37702170c0922` | An invalid pack count moved focus to the input without an RPC. Repeated activation while waiting sent one scoped read. A response to an older selection stayed hidden. The exact closed archive and private source-only restore passed. [Browser and unit proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107015345) |
+| E06/E07 · pickup-window recovery | `338454e7839e3dcea98965227a4261cab325cdd1` | Synthetic browser tests covered committed and uncommitted lost responses, a stale initial order row and a failed follow-up read. The fresh scoped read showed the recorded window while payment stayed closed. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107147268) |
+| E11 · operations queue | `4d9b3ac8875a48c47a76ef0f1f42774f77271acb` | At 390 and 1440 px, keyboard retry retained focus through delay and failure, with one scoped read per activation sequence. Zero signals describe the assigned scope only. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107200855) |
+| E04/E11 · seller dispatch | `1d18d119b29943f4a92476033c728d12d5dd683a` | Missing or mismatched transfer history kept acknowledged dispatch read-only. Separate disposable PostgreSQL 17.12 and Chromium run verified one transfer, one source movement, 3 to 2 stock, zero payments and exact replay on the first lost reply. [Native and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107218300) |
+| E04/E11 · counter receipt | `0aa1583de3a5f7d74ccd2e01ade7a321fe7f5edf` | Matching transfer, disposition and quantities were required for history confirmation. Chromium and disposable PostgreSQL 17.12 verified accepted, short-held and damaged-held receipts, wrong-actor denial and rollback with zero payments. Held stock had zero available quantity. [Native and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107284042) |
+| E04/E11 · assigned distributor stock | `9ab371b807bc4fe0e474ec73b9f10fc62da95772` | Scoped assignment refresh retained focus, ignored repeated activation, recovered on explicit retry and sent no write. Expiry renewal and role checks passed on desktop and mobile-width Chromium. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107313405) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
