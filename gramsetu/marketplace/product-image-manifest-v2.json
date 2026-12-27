@@ -16663,9 +16663,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोबर बायो पैलेट प्रीमियम” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "यह गोबर से बने ठोस ईंधन पैलेट की श्रेणी का संदर्भ है। एक प्रकाशित अध्ययन में ऐसे पैलेट बनाकर दहन परीक्षण किए गए। “प्रीमियम” नाम में दर्ज दावा है। इस वस्तु के ग्रेड, उत्सर्जन, उपकरण के लिए उपयुक्तता, पैक और विक्रेता की पुष्टि बाकी है।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published experiment made cow-dung pellets and evaluated them as solid fuel. This is a product-form reference, with no inference about the listed product grade, emissions, fuel performance, device suitability, pack or seller.",
+          "source_url": "https://doi.org/10.3390/en14041192",
+          "source_title": "गोबर से बने ईंधन पैलेट पर प्रकाशित अध्ययन",
+          "evidence_type": "PUBLISHED_RESEARCH_PRODUCT_FORM_REFERENCE",
+          "checked_on": "2026-12-27"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,

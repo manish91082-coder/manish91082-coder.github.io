@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 893,
-    "description_research_pending_count": 301,
+    "source_backed_description_count": 894,
+    "description_research_pending_count": 300,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 344,
+    "description_evidence_url_count": 345,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -20182,8 +20182,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर बायो पैलेट प्रीमियम",
-      "description_hi": "“गोबर बायो पैलेट प्रीमियम” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "यह गोबर से बने ठोस ईंधन पैलेट की श्रेणी का संदर्भ है। एक प्रकाशित अध्ययन में ऐसे पैलेट बनाकर दहन परीक्षण किए गए। “प्रीमियम” नाम में दर्ज दावा है। इस वस्तु के ग्रेड, उत्सर्जन, उपकरण के लिए उपयुक्तता, पैक और विक्रेता की पुष्टि बाकी है।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published experiment made cow-dung pellets and evaluated them as solid fuel. This is a product-form reference, with no inference about the listed product grade, emissions, fuel performance, device suitability, pack or seller.",
+          "source_url": "https://doi.org/10.3390/en14041192",
+          "source_title": "गोबर से बने ईंधन पैलेट पर प्रकाशित अध्ययन",
+          "evidence_type": "PUBLISHED_RESEARCH_PRODUCT_FORM_REFERENCE",
+          "checked_on": "2026-12-27"
+        }
+      ]
     },
     {
       "id": "KBR-02-110",
