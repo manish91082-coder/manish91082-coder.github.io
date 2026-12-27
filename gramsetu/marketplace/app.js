@@ -477,7 +477,7 @@ function product(id){
    ${truthRows.map(([label,value])=>`<div class="provenance-field"><small>${esc(label)}</small><b>${esc(value)}</b></div>`).join("")}
    <div class="provenance-field"><small>चित्र प्रस्तुति</small><b>कैटलॉग दृश्य संदर्भ</b></div>
   </div>
-  <p class="provenance-image-note">यह चित्र उत्पाद की खोज और दृश्य संदर्भ के लिए कैटलॉग में जोड़ा गया है।</p>
+  <p class="provenance-image-note">इस उत्पाद की तस्वीर की स्थिति ऊपर देखें। उपलब्ध चित्र कैटलॉग के दृश्य संदर्भ हैं।</p>
   <div class="provenance-links">${sourceLinkMarkup}</div>
  </section>
  <section class="panel provenance-boundary"><h3>क्या अभी सत्यापित नहीं है?</h3><p>वर्तमान विक्रेता, वास्तविक SKU/बैच, उत्पादक का स्थान, origin evidence, लागू खाद्य/उत्पाद अनुपालन, कीमत, stock और delivery coverage की अलग जाँच आवश्यक है। यह catalogue reference बिक्री प्रस्ताव, GI प्रमाणपत्र या seller approval नहीं है।</p></section>

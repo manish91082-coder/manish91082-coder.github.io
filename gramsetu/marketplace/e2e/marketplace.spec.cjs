@@ -2797,6 +2797,7 @@ test("example image disclosure supports keyboard and local Hindi without opening
   const message = disclosure.locator("span").first();
   await expect(message).toContainText("उदाहरण चित्र");
   await expect(message).toContainText("सामग्री, पैक, पोषण और एलर्जी");
+  await expect(message).not.toHaveText(/।\s*।/u);
   await expect(page.getByText("यह खरीदने योग्य listing नहीं है।", {exact:false})).toBeVisible();
   const listen = disclosure.getByRole("button", {name:"चित्र की जानकारी सुनें"});
   await listen.focus();
@@ -2842,6 +2843,10 @@ test("example image disclosure supports keyboard and local Hindi without opening
   await expect(cardArt).toBeFocused();
   await cardArt.press("Enter");
   await expect(page).toHaveURL(/#\/product\/MP-0005$/);
+  await page.evaluate(() => { location.hash = "#/product/CRAFT-0012"; });
+  const craftCaption = page.locator('.gs-product-image-status[data-product-id="CRAFT-0012"] > span').first();
+  await expect(craftCaption).toContainText("छपे दुपट्टे का रूप दिखाने वाला AI उदाहरण।");
+  await expect(craftCaption).not.toHaveText(/।\s*।/u);
 });
 
 test("Alirajpur Mahua uses its own label-free concept and linked Hindi product evidence", async ({page}) => {
@@ -6212,6 +6217,9 @@ test("catalogue image display has no rights-clearance or seller-photo gate", asy
   await page.evaluate(() => { location.hash = "#/product/KBR-01-001"; });
   const panel = page.locator(".provenance-panel");
   await expect(panel).toContainText("कैटलॉग दृश्य संदर्भ");
+  await expect(panel.locator(".provenance-image-note")).toContainText("तस्वीर की स्थिति ऊपर देखें");
+  await expect(page.locator(".product-detail-art img.gs-product-photo")).toHaveCount(0);
+  await expect(page.locator(".product-detail-art + .gs-product-image-status")).toContainText("अभी उपलब्ध नहीं");
   await expect(panel).not.toContainText("लाइसेंस");
   await expect(panel).not.toContainText("license");
   await expect(panel).not.toContainText("FiveRings");
