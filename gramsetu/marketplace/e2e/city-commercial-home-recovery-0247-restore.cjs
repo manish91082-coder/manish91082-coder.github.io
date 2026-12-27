@@ -84,6 +84,65 @@ const current=new Date(),past=new Date(+current-1000).toISOString(),future=new D
     assert.deepEqual(await p.evaluate(()=>sessionQA.reads),[A,Z,A]);
     assert.deepEqual(await p.evaluate(()=>sessionQA.writes),[Z]);
     console.log('PASS coalesced account-change refresh after held read and held seller acceptance '+width);
+    await p.evaluate(async({A,O,Z,past,future})=>{
+     window.fix.component.dispose();
+     const {mountCityCommercialHome}=await import('/city-commercial-home.js');
+     const state=window.quoteQA={writes:[],reads:[]};
+     const address=(id,district)=>({review_id:id,district,pincode:'456001',confirmed:true,review_current:true});
+     state.component=mountCityCommercialHome(document.querySelector('main'),'customer','orders',{
+      enabled:true,homeTestEnabled:true,mode:'test',getSession:async()=>({user_id:A}),
+      callRpc:async(name,args)=>{
+       const response=rows=>({mode:'test',role:'BUYER',actor_id:A,rows});
+       if(name==='list_my_city_commercial_home_work')return response([]);
+       if(name==='list_my_city_commercial_home_address_reviews')return [address(A,'QA पहला पता'),address(Z,'QA दूसरा पता')];
+       if(name==='list_my_city_commercial_home_checkout_options')return response([{
+        scope_id:O,slot_id:O,contract_id:O,product_name:'QA pack',seller_name:'QA seller',pincode:'456001',
+        max_quantity:3,unit_price_minor:100,tax_per_unit_minor:0,delivery_fee_minor:20,opens_at:past,closes_at:future
+       }]);
+       if(name==='read_my_city_commercial_home_quote'){
+        state.reads.push([args.p_address_review_id,args.p_quantity]);
+        await new Promise(resolve=>{state.release=resolve;});
+        return {
+         home_quote_scope_id:O,slot_id:O,address_review_id:args.p_address_review_id,quantity:args.p_quantity,
+         currency:'INR',status:'REVIEW_ONLY_NOT_BOOKABLE',home_delivery_active:false,reserved:false,
+         home_terms_sha256:'a'.repeat(64),product_name:'QA pack',seller_name:'QA seller',delivery_pin:'456001',
+         unit_price_minor:100,subtotal_minor:100*args.p_quantity,tax_minor:0,delivery_fee_minor:20,
+         total_minor:100*args.p_quantity+20,opens_at:past,closes_at:future,review_until:future
+        };
+       }
+       if(name==='submit_my_city_commercial_home_checkout'){
+        state.writes.push([args.p_address_review,args.p_quantity,args.p_confirmed]);return O;
+       }
+       throw Error('Unexpected request');
+      }
+     });
+     window.fix=state;
+    },{A,O,Z,past,future});
+    const quote=p.getByRole('button',{name:'सही कुल भाव देखें'});
+    const checkout=p.getByRole('button',{name:'टेस्ट ऑर्डर दर्ज करें'});
+    const quantity=p.getByLabel('पैक की संख्या');
+    const address=p.getByLabel('अपना जाँचा पता');
+    const waitQuote=reads=>p.waitForFunction(count=>window.quoteQA.reads.length===count,reads);
+    await quote.click();await waitQuote(1);
+    await quantity.fill('2');
+    await p.evaluate(()=>window.quoteQA.release());
+    await expect(quote).toBeEnabled();await expect(checkout).toHaveCount(0);
+
+    await quote.click();await waitQuote(2);
+    await address.selectOption(Z);
+    await p.evaluate(()=>window.quoteQA.release());
+    await expect(quote).toBeEnabled();await expect(checkout).toHaveCount(0);
+    assert.deepEqual(await p.evaluate(()=>window.quoteQA.writes),[]);
+
+    await quote.click();await waitQuote(3);
+    await p.evaluate(()=>window.quoteQA.release());
+    await expect(checkout).toBeVisible();
+    await expect(p.getByText('QA दूसरा पता · 456001',{exact:true}).last()).toBeVisible();
+    await p.getByRole('checkbox').check();
+    await checkout.click();
+    await expect(p.getByText(/टेस्ट ऑर्डर सर्वर पर दर्ज हुआ/)).toBeVisible();
+    assert.deepEqual(await p.evaluate(()=>window.quoteQA.writes),[[Z,2,true]]);
+    console.log('PASS stale quantity and address quotes discarded; fresh quote submits once '+width);
     await mount('delivery','NONE','FAILED_HELD',false,false);await expect(p.locator('main')).toBeEmpty();assert.equal(await p.evaluate(()=>window.fix.reads),0);
     assert.deepEqual(errors,[]);assert.equal(await p.evaluate(()=>localStorage.length+sessionStorage.length),0);
     console.log('PASS actual Chromium controlled recovery projection '+width+': three held states/three roles, proof hidden, no mutation/destination, invalid/foreign/default-off, successful prior nonheld controls unchanged');

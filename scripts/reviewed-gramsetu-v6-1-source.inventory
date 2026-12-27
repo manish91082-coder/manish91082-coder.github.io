@@ -311,7 +311,7 @@
     },
     "gramsetu/marketplace/city-commercial-home.js": {
       "mode": "100644",
-      "sha256": "fde11905eebc748e913c727fabd7e032638f7d1d0e7ec0089675fdb31141ddba"
+      "sha256": "8bbd07c277716c6864b2d3895e53832d0faf0db15689472ecf825dd489dab46b"
     },
     "gramsetu/marketplace/city-commercial-index.html": {
       "mode": "100644",
@@ -1495,7 +1495,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-home-recovery-0247-restore.cjs": {
       "mode": "100644",
-      "sha256": "29e3e9fbe68458f89de335f98df626f8be524599d8533727f6b38b2055656305"
+      "sha256": "6aecad60f93fa9773ab4f49014bec420140bd24f9ef1d46b15f7d8d2feddfdb6"
     },
     "gramsetu/marketplace/e2e/city-commercial-home-restore.cjs": {
       "mode": "100644",
