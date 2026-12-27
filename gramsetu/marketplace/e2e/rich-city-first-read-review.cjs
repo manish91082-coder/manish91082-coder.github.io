@@ -48,6 +48,7 @@ async function run(browser, createCityFirstReadReview, width) {
   try {
     let actor = null;
     let pendingCollection = null;
+    let failedCollection = null;
     const calls = [];
     const errors = [];
     const collections = [];
@@ -61,6 +62,7 @@ async function run(browser, createCityFirstReadReview, width) {
           pendingCollection.started();
           await pendingCollection.resume;
         }
+        if (collection === failedCollection) throw new Error('SYNTHETIC_READ_FAILURE');
         return {offers: collection === 'MP_LOCAL_FOOD' ? [] : [offer], limited: false};
       },
       readTestOrders: async ({actor}) => actor === buyerA ? [order] : []
@@ -122,19 +124,52 @@ async function run(browser, createCityFirstReadReview, width) {
     const observed = new Promise(resolve => { started = resolve; });
     const wait = new Promise(resolve => { resume = resolve; });
     pendingCollection = {started, resume: wait};
+    failedCollection = 'MP_ART_HANDLOOM';
+    let reportOldError;
+    const oldError = new Promise(resolve => { reportOldError = resolve; });
+    await page.exposeFunction('reportOldError', reportOldError);
+    await panel.locator(':scope > [role=status]').evaluate(status => {
+      new MutationObserver(() => {
+        if (status.textContent.includes('दोहरा ऑर्डर या भुगतान न करें')) window.reportOldError();
+      }).observe(status, {childList: true, characterData: true, subtree: true});
+    });
     await panel.getByRole('button', {name: 'सामान खोजें'}).click();
     await observed;
     await panel.getByLabel('संग्रह चुनें').selectOption('/browse/local-food');
     const oldResponse = page.waitForResponse(response => response.url().endsWith('/list_city_commercial_pickup_collection_offers'));
     pendingCollection = null;
     resume();
-    await oldResponse;
-    await panel.getByRole('button', {name: 'सामान खोजें'}).click();
-    await panel.getByText('इस पिन कोड में समीक्षा के लिए कोई काल्पनिक उत्पाद नहीं दिखा।', {exact: true}).waitFor();
+    assert.equal((await oldResponse).status(), 503);
+    const foodSearch = (async () => {
+      await panel.getByRole('button', {name: 'सामान खोजें'}).click();
+      await panel.getByText('इस पिन कोड में समीक्षा के लिए कोई काल्पनिक उत्पाद नहीं दिखा।', {exact: true}).waitFor({timeout: 4000});
+    })();
+    assert.equal(await Promise.race([foodSearch.then(() => 'new'), oldError.then(() => 'stale error')]), 'new');
     assert.equal(await panel.getByRole('heading', {name: offerName}).count(), 0);
     assert.deepEqual(collections, ['ALL', 'MP_ART_HANDLOOM', 'MP_ART_HANDLOOM', 'MP_LOCAL_FOOD']);
 
+    await panel.getByLabel('संग्रह चुनें').selectOption('/browse/arts-crafts');
+    await panel.getByRole('button', {name: 'सामान खोजें'}).click();
+    await panel.getByRole('status').getByText('सामान की उपलब्धता की पुष्टि नहीं मिली। फिर खोजें।', {exact: true}).waitFor({timeout: 4000});
+    assert.equal(await panel.getByRole('heading', {name: offerName}).count(), 0);
+    failedCollection = null;
+    await panel.getByRole('button', {name: 'सामान खोजें'}).click();
+    await panel.getByRole('heading', {name: offerName}).waitFor();
 
+    // An older successful response must also stay hidden after changing filters.
+    const successStarted = new Promise(resolve => { started = resolve; });
+    const waitForSuccess = new Promise(resolve => { resume = resolve; });
+    pendingCollection = {started, resume: waitForSuccess};
+    await panel.getByRole('button', {name: 'सामान खोजें'}).click();
+    await successStarted;
+    await panel.getByLabel('संग्रह चुनें').selectOption('/browse/local-food');
+    const oldSuccess = page.waitForResponse(response => response.url().endsWith('/list_city_commercial_pickup_collection_offers'));
+    pendingCollection = null;
+    resume();
+    assert.equal((await oldSuccess).status(), 200);
+    await panel.getByRole('button', {name: 'सामान खोजें'}).click();
+    await panel.getByText('इस पिन कोड में समीक्षा के लिए कोई काल्पनिक उत्पाद नहीं दिखा।', {exact: true}).waitFor();
+    assert.equal(await panel.getByRole('heading', {name: offerName}).count(), 0);
 
     actor = buyerA;
     await page.goto(base + '#/workspace/customer/orders');
@@ -161,7 +196,7 @@ async function run(browser, createCityFirstReadReview, width) {
       '/api/gramsetu/rpc/private/list_my_city_commercial_orders'
     ].includes(p)), calls.join('\n'));
     assert.deepEqual(errors, []);
-    console.log('PASS City first-read Rich UI omits commerce actions and clears previous actor summary', width);
+    console.log('PASS City first-read: scoped search success/failure, retry, owner change and checkout denial', width);
   } finally {
     await context.close();
   }
