@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through eee860a1
+## City local evidence through ccd0e349
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -118,6 +118,8 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E05 | Changed pickup window on City bag confirmation | `8fb51bb1897a38f4dc98737aee5effe4c62f8f74` | Twenty synthetic Chromium tests cover affected-only slot reset, fresh consent and one matching batch. Native SQL cases remain separate. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111747464) |
 
 | E05/E09 | Current native checkout bridge | `eee860a107d53272c909665fa7eeeadfaabb2226` | Disposable PostgreSQL 17 and desktop/mobile Chromium verify two seller receipts, stock and slot effects, exact fees, foreign denial, replay and rollback. Native return and pending seller isolation pass. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111784216) |
+
+| E07/E08 | Matching payment recovery and order refresh | `ccd0e349ef4a544b4838d647f1eb9cdfc44d4689` | Chromium with native PG17 order snapshots and synthetic payment status verifies pending read, terminal order refresh, keyboard focus, reload, and unchanged sibling order. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111872283) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
