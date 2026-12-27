@@ -18,7 +18,7 @@ export function canOpenCityPartnerReview(row,{staff,deliveryReview,deliveryAppro
 export async function mountCityCommercialEnrollmentReview(path,target){
  if(!cityCommercialEnrollmentReviewEnabled(path)||!target||target.querySelector("[data-city-enrollment-review]"))return;
  const a=adapter,section=n("section","");section.dataset.cityEnrollmentReview="true";section.className="gs-card";
- const title=n("h2",path.includes("/verifier/")?"आवंटित स्वतंत्र पंजीकरण जाँच":"आवंटित संचालन पंजीकरण");const status=n("p","");status.setAttribute("role","status");const refresh=n("button","स्थिति फिर जाँचें");refresh.type="button";const body=n("div","");section.append(title,n("p","सिर्फ़ अलग अधिकृत निजी समीक्षा में पहले जाँचे गए प्रमाण। यह स्क्रीन पहचान/दस्तावेज़ खुद सत्यापित नहीं करती। क्षमता की मंज़ूरी बिक्री, स्टॉक या भुगतान की मंज़ूरी नहीं है।"),status,refresh,body);target.append(section);
+ const title=n("h2",path.includes("/verifier/")?"आवंटित स्वतंत्र पंजीकरण जाँच":"आवंटित संचालन पंजीकरण");const status=n("p","");status.setAttribute("role","status");status.tabIndex=-1;const refresh=n("button","स्थिति फिर जाँचें");refresh.type="button";const body=n("div","");section.append(title,n("p","सिर्फ़ अलग अधिकृत निजी समीक्षा में पहले जाँचे गए प्रमाण। यह स्क्रीन पहचान/दस्तावेज़ खुद सत्यापित नहीं करती। क्षमता की मंज़ूरी बिक्री, स्टॉक या भुगतान की मंज़ूरी नहीं है।"),status,refresh,body);target.append(section);
  let epoch=0,user=null,disposed=false,busy=false,refreshing=false,pending=new Map();
  const updateRefresh=()=>{if(busy||refreshing)refresh.setAttribute("aria-disabled","true");else refresh.removeAttribute("aria-disabled");};
  const live=v=>!disposed&&section.isConnected&&adapter===a&&epoch===v;
@@ -26,8 +26,12 @@ export async function mountCityCommercialEnrollmentReview(path,target){
  const listLimit=a.typedOperational===true?CITY_ENROLLMENT_REVIEW_LIMIT:50;
  const list=()=>a.callRpc("list_my_city_commercial_enrollment_review_work",{p_limit:listLimit});
  const valid=rows=>Array.isArray(rows)&&rows.length<=listLimit&&rows.every(r=>ID.test(r?.assignment_id||"")&&ID.test(r.enrollment_id||"")&&Object.hasOwn(names,r.role));
- async function load(){
-  const v=++epoch;refreshing=true;updateRefresh();body.replaceChildren();status.textContent="आवंटित स्थिति जाँच रहे हैं…";
+ async function load(focusedSubmit){
+  const v=++epoch;refreshing=true;updateRefresh();
+  status.textContent="आवंटित स्थिति जाँच रहे हैं…";
+  // Keep keyboard context when this update removes the focused submit button.
+  if(focusedSubmit&&document.activeElement===focusedSubmit)status.focus();
+  body.replaceChildren();
   try{const next=await identity();if(!live(v))return;if(next!==user){pending.clear();user=next;}if(!user){status.textContent="अपना अधिकृत कर्मचारी खाता खोलें।";return;}
    const rows=await list();if(!live(v)||await identity()!==user||!live(v))return;if(!valid(rows))throw Error("scope");
    const reviewerRoute=path.includes("/verifier/");
@@ -45,18 +49,18 @@ export async function mountCityCommercialEnrollmentReview(path,target){
      if(action==="ACTIVATE"&&!activationReady(r))continue;
      const form=n("form",""),l=n("label",confirmation),check=document.createElement("input");check.type="checkbox";check.required=true;l.prepend(check);const b=n("button",label);b.type="submit";form.append(l,b);card.append(form);
      form.onsubmit=async ev=>{ev.preventDefault();if(!check.checked||busy||!live(v))return;if(!navigator.onLine){status.textContent="ऑफ़लाइन: काम जमा नहीं हुआ।";return;}
-      busy=true;updateRefresh();b.disabled=true;const key=r.assignment_id+":"+action;
+      busy=true;updateRefresh();b.setAttribute("aria-disabled","true");status.textContent="काम की पुष्टि जाँच रहे हैं…";const key=r.assignment_id+":"+action;
       try{if(await identity()!==user||!live(v))return;const prior=await list();if(!valid(prior)||await identity()!==user||!live(v))return;const current=prior.find(x=>x.assignment_id===r.assignment_id&&x.enrollment_id===r.enrollment_id&&x.role===r.role&&(reviewerRoute?x.is_reviewer===true:x.is_operations===true));
-       if(action==="APPROVE_DELIVERY"&&!deliveryProjection(current))throw Error("scope");if(current?.[readback]===true){pending.delete(key);await load();return;}if(action==="ACTIVATE"&&current&&!activationReady(current)){await load();return;}if(current?.[flag]!==true)throw Error("scope");
+       if(action==="APPROVE_DELIVERY"&&!deliveryProjection(current))throw Error("scope");if(current?.[readback]===true){pending.delete(key);await load(b);return;}if(action==="ACTIVATE"&&current&&!activationReady(current)){await load(b);return;}if(current?.[flag]!==true)throw Error("scope");
        const request=pending.get(key)||crypto.randomUUID();pending.set(key,request);
        const dedicated=action==="APPROVE_DELIVERY",result=await a.callRpc(dedicated?"approve_my_city_commercial_delivery_assignment":"act_my_city_commercial_enrollment_review",{p_assignment:r.assignment_id,p_request_id:request,p_confirmed:true,...(dedicated?{}:{p_action:action})});
        if(!live(v)||await identity()!==user||!live(v))return;
        if(dedicated){if(!result||Object.keys(result).length!==4||!["admission_id","partner_profile_id","inventory_location_id"].every(k=>ID.test(result[k]||""))||result.home_delivery_active!==false)throw Error("result");}
        else if(result?.assignment_id!==r.assignment_id||result.enrollment_id!==r.enrollment_id||result.action!==action||result.sale_ready!==false)throw Error("result");
        const after=await list();if(!valid(after)||await identity()!==user||!live(v)||!after.some(x=>x.assignment_id===r.assignment_id&&x.enrollment_id===r.enrollment_id&&x.role===r.role&&(reviewerRoute?x.is_reviewer===true:x.is_operations===true)&&x[readback]===true&&(!dedicated||deliveryProjection(x)&&x.can_approve_delivery===false)))throw Error("readback");
-       pending.delete(key);await load();
+       pending.delete(key);await load(b);
       }catch{if(live(v))status.textContent="काम की पुष्टि नहीं मिली। स्थिति जाँचें; उसी काम की फिर पुष्टि करें। स्वतः दोबारा नहीं भेजा जाएगा।";}
-      finally{busy=false;updateRefresh();b.disabled=false;}
+      finally{busy=false;updateRefresh();b.removeAttribute("aria-disabled");}
      };
     }
    }

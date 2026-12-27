@@ -96,3 +96,46 @@ for (const role of ["verifier", "operations"]) {
   expect(await page.evaluate(() => qa.writes)).toEqual([]);
  });
 }
+
+for (const role of ["verifier", "operations"]) {
+ test(`${role} enrollment confirmation keeps focus through uncertain readback`, async ({page}) => {
+  const ops = role === "operations";
+  const panel = await boot(page, {ops});
+  const submit = panel.getByRole("button", {name:ops ? "लंबित संस्था दर्ज करें" : "स्वतंत्र पुष्टि दर्ज करें"});
+  const refresh = panel.getByRole("button", {name:"स्थिति फिर जाँचें"});
+  const status = panel.getByRole("status");
+  const resolveRead = async () => {
+   await expect.poll(() => page.evaluate(() => qa.heldReads.length)).toBe(1);
+   await page.evaluate(() => qa.heldReads.shift().resolve());
+  };
+
+  await panel.getByRole("checkbox").check();
+  await page.evaluate(() => {
+   qa.holdReads = true;
+   qa.heldReads = [];
+  });
+  await submit.focus();
+  await page.keyboard.press("Enter");
+  await expect(submit).toHaveAttribute("aria-disabled", "true", {timeout:2000});
+  await expect(submit).toBeFocused();
+  await page.keyboard.press("Space");
+  await resolveRead();
+
+  await expect.poll(() => page.evaluate(() => qa.heldReads.length)).toBe(1);
+  await expect(submit).toBeFocused();
+  await page.evaluate(() => qa.heldReads.shift().reject(new Error("synthetic readback failure")));
+  await expect(status).toContainText("काम की पुष्टि नहीं मिली।");
+  await expect(submit).not.toHaveAttribute("aria-disabled", "true");
+  await expect(submit).toBeFocused();
+  expect(await page.evaluate(() => qa.writes.map(x => x.p_action))).toEqual([ops ? "BIND_PENDING" : "ATTEST"]);
+
+  await page.keyboard.press("Enter");
+  if (ops) await refresh.focus();
+  await resolveRead();
+  await resolveRead();
+  await expect(status).toHaveText("केवल आवंटित अधिकृत रिकॉर्ड।");
+  await expect(submit).toHaveCount(0);
+  await expect(ops ? refresh : status).toBeFocused();
+  expect(await page.evaluate(() => qa.writes.length)).toBe(1);
+ });
+}
