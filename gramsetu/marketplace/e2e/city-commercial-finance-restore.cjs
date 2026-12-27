@@ -9,11 +9,27 @@ const U='11111111-1111-4111-8111-111111111111',OPS='22222222-2222-4222-8222-2222
  const date='2026-12-23T10:10:00Z',later='2026-12-23T11:10:00Z';
  const base={packetId:ID,role:'FINANCE',state:'READY_FOR_FINANCE',batchId:null,statementReference:'setl_QA',orderCount:1,netMinor:900,bankCreditMinor:900,currency:'INR',periodClosedAt:date,bankCreditAt:date,evidenceReviewedAt:date,validUntil:later,payoutStatus:'NOT_PAID_BY_THIS_SYSTEM',batch:null};
  const batch={batchId:B,providerSettlementRef:'setl_QA',currency:'INR',payoutStatus:'NOT_PAID_BY_THIS_SYSTEM',providerNetMinor:900,bankCreditMinor:900,grossAfterRefundsMinor:1000,providerFeeMinor:80,providerFeeTaxMinor:20,status:'AWAITING_OPS_CONFIRMATION',lines:[{orderId:ID,capturedMinor:1200,refundedMinor:200,sellerPayableMinor:600,commissionPayableMinor:100,merchantServicePayableMinor:40,taxLiabilityMinor:60,counterPayableMinor:100,providerFeeMinor:80,providerFeeTaxMinor:20}]};
- const config={enabled:true,mode:'test',getSession:async()=>({user:{id:state.actor}}),callRpc:async(n,a)=>{state.calls.push({n,a});if(n==='list_my_city_commercial_settlement_packets'){let rows=[];if(state.actor===U)rows=[state.phase==='ready'?base:{...base,state:state.phase==='closed'?'REVIEWED_STATEMENT_MATCH':'AWAITING_INDEPENDENT_REVIEW',batchId:B,batch:{...batch,status:state.phase==='closed'?'REVIEWED_STATEMENT_MATCH':'AWAITING_OPS_CONFIRMATION'}}];if(state.actor===OPS&&state.phase!=='ready')rows=[{...base,role:'OPERATIONS_ADMIN',state:state.phase==='closed'?'REVIEWED_STATEMENT_MATCH':'READY_FOR_OPS',batchId:B,batch:{...batch,status:state.phase==='closed'?'REVIEWED_STATEMENT_MATCH':'AWAITING_OPS_CONFIRMATION'}}];return{mode:'test',actorId:state.actor,rows};}if(n==='prepare_my_city_commercial_settlement_packet'&&state.actor===U){state.phase='awaiting';return B;}if(n==='confirm_my_city_commercial_settlement_packet'&&state.actor===OPS){state.phase='closed';return B;}throw Error('denied');}};
+ const config={enabled:true,mode:'test',getSession:async()=>({user:{id:state.actor}}),callRpc:async(n,a)=>{state.calls.push({n,a});if(n==='list_my_city_commercial_settlement_packets'){if(state.holdRead)await state.holdRead;let rows=[];if(state.actor===U)rows=[state.phase==='ready'?base:{...base,state:state.phase==='closed'?'REVIEWED_STATEMENT_MATCH':'AWAITING_INDEPENDENT_REVIEW',batchId:B,batch:{...batch,status:state.phase==='closed'?'REVIEWED_STATEMENT_MATCH':'AWAITING_OPS_CONFIRMATION'}}];if(state.actor===OPS&&state.phase!=='ready')rows=[{...base,role:'OPERATIONS_ADMIN',state:state.phase==='closed'?'REVIEWED_STATEMENT_MATCH':'READY_FOR_OPS',batchId:B,batch:{...batch,status:state.phase==='closed'?'REVIEWED_STATEMENT_MATCH':'AWAITING_OPS_CONFIRMATION'}}];return{mode:'test',actorId:state.actor,rows};}if(n==='prepare_my_city_commercial_settlement_packet'&&state.actor===U){state.phase='awaiting';return B;}if(n==='confirm_my_city_commercial_settlement_packet'&&state.actor===OPS){state.phase='closed';return B;}throw Error('denied');}};
  state.config=config;state.panel=m.mountCityCommercialFinance(target,'finance','settlements',config);
  },{U,OPS,OTHER,ID,B});
  await page.getByRole('button',{name:'लेखा समीक्षा दर्ज करें'}).waitFor();assert.equal(await page.locator('input:not([type=checkbox])').count(),0);await page.getByRole('button',{name:'लेखा समीक्षा दर्ज करें'}).click();
  assert.equal(await page.evaluate(()=>qa.calls.filter(x=>x.n.startsWith('prepare_')).length),0);await page.getByRole('checkbox').check();await page.getByRole('button',{name:'लेखा समीक्षा दर्ज करें'}).click();await page.getByText(/स्वतंत्र संचालन समीक्षा बाकी/).waitFor();
+ assert.equal(await page.getByRole('button',{name:'स्वतंत्र लेखा पुष्टि करें'}).count(),0);
+ const refresh=page.getByRole('button',{name:'लेखा काम फिर देखें'});
+ const reads=await page.evaluate(()=>qa.calls.filter(call=>call.n.startsWith('list_')).length);
+ await page.evaluate(()=>{qa.holdRead=new Promise(resolve=>{qa.releaseRead=resolve;});});
+ try{
+  await refresh.press('Enter');
+  await page.getByText('सर्वर से लेखा कार्य खुल रहा है…',{exact:true}).waitFor();
+  assert.equal(await refresh.getAttribute('aria-disabled'),'true');
+  assert(await refresh.evaluate(button=>button===document.activeElement));
+  await page.keyboard.press('Enter');
+ }finally{
+  await page.evaluate(()=>{qa.releaseRead();qa.holdRead=null;});
+ }
+ await page.getByText(/स्वतंत्र संचालन समीक्षा बाकी/).waitFor();
+ assert(await refresh.evaluate(button=>button===document.activeElement));
+ assert.equal(await page.evaluate(()=>qa.calls.filter(call=>call.n.startsWith('list_')).length),reads+1);
  assert.equal(await page.getByRole('button',{name:'स्वतंत्र लेखा पुष्टि करें'}).count(),0);
  await page.evaluate(({OPS})=>{qa.panel.dispose();qa.actor=OPS;qa.panel=qa.m.mountCityCommercialFinance(qa.target,'operations','settlements',qa.config);},{OPS});
  await page.getByRole('button',{name:'स्वतंत्र लेखा पुष्टि करें'}).waitFor();await page.getByRole('checkbox').check();await page.getByRole('button',{name:'स्वतंत्र लेखा पुष्टि करें'}).click();
