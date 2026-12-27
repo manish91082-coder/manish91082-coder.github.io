@@ -23,6 +23,9 @@ async function run(browser,width){
   seller_of_record_id:SELLER,stock_owner_id:SELLER,invoice_issuer_id:SELLER,refund_owner_id:SELLER};
  const events=[],errors=[];
  let admitted=false,started=false,reviewed=false,placed=false,lost=true,startLost=true,staffRevoked=false;
+ let releaseCounterRead;
+ const counterReadGate=new Promise(resolve=>{releaseCounterRead=resolve;});
+ let counterReadLost=true;
  const config=()=>{
   const manifest={version:"GS_VILLAGE_CITY_ROUTE_MANIFEST_V8",mode:"test",origin,sourceSha,audience:"full_synthetic",reviewSha256:"b".repeat(64),
    routes:{guest:["list_city_commercial_pickup_offers"],private:regular,operations:admitted?Object.values(ops):[],auth:["session"],
@@ -54,6 +57,9 @@ async function run(browser,width){
      if(name===ops.read){
       assert.equal(args.p_draft,D);
       if(args.p_role==="BUYER"?actor!==A:actor!==C||staffRevoked)return j({code:"AUTH_REQUIRED"},403);
+      if(args.p_role==="COUNTER"&&counterReadLost){
+       counterReadLost=false;await counterReadGate;return j({code:"unknown"},503);
+      }
       assert(started);
       const row={draft_id:D,status:placed?"ORDER_PLACED":reviewed?"COUNTER_REVIEWED":"AWAITING_COUNTER_REVIEW",
        quantity:1,product_name:"कपड़ा",seller_name:"कारीगर",pickup_site_name:offer.location_name,
@@ -69,7 +75,7 @@ async function run(browser,width){
      }
      if(name===ops.review){
       assert.equal(actor,C);assert.equal(args.p_draft,D);
-      reviewed=true;return j({value:D});
+      reviewed=true;return j({code:"unknown"},503);
      }
      assert.equal(actor,A);assert(reviewed);assert.equal(args.p_draft,D);
      assert.deepEqual(args.p_reviewed_quote,quote);assert.match(args.p_proof_sha256,/^[a-f0-9]{64}$/);
@@ -116,14 +122,37 @@ async function run(browser,width){
 
  await open(c,"/workspace/franchise/pickup-proof");
  await review.getByLabel("खरीदार से मिली मसौदे की पहचान").fill(D);
- await review.getByRole("button",{name:"मसौदा खोलें"}).click();
+ const lookup=review.getByRole("button",{name:"मसौदा खोलें"});
+ const counterReads=()=>events.filter(e=>e.name===ops.read&&e.actor===C).length;
+ await lookup.focus();
+ await c.keyboard.press("Enter");
+ await c.waitForFunction(()=> {
+  const button=document.querySelector('[data-city-counter-assist-review] form button');
+  return button?.disabled||button?.getAttribute('aria-disabled')==='true';
+ });
+ assert.equal(await lookup.evaluate(el=>el===document.activeElement),true);
+ assert.equal(await lookup.getAttribute("aria-disabled"),"true");
+ await review.getByText(/मसौदा सर्वर से खुल रहा है/).waitFor();
+ await c.keyboard.press("Enter");
+ releaseCounterRead();
+ await review.getByText(/यह मसौदा अभी नहीं खुला/).waitFor();
+ assert.equal(counterReads(),1);
+ assert.equal(await lookup.evaluate(el=>el===document.activeElement),true);
+ await c.keyboard.press("Enter");
  await review.getByText("कपड़ा",{exact:true}).waitFor();
  assert.equal(await review.locator("input[type=tel],input[type=email]").count(),0);
  await review.getByRole("button",{name:"काउंटर समीक्षा दर्ज करें"}).click();
  assert.equal(events.filter(e=>e.name===ops.review).length,0);
  await review.getByRole("checkbox").check();
- await review.getByRole("button",{name:"काउंटर समीक्षा दर्ज करें"}).click();
+ const confirm=review.getByRole("button",{name:"काउंटर समीक्षा दर्ज करें"});
+ await confirm.focus();
+ await c.keyboard.press("Enter");
+ await review.getByText(/समीक्षा की पुष्टि नहीं मिली/).waitFor();
+ assert.equal(await lookup.evaluate(el=>el===document.activeElement),true);
+ await c.keyboard.press("Enter");
  await review.getByText(/काउंटर की समीक्षा दर्ज है/).waitFor();
+ assert.equal(events.filter(e=>e.name===ops.review).length,1);
+ assert.equal(await lookup.evaluate(el=>el===document.activeElement),true);
  assert.equal(placed,false);
  staffRevoked=true;await review.getByRole("button",{name:"मसौदा खोलें"}).click();
  await review.getByText("कपड़ा",{exact:true}).waitFor({state:"detached"});

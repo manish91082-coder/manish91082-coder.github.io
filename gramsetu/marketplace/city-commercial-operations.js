@@ -712,13 +712,13 @@ export function mountCityCounterDraftReview(panel,{actor,getSession,isCurrent,ca
  }
  async function run(task){
   if(busy||!live())return;
-  busy=true;lookup.disabled=true;input.disabled=true;
+  busy=true;lookup.setAttribute("aria-disabled","true");input.readOnly=true;
   try{if(await sameActor())await task();}
   catch{if(live())status.textContent=pending?
    "समीक्षा की पुष्टि नहीं मिली। वही मसौदा खोलकर स्थिति फिर जाँचें।":"यह मसौदा अभी नहीं खुला। पहचान और अपने आवंटन की जाँच करें।";}
-  finally{busy=false;if(live()){lookup.disabled=false;input.disabled=false;}}
+  finally{busy=false;if(live()){lookup.removeAttribute("aria-disabled");input.readOnly=false;}}
  }
- async function load(ref){
+ async function load(ref,reviewButton){
   const draft=await callRpc(read,{p_draft:ref,p_role:"COUNTER"});
   if(!await sameActor()||input.value.trim()!==ref)return;
   const opens=utcCounterTime(draft?.opens_at),closes=utcCounterTime(draft?.closes_at);
@@ -731,6 +731,7 @@ export function mountCityCounterDraftReview(panel,{actor,getSession,isCurrent,ca
    text("p","कुल "+rupees.format(draft.total_minor/100)+" · केंद्र "+draft.pickup_site_name),
    text("p",timeFmt.format(opens)+" से "+timeFmt.format(closes)));
   status.textContent=counterDraftStates[draft.status];
+  if(reviewButton&&document.activeElement===reviewButton)lookup.focus();
   if(draft.status!=="AWAITING_COUNTER_REVIEW"){if(pending?.p_draft===ref)pending=null;detail.replaceChildren(result);return;}
   const form=document.createElement("form");
   const agree=makeOrderInput(form,"मैंने सामान, मात्रा, कुल दाम और पिकअप का समय खरीदार के साथ जाँचा है।",{type:"checkbox",required:""});
@@ -738,23 +739,29 @@ export function mountCityCounterDraftReview(panel,{actor,getSession,isCurrent,ca
   form.addEventListener("submit",event=>{
    event.preventDefault();
    if(!agree.checked||!form.isConnected||busy)return;
-   agree.checked=false;confirm.disabled=true;
+   agree.checked=false;confirm.setAttribute("aria-disabled","true");
    void run(async()=>{
     try{
      if(pending&&pending.p_draft!==ref){status.textContent="पहले पिछले मसौदे की समीक्षा की स्थिति जाँचें।";return;}
      pending??={p_draft:ref,p_request:crypto.randomUUID(),p_confirmed:true};
      if(await callRpc(review,pending)!==ref)throw Error("Counter review receipt invalid");
-     if(await sameActor())await load(ref);
-    }finally{if(live()&&confirm.isConnected)confirm.disabled=false;}
+     if(await sameActor())await load(ref,confirm);
+    }finally{
+     if(live()&&confirm.isConnected){
+      confirm.removeAttribute("aria-disabled");
+      if(document.activeElement===confirm)lookup.focus();
+     }
+    }
    });
   });
   form.append(confirm);result.append(form);detail.replaceChildren(result);
  }
  search.addEventListener("submit",event=>{
   event.preventDefault();
+  if(busy||!live())return;
   const ref=input.value.trim();
   if(!UUID.test(ref)){status.textContent="सही मसौदा पहचान भरें।";return;}
-  detail.replaceChildren();void run(()=>load(ref));
+  detail.replaceChildren();status.textContent="मसौदा सर्वर से खुल रहा है…";void run(()=>load(ref));
  });
  function dispose(){disposed=true;pending=null;panel.replaceChildren();window.removeEventListener("offline",dispose);}
  input.addEventListener("input",()=>{detail.replaceChildren();status.textContent="";});
