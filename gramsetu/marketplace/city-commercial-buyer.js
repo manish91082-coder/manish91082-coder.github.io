@@ -260,10 +260,15 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  async function loadSlots(x){
   const old=requireNewSlot?'':select.value,previousWindow=windows.get(old);
   slotsReady=false;select.disabled=true;changed();syncQuoteAction();notice('केंद्र के उपलब्ध समय जाँच रहे हैं…');
-  const slots=await rpc('list_my_city_commercial_pickup_slots',{p_scope:item.id});
+  let slots;
+  try{slots=await rpc('list_my_city_commercial_pickup_slots',{p_scope:item.id});}
+  catch{slots=null;}
   if(!valid(x)||bag!==item||!select.isConnected)return;
   if(!Array.isArray(slots)||slots.some(s=>!s||!uuid.test(s.slot_id)||!(pickupTime(s.opens_at)<pickupTime(s.closes_at)))||
-   new Set(slots.map(s=>s.slot_id)).size!==slots.length)throw Error('SLOTS_INVALID');
+   new Set(slots.map(s=>s.slot_id)).size!==slots.length){
+   notice('केंद्र के समय की पुष्टि नहीं हुई। कोई ऑर्डर नहीं भेजा गया। फिर जाँचें।');
+   return;
+  }
   windows.clear();select.replaceChildren();
   for(const s of slots){
    windows.set(s.slot_id,{opens:pickupTime(s.opens_at),closes:pickupTime(s.closes_at)});

@@ -37,6 +37,8 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   case 'list_city_commercial_offer_media':return state.media??[];
   case 'list_my_city_commercial_pickup_slots':
    if(state.holdSlots){state.holdSlots=false;await new Promise(resolve=>{state.releaseSlots=resolve;});}
+   if(state.failSlots)throw Error('Synthetic pickup time read unavailable');
+   if(state.invalidSlots)return [{slot_id:SL,opens_at:'invalid',closes_at:qs.closes_at}];
    return state.noSlots?[]:[{slot_id:SL,opens_at:state.slotOpensOverride??qs.opens_at+'Z',closes_at:qs.closes_at+'Z'},{slot_id:SL2,opens_at:'2026-12-23T19:00:00',closes_at:'2026-12-23T21:00:00'}];
   case 'read_my_city_commercial_pickup_quote':if(state.quoteUnavailable)throw Error('commercial_pickup_offer_unavailable');if(state.holdQuote){state.holdQuote=false;await new Promise(r=>{state.releaseQuote=r;});}return {...qs,pickup_slot_id:args.p_slot,quantity:args.p_quantity,unit_price_minor:state.price,subtotal_minor:state.price*args.p_quantity,tax_minor:state.taxPerPack*args.p_quantity,total_minor:(state.price+state.taxPerPack)*args.p_quantity+500,pickup_site_name:state.quoteCenter,pickup_location_id:state.quoteCenterId??L,opens_at:state.quoteOpens??(args.p_slot===SL2?'2026-12-23T19:00:00':qs.opens_at),closes_at:args.p_slot===SL2?'2026-12-23T21:00:00':qs.closes_at};
   case 'submit_my_city_commercial_pickup':state.rows=[{order_id:O,order_number:'QA-order',order_status:'PACKED',payment_status:'CAPTURED',amount_minor:3000,currency:'INR',quantity:1,product_name:'कपड़ा',seller_name:'कारीगर',pickup_site_name:'केंद्र',mode:'test',proof_reissue_possible:true}];if(state.lostOnce){state.lostOnce=false;throw Error('QA response lost after commit');}return O;
@@ -229,6 +231,25 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  assert.equal(await refreshSlotList.isEnabled(),true);
  assert.equal(await slot.inputValue(),SL,'a confirmed same window keeps the selected slot');
  console.log('PASS keyboard focus and single read during pickup slot refresh',viewport.width);
+ for(const flag of ['failSlots','invalidSlots']){
+  await page.evaluate(flag=>{qa[flag]=true;},flag);
+  await refreshSlotList.click();
+  await page.getByText('केंद्र के समय की पुष्टि नहीं हुई। कोई ऑर्डर नहीं भेजा गया। फिर जाँचें।',{exact:true}).waitFor({timeout:4000});
+  assert.equal(await qty.inputValue(),'1');
+  assert.equal(await slot.inputValue(),SL);
+  assert.equal(await slot.isDisabled(),true);
+  assert.equal(await quote.isDisabled(),true);
+  assert.equal(await refreshSlotList.evaluate(button=>document.activeElement===button),true);
+  assert.equal(await refreshSlotList.isEnabled(),true);
+  assert.equal(await page.getByRole('button',{name:'ऑर्डर भेजें'}).count(),0);
+  assert.equal(await page.evaluate(()=>qa.calls.filter(c=>c.name.startsWith('submit_')).length),0);
+  await page.evaluate(flag=>{delete qa[flag];},flag);
+  await refreshSlotList.click();
+  await page.getByText('अपनी मात्रा और समय चुनें।',{exact:true}).waitFor();
+  assert.equal(await slot.inputValue(),SL);
+  assert.equal(await quote.isEnabled(),true);
+ }
+ console.log('PASS failed or invalid pickup time read preserves selection and never submits an order',viewport.width);
  assert.equal(await page.getByRole('button',{name:'ऑर्डर भेजें'}).count(),0);
  await page.evaluate(()=>{qa.slotOpensOverride='2026-12-23T18:00:00Z';});
  await refreshSlotList.click();
