@@ -4,7 +4,7 @@ const source=fs.readFileSync(path.join(__dirname,'..','city-commercial-home.js')
 const A='11111111-1111-4111-8111-111111111111',O='22222222-2222-4222-8222-222222222222',Z='33333333-3333-4333-8333-333333333333',proof='a'.repeat(64);
 const current=new Date(),past=new Date(+current-1000).toISOString(),future=new Date(+current+600000).toISOString();
 (async()=>{
- const b=await chromium.launch({headless:true});
+ const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});
  try{
   for(const width of [390,1440]){
    const c=await b.newContext({viewport:{width,height:850},serviceWorkers:'block'});
@@ -34,6 +34,56 @@ const current=new Date(),past=new Date(+current-1000).toISOString(),future=new D
     for(const [action,recovery,foreign] of [['HANDOVER','FAILED_HELD',false],['NONE','UNKNOWN_HELD',false],['NONE','FAILED_HELD',true]]){
      await mount('delivery',action,recovery,foreign);await failed();await expect(handover()).toHaveCount(0);await expect(p.getByRole('button',{name:'नियुक्त गंतव्य जाँचें'})).toHaveCount(0);
     }
+    await p.evaluate(async({A,O,Z,past,future})=>{
+     window.fix.component.dispose();
+     const {mountCityCommercialHome}=await import('/city-commercial-home.js');
+     const panel=document.querySelector('main');
+     let actor=A, holdRead=true;
+     const state=window.sessionQA={reads:[],writes:[],switchTo(next){
+      actor=next;
+      window.dispatchEvent(new Event('gramsetu:staging-session-changed'));
+     }};
+     state.component=mountCityCommercialHome(panel,'seller','orders',{
+      enabled:true,homeTestEnabled:true,mode:'test',getSession:async()=>({user_id:actor}),
+      callRpc:async name=>{
+       const requestActor=actor;
+       if(name==='accept_city_commercial_home_order'){
+        state.writes.push(requestActor);
+        await new Promise(resolve=>{state.releaseWrite=resolve;});
+        return O;
+       }
+       if(name!=='list_my_city_commercial_home_work')throw Error('Unexpected request');
+       state.reads.push(requestActor);
+       if(holdRead){
+        holdRead=false;
+        await new Promise(resolve=>{state.releaseRead=resolve;});
+       }
+       const product=requestActor===A?'QA खाते का पहला ऑर्डर':'QA खाते का दूसरा ऑर्डर';
+       return {mode:'test',role:'SELLER',actor_id:requestActor,rows:[{
+        order_id:O,product_name:product,quantity:1,total_minor:3000,order_status:'ORDER_CREATED',
+        payment_status:'NO_PAYMENT',action:'ACCEPT',eligible_until:future,opens_at:past,closes_at:future
+       }]};
+      }
+     });
+     window.fix=state;
+    },{A,O,Z,past,future});
+    await p.waitForFunction(()=>window.sessionQA.releaseRead);
+    await p.evaluate(({A,Z})=>{
+     sessionQA.switchTo(Z);sessionQA.switchTo(A);sessionQA.switchTo(Z);sessionQA.releaseRead();
+    },{A,Z});
+    await expect(p.getByRole('heading',{name:'QA खाते का दूसरा ऑर्डर'})).toBeVisible();
+    await expect(p.getByRole('heading',{name:'QA खाते का पहला ऑर्डर'})).toHaveCount(0);
+    assert.deepEqual(await p.evaluate(()=>sessionQA.reads),[A,Z]);
+    await p.getByRole('checkbox').check();
+    await p.getByRole('button',{name:'ऑर्डर स्वीकार करें'}).click();
+    await p.waitForFunction(()=>window.sessionQA.releaseWrite);
+    await p.evaluate(first=>{sessionQA.switchTo(first);sessionQA.releaseWrite();},A);
+    await expect(p.getByRole('heading',{name:'QA खाते का पहला ऑर्डर'})).toBeVisible();
+    await ready();
+    await expect(p.getByRole('heading',{name:'QA खाते का दूसरा ऑर्डर'})).toHaveCount(0);
+    assert.deepEqual(await p.evaluate(()=>sessionQA.reads),[A,Z,A]);
+    assert.deepEqual(await p.evaluate(()=>sessionQA.writes),[Z]);
+    console.log('PASS coalesced account-change refresh after held read and held seller acceptance '+width);
     await mount('delivery','NONE','FAILED_HELD',false,false);await expect(p.locator('main')).toBeEmpty();assert.equal(await p.evaluate(()=>window.fix.reads),0);
     assert.deepEqual(errors,[]);assert.equal(await p.evaluate(()=>localStorage.length+sessionStorage.length),0);
     console.log('PASS actual Chromium controlled recovery projection '+width+': three held states/three roles, proof hidden, no mutation/destination, invalid/foreign/default-off, successful prior nonheld controls unchanged');
