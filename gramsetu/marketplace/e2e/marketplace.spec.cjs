@@ -9850,6 +9850,7 @@ test("city pickup window changes only after customer confirmation", async ({ pag
     opens_at:"2026-12-19T12:00:00Z",closes_at:"2026-12-19T12:15:00Z"};
   let offered = option;
   let failPickupList = false;
+  let listOverride = null;
   const row = {
     order_id: order, status: "ORDER_CREATED", product_name: "स्कूल की कॉपियाँ", quantity: 1,
     pickup_site: "परीक्षण शहर केंद्र", opens_at: option.current_opens_at.slice(0,-1),
@@ -9870,6 +9871,7 @@ test("city pickup window changes only after customer confirmation", async ({ pag
     if (name === "list_my_franchise_pickup_slot_changes") {
       expect(route.request().postDataJSON()).toEqual({p_order_id: order});
       if (failPickupList) return route.fulfill({status:503,json:{error:"synthetic pickup read unavailable"}});
+      if (listOverride) return route.fulfill({json:listOverride});
       return route.fulfill({ json: offered ? [offered] : [] });
     }
     expect(name).toBe("replace_my_franchise_pickup_slot");
@@ -9908,7 +9910,26 @@ test("city pickup window changes only after customer confirmation", async ({ pag
   await expect(otherDraft).toHaveValue("दूसरे ऑर्डर का अधूरा मसौदा");
   expect(replacements).toHaveLength(0);
   failPickupList = false;
+  for (const mismatched of [
+    {...option,slot_id:option.slot_id.toUpperCase(),opens_at:nextOption.opens_at,closes_at:nextOption.closes_at},
+    {...nextOption,current_slot_id:nextOption.slot_id,current_opens_at:nextOption.opens_at,current_closes_at:nextOption.closes_at}
+  ]) {
+    listOverride = [option,mismatched];
+    await change.press("Enter");
+    await expect(panel.getByRole("status")).toContainText("समय के विकल्प नहीं खुल सके। कोई बदलाव नहीं भेजा गया।",{timeout:3000});
+    await expect(confirm).toHaveCount(0);
+    await expect(currentTime).toHaveText(oldTime);
+    expect(replacements).toHaveLength(0);
+  }
+  listOverride = [option, {
+    ...nextOption,
+    current_opens_at:"2026-12-19T16:30:00+05:30",
+    current_closes_at:"2026-12-19T16:50:00+05:30"
+  }];
   await change.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("नया समय चुनें। पुष्टि से पहले मौजूदा बुकिंग बनी रहेगी।");
+  await expect(panel.getByLabel("नया समय चुनें").locator("option")).toHaveCount(3);
+  listOverride = null;
   await expect(panel.getByLabel("नया समय चुनें")).toHaveValue("");
   await panel.getByLabel("नया समय चुनें").selectOption("0");
   await confirm.press("Enter");
@@ -10944,6 +10965,7 @@ test("Gaon Saathi pickup window changes only after buyer confirmation", async ({
     opens_at:"2026-12-19T12:00:00Z",closes_at:"2026-12-19T12:15:00Z"};
   let offered = option;
   let failPickupList = false;
+  let listOverride = null;
   const row = {
     order_id:order, order_status:"ORDER_CREATED", product_name:"परीक्षण कॉपी", quantity:3,
     pickup_location:"परीक्षण गाँव केंद्र", pickup_opens_at:option.current_opens_at,
@@ -10966,6 +10988,7 @@ test("Gaon Saathi pickup window changes only after buyer confirmation", async ({
     if (name === "list_my_gaon_saathi_pickup_slot_changes") {
       expect(route.request().postDataJSON()).toEqual({p_order_id:order});
       if (failPickupList) return route.fulfill({status:503,json:{error:"synthetic pickup read unavailable"}});
+      if (listOverride) return route.fulfill({json:listOverride});
       return route.fulfill({json:offered ? [offered] : []});
     }
     expect(name).toBe("replace_my_gaon_saathi_pickup_slot");
@@ -11011,7 +11034,26 @@ test("Gaon Saathi pickup window changes only after buyer confirmation", async ({
   await expect(time).toHaveText(oldTime);
   expect(replacements).toHaveLength(0);
   failPickupList = false;
+  for (const mismatched of [
+    {...option,slot_id:option.slot_id.toUpperCase(),opens_at:nextOption.opens_at,closes_at:nextOption.closes_at},
+    {...nextOption,current_slot_id:nextOption.slot_id,current_opens_at:nextOption.opens_at,current_closes_at:nextOption.closes_at}
+  ]) {
+    listOverride = [option,mismatched];
+    await change.press("Enter");
+    await expect(panel.getByRole("status")).toContainText("समय के विकल्प नहीं खुल सके। कोई बदलाव नहीं भेजा गया।",{timeout:3000});
+    await expect(confirm).toHaveCount(0);
+    await expect(time).toHaveText(oldTime);
+    expect(replacements).toHaveLength(0);
+  }
+  listOverride = [option, {
+    ...nextOption,
+    current_opens_at:"2026-12-19T16:30:00+05:30",
+    current_closes_at:"2026-12-19T16:50:00+05:30"
+  }];
   await change.press("Enter");
+  await expect(panel.getByRole("status")).toContainText("नया समय चुनें। पुष्टि से पहले मौजूदा बुकिंग बनी रहेगी।");
+  await expect(panel.getByLabel("नया समय चुनें").locator("option")).toHaveCount(3);
+  listOverride = null;
   await expect(options).toHaveValue("");
   await options.selectOption("0");
   await confirm.press("Enter");

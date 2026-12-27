@@ -1711,7 +1711,7 @@
     },
     "gramsetu/marketplace/e2e/marketplace.spec.cjs": {
       "mode": "100644",
-      "sha256": "3b75f8e6e6b32db5f09e862ba99b7b700204c1d9cad3432b6151f7a3d5e24c16"
+      "sha256": "c0d25de26720d3d8b0e1d9e019b8f1408bacc858f7a69c8536d77a20c4a60d44"
     },
     "gramsetu/marketplace/e2e/neon-discovery-smoke.mjs": {
       "mode": "100644",
@@ -2307,7 +2307,7 @@
     },
     "gramsetu/marketplace/pickup-window-review.js": {
       "mode": "100644",
-      "sha256": "6e0cb14c52b11a8d6fce1c59aa1064b90f8ae83bcec064b1c79a4b5eef75fc8e"
+      "sha256": "3e7c36c1131c51f6b8823342f2a8bc37539f53e2599737576518a3bbba515577"
     },
     "gramsetu/marketplace/pilot-pickup-fixture.js": {
       "mode": "100644",

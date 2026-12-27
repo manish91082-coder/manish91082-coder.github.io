@@ -34,17 +34,29 @@ export function mountPickupWindowReview(card,{orderId,total,rpc,listRpc,replaceR
     const select = document.createElement("select");
     select.required = true;
     select.add(new Option("समय चुनें",""));
+    const current = options[0];
+    if (typeof current?.current_slot_id !== "string" || !uuid.test(current.current_slot_id)) {
+      throw new Error("Invalid current pickup slot");
+    }
+    const currentSlot = current.current_slot_id.toLowerCase();
+    const currentOpens = Date.parse(current.current_opens_at);
+    const currentCloses = Date.parse(current.current_closes_at);
     const previous = document.createElement("p");
-    previous.textContent = "मौजूदा समय " + formatPickupWindow(options[0].current_opens_at, options[0].current_closes_at);
+    previous.textContent = "मौजूदा समय " + formatPickupWindow(currentOpens, currentCloses);
     const terms = document.createElement("p");
     terms.setAttribute("aria-live", "polite");
     const requests = new Map();
+    const slots = new Set([currentSlot]);
     options.forEach((option,index) => {
-      if (!uuid.test(option.slot_id) || !uuid.test(option.current_slot_id) ||
+      const slot = typeof option?.slot_id === "string" ? option.slot_id.toLowerCase() : "";
+      if (!uuid.test(slot) || slots.has(slot) ||
+          typeof option.current_slot_id !== "string" || option.current_slot_id.toLowerCase() !== currentSlot ||
+          Date.parse(option.current_opens_at) !== currentOpens || Date.parse(option.current_closes_at) !== currentCloses ||
           option.currency !== "INR" || !Number.isFinite(option.pickup_fee) ||
           option.pickup_fee < 0 || option.total !== total) {
         throw new Error("Invalid pickup terms");
       }
+      slots.add(slot);
       select.add(new Option(formatPickupWindow(option.opens_at,option.closes_at),String(index)));
     });
     select.addEventListener("change", () => {
@@ -87,7 +99,7 @@ export function mountPickupWindowReview(card,{orderId,total,rpc,listRpc,replaceR
     });
     review.append(form);
     select.focus();
-    return "";
+    return "नया समय चुनें। पुष्टि से पहले मौजूदा बुकिंग बनी रहेगी।";
   }, "समय के विकल्प नहीं खुल सके। कोई बदलाव नहीं भेजा गया।"));
   card.append(button,review);
 }
