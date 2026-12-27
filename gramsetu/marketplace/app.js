@@ -514,7 +514,22 @@ function searchPage(r){
  ${catalogueResults(list,"search",r.params)}${q?relatedCatalogueReferences(list,districtName||S.district):""}</div>`;
 }
 // These aliases label existing district keys. They do not assign new locations or coverage.
-const districtHindiNames = new Map([["Ujjain","उज्जैन"],["Ratlam","रतलाम"],["Sagar","सागर"]]);
+const districtHindiNames = new Map([
+ ["Agar Malwa","आगर मालवा"],
+ ["Bhopal","भोपाल"],
+ ["Dewas","देवास"],
+ ["Gwalior","ग्वालियर"],
+ ["Indore","इंदौर"],
+ ["Jabalpur","जबलपुर"],
+ ["Maihar","मैहर"],
+ ["Mandsaur","मंदसौर"],
+ ["Mauganj","मऊगंज"],
+ ["Narmadapuram","नर्मदापुरम"],
+ ["Pandhurna","पांढुर्णा"],
+ ["Ratlam","रतलाम"],
+ ["Sagar","सागर"],
+ ["Ujjain","उज्जैन"],
+]);
 const districtSearchKey = value => value.normalize("NFC").trim().replace(/\s+/gu," ").toLowerCase();
 
 function filterDistrictDirectory(value){
@@ -538,7 +553,7 @@ function districts(){
  <button type="button" class="secondary-button" data-action="clear-district-search">खोज साफ़ करें</button>
  <p id="district-search-status" role="status"></p>
  <p class="locality-coverage-note">यह exact-name directory view है। राज्य/क्लस्टर, क्षेत्रीय, बहु-स्थान और पुष्टि लंबित references को किसी एक जिले में नहीं बाँटा गया है। 0 का अर्थ यह नहीं कि उस जिले में उत्पादक या उत्पाद मौजूद नहीं हैं।</p>
- <div class="district-grid" id="all-districts" style="grid-template-columns:repeat(4,1fr);gap:12px">${S.districts.map(d=>`<a class="district-chip" data-directory-district="${esc(d)}" href="#/district?name=${encodeURIComponent(d)}">${esc(d)}<small>${fmt(products.filter(p=>p.district===d).length)} रिकॉर्ड: जिला नाम का exact match · देखें →</small></a>`).join("")}</div>
+ <div class="district-grid" id="all-districts" style="grid-template-columns:repeat(4,1fr);gap:12px">${S.districts.map(d=>`<a class="district-chip" data-directory-district="${esc(d)}" href="#/district?name=${encodeURIComponent(d)}">${districtHindiNames.has(d)?`${esc(districtHindiNames.get(d))} · `:""}${esc(d)}<small>${fmt(products.filter(p=>p.district===d).length)} रिकॉर्ड: जिला नाम का exact match · देखें →</small></a>`).join("")}</div>
  ${notice("जिला directory में किसी नाम का होना active seller, franchise, ODOP coverage, inventory या delivery availability का प्रमाण नहीं है।")}</div>`;
 }
 function district(r){
