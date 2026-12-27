@@ -12,10 +12,11 @@ const pinPattern = /^[1-9][0-9]{5}$/;
 const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
 const digest = /^[a-f0-9]{64}$/;
 const identityKeys = [
-  'sourceSha', 'projectId', 'deploymentId', 'environment', 'origin', 'branchId',
-  'database', 'runtimeVersion', 'issuer', 'audience', 'authBaseUrl', 'authIssuer',
-  'authAudience', 'roleReviewSha256', 'runtimeReviewSha256'
+  'sourceSha', 'ownerId', 'projectId', 'deploymentId', 'environment', 'origin', 'branchId',
+  'database', 'runtimeVersion', 'issuer', 'audience', 'workloadSubject', 'workloadJwksSha256',
+  'authBaseUrl', 'authIssuer', 'authAudience', 'authJwksSha256', 'roleReviewSha256', 'runtimeReviewSha256'
 ];
+const admissionMaxAgeMs = 30000;
 const orderFields = new Set([
   'order_id', 'order_number', 'order_status', 'created_at', 'currency', 'amount_minor',
   'quantity', 'product_name', 'seller_name', 'pickup_site_name', 'opens_at', 'closes_at',
@@ -54,6 +55,7 @@ function validBinding(binding) {
   return origin.origin === binding.origin && origin.protocol === 'https:' &&
     issuer.protocol === 'https:' && !issuer.username && !issuer.password && !issuer.search && !issuer.hash &&
     /^[a-f0-9]{40}$/.test(binding.sourceSha) &&
+    typeof binding.ownerId === 'string' && /^[a-zA-Z0-9_-]{1,100}$/.test(binding.ownerId) &&
     /^prj_[a-zA-Z0-9]+$/.test(binding.projectId) && /^dpl_[a-zA-Z0-9]+$/.test(binding.deploymentId) &&
     binding.environment === 'preview' && /^br-[a-z0-9-]{6,100}$/.test(binding.branchId) &&
     typeof binding.database === 'string' && /^gramsetu_stock_test_[a-f0-9]{12}$/.test(binding.database) &&
@@ -61,6 +63,8 @@ function validBinding(binding) {
     new URL(binding.authBaseUrl).pathname === `/${binding.database}/auth` &&
     typeof binding.runtimeVersion === 'string' && /^[a-zA-Z0-9._-]{1,128}$/.test(binding.runtimeVersion) &&
     typeof binding.audience === 'string' && binding.audience.length > 0 && binding.audience.length <= 256 &&
+    typeof binding.workloadSubject === 'string' && binding.workloadSubject.length > 0 && binding.workloadSubject.length <= 512 &&
+    digest.test(binding.workloadJwksSha256) && digest.test(binding.authJwksSha256) &&
     digest.test(binding.roleReviewSha256) && digest.test(binding.runtimeReviewSha256) &&
     Array.isArray(binding.pins) && bounded(binding.pins.length, 20) &&
     binding.pins.every(pin => typeof pin === 'string' && pinPattern.test(pin)) &&
@@ -96,9 +100,12 @@ export function createCityFirstReadReview({
   // Boolean, header-derived claims or a stale observation cannot bind a call.
   const admitted = async request => {
     const observation = await observeAdmission(request, expected);
-    return exact(observation, [...identityKeys, 'expiresAtMs']) &&
+    const checkedAt = clock();
+    return exact(observation, [...identityKeys, 'observedAtMs', 'expiresAtMs']) &&
       identityKeys.every(key => observation[key] === expected[key]) &&
-      Number.isSafeInteger(observation.expiresAtMs) && observation.expiresAtMs > clock();
+      Number.isSafeInteger(observation.observedAtMs) && observation.observedAtMs <= checkedAt &&
+      Number.isSafeInteger(observation.expiresAtMs) && observation.expiresAtMs > checkedAt &&
+      observation.expiresAtMs - observation.observedAtMs <= admissionMaxAgeMs;
   };
   async function currentSession(request) {
     const session = await getCurrentSession(request);

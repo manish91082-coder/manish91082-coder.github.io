@@ -24,9 +24,10 @@ read-only owner query does not mint a receipt.
   Tech/Ops observations. Use the established reviewed raw ingress boundary for
   path/header normalization, request deadlines and disconnects. The
   `observeAdmission` port returns only the verified, current observation of
-  project, Preview deployment, Git SHA, workload issuer and audience,
+  owner, project, Preview deployment, Git SHA, workload issuer, audience and subject,
   isolated Neon branch/database, runtime version, Auth endpoint and reviewer
-  digests. The route wall compares that observation to the exact private
+  digests. Compare both reviewed JWKS digests. Observations have the existing
+  protected ingress's maximum 30-second lifetime. The route wall compares that observation to the exact private
   binding before dispatch and again before publishing a response.
 - Wire `getCurrentSession` to the current uncached, cookie-backed Neon Auth
   verifier from `neon-auth.mjs`. The Auth endpoint must match the TEST

@@ -14,16 +14,17 @@ const now = 1700000000000;
 const authOrigin = 'https://ep-isolated.neonauth.us-east-2.aws.neon.tech';
 const database = 'gramsetu_stock_test_123456abcdef';
 const identity = {
-  sourceSha: 'a'.repeat(40), projectId: 'prj_test', deploymentId: 'dpl_test', environment: 'preview', origin,
+  sourceSha: 'a'.repeat(40), ownerId: 'team_fixture', projectId: 'prj_test', deploymentId: 'dpl_test', environment: 'preview', origin,
   branchId: 'br-synthetic', database, runtimeVersion: 'test-version', issuer: 'https://issuer.invalid/team',
-  audience: 'https://vercel.invalid/team', authBaseUrl: `${authOrigin}/${database}/auth`,
+  audience: 'https://vercel.invalid/team', workloadSubject: 'fixture-project:preview',
+  workloadJwksSha256: 'd'.repeat(64), authJwksSha256: 'e'.repeat(64), authBaseUrl: `${authOrigin}/${database}/auth`,
   authIssuer: authOrigin, authAudience: authOrigin, roleReviewSha256: 'b'.repeat(64),
   runtimeReviewSha256: 'c'.repeat(64)
 };
 const binding = { ...identity, mode: 'test', pins: ['456001'], actors: [buyerA, buyerB] };
 const activeA = { userId: buyerA, sessionId: 'fixture-a', expiresAtMs: now + 1000 };
 const activeB = { userId: buyerB, sessionId: 'fixture-b', expiresAtMs: now + 1000 };
-const observed = { ...identity, expiresAtMs: now + 1000 };
+const observed = { ...identity, observedAtMs: now - 10, expiresAtMs: now + 1000 };
 const session = '/api/gramsetu/auth/session';
 const orders = '/api/gramsetu/rpc/private/list_my_city_commercial_orders';
 const pin = '/api/gramsetu/rpc/guest/list_city_commercial_pickup_offers';
@@ -75,7 +76,11 @@ test('closed by default and rejects a missing port, live scope or unbound worklo
     { observeAdmission: async () => ({ ...observed, branchId: 'br_other' }) },
     { observeAdmission: async () => ({ ...observed, runtimeVersion: 'other' }) },
     { observeAdmission: async () => ({ ...observed, issuer: 'https://other.invalid/team' }) },
-    { observeAdmission: async () => ({ ...observed, expiresAtMs: now }) }
+    { observeAdmission: async () => ({ ...observed, workloadSubject: 'different-project:preview' }) },
+    { observeAdmission: async () => ({ ...observed, authJwksSha256: 'f'.repeat(64) }) },
+    { observeAdmission: async () => ({ ...observed, expiresAtMs: now }) },
+    { observeAdmission: async () => ({ ...observed, observedAtMs: now - 31000 }) },
+    { observeAdmission: async () => ({ ...observed, observedAtMs: now + 1 }) }
   ]) {
     const f = setup(override);
     assert.equal((await f.handler(request(pin, pinArgs))).status, 503);
