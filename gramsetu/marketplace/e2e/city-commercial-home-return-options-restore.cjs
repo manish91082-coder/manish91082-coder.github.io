@@ -30,7 +30,7 @@ const options = { eligible: true, centreAvailable: true, homeAvailable: true,
         const mount = reviewed => page.evaluate(async ({ buyer, order, options, reviewed }) => {
           const app = await import('/returns.js');
           window.panel?.dispose();
-          window.qa = { actor: buyer, calls: [], writes: [], defer: false, options };
+          window.qa = { actor: buyer, calls: [], writes: [], reads: 0, holdList: false, defer: false, options };
           const row = {
             orderId: order, productName: 'परीक्षण कपड़ा', orderQuantity: 2,
             deliveredAt: new Date(Date.now() - 60000).toISOString(),
@@ -43,6 +43,17 @@ const options = { eligible: true, centreAvailable: true, homeAvailable: true,
             getSession: async () => ({ user: { id: qa.actor } }),
             callRpc: async name => {
               if (name !== 'list_my_city_commercial_home_return_work') { qa.writes.push(name); throw Error('Unexpected write'); }
+              qa.reads++;
+              if (qa.holdList) {
+                await new Promise((resolve,reject) => {
+                  qa.finishList = success => {
+                    qa.finishList = null;
+                    qa.holdList = false;
+                    if (success) resolve();
+                    else reject(Error('list unavailable'));
+                  };
+                });
+              }
               return { actorId: qa.actor, role: 'BUYER', mode: 'test', rows: [row] };
             },
             ...(reviewed ? { readHomeReturnOptions: async args => {
@@ -52,6 +63,27 @@ const options = { eligible: true, centreAvailable: true, homeAvailable: true,
             }} : {})
           });
         }, { buyer, order, options, reviewed });
+
+        const refresh = page.getByRole('button', { name: 'वापसी फिर देखें' });
+        await mount(false);
+        await expect(page.getByText('वर्तमान रिकॉर्ड सर्वर से सत्यापित हैं।')).toBeVisible();
+        for (const success of [true, false]) {
+          const reads = await page.evaluate(() => { qa.holdList = true; return qa.reads; });
+          await refresh.press('Enter');
+          await page.waitForFunction(() => typeof qa.finishList === 'function');
+          await expect(refresh).toBeFocused();
+          await expect(refresh).toHaveAttribute('aria-disabled', 'true');
+          await refresh.press('Enter');
+          await page.evaluate(ok => qa.finishList(ok), success);
+          await expect(page.getByText(success ? 'वर्तमान रिकॉर्ड सर्वर से सत्यापित हैं।' : 'वापसी रिकॉर्ड सत्यापित नहीं हुआ। अनुमति और कनेक्शन फिर जाँचें।')).toBeVisible();
+          await expect(refresh).toBeEnabled();
+          await expect(refresh).toBeFocused();
+          assert.equal(await page.evaluate(() => qa.reads), reads + 1);
+        }
+        await refresh.press('Enter');
+        await expect(page.getByText('वर्तमान रिकॉर्ड सर्वर से सत्यापित हैं।')).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'परीक्षण कपड़ा' })).toBeVisible();
+        console.log(`PASS keyboard return refresh preserves focus, suppresses duplicates and recovers after a failed read at ${width}px`);
 
         const check = page.getByRole('button', { name: 'वापसी के विकल्प जाँचें' });
         await mount(false);
