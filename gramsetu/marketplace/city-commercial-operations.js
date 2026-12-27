@@ -307,7 +307,9 @@ export function mountCityCommercialOperations(panel,role,tab,config){
    if(prior&&prior.decision!=="DECLINE")return;
    if(!prior&&pending.size>=100){local.textContent="पहले अनुरोधों की पुष्टि बाकी है। नया काम रोक दिया गया है।";return;}
    const request=prior??{id:crypto.randomUUID(),decision:"DECLINE",quantity:row.quantity,order_id:row.order_id,orderNumber:row.order_number};
-   busy=true;refreshState();fieldset.disabled=true;
+   busy=true;refreshState();
+   if(fieldset.contains(document.activeElement)||acceptFields?.contains(document.activeElement))refresh.focus();
+   fieldset.disabled=true;
    if(acceptFields)acceptFields.disabled=true;
    try{
     await verifyActor(actor);
