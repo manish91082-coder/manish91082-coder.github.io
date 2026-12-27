@@ -14,6 +14,34 @@
     "total_workflows_at_takeover": 16,
     "open_closed_actor_runtime_run": 51919854326,
     "open_historical_browser_jobs": [160524299370, 160524299327],
+    "local_checkpoint": {
+      "verified_on": "2026-12-27",
+      "application_sha": "ddd131e3d818ff3a1eff3586ee15ac199d2200cc",
+      "evidence_tracker_sha": "30d56859263b0c38432ed297c3304adff5d42be3",
+      "integrated_browser_sha": "2a4a5a5a13c0234ebc47c32c65be3ca4a6accfaa",
+      "integrated_browser_cases_passed": 11,
+      "exact_evidence_references": 154,
+      "private_source_restore": "PASS",
+      "runtime_integration_evidence": "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115520788",
+      "catalogue_recovery_evidence": "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115370423"
+    },
+    "remote_draft_checkpoint": {
+      "observed_on": "2026-12-27",
+      "sha": "b0c666776ae1c6bd5ae48ca1f807bf5108b6a093",
+      "successful_checks": 89,
+      "skipped_checks": 2,
+      "failed_checks": 1,
+      "failed_check": "VERCEL_RATE_LIMIT",
+      "recorded_retry_threshold_utc": "2026-12-27T09:22:51Z"
+    },
+    "release_gates": {
+      "exact_hosted_acceptance": "PENDING",
+      "merchant_test_payment": "PENDING",
+      "commercial_media_rights": "PENDING",
+      "physical_device_and_field_acceptance": "PENDING",
+      "support_private_photo_review": "BLOCKED_PENDING_OPENAI_REVIEW",
+      "public_commercial_release": "PENDING"
+    },
     "integrated_hosted_test_checkout": "PENDING",
     "commercial_release": "PENDING",
     "production_ready": false
@@ -26,8 +54,8 @@
       "labelled_ai_concepts": 459,
       "awaiting_displayed_image": 671,
       "commercially_approved_images": 0,
-      "source_backed_descriptions": 876,
-      "research_pending_descriptions": 318,
+      "source_backed_descriptions": 894,
+      "research_pending_descriptions": 300,
       "descriptions_needing_review": 2
     },
     "reference_hindi_voice_tasks": {
