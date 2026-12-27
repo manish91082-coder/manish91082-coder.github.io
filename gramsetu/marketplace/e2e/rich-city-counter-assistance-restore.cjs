@@ -110,6 +110,12 @@ async function run(browser,width){
  const b=buyer.page,c=counter.page,x=other.page;
  const review=c.locator("[data-city-counter-assist-review]");
  const assist=b.locator("[data-city-counter-assist-buyer]");
+ const gate=()=>{
+  let started,release;
+  const observed=new Promise(resolve=>{started=resolve;});
+  const released=new Promise(resolve=>{release=resolve;});
+  return {started,release,observed,released};
+ };
  await open(b,"/workspace/customer/orders");
  await b.locator("[data-rich-city-panel]").waitFor();
  assert.equal(await assist.count(),0);assert.equal(events.length,0);
@@ -123,7 +129,20 @@ async function run(browser,width){
  assert.equal(await b.getByRole("button",{name:"ऑर्डर भेजें",exact:true}).count(),1);
  await start.click();await b.getByText(/पहले दाम और शर्तों की पुष्टि/).waitFor();
  assert.equal(events.length,0);
- await b.getByRole("checkbox").check();await start.click();
+ const startConsent=b.getByRole("checkbox");
+ await startConsent.check();
+ const delayedStart=heldBuyerSession=gate();
+ await start.click();
+ try{
+  await delayedStart.observed;
+  await startConsent.uncheck();
+  await startConsent.check();
+ }finally{delayedStart.release();}
+ await b.getByText(/मसौदे की पुष्टि बदल गई|मसौदे की पुष्टि नहीं मिली/).waitFor();
+ assert.equal(events.filter(e=>e.name===ops.start).length,0,'changed consent during the session check must not create a draft');
+ assert.equal(await startConsent.isChecked(),false);
+ await startConsent.check();
+ await start.click();
  await b.getByText(/मसौदे की पुष्टि नहीं मिली/).waitFor();
  await start.click();await assist.waitFor();
  const starts=events.filter(e=>e.name===ops.start);
@@ -184,12 +203,6 @@ async function run(browser,width){
  const settled=()=>b.waitForFunction(()=>!Array.from(document.querySelectorAll("button")).find(
   button=>button.textContent==="स्थिति फिर जाँचें"
  )?.hasAttribute("aria-disabled"));
- const gate=()=>{
-  let started,release;
-  const observed=new Promise(resolve=>{started=resolve;});
-  const released=new Promise(resolve=>{release=resolve;});
-  return {started,release,observed,released};
- };
  await buyerDraft.fill(D);
  const delayedDraft=heldBuyerRead=gate();
  await buyerRead.click();

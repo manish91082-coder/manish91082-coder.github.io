@@ -304,11 +304,19 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   if(!draft.submitted&&valid(y)&&bag===item){qty.disabled=false;select.disabled=!slotsReady;check.disabled=false;send.disabled=false;}
  }}));confirmed.append(lab,send);
  if(counterAssistance){
+  let assistConsentRevision=0;
+  check.addEventListener('change',()=>{assistConsentRevision++;});
   const aid=button('काउंटर सहायता का मसौदा बनाएँ',()=>guarded(async y=>{
+   const confirmedRevision=assistConsentRevision;
    if(!check.checked){notice('पहले दाम और शर्तों की पुष्टि करें।');return;}
    if(pending!==draft||bag!==item||editRevision!==revision||Number(qty.value)!==n||select.value!==slot)return;
    if(await session(y)!==id||!valid(y)||pending!==draft||editRevision!==revision||!confirmed.isConnected)return;
-   qty.disabled=true;select.disabled=true;send.disabled=true;aid.disabled=true;dropQuoteAction();
+   if(!check.checked||confirmedRevision!==assistConsentRevision){
+    check.checked=false;
+    notice('मसौदे की पुष्टि बदल गई है। दाम और शर्तें देखकर फिर पुष्टि करें।');
+    return;
+   }
+   qty.disabled=true;select.disabled=true;check.disabled=true;send.disabled=true;aid.disabled=true;dropQuoteAction();
    try{
     const ref=await rpc(counterOps.start,{p_request:draft.request,p_scope:draft.scope,p_slot:draft.slot,
      p_quantity:draft.qty,p_reviewed_quote:draft.quote,p_confirmed:true});
@@ -316,7 +324,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
     if(!uuid.test(ref||''))throw Error('COUNTER_DRAFT_INVALID');
     pending=null;dropQuoteAction();renderCounterLookup(confirmed,id,ref);notice('मसौदे की पहचान काउंटर कर्मचारी को दें। ऑर्डर अभी नहीं भेजा गया।');
    }catch{if(valid(y))notice('मसौदे की पुष्टि नहीं मिली। इसी मसौदे की पुष्टि फिर माँगें। ऑर्डर न भेजें।');}
-   finally{if(valid(y)&&aid.isConnected)aid.disabled=false;}
+   finally{if(valid(y)&&aid.isConnected){check.disabled=false;aid.disabled=false;}}
   }));
   confirmed.append(aid);
  }
