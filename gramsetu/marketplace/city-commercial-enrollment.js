@@ -126,7 +126,10 @@ export async function renderCityCommercialEnrollment(path,target=document.queryS
       if(!user){status.textContent="अपना अधिकृत खाता खोलें। निजी रिकॉर्ड साइन-इन के बाद ही दिखेंगे।";return;}
       const [policy,rawE,rawA]=await Promise.all([rpc("read_city_commercial_enrollment_policy",{p_role:role}),rpc("read_my_city_commercial_enrollments"),rpc(adapter.deliveryDedicated&&role==="DELIVERY"?"read_my_city_commercial_delivery_status":"read_my_city_commercial_actor_activations")]);
       if(!safe(version)||await currentUser()!==user||!safe(version))return;
-      const enrolled=ownRows(rawE,role),dedicated=adapter.deliveryDedicated&&role==="DELIVERY",active=dedicated?rawA:ownRows(rawA,role);
+      const enrolled=ownRows(rawE,role);
+      const enrollmentIds=new Set(enrolled.map(row=>row.enrollment_id.toLowerCase()));
+      if(enrollmentIds.size!==enrolled.length)throw Error("COMMERCIAL_ENROLLMENT_DUPLICATE");
+      const dedicated=adapter.deliveryDedicated&&role==="DELIVERY",active=dedicated?rawA:ownRows(rawA,role);
       if(!Array.isArray(active)||active.some(a=>!a||!enrolled.some(e=>e.enrollment_id===a.enrollment_id)||(dedicated?typeof a.admission_current!=="boolean"||a.home_delivery_active!==false||(a.admission_id!==null&&!ids.test(a.admission_id))||(a.admission_current&&!ids.test(a.admission_id)):!ids.test(a.activation_id)||typeof a.capability_current!=="boolean")))throw Error("COMMERCIAL_ACTIVATION_INVALID");
       enrolled.forEach(e=>showRow(e,active.find(a=>a.enrollment_id===e.enrollment_id)));
       if(pending){

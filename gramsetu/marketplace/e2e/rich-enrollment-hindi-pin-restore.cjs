@@ -71,7 +71,20 @@ async function run(browser,width,corrected){const ctx=await browser.newContext({
   await panel.getByText('सर्वर से अपना आवेदन मिल गया।').waitFor({timeout:8000});
   assert.equal(await reference.textContent(),enrollment);
   console.log('PASS seller enrollment reference survives read-back and reload and clears for another account',width);
+  rows.push({...rows.find(row=>row.role===role),enrollment_id:enrollment,intake_status:'REJECTED'});
+  const refresh=panel.getByRole('button',{name:'स्थिति फिर जाँचें'});
+  await refresh.press('Enter');
+  await panel.getByText('जाँची हुई शर्तें या निजी रिकॉर्ड उपलब्ध नहीं हैं। अभी आवेदन नहीं भेजा जा सकता।').waitFor({timeout:3000});
+  assert.equal(await reference.count(),0);
+  assert.equal(await form.count(),0);
+  assert.equal(writes.length,before+1);
+  rows.pop();
+  await refresh.press('Enter');
+  await panel.getByText('सर्वर से अपना आवेदन मिल गया।').waitFor({timeout:8000});
+  assert.equal(await reference.textContent(),enrollment);
+  assert.equal(writes.length,before+1);
+  console.log('PASS conflicting duplicate enrollment clears state and clean read recovers without a write',width);
  }assert.equal(writes.length,before+1);assert.equal(writes.at(-1).role,role);assert.equal(await panel.getByText(/क्षमता की वर्तमान जाँच पास/).count(),0);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);console.log('PASS exact current rich',role,'Hindi PIN→ASCII, invalids/consent blocked, own readback and separate contact consent boundary',width);}
  if(corrected){gate=false;await page.goto(base+'#/apply/seller');await page.reload();await page.getByRole('heading',{name:'यह सुविधा अभी उपलब्ध नहीं है'}).waitFor();assert.equal(await page.locator('[data-city-commercial-enrollment] form').count(),0);assert.equal(await page.locator('[data-enrollment-reference]').count(),0);assert.equal(writes.length,roles.length);gate=true;actor=null;await page.reload();await page.getByRole('heading',{name:'यह सुविधा अभी उपलब्ध नहीं है'}).waitFor();assert.equal(await page.locator('[data-city-commercial-enrollment] form').count(),0);assert.equal(await page.locator('[data-enrollment-reference]').count(),0);assert.equal(writes.length,roles.length);}
  assert.deepEqual(errors,[]);await ctx.close();}
-(async()=>{assert.equal(sha(fs.readFileSync(path.join(root,'city-commercial-enrollment.js'))),'59ae12338c015b208f0e529ffe8180130e3b8ee9585fb757caa5ee3104290846');const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE,args:['--no-sandbox']});try{for(const width of [390,1440]){await run(b,width,true);}}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1)});
+(async()=>{assert.equal(sha(fs.readFileSync(path.join(root,'city-commercial-enrollment.js'))),'752a887730c5939b46a2c7376bd993b2e26f81b8ec63d3853693d67f92f339b2');const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE,args:['--no-sandbox']});try{for(const width of [390,1440]){await run(b,width,true);}}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1)});
