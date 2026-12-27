@@ -85,25 +85,33 @@ REVOKE ALL ON FUNCTION marketplace.city_commercial_collection_includes(text,text
 
 CREATE OR REPLACE FUNCTION marketplace.list_city_commercial_pickup_collection_offers(p_pin text,p_collection text,p_mode text,p_limit integer DEFAULT 12)
 RETURNS jsonb LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path=pg_catalog,marketplace,pg_temp AS $$
-DECLARE entry record; rows jsonb:='[]'::jsonb; scanned integer:=0; limited boolean:=false;
+DECLARE entry record; public_card jsonb; rows jsonb:='[]'::jsonb; scanned integer:=0; limited boolean:=false;
 BEGIN
  IF p_pin IS NULL OR p_pin!~'^[1-9][0-9]{5}$' OR p_limit IS NULL OR p_limit NOT BETWEEN 1 AND 20
  OR p_collection IS NULL OR p_collection NOT IN ('ALL','VILLAGE_ORIGIN','MP_LOCAL_FOOD','MP_ART_HANDLOOM')
  OR p_mode IS NULL OR p_mode NOT IN ('test','live')
  THEN RAISE EXCEPTION 'commercial_collection_pin_mode_limit_required' USING ERRCODE='22023'; END IF;
  FOR entry IN SELECT sc.id,sc.revision,sc.mode,sc.sale_model,sc.category_class,sc.unit_price_minor,sc.tax_per_unit_minor,sc.pickup_fee_minor,sc.max_quantity,
-  s.product_name,s.sku_code,s.net_quantity,s.quantity_unit,o.public_name,seller_origin.district,seller_origin.village,seller_origin.activity_claim,loc.location_name
+  s.product_name,s.sku_code,s.net_quantity,s.quantity_unit,o.public_name,seller_origin.district,seller_origin.village,seller_origin.activity_claim,loc.location_name,seller_origin.id AS private_origin_id
  FROM marketplace.city_commercial_offer_scopes sc JOIN marketplace.seller_listings listing ON listing.id=sc.listing_id
  JOIN marketplace.product_skus s ON s.id=listing.product_sku_id JOIN marketplace.organisations o ON o.id=listing.organisation_id
  JOIN marketplace.origin_claims seller_origin ON seller_origin.id=listing.origin_claim_id
  JOIN marketplace.partner_pickup_site_approvals a ON a.id=sc.pickup_approval_id JOIN marketplace.inventory_locations loc ON loc.id=a.pickup_location_id
  WHERE sc.pincode=p_pin AND sc.mode=p_mode AND sc.sales_enabled AND sc.revoked_at IS NULL AND sc.valid_until>clock_timestamp()
- AND marketplace.city_commercial_collection_includes(p_collection,sc.category_class,seller_origin.id)
+ AND (p_collection='ALL'
+ OR (p_collection='VILLAGE_ORIGIN' AND sc.category_class IN ('VILLAGE_NONFOOD','VILLAGE_FOOD','VILLAGE_COW_BASED','MP_ART_HANDLOOM'))
+ OR (p_collection='MP_LOCAL_FOOD' AND sc.category_class='MP_FOOD_SPECIALTY')
+ OR (p_collection='MP_ART_HANDLOOM' AND sc.category_class='MP_ART_HANDLOOM')
+ OR (p_collection='VILLAGE_COW_BASED' AND sc.category_class='VILLAGE_COW_BASED'))
  ORDER BY sc.category_class,s.product_name,sc.id LIMIT 81
  LOOP
   IF scanned>=80 OR jsonb_array_length(rows)>=p_limit THEN limited:=true; EXIT; END IF;
   scanned:=scanned+1;
-  IF marketplace.city_commercial_offer_scope_is_current(entry.id,true) THEN rows:=rows||jsonb_build_array(to_jsonb(entry)); END IF;
+  IF marketplace.city_commercial_collection_includes(p_collection,entry.category_class,entry.private_origin_id)
+   AND marketplace.city_commercial_offer_scope_is_current(entry.id,true) THEN
+   public_card:=to_jsonb(entry)-'private_origin_id';
+   rows:=rows||jsonb_build_array(public_card);
+  END IF;
  END LOOP;
  RETURN jsonb_build_object('offers',rows,'limited',limited);
 END $$;
@@ -111,7 +119,7 @@ END $$;
 CREATE OR REPLACE FUNCTION marketplace.list_city_commercial_pickup_collection_page(
  p_pin text,p_collection text,p_mode text,p_search text DEFAULT '',p_origin text DEFAULT 'ANY',p_cursor text DEFAULT NULL,p_limit integer DEFAULT 12)
 RETURNS jsonb LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path=pg_catalog,marketplace,pg_temp AS $$
-DECLARE e record; rows jsonb:='[]'::jsonb; q text; tokens text[]; scanned integer:=0; more boolean:=false;
+DECLARE e record; public_card jsonb; rows jsonb:='[]'::jsonb; q text; tokens text[]; scanned integer:=0; more boolean:=false;
  after_category text; after_id uuid; last_scanned uuid; next_token text;
 BEGIN
  IF p_pin IS NULL OR p_pin!~'^[1-9][0-9]{5}$' OR p_collection IS NULL OR p_collection NOT IN('ALL','VILLAGE_ORIGIN','MP_LOCAL_FOOD','MP_ART_HANDLOOM','VILLAGE_COW_BASED')
@@ -136,7 +144,7 @@ BEGIN
   IF NOT FOUND THEN RAISE EXCEPTION 'commercial_collection_cursor_restart_required' USING ERRCODE='22023'; END IF;
  END IF;
  FOR e IN SELECT sc.id,sc.revision,sc.mode,sc.sale_model,sc.category_class,sc.unit_price_minor,sc.tax_per_unit_minor,sc.pickup_fee_minor,sc.max_quantity,
-  sku.product_name,sku.sku_code,sku.net_quantity,sku.quantity_unit,seller.public_name,origin.district,origin.village,origin.activity_claim,loc.location_name
+  sku.product_name,sku.sku_code,sku.net_quantity,sku.quantity_unit,seller.public_name,origin.district,origin.village,origin.activity_claim,loc.location_name,origin.id AS private_origin_id
  FROM marketplace.city_commercial_offer_scopes sc JOIN marketplace.seller_listings listing ON listing.id=sc.listing_id
  JOIN marketplace.product_skus sku ON sku.id=listing.product_sku_id JOIN marketplace.organisations seller ON seller.id=listing.organisation_id
  JOIN marketplace.origin_claims origin ON origin.id=listing.origin_claim_id
@@ -144,7 +152,11 @@ BEGIN
  WHERE sc.pincode=p_pin AND sc.mode=p_mode AND sc.sales_enabled AND sc.revoked_at IS NULL AND sc.valid_until>clock_timestamp()
  AND (p_mode<>'live' OR sc.category_class IN('VILLAGE_NONFOOD','MP_ART_HANDLOOM'))
  AND (after_id IS NULL OR (sc.category_class,sc.id)>(after_category,after_id))
- AND marketplace.city_commercial_collection_includes(p_collection,sc.category_class,origin.id)
+ AND (p_collection='ALL'
+ OR (p_collection='VILLAGE_ORIGIN' AND sc.category_class IN ('VILLAGE_NONFOOD','VILLAGE_FOOD','VILLAGE_COW_BASED','MP_ART_HANDLOOM'))
+ OR (p_collection='MP_LOCAL_FOOD' AND sc.category_class='MP_FOOD_SPECIALTY')
+ OR (p_collection='MP_ART_HANDLOOM' AND sc.category_class='MP_ART_HANDLOOM')
+ OR (p_collection='VILLAGE_COW_BASED' AND sc.category_class='VILLAGE_COW_BASED'))
  -- No inference of cow source from keyword, generic biogas, ART name or an
  -- AI/example picture: require exact reviewed scope class and family group.
  AND (sc.category_class<>'VILLAGE_COW_BASED' OR lower(btrim(coalesce(sku.category_group,''))) IN('gobar','gomutra','panchagavya'))
@@ -160,7 +172,11 @@ BEGIN
   scanned:=scanned+1; last_scanned:=e.id;
   -- Only a current orderable offer is returned. Invalid candidates are skipped
   -- even if they matched category/search. No stock quantity/PII manufactured.
-  IF marketplace.city_commercial_offer_scope_is_current(e.id,true) THEN rows:=rows||jsonb_build_array(to_jsonb(e)); END IF;
+  IF marketplace.city_commercial_collection_includes(p_collection,e.category_class,e.private_origin_id)
+   AND marketplace.city_commercial_offer_scope_is_current(e.id,true) THEN
+   public_card:=to_jsonb(e)-'private_origin_id';
+   rows:=rows||jsonb_build_array(public_card);
+  END IF;
  END LOOP;
  IF more AND last_scanned IS NOT NULL THEN next_token:=marketplace.city_commercial_collection_cursor(p_pin,p_collection,p_mode,q,p_origin,last_scanned); END IF;
  RETURN jsonb_build_object('offers',rows,'limited',more,'next_cursor',next_token);

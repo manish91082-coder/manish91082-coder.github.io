@@ -1,0 +1,7 @@
+# City catalogue locality review
+
+Review candidate for E04. Apply the SQL only to a disposable test database after the normal 0203 collection migration, the reviewed 0221 paginated collections and the reviewed 0224 public collection capability. The migration seeds no review rows and grants no new access. The existing guest runner and role settings remain in effect.
+
+A Village placement requires a current rural determination tied to the verified producer site, origin claim, SKU and specific activity. The latest decision is authoritative. Expiry, revocation, a changed site snapshot or loss of reviewer authority closes Village placement. Existing Art placement remains independently eligible. A qualifying Art offer keeps the same ID, category, price, SKU and stock in both collections. A packed claim does not match a made/processed filter. Rural checks stay within the bounded browse scan and no review evidence is returned.
+
+The guest route must be assembled with the current app's `gramsetu/marketplace/collection-page-contract.mjs` beside the existing hardened server module. The candidate test exercises that assembly using synthetic transport data. Earlier pinned runtimes and their manifests remain historical. An updated server runtime and a reviewed workflow to issue or revoke locality determinations are required before hosted acceptance. The current SQL table has no application writer. Neither a category, place name, private evidence hash alone nor a seller-supplied locality value can authorize a public rural placement.
