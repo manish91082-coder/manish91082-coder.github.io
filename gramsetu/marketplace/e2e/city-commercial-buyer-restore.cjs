@@ -113,6 +113,26 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await oil.getByText('तुलना का भाव: प्रति 100 मिलीलीटर ₹32.00 (कर और केंद्र शुल्क अलग)',{exact:true}).waitFor();
  await mixed.getByText('250 मिश्रित · ₹80.00 प्रति पैक',{exact:true}).waitFor();
  assert.equal(await mixed.getByText(/तुलना का भाव/).count(),0);
+ await page.evaluate(()=>{
+  qa.originalOffers=qa.comparisonOffers;
+  const row=qa.originalOffers[0];
+  qa.comparisonOffers=[row,{...row,unit_price_minor:row.unit_price_minor+1000}];
+ });
+ await search();
+ const offerListUnavailable=page.getByText('सामान की उपलब्धता की पुष्टि नहीं मिली। फिर खोजें।',{exact:true});
+ await offerListUnavailable.waitFor({timeout:5000});
+ assert.equal(await page.locator('[data-offer]').count(),0);
+ await page.evaluate(()=>{
+  qa.comparisonOffers=Array.from({length:13},(_,index)=>({...qa.originalOffers[0],id:`abcd0123-1111-4111-8111-${String(index).padStart(12,'0')}`}));
+ });
+ await search();
+ await offerListUnavailable.waitFor({timeout:5000});
+ assert.equal(await page.locator('[data-offer]').count(),0);
+ await page.evaluate(()=>{qa.comparisonOffers=qa.originalOffers;delete qa.originalOffers;});
+ await search();
+ await dal.getByText('0.5 kg · ₹70.00 प्रति पैक',{exact:true}).waitFor();
+ assert.equal(await dal.count(),1);
+ console.log('PASS duplicate and oversize offer lists hide conflicting prices and recover on a clean search',viewport.width);
  assert.equal(await page.evaluate(()=>qa.calls.some(c=>c.name.startsWith('submit_'))),false);
  await page.evaluate(user=>{
   qa.user=user;qa.comparisonOffers=[];qa.measuredPack=true;qa.wrong=false;qa.price=3000;qa.taxPerPack=150;
