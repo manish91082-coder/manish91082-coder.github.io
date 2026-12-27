@@ -1099,6 +1099,56 @@ test("split pickup reads each portion in local Hindi without confirming checkout
   expect(submitted).toBe(0);
 });
 
+test("split pickup guards a confirmed portion while the other stays pending on reload", async ({ page, baseURL }) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Split pickup fixture is loopback-only");
+  const plan = "00000000-0000-4000-8000-000000000010";
+  const order = "00000000-0000-4000-8000-000000000015";
+  const ready = {part_id:"00000000-0000-4000-8000-000000000011",status:"READY",quantity:2,product_name:"परीक्षण अनाज",
+    pack:{sku_code:"QA-GRAIN"},quote:{quantity:2,currency:"INR",pickup_site_name:"शहर केंद्र",
+      opens_at:"2030-01-01T02:00:00",closes_at:"2030-01-01T03:00:00",pickup_fee:5,grand_total:40}};
+  const pending = {part_id:"00000000-0000-4000-8000-000000000012",status:"PENDING",quantity:1,product_name:"परीक्षण दाल",
+    estimate:{currency:"INR",site:"गाँव केंद्र",opens_at:"2030-01-02T02:00:00Z",closes_at:"2030-01-02T03:00:00Z",total:95}};
+  let writes = 0;
+  let synced = false;
+  await page.route("**/__franchise_pickup_fixture__/*", route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    if (name==="submit_my_franchise_p0_split_part") {
+      writes++;
+      expect(route.request().postDataJSON()).toEqual({p_plan_id:plan,p_part_id:ready.part_id,p_reviewed:ready,p_confirmed:true});
+      return route.fulfill({json:order});
+    }
+    expect(name).toBe("read_my_franchise_p0_split_pickup");
+    expect(route.request().postDataJSON()).toEqual({p_plan_id:plan});
+    return route.fulfill({json:[synced?{...ready,status:"SUBMITTED",order_id:order}:ready,pending]});
+  });
+
+  await page.goto("./?gs_split_pickup=fixture#/workspace/customer/cart");
+  const panel = page.getByRole("region", {name:"सामान के हिस्सों की अलग समीक्षा"});
+  const parts = panel.getByRole("article");
+  const read = async () => {
+    await panel.getByLabel("पिकअप योजना का परीक्षण कोड").fill(plan);
+    await panel.getByRole("button",{name:"हिस्से देखें"}).click();
+    await expect(parts).toHaveCount(2);
+  };
+  await read();
+  await parts.first().getByRole("checkbox").check();
+  await parts.first().getByRole("button",{name:"केवल यह परीक्षण हिस्सा दर्ज करें"}).click();
+  await expect(panel.getByText("इस हिस्से को सर्वर ने स्वीकार किया। ऑर्डर की सूची का मिलान बाकी है।",{exact:true})).toBeVisible();
+  await expect(parts.first().getByRole("checkbox")).toHaveCount(0);
+  await expect(parts.first().getByRole("link",{name:"मेरे ऑर्डर देखें"})).toHaveCount(0);
+  await expect(parts.nth(1)).toContainText("अनुमानित देय ₹95.00");
+  await expect(parts.nth(1).locator("form")).toHaveCount(0);
+  expect(writes).toBe(1);
+
+  synced = true;
+  await page.reload();
+  await read();
+  await expect(parts.first().getByRole("link",{name:"मेरे ऑर्डर देखें"})).toBeVisible();
+  await expect(parts.nth(1)).toContainText("लंबित");
+  await expect(parts.nth(1).getByRole("link",{name:"मेरे ऑर्डर देखें"})).toHaveCount(0);
+  expect(writes).toBe(1);
+});
+
 test("private pickup ratings use on-device Hindi as an editable draft and discard speech on account change",
   async ({ page, baseURL }) => {
     test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Ratings fixture is loopback-only");

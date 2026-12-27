@@ -43,6 +43,9 @@ export function mountSplitPickup(panel) {
   const list = panel.querySelector("[data-split-parts]");
   const rpc = (name,args) => callFixtureRpc(flag,"__franchise_pickup_fixture__",name,args);
   let generation = 0;
+  const acknowledgedOrders = new Map();
+  const submitting = new Set();
+  const partKey = (planId,part) => planId+':'+part.part_id.toLowerCase();
 
   async function read(planId) {
     const request = ++generation;
@@ -52,7 +55,13 @@ export function mountSplitPickup(panel) {
     try {
       const parts = await rpc("read_my_franchise_p0_split_pickup",{p_plan_id:planId});
       if (!current()) return;
-      if (!Array.isArray(parts) || parts.length>4 || !parts.every(validPart)) throw new Error("Invalid split pickup plan");
+      if (!Array.isArray(parts) || parts.length>4 || !parts.every(validPart) ||
+          new Set(parts.map(part=>partKey(planId,part))).size!==parts.length) throw new Error("Invalid split pickup plan");
+      const waiting = parts.some(part=>acknowledgedOrders.has(partKey(planId,part)) && part.status!=="SUBMITTED");
+      for (const part of parts) {
+        const order = acknowledgedOrders.get(partKey(planId,part));
+        if (order && part.status==="SUBMITTED" && part.order_id.toLowerCase()!==order) throw new Error("Invalid split pickup receipt");
+      }
       for (const [index,part] of parts.entries()) {
         const article = document.createElement("article");
         article.className = "gs-card";
@@ -87,19 +96,24 @@ export function mountSplitPickup(panel) {
           receipt.textContent = "मेरे ऑर्डर देखें";
           article.append(receipt);
         }
-        if (part.status==="READY") {
+        const key = partKey(planId,part);
+        if (acknowledgedOrders.has(key) && part.status!=="SUBMITTED") {
+          article.append(Object.assign(document.createElement("p"),{ textContent:"इस हिस्से को दोबारा दर्ज न करें। ऑर्डर की सूची का मिलान बाकी है।" }));
+        } else if (part.status==="READY") {
           const confirm = document.createElement("form");
           confirm.innerHTML = `<label><input name="accepted" type="checkbox" required> मैंने इस हिस्से का समय, जगह और पूरी रकम समझ ली है।</label>
             <button class="gs-action primary" type="submit">केवल यह परीक्षण हिस्सा दर्ज करें</button>`;
           confirm.addEventListener("submit",async event=>{
             event.preventDefault();
-            if (!confirm.elements.accepted.checked || !current()) return;
+            if (!confirm.elements.accepted.checked || !current() || submitting.has(key) || acknowledgedOrders.has(key)) return;
+            submitting.add(key);
             const button = confirm.querySelector("button");
             button.disabled = true;
             try {
               const orderId = await rpc("submit_my_franchise_p0_split_part",{p_plan_id:planId,p_part_id:part.part_id,
                 p_reviewed:part,p_confirmed:true});
               if (!uuid.test(orderId)) throw new Error("Invalid split pickup receipt");
+              acknowledgedOrders.set(key,orderId.toLowerCase());
               if (current()) await read(planId);
             } catch {
               if (!current()) return;
@@ -107,13 +121,17 @@ export function mountSplitPickup(panel) {
               if (panel.isConnected && generation===request+1) {
                 status.textContent = "इस हिस्से की पुष्टि पूरी नहीं हुई। अभी दिख रही शर्तें फिर देखें।";
               }
+            } finally {
+              submitting.delete(key);
             }
           });
           article.append(confirm);
         }
         list.append(article);
       }
-      status.textContent = "हर हिस्सा अलग है। दर्ज हिस्से की अगली कार्रवाई ‘मेरे ऑर्डर’ में देखें।";
+      status.textContent = waiting
+        ? "इस हिस्से को सर्वर ने स्वीकार किया। ऑर्डर की सूची का मिलान बाकी है।"
+        : "हर हिस्सा अलग है। दर्ज हिस्से की अगली कार्रवाई ‘मेरे ऑर्डर’ में देखें।";
     } catch {
       if (current()) status.textContent = "परीक्षण योजना नहीं खुली। कोड और खाते की अनुमति जाँचें।";
     }
