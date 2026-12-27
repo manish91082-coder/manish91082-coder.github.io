@@ -77,7 +77,7 @@ function makeDetail(card,row){
 }
 function handoverDetails(row){
  return JSON.stringify([row.quantity,row.location_name,row.product_name_snapshot,row.order_number,
-  Date.parse(row.opens_at),Date.parse(row.closes_at)]);
+  Date.parse(row.opens_at),Date.parse(row.closes_at),row.parcel_check_required===true]);
 }
 export function mountCityCommercialOperations(panel,role,tab,config){
  panel.replaceChildren();
@@ -177,14 +177,14 @@ export function mountCityCommercialOperations(panel,role,tab,config){
    else card.append(text("p","ऑर्डर की मात्रा पिछले अनुरोध से अलग है। नया फैसला भेजने से पहले सर्वर की जाँच करें।"));
    section.append(card);return;
   }
-  const needsParcel=row.parcel_check_required===true;
-  if(needsParcel&&(config.mode!=="test"||config.parcelChecksEnabled!==true)){
-   card.append(text("p","इस ऑर्डर की पार्सल जाँच अभी उपलब्ध नहीं है। सामान न सौंपें।"));section.append(card);return;
-  }
   const unresolved=pending.get(key);
   if(op==="HANDOVER"&&unresolved&&unresolved.handoverDetails!==handoverDetails(row)){
    card.append(text("p","ऑर्डर का विवरण बदल गया है। पहले भेजे गए अनुरोध की स्थिति जाँचें। ग्राहक से प्रमाण फिर न माँगें।"));
    section.append(card);return;
+  }
+  const needsParcel=row.parcel_check_required===true;
+  if(needsParcel&&(config.mode!=="test"||config.parcelChecksEnabled!==true)){
+   card.append(text("p","इस ऑर्डर की पार्सल जाँच अभी उपलब्ध नहीं है। सामान न सौंपें।"));section.append(card);return;
   }
   const form=document.createElement("form");form.className="gs-review-form";
   const fieldset=document.createElement("fieldset");fieldset.append(text("legend",item.title));form.append(fieldset);
@@ -243,7 +243,7 @@ export function mountCityCommercialOperations(panel,role,tab,config){
      const exact=current.rows.find(candidate=>candidate.order_id===row.order_id);
      const detailsChanged=exact&&handoverDetails(exact)!==handoverDetails(row);
      if(exact?.training_status!=="VERIFIED"||exact.verification_status!==item.ready||
-        exact.parcel_check_required!==row.parcel_check_required||detailsChanged){
+        detailsChanged){
       busy=false;refreshState();await load();
       if(detailsChanged&&active(g+1)&&reachable()&&currentActor===actor&&
          status.textContent==="सर्वर के वर्तमान रिकॉर्ड दिख रहे हैं।"){
