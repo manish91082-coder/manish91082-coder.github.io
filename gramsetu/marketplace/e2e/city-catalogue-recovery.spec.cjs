@@ -65,3 +65,50 @@ test("City catalogue retry budget is exhausted without automatic retries",async(
   await expect(retry).toBeHidden();
   expect(calls).toBe(initialCalls+2);
 });
+
+for (const [path, result] of [
+  ["search?q=Indore", ".product-card"],
+  ["search?q=zzzz-no-match", ".empty-state"],
+  ["product/MP-0001", "[data-gs-action=cart-add-reference]"],
+  ["browse/local-food", ".product-card"],
+  ["district?name=Ujjain", ".product-card"],
+  ["districts", "#district-search"],
+  ["search?q=invalid", "[data-testid=catalogue-recovery-panel]"],
+  ["search?q=offline", "[data-testid=catalogue-recovery-panel]"]
+]) test("catalogue arrival on " + path, async ({page,baseURL}) => {
+  test.skip(!/^http:\/\/(localhost|127\.0\.0\.1):/.test(baseURL), "Loopback only");
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await page.route("**/catalogue-v0.5.json", async route => {
+    await gate;
+    if (path.endsWith("invalid")) {
+      const data = await (await route.fetch()).json();
+      data.district_directory[0] = null;
+      return route.fulfill({json:data});
+    }
+    return path.endsWith("offline") ? route.abort("internetdisconnected") : route.continue();
+  });
+  await page.goto("./#/" + path, {waitUntil:"domcontentloaded"});
+  const input = page.locator("#global-search");
+  await input.fill("Ujjain");
+  await input.press("ArrowLeft");
+  const main = page.locator("#app-main");
+  expect.soft(await main.innerText()).toContain("कैटलॉग खुल रहा है");
+  expect.soft(await main.locator(".empty-state,.catalogue-range").count()).toBe(0);
+  release();
+  await expect(main.locator(result).first()).toBeVisible();
+  expect.soft(await input.evaluate(el => [el.value,el===document.activeElement,el.selectionStart])).toEqual(["Ujjain",true,5]);
+  if (path==="search?q=Indore") {
+    await input.press("Enter");
+    await expect(page).toHaveURL(/#\/search\?q=Ujjain$/);
+    await expect(main.locator("#search-page-form input")).toHaveValue("Ujjain");
+  }
+});
+
+test("catalogue arrival leaves a direct delivery application link in the legacy directory", async ({page}) => {
+  await page.goto("./");
+  await page.goto("./#/workspaces");
+  await page.locator('#app-main a[href="#/apply/delivery"]').click();
+  await expect(page).toHaveURL(/#\/apply\/delivery$/);
+  await expect(page.locator("#app-main")).toContainText("डिलीवरी पार्टनर");
+});

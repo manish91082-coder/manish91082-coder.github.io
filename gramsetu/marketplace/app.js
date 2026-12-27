@@ -488,6 +488,9 @@ function product(id){
  ${relatedCatalogueReferences([p],S.district)}
  </div>`;
 }
+function catalogueLoading(){
+ return '<div class="page-shell"><h1 role="status">कैटलॉग खुल रहा है…</h1></div>';
+}
 function searchPage(r){
  const q=(r.params.get("q")||"").trim(),division=r.params.get("division")||"",districtName=r.params.get("district")||"";
  const divisionKnown=!division||Object.hasOwn(DIV,division);
@@ -688,7 +691,7 @@ function workspaces(){
   const entries=[["customer","/workspace/customer"],["seller","/workspace/seller"],["franchise","/workspace/franchise"],["distributor","/workspace/distributor/overview"]];
   return `<div class="page-shell">${header("एक मंच · अलग काम","आप कौन-सा काम करना चाहते हैं?","सिर्फ़ जारी किए गए परीक्षण खाते और काल्पनिक सामान।") }<div class="feature-grid">${entries.map(([id,path])=>{const r=ROLES[id]??{icon:"📦",title:"वितरक कार्यक्षेत्र",intro:"परीक्षण आवेदन और आवंटित काम"};return `<a class="feature-card" href="#${path}"><span class="feature-icon">${r.icon}</span><h3>${r.title}</h3><p>${r.intro}</p><span class="pill demo">कार्य खोलें →</span></a>`;}).join("")}</div>${notice("पंजीकृत परीक्षण खाते में साइन इन करें। इस परीक्षण में कोई वास्तविक पैसा नहीं लिया जाता।")}</div>`;
  }
- return `<div class="page-shell">${header("एक मंच · अलग काम","आप कौन-सा काम करना चाहते हैं?","हर भूमिका का अपना dashboard और अंदर के pages होंगे। अभी login के बिना केवल UI preview खुलता है।")}<div class="feature-grid">${Object.entries(ROLES).map(([id,r])=>`<a class="feature-card" href="#/workspace/${id==="ops"&&isHostedCityOperationalMvpEnabled()?"ops/verification":id}"><span class="feature-icon">${r.icon}</span><h3>${r.title}</h3><p>${r.intro}</p><span class="pill demo">डेमो खोलें →</span></a>`).join("")}</div>${notice("Login अभी जुड़ा नहीं है। ये role screens केवल product UX देखने के लिए हैं।")}</div>`}
+ return `<div class="page-shell">${header("एक मंच · अलग काम","आप कौन-सा काम करना चाहते हैं?","हर भूमिका का अपना dashboard और अंदर के pages होंगे। अभी login के बिना केवल UI preview खुलता है।")}<div class="feature-grid">${Object.entries(ROLES).map(([id,r])=>`<a class="feature-card" href="#/workspace/${id==="ops"&&isHostedCityOperationalMvpEnabled()?"ops/verification":id}"><span class="feature-icon">${r.icon}</span><h3>${r.title}</h3><p>${r.intro}</p><span class="pill demo">डेमो खोलें →</span></a>`).join("")}</div>${isCityTesterBuild()?"":nav("apply/delivery","डिलीवरी पार्टनर पंजीकरण","secondary-button")}${notice("Login अभी जुड़ा नहीं है। ये role screens केवल product UX देखने के लिए हैं।")}</div>`}
 function empty(title,desc,icon="📭"){return `<div class="empty-panel"><div class="empty-icon">${icon}</div><b>${title}</b><p>${desc}</p></div>`}
 function metric(t,v,d,i="◇"){return `<div class="metric-card"><span class="metric-icon">${i}</span><small>${t}</small><strong>${v}</strong><span>${d}</span></div>`}
 function form(kind,title,desc){
@@ -827,6 +830,7 @@ function render(){
  else if(p==="/notification-privacy" && pickupNoticeEnabled())c=renderPickupNotice();
  else if((p==="/my-data-requests" || p==="/centre-data-request-help") && customerDataRequestEnabled())c=renderCustomerDataRequests(p==="/centre-data-request-help");
  else if(S.catalogueError && !S.records.length && p!=="/help")c=catalogueRecoveryPage();
+ else if(!S.records.length && (p==="/search" || p==="/district" || p==="/districts" || p.startsWith("/browse/") || p.startsWith("/product/")))c=catalogueLoading();
  else if(p==="/")c=home();
  else if(p==="/local-discovery" && localDiscoveryEnabled())c=localDiscovery(r);
  else if(p.startsWith("/browse/"))c=browse(r);
@@ -1090,8 +1094,10 @@ function init(){
  window.addEventListener("pagehide",()=>{stopPageSpeech();stopRichRouteFocus();});
  const catalogue = fetch("./catalogue-v0.5.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("catalogue "+r.status);return r.json()}).then(d=>{
   S.catalogueError=null;
-  if(!Array.isArray(d.records)||d.records.length!==1197||d.categories?.length!==16||d.district_directory?.length!==55)throw new Error("catalogue integrity");
-  S.records=d.records;S.cats=d.categories;S.districts=d.district_directory.map(x=>typeof x==="string"?x:x.district).filter(Boolean).sort((a,b)=>a.localeCompare(b));
+  if(!Array.isArray(d.records)||d.records.length!==1197||!Array.isArray(d.categories)||d.categories.length!==16||!Array.isArray(d.district_directory)||d.district_directory.length!==55)throw new Error("catalogue integrity");
+  const districts=d.district_directory.map(x=>typeof x==="string"?x:x?.district);
+  if(districts.some(name=>typeof name!=="string"||!name.trim())||new Set(districts).size!==55)throw new Error("district integrity");
+  S.districts=districts.sort((a,b)=>a.localeCompare(b));S.records=d.records;S.cats=d.categories;
   return d;
  }).catch(err=>{S.catalogueError=err;console.error(err);toast("Catalogue data नहीं खुला। नीचे दिए Retry button से फिर कोशिश करें।");return null}).finally(()=>{
   // These pages can already be in use while catalogue data loads for other routes.
@@ -1103,6 +1109,10 @@ function init(){
      (path==="/notification-privacy" && root.querySelector("[data-pickup-notice]")) ||
      (path==="/easy" && root.querySelector("[data-easy-mode]")))return;
   const oldMain=root.querySelector("#app-main"),focused=document.activeElement;
+  const topSearch=$("global-search");
+  const topDraft=topSearch?.value;
+  const selection=focused===topSearch && topSearch
+   ? [topSearch.selectionStart,topSearch.selectionEnd,topSearch.selectionDirection] : null;
   const catalogueQuerySelector="#search-page-form input[name=q]";
   const oldQueryField=path==="/search"?root.querySelector(catalogueQuerySelector):null;
   const catalogueDraft=oldQueryField?.defaultValue===(params.get("q")||"")?oldQueryField.value:null;
@@ -1111,6 +1121,14 @@ function init(){
   const restoreMain=Boolean(oldMain&&focused===oldMain);
   const restoreHeading=Boolean(richCity&&oldMain&&focused===oldMain.querySelector("h1"));
   render();
+  const nextSearch=$("global-search");
+  if(nextSearch && topDraft!==undefined){
+   nextSearch.value=topDraft;
+   if(selection){
+    nextSearch.focus({preventScroll:true});
+    nextSearch.setSelectionRange(...selection);
+   }
+  }
   const catalogueQuery=catalogueDraft!==null?root.querySelector(catalogueQuerySelector):null;
   if(catalogueQuery){
    catalogueQuery.value=catalogueDraft;
