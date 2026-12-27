@@ -247,7 +247,7 @@
     },
     "gramsetu/marketplace/city-commercial-customer-receipts.js": {
       "mode": "100644",
-      "sha256": "46705f17713fcac5cc9c0946203653ad22dd3e0f8c0427df69fe83855606d657"
+      "sha256": "d4763b3d6209fb6195687683837c167fe69ef484057b17707dd1eff1c98130e4"
     },
     "gramsetu/marketplace/city-commercial-customer-receipts.test.mjs": {
       "mode": "100644",
@@ -1459,7 +1459,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-customer-receipt.cjs": {
       "mode": "100644",
-      "sha256": "1d467699de9cbabd4fb7e39098e780e5b7e0114ae3aefaf50462f3b41bb3de45"
+      "sha256": "6a2ea9f11df0048d20594c49054a47683fcd796bb50dc254deeccca4b06e5c5a"
     },
     "gramsetu/marketplace/e2e/city-commercial-delivery-restore.cjs": {
       "mode": "100644",

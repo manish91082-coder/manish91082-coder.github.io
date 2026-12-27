@@ -53,10 +53,13 @@ export function mountCityCommercialCustomerReceipts(panel,role,tab,c){
  if(!rows.length)status.textContent='अभी कोई सत्यापित प्राप्त भुगतान नहीं है।';
  else status.textContent='मूल भुगतान की पावती खोलें।';
  for(const row of rows){const card=N('article',null,{class:'gs-card'}),open=N('button','पावती खोलें',{type:'button',class:'gs-action'}),detail=N('div',null);card.append(N('h4',row.productName),N('p',row.orderNumber),open,detail);grid.append(card);
- open.onclick=async()=>{if(busy||!alive(g))return;busy=true;open.setAttribute('aria-disabled','true');detail.replaceChildren();try{
- const result=await rpc('read_my_city_commercial_customer_receipt',{p_order:row.orderId},id,g);if(result===null){detail.append(N('p','उपयुक्त पावती नीति/सत्यापन अभी उपलब्ध नहीं।'));return;}
+ open.onclick=async()=>{if(busy||!alive(g))return;busy=true;open.setAttribute('aria-disabled','true');detail.replaceChildren();
+ status.textContent='सर्वर से पावती खुल रही है…';
+ try{
+ const result=await rpc('read_my_city_commercial_customer_receipt',{p_order:row.orderId},id,g);if(result===null){status.textContent='उपयुक्त पावती नीति/सत्यापन अभी उपलब्ध नहीं।';return;}
  if(!validCustomerReceipt(result,row,c.mode))throw Error('receipt');const pre=N('pre',receiptText(result),{style:'white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font:inherit;line-height:1.6'}),save=N('button','पावती डाउनलोड करें (TXT)',{type:'button',class:'gs-action'});
  detail.append(pre,save);
+ status.textContent='मूल भुगतान पावती खुल गई।';
  save.onclick=async()=>{if(busy||!alive(g))return;busy=true;save.setAttribute('aria-disabled','true');try{const fresh=await rpc('read_my_city_commercial_customer_receipt',{p_order:row.orderId},id,g);if(!validCustomerReceipt(fresh,row,c.mode)||!receiptKeys.every(key=>fresh[key]===result[key]))throw Error('changed');const url=URL.createObjectURL(new Blob([receiptText(fresh)],{type:'text/plain;charset=utf-8'}));const a=N('a','पावती',{href:url,download:fresh.documentNumber+'.txt'});panel.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='मूल भुगतान पावती डाउनलोड हुई।';}catch{if(alive(g))fail();}finally{busy=false;save.removeAttribute('aria-disabled');}};
  }catch{if(alive(g))fail();}finally{busy=false;open.removeAttribute('aria-disabled');}};
  }

@@ -64,7 +64,15 @@ try{for(const width of [360,1280]){
   await listReleased;
   return route.fulfill({status:503,json:{error:'synthetic unavailable'}});
  });
+ let detailGate=null, detailReads=0;
  await page.route('**/rpc/read_my_city_commercial_customer_receipt',async route=>{
+  detailReads++;
+  if(detailGate){
+   const gate=detailGate;
+   detailGate=null;
+   gate.started();
+   await gate.released;
+  }
   if(failDetail){
    failDetail=false;
    return route.fulfill({status:503,json:{error:'synthetic unavailable'}});
@@ -72,6 +80,7 @@ try{for(const width of [360,1280]){
   if(!detailVariant)return route.continue();
   const variant=detailVariant;
   detailVariant=null;
+  if(variant==='unavailable')return route.fulfill({json:null});
   const response=await route.fetch();
   assert(response.ok());
   const original=await response.json();
@@ -101,11 +110,31 @@ try{for(const width of [360,1280]){
  assert(await refresh.evaluate(button=>button===document.activeElement));
  assert.equal(await page.getByRole('button',{name:'पावती डाउनलोड करें (TXT)'}).count(),0);
  await refresh.press('Enter');
- await card.getByRole('button',{name:'पावती खोलें'}).press('Enter');
+ const open=card.getByRole('button',{name:'पावती खोलें'});
+ let detailStarted,releaseDetail;
+ const pendingDetail=new Promise(resolve=>{detailStarted=resolve;});
+ detailGate={started:detailStarted,released:new Promise(resolve=>{releaseDetail=resolve;})};
+ const readsBeforeOpen=detailReads;
+ try{
+  await open.press('Enter');
+  await pendingDetail;
+  await page.getByRole('status').filter({hasText:/^सर्वर से पावती खुल रही है…$/}).waitFor({timeout:3000});
+  assert(await open.evaluate(button=>button===document.activeElement));
+  await open.press('Enter');
+  assert.equal(detailReads,readsBeforeOpen+1);
+ }finally{releaseDetail();}
+ await page.getByRole('status').filter({hasText:/^मूल भुगतान पावती खुल गई।$/}).waitFor({timeout:3000});
  await card.locator('pre').waitFor();
+ assert(await open.evaluate(button=>button===document.activeElement));
  assert.equal(await card.locator('pre').textContent(),original);
  assert.equal(listReads,3);
  console.log('PASS receipt refresh and detail failures, explicit retry, exact original amount and keyboard focus',width);
+ detailVariant='unavailable';
+ await open.press('Enter');
+ await page.getByRole('status').filter({hasText:/^उपयुक्त पावती नीति\/सत्यापन अभी उपलब्ध नहीं।$/}).waitFor();
+ assert.equal(await card.locator('pre').count(),0);
+ assert.equal(await card.getByRole('button',{name:'पावती डाउनलोड करें (TXT)'}).count(),0);
+ assert(await open.evaluate(button=>button===document.activeElement));
  detailVariant='missingOffset';
  await card.getByRole('button',{name:'पावती खोलें'}).press('Enter');
  await unavailable.waitFor();
