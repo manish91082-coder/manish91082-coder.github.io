@@ -9851,6 +9851,7 @@ test("city pickup window changes only after customer confirmation", async ({ pag
   let offered = option;
   let failPickupList = false;
   let listOverride = null;
+  let pickupReadGate;
   const row = {
     order_id: order, status: "ORDER_CREATED", product_name: "स्कूल की कॉपियाँ", quantity: 1,
     pickup_site: "परीक्षण शहर केंद्र", opens_at: option.current_opens_at.slice(0,-1),
@@ -9870,6 +9871,10 @@ test("city pickup window changes only after customer confirmation", async ({ pag
     }
     if (name === "list_my_franchise_pickup_slot_changes") {
       expect(route.request().postDataJSON()).toEqual({p_order_id: order});
+      if (pickupReadGate) {
+        pickupReadGate.started();
+        await pickupReadGate.finished;
+      }
       if (failPickupList) return route.fulfill({status:503,json:{error:"synthetic pickup read unavailable"}});
       if (listOverride) return route.fulfill({json:listOverride});
       return route.fulfill({ json: offered ? [offered] : [] });
@@ -9902,6 +9907,27 @@ test("city pickup window changes only after customer confirmation", async ({ pag
   await expect(panel.getByText(/इसी केंद्र पर लेने का शुल्क/)).toContainText("₹2.00");
   expect(replacements).toHaveLength(0);
   const confirm = panel.getByRole("button", { name: "नए समय की पुष्टि करें" });
+  const search = page.getByRole("searchbox",{name:"उत्पाद या जगह खोजें"});
+  let readStarted, releaseRead;
+  const readInFlight = new Promise(resolve => { readStarted = resolve; });
+  pickupReadGate = {
+    started: readStarted,
+    finished: new Promise(resolve => { releaseRead = resolve; })
+  };
+  try {
+    await change.press("Enter");
+    await readInFlight;
+    await search.focus();
+    await expect(search).toBeFocused();
+  } finally {
+    releaseRead();
+    pickupReadGate = undefined;
+  }
+  await expect(panel.getByLabel("नया समय चुनें")).toBeVisible();
+  await expect(search).toBeFocused();
+  await expect(otherDraft).toHaveValue("दूसरे ऑर्डर का अधूरा मसौदा");
+  expect(replacements).toHaveLength(0);
+
   failPickupList = true;
   await change.press("Enter");
   await expect(panel.getByRole("status")).toContainText("समय के विकल्प नहीं खुल सके। कोई बदलाव नहीं भेजा गया।",{timeout:3000});

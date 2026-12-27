@@ -98,7 +98,9 @@ export function mountPickupWindowReview(card,{orderId,total,rpc,listRpc,replaceR
       }, "बदलाव की पुष्टि नहीं मिली। मौजूदा समय देखने के लिए ऑर्डर फिर खोलें।");
     });
     review.append(form);
-    select.focus();
+    if (document.activeElement === button || document.activeElement === document.body) {
+      select.focus();
+    }
     return "नया समय चुनें। पुष्टि से पहले मौजूदा बुकिंग बनी रहेगी।";
   }, "समय के विकल्प नहीं खुल सके। कोई बदलाव नहीं भेजा गया।"));
   card.append(button,review);
