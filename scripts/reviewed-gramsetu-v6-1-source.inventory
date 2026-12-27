@@ -1361,6 +1361,10 @@
       "mode": "100644",
       "sha256": "eed42c4d506dfa6bedefdcc4e9386e2bca217abc852feceb7c87e4affeabd00e"
     },
+    "gramsetu/marketplace/db/proposed/0228_city_test_batch_receipt_discovery.sql": {
+      "mode": "100644",
+      "sha256": "e531681584cd2ce8e2d515f71b6b2e30059cd90b59fdbc74b07f5e56072f865c"
+    },
     "gramsetu/marketplace/demand-signals-fixture.js": {
       "mode": "100644",
       "sha256": "fc528cf467f8cf29d2bc8f3b932cbed3d0fa26e6c0dda562d2805520fd6cf272"
