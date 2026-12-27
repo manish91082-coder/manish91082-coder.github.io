@@ -5,7 +5,7 @@ const id=n=>String(n).padStart(8,'0')+'-1111-4111-8111-111111111111',S=id(1),C=i
 const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.html':'text/html;charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg'};
 const methods={ACCEPT:'accept_city_commercial_pickup_order',PACK:'pack_city_commercial_pickup',HANDOVER:'handover_city_commercial_pickup'},data={ACCEPT:[A,'ORDER_CREATED','CHECKOUT_VERIFIED'],PACK:[P,'PAYMENT_PENDING','PAYMENT_AND_SCOPE_VERIFIED'],HANDOVER:[H,'PACKED','PAYMENT_AND_SCOPE_VERIFIED']};
 async function run(browser,width){
- data.HANDOVER[0]=H;const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});let actor=S,enabled=false,drop='',hold=null,holdRead=null,show={ACCEPT:true,PACK:true,HANDOVER:true};const reads=[],mutations=[],errors=[];let trainingStatus;
+ data.HANDOVER[0]=H;const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});let actor=S,enabled=false,drop='',hold=null,holdRead=null,show={ACCEPT:true,PACK:true,HANDOVER:true};const reads=[],mutations=[],errors=[];let trainingStatus,keepPackListed=false;
  const row=op=>({...(op==='HANDOVER'&&trainingStatus?{training_status:trainingStatus}:{}),order_id:data[op][0],order_number:'QA private '+op,product_name_snapshot:'Private synthetic '+op,location_name:'QA Ujjain',quantity:1,order_status:data[op][1],verification_status:data[op][2],opens_at:'2026-12-24T00:00:00Z',closes_at:'2027-01-01T00:00:00Z'});
  const config=()=>{const m={version:'GS_VILLAGE_CITY_ROUTE_MANIFEST_V8',mode:'test',origin,sourceSha,audience:'full_synthetic',reviewSha256:'b'.repeat(64),routes:{guest:[],private:[methods.ACCEPT],operations:[],auth:['session'],payment:[],packet:[],aftercare:['list_my_city_commercial_operations_work',methods.PACK,methods.HANDOVER],refundStatus:[]},offerArtifacts:{}},raw=JSON.stringify(m),digest=sha(raw),build={enabled:true,rpcMode:'same_origin_village_city_v8',mode:'test',origin,sourceSha,authUrl:origin+'/api/gramsetu/auth',routeManifestJson:raw,routeManifestSha256:digest},approval={version:'GS_RICH_AFTERCARE_UI_V1',mode:'test',sourceSha,routeManifestSha256:digest,uiReviewSha256:'c'.repeat(64),groups:['sellerPickupAccept','sellerPickupPack','counterRead','counterProof']};let text=fs.readFileSync(path.join(root,'rich-city-build.js'),'utf8');for(const [k,v] of Object.entries({RICH_CITY_BUILD:build,RICH_CITY_AFTERCARE_UI_BUILD:enabled?approval:null})){const token='export const '+k+'=null;';assert.equal(text.split(token).length,2);text=text.replace(token,'export const '+k+'='+JSON.stringify(v)+';');}return text;};
  await ctx.route('**/*',async route=>{
@@ -21,7 +21,7 @@ async function run(browser,width){
    const key=args.p_request_id??args.p_handover_id;assert.match(key,/^[0-9a-f-]{36}$/);mutations.push({op,key,actor});
    if(hold&&hold.op===op){const h=hold;hold=null;h.seen();await h.wait;show[op]=false;return json({value:{order_id:args.p_order_id,handover_recorded:true,handover_id:key}});}
    if(drop===op){drop='';return json({error:'unknown'},503);}
-   show[op]=false;return json({value:op==='ACCEPT'?args.p_order_id:op==='PACK'?{order_id:args.p_order_id,pack_recorded:true,request_id:key}:{order_id:args.p_order_id,handover_recorded:true,handover_id:key}});
+   show[op]=op==='PACK'&&keepPackListed;return json({value:op==='ACCEPT'?args.p_order_id:op==='PACK'?{order_id:args.p_order_id,pack_recorded:true,request_id:key}:{order_id:args.p_order_id,handover_recorded:true,handover_id:key}});
   }
   const rel=decodeURIComponent(u.pathname.replace(/^\/gramsetu\/marketplace\//,''))||'index.html';if(rel==='rich-city-build.js')return route.fulfill({contentType:'text/javascript',body:config()});const f=path.join(root,rel==='index.html'?'rich-city-index.html':rel);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return route.fulfill({status:404,body:''});return route.fulfill({contentType:mime[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)});
   }catch(e){errors.push(e.message);return route.abort();}
@@ -61,7 +61,23 @@ async function run(browser,width){
  const first=mutations[0].key;await refresh.click();await status();await card('ACCEPT').waitFor();assert.equal(mutations.length,1);assert.equal(await card('ACCEPT').locator('[name=confirmed]').isChecked(),false);
  await click('ACCEPT','ऑर्डर स्वीकार करें');await card('ACCEPT').waitFor({state:'detached'});assert.equal(mutations.length,2);assert.equal(mutations[1].key,first);
  // Separately authorized pack uses exact same ID after lost ACK/read-only refresh.
- await card('PACK').waitFor();assert.equal(await card('PACK').locator('[name=evidence]').count(),0);drop='PACK';await click('PACK','पैकिंग दर्ज करें');await card('PACK').getByText(/सर्वर की पुष्टि नहीं मिली/).waitFor();assert.equal(mutations.length,3);await refresh.click();await status();assert.equal(mutations.length,3);await click('PACK','पैकिंग दर्ज करें');await card('PACK').waitFor({state:'detached'});assert.equal(mutations.length,4);assert.equal(mutations[2].key,mutations[3].key);
+ await card('PACK').waitFor();assert.equal(await card('PACK').locator('[name=evidence]').count(),0);drop='PACK';await click('PACK','पैकिंग दर्ज करें');await card('PACK').getByText(/सर्वर की पुष्टि नहीं मिली/).waitFor();assert.equal(mutations.length,3);await refresh.click();await status();assert.equal(mutations.length,3);keepPackListed=true;
+ await click('PACK','पैकिंग दर्ज करें');
+ const packReadback=panel.getByText('सर्वर ने पैकिंग की पुष्टि की। कार्यसूची का मिलान बाकी है। काम फिर देखें।',{exact:true});
+ await packReadback.waitFor();
+ assert.equal(await card('PACK').locator('form').count(),0);
+ assert.equal(await card('PACK').getByText('इस ऑर्डर की पैकिंग की पुष्टि मिल चुकी है। इसे फिर दर्ज न करें।',{exact:true}).count(),1);
+ await refresh.click();await packReadback.waitFor();
+ assert.equal(await card('PACK').getByRole('button',{name:'पैकिंग दर्ज करें'}).count(),0);
+ assert.equal(mutations.length,4);assert.equal(mutations[2].key,mutations[3].key);
+ show.PACK=false;
+ await refresh.click();await card('PACK').waitFor({state:'detached'});
+ show.PACK=true;
+ await refresh.click();await packReadback.waitFor();
+ assert.equal(await card('PACK').locator('form').count(),0);
+ assert.equal(mutations.length,4);
+ show.PACK=false;keepPackListed=false;
+ console.log('PASS acknowledged seller packing does not become writable when an old queue row stays or returns',width);
  // Exact same-ID explicit online HANDOVER replay, proof never retained.
  actor=C;await page.evaluate(()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed')));await open('/workspace/franchise/pickup-proof');await status();await checkKeyboardRefresh(1);await card('HANDOVER').waitFor();drop='HANDOVER';await card('HANDOVER').locator('[name=proof]').fill(proof);await click('HANDOVER','सामान सौंपना दर्ज करें');await card('HANDOVER').getByText(/सर्वर की पुष्टि नहीं मिली/).waitFor();assert.equal(await card('HANDOVER').locator('[name=proof]').inputValue(),'');assert.equal(mutations.length,5);await refresh.click();await status();assert.equal(mutations.length,5);await card('HANDOVER').locator('[name=proof]').fill(proof);await click('HANDOVER','सामान सौंपना दर्ज करें');await card('HANDOVER').waitFor({state:'detached'});assert.equal(mutations.length,6);assert.equal(mutations[4].key,mutations[5].key);
  // An unapproved counter can read the hold but cannot submit proof.
