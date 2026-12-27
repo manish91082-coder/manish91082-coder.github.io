@@ -29,7 +29,9 @@ async function run(browser,width){
   {product_name:'QA verified lot',location_name:'QA site',view_scope:'OWNER',lot_status:'AVAILABLE',recorded_available_quantity:2,reviewable_available_quantity:2,active_held_quantity:1,sale_scope_status:'CURRENT_OFFER_VERIFIED'},
   {product_name:'QA conflicting lot',location_name:'QA site',view_scope:'OWNER',lot_status:'AVAILABLE',recorded_available_quantity:2,reviewable_available_quantity:3,active_held_quantity:0,sale_scope_status:'CURRENT_OFFER_VERIFIED'},
   {product_name:'QA unrecorded lot',location_name:'QA site',view_scope:'OWNER',lot_status:'AVAILABLE',reviewable_available_quantity:3,active_held_quantity:0,sale_scope_status:'CURRENT_OFFER_VERIFIED'},
-  {product_name:'QA zero lot',location_name:'QA site',view_scope:'OWNER',lot_status:'AVAILABLE',recorded_available_quantity:0,reviewable_available_quantity:0,active_held_quantity:0,sale_scope_status:'CURRENT_OFFER_VERIFIED'}
+  {product_name:'QA zero lot',location_name:'QA site',view_scope:'OWNER',lot_status:'AVAILABLE',recorded_available_quantity:0,reviewable_available_quantity:0,active_held_quantity:0,sale_scope_status:'CURRENT_OFFER_VERIFIED'},
+  {product_name:'QA invalid expiry lot',location_name:'QA site',view_scope:'OWNER',lot_status:'AVAILABLE',recorded_available_quantity:2,reviewable_available_quantity:2,active_held_quantity:1,sale_scope_status:'CURRENT_OFFER_VERIFIED',expires_on:'2026-02-30'},
+  {product_name:'QA valid expiry lot',location_name:'QA site',view_scope:'OWNER',lot_status:'AVAILABLE',recorded_available_quantity:2,reviewable_available_quantity:2,active_held_quantity:1,sale_scope_status:'CURRENT_OFFER_VERIFIED',expires_on:'2028-02-29'}
  ],dispatch:[],receive:[]}});
  if(m===ops[5])return json({value:actor===D?[{admission_current:!revoked,coverage:[{district:'उज्जैन',pincode:'456001',daily_capacity:3,status:'REVIEWED_PENDING_ROUTE'}],home_delivery_active:false}]:[]});
  if(m==='list_my_city_commercial_operations_work'){assert.equal(actor,F);assert.equal(args.p_operation,'HANDOVER');return json({value:{actor_id:actor,mode:'test',operation:'HANDOVER',rows:[]}});}
@@ -87,7 +89,10 @@ async function run(browser,width){
  const verifiedLot=p.getByRole('row').filter({hasText:'QA verified lot'});
  await verifiedLot.getByText('वर्तमान बिक्री जाँच पास; ऑर्डर पर फिर जाँच होगी',{exact:true}).waitFor();
  assert.equal(await verifiedLot.getByRole('cell').nth(4).textContent(),'2');
- for(const name of ['QA conflicting lot','QA unrecorded lot']){
+ const validExpiry=p.getByRole('row').filter({hasText:'QA valid expiry lot'});
+ assert.equal(await validExpiry.getByRole('cell').nth(4).textContent(),'2');
+ assert.equal(await validExpiry.getByRole('cell').nth(6).textContent(),'वर्तमान बिक्री जाँच पास; ऑर्डर पर फिर जाँच होगी');
+ for(const name of ['QA conflicting lot','QA unrecorded lot','QA invalid expiry lot']){
   const row=p.getByRole('row').filter({hasText:name});
   assert.equal(await row.getByRole('cell').nth(4).textContent(),'उपलब्ध नहीं');
   assert.equal(await row.getByRole('cell').nth(6).textContent(),'बिक्री की पुष्टि बाकी');
@@ -99,6 +104,10 @@ async function run(browser,width){
  assert.equal(await panel.getByText('CURRENT_OFFER_VERIFIED',{exact:true}).count(),0);
  assert(!calls.some(x=>x[1]===S&&x[0].endsWith('list_my_city_commercial_operations_work')));await route('/workspace/seller/billing');await p.getByText('GS-ST-ABCDEF012345').waitFor();await p.getByText('GS-WH-ABCDEF012345').waitFor();await p.getByText('नीचे का थोक प्रमाण खुदरा देय से अलग है। इसे जोड़कर नया देय या भुगतान न मानें।').waitFor();badRow=true;await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();await p.getByText('अधिकृत वित्त विवरण की वर्तमान पुष्टि नहीं मिली। इसे शून्य देय न मानें।').waitFor();assert.equal(await panel.getByText('GS-ST-ABCDEF012345').count(),0);badRow=false;
  await switchActor(F,'/workspace/franchise/overview');await p.getByText('QA lot').waitFor();await p.getByRole('heading',{name:'आज के आवंटित ऑर्डर कार्य'}).waitFor();
+ const franchiseExpiry=p.getByRole('row').filter({hasText:'QA invalid expiry lot'});
+ assert.equal(await franchiseExpiry.getByRole('cell').nth(4).textContent(),'उपलब्ध नहीं');
+ assert.equal(await franchiseExpiry.getByRole('cell').nth(6).textContent(),'बिक्री की पुष्टि बाकी');
+ console.log('PASS seller and franchise overviews hold impossible expiry without affecting valid and unrecorded dates',width);
  await route('/workspace/franchise/billing');await p.getByText('GS-WH-ABCDEF012345').waitFor();
  const more=panel.getByRole('button',{name:'और रिकॉर्ड देखें'}),refreshFinance=panel.getByRole('button',{name:'स्थिति फिर जाँचें'});
  const franchiseOffsets=()=>calls.filter(([path,who])=>path.endsWith('/beneficiary-statements/franchise/list')&&who===F).map(([, ,args])=>args.offset);

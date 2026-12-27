@@ -20,13 +20,20 @@ const arr=(value,cap)=>{if(!Array.isArray(value)||value.length>cap)throw Error('
 const display=v=>typeof v==='string'&&v.length<=300?v:'';
 const id=v=>typeof v==='string'&&UUID.test(v);
 const qty=v=>Number.isFinite(v)&&v>=0?v:null;
+function validCalendarDate(value){
+ if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+ const date=new Date(value+'T00:00:00Z');
+ return Number.isFinite(date.valueOf())&&date.toISOString().slice(0,10)===value;
+}
 function stockSummary(row) {
  const viewScope=['OWNER','CUSTODY'].includes(row?.view_scope)?row.view_scope:null;
  const lotStatus=['AVAILABLE','QUARANTINE','RESERVED','RECALLED','EXPIRED','CLOSED'].includes(row?.lot_status)?row.lot_status:null;
  const recorded=qty(row?.recorded_available_quantity);
  const quantity=qty(row?.reviewable_available_quantity);
  const coherent=recorded!==null&&quantity!==null&&quantity<=recorded;
- const available=coherent&&(lotStatus==='AVAILABLE'||quantity===0)?quantity:null;
+ const expiry=row?.expires_on;
+ const expiryConsistent=expiry==null||validCalendarDate(expiry);
+ const available=coherent&&expiryConsistent&&(lotStatus==='AVAILABLE'||quantity===0)?quantity:null;
  const saleScopeStatus=viewScope==='CUSTODY'?'CUSTODY_ONLY_NO_SALE_AUTHORITY':
   viewScope==='OWNER'&&lotStatus==='AVAILABLE'&&available>0&&row.sale_scope_status==='CURRENT_OFFER_VERIFIED'
    ?'CURRENT_OFFER_VERIFIED':'OFFER_REVIEW_REQUIRED';
@@ -115,10 +122,7 @@ export function createDashboardSummary({rpc,getCurrent,enabledRoute}={}){
      const rows=arr(await call(expiryRoute,{p_limit:20}),20).map(row=>{
       const productName=display(row?.product_name),sellerName=display(row?.seller_name);
       const skuCode=display(row?.sku_code),documentType=display(row?.compliance_type),validUntil=row?.valid_until;
-      if(!productName.trim()||!sellerName.trim()||!skuCode.trim()||!documentType.trim()||typeof validUntil!=='string'||
-       !/^\d{4}-\d{2}-\d{2}$/.test(validUntil))throw Error('EXPIRY_SHAPE');
-      const date=new Date(validUntil+'T00:00:00Z');
-      if(!Number.isFinite(date.valueOf())||date.toISOString().slice(0,10)!==validUntil)throw Error('EXPIRY_SHAPE');
+      if(!productName.trim()||!sellerName.trim()||!skuCode.trim()||!documentType.trim()||!validCalendarDate(validUntil))throw Error('EXPIRY_SHAPE');
       return {productName,sellerName,skuCode,documentType,validUntil};
      });
      return status(rows,20);
