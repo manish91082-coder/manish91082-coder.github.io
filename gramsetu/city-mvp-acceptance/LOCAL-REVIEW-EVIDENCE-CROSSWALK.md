@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through b631f27b
+## City local evidence through a44cebea
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -199,6 +199,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E15/Q29 | Gaon Saathi written quote keyboard refresh | `440d5e03e075068c4c75e6a4edbe6eac095c4a5f` | Desktop and mobile marketplace Chromium verify visible pending state, stable keyboard focus, one read, separate farmer quotes, new approval after change and expiry. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115809014) |
 | E01/E04/E13 | Pending artisan composition evidence | `fdc6cc7583e3950ca79af45763783c445bdb41b7` | Eight exact Hindi detail routes on 390/1440 pass reload, pending maker, composition and pack evidence, no substitute media, purchase or writes. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115831596) |
 | E01/E04/E13 | Pending artisan collection evidence | `b631f27b8a90e958c24126affe65d17f4a0b0f38` | Twenty Hindi detail routes pass at 390/1440 with reload, pending source notes and zero substitute media, purchase or writes. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115876182) |
+| E01/E04/E13 | Remaining blanket-composition descriptions | `a44cebea7a2219fc97d52180699cb353ff3690f3` | Twelve pending detail routes pass at both widths with reload, catalogue/manifest parity and zero substitute media, purchase or writes. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115904365) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
