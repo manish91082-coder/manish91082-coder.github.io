@@ -2660,7 +2660,7 @@ test("catalogue keeps the product visible when its description evidence is unava
   await page.evaluate(() => {location.hash = "#/product/MP-0030";});
   const service = page.locator("[data-catalogue-service-reference]");
   await expect(service).toBeVisible();
-  await expect(service.getByRole("link",{name:"मूल पर्यटन संदर्भ खोलें"})).toHaveCount(0);
+  await expect(service.getByRole("link",{name:/पर्यटन/})).toHaveCount(0);
 });
 
 test("consumer product cards use exact-SKU photos or honest pending states only", async ({ page }) => {
@@ -6094,8 +6094,15 @@ test("service-only catalogue reference does not gain a product detail listing", 
   const service = page.locator("[data-catalogue-service-reference]");
   await expect(service).toBeVisible();
   await expect(service.locator(".notice-panel")).toContainText("बुकिंग की पुष्टि उपलब्ध नहीं");
-  await expect(service.getByRole("link",{name:"मूल पर्यटन संदर्भ खोलें"})).toHaveAttribute("href","https://invest.mp.gov.in/export-promotion/");
+  const source = service.getByRole("link",{name:"जिले की सामान्य पर्यटन जानकारी देखें"});
+  await expect(source).toHaveAttribute("href","https://narmadapuram.nic.in/en/tourism/");
+  await expect(source).toHaveAttribute("rel","noopener noreferrer");
+  await expect(service).toContainText("प्रस्तावित अनुभव की पुष्टि अलग से बाकी है");
   await expect(service.getByRole("button")).toHaveCount(0);
+  await expect(service.locator("img")).toHaveCount(0);
+  await page.reload();
+  await expect(source).toBeVisible();
+  await expect(service.locator("a")).toHaveCount(2);
 });
 
 

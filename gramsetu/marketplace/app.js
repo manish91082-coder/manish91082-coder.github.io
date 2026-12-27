@@ -400,12 +400,15 @@ function browse(r){
 }
 function serviceReference(p){
  const sourceUrl=catalogueSourceHref(p.source_url);
+ const districtReference=p.source_reference_scope==="CATEGORY_REFERENCE";
+ const sourceLabel=districtReference?"जिले की सामान्य पर्यटन जानकारी देखें":"मूल पर्यटन संदर्भ खोलें";
  const sourceLink=sourceUrl
-  ? `<a class="secondary-button" href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">मूल पर्यटन संदर्भ खोलें</a>`
+  ? `<a class="secondary-button" href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">${sourceLabel}</a>`
   : "";
  return `<div class="page-shell" data-catalogue-service-reference>
   ${header("पर्यटन सेवा का संदर्भ",esc(p.name_hi||p.name),esc(p.description_hi||p.description||""))}
   <div class="notice-panel">अभी इस अनुभव के संचालक, दाम, तारीख या बुकिंग की पुष्टि उपलब्ध नहीं है।</div>
+  ${sourceLink&&districtReference?"<p>यह लिंक जिले की सामान्य पर्यटन जानकारी देता है। प्रस्तावित अनुभव की पुष्टि अलग से बाकी है।</p>":""}
   <div class="hero-actions">${sourceLink}<a class="secondary-button" href="#/">सेतु मार्केट पर लौटें</a></div>
  </div>`;
 }
