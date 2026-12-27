@@ -87,6 +87,9 @@ const modules = new Set(['city-commercial-buyer.js', 'city-commercial-public-dis
         await read.press('Enter');
         await expect(ready.getByText('भुगतान: प्राप्त')).toBeVisible();
         await expect(waiting.getByText('भुगतान: अभी शुरू नहीं')).toBeVisible();
+        const orderStatus = page.locator('[data-city-commercial-buyer] > [role=status]');
+        await expect(orderStatus).toHaveText(/भुगतान की सर्वर पुष्टि: सर्वर ने प्राप्त बताया/);
+        await expect(orderStatus).toBeFocused();
         assert.equal(reads, 2);
         assert.deepEqual(await page.evaluate(() => window.paymentStarts), [fixture.ready]);
         await page.reload();

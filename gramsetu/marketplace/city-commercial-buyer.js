@@ -314,7 +314,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
    paymentAttempts.set(o.order_id,{amountMinor:o.amount_minor,status:v.status});
    showState();
    if(!['CAPTURED','PARTIALLY_REFUNDED','REFUNDED'].includes(v.status))return;
-   if(box.contains(document.activeElement))status.focus();
+   if(box.contains(document.activeElement)){status.tabIndex=-1;status.focus();}
    try{
     await renderOrders(x);
     if(valid(x))notice('भुगतान की सर्वर पुष्टि: '+paymentStates[v.status]+'। दोबारा भुगतान न करें।');
