@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through b276022d
+## City local evidence through 74a3ed62
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -135,6 +135,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E01/E04 | Hindi oil-spill and industrial absorbent references | `886400e7f7579354a556fdb563cceacb55156242` | Packaged Chromium verifies two distinct pending descriptions, exact detail routes and no substitute media or purchase actions. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8112448133) |
 | E05/E13 | Decision 72 changed buy-again offer keyboard review | `22a45365dc7864b67eb3508e7a2a887fd97bea43` | Synthetic Chromium verifies updated price and pack size, keyboard re-confirmation, fresh pickup and terms, and no order submission. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8112497289) |
 | E05/E13 | Bag pickup slot refresh keyboard focus | `b276022d19a6324a758e6fc192403e6b2c754e65` | Synthetic Chromium verifies focus on the exact refreshed item and preserves the other item when a slot moves, disappears or fails to load. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8112547869) |
+| E05/E13 | Fresh pickup selection after a bag offer changes | `74a3ed629f7873054a9280b9cfe93b0faeab7d39` | Synthetic Chromium verifies that a newer offer revision or changed centre clears only its previous slot, with sibling selections retained and no write. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8112594373) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
