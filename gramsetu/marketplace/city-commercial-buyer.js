@@ -182,7 +182,11 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  const pinError=node('div','',{id:'gs-browse-pin-error',role:'status'});
  const cards=node('div',null,{'data-commercial-offers':'true'});
  let selectionRevision=0;
- const clearResults=()=>{selectionRevision++;cards.replaceChildren();notice('');};
+ const clearResults=()=>{
+  selectionRevision++;
+  cards.replaceChildren();
+  notice(b.getAttribute('aria-disabled')==='true'?'पहली खोज पूरी होने पर फिर खोजें।':'');
+ };
  const clearPinError=()=>{
   pinError.textContent='';
   pin.removeAttribute('aria-invalid');
@@ -225,7 +229,8 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  clearPinError();
  const scope=collection?.value||path,revision=selectionRevision;
  const sameSearch=()=>pin.value===requestedPin&&revision===selectionRevision;
- guarded(async e=>{if(!reviewOnly)await session(e);
+ b.setAttribute('aria-disabled','true');
+ void guarded(async e=>{if(!reviewOnly)await session(e);
  const current=()=>valid(e)&&sameSearch();
  if(!current())return;cards.replaceChildren();notice('उपलब्धता जाँच रहे हैं…');lastPin=requestedPin;const key=collectionKeys[scope];let result,limited=false;
  if(key){const answer=await rpc('list_city_commercial_pickup_collection_offers',{p_pin:requestedPin,p_collection:key,p_mode:cfg.mode,p_limit:offerListLimit});if(!current())return;if(typeof answer?.limited!=='boolean'||!Array.isArray(answer.offers)||answer.offers.some(x=>x.mode!==cfg.mode||!collections[scope]?.has(x.category_class)))throw Error('BAD_COLLECTION');result=answer.offers;limited=answer.limited;}
@@ -259,7 +264,11 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   location.hash='/workspace/customer/cart';return;
  }if(pending?.submitted){notice('पिछले ऑर्डर का परिणाम पहले सत्यापित करें।');await renderOrders(x);return;}bag=item;pending=null;await showBag(x);}));card.append(addToBag);}},()=>{
   if(sameSearch())notice('सामान की उपलब्धता की पुष्टि नहीं मिली। फिर खोजें।');
- });});}
+ }).finally(()=>{
+  b.removeAttribute('aria-disabled');
+  if(form.isConnected&&!sameSearch())notice('चुने हुए पिन और संग्रह के लिए फिर खोजें।');
+ });
+ });}
  async function showBag(e,resume=null){if(!user||!bag){renderGuest();return;}if(pending?.submitted){await renderOrders(e);return;}dropQuoteAction();content.replaceChildren();const item=bag;const name=node('h3',item.product_name);const label=node('label','पैक की संख्या');const qty=node('input',null,{type:'number',min:'1',max:String(item.max_quantity),value:'1',required:'',inputmode:'numeric'});label.append(qty);const slotLabel=node('label','केंद्र पर लेने का समय');const select=node('select',null,{required:'',disabled:''});slotLabel.append(select);const confirmed=node('div',null);let editRevision=0,slotsReady=false,requireNewSlot=false;const windows=new Map();
  snapshotDraft=()=>{if(!qty.isConnected||!select.isConnected||bag!==item)return null;const n=Number(qty.value);return {scope:item.id,qty:Number.isInteger(n)&&n>0&&n<=item.max_quantity?n:1,slot:uuid.test(select.value)?select.value:''};};
  const changed=()=>{if(pending?.submitted)return;editRevision++;pending=null;confirmed.replaceChildren();notice('मात्रा या समय बदला है। कुल दाम और शर्तें फिर देखें।');syncQuoteAction();};invalidateQuote=changed;

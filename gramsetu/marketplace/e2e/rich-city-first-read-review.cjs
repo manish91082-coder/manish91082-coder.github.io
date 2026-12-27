@@ -149,11 +149,19 @@ async function run(browser, createCityFirstReadReview, width) {
     });
     await panel.getByRole('button', {name: 'सामान खोजें'}).click();
     await observed;
+    assert.equal(await search.getAttribute('aria-disabled'), 'true');
     await panel.getByLabel('संग्रह चुनें').selectOption('/browse/local-food');
+    await panel.getByText('पहली खोज पूरी होने पर फिर खोजें।', {exact:true}).waitFor({timeout:4000});
+    await search.focus();
+    await page.keyboard.press('Enter');
+    assert.deepEqual(collections, ['ALL', 'MP_ART_HANDLOOM', 'MP_ART_HANDLOOM']);
     const oldResponse = page.waitForResponse(response => response.url().endsWith('/list_city_commercial_pickup_collection_offers'));
     pendingCollection = null;
     resume();
     assert.equal((await oldResponse).status(), 503);
+    await panel.getByText('चुने हुए पिन और संग्रह के लिए फिर खोजें।', {exact:true}).waitFor({timeout:4000});
+    assert.equal(await search.getAttribute('aria-disabled'), null);
+    assert.equal(await search.evaluate(control=>control===document.activeElement),true);
     const foodSearch = (async () => {
       await panel.getByRole('button', {name: 'सामान खोजें'}).click();
       await panel.getByText('इस पिन कोड में समीक्षा के लिए कोई काल्पनिक उत्पाद नहीं दिखा।', {exact: true}).waitFor({timeout: 4000});
