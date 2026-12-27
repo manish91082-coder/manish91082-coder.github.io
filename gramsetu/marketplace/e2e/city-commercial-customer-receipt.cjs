@@ -146,7 +146,29 @@ try{for(const width of [360,1280]){
  assert.equal(await card.locator('pre').textContent(),original);
  console.log('PASS receipt missing time-zone offset stays hidden and valid retry restores original',width);
  detailVariant='reordered';
- const download=await downloadReceipt(page,card);
+ const save=card.getByRole('button',{name:'पावती डाउनलोड करें (TXT)'});
+ let downloadStarted,releaseDownload;
+ const pendingDownload=new Promise(resolve=>{downloadStarted=resolve;});
+ detailGate={started:downloadStarted,released:new Promise(resolve=>{releaseDownload=resolve;})};
+ const readsBeforeDownload=detailReads;
+ const receiptStatus=page.getByRole('status').filter({hasText:/पावती/});
+ let completedDownload,pendingDownloadMessage;
+ try{
+  await save.press('Enter');
+  await pendingDownload;
+  pendingDownloadMessage=await receiptStatus.textContent();
+  assert.equal(await save.getAttribute('aria-disabled'),'true');
+  assert(await save.evaluate(button=>button===document.activeElement));
+  await save.press('Enter');
+  assert.equal(detailReads,readsBeforeDownload+1);
+  completedDownload=page.waitForEvent('download',{timeout:6000});
+ }finally{releaseDownload();}
+ const downloaded=await completedDownload;
+ assert.equal(pendingDownloadMessage,'डाउनलोड से पहले सर्वर से पावती सत्यापित हो रही है…');
+ const download={name:downloaded.suggestedFilename(),content:await readFile(await downloaded.path(),'utf8')};
+ await page.getByRole('status').filter({hasText:/^मूल भुगतान पावती डाउनलोड हुई।$/}).waitFor();
+ assert.equal(await save.getAttribute('aria-disabled'),null);
+ assert(await save.evaluate(button=>button===document.activeElement));
  const documentNumber=original.split('\n').find(line=>line.startsWith('पावती: ')).slice('पावती: '.length);
  assert.match(documentNumber,/^QA-RECEIPT-/);
  assert.deepEqual(download,{name:documentNumber+'.txt',content:original});
