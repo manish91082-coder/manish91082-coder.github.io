@@ -197,7 +197,7 @@ def exercise_cash_stale_queue(db, *, buyer, other, seller, counter, collector_me
             assert cash_rpc(db,receiver,LIST,("COUNTED",20))["rows"][0]["state"]=="DISCREPANCY_REVIEW"
             assert val("SELECT marketplace.commercial_payment_ready_for_fulfilment(%s)",order) is False
             assert val("SELECT payment_status FROM marketplace.payments WHERE order_id=%s",order)=="PENDING"
-            assert val("SELECT order_status FROM marketplace.orders WHERE id=%s",order)=="SELLER_ACCEPTED"
+            assert val("SELECT order_status FROM marketplace.orders WHERE id=%s",order)=="PAYMENT_PENDING"
             assert val("""SELECT r.released_at IS NULL AND r.consumed_at IS NULL
                 FROM marketplace.city_commercial_checkout_orders o
                 JOIN marketplace.stock_reservations r ON r.id=o.stock_reservation_id
