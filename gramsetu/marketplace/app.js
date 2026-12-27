@@ -1094,7 +1094,7 @@ function init(){
   return d;
  }).catch(err=>{S.catalogueError=err;console.error(err);toast("Catalogue data नहीं खुला। नीचे दिए Retry button से फिर कोशिश करें।");return null}).finally(()=>{
   // These pages can already be in use while catalogue data loads for other routes.
-  const path=route().path;
+  const {path,params}=route();
   // Rich commercial private panels are independent of the discovery data.
   // A late catalogue result must not dispose an in-progress identity-bound form.
   if(richCity&&richCity.handles(path))return;
@@ -1102,11 +1102,19 @@ function init(){
      (path==="/notification-privacy" && root.querySelector("[data-pickup-notice]")) ||
      (path==="/easy" && root.querySelector("[data-easy-mode]")))return;
   const oldMain=root.querySelector("#app-main"),focused=document.activeElement;
+  const catalogueQuerySelector="#search-page-form input[name=q]";
+  const oldQueryField=path==="/search"?root.querySelector(catalogueQuerySelector):null;
+  const catalogueDraft=oldQueryField?.defaultValue===(params.get("q")||"")?oldQueryField.value:null;
   const oldDistrictSearch=path==="/districts"?$("district-search"):null;
   const districtQuery=oldDistrictSearch?.value;
   const restoreMain=Boolean(oldMain&&focused===oldMain);
   const restoreHeading=Boolean(richCity&&oldMain&&focused===oldMain.querySelector("h1"));
   render();
+  const catalogueQuery=catalogueDraft!==null?root.querySelector(catalogueQuerySelector):null;
+  if(catalogueQuery){
+   catalogueQuery.value=catalogueDraft;
+   if(focused===oldQueryField)catalogueQuery.focus({preventScroll:true});
+  }
   const districtSearch=oldDistrictSearch?$("district-search"):null;
   if(districtSearch){
    districtSearch.value=districtQuery;

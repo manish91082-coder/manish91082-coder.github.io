@@ -137,5 +137,33 @@ await page.locator('[data-directory-district="Narsinghpur"]').click();
 await page.getByRole('heading',{name:'नरसिंहपुर · Narsinghpur से जुड़े उत्पाद'}).waitFor();
 assert.equal(await page.locator('.product-card').count(),5);
 
+const loadingSearch=await ctx.newPage();
+loadingSearch.on('pageerror',e=>errors.push(e.message));
+let searchCatalogueRequested,finishSearchCatalogue;
+const searchRequested=new Promise(resolve=>{searchCatalogueRequested=resolve;});
+const searchReleased=new Promise(resolve=>{finishSearchCatalogue=resolve;});
+await loadingSearch.route('**/catalogue-v0.5.json',async request=>{
+ searchCatalogueRequested();
+ await searchReleased;
+ await request.fallback();
+});
+const draftQuery=loadingSearch.locator('#search-page-form [name=q]');
+const typedQuery='एमपी के उत्पाद';
+try{
+ await loadingSearch.goto(base+'#/search',{waitUntil:'domcontentloaded'});
+ await searchRequested;
+ await draftQuery.fill(typedQuery);
+ assert.equal(await loadingSearch.locator('#search-page-form select[name=district] option[value="Alirajpur"]').count(),0);
+}finally{finishSearchCatalogue();}
+await loadingSearch.locator('#search-page-form select[name=district] option[value="Alirajpur"]').waitFor({state:'attached'});
+assert.equal(await draftQuery.inputValue(),typedQuery,'loading catalogue must preserve the unsubmitted product query');
+assert.equal(await draftQuery.evaluate(input=>input===document.activeElement),true);
+assert.equal(new URL(loadingSearch.url()).hash,'#/search');
+await draftQuery.fill('MP–०००१');
+await loadingSearch.locator('#search-page-form button').click();
+await loadingSearch.waitForURL(url=>url.hash.startsWith('#/search?q='));
+await loadingSearch.getByRole('heading',{name:'आपकी खोज के नतीजे'}).waitFor();
+await loadingSearch.getByText(/आपने खोजा: “MP–०००१”/).waitFor();
+assert.deepEqual(await loadingSearch.locator('.product-card').evaluateAll(cards=>cards.map(card=>card.dataset.productId)),['MP-0001']);
 assert.equal(unexpected,0);assert.deepEqual(errors,[]);await ctx.close();console.log('PASS exact rich guest route search/markup isolation/accessibility',width);}
 (async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});try{for(const w of [1440,390])await run(b,w);}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1)});
