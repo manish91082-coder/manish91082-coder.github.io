@@ -473,8 +473,9 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  const paymentStates={PENDING:'पुष्टि बाकी',AUTHORIZED:'अधिकृत, संग्रह बाकी',CAPTURED:'सर्वर ने प्राप्त बताया',PARTIALLY_REFUNDED:'आंशिक धनवापसी सर्वर पर दर्ज',REFUNDED:'धनवापसी सर्वर पर दर्ज',FAILED:'भुगतान विफल',CANCELLED:'भुगतान रद्द',REVIEW:'स्वतंत्र समीक्षा बाकी'};
  const settledPaymentStages={CAPTURED:1,PARTIALLY_REFUNDED:2,REFUNDED:3};
  const exactKeys=(v,keys)=>v&&Object.getPrototypeOf(v)===Object.prototype&&Object.keys(v).sort().join('|')===[...keys].sort().join('|');
- const paymentStatusOK=(v,o)=>exactKeys(v,['orderId','status','amountMinor','currency'])&&v.orderId===o.order_id&&Object.hasOwn(paymentStates,v.status)&&isAmount(v.amountMinor)&&v.amountMinor>=100&&v.amountMinor===o.amount_minor&&v.currency==='INR';
- const paymentPreparedOK=(v,o)=>exactKeys(v,['orderId','checkout'])&&v.orderId===o.order_id&&exactKeys(v.checkout,['keyId','providerOrderId','amountMinor','currency','mode'])&&v.checkout.mode===cfg.mode&&v.checkout.currency==='INR'&&v.checkout.amountMinor===o.amount_minor&&v.checkout.amountMinor>=100&&/^rzp_test_[A-Za-z0-9]{1,100}$/.test(v.checkout.keyId||'')&&/^order_LOCAL[A-Za-z0-9]{1,100}$/.test(v.checkout.providerOrderId||'');
+ const paymentStatusOK=(v,o)=>exactKeys(v,['orderId','status','amountMinor','currency'])&&v.orderId===o.order_id&&typeof v.status==='string'&&Object.hasOwn(paymentStates,v.status)&&isAmount(v.amountMinor)&&v.amountMinor>=100&&v.amountMinor===o.amount_minor&&v.currency==='INR';
+ const paymentPreparedOK=(v,o)=>exactKeys(v,['orderId','checkout'])&&v.orderId===o.order_id&&exactKeys(v.checkout,['keyId','providerOrderId','amountMinor','currency','mode'])&&v.checkout.mode===cfg.mode&&v.checkout.currency==='INR'&&v.checkout.amountMinor===o.amount_minor&&v.checkout.amountMinor>=100&&
+  typeof v.checkout.keyId==='string'&&typeof v.checkout.providerOrderId==='string'&&/^rzp_test_[A-Za-z0-9]{1,100}$/.test(v.checkout.keyId||'')&&/^order_LOCAL[A-Za-z0-9]{1,100}$/.test(v.checkout.providerOrderId||'');
  function mountPayment(card,o,id,slotPaymentAllowed){
   const attempted=paymentAttempts.get(o.order_id);
   const initial=o.order_status==='SELLER_ACCEPTED'&&o.payment_status==='NOT_STARTED'&&!attempted;
@@ -542,7 +543,8 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
     if(!paymentPreparedOK(prepared,o))throw Error('PAYMENT_BINDING_INVALID');
     const result=await cfg.openPaymentCheckout(prepared.checkout);if(!valid(x)||await session(x)!==id||!box.isConnected||offline())return;
     if(result===null){state.textContent='भुगतान विंडो बंद हुई। पहले सर्वर की अलग पुष्टि जाँचें; दोबारा भुगतान न खोलें।';return;}
-    if(!exactKeys(result,['providerPaymentId','providerOrderId','signature'])||!/^pay_[A-Za-z0-9]{1,100}$/.test(result.providerPaymentId||'')||result.providerOrderId!==prepared.checkout.providerOrderId||!sha.test(result.signature||''))throw Error('PAYMENT_CALLBACK_INVALID');
+    if(!exactKeys(result,['providerPaymentId','providerOrderId','signature'])||
+     typeof result.providerPaymentId!=='string'||typeof result.signature!=='string'||!/^pay_[A-Za-z0-9]{1,100}$/.test(result.providerPaymentId||'')||result.providerOrderId!==prepared.checkout.providerOrderId||!sha.test(result.signature||''))throw Error('PAYMENT_CALLBACK_INVALID');
     const v=await cfg.confirmPaymentCheckout({orderId:o.order_id,providerPaymentId:result.providerPaymentId,providerOrderId:result.providerOrderId,signature:result.signature});
     if(!valid(x)||await session(x)!==id||!box.isConnected||offline())return;
     await showVerifiedPayment(v,x);
@@ -778,7 +780,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   content.append(card);
   continue;
  }
- const declined=o.order_status==='SELLER_REJECTED';const declinedUnpaid=declined&&o.payment_status==='NOT_STARTED';const card=node('article',null,{class:'gs-card','data-commercial-order':o.order_id});card.append(node('h3',o.product_name),node('p',`${o.seller_name} · ${o.quantity} पैक · ${declinedUnpaid?'मूल राशि ':''}${money(o.amount_minor)}`),node('p',`${labels[o.order_status]} · ${o.order_number}`),node('p',(declined?'बुकिंग में दर्ज केंद्र: ':'लेने का केंद्र: ')+o.pickup_site_name),node('p','भुगतान: '+({NOT_STARTED:'अभी शुरू नहीं',CREATED:'तैयार',PENDING:'पुष्टि बाकी',AUTHORIZED:'अधिकृत, संग्रह बाकी',CAPTURED:'प्राप्त',FAILED:'विफल',CANCELLED:'रद्द',REFUNDED:'वापस हुआ',PARTIALLY_REFUNDED:'आंशिक वापस'}[o.payment_status]||'जाँच आवश्यक')));
+ const declined=o.order_status==='SELLER_REJECTED';const declinedUnpaid=declined&&o.payment_status==='NOT_STARTED';const card=node('article',null,{class:'gs-card','data-commercial-order':o.order_id});card.append(node('h3',o.product_name),node('p',`${o.seller_name} · ${o.quantity} पैक · ${declinedUnpaid?'मूल राशि ':''}${money(o.amount_minor)}`),node('p',`${labels[o.order_status]} · ${o.order_number}`),node('p',(declined?'बुकिंग में दर्ज केंद्र: ':'लेने का केंद्र: ')+o.pickup_site_name),node('p','भुगतान: '+(typeof o.payment_status==='string'&&{__proto__:null,NOT_STARTED:'अभी शुरू नहीं',CREATED:'तैयार',PENDING:'पुष्टि बाकी',AUTHORIZED:'अधिकृत, संग्रह बाकी',CAPTURED:'प्राप्त',FAILED:'विफल',CANCELLED:'रद्द',REFUNDED:'वापस हुआ',PARTIALLY_REFUNDED:'आंशिक वापस'}[o.payment_status]||'जाँच आवश्यक')));
  if(declinedUnpaid)card.append(node('p','इस ऑर्डर के लिए कोई भुगतान देय नहीं है।'));
  if(cfg.firstReadOnly){content.append(card);continue;}
  if(o.order_status==='PACKED'&&cancelRequests.delete(o.order_id)){
