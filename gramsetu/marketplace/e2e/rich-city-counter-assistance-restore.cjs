@@ -26,6 +26,7 @@ async function run(browser,width){
  let releaseCounterRead;
  const counterReadGate=new Promise(resolve=>{releaseCounterRead=resolve;});
  let counterReadLost=true;
+ let heldBuyerRead,heldBuyerSession;
  const config=()=>{
   const manifest={version:"GS_VILLAGE_CITY_ROUTE_MANIFEST_V8",mode:"test",origin,sourceSha,audience:"full_synthetic",reviewSha256:"b".repeat(64),
    routes:{guest:["list_city_commercial_pickup_offers"],private:regular,operations:admitted?Object.values(ops):[],auth:["session"],
@@ -42,7 +43,13 @@ async function run(browser,width){
    const j=(data,status=200)=>route.fulfill({status,contentType:"application/json",body:JSON.stringify(data)});
    try{
     if(u.pathname.startsWith("/api/")){
-     if(u.pathname==="/api/gramsetu/auth/session")return j({userId:actor,expiresAtMs:Date.now()+60000});
+     if(u.pathname==="/api/gramsetu/auth/session"){
+      if(actor===A&&heldBuyerSession){
+       const gate=heldBuyerSession;heldBuyerSession=null;
+       gate.started();await gate.released;
+      }
+      return j({userId:actor,expiresAtMs:Date.now()+60000});
+     }
      const name=u.pathname.split("/").at(-1),args=request.postDataJSON(),headers=await request.allHeaders();
      if(name==="list_city_commercial_pickup_offers")return j({value:[offer]});
      assert.equal(headers["x-gramsetu-expected-actor"],actor);
@@ -59,6 +66,10 @@ async function run(browser,width){
       if(args.p_role==="BUYER"?actor!==A:actor!==C||staffRevoked)return j({code:"AUTH_REQUIRED"},403);
       if(args.p_role==="COUNTER"&&counterReadLost){
        counterReadLost=false;await counterReadGate;return j({code:"unknown"},503);
+      }
+      if(actor===A&&heldBuyerRead){
+       const gate=heldBuyerRead;heldBuyerRead=null;
+       gate.started();await gate.released;
       }
       assert(started);
       const row={draft_id:D,status:placed?"ORDER_PLACED":reviewed?"COUNTER_REVIEWED":"AWAITING_COUNTER_REVIEW",
@@ -166,12 +177,46 @@ async function run(browser,width){
  assert.equal(await x.getByText(terms,{exact:true}).count(),0);
 
  await open(b,"/workspace/customer/orders");
- await assist.getByLabel("काउंटर मसौदे की पहचान").fill(D);
- await assist.getByRole("button",{name:"काउंटर मसौदा जाँचें"}).click();
+ const buyerDraft=assist.getByLabel("काउंटर मसौदे की पहचान");
+ const buyerRead=assist.getByRole("button",{name:"काउंटर मसौदा जाँचें"});
+ const buyerSend=assist.getByRole("button",{name:"अपने खाते से ऑर्डर भेजें"});
+ const buyerConfirm=assist.getByRole("checkbox");
+ const settled=()=>b.waitForFunction(()=>!Array.from(document.querySelectorAll("button")).find(
+  button=>button.textContent==="स्थिति फिर जाँचें"
+ )?.hasAttribute("aria-disabled"));
+ const gate=()=>{
+  let started,release;
+  const observed=new Promise(resolve=>{started=resolve;});
+  const released=new Promise(resolve=>{release=resolve;});
+  return {started,release,observed,released};
+ };
+ await buyerDraft.fill(D);
+ const delayedDraft=heldBuyerRead=gate();
+ await buyerRead.click();
+ try{
+  await delayedDraft.observed;
+  await buyerDraft.fill(X);
+  await buyerDraft.fill(D);
+ }finally{delayedDraft.release();}
+ await settled();
+ assert.equal(await assist.getByText(terms,{exact:true}).count(),0,'editing and restoring the draft must invalidate the in-flight read');
+ assert.equal(await buyerSend.count(),0);
+ await buyerRead.click();
  await assist.getByText(terms,{exact:true}).waitFor();
- await assist.getByRole("button",{name:"अपने खाते से ऑर्डर भेजें"}).click();
+ await buyerSend.click();
  assert.equal(events.filter(e=>e.name===ops.submit).length,0);
- await assist.getByRole("checkbox").check();
+ await buyerConfirm.check();
+ const delayedSession=heldBuyerSession=gate();
+ await buyerSend.click();
+ try{
+  await delayedSession.observed;
+  await buyerConfirm.uncheck();
+  await buyerConfirm.check();
+ }finally{delayedSession.release();}
+ await settled();
+ assert.equal(events.filter(e=>e.name===ops.submit).length,0,'consent edited during session verification must require a new explicit submit');
+ assert.equal(await buyerConfirm.isChecked(),false);
+ await buyerConfirm.check();
  await assist.getByRole("button",{name:"अपने खाते से ऑर्डर भेजें"}).click();
  await assist.getByText(/ऑर्डर की पुष्टि अभी नहीं मिली/).waitFor();
  await assist.getByRole("button",{name:"काउंटर मसौदा जाँचें"}).click();

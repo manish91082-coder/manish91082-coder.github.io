@@ -375,12 +375,14 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   const label=node('label','काउंटर मसौदे की पहचान'),input=node('input',null,{type:'text',maxlength:'36',autocomplete:'off',spellcheck:'false'});
   input.value=initialRef;label.append(input);
   const details=node('div',null),state=node('p',initialRef?'यह पहचान केवल आवंटित काउंटर के साथ साझा करें।':'',{role:'status'});
+  let draftRevision=0;
   const read=button('काउंटर मसौदा जाँचें',()=>guarded(async e=>{
-   details.replaceChildren();const ref=input.value.trim();
+   details.replaceChildren();const ref=input.value.trim(),revision=draftRevision;
+   const currentDraft=()=>panel.isConnected&&revision===draftRevision&&input.value.trim()===ref;
    if(!uuid.test(ref)){state.textContent='सही मसौदा पहचान भरें।';return;}
-   if(await session(e)!==id||!valid(e)||!panel.isConnected)return;
+   if(await session(e)!==id||!valid(e)||!currentDraft())return;
    const result=await rpc(counterOps.read,{p_draft:ref,p_role:'BUYER'});
-   if(!valid(e)||await session(e)!==id||!panel.isConnected||input.value.trim()!==ref)return;
+   if(!valid(e)||await session(e)!==id||!currentDraft())return;
    const q=result?.reviewed_quote;
    if(result?.draft_id!==ref||!q||q.mode!=='test'||!uuid.test(q.offer_scope_id||'')||!uuid.test(q.pickup_slot_id||'')||
     !Number.isInteger(result.quantity)||result.quantity<1||result.quantity>100||
@@ -396,18 +398,26 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
    if(result.status==='ORDER_PLACED'&&!previous||!['COUNTER_REVIEWED','ORDER_PLACED'].includes(result.status))return;
    if(typeof cfg.loadApprovedOfferTerms!=='function')return;
    const terms=await cfg.loadApprovedOfferTerms({scopeId:q.offer_scope_id,revision:q.revision,sha256:q.terms_sha256});
-   if(!valid(e)||await session(e)!==id||!panel.isConnected||input.value.trim()!==ref)return;
+   if(!valid(e)||await session(e)!==id||!currentDraft())return;
    if(typeof terms!=='string'||!terms.trim()||terms.length>256000||await sha256Text(terms)!==q.terms_sha256)throw Error('COUNTER_TERMS_INVALID');
-   if(!valid(e)||!panel.isConnected||input.value.trim()!==ref)return;
+   if(!valid(e)||!currentDraft())return;
    const food=hasQuoteFoodLabel(q)?reviewedFoodLabelFromQuote(q):null;
    if(hasQuoteFoodLabel(q)&&!food)throw Error('COUNTER_LABEL_INVALID');
    details.append(node('h4','खरीद और वापसी की मंज़ूर शर्तें'),node('p',terms));
    if(food)appendCityFoodLabelNotice(details,'VILLAGE_FOOD',food);
    const consent=node('label',food?'मैंने एलर्जी चेतावनी, दाम, केंद्र, समय और शर्तें देखकर पुष्टि की।':'मैंने दाम, केंद्र, समय और शर्तें देखकर पुष्टि की।');
    const checked=node('input',null,{type:'checkbox'});consent.prepend(checked);
+   let consentRevision=0;
+   checked.addEventListener('change',()=>{consentRevision++;});
    const send=button(previous?'उसी ऑर्डर की पुष्टि फिर जाँचें':'अपने खाते से ऑर्डर भेजें',()=>guarded(async x=>{
-    if(!checked.checked||input.value.trim()!==ref||await session(x)!==id||!valid(x)||!details.contains(checked))return;
-    checked.checked=false;send.disabled=true;input.disabled=true;read.disabled=true;
+    const confirmedRevision=consentRevision;
+    if(!checked.checked||!currentDraft()||await session(x)!==id||!valid(x)||!currentDraft()||!details.contains(checked))return;
+    if(!checked.checked||consentRevision!==confirmedRevision){
+     checked.checked=false;
+     state.textContent='ऑर्डर की पुष्टि बदल गई है। शर्तें देखकर फिर पुष्टि करें।';
+     return;
+    }
+    checked.checked=false;checked.disabled=true;send.disabled=true;input.disabled=true;read.disabled=true;
     try{
      let proof=counterProofs.get(ref);
      if(!proof){proof=await makeProof();if(!valid(x))return;counterProofs.set(ref,proof);}
@@ -420,11 +430,11 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
      await renderOrders(x);
      if(valid(x))notice('ऑर्डर सर्वर पर दर्ज है। विक्रेता की मंज़ूरी बाकी है।');
     }catch{if(valid(x))state.textContent='ऑर्डर की पुष्टि अभी नहीं मिली। यही मसौदा और पुष्टि फिर जाँचें। नया ऑर्डर न बनाएँ।';}
-    finally{if(valid(x)){input.disabled=false;read.disabled=false;send.disabled=false;}}
+    finally{if(valid(x)){checked.disabled=false;input.disabled=false;read.disabled=false;send.disabled=false;}}
    }));
    details.append(consent,send);
   }));
-  input.addEventListener('input',()=>{details.replaceChildren();state.textContent='';});
+  input.addEventListener('input',()=>{draftRevision++;details.replaceChildren();state.textContent='';});
   panel.append(node('h3','काउंटर की मदद से ऑर्डर'),node('p','मसौदे की पहचान के लिए निजी मोबाइल नंबर की ज़रूरत नहीं है। अंतिम ऑर्डर अपने खाते से भेजें।'),label,read,state,details);target.replaceChildren(panel);
  }
  async function renderPickupRecovery(e,id){
