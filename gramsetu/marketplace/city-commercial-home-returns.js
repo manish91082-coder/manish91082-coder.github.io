@@ -63,13 +63,14 @@ export function mountCityCommercialHomeReturns(panel,role,tab,config){
  detail(card,[['ऑर्डर',row.orderId],['मूल पैक',row.orderQuantity],['डिलीवरी',date(row.deliveredAt)],['वापसी',RETURN[row.returnStatus]],['रिफंड',REFUND[row.refundStatus]],...(row.returnId?[['वापसी मात्रा',row.returnQuantity],['कारण',REASONS[row.returnReason]]]:[]),...(row.refundAmountMinor===null?[]:[['टेस्ट रिफंड राशि',rupee(row.refundAmountMinor)]])]);
  if(row.action==='REQUEST_RETURN'){
   const form=N('form'),reason=N('select',null,{required:''}),reasonLabel=N('label','वापसी का कारण'),qty=N('input',null,{type:'number',min:'1',max:String(row.orderQuantity),value:'1',required:'',step:'1'}),qtyLabel=N('label','कितने पैक लौटाने हैं');
+  reason.append(N('option','वापसी का कारण चुनें',{value:'',disabled:'',selected:''}));
   for(const [k,v] of Object.entries(REASONS))if(k!=='CHANGE_OF_MIND'||Date.parse(row.changeMindDeadline)>=Date.now())reason.append(N('option',v,{value:k}));
   reasonLabel.append(reason);qtyLabel.append(qty);form.append(qtyLabel,reasonLabel,N('p','फिलहाल एक मंज़ूर केंद्र पर वापसी का रास्ता। अन्य मामलों के लिए मदद केंद्र से संपर्क करें।'));const c=consent(form,'मैं सही मात्रा और कारण के साथ वापसी अनुरोध दर्ज करना चाहता/चाहती हूँ।');
   if(typeof config.readHomeReturnOptions==='function')mountOptions(form,row,actor,g,reason,qty);
   const button=N('button','वापसी अनुरोध भेजें',{type:'submit',class:'gs-action'});
   const feedback=N('p','',{role:'status','aria-live':'polite'});
   form.append(button,feedback);card.append(form);
-  form.oninput=()=>{if(document.activeElement!==c){c.checked=false;feedback.textContent='';}};
+  form.oninput=event=>{if(event.target!==c){c.checked=false;feedback.textContent='';}};
   form.onsubmit=async e=>{
    e.preventDefault();
    if(busy||!active(g)||!c.checked)return;
@@ -83,7 +84,7 @@ export function mountCityCommercialHomeReturns(panel,role,tab,config){
    if(why==='CHANGE_OF_MIND'&&Date.parse(row.changeMindDeadline)<Date.now()){
     c.checked=false;
     reason.querySelector('[value="CHANGE_OF_MIND"]').remove();
-    reason.selectedIndex=-1;
+    reason.value='';
     feedback.textContent='मन बदलने पर वापसी का समय समाप्त हो गया है। अनुरोध नहीं भेजा गया। अगर कोई दूसरा कारण लागू है, उसे चुनकर फिर पुष्टि करें।';
     return;
    }
