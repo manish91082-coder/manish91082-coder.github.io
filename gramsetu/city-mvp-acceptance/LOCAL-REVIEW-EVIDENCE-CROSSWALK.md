@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 5b6f6bfb
+## City local evidence through 90c4287a
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -157,6 +157,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E11/E13 | Canonical UTC on original Ops work queues | `b988d40effdab95a55982303de16334ed677101f` | Chromium rejects an impossible calendar timestamp, retains scoped denial and restores the row after a canonical current response. Exact 340-member private structural review refreshed. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113672354) |
 | E01/E05/E06/E13 | First pickup PIN and bag selection | `58873d3934d56efad1695f2acb74de86584467e9` | Synthetic Chromium prevents stale offers from opening pickup or adding to the bag after a PIN change during account verification. Guest and signed-in route gates, cart and receipt tests remain separate from hosted acceptance. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113775973) |
 | E06/E09/E13 | Consistent verified payment readback | `5b6f6bfb22a5d44dee185d5da561e0bb9b0f3538` | Ten synthetic Chromium checks at desktop and mobile widths cover a stale pending response after a verified capture, valid partial refund progression and stale capture after partial refund. The regression records a single checkout with no replay. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113848973) |
+| E07 | Uncertain handover and changed work details | `90c4287ae6bd5b2b74eb73ea6e15d5322c44cf14` | Synthetic Rich City Chromium at 320, 390 and 1440 verifies that changed quantity after a lost response blocks the retry form and proof solicitation. A missing work row does not prove release, and a matching eligible row permits only explicit retry with the original request ID. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113916091) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
