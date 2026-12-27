@@ -86,8 +86,10 @@ export function createDashboardSummary({rpc,getCurrent,enabledRoute}={}){
     panels.supply=await scoped(async()=>{
      const work=arr(await call('list_my_city_commercial_catalogue_work',{p_limit:30}),30),out=[];
      for(const row of work){if(!id(row?.draft_id))throw Error('SHAPE');
-      const p=await scoped(async()=>await call('read_my_city_commercial_catalogue_permissions',{p_draft:row.draft_id}));
-      if(p?.draft_id!==row.draft_id||p.can_producer_confirm!==true)continue;
+      const permission=await call('read_my_city_commercial_catalogue_permissions',{p_draft:row.draft_id});
+      if(permission===null)continue;
+      if(permission?.draft_id!==row.draft_id||typeof permission.can_producer_confirm!=='boolean')throw Error('PERMISSION_SHAPE');
+      if(!permission.can_producer_confirm)continue;
       out.push({productName:display(row.product_name),variant:display(row.variant_name),supplyConsent:row.producer_confirmed===true?'CONFIRMED':'AWAITING_PRODUCER',published:id(row.sku_id)&&id(row.listing_id),saleReady:false});}
      return {...status(out,30),bounded:work.length===30};
     });

@@ -435,7 +435,7 @@
     },
     "gramsetu/marketplace/dashboard-readonly-summary.mjs": {
       "mode": "100644",
-      "sha256": "70d23552552beef4be4b811edd55bb3846f1f1f0d7cb5b66199ce8ab278159d0"
+      "sha256": "06144cb02ccd56ca0a25f9da660cc1b261a3b7beb3d6dcaa931ce0ea97462a26"
     },
     "gramsetu/marketplace/db/checks/0144_commercial_payment_bridge_contract.sql": {
       "mode": "100644",
@@ -1927,7 +1927,7 @@
     },
     "gramsetu/marketplace/e2e/rich-city-producer-next-work-restore.cjs": {
       "mode": "100644",
-      "sha256": "e358f0a315119cdab736a4deb90db89c54babce4bcd1a8f5c0ffbca9ce048264"
+      "sha256": "75d8f27ff8921a7c52dbb7f7006b6879531daf2117e8d4703128f38099386421"
     },
     "gramsetu/marketplace/e2e/rich-city-refund-v7-restore.cjs": {
       "mode": "100644",
