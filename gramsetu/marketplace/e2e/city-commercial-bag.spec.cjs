@@ -38,7 +38,12 @@ async function boot(page,options={}){
      state.receipt=state.options.badReceipt?{...result,total_minor:1}:result;return state.receipt;
     }
     if(name==="read_my_city_commercial_pickup_batch")return state.receipt;
-    if(name==="list_my_city_commercial_orders")return state.user===U&&state.options.packed&&state.receipt?state.receipt.orders.map(x=>({order_id:x.order_id,mode:"test",order_status:"PACKED",payment_status:"CAPTURED"})):[];
+    if(name==="list_my_city_commercial_orders"){
+     if(state.user!==U||!state.options.packed||!state.receipt)return [];
+     const rows=state.receipt.orders.map(x=>({order_id:x.order_id,mode:"test",order_status:"PACKED",payment_status:"CAPTURED",pickup_site_active:!state.closedPickup}));
+     if(state.duplicatePickup)rows.push({...rows[0],order_status:"CANCELLED"});
+     return rows;
+    }
     throw Error("unexpected RPC");
    }};
   if(options.reviewedFood){
@@ -82,6 +87,14 @@ test("separate exact quote/terms, explicit confirmation, no charge, receipt and 
  expect(payload.p_entries.every(x=>/^[a-f0-9]{64}$/.test(x.proof_sha256)&&!("raw" in x))).toBe(true);
  expect(await page.evaluate(()=>qa.calls.every(x=>!x.name.includes("payment")))).toBe(true);
  const denied=await page.evaluate(()=>qa.mod.readCityCommercialBagPickupProof(qa.receipt.orders[0].order_id));expect(denied).toBeNull();
+ for(const state of ["duplicatePickup","closedPickup"]){
+  const withheld=await page.evaluate(async state=>{
+   qa.options.packed=true;qa[state]=true;
+   try{return (await qa.mod.readCityCommercialBagPickupProof(qa.receipt.orders[0].order_id))===null;}
+   finally{qa[state]=false;}
+  },state);
+  expect(withheld,state).toBe(true);
+ }
  const verified=await page.evaluate(async()=>{qa.options.packed=true;const raw=await qa.mod.readCityCommercialBagPickupProof(qa.receipt.orders[0].order_id);return raw?Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw))),x=>x.toString(16).padStart(2,"0")).join(""):null;});
  expect(payload.p_entries.some(x=>x.proof_sha256===verified)).toBe(true);
 });

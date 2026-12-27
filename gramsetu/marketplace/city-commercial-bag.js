@@ -77,12 +77,16 @@ function receiptValid(r,d){
  if(new Set(r.orders.map(x=>x?.order_id)).size!==d.items.length)return false;
  return d.items.every(i=>{const x=r.orders.find(x=>x?.entry_request_id===i.request);return x&&ID.test(x.order_id||"")&&x.offer_scope_id===i.quote.offer_scope_id&&x.seller_id===i.quote.seller_id&&x.pickup_slot_id===i.quote.pickup_slot_id&&x.total_minor===i.quote.total_minor&&x.pickup_fee_minor===i.quote.pickup_fee_minor&&x.separate_payment_obligation===true;});
 }
+function indexUniqueBuyerOrders(rows){
+ if(!Array.isArray(rows)||rows.length>50||rows.some(row=>!ID.test(row?.order_id||"")))return null;
+ const byOrder=new Map(rows.map(row=>[row.order_id,row]));
+ return byOrder.size===rows.length?byOrder:null;
+}
 // Informational TEST totals only, drawn from the same immutable receipt and
 // the buyer's current canonical order list. Keep paid fulfilment out of unpaid totals.
 function currentBatchAmounts(receipt,rows){
- if(!Array.isArray(rows)||rows.length>50||rows.some(row=>!ID.test(row?.order_id||"")))return null;
- const byOrder=new Map(rows.map(row=>[row.order_id,row]));
- if(byOrder.size!==rows.length)return null;
+ const byOrder=indexUniqueBuyerOrders(rows);
+ if(!byOrder)return null;
  const totals={ORDER_CREATED:0,SELLER_ACCEPTED:0,SELLER_REJECTED:0};
  let paidFulfilment=0;
  for(const order of receipt.orders){
@@ -107,8 +111,10 @@ export async function readCityCommercialBagPickupProof(orderId){
  if(offline())return null;const c=config,id=await account(),generation=epoch;if(!id||!ID.test(orderId||"")||!proofs.has(orderId))return null;
  try{
   const rows=await rpc("list_my_city_commercial_orders",{p_limit:50});
-  if(await account()!==id||config!==c||epoch!==generation||!Array.isArray(rows))return null;
-  return rows.some(r=>r.order_id===orderId&&r.mode===c.mode&&r.order_status==="PACKED"&&r.payment_status==="CAPTURED")?proofs.get(orderId)||null:null;
+  if(await account()!==id||config!==c||epoch!==generation)return null;
+  const order=indexUniqueBuyerOrders(rows)?.get(orderId);
+  return order?.mode===c.mode&&order.order_status==="PACKED"&&order.payment_status==="CAPTURED"&&order.pickup_site_active!==false
+   ?proofs.get(orderId)||null:null;
  }catch{return null;}
 }
 function el(tag,text,attrs={}){const n=document.createElement(tag);if(text!==null)n.textContent=String(text);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;}
