@@ -1835,7 +1835,7 @@
     },
     "gramsetu/marketplace/e2e/rich-city-delivery-0227-restore.cjs": {
       "mode": "100644",
-      "sha256": "57c01efd1b54d143ddcd3c911886e31765afa3158cdb50a0035b78690f4d6126"
+      "sha256": "aafd63d2bff080a71eebc4f871e4696538f658f61e6303cd258607f9818b0ce2"
     },
     "gramsetu/marketplace/e2e/rich-city-delivery-coverage-v12-restore.cjs": {
       "mode": "100644",
@@ -4519,7 +4519,7 @@
     },
     "gramsetu/marketplace/rich-city-shell.js": {
       "mode": "100644",
-      "sha256": "88872e2615d622389eedb60a760554ec75fbb62e0b39ae7817e492fda6dacd9a"
+      "sha256": "3066c1fb55e9c53b01da6a6f5be17f0d9c17198657c1023dcabf40e94fa309c4"
     },
     "gramsetu/marketplace/rich-e08-cash-client.mjs": {
       "mode": "100644",

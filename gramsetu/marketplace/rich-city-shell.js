@@ -365,17 +365,24 @@ export async function createRichCityShell(){
    configureCityCommercialEnrollment({...cfg,...artifactLoaders,enabled:true,mode:'test',deliveryDedicated:true});panelMount={dispose(){configureCityCommercialEnrollment({enabled:false});target.replaceChildren();}};await renderCityCommercialEnrollment('/apply/delivery',target);return;
   }
   if(deliveryAllowed(p)){
-   heading(host,'डिलीवरी पार्टनर · आवेदन की स्थिति','केवल अपने खाते के जाँचे आवेदन और स्वतंत्र भूमिका स्थिति। नया आवेदन, काम का आवंटन, नकद, वास्तविक डिलीवरी और वापसी कार्रवाई अभी सक्रिय नहीं।');
+   const canApply=deliveryDedicated();
+   heading(host,'डिलीवरी पार्टनर · आवेदन की स्थिति',canApply?
+    'केवल अपने खाते के जाँचे आवेदन और स्वतंत्र भूमिका स्थिति। नया आवेदन केवल परीक्षण के लिए है। वास्तविक डिलीवरी और भुगतान बंद हैं।':
+    'केवल अपने खाते के जाँचे आवेदन और स्वतंत्र भूमिका स्थिति। नया आवेदन, काम का आवंटन, नकद, वास्तविक डिलीवरी और वापसी कार्रवाई अभी सक्रिय नहीं।');
    const state=node('p','अपना रिकॉर्ड जाँचा जा रहा है।',{role:'status','aria-live':'polite'}),rows=node('section'),refreshButton=node('button','स्थिति फिर जाँचें',{class:'gs-action',type:'button'});host.append(state,rows,refreshButton,link('/workspace/delivery/documents','निजी दस्तावेज़'+(membershipAllowed('/workspace/delivery/documents')?' · नियंत्रित पढ़ना':' · अभी बंद')),link('/workspace/delivery/deliveries','आवंटित डिलीवरी · अभी बंद'),link('/workspaces','सभी कार्य क्षेत्र'));
    const view=cfg,actor=current.actor;let version=0;
    const load=async()=>{const v=++version;rows.replaceChildren();state.textContent='अपना रिकॉर्ड जाँचा जा रहा है।';refreshButton.disabled=true;const same=async()=>active()&&v===version&&(await view.getSession())?.user?.id===actor&&active()&&v===version;
-    try{if(!await same())return;const [applications,documents,dedicated]=await Promise.all([...deliveryRPC.map(n=>view.callRpc(n,{})),deliveryDedicated()?view.callRpc('read_my_city_commercial_delivery_status',{}):Promise.resolve(null)]);if(!await same())return;
+    try{if(!await same())return;const [applications,documents,dedicated]=await Promise.all([...deliveryRPC.map(n=>view.callRpc(n,{})),canApply?view.callRpc('read_my_city_commercial_delivery_status',{}):Promise.resolve(null)]);if(!await same())return;
      if(dedicated!==null&&(!Array.isArray(dedicated)||dedicated.some(x=>!actorValid(x?.enrollment_id)||typeof x.admission_current!=='boolean'||x.home_delivery_active!==false||!Array.isArray(x.coverage)||x.coverage.some(c=>!c||typeof c.district!=='string'||!(/^[1-9][0-9]{5}$/.test(c.pincode))||!['REVIEWED_PENDING_ROUTE','REVIEW_REQUIRED'].includes(c.status)))))throw Error('DELIVERY_STATUS_INVALID');
      if(!Array.isArray(applications)||!Array.isArray(documents))throw Error('DELIVERY_RECORD_UNAVAILABLE');
      const relevant=applications.filter(x=>x?.role==='DELIVERY'),docs=documents.filter(x=>x?.role==='DELIVERY');
      if(relevant.some(x=>!actorValid(x.enrollment_id)||!actorValid(x.policy_id)||typeof x.policy_current!=='boolean'||(x.intake_status!==null&&typeof x.intake_status!=='string'))||docs.some(x=>!actorValid(x.enrollment_id)||!actorValid(x.policy_id)||typeof x.role_current!=='boolean'||!relevant.some(y=>x.enrollment_id===y.enrollment_id&&x.policy_id===y.policy_id))||new Set(relevant.map(x=>x.enrollment_id)).size!==relevant.length||new Set(docs.map(x=>x.enrollment_id)).size!==docs.length)throw Error('DELIVERY_RECORD_INVALID');
      relevant.forEach(x=>{const doc=docs.find(y=>y.enrollment_id===x.enrollment_id),card=node('article',null,{class:'gs-card'});card.append(node('h2','मेरा डिलीवरी आवेदन'),node('p',['REJECTED','WITHDRAWN'].includes(x.intake_status)?'आवेदन वापस / अस्वीकृत।':x.policy_current!==true?'शर्तों की नई जाँच जरूरी।':'आवेदन का रिकॉर्ड मिला।'),node('p',(dedicated===null?doc?.role_current===true:dedicated.some(y=>y.enrollment_id===x.enrollment_id&&y.admission_current)&&doc?.role_current===true)&&x.policy_current===true?'स्वतंत्र भूमिका की वर्तमान जाँच सर्वर पर दर्ज है। काम या भुगतान की मंज़ूरी नहीं।':'भूमिका की स्वतंत्र मंज़ूरी अभी प्रमाणित नहीं।'));rows.append(card);});
-     state.textContent=relevant.length?'अपने खाते की आवेदन स्थिति जाँची गई।':'अपने खाते में डिलीवरी आवेदन का रिकॉर्ड नहीं मिला। नया पंजीकरण अभी बंद है।';
+     if(relevant.length)state.textContent='अपने खाते की आवेदन स्थिति जाँची गई।';
+     else if(canApply){
+      state.textContent='अपने खाते में डिलीवरी आवेदन का रिकॉर्ड नहीं मिला।';
+      rows.append(link('/apply/delivery','नया परीक्षण डिलीवरी आवेदन खोलें'));
+     }else state.textContent='अपने खाते में डिलीवरी आवेदन का रिकॉर्ड नहीं मिला। नया पंजीकरण अभी बंद है।';
     }catch{if(active()&&v===version){rows.replaceChildren();state.textContent='आवेदन की वर्तमान स्थिति सत्यापित नहीं हुई।';}}
     finally{if(active()&&v===version)refreshButton.disabled=false;}};
    refreshButton.onclick=()=>void load();panelMount={dispose(){version++;rows.replaceChildren();}};await load();return;
