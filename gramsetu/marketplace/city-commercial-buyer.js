@@ -143,7 +143,22 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  // active guarded operation. A visible enabled button otherwise drops clicks
  // while the bag's asynchronous slot load is still in flight.
  const dropQuoteAction=()=>{if(quoteAction){quoteAction.action.disabled=true;quoteAction.retry.disabled=true;quoteAction=null;}};
- const syncQuoteAction=()=>{const q=quoteAction;if(!q)return;if(!q.action.isConnected){quoteAction=null;return;}const blocked=busy||disposed||networkLocked||offline()||q.actor!==user||q.item!==bag||cfg!==configuration||pending?.submitted===true;const available=q.ready();const ready=available&&uuid.test(q.slot.value);q.action.disabled=blocked||!ready;q.action.setAttribute('aria-busy',busy?'true':'false');q.retry.disabled=blocked;q.retry.hidden=pending?.submitted===true;q.wait.hidden=!busy&&ready;q.wait.textContent=busy?'केंद्र का समय या दाम जाँच रहे हैं। पूरी जाँच के बाद ही आगे बढ़ें।':ready?'':available?'पहले उपलब्ध केंद्र का समय चुनें।':'पहले केंद्र के उपलब्ध समय की नई जाँच करें।';};
+ const syncQuoteAction=()=>{
+  const q=quoteAction;
+  if(!q)return;
+  if(!q.action.isConnected){quoteAction=null;return;}
+  const unavailable=disposed||networkLocked||offline()||q.actor!==user||q.item!==bag||cfg!==configuration||pending?.submitted===true;
+  const blocked=busy||unavailable;
+  const available=q.ready(),ready=available&&uuid.test(q.slot.value);
+  q.action.disabled=blocked||!ready;
+  q.action.setAttribute('aria-busy',String(busy));
+  // guarded already rejects a repeated activation while the same read is pending.
+  q.retry.disabled=unavailable;
+  q.retry.setAttribute('aria-disabled',String(blocked));
+  q.retry.hidden=pending?.submitted===true;
+  q.wait.hidden=!busy&&ready;
+  q.wait.textContent=busy?'केंद्र का समय या दाम जाँच रहे हैं। पूरी जाँच के बाद ही आगे बढ़ें।':ready?'':available?'पहले उपलब्ध केंद्र का समय चुनें।':'पहले केंद्र के उपलब्ध समय की नई जाँच करें।';
+ };
  const discardUnsubmitted=()=>{if(pending&&pending.submitted!==true)pending=null;};
  const clearTransferredPin=()=>{if(!transferredPin)return;transferredPin=false;lastPin='';const input=section.querySelector('input[name=pin]');if(input)input.value='';};
  let ratingsMount=null,ratingsGeneration=0;
