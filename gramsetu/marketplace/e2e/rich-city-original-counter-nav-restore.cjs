@@ -79,7 +79,19 @@ async function run(browser,width,commitOnLost){
 
  actor=B;await p.evaluate(()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed')));
  await go('/workspace/customer/receipts');
- await panel.getByRole('button',{name:'पावती खोलें'}).click();
+ const openReceipt=panel.getByRole('button',{name:'पावती खोलें'});
+ const refreshReceipt=panel.getByRole('button',{name:'पावती सूची फिर देखें'});
+ // The order and payment share a millisecond. Issuance precedes capture by 1 µs.
+ receipt.capturedAt=time.replace('Z','002Z');
+ receipt.issuedAt=time.replace('Z','001Z');
+ await openReceipt.press('Enter');
+ await panel.getByText('पावती सत्यापित नहीं हुई।',{exact:false}).waitFor();
+ assert.equal(await panel.locator('pre').count(),0);
+ assert.equal(await panel.getByRole('button',{name:'पावती डाउनलोड करें (TXT)'}).count(),0);
+ assert(await refreshReceipt.evaluate(button=>button===document.activeElement));
+ receipt.issuedAt=time.replace('Z','003Z');
+ await refreshReceipt.press('Enter');
+ await openReceipt.press('Enter');
  await panel.locator('pre').getByText(/QA-RECEIPT-/).waitFor();
  actor=X;await p.evaluate(()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed')));
  await go('/workspace/customer/receipts');

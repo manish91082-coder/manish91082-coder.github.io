@@ -24,3 +24,22 @@ test('receipt list rejects conflicting rows for the same UUID in different case'
  assert.equal(validReceiptRows([row,duplicate],'test'),false);
  assert(validReceiptRows([row,{...duplicate,orderId:id}],'test'));
 });
+
+test('E07 binds order creation, capture and receipt issuance at PostgreSQL precision',()=>{
+ const orderTime='2026-12-23T05:30:00.123455+05:30';
+ const paid='2026-12-23T00:00:00.123456Z';
+ const before='2026-12-23T00:00:00.123454Z';
+ const after='2026-12-22T19:00:00.123457-05:00';
+ for(const method of ['ONLINE','TEST_CENTER_CASH']){
+  const receipt={...r,journey:'PICKUP',method,capturedAt:paid,issuedAt:after};
+  const listed={...row,createdAt:orderTime};
+  assert(validCustomerReceipt(receipt,listed,'test'));
+  assert(!validCustomerReceipt({...receipt,issuedAt:orderTime},listed,'test'),'issuance precedes capture');
+  assert(!validCustomerReceipt({...receipt,capturedAt:before},listed,'test'),'capture precedes order');
+  assert(!validCustomerReceipt(receipt,{...listed,createdAt:after},'test'));
+  assert(!validCustomerReceipt(receipt,{...listed,mode:'live'},'test'));
+  assert(!validCustomerReceipt(receipt,{...listed,createdAt:'invalid'},'test'));
+  assert(validCustomerReceipt({...receipt,capturedAt:orderTime,issuedAt:orderTime},listed,'test'));
+  assert(validCustomerReceipt({...receipt,capturedAt:'2026-12-23T00:00:00.1Z',issuedAt:'2026-12-23T00:00:00.100000Z'},row,'test'));
+ }
+});

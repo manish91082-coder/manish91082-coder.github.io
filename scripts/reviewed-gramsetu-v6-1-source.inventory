@@ -247,11 +247,11 @@
     },
     "gramsetu/marketplace/city-commercial-customer-receipts.js": {
       "mode": "100644",
-      "sha256": "b49ff3cb9d2f816495f894730ebcd3cc93a8c60e897ca0df68aff27c44b28ff1"
+      "sha256": "d7b048aaa01d84e1123883142a07ccdcd5e2dad025bb5eb4053aef9a43bb1873"
     },
     "gramsetu/marketplace/city-commercial-customer-receipts.test.mjs": {
       "mode": "100644",
-      "sha256": "42218ea2ce0a12c3d5697af7333a154669287744daa0ecef5d746a1df2b38839"
+      "sha256": "b49c1d5bcaa390b95466ed25a2cc20710fd464a65060b8f1565144b78ea4725e"
     },
     "gramsetu/marketplace/city-commercial-delivery.js": {
       "mode": "100644",
@@ -1915,7 +1915,7 @@
     },
     "gramsetu/marketplace/e2e/rich-city-original-counter-nav-restore.cjs": {
       "mode": "100644",
-      "sha256": "6d7aaaed0ddbfd4658fa3451a445e56edc15ff3430b64b739a83f8544193fb9f"
+      "sha256": "0924b76c98239e9702992d88e09a97b4039c08df52deaf7bd7bb5cb1e299adc4"
     },
     "gramsetu/marketplace/e2e/rich-city-original-finance-refund-nav-restore.cjs": {
       "mode": "100644",
