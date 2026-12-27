@@ -51,10 +51,10 @@
     "hindi_product_names": 1196,
     "hindi_product_descriptions": 1196,
     "products_with_clean_image_candidates": 1196,
-    "source_backed_description_count": 886,
-    "description_research_pending_count": 308,
+    "source_backed_description_count": 887,
+    "description_research_pending_count": 307,
     "description_needs_review_count": 2,
-    "description_evidence_url_count": 336,
+    "description_evidence_url_count": 337,
     "description_joined_from_neon_queue": 1196
   },
   "categories": [
@@ -17002,8 +17002,17 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "अगरबत्ती बेस पाउडर",
-      "description_hi": "“अगरबत्ती बेस पाउडर” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING"
+      "description_hi": "यह अगरबत्ती बनाने में इस्तेमाल होने वाले पाउडर मिश्रण का कैटलॉग संदर्भ है। प्रकाशित समीक्षा में तैयार अगरबत्ती के पाउडर वाले घटकों और सुगंध सामग्री का अलग उल्लेख है। इस पैक में गोबर या दूसरी सामग्री, सुगंध, वज़न और विक्रेता की पुष्टि अभी बाकी है।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published review describes powder ingredients and fragrance as separate components of stick incense. It supports the powder-input distinction only, without validating dung content, an exact base blend, a sale pack, seller, safety or availability.",
+          "source_url": "https://doi.org/10.1186/1476-7961-6-3",
+          "source_title": "अगरबत्ती के घटकों पर प्रकाशित समीक्षा",
+          "evidence_type": "PUBLISHED_RESEARCH_PRODUCT_FORM_REFERENCE",
+          "checked_on": "2026-12-27"
+        }
+      ]
     },
     {
       "id": "KBR-02-023",
@@ -20213,7 +20222,7 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "गोबर निर्यात ग्रेड अगरबत्ती बेस",
-      "description_hi": "“गोबर निर्यात ग्रेड अगरबत्ती बेस” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
+      "description_hi": "यह अगरबत्ती बनाने के लिए बेस मिश्रण की कैटलॉग प्रविष्टि है। “निर्यात ग्रेड” नाम में दर्ज दावा है। किसी निर्यात मानक, प्रमाणपत्र, गोबर की मात्रा या असली पैक की पुष्टि अभी उपलब्ध नहीं है।",
       "description_status": "RESEARCH_PENDING"
     },
     {

@@ -13241,9 +13241,17 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“अगरबत्ती बेस पाउडर” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "यह अगरबत्ती बनाने में इस्तेमाल होने वाले पाउडर मिश्रण का कैटलॉग संदर्भ है। प्रकाशित समीक्षा में तैयार अगरबत्ती के पाउडर वाले घटकों और सुगंध सामग्री का अलग उल्लेख है। इस पैक में गोबर या दूसरी सामग्री, सुगंध, वज़न और विक्रेता की पुष्टि अभी बाकी है।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The published review describes powder ingredients and fragrance as separate components of stick incense. It supports the powder-input distinction only, without validating dung content, an exact base blend, a sale pack, seller, safety or availability.",
+          "source_url": "https://doi.org/10.1186/1476-7961-6-3",
+          "source_title": "अगरबत्ती के घटकों पर प्रकाशित समीक्षा",
+          "evidence_type": "PUBLISHED_RESEARCH_PRODUCT_FORM_REFERENCE",
+          "checked_on": "2026-12-27"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
@@ -16691,7 +16699,7 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": null,
-      "description_hi": "“गोबर निर्यात ग्रेड अगरबत्ती बेस” यह गोबर या गोमय-आधारित उत्पाद है। सामग्री, निर्माण-विधि, आकार/वजन, नमी, उपयोग, पैक और देखभाल संबंधी विवरण उत्पाद के वास्तविक स्वरूप के अनुसार दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
+      "description_hi": "यह अगरबत्ती बनाने के लिए बेस मिश्रण की कैटलॉग प्रविष्टि है। “निर्यात ग्रेड” नाम में दर्ज दावा है। किसी निर्यात मानक, प्रमाणपत्र, गोबर की मात्रा या असली पैक की पुष्टि अभी उपलब्ध नहीं है।",
       "description_status": "RESEARCH_PENDING",
       "description_evidence": [],
       "image_status": "IMAGE_PENDING",
@@ -48449,23 +48457,23 @@
   "description_evidence_refresh": {
     "kind": "EXACT_CATALOGUE_METADATA_ONLY",
     "checked_on": "2026-12-27",
-    "base_manifest_git_blob": "bada234b8e450340f8573d27278fea0409270c8e",
-    "source_catalogue_git_blob": "ec65a8b8849e53614bebf2fcde3fe629c623c688",
+    "base_manifest_git_blob": "1c9fe1410dcdcd12f8dc4bd45c31bd736c29c49c",
+    "source_catalogue_git_blob": "4ca77af4a7c5ec3e23f1ab575711d576e3fbbd0c",
     "scope": [
       {
-        "product_id": "KBR-02-037",
+        "product_id": "KBR-02-022",
         "field": "description_hi"
       },
       {
-        "product_id": "KBR-02-037",
+        "product_id": "KBR-02-022",
         "field": "description_status"
       },
       {
-        "product_id": "KBR-02-037",
+        "product_id": "KBR-02-022",
         "field": "description_evidence"
       },
       {
-        "product_id": "KBR-02-038",
+        "product_id": "KBR-02-111",
         "field": "description_hi"
       }
     ],
