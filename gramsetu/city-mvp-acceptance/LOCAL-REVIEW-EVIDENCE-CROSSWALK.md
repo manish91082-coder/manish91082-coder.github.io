@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 11ff818c
+## City local evidence through 9d31c6bb
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -140,6 +140,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E05/E07/E13 | Two-seller receipt after one paid order progresses | `ad0b83b2f940ec0641a26d5dbc03e6f77827fcc5` | Synthetic Chromium keeps the original receipt and the declined sibling amounts through matching paid packing and delivery. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8112689689) |
 | E07/E09/E13 | Buyer order-list keyboard refresh and retry | `df59c548f8a989ad22292e183733cfb1e1956f9f` | Synthetic Chromium verifies focused refresh, no stale rows on failure, repeat-key suppression and explicit keyboard retry. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8112728667) |
 | E04/E11/E13 | Seller catalogue refresh and publication readback | `11ff818c466e791731bf8fdac39089b6fc3c9748` | Synthetic Chromium verifies focused refresh, one list read and no stock link from incomplete seller publication. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8112779930) |
+| E01/E04 | Cow dung fuel pellet catalogue reference | `9d31c6bb5b326c24de5e9ecb953203c58ab5d4b2` | Packaged Chromium verifies the Hindi product-family description, dated experiment and exact SKU without substitute media. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8112815732) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
