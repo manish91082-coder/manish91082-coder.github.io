@@ -19,6 +19,7 @@ async function boot(page,opts={}){
     loadApprovedAgreementTerms:async()=>opts.badTerms?"wrong":TERMS,callRpc:async(name,args={})=>{
       qa.calls.push({name,args});
       if(name==="list_my_city_commercial_membership_documents"){
+       if(qa.readList)return qa.readList(qa.user);
        if(qa.listGate)await qa.listGate;
        if(qa.listFails)throw Error("Synthetic list read failed");
        return qa.user===U?(opts.extraRole?[qa.row,otherRow]:[qa.row]):[];
@@ -88,6 +89,54 @@ test("keyboard status refresh keeps retry available and clears stale cards",asyn
  await expect(panel.getByText("यह दस्तावेज़ वर्तमान मंज़ूरी में उपलब्ध नहीं है।",{exact:true})).toBeVisible();
  await expect(refresh).toBeFocused();
  await expect(open).toHaveCount(0);
+ expect(await page.evaluate(()=>qa.calls.map(call=>call.name))).toEqual(Array(3).fill("list_my_city_commercial_membership_documents"));
+});
+test("a late list response keeps the current account refresh pending",async({page})=>{
+ const panel=await boot(page,{kind:"ROLE_CARD",existing:true});
+ const refresh=panel.getByRole("button",{name:"स्थिति फिर जाँचें"});
+ const status=panel.getByRole("status");
+ const reference=panel.locator("[data-enrollment-reference]");
+ await expect(reference).toHaveText(EN);
+
+ await page.evaluate(({U,OTHER})=>{
+  const currentRow={...qa.row,enrollment_id:OTHER,role_current:false};
+  const waitForOld=new Promise(resolve=>{qa.finishOldList=resolve;});
+  const waitForCurrent=new Promise(resolve=>{qa.finishCurrentList=resolve;});
+  qa.readList=async actor=>{
+   if(actor===U){
+    qa.oldListStarted=true;
+    await waitForOld;
+    qa.oldListEnded=true;
+    return [qa.row];
+   }
+   qa.currentListStarted=true;
+   await waitForCurrent;
+   return [currentRow];
+  };
+ },{U,OTHER});
+
+ await refresh.focus();
+ await page.keyboard.press("Enter");
+ await page.waitForFunction(()=>qa.oldListStarted);
+ await page.evaluate(other=>{
+  qa.user=other;
+  window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
+ },OTHER);
+ await page.waitForFunction(()=>qa.currentListStarted);
+ await page.evaluate(()=>qa.finishOldList());
+ await page.waitForFunction(()=>qa.oldListEnded);
+ await expect(status).toHaveText("दस्तावेज़ जाँचे जा रहे हैं…");
+ await expect(refresh).toBeFocused();
+ await expect(refresh).toHaveAttribute("aria-disabled","true");
+ await expect(reference).toHaveCount(0);
+ await page.keyboard.press("Enter");
+ expect(await page.evaluate(()=>qa.calls.length)).toBe(3);
+
+ await page.evaluate(()=>qa.finishCurrentList());
+ await expect(reference).toHaveText(OTHER);
+ await expect(status).toHaveText("अपने खाते की स्थिति सर्वर से जाँची गई।");
+ await expect(refresh).toBeEnabled();
+ await expect(panel.getByRole("button",{name:"दस्तावेज़ खोलें"})).toHaveCount(0);
  expect(await page.evaluate(()=>qa.calls.map(call=>call.name))).toEqual(Array(3).fill("list_my_city_commercial_membership_documents"));
 });
 test("actual-shaped approved agreement receipt downloads safe printable HTML; owner switch clears",async({page})=>{

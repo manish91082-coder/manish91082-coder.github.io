@@ -1523,7 +1523,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-membership-documents.spec.cjs": {
       "mode": "100644",
-      "sha256": "d8dd59a89c325ca5995f88b842718a3a85e7539c75903cc8e6e7b8635558ad2b"
+      "sha256": "2b5b3a5c4a7fc8320eb4eb4ac0480955662b86bc26300599d453aeaf83f5a25b"
     },
     "gramsetu/marketplace/e2e/city-commercial-operations-restore.cjs": {
       "mode": "100644",
