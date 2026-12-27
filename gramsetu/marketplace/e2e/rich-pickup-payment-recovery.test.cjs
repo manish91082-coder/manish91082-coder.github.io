@@ -4,7 +4,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:
 const root=path.join(__dirname,'..'),origin='https://gs-payment-recovery.invalid',base=origin+'/gramsetu/marketplace/',sourceSha=process.env.GS_EXPECTED_SOURCE_SHA||'fb52d76fb79eba6496941f4769e8f3e21df8e4dc',U='11111111-1111-4111-8111-111111111111',Other='22222222-2222-4222-8222-222222222222',O='55555555-5555-4555-8555-555555555555',foreign='77777777-7777-4777-8777-777777777777',pg='order_LOCALPAYTEST1',pid='pay_LOCALPAYTEST1',sig='ab'.repeat(32);
 if(process.env.GS_EXPECTED_SOURCE_SHA){assert.match(sourceSha,/^[a-f0-9]{40}$/);assert.equal(require('node:child_process').execFileSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).trim(),sourceSha)}
 const hash=x=>createHash('sha256').update(x).digest('hex'),mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.webmanifest':'application/manifest+json'};
-const row={order_id:O,order_number:'QA payment order',order_status:'SELLER_ACCEPTED',payment_status:'NOT_STARTED',amount_minor:3000,currency:'INR',quantity:1,product_name:'QA exact payment item',seller_name:'QA seller',pickup_site_name:'QA site',mode:'test',proof_reissue_possible:false};
+const row={order_id:O,order_number:'QA payment order',order_status:'SELLER_ACCEPTED',payment_status:'NOT_STARTED',amount_minor:3000,currency:'INR',quantity:1,product_name:'QA exact payment item',seller_name:'QA seller',pickup_site_name:'QA site',pickup_site_active:true,seller_of_record_id:Other,sale_model:'INDEPENDENT_SELLER_ONLINE',opens_at:'2026-12-22T10:00:00Z',closes_at:'2026-12-22T12:00:00Z',mode:'test',proof_reissue_possible:false};
 const ticketId='55555555-5555-4555-8555-555555555556';
 const supportMessage='QA existing post-capture return support';
 const refundLabel='GS-REF-ABCDEF012345';
@@ -15,12 +15,17 @@ async function run(browser,width,mode){
  const payment=mode==='null'?[]:mode==='status-only'?['status']:['session','checkout','status'],routes={guest:[],private:['list_my_city_commercial_orders'],operations:[],auth:['session','signin','logout'],payment,packet:[],aftercare:aftercare?supportMethods:[],refundStatus:aftercare?['owner-list','owner-read']:[]},routeManifestJson=JSON.stringify({version:'GS_VILLAGE_CITY_ROUTE_MANIFEST_V8',mode:'test',origin,sourceSha,audience:'full_synthetic',reviewSha256:hash('local review'),routes,offerArtifacts:{}}),build={enabled:true,rpcMode:'same_origin_village_city_v8',mode:'test',origin,sourceSha,authUrl:origin+'/api/gramsetu/auth',routeManifestJson,routeManifestSha256:hash(routeManifestJson)},approval={version:'GS_RICH_LOCAL_TEST_PAYMENT_UI_V1',mode:'test',sourceSha,origin,routeManifestSha256:build.routeManifestSha256,reviewSha256:hash('independent local test payment')};
  const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'}),page=await ctx.newPage();let actor=U,state=mode==='status-only'?{order_status:'PAYMENT_PENDING',payment_status:'PENDING'}:{},statusKind='PENDING',statusReplyOverride=null,holdStart=null,holdCallback=null;const counts={start:0,callback:0,checkout:0,status:0},errors=[],unexpected=[];
  const refundHandle=hash('refund fixture '+O),aftercareCalls=[];
- let refundRecorded=false;
+ let refundRecorded=false,holdOrders=null,failOrders=false;
+ if(mode==='closed-centre'||mode==='status-only')state.pickup_site_active=false;
+ if(mode==='legacy-centre')state.pickup_site_active=undefined;
  page.on('pageerror',e=>errors.push(e.message));
  await ctx.route('**/*',async r=>{
   const req=r.request(),u=new URL(req.url());if(u.origin!==origin){unexpected.push(u.origin);return r.abort();}const json=(v,status=200)=>r.fulfill({status,contentType:'application/json; charset=utf-8',body:JSON.stringify(v)});
   if(u.pathname==='/api/gramsetu/auth/session')return actor?json({userId:actor,expiresAtMs:Date.now()+60000}):json({error:'authentication_required'},401);
-  if(u.pathname==='/api/gramsetu/rpc/private/list_my_city_commercial_orders'){assert.equal(req.headers()['x-gramsetu-expected-actor'],actor);const orderStatus=mode==='lost-confirm-reload'&&counts.checkout===1&&counts.status===0
+  if(u.pathname==='/api/gramsetu/rpc/private/list_my_city_commercial_orders'){assert.equal(req.headers()['x-gramsetu-expected-actor'],actor);
+   if(holdOrders){const h=holdOrders;holdOrders=null;h.seen();await h.wait;}
+   if(failOrders)return json({error:'unavailable'},503);
+   const orderStatus=mode==='lost-confirm-reload'&&counts.checkout===1&&counts.status===0
     ?{order_status:'PAYMENT_PENDING',payment_status:'PENDING'}:state;
    return json({value:actor===U?[{...row,...orderStatus}]:[]});}
   if(u.pathname.startsWith('/api/gramsetu/payment/')||u.pathname==='/api/gramsetu/local-test/payment-callback'){
@@ -70,7 +75,45 @@ async function run(browser,width,mode){
  const noStart=async()=>{assert.equal(await pay.count(),0);assert.equal(counts.start,mode==='status-only'||mode==='null'?0:1);};
  async function statusRead(text,timeout=10000){const n=counts.status;const got=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/gramsetu/payment/status');await Promise.all([got,read.click()]);await box.getByText(text).waitFor({timeout});await page.waitForFunction(()=>[...document.querySelectorAll('[data-city-payment-state] button')].some(b=>b.textContent==='सिर्फ भुगतान की सर्वर स्थिति जाँचें'&&!b.disabled));assert.equal(counts.status,n+1);}
 
- if(mode==='null'){await card.getByText('भुगतान सेवा अभी सक्रिय नहीं है।').waitFor();await noStart();assert.equal(await read.count(),0);}
+ if(mode==='closed-centre'||mode==='legacy-centre'){
+  assert.equal(await pay.count(),0);
+  assert.equal(counts.start,0);
+  await box.getByText(/भुगतान बंद/).waitFor({timeout:2500});
+ }else if(mode==='switch-before-pay'){
+  let seen,release;
+  const pending=new Promise(resolve=>seen=resolve),wait=new Promise(resolve=>release=resolve);
+  holdOrders={seen,wait};
+  await pay.press('Enter');await pending;
+  await pay.press('Enter');
+  actor=Other;
+  await page.evaluate(()=>window.dispatchEvent(new StorageEvent('storage',{key:'gramsetu-rich-account-session-v1'})));
+  release();
+  await page.getByText('अभी कोई ऑर्डर नहीं मिला।').waitFor();
+  assert.equal(counts.start,0);
+  assert.equal(await card.count(),0);
+ }else if(mode==='changed-before-pay'){
+  failOrders=true;
+  await pay.press('Enter');
+  await box.getByText(/भुगतान शुरू नहीं किया/).waitFor({timeout:4000});
+  const refresh=page.getByRole('button',{name:'स्थिति फिर जाँचें',exact:true});
+  assert(await refresh.evaluate(b=>document.activeElement===b));
+  assert.equal(counts.start,0);
+  failOrders=false;
+  await refresh.press('Enter');await pay.waitFor();
+  for(const patch of [{pickup_site_active:false},{pickup_site_active:undefined},{payment_status:'PENDING',order_status:'PAYMENT_PENDING'},
+    {order_status:'SELLER_REJECTED'},{amount_minor:3500},{quantity:2},{seller_of_record_id:U},{pickup_site_name:'Other'},
+    {sale_model:'FRANCHISE_RETAIL_OWNED'},{opens_at:'2026-12-22T10:00:00.000001Z'},{closes_at:'2026-12-22T13:00:00Z'}]){
+   state=patch;
+   await pay.press('Enter');
+   await pay.waitFor({state:'detached',timeout:3000});
+   await box.getByText(/भुगतान शुरू नहीं किया/).waitFor({timeout:3000});
+   assert.equal(counts.start,0,Object.keys(patch)[0]);
+   assert.equal(await page.locator('dialog').count(),0);
+   state={};
+   await page.reload();
+   await pay.waitFor();
+  }
+ }else if(mode==='null'){await card.getByText('भुगतान सेवा अभी सक्रिय नहीं है।').waitFor();await noStart();assert.equal(await read.count(),0);}
  else if(mode==='status-only'){
   await noStart();statusKind='UNAVAILABLE';await statusRead(/पक्की पुष्टि नहीं मिली/);await noStart();statusKind='PENDING';await statusRead(/सर्वर पुष्टि: पुष्टि बाकी/);await noStart();assert.equal(counts.checkout,0);
  }else if(mode==='expired-session'){
@@ -170,6 +213,6 @@ async function run(browser,width,mode){
  }
  assert.equal(await page.evaluate(refs=>refs.some(x=>JSON.stringify([localStorage,sessionStorage]).includes(x)),[pg,pid,sig]),false);assert.deepEqual(unexpected,[]);assert.deepEqual(errors,[]);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);await ctx.close();console.log('PASS current rich payment no blind replay',width,mode,JSON.stringify(counts));
 }
-(async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});try{const selected=process.argv.slice(2),modes=['null','status-only','lost-start','wrong-prepared','wrong-amount','dismiss','wrong-callback','late-callback','expired-session','lost-confirm','lost-confirm-reload','wrong-confirm','known'];
+(async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});try{const selected=process.argv.slice(2),modes=['switch-before-pay','closed-centre','legacy-centre','changed-before-pay','null','status-only','lost-start','wrong-prepared','wrong-amount','dismiss','wrong-callback','late-callback','expired-session','lost-confirm','lost-confirm-reload','wrong-confirm','known'];
 assert(selected.every(mode=>modes.includes(mode)));
 for(const width of [1440,390])for(const mode of selected.length?modes.filter(mode=>selected.includes(mode)):modes)await run(b,width,mode);}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1)});

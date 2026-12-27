@@ -605,7 +605,7 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await page.evaluate(()=>qa.panel.dispose());assert.equal(await page.locator('[data-city-commercial-buyer]').count(),0);
  await page.evaluate(({U,S,SL2,O,L,T,H})=>{
   qa.user=U;
-  qa.rows=[{order_id:O,order_number:'QA-unpaid',order_status:'SELLER_ACCEPTED',payment_status:'NOT_STARTED',amount_minor:3000,currency:'INR',quantity:1,product_name:'कपड़ा',seller_name:'कारीगर',pickup_site_name:'केंद्र',mode:'test',opens_at:'2026-12-27T11:00:00+05:30',closes_at:'2026-12-27T12:00:00+05:30'}];
+  qa.rows=[{order_id:O,order_number:'QA-unpaid',pickup_site_active:true,seller_of_record_id:S,sale_model:'INDEPENDENT_SELLER_ONLINE',order_status:'SELLER_ACCEPTED',payment_status:'NOT_STARTED',amount_minor:3000,currency:'INR',quantity:1,product_name:'कपड़ा',seller_name:'कारीगर',pickup_site_name:'केंद्र',mode:'test',opens_at:'2026-12-27T11:00:00+05:30',closes_at:'2026-12-27T12:00:00+05:30'}];
   qa.slotReads=0;qa.slotWrites=[];qa.paymentCalls=0;qa.slotAvailable=false;qa.commitSlotBeforeLoss=false;qa.slotChanged=false;
   const available={status:'AVAILABLE',orderId:O,packetId:L,requestId:SL2,paymentAllowed:true,terms:T,quote:{offer_scope_id:S,pickup_slot_id:SL2,quantity:1,currency:'INR',unit_price_minor:2500,subtotal_minor:2500,tax_minor:0,pickup_fee_minor:500,total_minor:3000,sale_model:'INDEPENDENT_SELLER_ONLINE',seller_of_record_id:S,stock_owner_id:S,invoice_issuer_id:S,refund_owner_id:S,terms_sha256:H,pickup_site_name:'केंद्र',opens_at:'2026-12-27T14:00:00+05:30',closes_at:'2026-12-27T15:00:00+05:30'}};
   const unexpectedPayment=async()=>{qa.paymentCalls++;throw Error('Unexpected payment action');};
