@@ -7,6 +7,7 @@ const kinds={seller:'SELLER_PAYABLE',franchise:'FRANCHISE_SELLER_PAYABLE',counte
 const ops=['read_my_city_commercial_actor_activations','read_my_city_commercial_enrollments','list_my_city_commercial_catalogue_work','read_my_city_commercial_catalogue_permissions','list_my_city_commercial_stock_dashboard','read_my_city_commercial_delivery_status','list_my_reviewed_packet_actions'];
 async function run(browser,width){
  const packetExpiry=new Date(Date.now()+600000).toISOString();
+ let duplicateListing=false;
  const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});let actor=A,gate=false,badDigest=false,revoked=false,staleAfter=false,activationReads=0,badRow=false,statementDenied=false,packetGate=false,applied=false,wrongStock=false,listingMode='draft',foreign=false,permitReads=0,holdListing=null;const calls=[];
  await ctx.route('**/*',async r=>{const q=r.request(),u=new URL(q.url());if(u.origin!==origin)return r.abort();const json=(v,status=200)=>r.fulfill({status,contentType:'application/json',body:JSON.stringify(v)});if(u.pathname.startsWith('/api/')){const h=await q.allHeaders();assert.equal(h.authorization,undefined);if(u.pathname==='/api/gramsetu/auth/session')return json({userId:actor,expiresAtMs:Date.now()+60000});if(h['x-gramsetu-expected-actor']!==actor)return json({code:'AUTH_REQUIRED'},401);assert.equal(q.method(),'POST');const args=q.postDataJSON();calls.push([u.pathname,actor,args]);
  const sm=/^\/api\/gramsetu\/beneficiary-statements\/(seller|franchise|counter|producer|finance)\/list$/.exec(u.pathname);
@@ -14,7 +15,7 @@ async function run(browser,width){
  const m=u.pathname.split('/').at(-1),role=actor===A?'PRODUCER':actor===S?'SELLER':actor===F?'FRANCHISE':actor===D?'DISTRIBUTOR':'OTHER';
  if(m===ops[0]){activationReads++;return json({value:role==='OTHER'?[]:[{role,activation_id:uid(9),capability_current:!revoked&&!(staleAfter&&activationReads>1)}]});}
  if(m===ops[1])return json({value:role==='OTHER'?[]:[{role,policy_current:true,review_attested:true,private_evidence_current:true,intake_status:'APPROVED',membership_status:'ACTIVE',private_secret:'never display'}]});
- if(m===ops[2]){if(holdListing)await holdListing;return json({value:[{draft_id:draft,product_name:'QA authored craft',variant_name:'कपड़ा',producer_name:'QA producer',seller_name:'QA seller',pack_quantity:1,pack_unit:'piece',price_minor:2500,producer_confirmed:listingMode!=='draft',reviewed:listingMode!=='draft',sku_id:listingMode==='draft'?null:uid(22),listing_id:listingMode==='draft'?null:listingMode==='bad'?'invalid':uid(23)}]});}
+ if(m===ops[2]){if(holdListing)await holdListing;const row={draft_id:draft,product_name:'QA authored craft',variant_name:'कपड़ा',producer_name:'QA producer',seller_name:'QA seller',pack_quantity:1,pack_unit:'piece',price_minor:2500,producer_confirmed:listingMode!=='draft',reviewed:listingMode!=='draft',sku_id:listingMode==='draft'?null:uid(22),listing_id:listingMode==='draft'?null:listingMode==='bad'?'invalid':uid(23)};return json({value:duplicateListing?[row,{...row,product_name:'Conflicting draft',listing_id:null}]:[row]});}
  if(m===ops[3]){assert.deepEqual(args,{p_draft:draft});permitReads++;return json({value:{draft_id:draft,is_author:actor===S&&!revoked&&!(foreign&&permitReads>1)}});}
  if(m===ops[4])return json({value:{actor_id:wrongStock?X:actor,mode:'test',lots:[{product_name:'QA lot',location_name:'QA site',view_scope:'CUSTODY',reviewable_available_quantity:2,active_held_quantity:1,sale_scope_status:'TEST',private_secret:'never display'}],dispatch:[],receive:[]}});
  if(m===ops[6]){assert.deepEqual(args,{p_limit:20});return json({value:actor===S&&!revoked?[{action_handle:uid(42),operation:'receive_city_commercial_source_inventory',label_hi:'QA Ujjain source receipt',planned_quantity:1,accepted_quantity:null,site_label_hi:'QA site',expires_at:packetExpiry,status:applied?'ALREADY_APPLIED':'PENDING'}]:[]});}
@@ -35,6 +36,19 @@ async function run(browser,width){
  listingMode='published';await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();await nav.waitFor();assert.equal(await nav.getByRole('link').count(),1);assert.equal(action(),0);
  const refresh=p.getByRole('button',{name:'स्थिति फिर जाँचें'});
  const listingReads=()=>calls.filter(([url])=>url.endsWith('/'+ops[2])).length;
+ const duplicatePermissionReads=permitReads;
+ duplicateListing=true;
+ await refresh.press('Enter');
+ await p.getByText('अधिकृत सूची उपलब्ध नहीं। कोई काम नहीं भेजा गया।',{exact:true}).waitFor({timeout:3500});
+ assert.equal(permitReads,duplicatePermissionReads);
+ assert.equal(await nav.count(),0);
+ assert.equal(await panel.getByText(/QA authored craft|Conflicting draft/).count(),0);
+ assert.equal(action(),0);
+ duplicateListing=false;
+ await refresh.press('Enter');
+ await nav.waitFor();
+ assert.equal(await panel.getByRole('heading',{name:/QA authored craft/}).count(),1);
+ console.log('PASS contradictory duplicate seller draft hides rows and permissions until clean refresh',width);
  const beforeRefresh=listingReads();
  let releaseListing;
  holdListing=new Promise(resolve=>{releaseListing=resolve;});

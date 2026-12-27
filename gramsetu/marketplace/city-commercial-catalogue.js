@@ -8,6 +8,7 @@ const cataloguePublished=row=>row.producer_confirmed===true&&row.reviewed===true
 // to the authenticated actor and one exact draft ID. Store no form text or
 // local/session-storage records; a hard reload is NOT durable recovery.
 const sellerDraftUnresolved=new Map(),sellerDraftFenceLimit=32;
+const catalogueWorkLimit=30;
 const pgSpaceTrim=v=>typeof v==='string'?v.replace(/^ +| +$/g,''):null;
 const sellerDraftTuple=p=>JSON.stringify([p.p_policy,pgSpaceTrim(p.p_name),pgSpaceTrim(p.p_variant),p.p_quantity,p.p_unit,p.p_price_minor,p.p_activity,pgSpaceTrim(p.p_materials)]);
 const ownDraftTuple=(row,permission)=>JSON.stringify([row.policy_id,row.product_name,row.variant_name,row.pack_quantity,row.pack_unit,row.price_minor,row.activity_claim,permission.materials]);
@@ -117,9 +118,12 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
    if(!uid){status.textContent="अपना अधिकृत खाता खोलें।";return;}
    if(a.sellerDraft&&(!await currentSeller()||!live(version)||await session()!==user||!live(version)))throw Error("SELLER_SCOPE");
    const context=authorRoleAllowed&&capability("submit_city_commercial_catalogue_draft")?await rpc("read_my_city_commercial_catalogue_context",{p_category:"ART",p_search:"",p_limit:30}):{policy:null,seller_sites:[],sources:[],families:[]};
-   const rows=await rpc("list_my_city_commercial_catalogue_work",{p_limit:30});
+   const rows=await rpc("list_my_city_commercial_catalogue_work",{p_limit:catalogueWorkLimit});
    if(!live(version)||await session()!==user||!live(version))return;
    if(!context||!Array.isArray(context.seller_sites)||!Array.isArray(context.sources)||!Array.isArray(context.families)||!Array.isArray(rows))throw Error("SCOPED_READ_INVALID");
+   if(rows.length>catalogueWorkLimit)throw Error("CATALOGUE_WORK_LIMIT");
+   const draftIds=new Set(rows.map(row=>exactId(row?.draft_id).toLowerCase()));
+   if(draftIds.size!==rows.length)throw Error("CATALOGUE_WORK_DUPLICATE");
    // Resolve unknown writes only through actual own queue after explicit read.
    if(pending&&!a.roleProjection){
     const old=JSON.parse(pending.signature);
@@ -133,7 +137,7 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
    // full/ambiguous queue is not proof of non-commit and never releases a fence.
    if(a.sellerDraft&&sellerDraftUnresolved.has(uid)){
     const fence=sellerDraftUnresolved.get(uid),matching=rows.filter(r=>r?.draft_id===fence.draftId);
-    if(rows.length<30&&matching.length===1){
+    if(rows.length<catalogueWorkLimit&&matching.length===1){
      const row=matching[0],permit=await rpc("read_my_city_commercial_catalogue_permissions",{p_draft:fence.draftId});
      if(!live(version)||await session()!==uid||user!==uid||!live(version))return;
      if(permit?.draft_id===fence.draftId&&permit.is_author===true&&
@@ -202,7 +206,7 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
    }else if(authorRoleAllowed)author.append(node("p",a.sellerDraft&&sellerDraftUnresolved.has(uid)?unknownDraftMessage:"नया उत्पाद जोड़ने के लिए चालू नीति, अपना सत्यापित स्थान और अधिकृत स्रोत आवश्यक हैं।"));
    let displayed=0,publishedDraft=null;
    for(const row of rows){
-    exactId(row.draft_id);const permissions=await rpc("read_my_city_commercial_catalogue_permissions",{p_draft:row.draft_id});
+    const permissions=await rpc("read_my_city_commercial_catalogue_permissions",{p_draft:row.draft_id});
     if(!live(version)||await session()!==user||!live(version))return;
     if(!permissions||permissions.draft_id!==row.draft_id)continue;
     // Canonical 0212 permission booleans are per-draft; producer capability
