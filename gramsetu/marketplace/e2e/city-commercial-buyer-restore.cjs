@@ -329,6 +329,20 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  assert.equal(await orderRefresh.evaluate(button=>document.activeElement===button),true);
  console.log('PASS buyer order refresh keeps focus through a delayed failure and explicit retry',viewport.width);
  await page.evaluate(()=>{
+  const first={...qa.rows[0],order_id:'a'+qa.rows[0].order_id.slice(1)};
+  qa.rows=[first,{...first,order_id:first.order_id.toUpperCase(),order_status:'CANCELLED'}];
+ });
+ await page.keyboard.press('Enter');
+ await page.getByText('ऑर्डर की ताज़ा स्थिति नहीं मिली। स्थिति फिर जाँचें।',{exact:true}).waitFor();
+ assert.equal(await order.count(),0);
+ assert.equal(await orderRefresh.evaluate(button=>document.activeElement===button),true);
+ assert.equal(await page.evaluate(()=>qa.calls.filter(c=>c.name.startsWith('submit_')).length),1);
+ await page.evaluate(orderId=>{qa.rows=[{...qa.rows[0],order_id:orderId}];},O);
+ await page.keyboard.press('Enter');
+ await order.getByText('पैक तैयार · QA-order',{exact:true}).waitFor();
+ assert.equal(await order.count(),1);
+ console.log('PASS conflicting duplicate order IDs hide history and recover on a unique refresh without a write',viewport.width);
+ await page.evaluate(()=>{
   Object.assign(qa.rows[0],{opens_at:'2026-12-26T17:00:00+05:30',closes_at:'2026-12-26T19:00:00+05:30'});
  });
  await reread();

@@ -27,6 +27,11 @@ const time=v=>{const d=orderTime(v);return Number.isFinite(d.valueOf())?new Intl
 const node=(tag,txt,attrs={})=>{const e=document.createElement(tag);if(txt!==null)e.textContent=String(txt);for(const [k,v] of Object.entries(attrs)){if(k==='class')e.className=v;else e.setAttribute(k,v);}return e;};
 const button=(txt,fn)=>{const b=node('button',txt,{type:'button',class:'gs-action'});b.addEventListener('click',fn);return b;};
 const isAmount=n=>Number.isSafeInteger(n)&&n>=0&&n<=999999999999;
+function validOrderList(rows){
+ return Array.isArray(rows)&&rows.every(row=>typeof row?.order_id==='string'&&uuid.test(row.order_id)&&
+  orderStates.has(row.order_status)&&isAmount(row.amount_minor)&&row.currency==='INR')&&
+  new Set(rows.map(row=>row.order_id.toLowerCase())).size===rows.length;
+}
 // Hindi-entry convenience; keep serviceability checks on exact canonical PIN in backend.
 const canonicalPin=v=>v.trim().replace(/[०-९]/g,d=>String(d.charCodeAt(0)-0x0966));
 const validPin=v=>/^[1-9][0-9]{5}$/.test(v);
@@ -415,7 +420,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   if(order.pickup_site_active!==true)return order.pickup_site_active!==false;
   const rows=await rpc('list_my_city_commercial_orders',{p_limit:20});
   if(!valid(epoch)||await session(epoch)!==actor)return false;
-  const current=Array.isArray(rows)?rows.find(row=>row.order_id===order.order_id):null;
+  const current=validOrderList(rows)?rows.find(row=>row.order_id===order.order_id&&row.mode===cfg.mode):null;
   if(current?.pickup_site_active===true&&current.order_status==='PACKED'&&current.payment_status==='CAPTURED')return true;
   await renderOrders(epoch);
   return false;
@@ -554,7 +559,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   try{
    rows=await rpc('list_my_city_commercial_orders',{p_limit:20});
    if(!valid(e)||await session(e)!==id)return;
-   if(!Array.isArray(rows)||rows.some(o=>!uuid.test(o.order_id)||!orderStates.has(o.order_status)||!isAmount(o.amount_minor)||o.currency!=='INR'))throw Error('ORDERS_INVALID');
+   if(!validOrderList(rows))throw Error('ORDERS_INVALID');
   }catch{
    if(valid(e))notice('ऑर्डर की ताज़ा स्थिति नहीं मिली। स्थिति फिर जाँचें।');
    return;
@@ -646,7 +651,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
    let updatedOrder=null;
    try{
     const currentOrders=await rpc('list_my_city_commercial_orders',{p_limit:20});
-    updatedOrder=Array.isArray(currentOrders)?currentOrders.find(row=>row?.order_id===o.order_id&&row.mode===cfg.mode):null;
+    updatedOrder=validOrderList(currentOrders)?currentOrders.find(row=>row.order_id===o.order_id&&row.mode===cfg.mode):null;
    }catch{}
    if(!valid(e)||await session(e)!==id||offline())return;
    if(updatedOrder?.order_status==='SELLER_ACCEPTED'&&updatedOrder.payment_status==='NOT_STARTED'&&orderTime(updatedOrder.opens_at)<orderTime(updatedOrder.closes_at)){
