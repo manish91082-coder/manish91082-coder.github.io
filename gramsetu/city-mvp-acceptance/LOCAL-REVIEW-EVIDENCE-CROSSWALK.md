@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 2043e2e7
+## City local evidence through de46ea5c
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -72,8 +72,9 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E01/E04 · local food catalogue reference | `b96375fa1a949acbeec035b91dd33a2276b63bc4` | Khachrod is a documented locality. LOCAL-0098 keeps its product evidence pending. The exact Hindi detail and reload at 390 and 1440 px display pending source and no substitute image or writes. [Packaged catalogue proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110144550) |
 | E11 · Verifier and Operations enrollment refresh | `8c3969a8e016a06f7db39471f7855394a0ab234a` | Keyboard activation during a pending read sends one scoped refresh. Focus survives failure and retry. Ten enrollment suite checks on desktop/mobile plus four standalone viewport cases passed with synthetic data. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110210779) |
 | E03/E11 · staff enrollment confirmation | `e0bd1420fed91694a2e3f5f3ca94d68f9503e756` | Delayed confirmation and uncertain readback preserve keyboard context. Explicit retry reads the recorded result without a second write. All 14 desktop/mobile Chromium enrollment cases passed in the local synthetic suite. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110250419) |
-| E11/T09 · buyer wishlist storage | `76e51d57d7b1e67a65992b1bae8f9879dccee045` | Proposed 0229 passed native PostgreSQL owner isolation, two seller offers saving one SKU, withdrawn offer denial and safe removal. Stock, order and payment snapshots stayed identical. UI and hosted grants remain pending. [Native proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110314083) |
-| E11/T09 · wishlist catalogue scope and labels | `2043e2e7b0c13b8423b4afc5eeec0430fae0cbf0` | Proposed 0229 resolves a reviewed public offer to one saved SKU without a client product UUID. Native readback shows a label only while a reviewed TEST offer remains, with neutral removal afterward. No hosted grant. [Native proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110357618) |
+| E11/T09 · historical wishlist proposal storage | `76e51d57d7b1e67a65992b1bae8f9879dccee045` | Proposed 0229 passed native PostgreSQL owner isolation, two seller offers saving one SKU, withdrawn offer denial and safe removal. Stock, order and payment snapshots stayed identical. UI and hosted grants remain pending. [Native proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110314083) |
+| E11/T09 · historical wishlist proposal reference | `2043e2e7b0c13b8423b4afc5eeec0430fae0cbf0` | Proposed 0229 resolves a reviewed public offer to one saved SKU without a client product UUID. Native readback shows a label only while a reviewed TEST offer remains, with neutral removal afterward. No hosted grant. [Native proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110357618) |
+| E11/T09 · canonical reviewed wishlist | `de46ea5c64eb8ddbaf949fc0f81468dec9d166e9` | The rich City route already has reviewed 0237. Removed the separate unapplied 0229 proposal. Local rich-shell Chromium at 1440 and 390 passed focus through refresh and confirmation, uncertain retry, removal and stale actor clearing. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110431913) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
