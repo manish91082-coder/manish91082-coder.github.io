@@ -72,6 +72,8 @@ export function mountAssignedCityStock(panel,{kind,config,expectedActor,listAppr
     if(busy||!active(g)||!check.checked)return;
     const submittedWithFocus=form.contains(document.activeElement);
     busy=true;form.inert=true;refresh.disabled=true;
+    status.textContent='दर्ज करने से पहले आवंटन की नवीन स्थिति जाँची जा रही है…';
+    if(submittedWithFocus)status.focus();
     let inspected=null,changedSelection=false;
     try{
      const rows=await readCurrentRows(g);
@@ -86,6 +88,7 @@ export function mountAssignedCityStock(panel,{kind,config,expectedActor,listAppr
       return;
      }
      completed.add(p.action_handle);
+     status.textContent='स्वतंत्र आवंटन का काम सर्वर पर दर्ज हो रहा है…';
      const result=await actApprovedStockPacket({p_handle:p.action_handle,p_confirmed:true});
      if(!exact(result,['status'])||!['APPLIED','ALREADY_APPLIED'].includes(result.status))throw Error('READBACK_REQUIRED');
      await verify();
