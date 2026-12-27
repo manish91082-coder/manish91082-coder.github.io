@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through d552c7bd
+## City local evidence through bea0bd40
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -60,6 +60,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E05 · native two-seller bag readback | `74cc560f49d3cbeb9ba3c5e2cef94b011c581ba7` | PostgreSQL 17.12 proved one exact seller stock and slot release on decline, accepted sibling holding stock and capacity, and scoped owner rows. Chromium at 390 and 1440 px used the native snapshots to verify the ₹60 original, ₹30 accepted and ₹30 declined. [Native and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109301853) |
 | E05 · owner batch receipt discovery proposal | `3c87c84a7cf70c489f158ba2c9204df153476690` | Native PostgreSQL 17.12 verified TEST-only discovery of one immutable receipt from either owned order, default ACL denial, disposable-only grant, foreign denial and read-only canonical side effects. [Native proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109389804) |
 | E05 · owner batch receipt on buyer Orders | `d552c7bd523806d43de05463aecd1cee5b43fc71` | Chromium at 390 and 1440 px verified the opt-in control, exact native ₹60 receipt replay from either order, deduplicated keyboard reads, refresh and account switching. [Native and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109461069) |
+| E05 · owner batch receipt over local HTTP | `bea0bd40ddc64475891931723352c3fa0c85e922` | Chromium at 390 and 1440 px used actual loopback HTTP and fresh synthetic sessions with socket-only PostgreSQL 17.12. The same ₹60 receipt opened from either owned order. Foreign, expired and missing sessions disclosed no receipt. [Native HTTP and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109509118) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
