@@ -30,6 +30,7 @@ async function run(browser,width,mode){
  await page.getByRole('button',{name:'थैले में जोड़ें'}).click();await page.waitForFunction(()=>typeof qa.release==='function');
  const quote=page.getByRole('button',{name:'कुल दाम और शर्तें देखें'}),slot=page.getByLabel('केंद्र पर लेने का समय');
  await quote.waitFor();assert.equal(await quote.isDisabled(),true,'quote action must be disabled during delayed slot load');
+ assert.equal(await slot.isDisabled(),true,'slot picker must be disabled before current choices arrive');
  assert.equal(await quote.getAttribute('aria-busy'),'true');await page.getByText('केंद्र का समय या दाम जाँच रहे हैं। पूरी जाँच के बाद ही आगे बढ़ें।',{exact:true}).waitFor();
  const box=await quote.boundingBox();assert(box);await page.mouse.click(box.x+box.width/2,box.y+box.height/2);await slot.focus();await page.keyboard.press('Tab');assert.equal(await quote.evaluate(n=>document.activeElement===n),false);
  assert.deepEqual(await stats(page),{slots:1,quotes:0,submits:0});
@@ -37,8 +38,8 @@ async function run(browser,width,mode){
  else{
   await page.evaluate(()=>qa.release());
   await page.waitForFunction(()=>[...document.querySelectorAll('button')].some(x=>x.textContent==='कुल दाम और शर्तें देखें'&&x.getAttribute('aria-busy')==='false'));
-  if(mode!=='success'){assert.equal(await quote.isDisabled(),true);await page.getByText('पहले केंद्र के उपलब्ध समय की नई जाँच करें।',{exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'केंद्र के समय फिर जाँचें'}).isEnabled(),true);await page.getByRole('button',{name:'केंद्र के समय फिर जाँचें'}).click();}
-  await quote.click();await page.getByText(T,{exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'ऑर्डर भेजें'}).count(),1);assert.deepEqual(await stats(page),{slots:mode==='success'?1:2,quotes:1,submits:0});
+  if(mode!=='success'){assert.equal(await slot.isDisabled(),true);assert.equal(await quote.isDisabled(),true);await page.getByText('पहले केंद्र के उपलब्ध समय की नई जाँच करें।',{exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'केंद्र के समय फिर जाँचें'}).isEnabled(),true);await page.getByRole('button',{name:'केंद्र के समय फिर जाँचें'}).click();}
+  await quote.click();assert.equal(await slot.isEnabled(),true);await page.getByText(T,{exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'ऑर्डर भेजें'}).count(),1);assert.deepEqual(await stats(page),{slots:mode==='success'?1:2,quotes:1,submits:0});
  }
  assert.deepEqual(errors,[]);console.log('PASS actual Chromium delayed slot lifecycle',width,mode,await stats(page));
  }finally{await page.evaluate(()=>qa.release?.()).catch(()=>{});await ctx.close()}

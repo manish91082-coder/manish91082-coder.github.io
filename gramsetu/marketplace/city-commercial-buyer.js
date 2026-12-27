@@ -181,7 +181,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   if(!added){notice('यह पैक थैले में नहीं जुड़ा। थैले की मात्रा या अपने खाते की स्थिति जाँचें।');return;}
   location.hash='/workspace/customer/cart';return;
  }if(pending?.submitted){notice('पिछले ऑर्डर का परिणाम पहले सत्यापित करें।');await renderOrders(x);return;}bag=item;pending=null;await showBag(x);})));}});});}
- async function showBag(e,resume=null){if(!user||!bag){renderGuest();return;}if(pending?.submitted){await renderOrders(e);return;}dropQuoteAction();content.replaceChildren();const item=bag;const name=node('h3',item.product_name);const label=node('label','पैक की संख्या');const qty=node('input',null,{type:'number',min:'1',max:String(item.max_quantity),value:'1',required:'',inputmode:'numeric'});label.append(qty);const slotLabel=node('label','केंद्र पर लेने का समय');const select=node('select',null,{required:''});slotLabel.append(select);const confirmed=node('div',null);let editRevision=0,slotsReady=false,requireNewSlot=false;const windows=new Map();
+ async function showBag(e,resume=null){if(!user||!bag){renderGuest();return;}if(pending?.submitted){await renderOrders(e);return;}dropQuoteAction();content.replaceChildren();const item=bag;const name=node('h3',item.product_name);const label=node('label','पैक की संख्या');const qty=node('input',null,{type:'number',min:'1',max:String(item.max_quantity),value:'1',required:'',inputmode:'numeric'});label.append(qty);const slotLabel=node('label','केंद्र पर लेने का समय');const select=node('select',null,{required:'',disabled:''});slotLabel.append(select);const confirmed=node('div',null);let editRevision=0,slotsReady=false,requireNewSlot=false;const windows=new Map();
  snapshotDraft=()=>{if(!qty.isConnected||!select.isConnected||bag!==item)return null;const n=Number(qty.value);return {scope:item.id,qty:Number.isInteger(n)&&n>0&&n<=item.max_quantity?n:1,slot:uuid.test(select.value)?select.value:''};};
  const changed=()=>{if(pending?.submitted)return;editRevision++;pending=null;confirmed.replaceChildren();notice('मात्रा या समय बदला है। कुल दाम और शर्तें फिर देखें।');syncQuoteAction();};invalidateQuote=changed;
  const quoteButton=button('कुल दाम और शर्तें देखें',()=>guarded(async x=>{
@@ -235,7 +235,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  notice('दाम और समय जाँचें और पुष्टि करें।');}));const wait=node('p','',{role:'status','aria-live':'polite'}),retry=button('केंद्र के समय फिर जाँचें',()=>guarded(async x=>{if(await session(x)===user&&user&&valid(x)&&bag===item)await loadSlots(x);}));quoteButton.disabled=true;retry.disabled=true;content.append(name,label,slotLabel,quoteButton,wait,retry,confirmed,button('दूसरा सामान देखें',()=>{if(!busy&&!pending?.submitted){dropQuoteAction();bag=null;pending=null;renderGuest();}}));quoteAction={action:quoteButton,retry,wait,slot:select,actor:user,item,ready:()=>slotsReady};syncQuoteAction();
  for(const control of [qty,select]){control.addEventListener('input',changed);control.addEventListener('change',changed);}
  async function loadSlots(x){
-  const old=requireNewSlot?'':select.value;slotsReady=false;changed();syncQuoteAction();notice('केंद्र के उपलब्ध समय जाँच रहे हैं…');
+  const old=requireNewSlot?'':select.value;slotsReady=false;select.disabled=true;changed();syncQuoteAction();notice('केंद्र के उपलब्ध समय जाँच रहे हैं…');
   const slots=await rpc('list_my_city_commercial_pickup_slots',{p_scope:item.id});
   if(!valid(x)||bag!==item||!select.isConnected)return;
   if(!Array.isArray(slots)||slots.some(s=>!s||!uuid.test(s.slot_id)||!(pickupTime(s.opens_at)<pickupTime(s.closes_at)))||
@@ -250,7 +250,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
    select.prepend(node('option',old?'पुराना समय उपलब्ध नहीं · नया समय चुनें':'केंद्र का समय चुनें',{value:'',disabled:''}));
    select.value='';
   }
-  select.disabled=false;slotsReady=slots.length>0;if(slotsReady)requireNewSlot=false;changed();syncQuoteAction();
+  slotsReady=slots.length>0;select.disabled=!slotsReady;if(slotsReady)requireNewSlot=false;changed();syncQuoteAction();
   notice(slots.length?'अपनी मात्रा और समय चुनें।':'अभी इस केंद्र पर समय उपलब्ध नहीं है।');
  }
  if(resume?.scope===item.id){qty.value=String(resume.qty);if(resume.slot)select.append(node('option','पहले चुना समय · पात्रता फिर जाँचें',{value:resume.slot}));syncQuoteAction();notice('पुराना चुनाव वापस मिला। दाम और समय की पात्रता फिर जाँचें।');return;}await loadSlots(e);}
