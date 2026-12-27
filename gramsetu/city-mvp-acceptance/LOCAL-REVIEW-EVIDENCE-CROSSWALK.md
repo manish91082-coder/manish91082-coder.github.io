@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 1613b0b9
+## City local evidence through ddd131e3
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -188,6 +188,9 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E06/E13 | Keyboard focus during multi-seller review | `8cfbd60dd976713286f4fb88b9c3bb3217407916` | 26 loopback Chromium assertions passed and two previously skipped bridge cases passed separately on this SHA. Failure returns keyboard focus, success focuses validated details without auto-submission. Native two-seller receipts and rollback pass. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115224942) |
 | E01/E04/E13 | Pending Hindi site and water labels | `011f32e5691442618e17ebb99ad4d4756df093aa` | Eight more exact Hindi detail routes at 390/1440, research and evidence status, reload, no substitute media, purchase or writes. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115235251) |
 | E06/E13 | Keyboard focus after bag removal | `1613b0b9bf9af3d51fdac38f3b4112c6e7747e9d` | Eight focused Chromium checks on desktop and mobile cover the following item or empty bag action, review recovery, recalled item and changed quote. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115264696) |
+| E01/E04/E13 | Pending grade and health evidence | `512e99ae7ac984ecd1bec46263578087cfd070ca` | Eight exact Hindi detail routes at 390/1440, pending status, reload, no substitute photo or purchase action. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115297979) |
+| E06/E13 | Checkout edit, server check and receipt focus | `2e13b284987585f3d721fa6611fe5722a3e86a6b` | 28 loopback Chromium cases and both separately run disposable SQL cases on the same SHA. Explicit edit, readback and confirmed receipt keyboard flow with unchanged consent and request identity. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115334166) |
+| E01/E04/E13 | Final unsupported composition wording | `ddd131e3d818ff3a1eff3586ee15ac199d2200cc` | The final 16 exact Hindi detail routes pass at 390/1440, reload, catalogue parity and no substitute media, buying or writes. Private source restore verified after Cloud recovery. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115370423) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
