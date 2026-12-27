@@ -170,6 +170,8 @@ export function mountCityCommercialBag(path,target){
      affectedQuote=quote;
      const current=await rpc("read_my_city_commercial_pickup_quote",{p_scope:quote.offer_scope_id,p_slot:quote.pickup_slot_id,p_quantity:quote.quantity});
      if(!await stable(id,g,c)||!live()||pending!==d)return;
+     const entry=entries.get(quote.offer_scope_id);
+     if(entry&&validQuote(current,entry)&&!quoteMatchesPickup(current,entry))throw Error("PICKUP_CHANGED");
      if(hasQuoteFoodLabel(quote)&&(!current||!sameReviewedFoodLabel(reviewedFoodLabelFromQuote(current),foodLabel)))throw Error("LABEL_CHANGED");
      if(!sameQuote(current,quote))throw Error("QUOTE_CHANGED");
      if(labelRequired&&!hasQuoteFoodLabel(quote)){
@@ -182,7 +184,14 @@ export function mountCityCommercialBag(path,target){
     if(await stable(id,g,c)&&pending===d){
      pending=null;
      const item=affectedQuote.product_name+" · "+affectedQuote.seller_name;
-     const reason=error.message==="LABEL_CHANGED"?"एलर्जी की जानकारी बदली है या पुष्टि नहीं मिली। सामान और मात्रा थैले में हैं। सभी दाम और शर्तें फिर जाँचें।":"पुराने दाम या समय की पुष्टि नहीं हुई। सामान और मात्रा थैले में हैं। "+quoteRecovery;
+     const pickupChanged=error?.message==="PICKUP_CHANGED";
+     if(pickupChanged){
+      const entry=entries.get(affectedQuote.offer_scope_id);
+      entry.slot="";
+      entry.slots=[];
+     }
+     const reason=pickupChanged?"केंद्र या समय बदल गया है। सामान और मात्रा थैले में हैं। उपलब्ध समय फिर जाँचकर चुनें।":
+      error?.message==="LABEL_CHANGED"?"एलर्जी की जानकारी बदली है या पुष्टि नहीं मिली। सामान और मात्रा थैले में हैं। सभी दाम और शर्तें फिर जाँचें।":"पुराने दाम या समय की पुष्टि नहीं हुई। सामान और मात्रा थैले में हैं। "+quoteRecovery;
      notice(item+" — "+reason);
      if(body.contains(document.activeElement))status.focus();
     }
