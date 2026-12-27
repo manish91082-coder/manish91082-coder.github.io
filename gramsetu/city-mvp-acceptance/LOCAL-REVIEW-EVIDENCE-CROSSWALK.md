@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through a63016ae
+## City local evidence through 3137662e
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -63,6 +63,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E05 · owner batch receipt over local HTTP | `bea0bd40ddc64475891931723352c3fa0c85e922` | Chromium at 390 and 1440 px used actual loopback HTTP and fresh synthetic sessions with socket-only PostgreSQL 17.12. The same ₹60 receipt opened from either owned order. Foreign, expired and missing sessions disclosed no receipt. [Native HTTP and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109509118) |
 | E06 · seller decline in local TEST worklist | `baaa03e4b47ac5ac7f3704470eca263538cdc490` | Chromium at 320, 390 and 1440 px verified separate consent, fresh-scope retry, stable request ID and exact acknowledgement while stale work stayed read-only. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109580527) |
 | E06 · native seller decline over local HTTP | `a63016ae45d93391f8e99e3cbe7ef579439f1a19` | Chromium at 390 and 1440 px handled pre-dispatch and post-write acknowledgement loss with canonical queue reads. PostgreSQL 17.12 recorded one decline and one exact stock and slot release, with the accepted sibling held. [Native HTTP and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109624959) |
+| E06 · exact seller decline readback | `3137662e775c4bd9847fefc87a50e66470b2222d` | Native PostgreSQL and Chromium at 390 and 1440 px recovered the committed decline over real local HTTP after acknowledgement loss, with one write, exact owner/request binding and foreign denial. [Native HTTP and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109687631) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
