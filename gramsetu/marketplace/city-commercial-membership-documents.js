@@ -79,7 +79,10 @@ export function mountCityCommercialMembershipDocuments(path,target){
      if(!ID.test(t.document_policy_id||"")||!Object.hasOwn(kinds,t.kind)||!SHA.test(t.template_sha256||"")||typeof t.template_version!=="string")throw Error("TEMPLATE_INVALID");
      const item=el("div",null,{"data-membership-kind":t.kind});item.append(el("h4",kinds[t.kind]),el("p","प्रारूप: "+t.template_version));
      if(t.document_id&&!ID.test(t.document_id))throw Error("DOCUMENT_ID_INVALID");
-     if(t.can_issue!==true){item.append(el("p","यह दस्तावेज़ वर्तमान मंज़ूरी में उपलब्ध नहीं है।"));card.append(item);continue;}
+     if(t.can_issue!==true||(t.kind!=="AGREEMENT_RECEIPT"&&row.role_current!==true)){
+      item.append(el("p","यह दस्तावेज़ वर्तमान मंज़ूरी में उपलब्ध नहीं है।"));
+      card.append(item);continue;
+     }
      if(!t.document_id&&c.membershipReadOnly===true){item.append(el("p","नया दस्तावेज़ जारी करना अभी उपलब्ध नहीं है।"));}
      else if(!t.document_id){const f=el("form",null),check=el("input",null,{type:"checkbox",required:""}),lab=el("label","मैं यह निजी ग्रामसेतु दस्तावेज़ माँगता/माँगती हूँ।");lab.prepend(check);f.append(lab,el("button","दस्तावेज़ जारी करें",{type:"submit",class:"gs-action"}));item.append(f);
       f.addEventListener("submit",ev=>{ev.preventDefault();if(!check.checked||busy)return;void open(v,id,row,t,item,true);});

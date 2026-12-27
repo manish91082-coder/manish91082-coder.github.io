@@ -30,6 +30,28 @@ test("default-off and pending card/certificate never available",async({page})=>{
  let p=await boot(page,{enabled:false});await expect(p.locator("[data-city-commercial-membership-documents]")).toHaveCount(0);
  p=await boot(page,{kind:"MEMBERSHIP_CERTIFICATE",pendingCertificate:true});await expect(p.getByText(/भूमिका लंबित/)).toBeVisible();await expect(p.getByRole("button",{name:"दस्तावेज़ जारी करें"})).toHaveCount(0);
 });
+test("inactive role blocks a stale card or certificate while a historical agreement can open",async({page})=>{
+ for(const [kind,existing] of [["ROLE_CARD",true],["MEMBERSHIP_CERTIFICATE",false]]){
+  const panel=await boot(page,{kind,existing});
+  await page.evaluate(()=>{qa.row.role_current=false;});
+  await panel.getByRole("button",{name:"स्थिति फिर जाँचें"}).click();
+  await expect(panel.getByText("यह दस्तावेज़ वर्तमान मंज़ूरी में उपलब्ध नहीं है।",{exact:true})).toBeVisible();
+  await expect(panel.getByRole("button",{name:"दस्तावेज़ खोलें"})).toHaveCount(0);
+  await expect(panel.getByRole("button",{name:"दस्तावेज़ जारी करें"})).toHaveCount(0);
+  expect(await page.evaluate(()=>qa.calls.filter(call=>!call.name.startsWith("list_")))).toEqual([]);
+ }
+ const history=await boot(page,{existing:true});
+ await page.evaluate(()=>{qa.row.role_current=false;});
+ await history.getByRole("button",{name:"स्थिति फिर जाँचें"}).click();
+ await expect(history.getByText(/भूमिका लंबित या वर्तमान नहीं/)).toBeVisible();
+ await history.getByRole("button",{name:"दस्तावेज़ खोलें"}).click();
+ await expect(history.getByText(TERMS,{exact:true})).toBeVisible();
+ const download=page.waitForEvent("download");
+ await history.getByRole("button",{name:"प्रिंट योग्य HTML डाउनलोड करें"}).click();
+ const html=await fs.readFile(await (await download).path(),"utf8");
+ expect(html).toContain("स्वीकृति की पावती; भूमिका मंज़ूरी का प्रमाण नहीं");
+ expect(html).not.toContain("ग्रामसेतु की वर्तमान भूमिका जाँची गई");
+});
 test("actual-shaped approved agreement receipt downloads safe printable HTML; owner switch clears",async({page})=>{
  const p=await boot(page);
  await expect(p.locator("[data-enrollment-reference]")).toHaveText(EN);
