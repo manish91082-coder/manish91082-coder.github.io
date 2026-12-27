@@ -6019,6 +6019,28 @@ test("City shortlist labels general export guidance as a category reference", as
   }
 });
 
+test("City craft shortlist distinguishes heritage sources from seller evidence", async ({ page, request }) => {
+  await openApp(page);
+  const response = await request.get("./catalogue-v0.5.json");
+  expect(response.ok()).toBe(true);
+  const { records } = await response.json();
+  const provenance = page.locator(".provenance-panel");
+  for (const sku of [
+    "CRAFT-0018", "CRAFT-0029", "CRAFT-0034", "CRAFT-0040", "CRAFT-0043", "CRAFT-0045",
+    "CRAFT-0047", "CRAFT-0048", "CRAFT-0049", "CRAFT-0052", "CRAFT-0054", "CRAFT-0064"
+  ]) {
+    const record = records.find(row => row.id === sku);
+    expect(record.source_reference_scope).toBe("CATEGORY_REFERENCE");
+    expect(record.seller_verified).toBe(false);
+    await page.evaluate(id => { location.hash = "#/product/" + id; }, sku);
+    await expect(provenance).toContainText(sku);
+    await expect(provenance.getByRole("link", { name: "श्रेणी का संदर्भ खोलें ↗", exact: true }))
+      .toHaveAttribute("href", record.source_url);
+    await expect(provenance.getByRole("link", { name: "मूल स्रोत खोलें ↗", exact: true })).toHaveCount(0);
+    await expect(page.getByText("यह खरीदने योग्य listing नहीं है।", { exact: false })).toBeVisible();
+  }
+});
+
 test("dated research evidence does not turn a product reference into a sellable listing", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/product/MP-0062"; });
