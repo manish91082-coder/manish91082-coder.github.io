@@ -43,9 +43,9 @@ function rpc(name,args={}){
  if(!config||!allow.has(name)||offline())throw Error("BAG_RPC_DENIED");return config.callRpc(name,args);
 }
 function validOffer(o){return o&&ID.test(o.id||"")&&o.mode===config?.mode&&MODELS.has(o.sale_model)&&typeof o.product_name==="string"&&o.product_name.length<=300&&typeof o.public_name==="string"&&o.public_name.length<=300&&Number.isInteger(o.max_quantity)&&o.max_quantity>=1&&o.max_quantity<=100&&amount(o.unit_price_minor)&&o.unit_price_minor>0&&amount(o.tax_per_unit_minor)&&amount(o.pickup_fee_minor);}
-export async function addCityCommercialOfferToBag(offer,quantity=1){
+export async function addCityCommercialOfferToBag(offer,quantity=1,isCurrent=()=>true){
  const c=config;if(!c||offline()||!validOffer(offer)||!Number.isInteger(quantity)||quantity<1||quantity>offer.max_quantity)return false;
- const id=await account();if(!id||offline()||c!==config||busy||pending?.submitted)return false;
+ const id=await account();if(!id||offline()||c!==config||busy||pending?.submitted||!isCurrent())return false;
  const old=entries.get(offer.id),next=(old?.quantity??0)+quantity;
  if(next>offer.max_quantity||(!old&&entries.size>=12))return false;
  const retainPickup=old&&old.offer.revision===offer.revision&&old.offer.location_name===offer.location_name;

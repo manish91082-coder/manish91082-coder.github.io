@@ -215,7 +215,7 @@
     },
     "gramsetu/marketplace/city-commercial-bag.js": {
       "mode": "100644",
-      "sha256": "b4775766f48dc7510c38b7e0a88efbd9ce7fb31165979dbb49fd27fd26a2bbc9"
+      "sha256": "3faa9aef55cd1e3a0e1e70f34474c71b00496eeec875b5a7f4ec15e57132dce2"
     },
     "gramsetu/marketplace/city-commercial-build.js": {
       "mode": "100644",
@@ -223,7 +223,7 @@
     },
     "gramsetu/marketplace/city-commercial-buyer.js": {
       "mode": "100644",
-      "sha256": "e180e9f54b172e378523356d280a6a528724f962a1dddaac242e2501aa0832ee"
+      "sha256": "05f238827c3430e5fbe57d863ba14d7e7bc839881cc80b9fb9e2e0c8ec28ef9e"
     },
     "gramsetu/marketplace/city-commercial-catalogue-import.js": {
       "mode": "100644",
@@ -1411,7 +1411,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-bag.spec.cjs": {
       "mode": "100644",
-      "sha256": "8f86f620122f9175239012d24ce284278c21e15d312a2a349680c90371cdfd17"
+      "sha256": "5384d896aefda471004959ca866cf6062d04f1921437d438252641d559dd91c4"
     },
     "gramsetu/marketplace/e2e/city-commercial-buyer-offline-restore.cjs": {
       "mode": "100644",
@@ -1423,7 +1423,7 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-buyer-restore.cjs": {
       "mode": "100644",
-      "sha256": "a828afb55d475ebe9c40d9e43c9a8cf862f949b0b8b0b3e37a6e5a1d2aa1b73d"
+      "sha256": "c5e4ee45d1751fc4d191c8b80c6c86931d80556dc76e42d83d5e6b493036175b"
     },
     "gramsetu/marketplace/e2e/city-commercial-cancel-buyer-restore.cjs": {
       "mode": "100644",
@@ -1771,7 +1771,7 @@
     },
     "gramsetu/marketplace/e2e/rich-city-checkout-capability-restore.cjs": {
       "mode": "100644",
-      "sha256": "fdeed4c8f383ec5f78e316178b69bd200c873f3087ec352217bbb0f4ebad5435"
+      "sha256": "07cb39408ec871e016caee1635874b785bbfd0666f9ab0fb79decb723872ca22"
     },
     "gramsetu/marketplace/e2e/rich-city-closed-archive.cjs": {
       "mode": "100644",

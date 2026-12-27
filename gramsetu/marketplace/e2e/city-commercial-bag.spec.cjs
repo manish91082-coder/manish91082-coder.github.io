@@ -11,7 +11,10 @@ async function boot(page,options={}){
  await page.evaluate(async ({offers,TERMS,U,OTHER,S1,S2,L1,L2,MER1,MER2,SITE,options})=>{
   const mod=await import("/gramsetu/marketplace/city-commercial-bag.js"),target=document.createElement("main");target.id="bag-qa";document.body.append(target);
   const state=window.qa={user:U,calls:[],mod,target,options,receipt:null,submitted:null,quoteVersion:1,quoteUnavailable:false,quoteTimeChanged:false};
-  const config={enabled:options.enabled!==false,mode:"test",getSession:async()=>({user:{id:state.user}}),loadApprovedOfferTerms:async()=>options.badTerms?"wrong":TERMS,
+  const config={enabled:options.enabled!==false,mode:"test",getSession:async()=>{
+    if(state.holdSession){state.holdSession=false;await new Promise(resolve=>{state.releaseSession=resolve;});}
+    return {user:{id:state.user}};
+   },loadApprovedOfferTerms:async()=>options.badTerms?"wrong":TERMS,
    callRpc:async(name,args={})=>{
     state.calls.push({name,args:JSON.parse(JSON.stringify(args))});
     const moved=args.p_scope===S1&&state.quoteTimeChanged;
@@ -287,4 +290,20 @@ test("food consent displays both canonical quote fields and rejects a changed qu
  await expect(label).toContainText("संपर्क में आ सकता है: सोया");
  await expect(reviewed.getByRole("checkbox")).not.toBeChecked();
  expect(await page.evaluate(()=>qa.calls.some(x=>x.name.startsWith("submit_")))).toBe(false);
+});
+
+test("an invalidated selection cannot join the bag after its delayed session check",async({page})=>{
+ await boot(page);
+ await page.evaluate(()=>{
+  qa.holdSession=true;
+  qa.selectionCurrent=true;
+  qa.pendingAdd=qa.mod.addCityCommercialOfferToBag(qa.offers[0],1,()=>qa.selectionCurrent);
+ });
+ await page.waitForFunction(()=>typeof qa.releaseSession==="function");
+ const result=await page.evaluate(async()=>{
+  qa.selectionCurrent=false;qa.releaseSession();
+  const added=await qa.pendingAdd;
+  return {added,count:qa.mod.cityCommercialBagCount(),calls:qa.calls};
+ });
+ expect(result).toEqual({added:false,count:2,calls:[]});
 });

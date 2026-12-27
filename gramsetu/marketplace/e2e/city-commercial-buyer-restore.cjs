@@ -29,7 +29,10 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   const m=await import('/buyer.js'),target=document.querySelector('#target');
   const qs={offer_scope_id:S,sku_code:'QA-CITY-CLOTH',pickup_slot_id:SL,quantity:1,revision:1,mode:'test',terms_sha256:H,currency:'INR',unit_price_minor:2500,subtotal_minor:2500,tax_minor:0,pickup_fee_minor:500,total_minor:3000,sale_model:'INDEPENDENT_SELLER_ONLINE',seller_of_record_id:S,stock_owner_id:S,invoice_issuer_id:S,refund_owner_id:S,opens_at:'2026-12-23T17:00:00',closes_at:'2026-12-23T19:00:00'};
   const state=window.qa={user:U,calls:[],wrong:true,rows:[],m,target,holdQuote:false,holdTerms:false,price:2500,taxPerPack:0,quoteCenter:'सर्वर से जाँचा केंद्र'};
-  const config={enabled:true,mode:'test',getSession:async()=>state.user?{user:{id:state.user}}:null,loadApprovedOfferTerms:async()=>{if(state.holdTerms){state.holdTerms=false;await new Promise(r=>{state.releaseTerms=r;});}return state.wrong?'wrong':T;},callRpc:async(name,args)=>{state.calls.push({name,args});switch(name){
+  const config={enabled:true,mode:'test',getSession:async()=>{
+  if(state.holdSession){state.holdSession=false;await new Promise(resolve=>{state.releaseSession=resolve;});}
+  return state.user?{user:{id:state.user}}:null;
+ },loadApprovedOfferTerms:async()=>{if(state.holdTerms){state.holdTerms=false;await new Promise(r=>{state.releaseTerms=r;});}return state.wrong?'wrong':T;},callRpc:async(name,args)=>{state.calls.push({name,args});switch(name){
   case 'list_city_commercial_pickup_offers':{const card={id:S,sku_code:'QA-CITY-CLOTH',mode:'test',sale_model:'INDEPENDENT_SELLER_ONLINE',product_name:'कपड़ा',public_name:'कारीगर',district:'उज्जैन',village:'गाँव',net_quantity:state.measuredPack?250:1,quantity_unit:state.measuredPack?'ग्राम':'piece',unit_price_minor:2500,tax_per_unit_minor:0,pickup_fee_minor:500,max_quantity:2,location_name:'केंद्र'};return [card,{...card,id:L,mode:'live',product_name:'गलत मोड'},...(state.comparisonOffers??[]).map(offer=>({...card,...offer}))];}
   case 'list_city_commercial_offer_media':return state.media??[];
   case 'list_my_city_commercial_pickup_slots':return state.noSlots?[]:[{slot_id:SL,opens_at:qs.opens_at+'Z',closes_at:qs.closes_at+'Z'},{slot_id:SL2,opens_at:'2026-12-23T19:00:00',closes_at:'2026-12-23T21:00:00'}];
@@ -60,6 +63,18 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  });
  await search();
  await noPhoto.waitFor();assert.equal(await photo.count(),0);assert.equal(mediaRequests.length,0);
+ const pickupPin=page.getByLabel('अपना पिन कोड');
+ await page.evaluate(()=>{qa.holdSession=true;});
+ await offer.getByRole('button',{name:'थैले में जोड़ें'}).click();
+ await page.waitForFunction(()=>typeof qa.releaseSession==='function');
+ await pickupPin.fill('456003');
+ await page.evaluate(async()=>{qa.releaseSession();await new Promise(resolve=>setTimeout(resolve,0));});
+ assert.equal(await pickupPin.count(),1,'An old PIN offer must not open pickup controls');
+ assert.equal(await pickupPin.inputValue(),'456003');
+ assert.equal(await page.evaluate(()=>qa.calls.filter(call=>call.name==='list_my_city_commercial_pickup_slots').length),0);
+ assert.equal(await page.locator('[data-offer]').count(),0);
+ console.log('PASS changing PIN during Add to bag invalidates the old offer',viewport.width);
+
  await page.evaluate(()=>{
   qa.panel.dispose();
   qa.user=null;

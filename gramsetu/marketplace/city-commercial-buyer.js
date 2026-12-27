@@ -158,9 +158,16 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   `${cfg.reviewOnly?'उदाहरण दाम। ':''}${item.net_quantity} ${item.quantity_unit}, ${money(item.unit_price_minor)} प्रति पैक`,
   comparison,`कर ${money(item.tax_per_unit_minor)} प्रति पैक। केंद्र शुल्क ${money(item.pickup_fee_minor)}`],item.product_name);
  appendCityFoodLabelNotice(card,item.category_class,null,hasReviewedFoodLabelRoute(cfg,item.category_class)?()=>readReviewedFoodLabel(cfg.readFoodLabel,item.id,item.revision):null);
- cards.append(card);if(cfg.reviewOnly){card.append(node('p','केवल देखने के लिए · खरीद उपलब्ध नहीं',{'role':'note'}));continue;}if(cfg.pickupCheckoutEnabled===false){const needsSignIn=cfg.pickupCheckoutSignInRequired===true;card.append(node('p',needsSignIn?'खरीद के लिए अधिकृत खाते में साइन इन करें। उपलब्धता केवल देखें।':'खरीद की पूरी जाँची क्षमता अभी उपलब्ध नहीं। उपलब्धता केवल देखें।',{'role':'note'}));if(needsSignIn)card.append(node('a','साइन इन करें',{href:'#/account',class:'gs-action'}));continue;}if(cfg.mode==='live'){const disclosure=node('div',null);card.append(disclosure);const disclosed=await mountCityCommercialPublicOfferDisclosure(item,disclosure);if(!valid(e)||pin.value!==requestedPin)return;if(!disclosed)continue;}card.append(button('थैले में जोड़ें',()=>guarded(async x=>{const id=await session(x);if(!valid(x))return;if(cfg.mode==='live'){const previous=card.querySelector('[data-city-public-offer]');previous?.parentElement?.remove();const current=node('div',null);card.append(current);if(!await mountCityCommercialPublicOfferDisclosure(item,current)||!valid(x)){card.querySelector('button')?.remove();notice('वर्तमान विक्रेता जानकारी उपलब्ध नहीं।');return;}}if(!id){notice('पहले साइन इन करें।');cards.prepend(login());return;}if(cfg.batchBagEnabled===true){
-  const added=await (await import("./city-commercial-bag.js")).addCityCommercialOfferToBag(item,1);
-  if(!valid(x))return;
+ cards.append(card);if(cfg.reviewOnly){card.append(node('p','केवल देखने के लिए · खरीद उपलब्ध नहीं',{'role':'note'}));continue;}if(cfg.pickupCheckoutEnabled===false){const needsSignIn=cfg.pickupCheckoutSignInRequired===true;card.append(node('p',needsSignIn?'खरीद के लिए अधिकृत खाते में साइन इन करें। उपलब्धता केवल देखें।':'खरीद की पूरी जाँची क्षमता अभी उपलब्ध नहीं। उपलब्धता केवल देखें।',{'role':'note'}));if(needsSignIn)card.append(node('a','साइन इन करें',{href:'#/account',class:'gs-action'}));continue;}if(cfg.mode==='live'){const disclosure=node('div',null);card.append(disclosure);const disclosed=await mountCityCommercialPublicOfferDisclosure(item,disclosure);if(!valid(e)||pin.value!==requestedPin)return;if(!disclosed)continue;}card.append(button('थैले में जोड़ें',()=>guarded(async x=>{
+  const currentOffer=()=>valid(x)&&card.isConnected&&pin.value===requestedPin;
+  const id=await session(x);if(!currentOffer())return;
+  if(cfg.mode==='live'){const previous=card.querySelector('[data-city-public-offer]');previous?.parentElement?.remove();const current=node('div',null);card.append(current);const disclosed=await mountCityCommercialPublicOfferDisclosure(item,current);
+   if(!currentOffer())return;
+   if(!disclosed){card.querySelector('button')?.remove();notice('वर्तमान विक्रेता जानकारी उपलब्ध नहीं।');return;}}if(!id){notice('पहले साइन इन करें।');cards.prepend(login());return;}if(cfg.batchBagEnabled===true){
+  const {addCityCommercialOfferToBag}=await import("./city-commercial-bag.js");
+  if(!currentOffer())return;
+  const added=await addCityCommercialOfferToBag(item,1,currentOffer);
+  if(!currentOffer())return;
   if(!added){notice('यह पैक थैले में नहीं जुड़ा। थैले की मात्रा या अपने खाते की स्थिति जाँचें।');return;}
   location.hash='/workspace/customer/cart';return;
  }if(pending?.submitted){notice('पिछले ऑर्डर का परिणाम पहले सत्यापित करें।');await renderOrders(x);return;}bag=item;pending=null;await showBag(x);})));}});});}
