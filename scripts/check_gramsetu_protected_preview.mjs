@@ -65,8 +65,11 @@ export async function checkProtectedPreview({ expected, deployment, manifestByte
       deployment.origin !== expected.origin || deployment.sourceSha !== expected.sourceSha ||
       deployment.target !== 'preview' || deployment.state !== 'READY') fail('DEPLOYMENT_MISMATCH');
 
-  const { manifest, entries } = inspectedManifest(expected, manifestBytes);
+  const reviewed = inspectedManifest(expected, manifestBytes);
+  return checkReviewedPreviewAssets(expected, reviewed, readAsset);
+}
 
+async function checkReviewedPreviewAssets(expected, { manifest, entries }, readAsset) {
   async function reviewedAsset(name, hash) {
     let bytes;
     try {
@@ -152,14 +155,12 @@ export async function checkCurrentCityProtectedPreview({
   if (enabled !== true) fail('PREVIEW_CHECK_DISABLED');
   if (typeof readAsset !== 'function') fail('CURRENT_CITY_BINDING_REQUIRED');
   const binding = currentBinding(expected);
-  const deployment = await observeCurrentDeployment(binding, observeDeployment, clock);
-  const result = await checkProtectedPreview({
-    expected: binding, deployment, manifestBytes,
-    readAsset: (name, { maxBytes }) => readAsset({
-      method: 'GET', origin: binding.origin, pathname: '/gramsetu/marketplace/' + name,
-      maxBytes, redirect: 'error', signal: AbortSignal.timeout(15_000),
-    }),
-  });
+  const reviewed = inspectedManifest(binding, manifestBytes);
+  await observeCurrentDeployment(binding, observeDeployment, clock);
+  const result = await checkReviewedPreviewAssets(binding, reviewed, (name, { maxBytes }) => readAsset({
+    method: 'GET', origin: binding.origin, pathname: '/gramsetu/marketplace/' + name,
+    maxBytes, redirect: 'error', signal: AbortSignal.timeout(15_000),
+  }));
   await observeCurrentDeployment(binding, observeDeployment, clock);
   return { ...result, repository: cityRepository, gitRef: cityRef, projectId: binding.projectId };
 }

@@ -174,17 +174,29 @@ test('wrong provider project, branch, repo, deployment, build, origin, target or
   }
 });
 
-test('stale or future metadata and modified manifest deny before any asset read', async () => {
+test('stale or future metadata denies before any asset read', async () => {
   for (const skew of [-60_000, 1000]) {
     const run = currentBranchFixture();
     run.metadata.observedAtMs += skew;
     await assert.rejects(checkCurrentCityProtectedPreview(run.options), /DEPLOYMENT_OBSERVATION_STALE/);
     assert.deepEqual(run.events, ['observe']);
   }
+});
+
+test('invalid local manifest denies before provider metadata or asset requests', async () => {
   const run = currentBranchFixture();
+  const manifest = JSON.parse(run.options.manifestBytes.toString());
   run.options.manifestBytes[0] = 0;
   await assert.rejects(checkCurrentCityProtectedPreview(run.options), /MANIFEST_DIGEST_MISMATCH/);
-  assert.deepEqual(run.events, ['observe']);
+  assert.deepEqual(run.events, []);
+
+  const closed = currentBranchFixture();
+  const manifestBytes = Buffer.from(JSON.stringify({ ...manifest, mode: 'DEFAULT_CLOSED_REVIEW' }));
+  await assert.rejects(checkCurrentCityProtectedPreview({
+    ...closed.options, manifestBytes,
+    expected: { ...closed.options.expected, manifestSha256: createHash('sha256').update(manifestBytes).digest('hex') },
+  }), /UNSAFE_MANIFEST/);
+  assert.deepEqual(closed.events, []);
 });
 
 test('observation errors are redacted and an invalid final observation cannot report success', async () => {
