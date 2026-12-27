@@ -41,7 +41,7 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    if(state.invalidSlots)return [{slot_id:SL,opens_at:'invalid',closes_at:qs.closes_at}];
    return state.noSlots?[]:[{slot_id:SL,opens_at:state.slotOpensOverride??qs.opens_at+'Z',closes_at:qs.closes_at+'Z'},{slot_id:SL2,opens_at:'2026-12-23T19:00:00',closes_at:'2026-12-23T21:00:00'}];
   case 'read_my_city_commercial_pickup_quote':if(state.quoteUnavailable)throw Error('commercial_pickup_offer_unavailable');if(state.holdQuote){state.holdQuote=false;await new Promise(r=>{state.releaseQuote=r;});}return {...qs,pickup_slot_id:args.p_slot,quantity:args.p_quantity,unit_price_minor:state.price,subtotal_minor:state.price*args.p_quantity,tax_minor:state.taxPerPack*args.p_quantity,total_minor:(state.price+state.taxPerPack)*args.p_quantity+500,pickup_site_name:state.quoteCenter,pickup_location_id:state.quoteCenterId??L,opens_at:state.quoteOpens??(args.p_slot===SL2?'2026-12-23T19:00:00':qs.opens_at),closes_at:args.p_slot===SL2?'2026-12-23T21:00:00':qs.closes_at};
-  case 'submit_my_city_commercial_pickup':state.rows=[{order_id:O,order_number:'QA-order',order_status:'PACKED',payment_status:'CAPTURED',amount_minor:3000,currency:'INR',quantity:1,product_name:'कपड़ा',seller_name:'कारीगर',pickup_site_name:'केंद्र',mode:'test',proof_reissue_possible:true}];if(state.lostOnce){state.lostOnce=false;throw Error('QA response lost after commit');}return O;
+  case 'submit_my_city_commercial_pickup':state.rows=[{order_id:O,order_number:'QA-order',order_status:'PACKED',payment_status:'CAPTURED',amount_minor:3000,currency:'INR',quantity:1,product_name:'कपड़ा',seller_name:'कारीगर',pickup_site_name:'केंद्र',mode:'test',seller_of_record_id:qs.seller_of_record_id,sale_model:qs.sale_model,opens_at:qs.opens_at,closes_at:qs.closes_at,pickup_site_active:true,proof_reissue_possible:true}];if(state.lostOnce){state.lostOnce=false;throw Error('QA response lost after commit');}return O;
   case 'list_my_city_commercial_orders':{
    if(state.user!==U)return [];
    if(state.holdOrders)await new Promise(resolve=>{state.releaseOrders=resolve;});
@@ -483,15 +483,45 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
 
  // A centre can close after rendering. Recheck the exact paid order before revealing proof.
  const reveal=order.getByRole('button',{name:'केंद्र पर देने का एकबारगी प्रमाण दिखाएँ'});
- // The older projection has no pickup_site_active. A fresh negative
- // eligibility decision must prevent reveal, even if the card is stale.
- await page.evaluate(()=>{qa.rows[0].proof_reissue_possible=false;});
- const previous=await reveal.elementHandle();
- await reveal.press('Enter');
- await previous.waitForElementState('hidden',{timeout:4000});
- assert.equal(await order.locator('[data-commercial-proof]').count(),0);
- await page.evaluate(()=>{qa.rows[0].proof_reissue_possible=true;});
- await reread();
+ // Exact 0155/0206 projection: reissue eligibility did not check an active centre.
+ const canonical=await page.evaluate(()=>structuredClone(qa.rows[0]));
+ const {pickup_site_active,...legacy}={...canonical,created_at:'2026-12-22T12:00:00Z',eligible_until:'2099-01-01T00:00:00Z'};
+ assert.equal(legacy.proof_reissue_possible,true);
+ const project=async row=>{
+  await page.evaluate(row=>{qa.rows=[row];},row);
+  const previous=await order.elementHandle();
+  await reread();
+  await previous.waitForElementState('hidden',{timeout:4000});
+  await order.waitFor();
+ };
+ await project(legacy);
+ if(await reveal.count()){
+  await reveal.click();
+  await page.waitForFunction(()=>!document.querySelector('[aria-disabled=true]'));
+ }
+ assert.equal(await order.locator('[data-commercial-proof]').count(),0,'legacy projection must not reveal proof');
+ assert.equal(await reveal.count(),0);
+ for(const patch of [{pickup_site_active:'true'},{pickup_site_active:null},{quantity:null},{quantity:0},{quantity:'1'},
+  {seller_of_record_id:null},{seller_of_record_id:'bad'},{pickup_site_name:' '},{pickup_site_name:null},
+  {sale_model:'UNKNOWN'},{opens_at:'invalid'},{closes_at:canonical.opens_at},{amount_minor:0}]){
+  await project({...canonical,...patch});
+  assert.equal(await reveal.count(),0,Object.keys(patch)[0]);
+ }
+ for(const key of ['quantity','seller_of_record_id','pickup_site_name','sale_model','opens_at','closes_at']){
+  const incomplete={...canonical};delete incomplete[key];await project(incomplete);
+  assert.equal(await reveal.count(),0,key);
+ }
+ await project(canonical);
+ for(const patch of [{pickup_site_active:null},{quantity:2},{seller_of_record_id:Other},{pickup_site_name:'दूसरा केंद्र'},
+   {amount_minor:3100},{sale_model:'FRANCHISE_RETAIL_OWNED'},{opens_at:'2026-12-25T10:00:00Z'},{closes_at:'2027-01-01T10:00:00Z'}]){
+  await page.evaluate(patch=>{qa.staleSlotProjection={...qa.rows[0],...patch};},patch);
+  const before=await reveal.elementHandle();
+  await reveal.press('Enter');
+  await before.waitForElementState('hidden',{timeout:4000});
+  await reveal.waitFor();
+  assert.equal(await order.locator('[data-commercial-proof]').count(),0,Object.keys(patch)[0]);
+ }
+ console.log('PASS 0155/0206 missing site, malformed identity and changed fresh pickup row denied',viewport.width);
  const oldReveal=await reveal.elementHandle();
  await page.evaluate(()=>{qa.rows[0].pickup_site_active=true;});
  await reread();
@@ -518,21 +548,30 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  assert.equal(await listReads(),beforeConceal);
  await reveal.press('Enter');
  await order.locator('[data-commercial-proof]').waitFor();
- await page.evaluate(()=>window.dispatchEvent(new Event('pagehide')));
- assert.equal(await order.locator('[data-commercial-proof]').count(),0);
- await page.evaluate(()=>{qa.holdOrders=true;qa.releaseOrders=null;});
- await reveal.press('Enter');
- await page.waitForFunction(()=>typeof qa.releaseOrders==='function');
- await page.evaluate(()=>{
-  window.dispatchEvent(new Event('pagehide'));
-  qa.holdOrders=false;qa.releaseOrders();
- });
- await page.waitForFunction(()=>!document.querySelector('[aria-disabled=true]'));
- assert.equal(await order.locator('[data-commercial-proof]').count(),0);
- assert.equal(await listReads(),beforeConceal+2);
- await reveal.press('Enter');
- await order.locator('[data-commercial-proof]').waitFor();
- console.log('PASS keyboard proof concealment, pagehide during read, fresh explicit reveal',viewport.width);
+ for(const event of ['pagehide','visibilitychange']){
+  const hide=()=>page.evaluate(event=>{
+   if(event==='pagehide')window.dispatchEvent(new Event(event));
+   else{
+    Object.defineProperty(document,'hidden',{configurable:true,value:true});
+    document.dispatchEvent(new Event(event));
+    delete document.hidden;
+   }
+  },event);
+  await hide();
+  assert.equal(await order.locator('[data-commercial-proof]').count(),0);
+  await page.evaluate(()=>{qa.holdOrders=true;qa.releaseOrders=null;});
+  await reveal.press('Enter');
+  await page.waitForFunction(()=>typeof qa.releaseOrders==='function');
+  await hide();
+  await page.evaluate(()=>{qa.holdOrders=false;qa.releaseOrders();});
+  await page.waitForFunction(()=>!document.querySelector('[aria-disabled=true]'));
+  assert.equal(await order.locator('[data-commercial-proof]').count(),0);
+
+  await reveal.press('Enter');
+  await order.locator('[data-commercial-proof]').waitFor();
+ }
+ assert.equal(await listReads(),beforeConceal+5);
+ console.log('PASS keyboard proof concealment, pagehide and visibilitychange during read, fresh explicit reveal',viewport.width);
  await page.evaluate(()=>{qa.rows[0].pickup_site_active=false;qa.rows[0].proof_reissue_possible=false;});
  await reread();
  await order.getByText(/अभी केंद्र न जाएँ/).waitFor();

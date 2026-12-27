@@ -570,19 +570,29 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   show.setAttribute('aria-expanded','false');
   return show;
  }
+ function validPickupProofOrder(row){
+  // Legacy reissue eligibility alone does not attest centre availability.
+  return row?.pickup_site_active===true&&row.mode===cfg.mode&&
+   row.order_status==='PACKED'&&row.payment_status==='CAPTURED'&&row.currency==='INR'&&
+   Number.isSafeInteger(row.amount_minor)&&row.amount_minor>0&&Number.isSafeInteger(row.quantity)&&row.quantity>0&&
+   typeof row.seller_of_record_id==='string'&&uuid.test(row.seller_of_record_id)&&validOfferLabel(row.pickup_site_name,300)&&
+   ['INDEPENDENT_SELLER_ONLINE','FRANCHISE_RETAIL_OWNED'].includes(row.sale_model)&&
+   pickupTime(row.opens_at)<pickupTime(row.closes_at);
+ }
+ function samePickupInstant(a,b){
+  const fraction=value=>(/\.(\d+)/.exec(value)?.[1]??'').padEnd(6,'0');
+  return pickupTime(a)===pickupTime(b)&&fraction(a)===fraction(b);
+ }
  async function pickupSiteStillActive(order,actor,epoch,reissue=false){
-  // Older order projections omit the centre flag. Only a positive server
-  // eligibility decision can substitute, and a fresh read must confirm it.
-  const eligible=row=>row?.pickup_site_active===true||
-   (!Object.hasOwn(order,'pickup_site_active')&&row&&!Object.hasOwn(row,'pickup_site_active')&&row.proof_reissue_possible===true);
-  if(!eligible(order)){
+  if(!validPickupProofOrder(order)){
    notice('केंद्र की पुष्टि नहीं हुई। प्रमाण दिखाने से पहले स्थिति फिर जाँचें।');
    return false;
   }
   const rows=await rpc('list_my_city_commercial_orders',{p_limit:orderListLimit});
   if(!valid(epoch)||await session(epoch)!==actor)return false;
   const current=validOrderList(rows)?rows.find(row=>row.order_id===order.order_id&&row.mode===cfg.mode):null;
-  if(eligible(current)&&(!reissue||current.proof_reissue_possible===true)&&current.order_status==='PACKED'&&current.payment_status==='CAPTURED'&&
+  if(validPickupProofOrder(current)&&(!reissue||current.proof_reissue_possible===true)&&current.sale_model===order.sale_model&&
+   samePickupInstant(current.opens_at,order.opens_at)&&samePickupInstant(current.closes_at,order.closes_at)&&
    current.currency===order.currency&&current.amount_minor===order.amount_minor&&current.quantity===order.quantity&&
    current.seller_of_record_id===order.seller_of_record_id&&current.pickup_site_name===order.pickup_site_name)return true;
   await renderOrders(epoch);
@@ -755,7 +765,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  }else if(o.order_status==='PACKED'&&o.payment_status==='CAPTURED'){
   const pickup=node('div',null,{'data-commercial-pickup-next':'true'});
   const opens=orderTime(o.opens_at),closes=orderTime(o.closes_at);
-  if(typeof o.opens_at==='string'&&typeof o.closes_at==='string'&&opens<closes){
+  if(validPickupProofOrder(o)){
    const window=node('p','बुकिंग में दर्ज समय: ');
    window.append(node('time',time(o.opens_at),{datetime:opens.toISOString()}),' से ',node('time',time(o.closes_at),{datetime:closes.toISOString()}));
    const now=Date.now();
@@ -896,7 +906,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  }
  if(cfg.mode==='test'&&typeof cfg.readTestBatchReceipt==='function')mountTestBatchReceipt(card,o,id);
  mountPayment(card,o,id,slotPaymentAllowed);
- if(!closed&&o.order_status==='PACKED'&&o.payment_status==='CAPTURED'){
+ if(!closed&&validPickupProofOrder(o)){
   const raw=proofs.get(o.order_id);
   if(raw||cfg.batchBagEnabled===true)card.append(proofButton(card,o,id,raw));
   if(!raw){if(o.proof_reissue_possible===true&&typeof cfg.authorizeProofReissue==='function'){
