@@ -55,8 +55,10 @@ export function comparablePackPrice(offer, packPriceMinor) {
 }
 function appendComparisonPrice(target,offer,price,example=false){
  const comparison=comparablePackPrice(offer,price);
- if(comparison)target.append(node('p',`${example?'उदाहरण तुलना का भाव':'तुलना का भाव'}: ${comparison} (कर और केंद्र शुल्क अलग)`));
- return comparison;
+ if(!comparison)return "";
+ const disclosure=`${comparison} (कर और केंद्र शुल्क अलग)`;
+ target.append(node('p',`${example?'उदाहरण तुलना का भाव':'तुलना का भाव'}: ${disclosure}`));
+ return disclosure;
 }
 function appendPriceReadout(target,label,priceParts,productName=""){
  const status=node('p','',{role:'status'});
@@ -140,6 +142,8 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  if(!Array.isArray(result)||result.some(x=>!validOffer(x)||!['test','live'].includes(x.mode)))throw Error('BAD_OFFERS');const available=result.filter(x=>x.mode===cfg.mode);
  if(!available.length){notice(cfg.reviewOnly?'इस पिन कोड में समीक्षा के लिए कोई काल्पनिक उत्पाद नहीं दिखा।':key?(limited?'सीमित जाँच में इस संग्रह का सत्यापित सामान नहीं दिखा।':'अभी इस पिन कोड में इस संग्रह का खरीदने योग्य सामान नहीं है।'):'अभी इस पिन कोड में खरीदने योग्य सामान नहीं दिखा।');return;}
  notice(cfg.reviewOnly?'काल्पनिक उत्पादों की जानकारी देखें। खरीद अभी बंद है।':limited?'सीमित सत्यापित परिणाम दिख रहे हैं। अपना संग्रह चुनकर अलग जाँच सकते हैं।':'सामान चुनें।');let media=[];if(cfg.publicMediaEnabled===true){try{const found=await rpc('list_city_commercial_offer_media',{p_scope_ids:available.map(i=>i.id),p_mode:cfg.mode});if(Array.isArray(found))media=found;}catch{}if(!valid(e)||pin.value!==requestedPin)return;}for(const item of available){if(!valid(e)||pin.value!==requestedPin)return;const card=node('article',null,{class:'gs-card','data-offer':item.id});if(!cfg.reviewOnly||cfg.publicMediaEnabled===true)card.append(offerPicture(item,media));card.append(node('h3',item.product_name),node('p',item.public_name+' · '+item.district+' · '+item.village+(Object.hasOwn(activities,item.activity_claim)?' · गतिविधि: '+activities[item.activity_claim]:'')),node('p',`${cfg.reviewOnly?'उदाहरण दाम: ':''}${item.net_quantity} ${item.quantity_unit} · ${money(item.unit_price_minor)} प्रति पैक`),node('p',`${cfg.reviewOnly?'उदाहरण शुल्क: ':''}कर ${money(item.tax_per_unit_minor)} प्रति पैक; केंद्र शुल्क ${money(item.pickup_fee_minor)}`),node('p',cfg.reviewOnly?'काल्पनिक विक्रेता और केंद्र का उदाहरण।':item.sale_model==='FRANCHISE_RETAIL_OWNED'?'फ़्रेंचाइज़ स्वयं विक्रेता और बिल देने वाला है।':'स्वतंत्र विक्रेता बिल देगा; केंद्र सामान सौंपेगा।'),node('p',(cfg.reviewOnly?'उदाहरण केंद्र: ':'लेने का केंद्र: ')+item.location_name));const comparison=appendComparisonPrice(card,item,item.unit_price_minor,cfg.reviewOnly);
+ card.append(node('p',cfg.reviewOnly?`उदाहरण सीमा: ${item.max_quantity} पैक।`:
+  `इस जाँच में अधिकतम ${item.max_quantity} पैक। ऑर्डर से पहले केंद्र का समय और स्टॉक फिर जाँचे जाएँगे।`));
  appendPriceReadout(card,'पैक का भाव सुनें',[item.product_name,
   `${cfg.reviewOnly?'उदाहरण दाम। ':''}${item.net_quantity} ${item.quantity_unit}, ${money(item.unit_price_minor)} प्रति पैक`,
   comparison,`कर ${money(item.tax_per_unit_minor)} प्रति पैक। केंद्र शुल्क ${money(item.pickup_fee_minor)}`],item.product_name);

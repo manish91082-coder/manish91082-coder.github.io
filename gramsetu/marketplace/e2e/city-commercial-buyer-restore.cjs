@@ -75,6 +75,8 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await dal.getByText('0.5 kg · ₹70.00 प्रति पैक',{exact:true}).waitFor();
  await dal.getByText('तुलना का भाव: प्रति 100 ग्राम ₹14.00 (कर और केंद्र शुल्क अलग)',{exact:true}).waitFor({timeout:5000});
  await dal.getByText('कर ₹2.50 प्रति पैक; केंद्र शुल्क ₹5.00',{exact:true}).waitFor();
+ await dal.getByText(/^इस जाँच में अधिकतम \d+ पैक। ऑर्डर से पहले केंद्र का समय और स्टॉक फिर जाँचे जाएँगे।$/).waitFor();
+ await dal.getByText(/^लेने का केंद्र: /).waitFor();
  const listen=dal.getByRole('button',{name:/पैक का भाव सुनें/});
  await listen.click({timeout:5000});
  await dal.getByRole('status').filter({hasText:/स्थानीय हिंदी आवाज़ उपलब्ध नहीं/}).waitFor();
@@ -87,7 +89,7 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  const firstRead=await page.evaluate(()=>qaSpeech.read[0]);
  assert.equal(firstRead.voice.localService,true);
  assert.match(firstRead.text,/70\.00 रुपये प्रति पैक.*14\.00 रुपये/s);
- assert.match(firstRead.text,/2\.50 रुपये प्रति पैक.*5\.00 रुपये/s);
+ assert.match(firstRead.text,/14\.00 रुपये.*कर और केंद्र शुल्क अलग.*2\.50 रुपये प्रति पैक.*5\.00 रुपये/s);
  await page.evaluate(()=>qaSpeech.read[0].onerror({type:'error',error:'synthesis-failed'}));
  await dal.getByRole('status').filter({hasText:/हिंदी में दाम सुनाए नहीं जा सके/}).waitFor();
 
@@ -108,7 +110,7 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await measuredQuote.getByRole('button',{name:'कुल हिसाब सुनें',exact:true}).click();
  await page.waitForFunction(()=>qaSpeech.read.length===2);
  const quotedRead=await page.evaluate(()=>qaSpeech.read[1]);
- assert.match(quotedRead.text,/30\.00 रुपये.*12\.00 रुपये.*36\.50 रुपये/s);
+ assert.match(quotedRead.text,/30\.00 रुपये.*12\.00 रुपये.*कर और केंद्र शुल्क अलग.*36\.50 रुपये/s);
  assert.equal(quotedRead.voice.localService,true);
 
  assert.equal(await measuredQuote.getByRole('checkbox').isChecked(),false);
