@@ -1711,7 +1711,7 @@
     },
     "gramsetu/marketplace/e2e/marketplace.spec.cjs": {
       "mode": "100644",
-      "sha256": "dea2f9d56190d424c8be4067349e825714a27c9a898aa99b48171e2da81e4364"
+      "sha256": "aa40199b4dd2653c4620a3cf70cc69f986c69e39cd36b8708dc028050492949f"
     },
     "gramsetu/marketplace/e2e/neon-discovery-smoke.mjs": {
       "mode": "100644",

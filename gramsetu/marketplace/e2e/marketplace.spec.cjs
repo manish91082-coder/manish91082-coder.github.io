@@ -2868,9 +2868,13 @@ test("product image manifest v2 is exact-SKU only, unique and fixed to a 4:3 fra
   await expect(photoCredit.getByRole("link", { name: "मूल फोटो" })).toHaveAttribute("href", "https://commons.wikimedia.org/wiki/File:Besan.JPG");
   for (const sku of ["CRAFT-0033", "LOCAL-0027", "KBR-01-020"]) {
     await page.evaluate(id => { location.hash = "#/product/" + id; }, sku);
-    await expect(page.locator(`.product-detail-art[data-product-id="${sku}"]`)).toHaveAttribute("data-image-kind", "NONE");
-    await expect(page.locator(`.product-detail-art[data-product-id="${sku}"] img`)).toHaveCount(0);
-    await expect(page.getByText("इस उत्पाद की सही तस्वीर तैयार की जा रही है", { exact: true })).toBeVisible();
+    const frame=page.locator(`.product-detail-art[data-product-id="${sku}"]`);
+    await expect(frame).toHaveAttribute("data-image-kind", "NONE");
+    await expect(frame).toHaveAttribute("data-image-status", "IMAGE_PENDING");
+    await expect(frame.locator("img")).toHaveCount(0);
+    const message=frame.locator("xpath=following-sibling::*[1]");
+    await expect(message).toBeVisible();
+    await expect(message).toHaveText("इस उत्पाद की सही तस्वीर अभी उपलब्ध नहीं है");
   }
 });
 
