@@ -147,6 +147,27 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await page.evaluate(()=>{qa.response={...qa.validResponse,orders:qa.validResponse.orders.map((x,i)=>i===0?{...x,order_id:qa.validResponse.batch_id}:x)};});
  await receiptAction.press('Enter');
  await unavailable.waitFor();
+ // UUID regex coercion must not let an array count the same order twice.
+ for(const kind of ['duplicate-array','batch-array','other-array','duplicate-string']){
+  await page.evaluate(kind=>{
+   const copy=structuredClone(qa.validResponse);
+   if(kind==='batch-array')copy.batch_id=[copy.batch_id];
+   else if(kind==='other-array')copy.orders[1].order_id=[copy.orders[1].order_id];
+   else{
+    copy.orders[1]={...copy.orders[0]};
+    if(kind==='duplicate-array')copy.orders[1].order_id=[copy.orders[0].order_id];
+    copy.total_minor=6000;
+    copy.total_pickup_fee_minor=1000;
+   }
+   qa.response=copy;
+  },kind);
+  const reads=await page.evaluate(()=>qa.calls.length);
+  await receiptAction.press('Enter');
+  await page.waitForFunction(n=>qa.calls.length===n+1&&!document.querySelector('[data-test-batch-receipt] [aria-disabled=true]'),reads);
+  assert.equal(await page.getByText(/दर्ज करते समय कुल/).count(),0,kind);
+  assert.equal(await unavailable.count(),1,kind);
+ }
+ console.log('PASS malformed batch and duplicate receipt identifiers denied',viewport.width);
  await page.evaluate(()=>{qa.response=qa.validResponse;});
  await receiptAction.press('Enter');
  await totals.waitFor();

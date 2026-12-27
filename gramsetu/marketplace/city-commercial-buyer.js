@@ -703,14 +703,14 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  }
  function validTestBatchReceipt(receipt,order){
   if(!exactKeys(receipt,['batch_id','order_count','total_minor','total_pickup_fee_minor','currency','mode','payment_model','orders'])||
-   !uuid.test(receipt.batch_id||'')||receipt.mode!=='test'||receipt.currency!=='INR'||
+   typeof receipt.batch_id!=='string'||!uuid.test(receipt.batch_id)||receipt.mode!=='test'||receipt.currency!=='INR'||
    receipt.payment_model!=='SEPARATE_CANONICAL_ORDER_PAYMENTS'||!Array.isArray(receipt.orders)||
    receipt.orders.length<1||receipt.orders.length>12||receipt.orders.length!==receipt.order_count)return false;
   const seen=new Set();
   let total=0,fee=0,requested=false;
   for(const item of receipt.orders){
    if(!exactKeys(item,['order_id','total_minor','pickup_fee_minor','separate_payment_obligation'])||
-    !uuid.test(item.order_id||'')||seen.has(item.order_id)||!isAmount(item.total_minor)||item.total_minor<100||
+    typeof item.order_id!=='string'||!uuid.test(item.order_id)||seen.has(item.order_id)||!isAmount(item.total_minor)||item.total_minor<100||
     !isAmount(item.pickup_fee_minor)||item.pickup_fee_minor>item.total_minor||item.separate_payment_obligation!==true)return false;
    seen.add(item.order_id);
    total+=item.total_minor;
