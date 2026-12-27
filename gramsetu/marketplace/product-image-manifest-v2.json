@@ -47197,9 +47197,17 @@
       "category": "घरेलू सफाई एवं स्वच्छता",
       "category_group": "homecare",
       "division": null,
-      "description_hi": "“नीम आधारित हौसेहोल्द क्लीनर” यह घरेलू सफाई या देखभाल का उत्पाद है। संरचना, उपयोग की सतह, शुद्ध मात्रा, घोलने का अनुपात, प्रयोग-विधि, भंडारण और सुरक्षा निर्देश निर्माता से पुष्टि के बाद दर्ज किए जाएंगे। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।",
-      "description_status": "RESEARCH_PENDING",
-      "description_evidence": [],
+      "description_hi": "यह घर की सतहों की सफाई के लिए नीम वाले उत्पाद की श्रेणी का संदर्भ है। एक निर्माता नीम को फर्श साफ करने वाले अपने उत्पाद की सामग्री में सूचीबद्ध करता है। कैटलॉग में दर्ज इस वस्तु की संरचना, उपयुक्त सतह, सुरक्षा निर्देश, पैक और विक्रेता की पुष्टि बाकी है।",
+      "description_status": "SOURCE_BACKED",
+      "description_evidence": [
+        {
+          "claim": "The manufacturer describes a floor cleaner and lists neem among its ingredients. This is a product-family reference only. It does not verify the proposed GramSetu item, formulation, safety, cleaning performance, pack or seller.",
+          "source_url": "https://www.rusticart.in/products/organic-neem-eucalyptus-floor-cleaner-concentrate-300ml",
+          "source_title": "निर्माता का संदर्भ: नीम वाला फर्श सफाई उत्पाद",
+          "evidence_type": "MANUFACTURER_PRODUCT_REFERENCE",
+          "checked_on": "2026-12-27"
+        }
+      ],
       "image_status": "IMAGE_PENDING",
       "image_kind": "NONE",
       "image": null,
