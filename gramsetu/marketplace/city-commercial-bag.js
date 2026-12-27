@@ -169,15 +169,22 @@ export function mountCityCommercialBag(path,target){
  }
  async function run(operation,failureMessage="काम की स्थिति अभी स्पष्ट नहीं। पहले स्थिति फिर जाँचें; दोहरा ऑर्डर या भुगतान न करें।",focusOrigin=null){
   if(busy||!live()||networkLocked)return;if(offline()){notice("नेटवर्क नहीं है। थैला इसी टैब में है; फिर जुड़ने पर खुद जाँचें।");return;}busy=true;const c=config;
+  focusOrigin?.setAttribute("aria-disabled","true");
   for(const control of body.querySelectorAll("input, select"))control.disabled=true;
   let missingSlotScope;
   try{const id=await account(),g=epoch;if(!id||!live()||c!==config){notice("पहले अपना अधिकृत खाता खोलें।");return;}missingSlotScope=await operation(id,g,c);}
   catch{notice(failureMessage);}
-  finally{busy=false;if(live())void render(false,focusOrigin,missingSlotScope);}
+  finally{
+   busy=false;
+   focusOrigin?.removeAttribute("aria-disabled");
+   if(live())void render(false,focusOrigin,missingSlotScope);
+  }
  }
  const stable=async(id,g,c)=>!offline()&&await account()===id&&!offline()&&epoch===g&&config===c;
  async function checkPending(id,g,c){
   const d=pending;if(!d?.submitted)return;
+  d.checkedAbsent=false;
+  notice("सर्वर से खरीदारी की स्थिति जाँची जा रही है…");
   const r=await rpc("read_my_city_commercial_pickup_batch",{p_batch_request_id:d.id});
   if(!await stable(id,g,c)||pending!==d)return;
   if(r===null){d.checkedAbsent=true;notice("सर्वर पर खरीदारी अभी नहीं मिली। चाहें तो वही अनुरोध फिर भेजें।");return;}

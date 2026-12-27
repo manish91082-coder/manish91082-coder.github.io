@@ -37,7 +37,14 @@ async function boot(page,options={}){
      const result={batch_id:"cccccccc-cccc-4ccc-8ccc-cccccccccccc",batch_request_id:args.p_batch_request_id,order_count:rows.length,total_minor:rows.reduce((n,x)=>n+x.total_minor,0),total_pickup_fee_minor:rows.reduce((n,x)=>n+x.pickup_fee_minor,0),currency:"INR",mode:"test",payment_model:"SEPARATE_CANONICAL_ORDER_PAYMENTS",orders:rows};
      state.receipt=state.options.badReceipt?{...result,total_minor:1}:result;return state.receipt;
     }
-    if(name==="read_my_city_commercial_pickup_batch")return state.receipt;
+    if(name==="read_my_city_commercial_pickup_batch"){
+     if(state.holdReadback){
+      state.holdReadback=false;
+      await new Promise(resolve=>{state.releaseReadback=resolve;});
+     }
+     if(state.failReadback)throw Error("receipt read unavailable");
+     return state.receipt;
+    }
     if(name==="list_my_city_commercial_orders"){
      if(state.user!==U||!state.options.packed||!state.receipt)return [];
      const rows=state.receipt.orders.map(x=>({order_id:x.order_id,mode:"test",order_status:"PACKED",payment_status:"CAPTURED",pickup_site_active:!state.closedPickup}));
@@ -270,10 +277,28 @@ test("unknown outcome requires explicit read then byte-identical retry, no new r
  const checkStatus=p.getByRole("button",{name:"सर्वर से खरीदारी जाँचें"});
  await expect(checkStatus).toBeFocused();
  await expect(p.getByRole("button",{name:"वही अनुरोध फिर भेजें"})).toHaveCount(0);
+ await page.evaluate(()=>{qa.holdReadback=true;});
  await page.keyboard.press("Enter");
+ await page.waitForFunction(()=>Boolean(qa.releaseReadback));
+ try{
+  await expect(p.getByRole("status")).toContainText("सर्वर से खरीदारी की स्थिति जाँची जा रही है…",{timeout:2500});
+  await expect(checkStatus).toBeFocused();
+  await expect(checkStatus).toHaveAttribute("aria-disabled","true");
+  await page.keyboard.press("Enter");
+  expect(await page.evaluate(()=>qa.calls.filter(x=>x.name==="read_my_city_commercial_pickup_batch"))).toHaveLength(1);
+ }finally{await page.evaluate(()=>qa.releaseReadback());}
  const retry=p.getByRole("button",{name:"वही अनुरोध फिर भेजें"});
  await expect(retry).toBeVisible();
  await expect(checkStatus).toBeFocused();
+ await page.evaluate(()=>{qa.failReadback=true;});
+ await checkStatus.press("Enter");
+ await expect(p.getByRole("status")).toContainText("काम की स्थिति अभी स्पष्ट नहीं।");
+ await expect(retry).toHaveCount(0);
+ await expect(checkStatus).toBeFocused();
+ expect(await page.evaluate(()=>qa.calls.filter(x=>x.name==="submit_my_city_commercial_pickup_batch"))).toHaveLength(1);
+ await page.evaluate(()=>{qa.failReadback=false;});
+ await checkStatus.press("Enter");
+ await expect(retry).toBeVisible();
  await retry.press("Enter");
  await expect(p.locator("[data-commercial-batch-receipt]").getByRole("heading",{name:"सर्वर पर दर्ज खरीदारी"})).toBeFocused();
  const writes=await page.evaluate(()=>qa.calls.filter(x=>x.name==="submit_my_city_commercial_pickup_batch"));expect(writes).toHaveLength(2);expect(writes[0].args).toEqual(writes[1].args);
