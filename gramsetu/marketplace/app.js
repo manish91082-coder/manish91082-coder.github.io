@@ -161,17 +161,19 @@ function catalogueProductLocality(product){
   ? '<span class="locality-identity locality-identity--compact"><small class="locality-scope locality-scope--pending">निर्माण स्थान की पुष्टि बाकी</small></span>'
   : localityMarkup(product.district,true);
 }
+function catalogueSourceHref(value){
+ if(typeof value!=="string"||!/^https?:\/\//i.test(value.trim()))return null;
+ try{
+  const url=new URL(value.trim());
+  return url.hostname&&!url.username&&!url.password?url.href:null;
+ }catch{return null;}
+}
 function descriptionEvidenceFor(product){
  if(product.description_status!=="SOURCE_BACKED"||!Array.isArray(product.description_evidence))return [];
  const evidence=[];
  for(const item of product.description_evidence){
-  const value=item?.url||item?.source_url;
-  if(typeof value!=="string")continue;
-  try{
-   const url=new URL(value);
-   if(!["https:","http:"].includes(url.protocol)||url.username||url.password)continue;
-   evidence.push({url:url.href,title:item.source_title||item.publisher||"मूल संदर्भ",checkedOn:item.checked_on||""});
-  }catch{continue;}
+  const url=catalogueSourceHref(item?.url||item?.source_url);
+  if(url)evidence.push({url,title:item.source_title||item.publisher||"मूल संदर्भ",checkedOn:item.checked_on||""});
  }
  return evidence;
 }
@@ -397,8 +399,8 @@ function browse(r){
  ${notice("यह केवल catalogue reference है। इसे cart preview में रखा जा सकता है, लेकिन seller, exact sellable SKU, कीमत, stock, compliance और serviceability की पुष्टि के बिना वास्तविक checkout या payment नहीं होगा।")}</div>`;
 }
 function serviceReference(p){
- const sourceUrl=String(p.source_url||"").trim();
- const sourceLink=/^https?:\/\//i.test(sourceUrl)
+ const sourceUrl=catalogueSourceHref(p.source_url);
+ const sourceLink=sourceUrl
   ? `<a class="secondary-button" href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">मूल पर्यटन संदर्भ खोलें</a>`
   : "";
  return `<div class="page-shell" data-catalogue-service-reference>
@@ -416,11 +418,11 @@ function product(id){
  const descriptionEvidence=descriptionEvidenceFor(p);
  const descriptionStatusLabel=descriptionEvidence.length?"स्रोत-आधारित संदर्भ उपलब्ध":p.description_status==="SOURCE_BACKED"?"स्रोत लिंक अभी उपलब्ध नहीं":p.description_status==="NEEDS_REVIEW"?"विवरण समीक्षा में":"विवरण पर शोध जारी";
  const descriptionResearchMarkup=descriptionEvidence.length?`<div class="description-evidence-panel"><strong>${descriptionStatusLabel}</strong><p>ये स्रोत उत्पाद-परिवार, कला-परंपरा या दर्ज संदर्भ का समर्थन करते हैं। ये इस विशेष वस्तु, निर्माता, गाँव, बैच, सामग्री या विक्रेता की स्वतंत्र पुष्टि नहीं हैं।</p><div class="description-evidence-links">${descriptionEvidence.map(item=>`<span><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)} ↗</a>${/^\d{4}-\d{2}-\d{2}$/.test(item.checkedOn)?` <small>स्रोत जाँचा <time datetime="${item.checkedOn}">${item.checkedOn}</time></small>`:""}</span>`).join("")}</div></div>`:`<p class="description-status-note">${descriptionStatusLabel}; उत्पाद के वास्तविक विनिर्देश, निर्माता और उपलब्धता की पुष्टि बाकी है।</p>`;
- const sourceLink=has(p.source_url)&&/^https?:\/\//i.test(String(p.source_url).trim());
+ const sourceLink=catalogueSourceHref(p.source_url);
  const sourceName=has(p.source_name), evidenceNote=has(p.evidence_note), sourceStatus=has(p.source_status);
  const categorySource=p.source_reference_scope==="CATEGORY_REFERENCE";
  const sourceLinkMarkup=sourceLink
-  ? `<a class="secondary-button" href="${esc(p.source_url)}" target="_blank" rel="noopener noreferrer">${categorySource?"श्रेणी का संदर्भ खोलें":"मूल स्रोत खोलें"} ↗</a>`
+  ? `<a class="secondary-button" href="${esc(sourceLink)}" target="_blank" rel="noopener noreferrer">${categorySource?"श्रेणी का संदर्भ खोलें":"मूल स्रोत खोलें"} ↗</a>`
   : `<span class="pill pending" data-provenance="source-link-missing">सीधा स्रोत लिंक उपलब्ध नहीं</span>`;
  const sourceState=sourceLink?(categorySource?"श्रेणी का सामान्य संदर्भ":"सीधा URL उपलब्ध"):sourceName?"स्रोत का नाम उपलब्ध, URL नहीं":"स्रोत का नाम और URL दोनों उपलब्ध नहीं";
  const giState=p.gi_registered===true?"रिकॉर्ड में GI पंजीकरण: हाँ (स्वतंत्र जाँच जरूरी)":p.gi_registered===false?"रिकॉर्ड में GI पंजीकरण: नहीं":"GI पंजीकरण स्थिति दर्ज नहीं";

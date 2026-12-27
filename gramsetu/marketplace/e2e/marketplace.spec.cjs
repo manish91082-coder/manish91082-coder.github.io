@@ -2638,7 +2638,8 @@ test("catalogue keeps the product visible when its description evidence is unava
     const payload = await response.json();
     const row = payload.records.find(record => record.id === id);
     description = row.description_hi;
-    row.description_evidence = [null, {source_url:"not an absolute web URL"}, {source_url:"https://"}];
+    row.description_evidence = [null, {source_url:"not an absolute web URL"}, {source_url:"https://"}, {source_url:"https://fixture@example.invalid/reference"}];
+    row.source_url = "https://";
     await route.fulfill({response,json:payload});
   });
   await openApp(page);
@@ -2650,6 +2651,10 @@ test("catalogue keeps the product visible when its description evidence is unava
   await expect(page.locator(".description-status-note")).toContainText("स्रोत लिंक अभी उपलब्ध नहीं");
   await expect(page.locator(".description-evidence-panel a")).toHaveCount(0);
   await expect(page.locator("#app-main")).toContainText(description);
+  await expect(page.locator(".provenance-links")).toContainText("सीधा स्रोत लिंक उपलब्ध नहीं");
+  await expect(page.locator(".provenance-links a")).toHaveCount(0);
+  await page.evaluate(() => {location.hash = "#/product/MP-0001";});
+  await expect(page.locator('.provenance-links a')).toHaveAttribute("href","https://invest.mp.gov.in/export-promotion/");
 });
 
 test("consumer product cards use exact-SKU photos or honest pending states only", async ({ page }) => {
