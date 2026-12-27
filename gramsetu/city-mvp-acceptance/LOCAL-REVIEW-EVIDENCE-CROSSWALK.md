@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 9f4d9e0d
+## City local evidence through 52388707
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -53,6 +53,8 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E08 · matched Center Cash receipt and payout boundary | `e841c08a1c8d8b9267a469290e11aefe4f226499` | PostgreSQL 17.12 and Chromium verified exact ₹30 TEST match, independent handover, owner-only receipt in a fresh context, and independently matched deposit with no payout. Finance and buyer screens stayed read-only after matching. [Native and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8108966275) |
 | E09 · acknowledged buyer HOME return | `7951bf53323a826a5dbaff3377d0e7671ac6baa7` | Chromium at 390 and 1440 px proved one synthetic request, read-only stale-list recovery, keyboard focus on Refresh, correct fresh readback and buyer change isolation. [Browser and unit proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109028700) |
 | E09 · buyer cancellation refund readback | `9f4d9e0d3401e6d901d8d90a7f7a6bcdcb1f30b1` | Chromium at 390 and 1440 px kept the cancelled order visible through a refund-detail failure, showed verified refund on successful refresh and sent no extra cancellation. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109053980) |
+| E07 · uncertain counter handover | `4403878470cc620a6e0fd257be9abb265b1b8221` | Synthetic rich Chromium at 320, 390 and 1440 px moved focus to Refresh, held an omitted order read-only, and allowed an exact same-ID retry only on a new eligible queue. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109127557) |
+| E01/E04 · cow-dung biochar reference | `52388707d255e2f603159e93e552207f197c06ae` | The published study supports only a Hindi family description for KBR-02-039. Packaged Chromium at 390 and 1440 px verified its DOI, exact route and missing-media state. [Catalogue proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109137536) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
