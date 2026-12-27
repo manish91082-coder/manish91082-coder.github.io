@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 30b47093
+## City local evidence through b30d6f83
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -65,6 +65,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E06 · native seller decline over local HTTP | `a63016ae45d93391f8e99e3cbe7ef579439f1a19` | Chromium at 390 and 1440 px handled pre-dispatch and post-write acknowledgement loss with canonical queue reads. PostgreSQL 17.12 recorded one decline and one exact stock and slot release, with the accepted sibling held. [Native HTTP and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109624959) |
 | E06 · exact seller decline readback | `3137662e775c4bd9847fefc87a50e66470b2222d` | Native PostgreSQL and Chromium at 390 and 1440 px recovered the committed decline over real local HTTP after acknowledgement loss, with one write, exact owner/request binding and foreign denial. [Native HTTP and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109687631) |
 | E01/E04 · powder form and staging media provenance | `30b47093c1ff693c90f35afaa9b0700d96af1ba5` | Packaged Chromium at 390 and 1440 px verified one research-backed powder description and two distinct pending records. The 49 additional exact staging assets all match normalized digests, with commercial rights still pending. [Catalogue and media proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109764526) |
+| E01/E04 · remaining staging photo source locators | `b30d6f834230803c1fdcf5feaadc9aaf2f723797` | Fifteen historical source-page links recovered, including six Commons originals with verified bytes, file metadata and Git import evidence. All 66 staging assets still await commercial approval. [Provenance proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109844735) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
