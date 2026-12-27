@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 1631c448
+## City local evidence through 1465c3d6
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -161,6 +161,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E01/E04/E13 | Catalogue duplicate image identity | `151cada7530a4052ec0da4a86f31284fb8b19cad` | Desktop and mobile Chromium reject duplicate, cross-SKU and marked preview images, while distinct same-title SKU media remain separate. Eight checks include the unique 1,196-row manifest and staging attributions. Commercial review remains pending. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114001619) |
 | E04/E11/E13 | Producer consent permission readback | `4a236f5fbf6c8c958f768b0615931b3207a8ea42` | Synthetic Chromium at 320, 390 and 1440 shows that a failed per-draft permission read cannot clear the consent count. Keyboard refresh preserves focus, holds shortcuts while unverified and recovers the exact pending count. Other roles and ten projection cases passed. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114060111) |
 | E04/E11/E13 | Inventory quantity consistency on role overview | `1631c4487f795d1e5b4240b14a8130e090ddabf6` | Chromium at 390 and 1440 verifies that contradictory or missing recorded quantities are unavailable, valid zero remains zero, independent valid lots remain visible, and custody does not imply sale authority. Ten projection cases pass. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114103230) |
+| E05/E06/E13 | Single-item checkout centre change | `1465c3d604c1f3e807596d697f9514cc1f2a99bf` | Chromium at 390 and 1440 verifies that a changed centre label or location ID at unchanged price and time clears consent and requires fresh slot selection. The bag and quantity are preserved, keyboard focus reaches the notice, and no submit occurs in either change case. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114172599) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
