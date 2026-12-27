@@ -2847,6 +2847,9 @@ test("example image disclosure supports keyboard and local Hindi without opening
   const craftCaption = page.locator('.gs-product-image-status[data-product-id="CRAFT-0012"] > span').first();
   await expect(craftCaption).toContainText("छपे दुपट्टे का रूप दिखाने वाला AI उदाहरण।");
   await expect(craftCaption).not.toHaveText(/।\s*।/u);
+  await expect(craftCaption).toContainText("असली वस्तु की सामग्री, माप और उपयोग की अलग पुष्टि करें।");
+  await expect(craftCaption).not.toContainText("पोषण और एलर्जी");
+  await expect(page.locator("[data-food-label-status]")).toHaveCount(0);
 });
 
 test("Alirajpur Mahua uses its own label-free concept and linked Hindi product evidence", async ({page}) => {

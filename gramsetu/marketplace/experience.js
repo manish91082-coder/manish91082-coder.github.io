@@ -2907,7 +2907,11 @@ function renderRoleDemo(role,sub,district,region,recs) {
         if(richCity&&record.image_kind==="EXACT_SKU_PHOTO_PREVIEW"&&!restrictedResearchImage)status.setAttribute("data-image-status","RIGHTS_REVIEW_PENDING");
         if (record.image_kind === "AI_CONCEPT" && !restrictedResearchImage && node.classList.contains("product-detail-art")) {
           var disclosure = document.createElement("span");
-          disclosure.textContent = statusText.trimEnd().replace(/।$/u,"") + "। सामग्री, पैक, पोषण और एलर्जी की जानकारी के लिए जाँचा लेबल देखें।";
+          var detail = node.closest(".product-detail-hero");
+          var guidance = detail?.querySelector("[data-food-label-status]")
+            ? "सामग्री, पैक, पोषण और एलर्जी की जानकारी के लिए जाँचा लेबल देखें।"
+            : "असली वस्तु की सामग्री, माप और उपयोग की अलग पुष्टि करें।";
+          disclosure.textContent = statusText.trimEnd().replace(/।$/u,"") + "। " + guidance;
           var listen = document.createElement("button");
           listen.type = "button";
           listen.className = "gs-image-disclosure-listen";
