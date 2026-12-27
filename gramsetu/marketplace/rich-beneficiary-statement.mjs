@@ -56,8 +56,8 @@ export function mountRichBeneficiaryStatement(target,{role,readPage,isCurrent,re
   const v=epoch;
   const current=()=>!disposed&&epoch===v&&article.isConnected&&isCurrent();
   check.onclick=async()=>{
-   if(check.disabled||!current())return;
-   check.disabled=true;line.textContent='संभावित तारीख जाँच रहे हैं।';
+   if(check.getAttribute('aria-disabled')==='true'||!current())return;
+   check.setAttribute('aria-disabled','true');line.textContent='संभावित तारीख जाँच रहे हैं।';
    try{
     const value=validatePayoutSchedule(await readPayoutSchedule({label}));
     if(!current())return;
@@ -69,7 +69,7 @@ export function mountRichBeneficiaryStatement(target,{role,readPage,isCurrent,re
    }catch{
     if(current())line.textContent='संभावित तारीख सत्यापित नहीं हुई।';
    }finally{
-    if(current())check.disabled=false;
+    if(current())check.removeAttribute('aria-disabled');
     else line.replaceChildren();
    }
   };

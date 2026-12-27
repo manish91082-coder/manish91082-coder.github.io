@@ -92,8 +92,22 @@ const response = {
         await expect(page.getByText('संभावित तारीख सत्यापित नहीं हुई।')).toBeVisible();
         await expect(date).toHaveCount(0);
 
+        const previousReads = await page.evaluate(() => qa.calls.length);
         await page.evaluate(value => { qa.response = value; qa.defer = true; }, response);
-        await check.click();
+        await check.press('Enter');
+        await page.waitForFunction(() => typeof qa.release === 'function');
+        await expect(check).toBeFocused({timeout:1500});
+        await expect(check).toHaveAttribute('aria-disabled','true');
+        await page.keyboard.press('Enter');
+        await page.keyboard.press('Space');
+        assert.equal(await page.evaluate(() => qa.calls.length), previousReads + 1);
+        await page.evaluate(() => { qa.defer = false; qa.release(); });
+        await expect(date).toHaveAttribute('datetime', response.plannedDate);
+        await expect(check).toBeFocused();
+        await expect(check).not.toHaveAttribute('aria-disabled','true');
+
+        await page.evaluate(() => { qa.release = undefined; qa.defer = true; });
+        await check.press('Enter');
         await page.waitForFunction(() => typeof qa.release === 'function');
         await page.evaluate(() => { qa.current = false; qa.release(); });
         await expect(page.getByText('संभावित तारीख जाँच रहे हैं।')).toHaveCount(0);
