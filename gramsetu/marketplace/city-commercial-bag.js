@@ -72,6 +72,21 @@ function receiptValid(r,d){
  if(new Set(r.orders.map(x=>x?.order_id)).size!==d.items.length)return false;
  return d.items.every(i=>{const x=r.orders.find(x=>x?.entry_request_id===i.request);return x&&ID.test(x.order_id||"")&&x.offer_scope_id===i.quote.offer_scope_id&&x.seller_id===i.quote.seller_id&&x.pickup_slot_id===i.quote.pickup_slot_id&&x.total_minor===i.quote.total_minor&&x.pickup_fee_minor===i.quote.pickup_fee_minor&&x.separate_payment_obligation===true;});
 }
+// Informational TEST totals only, drawn from the same immutable receipt and
+// the buyer's current canonical order list before payment starts.
+function currentBatchAmounts(receipt,rows){
+ if(!Array.isArray(rows)||rows.length>50||rows.some(row=>!ID.test(row?.order_id||"")))return null;
+ const byOrder=new Map(rows.map(row=>[row.order_id,row]));
+ if(byOrder.size!==rows.length)return null;
+ const totals={ORDER_CREATED:0,SELLER_ACCEPTED:0,SELLER_REJECTED:0};
+ for(const order of receipt.orders){
+  const row=byOrder.get(order.order_id);
+  if(row?.mode!=="test"||row.currency!==receipt.currency||row.seller_of_record_id!==order.seller_id||
+   row.amount_minor!==order.total_minor||row.payment_status!=="NOT_STARTED"||!Object.hasOwn(totals,row.order_status))return null;
+  totals[row.order_status]+=row.amount_minor;
+ }
+ return totals;
+}
 function finish(r,d){
  if(!receiptValid(r,d))throw Error("BATCH_RECEIPT_INVALID");
  for(const i of d.items){const x=r.orders.find(x=>x.entry_request_id===i.request);proofs.set(x.order_id,i.proof.raw);}
@@ -95,10 +110,39 @@ export function mountCityCommercialBag(path,target){
  const live=()=>!disposed&&section.isConnected;
  const notice=text=>{if(live())status.textContent=text;};
  const quoteRecovery="फिर जाँचें। पैक उपलब्ध न हो तो उसे थैले से हटाकर बाकी सामान की खरीद जारी रखें।";
- function receipt(){
+ function receipt(id){
+  const r=lastReceipt,c=config,g=epoch;
   const card=el("section",null,{class:"gs-card","data-commercial-batch-receipt":"true"});
-  card.append(el("h3","सर्वर पर दर्ज खरीदारी"),el("p",lastReceipt.order_count+" अलग ऑर्डर · "+money(lastReceipt.total_minor)+" कुल"),el("p","कुल केंद्र शुल्क "+money(lastReceipt.total_pickup_fee_minor)+" इसमें शामिल है। हर ऑर्डर का भुगतान अलग होगा; विक्रेता की मंज़ूरी के बाद।"));
-  for(const x of lastReceipt.orders)card.append(el("p","ऑर्डर "+x.order_id+" · "+money(x.total_minor)+" (केंद्र "+money(x.pickup_fee_minor)+")"));
+  card.append(el("h3","सर्वर पर दर्ज खरीदारी"),el("p",r.order_count+" अलग ऑर्डर · दर्ज करते समय कुल "+money(r.total_minor)),el("p","कुल केंद्र शुल्क "+money(r.total_pickup_fee_minor)+" इसमें शामिल है। हर ऑर्डर का भुगतान अलग होगा; विक्रेता की मंज़ूरी के बाद।"));
+  for(const x of r.orders)card.append(el("p","ऑर्डर "+x.order_id+" · "+money(x.total_minor)+" (केंद्र "+money(x.pickup_fee_minor)+")"));
+  if(c.mode==="test"){
+   const details=el("div",null,{"aria-live":"polite"});
+   const current=()=>live()&&card.isConnected&&!networkLocked&&epoch===g&&config===c&&lastReceipt===r&&!offline();
+   let reading=false;
+   const refresh=btn("विक्रेताओं की स्थिति फिर देखें",async()=>{
+    if(reading||!current())return;
+    reading=true;
+    refresh.setAttribute("aria-disabled","true");
+    details.textContent="विक्रेताओं की वर्तमान स्थिति जाँची जा रही है…";
+    try{
+     if(!await stable(id,g,c)||!current())return;
+     const rows=await rpc("list_my_city_commercial_orders",{p_limit:50});
+     if(!await stable(id,g,c)||!current())return;
+     const totals=currentBatchAmounts(r,rows);
+     if(!totals)throw Error("BATCH_STATUS_UNAVAILABLE");
+     details.replaceChildren(
+      el("p","विक्रेता से स्वीकृत ऑर्डर की राशि: "+money(totals.SELLER_ACCEPTED)),
+      el("p","मंज़ूरी बाकी: "+money(totals.ORDER_CREATED)),
+      el("p","मना किए गए ऑर्डर की मूल राशि: "+money(totals.SELLER_REJECTED)+" · देय नहीं"));
+    }catch{
+     if(current())details.textContent="विक्रेताओं की वर्तमान स्थिति सत्यापित नहीं हुई। मेरे ऑर्डर में दोबारा जाँचें।";
+    }finally{
+     reading=false;
+     refresh.removeAttribute("aria-disabled");
+    }
+   });
+   card.append(refresh,details);
+  }
   card.append(el("a","मेरे ऑर्डर और अलग रसीदें खोलें",{href:"#/workspace/customer/orders"}));return card;
  }
  async function run(operation,failureMessage="काम की स्थिति अभी स्पष्ट नहीं। पहले स्थिति फिर जाँचें; दोहरा ऑर्डर या भुगतान न करें।"){
@@ -191,7 +235,7 @@ export function mountCityCommercialBag(path,target){
   if(networkLocked||offline()){body.replaceChildren(el("p","थैले की जानकारी सुरक्षित रूप से छिपी है। नेटवर्क लौटने पर अपना खाता फिर जाँचें।"));if(!offline())body.append(btn("सुरक्षित थैला फिर खोलें",()=>void reopen()));return;}
   const id=localOnly?user:await account();if(!live()||version!==localVersion)return;body.replaceChildren();
   if(!id){body.append(el("p","खरीदारी के लिए अपने खाते में साइन इन करें।"));return;}
-  if(lastReceipt&&!localOnly&&!offline())body.append(receipt());
+  if(lastReceipt&&!localOnly&&!offline())body.append(receipt(id));
   if(pending?.submitted){body.append(el("p","पिछली खरीदारी की स्थिति पहले जाँचें। नया ऑर्डर अभी नहीं भेजें।"),btn("सर्वर से खरीदारी जाँचें",()=>void run(checkPending)));if(pending.checkedAbsent)body.append(btn("वही अनुरोध फिर भेजें",()=>void run(submit)));return;}
   if(!entries.size){body.append(el("p","थैला खाली है।"),el("a","सामान खोजें",{href:"#/commercial-city"}));return;}
   if(pending){const d=pending;const wrapper=el("section",null,{"data-commercial-batch-reviewed":"true"});
