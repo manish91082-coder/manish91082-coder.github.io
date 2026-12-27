@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through c3354f2d
+## City local evidence through e2289688
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -85,6 +85,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E11 · original Ops orders and logistics | `3117592801de0cbe0bef6f946e4000ead1a19884` | Scoped refresh retained keyboard focus and held one read through delay and failure. Explicit retry restored assigned records. Rich V20 integrated cases passed at both widths. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110868393) |
 | E03/E11 · original Ops partner network | `10826d9cb84bd5dfd894f121be594ac4598b2c8d` | Assigned partner rows, delayed-failure keyboard retry, denied read clearing and account switch passed at both widths. The original view stays read-only. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110945777) |
 | E14 · local verification scratch recovery | `c3354f2de19bd8528c841f4125d4e1a2dbbe3d21` | Private verification runner proved exact archive and restored SHA, foreground failure without success artifacts, owned scratch cleanup and same-batch exclusion. [Local recovery proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110996668) |
+| E07 · exact payment receipt TXT readback | `e228968860e67ee1b5be0a15e490efafa152ae19` | Native and Chromium 360/1280 proved reordered equal receipt fields yield the same TXT and a different payment breakdown blocks download. Same one issued receipt, owner and order scope. [Native browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111048391) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
