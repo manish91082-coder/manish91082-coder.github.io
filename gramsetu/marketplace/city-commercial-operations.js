@@ -221,8 +221,19 @@ export function mountCityCommercialOperations(panel,role,tab,config){
      await verifyActor(actor);if(!active(g)||!reachable())return;
      if(!validateQueue(current,op,actor))throw Error("Refreshed queue invalid");
      const exact=current.rows.find(candidate=>candidate.order_id===row.order_id);
-     if(exact?.training_status!=="VERIFIED"||exact.verification_status!==item.ready||exact.parcel_check_required!==row.parcel_check_required){
-      busy=false;refreshState();await load();return;
+     const detailsChanged=exact&&(
+      exact.quantity!==row.quantity||exact.location_name!==row.location_name||
+      exact.product_name_snapshot!==row.product_name_snapshot||exact.order_number!==row.order_number||
+      Date.parse(exact.opens_at)!==Date.parse(row.opens_at)||Date.parse(exact.closes_at)!==Date.parse(row.closes_at)
+     );
+     if(exact?.training_status!=="VERIFIED"||exact.verification_status!==item.ready||
+        exact.parcel_check_required!==row.parcel_check_required||detailsChanged){
+      busy=false;refreshState();await load();
+      if(detailsChanged&&active(g+1)&&reachable()&&currentActor===actor&&
+         status.textContent==="सर्वर के वर्तमान रिकॉर्ड दिख रहे हैं।"){
+       status.textContent="ऑर्डर का विवरण बदल गया है। सामान सौंपना दर्ज नहीं हुआ। नया विवरण फिर मिलाएँ।";
+      }
+      return;
      }
     }
     retry.inFlight=true;

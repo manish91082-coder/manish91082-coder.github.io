@@ -5,8 +5,8 @@ const id=n=>String(n).padStart(8,'0')+'-1111-4111-8111-111111111111',S=id(1),C=i
 const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.html':'text/html;charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg'};
 const methods={ACCEPT:'accept_city_commercial_pickup_order',PACK:'pack_city_commercial_pickup',HANDOVER:'handover_city_commercial_pickup'},data={ACCEPT:[A,'ORDER_CREATED','CHECKOUT_VERIFIED'],PACK:[P,'PAYMENT_PENDING','PAYMENT_AND_SCOPE_VERIFIED'],HANDOVER:[H,'PACKED','PAYMENT_AND_SCOPE_VERIFIED']};
 async function run(browser,width){
- data.HANDOVER[0]=H;const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});let actor=S,enabled=false,drop='',hold=null,holdRead=null,show={ACCEPT:true,PACK:true,HANDOVER:true};const reads=[],mutations=[],errors=[];let trainingStatus,keepPackListed=false,keepHandoverListed=false;
- const row=op=>({...(op==='HANDOVER'&&trainingStatus?{training_status:trainingStatus}:{}),order_id:data[op][0],order_number:'QA private '+op,product_name_snapshot:'Private synthetic '+op,location_name:'QA Ujjain',quantity:1,order_status:data[op][1],verification_status:data[op][2],opens_at:'2026-12-24T00:00:00Z',closes_at:'2027-01-01T00:00:00Z'});
+ data.HANDOVER[0]=H;const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});let actor=S,enabled=false,drop='',hold=null,holdRead=null,show={ACCEPT:true,PACK:true,HANDOVER:true};const reads=[],mutations=[],errors=[];let trainingStatus,handoverQuantity=1,keepPackListed=false,keepHandoverListed=false;
+ const row=op=>({...(op==='HANDOVER'&&trainingStatus?{training_status:trainingStatus}:{}),order_id:data[op][0],order_number:'QA private '+op,product_name_snapshot:'Private synthetic '+op,location_name:'QA Ujjain',quantity:op==='HANDOVER'?handoverQuantity:1,order_status:data[op][1],verification_status:data[op][2],opens_at:'2026-12-24T00:00:00Z',closes_at:'2027-01-01T00:00:00Z'});
  const config=()=>{const m={version:'GS_VILLAGE_CITY_ROUTE_MANIFEST_V8',mode:'test',origin,sourceSha,audience:'full_synthetic',reviewSha256:'b'.repeat(64),routes:{guest:[],private:[methods.ACCEPT],operations:[],auth:['session'],payment:[],packet:[],aftercare:['list_my_city_commercial_operations_work',methods.PACK,methods.HANDOVER],refundStatus:[]},offerArtifacts:{}},raw=JSON.stringify(m),digest=sha(raw),build={enabled:true,rpcMode:'same_origin_village_city_v8',mode:'test',origin,sourceSha,authUrl:origin+'/api/gramsetu/auth',routeManifestJson:raw,routeManifestSha256:digest},approval={version:'GS_RICH_AFTERCARE_UI_V1',mode:'test',sourceSha,routeManifestSha256:digest,uiReviewSha256:'c'.repeat(64),groups:['sellerPickupAccept','sellerPickupPack','counterRead','counterProof']};let text=fs.readFileSync(path.join(root,'rich-city-build.js'),'utf8');for(const [k,v] of Object.entries({RICH_CITY_BUILD:build,RICH_CITY_AFTERCARE_UI_BUILD:enabled?approval:null})){const token='export const '+k+'=null;';assert.equal(text.split(token).length,2);text=text.replace(token,'export const '+k+'='+JSON.stringify(v)+';');}return text;};
  await ctx.route('**/*',async route=>{
   const q=route.request(),u=new URL(q.url());if(u.origin!==origin)return route.abort();
@@ -130,6 +130,16 @@ async function run(browser,width){
  assert.equal(mutations.length,6,'revocation after the queue read must prevent a handover write');
 
  trainingStatus='VERIFIED';
+ await refresh.click();
+ await handover.locator('[name=proof]').fill(proof);
+ handoverQuantity=2;
+ await click('HANDOVER','सामान सौंपना दर्ज करें');
+ await panel.getByText('ऑर्डर का विवरण बदल गया है। सामान सौंपना दर्ज नहीं हुआ। नया विवरण फिर मिलाएँ।',{exact:true}).waitFor();
+ assert.equal(await handover.locator('dd').nth(1).textContent(),'2');
+ assert.equal(await handover.locator('[name=proof]').inputValue(),'');
+ assert.equal(await handover.locator('[name=confirmed]').isChecked(),false);
+ assert.equal(mutations.length,6,'changed quantity must require a fresh physical confirmation');
+ console.log('PASS counter handover stops on changed quantity and requires fresh confirmation',width);
  // Different order, same exact actor handover; lose connection while request in flight.
  data.HANDOVER[0]=H2;show.HANDOVER=true;await refresh.click();await status();await card('HANDOVER').waitFor();let seen,release;const observed=new Promise(r=>seen=r),wait=new Promise(r=>release=r);hold={op:'HANDOVER',seen,wait};await card('HANDOVER').locator('[name=proof]').fill(proof);await click('HANDOVER','सामान सौंपना दर्ज करें');await observed;assert.equal(mutations.length,7);
  await ctx.setOffline(true);await cards.waitFor({state:'detached'});assert.equal(await panel.locator('[name=proof]').count(),0);assert.equal(await panel.getByText('Private synthetic HANDOVER',{exact:true}).count(),0);
