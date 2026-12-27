@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through aaafc0df
+## City local evidence through 28cda3fe
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -88,6 +88,8 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E07 · exact payment receipt TXT readback | `e228968860e67ee1b5be0a15e490efafa152ae19` | Native and Chromium 360/1280 proved reordered equal receipt fields yield the same TXT and a different payment breakdown blocks download. Same one issued receipt, owner and order scope. [Native browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111048391) |
 
 | E01/E04 | Pending drink descriptions | `aaafc0dfb2751e655fd159efd0fadc302b50ba82` | Desktop and mobile Chromium verify five corrected Hindi detail pages within pending evidence, no substitute image, and zero writes. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111113734) |
+
+| E06/E13 | Hindi stock-interest focus | `28cda3fe95277ca908e4fd3a7fa151cdd7797872` | Desktop and mobile Chromium with synthetic RPCs verify keyboard focus during reads, duplicate Enter suppression, pagination, uncertain write readback and alternate-account isolation. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111151752) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
