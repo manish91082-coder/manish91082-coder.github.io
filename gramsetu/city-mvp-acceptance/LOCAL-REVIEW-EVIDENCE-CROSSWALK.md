@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 1b8f870e
+## City local evidence through 92144441
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -169,6 +169,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E01/E04/E13 | Catalogue source-link validation | `f60dd5e2c9da9686b552bce05959919c50a57144` | Eight Chromium checks at desktop and mobile widths verify invalid and valid product, description and service references. Static parity preserves 399 direct source destinations and 909 evidence entries. Tourism remains reference-only. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114441945) |
 | E01/E04/E13 | Narmadapuram service source scope | `134e8a9726a3be3ac01a91a234e055484bb6aee1` | Desktop and mobile Chromium verify the official district reference and its scope, reload and invalid URL behavior, and absence of retail media or booking controls. The 1,196 product media records are unchanged. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114490960) |
 | E01/E04/E13 | Six featured district product-family references | `1b8f870e6833776161e1262b5a4f5250a6bc78f3` | Official ODOP product-family and district pairs are marked as such. Four desktop/mobile Chromium checks confirm the links, unchanged district display and no sale eligibility. Seller, batch origin and availability require independent evidence. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114566144) |
+| E01/E04/E13 | 41 additional exact ODOP district-family references | `92144441ce6243c8b88dbbda009bdf852de8e767` | Desktop and mobile Chromium verify scope, district labels and pending sale status across representative routes. Exact diff covers only the three provenance metadata fields on 41 records. Value-add examples remain unscoped and media manifests unchanged. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8114623583) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
