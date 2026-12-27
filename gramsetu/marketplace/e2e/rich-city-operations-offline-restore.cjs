@@ -205,6 +205,50 @@ async function run(browser,width){
  await refresh.click();await status();assert.equal(await cards.count(),0);assert.equal(mutations.length,7);
  // Account change before delayed read/response cannot resurrect previous rows.
  actor=X;await page.evaluate(()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed')));await open('/workspace/franchise/pickup-proof');await status();assert.equal(await cards.count(),0);assert.equal(await panel.getByText('Private synthetic HANDOVER',{exact:true}).count(),0);assert.equal(mutations.length,7);
+ // Exercise the real seller component with isolated, mutable owner queues.
+ await page.evaluate(async ({seller,entry})=>{
+  const {mountCityCommercialOperations}=await import('/gramsetu/marketplace/city-commercial-operations.js');
+  const target=document.createElement('section');target.id='qa-decisions';document.body.prepend(target);
+  const qa=window.decisionQA={writes:[],entry,rows:[entry]};
+  qa.mount=()=>{
+   qa.actor=seller;qa.panel?.dispose();
+   qa.panel=mountCityCommercialOperations(target,'seller','orders',{
+    enabled:true,mode:'test',reviewedTestOperations:['ACCEPT'],getSession:async()=>({user:{id:seller}}),
+    callRpc:async(name,args)=>{
+     if(name==='list_my_city_commercial_operations_work'){
+      if(qa.fail)throw Error('synthetic unavailable');
+      return {actor_id:qa.actor,mode:'test',operation:'ACCEPT',rows:qa.rows};
+     }
+     qa.writes.push(name);return args.p_order_id;
+    },
+    declineTestOrder:async args=>{
+     qa.writes.push('decline');return {orderId:args.orderId,status:'SELLER_REJECTED',releasedQuantity:entry.quantity};
+    }
+   });
+  };
+ },{seller:S,entry:row('ACCEPT')});
+ const decisions=page.locator('#qa-decisions');
+ for(const decline of [false,true]){
+  const action=decisions.getByRole('button',{name:decline?'ऑर्डर अस्वीकार करें':'ऑर्डर स्वीकार करें',exact:true});
+  for(const patch of [{quantity:2},{location_name:'Moved'},{product_name_snapshot:'Other'},
+   {opens_at:'2026-12-24T00:00:00.000001Z'},{verification_status:'CHECKOUT_REVIEW_REQUIRED'},'missing','failed','foreign','duplicate','mutated','valid']){
+   await page.evaluate(()=>{const q=decisionQA;q.fail=false;q.rows=[{...q.entry}];q.writes=[];q.mount();});
+   await action.waitFor({timeout:4000});
+   await page.evaluate(patch=>{
+    const q=decisionQA;q.fail=patch==='failed';
+    if(patch==='mutated'){q.rows[0].quantity++;return;}
+    if(patch==='foreign')q.actor=q.entry.order_id;
+    if(patch==='duplicate'){q.rows.push({...q.entry});return;}
+    q.rows=patch==='missing'?[]:[{...q.entry,...(typeof patch==='object'?patch:{})}];
+   },patch);
+   await decisions.getByRole('checkbox').nth(decline?1:0).check();
+   await action.press('Enter');
+   await page.waitForFunction(()=>decisionQA.writes.length||document.getElementById('qa-decisions').innerText.includes('निर्णय नहीं भेजा'),null,{timeout:4000});
+   assert.deepEqual(await page.evaluate(()=>decisionQA.writes),patch==='valid'?[decline?'decline':methods.ACCEPT]:[],JSON.stringify(patch));
+  }
+ }
+ await page.evaluate(()=>decisionQA.panel.dispose());
+ console.log('PASS seller first accept/decline checks fresh queue before dispatch',width);
  assert.deepEqual(errors,[]);await ctx.close();console.log('PASS actual rich seller ACCEPT/PACK and franchise HANDOVER: offline DOM purge, explicit refresh, exact same-ID retry, no late false success/account disclosure, training revoked before submit',width);
 }
 (async()=>{const browser=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE,args:['--no-sandbox']});try{for(const width of [1440,390,320])await run(browser,width);}finally{await browser.close();}})().catch(e=>{console.error(e);process.exit(1)});

@@ -126,6 +126,24 @@ export function mountCityCommercialOperations(panel,role,tab,config){
    Array.isArray(data.rows)&&data.rows.length<=20&&data.rows.every(row=>validRow(row,op))&&
    new Set(data.rows.map(row=>row.order_id.toLowerCase())).size===data.rows.length;
  }
+ // Reconcile the seller's displayed choice before the first write. A prior
+ // uncertain request still uses its existing idempotent recovery path.
+ async function freshSellerDecision(row,actor,g){
+  try{
+   const queue=await config.callRpc("list_my_city_commercial_operations_work",{p_operation:"ACCEPT",p_limit:20});
+   if(!active(g)||!reachable())return false;
+   await verifyActor(actor);
+   if(!active(g)||!reachable())return false;
+   const fresh=validateQueue(queue,"ACCEPT",actor)&&queue.rows.find(item=>item.order_id===row.order_id);
+   if(fresh&&fresh.verification_status===allowed.ACCEPT.ready&&
+      ["order_number","product_name_snapshot","quantity","location_name","opens_at","closes_at"].every(k=>fresh[k]===row[k]))return true;
+  }catch{ /* A failed queue read is not an uncertain write. */ }
+  if(active(g)){
+   invalidate("ऑर्डर की ताज़ा पुष्टि नहीं मिली। निर्णय नहीं भेजा गया। काम फिर देखें और विवरण मिलाएँ।");
+   if(reachable())refresh.focus();
+  }
+  return false;
+ }
  async function load(){
   if(busy||disposed)return;
   if(!reachable()){invalidate(offlineStatus);return;}
@@ -157,7 +175,8 @@ export function mountCityCommercialOperations(panel,role,tab,config){
   }catch{if(active(g))fail();}
   finally{if(active(g)){busy=false;refreshState();}}
  }
- function render(section,row,op,actor,g){
+ function render(section,sourceRow,op,actor,g){
+  const row={...sourceRow}; // Retain exactly what the seller reviewed.
   const item=allowed[op],card=document.createElement("article");card.className="gs-card";card.dataset.commercialOrder=row.order_id;
   card.append(text("h5",row.product_name_snapshot));makeDetail(card,row);
   const key=workKey(actor,row,op);
@@ -236,6 +255,7 @@ export function mountCityCommercialOperations(panel,role,tab,config){
    if(moveFocus)refresh.focus();
    try{
     await verifyActor(actor);if(!active(g)||!reachable())return;
+    if(op==="ACCEPT"&&!prior&&(!await freshSellerDecision(row,actor,g)||!active(g)||!reachable()))return;
     if(row.training_status==="VERIFIED"){
      const current=await config.callRpc("list_my_city_commercial_operations_work",{p_operation:op,p_limit:20});
      await verifyActor(actor);if(!active(g)||!reachable())return;
@@ -317,6 +337,7 @@ export function mountCityCommercialOperations(panel,role,tab,config){
    try{
     await verifyActor(actor);
     if(!active(g)||!reachable())return;
+    if(!prior&&(!await freshSellerDecision(row,actor,g)||!active(g)||!reachable()))return;
     pending.set(key,request);
     const saved=await config.declineTestOrder({orderId:row.order_id,requestId:request.id,reason:"SELLER_DECLINED",confirmed:true});
     await verifyActor(actor);
