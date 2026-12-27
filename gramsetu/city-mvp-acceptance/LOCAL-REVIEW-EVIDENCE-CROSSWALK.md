@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through df016dd2
+## City local evidence through 440d5e03
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -194,6 +194,9 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E06/E13 | Current pickup CI coverage | `78013259ff4f3d67b784efd26547468d9307178a` | Eight current Chromium scenarios and the trigger-source workflow contract pass locally. Historical runner code stays intact. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115613490) |
 | E01/E07/E13/E14 | Current hosted admission preflight | `78013259ff4f3d67b784efd26547468d9307178a` | Exact retained SQL hashes verify the first read-only scope. Closed source is rejected before hosted metadata lookup. Proposed migrations stay separate from hosted admission. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115657442) |
 | E09/E13 | Refund status pagination and retry | `df016dd2669d34e3ff453e339210f8d591c1f23c` | Direct component and original rich owner/Finance Chromium paths at 390/1440 verify focused paging, same-page retry and zero financial writes. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115703174) |
+| E13 | Protected Preview local admission order | `694ac943a1ee67a1e1f4a9cab8a4303d931a0ad3` | 25 contract tests verify zero provider requests for invalid or closed local manifests and both exact observations for admissible input. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115765625) |
+| E13 | Protected Preview contracts in current CI | `853318b97f24877f0850ef55a8a532cf2eb0d316` | Exact-trigger local suite and scoped paths are wired with unchanged runner grants and historical jobs. All 25 fixture cases pass locally. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115808722) |
+| E15/Q29 | Gaon Saathi written quote keyboard refresh | `440d5e03e075068c4c75e6a4edbe6eac095c4a5f` | Desktop and mobile marketplace Chromium verify visible pending state, stable keyboard focus, one read, separate farmer quotes, new approval after change and expiry. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115809014) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
