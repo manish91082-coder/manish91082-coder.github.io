@@ -2082,6 +2082,42 @@ jobs:
           sha256sum -c SHA256SUMS
           node --test test.mjs
 
+  mixed-sqlite-startup-v1-review:
+    name: Mixed SQLite startup v1 candidate review (TEST only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify the independently reviewed package and run its synthetic fixture
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          reviewed=630b589913efba250bc9f211e429380ea9fe7f37
+          historical=e2b8ef82401b6324eb2222f6885a935dcc8b450e
+          test "$(git rev-parse "$reviewed^{commit}")" = "$reviewed"
+          test "$(git rev-parse "$historical^{commit}")" = "$historical"
+          package=scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-sqlite-startup-v1
+          scratch=$(mktemp -d "$RUNNER_TEMP/gs-mixed-sqlite-v1.XXXXXXXX")
+          trap 'rm -rf "$scratch"' EXIT
+          git archive "$reviewed" "$package" | tar -x -C "$scratch"
+          (
+            cd "$scratch/$package"
+            printf '%s  run.sh\n' 282c6d482176b7365462da787e3f2e6470914a070eaef156ce100634b7bfb391 | sha256sum --check -
+            printf '%s  SHA256SUMS\n' 82f4b9fa0a6ef29e164a6300400016a4b0a7c9ac51d48d8fc76e8259b2d7e7f6 | sha256sum --check -
+          )
+          bash "$scratch/$package/run.sh" "$PWD" candidate
+
   current-v60-durable-mixed-native-browser-review:
     name: Current V6.0 exact durable mixed browser and native safety (controlled TEST)
     runs-on: ubuntu-24.04
