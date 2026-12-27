@@ -3353,3 +3353,11 @@ A-HOST-06 requires independent approval of an exact isolated target with All Dep
 Draft PR #48 was observed at `bc26d049` on 2026-12-27T18:33:42Z. The matching engineering Preview was READY and redirected anonymous Marketplace requests to Vercel. The observed CI states are recorded in Master Status. The hosted access and hosted receipt replay jobs were skipped. [Draft and Preview evidence](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8127231660)
 
 Local `a974b6d4` keeps keyboard focus through delivery refresh, binds an unresolved handover to the same parcel rules, and presents the Neemuch district culinary record as a reference without commerce prompts. The exact integrated Chromium and private source restore passed. The remote image normalization run prepared 77 review outputs, with zero publication or production eligibility. [Local and image evidence](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8127479530)
+
+### City applicant and membership readback checkpoint
+
+Draft PR #48 was observed at `14753d8c` on 2026-12-27T19:04:00Z. Its exact protected Preview was READY and redirected anonymous Marketplace requests. Master Status records the checks at observation. [Remote evidence](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8127913791)
+
+Local `f9332519` covers a stale application list and a stale issued-document list in the same TEST account. The form stays closed until the current record returns. A new approved seller policy still requires fresh consent. Chromium and the private exact source restore passed. [Applicant evidence](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8128099697)
+
+The bounded local reproduction of the prior frozen issuer failure was inconclusive. The historical failure and independent passing startup candidate remain separate. [Actor diagnostic](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8128031604)
