@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 476e777a
+## City local evidence through f79a8657
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -151,6 +151,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E05/E06/E13 | Decision 90 invalid replacement window | `d2a0f12e41839e4ef56dacc9bbc8b3ec986f77dc` | Synthetic Chromium rejects impossible or reversed times and recovers after a valid read without another write. Prior booking preservation and uncertain-response regression passed. Exact hosted READ/APPLY routes remain unmounted. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113284031) |
 | E08/E13 | Centre cash queue, account change and buyer receipt | `4b8954dd425007addc06473b50e8da94b4b60aba` | Chromium verifies one synthetic write through stale count and exact readback, loads the last account only after a switch, and denies a mismatched receipt amount. The historical protected entry lacks the seven E08 client paths. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113333803) |
 | E09/E13 | Buyer and Finance refund-status retry | `476e777a5290a33d56246917ad2c14b3ef8927f9` | Chromium retains refresh focus, coalesces repeated keys, and returns keyboard focus after a failed detail. Scoped projections are read-only; four exact hosted read routes remain unmounted. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113384631) |
+| E11/E12/E13 | Seller TEST payout schedule keyboard and Finance readback | `f79a86574948b0cfe74ee3103baf1f9596e35ca3` | Chromium retains focus, sends one pending date read and discards revoked results. Original Finance/Ops paths still show distinct statements and refund status. Hosted schedule reader and Finance routes require separate admission. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113443071) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
