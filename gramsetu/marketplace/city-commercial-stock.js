@@ -66,7 +66,7 @@ export function mountCityCommercialStock(panel,role,tab,config){
     new Set(data.history.map(r=>r.transfer_id)).size!==data.history.length)throw Error("invalid stock scope");
    for(const [key,pending] of pendingDispatches){
     if(pending.who===who&&!pending.sending&&data.history.some(row=>
-     row.transfer_id===pending.args.p_transfer_id&&row.dispatched_quantity===pending.args.p_quantity)){
+     row.transfer_id===pending.args.p_transfer_id&&sameQty(row.dispatched_quantity,pending.args.p_quantity))){
      pendingDispatches.delete(key);
     }
    }
@@ -143,11 +143,15 @@ export function mountCityCommercialStock(panel,role,tab,config){
   const local=el("p","");local.role="status";fs.append(label,button,local);
   const dispatchKey=who+":"+row.route_id+":"+row.source_lot_id;
   const pendingDispatch=()=>dispatch?pendingDispatches.get(dispatchKey):undefined;
-  function showPendingDispatch({args}){
+  function showPendingDispatch({args,acknowledged}){
    count.value=String(args.p_quantity);
    evidence.value=args.p_evidence_sha256;
    count.readOnly=evidence.readOnly=true;
-   local.textContent="सर्वर की पुष्टि नहीं मिली। यही मात्रा और प्रमाण फिर पक्का करें, या स्टॉक रिकॉर्ड फिर देखें।";
+   if(acknowledged){
+    check.checked=false;
+    check.disabled=button.disabled=true;
+    local.textContent="माल भेजने की पुष्टि मिली। दर्ज मात्रा का मिलान बाकी है। स्टॉक फिर देखें।";
+   }else local.textContent="सर्वर की पुष्टि नहीं मिली। यही मात्रा और प्रमाण फिर पक्का करें, या स्टॉक रिकॉर्ड फिर देखें।";
   }
   const restored=pendingDispatch();
   if(restored)showPendingDispatch(restored);
@@ -159,7 +163,7 @@ export function mountCityCommercialStock(panel,role,tab,config){
   form.addEventListener("submit",async e=>{
    e.preventDefault();if(busy||!active(g)||!check.checked)return;
    const n=count.valueAsNumber,sha=evidence.value.trim(),pending=pendingDispatch();
-   if(pending&&(pending.sending||n!==pending.args.p_quantity||sha!==pending.args.p_evidence_sha256)){
+   if(pending&&(pending.acknowledged||pending.sending||n!==pending.args.p_quantity||sha!==pending.args.p_evidence_sha256)){
     check.checked=false;
     showPendingDispatch(pending);
     return;
@@ -191,13 +195,17 @@ export function mountCityCommercialStock(panel,role,tab,config){
      (dispatch?(saved.status!=="DISPATCHED"||saved.quantity!==n):
       (!["AVAILABLE","QUARANTINE","SHORT_QUARANTINE"].includes(saved.status)||saved.received_quantity!==n||Math.abs(saved.missing_quantity-(row.quantity-n))>0.000001||
        (n<row.quantity&&saved.status!=="SHORT_QUARANTINE")||condition.value==="NOT_INTACT"&&saved.status==="AVAILABLE")))throw Error("unverified result");
-    if(dispatch)pendingDispatches.delete(dispatchKey);
-    busy=false;refresh.disabled=false;const history=await load();
+    if(attempt){
+     attempt.acknowledged=true;
+     attempt.sending=false;
+    }
+    busy=false;const history=await load();
     if(!disposed&&status.textContent==="सर्वर के वर्तमान स्टॉक रिकॉर्ड दिख रहे हैं।"){
-     const reflected=dispatch||history?.some(entry=>entry.transfer_id===saved.transfer_id&&entry.status===receiptHistoryStates[saved.status]&&
-      sameQty(entry.received_quantity,saved.received_quantity)&&sameQty(entry.missing_quantity,saved.missing_quantity));
+     const reflected=history?.some(entry=>entry.transfer_id===saved.transfer_id&&(dispatch?
+      sameQty(entry.dispatched_quantity,saved.quantity):entry.status===receiptHistoryStates[saved.status]&&
+      sameQty(entry.received_quantity,saved.received_quantity)&&sameQty(entry.missing_quantity,saved.missing_quantity)));
      status.textContent=reflected?"आवाजाही सर्वर पर दर्ज हुई। नया रिकॉर्ड ऊपर है।":
-      "प्राप्ति की पुष्टि मिली। दर्ज मात्रा का मिलान अभी बाकी है। स्टॉक फिर देखें।";
+      (dispatch?"माल भेजने":"प्राप्ति")+" की पुष्टि मिली। दर्ज मात्रा का मिलान अभी बाकी है। स्टॉक फिर देखें।";
     }
    }catch{
     if(active(g)){
