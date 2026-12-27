@@ -643,10 +643,31 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  const action=button(old?'इसी रद्द अनुरोध की स्थिति जाँचें':'रद्द करने का अनुरोध भेजें',()=>guarded(async x=>{
   if(await session(x)!==id||!valid(x))return;
   if(!check.checked){notice('पहले रद्द करने की पुष्टि करें।');return;}
-  const existing=cancelRequests.get(o.order_id);const draft=existing??{request:crypto.randomUUID(),reason:reason.value};if(!['CHANGED_MIND','DUPLICATE_ORDER','OTHER'].includes(draft.reason))return;cancelRequests.set(o.order_id,draft);
-  try{const answer=await rpc('request_my_city_commercial_cancel',{p_order:o.order_id,p_request:draft.request,p_reason:draft.reason,p_confirmed:true});if(!valid(x)||await session(x)!==id)return;
-  if(!['CANCELLED','CANCEL_REQUESTED'].includes(answer))throw Error('CANCEL_INVALID');proofs.delete(o.order_id);draft.acknowledged=true;await renderOrders(x);}
-  catch(_){if(valid(x)){notice('रद्द करने की स्थिति अभी स्पष्ट नहीं है। पहले सर्वर की स्थिति जाँचें; दोबारा भुगतान न करें।');await renderOrders(x);}}
+  const existing=cancelRequests.get(o.order_id);
+  const draft=existing??{request:crypto.randomUUID(),reason:reason.value};
+  if(!['CHANGED_MIND','DUPLICATE_ORDER','OTHER'].includes(draft.reason))return;
+  cancelRequests.set(o.order_id,draft);
+  const focusAction=document.activeElement===action;
+  action.setAttribute('aria-disabled','true');
+  notice('रद्द करने का अनुरोध सर्वर से जाँच रहे हैं…');
+  try{
+   const answer=await rpc('request_my_city_commercial_cancel',{p_order:o.order_id,p_request:draft.request,p_reason:draft.reason,p_confirmed:true});
+   if(!valid(x)||await session(x)!==id)return;
+   if(!['CANCELLED','CANCEL_REQUESTED'].includes(answer))throw Error('CANCEL_INVALID');
+   proofs.delete(o.order_id);
+   draft.acknowledged=true;
+  }catch{
+   if(!valid(x)||await session(x)!==id)return;
+  }finally{
+   action.removeAttribute('aria-disabled');
+  }
+  await renderOrders(x);
+  if(!valid(x)||user!==id)return;
+  const retry=content.querySelector(`[data-commercial-order="${o.order_id}"] [data-commercial-cancel]`);
+  if(retry&&cancelRequests.get(o.order_id)===draft&&!draft.acknowledged){
+   notice('रद्द करने की स्थिति अभी स्पष्ट नहीं है। पहले सर्वर की स्थिति जाँचें; दोबारा भुगतान न करें।');
+  }
+  if(focusAction&&document.activeElement===document.body){status.tabIndex=-1;status.focus();}
  }));box.append(lab,consent,action,node('p','यदि भुगतान या उसकी स्थिति अस्पष्ट है तो स्टॉक और पैसा अलग जाँच तक रुके रहेंगे।'));card.append(box);
  }
  if(['CANCEL_REQUESTED','CANCELLED'].includes(o.order_status)){
