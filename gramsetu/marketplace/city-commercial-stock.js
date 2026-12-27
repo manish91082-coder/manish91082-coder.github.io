@@ -12,7 +12,7 @@ const fmt=n=>numberFmt.format(n);
 const lotDateFmt=new Intl.DateTimeFormat("hi-IN",{dateStyle:"medium",timeZone:"UTC"});
 // Retain ambiguous requests through refresh and remount of this app instance.
 const dispatchAttempts=new WeakMap();
-const acknowledgedReceipts=new WeakMap();
+const receiptAttempts=new WeakMap();
 const actor=s=>{const id=s?.user?.id??s?.user_id;return typeof id==="string"&&UUID.test(id)?id.toLowerCase():null;};
 function roleTab(role,tab){return (role==="seller"&&tab==="inventory")||(role==="franchise"&&["operations","inventory"].includes(tab))||(role==="partner"&&["deliveries","tasks"].includes(tab))||(role==="distributor"&&["inventory","operations"].includes(tab));}
 export function cityCommercialStockEnabled(role,tab,config){
@@ -32,6 +32,15 @@ function matchesReceipt(row,receipt){
  return row.transfer_id===receipt.transfer_id&&row.status===receiptHistoryStates[receipt.status]&&
   sameQty(row.received_quantity,receipt.received_quantity)&&sameQty(row.missing_quantity,receipt.missing_quantity);
 }
+function sameReceiptWork(row,attempt){
+ return row.route_id===attempt.routeId&&sameQty(row.quantity,attempt.dispatchedQuantity);
+}
+function matchesReceiptAttempt(row,attempt){
+ const {args,dispatchedQuantity}=attempt;
+ return sameQty(row.dispatched_quantity,dispatchedQuantity)&&
+  sameQty(row.received_quantity,args.p_received_quantity)&&
+  (row.status!=="RECEIVED_AVAILABLE_RECORD"||args.p_received_intact);
+}
 function validHistory(row){
  if(!row||!UUID.test(row.transfer_id)||![row.product_name,row.owner_name,row.source_site,row.destination_site].every(validText)||
   !Object.hasOwn(historyStates,row.status)||!qty(row.dispatched_quantity,0.001)||!qty(row.received_quantity)||!qty(row.missing_quantity))return false;
@@ -48,8 +57,8 @@ export function mountCityCommercialStock(panel,role,tab,config){
  let busy=false,generation=0,disposed=false;
  const pendingDispatches=dispatchAttempts.get(config)??new Map();
  dispatchAttempts.set(config,pendingDispatches);
- const pendingReceipts=acknowledgedReceipts.get(config)??new Map();
- acknowledgedReceipts.set(config,pendingReceipts);
+ const pendingReceipts=receiptAttempts.get(config)??new Map();
+ receiptAttempts.set(config,pendingReceipts);
  panel.append(el("h3","माल का हिसाब और आवाजाही"),el("p",config.mode==="test"?"व्यावसायिक स्टॉक प्रक्रिया का सुरक्षित परीक्षण। वास्तविक खरीद, पैसा या स्वामित्व बदलना यहाँ उपलब्ध नहीं।":"माल की जगह बदलने से मालिक नहीं बदलता। नया स्टॉक, खरीद, भुगतान या स्वामित्व बदलना यहाँ उपलब्ध नहीं।"));
  panel.append(el("p","प्राप्त मात्रा पुराना दर्ज रिकॉर्ड है, सामने रखे माल की नई गिनती नहीं। बिक्री के लिए हर ऑर्डर की अलग जाँच होगी।"));
  const refresh=el("button","स्टॉक फिर देखें");refresh.type="button";refresh.className="gs-action";refresh.dataset.commercialStockRefresh="";
@@ -88,10 +97,21 @@ export function mountCityCommercialStock(panel,role,tab,config){
     }
    }
    for(const [key,pending] of pendingReceipts){
-    if(pending.who===who&&data.history.some(row=>matchesReceipt(row,pending.receipt)))pendingReceipts.delete(key);
+    if(pending.who!==who||pending.settled||pending.sending)continue;
+    const transferId=pending.args.p_transfer_id;
+    const finalRecord=data.history.find(row=>row.transfer_id===transferId&&row.status!=="IN_TRANSIT");
+    if(finalRecord){
+     const matches=pending.receipt?matchesReceipt(finalRecord,pending.receipt):matchesReceiptAttempt(finalRecord,pending);
+     if(matches)pendingReceipts.set(key,{who,settled:true});
+     else pending.historyConflict=true;
+    }else if(data.receive.some(row=>row.transfer_id===transferId&&sameReceiptWork(row,pending))){
+     pending.awaitingQueue=false;
+    }
    }
-   const receive=data.receive.filter(work=>pendingReceipts.has(who+":"+work.transfer_id)||
-    !data.history.some(row=>row.transfer_id===work.transfer_id&&row.status!=="IN_TRANSIT"));
+   const receive=data.receive.filter(work=>{
+    const pending=pendingReceipts.get(who+":"+work.transfer_id);
+    return pending?!pending.settled:!data.history.some(row=>row.transfer_id===work.transfer_id&&row.status!=="IN_TRANSIT");
+   });
    const sections=[
     ["lots","मेरे अधिकृत स्टॉक रिकॉर्ड","इस खाते में कोई अधिकृत स्टॉक बैच नहीं मिला।"],
     ["dispatch","माल भेजना","भेजने के लिए कोई अधिकृत काम नहीं मिला।"],
@@ -109,8 +129,12 @@ export function mountCityCommercialStock(panel,role,tab,config){
    if([...pendingDispatches.values()].some(pending=>pending.who===who&&pending.acknowledged)){
     pendingStatus.push("माल भेजने की पुष्टि मिली। दर्ज मात्रा का मिलान अभी बाकी है। स्टॉक फिर देखें।");
    }
-   if([...pendingReceipts.values()].some(pending=>pending.who===who)){
+   const ownReceipts=[...pendingReceipts.values()].filter(pending=>pending.who===who&&!pending.settled);
+   if(ownReceipts.some(pending=>pending.receipt&&!pending.historyConflict)){
     pendingStatus.push("प्राप्ति की पुष्टि मिली। दर्ज मात्रा का मिलान अभी बाकी है। स्टॉक फिर देखें।");
+   }
+   if(ownReceipts.some(pending=>!pending.receipt||pending.historyConflict)){
+    pendingStatus.push("पुरानी प्राप्ति की पुष्टि या मिलान बाकी है। नया विवरण न भेजें। स्टॉक रिकॉर्ड फिर देखें।");
    }
    status.textContent=pendingStatus.join(" ")||"सर्वर के वर्तमान स्टॉक रिकॉर्ड दिख रहे हैं।";
    return data.history;
@@ -192,12 +216,32 @@ export function mountCityCommercialStock(panel,role,tab,config){
   if(restored)showPendingDispatch(restored);
   const receiptKey=who+":"+row.transfer_id;
   const pendingReceipt=()=>!dispatch&&pendingReceipts.get(receiptKey);
-  function showPendingReceipt({args}){
+  const receiptBlocked=pending=>pending.settled||pending.receipt||pending.sending||pending.awaitingQueue||
+   pending.historyConflict||!sameReceiptWork(row,pending);
+  function showPendingReceipt(pending){
+   if(pending.settled){
+    check.checked=false;fs.disabled=true;
+    local.textContent="इस प्राप्ति का सर्वर रिकॉर्ड मिल चुका है। इसे फिर दर्ज न करें।";
+    return;
+   }
+   const {args}=pending;
    count.value=String(args.p_received_quantity);
    evidence.value=args.p_evidence_sha256;
    condition.value=args.p_received_intact?"INTACT":"NOT_INTACT";
-   fs.disabled=true;
-   local.textContent="प्राप्ति की पुष्टि मिली। दर्ज मात्रा का मिलान बाकी है। स्टॉक फिर देखें।";
+   count.readOnly=evidence.readOnly=condition.disabled=true;
+   check.checked=false;
+   fs.disabled=Boolean(receiptBlocked(pending));
+   local.textContent=pending.historyConflict?
+    "दर्ज प्राप्ति का विवरण पिछले अनुरोध से मेल नहीं खाता। नया विवरण न भेजें।":
+    !sameReceiptWork(row,pending)?
+     "भेजी गई मात्रा या मार्ग बदल गया है। पुराने अनुरोध का मिलान करें।":
+    pending.receipt?
+     "प्राप्ति की पुष्टि मिली। दर्ज मात्रा का मिलान बाकी है। स्टॉक फिर देखें।":
+    pending.sending?
+     "प्राप्ति की पुष्टि अभी आ रही है। दोबारा न भेजें।":
+    pending.awaitingQueue?
+     "सर्वर की पुष्टि नहीं मिली। वही प्राप्ति दोबारा दर्ज करने से पहले स्टॉक फिर देखें।":
+     "सर्वर की पुष्टि नहीं मिली। यही मात्रा, हालत और प्रमाण फिर पक्का करें।";
   }
   if(pendingReceipt())showPendingReceipt(pendingReceipt());
   form.addEventListener("input",e=>{
@@ -207,8 +251,13 @@ export function mountCityCommercialStock(panel,role,tab,config){
   });
   form.addEventListener("submit",async e=>{
    e.preventDefault();if(busy||!active(g)||!check.checked)return;
-   if(pendingReceipt()){showPendingReceipt(pendingReceipt());return;}
+   const receipt=pendingReceipt();
    const n=count.valueAsNumber,sha=evidence.value.trim(),pending=pendingDispatch();
+   if(receipt&&(receiptBlocked(receipt)||n!==receipt.args.p_received_quantity||
+    sha!==receipt.args.p_evidence_sha256||condition.value!==(receipt.args.p_received_intact?"INTACT":"NOT_INTACT"))){
+    showPendingReceipt(receipt);
+    return;
+   }
    if(pending&&(pending.acknowledged||pending.sending||n!==pending.args.p_quantity||sha!==pending.args.p_evidence_sha256)){
     check.checked=false;
     showPendingDispatch(pending);
@@ -219,7 +268,7 @@ export function mountCityCommercialStock(panel,role,tab,config){
    if(!dispatch&&(condition.value===""||condition.value==="INTACT"&&n!==row.quantity)){check.checked=false;local.textContent="कम मात्रा को पूरी और ठीक न मानें; सही हालत चुनें।";return;}
    const method=dispatch?"dispatch_city_inventory_custody":"receive_city_inventory_custody";
    const args=dispatch?(pending?.args??{p_transfer_id:crypto.randomUUID(),p_route_id:row.route_id,p_source_lot_id:row.source_lot_id,p_quantity:n,p_evidence_sha256:sha,p_confirmed:true})
-    :{p_transfer_id:row.transfer_id,p_received_quantity:n,p_received_intact:condition.value==="INTACT",p_evidence_sha256:sha,p_confirmed:true};
+    :(receipt?.args??{p_transfer_id:row.transfer_id,p_received_quantity:n,p_received_intact:condition.value==="INTACT",p_evidence_sha256:sha,p_confirmed:true});
    let attempt;
    setBusy(true);
    if(fs.contains(document.activeElement))refresh.focus();
@@ -237,16 +286,26 @@ export function mountCityCommercialStock(panel,role,tab,config){
      attempt=pending??{who,args};
      attempt.sending=true;
      pendingDispatches.set(dispatchKey,attempt);
+    }else{
+     const latest=pendingReceipt();
+     if(latest!==receipt||latest?.sending){
+      check.checked=false;
+      if(latest&&!latest.settled)showPendingReceipt(latest);
+      return;
+     }
+     attempt=receipt??{who,args,routeId:row.route_id,dispatchedQuantity:row.quantity};
+     attempt.sending=true;
+     attempt.awaitingQueue=true;
+     pendingReceipts.set(receiptKey,attempt);
     }
     const saved=await config.callRpc(method,args);await verify(who);if(!active(g))return;
     if(!saved||saved.transfer_id!==args.p_transfer_id||
      (dispatch?(saved.status!=="DISPATCHED"||saved.quantity!==n):
       (!["AVAILABLE","QUARANTINE","SHORT_QUARANTINE"].includes(saved.status)||saved.received_quantity!==n||!qty(saved.missing_quantity)||!sameQty(saved.missing_quantity,row.quantity-n)||
-       (n<row.quantity&&saved.status!=="SHORT_QUARANTINE")||condition.value==="NOT_INTACT"&&saved.status==="AVAILABLE")))throw Error("unverified result");
-    if(attempt){
-     attempt.acknowledged=true;
-     attempt.sending=false;
-    }else pendingReceipts.set(receiptKey,{who,args,receipt:saved});
+       (n<row.quantity&&saved.status!=="SHORT_QUARANTINE")||!args.p_received_intact&&saved.status==="AVAILABLE")))throw Error("unverified result");
+    attempt.sending=false;
+    if(dispatch)attempt.acknowledged=true;
+    else attempt.receipt=saved;
     setBusy(false);const history=await load();
     if(!disposed&&status.textContent==="सर्वर के वर्तमान स्टॉक रिकॉर्ड दिख रहे हैं।"){
      const reflected=history?.some(entry=>entry.transfer_id===saved.transfer_id&&(dispatch?
@@ -259,12 +318,16 @@ export function mountCityCommercialStock(panel,role,tab,config){
      try{await verify(who);}catch{fail();return;}
      if(!active(g))return;
      check.checked=false;
-     if(attempt)showPendingDispatch(attempt);
-     else local.textContent="सर्वर की पुष्टि नहीं मिली। वही प्रमाण जाँचकर फिर पुष्टि करें या नया रिकॉर्ड खोलें।";
+     if(attempt){
+      attempt.sending=false;
+      if(dispatch)showPendingDispatch(attempt);
+      else showPendingReceipt(attempt);
+     }else local.textContent="सर्वर की पुष्टि नहीं मिली। वही प्रमाण जाँचकर फिर पुष्टि करें या नया रिकॉर्ड खोलें।";
     }
    }finally{
     if(attempt)attempt.sending=false;
-    setBusy(false);fs.disabled=false;
+    setBusy(false);
+    if(active(g))fs.disabled=!dispatch&&Boolean(pendingReceipt()&&receiptBlocked(pendingReceipt()));
    }
   });
   card.append(form);region.append(card);

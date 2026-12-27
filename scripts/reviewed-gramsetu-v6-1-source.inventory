@@ -39,7 +39,7 @@
     },
     ".github/workflows/gramsetu-rich-shell-integration-qa.yml": {
       "mode": "100644",
-      "sha256": "717d7725f92dc040a4a21a58d506f5f7112a758efd07d87ed0a3ce654db1c9e9"
+      "sha256": "6ad6e1d1b27f2b19e947d0f7558e697efd05255d9b6466afee2469a026ec47b8"
     },
     "gramsetu/marketplace/BACKEND-PARALLEL-IMPLEMENTATION-PLAN-v1.0.md": {
       "mode": "100644",
@@ -351,7 +351,7 @@
     },
     "gramsetu/marketplace/city-commercial-stock.js": {
       "mode": "100644",
-      "sha256": "5ced850ca768dd1f41191bd4c362107f480520af1cf1ef97a920becc9477bd9e"
+      "sha256": "d08f9087e0f60ef6bf7425ef1854e070f566d858e72aeebcefe6f4cfebd63323"
     },
     "gramsetu/marketplace/city-commercial-support.js": {
       "mode": "100644",
@@ -1559,11 +1559,11 @@
     },
     "gramsetu/marketplace/e2e/city-commercial-stock-dispatch-replay.test.cjs": {
       "mode": "100644",
-      "sha256": "94ec444904aae438559e5f48d7e2b68881b467e96234b948e0427d73c25893e4"
+      "sha256": "5f22ddaeae3a24735d1d2dfd877ab71fa3a6443d5fbb65324b2835187300cff3"
     },
     "gramsetu/marketplace/e2e/city-commercial-stock-restore.cjs": {
       "mode": "100644",
-      "sha256": "e9b9b4a165ca293ebe4daae5f5de6ef7bf67c5fc41dc71098641767398b0ae80"
+      "sha256": "16d62a8efbb134696aa18efd72a526cb5f54f92d20a8355febcb346822a905a0"
     },
     "gramsetu/marketplace/e2e/city-commercial-support-restore.cjs": {
       "mode": "100644",
