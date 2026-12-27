@@ -15,7 +15,7 @@ function validRow(r,role){return UUID.test(r?.order_id)&&safeString(r.product_na
 export function mountCityCommercialCenterCash(panel,role,tab,config){
  panel.replaceChildren();if(!cityCommercialCenterCashEnabled(role,tab,config))return {dispose(){panel.replaceChildren();}};
  const r=roleOf(role,tab),refresh=N('button','टेस्ट नकद रिकॉर्ड फिर देखें',{type:'button'}),status=N('p','',{role:'status','aria-live':'polite'}),rows=N('div');panel.append(N('h3','केंद्र पर नकद · नियंत्रित परीक्षण'),N('p','यह वास्तविक नकद या भुगतान सेवा नहीं है। केवल पहले से स्वतंत्र जाँचे गए टेस्ट रिकॉर्ड। राशि बदलने या नया प्रमाण बनाने की सुविधा नहीं।'),refresh,status,rows);
- let disposed=false,busy=false,generation=0;
+ let disposed=false,busy=false,refreshPending=false,generation=0;
  // An exact server acknowledgement stays authoritative when a cached queue
  // still advertises the same authorization or reviewed packet.
  const acknowledged=new Set();
@@ -23,10 +23,62 @@ export function mountCityCommercialCenterCash(panel,role,tab,config){
  const pendingKey=a=>'gs-e08-pending:'+a;
  const pending=a=>{const x=sessionStorage.getItem(pendingKey(a));if(!x)return null;const p=JSON.parse(x);if(!UUID.test(p.request)||!UUID.test(p.resource)||!/^[a-f0-9]{64}$/.test(p.binding))throw Error('UNKNOWN_STORAGE');return p;};
  function remember(a,p){sessionStorage.setItem(pendingKey(a),JSON.stringify({...p,binding:config.centerCashBinding}));if(pending(a)?.request!==p.request)throw Error('UNKNOWN_STORAGE');}
- function showUnknown(a,g){rows.replaceChildren();status.textContent='पुष्टि अज्ञात है। फिर भुगतान या रिकॉर्ड न करें। केवल सर्वर का रिकॉर्ड जाँचें।';const b=N('button','सिर्फ सर्वर पुष्टि जाँचें',{type:'button'});rows.append(b);b.onclick=async()=>{if(busy||!active(g))return;busy=true;b.disabled=true;try{await verify(a);const p=pending(a);if(!p||p.binding!==config.centerCashBinding)throw Error('UNKNOWN_STORAGE');const v=await config.callRpc('readback_my_city_commercial_center_cash',{resource:p.resource,request:p.request});await verify(a);if(!active(g))return;if(v?.status==='COMMITTED'&&v.request_id===p.request){acknowledged.add(acknowledgementKey(a,p.resource));sessionStorage.removeItem(pendingKey(a));busy=false;await load('सर्वर पुष्टि मिल गई। रिकॉर्ड दोबारा नहीं बनाया गया।');}else status.textContent='पुष्टि अभी अज्ञात है। फिर कार्रवाई न करें; अधिकृत टीम जाँच करे।';}catch{if(active(g))status.textContent='पुष्टि अभी अज्ञात है। उसी खाते से अधिकृत जाँच करें; दोबारा कार्रवाई न करें।';}finally{busy=false;b.disabled=false;}};}
-const active=g=>!disposed&&panel.isConnected&&g===generation;const retry=new Map();
+ const active=g=>!disposed&&panel.isConnected&&g===generation;
+ const retry=new Map();
  async function verify(expected){const a=actorOf(await config.getSession(true));if(!a||expected&&a!==expected){retry.clear();throw Error('SCOPE');}return a;}
- async function load(success='वर्तमान टेस्ट रिकॉर्ड सत्यापित हैं।'){if(disposed||busy)return;busy=true;refresh.disabled=true;const g=++generation;rows.replaceChildren();status.textContent='सर्वर से टेस्ट रिकॉर्ड खुल रहे हैं…';try{const a=await verify();if(pending(a)){showUnknown(a,g);return;}const v=await config.callRpc('list_my_city_commercial_center_cash_work',{p_role:r,p_limit:20});await verify(a);if(!active(g))return;if(v?.test_only!==true||v.role!==r||v.actor_id?.toLowerCase()!==a||!Array.isArray(v.rows)||v.rows.length>20||!v.rows.every(x=>validRow(x,r)))throw Error('QUEUE');for(const row of v.rows)render(row,a,g);if(!v.rows.length)rows.append(N('p','कोई अधिकृत टेस्ट नकद रिकॉर्ड नहीं।'));status.textContent=success;}catch{if(active(g)){rows.replaceChildren();status.textContent='रिकॉर्ड नहीं खुला। अनुमति या कनेक्शन जाँचें।';}}finally{busy=false;refresh.disabled=false;}}
+ function finish(){
+  busy=false;
+  if(disposed)return;
+  if(refreshPending){
+   refreshPending=false;
+   void load();
+  }else refresh.disabled=false;
+ }
+ async function load(){
+  if(disposed||busy)return;
+  busy=true;refresh.disabled=true;
+  try{await readQueue();}finally{finish();}
+ }
+ function showUnknown(a,g){
+  rows.replaceChildren();status.textContent='पुष्टि अज्ञात है। फिर भुगतान या रिकॉर्ड न करें। केवल सर्वर का रिकॉर्ड जाँचें।';
+  const b=N('button','सिर्फ सर्वर पुष्टि जाँचें',{type:'button'});
+  rows.append(b);
+  b.onclick=async()=>{
+   if(busy||!active(g))return;
+   busy=true;refresh.disabled=true;b.disabled=true;
+   try{
+    await verify(a);if(!active(g))return;
+    const p=pending(a);
+    if(!p||p.binding!==config.centerCashBinding)throw Error('UNKNOWN_STORAGE');
+    const v=await config.callRpc('readback_my_city_commercial_center_cash',{resource:p.resource,request:p.request});
+    await verify(a);if(!active(g))return;
+    if(v?.status==='COMMITTED'&&v.request_id===p.request){
+     acknowledged.add(acknowledgementKey(a,p.resource));
+     sessionStorage.removeItem(pendingKey(a));
+     await readQueue('सर्वर पुष्टि मिल गई। रिकॉर्ड दोबारा नहीं बनाया गया।');
+    }else status.textContent='पुष्टि अभी अज्ञात है। फिर कार्रवाई न करें; अधिकृत टीम जाँच करे।';
+   }catch{
+    if(active(g))status.textContent='पुष्टि अभी अज्ञात है। उसी खाते से अधिकृत जाँच करें; दोबारा कार्रवाई न करें।';
+   }finally{b.disabled=false;finish();}
+  };
+ }
+ async function readQueue(success='वर्तमान टेस्ट रिकॉर्ड सत्यापित हैं।'){
+  const g=++generation;
+  rows.replaceChildren();status.textContent='सर्वर से टेस्ट रिकॉर्ड खुल रहे हैं…';
+  try{
+   const a=await verify();
+   if(!active(g))return;
+   if(pending(a)){showUnknown(a,g);return;}
+   const v=await config.callRpc('list_my_city_commercial_center_cash_work',{p_role:r,p_limit:20});
+   await verify(a);if(!active(g))return;
+   if(v?.test_only!==true||v.role!==r||v.actor_id?.toLowerCase()!==a||!Array.isArray(v.rows)||v.rows.length>20||!v.rows.every(x=>validRow(x,r)))throw Error('QUEUE');
+   for(const row of v.rows)render(row,a,g);
+   if(!v.rows.length)rows.append(N('p','कोई अधिकृत टेस्ट नकद रिकॉर्ड नहीं।'));
+   status.textContent=success;
+  }catch{
+   if(active(g)){rows.replaceChildren();status.textContent='रिकॉर्ड नहीं खुला। अनुमति या कनेक्शन जाँचें।';}
+  }
+ }
  function render(row,actor,g){
   const actionable=['CHOOSE','APPLY_PACKET'].includes(row.state);
   const resource=actionable?(row.state==='CHOOSE'?row.authorization_id:row.packet_id):null;
@@ -60,12 +112,13 @@ const active=g=>!disposed&&panel.isConnected&&g===generation;const retry=new Map
    return;
   }
   const form=N('form'),w=N('label'),check=N('input',null,{type:'checkbox',required:''});w.append(check,document.createTextNode(row.state==='CHOOSE'?' मैं इस ऑर्डर के लिए नियंत्रित टेस्ट केंद्र नकद विकल्प चुनता/चुनती हूँ।':' मैंने ऊपर दिखा स्वतंत्र जाँचा प्रमाण पढ़ लिया है; वास्तविक नकद भुगतान नहीं कर रहा/रही हूँ।'));const b=N('button',row.state==='CHOOSE'?'टेस्ट नकद विकल्प चुनें':actions[r],{type:'submit'});form.append(w,b);card.append(form);
-  form.onsubmit=async e=>{e.preventDefault();if(busy||!active(g)||!check.checked||acknowledged.has(ackKey))return;busy=true;refresh.disabled=true;b.disabled=true;check.disabled=true;status.textContent='कार्रवाई सर्वर पर जाँची जा रही है…';const key=actor+':'+row.order_id+':'+row.state+':'+resource;if(!retry.has(key))retry.set(key,crypto.randomUUID());const id=retry.get(key);try{await verify(actor);if(!active(g))return;remember(actor,{request:id,resource});const result=await config.callRpc(row.state==='CHOOSE'?'choose_my_city_commercial_center_cash':'apply_my_city_commercial_center_cash_packet',row.state==='CHOOSE'?{p_order:row.order_id,p_authorization:row.authorization_id,p_request:id,p_confirmed:true}:{p_packet:row.packet_id,p_request:id,p_confirmed:true});await verify(actor);if(!active(g))return;if(row.state==='CHOOSE'?!UUID.test(result??''):result?.test_only!==true||result.order_id!==row.order_id||result.packet_id!==row.packet_id||!resultStage(r,result.stage))throw Error('RESULT');acknowledged.add(ackKey);sessionStorage.removeItem(pendingKey(actor));retry.delete(key);busy=false;await load('टेस्ट रिकॉर्ड सर्वर पर दर्ज हुआ।');}catch{if(active(g)){try{await verify(actor);if(pending(actor)){showUnknown(actor,g);}else{check.checked=false;status.textContent='कार्रवाई नहीं चली। अनुमति या कनेक्शन जाँचें।';}}catch{rows.replaceChildren();}}}finally{busy=false;refresh.disabled=false;b.disabled=false;check.disabled=false;}};
+  form.onsubmit=async e=>{e.preventDefault();if(busy||!active(g)||!check.checked||acknowledged.has(ackKey))return;busy=true;refresh.disabled=true;b.disabled=true;check.disabled=true;status.textContent='कार्रवाई सर्वर पर जाँची जा रही है…';const key=actor+':'+row.order_id+':'+row.state+':'+resource;if(!retry.has(key))retry.set(key,crypto.randomUUID());const id=retry.get(key);try{await verify(actor);if(!active(g))return;remember(actor,{request:id,resource});const result=await config.callRpc(row.state==='CHOOSE'?'choose_my_city_commercial_center_cash':'apply_my_city_commercial_center_cash_packet',row.state==='CHOOSE'?{p_order:row.order_id,p_authorization:row.authorization_id,p_request:id,p_confirmed:true}:{p_packet:row.packet_id,p_request:id,p_confirmed:true});await verify(actor);if(!active(g))return;if(row.state==='CHOOSE'?!UUID.test(result??''):result?.test_only!==true||result.order_id!==row.order_id||result.packet_id!==row.packet_id||!resultStage(r,result.stage))throw Error('RESULT');acknowledged.add(ackKey);sessionStorage.removeItem(pendingKey(actor));retry.delete(key);await readQueue('टेस्ट रिकॉर्ड सर्वर पर दर्ज हुआ।');}catch{if(active(g)){try{await verify(actor);if(!active(g))return;if(pending(actor)){showUnknown(actor,g);}else{check.checked=false;status.textContent='कार्रवाई नहीं चली। अनुमति या कनेक्शन जाँचें।';}}catch{if(active(g))rows.replaceChildren();}}}finally{b.disabled=false;check.disabled=false;finish();}};
  }
  refresh.onclick=()=>void load();
  const changed=()=>{
   retry.clear();generation++;rows.replaceChildren();
   status.textContent='खाता या सत्र बदल गया। अपने खाते के टेस्ट रिकॉर्ड फिर देखें।';
-  if(!busy)void load();
+  if(busy)refreshPending=true;
+  else void load();
  };window.addEventListener('gramsetu:staging-session-changed',changed);void load();return {dispose(){disposed=true;generation++;retry.clear();acknowledged.clear();window.removeEventListener('gramsetu:staging-session-changed',changed);panel.replaceChildren();}};
 }

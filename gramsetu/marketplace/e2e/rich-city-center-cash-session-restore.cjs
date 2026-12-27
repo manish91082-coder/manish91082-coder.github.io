@@ -94,19 +94,20 @@ async function run(browser, width, wrongStage) {
   holdList = true;
   await refresh.click();
   await listEntered.promise;
-  await page.evaluate(who => {
-    window.actor = who;
-    window.dispatchEvent(new Event('gramsetu:staging-session-changed'));
-  }, outsider);
+  await page.evaluate(({actor, outsider}) => {
+    for (const who of [outsider, actor, outsider]) {
+      window.actor = who;
+      window.dispatchEvent(new Event('gramsetu:staging-session-changed'));
+    }
+  }, {actor, outsider});
   listRelease.resolve();
-  await page.waitForFunction(() => !document.querySelector('main > button').disabled);
-  assert.match(await firstStatus.innerText(), /खाता या सत्र बदल गया/);
+  await page.getByText('कोई अधिकृत टेस्ट नकद रिकॉर्ड नहीं।').waitFor({timeout:3000});
+  assert.match(await firstStatus.innerText(), /वर्तमान टेस्ट रिकॉर्ड सत्यापित हैं/);
   assert.equal(await page.locator('article').count(), 0);
   assert.equal(await readback.count(), 0);
+  assert.equal(requests.filter(request => request.who === outsider).length, 1);
   holdList = false;
   staleQueue = false;
-  await refresh.click();
-  await page.getByText('कोई अधिकृत टेस्ट नकद रिकॉर्ड नहीं।').waitFor();
 
   await page.evaluate(who => {
     window.actor = who;
@@ -119,7 +120,7 @@ async function run(browser, width, wrongStage) {
   assert.equal(await page.evaluate(key => sessionStorage.getItem(key), pendingKey), null);
   assert.deepEqual(errors, []);
   await context.close();
-  console.log('PASS cash count acknowledgement stays read-only through stale queue and actor switch', width, wrongStage ? 'readback' : 'direct');
+  console.log('PASS cash count acknowledgement stays read-only through stale queue and refreshes after actor switch', width, wrongStage ? 'readback' : 'direct');
 }
 
 (async () => {
