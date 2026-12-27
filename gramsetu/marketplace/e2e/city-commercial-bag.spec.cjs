@@ -73,6 +73,24 @@ test("default off, two in-memory items survive route mount and clear on account 
  await page.evaluate(({OTHER})=>{qa.user=OTHER;window.dispatchEvent(new Event("gramsetu:staging-session-changed"));},{OTHER});
  await expect(p.locator("[data-commercial-bag-entry]")).toHaveCount(0);await expect(p.getByText(/थैला खाली/)).toBeVisible();
 });
+test("keyboard focus follows an unsuccessful or completed bag review without submitting",async({page})=>{
+ const p=await boot(page);
+ for(const card of await p.locator("[data-commercial-bag-entry]").all()){
+  await card.getByRole("button",{name:"केंद्र के समय जाँचें"}).click();
+  await card.locator("select").selectOption({index:1});
+ }
+ const reviewButton=p.getByRole("button",{name:"सभी दाम और शर्तें जाँचें"});
+ await page.evaluate(()=>{qa.quoteUnavailable=true;});
+ await reviewButton.press("Enter");
+ await expect(p.getByRole("status")).toHaveText(/QA woven के ताज़ा दाम और समय की पुष्टि नहीं मिली/);
+ await expect(reviewButton).toBeFocused({timeout:2500});
+ await page.evaluate(()=>{qa.quoteUnavailable=false;});
+ await page.keyboard.press("Enter");
+ const reviewed=p.locator("[data-commercial-batch-reviewed]");
+ await expect(reviewed.getByRole("heading",{name:/2 अलग ऑर्डर/})).toBeFocused();
+ await expect(reviewed.getByRole("checkbox")).not.toBeChecked();
+ expect(await page.evaluate(()=>qa.calls.filter(call=>call.name.startsWith("submit_")))).toHaveLength(0);
+});
 test("separate exact quote/terms, explicit confirmation, no charge, receipt and proof only packed owner",async({page})=>{
  const p=await boot(page);await review(p);
  await expect(p.locator("[data-commercial-batch-reviewed]")).toBeVisible();await expect(p.getByText(TERMS,{exact:true})).toHaveCount(2);

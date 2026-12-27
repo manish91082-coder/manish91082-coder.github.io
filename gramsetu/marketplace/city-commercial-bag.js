@@ -164,12 +164,12 @@ export function mountCityCommercialBag(path,target){
   }
   card.append(el("a","मेरे ऑर्डर और अलग रसीदें खोलें",{href:"#/workspace/customer/orders"}));return card;
  }
- async function run(operation,failureMessage="काम की स्थिति अभी स्पष्ट नहीं। पहले स्थिति फिर जाँचें; दोहरा ऑर्डर या भुगतान न करें।",slotRefresh=null){
+ async function run(operation,failureMessage="काम की स्थिति अभी स्पष्ट नहीं। पहले स्थिति फिर जाँचें; दोहरा ऑर्डर या भुगतान न करें।",focusOrigin=null){
   if(busy||!live()||networkLocked)return;if(offline()){notice("नेटवर्क नहीं है। थैला इसी टैब में है; फिर जुड़ने पर खुद जाँचें।");return;}busy=true;const c=config;
   for(const control of body.querySelectorAll("input, select"))control.disabled=true;
   try{const id=await account(),g=epoch;if(!id||!live()||c!==config){notice("पहले अपना अधिकृत खाता खोलें।");return;}await operation(id,g,c);}
   catch{notice(failureMessage);}
-  finally{busy=false;if(live())void render(false,slotRefresh);}
+  finally{busy=false;if(live())void render(false,focusOrigin);}
  }
  const stable=async(id,g,c)=>!offline()&&await account()===id&&!offline()&&epoch===g&&config===c;
  async function checkPending(id,g,c){
@@ -260,22 +260,25 @@ export function mountCityCommercialBag(path,target){
   if(new Set(keys).size!==keys.length){notice("उसी विक्रेता और केंद्र का वही सामान दो बार चुना गया है। थैला फिर जाँचें।");return;}
   pending={id:crypto.randomUUID(),items,total,fee,submitted:false,checkedAbsent:false};notice("हर ऑर्डर की मात्रा, पूरा दाम, समय और शर्तें पढ़कर पुष्टि करें।");
  }
- async function render(localOnly=false,slotRefresh=null){
+ async function render(localOnly=false,focusOrigin=null){
   const version=++localVersion;if(!live())return;
   if(networkLocked||offline()){body.replaceChildren(el("p","थैले की जानकारी सुरक्षित रूप से छिपी है। नेटवर्क लौटने पर अपना खाता फिर जाँचें।"));if(!offline())body.append(btn("सुरक्षित थैला फिर खोलें",()=>void reopen()));return;}
   const id=localOnly?user:await account();if(!live()||version!==localVersion)return;
-  const restoreScope=slotRefresh===document.activeElement?slotRefresh?.closest('[data-commercial-bag-entry]')?.dataset.commercialBagEntry:null;
+  const restoreFocus=focusOrigin===document.activeElement;
+  const restoreScope=restoreFocus?focusOrigin.closest('[data-commercial-bag-entry]')?.dataset.commercialBagEntry:null;
+  const restoreReview=restoreFocus&&!restoreScope;
   body.replaceChildren();
   if(!id){body.append(el("p","खरीदारी के लिए अपने खाते में साइन इन करें।"));return;}
   if(lastReceipt&&!localOnly&&!offline())body.append(receipt(id));
   if(pending?.submitted){body.append(el("p","पिछली खरीदारी की स्थिति पहले जाँचें। नया ऑर्डर अभी नहीं भेजें।"),btn("सर्वर से खरीदारी जाँचें",()=>void run(checkPending)));if(pending.checkedAbsent)body.append(btn("वही अनुरोध फिर भेजें",()=>void run(submit)));return;}
   if(!entries.size){body.append(el("p","थैला खाली है।"),el("a","सामान खोजें",{href:"#/commercial-city"}));return;}
   if(pending){const d=pending;const wrapper=el("section",null,{"data-commercial-batch-reviewed":"true"});
-   wrapper.append(el("h3",d.items.length+" अलग ऑर्डर · कुल "+money(d.total)),el("p","कुल केंद्र शुल्क "+money(d.fee)+" शामिल है। कोई भुगतान अभी नहीं होगा।"));
+   const heading=el("h3",d.items.length+" अलग ऑर्डर · कुल "+money(d.total),{tabindex:"-1"});
+   wrapper.append(heading,el("p","कुल केंद्र शुल्क "+money(d.fee)+" शामिल है। कोई भुगतान अभी नहीं होगा।"));
    for(const {quote:q,terms,category,foodLabel} of d.items){const card=el("article",null,{class:"gs-card"});
     card.append(el("h4",q.product_name+" · "+q.seller_name),el("p",q.quantity+" पैक · सामान "+money(q.subtotal_minor)+" + कर "+money(q.tax_minor)+" + केंद्र "+money(q.pickup_fee_minor)+" = "+money(q.total_minor)),el("p","केंद्र: "+q.pickup_site_name+" · "+date(q.opens_at)+" से "+date(q.closes_at)),el("p",q.sale_model==="FRANCHISE_RETAIL_OWNED"?"फ़्रेंचाइज़ स्वयं विक्रेता व बिल देने वाली है।":"स्वतंत्र विक्रेता बिल देगा; केंद्र सामान सौंपेगा।"),el("h5","खरीद/वापसी की स्वीकृत शर्तें"),el("p",terms));appendCityFoodLabelNotice(card,category,foodLabel);wrapper.append(card);}
    const check=el("input",null,{type:"checkbox"}),label=el("label",d.items.some(item=>item.labelRequired)?"मैंने पैक की एलर्जी चेतावनी, सभी अलग दाम, केंद्र के समय और शर्तें देखकर पुष्टि की।":"सभी अलग दाम, केंद्र के समय और शर्तें पढ़कर स्वीकार करता/करती हूँ।");label.prepend(check);
-   wrapper.append(label,btn("सभी ऑर्डर एक साथ पुष्टि करें",()=>{if(!check.checked){notice("पहले सभी शर्तों की पुष्टि करें।");return;}void run(submit);}),btn("थैले में बदलाव करें",()=>{if(!busy){pending=null;void render();}}));body.append(wrapper);return;
+   wrapper.append(label,btn("सभी ऑर्डर एक साथ पुष्टि करें",()=>{if(!check.checked){notice("पहले सभी शर्तों की पुष्टि करें।");return;}void run(submit);}),btn("थैले में बदलाव करें",()=>{if(!busy){pending=null;void render();}}));body.append(wrapper);if(restoreReview)heading.focus();return;
   }
   body.append(el("p","थैले में जोड़े गए पैक। ऑर्डर की पुष्टि से पहले स्टॉक आरक्षित नहीं होता।"));
   for(const e of entries.values()){
@@ -329,7 +332,9 @@ export function mountCityCommercialBag(path,target){
    body.append(card);
    if(restoreScope===e.offer.id)refreshSlots.focus({preventScroll:true});
   }
-  body.append(btn("सभी दाम और शर्तें जाँचें",()=>void run(review,"दाम और शर्तें अभी नहीं जाँची जा सकीं। थैला फिर खोलकर कोशिश करें।")),el("a","और सामान जोड़ें",{href:"#/commercial-city"}));
+  const reviewButton=btn("सभी दाम और शर्तें जाँचें",()=>void run(review,"दाम और शर्तें अभी नहीं जाँची जा सकीं। थैला फिर खोलकर कोशिश करें।",reviewButton));
+  body.append(reviewButton,el("a","और सामान जोड़ें",{href:"#/commercial-city"}));
+  if(restoreReview)reviewButton.focus({preventScroll:true});
  }
  const changed=()=>{if(live()&&(!busy||!user)){if(!user){localVersion++;body.replaceChildren();}void render(offline());}};listeners.add(changed);
  async function reopen(){if(!live()||offline()||busy||!networkLocked)return;busy=true;const c=config;try{const id=await account();if(!live()||offline()||c!==config)return;if(!id){clear();notice("खाते की अनुमति नहीं मिली। पुराना थैला हटा दिया गया।");}else{networkLocked=false;notice("खाता फिर जाँचा गया। अब अपने दाम या पिछली स्थिति खुद जाँचें।");}}catch{clear();notice("खाते की पुष्टि नहीं मिली। पुराना थैला हटा दिया गया।");}finally{busy=false;if(live())void render(networkLocked);}}
