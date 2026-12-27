@@ -29,7 +29,7 @@ async function run(browser,width,direct=false){
   if(actor===O)for(const [index,role,name] of [[24,'DISTRIBUTOR','QA assigned distributor'],[25,'DELIVERY','QA assigned delivery']]){
    value.push({assignment_id:uid(index),enrollment_id:uid(index+10),role,organisation_display_name:name,district:'Ujjain',pincode:'456001',is_operations:true,is_reviewer:false,attested:false,pending_bound:false});
   }
-  if(holdPartners){const hold=holdPartners;holdPartners=null;hold.started();await hold.release;try{if(hold.deny)return await json({error:'partner_scope_unavailable'},403);return await json({value});}catch{return;}}
+  if(holdPartners){const hold=holdPartners;holdPartners=null;hold.started();await hold.release;try{if(hold.status)return await json({error:'partner_scope_unavailable'},hold.status);return await json({value});}catch{return;}}
   return json({value});
  }throw Error('unbound');}
  const rel=decodeURIComponent(u.pathname.replace(/^\/gramsetu\/marketplace\//,''))||'index.html';if(rel==='rich-city-build.js'){const m={version:'GS_VILLAGE_CITY_ROUTE_MANIFEST_V8',mode:'test',origin,sourceSha,audience:'full_synthetic',reviewSha256:'b'.repeat(64),routes:{guest:[],private:[],operations:ops.filter(x=>(!missing||x!==ops[5])&&(reviewRoute||x!==ops[7])),auth:['session'],payment:[],packet:[],aftercare:[],refundStatus:[]},offerArtifacts:{}},raw=JSON.stringify(m),digest=sha(raw),config={enabled:true,rpcMode:'same_origin_village_city_v8',mode:'test',origin,sourceSha,authUrl:origin+'/api/gramsetu/auth',routeManifestJson:raw,routeManifestSha256:digest},artifact=JSON.stringify({version:'GS_OPS_APPROVED_TEXTS_V1',sourceSha,origin,mode:'test',reviewSha256:'c'.repeat(64),enrollmentArtifacts:{},documentArtifacts:{}}),approval=gate?{version:'GS_RICH_OPS_UI_BINDING_V1',mode:'test',sourceSha,routeManifestSha256:digest,opsUiReviewSha256:'d'.repeat(64),groups:['dashboardRead','staffReview'],artifactConfig:{manifestJson:artifact,manifestSha256:sha(artifact)}}:null,catalogue={version:'GS_RICH_CATALOGUE_STOCK_V1',mode:'test',sourceSha,routeManifestSha256:digest,uiReviewSha256:'e'.repeat(64),groups:['catalogueRead',...(gate?['sellerDraft']:[])]},stmt=JSON.stringify({version:'GS_BENEFICIARY_STATEMENT_ROUTE_V1',mode:'test',origin,sourceSha,routeManifestSha256:digest,hostReviewSha256:'e'.repeat(64),aclSha256:'e745865e707ccc305ba9b946c7073a9338b6ae7000943753e771426b81998cf3',roles:['finance']}),statement=gate?{version:'GS_RICH_BENEFICIARY_UI_V1',manifestJson:stmt,manifestSha256:sha(stmt)}:null;return r.fulfill({contentType:'text/javascript',body:'export const RICH_CITY_BUILD='+JSON.stringify(config)+';export const RICH_CITY_OPS_UI_BUILD='+JSON.stringify(approval)+';export const RICH_CITY_CATALOGUE_STOCK_BUILD='+JSON.stringify(catalogue)+';export const RICH_CITY_PACKET_UI_BUILD=null;export const RICH_CITY_AFTERCARE_UI_BUILD=null;export const RICH_CITY_REFUND_UI_BUILD=null;export const RICH_CITY_COLLECTION_UI_BUILD=null;export const RICH_CITY_STATEMENT_UI_BUILD='+JSON.stringify(statement)+';'});}
@@ -98,13 +98,13 @@ async function run(browser,width,direct=false){
 
  const partnerRefresh=panel.getByRole('button',{name:'स्थिति फिर जाँचें'});
  const partnerReads=()=>calls.filter(([route])=>route.endsWith(ops[6])).length;
- const holdPartnerRead=deny=>{
+ const holdPartnerRead=status=>{
   let started,release;
   const seen=new Promise(resolve=>started=resolve);
-  holdPartners={started,release:new Promise(resolve=>release=resolve),deny};
+  holdPartners={started,release:new Promise(resolve=>release=resolve),status};
   return {seen,release};
  };
- const first=holdPartnerRead(true),readsBefore=partnerReads();
+ const first=holdPartnerRead(503),readsBefore=partnerReads();
  try{
   await partnerRefresh.focus();await p.keyboard.press('Enter');await first.seen;
   assert.equal(await partnerRefresh.getAttribute('aria-disabled'),'true');
@@ -120,7 +120,17 @@ async function run(browser,width,direct=false){
  await panel.getByRole('heading',{name:'फ़्रेंचाइज़ · QA assigned franchise'}).waitFor();
  assert.equal(partnerReads(),readsBefore+2);
 
- const stale=holdPartnerRead(false);
+ const denied=holdPartnerRead(403);
+ try{
+  await partnerRefresh.press('Enter');await denied.seen;
+ }finally{denied.release();}
+ await panel.getByText('निजी रिकॉर्ड उपलब्ध नहीं हैं। अनुमति या खाते की स्थिति फिर जाँचें।').waitFor();
+ assert.equal(await assignedPartners.count(),0);
+ assert.equal(await partnerRefresh.count(),0);
+ await p.reload();
+ await panel.getByRole('heading',{name:'फ़्रेंचाइज़ · QA assigned franchise'}).waitFor();
+
+ const stale=holdPartnerRead(null);
  try{
   await partnerRefresh.press('Enter');await stale.seen;
   actor=X;
