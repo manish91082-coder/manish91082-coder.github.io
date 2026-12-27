@@ -5899,6 +5899,24 @@ test("product detail exposes honest source provenance and its catalogue image", 
   await expect(panel.locator('a[href="https://invest.mp.gov.in/export-promotion/"]')).toHaveAttribute("rel", "noopener noreferrer");
 });
 
+test("six featured district products show the exact ODOP reference and pending sale evidence", async ({ page }) => {
+  const expected = [
+    ["MP-0001","आगर मालवा","संतरा"], ["MP-0002","अलीराजपुर","महुआ"],
+    ["MP-0003","अनूपपुर","कोदो-कुटकी"], ["MP-0004","अशोकनगर","चंदेरी हथकरघा"],
+    ["MP-0005","बालाघाट","चिन्नौर चावल"], ["MP-0006","बड़वानी","अदरक"]
+  ];
+  await openApp(page);
+  for (const [id,district,product] of expected) {
+    await page.evaluate(id => { location.hash = "#/product/" + id; }, id);
+    const panel = page.locator(`.provenance-panel[data-product-id="${id}"]`);
+    await expect(panel).toContainText(`जिला सूची में ${district} के लिए ${product} दर्ज है।`);
+    await expect(panel).toContainText("इस बैच का निर्माण स्थान और उपलब्धता की पुष्टि अलग से बाकी है");
+    await expect(panel.getByRole("link",{name:/जिला उत्पाद सूची खोलें/})).toHaveAttribute("href","https://invest.mp.gov.in/export-promotion/");
+    await expect(page.locator(".product-meta .locality-name").first()).toContainText(district);
+    await expect(page.getByText("यह खरीदने योग्य listing नहीं है।",{exact:false})).toBeVisible();
+  }
+});
+
 test("product detail makes missing source URLs explicit without suppressing owner-provided evidence", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/product/LOCAL-0098"; });

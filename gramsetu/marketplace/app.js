@@ -424,10 +424,12 @@ function product(id){
  const sourceLink=catalogueSourceHref(p.source_url);
  const sourceName=has(p.source_name), evidenceNote=has(p.evidence_note), sourceStatus=has(p.source_status);
  const categorySource=p.source_reference_scope==="CATEGORY_REFERENCE";
+ const districtProductSource=p.source_reference_scope==="DISTRICT_PRODUCT_FAMILY_REFERENCE";
+ const sourceLabel=districtProductSource?"जिला उत्पाद सूची खोलें":categorySource?"श्रेणी का संदर्भ खोलें":"मूल स्रोत खोलें";
  const sourceLinkMarkup=sourceLink
-  ? `<a class="secondary-button" href="${esc(sourceLink)}" target="_blank" rel="noopener noreferrer">${categorySource?"श्रेणी का संदर्भ खोलें":"मूल स्रोत खोलें"} ↗</a>`
+  ? `<a class="secondary-button" href="${esc(sourceLink)}" target="_blank" rel="noopener noreferrer">${sourceLabel} ↗</a>`
   : `<span class="pill pending" data-provenance="source-link-missing">सीधा स्रोत लिंक उपलब्ध नहीं</span>`;
- const sourceState=sourceLink?(categorySource?"श्रेणी का सामान्य संदर्भ":"सीधा URL उपलब्ध"):sourceName?"स्रोत का नाम उपलब्ध, URL नहीं":"स्रोत का नाम और URL दोनों उपलब्ध नहीं";
+ const sourceState=sourceLink?(districtProductSource?"एक जिला एक उत्पाद सूची":categorySource?"श्रेणी का सामान्य संदर्भ":"सीधा URL उपलब्ध"):sourceName?"स्रोत का नाम उपलब्ध, URL नहीं":"स्रोत का नाम और URL दोनों उपलब्ध नहीं";
  const giState=p.gi_registered===true?"रिकॉर्ड में GI पंजीकरण: हाँ (स्वतंत्र जाँच जरूरी)":p.gi_registered===false?"रिकॉर्ड में GI पंजीकरण: नहीं":"GI पंजीकरण स्थिति दर्ज नहीं";
  const claims=p.is_gi_claim===true?"GI दावा मौजूद; आधिकारिक रजिस्टर से जाँच जरूरी":p.is_gi_claim===false?"रिकॉर्ड में GI दावा नहीं":"GI दावा स्थिति दर्ज नहीं";
  const truthRows=[
