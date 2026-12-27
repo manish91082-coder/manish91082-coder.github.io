@@ -66,6 +66,36 @@ test("actual-shaped approved agreement receipt downloads safe printable HTML; ow
  await page.evaluate(({OTHER})=>{qa.user=OTHER;window.dispatchEvent(new Event("gramsetu:staging-session-changed"));},{OTHER});await expect(p.getByText(TERMS,{exact:true})).toHaveCount(0);
  await expect(p.locator("[data-enrollment-reference]")).toHaveCount(0);
 });
+test("keyboard open puts focus on the restored document and Tab reaches print",async({page})=>{
+ const panel=await boot(page,{existing:true,role:"SELLER",kind:"ROLE_CARD",path:"/workspace/seller/documents"});
+ const open=panel.getByRole("button",{name:"दस्तावेज़ खोलें"});
+ await open.focus();
+ await page.keyboard.press("Enter");
+ const print=panel.getByRole("button",{name:"प्रिंट योग्य HTML डाउनलोड करें"});
+ await expect(print).toBeVisible();
+ await expect(panel.getByRole("heading",{name:"ग्रामसेतु भूमिका कार्ड",exact:true})).toBeFocused();
+ await page.keyboard.press("Tab");
+ await expect(print).toBeFocused();
+ const download=page.waitForEvent("download");
+ await page.keyboard.press("Enter");
+ const html=await fs.readFile(await (await download).path(),"utf8");
+ expect(html).toContain("QA public seller");
+ expect(await page.evaluate(()=>qa.calls.filter(x=>x.name.startsWith("issue_")).length)).toBe(0);
+});
+
+test("a delayed document open preserves focus moved elsewhere",async({page})=>{
+ const panel=await boot(page,{existing:true});
+ const open=panel.getByRole("button",{name:"दस्तावेज़ खोलें"});
+ const refresh=panel.getByRole("button",{name:"स्थिति फिर जाँचें"});
+ await page.evaluate(()=>{qa.sessionWait=new Promise(resolve=>{qa.releaseSession=resolve;});});
+ await open.focus();
+ await page.keyboard.press("Enter");
+ await refresh.focus();
+ await page.evaluate(()=>{qa.releaseSession();qa.sessionWait=null;});
+ await expect(panel.getByRole("button",{name:"प्रिंट योग्य HTML डाउनलोड करें"})).toBeVisible();
+ await expect(refresh).toBeFocused();
+});
+
 test("rapid printable activation rechecks and downloads once",async({page})=>{
  const panel=await boot(page,{existing:true});
  await panel.getByRole("button",{name:"दस्तावेज़ खोलें"}).click();

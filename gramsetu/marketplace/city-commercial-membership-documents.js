@@ -122,7 +122,9 @@ export function mountCityCommercialMembershipDocuments(path,target){
    if(m.status==="INACTIVE"||(m.kind==="AGREEMENT_RECEIPT"?m.status!=="ACCEPTANCE_RECEIPT":m.status!=="CURRENT_GRAMSETU_ROLE")){notice("दस्तावेज़ वर्तमान मंज़ूरी में नहीं है। डाउनलोड बंद है।");return;}
    // Recheck dynamic status immediately before generating a file on explicit
    // download. No object URL created until the current read succeeds.
-   item.replaceChildren(el("h4",kinds[m.kind]),el("p","दस्तावेज़ "+m.document_id+" · "+stamp(m.issued_at)),el("p","यह सरकारी प्रमाणपत्र या डिजिटल हस्ताक्षर नहीं।"),el("pre",template,{style:"white-space:pre-wrap;overflow-wrap:anywhere"}));
+   const moveFocus=item.contains(document.activeElement);
+   const heading=el("h4",kinds[m.kind],{tabindex:"-1"});
+   item.replaceChildren(heading,el("p","दस्तावेज़ "+m.document_id+" · "+stamp(m.issued_at)),el("p","यह सरकारी प्रमाणपत्र या डिजिटल हस्ताक्षर नहीं।"),el("pre",template,{style:"white-space:pre-wrap;overflow-wrap:anywhere"}));
    if(terms!==null)item.append(el("h5","स्वीकृत शर्तें"),el("pre",terms,{style:"white-space:pre-wrap;overflow-wrap:anywhere"}));
    const download=btn("प्रिंट योग्य HTML डाउनलोड करें",async()=>{
     if(busy||!live(v))return;
@@ -139,6 +141,7 @@ export function mountCityCommercialMembershipDocuments(path,target){
     finally{busy=false;download.removeAttribute("aria-disabled");}
    });
    item.append(download);
+   if(moveFocus)heading.focus();
    notice("मंज़ूर सामग्री और सर्वर दस्तावेज़ की जाँच हुई।");
   }catch{if(live(v)){notice("स्वीकृत सामग्री या दस्तावेज़ का परिणाम सत्यापित नहीं हुआ। पहले स्थिति फिर जाँचें।");}}
   finally{busy=false;}
