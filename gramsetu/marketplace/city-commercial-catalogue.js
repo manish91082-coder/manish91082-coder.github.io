@@ -9,6 +9,7 @@ const cataloguePublished=row=>row.producer_confirmed===true&&row.reviewed===true
 // local/session-storage records; a hard reload is NOT durable recovery.
 const sellerDraftUnresolved=new Map(),sellerDraftFenceLimit=32;
 const catalogueWorkLimit=30;
+const catalogueFamilyLimit=30;
 const pgSpaceTrim=v=>typeof v==='string'?v.replace(/^ +| +$/g,''):null;
 const sellerDraftTuple=p=>JSON.stringify([p.p_policy,pgSpaceTrim(p.p_name),pgSpaceTrim(p.p_variant),p.p_quantity,p.p_unit,p.p_price_minor,p.p_activity,pgSpaceTrim(p.p_materials)]);
 const ownDraftTuple=(row,permission)=>JSON.stringify([row.policy_id,row.product_name,row.variant_name,row.pack_quantity,row.pack_unit,row.price_minor,row.activity_claim,permission.materials]);
@@ -26,6 +27,16 @@ async function exactText(text,expected){
 function node(tag,content){const el=document.createElement(tag);el.textContent=String(content??"");return el;}
 function exactId(v){if(!uuid.test(v||""))throw Error("CATALOGUE_SCOPE_INVALID");return v;}
 function selectOptions(select,entries,id,label){select.replaceChildren(new Option("चुनें",""));for(const entry of entries)select.append(new Option(label(entry),exactId(entry[id])));}
+function reviewedFamilies(entries){
+ if(!Array.isArray(entries)||entries.length>catalogueFamilyLimit)throw Error("CATALOGUE_FAMILY_SCOPE_INVALID");
+ const ids=new Set();
+ for(const family of entries){
+  const id=exactId(family?.family_id).toLowerCase();
+  if(ids.has(id)||typeof family.family_name!=="string"||!family.family_name.trim())throw Error("CATALOGUE_FAMILY_SCOPE_INVALID");
+  ids.add(id);
+ }
+ return entries;
+}
 async function renderedEvidence(meta,loader){
  if(!meta||typeof loader!=="function"||!uuid.test(meta.draft_id)||!uuid.test(meta.manifest_id)||!meta.compliance_sha256||typeof meta.compliance_sha256!=="object")throw Error("EVIDENCE_UNAVAILABLE");
  const e=await loader({draftId:meta.draft_id,manifestId:meta.manifest_id,manifestSha256:meta.manifest_sha256});
@@ -70,8 +81,8 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
     const actor=user;
     if(sellerDraftUnresolved.has(actor)){status.textContent=unknownDraftMessage;return;}
     if(!await currentSeller()||!live(version)||await session()!==actor||user!==actor||!live(version))throw Error("SELLER_SCOPE");
-    const fresh=await rpc("read_my_city_commercial_catalogue_context",{p_category:"ART",p_search:search,p_limit:30});if(!live(version)||await session()!==actor||user!==actor||!live(version))return;
-    if(fresh?.policy?.policy_id!==payload.p_policy||!Array.isArray(fresh.seller_sites)||!fresh.seller_sites.some(r=>r.location_id===payload.p_location)||!Array.isArray(fresh.sources)||!fresh.sources.some(r=>r.location_id===payload.p_location&&r.producer_site_id===payload.p_producer_site&&Array.isArray(r.activity_types)&&r.activity_types.includes(payload.p_activity))||!Array.isArray(fresh.families)||!fresh.families.some(r=>r.family_id===payload.p_family))throw Error("CATALOGUE_SCOPE_CHANGED");
+    const fresh=await rpc("read_my_city_commercial_catalogue_context",{p_category:"ART",p_search:search,p_limit:catalogueFamilyLimit});if(!live(version)||await session()!==actor||user!==actor||!live(version))return;
+    if(fresh?.policy?.policy_id!==payload.p_policy||!Array.isArray(fresh.seller_sites)||!fresh.seller_sites.some(r=>r.location_id===payload.p_location)||!Array.isArray(fresh.sources)||!fresh.sources.some(r=>r.location_id===payload.p_location&&r.producer_site_id===payload.p_producer_site&&Array.isArray(r.activity_types)&&r.activity_types.includes(payload.p_activity))||!reviewedFamilies(fresh.families).some(r=>r.family_id===payload.p_family))throw Error("CATALOGUE_SCOPE_CHANGED");
     const tupleSha=await digest(new TextEncoder().encode(sellerDraftTuple(payload)));
     if(!live(version)||await session()!==actor||user!==actor||!live(version))return;
     if(sellerDraftUnresolved.has(actor)||sellerDraftUnresolved.size>=sellerDraftFenceLimit){status.textContent=unknownDraftMessage;return;}
@@ -117,7 +128,7 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
    const uid=await session();if(!live(version))return;if(uid!==user){user=uid;pending=null;}
    if(!uid){status.textContent="अपना अधिकृत खाता खोलें।";return;}
    if(a.sellerDraft&&(!await currentSeller()||!live(version)||await session()!==user||!live(version)))throw Error("SELLER_SCOPE");
-   const context=authorRoleAllowed&&capability("submit_city_commercial_catalogue_draft")?await rpc("read_my_city_commercial_catalogue_context",{p_category:"ART",p_search:"",p_limit:30}):{policy:null,seller_sites:[],sources:[],families:[]};
+   const context=authorRoleAllowed&&capability("submit_city_commercial_catalogue_draft")?await rpc("read_my_city_commercial_catalogue_context",{p_category:"ART",p_search:"",p_limit:catalogueFamilyLimit}):{policy:null,seller_sites:[],sources:[],families:[]};
    const rows=await rpc("list_my_city_commercial_catalogue_work",{p_limit:catalogueWorkLimit});
    if(!live(version)||await session()!==user||!live(version))return;
    if(!context||!Array.isArray(context.seller_sites)||!Array.isArray(context.sources)||!Array.isArray(context.families)||!Array.isArray(rows))throw Error("SCOPED_READ_INVALID");
@@ -154,8 +165,8 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
     const searchStatus=form.querySelector("[data-family-search-status]");
     let visibleFamilies=context.families,familyQuery="",searchVersion=0,searchPending=false;
     function renderFamilies(entries){
-     selectOptions(family,entries,"family_id",x=>x.family_name);
-     visibleFamilies=entries;
+     visibleFamilies=reviewedFamilies(entries);
+     selectOptions(family,visibleFamilies,"family_id",x=>x.family_name);
     }
     selectOptions(site,context.seller_sites,"location_id",x=>x.location_name);
     renderFamilies(visibleFamilies);
@@ -178,7 +189,7 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
      renderFamilies([]);
      searchStatus.textContent="अधिकृत उत्पाद परिवार खोज रहे हैं…";
      try{
-      const found=await rpc("read_my_city_commercial_catalogue_context",{p_category:"ART",p_search:query,p_limit:30});
+      const found=await rpc("read_my_city_commercial_catalogue_context",{p_category:"ART",p_search:query,p_limit:catalogueFamilyLimit});
       if(!current()||await session()!==uid||!current())return;
       if(found?.policy?.policy_id!==context.policy.policy_id||!Array.isArray(found.families))throw Error("POLICY_CHANGED");
       renderFamilies(found.families);

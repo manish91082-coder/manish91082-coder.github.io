@@ -4,7 +4,7 @@ const root=path.join(__dirname,'..'),origin='https://gs-rich-v13.invalid',base=o
 const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.html':'text/html;charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg'};
 const ops=['read_my_city_commercial_actor_activations','read_my_city_commercial_enrollments','read_my_city_commercial_catalogue_context','list_my_city_commercial_catalogue_work','read_my_city_commercial_catalogue_permissions','submit_city_commercial_catalogue_draft','list_my_city_commercial_enrollment_review_work','act_my_city_commercial_enrollment_review'];
 async function run(browser,width,direct=false){
- const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});let actor=S,gate=false,revoked=false,staleSource=false,draft=null,lost=false,missing=false,hiddenRow=false,invalidResult=false,reviewAction=false,reviewRoute=true,holdFamily=null,holdPartners=null;const calls=[],mutations=[];
+ const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});let actor=S,gate=false,revoked=false,staleSource=false,ambiguousFreshFamilies=false,draft=null,lost=false,missing=false,hiddenRow=false,invalidResult=false,reviewAction=false,reviewRoute=true,holdFamily=null,holdPartners=null;const calls=[],mutations=[];
  const role=()=>actor===S?'SELLER':actor===P?'PRODUCER':'OTHER',context=()=>({policy:{policy_id:POL},seller_sites:[{location_id:LOC,location_name:'QA Ujjain'}],sources:staleSource?[]:[{location_id:LOC,producer_site_id:SITE,public_name:'QA producer',site_name:'QA site',district:'Ujjain',activity_types:['MADE']}],families:[{family_id:F,family_name:'QA craft'}]});
  await ctx.route('**/*',async r=>{const q=r.request(),u=new URL(q.url());if(u.origin!==origin)return r.abort();const json=(v,status=200)=>r.fulfill({status,contentType:'application/json',body:JSON.stringify(v)});if(u.pathname.startsWith('/api/')){const h=await q.allHeaders();assert.equal(h.authorization,undefined);if(u.pathname==='/api/gramsetu/auth/session')return json({userId:actor,expiresAtMs:Date.now()+60000});if(h['x-gramsetu-expected-actor']!==actor)return json({code:'AUTH_REQUIRED'},401);assert.equal(q.method(),'POST');const args=q.postDataJSON();calls.push([u.pathname,actor,args]);
  if(u.pathname==='/api/gramsetu/beneficiary-statements/finance/list'){assert.deepEqual(args,{offset:0});if(actor!==O)return json({error:'statement_unavailable'},403);return json({testOnly:true,scope:'PICKUP_AND_EXACT_WHOLESALE',rows:[{label:'GS-ST-ABCDEF012345',kind:'FINANCE_ASSIGNED_ORDER',state:'REVIEWED_STATEMENT_MATCH',amountMinor:100,currency:'INR',reviewCurrent:true,paidBySystem:false,capturedMinor:100,refundedMinor:0,providerFeeMinor:0,providerFeeTaxMinor:0,sellerPayableMinor:100,counterPayableMinor:0,commissionPayableMinor:0,merchantServicePayableMinor:0,taxLiabilityMinor:0}],nextOffset:null,wholesale:[],wholesaleTruncated:false,payoutsEnabled:false});}
@@ -20,6 +20,12 @@ async function run(browser,width,direct=false){
   }
   if(args.p_search==='खाली')return json({value:{...context(),families:[]}});
   if(args.p_search==='त्रुटि')return json({error:'unavailable'},503);
+  if(args.p_search==='दोहराव'||ambiguousFreshFamilies)return json({value:{...context(),families:[
+   {family_id:F,family_name:'QA craft'}, {family_id:F,family_name:'QA ambiguous label'},
+  ]}});
+  if(args.p_search==='सीमा')return json({value:{...context(),families:
+   Array.from({length:31},(_,index)=>({family_id:uid(100+index),family_name:'QA family '+index})),
+  }});
   return json({value:context()});
  }
  if(m===ops[3])return json({value:actor===S&&draft&&!hiddenRow?[draft]:[]});
@@ -65,6 +71,15 @@ async function run(browser,width,direct=false){
   await search.click();
   await form.getByRole('status').filter({hasText:'अभी अधिकृत परिवारों की खोज पूरी नहीं हो सकी। फिर खोजें।'}).waitFor();
   assert.equal(await families.locator('option').count(),1);
+  for(const invalidQuery of ['दोहराव','सीमा']){
+   await query.fill(invalidQuery);
+   await search.click();
+   await form.getByRole('status').filter({hasText:'अभी अधिकृत परिवारों की खोज पूरी नहीं हो सकी। फिर खोजें।'}).waitFor({timeout:4000});
+   assert.equal(await families.locator('option').count(),1);
+   assert.equal(await families.inputValue(),'');
+   assert.equal(await name.inputValue(),'लिखा हुआ नाम');
+   assert.equal(mutations.length,0);
+  }
   await query.fill('');
   await search.click();
   await families.getByRole('option',{name:'QA craft',exact:true}).waitFor({state:'attached'});
@@ -72,7 +87,14 @@ async function run(browser,width,direct=false){
   assert.equal(mutations.length,0);
  }
  async function fill(){const f=panel.locator('form');for(const [n,v] of Object.entries({site:LOC,source:SITE,family:F,activity:'MADE'}))await f.locator('[name='+n+']').selectOption(v);for(const [n,v] of Object.entries({name:'QA authored craft',variant:'blue',materials:'QA cotton',quantity:'1',price:'25.00'}))await f.locator('[name='+n+']').fill(v);await f.locator('[name=confirm]').check();}
- await go('/workspace/seller/add-product');await p.getByText('अपने खाते की स्थिति सर्वर से जाँची गई।').waitFor();assert.equal(await submit().count(),0);gate=true;missing=true;await p.reload();await p.getByText('अपने खाते की स्थिति सर्वर से जाँची गई।').waitFor();assert.equal(await submit().count(),0);missing=false;await p.reload();await submit().waitFor();await checkFamilySearch();await fill();staleSource=true;await submit().click();await p.getByText('काम की पुष्टि नहीं मिली। पहले स्थिति फिर जाँचें; अपने आप दोबारा नहीं भेजा जाएगा।').waitFor();assert.equal(mutations.length,0);staleSource=false;
+ await go('/workspace/seller/add-product');await p.getByText('अपने खाते की स्थिति सर्वर से जाँची गई।').waitFor();assert.equal(await submit().count(),0);gate=true;missing=true;await p.reload();await p.getByText('अपने खाते की स्थिति सर्वर से जाँची गई।').waitFor();assert.equal(await submit().count(),0);missing=false;await p.reload();await submit().waitFor();await checkFamilySearch();await fill();
+ ambiguousFreshFamilies=true;
+ await submit().click();
+ await p.getByText("काम की पुष्टि नहीं मिली। पहले स्थिति फिर जाँचें; अपने आप दोबारा नहीं भेजा जाएगा।").waitFor();
+ assert.equal(mutations.length,0);
+ ambiguousFreshFamilies=false;
+ await p.getByRole("button",{name:"स्थिति फिर जाँचें"}).click();
+ await submit().waitFor();await fill();staleSource=true;await submit().click();await p.getByText('काम की पुष्टि नहीं मिली। पहले स्थिति फिर जाँचें; अपने आप दोबारा नहीं भेजा जाएगा।').waitFor();assert.equal(mutations.length,0);staleSource=false;
  await p.getByRole('button',{name:'स्थिति फिर जाँचें'}).click();await submit().waitFor();await fill();
  const form=panel.locator('form'),familyQuery=form.locator('[name=family_search]');
  const from=calls.length;
