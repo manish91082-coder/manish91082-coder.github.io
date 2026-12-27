@@ -1,6 +1,6 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.332",
+  "status_version": "0.5.333",
   "active_commercial_delivery": {
     "branch": "gramsetu-city-operational-mvp-20261223",
     "draft_pr": 48,
@@ -27,7 +27,48 @@
       "focused_browser_evidence": "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8116728627",
       "catalogue_recovery_evidence": "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115370423"
     },
+    "latest_verified_ui_source": {
+      "verified_on": "2026-12-27",
+      "sha": "5064e06ed519d39917beea51cb43bb1e0cdd7ee3",
+      "browser_cases_passed": {
+        "district_directory": 10,
+        "catalogue_photo_disclosure_and_provenance": 16
+      },
+      "private_source_restore": "PASS",
+      "source_inventory_files": 2707,
+      "closed_archive_entries": 156,
+      "evidence": [
+        "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8122242471",
+        "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8122307264"
+      ]
+    },
     "remote_draft_checkpoint": {
+      "observed_on": "2026-12-27",
+      "sha": "ebc17da55ccadf926a46791752f47603a5740ee9",
+      "is_draft": true,
+      "preview_deployment": "dpl_3a8RoP5hspdhmmboRJ8T27FqjG3E",
+      "preview_anonymous_http_status": 302,
+      "checks": {
+        "browser": {
+          "run_id": 52119736151,
+          "state": "IN_PROGRESS"
+        },
+        "database": {
+          "run_id": 52119736140,
+          "state": "SUCCESS"
+        },
+        "rich_shell": {
+          "run_id": 52119736164,
+          "state": "IN_PROGRESS"
+        },
+        "source_only": {
+          "run_id": 52119736146,
+          "state": "SUCCESS"
+        }
+      },
+      "evidence": "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8122035839"
+    },
+    "historical_rate_limited_draft_checkpoint": {
       "observed_on": "2026-12-27",
       "sha": "b0c666776ae1c6bd5ae48ca1f807bf5108b6a093",
       "successful_checks": 89,
@@ -41,8 +82,8 @@
       "preview_project": "gramsetu-marketplace-preview",
       "observed_team_plan": "HOBBY",
       "commercial_host_eligible": false,
-      "matching_remote_preview_found": false,
-      "last_observed_ready_preview_sha": "99a7ec9ec162d178840ba579110b172620ec4458",
+      "matching_remote_preview_found": true,
+      "last_observed_ready_preview_sha": "ebc17da55ccadf926a46791752f47603a5740ee9",
       "terms": "https://vercel.com/legal/terms",
       "evidence": "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8116728627"
     },
