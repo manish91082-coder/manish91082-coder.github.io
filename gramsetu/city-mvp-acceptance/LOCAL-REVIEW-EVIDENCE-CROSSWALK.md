@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 2d8f4207
+## City local evidence through 43a5b146
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -127,6 +127,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E01/E05/E13 | City offer price and pickup disclosure | `a94821f7a4ccfb2aebb036ae0c884b43235658da` | Synthetic local buyer and guest browser QA verifies pack cap, pickup recheck, spoken unit pricing and current guest availability messages. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8112072455) |
 | E05/E13 | Single-item pickup window review | `caa16cbc2919148f2031c1cac95de75bc062e338` | Synthetic Chromium preserves quantity and blocks order until a fresh pickup selection and fresh consent after a changed or unreadable pickup window. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8112116027) |
 | E04/E11/E13 | Stock dashboard keyboard refresh | `2d8f420781eb33548d15863b769aa24f91d70637` | Synthetic Chromium focus, duplicate suppression and failed read recovery, two franchise custody records, and dispatch history regression. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8112167681) |
+| E03/E11/E13 | Decision 24 membership document keyboard navigation | `43a5b1467232141ecc04f6108590c545e8500f28` | Synthetic desktop/mobile Chromium verifies focus on the opened heading, Tab to printable HTML and focus preservation after delayed response. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8112216837) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
