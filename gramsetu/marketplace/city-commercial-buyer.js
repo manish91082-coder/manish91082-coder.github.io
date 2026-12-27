@@ -27,9 +27,10 @@ const time=v=>{const d=orderTime(v);return Number.isFinite(d.valueOf())?new Intl
 const node=(tag,txt,attrs={})=>{const e=document.createElement(tag);if(txt!==null)e.textContent=String(txt);for(const [k,v] of Object.entries(attrs)){if(k==='class')e.className=v;else e.setAttribute(k,v);}return e;};
 const button=(txt,fn)=>{const b=node('button',txt,{type:'button',class:'gs-action'});b.addEventListener('click',fn);return b;};
 const isAmount=n=>Number.isSafeInteger(n)&&n>=0&&n<=999999999999;
+const orderListLimit=20;
 function validOrderList(rows){
- return Array.isArray(rows)&&rows.every(row=>typeof row?.order_id==='string'&&uuid.test(row.order_id)&&
-  orderStates.has(row.order_status)&&isAmount(row.amount_minor)&&row.currency==='INR')&&
+ return Array.isArray(rows)&&rows.length<=orderListLimit&&rows.every(row=>typeof row?.order_id==='string'&&uuid.test(row.order_id)&&
+  (row.mode==='test'||row.mode==='live')&&orderStates.has(row.order_status)&&isAmount(row.amount_minor)&&row.currency==='INR')&&
   new Set(rows.map(row=>row.order_id)).size===rows.length;
 }
 // Hindi-entry convenience; keep serviceability checks on exact canonical PIN in backend.
@@ -418,7 +419,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  }
  async function pickupSiteStillActive(order,actor,epoch){
   if(order.pickup_site_active!==true)return order.pickup_site_active!==false;
-  const rows=await rpc('list_my_city_commercial_orders',{p_limit:20});
+  const rows=await rpc('list_my_city_commercial_orders',{p_limit:orderListLimit});
   if(!valid(epoch)||await session(epoch)!==actor)return false;
   const current=validOrderList(rows)?rows.find(row=>row.order_id===order.order_id&&row.mode===cfg.mode):null;
   if(current?.pickup_site_active===true&&current.order_status==='PACKED'&&current.payment_status==='CAPTURED')return true;
@@ -557,15 +558,16 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   await renderPickupRecovery(e,id);if(!valid(e))return;
   let rows;
   try{
-   rows=await rpc('list_my_city_commercial_orders',{p_limit:20});
+   rows=await rpc('list_my_city_commercial_orders',{p_limit:orderListLimit});
    if(!valid(e)||await session(e)!==id)return;
    if(!validOrderList(rows))throw Error('ORDERS_INVALID');
   }catch{
    if(valid(e))notice('ऑर्डर की ताज़ा स्थिति नहीं मिली। स्थिति फिर जाँचें।');
    return;
   }
-  notice(rows.length?'आपके सर्वर से जुड़े ऑर्डर।':'अभी कोई ऑर्डर नहीं मिला।');
- for(const o of rows.filter(r=>r.mode===cfg.mode)){
+  const currentRows=rows.filter(row=>row.mode===cfg.mode);
+  notice(currentRows.length?'आपके सर्वर से जुड़े ऑर्डर।':'अभी कोई ऑर्डर नहीं मिला।');
+ for(const o of currentRows){
  if(cancelRequests.get(o.order_id)?.acknowledged&&!['CANCELLED','CANCEL_REQUESTED'].includes(o.order_status)){
   const card=node('article',null,{class:'gs-card','data-commercial-order':o.order_id});
   card.append(node('h3',o.product_name),node('p',o.order_number),
@@ -650,7 +652,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
    // before presenting its times as the current booking.
    let updatedOrder=null;
    try{
-    const currentOrders=await rpc('list_my_city_commercial_orders',{p_limit:20});
+    const currentOrders=await rpc('list_my_city_commercial_orders',{p_limit:orderListLimit});
     updatedOrder=validOrderList(currentOrders)?currentOrders.find(row=>row.order_id===o.order_id&&row.mode===cfg.mode):null;
    }catch{}
    if(!valid(e)||await session(e)!==id||offline())return;

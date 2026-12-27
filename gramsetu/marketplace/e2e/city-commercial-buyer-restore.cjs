@@ -342,6 +342,29 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await order.getByText('पैक तैयार · QA-order',{exact:true}).waitFor();
  assert.equal(await order.count(),1);
  console.log('PASS conflicting duplicate order IDs hide history and recover on a unique refresh without a write',viewport.width);
+ await page.evaluate(()=>{qa.savedOrders=qa.rows;qa.rows=[{...qa.rows[0],mode:'live'}];});
+ await orderRefresh.press('Enter');
+ await page.getByText('अभी कोई ऑर्डर नहीं मिला।',{exact:true}).waitFor({timeout:3500});
+ assert.equal(await order.count(),0);
+ await page.evaluate(()=>{qa.rows=[{...qa.savedOrders[0],mode:null}];});
+ await orderRefresh.press('Enter');
+ await page.getByText('ऑर्डर की ताज़ा स्थिति नहीं मिली। स्थिति फिर जाँचें।',{exact:true}).waitFor({timeout:3500});
+ assert.equal(await order.count(),0);
+ await page.evaluate(()=>{
+  qa.rows=Array.from({length:21},(_,index)=>({...qa.savedOrders[0],order_id:`abcd0123-1111-4111-8111-${String(index).padStart(12,'0')}`}));
+ });
+ await orderRefresh.press('Enter');
+ await page.getByText('ऑर्डर की ताज़ा स्थिति नहीं मिली। स्थिति फिर जाँचें।',{exact:true}).waitFor({timeout:3500});
+ assert.equal(await order.count(),0);
+ await page.evaluate(()=>{
+  qa.rows=[...qa.savedOrders,{...qa.savedOrders[0],mode:'live',order_id:'abcd0123-1111-4111-8111-999999999999'}];
+ });
+ await orderRefresh.press('Enter');
+ await order.getByText('पैक तैयार · QA-order',{exact:true}).waitFor();
+ assert.equal(await order.count(),1);
+ assert.equal(await page.evaluate(()=>qa.calls.filter(c=>c.name.startsWith('submit_')).length),1);
+ await page.evaluate(()=>{qa.rows=qa.savedOrders;delete qa.savedOrders;});
+ console.log('PASS order history distinguishes empty mode, malformed mode and oversize response, and recovers on refresh',viewport.width);
  await page.evaluate(()=>{
   Object.assign(qa.rows[0],{opens_at:'2026-12-26T17:00:00+05:30',closes_at:'2026-12-26T19:00:00+05:30'});
  });
