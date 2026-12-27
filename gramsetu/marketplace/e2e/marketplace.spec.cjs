@@ -5864,7 +5864,7 @@ test("catalogue locality scope distinguishes district, cluster, regional, multi-
     ["LOCAL-0076", "regional", "Nimar region", "क्षेत्रीय संदर्भ"],
     ["MP-0243", "multi", "Bagh, Dhar", "बहु-स्थान संदर्भ"],
     ["CRAFT-0003", "pending", "Madhya Pradesh - artisan locality to confirm", "स्थान की पुष्टि बाकी"],
-    ["MP-0031", "district", "Narsinghpur", "जिला निर्देशिका से exact match"],
+    ["MP-0001", "district", "Agar Malwa", "जिला निर्देशिका से exact match"],
     ["CRAFT-0081", "bundle", "Madhya Pradesh - multi-maker bundle", "बहु-निर्माता संदर्भ"]
   ];
   for (const [id, scope, rawLocation, label] of cases) {
@@ -5941,7 +5941,7 @@ test("six featured district products show the exact ODOP reference and pending s
   }
 });
 
-test("matched ODOP families show district evidence and leave value-add variants unscoped", async ({ page }) => {
+test("matched ODOP families and general catalogue references use distinct source labels", async ({ page }) => {
   const samples = [
     ["MP-0007","Betul"], ["MP-0020","Harda"], ["MP-0023","Jhabua"],
     ["MP-0037","Ratlam"], ["MP-0051","Umaria"], ["MP-0098","Gwalior"]
@@ -5956,12 +5956,15 @@ test("matched ODOP families show district evidence and leave value-add variants 
     await expect(page.locator(".product-meta .locality-name").first()).toHaveText(district);
     await expect(page.getByText("यह खरीदने योग्य listing नहीं है।",{exact:false})).toBeVisible();
   }
-  for (const id of ["MP-0059","MP-0062"]) {
+  for (const id of ["MP-0031","MP-0059","MP-0062","MP-0184"]) {
     await page.evaluate(id => { location.hash = "#/product/" + id; }, id);
     const variant = page.locator(`.provenance-panel[data-product-id="${id}"]`);
     await expect(variant).toBeVisible();
     await expect(variant.getByRole("link",{name:/जिला उत्पाद सूची खोलें/})).toHaveCount(0);
-    await expect(variant.getByRole("link",{name:/मूल स्रोत खोलें/})).toHaveAttribute("href","https://invest.mp.gov.in/export-promotion/");
+    await expect(variant.getByRole("link",{name:/श्रेणी का संदर्भ खोलें/})).toHaveAttribute("href","https://invest.mp.gov.in/export-promotion/");
+    await expect(variant.getByRole("link",{name:/मूल स्रोत खोलें/})).toHaveCount(0);
+    await expect(page.locator(".product-meta")).toContainText("निर्माण स्थान की पुष्टि बाकी");
+    await expect(page.getByText("यह खरीदने योग्य listing नहीं है।",{exact:false})).toBeVisible();
   }
 });
 
