@@ -1879,7 +1879,7 @@
     },
     "gramsetu/marketplace/e2e/rich-city-ops-health-v16-restore.cjs": {
       "mode": "100644",
-      "sha256": "a9ea1a8c3bdbb33cc529d018847aaa6c8a5ca498e7e53cef2389bc53d09b315a"
+      "sha256": "658df76ec914c186cc481121f9d701cade173b30a3ebf4d1dda833a8a509f8a7"
     },
     "gramsetu/marketplace/e2e/rich-city-ops-system-v24-restore.cjs": {
       "mode": "100644",
@@ -4571,7 +4571,7 @@
     },
     "gramsetu/marketplace/rich-ops-health.mjs": {
       "mode": "100644",
-      "sha256": "b85cc7bc4408d25f0c94982f4d2ee70aeb1618d36c7ec83fc76f69a1fa78a152"
+      "sha256": "f7b3fc51ee97be472e2f3470fdfde536efd1d548fb0551cdbf526c4753e233bf"
     },
     "gramsetu/marketplace/rich-ops-system.mjs": {
       "mode": "100644",

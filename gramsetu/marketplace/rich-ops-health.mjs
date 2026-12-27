@@ -26,12 +26,16 @@ export async function createOpsHealthClient({build,approval,actor,getSession,ori
 }
 const n=(tag,t)=>{const e=document.createElement(tag);if(t!=null)e.textContent=String(t);return e;};
 export function mountOpsHealthSummary(target,{readHealth,isCurrent}){
- need(typeof readHealth==='function'&&typeof isCurrent==='function');let disposed=false,epoch=0;
+ need(typeof readHealth==='function'&&typeof isCurrent==='function');let disposed=false,epoch=0,busy=false;
  const intro=n('p','केवल इस हस्ताक्षरित परीक्षण प्रोफ़ाइल के एक स्वीकृत पिकअप ऑफ़र, स्लॉट और व्यापारी से जुड़े संकेत। पूरे ग्रामसेतु या सभी ऑर्डर की स्थिति नहीं। यहाँ कोई भुगतान, रिफंड, स्टॉक रिलीज़, ग्राहक संपर्क या नया काम नहीं होता।');
  const status=n('p');status.setAttribute('role','status');status.setAttribute('aria-live','polite');const cards=n('section'),refresh=n('button','सर्वर जाँच फिर देखें');refresh.type='button';refresh.className='gs-action';target.replaceChildren(intro,status,cards,refresh);
- async function load(){const v=++epoch;cards.replaceChildren();status.textContent='आवंटित संचालन संकेत जाँचे जा रहे हैं।';refresh.disabled=true;const live=()=>!disposed&&target.isConnected&&v===epoch&&isCurrent();
+ async function load(){
+ if(disposed||busy||!target.isConnected||!isCurrent())return;
+ busy=true;const v=++epoch;cards.replaceChildren();status.textContent='आवंटित संचालन संकेत जाँचे जा रहे हैं।';
+ refresh.setAttribute('aria-disabled','true');
+ const live=()=>!disposed&&target.isConnected&&v===epoch&&isCurrent();
  try{const page=validateOpsHealth(await readHealth());if(!live())return;status.textContent='सर्वर जाँच '+new Intl.DateTimeFormat('hi-IN',{timeZone:'Asia/Kolkata',dateStyle:'short',timeStyle:'medium'}).format(new Date(page.asOf))+' · '+page.totalSignals+' संकेत। एक काम में कई संकेत हो सकते हैं।';if(page.counts.length===0)cards.append(n('p','इस स्वीकृत सीमित पिकअप प्रोफ़ाइल की तय श्रेणियों में इस पढ़ने के समय कोई संकेत नहीं मिला। यह पूरे सिस्टम की सुरक्षा पुष्टि नहीं।'));
  for(const [rank,title] of [[1,'पहले जाँचें'],[2,'आज जाँचें'],[3,'सुरक्षित स्थिति की निगरानी']]){const list=page.counts.filter(x=>x.priority===rank);if(list.length){const card=n('article');card.className='gs-card';card.append(n('h2',title));for(const item of list)card.append(n('p',labels[item.code]+' · '+item.count));cards.append(card);}}
- }catch{if(live()){cards.replaceChildren();status.textContent='आवंटित संचालन स्थिति की वर्तमान पुष्टि नहीं मिली। इसे शून्य संकेत या सुरक्षित स्थिति न समझें।';}}finally{if(live())refresh.disabled=false;}}
+ }catch{if(live()){cards.replaceChildren();status.textContent='आवंटित संचालन स्थिति की वर्तमान पुष्टि नहीं मिली। इसे शून्य संकेत या सुरक्षित स्थिति न समझें।';}}finally{busy=false;if(!disposed)refresh.removeAttribute('aria-disabled');}}
  refresh.onclick=()=>void load();void load();return{dispose(){disposed=true;epoch++;target.replaceChildren();}};
 }

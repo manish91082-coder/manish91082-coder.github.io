@@ -19,7 +19,18 @@ async function run(browser,width){
  await p.goto(base+'#/workspace/ops/overview');await p.getByRole('heading',{name:'यह सुविधा अभी उपलब्ध नहीं है'}).waitFor();assert.equal(calls.length,0);gate=true;badDigest=true;await p.reload();await p.getByRole('heading',{name:'यह सुविधा अभी उपलब्ध नहीं है'}).waitFor();assert.equal(calls.length,0);badDigest=false;await p.reload();await p.getByRole('heading',{name:'पहले जाँचें'}).waitFor();await p.getByText('समय पूरा हुआ स्टॉक होल्ड · 1').waitFor();await p.getByText('सामान सौंपने की तय अवधि पूरी · 2').waitFor();assert.equal(await panel.locator('input,form').count(),0);
  const beforePaymentReview=calls.length;
  paymentReview=true;
- await refresh.click();
+ let enterRefresh,releaseRefresh;
+ const refreshing=new Promise(resolve=>{enterRefresh=resolve;});
+ held={seen:enterRefresh,wait:new Promise(resolve=>{releaseRefresh=resolve;})};
+ try{
+  await refresh.press('Enter');
+  await refreshing;
+  assert.equal(await refresh.getAttribute('aria-disabled'),'true');
+  assert(await refresh.evaluate(button=>document.activeElement===button));
+  assert.equal(await panel.locator('article').count(),0);
+  await refresh.press('Enter');
+  assert.equal(calls.length,beforePaymentReview+1);
+ }finally{releaseRefresh();}
  const urgent=panel.getByRole('article').filter({has:p.getByRole('heading',{name:'पहले जाँचें',exact:true})});
  const today=panel.getByRole('article').filter({has:p.getByRole('heading',{name:'आज जाँचें',exact:true})});
  await urgent.getByText('अनिश्चित भुगतान की स्वतंत्र जाँच · 1',{exact:true}).waitFor();
@@ -32,10 +43,14 @@ async function run(browser,width){
 
  // A stale response must not imply that a verified capture cleared the queue.
  pendingPaymentCount=1;
+ assert(await refresh.evaluate(button=>document.activeElement===button));
+ assert.equal(await refresh.getAttribute('aria-disabled'),null);
  stale=true;
- await refresh.click();
+ await refresh.press('Enter');
  await fail.waitFor();
  assert.equal(await panel.locator('article').count(),0);
+ assert(await refresh.evaluate(button=>document.activeElement===button));
+ assert.equal(await refresh.getAttribute('aria-disabled'),null);
  stale=false;
  await refresh.click();
  await today.getByText('भुगतान लंबित · 1',{exact:true}).waitFor();
@@ -49,6 +64,6 @@ async function run(browser,width){
  stale=true;await refresh.click();await fail.waitFor();assert.equal(await panel.locator('article').count(),0);stale=false;
  revoked=true;await refresh.click();await fail.waitFor();assert.equal(await panel.locator('article').count(),0);revoked=false;
  let seen,release;held={seen:()=>seen(),wait:new Promise(r=>release=r)};const pending=new Promise(r=>seen=r);await refresh.click();await pending;actor=F;await p.evaluate(()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed')));assert.equal(await panel.locator('article').count(),0);release();await p.reload();await fail.waitFor();assert.equal(await panel.locator('article').count(),0);
- actor=null;await p.evaluate(()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed')));await p.reload();await p.getByRole('heading',{name:'यह सुविधा अभी उपलब्ध नहीं है'}).waitFor();actor=X;await p.reload();await fail.waitFor();const count=calls.length;for(const path of ['/workspace/ops/orders','/workspace/ops/logistics','/workspace/ops/overview/extra']){await p.goto(base+'#'+path);await p.getByRole('heading',{name:'यह सुविधा अभी उपलब्ध नहीं है'}).waitFor();}assert.equal(calls.length,count);assert.deepEqual(errors,[]);await ctx.close();console.log('PASS V16 signed pickup only Ops safe counts/priority/asOf, zero not global, stale/foreign/revoked/held response deny',width);
+ actor=null;await p.evaluate(()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed')));await p.reload();await p.getByRole('heading',{name:'यह सुविधा अभी उपलब्ध नहीं है'}).waitFor();actor=X;await p.reload();await fail.waitFor();const count=calls.length;for(const path of ['/workspace/ops/orders','/workspace/ops/logistics','/workspace/ops/overview/extra']){await p.goto(base+'#'+path);await p.getByRole('heading',{name:'यह सुविधा अभी उपलब्ध नहीं है'}).waitFor();}assert.equal(calls.length,count);assert.deepEqual(errors,[]);await ctx.close();console.log('PASS V16 signed pickup only Ops safe counts/priority/asOf, zero not global, stale/foreign/revoked/held response deny, one keyboard refresh with retained focus',width);
 }
 (async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});try{for(const w of [1440,390])await run(b,w);}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1);});
