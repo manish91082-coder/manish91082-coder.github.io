@@ -30,6 +30,25 @@ const visibleDistricts=page.locator('[data-directory-district]:visible');
 await visibleDistricts.first().waitFor();
 const directoryCount=await visibleDistricts.count();
 assert(directoryCount>=55);
+const districts=await visibleDistricts.evaluateAll(links=>links.map(link=>{
+ const key=link.dataset.directoryDistrict;
+ const label=link.firstChild.textContent.split(' · ')[0];
+ return {key,label,href:link.getAttribute('href')};
+}));
+assert.equal(districts.length,55);
+assert.equal(new Set(districts.map(({key})=>key)).size,55);
+for (const {key,label,href} of districts){
+ assert.match(label,/^[\p{Script=Devanagari}\s]+$/u,key+' needs a Hindi name');
+ assert.equal(href,'#/district?name='+encodeURIComponent(key),label);
+ await districtSearch.fill(label);
+ assert.equal(await page.locator('[data-directory-district]:visible').evaluateAll(
+  (links,district)=>links.some(link=>link.dataset.directoryDistrict===district),key
+ ),true,label);
+}
+await districtSearch.fill('भिण्‍ड');
+assert.equal(await page.locator('[data-directory-district="Bhind"]:visible').count(),1);
+await districtSearch.fill('');
+
 const districtContrast=await visibleDistricts.first().evaluate(link=>{
  const luminance=rgb=>rgb.slice(0,3).map(v=>v/255).map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4)
   .reduce((total,v,i)=>total+v*[0.2126,0.7152,0.0722][i],0);
