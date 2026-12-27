@@ -87,7 +87,8 @@ export function createLocalityTestOperations({
         || request.headers.get('origin') !== origin || request.headers.get('sec-fetch-site') === 'cross-site'
         || request.headers.has('authorization')) return denied();
       if (await verifyProtectedRequest(request) !== true) return denied();
-      const actor = (await currentSession(request))?.userId;
+      const session = await currentSession(request);
+      const actor = session?.userId;
       if (!id(actor) || actor !== request.headers.get('x-gramsetu-expected-actor')) return denied();
       const assignment = await assignmentFor(actor);
       if (!exact(assignment,['actor','role','request','supply']) || assignment.actor !== actor
@@ -96,7 +97,7 @@ export function createLocalityTestOperations({
       let args;
       try { args = await readBody(request); } catch { return denied(); }
       if (!acceptedArgs(method,args,assignment) || request.signal.aborted) return denied();
-      const value = await runScoped({actor,method,args,signal:request.signal});
+      const value = await runScoped({actor,method,args,request,session,signal:request.signal});
       if (method === read ? !scopedRead(value,assignment)
         : method === propose ? value !== assignment.request : typeof value !== 'string') return unavailable();
       return reply(200,{value});

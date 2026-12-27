@@ -23,7 +23,18 @@ export const COUNTER_ASSIST_OPS=Object.freeze({
  review:'review_city_test_counter_order',
  submit:'submit_my_city_test_counter_order',
 });
+export const LOCALITY_REVIEW_OPS=Object.freeze({
+ read:'read_city_test_locality_review',propose:'propose_city_test_locality_review',
+ approve:'approve_city_test_locality_review',revoke:'revoke_city_test_locality_review',
+});
 export const OPS_ARG_SHAPES=Object.freeze({...prior,
+ [LOCALITY_REVIEW_OPS.read]:Object.freeze([arg('p_request','uuid')]),
+ [LOCALITY_REVIEW_OPS.propose]:Object.freeze([
+  arg('p_link','uuid'),arg('p_request','uuid'),arg('p_jurisdiction','text'),arg('p_authority','text'),
+  arg('p_evidence_sha256','text'),arg('p_valid_until','text'),arg('p_confirmed','boolean'),
+ ]),
+ [LOCALITY_REVIEW_OPS.approve]:Object.freeze([arg('p_request','uuid'),arg('p_confirmed','boolean')]),
+ [LOCALITY_REVIEW_OPS.revoke]:Object.freeze([arg('p_request','uuid'),arg('p_confirmed','boolean')]),
  [COUNTER_ASSIST_OPS.start]:Object.freeze([arg('p_request','uuid'),arg('p_scope','uuid'),arg('p_slot','uuid'),arg('p_quantity','integer'),arg('p_reviewed_quote','jsonb'),arg('p_confirmed','boolean')]),
  [COUNTER_ASSIST_OPS.read]:Object.freeze([arg('p_draft','uuid'),arg('p_role','text')]),
  [COUNTER_ASSIST_OPS.review]:Object.freeze([arg('p_draft','uuid'),arg('p_request','uuid'),arg('p_confirmed','boolean')]),

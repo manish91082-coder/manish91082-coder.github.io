@@ -121,4 +121,4 @@ def exercise_locality_operator_browser(db, *, scope, claim, supply, buyer, verif
                 proc.kill()
                 proc.wait()
     inspect("revoked")
-    print("PASS loopback TLS browser → scoped operations route → PostgreSQL: proposal, approval, revocation, pre-SQL role/scope denial, same-offer readback")
+    print("PASS V8 browser → protected route → managed Auth/Data API protocol fixture → native PostgreSQL: role/scope, deployment and session denial, proposal readback, approval and revocation")
