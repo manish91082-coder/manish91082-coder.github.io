@@ -10569,6 +10569,10 @@
       "mode": "100644",
       "sha256": "e5bad2adca453149dcb2c687f4c1c689b52f1ebd5eac22926f96b355f82f5562"
     },
+    "scripts/gramsetu-commercial-payment/seller-decline-readback-test.sql": {
+      "mode": "100644",
+      "sha256": "98c5b8428c4956532a5e62f6fe25afb636ba0fbcb39efafdffba711dbe89cc65"
+    },
     "scripts/package_gramsetu_city_commercial.py": {
       "mode": "100644",
       "sha256": "baad88c4abf9f00ab9f0488df71cc807028f4a16d4f80d3c14d379cc95c8437e"
