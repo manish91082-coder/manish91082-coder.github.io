@@ -19,7 +19,7 @@ async function run(browser,width){
     return json({value:{actor_id:actor,mode:'test',operation:op,rows:show[op]&&((actor===S&&op!=='HANDOVER')||(actor===C&&op==='HANDOVER'))?[row(op)]:[]}});}
    const op=Object.keys(methods).find(k=>methods[k]===name);assert(op);assert.equal(actor,op==='HANDOVER'?C:S);assert.equal(args.p_order_id,data[op][0]);assert.equal(args.p_confirmed,true);if(op==='HANDOVER')assert.equal(args.p_raw_proof,proof);else if(op==='PACK')assert.equal(args.p_evidence_sha256,undefined);
    const key=args.p_request_id??args.p_handover_id;assert.match(key,/^[0-9a-f-]{36}$/);mutations.push({op,key,actor});
-   if(hold&&hold.op===op){const h=hold;hold=null;h.seen();await h.wait;show[op]=false;return json({value:{order_id:args.p_order_id,handover_recorded:true,handover_id:key}});}
+   if(hold&&hold.op===op){const h=hold;hold=null;h.seen();await h.wait;}
    if(drop===op){drop='';return json({error:'unknown'},503);}
    show[op]=op==='ACCEPT'&&keepAcceptListed||op==='PACK'&&keepPackListed||op==='HANDOVER'&&keepHandoverListed;return json({value:op==='ACCEPT'?args.p_order_id:op==='PACK'?{order_id:args.p_order_id,pack_recorded:true,request_id:key}:{order_id:args.p_order_id,handover_recorded:true,handover_id:key}});
   }
@@ -76,9 +76,24 @@ async function run(browser,width){
  console.log('PASS acknowledged seller approval stays read-only when its stale row stays or returns',width);
  // Separately authorized pack uses exact same ID after lost ACK/read-only refresh.
  await card('PACK').waitFor();assert.equal(await card('PACK').locator('[name=evidence]').count(),0);drop='PACK';await click('PACK','पैकिंग दर्ज करें');await card('PACK').getByText(/सर्वर की पुष्टि नहीं मिली/).waitFor();assert.equal(mutations.length,3);await refresh.click();await status();assert.equal(mutations.length,3);keepPackListed=true;
- await click('PACK','पैकिंग दर्ज करें');
+ let packStarted,releasePack;
+ const packObserved=new Promise(resolve=>{packStarted=resolve;});
+ const packWaiting=new Promise(resolve=>{releasePack=resolve;});
+ hold={op:'PACK',seen:packStarted,wait:packWaiting};
+ try{
+  await card('PACK').locator('[name=confirmed]').check();
+  await card('PACK').getByRole('button',{name:'पैकिंग दर्ज करें'}).focus();
+  await page.keyboard.press('Enter');
+  await packObserved;
+  assert.equal(await refresh.evaluate(button=>document.activeElement===button),true,'packing must retain a reachable keyboard target');
+  await card('PACK').getByText('पैकिंग का रिकॉर्ड सर्वर से जाँच रहे हैं…',{exact:true}).waitFor({timeout:4000});
+  assert.equal(await refresh.getAttribute('aria-disabled'),'true');
+  await page.keyboard.press('Enter');
+  assert.equal(mutations.length,4);
+ }finally{releasePack();}
  const packReadback=panel.getByText('सर्वर ने पैकिंग की पुष्टि की। कार्यसूची का मिलान बाकी है। काम फिर देखें।',{exact:true});
  await packReadback.waitFor();
+ assert.equal(await refresh.evaluate(button=>document.activeElement===button),true);
  assert.equal(await card('PACK').locator('form').count(),0);
  assert.equal(await card('PACK').getByText('इस ऑर्डर की पैकिंग की पुष्टि मिल चुकी है। इसे फिर दर्ज न करें।',{exact:true}).count(),1);
  await refresh.click();await packReadback.waitFor();
@@ -176,6 +191,9 @@ async function run(browser,width){
  console.log('PASS counter handover stops on changed quantity and requires fresh confirmation',width);
  // Different order, same exact actor handover; lose connection while request in flight.
  data.HANDOVER[0]=H2;show.HANDOVER=true;await refresh.click();await status();await card('HANDOVER').waitFor();let seen,release;const observed=new Promise(r=>seen=r),wait=new Promise(r=>release=r);hold={op:'HANDOVER',seen,wait};await card('HANDOVER').locator('[name=proof]').fill(proof);await click('HANDOVER','सामान सौंपना दर्ज करें');await observed;assert.equal(mutations.length,7);
+ await card('HANDOVER').getByText('सामान सौंपने का रिकॉर्ड सर्वर से जाँच रहे हैं…',{exact:true}).waitFor({timeout:4000});
+ assert.equal(await refresh.evaluate(button=>document.activeElement===button),true);
+ assert.equal(await card('HANDOVER').locator('[name=proof]').inputValue(),'');
  await ctx.setOffline(true);await cards.waitFor({state:'detached'});assert.equal(await panel.locator('[name=proof]').count(),0);assert.equal(await panel.getByText('Private synthetic HANDOVER',{exact:true}).count(),0);
  release();await ctx.setOffline(false);await panel.getByText(/फिर ऑनलाइन हैं/).waitFor();assert.equal(await panel.getByText('काम सर्वर पर दर्ज हुआ। नया रिकॉर्ड ऊपर है।').count(),0);
  await refresh.click();await status();assert.equal(await cards.count(),0);assert.equal(mutations.length,7);

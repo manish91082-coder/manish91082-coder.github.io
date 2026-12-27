@@ -229,7 +229,11 @@ export function mountCityCommercialOperations(panel,role,tab,config){
     if(op==="HANDOVER")input.value="";
    }else if(op==="HANDOVER"){args.p_handover_id=retry.id;args.p_raw_proof=value;input.value="";}
    else {args.p_request_id=retry.id;if(op==="PACK"&&!serverPackEvidence)args.p_evidence_sha256=value;}
+   const moveFocus=op!=="ACCEPT"&&form.contains(document.activeElement);
    busy=true;refreshState();fieldset.disabled=true;
+   if(op==="PACK")local.textContent="पैकिंग का रिकॉर्ड सर्वर से जाँच रहे हैं…";
+   if(op==="HANDOVER")local.textContent="सामान सौंपने का रिकॉर्ड सर्वर से जाँच रहे हैं…";
+   if(moveFocus)refresh.focus();
    try{
     await verifyActor(actor);if(!active(g)||!reachable())return;
     if(row.training_status==="VERIFIED"){
@@ -275,7 +279,6 @@ export function mountCityCommercialOperations(panel,role,tab,config){
       local.textContent=op==="PACK"
        ?"सर्वर की पुष्टि नहीं मिली। पैकिंग फिर दर्ज करने से पहले काम की नई सूची देखें।"
        :"सर्वर की पुष्टि नहीं मिली। सामान सौंपने का रिकॉर्ड फिर दर्ज करने से पहले काम की नई सूची देखें।";
-      refresh.focus();
      }else local.textContent="सर्वर की पुष्टि नहीं मिली। काम फिर देखें; केवल उसी अनुरोध को स्पष्ट पुष्टि से दोबारा भेज सकते हैं।";}
    }finally{
     // Never retain a raw customer proof in the DOM after a request.
