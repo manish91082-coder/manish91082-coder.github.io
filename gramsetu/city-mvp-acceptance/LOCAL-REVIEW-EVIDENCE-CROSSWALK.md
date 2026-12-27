@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through d309b15c
+## City local evidence through a94821f7
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -124,6 +124,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E08/E09 | Refund amount and case readback | `858bf59602ced45039c0a42537d4772a4dfd580e` | Chromium refund-only checks mismatched amount/kind, list focus, matching confirmation, scoped reads and no writes. V7/V8 read regression passes. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111927991) |
 
 | E01/E13 | Setu Market skip link and Decision 67 | `d309b15c69e7e72c56af6cdabc1f05317f45112f` | Four local home/shortcut tests and nine synthetic Rich City shell scenarios verify route-safe keyboard skip, four shortcuts, catalogue and narrow layout. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8111976478) |
+| E01/E05/E13 | City offer price and pickup disclosure | `a94821f7a4ccfb2aebb036ae0c884b43235658da` | Synthetic local buyer and guest browser QA verifies pack cap, pickup recheck, spoken unit pricing and current guest availability messages. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8112072455) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
