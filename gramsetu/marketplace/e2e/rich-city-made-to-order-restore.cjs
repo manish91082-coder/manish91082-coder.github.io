@@ -95,9 +95,16 @@ async function run(browser,width){
  assert.deepEqual(writes[0].args,writes[1].args);
  actor=SELLER;await open("seller");
  const reply=seller.locator("[data-make-enquiry]");
- await reply.getByLabel("कुल रकम (रुपये)").fill("45.75");
+ const amount=reply.getByLabel("कुल रकम (रुपये)");
+ await amount.fill("४५.७५६");
  await reply.getByLabel("बनाने का अनुमानित समय (दिन)").fill("8");
  await reply.getByLabel("अनुमान कितने मिनट तक मान्य है?").fill("15");
+ await reply.getByRole("checkbox").check();
+ await reply.getByRole("button",{name:"अनुमान दर्ज करें"}).click();
+ assert.equal(await amount.evaluate(input=>input.validity.patternMismatch),true);
+ assert.equal(writes.length,2);
+ await amount.fill("४५.७५");
+ assert.equal(await amount.evaluate(input=>input.validity.valid),true,"Hindi digits must be accepted as rupees and paise");
  await reply.getByRole("checkbox").check();
  await reply.getByRole("button",{name:"अनुमान दर्ज करें"}).click();
  await seller.getByText("लिखित अनुमान सर्वर में दर्ज हुआ।",{exact:true}).waitFor();

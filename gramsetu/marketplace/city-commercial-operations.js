@@ -461,11 +461,12 @@ export function mountCityMadeToOrder(panel,{role,actor,getSession,isCurrent,call
  }
  function submitEstimate(card,row){
   formFor(card,"लिखित अनुमान","अनुमान दर्ज करें",fieldset=>{
-   const total=makeOrderInput(fieldset,"कुल रकम (रुपये)",{inputmode:"decimal",pattern:"[0-9]{1,9}([.][0-9]{1,2})?",required:""});
+   const total=makeOrderInput(fieldset,"कुल रकम (रुपये)",{inputmode:"decimal",pattern:"[0-9०-९]{1,9}([.][0-9०-९]{1,2})?",required:""});
    const days=makeOrderInput(fieldset,"बनाने का अनुमानित समय (दिन)",{type:"number",min:"1",max:"180",step:"1",required:""});
    const minutes=makeOrderInput(fieldset,"अनुमान कितने मिनट तक मान्य है?",{type:"number",min:"1",max:"1440",step:"1",required:""});
    return ()=>{
-    const [units,decimals=""]=total.value.split(".");
+    const amount=total.value.replace(/[०-९]/g,digit=>String(digit.charCodeAt(0)-0x0966));
+    const [units,decimals=""]=amount.split(".");
     return {p_enquiry:row.enquiry_id,p_total_minor:Number(units)*100+Number(decimals.padEnd(2,"0")),
      p_lead_days:days.valueAsNumber,validityMinutes:minutes.valueAsNumber,p_confirmed:true};
    };
