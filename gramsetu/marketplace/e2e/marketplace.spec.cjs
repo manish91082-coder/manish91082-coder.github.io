@@ -5917,6 +5917,30 @@ test("six featured district products show the exact ODOP reference and pending s
   }
 });
 
+test("matched ODOP families show district evidence and leave value-add variants unscoped", async ({ page }) => {
+  const samples = [
+    ["MP-0007","Betul"], ["MP-0020","Harda"], ["MP-0023","Jhabua"],
+    ["MP-0037","Ratlam"], ["MP-0051","Umaria"], ["MP-0098","Gwalior"]
+  ];
+  await openApp(page);
+  for (const [id,district] of samples) {
+    await page.evaluate(id => { location.hash = "#/product/" + id; }, id);
+    const panel = page.locator(`.provenance-panel[data-product-id="${id}"]`);
+    await expect(panel).toContainText("आधिकारिक ODOP सूची में इस जिले के लिए यह उत्पाद-श्रेणी दर्ज है");
+    await expect(panel).toContainText("इस बैच का निर्माण स्थान और उपलब्धता की पुष्टि अलग से बाकी है");
+    await expect(panel.getByRole("link",{name:/जिला उत्पाद सूची खोलें/})).toHaveAttribute("href","https://invest.mp.gov.in/export-promotion/");
+    await expect(page.locator(".product-meta .locality-name").first()).toHaveText(district);
+    await expect(page.getByText("यह खरीदने योग्य listing नहीं है।",{exact:false})).toBeVisible();
+  }
+  for (const id of ["MP-0059","MP-0062"]) {
+    await page.evaluate(id => { location.hash = "#/product/" + id; }, id);
+    const variant = page.locator(`.provenance-panel[data-product-id="${id}"]`);
+    await expect(variant).toBeVisible();
+    await expect(variant.getByRole("link",{name:/जिला उत्पाद सूची खोलें/})).toHaveCount(0);
+    await expect(variant.getByRole("link",{name:/मूल स्रोत खोलें/})).toHaveAttribute("href","https://invest.mp.gov.in/export-promotion/");
+  }
+});
+
 test("product detail makes missing source URLs explicit without suppressing owner-provided evidence", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/product/LOCAL-0098"; });
