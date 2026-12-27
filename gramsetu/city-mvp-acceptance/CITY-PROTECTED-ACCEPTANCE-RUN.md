@@ -47,6 +47,12 @@ At local source `af86b0162bf82cd5a5a3ff550ce1318fb085be2e`, six of ten selected 
 
 The customer receipt RPC locks the order and can issue a receipt. Leave it out of the read-only scope. Batch discovery has no runtime grant. Do not reuse historical authority or add those routes by implication. [Source delta and local SQL proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110065337)
 
+## Current read-only preflight
+
+The recovered local trigger source `78013259ff4f3d67b784efd26547468d9307178a` was compared with the live draft head `b0c666776ae1c6bd5ae48ca1f807bf5108b6a093`. The delta contains 25 proposed database sources, one database replay check and one CI workflow. Proposed SQL stays outside release admission until the isolated TEST migration manifest is independently reviewed. The current checkout workflow runs the pickup slot browser regression against its trigger SHA. [Current CI wiring](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115613490)
+
+The reviewed collection and owner order-summary SQL retain their prior exact hashes. Receipt issuance and ungranted batch discovery stay outside the first read-only data scope. The current 156-member closed source package fails the protected runtime admission check before any provider or asset request. Use the independent deployable TEST manifest and approved runner for a candidate. [Current preflight](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115657442)
+
 ## First remaining action
 
 The live PR check reports a 24-hour Vercel rate limit from 26 December 09:22:51 UTC. The recorded retry threshold is 27 December 09:22:51 UTC. An authenticated Preview inventory check returned zero results for the PR head and the current local source. A historical READY record cannot satisfy this identity gate.

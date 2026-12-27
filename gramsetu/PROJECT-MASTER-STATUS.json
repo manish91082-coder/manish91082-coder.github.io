@@ -42,6 +42,11 @@
       "support_private_photo_review": "BLOCKED_PENDING_OPENAI_REVIEW",
       "public_commercial_release": "PENDING"
     },
+    "latest_protected_preflight": {
+      "candidate_source_sha": "78013259ff4f3d67b784efd26547468d9307178a",
+      "admitted": false,
+      "recorded_evidence": "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115657442"
+    },
     "integrated_hosted_test_checkout": "PENDING",
     "commercial_release": "PENDING",
     "production_ready": false
