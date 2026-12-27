@@ -3,7 +3,14 @@ const ID=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 const uuid=x=>typeof x==='string'&&ID.test(x);
 const txt=(v,n)=>typeof v==='string'&&v.trim().length>0&&v.length<=n&&!/[\u0000-\u001f\u007f]/.test(v);
 const amount=v=>Number.isSafeInteger(v)&&v>=0;
-const time=v=>typeof v==='string'&&Number.isFinite(Date.parse(v));
+// Receipt dates come from PostgreSQL timestamptz and must identify an absolute time.
+const timestamp=/^(\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,6})?(?:Z|[+-]\d{2}:[0-5]\d)$/;
+function time(value){
+ const parts=typeof value==='string'?timestamp.exec(value):null;
+ if(!parts||parts[1]==='0000'||!Number.isFinite(Date.parse(value)))return false;
+ const [,year,month,day]=parts;
+ return Number(day)<=new Date(Date.UTC(Number(year),Number(month),0)).getUTCDate();
+}
 const actorOf=s=>{const x=s?.user?.id??s?.user_id;return uuid(x)?x.toLowerCase():null;};
 const rowsKeys=['orderId','orderNumber','productName','createdAt','mode'];
 const receiptKeys=['id','orderId','documentNumber','orderNumber','mode','journey','productName','sku','sellerName','quantity','unitMinor','subtotalMinor','taxMinor','fulfilmentMinor','captureMinor','currency','capturedAt','issuedAt','method','taxInvoice','testOnly'];

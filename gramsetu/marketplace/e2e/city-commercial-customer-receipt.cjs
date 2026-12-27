@@ -64,7 +64,9 @@ try{for(const width of [360,1280]){
   const original=await response.json();
   const value=variant==='reordered'
    ?Object.fromEntries(Object.entries(original).reverse())
-   :{...original,taxMinor:original.taxMinor+100,captureMinor:original.captureMinor+100};
+   :variant==='missingOffset'
+    ?{...original,capturedAt:original.capturedAt.replace(/(?:Z|[+-]\d{2}:\d{2})$/,'')}
+    :{...original,taxMinor:original.taxMinor+100,captureMinor:original.captureMinor+100};
   return route.fulfill({response,json:value});
  });
  const unavailable=page.getByText('पावती सत्यापित नहीं हुई।',{exact:false});
@@ -91,6 +93,16 @@ try{for(const width of [360,1280]){
  assert.equal(await card.locator('pre').textContent(),original);
  assert.equal(listReads,3);
  console.log('PASS receipt refresh and detail failures, explicit retry, exact original amount and keyboard focus',width);
+ detailVariant='missingOffset';
+ await card.getByRole('button',{name:'पावती खोलें'}).press('Enter');
+ await unavailable.waitFor();
+ assert.equal(await page.locator('pre').count(),0);
+ assert.equal(await page.getByRole('button',{name:'पावती डाउनलोड करें (TXT)'}).count(),0);
+ await refresh.press('Enter');
+ await card.getByRole('button',{name:'पावती खोलें'}).press('Enter');
+ await card.locator('pre').waitFor();
+ assert.equal(await card.locator('pre').textContent(),original);
+ console.log('PASS receipt missing time-zone offset stays hidden and valid retry restores original',width);
  detailVariant='reordered';
  const download=await downloadReceipt(page,card);
  const documentNumber=original.split('\n').find(line=>line.startsWith('पावती: ')).slice('पावती: '.length);
