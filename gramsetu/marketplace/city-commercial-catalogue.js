@@ -82,7 +82,10 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
     if(sellerDraftUnresolved.has(actor)){status.textContent=unknownDraftMessage;return;}
     if(!await currentSeller()||!live(version)||await session()!==actor||user!==actor||!live(version))throw Error("SELLER_SCOPE");
     const fresh=await rpc("read_my_city_commercial_catalogue_context",{p_category:"ART",p_search:search,p_limit:catalogueFamilyLimit});if(!live(version)||await session()!==actor||user!==actor||!live(version))return;
-    if(fresh?.policy?.policy_id!==payload.p_policy||!Array.isArray(fresh.seller_sites)||!fresh.seller_sites.some(r=>r.location_id===payload.p_location)||!Array.isArray(fresh.sources)||!fresh.sources.some(r=>r.location_id===payload.p_location&&r.producer_site_id===payload.p_producer_site&&Array.isArray(r.activity_types)&&r.activity_types.includes(payload.p_activity))||!reviewedFamilies(fresh.families).some(r=>r.family_id===payload.p_family))throw Error("CATALOGUE_SCOPE_CHANGED");
+    if(fresh?.policy?.policy_id!==payload.p_policy||!Array.isArray(fresh.seller_sites)||!fresh.seller_sites.some(r=>r.location_id===payload.p_location)||!Array.isArray(fresh.sources)||!fresh.sources.some(r=>r.location_id===payload.p_location&&r.producer_site_id===payload.p_producer_site&&Array.isArray(r.activity_types)&&r.activity_types.includes(payload.p_activity)))throw Error("CATALOGUE_SCOPE_CHANGED");
+    try{
+     if(!reviewedFamilies(fresh.families).some(r=>r.family_id===payload.p_family))return "family-review-required";
+    }catch{return "family-review-required";}
     const tupleSha=await digest(new TextEncoder().encode(sellerDraftTuple(payload)));
     if(!live(version)||await session()!==actor||user!==actor||!live(version))return;
     if(sellerDraftUnresolved.has(actor)||sellerDraftUnresolved.size>=sellerDraftFenceLimit){status.textContent=unknownDraftMessage;return;}
@@ -208,11 +211,21 @@ export async function renderCityCommercialCatalogue(path,target=document.querySe
     function sourceOptions(){selectOptions(source,context.sources.filter(x=>x.location_id===site.value),"producer_site_id",x=>x.public_name+" · "+x.site_name+" · "+x.district);activityOptions();}
     function activityOptions(){activity.replaceChildren(new Option("चुनें",""));const src=context.sources.find(x=>x.location_id===site.value&&x.producer_site_id===source.value);for(const k of src?.activity_types||[])if(["MADE","PROCESSED","PACKED","ASSEMBLED"].includes(k))activity.append(new Option({MADE:"बनाया",PROCESSED:"प्रसंस्करण",PACKED:"पैक किया",ASSEMBLED:"जोड़ा"}[k],k));}
     site.addEventListener("change",sourceOptions);source.addEventListener("change",activityOptions);sourceOptions();
-    form.addEventListener("submit",e=>{e.preventDefault();if(!form.checkValidity()||busy)return;
+    form.addEventListener("submit",async e=>{e.preventDefault();if(!form.checkValidity()||busy)return;
      const src=context.sources.find(x=>x.location_id===site.value&&x.producer_site_id===source.value);
      const [whole,fraction=""]=form.elements.price.value.split(".");const price=Number(whole)*100+Number(fraction.padEnd(2,"0"));
      if(!src||queryInput.value.trim()!==familyQuery||!context.seller_sites.some(x=>x.location_id===site.value)||!visibleFamilies.some(x=>x.family_id===family.value)||!src.activity_types.includes(activity.value)||!Number.isSafeInteger(price)||price<100||price>999999999){status.textContent="सही अधिकृत स्रोत, परिवार और दाम चुनें।";return;}
-     form.inert=true;void mutate(version,"submit_city_commercial_catalogue_draft",{p_policy:exactId(context.policy.policy_id),p_location:site.value,p_family:family.value,p_producer_site:source.value,p_name:form.elements.name.value,p_variant:form.elements.variant.value,p_quantity:Number(form.elements.quantity.value),p_unit:form.elements.unit.value,p_materials:form.elements.materials.value,p_activity:activity.value,p_price_minor:price},familyQuery).finally(()=>{if(form.isConnected)form.inert=false;});
+     form.inert=true;
+     let result;
+     try{
+      result=await mutate(version,"submit_city_commercial_catalogue_draft",{p_policy:exactId(context.policy.policy_id),p_location:site.value,p_family:family.value,p_producer_site:source.value,p_name:form.elements.name.value,p_variant:form.elements.variant.value,p_quantity:Number(form.elements.quantity.value),p_unit:form.elements.unit.value,p_materials:form.elements.materials.value,p_activity:activity.value,p_price_minor:price},familyQuery);
+     }finally{if(form.isConnected)form.inert=false;}
+     if(result==="family-review-required"&&form.isConnected&&live(version)){
+      renderFamilies([]);
+      form.elements.confirm.checked=false;
+      searchStatus.textContent="प्रारूप नहीं भेजा गया। अधिकृत परिवार फिर खोजें।";
+      queryInput.focus();
+     }
     });author.append(form);
    }else if(authorRoleAllowed)author.append(node("p",a.sellerDraft&&sellerDraftUnresolved.has(uid)?unknownDraftMessage:"नया उत्पाद जोड़ने के लिए चालू नीति, अपना सत्यापित स्थान और अधिकृत स्रोत आवश्यक हैं।"));
    let displayed=0,publishedDraft=null;
