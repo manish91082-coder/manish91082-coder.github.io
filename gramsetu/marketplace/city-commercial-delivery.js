@@ -19,6 +19,13 @@ function valid(row){
  UUID.test(row.admission_id)&&Object.hasOwn(modes,row.transport_mode)&&int(row.max_daily_deliveries,1,500)&&int(row.max_load_grams,1,1000000))&&
  Array.isArray(row.coverage)&&row.coverage.length<=100&&row.coverage.every(c=>textOk(c.district)&&typeof c.pincode==="string"&&/^[1-9][0-9]{5}$/.test(c.pincode)&&int(c.daily_capacity,1,500)&&Object.hasOwn(coverageStates,c.status));
 }
+function admissionMessage(row) {
+ if(row.intake_status==="REJECTED")return "आवेदन की समीक्षा पूरी हुई। डिलीवरी सेवा शुरू नहीं हुई।";
+ if(row.intake_status==="WITHDRAWN")return "आवेदन वापस लिया गया है। डिलीवरी सेवा शुरू नहीं हुई।";
+ if(row.admission_current)return "डिलीवरी साथी की क्षमता सत्यापित; सेवा शुरू नहीं।";
+ if(row.admission_id)return "पुरानी क्षमता की नई जाँच जरूरी; सेवा शुरू नहीं।";
+ return "पहचान, कार्यस्थल और परिवहन प्रमाण की मंज़ूरी बाकी।";
+}
 export function mountCityCommercialDelivery(panel,role,tab,config){
  panel.replaceChildren();
  if(!cityCommercialDeliveryEnabled(role,tab,config))return {dispose(){panel.replaceChildren();}};
@@ -38,7 +45,7 @@ export function mountCityCommercialDelivery(panel,role,tab,config){
    if(after!==who||!Array.isArray(rows)||rows.length>50||!rows.every(valid)||new Set(rows.map(r=>r.enrollment_id)).size!==rows.length)throw Error("scope");
    for(const row of rows){
     const card=document.createElement("article");card.className="gs-card";card.dataset.deliveryEnrollment=row.enrollment_id;
-    card.append(N("h4",intake[row.intake_status]),N("p",row.admission_current?"डिलीवरी साथी की क्षमता सत्यापित; सेवा शुरू नहीं।":row.admission_id?"पुरानी क्षमता की नई जाँच जरूरी; सेवा शुरू नहीं।":"पहचान, कार्यस्थल और परिवहन प्रमाण की मंज़ूरी बाकी।"));
+    card.append(N("h4",intake[row.intake_status]),N("p",admissionMessage(row)));
     if(row.admission_id){const dl=document.createElement("dl");for(const [k,v] of [["सत्यापित परिवहन प्रकार",modes[row.transport_mode]],["दर्ज अधिकतम दैनिक क्षमता",row.max_daily_deliveries],["दर्ज अधिकतम भार",row.max_load_grams+" ग्राम"]])dl.append(N("dt",k),N("dd",v));card.append(dl);}
     if(row.coverage.length){const section=document.createElement("section");section.append(N("h5","समीक्षित क्षेत्र"));
      for(const c of row.coverage){const line=document.createElement("article");line.dataset.deliveryPin=c.pincode;line.append(N("p",c.district+" · "+c.pincode),N("p",coverageStates[c.status]),N("p","समीक्षित दैनिक क्षमता: "+c.daily_capacity+" (सेवा का वादा नहीं)"));section.append(line);}

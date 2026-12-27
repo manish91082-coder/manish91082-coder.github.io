@@ -22,21 +22,36 @@ const fixture=JSON.parse(process.env.GRAMSETU_DELIVERY_FIXTURE),stage=process.en
    return route.fulfill({response:await route.fetch({url:new URL(url.pathname.slice(5),gateway).href,headers:{"content-type":"application/json","x-fixture-actor":actor},maxRedirects:0})});
   });
   await page.goto(base.href);
-  await page.evaluate(async()=>{
+  const mount=()=>page.evaluate(async()=>{
    const module=await import("/city-commercial-delivery.js"),panel=document.querySelector("#delivery");
    module.mountCityCommercialDelivery(panel,"delivery","overview",{enabled:false,mode:"test",getSession(){throw Error("unexpected")},callRpc(){throw Error("unexpected")}});
    if(panel.childElementCount)throw Error("disabled mount rendered");
    const rpc=async(name,args={})=>{const r=await fetch("/rpc/"+name,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(args),cache:"no-store",redirect:"error"});if(!r.ok)throw Error("request failed");return r.json();};
    window.delivery=module.mountCityCommercialDelivery(panel,"delivery","overview",{enabled:true,mode:"test",getSession:()=>rpc("session"),callRpc:rpc});
   });
+  await mount();
   const card=page.locator("[data-delivery-enrollment='"+fixture.enrollment+"']");
   await expect(card).toBeVisible();
   if(stage==="VERIFIED"){
    await expect(card.getByText("डिलीवरी साथी की क्षमता सत्यापित; सेवा शुरू नहीं।")).toBeVisible();
    await expect(card.locator("[data-delivery-pin='456001']").getByText("क्षेत्र की समीक्षा पास, सेवा शुरू नहीं")).toBeVisible();
-  }else{
+  }else if(stage==="REVOKED"){
    await expect(card.getByText("पुरानी क्षमता की नई जाँच जरूरी; सेवा शुरू नहीं।")).toBeVisible();
    await expect(card.locator("[data-delivery-pin='456001']").getByText("नई जाँच जरूरी")).toBeVisible();
+  }else{
+   const rejected=stage==="REJECTED";
+   assert(rejected||stage==="WITHDRAWN");
+   const heading=rejected?"आवेदन मंज़ूर नहीं":"आवेदन वापस";
+   const message=rejected?"आवेदन की समीक्षा पूरी हुई। डिलीवरी सेवा शुरू नहीं हुई।":"आवेदन वापस लिया गया है। डिलीवरी सेवा शुरू नहीं हुई।";
+   async function checkTerminalState(){
+    await expect(card.getByRole("heading",{name:heading,exact:true})).toBeVisible();
+    await expect(card.getByText(message,{exact:true})).toBeVisible();
+    await expect(card.getByText(/प्रमाण की मंज़ूरी बाकी|पुरानी क्षमता की नई जाँच जरूरी/)).toHaveCount(0);
+   }
+   await checkTerminalState();
+   await page.reload();
+   await mount();
+   await checkTerminalState();
   }
   const refresh=page.getByRole("button",{name:"स्थिति फिर देखें"});
   const before=reads;
