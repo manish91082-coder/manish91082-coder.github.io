@@ -651,8 +651,9 @@ export function mountCityPickupShortage(panel,{role,actor,getSession,isCurrent,c
   field.append(button);form.append(field);card.append(form);
   form.addEventListener("submit",event=>{
    event.preventDefault();
-   if(!checked.checked)return;
+   if(!checked.checked||busy||!live())return;
    checked.checked=false;
+   if(form.contains(document.activeElement))refresh.focus();
    void run(()=>save(row,select.value));
   });
  }

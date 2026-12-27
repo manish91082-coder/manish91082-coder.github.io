@@ -14,7 +14,7 @@ const mime={".js":"text/javascript",".mjs":"text/javascript",".css":"text/css","
 
 async function run(browser,width){
  const ctx=await browser.newContext({viewport:{width,height:860},serviceWorkers:"block"});
- let actor=BUYER,admit=false,lost=true,revoked=false,hold=null,failList=false;
+ let actor=BUYER,admit=false,lost=true,revoked=false,hold=null,holdChoice=null,failList=false;
  const writes=[],calls=[],errors=[];
  const prefix={expected_units:3,counted_units:1,product_name:"सिंथेटिक कपड़ा",buyer_choice:null};
  let row={...prefix,order_id:ORDER,order_number:"QA-CHOICE",choice_until:new Date(Date.now()+120000).toISOString(),status:"CHOICE_PENDING"};
@@ -52,6 +52,7 @@ async function run(browser,width){
     assert.equal(actor,BUYER);assert.equal(args.p_confirmed,true);assert.equal(args.p_order,ORDER);
     assert.equal(args.p_choice,"WAIT_FOR_FULL_ORDER");
     writes.push(args);
+    if(holdChoice){const h=holdChoice;holdChoice=null;h.seen();await h.wait;}
     if(lost){lost=false;return json({error:"unknown"},503);}
     row={...row,buyer_choice:args.p_choice,status:args.p_choice};
     return json({value:ORDER});
@@ -110,13 +111,25 @@ async function run(browser,width){
  const submit=choice.getByRole("button",{name:"पसंद दर्ज करें"});
  const check=choice.getByRole("checkbox");
  await select.selectOption("WAIT_FOR_FULL_ORDER");await submit.click();assert.equal(writes.length,0);
- await check.check();await submit.click();
+ let choiceSeen,finishChoice;
+ const choiceStarted=new Promise(resolve=>{choiceSeen=resolve;});
+ holdChoice={seen:choiceSeen,wait:new Promise(resolve=>{finishChoice=resolve;})};
+ const callsBeforeChoice=calls.length;
+ try{
+  await check.check();await submit.press("Enter");await choiceStarted;
+  assert(await refreshBuyer.evaluate(el=>el===document.activeElement));
+  assert.equal(await refreshBuyer.getAttribute("aria-disabled"),"true");
+  await refreshBuyer.press("Enter");
+  assert.equal(calls.length,callsBeforeChoice+1,"Enter during the choice must not read or write again");
+ }finally{finishChoice();}
  await buyer.getByText(/पसंद दर्ज होने की पुष्टि नहीं मिली/).waitFor();
+ assert(await refreshBuyer.evaluate(el=>el===document.activeElement),"uncertain choice must leave focus on the shortage refresh");
  assert.equal(writes.length,1);
  await select.selectOption("REFUND_REVIEW");await check.check();await submit.click();
  await buyer.getByText(/वही पसंद चुनें/).waitFor();assert.equal(writes.length,1);
- await select.selectOption("WAIT_FOR_FULL_ORDER");await check.check();await submit.click();
+ await select.selectOption("WAIT_FOR_FULL_ORDER");await check.check();await submit.press("Enter");
  await buyer.getByText("आपकी पसंद सर्वर पर दर्ज हुई।",{exact:true}).waitFor();
+ assert(await refreshBuyer.evaluate(el=>el===document.activeElement),"saved choice must leave focus on the shortage refresh");
  assert.deepEqual(writes[0],writes[1]);assert.equal(await submit.count(),0);
  await open("/workspace/customer/orders");
  await choice.getByText(/पूरा सामान मिलने तक इंतज़ार चुना/).waitFor();
