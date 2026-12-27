@@ -133,6 +133,12 @@ export function mountCityCommercialOperations(panel,role,tab,config){
     const section=document.createElement("section");section.dataset.commercialOperation=op;section.append(text("h4",allowed[op].title));
     if(!response.rows.length)section.append(text("p","इस काम के लिए अभी कोई अधिकृत ऑर्डर नहीं।"));
     for(const row of response.rows)render(section,row,op,actor,g);
+    if(op==="ACCEPT"&&declineEnabled&&typeof config.readTestDecline==="function"){
+     const listed=new Set(response.rows.map(row=>workKey(actor,row,op)));
+     for(const [key,request] of pending){
+      if(request.decision==="DECLINE"&&!listed.has(key))renderMissingDecline(section,key,request,actor,g);
+     }
+    }
     regions.append(section);
    }
    const stillListed=data.flatMap(([op,response])=>response.rows.map(row=>acknowledgedOperation(actor,row,op))).find(Boolean);
@@ -277,7 +283,7 @@ export function mountCityCommercialOperations(panel,role,tab,config){
    const prior=pending.get(key);
    if(prior&&prior.decision!=="DECLINE")return;
    if(!prior&&pending.size>=100){local.textContent="पहले अनुरोधों की पुष्टि बाकी है। नया काम रोक दिया गया है।";return;}
-   const request=prior??{id:crypto.randomUUID(),decision:"DECLINE",quantity:row.quantity};
+   const request=prior??{id:crypto.randomUUID(),decision:"DECLINE",quantity:row.quantity,order_id:row.order_id,orderNumber:row.order_number};
    busy=true;refreshState();fieldset.disabled=true;
    if(acceptFields)acceptFields.disabled=true;
    try{
@@ -303,6 +309,42 @@ export function mountCityCommercialOperations(panel,role,tab,config){
     refresh.focus();
    }finally{
     if(active(g)){busy=false;refreshState();}
+   }
+  });
+ }
+ function renderMissingDecline(section,key,request,actor,g){
+  const group=document.createElement("section");
+  const button=text("button","अस्वीकृति की स्थिति जाँचें");button.type="button";button.className="gs-action";
+  const result=text("p","");result.setAttribute("role","status");
+  group.append(text("p","ऑर्डर "+request.orderNumber+" की पुष्टि अभी बाकी है।"),button,result);
+  section.append(group);
+  button.addEventListener("click",async()=>{
+   const current=()=>active(g)&&reachable()&&group.isConnected&&pending.get(key)===request;
+   if(busy||!current())return;
+   busy=true;refreshState();button.setAttribute("aria-disabled","true");
+   result.textContent="पहले भेजे गए अनुरोध की स्थिति जाँची जा रही है…";
+   try{
+    await verifyActor(actor);
+    if(!current())return;
+    const saved=await config.readTestDecline({orderId:request.order_id,requestId:request.id});
+    await verifyActor(actor);
+    if(!current())return;
+    if(saved?.orderId!==request.order_id||saved.requestId!==request.id||
+       saved.status!=="SELLER_REJECTED"||saved.releasedQuantity!==request.quantity){
+     result.textContent="अस्वीकृति की पुष्टि अभी उपलब्ध नहीं है। काम फिर देखें।";
+     return;
+    }
+    acknowledgedWork.add(workKey(actor,request,"DECLINE"));
+    pending.delete(key);
+    refresh.focus();
+    group.replaceChildren(text("p","ऑर्डर "+request.orderNumber+" · अस्वीकृत"));
+    status.textContent="सर्वर ने अस्वीकृति की पुष्टि की।";
+   }catch{
+    if(!current())return;
+    try{await verifyActor(actor);}catch{if(active(g))invalidate("काम का रिकॉर्ड नहीं खुला। अनुमति या कनेक्शन जाँचें, फिर खोलें।",true);return;}
+    if(current())result.textContent="अस्वीकृति की पुष्टि अभी उपलब्ध नहीं है। काम फिर देखें।";
+   }finally{
+    if(active(g)){busy=false;refreshState();button.removeAttribute("aria-disabled");}
    }
   });
  }
