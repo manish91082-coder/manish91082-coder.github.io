@@ -37,6 +37,7 @@ const allowed={
  HANDOVER:{order:"PACKED",ready:"PAYMENT_AND_SCOPE_VERIFIED",blocked:"PAYMENT_OR_SCOPE_REVIEW_REQUIRED",title:"केंद्र से सामान सौंपें",action:"सामान सौंपना दर्ज करें",rpc:"handover_city_commercial_pickup"},
 };
 const acknowledgement={
+ DECLINE:{queue:"सर्वर ने अस्वीकृति की पुष्टि की। कार्यसूची का मिलान बाकी है। काम फिर देखें।",row:"इस ऑर्डर की अस्वीकृति की पुष्टि मिल चुकी है। इसे फिर दर्ज न करें।"},
  PACK:{queue:"सर्वर ने पैकिंग की पुष्टि की। कार्यसूची का मिलान बाकी है। काम फिर देखें।",row:"इस ऑर्डर की पैकिंग की पुष्टि मिल चुकी है। इसे फिर दर्ज न करें।"},
  HANDOVER:{queue:"सर्वर ने सामान सौंपने की पुष्टि की। कार्यसूची का मिलान बाकी है। काम फिर देखें।",row:"इस ऑर्डर का सामान सौंपने की पुष्टि मिल चुकी है। ग्राहक का प्रमाण फिर न माँगें।"},
 };
@@ -80,6 +81,9 @@ export function mountCityCommercialOperations(panel,role,tab,config){
  // Keep only unresolved operation identity in this mounted view; no private disk.
  const pending=new Map(),acknowledgedWork=new Set();
  const workKey=(actor,row,op)=>actor+'|'+row.order_id.toLowerCase()+'|'+op;
+ const declineEnabled=config.mode==="test"&&config.serverCheckoutOnly!==true&&typeof config.declineTestOrder==="function";
+ const acknowledgedOperation=(actor,row,op)=>op==="ACCEPT"&&acknowledgedWork.has(workKey(actor,row,"DECLINE"))?"DECLINE":
+  acknowledgedWork.has(workKey(actor,row,op))?op:null;
  const heading=text("h3","आज का काम");const note=text("p",config.serverCheckoutOnly===true?
   "इस सीमित परीक्षण में सिर्फ़ बिना भुगतान के ऑर्डर की मंज़ूरी है। पैकिंग और सामान सौंपने का काम अभी बंद है।":config.mode==="test"?
   "व्यावसायिक प्रक्रिया का सुरक्षित परीक्षण। इस स्क्रीन से वास्तविक भुगतान, रिफंड या कमाई जारी नहीं होती।":
@@ -131,7 +135,7 @@ export function mountCityCommercialOperations(panel,role,tab,config){
     for(const row of response.rows)render(section,row,op,actor,g);
     regions.append(section);
    }
-   const stillListed=data.find(([op,response])=>response.rows.some(row=>acknowledgedWork.has(workKey(actor,row,op))))?.[0];
+   const stillListed=data.flatMap(([op,response])=>response.rows.map(row=>acknowledgedOperation(actor,row,op))).find(Boolean);
    status.textContent=stillListed?acknowledgement[stillListed].queue:
     pending.size?"सर्वर के वर्तमान रिकॉर्ड दिख रहे हैं। पहले अनुरोध की अंतिम पुष्टि अलग से बाकी हो सकती है।":"सर्वर के वर्तमान रिकॉर्ड दिख रहे हैं।";
   }catch{if(active(g))fail();}
@@ -141,14 +145,22 @@ export function mountCityCommercialOperations(panel,role,tab,config){
   const item=allowed[op],card=document.createElement("article");card.className="gs-card";card.dataset.commercialOrder=row.order_id;
   card.append(text("h5",row.product_name_snapshot));makeDetail(card,row);
   const key=workKey(actor,row,op);
-  if(acknowledgedWork.has(key)){
-   card.append(text("p",acknowledgement[op].row));section.append(card);return;
+  const acknowledged=acknowledgedOperation(actor,row,op);
+  if(acknowledged){
+   card.append(text("p",acknowledgement[acknowledged].row));section.append(card);return;
   }
   if(row.training_status==="REVIEW_REQUIRED"){
    card.append(text("p","इस केंद्र पर सामान सौंपने से पहले प्रशिक्षण की अलग मंज़ूरी चाहिए।"));section.append(card);return;
   }
   if(row.verification_status!==item.ready){card.append(text("p","सर्वर की पुष्टि के बाद ही आगे बढ़ें।"));section.append(card);return;}
   if(config.richAftercareReadOnly===true){card.append(text("p","यह केवल आवंटित स्थिति है। एकबारगी प्रमाण लेने या काम दर्ज करने की अलग मंज़ूरी अभी बाकी है।"));section.append(card);return;}
+  const canDecline=op==="ACCEPT"&&declineEnabled;
+  const pendingDecision=pending.get(key);
+  if(canDecline&&pendingDecision?.decision==="DECLINE"){
+   if(pendingDecision.quantity===row.quantity)renderDecline(card,row,actor,g,key);
+   else card.append(text("p","ऑर्डर की मात्रा पिछले अनुरोध से अलग है। नया फैसला भेजने से पहले सर्वर की जाँच करें।"));
+   section.append(card);return;
+  }
   const needsParcel=row.parcel_check_required===true;
   if(needsParcel&&(config.mode!=="test"||config.parcelChecksEnabled!==true)){
    card.append(text("p","इस ऑर्डर की पार्सल जाँच अभी उपलब्ध नहीं है। सामान न सौंपें।"));section.append(card);return;
@@ -243,7 +255,56 @@ export function mountCityCommercialOperations(panel,role,tab,config){
     if(active(g)){busy=false;refreshState();fieldset.disabled=retry.awaitingQueue===true;}
    }
   });
-  card.append(form);section.append(card);
+  card.append(form);
+  if(canDecline&&!pending.has(key))renderDecline(card,row,actor,g,key,fieldset);
+  section.append(card);
+ }
+ function renderDecline(card,row,actor,g,key,acceptFields){
+  const form=document.createElement("form");
+  const fieldset=document.createElement("fieldset");
+  const confirmLabel=text("label","मैं इस टेस्ट ऑर्डर को अस्वीकार करने की पुष्टि करता/करती हूँ।");
+  const confirmed=document.createElement("input");confirmed.type="checkbox";confirmed.required=true;
+  confirmLabel.prepend(confirmed);
+  const button=text("button","ऑर्डर अस्वीकार करें");button.type="submit";button.className="gs-action";
+  const local=text("p","");local.setAttribute("role","status");
+  fieldset.append(text("legend","मंज़ूरी से पहले अस्वीकार करें"),confirmLabel,button,local);
+  form.append(fieldset);
+  card.append(form);
+  form.addEventListener("submit",async event=>{
+   event.preventDefault();
+   if(busy||!active(g)||!confirmed.checked)return;
+   if(!reachable()){invalidate(offlineStatus);return;}
+   const prior=pending.get(key);
+   if(prior&&prior.decision!=="DECLINE")return;
+   if(!prior&&pending.size>=100){local.textContent="पहले अनुरोधों की पुष्टि बाकी है। नया काम रोक दिया गया है।";return;}
+   const request=prior??{id:crypto.randomUUID(),decision:"DECLINE",quantity:row.quantity};
+   busy=true;refreshState();fieldset.disabled=true;
+   if(acceptFields)acceptFields.disabled=true;
+   try{
+    await verifyActor(actor);
+    if(!active(g)||!reachable())return;
+    pending.set(key,request);
+    const saved=await config.declineTestOrder({orderId:row.order_id,requestId:request.id,reason:"SELLER_DECLINED",confirmed:true});
+    await verifyActor(actor);
+    if(!active(g)||!reachable())return;
+    if(saved?.orderId!==row.order_id||saved.status!=="SELLER_REJECTED"||saved.releasedQuantity!==row.quantity)throw Error("Invalid decline response");
+    pending.delete(key);
+    acknowledgedWork.add(workKey(actor,row,"DECLINE"));
+    busy=false;refreshState();refresh.focus();await load();
+    if(!disposed&&generation===g+1&&currentActor===actor&&reachable()&&status.textContent==="सर्वर के वर्तमान रिकॉर्ड दिख रहे हैं।"){
+     status.textContent="सर्वर ने अस्वीकृति की पुष्टि की। नई कार्यसूची ऊपर है।";
+    }
+   }catch{
+    if(!active(g))return;
+    try{await verifyActor(actor);}catch{if(active(g))invalidate("काम का रिकॉर्ड नहीं खुला। अनुमति या कनेक्शन जाँचें, फिर खोलें।",true);return;}
+    if(!active(g)||!reachable())return;
+    confirmed.checked=false;
+    local.textContent="सर्वर की पुष्टि नहीं मिली। अस्वीकार करने का अनुरोध फिर भेजने से पहले काम की नई सूची देखें।";
+    refresh.focus();
+   }finally{
+    if(active(g)){busy=false;refreshState();}
+   }
+  });
  }
  refresh.addEventListener("click",load);void load();
  return {dispose(){disposed=true;generation++;pending.clear();acknowledgedWork.clear();currentActor=null;window.removeEventListener('offline',offline);window.removeEventListener('online',online);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('gramsetu:staging-session-changed',session);clear();panel.replaceChildren();}};
