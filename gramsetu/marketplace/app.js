@@ -141,7 +141,7 @@ function shell(content,path){
    ${nav("ai","AI सहायता",path==="/ai"?"active":"")}
   </nav></div>
  </header>
- <main id="app-main">${content}</main>
+ <main id="app-main" tabindex="-1">${content}</main>
  <footer class="site-footer"><div class="footer-inner">
   <div class="footer-brand"><a class="brand" href="#/"><span class="brand-emblem"><img class="brand-logo-image" src="./icon.svg" alt="" width="48" height="48"></span><span class="brand-copy"><strong style="color:#fff">Gram<span>Setu</span></strong><small style="color:#C8D7D7">मध्य प्रदेश का अपना बाज़ार</small></span></a><p>गाँव, शहर, स्थानीय स्वाद, कला और हुनर को पहचान, प्रमाण और बाज़ार से जोड़ने का मंच।</p></div>
   <div class="footer-col"><b>खोजें</b>${nav("browse/village-origin","गाँव के उत्पाद")}${nav("browse/local-food","खास स्वाद")}${nav("browse/arts-crafts","कला और हैंडलूम")}${nav("districts","जिला निर्देशिका")}</div>
@@ -939,6 +939,12 @@ function action(key,el){
 }
 document.addEventListener("gramsetu:cart-updated",()=>{const count=$("gs-cart-count");if(count)count.textContent=String(cartPreviewCount());});
 function init(){
+ document.querySelector('.skip-link[href="#app-main"]')?.addEventListener("click",event=>{
+  const main=root.querySelector("#app-main");
+  if(!main)return;
+  event.preventDefault();
+  main.focus();
+ });
  narrowHomeLayout.addEventListener("change",placeHomeCollections);
  root.addEventListener("click",e=>{const a=e.target.closest("[data-action]");if(a)action(a.dataset.action,a)});
  root.addEventListener("submit",e=>{
@@ -993,9 +999,11 @@ function init(){
      (path==="/notification-privacy" && root.querySelector("[data-pickup-notice]")) ||
      (path==="/easy" && root.querySelector("[data-easy-mode]")))return;
   const oldMain=root.querySelector("#app-main"),focused=document.activeElement;
-  const restoreRouteFocus=Boolean(richCity&&oldMain&&(focused===oldMain||focused===oldMain.querySelector("h1")));
+  const restoreMain=Boolean(oldMain&&focused===oldMain);
+  const restoreHeading=Boolean(richCity&&oldMain&&focused===oldMain.querySelector("h1"));
   render();
-  if(restoreRouteFocus)focusRichRoute();
+  if(restoreMain)root.querySelector("#app-main")?.focus({preventScroll:true});
+  else if(restoreHeading)focusRichRoute();
  });
  // Render the static navigation and shell immediately; catalogue-dependent content fills after the request resolves.
  render();

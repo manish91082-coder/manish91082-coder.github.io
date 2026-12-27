@@ -1453,6 +1453,10 @@ test("P0 home links and persistent shortcuts click through on desktop and mobile
   await expect(shortcuts.getByRole("link",{name:"मेरा थैला",exact:true})).toHaveAttribute("aria-current","page");
   await shortcuts.getByRole("link",{name:"मदद",exact:true}).click();
   await expect(page).toHaveURL(url => url.hash === "#/help");
+  await page.getByRole("link",{name:"मुख्य सामग्री पर जाएँ",exact:true}).press("Enter");
+  await expect(page).toHaveURL(url => url.hash === "#/help");
+  await expect(page.locator("#app-main")).toBeFocused();
+  await expect(shortcuts.getByRole("link",{name:"मदद",exact:true})).toHaveAttribute("aria-current","page");
   await page.evaluate(() => { location.hash="#/workspace/partner/tasks"; });
   await expect(page.locator("[data-gs-assisted-request]")).toBeVisible();
   await page.reload();

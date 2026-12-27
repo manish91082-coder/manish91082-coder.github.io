@@ -79,6 +79,12 @@ async function run(browser,width,audience,{short=false}={}){
   return;
  }
  const shorts=p.locator(width<760?'.mobile-bottom-nav':'.desktop-task-shortcuts'),focusedMain=()=>p.waitForFunction(()=>document.activeElement===document.querySelector('#app-main h1'));
+ const skip=p.getByRole('link',{name:'मुख्य सामग्री पर जाएँ',exact:true});
+ const homeHash=new URL(p.url()).hash;
+ await skip.press('Enter');
+ await p.waitForFunction(()=>document.activeElement===document.querySelector('#app-main'));
+ assert.equal(new URL(p.url()).hash,homeHash);
+ assert.equal(await shorts.getByRole('link',{name:'शुरुआत',exact:true}).getAttribute('aria-current'),'page');
  await p.getByRole('link',{name:'आसान मोड खोलें',exact:true}).press('Enter');const easy=p.locator('[data-easy-mode]');await easy.getByRole('heading',{name:'सामान लो'}).waitFor();assert.equal(await easy.getByRole('heading',{name:'सामान लो'}).evaluate(n=>n===document.activeElement),true);
  await easy.getByRole('link',{name:'अगला काम'}).press('Enter');await easy.getByRole('heading',{name:'अपना सामान बेचो'}).waitFor();assert.equal(await easy.getByRole('heading',{name:'अपना सामान बेचो'}).evaluate(n=>n===document.activeElement),true);
  await easy.getByRole('link',{name:'पिछला काम'}).press('Enter');await easy.getByRole('heading',{name:'सामान लो'}).waitFor();await easy.getByRole('link',{name:'यह काम खोलें'}).press('Enter');await p.locator('.product-card').first().waitFor();await p.waitForFunction(()=>document.activeElement===document.querySelector('#app-main h1'),null,{timeout:5000});await p.keyboard.press('Tab');assert.equal(await p.evaluate(()=>document.querySelector('#app-main').contains(document.activeElement)),true);
