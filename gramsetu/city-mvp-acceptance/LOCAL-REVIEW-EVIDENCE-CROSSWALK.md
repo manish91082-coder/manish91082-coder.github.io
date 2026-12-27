@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 011f32e5
+## City local evidence through 1613b0b9
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -187,6 +187,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E01/E04/E13 | Pending Hindi agriculture labels | `77ecbfd746e3ad41bfc0a00ebcce4b5354257fb3` | Eight exact detail routes at 390/1440, research label, reload and no substitute media, purchase or writes. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115198412) |
 | E06/E13 | Keyboard focus during multi-seller review | `8cfbd60dd976713286f4fb88b9c3bb3217407916` | 26 loopback Chromium assertions passed and two previously skipped bridge cases passed separately on this SHA. Failure returns keyboard focus, success focuses validated details without auto-submission. Native two-seller receipts and rollback pass. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115224942) |
 | E01/E04/E13 | Pending Hindi site and water labels | `011f32e5691442618e17ebb99ad4d4756df093aa` | Eight more exact Hindi detail routes at 390/1440, research and evidence status, reload, no substitute media, purchase or writes. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115235251) |
+| E06/E13 | Keyboard focus after bag removal | `1613b0b9bf9af3d51fdac38f3b4112c6e7747e9d` | Eight focused Chromium checks on desktop and mobile cover the following item or empty bag action, review recovery, recalled item and changed quote. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8115264696) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
