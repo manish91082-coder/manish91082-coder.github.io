@@ -1365,10 +1365,6 @@
       "mode": "100644",
       "sha256": "e531681584cd2ce8e2d515f71b6b2e30059cd90b59fdbc74b07f5e56072f865c"
     },
-    "gramsetu/marketplace/db/proposed/0229_city_test_wishlist.sql": {
-      "mode": "100644",
-      "sha256": "c5379a2a565ec813bf3e8a09aa42a380d154a16f19edd3dab73b06b3d01f69f6"
-    },
     "gramsetu/marketplace/demand-signals-fixture.js": {
       "mode": "100644",
       "sha256": "fc528cf467f8cf29d2bc8f3b932cbed3d0fa26e6c0dda562d2805520fd6cf272"
@@ -2011,7 +2007,7 @@
     },
     "gramsetu/marketplace/e2e/rich-city-wishlist-v17-restore.cjs": {
       "mode": "100644",
-      "sha256": "dbeefec3ee3c8f5e50fff35ccf2e1a4180154db2056d373debbe60296eeb269b"
+      "sha256": "99ab2a2a26abe1c5036c2be5e8ada8be45abd7ccec776ed765c4ff2dae4b725f"
     },
     "gramsetu/marketplace/e2e/rich-current-batch-aftercare-review.mjs": {
       "mode": "100644",
@@ -4659,7 +4655,7 @@
     },
     "gramsetu/marketplace/rich-wishlist.mjs": {
       "mode": "100644",
-      "sha256": "e6d828c86476ed06ba29faf27769fa12b61428f26eb3d63b0507178ee4d3c020"
+      "sha256": "394c34470f30d5e546a7f6e1b61050d6e862226e4a82aa81a6ac7c97fdaedb0e"
     },
     "gramsetu/marketplace/route-arg-shapes.mjs": {
       "mode": "100644",

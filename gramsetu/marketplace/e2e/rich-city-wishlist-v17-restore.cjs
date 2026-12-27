@@ -12,7 +12,18 @@ async function run(browser,width){
  const f=path.join(root,rel==='index.html'?'rich-city-index.html':rel);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404,body:''});return r.fulfill({contentType:mime[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)});});
  const p=await ctx.newPage(),panel=p.locator('[data-rich-city-panel]'),errors=[];p.on('pageerror',e=>errors.push(e.message));const add=p.getByRole('button',{name:'पसंद में रखें'}),remove=p.getByRole('button',{name:'पसंद से हटाएँ'}),refresh=p.getByRole('button',{name:'सूची फिर जाँचें'}),unknown=p.getByText('काम का परिणाम स्पष्ट नहीं। पहले सूची फिर जाँचें। स्वतः दोबारा नहीं भेजा जाएगा।'),writes=()=>calls.filter(c=>c[1]!=='list');
  await p.goto(base+'#/workspace/customer/wishlist');await p.getByRole('heading',{name:'यह सुविधा अभी उपलब्ध नहीं है'}).waitFor();assert.equal(calls.length,0);gate=true;badDigest=true;await p.reload();await p.getByRole('heading',{name:'यह सुविधा अभी उपलब्ध नहीं है'}).waitFor();assert.equal(calls.length,0);badDigest=false;readOnly=true;await p.reload();await p.getByRole('heading',{name}).waitFor();assert.equal(await add.count(),0);readOnly=false;await p.reload();await add.waitFor();assert(!(await panel.innerText()).includes(handle(A)));await add.click();assert.equal(writes().length,0);
- failBefore=true;await panel.locator('form input').check();await add.click();await unknown.waitFor();assert.equal(writes().length,1);assert.equal(saved.has(A),false);failBefore=false;
+ // A keyboard refresh and submit retain a focus target through a deferred read.
+ let startRead,endRead;
+ const holdList=()=>{const started=new Promise(resolve=>startRead=resolve);held={seen:startRead,wait:new Promise(resolve=>endRead=resolve)};return started;};
+ let started=holdList();
+ await refresh.focus();await p.keyboard.press('Enter');await started;
+ await p.keyboard.press('Space');assert.equal(await refresh.getAttribute('aria-disabled'),'true');
+ assert(await refresh.evaluate(el=>el===document.activeElement));endRead();await add.waitFor();
+ failBefore=true;await panel.locator('form input').check();started=holdList();
+ await add.focus();await p.keyboard.press('Enter');await started;
+ await p.keyboard.press('Space');assert.equal(await add.getAttribute('aria-disabled'),'true');
+ assert(await add.evaluate(el=>el===document.activeElement));endRead();
+ await unknown.waitFor();assert(await panel.getByRole('status').evaluate(el=>el===document.activeElement));assert.equal(writes().length,1);assert.equal(saved.has(A),false);failBefore=false;
  await refresh.click();await add.waitFor();await p.getByText('पिछले अनुरोध की जाँच बाकी। केवल उसी काम की स्पष्ट फिर पुष्टि कर सकते हैं।').waitFor();loseAfter=true;await panel.locator('form input').check();await add.click();await unknown.waitFor();assert.equal(writes().length,2);assert.equal(writes()[0][2].requestId,writes()[1][2].requestId);assert.equal(saved.get(A),true);loseAfter=false;
  await refresh.click();await remove.waitFor();await p.getByText('अपने खाते की पसंद में सहेजा है।').waitFor();assert.equal(writes().length,2);
  withdrawn=true;await refresh.click();await p.getByText('पुराना संदर्भ; वर्तमान समीक्षा नहीं। इसे पसंद सूची से हटा सकते हैं।').waitFor();assert.equal(await add.count(),0);await panel.locator('form input').check();await remove.click();await p.getByText('इस परीक्षण में अभी कोई सहेजा हुआ या वर्तमान पसंद संदर्भ उपलब्ध नहीं।').waitFor();assert.equal(saved.get(A),false);assert.equal(writes().length,3);assert.notEqual(writes()[2][2].requestId,writes()[1][2].requestId);

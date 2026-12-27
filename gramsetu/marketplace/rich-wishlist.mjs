@@ -22,31 +22,40 @@ const n=(tag,t)=>{const e=document.createElement(tag);if(t!=null)e.textContent=S
 export function mountRichWishlist(target,{client,isCurrent}){
  need(typeof client?.list==='function'&&typeof isCurrent==='function');let disposed=false,epoch=0,pending=null,busy=false;
  const intro=n('p','केवल इस स्वीकृत परीक्षण प्रोफ़ाइल के एक उत्पाद संदर्भ को अपने खाते में पसंद के रूप में रख सकते हैं। यह सभी कैटलॉग उत्पादों की पसंद सूची नहीं है। भाव, स्टॉक, खरीद या थैले में जोड़ना यहाँ सक्रिय नहीं है।');
- const status=n('p');status.setAttribute('role','status');status.setAttribute('aria-live','polite');const cards=n('section'),refresh=n('button','सूची फिर जाँचें');refresh.type='button';refresh.className='gs-action';target.replaceChildren(intro,status,cards,refresh);
+ const status=n('p');status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.tabIndex=-1;const cards=n('section'),refresh=n('button','सूची फिर जाँचें');refresh.type='button';refresh.className='gs-action';target.replaceChildren(intro,status,cards,refresh);
  const live=v=>!disposed&&target.isConnected&&v===epoch&&isCurrent();
+ function setBusy(value){
+  busy=value;
+  if(value)refresh.setAttribute('aria-disabled','true');
+  else refresh.removeAttribute('aria-disabled');
+ }
+ function clearCards(){
+  if(cards.contains(document.activeElement))status.focus();
+  cards.replaceChildren();
+ }
  const desired=(page,p)=>p.action==='add'?page.rows.some(r=>r.handle===p.handle):!page.rows.some(r=>r.handle===p.handle);
  const eligible=(page,action,item)=>action==='add'?page.candidate?.handle===item.handle&&page.candidate?.productName===item.productName&&page.candidate.reviewCurrent===true&&page.candidate.saved===false:page.rows.some(r=>r.handle===item.handle&&r.productName===item.productName);
  function render(page,v){
-  if(!live(v))return;cards.replaceChildren();if(pending&&desired(page,pending))pending=null;
+  if(!live(v))return;clearCards();if(pending&&desired(page,pending))pending=null;
   const row=page.rows[0],item=row||page.candidate;if(!item){cards.append(n('p','इस परीक्षण में अभी कोई सहेजा हुआ या वर्तमान पसंद संदर्भ उपलब्ध नहीं।'));status.textContent='अपने खाते की सूची सर्वर से जाँची गई।';return;}
   const card=n('article');card.className='gs-card';card.append(n('h2',item.productName),n('p',row?'अपने खाते की पसंद में सहेजा है।':'वर्तमान जाँचा उत्पाद संदर्भ। अभी पसंद में नहीं है।'),n('p',item.reviewCurrent?'इस सर्वर पढ़ने के समय संदर्भ समीक्षा वर्तमान।':'पुराना संदर्भ; वर्तमान समीक्षा नहीं। इसे पसंद सूची से हटा सकते हैं।'));cards.append(card);
   const action=row?'remove':'add',method=client[action];
   if(typeof method==='function'&&(!pending||pending.handle===item.handle&&pending.action===action)){
    const form=n('form'),check=n('input'),label=n('label',action==='add'?'मैं सिर्फ यह उत्पाद संदर्भ अपनी निजी पसंद सूची में रखना चाहता/चाहती हूँ।':'मैं यह उत्पाद संदर्भ अपनी निजी पसंद सूची से हटाना चाहता/चाहती हूँ।'),button=n('button',action==='add'?'पसंद में रखें':'पसंद से हटाएँ');check.type='checkbox';check.required=true;label.prepend(check);button.type='submit';button.className='gs-action';form.append(label,button);card.append(form);
-   form.onsubmit=async e=>{e.preventDefault();if(!check.checked||busy||!live(v))return;busy=true;form.inert=true;refresh.disabled=true;
+   form.onsubmit=async e=>{e.preventDefault();if(!check.checked||busy||!live(v))return;setBusy(true);button.setAttribute('aria-disabled','true');status.textContent='पसंद का अनुरोध जाँचा जा रहा है।';
     try{const prior=validateWishlist(await client.list());if(!live(v))return;if(pending&&desired(prior,pending)){pending=null;render(prior,v);return;}
      if(!eligible(prior,action,item))throw Error('STALE_REFERENCE');pending??={action,handle:item.handle,requestId:crypto.randomUUID()};if(pending.action!==action||pending.handle!==item.handle)throw Error('PENDING_CONFLICT');
      const result=validateWishlist(await method({handle:item.handle,confirmed:true,requestId:pending.requestId}));if(!live(v))return;
      // A response to the write is not a fresh readback. Recheck canonical
      // owner list, preserve request ID through any unknown outcome.
      const after=validateWishlist(await client.list());if(!live(v))return;if(!desired(after,pending))throw Error('READBACK_REQUIRED');pending=null;render(after,v);
-    }catch{if(live(v)){cards.replaceChildren();status.textContent='काम का परिणाम स्पष्ट नहीं। पहले सूची फिर जाँचें। स्वतः दोबारा नहीं भेजा जाएगा।';}}
-    finally{busy=false;if(live(v)){refresh.disabled=false;if(form.isConnected)form.inert=false;}}};
+    }catch{if(live(v)){status.textContent='काम का परिणाम स्पष्ट नहीं। पहले सूची फिर जाँचें। स्वतः दोबारा नहीं भेजा जाएगा।';clearCards();}}
+    finally{if(live(v)){setBusy(false);button.removeAttribute('aria-disabled');}}};
   }else if(pending)card.append(n('p','पिछली पुष्टि की स्थिति पहले स्पष्ट करें; नया काम अभी बंद है।'));
   else card.append(n('p','यह कार्रवाई वर्तमान स्वीकृत परीक्षण में उपलब्ध नहीं।'));
   status.textContent=pending?'पिछले अनुरोध की जाँच बाकी। केवल उसी काम की स्पष्ट फिर पुष्टि कर सकते हैं।':'अपने खाते की सूची सर्वर से जाँची गई।';
  }
- async function load(){if(busy)return;const v=++epoch;cards.replaceChildren();status.textContent='अपनी निजी पसंद सूची जाँची जा रही है।';refresh.disabled=true;
- try{const page=validateWishlist(await client.list());if(live(v))render(page,v);}catch{if(live(v)){cards.replaceChildren();status.textContent='अधिकृत पसंद सूची की वर्तमान पुष्टि नहीं मिली।';}}finally{if(live(v))refresh.disabled=false;}}
+ async function load(){if(busy)return;const v=++epoch;status.textContent='अपनी निजी पसंद सूची जाँची जा रही है।';clearCards();setBusy(true);
+ try{const page=validateWishlist(await client.list());if(live(v))render(page,v);}catch{if(live(v)){clearCards();status.textContent='अधिकृत पसंद सूची की वर्तमान पुष्टि नहीं मिली।';}}finally{if(live(v))setBusy(false);}}
  refresh.onclick=()=>void load();void load();return{dispose(){disposed=true;epoch++;pending=null;target.replaceChildren();}};
 }
