@@ -57,7 +57,7 @@ async function main() {
     const actor = byCookie.get(entry?.slice('fixture_session='.length));
     return actor ? {userId:actor} : null;
   };
-  let origin, route, sqlCalls=0;
+  let origin, route, sqlCalls=0, proposalCalls=0;
   const server = https.createServer(tls, async (req,res) => {
     try {
       const request = await requestFrom(req,origin), url = new URL(request.url);
@@ -89,7 +89,12 @@ async function main() {
     currentSession:lookup,assignmentFor:actor=>assignments.get(actor),
     runScoped:async ({actor,method,args})=>{
       sqlCalls++;
-      return exchange({kind:'rpc',actor,method,args});
+      const value=await exchange({kind:'rpc',actor,method,args});
+      if (method===LOCALITY_METHODS.propose && ++proposalCalls===1) {
+        // Simulate a lost response after the database accepted the proposal.
+        throw Error('Synthetic response interruption');
+      }
+      return value;
     },
   });
   const browser=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});
@@ -125,6 +130,7 @@ async function main() {
     });
     assert.equal((await post(signedOut,LOCALITY_METHODS.read,fixture.ops,{p_request:fixture.request})).status(),403);
     assert.equal((await post(outsider,LOCALITY_METHODS.read,fixture.ops,{p_request:fixture.request})).status(),403);
+    assert.equal((await post(outsider,LOCALITY_METHODS.read,fixture.buyer,{p_request:fixture.request})).status(),403);
     assert.equal((await post(verifier,LOCALITY_METHODS.approve,fixture.verifier,{p_request:fixture.request,p_confirmed:true})).status(),403);
     assert.equal((await post(ops,LOCALITY_METHODS.read,fixture.ops,{p_request:randomUUID()})).status(),403);
     assert.equal((await post(ops,LOCALITY_METHODS.read,fixture.ops,{p_request:fixture.request},'https://foreign.invalid')).status(),403);
@@ -168,8 +174,11 @@ async function main() {
     await v.getByLabel('समीक्षा की अंतिम तारीख और समय (इस डिवाइस का समय)').fill(expiry);
     await v.getByRole('checkbox').check();
     await v.getByRole('button',{name:'प्रस्ताव दर्ज करें'}).click();
-    await v.getByText('मंज़ूरी बाकी',{exact:true}).waitFor();
+    await v.getByText(/नतीजा अभी स्पष्ट नहीं है। पहले स्थिति जाँचें।/).waitFor();
     await exchange({kind:'inspect',stage:'proposed'});
+    await v.getByRole('button',{name:'स्थिति जाँचें'}).click();
+    await v.getByText('मंज़ूरी बाकी',{exact:true}).waitFor();
+    assert.equal(proposalCalls,1);
 
     const o=await mount(ops,fixture.ops,'operations');
     await o.getByRole('button',{name:'स्थिति जाँचें'}).click();
