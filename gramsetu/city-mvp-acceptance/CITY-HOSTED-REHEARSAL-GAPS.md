@@ -15,6 +15,22 @@
 
 स्थानीय preflight, Vercel observation और hosted acceptance के निष्कर्ष अलग दर्ज करें। Existing E11 suite में पुराना producer-copy timeout FAIL था। संशोधित assertion और अधिकृत V11 regression ने स्थानीय `f7d74737` पर desktop और mobile-width Chromium में PASS दिया। दोनों skipped hosted jobs की स्थिति खुली है। `Support/private-photo` की स्थिति `BLOCKED_PENDING_OPENAI_REVIEW` है।
 
+## A-QA-02 के अलग प्रमाण
+
+- [Remote Preview access](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/51927677944/job/160549323088)
+  और [remote receipt replay](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/51927677944/job/160549322831)
+  `b0c6667` के hosted jobs हैं। दोनों `SKIPPED` हैं।
+- [स्थानीय bag run](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8104564911)
+  में `city-commercial-bag.spec.cjs` का “actual disposable SQL bridge multi-item legal seller cart and exact fee receipt”
+  टेस्ट `desktop-chromium` और `mobile-chromium` में अलग-अलग `SKIPPED` था।
+  इस run में SQL bridge fixture दिया नहीं गया था।
+- Native recall और हिंदी थैले में सुधार का संयुक्त प्रमाण अभी खुला है।
+  अगली स्थानीय जाँच में checkout review के बाद अलग synthetic lot पर recall
+  दर्ज करें, पहले की पुष्टि हटती हुई देखें, और दूसरे seller की booking
+  नई सहमति तक सुरक्षित रहते हुए जाँचें। दोनों प्रकार के skipped परिणाम
+  [QA निर्देश](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107715285)
+  में अलग रखे हैं।
+
 ## कौन-सा runner कहाँ लागू है
 
 - पुराने City runner में source **3dd6c3e74beb1d75baafa6bc36fa8c0524abae5d**, generated Vercel origin और एक isolated Neon child hard-pinned हैं। Receipt mode में checkout write बंद है। Fresh-checkout mode में app-shell और signed-in role के साथ JavaScript RPCs चलते हैं। दर्ज synthetic tender वास्तविक provider TEST capture का प्रमाण नहीं देता।

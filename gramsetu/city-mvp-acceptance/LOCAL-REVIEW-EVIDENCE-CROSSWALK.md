@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 682c0ca4
+## City local evidence through 838519be
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -37,6 +37,8 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E07 · buyer receipt after handover | `5360b575a7d499ce5f94951638311a6e51fc200a` | At 360 and 1280 px, simulated read failures cleared prior receipt content and retained an explicit retry with keyboard focus. Owner retry recovered the original payment amount and TXT. A separate buyer could not see it. PostgreSQL kept one issued receipt, one pack, one synthetic capture and one handover. [Native and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107485484) |
 | E07 · fresh owner receipt and download | `1a6afa2943d7596a97f59e733e819859baa8f937` | Fresh synthetic Chromium contexts reopened the same original receipt and downloaded byte-identical TXT at 360 and 1280 px. The other buyer saw no receipt or download. PostgreSQL 17.12 kept one issued receipt. [Native and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107541565) |
 | E11 · beneficiary statement retry | `682c0ca426950c50d05352fb9a6449bb8cc19ae4` | Scoped statement pagination retried the page that failed and Back returned to the previous page. A pending read preserved keyboard focus and suppressed duplicates. Current rich Finance routing passed separately. No provider call or funds movement. [Browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107587562) |
+| E13/E14 · preflight and skipped hosted checks | `b4d7a7be3a1b1b582e9e964ea19d3fe70a0267f0` | The closed review archive was rejected as a protected runtime manifest with zero provider or asset requests. The remote protected access and receipt jobs were both skipped. [Preflight proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107692766) |
+| E07/E09 · pickup shortage and Finance review | `838519bedaed3258cc4e7c4e9ccf1fa29df0ba10` | Local Chromium with disposable PostgreSQL 17.12 verified failed list recovery and one explicit refund-review choice. The assigned Finance view was read-only and foreign actors had no data. No refund, payment, movement or handover was added by the choice. [Native and browser proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8107767046) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
