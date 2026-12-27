@@ -27,11 +27,11 @@ const verbs={
 };
 const panels=new WeakMap();
 let transport;
-export function configureCityCommercialEnrollment({enabled=false,mode="live",getSession,callRpc,loadApprovedArtifacts,deliveryDedicated=false}={}){
+export function configureCityCommercialEnrollment({enabled=false,mode="live",getSession,callRpc,loadApprovedArtifacts,deliveryDedicated=false,verifiedEnrollmentPolicies=new Set()}={}){
   // This configuration is only for the trusted compiled deployment adapter.
   // No URL option, storage switch, fixture flag, or runtime self-enable.
   transport=enabled===true&&typeof getSession==="function"&&typeof callRpc==="function"
-    ?{mode,getSession,callRpc,loadApprovedArtifacts,deliveryDedicated}:undefined;
+    ?{mode,getSession,callRpc,loadApprovedArtifacts,deliveryDedicated,verifiedEnrollmentPolicies}:undefined;
 }
 export function cityCommercialEnrollmentEnabled(path){return Boolean(transport)&&Object.hasOwn(routes,path);}
 export async function verifiedCommercialArtifacts(policy,load){
@@ -90,6 +90,7 @@ export async function renderCityCommercialEnrollment(path,target=document.queryS
   const safe=version=>section.isConnected&&version===epoch&&adapter===transport;
   const rpc=(name,args={})=>{if(!Object.hasOwn(verbs,name))throw Error("COMMERCIAL_RPC_NOT_ALLOWED");return adapter.callRpc(name,args);};
   const currentUser=async()=>{const id=(await adapter.getSession())?.user?.id;return ids.test(id||"")?id:null;};
+  const enrollmentKey=policyId=>[user.toLowerCase(),role,policyId.toLowerCase()].join(":");
   function showRow(e,a){
     const row=document.createElement("div");
     const addText=text=>{
@@ -131,7 +132,10 @@ export async function renderCityCommercialEnrollment(path,target=document.queryS
       if(enrollmentIds.size!==enrolled.length)throw Error("COMMERCIAL_ENROLLMENT_DUPLICATE");
       const dedicated=adapter.deliveryDedicated&&role==="DELIVERY",active=dedicated?rawA:ownRows(rawA,role);
       if(!Array.isArray(active)||active.some(a=>!a||!enrolled.some(e=>e.enrollment_id===a.enrollment_id)||(dedicated?typeof a.admission_current!=="boolean"||a.home_delivery_active!==false||(a.admission_id!==null&&!ids.test(a.admission_id))||(a.admission_current&&!ids.test(a.admission_id)):!ids.test(a.activation_id)||typeof a.capability_current!=="boolean")))throw Error("COMMERCIAL_ACTIVATION_INVALID");
-      enrolled.forEach(e=>showRow(e,active.find(a=>a.enrollment_id===e.enrollment_id)));
+      for(const e of enrolled){
+        if(ids.test(e.policy_id||""))adapter.verifiedEnrollmentPolicies.add(enrollmentKey(e.policy_id));
+        showRow(e,active.find(a=>a.enrollment_id===e.enrollment_id));
+      }
       if(pending){
         const recorded=enrolled.some(e=>e.policy_id===pending.policyId&&
           (!pending.acknowledgedId||e.enrollment_id.toLowerCase()===pending.acknowledgedId));
@@ -151,6 +155,10 @@ export async function renderCityCommercialEnrollment(path,target=document.queryS
           body.append(f);let request=crypto.randomUUID();
           f.addEventListener("submit",async event=>{event.preventDefault();if(!f.checkValidity())return;await mutate(version,f,()=>rpc("activate_my_city_commercial_buyer",{p_enrollment_id:existing.enrollment_id,p_request_id:request,p_confirmed:true}),"खरीदार प्रोफ़ाइल की सर्वर से दोबारा जाँच की जा रही है।");});
         }
+        return;
+      }
+      if(adapter.verifiedEnrollmentPolicies.has(enrollmentKey(policy.policy_id))){
+        status.textContent="पहले दर्ज आवेदन नई सूची में नहीं मिला। नया आवेदन न भेजें। स्थिति फिर जाँचें।";
         return;
       }
       // Do not silently substitute a local template or accept hashes without contents.
