@@ -41,6 +41,12 @@ Reviewed local application source **1db48fd14bf50ebec8d6a74a0da597867c60625c**. 
 
 Record each hosted result with the exact build/source, package, route/action, sanitized HTTP and intent, DB before/after, ACL, and result timestamps. Keep actual-device accessibility and field evidence separately labelled. Local fixtures, skipped jobs, or CI shape passes do not satisfy a hosted case. Track all [117 approved decisions](DECISION-117.csv), [47 original dashboards](DASHBOARD-47.csv) and the separate [57 benchmark backlog](snapshots/BENCHMARK-57-INDEX.csv) without inferring release readiness. Use the [evidence verifier](verify-evidence.py) once an actual admitted build can fill the report identifiers. Missing identity remains a blocker rather than a fabricated value.
 
+## First functional readback scope
+
+At local source `af86b0162bf82cd5a5a3ff550ce1318fb085be2e`, six of ten selected runtime/SQL inputs match the historic local TEST base. Two browser modules changed and two migrations are new. Guest catalogue and PIN availability, followed by an issued managed identity and owner-only order summary, are the first scoped functional checks after exact admission. Sign-in and sign-out can change session state. The order-summary data query itself passed four disposable PostgreSQL read-only calls.
+
+The customer receipt RPC locks the order and can issue a receipt. Leave it out of the read-only scope. Batch discovery has no runtime grant. Do not reuse historical authority or add those routes by implication. [Source delta and local SQL proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110065337)
+
 ## First remaining action
 
 The live PR check reports a 24-hour Vercel rate limit from 26 December 09:22:51 UTC. The recorded retry threshold is 27 December 09:22:51 UTC. An authenticated Preview inventory check returned zero results for the PR head and the current local source. A historical READY record cannot satisfy this identity gate.

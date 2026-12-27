@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through 1db48fd1
+## City local evidence through af86b016
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -68,6 +68,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E01/E04 · remaining staging photo source locators | `b30d6f834230803c1fdcf5feaadc9aaf2f723797` | Fifteen historical source-page links recovered, including six Commons originals with verified bytes, file metadata and Git import evidence. All 66 staging assets still await commercial approval. [Provenance proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109844735) |
 | E01/E04 · six Commons credits in staging and closed review | `84270682475aa3b0a0815c5893a0334dcb90e649` | Actual staging Chromium decoded six exact reference photos with matching attribution. The closed City archive excludes all six files and its Chromium routes kept them hidden with zero image requests or writes. [Browser and archive proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109904126) |
 | E13/E14 · current Preview commissioning preflight | `1db48fd14bf50ebec8d6a74a0da597867c60625c` | Exact local closed-source CI contract and buyer offline regression passed. Live protected jobs skipped on another SHA and Vercel inventory found zero exact matches. Private-photo executions are held. [CI and provider evidence](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109990246) |
+| E07/E13 · first read-only slice | `af86b0162bf82cd5a5a3ff550ce1318fb085be2e` | Exact 0212 SQL in disposable PostgreSQL 17.12 kept the owner order visible after pickup closure, hid it from another buyer and denied missing identity or invalid limit. Four read-only calls. 0195 may issue a receipt and 0228 has no runtime grant. [Local proof](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8110065337) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
