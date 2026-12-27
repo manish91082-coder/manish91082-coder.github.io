@@ -342,6 +342,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   }));const wait=node('p','',{role:'status','aria-live':'polite','data-pickup-recovery-wait':'true'});box.append(action,wait);content.append(box);recoveryAction={actor:id,action,wait};syncRecoveryAction();
  }
  const paymentStates={PENDING:'पुष्टि बाकी',AUTHORIZED:'अधिकृत, संग्रह बाकी',CAPTURED:'सर्वर ने प्राप्त बताया',PARTIALLY_REFUNDED:'आंशिक धनवापसी सर्वर पर दर्ज',REFUNDED:'धनवापसी सर्वर पर दर्ज',FAILED:'भुगतान विफल',CANCELLED:'भुगतान रद्द',REVIEW:'स्वतंत्र समीक्षा बाकी'};
+ const settledPaymentStages={CAPTURED:1,PARTIALLY_REFUNDED:2,REFUNDED:3};
  const exactKeys=(v,keys)=>v&&Object.getPrototypeOf(v)===Object.prototype&&Object.keys(v).sort().join('|')===[...keys].sort().join('|');
  const paymentStatusOK=(v,o)=>exactKeys(v,['orderId','status','amountMinor','currency'])&&v.orderId===o.order_id&&Object.hasOwn(paymentStates,v.status)&&isAmount(v.amountMinor)&&v.amountMinor>=100&&v.amountMinor===o.amount_minor&&v.currency==='INR';
  const paymentPreparedOK=(v,o)=>exactKeys(v,['orderId','checkout'])&&v.orderId===o.order_id&&exactKeys(v.checkout,['keyId','providerOrderId','amountMinor','currency','mode'])&&v.checkout.mode===cfg.mode&&v.checkout.currency==='INR'&&v.checkout.amountMinor===o.amount_minor&&v.checkout.amountMinor>=100&&/^rzp_test_[A-Za-z0-9]{1,100}$/.test(v.checkout.keyId||'')&&/^order_LOCAL[A-Za-z0-9]{1,100}$/.test(v.checkout.providerOrderId||'');
@@ -355,6 +356,13 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   const showState=()=>{const v=paymentAttempts.get(o.order_id);state.textContent=v?.amountMinor===o.amount_minor&&Object.hasOwn(paymentStates,v.status)?'भुगतान की सर्वर पुष्टि: '+paymentStates[v.status]+'। दोबारा भुगतान न करें।':'भुगतान की अलग सर्वर पुष्टि जरूरी है। नया भुगतान न खोलें।';};
   async function showVerifiedPayment(v,x){
    if(!paymentStatusOK(v,o))throw Error('PAYMENT_STATUS_INVALID');
+   const previous=paymentAttempts.get(o.order_id);
+   const previousStage=settledPaymentStages[previous?.status]??0;
+   const nextStage=settledPaymentStages[v.status]??0;
+   if(previous?.amountMinor===o.amount_minor&&nextStage<previousStage){
+    state.textContent='पहले की सर्वर पुष्टि: '+paymentStates[previous.status]+'। नई स्थिति पहले सत्यापित भुगतान से नहीं मिलती। दोबारा भुगतान न करें।';
+    return;
+   }
    paymentAttempts.set(o.order_id,{amountMinor:o.amount_minor,status:v.status});
    showState();
    if(!['CAPTURED','PARTIALLY_REFUNDED','REFUNDED'].includes(v.status))return;

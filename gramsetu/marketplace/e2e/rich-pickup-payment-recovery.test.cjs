@@ -68,7 +68,7 @@ async function run(browser,width,mode){
  });
  await page.goto(base+'#/workspace/customer/orders');const card=page.locator('[data-commercial-order="'+O+'"]');await card.waitFor();const pay=card.getByRole('button',{name:'सुरक्षित भुगतान खोलें'}),read=card.getByRole('button',{name:'सिर्फ भुगतान की सर्वर स्थिति जाँचें'}),box=card.locator('[data-city-payment-state]');await box.waitFor();
  const noStart=async()=>{assert.equal(await pay.count(),0);assert.equal(counts.start,mode==='status-only'||mode==='null'?0:1);};
- async function statusRead(text){const n=counts.status;const got=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/gramsetu/payment/status');await Promise.all([got,read.click()]);await box.getByText(text).waitFor();await page.waitForFunction(()=>[...document.querySelectorAll('[data-city-payment-state] button')].some(b=>b.textContent==='सिर्फ भुगतान की सर्वर स्थिति जाँचें'&&!b.disabled));assert.equal(counts.status,n+1);}
+ async function statusRead(text,timeout=10000){const n=counts.status;const got=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/gramsetu/payment/status');await Promise.all([got,read.click()]);await box.getByText(text).waitFor({timeout});await page.waitForFunction(()=>[...document.querySelectorAll('[data-city-payment-state] button')].some(b=>b.textContent==='सिर्फ भुगतान की सर्वर स्थिति जाँचें'&&!b.disabled));assert.equal(counts.status,n+1);}
 
  if(mode==='null'){await card.getByText('भुगतान सेवा अभी सक्रिय नहीं है।').waitFor();await noStart();assert.equal(await read.count(),0);}
  else if(mode==='status-only'){
@@ -147,14 +147,29 @@ async function run(browser,width,mode){
   }else if(mode!=='late-callback'){
 
    await noStart();assert.equal(counts.start,1);
+   if(mode==='known'){
+    statusReplyOverride={orderId:O,status:'PENDING',amountMinor:3000,currency:'INR'};
+    await statusRead(/नई स्थिति पहले सत्यापित भुगतान से नहीं मिलती/);
+    await box.getByText(/सर्वर ने प्राप्त बताया.*दोबारा भुगतान न करें/).waitFor();
+    await noStart();
+    statusReplyOverride={orderId:O,status:'PARTIALLY_REFUNDED',amountMinor:3000,currency:'INR'};
+    await statusRead(/आंशिक धनवापसी सर्वर पर दर्ज/);
+    statusReplyOverride={orderId:O,status:'CAPTURED',amountMinor:3000,currency:'INR'};
+    await statusRead(/नई स्थिति पहले सत्यापित भुगतान से नहीं मिलती/);
+    await box.getByText(/आंशिक धनवापसी सर्वर पर दर्ज/).waitFor();
+    await noStart();
+    statusReplyOverride=null;
+   }
    // Foreign/mismatched canonical readback is never a new payment permission.
    statusReplyOverride={orderId:foreign,status:'CAPTURED',amountMinor:3000,currency:'INR'};await statusRead(/पक्की पुष्टि नहीं मिली/);await noStart();
    statusReplyOverride={orderId:O,status:'CAPTURED',amountMinor:3001,currency:'INR'};await statusRead(/पक्की पुष्टि नहीं मिली/);await noStart();statusReplyOverride=null;
    statusKind='UNAVAILABLE';await statusRead(/पक्की पुष्टि नहीं मिली/);await noStart();
-   statusKind=state.payment_status==='CAPTURED'?'CAPTURED':'REVIEW';await statusRead(/भुगतान की सर्वर पुष्टि:/);await noStart();
+   statusKind=mode==='known'?'PARTIALLY_REFUNDED':state.payment_status==='CAPTURED'?'CAPTURED':'REVIEW';await statusRead(/भुगतान की सर्वर पुष्टि:/);await noStart();
    await page.reload();await card.waitFor();assert.equal(await pay.count(),0);assert.equal(counts.start,1);assert.equal(counts.checkout,['known','lost-confirm','wrong-confirm'].includes(mode)?1:0);
   }
  }
  assert.equal(await page.evaluate(refs=>refs.some(x=>JSON.stringify([localStorage,sessionStorage]).includes(x)),[pg,pid,sig]),false);assert.deepEqual(unexpected,[]);assert.deepEqual(errors,[]);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);await ctx.close();console.log('PASS current rich payment no blind replay',width,mode,JSON.stringify(counts));
 }
-(async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});try{for(const width of [1440,390])for(const mode of ['null','status-only','lost-start','wrong-prepared','wrong-amount','dismiss','wrong-callback','late-callback','expired-session','lost-confirm','lost-confirm-reload','wrong-confirm','known'])await run(b,width,mode);}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1)});
+(async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});try{const selected=process.argv.slice(2),modes=['null','status-only','lost-start','wrong-prepared','wrong-amount','dismiss','wrong-callback','late-callback','expired-session','lost-confirm','lost-confirm-reload','wrong-confirm','known'];
+assert(selected.every(mode=>modes.includes(mode)));
+for(const width of [1440,390])for(const mode of selected.length?modes.filter(mode=>selected.includes(mode)):modes)await run(b,width,mode);}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1)});
