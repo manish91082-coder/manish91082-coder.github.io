@@ -2,6 +2,14 @@
 
 Reviewed local application source **1db48fd14bf50ebec8d6a74a0da597867c60625c**. Live draft PR #48 head at this checkpoint **b0c666776ae1c6bd5ae48ca1f807bf5108b6a093**. No admitted hosted build is recorded here. [Current commissioning preflight](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8109990246) Each E01–E15 case below remains **PENDING** for same-build protected acceptance. [Canonical acceptance](SAME-BUILD-ACCEPTANCE.md) · [Local coverage crosswalk](LOCAL-REVIEW-EVIDENCE-CROSSWALK.md) · [Draft PR #48](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/48)
 
+## Current hosted TEST preparation
+
+Reuse the selected nondefault City TEST branch and the protected Vercel Preview for noncommercial QA. The first authorized scope is payment-disabled catalogue and owner reads. [Target decision](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8121593664) · [Branch and source inventory](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8121683837)
+
+A hosted observer must independently match the protected Preview project, environment, generated origin, deployment ID and Git SHA. Verify the server-side workload issuer, audience, subject, project, deployment and expiry against that same observed deployment. Separately pin the reviewed Neon runtime version and isolated branch. The public Function URL and its injected branch ID alone supply neither caller authorization nor runtime attestation. The previous bootstrap source pin is historical. Exact current scope and reviewer evidence are required before attaching restricted database logins or enabling routes. [Vercel workload claims](https://vercel.com/docs/oidc/reference) · [Neon Function authentication](https://neon.com/docs/compute/functions/authentication)
+
+The current protected Preview remains closed for commercial runtime. Source-only CI and local byte checks are preparation evidence. Once an exact review is available, exercise the read-only asset and owner checks before managed synthetic checkout and a separate provider-issued merchant TEST. Keep actual-device acceptance and commercial release approval open. Support/private-photo remains `BLOCKED_PENDING_OPENAI_REVIEW`.
+
 ## Execution order
 
 1. **Freeze source and obtain provider identity.** Integration owner verifies the live branch, provider build eligibility and exact Git SHA. Record the immutable generated origin, deployment ID, observed source SHA, reviewed package and manifest hashes, migration manifest hash, isolated TEST fixture and role-scope hashes, and CI run IDs. Provider evidence must show READY Preview and match the reviewed candidate. Store only identifiers permitted in the audit packet. Start on the protected hostname. Owner approval for commercial release is a later gate.
