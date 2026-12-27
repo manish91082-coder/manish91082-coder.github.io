@@ -8,7 +8,7 @@ physical-device/field or commercial approval. Historical hosted evidence is
 not current-build acceptance. Source-only candidates awaiting review are
 described separately; this document does not authorize staging or deployment.
 
-## City local evidence through e9292278
+## City local evidence through b988d40e
 
 The table records the exact tested commits. Each row contributes to an existing
 acceptance case. There is no change to the 117 decisions, 57 benchmark suggestions
@@ -154,6 +154,7 @@ commit. These newer source checkpoints await GitHub CI and hosted validation.
 | E11/E12/E13 | Seller TEST payout schedule keyboard and Finance readback | `f79a86574948b0cfe74ee3103baf1f9596e35ca3` | Chromium retains focus, sends one pending date read and discards revoked results. Original Finance/Ops paths still show distinct statements and refund status. Hosted schedule reader and Finance routes require separate admission. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113443071) |
 | E01/E04 | Eight catalogue kit descriptions | `706d3278220de4c0ae6a49861e93b53730e2875d` | Chromium verifies eight scope-specific Hindi details at 390/1440, including reload, pending evidence, no substitute photo and no order action. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113510094) |
 | E04/E11/E13 | Listing publication acknowledgement and exact readback | `e9292278c9ffaf81ee35a131c9e55cc021e96d7c` | Scoped Chromium confirms that a partial or differently linked result cannot clear the publication request. A matching SKU and listing restores the prepared state. Seller source-receipt and draft controls pass separately. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113606337) |
+| E11/E13 | Canonical UTC on original Ops work queues | `b988d40effdab95a55982303de16334ed677101f` | Chromium rejects an impossible calendar timestamp, retains scoped denial and restores the row after a canonical current response. Exact 340-member private structural review refreshed. | [Sweety QA #49](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8113672354) |
 
 Exact protected Preview acceptance, managed identity, genuine merchant TEST payment
 and refund, media rights, physical-device and field checks and commercial release
