@@ -7,7 +7,7 @@
     },
     ".github/workflows/gramsetu-batch-signed-v5-review.yml": {
       "mode": "100644",
-      "sha256": "7ab9b2310187f43ed05bc9e5db1dd1aac296dd6a41d16446e56c8d62db63be80"
+      "sha256": "1a02f0ff861f26b739339a8890fe1f2bca4cdfea731b53524ceb6bda7e13d212"
     },
     ".github/workflows/gramsetu-home-cod-postgres17-contention.yml": {
       "mode": "100644",
@@ -2047,7 +2047,7 @@
     },
     "gramsetu/marketplace/e2e/rich-ordinary-cart-journey.cjs": {
       "mode": "100644",
-      "sha256": "5d77da37f2f0ebd441a1a57cbed00f572a150d7c2df64fce9a41fd81a0d6a7e9"
+      "sha256": "57af40779750c17c21aa116305fd545ce4a134d440039b431926584851f631c5"
     },
     "gramsetu/marketplace/e2e/rich-partner-tasks-home-read-v59.cjs": {
       "mode": "100644",
@@ -4527,7 +4527,7 @@
     },
     "gramsetu/marketplace/rich-city-shell.js": {
       "mode": "100644",
-      "sha256": "e125e9bf523d8aa5de5775e807ec5153746819fbdf5c1e5adbb31bca9108667c"
+      "sha256": "8740acbf239720643394050a067cba1740825d61e5414ca52ed2bef25f189b7b"
     },
     "gramsetu/marketplace/rich-e08-cash-client.mjs": {
       "mode": "100644",

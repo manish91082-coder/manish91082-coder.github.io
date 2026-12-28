@@ -145,3 +145,5 @@ jobs:
           JS
           )
           python3 gramsetu/marketplace/e2e/current-signed-batch-journey.py
+      - name: Check ordinary Hindi guest and registered buyer cart separately with intercepted V8 TEST responses
+        run: node gramsetu/marketplace/e2e/rich-ordinary-cart-journey.cjs

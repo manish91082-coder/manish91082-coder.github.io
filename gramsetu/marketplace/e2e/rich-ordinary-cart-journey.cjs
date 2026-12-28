@@ -21,7 +21,7 @@ const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','
 async function run(browser,width){
  const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'}),page=await ctx.newPage();
  page.setDefaultTimeout(8000);
- let actor=null,enrolled=false,active=false,submitted=null;
+ let conflict=false,actor=null,enrolled=false,active=false,submitted=null;
  const writes=[],errors=[],entry={role:'BUYER',policy_id:policy.policy_id,enrollment_id:uid(6),policy_current:true};
  const slots=offers.map((_,i)=>({slot_id:uid(30+i),opens_at:'2090-01-01T10:00:00Z',closes_at:'2090-01-01T12:00:00Z'}));
  page.on('pageerror',e=>errors.push(e.message));
@@ -78,6 +78,8 @@ async function run(browser,width){
   if(rel==='rich-city-build.js')for(const [key,v] of Object.entries({RICH_CITY_BUILD:build,RICH_CITY_OPS_UI_BUILD:approval})){
    body=Buffer.from(body.toString().replace('export const '+key+'=null;','export const '+key+'='+JSON.stringify(v)+';'));
   }
+  if(conflict&&rel==='rich-city-build.js')body=Buffer.from(body.toString().replace(
+   'export const RICH_CITY_BATCH_TEST_UI_BUILD=null;','export const RICH_CITY_BATCH_TEST_UI_BUILD={};'));
   return r.fulfill({contentType:mime[path.extname(file)]||'application/octet-stream',body});
  });
  const buyer=page.locator('[data-city-commercial-buyer]'),bag=page.locator('[data-city-commercial-bag]');
@@ -115,6 +117,11 @@ async function run(browser,width){
  await bag.waitFor({state:'detached'});assert.equal(await page.locator('[data-commercial-bag-entry]').count(),0);
  await page.reload();
  await bag.getByText('थैला खाली है।').waitFor();assert.equal(await receipt.count(),0);assert.deepEqual(errors,[]);
+ conflict=true;
+ await page.reload();await search();
+ assert.equal(await buyer.getByRole('button',{name:'थैले में जोड़ें'}).count(),0,'no misleading Add when a competing TEST binding excludes ordinary batch');
+ await buyer.getByText(/खरीद की पूरी जाँची क्षमता अभी उपलब्ध नहीं/).first().waitFor();
+ assert.equal(writes.length,3);assert.deepEqual(errors,[]);
  console.log('PASS synthetic guest, buyer enrollment, two seller cart, consent, submit and identity change',width);
  await ctx.close();
 }

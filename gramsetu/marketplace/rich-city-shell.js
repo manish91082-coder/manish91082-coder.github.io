@@ -178,14 +178,15 @@ export async function createRichCityShell(){
    p==='/workspace/customer/cart'?['list_my_city_commercial_pickup_slots','read_my_city_commercial_pickup_quote','submit_my_city_commercial_pickup','list_my_city_commercial_orders'].every(n=>routeAllowed('private',n)):
    buyerRoutes.has(p)&&routeAllowed('private','list_my_city_commercial_orders');
  const checkoutGroupReady=()=>privateAllowed()&&buyerAllowed('/commercial-city')&&buyerAllowed('/workspace/customer/cart');
- const checkoutReady=()=>checkoutGroupReady()&&actorValid(current?.actor);
+ const checkoutActorReady=()=>checkoutGroupReady()&&actorValid(current?.actor);
  // The ordinary bag uses the bound private RPC client only. Keep signed
  // fixture carts and controlled review lanes separate from this TEST view.
- const ordinaryBatchReady=()=>checkoutReady()&&cfg.mode==='test'&&cfg.serverCheckoutOnly===false&&
+ const ordinaryBatchReady=()=>checkoutActorReady()&&cfg.mode==='test'&&cfg.serverCheckoutOnly===false&&
   RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v8'&&location.hostname.endsWith('.invalid')&&
   cfg.batchBagEnabled===true&&['submit_my_city_commercial_pickup_batch','read_my_city_commercial_pickup_batch']
    .every(name=>routeAllowed('private',name))&&
   !Object.keys(localBuild).some(k=>/^RICH_CITY_(?:MIXED_|BATCH_|OFFER_PREVIEW)/.test(k)&&localBuild[k]!=null);
+ const checkoutReady=()=>checkoutActorReady()&&(cfg.batchBagEnabled!==true||ordinaryBatchReady());
  const checkoutNeedsSignIn=()=>checkoutGroupReady()&&!actorValid(current?.actor);
  const sellerLegacy=p=>p==='/workspace/seller/orders'&&cfg?.serverCheckoutOnly===true&&['list_my_city_commercial_operations_work','accept_city_commercial_pickup_order'].every(n=>routeAllowed('private',n));
  const sellerTestAccept=p=>p==='/workspace/seller/orders'&&careGroup('sellerPickupAccept',['list_my_city_commercial_operations_work'])&&routeAllowed('private','accept_city_commercial_pickup_order');
