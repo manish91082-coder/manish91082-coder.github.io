@@ -2,6 +2,13 @@
 
 Draft PR [#48](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/48) on `gramsetu-city-operational-mvp-20261223` is the sole implementation continuation. Codex owns integration. Sweety (Dot) independently reviews QA and drift in the [execution queue](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49). Preserve #47 as historical evidence, the Saved Goal and the 117/57/47 tracker. The full Village-to-City milestone is first. The original commercial ecosystem including Gaon Saathi follows in the same app.
 
+### Canonical Goal • one product, two sequential milestones
+
+1. Deliver the full Village→City commercial MVP in Hindi Setu Market. Verify the ordinary protected hosted journey from signup, catalogue and bag through seller, producer, partner, franchise and counter approvals, stock reservation, checkout, genuine merchant sandbox payment and ledger reconciliation, fulfilment, handover, fresh-login receipt, returns, refunds and support. Require denial, race, recovery, mobile accessibility and physical field evidence, independent exact-build tests, acceptance and separate release approval.
+2. Deliver the full City→Village Gaon Saathi ecosystem and complete the original two-way scope, 117/57/47 tracker and M0–M10/H0–H7 milestones. Exact SKU descriptions, sourcing, seller evidence and media rights are embedded requirements throughout both milestones.
+
+Preserve the original saved Goal and its stalled workspace. Keep draft #48 as the sole implementation lane and production_ready=false pending explicit release approval. Continue independent eligible work when blocked. No new spend, real records or payments, main merge, public release, authority expansion or bypass. Keep private-photo review BLOCKED_PENDING_OPENAI_REVIEW. Synthetic evidence cannot establish hosted, merchant or field acceptance.
+
 ### Latest observed checkpoint · 27 December 2026
 
 Draft #48 was observed at `ebc17da5`. Its exact protected Preview was READY and redirected the anonymous request to Vercel sign-in. Source-only CI and the corrected Rich Shell acceptance-matrix step passed. The [live checkpoint and remaining CI runs](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/49#issuecomment-8122035839) track the rest of that source's evidence. Hosted synthetic runtime admission and genuine merchant TEST checkout are still open.

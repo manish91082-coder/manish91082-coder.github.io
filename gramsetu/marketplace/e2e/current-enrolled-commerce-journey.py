@@ -1,4 +1,4 @@
-"""Run the reviewed six-enrolment → one SKU → native pickup fixture.
+"""Run the reviewed six-enrolment → one SKU → native pickup and support fixture.
 Browser enrolment and catalogue, then signed native calls, no guest bag or returns.
 Uses the same closed build and dependency checks as the separate batch test.
 """
@@ -12,6 +12,42 @@ import tempfile
 shared = runpy.run_path(str(Path(__file__).with_name("current-signed-batch-journey.py")))
 digest, require = shared["digest"], shared["require"]
 ROOT = shared["ROOT"]
+
+
+SUPPORT = """
+    # Use only the existing signed buyer lane. No staff identity or new lane.
+    admin()
+    db.execute("INSERT INTO marketplace.city_commercial_support_policies(mode,enabled,approval_sha256,effective_at) VALUES('test',true,%s,clock_timestamp())",(digest('synthetic enrolled support'),))
+    intake = 'open_my_city_commercial_support'
+    read = 'read_my_city_commercial_support_case'
+    complaint = dict(p_request_id=uuid4(), p_order_id=order, p_category='PRODUCT',
+                     p_message='QA wrong item', p_confirmed=True)
+    care(foreign, AB, intake, complaint, denied=True)
+    ticket = care(buyer, AB, intake, complaint)
+    assert UUID(str(ticket)) and care(buyer, AB, intake, complaint) == ticket
+    def reject(route, args, code):
+        gid = grant(buyer, AB, route, args, policy=scope)
+        rpc(buyer, AB, route, args, gid=gid, error=(code,))
+    reject(intake, dict(complaint, p_message='QA changed item'), '22023')
+    key = dict(p_ticket_id=ticket)
+    assert care(foreign, AB, read, key) is None
+    assert care(buyer, AB, read, key)['ticket_status'] == 'OPEN'
+    reply = dict(key, p_request_id=uuid4(), p_expected_revision=0, p_action='CUSTOMER_REPLY',
+                 p_message='QA packaging detail', p_assignee_id=None, p_confirmed=True)
+    action = 'act_my_city_commercial_support'
+    care(buyer, AB, action, reply)
+    care(buyer, AB, action, reply)
+    reject(action, dict(reply, p_request_id=uuid4()), '55000')
+    assert care(buyer, AB, read, key)['ticket_status'] == 'OPEN'
+    assert care(buyer, AB, 'read_my_city_commercial_customer_receipt', {'p_order':order}) == receipt
+    admin()
+    assert v("SELECT count(*) FROM marketplace.city_commercial_support_cases") == 1
+    assert v("SELECT count(*) FROM marketplace.city_commercial_support_cases WHERE order_id=%s AND owner_user_id=%s AND ticket_id=%s AND mode='test'",order,buyer,ticket) == 1
+    assert v("SELECT array_agg(action ORDER BY revision) FROM marketplace.city_commercial_support_events WHERE ticket_id=%s",ticket) == ['OPEN','CUSTOMER_REPLY']
+    assert v('SELECT count(*) FROM marketplace.payments WHERE order_id=%s',order) == 1
+    assert v('SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s',dest) == 0
+    print('PASS enrolled same order support intake and reply replay, conflict, stale revision and outsider isolation', flush=True)
+"""
 
 
 def replay(work, sha):
@@ -41,6 +77,20 @@ def replay(work, sha):
     ]:
         require(sum(s.count(old) for s in files.values()) == count, "unexpected pin count")
         files = {name: s.replace(old, new) for name, s in files.items()}
+    files["commerce_stage.py"] += SUPPORT
+    anchor = "('commercial_payment_intents',"
+    require(files["native_all.py"].count(anchor) == 1, "missing rollback check")
+    files["native_all.py"] = files["native_all.py"].replace(
+        anchor, anchor + "'city_commercial_support_cases','city_commercial_support_events','city_commercial_support_policies',")
+    # Report only uncaught SQLSTATE. Never forward SQL text, arguments or session logs.
+    files["native_all.py"] = """import sys
+def report_error(kind, error, trace):
+    state = getattr(error, 'sqlstate', '')
+    if isinstance(state, str) and len(state) == 5 and state.isalnum():
+        print('SQLSTATE=' + state, flush=True)
+    sys.__excepthook__(kind, error, trace)
+sys.excepthook = report_error
+""" + files["native_all.py"]
     for name, body in files.items():
         (target / name).write_text(body)
     tmp = work / "tmp"
@@ -54,18 +104,22 @@ def replay(work, sha):
     result = subprocess.run(["node", "review-0247/run.mjs"], cwd=actor, env=env,
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     lines = result.stdout.decode(errors="replace").splitlines()
+    if result.returncode:
+        import re
+        print(re.findall(r'(?:commerce_stage|catalogue_stage|transport_native|actual-delivery)\.py", line [0-9]+|SQLSTATE=[A-Z0-9]{5}|[A-Za-z]+Error:', str(lines))[-10:])
     phases = ["actual signed browser enrollment ", "actual V8 enrollment+documents ",
               "actual native six enrollments", "joined same accepted SKU transferred",
               "joined same browser-enrolled buyer ordered", "joined actual signed TEST preflight",
               "joined same browser-enrolled franchise independently handed over",
+              "enrolled same order support",
               "joined six-role browser enrollment, catalogue/stock fixture rolled back",
               "exact joined source fixture rollback"]
     counts = [sum(s.startswith("PASS " + p) for s in lines) for p in phases]
-    require(result.returncode == 0 and counts == [6, 6] + [1] * 7,
+    require(result.returncode == 0 and counts == [6, 6] + [1] * 8,
             f"six-role exit={result.returncode} phase counts={counts}")
     print(json.dumps(dict(source=sha, archive=archive, manifest=manifest, phases=counts,
                           enrolled=6, scoped_documents=18, native_pickup=1, rollback=True,
-                          guest_bag=False, returns=False, hosted=False)))
+                          support_events=2, staff_resolution=False, guest_bag=False, returns=False, hosted=False)))
 
 
 if __name__ == "__main__":

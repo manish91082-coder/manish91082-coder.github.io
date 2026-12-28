@@ -1659,7 +1659,7 @@
     },
     "gramsetu/marketplace/e2e/current-enrolled-commerce-journey.py": {
       "mode": "100644",
-      "sha256": "61ba7198ac6724065e7ead040a91d373ca1d72d59c151bfca4994855bd676309"
+      "sha256": "0880d3ec6069d9234ebaf2846cdfd0236ec42b36f6b4224d6c7f87514faa2337"
     },
     "gramsetu/marketplace/e2e/current-signed-batch-journey.py": {
       "mode": "100644",
