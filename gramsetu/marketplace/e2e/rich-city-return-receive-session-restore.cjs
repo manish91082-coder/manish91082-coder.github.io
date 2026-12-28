@@ -15,6 +15,7 @@ async function run(browser, width) {
   const errors = [];
   const holdAck = Promise.withResolvers();
   const entered = Promise.withResolvers();
+  const now = Date.now();
   let buyerProjection = null;
   let received = false, staleReceive = false, heldQueue = null, queueReads = 0;
   page.on('pageerror', error => errors.push(error.message));
@@ -41,7 +42,7 @@ async function run(browser, width) {
         rows = [{ ...info, return_id: returned, status: 'APPROVED', reason_code: 'WRONG_ITEM', requested_quantity: 1 }];
       }
       if (args.p_operation === 'BUYER' && actor === buyer && received) {
-        const date = shift => new Date(Date.now() + shift * 86400000).toISOString();
+        const date = shift => new Date(now + shift * 86400000).toISOString();
         rows = [{
           ...info, delivered_quantity: 1, remaining_quantity: 0, delivered_at: date(-1),
           general_until: date(1), wrong_damaged_until: date(3), can_request_general: false, can_request_wrong_damaged: false,
@@ -54,6 +55,7 @@ async function run(browser, width) {
     }
     if (method === 'request_my_city_commercial_return') {
       requests.push(args);
+      if (requests.length === 1) throw Error("Synthetic lost acknowledgement");
       return args.p_return_id;
     }
     assert.equal(method, 'receive_city_commercial_return');
@@ -218,11 +220,84 @@ async function run(browser, width) {
     }, change);
     await page.waitForFunction(() => !document.querySelector('[data-aftercare-refresh]').hasAttribute('aria-disabled'));
     assert.equal(requests.length, 0, change);
+    if (!await request.count()) {
+      await refresh.press('Enter');await form.waitFor();
+      await form.getByRole('spinbutton').fill('1');
+      await form.getByRole('combobox').selectOption('CHANGE_OF_MIND');
+    }
     assert.equal(await check.isChecked(), false);
   }
+  const original = buyerProjection;
+  const idle = () => page.waitForFunction(() => !document.querySelector('[data-aftercare-refresh]').hasAttribute('aria-disabled'));
+  const prepare = async () => {
+    await form.getByRole('spinbutton').fill('1');
+    await form.getByRole('combobox').selectOption('CHANGE_OF_MIND');
+    await check.check();
+  };
+  for (const patch of [{can_request_general:false}, {remaining_quantity:0,can_request_general:false},
+    {general_until:new Date(now + 60000).toISOString()}, {location_name:'Moved'}, {delivered_quantity:3},
+    'missing','case','failed']) {
+    await prepare();
+    buyerProjection = row => {
+      const [entry] = original(row);
+      if (patch === 'missing') return [];
+      if (patch === 'failed') throw Error('Synthetic unavailable');
+      if (patch === 'case') entry.returns[0].return_id = id(9);
+      else Object.assign(entry,patch);
+      return [entry];
+    };
+    await request.press('Enter');await idle();
+    assert.equal(requests.length,0,JSON.stringify(patch));
+    assert.equal(await request.count(),0);
+    assert(await refresh.evaluate(el=>document.activeElement===el));
+    buyerProjection = original;await refresh.press('Enter');await idle();
+  }
+  for (const event of ['pagehide','visibilitychange','offline']) {
+    await prepare();
+    const delayed = {started:Promise.withResolvers(),release:Promise.withResolvers()};
+    heldQueue = delayed;
+    await request.press('Enter');await delayed.started.promise;
+    await page.evaluate(event=>{
+      if(event==='visibilitychange'){
+        Object.defineProperty(document,'hidden',{configurable:true,value:true});
+        document.dispatchEvent(new Event(event));delete document.hidden;document.dispatchEvent(new Event(event));
+      }else{
+        window.dispatchEvent(new Event(event));window.dispatchEvent(new Event(event==='offline'?'online':'pageshow'));
+      }
+    },event);
+    delayed.release.resolve();await idle();
+    assert.equal(requests.length,0,event);
+    assert(await refresh.evaluate(el=>document.activeElement===el));
+    await refresh.press('Enter');await idle();
+  }
+  await buyerQueue(row=>[{...original(row)[0],general_until:new Date(now-60000).toISOString()}]);
+  assert.equal(await request.count(),0);
+  assert.equal(requests.length,0,'expired even though server flag true');
+  await buyerQueue(row=>[{...original(row)[0],can_request_wrong_damaged:true,
+    general_until:new Date(now-60000).toISOString()}]);
+  assert.equal(await form.locator('option[value=CHANGE_OF_MIND]').count(),0);
+  await form.getByRole('spinbutton').fill('1');
+  await form.getByRole('combobox').selectOption('DAMAGED');
+  await check.check();
+  await page.evaluate(timestamp=>{window.originalNow=Date.now;Date.now=()=>timestamp;},now+4*86400000);
+  try { await request.press('Enter');await idle(); }
+  finally { await page.evaluate(()=>{Date.now=window.originalNow;}); }
+  assert.equal(requests.length,0,'selected deadline elapsed after display');
+  await buyerQueue(original);
+  await form.locator('textarea').fill('revised');
+  await prepare();
+  const beforeStart=queueReads;
   await check.check();await request.press('Enter');
   await page.waitForFunction(() => !document.querySelector('[data-aftercare-refresh]').hasAttribute('aria-disabled'));
   assert.equal(requests.length, 1);
+  assert.equal(queueReads,beforeStart+1,'one fresh owner read before dispatch');
+  assert.equal(await form.getByRole('spinbutton').isDisabled(),true);
+  await check.check();
+  await form.getByRole('button',{name:/इसी वापसी अनुरोध/}).press('Enter');
+  await idle();
+  assert.equal(requests.length,2);
+  assert.deepEqual(requests[1],requests[0]);
+  assert.equal(queueReads,beforeStart+2,'explicit exact retry followed by readback');
   assert.equal(requests[0].p_note, 'revised');
   console.log('PASS delayed session rejects changed or withdrawn return consent and background submission', width);
   buyerProjection = null;

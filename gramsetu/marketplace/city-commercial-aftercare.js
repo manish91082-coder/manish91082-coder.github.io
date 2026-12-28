@@ -69,6 +69,20 @@ function validRow(r,op){
   validReturnBalance(r);
  return validId(r.return_id)&&r.status===(op==="REVIEW"?"REQUESTED":"APPROVED")&&count(r.requested_quantity)&&known(reasons,r.reason_code);
 }
+function buyerTerms(row){
+ const cases=row.returns.map(item=>[item.return_id,item.status,item.reason_code,item.requested_quantity,
+  item.approved_quantity,item.received_quantity,item.refund_state,item.approved_return_centre]);
+ return JSON.stringify([row.order_id,row.order_number,row.product_name_snapshot,row.location_name,
+  row.delivered_quantity,row.remaining_quantity,row.delivered_at,row.general_until,row.wrong_damaged_until,
+  row.can_request_general,row.can_request_wrong_damaged,cases]);
+}
+function eligibleReturn(row,fields){
+ if(!row||!count(fields.quantity,1,row.remaining_quantity))return false;
+ // A device clock can veto an expired window. Only the server authorizes a return.
+ const general=fields.reason==="CHANGE_OF_MIND";
+ return (general?row.can_request_general:row.can_request_wrong_damaged)&&
+  Date.now()<=Date.parse(general?row.general_until:row.wrong_damaged_until);
+}
 function field(label,input){const wrapper=text("label",label);wrapper.append(input);return wrapper;}
 function input(name,type="text"){
  const e=document.createElement("input");e.name=name;e.type=type;e.required=true;e.autocomplete="off";return e;
@@ -106,15 +120,18 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
  const clear=()=>rows.replaceChildren();
  async function verify(expected){const who=actor(await config.getSession(true));if(op==="BUYER"&&who!==ownerActor){pendingBuyer.clear();ownerActor=who;}if(!who||expected&&who!==expected)throw Error("scope changed");return who;}
  function fail(){clear();status.textContent="वापसी का रिकॉर्ड नहीं खुला। अनुमति या कनेक्शन जाँचें। मदद लेने का विकल्प खुला रखें।";}
+ function validateQueue(data,who){
+   if(data?.operation!==op||data.mode!==config.mode||typeof data.actor_id!=="string"||data.actor_id.toLowerCase()!==who||
+    !Array.isArray(data.rows)||data.rows.length>20||!data.rows.every(r=>validRow(r,op))||
+    !uniqueQueue(data.rows,op))throw Error("queue invalid");
+ }
  async function load(){
   if(busy||disposed)return;setBusy(true);const g=++generation;clear();status.textContent="सर्वर से वापसी के रिकॉर्ड खुल रहे हैं…";
   try{
    const who=await verify();if(!active(g))return;
    const data=await config.callRpc("list_my_city_commercial_return_work",{p_operation:op,p_limit:20});
    await verify(who);if(!active(g))return;
-   if(data?.operation!==op||data.mode!==config.mode||typeof data.actor_id!=="string"||data.actor_id.toLowerCase()!==who||
-    !Array.isArray(data.rows)||data.rows.length>20||!data.rows.every(r=>validRow(r,op))||
-    !uniqueQueue(data.rows,op))throw Error("queue invalid");
+   validateQueue(data,who);
    if(op==="BUYER")for(const row of data.rows){const pending=pendingBuyer.get(row.order_id.toLowerCase());if(!pending)continue;const found=row.returns.find(x=>x.return_id.toLowerCase()===pending.p_return_id.toLowerCase());if(found){if(found.requested_quantity!==pending.p_quantity||found.reason_code!==pending.p_reason_code)throw Error("return readback mismatch");pendingBuyer.delete(row.order_id.toLowerCase());}}
    if(!data.rows.length)rows.append(text("p",op==="BUYER"?"अभी कोई अधिकृत वापसी रिकॉर्ड नहीं मिला। पुराना ऑर्डर या समस्या होने पर मदद लें।":"अभी आपके लिए कोई अधिकृत वापसी का काम नहीं।"));
    for(const row of data.rows)render(row,who,g);
@@ -125,6 +142,9 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
   }catch{if(active(g))fail();}finally{setBusy(false);}
  }
  function render(row,who,g){
+  const terms=op==="BUYER"?buyerTerms(row):null;
+  const general=op==="BUYER"&&eligibleReturn(row,{reason:"CHANGE_OF_MIND",quantity:1});
+  const damaged=op==="BUYER"&&eligibleReturn(row,{reason:"WRONG_ITEM",quantity:1});
   const orderKey=row.order_id.toLowerCase();let frozenBuyer=op==="BUYER"?pendingBuyer.get(orderKey):null;
   const card=document.createElement("article");card.className="gs-card";card.dataset.aftercareOrder=row.order_id;if(row.return_id)card.dataset.aftercareReturn=row.return_id;
   card.append(text("h4",row.product_name_snapshot));
@@ -152,10 +172,10 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
     }
     card.append(record);
    }
-   if(row.can_request_general||row.can_request_wrong_damaged){
+   if(general||damaged){
     card.append(text("p","पात्र वापसी के लिए स्वीकृत केंद्र पर कोई शुल्क नहीं है। धनवापसी की राशि की पुष्टि अलग से होगी।"));
    }
-   if(!frozenBuyer&&!row.can_request_general&&!row.can_request_wrong_damaged){card.append(text("p","नया अनुरोध अभी सर्वर से उपलब्ध नहीं। समस्या हो तो मदद लें।"));rows.append(card);return;}
+   if(!frozenBuyer&&!general&&!damaged){card.append(text("p","नया अनुरोध अभी सर्वर से उपलब्ध नहीं। समस्या हो तो मदद लें।"));rows.append(card);return;}
   }
   const serverStaffEvidence=config.mode==="test"&&config.richAftercareUi===true&&config.reviewedTestStaffEvidence===true&&op!=="BUYER";
   if(config.richAftercareReadOnly===true||(config.richAftercareUi===true&&op!=="BUYER"&&!serverStaffEvidence)){card.append(text("p","यह केवल अधिकृत वापसी की स्थिति है। नया भौतिक प्रमाण या वित्त मंज़ूरी यहाँ उपलब्ध नहीं।"));rows.append(card);return;}
@@ -166,8 +186,8 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
   fs.append(field(op==="RECEIVE"?"वास्तव में गिने पैक":"पैक की संख्या",qty));
   let reason=null,note=null,evidence=null,condition=null,retry=null,buyerConsent=null,staffConsent=null;
   if(op==="BUYER"){
-   const options={};if(row.can_request_general)options.CHANGE_OF_MIND=reasons.CHANGE_OF_MIND;
-   if(row.can_request_wrong_damaged){options.WRONG_ITEM=reasons.WRONG_ITEM;options.DAMAGED=reasons.DAMAGED;}if(frozenBuyer)options[frozenBuyer.p_reason_code]=reasons[frozenBuyer.p_reason_code];
+   const options={};if(general)options.CHANGE_OF_MIND=reasons.CHANGE_OF_MIND;
+   if(damaged){options.WRONG_ITEM=reasons.WRONG_ITEM;options.DAMAGED=reasons.DAMAGED;}if(frozenBuyer)options[frozenBuyer.p_reason_code]=reasons[frozenBuyer.p_reason_code];
    reason=select("reason",options);fs.append(field("वापसी का कारण",reason));
    note=document.createElement("textarea");note.name="note";note.maxLength=240;note.rows=2;fs.append(field("अतिरिक्त जानकारी (चाहें तो)",note),text("p","फोटो या निजी नंबर देना आवश्यक नहीं है।"));
   }else{
@@ -201,7 +221,7 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
   const edit=e=>{if(e.target===check)return;check.checked=false;buyerConsent=null;staffConsent=null;if(frozenBuyer){lockBuyer();local.textContent=pendingNotice;}else{retry=null;local.textContent="";}};
   for(const event of ["input","change"])form.addEventListener(event,edit);
   form.addEventListener("submit",async e=>{
-   e.preventDefault();if(busy||!active(g)||!check.checked||document.hidden)return;
+   e.preventDefault();if(busy||!active(g)||!check.checked||document.hidden||!navigator.onLine)return;
    const gesture=foreground,consent=op==="BUYER"?buyerConsent:staffConsent;
    const n=qty.valueAsNumber;
    if(op!=="BUYER"&&!staffConsentCurrent()){askForStaffConsent();return;}
@@ -219,11 +239,34 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
    setBusy(true);fs.disabled=true;
    if(moveFocus)refresh.focus();
    try{
-    await verify(who);if(!active(g))return;
-    if(document.hidden||gesture!==foreground){
-     check.checked=false;staffConsent=null;buyerConsent=null;
-     local.textContent="यह अनुरोध नहीं भेजा गया। विवरण देखकर फिर पुष्टि करें।";
-     return;
+    const present=()=>active(g)&&!document.hidden&&navigator.onLine&&gesture===foreground;
+    if(op==="BUYER"&&!frozenBuyer){
+     let current;
+     try{
+      await verify(who);
+      if(present()){
+       const data=await config.callRpc("list_my_city_commercial_return_work",{p_operation:"BUYER",p_limit:20});
+       if(present()){
+        await verify(who);
+        validateQueue(data,who);
+        current=data.rows.find(item=>item.order_id===row.order_id);
+       }
+      }
+     }catch{ /* Never mark a failed preflight as an uncertain submission. */ }
+     if(!active(g))return;
+     if(!present()||!eligibleReturn(current,consent)||buyerTerms(current)!==terms){
+      generation++;clear();
+      status.textContent="वापसी की ताज़ा पात्रता की पुष्टि नहीं मिली। अनुरोध नहीं भेजा गया। रिकॉर्ड फिर देखें।";
+      if(!document.hidden)refresh.focus();
+      return;
+     }
+    }else{
+     await verify(who);if(!active(g))return;
+     if(!present()){
+      check.checked=false;staffConsent=null;buyerConsent=null;
+      local.textContent="यह अनुरोध नहीं भेजा गया। विवरण देखकर फिर पुष्टि करें।";
+      return;
+     }
     }
     if(op!=="BUYER"&&(consent!==staffConsent||!staffConsentCurrent())){askForStaffConsent();return;}
     if(op==="BUYER"){
@@ -249,9 +292,10 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
   generation++;pendingBuyer.clear();acknowledgedReceipts.clear();ownerActor=null;clear();
   status.textContent="खाता या सत्र बदल गया। अपने खाते के वापसी रिकॉर्ड फिर देखें।";
  }
+ window.addEventListener("offline",leave);
  window.addEventListener("pagehide",leave);
  document.addEventListener("visibilitychange",visibility);
  window.addEventListener("gramsetu:staging-session-changed",sessionChanged);
  refresh.addEventListener("click",load);void load();
- return {dispose(){disposed=true;generation++;pendingBuyer.clear();acknowledgedReceipts.clear();ownerActor=null;clear();window.removeEventListener("pagehide",leave);document.removeEventListener("visibilitychange",visibility);window.removeEventListener("gramsetu:staging-session-changed",sessionChanged);panel.replaceChildren();}};
+ return {dispose(){disposed=true;generation++;pendingBuyer.clear();acknowledgedReceipts.clear();ownerActor=null;clear();window.removeEventListener("offline",leave);window.removeEventListener("pagehide",leave);document.removeEventListener("visibilitychange",visibility);window.removeEventListener("gramsetu:staging-session-changed",sessionChanged);panel.replaceChildren();}};
 }
