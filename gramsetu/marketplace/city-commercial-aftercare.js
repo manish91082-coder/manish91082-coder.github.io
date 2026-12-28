@@ -9,7 +9,14 @@ const refundStates={SEPARATE_FINANCE_REVIEW_REQUIRED:"धनवापसी क�
 const text=(tag,value)=>{const el=document.createElement(tag);el.textContent=String(value);return el;};
 const validText=v=>typeof v==="string"&&v.trim().length>0&&v.length<=300;
 const count=(n,min=1,max=100)=>Number.isInteger(n)&&n>=min&&n<=max;
-const date=v=>typeof v==="string"&&Number.isFinite(Date.parse(v));
+// The return queue projects timestamptz values. Reject date rollover and
+// local-time ambiguity before displaying either server eligibility deadline.
+function date(value){
+ if(typeof value!=="string")return false;
+ const parts=/^(\d{4}-\d{2}-\d{2})T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,6})?(?:Z|[+-](?:(?:0\d|1[0-3]):[0-5]\d|14:00))$/.exec(value);
+ if(!parts||parts[1].startsWith("0000")||!Number.isFinite(Date.parse(value)))return false;
+ return new Date(parts[1]+"T00:00:00Z").toISOString().slice(0,10)===parts[1];
+}
 const actor=s=>{const id=s?.user?.id??s?.user_id;return typeof id==="string"&&UUID.test(id)?id.toLowerCase():null;};
 const fmt=new Intl.DateTimeFormat("hi-IN",{timeZone:"Asia/Kolkata",dateStyle:"short",timeStyle:"short"});
 function operation(role,tab){
@@ -22,22 +29,45 @@ export function cityCommercialAftercareEnabled(role,tab,config){
  return config?.enabled===true&&["test","live"].includes(config.mode)&&typeof config.getSession==="function"&&
  typeof config.callRpc==="function"&&operation(role,tab)!==null;
 }
+const validId=value=>typeof value==="string"&&UUID.test(value);
+const known=(labels,value)=>typeof value==="string"&&Object.hasOwn(labels,value);
 function validCase(r,max){
- return !!r&&UUID.test(r.return_id)&&Object.hasOwn(returnStates,r.status)&&Object.hasOwn(reasons,r.reason_code)&&count(r.requested_quantity,1,max)&&
- (r.approved_quantity===null||count(r.approved_quantity,1,r.requested_quantity))&&
- (r.received_quantity===null||count(r.received_quantity,1,r.approved_quantity??r.requested_quantity))&&Object.hasOwn(refundStates,r.refund_state)&&
- (r.refund_state!=="REFUNDED_VERIFIED"||(r.status==="CLOSED"&&r.received_quantity!==null&&r.received_quantity===r.approved_quantity))&&
+ return !!r&&validId(r.return_id)&&known(returnStates,r.status)&&known(reasons,r.reason_code)&&count(r.requested_quantity,1,max)&&
+ (r.approved_quantity===null||r.approved_quantity===r.requested_quantity)&&
+ (r.received_quantity===null||r.received_quantity===r.approved_quantity)&&known(refundStates,r.refund_state)&&
+ (!["REQUESTED","UNDER_REVIEW","REJECTED"].includes(r.status)||r.approved_quantity===null)&&
+ (!["APPROVED","PICKUP_PENDING"].includes(r.status)||r.approved_quantity!==null&&r.received_quantity===null)&&
+ (!["RECEIVED","REFUND_PENDING"].includes(r.status)||r.received_quantity!==null)&&
+ (r.refund_state!=="REFUNDED_VERIFIED"||(r.status==="CLOSED"&&r.received_quantity===r.requested_quantity&&r.received_quantity===r.approved_quantity))&&
  (!Object.hasOwn(r,"approved_return_centre")||r.approved_return_centre===null||validText(r.approved_return_centre));
 }
+function validReturnBalance(row){
+ // 0209 reserves requested packs except rejected cases. A scoped view may
+ // omit cases, so never infer extra eligibility from a smaller visible sum.
+ let available=row.delivered_quantity;
+ for(const item of row.returns){
+  if(item.status!=="REJECTED")available-=item.requested_quantity;
+  if(["REQUESTED","UNDER_REVIEW","APPROVED","PICKUP_PENDING"].includes(item.status)&&
+     (row.can_request_general||row.can_request_wrong_damaged))return false;
+ }
+ return row.remaining_quantity<=available;
+}
+function uniqueQueue(rows,op){
+ const keys=rows.map(row=>(op==="BUYER"?row.order_id:row.return_id).toLowerCase());
+ if(new Set(keys).size!==keys.length)return false;
+ if(op!=="BUYER")return true;
+ const cases=rows.flatMap(row=>row.returns.map(item=>item.return_id.toLowerCase()));
+ return new Set(cases).size===cases.length;
+}
 function validRow(r,op){
- if(!r||!UUID.test(r.order_id)||!validText(r.order_number)||!validText(r.product_name_snapshot)||!validText(r.location_name))return false;
+ if(!r||!validId(r.order_id)||!validText(r.order_number)||!validText(r.product_name_snapshot)||!validText(r.location_name))return false;
  if(op==="BUYER")return count(r.delivered_quantity)&&count(r.remaining_quantity,0,r.delivered_quantity)&&date(r.delivered_at)&&
   date(r.general_until)&&date(r.wrong_damaged_until)&&Date.parse(r.delivered_at)<Date.parse(r.general_until)&&
   Date.parse(r.delivered_at)<Date.parse(r.wrong_damaged_until)&&typeof r.can_request_general==="boolean"&&
   typeof r.can_request_wrong_damaged==="boolean"&&(r.remaining_quantity>0||!r.can_request_general&&!r.can_request_wrong_damaged)&&
   Array.isArray(r.returns)&&r.returns.length<=100&&r.returns.every(x=>validCase(x,r.delivered_quantity))&&
-  new Set(r.returns.map(x=>x.return_id.toLowerCase())).size===r.returns.length;
- return UUID.test(r.return_id)&&r.status===(op==="REVIEW"?"REQUESTED":"APPROVED")&&count(r.requested_quantity)&&Object.hasOwn(reasons,r.reason_code);
+  validReturnBalance(r);
+ return validId(r.return_id)&&r.status===(op==="REVIEW"?"REQUESTED":"APPROVED")&&count(r.requested_quantity)&&known(reasons,r.reason_code);
 }
 function field(label,input){const wrapper=text("label",label);wrapper.append(input);return wrapper;}
 function input(name,type="text"){
@@ -81,7 +111,7 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
    await verify(who);if(!active(g))return;
    if(data?.operation!==op||data.mode!==config.mode||typeof data.actor_id!=="string"||data.actor_id.toLowerCase()!==who||
     !Array.isArray(data.rows)||data.rows.length>20||!data.rows.every(r=>validRow(r,op))||
-    new Set(data.rows.map(r=>(r.return_id??r.order_id).toLowerCase())).size!==data.rows.length)throw Error("queue invalid");
+    !uniqueQueue(data.rows,op))throw Error("queue invalid");
    if(op==="BUYER")for(const row of data.rows){const pending=pendingBuyer.get(row.order_id.toLowerCase());if(!pending)continue;const found=row.returns.find(x=>x.return_id.toLowerCase()===pending.p_return_id.toLowerCase());if(found){if(found.requested_quantity!==pending.p_quantity||found.reason_code!==pending.p_reason_code)throw Error("return readback mismatch");pendingBuyer.delete(row.order_id.toLowerCase());}}
    if(!data.rows.length)rows.append(text("p",op==="BUYER"?"अभी कोई अधिकृत वापसी रिकॉर्ड नहीं मिला। पुराना ऑर्डर या समस्या होने पर मदद लें।":"अभी आपके लिए कोई अधिकृत वापसी का काम नहीं।"));
    for(const row of data.rows)render(row,who,g);

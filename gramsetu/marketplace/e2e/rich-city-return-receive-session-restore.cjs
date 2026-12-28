@@ -15,6 +15,7 @@ async function run(browser, width) {
   const errors = [];
   const holdAck = Promise.withResolvers();
   const entered = Promise.withResolvers();
+  let buyerProjection = null;
   let received = false, staleReceive = false, heldQueue = null, queueReads = 0;
   page.on('pageerror', error => errors.push(error.message));
   await page.route('**/*', route => {
@@ -48,6 +49,7 @@ async function run(browser, width) {
             approved_quantity: 1, received_quantity: 1, refund_state: 'SEPARATE_FINANCE_REVIEW_REQUIRED' }]
         }];
       }
+      if (buyerProjection && actor === buyer) rows = buyerProjection(rows[0]);
       return { operation: args.p_operation, mode: 'test', actor_id: actor, rows };
     }
     assert.equal(method, 'receive_city_commercial_return');
@@ -136,6 +138,44 @@ async function run(browser, width) {
   await page.getByText('धनवापसी की अलग जाँच होगी').waitFor();
   assert.equal(await page.locator('form').count(), 0);
   assert.equal(writes.length, 1);
+
+  const buyerQueue = async project => {
+    buyerProjection = project;
+    await open(buyer, 'customer', 'orders');
+    await page.waitForFunction(() => !document.querySelector('[data-aftercare-refresh]').hasAttribute('aria-disabled'));
+  };
+  const returnedCase = (row, patch) => ({ ...row.returns[0], ...patch });
+  const requested = { status: 'REQUESTED', approved_quantity: null, received_quantity: null };
+  const verified = { status: 'CLOSED', refund_state: 'REFUNDED_VERIFIED' };
+  const eligible = { delivered_quantity: 2, remaining_quantity: 1, can_request_general: true };
+  for (const [label, project] of [
+    ['invalid deadline', r => [{ ...r, general_until: '2099-02-30T00:00:00Z' }]],
+    ['ambiguous deadline', r => [{ ...r, general_until: '2099-12-12T00:00:00' }]],
+    ['array order', r => [{ ...r, order_id: [order] }]],
+    ['array return', r => [{ ...r, returns: [returnedCase(r, { return_id: [returned] })] }]],
+    ['missing receipt', r => [{ ...r, returns: [returnedCase(r, { received_quantity: null })] }]],
+    ['premature receipt', r => [{ ...r, returns: [returnedCase(r, { status: 'APPROVED' })] }]],
+    ['array refund', r => [{ ...r, returns: [returnedCase(r, { refund_state: ['REFUNDED_VERIFIED'] })] }]],
+    ['array status', r => [{ ...r, returns: [returnedCase(r, { status: ['RECEIVED'] })] }]],
+    ['array reason', r => [{ ...r, returns: [returnedCase(r, { reason_code: ['DAMAGED'] })] }]],
+    ['partial verified', r => [{ ...r, delivered_quantity: 2, returns: [returnedCase(r, { ...verified, requested_quantity: 2 })] }]],
+    ['overdrawn', r => [{ ...r, returns: [...r.returns, returnedCase(r, { return_id: id(6) })] }]],
+    ['excess remaining', r => [{ ...r, remaining_quantity: 1, can_request_general: true }]],
+    ['open case', r => [{ ...r, ...eligible, returns: [returnedCase(r, requested)] }]],
+    ['cross-order case', r => [r, { ...r, order_id: id(7) }]],
+    ['duplicate order', r => [r, { ...r, return_id: id(7), returns: [returnedCase(r, { return_id: id(6) })] }]]
+  ]) {
+    await buyerQueue(project);
+    assert.equal(await page.locator('[data-aftercare-order],form').count(), 0, label);
+    assert.equal(await page.getByText('सर्वर पर धनवापसी सत्यापित').count(), 0, label);
+  }
+  await buyerQueue(r => [{ ...r, ...eligible, returns: [returnedCase(r, verified),
+    returnedCase(r, { ...requested, status: 'REJECTED', return_id: id(6) })] }]);
+  assert.equal(await page.getByText('सर्वर पर धनवापसी सत्यापित').count(), 1);
+  assert.equal(await page.getByRole('spinbutton').getAttribute('max'), '1');
+  assert.equal(writes.length, 1);
+  buyerProjection = null;
+  console.log('PASS buyer return balance, unique cases, active block and verified refund recovery', width);
 
   // Independent synthetic case: a confirmed receipt remains in the operator queue.
   received = false;
