@@ -7,6 +7,8 @@ on:
       - '.github/workflows/gramsetu-batch-signed-v5-review.yml'
       - 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-batch-signed-9e09-v*-portable/**'
       - 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-batch-current-v3-*-portable/**'
+      - 'scripts/gramsetu-commercial-payment/refund-worker-v2*.mjs'
+      - 'scripts/gramsetu-commercial-payment/review-refund-cumulative.py'
       - 'gramsetu/marketplace/**'
       - 'scripts/reviewed-gramsetu-v5-8-source.inventory'
       - 'scripts/reviewed-gramsetu-v5-9-source.inventory'
@@ -149,3 +151,7 @@ jobs:
         run: node gramsetu/marketplace/e2e/rich-ordinary-cart-journey.cjs
       - name: Check six browser enrolments through same-SKU signed native TEST pickup and receipt
         run: python3 gramsetu/marketplace/e2e/current-enrolled-commerce-journey.py
+      - name: Review isolated successor worker and disposable cumulative refund policy
+        run: |
+          node --test scripts/gramsetu-commercial-payment/refund-worker-v2.test.mjs
+          python3 scripts/gramsetu-commercial-payment/review-refund-cumulative.py
