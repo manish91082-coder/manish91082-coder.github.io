@@ -147,3 +147,5 @@ jobs:
           python3 gramsetu/marketplace/e2e/current-signed-batch-journey.py
       - name: Check ordinary Hindi guest and registered buyer cart separately with intercepted V8 TEST responses
         run: node gramsetu/marketplace/e2e/rich-ordinary-cart-journey.cjs
+      - name: Check six browser enrolments through same-SKU signed native TEST pickup and receipt
+        run: python3 gramsetu/marketplace/e2e/current-enrolled-commerce-journey.py
