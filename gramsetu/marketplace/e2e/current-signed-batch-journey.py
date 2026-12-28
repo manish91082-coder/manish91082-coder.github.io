@@ -90,10 +90,10 @@ def isolate(work, driver):
     driver = replace_once(driver, worker + launch,
         "console.error('GS_PHASE browser-launch');\n" + launch +
         "console.error('GS_PHASE native-start');\n" + worker +
-        "const closed=new Promise(resolve=>proc.once('close',resolve));\n")
+        "const nativeClosed=new Promise(resolve=>proc.once('close',resolve));\n")
     driver = replace_once(driver, "if(!done)proc.kill()",
         "if(!done&&!proc.stdin.destroyed)proc.stdin.end();"
-        "const exit=await closed;console.error('GS_NATIVE_EXIT',exit);"
+        "const exit=await nativeClosed;console.error('GS_NATIVE_EXIT',exit);"
         "if(exit!==0)process.exitCode=1;")
     # The Python owner removes the width directory after process and pipe
     # completion. The original DB close and 300s child deadline stay intact.
@@ -133,7 +133,7 @@ def diagnostic(output, width, code, stages):
             phase = name
     exits = re.findall(r"^GS_NATIVE_EXIT (null|-?\d{1,3})$", output, re.M)
     reasons = [token for token in ("ENOENT", "EACCES", "ETIMEDOUT", "TimeoutError",
-               "AssertionError", "browserType.launch", "Executable doesn't exist",
+               "SyntaxError", "AssertionError", "browserType.launch", "Executable doesn't exist",
                "native stream ended", "Strict isolated local database only") if token in output]
     return json.dumps(dict(width=width, phase=phase, exit=code, native_exit=exits[-1:] or None,
                            completed=len(stages), reasons=reasons,
@@ -158,7 +158,7 @@ def journey(work, pins, width, driver):
     code, output = execute(folder, bad, "review-0251/batch-rich-browser.mjs", 30)
     require(code != 0 and "GS_PHASE browser-launch" in output and
             "browserType.launch" in output and "GS_PHASE native-start" not in output and
-            "gs-0212-review-" not in output, "unsafe browser startup ordering")
+            "gs-0212-review-" not in output, "unsafe browser startup ordering " + diagnostic(output, width, code, []))
     print("PASS missing-browser isolation", diagnostic(output, width, code, []), flush=True)
     code, output = execute(folder, env, "review-0251/verify-signed.mjs", 420)
     stages = re.findall(r"^PASS actual signed rich E05 ([A-Z_]+) scoped DOM/native$", output, re.M)
