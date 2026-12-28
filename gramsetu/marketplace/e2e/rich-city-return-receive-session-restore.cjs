@@ -133,8 +133,10 @@ async function run(browser, width) {
   });
   await page.waitForFunction(() => !document.querySelector('[data-aftercare-refresh]').hasAttribute('aria-disabled'));
   assert.equal(writes.length, 0);
+  assert.equal(await form.count(), 0);
+  await refresh.press('Enter');await form.waitFor();
+  await form.getByRole('spinbutton').fill('1');await condition.selectOption('WRONG_ITEM');
   assert.equal(await check.isChecked(), false);
-
   await check.check();
   await send.press('Enter');
   await entered.promise;
@@ -330,6 +332,81 @@ async function run(browser, width) {
   assert.equal(await form.count(), 0);
   assert.equal(writes.length, 2);
   console.log('PASS acknowledged return receipt cannot be repeated when its queue row remains or reappears', width);
+  // First decisions must still match the assigned seller or counter queue.
+  for (const op of ['REVIEW','RECEIVE']) {
+    const review=op==='REVIEW';
+    await page.evaluate(async ({op,who,order,returned})=>{
+      window.returnView.dispose();
+      const {mountCityCommercialAftercare}=await import('/city-commercial-aftercare.js');
+      const entry={order_id:order,return_id:returned,order_number:'QA staff',product_name_snapshot:'QA pack',
+        location_name:'QA centre',status:op==='REVIEW'?'REQUESTED':'APPROVED',requested_quantity:1,reason_code:'DAMAGED'};
+      const q=window.staffQA={entry,rows:[entry],calls:[],who};
+      window.returnView=mountCityCommercialAftercare(document.querySelector('main'),op==='REVIEW'?'seller':'franchise',
+        op==='REVIEW'?'orders':'operations',{enabled:true,mode:'test',richAftercareUi:true,reviewedTestStaffEvidence:true,
+        getSession:async()=>({user:{id:who}}),
+        callRpc:async(name,args)=>{
+          if(name==='list_my_city_commercial_return_work'){
+            if(q.fail)throw Error('unavailable');
+            if(q.pause){q.pause=false;await new Promise(resolve=>{q.release=resolve;});}
+            return {mode:'test',operation:op,actor_id:q.who,rows:q.rows};
+          }
+          q.calls.push({name,args});
+          if(q.calls.length===1)throw Error('lost response');
+          return returned;
+        }});
+    },{op,who:review?other:counter,order,returned});
+    const submit=form.getByRole('button');
+    const confirmStaff=async()=>{
+      if(!review){await form.getByRole('spinbutton').fill('1');await condition.selectOption('DAMAGED');}
+      await check.check();await submit.press('Enter');
+    };
+    for(const patch of [{requested_quantity:2},{reason_code:'WRONG_ITEM'},{location_name:'Other'},
+      {order_id:id(8)},{return_id:id(9)},{product_name_snapshot:'Other'},'missing','failed','foreign','pagehide','visibilitychange','offline']){
+      await form.waitFor({timeout:4000});
+      await page.evaluate(patch=>{
+        const q=staffQA;q.fail=patch==='failed';q.pause=['pagehide','visibilitychange','offline'].includes(patch);q.release=null;
+        if(patch==='foreign')q.who=q.entry.order_id;
+        q.rows=patch==='missing'?[]:[{...q.entry,...(typeof patch==='object'?patch:{})}];
+      },patch);
+      await confirmStaff();
+      if(['pagehide','visibilitychange','offline'].includes(patch)){
+        await page.waitForFunction(()=>!!staffQA.release,null,{timeout:3000});
+        await page.evaluate(event=>{
+          if(event==='visibilitychange'){
+            Object.defineProperty(document,'hidden',{configurable:true,value:true});
+            document.dispatchEvent(new Event(event));delete document.hidden;document.dispatchEvent(new Event(event));
+          }else{
+            window.dispatchEvent(new Event(event));window.dispatchEvent(new Event(event==='offline'?'online':'pageshow'));
+          }
+          staffQA.release();
+        },patch);
+      }
+      await idle();
+      assert.equal(await page.evaluate(()=>staffQA.calls.length),0,JSON.stringify(patch));
+      assert.equal(await form.count(),0);
+      assert(await refresh.evaluate(el=>document.activeElement===el));
+      await page.evaluate(who=>{staffQA.who=who;staffQA.fail=false;staffQA.rows=[staffQA.entry];},review?other:counter);
+      await refresh.press('Enter');await idle();
+    }
+    await confirmStaff();await idle();
+    assert.equal(await page.evaluate(()=>staffQA.calls.length),1);
+    await page.evaluate(()=>{staffQA.rows=[];});
+    await refresh.press('Enter');await idle();
+    assert.equal(await form.count(),0);
+    assert.equal(await page.getByText(/सूची में न दिखना सफलता/).count(),1);
+    await page.evaluate(()=>{staffQA.rows=[{...staffQA.entry,requested_quantity:2}];});
+    await refresh.press('Enter');await idle();
+    assert.equal(await form.count(),0);
+    assert.equal(await page.evaluate(()=>staffQA.calls.length),1);
+    await page.evaluate(()=>{staffQA.rows=[staffQA.entry];});
+    await refresh.press('Enter');await idle();
+    await check.check();await submit.press('Enter');await idle();
+    const attempts=await page.evaluate(()=>staffQA.calls);
+    assert.equal(attempts.length,2);
+    assert.deepEqual(attempts[0],attempts[1]);
+    assert.equal(await form.count(),0);
+    console.log('PASS staff scoped return queue, exact retry after refresh and stale acknowledgement',op,width);
+  }
   assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
   assert.deepEqual(errors, []);
   await context.close();

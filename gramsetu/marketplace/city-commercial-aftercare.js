@@ -69,6 +69,10 @@ function validRow(r,op){
   validReturnBalance(r);
  return validId(r.return_id)&&r.status===(op==="REVIEW"?"REQUESTED":"APPROVED")&&count(r.requested_quantity)&&known(reasons,r.reason_code);
 }
+function staffTerms(row){
+ return JSON.stringify([row.order_id,row.return_id,row.order_number,row.product_name_snapshot,
+  row.location_name,row.requested_quantity,row.reason_code,row.status]);
+}
 function buyerTerms(row){
  const cases=row.returns.map(item=>[item.return_id,item.status,item.reason_code,item.requested_quantity,
   item.approved_quantity,item.received_quantity,item.refund_state,item.approved_return_centre]);
@@ -100,6 +104,7 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
  let foreground=0;
  const leave=()=>{foreground++;};
  const visibility=()=>{if(document.hidden)leave();};
+ const pendingStaff=new Map(),approved=new Set();
  const receiptKey=(who,row)=>who+":"+row.return_id.toLowerCase();
  const receiptAcknowledged=(who,row)=>op==="RECEIVE"&&acknowledgedReceipts.has(receiptKey(who,row));
  panel.append(text("h3",op==="BUYER"?"सामान वापसी और मदद":op==="REVIEW"?"वापसी की समीक्षा":"वापस आया माल अलग रखें"));
@@ -135,19 +140,30 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
    if(op==="BUYER")for(const row of data.rows){const pending=pendingBuyer.get(row.order_id.toLowerCase());if(!pending)continue;const found=row.returns.find(x=>x.return_id.toLowerCase()===pending.p_return_id.toLowerCase());if(found){if(found.requested_quantity!==pending.p_quantity||found.reason_code!==pending.p_reason_code)throw Error("return readback mismatch");pendingBuyer.delete(row.order_id.toLowerCase());}}
    if(!data.rows.length)rows.append(text("p",op==="BUYER"?"अभी कोई अधिकृत वापसी रिकॉर्ड नहीं मिला। पुराना ऑर्डर या समस्या होने पर मदद लें।":"अभी आपके लिए कोई अधिकृत वापसी का काम नहीं।"));
    for(const row of data.rows)render(row,who,g);
+   if(op!=="BUYER"&&[...pendingStaff.keys()].some(key=>key.startsWith(who+":")&&!data.rows.some(row=>receiptKey(who,row)===key))){
+    rows.append(text("p","पिछले काम की पुष्टि बाकी है। सूची में न दिखना सफलता की पुष्टि नहीं है। सहायता लें।"));
+   }
    if(op==="BUYER"&&pendingBuyer.size&&!data.rows.some(r=>pendingBuyer.has(r.order_id.toLowerCase())))rows.append(text("p","पिछले वापसी अनुरोध का प्रमाण इस सीमित सूची में नहीं मिला। स्थिति फिर जाँचें; नया अनुरोध अनुमान से न भेजें।"));
    status.textContent=data.rows.some(row=>receiptAcknowledged(who,row))
     ?"प्राप्ति सर्वर पर दर्ज हुई। कार्यसूची का मिलान बाकी है। फिर देखें।"
     :"सर्वर के वर्तमान वापसी रिकॉर्ड दिख रहे हैं।";
   }catch{if(active(g))fail();}finally{setBusy(false);}
  }
- function render(row,who,g){
-  const terms=op==="BUYER"?buyerTerms(row):null;
+ function render(source,who,g){
+  const row={...source};
+  const terms=op==="BUYER"?buyerTerms(row):staffTerms(row);
+  const staffKey=op==="BUYER"?null:receiptKey(who,row);
+  let frozenStaff=pendingStaff.get(staffKey);
   const general=op==="BUYER"&&eligibleReturn(row,{reason:"CHANGE_OF_MIND",quantity:1});
   const damaged=op==="BUYER"&&eligibleReturn(row,{reason:"WRONG_ITEM",quantity:1});
   const orderKey=row.order_id.toLowerCase();let frozenBuyer=op==="BUYER"?pendingBuyer.get(orderKey):null;
   const card=document.createElement("article");card.className="gs-card";card.dataset.aftercareOrder=row.order_id;if(row.return_id)card.dataset.aftercareReturn=row.return_id;
   card.append(text("h4",row.product_name_snapshot));
+  if(approved.has(staffKey)||frozenStaff&&frozenStaff.terms!==terms){
+   card.append(text("p",approved.has(staffKey)?"वापसी मंज़ूर हो चुकी है। दोबारा मंज़ूरी न दें। कार्यसूची फिर देखें।":
+    "पहले अनुरोध की पुष्टि बाकी है और विवरण बदल गया है। नया अनुरोध न भेजें। सहायता लें।"));
+   rows.append(card);return;
+  }
   if(receiptAcknowledged(who,row)){
    details(card,[["ऑर्डर",row.order_number],["वापसी केंद्र",row.location_name]]);
    card.append(text("p","प्राप्ति फिर दर्ज न करें। सामान अलग रखें। धनवापसी की अलग जाँच होगी।"));
@@ -217,8 +233,15 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
   for(const event of ["input","change"])check.addEventListener(event,op==="BUYER"?captureBuyerConsent:()=>{
    staffConsent=check.checked?staffFields():null;
   });
+  function lockStaff(){
+   qty.value=String(frozenStaff.args.p_quantity);qty.readOnly=true;
+   if(condition){condition.value=frozenStaff.args.p_condition;condition.disabled=true;}
+   if(evidence){evidence.value=frozenStaff.args.p_evidence_sha256;evidence.readOnly=true;}
+   retry=frozenStaff.args.p_request_id;
+  }
+  if(frozenStaff){lockStaff();local.textContent=pendingNotice;}
   if(frozenBuyer){lockBuyer();local.textContent=pendingNotice;}
-  const edit=e=>{if(e.target===check)return;check.checked=false;buyerConsent=null;staffConsent=null;if(frozenBuyer){lockBuyer();local.textContent=pendingNotice;}else{retry=null;local.textContent="";}};
+  const edit=e=>{if(e.target===check)return;check.checked=false;buyerConsent=null;staffConsent=null;if(frozenStaff){lockStaff();local.textContent=pendingNotice;}else if(frozenBuyer){lockBuyer();local.textContent=pendingNotice;}else{retry=null;local.textContent="";}};
   for(const event of ["input","change"])form.addEventListener(event,edit);
   form.addEventListener("submit",async e=>{
    e.preventDefault();if(busy||!active(g)||!check.checked||document.hidden||!navigator.onLine)return;
@@ -240,23 +263,24 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
    if(moveFocus)refresh.focus();
    try{
     const present=()=>active(g)&&!document.hidden&&navigator.onLine&&gesture===foreground;
-    if(op==="BUYER"&&!frozenBuyer){
+    if(!frozenBuyer&&!frozenStaff){
      let current;
      try{
       await verify(who);
       if(present()){
-       const data=await config.callRpc("list_my_city_commercial_return_work",{p_operation:"BUYER",p_limit:20});
+       const data=await config.callRpc("list_my_city_commercial_return_work",{p_operation:op,p_limit:20});
        if(present()){
         await verify(who);
         validateQueue(data,who);
-        current=data.rows.find(item=>item.order_id===row.order_id);
+        current=data.rows.find(item=>item.order_id===row.order_id&&(op==="BUYER"||item.return_id===row.return_id));
        }
       }
      }catch{ /* Never mark a failed preflight as an uncertain submission. */ }
      if(!active(g))return;
-     if(!present()||!eligibleReturn(current,consent)||buyerTerms(current)!==terms){
+     const matches=current&&(op==="BUYER"?eligibleReturn(current,consent)&&buyerTerms(current)===terms:staffTerms(current)===terms);
+     if(!present()||!matches){
       generation++;clear();
-      status.textContent="वापसी की ताज़ा पात्रता की पुष्टि नहीं मिली। अनुरोध नहीं भेजा गया। रिकॉर्ड फिर देखें।";
+      status.textContent=op!=="BUYER"?"काम की पुष्टि नहीं मिली। अनुरोध नहीं भेजा गया। रिकॉर्ड फिर देखें।":"वापसी की ताज़ा पात्रता की पुष्टि नहीं मिली। अनुरोध नहीं भेजा गया। रिकॉर्ड फिर देखें।";
       if(!document.hidden)refresh.focus();
       return;
      }
@@ -277,8 +301,20 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
      }
     }
     if(op==="BUYER"&&!frozenBuyer){frozenBuyer=Object.freeze({...args});pendingBuyer.set(orderKey,frozenBuyer);lockBuyer();}
+    if(op!=="BUYER"){
+     if(frozenStaff&&JSON.stringify(args)!==JSON.stringify(frozenStaff.args)){
+      lockStaff();askForStaffConsent();return;
+     }
+     if(!frozenStaff){
+      frozenStaff={terms,args:Object.freeze({...args})};
+      pendingStaff.set(staffKey,frozenStaff);lockStaff();
+     }
+     args=frozenStaff.args;
+    }
     const saved=await config.callRpc(method,args);await verify(who);if(!active(g))return;
     if(typeof saved!=="string"||saved.toLowerCase()!==expected.toLowerCase())throw Error("result invalid");
+    if(op!=="BUYER")pendingStaff.delete(staffKey);
+    if(op==="REVIEW")approved.add(staffKey);
     if(op==="RECEIVE")acknowledgedReceipts.add(receiptKey(who,row));
     setBusy(false);await load();
     if(active(g+1)&&status.textContent==="सर्वर के वर्तमान वापसी रिकॉर्ड दिख रहे हैं।")status.textContent=op==="BUYER"&&pendingBuyer.has(orderKey)?pendingNotice:"काम सर्वर पर दर्ज हुआ। नया वापसी रिकॉर्ड ऊपर है।";
@@ -289,7 +325,7 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
   card.append(form);rows.append(card);
  }
  function sessionChanged(){
-  generation++;pendingBuyer.clear();acknowledgedReceipts.clear();ownerActor=null;clear();
+  generation++;pendingBuyer.clear();pendingStaff.clear();approved.clear();acknowledgedReceipts.clear();ownerActor=null;clear();
   status.textContent="खाता या सत्र बदल गया। अपने खाते के वापसी रिकॉर्ड फिर देखें।";
  }
  window.addEventListener("offline",leave);
@@ -297,5 +333,5 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
  document.addEventListener("visibilitychange",visibility);
  window.addEventListener("gramsetu:staging-session-changed",sessionChanged);
  refresh.addEventListener("click",load);void load();
- return {dispose(){disposed=true;generation++;pendingBuyer.clear();acknowledgedReceipts.clear();ownerActor=null;clear();window.removeEventListener("offline",leave);window.removeEventListener("pagehide",leave);document.removeEventListener("visibilitychange",visibility);window.removeEventListener("gramsetu:staging-session-changed",sessionChanged);panel.replaceChildren();}};
+ return {dispose(){disposed=true;generation++;pendingBuyer.clear();pendingStaff.clear();approved.clear();acknowledgedReceipts.clear();ownerActor=null;clear();window.removeEventListener("offline",leave);window.removeEventListener("pagehide",leave);document.removeEventListener("visibilitychange",visibility);window.removeEventListener("gramsetu:staging-session-changed",sessionChanged);panel.replaceChildren();}};
 }
