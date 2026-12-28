@@ -102,4 +102,64 @@ async function run(browser,width,corrected){const ctx=await browser.newContext({
  }assert.equal(writes.length,before+1);assert.equal(writes.at(-1).role,role);assert.equal(await panel.getByText(/क्षमता की वर्तमान जाँच पास/).count(),0);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);console.log('PASS exact current rich',role,'Hindi PIN→ASCII, invalids/consent blocked, own readback and separate contact consent boundary',width);}
  if(corrected){gate=false;await page.goto(base+'#/apply/seller');await page.reload();await page.getByRole('heading',{name:'यह सुविधा अभी उपलब्ध नहीं है'}).waitFor();assert.equal(await page.locator('[data-city-commercial-enrollment] form').count(),0);assert.equal(await page.locator('[data-enrollment-reference]').count(),0);assert.equal(writes.length,roles.length);gate=true;actor=null;await page.reload();await page.getByRole('heading',{name:'यह सुविधा अभी उपलब्ध नहीं है'}).waitFor();assert.equal(await page.locator('[data-city-commercial-enrollment] form').count(),0);assert.equal(await page.locator('[data-enrollment-reference]').count(),0);assert.equal(writes.length,roles.length);}
  assert.deepEqual(errors,[]);await ctx.close();}
-(async()=>{assert.equal(sha(fs.readFileSync(path.join(root,'city-commercial-enrollment.js'))),'98e2cf9f0c1070977f7364ce5129cc127cc7a28010799646d82b66edf6e8927b');const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE,args:['--no-sandbox']});try{for(const width of [390,1440]){await run(b,width,true);}}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1)});
+async function buyerInterruptions(browser,width){
+ const page=await browser.newPage({viewport:{width,height:900}});
+ try{
+  await page.route('**/*',r=>r.request().url()===base?r.fulfill({contentType:'text/html',body:'<main></main>'}):
+   r.request().url()===base+'city-commercial-enrollment.js'?r.fulfill({contentType:'text/javascript',path:path.join(root,'city-commercial-enrollment.js')}):r.abort());
+  await page.goto(base);
+  const result=await page.evaluate(async({actor,policy,entry,activation})=>{
+   const mod=await import('./city-commercial-enrollment.js'),host=document.querySelector('main');
+   const writes=[],counts=[];
+   let release,delay=false,confirmed=false,missing=false;
+   const options={enabled:true,mode:'test',getSession:async()=>{
+    if(delay)await new Promise(resolve=>{release=resolve;});
+    return {user:{id:actor}};
+   },callRpc:async(name,args)=>{
+    if(name==='read_city_commercial_enrollment_policy')return policy;
+    if(name==='read_my_city_commercial_enrollments')return missing?[]:[entry];
+    if(name==='read_my_city_commercial_actor_activations')return confirmed?[activation]:[];
+    if(name!=='activate_my_city_commercial_buyer')throw Error(name);
+    writes.push(args);throw Error('lost acknowledgement');
+   }};
+   async function mount(){
+    host.replaceChildren();mod.configureCityCommercialEnrollment(options);
+    await mod.renderCityCommercialEnrollment('/apply/buyer',host);
+   }
+   const hide=()=>Object.defineProperty(document,'hidden',{configurable:true,value:true});
+   for(const kind of ['initial','pagehide','hidden','offline']){
+    await mount();
+    delay=true;release=null;
+    if(kind==='initial')hide();
+    host.querySelector('input').checked=true;
+    host.querySelector('button[type=submit]').click();
+    if(kind==='hidden'){hide();document.dispatchEvent(new Event('visibilitychange'));}
+    if(kind==='pagehide'||kind==='offline')window.dispatchEvent(new Event(kind));
+    delete document.hidden;
+    document.dispatchEvent(new Event('visibilitychange'));
+    window.dispatchEvent(new Event('pageshow'));
+    delay=false;release?.();
+    await new Promise(r=>setTimeout(r,0));
+    counts.push(writes.length);
+    if(writes.length)return {counts};
+   }
+   host.querySelector('button[type=submit]').click();
+   await new Promise(r=>setTimeout(r,0));
+   await mount();
+   const blocked=!host.querySelector('form')&&host.textContent.includes('स्थिति फिर जाँचें');
+   missing=true;await mount();
+   const missingBlocked=!host.querySelector('form')&&host.textContent.includes('पहले दर्ज आवेदन');
+   missing=false;confirmed=true;await mount();
+   const current=host.textContent.includes('क्षमता की वर्तमान जाँच पास');
+   confirmed=false;await mount();
+   return {counts,blocked:blocked&&missingBlocked,current,staleBlocked:!host.querySelector('form'),writes};
+  },{actor:A,policy:{role:'BUYER',policy_id:uid(91),terms_sha256:termsSha,privacy_sha256:privacySha,terms_version:'T1',privacy_version:pv},
+   entry:{role:'BUYER',policy_id:uid(91),enrollment_id:uid(92),policy_current:true},
+   activation:{role:'BUYER',enrollment_id:uid(92),activation_id:uid(93),capability_current:true}});
+  assert.deepEqual(result.counts,[0,0,0,0]);
+  assert(result.blocked&&result.current&&result.staleBlocked);
+  assert.equal(result.writes.length,1);assert.equal(result.writes[0].p_enrollment_id,uid(92));
+  console.log('PASS buyer interrupted preflight, explicit activation, lost ACK and stale remount',width);
+ }finally{await page.close();}
+}
+(async()=>{assert.equal(sha(fs.readFileSync(path.join(root,'city-commercial-enrollment.js'))),'dc25052a909316750555d0d412544f5fed0c5fad7173e7287280c86239dc34ad');const b=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE,args:['--no-sandbox']});try{for(const width of [390,1440]){await buyerInterruptions(b,width);await run(b,width,true);}}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1)});
