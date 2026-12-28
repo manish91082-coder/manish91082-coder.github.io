@@ -111,6 +111,38 @@ async function run(browser,width){
  const submit=choice.getByRole("button",{name:"पसंद दर्ज करें"});
  const check=choice.getByRole("checkbox");
  await select.selectOption("WAIT_FOR_FULL_ORDER");await submit.click();assert.equal(writes.length,0);
+ for(const mode of ["failed","reconnect","changed selection"]){
+  let seen,release;
+  const started=new Promise(resolve=>{seen=resolve;});
+  hold={seen,wait:new Promise(resolve=>{release=resolve;})};
+  await select.selectOption("WAIT_FOR_FULL_ORDER");await check.check();await submit.press("Enter");await started;
+  try{
+   if(mode==="failed")failList=true;
+   if(mode==="reconnect")await page.evaluate(()=>{window.dispatchEvent(new Event("offline"));window.dispatchEvent(new Event("online"));});
+   if(mode==="changed selection")await select.evaluate(el=>{el.value="REFUND_REVIEW";});
+  }finally{release();}
+  await buyer.getByText(/नई सूची खोलें/).waitFor({timeout:5000});
+  assert.equal(writes.length,0,mode);
+  assert.equal(await submit.count(),0);
+  await refreshBuyer.click();await submit.waitFor();
+ }
+ console.log("PASS delayed shortage read failure, reconnect or changed selection sends no choice",width);
+ const original=row;
+ for(const changed of [{counted_units:2},{expected_units:4},{product_name:"QA changed"},{order_number:"QA-other"},
+   {choice_until:new Date(Date.now()+60000).toISOString()},{choice_until:"2096-02-30T00:00:00Z"},
+   {choice_until:new Date(Date.now()-1000).toISOString()},{status:"WAIT_FOR_FULL_ORDER",buyer_choice:"WAIT_FOR_FULL_ORDER"},
+   {status:"WAIT_FOR_FULL_ORDER",buyer_choice:null},{order_id:[ORDER]},{order_id:id(9)}]){
+  row={...original,...changed};
+  await select.selectOption("WAIT_FOR_FULL_ORDER");await check.check();await submit.press("Enter");
+
+  await buyer.getByText(/नई सूची खोलें|पसंद दर्ज होने की पुष्टि नहीं मिली/).first().waitFor({timeout:5000});
+  assert.equal(writes.length,0,"changed shortage must not dispatch "+Object.keys(changed)[0]);
+  assert.equal(await submit.count(),0);
+  assert(await refreshBuyer.evaluate(el=>el===document.activeElement));
+  row=original;await refreshBuyer.press("Enter");await submit.waitFor();
+ }
+ await select.selectOption("WAIT_FOR_FULL_ORDER");
+ console.log("PASS changed pickup quantities, identity, deadline and status require fresh consent",width);
  let choiceSeen,finishChoice;
  const choiceStarted=new Promise(resolve=>{choiceSeen=resolve;});
  holdChoice={seen:choiceSeen,wait:new Promise(resolve=>{finishChoice=resolve;})};
@@ -120,7 +152,7 @@ async function run(browser,width){
   assert(await refreshBuyer.evaluate(el=>el===document.activeElement));
   assert.equal(await refreshBuyer.getAttribute("aria-disabled"),"true");
   await refreshBuyer.press("Enter");
-  assert.equal(calls.length,callsBeforeChoice+1,"Enter during the choice must not read or write again");
+  assert.deepEqual(calls.slice(callsBeforeChoice).map(c=>c.name),[operations.list,operations.choose],"one fresh read and one choice despite repeated Enter");
  }finally{finishChoice();}
  await buyer.getByText(/पसंद दर्ज होने की पुष्टि नहीं मिली/).waitFor();
  assert(await refreshBuyer.evaluate(el=>el===document.activeElement),"uncertain choice must leave focus on the shortage refresh");
@@ -131,6 +163,11 @@ async function run(browser,width){
  await buyer.getByText("आपकी पसंद सर्वर पर दर्ज हुई।",{exact:true}).waitFor();
  assert(await refreshBuyer.evaluate(el=>el===document.activeElement),"saved choice must leave focus on the shortage refresh");
  assert.deepEqual(writes[0],writes[1]);assert.equal(await submit.count(),0);
+ const recorded=row;row=original;await refreshBuyer.click();
+ await buyer.getByText(/नई सूची खोलें/).waitFor({timeout:5000});
+ assert.equal(await submit.count(),0);
+ row=recorded;await refreshBuyer.click();
+ await choice.getByText(/पूरा सामान मिलने तक इंतज़ार चुना/).waitFor();
  await open("/workspace/customer/orders");
  await choice.getByText(/पूरा सामान मिलने तक इंतज़ार चुना/).waitFor();
 

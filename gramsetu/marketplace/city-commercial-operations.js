@@ -599,12 +599,20 @@ const shortageChoices={
  WAIT_FOR_FULL_ORDER:"पूरा सामान मिलने तक इंतज़ार करें",
  REFUND_REVIEW:"धनवापसी की समीक्षा माँगें",
 };
+function shortageDeadline(value){
+ if(typeof value!=="string"||!/^[1-9]\d{3}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,6})?(?:Z|[+-](?:0\d|1[0-4]):[0-5]\d)$/.test(value))return false;
+ const day=value.slice(0,10),date=new Date(day+"T00:00:00Z");
+ return Number.isFinite(date.valueOf())&&date.toISOString().slice(0,10)===day&&finiteTime(value);
+}
+const sameShortage=(a,b)=>Boolean(a&&b)&&["order_id","order_number","product_name","expected_units","counted_units","choice_until"].every(k=>a[k]===b[k]);
 function validShortage(row,role){
- return row&&UUID.test(row.order_id||"")&&safeString(row.order_number)&&safeString(row.product_name)&&
+ return row&&typeof row.order_id==="string"&&UUID.test(row.order_id)&&safeString(row.order_number)&&safeString(row.product_name)&&
   whole(row.expected_units,100)&&Number.isInteger(row.counted_units)&&row.counted_units>=0&&row.counted_units<row.expected_units&&
-  finiteTime(row.choice_until)&&Object.hasOwn(shortageStates,row.status)&&
-  (row.buyer_choice===null||Object.hasOwn(shortageChoices,row.buyer_choice))&&
+  shortageDeadline(row.choice_until)&&typeof row.status==="string"&&Object.hasOwn(shortageStates,row.status)&&
+  (row.buyer_choice===null||typeof row.buyer_choice==="string"&&Object.hasOwn(shortageChoices,row.buyer_choice))&&
   (row.status!=="CHOICE_PENDING"||row.buyer_choice===null)&&
+  (row.status!=="WAIT_FOR_FULL_ORDER"||row.buyer_choice==="WAIT_FOR_FULL_ORDER")&&
+  (row.status!=="REFUND_REVIEW"||row.buyer_choice!=="WAIT_FOR_FULL_ORDER")&&
   (role!=="FINANCE"||row.status==="REFUND_REVIEW");
 }
 
@@ -613,7 +621,13 @@ export function mountCityPickupShortage(panel,{role,actor,getSession,isCurrent,c
  const buyer=role==="BUYER";
  const live=()=>!disposed&&panel.isConnected&&isCurrent()&&!document.hidden;
  let disposed=false,busy=false,deadlineTimer;
- const pending=new Map();
+ const pending=new Map(),resolved=new Set();
+ let generation=0;
+ const interrupt=()=>{generation++;};
+ const visibility=()=>{if(document.hidden||document.visibilityState==="hidden")interrupt();};
+ window.addEventListener("pagehide",interrupt);
+ window.addEventListener("offline",interrupt);
+ document.addEventListener("visibilitychange",visibility);
  const status=text("p","");status.setAttribute("role","status");
  const refresh=text("button","कम सामान की स्थिति फिर देखें");refresh.className="gs-action";refresh.type="button";
  const cards=document.createElement("div");
@@ -646,32 +660,47 @@ export function mountCityPickupShortage(panel,{role,actor,getSession,isCurrent,c
     "पसंद दर्ज होने की पुष्टि नहीं मिली। स्थिति फिर देखें या वही पसंद फिर भेजें।":
     "कम सामान की स्थिति अभी नहीं खुली। फिर देखें।";
   }
-  finally{if(live())setBusy(false);}
+  finally{if(!disposed)setBusy(false);}
  }
  async function read(){
   const rows=await callRpc(list,{p_role:role,p_limit:20});
   if(!Array.isArray(rows)||rows.length>20||!rows.every(row=>validShortage(row,role))||
-   new Set(rows.map(row=>row.order_id)).size!==rows.length)throw Error("Shortage list invalid");
+   new Set(rows.map(row=>row.order_id.toLowerCase())).size!==rows.length)throw Error("Shortage list invalid");
   return rows;
  }
- async function save(row,value){
+ function hold(){
+  clearTimeout(deadlineTimer);cards.replaceChildren();
+  status.textContent="कम सामान की ताज़ा जानकारी की पुष्टि नहीं हुई। नई सूची खोलें और फिर जाँचें।";
+  refresh.focus();
+ }
+ async function save(row,value,version,select){
   if(!Object.hasOwn(shortageChoices,value))return;
-  if(Date.parse(row.choice_until)<=Date.now()){await reload();return;}
-  const prior=pending.get(row.order_id);
-  if(prior&&prior.p_choice!==value){
+
+  const prior=pending.get(row.order_id.toLowerCase());
+  if(prior&&prior.request.p_choice!==value){
    status.textContent="पहले भेजी गई पसंद की पुष्टि बाकी है। वही पसंद चुनें।";return;
   }
-  const request=prior??{p_order:row.order_id,p_request:crypto.randomUUID(),p_choice:value,p_confirmed:true};
-  pending.set(row.order_id,request);
+  const current=()=>live()&&version===generation&&navigator.onLine!==false&&document.visibilityState!=="hidden"&&
+   select.isConnected&&select.value===value&&Date.parse(row.choice_until)>Date.now();
+  if(!current()||(prior&&!sameShortage(prior.row,row)))return hold();
+  let fresh;
+  try{
+   fresh=(await read()).find(item=>item.order_id===row.order_id);
+   if(!await sameActor())return;
+  }catch{if(live())hold();return;}
+  if(!current()||!sameShortage(fresh,row)||fresh.status!=="CHOICE_PENDING"||resolved.has(row.order_id.toLowerCase()))return hold();
+  const request=prior?.request??Object.freeze({p_order:row.order_id,p_request:crypto.randomUUID(),p_choice:value,p_confirmed:true});
+  pending.set(row.order_id.toLowerCase(),{request,row});
   const order=await callRpc(choose,request);
   if(!await sameActor())return;
   if(order!==row.order_id)throw Error("Shortage choice result invalid");
   const rows=await read();
   if(!await sameActor())return;
   const saved=rows.find(entry=>entry.order_id===row.order_id);
-  if(saved?.buyer_choice!==value)throw Error("Shortage choice readback missing");
-  pending.delete(row.order_id);
-  render(rows);
+  if(!sameShortage(saved,row)||saved.buyer_choice!==value)throw Error("Shortage choice readback missing");
+  resolved.add(row.order_id.toLowerCase());
+  pending.delete(row.order_id.toLowerCase());
+  if(!render(rows))return;
   status.textContent="आपकी पसंद सर्वर पर दर्ज हुई।";
  }
  function choiceForm(card,row){
@@ -690,10 +719,11 @@ export function mountCityPickupShortage(panel,{role,actor,getSession,isCurrent,c
   field.append(button);form.append(field);card.append(form);
   form.addEventListener("submit",event=>{
    event.preventDefault();
-   if(!checked.checked||busy||!live())return;
+   if(!checked.checked||busy||!live()||navigator.onLine===false||document.visibilityState==="hidden")return;
+   const version=generation,value=select.value;
    checked.checked=false;
    if(form.contains(document.activeElement))refresh.focus();
-   void run(()=>save(row,select.value));
+   void run(()=>save(row,value,version,select));
   });
  }
  function render(rows){
@@ -701,8 +731,11 @@ export function mountCityPickupShortage(panel,{role,actor,getSession,isCurrent,c
   let nextDeadline=Infinity;
   if(!rows.length)cards.append(text("p","अभी कोई मामला नहीं मिला।"));
   for(const row of rows){
-   const prior=pending.get(row.order_id);
-   if(prior&&row.buyer_choice===prior.p_choice)pending.delete(row.order_id);
+   const prior=pending.get(row.order_id.toLowerCase());
+   if(prior&&!sameShortage(prior.row,row))return hold();
+   if(row.status!=="CHOICE_PENDING")resolved.add(row.order_id.toLowerCase());
+   else if(resolved.has(row.order_id.toLowerCase()))return hold();
+   if(prior&&row.buyer_choice===prior.request.p_choice)pending.delete(row.order_id.toLowerCase());
    const card=text("article","");card.className="gs-card";card.dataset.shortageOrder=row.order_id;
    card.append(text("h3",row.product_name),text("p","ऑर्डर "+row.order_number),
     text("p","ऑर्डर में "+row.expected_units+" इकाइयाँ · पिकअप पर "+row.counted_units+" गिनी गईं"),text("p",shortageStates[row.status]));
@@ -718,15 +751,21 @@ export function mountCityPickupShortage(panel,{role,actor,getSession,isCurrent,c
   if(Number.isFinite(nextDeadline)){
    deadlineTimer=setTimeout(()=>{if(live()){setBusy(busy);void run(reload);}},Math.min(2147483647,Math.max(0,nextDeadline-Date.now())));
   }
+  return true;
  }
  async function reload(){
   status.textContent="सर्वर की स्थिति खुल रही है…";
   const rows=await read();
   if(!await sameActor())return;
-  render(rows);
+  if(!render(rows))return;
   status.textContent=pending.size?"मौजूदा मामले दिख रहे हैं। भेजी गई पसंद की पुष्टि बाकी हो सकती है।":"सर्वर की मौजूदा स्थिति दिख रही है।";
  }
- function dispose(){disposed=true;clearTimeout(deadlineTimer);pending.clear();panel.replaceChildren();}
+ function dispose(){
+  disposed=true;clearTimeout(deadlineTimer);pending.clear();resolved.clear();panel.replaceChildren();
+  window.removeEventListener("pagehide",interrupt);
+  window.removeEventListener("offline",interrupt);
+  document.removeEventListener("visibilitychange",visibility);
+ }
  refresh.addEventListener("click",()=>void run(reload));void run(reload);
  return {dispose};
 }
