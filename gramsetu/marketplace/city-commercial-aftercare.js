@@ -83,6 +83,9 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
  panel.replaceChildren();
  if(!cityCommercialAftercareEnabled(role,tab,config))return {dispose(){panel.replaceChildren();}};
  const op=operation(role,tab);let busy=false,generation=0,disposed=false,ownerActor=null;const pendingBuyer=new Map(),acknowledgedReceipts=new Set();
+ let foreground=0;
+ const leave=()=>{foreground++;};
+ const visibility=()=>{if(document.hidden)leave();};
  const receiptKey=(who,row)=>who+":"+row.return_id.toLowerCase();
  const receiptAcknowledged=(who,row)=>op==="RECEIVE"&&acknowledgedReceipts.has(receiptKey(who,row));
  panel.append(text("h3",op==="BUYER"?"सामान वापसी और मदद":op==="REVIEW"?"वापसी की समीक्षा":"वापस आया माल अलग रखें"));
@@ -198,7 +201,8 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
   const edit=e=>{if(e.target===check)return;check.checked=false;buyerConsent=null;staffConsent=null;if(frozenBuyer){lockBuyer();local.textContent=pendingNotice;}else{retry=null;local.textContent="";}};
   for(const event of ["input","change"])form.addEventListener(event,edit);
   form.addEventListener("submit",async e=>{
-   e.preventDefault();if(busy||!active(g)||!check.checked)return;
+   e.preventDefault();if(busy||!active(g)||!check.checked||document.hidden)return;
+   const gesture=foreground,consent=op==="BUYER"?buyerConsent:staffConsent;
    const n=qty.valueAsNumber;
    if(op!=="BUYER"&&!staffConsentCurrent()){askForStaffConsent();return;}
    if(op==="BUYER"){const fields=buyerFields();if(!buyerConsent||fields.quantity!==buyerConsent.quantity||fields.reason!==buyerConsent.reason||fields.note!==buyerConsent.note){check.checked=false;buyerConsent=null;lockBuyer();local.textContent=consentNotice;return;}}
@@ -216,7 +220,19 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
    if(moveFocus)refresh.focus();
    try{
     await verify(who);if(!active(g))return;
-    if(op!=="BUYER"&&!staffConsentCurrent()){askForStaffConsent();return;}
+    if(document.hidden||gesture!==foreground){
+     check.checked=false;staffConsent=null;buyerConsent=null;
+     local.textContent="यह अनुरोध नहीं भेजा गया। विवरण देखकर फिर पुष्टि करें।";
+     return;
+    }
+    if(op!=="BUYER"&&(consent!==staffConsent||!staffConsentCurrent())){askForStaffConsent();return;}
+    if(op==="BUYER"){
+     const fields=buyerFields();
+     if(!check.checked||consent!==buyerConsent||fields.quantity!==consent.quantity||
+        fields.reason!==consent.reason||fields.note!==consent.note){
+      check.checked=false;buyerConsent=null;lockBuyer();local.textContent=consentNotice;return;
+     }
+    }
     if(op==="BUYER"&&!frozenBuyer){frozenBuyer=Object.freeze({...args});pendingBuyer.set(orderKey,frozenBuyer);lockBuyer();}
     const saved=await config.callRpc(method,args);await verify(who);if(!active(g))return;
     if(typeof saved!=="string"||saved.toLowerCase()!==expected.toLowerCase())throw Error("result invalid");
@@ -233,7 +249,9 @@ export function mountCityCommercialAftercare(panel,role,tab,config){
   generation++;pendingBuyer.clear();acknowledgedReceipts.clear();ownerActor=null;clear();
   status.textContent="खाता या सत्र बदल गया। अपने खाते के वापसी रिकॉर्ड फिर देखें।";
  }
+ window.addEventListener("pagehide",leave);
+ document.addEventListener("visibilitychange",visibility);
  window.addEventListener("gramsetu:staging-session-changed",sessionChanged);
  refresh.addEventListener("click",load);void load();
- return {dispose(){disposed=true;generation++;pendingBuyer.clear();acknowledgedReceipts.clear();ownerActor=null;clear();window.removeEventListener("gramsetu:staging-session-changed",sessionChanged);panel.replaceChildren();}};
+ return {dispose(){disposed=true;generation++;pendingBuyer.clear();acknowledgedReceipts.clear();ownerActor=null;clear();window.removeEventListener("pagehide",leave);document.removeEventListener("visibilitychange",visibility);window.removeEventListener("gramsetu:staging-session-changed",sessionChanged);panel.replaceChildren();}};
 }

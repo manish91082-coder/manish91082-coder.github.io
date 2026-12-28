@@ -11,7 +11,7 @@ const reviewMessage = 'गिनती, हालत या प्रमाण �
 async function run(browser, width) {
   const context = await browser.newContext({ viewport: { width, height: 850 }, serviceWorkers: 'block' });
   const page = await context.newPage();
-  const writes = [];
+  const writes = [], requests = [];
   const errors = [];
   const holdAck = Promise.withResolvers();
   const entered = Promise.withResolvers();
@@ -52,6 +52,10 @@ async function run(browser, width) {
       if (buyerProjection && actor === buyer) rows = buyerProjection(rows[0]);
       return { operation: args.p_operation, mode: 'test', actor_id: actor, rows };
     }
+    if (method === 'request_my_city_commercial_return') {
+      requests.push(args);
+      return args.p_return_id;
+    }
     assert.equal(method, 'receive_city_commercial_return');
     assert.equal(actor, counter);
     assert.equal(args.p_order_id, order);
@@ -74,7 +78,13 @@ async function run(browser, width) {
     const { mountCityCommercialAftercare } = await import('/city-commercial-aftercare.js');
     window.returnView = mountCityCommercialAftercare(document.querySelector('main'), role, tab, {
       enabled: true, mode: 'test', richAftercareUi: true, reviewedTestStaffEvidence: true,
-      getSession: async () => ({ user: { id: window.actor } }),
+      getSession: async () => {
+        if (window.pauseSession) {
+          window.pauseSession = false;
+          await new Promise(resolve => { window.releaseSession = resolve; });
+        }
+        return { user: { id: window.actor } };
+      },
       callRpc: (name, args) => window.returnRpc(name, args, window.actor)
     });
   }, { actor, role, tab });
@@ -108,6 +118,18 @@ async function run(browser, width) {
   await condition.evaluate(el => { el.value = 'WRONG_ITEM'; });
   await send.click();
   await form.getByText(reviewMessage, { exact: true }).waitFor();
+  assert.equal(writes.length, 0);
+  assert.equal(await check.isChecked(), false);
+
+  await check.check();
+  await page.evaluate(() => { window.pauseSession = true; window.releaseSession = null; });
+  await send.press('Enter');
+  await page.waitForFunction(() => !!window.releaseSession, null, {timeout: 3000});
+  await page.evaluate(() => {
+    window.dispatchEvent(new Event('pagehide'));window.dispatchEvent(new Event('pageshow'));
+    window.releaseSession();
+  });
+  await page.waitForFunction(() => !document.querySelector('[data-aftercare-refresh]').hasAttribute('aria-disabled'));
   assert.equal(writes.length, 0);
   assert.equal(await check.isChecked(), false);
 
@@ -174,6 +196,35 @@ async function run(browser, width) {
   assert.equal(await page.getByText('सर्वर पर धनवापसी सत्यापित').count(), 1);
   assert.equal(await page.getByRole('spinbutton').getAttribute('max'), '1');
   assert.equal(writes.length, 1);
+  const request = form.getByRole('button', { name: 'वापसी का अनुरोध भेजें' });
+  await form.getByRole('spinbutton').fill('1');
+  await form.getByRole('combobox').selectOption('CHANGE_OF_MIND');
+  for (const change of ['note', 'withdraw', 'pagehide', 'visibilitychange']) {
+    await check.check();
+    await page.evaluate(() => { window.pauseSession = true; window.releaseSession = null; });
+    await request.press('Enter');
+    await page.waitForFunction(() => !!window.releaseSession, null, {timeout: 3000});
+    await page.evaluate(change => {
+      if (change === 'note') document.querySelector('textarea').value = 'revised';
+      if (change === 'withdraw') document.querySelector('[name=confirmed]').checked = false;
+      if (change === 'pagehide') {
+        window.dispatchEvent(new Event('pagehide'));window.dispatchEvent(new Event('pageshow'));
+      }
+      if (change === 'visibilitychange') {
+        Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+        document.dispatchEvent(new Event(change));delete document.hidden;document.dispatchEvent(new Event(change));
+      }
+      window.releaseSession();
+    }, change);
+    await page.waitForFunction(() => !document.querySelector('[data-aftercare-refresh]').hasAttribute('aria-disabled'));
+    assert.equal(requests.length, 0, change);
+    assert.equal(await check.isChecked(), false);
+  }
+  await check.check();await request.press('Enter');
+  await page.waitForFunction(() => !document.querySelector('[data-aftercare-refresh]').hasAttribute('aria-disabled'));
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].p_note, 'revised');
+  console.log('PASS delayed session rejects changed or withdrawn return consent and background submission', width);
   buyerProjection = null;
   console.log('PASS buyer return balance, unique cases, active block and verified refund recovery', width);
 
