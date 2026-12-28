@@ -9,7 +9,7 @@ function setup({role='PRODUCER',revoked=false,swap=false,foreign=false,missing=[
  if(n==='read_my_city_commercial_catalogue_permissions')return {draft_id:draft,can_producer_confirm:!foreign};
  if(n==='list_my_city_commercial_stock_dashboard')return {actor_id:foreign?other:actor,mode:'test',lots:[{product_name:'QA cloth',lot_status:'AVAILABLE',recorded_available_quantity:2,reviewable_available_quantity:2,active_held_quantity:1,view_scope:'CUSTODY',private_secret:'never'}],dispatch:[],receive:[]};
  if(n==='list_my_city_commercial_operations_work')return {actor_id:actor,mode:'test',operation:a.p_operation,rows:[]};
- if(n==='read_my_city_commercial_delivery_status')return [{admission_current:!revoked,coverage:[{district:'Ujjain',pincode:'456001',daily_capacity:3,status:'REVIEWED_PENDING_ROUTE'},{district:'other',pincode:'456002',status:'REVIEW_REQUIRED'}],home_delivery_active:false}];
+ if(n==='read_my_city_commercial_delivery_status')return [{enrollment_id:draft,admission_id:other,intake_status:'APPROVED_IN_PRINCIPLE',transport_mode:'BICYCLE',max_load_grams:8000,max_daily_deliveries:3,admission_current:!revoked,coverage:[{district:'Ujjain',pincode:'456001',daily_capacity:3,status:'REVIEWED_PENDING_ROUTE'},{district:'other',pincode:'456002',status:'REVIEW_REQUIRED'}],home_delivery_active:false}];
  throw Error('unexpected '+n);}});return {summary,calls};
 }
 test('producer supply uses fresh per-draft permission and no raw order or private data',async()=>{const x=setup();const v=await x.summary('/workspace/producer/orders');assert.equal(v.panels.supply.rows[0].productName,'QA cloth');assert.equal(v.panels.supply.rows[0].saleReady,false);assert.ok(!JSON.stringify(v).includes('never'));assert.equal(x.calls.filter(n=>n==='read_my_city_commercial_actor_activations').length,2);assert.equal((await setup({foreign:true}).summary('/workspace/producer/orders')).panels.supply.rows.length,0);});
@@ -54,4 +54,29 @@ test('seller expiry panel uses the admitted read and drops stale session and rol
  const revoked=(await run({mode:'revoked'})).result;
  assert.equal(revoked.status,'CAPABILITY_REVIEW_REQUIRED');
  assert.deepEqual(revoked.panels,{});
+});
+
+test('delivery capacity is per admission and only current PINs consume it',async()=>{
+ const pin={district:'Ujjain',pincode:'456001',daily_capacity:2,status:'REVIEWED_PENDING_ROUTE'};
+ const next={...pin,pincode:'456002',daily_capacity:1};
+ const entry={enrollment_id:draft,admission_id:other,admission_current:true,intake_status:'APPROVED_IN_PRINCIPLE',
+  transport_mode:'BICYCLE',max_load_grams:8000,max_daily_deliveries:3,home_delivery_active:false,coverage:[pin,next]};
+ async function read(...entries){
+  const summary=createDashboardSummary({getCurrent:()=>({actor,sessionEpoch:'1'}),enabledRoute:n=>n==='read_my_city_commercial_delivery_status',rpc:async()=>entries});
+  return (await summary('/workspace/partner/coverage')).panels.coverage;
+ }
+ const deny=async(...entries)=>assert.deepEqual(await read(...entries),{status:'REVIEW_REQUIRED',rows:[]});
+ await deny({...entry,coverage:[pin,{...next,daily_capacity:2}]});
+ for(const change of [{daily_capacity:0},{daily_capacity:null},{daily_capacity:0.5},{daily_capacity:'1'},{district:'Other'},
+  {pincode:456002},{pincode:'056002'},{pincode:pin.pincode},{status:['REVIEWED_PENDING_ROUTE']}]){
+  await deny({...entry,coverage:[pin,{...next,...change}]});
+ }
+ for(const change of [{admission_id:null},{enrollment_id:[draft]},{admission_current:1},{home_delivery_active:true},
+  {intake_status:'PENDING'},{transport_mode:'ANY'},{max_load_grams:0},{max_daily_deliveries:501},{max_daily_deliveries:'3'}])await deny({...entry,...change});
+ await deny(entry,{...entry,enrollment_id:actor});
+ await deny(entry,{...entry,admission_id:actor});
+ const current=await read({...entry,coverage:[pin,{...pin,status:'REVIEW_REQUIRED'},next]});
+ assert.deepEqual(current.rows.map(r=>r.dailyCapacity),[2,1]);
+ assert.equal(JSON.stringify(current).includes(other),false);
+ assert.equal((await read(entry,{...entry,enrollment_id:actor,admission_id:'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'})).rows.length,4);
 });

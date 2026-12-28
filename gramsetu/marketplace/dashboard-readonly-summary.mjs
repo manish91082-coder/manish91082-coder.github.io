@@ -76,9 +76,38 @@ export function createDashboardSummary({rpc,getCurrent,enabledRoute}={}){
    if(role==='DELIVERY'){
     panels.coverage=await scoped(async()=>{
      const entries=arr(await call('read_my_city_commercial_delivery_status',{}),40);
-     const rows=[];for(const e of entries){if(e?.admission_current!==true)continue;
-      for(const c of arr(e.coverage,100)){if(c?.status!=='REVIEWED_PENDING_ROUTE'||!/^\d{6}$/.test(c.pincode))continue;
-       rows.push({district:display(c.district),pincode:c.pincode,dailyCapacity:qty(c.daily_capacity),status:'REVIEWED_PENDING_ROUTE',homeDeliveryActive:false});}}
+     const rows=[],enrollments=new Set(),admissions=new Set();
+     const check=ok=>{if(!ok)throw Error('DELIVERY_COVERAGE_INVALID');};
+     const unique=(set,value)=>{
+      check(typeof value==='string'&&UUID.test(value)&&!set.has(value.toLowerCase()));
+      set.add(value.toLowerCase());
+     };
+     const capacity=n=>Number.isInteger(n)&&n>=1&&n<=500;
+     for(const e of entries){
+      check(typeof e?.admission_current==='boolean'&&e.home_delivery_active===false);
+      unique(enrollments,e.enrollment_id);
+      if(e.admission_id!==null)unique(admissions,e.admission_id);
+      if(!e.admission_current)continue;
+      check(e.admission_id!==null&&e.intake_status==='APPROVED_IN_PRINCIPLE'&&capacity(e.max_daily_deliveries));
+      check(['WALK','BICYCLE','MOTOR_TWO_WHEELER','MOTOR_FOUR_WHEELER'].includes(e.transport_mode));
+      check(Number.isInteger(e.max_load_grams)&&e.max_load_grams>=1&&e.max_load_grams<=1000000);
+      const pins=new Set();
+      let district,total=0;
+      for(const c of arr(e.coverage,100)){
+       // Historical approvals can share a PIN with the current review (0165).
+       if(c?.status==='REVIEW_REQUIRED')continue;
+       check(c?.status==='REVIEWED_PENDING_ROUTE'&&typeof c.pincode==='string'&&/^[1-9][0-9]{5}$/.test(c.pincode));
+       check(!pins.has(c.pincode)&&capacity(c.daily_capacity));
+       pins.add(c.pincode);
+       check(typeof c.district==='string'&&(district===undefined||district===c.district));
+       district=c.district;
+       const length=Array.from(district.trim()).length;
+       check(length>=2&&length<=100);
+       total+=c.daily_capacity;
+       check(total<=e.max_daily_deliveries);
+       rows.push({district,pincode:c.pincode,dailyCapacity:c.daily_capacity,status:'REVIEWED_PENDING_ROUTE',homeDeliveryActive:false});
+      }
+     }
      return {status:entries.some(e=>e?.admission_current===true)?'CURRENT_SCOPED_READ':'ADMISSION_REVIEW_REQUIRED',rows:rows.slice(0,100),bounded:rows.length>=100};
     });
     return {role,view,status:'REVIEWED_READ_ONLY',panels};

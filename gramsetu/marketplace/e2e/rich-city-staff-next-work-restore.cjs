@@ -14,7 +14,7 @@ async function run(browser,width){const ctx=await browser.newContext({viewport:{
  if(n===ops[2]){const who=actor;if(hold){const x=hold;hold=null;x.observed();await x.wait;}return json({value:{actor_id:badStock?X:who,mode:'test',lots:[],dispatch:[],receive:[],history:[]}});}
  if(n===ops[3])return json({value:[]});
  if(n===ops[4])throw Error('unexpected draft permission for empty catalogue');
- if(n===ops[5])return json({value:role()==='DELIVERY'?[{enrollment_id:E,admission_current:!revoked,home_delivery_active:false,coverage:[{district:'उज्जैन',pincode:'456001',daily_capacity:3,status:'REVIEWED_PENDING_ROUTE'}]}]:[]});
+ if(n===ops[5])return json({value:role()==='DELIVERY'?[{enrollment_id:E,admission_id:id(10),intake_status:'APPROVED_IN_PRINCIPLE',transport_mode:'BICYCLE',max_load_grams:8000,max_daily_deliveries:3,admission_current:!revoked,home_delivery_active:false,coverage:[{district:'उज्जैन',pincode:'456001',daily_capacity:3,status:'REVIEWED_PENDING_ROUTE'}]}]:[]});
  if(n===ops[6])return json({value:[]});
  if(n===ops[7])throw Error('unexpected document read');
  if(n==='list_my_city_commercial_operations_work'){assert(['ACCEPT','HANDOVER'].includes(a.p_operation));return json({value:{actor_id:actor,mode:'test',operation:a.p_operation,rows:[]}});}

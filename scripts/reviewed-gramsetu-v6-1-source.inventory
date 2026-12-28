@@ -435,7 +435,7 @@
     },
     "gramsetu/marketplace/dashboard-readonly-summary.mjs": {
       "mode": "100644",
-      "sha256": "f6d4d444689660d87c821bd836a06c079a6f5f7e18c77c135ee0bdee4c09fbe8"
+      "sha256": "3b79381c109794bc3c39a0c17404557cae6d680c6b700d268c7490b40ad5583f"
     },
     "gramsetu/marketplace/db/checks/0144_commercial_payment_bridge_contract.sql": {
       "mode": "100644",
@@ -1663,11 +1663,11 @@
     },
     "gramsetu/marketplace/e2e/dashboard-readonly-summary-0232.test.mjs": {
       "mode": "100644",
-      "sha256": "bebba1a6be6f4f287f859132e363705a2eb014c63fe2ba22feda4cb122a15128"
+      "sha256": "0317a058891dd9cff9763163a10cddf246339fddfa201df1b6a8e071a4e409d7"
     },
     "gramsetu/marketplace/e2e/dashboard-readonly-summary.test.mjs": {
       "mode": "100644",
-      "sha256": "1e7478d19068a5f37a4ab4f88827c8527da4d7b8af95143ab0713be3cfb5127c"
+      "sha256": "e587d27e65fe959cb23c4155420a4ec4ee86fa122eec7e38f5f180d4ad56f854"
     },
     "gramsetu/marketplace/e2e/fixtures/synthetic-hindi-producer.png": {
       "mode": "100644",
@@ -1831,7 +1831,7 @@
     },
     "gramsetu/marketplace/e2e/rich-city-dashboard-v11-restore.cjs": {
       "mode": "100644",
-      "sha256": "dfc01fc6c4b9be33e59da5372864c33473d21788bef88fede0fae3bdc13d0d55"
+      "sha256": "ac1699582bd789f0b1e4028780b3374c3743762872eca1e566c55eca98c11178"
     },
     "gramsetu/marketplace/e2e/rich-city-delivery-0227-restore.cjs": {
       "mode": "100644",
@@ -1983,7 +1983,7 @@
     },
     "gramsetu/marketplace/e2e/rich-city-staff-next-work-restore.cjs": {
       "mode": "100644",
-      "sha256": "126643334c9f438c1b3bb68e7aa32ed1f63d651c7eb3878f4cf744488b2f7ed8"
+      "sha256": "cb05c25a261c2ec10ce696e82a7adc15b2c68eca80c256948544967446b57fc4"
     },
     "gramsetu/marketplace/e2e/rich-city-stock-interest-restore.cjs": {
       "mode": "100644",
