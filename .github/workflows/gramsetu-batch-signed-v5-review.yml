@@ -114,3 +114,34 @@ jobs:
           cd "$Q/source/scripts/gramsetu-commercial-payment/actor-runtime-review"
           npm ci --ignore-scripts --no-audit --no-fund
           TMPDIR="$Q/tmp" GS_CLOSED_ROOT="$Q/extract/gramsetu/marketplace" node review-0251/verify-signed.mjs
+      - name: Replay exact current V6.1 signed TEST journey at both widths
+        env:
+          CURRENT_TRIGGER: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CURRENT_TRIGGER"
+          A=scripts/gramsetu-commercial-payment/actor-runtime-review
+          (cd "$A"; npm ci --ignore-scripts --no-audit --no-fund)
+          (
+            cd gramsetu/marketplace/e2e
+            npm install --ignore-scripts --no-package-lock --no-audit --no-fund
+            # Reuse the browser installed by the preceding historical review.
+            node <<'JS'
+          const {chromium} = require('playwright');
+          const assert = require('node:assert/strict');
+          (async () => {
+            assert.equal(require('playwright/package.json').version, '1.56.1');
+            const browser = await chromium.launch({headless: true});
+            try {
+              for (const width of [390, 1440]) {
+                const page = await browser.newPage({viewport: {width, height: 900}});
+                assert.equal(await page.evaluate(() => innerWidth), width);
+                await page.close();
+              }
+              console.log('PASS isolated Chromium launch', browser.version());
+            } finally { await browser.close(); }
+          })().catch(() => { console.error('Chromium launch probe failed'); process.exitCode = 1; });
+          JS
+          )
+          python3 gramsetu/marketplace/e2e/current-signed-batch-journey.py
