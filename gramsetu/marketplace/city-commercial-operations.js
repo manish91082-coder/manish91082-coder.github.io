@@ -600,7 +600,7 @@ const shortageChoices={
  REFUND_REVIEW:"धनवापसी की समीक्षा माँगें",
 };
 function shortageDeadline(value){
- if(typeof value!=="string"||!/^[1-9]\d{3}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,6})?(?:Z|[+-](?:0\d|1[0-4]):[0-5]\d)$/.test(value))return false;
+ if(typeof value!=="string"||!/^[1-9]\d{3}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,6})?(?:Z|[+-](?:(?:0\d|1[0-3]):[0-5]\d|14:00))$/.test(value))return false;
  const day=value.slice(0,10),date=new Date(day+"T00:00:00Z");
  return Number.isFinite(date.valueOf())&&date.toISOString().slice(0,10)===day&&finiteTime(value);
 }
@@ -623,7 +623,10 @@ export function mountCityPickupShortage(panel,{role,actor,getSession,isCurrent,c
  let disposed=false,busy=false,deadlineTimer;
  const pending=new Map(),resolved=new Set();
  let generation=0;
- const interrupt=()=>{generation++;};
+ const interrupt=()=>{
+  generation++;clearTimeout(deadlineTimer);cards.replaceChildren();
+  status.textContent="कम सामान की ताज़ा जानकारी के लिए नई सूची खोलें।";
+ };
  const visibility=()=>{if(document.hidden||document.visibilityState==="hidden")interrupt();};
  window.addEventListener("pagehide",interrupt);
  window.addEventListener("offline",interrupt);
@@ -648,15 +651,18 @@ export function mountCityPickupShortage(panel,{role,actor,getSession,isCurrent,c
  }
  async function run(task){
   if(busy||!live())return;
+  const version=generation;
   setBusy(true);
-  try{if(await sameActor())await task();}
+  try{if(await sameActor()&&version===generation)await task(version);}
   catch{
+   if(version!==generation)return;
    if(live()&&task===reload){
     const focusRemoved=cards.contains(document.activeElement);
     clearTimeout(deadlineTimer);cards.replaceChildren();
     status.textContent="कम सामान की मौजूदा स्थिति की पुष्टि नहीं मिली। नई सूची खोलने के लिए फिर देखें।";
     if(focusRemoved)refresh.focus();
-   }else if(live())status.textContent=pending.size?
+   }else if(live()&&!cards.childElementCount)hold();
+   else if(live())status.textContent=pending.size?
     "पसंद दर्ज होने की पुष्टि नहीं मिली। स्थिति फिर देखें या वही पसंद फिर भेजें।":
     "कम सामान की स्थिति अभी नहीं खुली। फिर देखें।";
   }
@@ -666,7 +672,9 @@ export function mountCityPickupShortage(panel,{role,actor,getSession,isCurrent,c
   const rows=await callRpc(list,{p_role:role,p_limit:20});
   if(!Array.isArray(rows)||rows.length>20||!rows.every(row=>validShortage(row,role))||
    new Set(rows.map(row=>row.order_id.toLowerCase())).size!==rows.length)throw Error("Shortage list invalid");
-  return rows;
+  // Capture only reviewed primitives before yielding to any later session read.
+  return rows.map(({order_id,order_number,product_name,expected_units,counted_units,choice_until,status,buyer_choice})=>
+   Object.freeze({order_id,order_number,product_name,expected_units,counted_units,choice_until,status,buyer_choice}));
  }
  function hold(){
   clearTimeout(deadlineTimer);cards.replaceChildren();
@@ -690,15 +698,18 @@ export function mountCityPickupShortage(panel,{role,actor,getSession,isCurrent,c
   }catch{if(live())hold();return;}
   if(!current()||!sameShortage(fresh,row)||fresh.status!=="CHOICE_PENDING"||resolved.has(row.order_id.toLowerCase()))return hold();
   const request=prior?.request??Object.freeze({p_order:row.order_id,p_request:crypto.randomUUID(),p_choice:value,p_confirmed:true});
-  pending.set(row.order_id.toLowerCase(),{request,row});
+  pending.set(row.order_id.toLowerCase(),Object.freeze({request,row}));
   const order=await callRpc(choose,request);
-  if(!await sameActor())return;
   if(order!==row.order_id)throw Error("Shortage choice result invalid");
+  // The exact acknowledgement ends dispatch, even if readback is interrupted.
+  if(disposed)return;
+  resolved.add(row.order_id.toLowerCase());
+  if(version!==generation||!await sameActor()||version!==generation)return;
+  cards.replaceChildren();clearTimeout(deadlineTimer);
   const rows=await read();
-  if(!await sameActor())return;
+  if(version!==generation||!await sameActor()||version!==generation)return;
   const saved=rows.find(entry=>entry.order_id===row.order_id);
   if(!sameShortage(saved,row)||saved.buyer_choice!==value)throw Error("Shortage choice readback missing");
-  resolved.add(row.order_id.toLowerCase());
   pending.delete(row.order_id.toLowerCase());
   if(!render(rows))return;
   status.textContent="आपकी पसंद सर्वर पर दर्ज हुई।";
@@ -753,10 +764,10 @@ export function mountCityPickupShortage(panel,{role,actor,getSession,isCurrent,c
   }
   return true;
  }
- async function reload(){
+ async function reload(version){
   status.textContent="सर्वर की स्थिति खुल रही है…";
   const rows=await read();
-  if(!await sameActor())return;
+  if(version!==generation||!await sameActor()||version!==generation)return;
   if(!render(rows))return;
   status.textContent=pending.size?"मौजूदा मामले दिख रहे हैं। भेजी गई पसंद की पुष्टि बाकी हो सकती है।":"सर्वर की मौजूदा स्थिति दिख रही है।";
  }

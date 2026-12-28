@@ -323,7 +323,7 @@
     },
     "gramsetu/marketplace/city-commercial-operations.js": {
       "mode": "100644",
-      "sha256": "107e0c3510f7195307db56ef2e6f823fbb9340bf5bd56eb763eb8b112633503c"
+      "sha256": "f165f96ba8d22878ea803c8e1ee98e6d14837355fc2914b6e8021a6046fc5b59"
     },
     "gramsetu/marketplace/city-commercial-ops-health.js": {
       "mode": "100644",
@@ -1927,7 +1927,7 @@
     },
     "gramsetu/marketplace/e2e/rich-city-pickup-shortage-restore.cjs": {
       "mode": "100644",
-      "sha256": "7049384704664c6e637568749154286c5f33fefe1841698f42aa8fcb73cddc0a"
+      "sha256": "496fee7f928932ef242700e8a0d611d8573d623f9f2bc3168a90ffbdfd7706cb"
     },
     "gramsetu/marketplace/e2e/rich-city-producer-next-work-restore.cjs": {
       "mode": "100644",

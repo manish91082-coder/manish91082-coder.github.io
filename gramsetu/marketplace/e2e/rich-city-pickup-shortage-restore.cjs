@@ -190,6 +190,54 @@ async function run(browser,width){
  await finance.getByText("अभी कोई मामला नहीं मिला।",{exact:true}).waitFor();
  assert.equal(await page.getByText("ऑर्डर QA-EXPIRED",{exact:true}).count(),0);
  assert.equal(writes.length,2);assert.deepEqual(errors,[]);
+ // Direct adapter intentionally returns the same mutable object on every read.
+ await page.route(base+"shortage-component",r=>r.fulfill({contentType:"text/html",body:"<main></main>"}));
+ await page.goto(base+"shortage-component");
+ const outcome=await page.evaluate(async({actor,entry,operations})=>{
+  const {mountCityPickupShortage}=await import("./city-commercial-operations.js");
+  const panel=document.querySelector("main"),writes=[];
+  let pause=false,release,readback=false;
+  const mount=mountCityPickupShortage(panel,{actor,role:"BUYER",isCurrent:()=>true,getSession:async()=>({user:{id:actor}}),
+   callRpc:async(name,args)=>{
+    if(name===operations.choose){
+     writes.push(args);entry.status=entry.buyer_choice=args.p_choice;pause=readback;return args.p_order;
+    }
+    if(name!==operations.list)throw Error(name);
+    if(pause){pause=false;await new Promise(resolve=>{release=resolve;});}
+    return [entry];
+   }});
+  const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
+  const refresh=async()=>{panel.querySelector("button").click();await tick();};
+  const submit=async()=>{
+   panel.querySelector("select").value="WAIT_FOR_FULL_ORDER";
+   panel.querySelector("input").checked=true;
+   panel.querySelector("form button").click();await tick();
+  };
+  const hide=()=>{
+   window.dispatchEvent(new Event("pagehide"));window.dispatchEvent(new Event("pageshow"));
+  };
+  await tick();pause=true;await submit();entry.counted_units=2;release();await tick();
+  if(writes.length)return {unexpected:writes.length};
+  const suppressed=!panel.querySelector("form");
+  for(const offset of ["+14:59","-14:01"]){
+   entry.choice_until="2099-01-01T12:00:00"+offset;await refresh();
+   if(panel.querySelector("form"))throw Error("invalid offset accepted");
+  }
+  entry.choice_until="2099-01-01T12:00:00+14:00";
+  pause=true;await refresh();hide();release();await tick();
+  const lateList=!panel.querySelector("article");
+  await refresh();readback=true;await submit();hide();release();await tick();
+  const lateSaved=!panel.querySelector("article");
+  const recorded={...entry};
+  entry.status="CHOICE_PENDING";entry.buyer_choice=null;await refresh();
+  const noReplay=!panel.querySelector("form");
+  Object.assign(entry,recorded);await refresh();
+  const confirmed=panel.textContent.includes("पूरा सामान मिलने तक इंतज़ार चुना");
+  mount.dispose();
+  return {suppressed,lateList,lateSaved,noReplay,confirmed,writes:writes.length};
+ },{actor:BUYER,entry:original,operations});
+ assert.deepEqual(outcome,{suppressed:true,lateList:true,lateSaved:true,noReplay:true,confirmed:true,writes:1});
+ console.log("PASS mutable shortage adapter, offset limits and interrupted list/acknowledged readback",width);
  await ctx.close();
  console.log("PASS Hindi shortage count, deadline/server default, confirmation, exact retry, finance read-only, revocation and account disposal",width);
 }
