@@ -15,7 +15,7 @@ ROOT = shared["ROOT"]
 
 
 SUPPORT = """
-    # Use only the existing signed buyer lane. No staff identity or new lane.
+    # Use the existing signed buyer, support and operations lanes.
     admin()
     db.execute("INSERT INTO marketplace.city_commercial_support_policies(mode,enabled,approval_sha256,effective_at) VALUES('test',true,%s,clock_timestamp())",(digest('synthetic enrolled support'),))
     intake = 'open_my_city_commercial_support'
@@ -39,14 +39,43 @@ SUPPORT = """
     care(buyer, AB, action, reply)
     reject(action, dict(reply, p_request_id=uuid4()), '55000')
     assert care(buyer, AB, read, key)['ticket_status'] == 'OPEN'
+    support_lane = 'gs_ops_aftercare_support_rpc'
+    operations_lane = 'gs_ops_aftercare_assign_rpc'
+    staff, unassigned = n['support_staff']
+    roster = care(ops, operations_lane, 'list_city_commercial_support_assignees', key)
+    assert any(row['assignee_id'] == str(staff) for row in roster)
+    assert care(unassigned, support_lane, read, key) is None
+
+    def transition(revision, operation, message=None, assignee=None):
+        return dict(key, p_request_id=uuid4(), p_expected_revision=revision,
+                    p_action=operation, p_message=message, p_assignee_id=assignee,
+                    p_confirmed=True)
+
+    assignment = transition(1, 'ASSIGN', assignee=staff)
+    care(ops, operations_lane, action, assignment)
+    assert care(staff, support_lane, read, key)['ticket_status'] == 'ASSIGNED'
+    start = transition(2, 'START')
+    care(unassigned, support_lane, action, start, denied=True)
+    care(staff, support_lane, action, start)
+    resolve = transition(3, 'RESOLVE', 'QA reviewed the order')
+    care(staff, support_lane, action, resolve)
+    care(staff, support_lane, action, resolve)
+    assert care(buyer, AB, read, key)['ticket_status'] == 'RESOLVED'
+    close = transition(4, 'CLOSE')
+    care(foreign, AB, action, close, denied=True)
+    reject(action, dict(close, p_confirmed=False), '22023')
+    care(buyer, AB, action, close)
+    assert care(buyer, AB, read, key)['ticket_status'] == 'CLOSED'
+    assert care(unassigned, support_lane, read, key) is None
+    assert care(foreign, AB, read, key) is None
     assert care(buyer, AB, 'read_my_city_commercial_customer_receipt', {'p_order':order}) == receipt
     admin()
     assert v("SELECT count(*) FROM marketplace.city_commercial_support_cases") == 1
     assert v("SELECT count(*) FROM marketplace.city_commercial_support_cases WHERE order_id=%s AND owner_user_id=%s AND ticket_id=%s AND mode='test'",order,buyer,ticket) == 1
-    assert v("SELECT array_agg(action ORDER BY revision) FROM marketplace.city_commercial_support_events WHERE ticket_id=%s",ticket) == ['OPEN','CUSTOMER_REPLY']
+    assert v("SELECT array_agg(action ORDER BY revision) FROM marketplace.city_commercial_support_events WHERE ticket_id=%s",ticket) == ['OPEN','CUSTOMER_REPLY','ASSIGN','START','RESOLVE','CLOSE']
     assert v('SELECT count(*) FROM marketplace.payments WHERE order_id=%s',order) == 1
     assert v('SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s',dest) == 0
-    print('PASS enrolled same order support intake and reply replay, conflict, stale revision and outsider isolation', flush=True)
+    print('PASS enrolled same order support intake, assignment, resolution, buyer closure and unchanged receipt', flush=True)
 """
 
 
@@ -82,6 +111,33 @@ def replay(work, sha):
     require(files["native_all.py"].count(anchor) == 1, "missing rollback check")
     files["native_all.py"] = files["native_all.py"].replace(
         anchor, anchor + "'city_commercial_support_cases','city_commercial_support_events','city_commercial_support_policies',")
+    native = files["native_all.py"]
+    staff_lane = "gs_ops_aftercare_support_rpc"
+    operations_lane = "gs_ops_aftercare_assign_rpc"
+    # Extend only the disposable profile with actors for the existing scoped lanes.
+    # These properties enter the existing dual-signed fixture manifest.
+    replacements = [
+        ("contract.update(json.loads((D.parent/'0210-operational-external-routes.json').read_text()))",
+         "support_staff = (uuid4(), uuid4())\ncontract.update(json.loads((D.parent/'0210-operational-external-routes.json').read_text()))"),
+        ("*applicants.values(),outsider,verifier,ops,independent_v,independent_o):",
+         "*applicants.values(),*support_staff,outsider,verifier,ops,independent_v,independent_o):"),
+        ("[APP,VER,OPS,S,P,V,O,R,I,DSP,RCV,AB,AS,AC]:",
+         f"[APP,VER,OPS,S,P,V,O,R,I,DSP,RCV,AB,AS,AC,\"{staff_lane}\",\"{operations_lane}\"]:"),
+        ("AC:[applicants['FRANCHISE']],PAY:", f"AC:[applicants['FRANCHISE']],'{staff_lane}':list(support_staff),'{operations_lane}':[ops],PAY:"),
+        ("'gs_ops_aftercare_counter_rpc','gs_payment_buyer_preflight')}",
+         f"'gs_ops_aftercare_counter_rpc','{staff_lane}','{operations_lane}','gs_payment_buyer_preflight')}}"),
+        (" exercise(globals())",
+         """ for staff_user in support_staff:
+  db.execute("INSERT INTO marketplace.platform_roles(user_id,platform_role) VALUES(%s,'SUPPORT')",(staff_user,))
+ exercise(globals())"""),
+        (" assert val('SELECT count(*) FROM marketplace.orders')==0",
+         """ assert val("SELECT count(*) FROM marketplace.platform_roles WHERE platform_role='SUPPORT'")==0
+ assert val('SELECT count(*) FROM marketplace.orders')==0"""),
+    ]
+    for before, after in replacements:
+        require(native.count(before) == 1, "unexpected isolated support fixture anchor")
+        native = native.replace(before, after)
+    files["native_all.py"] = native
     # Report only uncaught SQLSTATE. Never forward SQL text, arguments or session logs.
     files["native_all.py"] = """import sys
 def report_error(kind, error, trace):
@@ -92,6 +148,8 @@ def report_error(kind, error, trace):
 sys.excepthook = report_error
 """ + files["native_all.py"]
     for name, body in files.items():
+        if name.endswith(".py"):
+            compile(body, name, "exec")
         (target / name).write_text(body)
     tmp = work / "tmp"
     tmp.mkdir()
@@ -119,7 +177,7 @@ sys.excepthook = report_error
             f"six-role exit={result.returncode} phase counts={counts}")
     print(json.dumps(dict(source=sha, archive=archive, manifest=manifest, phases=counts,
                           enrolled=6, scoped_documents=18, native_pickup=1, rollback=True,
-                          support_events=2, staff_resolution=False, guest_bag=False, returns=False, hosted=False)))
+                          support_events=6, staff_resolution=True, guest_bag=False, returns=False, hosted=False)))
 
 
 if __name__ == "__main__":
