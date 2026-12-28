@@ -298,7 +298,16 @@ export function mountCityCommercialBag(path,target){
  async function render(localOnly=false,focusOrigin=null,missingSlotScope=null){
   const version=++localVersion;if(!live())return;
   if(networkLocked||offline()){body.replaceChildren(el("p","थैले की जानकारी सुरक्षित रूप से छिपी है। नेटवर्क लौटने पर अपना खाता फिर जाँचें।"));if(!offline())body.append(btn("सुरक्षित थैला फिर खोलें",()=>void reopen()));return;}
-  const id=localOnly?user:await account();if(!live()||version!==localVersion)return;
+  let id;
+  try{id=localOnly?user:await account();}
+  catch{
+   if(live()&&version===localVersion){
+    body.replaceChildren();
+    notice("खाते की पुष्टि नहीं हुई। खाते की स्थिति फिर जाँचें।");
+   }
+   return;
+  }
+  if(!live()||version!==localVersion)return;
   const restoreFocus=focusOrigin&&focusOrigin===document.activeElement;
   const previousCard=restoreFocus?focusOrigin.closest('[data-commercial-bag-entry]'):null;
   const restoreScope=previousCard?.dataset.commercialBagEntry;
