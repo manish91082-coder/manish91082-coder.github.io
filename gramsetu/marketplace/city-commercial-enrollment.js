@@ -186,10 +186,10 @@ export async function renderCityCommercialEnrollment(path,target=document.queryS
         const consent={privacy_notice_version:policy.privacy_version,application_processing:true,accuracy_declaration:true,approval_boundary_acknowledged:true};
         const snapshot=JSON.stringify({payload,consent});
         if(pending&&pending.policyId===policy.policy_id&&pending.snapshot!==snapshot){status.textContent="पिछले आवेदन की स्थिति स्पष्ट नहीं। विवरण बदलकर दोबारा न भेजें; अधिकृत सहायता लें।";return;}
-        pending??={policyId:policy.policy_id,snapshot,request:crypto.randomUUID()};
-        if(pending.policyId!==policy.policy_id){status.textContent="शर्तें बदली हैं; पहले पुराने आवेदन की स्थिति स्पष्ट करें।";return;}
-        const attempt=pending;
-        await mutate(version,f,()=>rpc(role==="DELIVERY"?"submit_city_commercial_delivery_enrollment":"submit_city_commercial_enrollment",{...(role==="DELIVERY"?{}:{p_role:role}),p_policy_id:policy.policy_id,p_terms_sha256:policy.terms_sha256,p_privacy_sha256:policy.privacy_sha256,p_payload:payload,p_consent:consent,p_request_id:attempt.request,p_confirmed:true}),"आवेदन की सर्वर से दोबारा जाँच की जा रही है।",
+        const attempt=pending??{policyId:policy.policy_id,snapshot,request:crypto.randomUUID()};
+        if(attempt.policyId!==policy.policy_id){status.textContent="शर्तें बदली हैं; पहले पुराने आवेदन की स्थिति स्पष्ट करें।";return;}
+
+        await mutate(version,f,()=>{pending=attempt;return rpc(role==="DELIVERY"?"submit_city_commercial_delivery_enrollment":"submit_city_commercial_enrollment",{...(role==="DELIVERY"?{}:{p_role:role}),p_policy_id:policy.policy_id,p_terms_sha256:policy.terms_sha256,p_privacy_sha256:policy.privacy_sha256,p_payload:payload,p_consent:consent,p_request_id:attempt.request,p_confirmed:true});},"आवेदन की सर्वर से दोबारा जाँच की जा रही है।",
           response=>{attempt.acknowledgedId=response.toLowerCase();});
       });
     }catch{if(safe(version)){body.replaceChildren();status.textContent="जाँची हुई शर्तें या निजी रिकॉर्ड उपलब्ध नहीं हैं। अभी आवेदन नहीं भेजा जा सकता।";}}
@@ -203,7 +203,25 @@ export async function renderCityCommercialEnrollment(path,target=document.queryS
     if(recoverFocus)status.focus();
     f.inert=true;refreshButton.disabled=true;
     try{
-      if(await currentUser()!==user||!safe(version))return;
+      // A reconnect cannot confirm a click made before connectivity was lost.
+      // Only the pre-dispatch session read is interruptible.
+      let interrupted=navigator.onLine===false;
+      const interrupt=()=>{interrupted=true;};
+      window.addEventListener("offline",interrupt);
+      let actor;
+      try{if(!interrupted)actor=await currentUser();}
+      catch{actor=null;}
+      finally{window.removeEventListener("offline",interrupt);}
+      if(!safe(version))return;
+      if(interrupted||navigator.onLine===false){
+        status.textContent=onAcknowledged?"कनेक्शन टूट गया। आवेदन नहीं भेजा गया। इंटरनेट जुड़ने पर विवरण जाँचकर फिर पुष्टि करें।":"कनेक्शन टूट गया। प्रोफ़ाइल बनाने का अनुरोध नहीं भेजा गया। इंटरनेट जुड़ने पर फिर पुष्टि करें।";
+        return;
+      }
+      if(actor!==user){
+        body.replaceChildren();
+        status.textContent="खाते की पुष्टि नहीं हुई। स्थिति फिर जाँचें।";
+        return;
+      }
       const response=await operation();
       if(!safe(version))return;
       if(!ids.test(response))throw Error("UNVERIFIED_MUTATION_RESPONSE");
