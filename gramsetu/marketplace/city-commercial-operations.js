@@ -619,7 +619,8 @@ function validShortage(row,role){
 export function mountCityPickupShortage(panel,{role,actor,getSession,isCurrent,callRpc}){
  const {list,choose}=SHORTAGE_OPS;
  const buyer=role==="BUYER";
- const live=()=>!disposed&&panel.isConnected&&isCurrent()&&!document.hidden;
+ const scoped=()=>!disposed&&panel.isConnected&&isCurrent();
+ const live=()=>scoped()&&!document.hidden&&document.visibilityState!=="hidden";
  let disposed=false,busy=false,deadlineTimer;
  const pending=new Map(),resolved=new Set();
  let generation=0;
@@ -640,8 +641,10 @@ export function mountCityPickupShortage(panel,{role,actor,getSession,isCurrent,c
 
  async function sameActor(){
   if(!live())return false;
-  if(actorOf(await getSession())===actor&&live())return true;
-  dispose();return false;
+  const owner=actorOf(await getSession());
+  if(owner!==actor||!scoped()){dispose();return false;}
+  // Hidden completion suppresses rendering without erasing the owner's retry or ACK.
+  return live();
  }
  function setBusy(value){
   busy=value;

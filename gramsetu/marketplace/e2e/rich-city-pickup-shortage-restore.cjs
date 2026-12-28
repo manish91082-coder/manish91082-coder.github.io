@@ -196,11 +196,14 @@ async function run(browser,width){
  const outcome=await page.evaluate(async({actor,entry,operations})=>{
   const {mountCityPickupShortage}=await import("./city-commercial-operations.js");
   const panel=document.querySelector("main"),writes=[];
-  let pause=false,release,readback=false;
-  const mount=mountCityPickupShortage(panel,{actor,role:"BUYER",isCurrent:()=>true,getSession:async()=>({user:{id:actor}}),
+  let pause=false,release,readback=false,pauseOwner=false,finishOwner,unknown=false;
+  const mount=mountCityPickupShortage(panel,{actor,role:"BUYER",isCurrent:()=>true,getSession:async()=>{
+   if(pauseOwner){pauseOwner=false;await new Promise(resolve=>{finishOwner=resolve;});}
+   return {user:{id:actor}};
+  },
    callRpc:async(name,args)=>{
     if(name===operations.choose){
-     writes.push(args);entry.status=entry.buyer_choice=args.p_choice;pause=readback;return args.p_order;
+     writes.push(args);if(unknown)throw Error("lost");entry.status=entry.buyer_choice=args.p_choice;pause=readback;return args.p_order;
     }
     if(name!==operations.list)throw Error(name);
     if(pause){pause=false;await new Promise(resolve=>{release=resolve;});}
@@ -233,8 +236,24 @@ async function run(browser,width){
   const noReplay=!panel.querySelector("form");
   Object.assign(entry,recorded);await refresh();
   const confirmed=panel.textContent.includes("पूरा सामान मिलने तक इंतज़ार चुना");
+  const hiddenOwner=async()=>{
+   pauseOwner=true;await refresh();
+   Object.defineProperty(document,"hidden",{configurable:true,value:true});
+   document.dispatchEvent(new Event("visibilitychange"));
+   finishOwner();await tick();
+   delete document.hidden;document.dispatchEvent(new Event("visibilitychange"));await tick();
+   if(panel.querySelector("article"))throw Error("late hidden owner repainted");
+   await refresh();
+  };
+  entry.status="CHOICE_PENDING";entry.buyer_choice=null;
+  await hiddenOwner();
+  if(panel.querySelector("form")||!panel.querySelector("button"))throw Error("hidden owner lost acknowledged state");
+  const acknowledgedWrites=writes.length;
+  entry.order_id=actor;unknown=true;await refresh();await submit();
+  await hiddenOwner();await submit();
+  if(writes.length!==3||JSON.stringify(writes[1])!==JSON.stringify(writes[2]))throw Error("hidden owner lost unknown request");
   mount.dispose();
-  return {suppressed,lateList,lateSaved,noReplay,confirmed,writes:writes.length};
+  return {suppressed,lateList,lateSaved,noReplay,confirmed,writes:acknowledgedWrites};
  },{actor:BUYER,entry:original,operations});
  assert.deepEqual(outcome,{suppressed:true,lateList:true,lateSaved:true,noReplay:true,confirmed:true,writes:1});
  console.log("PASS mutable shortage adapter, offset limits and interrupted list/acknowledged readback",width);
