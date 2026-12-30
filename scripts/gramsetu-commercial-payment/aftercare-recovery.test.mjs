@@ -64,3 +64,24 @@ test('restricted role and fixed statements; claim and generic SQL unavailable',a
  const run=createRestrictedAftercareRunner(cfg);await assert.rejects(run('SELECT gramsetu_refund_runtime.claim($1,$2,$3)',[job.refundId,'acc_QA','test']),/statement_denied/);
  await assert.rejects(run('SELECT 1',[]),/statement_denied/);assert.deepEqual(await run(Q[0],[job.refundId,'acc_QA','test',job.packetSha256]),{rows:[{value:true}]});
 });
+
+test('pending observation cannot undercut a previously recorded refund',async()=>{
+ const payment={status:'captured',amount_refunded:250},refund={amount:500,status:'pending'};
+ const f=fixture({override:{kind:'RETURN',priorRefundedMinor:250,amountMinor:500},refund,payment});
+ async function observe(total,state){
+  payment.amount_refunded=total;
+  assert.deepEqual(await f.api.reconcile(job),{state,canonicalState:'REVIEW',committed:false});
+ }
+ await observe(250,'PROCESSING');
+ await observe(249,'REVIEW');
+ await observe(249,'REVIEW');
+ await observe(751,'REVIEW');
+ refund.status='processed';
+ await observe(750,'VERIFIED_PROVIDER_ONLY');
+ refund.status='unknown';
+ await assert.rejects(f.api.reconcile(job),/provider_binding_mismatch/);
+ assert.deepEqual(f.calls,Array(6).fill(Q[0]));
+ assert.equal(f.fetches.length,12);
+ assert.ok(f.fetches.every(([,opts])=>opts.method==='GET'));
+ assert.equal(f.b.state,'REVIEW');
+});

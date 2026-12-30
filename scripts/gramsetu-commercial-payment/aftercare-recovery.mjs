@@ -67,6 +67,7 @@ export function createPickupAftercareRecovery({config={},runCommitted,fetchImpl}
   const [r,p]=await Promise.all([get('/payments/'+b.providerPaymentId+'/refunds/'+b.providerRefundId),get('/payments/'+b.providerPaymentId)]);
   const receipt='gr_'+createHash('sha256').update(b.refundId).digest('hex').slice(0,36);
   need(r?.entity==='refund'&&r.id===b.providerRefundId&&r.payment_id===b.providerPaymentId&&r.amount===b.amountMinor&&r.currency===b.currency&&r.receipt===receipt&&['pending','processed','failed'].includes(r.status)&&p?.entity==='payment'&&p.id===b.providerPaymentId&&p.order_id===b.providerOrderId&&p.amount===b.paymentAmountMinor&&p.currency===b.currency&&p.captured===true&&['captured','refunded'].includes(p.status)&&minor(p.amount_refunded)&&p.amount_refunded<=p.amount,'aftercare_provider_binding_mismatch');
+  if(p.amount_refunded<b.priorRefundedMinor)return {state:'REVIEW',canonicalState:b.state,committed:false};
   const exact=p.amount_refunded===b.priorRefundedMinor+b.amountMinor;
   return {state:r.status==='processed'&&exact?'VERIFIED_PROVIDER_ONLY':r.status==='pending'&&p.amount_refunded<=b.priorRefundedMinor+b.amountMinor?'PROCESSING':'REVIEW',canonicalState:b.state,committed:false};
  }
