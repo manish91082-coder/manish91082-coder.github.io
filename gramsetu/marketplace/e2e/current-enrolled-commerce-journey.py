@@ -2,6 +2,7 @@
 Browser enrolment and catalogue, then signed native calls, no guest bag or returns.
 Uses the same closed build and dependency checks as the separate batch test.
 """
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -99,6 +100,54 @@ def replay(work, sha):
     archive = digest(work / "closed.zip")
     manifest = digest(market / "review-manifest.json")
     files = {p.name: p.read_text() for p in [*fixture.glob("*.py"), fixture / "browser.cjs"]}
+    # Apply the reviewed franchise assertion to the disposable driver before substituting build pins.
+    browser = files["browser.cjs"]
+    require(hashlib.sha256(browser.encode()).hexdigest() == "0f188fea7986e9f418c06a4dbd242e532cd57ba4cfebbff3da103076222d941d", "unexpected franchise fixture source")
+    marker = '    await go(docpath(role));await ready();assert.equal(await docs.locator'
+    require(browser.count(marker) == 1, "franchise fixture anchor changed")
+    addition = """    let franchiseReference;
+    if (role === 'FRANCHISE') {
+      const reference = panel.locator('[data-enrollment-reference]');
+      await reference.waitFor({state:'visible'});
+      franchiseReference = await reference.innerText();
+      assert.match(franchiseReference,/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i);
+    }
+"""
+    browser = browser.replace(marker, addition + marker)
+    marker = "    console.error('PASS actual V8 enrollment+documents '+role);"
+    require(browser.count(marker) == 1, "franchise fixture anchor changed")
+    addition = """    if (role === 'FRANCHISE') {
+      let submits = 0;
+      const countSubmit = request => {
+        if (new URL(request.url()).pathname.endsWith('/submit_city_commercial_enrollment')) submits++;
+      };
+      page.on('request',countSubmit);
+      try {
+        for (const width of [390,1440]) {
+          await page.setViewportSize({width,height:900});
+          await go('/workspaces');
+          const link = panel.locator('a[href="#/workspace/franchise/application"]');
+          await link.waitFor({state:'visible'});
+          assert.equal(await link.count(),1);
+          await link.click();
+          assert.equal(new URL(page.url()).hash,'#/workspace/franchise/application');
+          for (const reload of [false,true]) {
+            if (reload) await page.reload();
+            const reference = panel.locator('[data-enrollment-reference]');
+            await reference.waitFor({state:'visible'});
+            assert.equal(await reference.count(),1);
+            assert.equal(await reference.innerText(),franchiseReference);
+            assert.match(await reference.locator('..').innerText(),/आवेदन संदर्भ/);
+          }
+          assert.equal(submits,0);
+          console.error('PASS original franchise application readback '+width);
+        }
+      } finally { page.off('request',countSubmit); }
+    }
+"""
+    browser = browser.replace(marker, addition + marker)
+    require(hashlib.sha256(browser.encode()).hexdigest() == "05395460dfd567eb472adb5ebf99ef601e352f6bd2da08e6f40a343a481bc16b", "unexpected composed franchise driver")
+    files["browser.cjs"] = browser
     for old, new, count in [
         ("c13e0adec6e2424a416834f6f28167cd5285134e", sha, 3),
         ("153b927689c407a3fabd667b8652e53d8cdd8e2f1526947d2577b1a27c81934a", archive, 2),
@@ -256,7 +305,10 @@ sys.excepthook = report_error
     counts = [sum(s.startswith("PASS " + p) for s in lines) for p in phases]
     require(result.returncode == 0 and counts == [6, 6] + [1] * 8,
             f"six-role exit={result.returncode} phase counts={counts}")
-    print(json.dumps(dict(source=sha, archive=archive, manifest=manifest, phases=counts,
+    franchise = [line for line in lines if line.startswith("PASS original franchise application readback ")]
+    require(franchise == [f"PASS original franchise application readback {width}" for width in (390, 1440)],
+            "franchise application readback receipts incomplete")
+    print(json.dumps(dict(franchise_application=franchise, source=sha, archive=archive, manifest=manifest, phases=counts,
                           catalogue_readbacks=expected_readbacks, enrolled=6, scoped_documents=18, native_pickup=1, rollback=True,
                           support_events=6, staff_resolution=True, guest_bag=False, returns=False, hosted=False)))
 
