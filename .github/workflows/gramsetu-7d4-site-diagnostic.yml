@@ -1,0 +1,133 @@
+name: GramSetu one-attempt historical refund site diagnostic
+on:
+  pull_request:
+    types: [synchronize]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: gramsetu-7d4-site-diagnostic-only
+  cancel-in-progress: false
+jobs:
+  observe-synthetic-refund:
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.action == 'synchronize' &&
+      github.repository == 'manish91082-coder/manish91082-coder.github.io' &&
+      github.event.pull_request.number == 48 &&
+      github.event.pull_request.draft == true &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'gramsetu-city-operational-mvp-20261223' &&
+      github.event.pull_request.base.ref == 'main' &&
+      github.event.before == '28fe695c840ff746b2027f640989c1460db76615' &&
+      github.event.after == github.event.pull_request.head.sha &&
+      github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify exact triggering source
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        working-directory: .
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          parent=28fe695c840ff746b2027f640989c1460db76615
+          test "$(git show -s --format=%P HEAD)" = "$parent"
+          test "$(git rev-parse "$parent^{tree}")" = 38c5ad4082a1d97313df27fb923c70dbb24101c6
+          diff -u <(printf '%s\n' .github/workflows/gramsetu-7d4-site-diagnostic.yml scripts/qa/refund-7d4-observer-v3/attachment.py scripts/qa/refund-7d4-observer-v3/check_sites.py scripts/qa/refund-7d4-observer-v3/compose_binding.py scripts/qa/refund-7d4-observer-v3/coverage.json scripts/qa/refund-7d4-observer-v3/proposal.py scripts/qa/refund-7d4-observer-v3/supervisor.py scripts/qa/refund-7d4-observer-v3/test_attachment.py scripts/qa/refund-7d4-observer-v3/test_composed.py scripts/qa/refund-7d4-observer-v3/test_offline.py scripts/qa/refund-7d4-observer-v3/test_supervisor.py | LC_ALL=C sort) <(git diff --name-only "$parent" HEAD | LC_ALL=C sort)
+          test -z "$(git ls-tree -r HEAD -- .github/workflows/gramsetu-7d4-site-diagnostic.yml scripts/qa/refund-7d4-observer-v3 | grep -v '^100644 blob ' || true)"
+          test -z "$(git diff --diff-filter=ACMRTUXB --name-only "$parent" HEAD | grep -vE '^(.github/workflows/gramsetu-7d4-site-diagnostic.yml|scripts/qa/refund-7d4-observer-v3/)' || true)"
+          sha256sum --strict --check - <<'PINS'
+          f621a1aeb78313efc29fb4d8cc536859d15159a41ec07874c6da01cdaac7bf27  scripts/prepare_gramsetu_historical_review.sh
+          b29de888ed279f8454be757d83277d3f1d60ee159c504131da709b6e0f71a5d3  scripts/qa/refund-7d4-observer-v2/compose.py
+          2b6ae6cd5943f5d879ad6046a328ca19ef2e0fc0eda3e0b4fb3b25c40fe4d2f0  scripts/qa/refund-7d4-observer-v2/diagnostic.py
+          cb8d120df1d1c3ddf1601c9e6cb2f89d80fc3a7f56e2ad24d107e48e20773699  scripts/qa/refund-7d4-observer-v2/observe.py
+          9633ba28f3259b5cc81d476c77aa676dc5c6ab25026677ff68cf13fbd7822a80  scripts/qa/refund-7d4-observer-v2/test_source.py
+          9a1eed627b4620a5b379374b41826ec0d8dcac13bf851848aec361f7d992b64f  scripts/qa/refund-7d4-observer-v3/attachment.py
+          4ea648a6ccf841e4e1b565e51750e9029fcdfd57a6e6bcaa4faace20233db13a  scripts/qa/refund-7d4-observer-v3/check_sites.py
+          4e9234e245cb28bd274151aa81a35fd328b41a2a3204db1850d702df6ff71707  scripts/qa/refund-7d4-observer-v3/compose_binding.py
+          34cf6e954fea00bcd5a5c1c52f0d42fe3d8bf57c199a17e38eef2be992809d95  scripts/qa/refund-7d4-observer-v3/coverage.json
+          ad88c3ea073365864309d20d4df7760a68485ee942aa60065474708dd17238a3  scripts/qa/refund-7d4-observer-v3/proposal.py
+          279b89b67960ba055c6dce89d0079360bfc07f6f770e6b577aa987371c82f529  scripts/qa/refund-7d4-observer-v3/supervisor.py
+          256470b6f66017d77a8deefbab388eb6cc375f40c11293f6e5a6a93e7529e611  scripts/qa/refund-7d4-observer-v3/test_attachment.py
+          a6b45c98e3a38c67a08e90be268174dce426775ef06b6b560d4cba57a4b4764c  scripts/qa/refund-7d4-observer-v3/test_composed.py
+          e58f0bf5c3a4dcacf9ce6bcdf6e22eac2d32d0a21241c8d7a8b25b240df09e00  scripts/qa/refund-7d4-observer-v3/test_offline.py
+          4ac0d5f61518fd388863e14fb218a1ee39b39ae37ab0a2ba0a298c76c77c80d3  scripts/qa/refund-7d4-observer-v3/test_supervisor.py
+          PINS
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.16'
+          architecture: 'x64'
+      - name: Check pinned compiler and offline attachment
+        working-directory: .
+        run: |
+          set -euo pipefail
+          python3 -c "import sys; assert sys.implementation.name=='cpython' and sys.version_info[:3]==(3,12,16) and __debug__"
+          actor=scripts/gramsetu-commercial-payment/actor-runtime-review
+          d=scripts/qa/refund-7d4-observer-v3
+          python3 -B "$d/check_sites.py" "$actor/review-rich-dispatcher-refund-local/browser-refund-driver.py" "$RUNNER_TEMP/site-map.json"
+          cmp "$d/coverage.json" "$RUNNER_TEMP/site-map.json"
+          python3 -B "$d/test_offline.py" "$actor" "$RUNNER_TEMP/site-labels.json"
+          python3 -B "$d/test_attachment.py"
+          python3 -B "$d/test_supervisor.py"
+          python3 -B "$d/test_composed.py" "$actor"
+          python3 -B scripts/qa/refund-7d4-observer-v2/test_source.py "$actor"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exact locked disposable test dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install pinned browser test dependencies
+        working-directory: gramsetu/marketplace/e2e
+        run: |
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          python3 -m venv "$RUNNER_TEMP/gs-refund-order-python"
+          "$RUNNER_TEMP/gs-refund-order-python/bin/python" -m pip install --disable-pip-version-check 'playwright==1.62.0'
+      - name: Prepare explicit historical UI source and exact trigger review harness
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: bash "$GITHUB_WORKSPACE/scripts/prepare_gramsetu_historical_review.sh"
+      - name: Observe isolated historical refund stage and rollback
+        run: |
+          set -euo pipefail
+          umask 077
+          cd "$GS_HIST_ACTOR"
+          export GS_SOURCE_ROOT="$(git rev-parse --show-toplevel)"
+          export GS_TEST_CHROMIUM="$(cd "$GS_SOURCE_ROOT/gramsetu/marketplace/e2e" && node -e 'console.log(require("playwright").chromium.executablePath())')"
+          test -x "$GS_TEST_CHROMIUM"
+          export PATH="$RUNNER_TEMP/gs-refund-order-python/bin:$PATH"
+          PIN=7d4c54cdac6c33dd170757090ecf6e8be85d4a65
+          git cat-file -e "$PIN^{commit}" || git fetch --no-tags --depth=1 origin "$PIN"
+          scratch=$(mktemp -d "$RUNNER_TEMP/refund-observer-archive.XXXXXXXX")
+          trap 'rm -rf "$scratch"' EXIT
+          python3 "$GS_SOURCE_ROOT/scripts/package_gramsetu_rich_city_closed.py" --repo "$GS_SOURCE_ROOT" --sha "$PIN" --out "$scratch/review.zip"
+          echo "b80d4b2a4a22a5aec6403799a53ef3e59d2759e786c5606ca7259512d800dbbd  $scratch/review.zip" | sha256sum -c -
+          python3 -m zipfile -e "$scratch/review.zip" "$scratch/extract"
+          export GS_CLOSED_ROOT="$scratch/extract/gramsetu/marketplace"
+          base="$GS_SOURCE_ROOT/scripts/gramsetu-commercial-payment/actor-runtime-review"
+          export GS_TEXT_REVIEW_ROOT="$base/review-rich-dispatcher-refund-local/host-binder"
+          export GS_CURRENT_HOST_SCRIPT="$base/review-rich-dispatcher-refund-local/browser-refund-host-tunnel-review-v2.mjs"
+          export GS_CURRENT_BROWSER_DRIVER="$base/review-rich-dispatcher-refund-local/browser-refund-driver.py"
+          export GS_CORE_REVIEW_ROOT="$base/review-0256-hardened"
+          export GS_PICKUP_REVIEW_ROOT="$base/review-0257-v8"
+          export GS_AFTERCARE_REVIEW_ROOT="$base/review-fulfilment-aftercare-http"
+          (cd review-rich-dispatcher-refund-local && sha256sum -c SHA256SUMS && sha256sum -c SHA256SUMS-tunnel-review-v2 && node --test test.mjs)
+          (cd review-current-native-refund-7d4 && sha256sum -c SHA256SUMS && sha256sum -c SOURCE-PINS.txt)
+          python3 -B "$GITHUB_WORKSPACE/scripts/qa/refund-7d4-observer-v3/supervisor.py"
+      - name: Remove owned historical review worktree
+        if: always()
+        run: |
+          if [[ -n "${GS_HIST_ROOT:-}" && "$GS_HIST_ROOT" == "$RUNNER_TEMP"/gs-historical-ui.*/source ]]; then
+            git -C "$GITHUB_WORKSPACE" worktree remove --force "$GS_HIST_ROOT"
+          fi
