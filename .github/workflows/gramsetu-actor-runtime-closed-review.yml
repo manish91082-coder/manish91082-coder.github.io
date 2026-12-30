@@ -27,6 +27,10 @@ on:
       - 'scripts/reviewed-gramsetu-signed-journey-source.inventory'
       - 'scripts/verify_gramsetu_storefront_review.py'
       - 'scripts/reviewed-gramsetu-storefront-source.inventory'
+      - 'scripts/verify_gramsetu_directory_review.py'
+      - 'scripts/reviewed-gramsetu-directory-source.inventory'
+      - 'scripts/verify_gramsetu_directory_complete.py'
+      - 'scripts/reviewed-gramsetu-directory-complete.inventory'
       - 'scripts/verify_gramsetu_signed_journey_source.py'
       - 'scripts/verify_gramsetu_7a27a957_review.py'
       - 'scripts/verify_gramsetu_reviewed_v6_1_source.py'
@@ -528,7 +532,7 @@ jobs:
           set -euo pipefail
           cd "$GITHUB_WORKSPACE"
           test "$(git rev-parse HEAD)" = "$CURRENT_TRIGGER"
-          python3 scripts/verify_gramsetu_storefront_review.py --repo . --sha "$CURRENT_TRIGGER"
+          python3 scripts/verify_gramsetu_directory_complete.py --repo . --sha "$CURRENT_TRIGGER"
           # Retain exact immutable V5.9 39-flag application evidence; V6 native
           # rebind remains a separate review, not implied by this historical run.
           git cat-file -e "$HISTORICAL_V59^{commit}" || git fetch --no-tags --depth=1 origin "$HISTORICAL_V59"
@@ -1862,7 +1866,7 @@ jobs:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -euo pipefail
-          python3 scripts/verify_gramsetu_storefront_review.py --repo . --sha "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_directory_complete.py --repo . --sha "$EXPECTED_SHA"
           A=scripts/gramsetu-commercial-payment/actor-runtime-review
           # Frozen exact 39decd HOME component/native rollback and Fetch boundary proof integrity only.
           # HOME write mount is NOT commissioned; Fetch default503 and modeled read only, not real provider/host.
@@ -2020,7 +2024,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          python3 scripts/verify_gramsetu_storefront_review.py --repo . --sha "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_directory_complete.py --repo . --sha "$EXPECTED_SHA"
           (cd scripts/gramsetu-commercial-payment/actor-runtime-review; npm ci --ignore-scripts --no-audit --no-fund)
           (cd gramsetu/marketplace/e2e; PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund; npx playwright install --with-deps chromium)
           python3 -m venv "$RUNNER_TEMP/gs-current-v60-python"
@@ -2143,7 +2147,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          python3 scripts/verify_gramsetu_storefront_review.py --repo . --sha "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_directory_complete.py --repo . --sha "$EXPECTED_SHA"
           (cd scripts/gramsetu-commercial-payment/actor-runtime-review; npm ci --ignore-scripts --no-audit --no-fund)
           (cd gramsetu/marketplace/e2e; PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund; npx playwright install --with-deps chromium)
           python3 -m venv "$RUNNER_TEMP/gs-durable-v60-python"

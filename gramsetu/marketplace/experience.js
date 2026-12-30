@@ -82,6 +82,40 @@ import { readWithLocalHindiVoice } from "./local-hindi-speech.js";
     }).join("");
   }
 
+  // LGD snapshot admitted with this build; a later release needs a reviewed snapshot.
+  function usableMpDirectory(master) {
+    if (master?.schema_version !== "gramsetu-mp-administrative-master/1.0" ||
+        master.state?.code !== "23" || master.snapshot?.source_date !== "07Dec2026") return false;
+    const levels = ["districts", "blocks", "subdistricts"];
+    if (!levels.every(level => Array.isArray(master[level]) && master[level].length > 0 &&
+        master.summary?.[level] === master[level].length)) return false;
+    if (master.blocks.length !== 313 || master.subdistricts.length !== 445) return false;
+    const expectedCodes = new Set("390 391 392 393 394 395 396 397 398 399 400 401 402 403 404 405 406 407 408 409 410 411 412 413 414 415 416 417 418 419 420 421 422 423 424 425 426 427 428 429 430 431 432 433 434 435 436 437 638 639 667 722 766 784 785".split(" "));
+    const hasName = value => typeof value === "string" && value.trim().length > 0;
+    const totals = new Map();
+    const names = new Set();
+    for (const district of master.districts) {
+      if (!expectedCodes.delete(district?.code) || !hasName(district.name) || !hasName(district.ui_name)) return false;
+      const name = district.ui_name.normalize("NFC").trim().toLowerCase();
+      if (names.has(name)) return false;
+      names.add(name);
+      totals.set(district.code, {blocks: 0, subdistricts: 0});
+    }
+    if (expectedCodes.size) return false;
+    for (const level of ["blocks", "subdistricts"]) {
+      const seen = new Set();
+      for (const row of master[level]) {
+        const parent = totals.get(row?.district_code);
+        if (!parent || !hasName(row.name) || !hasName(row.code) || seen.has(row.code)) return false;
+        seen.add(row.code);
+        parent[level]++;
+      }
+    }
+    return master.districts.every(district => {
+      const count = totals.get(district.code);
+      return district.block_count === count.blocks && district.subdistrict_count === count.subdistricts;
+    });
+  }
   function mpDistrictRecord(name) {
     if (!state.mpMaster) return null;
     return state.mpMaster.districts.find(function (x) { return x.ui_name === name || x.name === name; }) || null;
@@ -148,7 +182,7 @@ import { readWithLocalHindiVoice } from "./local-hindi-speech.js";
   }
   function mpMasterPanel(districtName) {
     if (!state.mpMaster) return '<section class="gs-card" data-testid="mp-admin-master"><h3>MP Administrative Master</h3><p>Master data अभी उपलब्ध नहीं है।</p></section>';
-    var master = state.mpMaster, selected = mpDistrictRecord(districtName || selectedDistrict()) || mpDistrictRecord("Ujjain");
+    var master = state.mpMaster, selected = mpDistrictRecord(districtName || selectedDistrict()) || mpDistrictRecord("Ujjain") || master.districts[0];
     var rows = master.districts.slice().sort(function (a,b) { return a.ui_name.localeCompare(b.ui_name, "en"); }).map(function (x) {
       return '<tr data-gs-mp-master-row data-search="' + esc(x.ui_name.toLowerCase()) + '"><td><b>' + esc(x.ui_name) + '</b><small class="gs-mp-code">LGD ' + esc(x.code) + '</small></td><td>' + x.block_count + '</td><td>' + x.subdistrict_count + '</td><td><button class="gs-action ghost" type="button" data-gs-mp-master-pick="' + esc(x.ui_name) + '">देखें</button></td></tr>';
     }).join("");
@@ -307,14 +341,14 @@ import { readWithLocalHindiVoice } from "./local-hindi-speech.js";
     html+='<div class="gs-ops-simulation-banner"><b>DEMO PANELS ONLY</b><span>नीचे के DEMO records और preview actions केवल इस browser session में हैं। Staging reviewer panel, जब enabled हो, अलग authenticated Neon RPC और server-side role gate इस्तेमाल करता है।</span></div>';
     if(sub==="overview") {
       html+=opsModuleHead("CONTROL ROOM","संचालन नियंत्रण कक्ष","Review queues, catalogue integrity, fulfilment exceptions और human-review tasks का एक ही दृश्य।");
-      html+='<div class="gs-grid"><div data-testid="ops-open-reviews">'+metric("खुले आवेदन",String(demo.applicants.filter(x=>["SUBMITTED","UNDER_REVIEW","NEEDS_INFORMATION"].includes(x.status)).length),"केवल synthetic review queue","▤")+'</div>'+metric("Catalogue references",number(catalogue.length),"Seed references, orderable products नहीं","◫")+metric("Demo order scenarios",String(demo.orders.length),"कोई वास्तविक ग्राहक order नहीं","▣")+metric("Session audit events",String(demo.events.length),"केवल इस tab/session में","◷")+metric("MP districts",String(state.mpMaster ? state.mpMaster.summary.districts : 0),"LGD reference master","⌖")+metric("Blocks / tehsils",String(state.mpMaster ? state.mpMaster.summary.blocks + " / " + state.mpMaster.summary.subdistricts : "0 / 0"),"Distinct administrative levels","▦")+'</div>';
+      html+='<div class="gs-grid"><div data-testid="ops-open-reviews">'+metric("खुले आवेदन",String(demo.applicants.filter(x=>["SUBMITTED","UNDER_REVIEW","NEEDS_INFORMATION"].includes(x.status)).length),"केवल synthetic review queue","▤")+'</div>'+metric("Catalogue references",number(catalogue.length),"Seed references, orderable products नहीं","◫")+metric("Demo order scenarios",String(demo.orders.length),"कोई वास्तविक ग्राहक order नहीं","▣")+metric("Session audit events",String(demo.events.length),"केवल इस tab/session में","◷")+metric("MP districts",String(state.mpMaster ? state.mpMaster.summary.districts : "उपलब्ध नहीं"),"LGD reference master","⌖")+metric("Blocks / tehsils",String(state.mpMaster ? state.mpMaster.summary.blocks + " / " + state.mpMaster.summary.subdistricts : "उपलब्ध नहीं"),"Distinct administrative levels","▦")+'</div>';
       html+='<div class="gs-ops-quick-grid">'+[
         ["आवेदन समीक्षा","Identity, organisation, site और evidence checklist","verification"],
         ["Catalogue moderation","Source reference, locality और evidence gaps","catalogue"],
         ["Order / fulfilment","Packing, handover और exception scenarios","orders"],
         ["Partner network","Capability और territory request review","partners"],
         ["AI suggestions","Evidence-linked सुझाव, human disposition","ai"],
-        ["MP territory master","55 districts, 313 blocks, 445 sub-districts","system"],
+        ["MP territory master","जिला, विकासखंड और तहसील की संदर्भ सूची","system"],
         ["Audit trail","इस session के preview actions","audit"]
       ].map(x=>'<a class="gs-card gs-ops-quick-link" href="#/workspace/ops/'+x[2]+'"><p class="gs-kicker">OPS MODULE</p><h3>'+x[0]+'</h3><p>'+x[1]+'</p><span>खोलें →</span></a>').join("")+'</div>';
       html+='<div class="gs-card"><h3>Release guardrails</h3>'+checks([{title:"Public marketplace pages",note:"Catalogue/source information only",done:true},{title:"Seller and origin verification",note:"Server-side evidence and reviewer decision required",done:false},{title:"Media rights and exact-SKU match",note:"All existing images remain preview-only until cleared",done:false},{title:"Price, stock and serviceability",note:"No checkout before authorised data is connected",done:false},{title:"Authenticated intake and RBAC/RLS",note:"Backend release gate, not a browser-only control",done:false}])+'</div>';
@@ -2073,7 +2107,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       }
     } else if(role==="franchise") {
       if(sub==="overview") {
-        html+='<div class="gs-grid">'+metric("Requested territory","0","No territory submitted","⌖")+metric("Active stores","0","No agreement","⌂")+metric("Service modules","0","No operation activated","▤")+metric("Commercial terms","Pending","No fee / ROI promise","₹")+metric("MP districts",String(state.mpMaster ? state.mpMaster.summary.districts : 0),"LGD reference master","⌖")+metric("Development blocks",String(state.mpMaster ? state.mpMaster.summary.blocks : 0),"District mapped reference data","▦")+'</div>';
+        html+='<div class="gs-grid">'+metric("Requested territory","0","No territory submitted","⌖")+metric("Active stores","0","No agreement","⌂")+metric("Service modules","0","No operation activated","▤")+metric("Commercial terms","Pending","No fee / ROI promise","₹")+metric("MP districts",String(state.mpMaster ? state.mpMaster.summary.districts : "उपलब्ध नहीं"),"LGD reference master","⌖")+metric("Development blocks",String(state.mpMaster ? state.mpMaster.summary.blocks : "उपलब्ध नहीं"),"District mapped reference data","▦")+'</div>';
         html+=mpScopeSelector(demo.territory.district,"Franchise owner का प्रस्तावित operating area",true,true,"franchise");
         html+='<div class="gs-grid two">'+card("Territory approval gates","Request से assignment नहीं बनता",roleDemoChecklist(role,[{id:"franchise-boundary",title:"Territory boundary",note:"Real territory master and overlap check"},{id:"franchise-capacity",title:"Local service capacity",note:"Store, collection, fulfilment and support"},{id:"franchise-unit-economics",title:"Unit economics",note:"Verified cost and demand"},{id:"franchise-legal",title:"Legal agreement",note:"Owner review and signatures"}]))+card("Explore model","Operating levels",'<div class="gs-action-row">'+link("Territory request","#/workspace/franchise/territories","primary")+link("Operations","#/workspace/franchise/operations")+'</div>')+'</div>';
       } else if(sub==="territories") {
@@ -2533,7 +2567,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     } else if (role === "ops") {
       if (sub === "overview") {
         var recCount = state.catalogue && state.catalogue.records ? state.catalogue.records.length : 1197;
-        out += '<div class="gs-grid">' + metric("Catalogue references",number(recCount),"Seed / discovery data only","▤") + metric("Legacy hosted previews",number(state.legacyImages.length),"पुराने HTML + GitHub","▧") + metric("QA preview images",number(state.images.length),"मौजूदा छवि संग्रह","▤") + metric("Live orderable SKUs","0","Checkout बंद है","▣") + metric("MP districts",String(state.mpMaster ? state.mpMaster.summary.districts : 0),"LGD master loaded","⌖") + metric("Blocks / tehsils",String(state.mpMaster ? state.mpMaster.summary.blocks + " / " + state.mpMaster.summary.subdistricts : "0 / 0"),"Separate LGD levels","▦") + '</div>';
+        out += '<div class="gs-grid">' + metric("Catalogue references",number(recCount),"Seed / discovery data only","▤") + metric("Legacy hosted previews",number(state.legacyImages.length),"पुराने HTML + GitHub","▧") + metric("QA preview images",number(state.images.length),"मौजूदा छवि संग्रह","▤") + metric("Live orderable SKUs","0","Checkout बंद है","▣") + metric("MP districts",String(state.mpMaster ? state.mpMaster.summary.districts : "उपलब्ध नहीं"),"LGD master loaded","⌖") + metric("Blocks / tehsils",String(state.mpMaster ? state.mpMaster.summary.blocks + " / " + state.mpMaster.summary.subdistricts : "उपलब्ध नहीं"),"Separate LGD levels","▦") + '</div>';
         out += '<div class="gs-grid two">' + card("Release readiness","Frontend experience और transaction readiness अलग-अलग हैं",checks([{title:"Public frontend",note:"Static UI और Chromium route QA पास",done:true},{title:"Legacy image matching",note:"579 exact SKU matches; 5 unmatched review-only",done:true},{title:"Accessibility manual review",note:"Axe findings, screen reader और contrast review",done:false},{title:"Backend identity / permissions",note:"Auth, RBAC/RLS और consented profiles",done:false}])) + card("कार्य क्षेत्र","केंद्रीय संचालन के सभी मॉड्यूल",'<div class="gs-action-row">' + link("कैटलॉग","#/workspace/ops/catalogue") + link("MP Admin Master","#/workspace/ops/system","primary") + link("पुरानी 584 image library","#/workspace/ops/legacy-images") + link("Image QA","#/workspace/ops/media-review") + link("Verification","#/workspace/ops/verification") + '</div>') + '</div>';
       } else if (sub === "verification") {
         out += '<div class="gs-grid">' + metric("Verified sellers","0","किसी seller को live approval नहीं","✓") + metric("Origin approvals","0","किसी origin claim की approval नहीं","⌖") + metric("Live listings","0","Listing approval pipeline pending","▤") + '</div>';
@@ -3737,7 +3771,8 @@ function renderRoleDemo(role,sub,district,region,recs) {
     state.dataWarnings = [];
     if (data[1].__unavailable) state.dataWarnings.push("Image review manifest");
     if (data[2].__unavailable) state.dataWarnings.push("Legacy image archive");
-    if (!data[3]) state.dataWarnings.push("MP administrative master");
+    state.mpMaster = usableMpDirectory(data[3]) ? data[3] : null;
+    if (!state.mpMaster) state.dataWarnings.push("MP administrative master");
     if (!data[4]) state.dataWarnings.push("Catalogue image index");
     if (!data[5]) state.dataWarnings.push("V2.6 candidate manifest");
     var productImageManifest = data[6];
@@ -3753,7 +3788,6 @@ function renderRoleDemo(role,sub,district,region,recs) {
     state.productImageBySku = imageBySku;
     state.images = Array.isArray(data[1].assets) ? data[1].assets : [];
     state.legacyImages = Array.isArray(data[2].assets) ? data[2].assets : [];
-    state.mpMaster = data[3] && data[3].schema_version === "gramsetu-mp-administrative-master/1.0" ? data[3] : null;
     var v26Data = data[5] && Array.isArray(data[5].assets) ? data[5] : null;
     state.v26Images = v26Data ? v26Data.assets : [];
     state.v26AggregationExceptions = v26Data && Array.isArray(v26Data.aggregation_exceptions) ? v26Data.aggregation_exceptions : [];

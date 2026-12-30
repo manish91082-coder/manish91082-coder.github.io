@@ -11998,3 +11998,23 @@ test("home-care shortcut opens the existing filtered catalogue", async ({ page }
   await shortcut.click();
   await expect(page.locator("article.product-card")).toHaveCount(16);
 });
+
+for (const [routePath, invalidMaster] of [
+  ["#/apply/partner", { schema_version: "unsupported" }],
+  ["#/workspace/seller/application", { schema_version: "gramsetu-mp-administrative-master/1.0" }]
+]) {
+  test("registration offers retry after an unusable district directory on " + routePath, async ({ page }) => {
+    let recover = false;
+    await page.route("**/mp-administrative-master-v1.json", route => recover
+      ? route.continue()
+      : route.fulfill({ json: invalidMaster }));
+    await page.goto("./" + routePath);
+    const gate = page.getByTestId("registration-master-unavailable");
+    await expect(gate).toHaveAttribute("role", "alert");
+    await expect(page.locator("form[data-gs-registration]")).toHaveCount(0);
+    recover = true;
+    await gate.getByRole("button").click();
+    await expect(page.locator("form[data-gs-registration]").first()).toBeVisible();
+    await expect(page).toHaveURL(url => url.hash === routePath);
+  });
+}

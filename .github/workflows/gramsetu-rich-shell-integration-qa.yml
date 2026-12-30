@@ -33,6 +33,10 @@ on:
       - "scripts/reviewed-gramsetu-signed-journey-source.inventory"
       - "scripts/verify_gramsetu_storefront_review.py"
       - "scripts/reviewed-gramsetu-storefront-source.inventory"
+      - "scripts/verify_gramsetu_directory_review.py"
+      - "scripts/reviewed-gramsetu-directory-source.inventory"
+      - "scripts/verify_gramsetu_directory_complete.py"
+      - "scripts/reviewed-gramsetu-directory-complete.inventory"
       - "scripts/verify_gramsetu_signed_journey_source.py"
       - "scripts/verify_gramsetu_7a27a957_review.py"
       - "scripts/verify_gramsetu_reviewed_v6_1_source.py"
@@ -631,7 +635,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          python3 scripts/verify_gramsetu_storefront_review.py --repo . --sha "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_directory_complete.py --repo . --sha "$EXPECTED_SHA"
           GS_REVIEW_REPO="$PWD" GS_REVIEW_SOURCE_SHA="$EXPECTED_SHA" PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_gramsetu_rich_city_closed_v6_1.py
           scratch=$(mktemp -d)
           trap 'rm -rf "$scratch"' EXIT
