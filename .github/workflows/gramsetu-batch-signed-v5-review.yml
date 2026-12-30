@@ -16,6 +16,8 @@ on:
       - 'scripts/reviewed-gramsetu-v6-1-source.inventory'
       - 'scripts/reviewed-gramsetu-v6-1-source.7a27a957.inventory'
       - 'scripts/reviewed-gramsetu-7a27a957-selector.inventory'
+      - 'scripts/reviewed-gramsetu-signed-journey-source.inventory'
+      - 'scripts/verify_gramsetu_signed_journey_source.py'
       - 'scripts/verify_gramsetu_7a27a957_review.py'
       - 'scripts/verify_gramsetu_reviewed_v6_1_source.py'
       - 'scripts/*gramsetu*closed_v6_1.py'
@@ -92,7 +94,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$CURRENT_TRIGGER"
-          python3 scripts/verify_gramsetu_7a27a957_review.py --repo . --sha "$CURRENT_TRIGGER"
+          python3 scripts/verify_gramsetu_signed_journey_source.py --repo . --sha "$CURRENT_TRIGGER"
           # Retain exact immutable V5.9 39-flag application evidence; V6 native
           # rebind remains a separate review, not implied by this historical run.
           git cat-file -e "$HISTORICAL_V59^{commit}" || git fetch --no-tags --depth=1 origin "$HISTORICAL_V59"
