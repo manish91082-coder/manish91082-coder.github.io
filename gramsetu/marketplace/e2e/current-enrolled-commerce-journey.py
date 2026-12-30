@@ -131,6 +131,57 @@ def replay(work, sha):
   await verifyAcceptedSellerLot();
 """
     files["browser.cjs"] = browser.replace(marker, stock_readback + marker)
+    # Insert read-only reload checks into the disposable copy of the reviewed driver.
+    helper = """
+  async function checkCatalogueReload(path, state, mutation) {
+    const original = page.viewportSize();
+    const attempts = [];
+    const watch = req => {
+      if (new URL(req.url()).pathname.endsWith('/' + mutation)) attempts.push(true);
+    };
+    page.on('request', watch);
+    try {
+      if (new URL(page.url()).hash !== '#' + path) {
+        await go(path);
+        await current();
+      }
+      for (const width of [390, 1440]) {
+        await page.setViewportSize({width, height:900});
+        const sameDraftRead = page.waitForResponse(response => {
+          const req = response.request();
+          return response.ok() && req.method() === 'POST' &&
+            new URL(response.url()).pathname === '/api/gramsetu/ops/private/read_my_city_commercial_catalogue_permissions' &&
+            req.postDataJSON()?.p_draft === cat.draft;
+        });
+        await Promise.all([sameDraftRead, page.reload()]);
+        await current();
+        assert.equal(new URL(page.url()).hash, '#' + path);
+        assert.equal(await page.evaluate(() => innerWidth), width);
+        const card = panel.locator('article').filter({has:page.getByRole('heading', {name:'QA woven item · blue', exact:true})});
+        assert.equal(await card.count(), 1);
+        assert.equal(await card.getByText('पैक: 1 piece · ₹25', {exact:true}).count(), 1);
+        assert.equal(await card.getByText(state, {exact:true}).count(), 1);
+        if (path === '/workspace/producer/products') {
+          assert.equal(await card.getByRole('button', {name:'स्वीकृत आपूर्ति शर्तें पढ़ें'}).count(), 0);
+        }
+        assert.deepEqual(attempts, []);
+        console.error('PASS grouped catalogue readback ' + path + ' ' + width);
+      }
+    } finally {
+      page.off('request', watch);
+      await page.setViewportSize(original);
+    }
+  }
+"""
+    seller = "await checkCatalogueReload('/workspace/seller/add-product', 'उत्पादक की पुष्टि बाकी।', 'submit_city_commercial_catalogue_draft');"
+    seller_products = "await checkCatalogueReload('/workspace/seller/products', 'उत्पादक की पुष्टि बाकी।', 'submit_city_commercial_catalogue_draft');"
+    producer = "await checkCatalogueReload('/workspace/producer/products', 'उत्पादक की पुष्टि दर्ज। प्रमाण की स्वतंत्र जाँच बाकी।', 'confirm_city_commercial_catalogue_producer');"
+    for marker, addition in [
+        ("console.error('PASS joined same enrolled seller author browser');", helper + seller + seller_products),
+        ("console.error('PASS joined same enrolled producer consent browser');", producer),
+    ]:
+        require(files["browser.cjs"].count(marker) == 1, "catalogue stage anchor changed")
+        files["browser.cjs"] = files["browser.cjs"].replace(marker, addition + marker)
     files["commerce_stage.py"] += SUPPORT
     anchor = "('commercial_payment_intents',"
     require(files["native_all.py"].count(anchor) == 1, "missing rollback check")
@@ -197,11 +248,16 @@ sys.excepthook = report_error
               "enrolled same order support",
               "joined six-role browser enrollment, catalogue/stock fixture rolled back",
               "exact joined source fixture rollback"]
+    expected_readbacks = ["PASS grouped catalogue readback /workspace/" + route + " " + str(width)
+                          for route in ("seller/add-product", "seller/products", "producer/products")
+                          for width in (390, 1440)]
+    require([line for line in lines if line.startswith("PASS grouped catalogue readback ")] == expected_readbacks,
+            "grouped catalogue readback receipts incomplete")
     counts = [sum(s.startswith("PASS " + p) for s in lines) for p in phases]
     require(result.returncode == 0 and counts == [6, 6] + [1] * 8,
             f"six-role exit={result.returncode} phase counts={counts}")
     print(json.dumps(dict(source=sha, archive=archive, manifest=manifest, phases=counts,
-                          enrolled=6, scoped_documents=18, native_pickup=1, rollback=True,
+                          catalogue_readbacks=expected_readbacks, enrolled=6, scoped_documents=18, native_pickup=1, rollback=True,
                           support_events=6, staff_resolution=True, guest_bag=False, returns=False, hosted=False)))
 
 
