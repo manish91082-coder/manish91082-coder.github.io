@@ -37,10 +37,13 @@ import { readWithLocalHindiVoice } from "./local-hindi-speech.js";
   var root = document.getElementById("app-root");
   var richCity = window.__gsRichCityShell || null;
   var state = { catalogue: null, mpMaster: null, productImageManifest: null, productImageBySku: Object.create(null), images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), dataWarnings: [], legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null, activeProductDraftId: null, producerSourceQuery: "", producerSourceLimit: 48, producerSourceMatchCount: 0, stagingApplications: [], stagingApplicationsUserId: "", stagingApplicationsLoading: false, stagingApplicationsLoaded: false, stagingApplicationsError: "", stagingApplicationsRequestToken: 0, stagingReviewQueue: [], stagingReviewUserId: "", stagingReviewLoading: false, stagingReviewLoaded: false, stagingReviewError: "", stagingReviewDiagnostic: null, stagingReviewRequestToken: 0, stagingReviewBusyId: "" };
+  var catalogueMetadataReady = false, catalogueOverlayStarted = false;
   document.addEventListener("gramsetu:catalogue-ready", function (event) {
     var catalogue = event.detail && event.detail.catalogue;
     if (catalogue && Array.isArray(catalogue.records)) {
       state.catalogue = catalogue;
+      state.catalogueSource = "STATIC_GITHUB";
+      maybeLoadCatalogueOverlay();
       scheduleRender();
     }
   });
@@ -1875,16 +1878,25 @@ import { readWithLocalHindiVoice } from "./local-hindi-speech.js";
     var locality = saved && saved.locality && typeof saved.locality === "object" ? saved.locality : {};
     var knownDistricts = districts();
     var district = knownDistricts.indexOf(String(locality.district || "")) >= 0 ? String(locality.district) : selectedDistrict();
+    var items = Object.keys(quantities).map(function (id) { return { product_id: id, quantity: quantities[id] }; });
+    var restoredLocality = {
+      district: district,
+      block: typeof locality.block === "string" ? locality.block : "",
+      subdistrict: typeof locality.subdistrict === "string" ? locality.subdistrict : ""
+    };
+    var reviewMatches = saved?.version === 1 && saved.review_ready === true &&
+      items.length > 0 && Array.isArray(saved.items) && saved.items.length === items.length &&
+      Object.keys(restoredLocality).every(function (key) { return restoredLocality[key] === locality[key]; }) &&
+      items.every(function (item, index) {
+        var previous = saved.items[index];
+        return previous?.product_id === item.product_id && previous.quantity === item.quantity;
+      });
     state.customerCart = {
       version: 1,
-      items: Object.keys(quantities).map(function (id) { return { product_id: id, quantity: quantities[id] }; }),
-      locality: {
-        district: district,
-        block: typeof locality.block === "string" ? locality.block : "",
-        subdistrict: typeof locality.subdistrict === "string" ? locality.subdistrict : ""
-      },
+      items: items,
+      locality: restoredLocality,
       locality_saved: !!(saved && saved.locality_saved === true),
-      review_ready: !!(saved && saved.review_ready === true)
+      review_ready: reviewMatches
     };
     return state.customerCart;
   }
@@ -1977,16 +1989,16 @@ function renderRoleDemo(role,sub,district,region,recs) {
     if (role === "franchise") html += renderSharedFranchiseRequestPanel(sub);
     if(role==="customer") {
       if(sub==="overview") {
-        html+='<div class="gs-grid">'+metric("Live orders","0","कोई वास्तविक order record नहीं","▣")+metric("Saved references",String(demo.saved.length),"Session-only पसंद सूची","♡")+metric("Area preference",esc(demo.area.district),"Delivery availability नहीं","⌖")+metric("Support previews",String(demo.support.length),"कोई live ticket नहीं","?")+'</div>';
+        html+='<div class="gs-grid">'+metric("वास्तविक ऑर्डर की स्थिति उपलब्ध नहीं है","केवल अभ्यास","यह पेज वास्तविक ऑर्डर की जानकारी नहीं देख सकता।","▣")+metric("Saved references",String(demo.saved.length),"Session-only पसंद सूची","♡")+metric("Area preference",esc(demo.area.district),"Delivery availability नहीं","⌖")+metric("Support previews",String(demo.support.length),"कोई live ticket नहीं","?")+'</div>';
         html+='<div class="gs-grid two">'+card("तीन product divisions","Catalogue references खोजें",'<div class="gs-action-row">'+link("गाँव के उत्पाद","#/browse/village-origin","primary")+link("स्थानीय स्वाद","#/browse/local-food")+link("कला और शिल्प","#/browse/arts-crafts")+'</div>')+'</div>';
         html+=mpScopeSelector(demo.area.district,"ग्राहक का जिला / ब्लॉक / तहसील preference",true,true,"customer");
         html+='<div class="gs-action-row">'+roleDemoButton("क्षेत्र preference रखें","ws-area-save","customer","","primary")+'</div>';
         html+='<div class="gs-card"><h3>खोज शुरू करें</h3><p>Product detail पर स्रोत, locality और verification state देखें।</p><div class="gs-action-row">'+link("पूरा catalogue","#/browse/village-origin","primary")+link("सभी पंजीकरण","#/join")+'</div></div>';
       } else if(sub==="orders") {
-        html+='<div class="gs-grid two">'+card("Order lifecycle","Checkout अभी बंद है",'<div class="gs-timeline"><div class="active"><b>चयन</b><small>Product reference</small></div><div><b>Offer</b><small>Price + seller</small></div><div><b>Checkout</b><small>Serviceability</small></div><div><b>Fulfil</b><small>Pack / dispatch</small></div><div><b>Close</b><small>Delivery / support</small></div></div>')+card("वास्तविक ऑर्डर","0",'<p class="gs-muted">कोई payment/order engine जुड़ा नहीं।</p><div class="gs-action-row">'+link("Product खोजें","#/browse/village-origin","primary")+'</div>')+'</div>';
+        html+='<div class="gs-grid two">'+card("Order lifecycle","Checkout अभी बंद है",'<div class="gs-timeline"><div class="active"><b>चयन</b><small>Product reference</small></div><div><b>Offer</b><small>Price + seller</small></div><div><b>Checkout</b><small>Serviceability</small></div><div><b>Fulfil</b><small>Pack / dispatch</small></div><div><b>Close</b><small>Delivery / support</small></div></div>')+card("वास्तविक ऑर्डर की स्थिति उपलब्ध नहीं है","केवल अभ्यास",'<p class="gs-muted">यह पेज वास्तविक ऑर्डर या भुगतान की स्थिति नहीं देख सकता।</p><div class="gs-action-row">'+link("अभ्यास थैला देखें","#/workspace/customer/cart","primary")+link("सहायता केंद्र","#/workspace/customer/support")+'</div>')+'</div>';
         var customerJourney = getCrossRoleJourney();
         if (customerJourney && customerJourney.cart_preview) html += renderCustomerLifecyclePanel();
-        else html+=empty("अभी कोई वास्तविक order नहीं","Seller listing, authorised price, stock और serviceability जुड़ने के बाद ही यहाँ वास्तविक order आएगा। Cart का non-submitted demo preview अलग से जोड़ा जा सकता है।","▣");
+        else html+=empty("कोई अभ्यास ऑर्डर नहीं जुड़ा है","अभ्यास थैले से इस पेज पर ऑर्डर का अभ्यास जोड़ सकते हैं।","▣");
       } else if(sub==="wishlist") {
         html+='<div class="gs-toolbar"><select class="gs-field" id="gs-customer-save-select" aria-label="पसंद सूची में product reference चुनें">'+(recs.length?recs.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.id+" · "+r.name)+'</option>').join(""):'<option value="">कोई संदर्भ उपलब्ध नहीं</option>')+'</select>'+roleDemoButton("पसंद में जोड़ें","ws-save-item","customer","","primary")+'</div>';
         html+=demo.saved.length?'<div class="gs-grid two">'+demo.saved.map(function(id){var p=(state.catalogue?.records||[]).find(x=>x.id===id);return roleDemoRecord(p?p.name:id,"Product reference only · no offer",id,"SAVED_IN_SESSION","यह browser-session wishlist है, cart या purchase नहीं।",roleDemoButton("हटाएँ","ws-remove-item","customer",id,"ghost"));}).join("")+'</div>':empty("आपकी session wishlist खाली है","ऊपर से कोई catalogue reference चुनकर पसंद सूची में जोड़ें।","♡");
@@ -1996,7 +2008,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
         html+=mpScopeSelector(demo.area.district,"Area preference preview",true,true,"customer");
         html+='<div class="gs-card"><h3>क्षेत्रीय preference</h3><p class="gs-muted">असली घर का पता, फोन या निजी जानकारी दर्ज न करें।</p><div class="gs-form-field"><label for="gs-customer-area-city">शहर / कस्बा (नमूना)</label><input class="gs-field" id="gs-customer-area-city" aria-label="शहर या कस्बे का नमूना नाम" placeholder="जैसे उज्जैन"></div><div class="gs-action-row">'+roleDemoButton("Preference जाँचें","ws-area-save","customer","","primary")+'</div><p class="gs-form-note">'+esc(demo.area.status)+" · "+esc(demo.area.district)+'</p></div><div class="gs-image-warning">यह service-area preference है। इससे delivery coverage या delivery promise नहीं बनता।</div>';
       } else {
-        html+='<div class="gs-card"><h3>सहायता अनुरोध preview</h3><p>फोन, पता, भुगतान या संवेदनशील दस्तावेज़ न डालें।</p><div class="gs-form-field"><label>विषय</label><select class="gs-field" id="gs-customer-support-topic" aria-label="सहायता अनुरोध का विषय चुनें"><option>Product जानकारी</option><option>Producer application</option><option>Website सहायता</option><option>Privacy / policy</option></select></div><div class="gs-form-field"><label for="gs-customer-support-reference">Product reference (optional)</label><input class="gs-field" id="gs-customer-support-reference" aria-label="वैकल्पिक product reference ID" placeholder="MP-0001"></div><div class="gs-action-row">'+roleDemoButton("Support preview बनाएँ","ws-support-preview","customer","","primary")+'</div></div>';
+        html+='<div class="gs-card"><h3>सहायता अनुरोध preview</h3><p>फोन, पता, भुगतान या संवेदनशील दस्तावेज़ न डालें।</p><div class="gs-form-field"><label for="gs-customer-support-topic">विषय</label><select class="gs-field" id="gs-customer-support-topic" aria-label="सहायता अनुरोध का विषय चुनें"><option>Product जानकारी</option><option>Producer application</option><option>Website सहायता</option><option>Privacy / policy</option></select></div><div class="gs-form-field"><label for="gs-customer-support-reference">Product reference (optional)</label><input class="gs-field" id="gs-customer-support-reference" aria-label="वैकल्पिक product reference ID" aria-describedby="gs-customer-support-error" placeholder="MP-0001"><p id="gs-customer-support-error" class="gs-form-note" role="alert"></p></div><div class="gs-action-row">'+roleDemoButton("Support preview बनाएँ","ws-support-preview","customer","","primary")+'</div></div>';
         html+=demo.support.length?'<div class="gs-grid two">'+demo.support.map(x=>roleDemoRecord("Support preview",x.topic,x.id,"LOCAL_PREVIEW_ONLY",x.reference||"कोई product reference नहीं","")).join("")+'</div>':empty("कोई support preview नहीं","Button दबाने पर session-only preview बनेगा, server ticket नहीं।","?");
       }
     } else if(role==="producer") {
@@ -2984,7 +2996,8 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var names = {customer:"ग्राहक कार्यक्षेत्र",producer:"उत्पादक कार्यक्षेत्र",seller:"विक्रेता संचालन",partner:"स्थानीय सेवा केंद्र",franchise:"क्षेत्रीय संचालन",ops:"केंद्रीय संचालन"};
     return (names[role] || "GramSetu") + " / " + sub;
   }
-  function renderWorkspace() {
+  var supportPreviewScopes = new WeakMap();
+  function renderWorkspace(preserveSupportDraft = false) {
     if (!state.catalogue) return;
     var path = hashPath();
     var parts = path.split("/");
@@ -2994,6 +3007,21 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var content = document.querySelector(".workspace-content");
     if (!content) return;
     var existing = document.getElementById("gs-workspace-experience");
+    var supportScope = role === "customer" && sub === "support"
+      ? { account: window.__gsStagingUserId || "", hash: location.hash } : null;
+    var previousScope = supportPreviewScopes.get(existing);
+    var supportDraft = [];
+    if (preserveSupportDraft && supportScope && previousScope?.account === supportScope.account
+      && previousScope.hash === supportScope.hash && content.contains(existing)) {
+      for (var selector of ["#gs-customer-support-topic", "#gs-customer-support-reference"]) {
+        var control = existing.querySelector(selector);
+        if (!control) continue;
+        supportDraft.push({
+          selector: selector, value: control.value, focused: document.activeElement === control,
+          start: control.selectionStart, end: control.selectionEnd, direction: control.selectionDirection
+        });
+      }
+    }
     var existingProducerEditor = existing?.querySelector('[data-testid="producer-shared-draft-editor"]');
     var focusedProducerField = existingProducerEditor?.contains(document.activeElement) ? document.activeElement.id : "";
     var existingAssistedRequest = existing && existing.querySelector("[data-gs-assisted-request]");
@@ -3157,6 +3185,19 @@ function renderRoleDemo(role,sub,district,region,recs) {
       focusedProducerField = "";
     }
     content.appendChild(host);
+    if (supportScope) supportPreviewScopes.set(host, supportScope);
+    for (var entry of supportDraft) {
+      var restoredControl = host.querySelector(entry.selector);
+      if (!restoredControl) continue;
+      restoredControl.value = entry.value;
+      if (entry.focused && document.activeElement === document.body && !restoredControl.disabled
+        && !restoredControl.closest("[hidden]")) {
+        restoredControl.focus({preventScroll:true});
+        if (typeof entry.start === "number" && typeof entry.end === "number") {
+          restoredControl.setSelectionRange(entry.start, entry.end, entry.direction);
+        }
+      }
+    }
     if (gaonLifecycleFocus?.isConnected && preserveGaonLifecycle && !gaonLifecycleFocus.disabled
       && !gaonLifecycleFocus.closest("[hidden]")) gaonLifecycleFocus.focus({preventScroll:true});
     if(cityPosReviewFocus?.isConnected&&preserveCityPosReview&&!cityPosReviewFocus.closest("[hidden]"))cityPosReviewFocus.focus({preventScroll:true});
@@ -3268,7 +3309,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     window.requestAnimationFrame(function () {
       state.scheduled = false;
       decorateHeader();
-      if(!richCity){renderWorkspace();renderPublicRegistration();}
+      if(!richCity){renderWorkspace(true);renderPublicRegistration();}
       syncLegacyPaginationPortal();
       decorateCatalogueProductImages();
       decoratePublicPage();
@@ -3276,6 +3317,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
   }
 
   window.addEventListener("gramsetu:staging-session-changed", function(){
+    supportPreviewScopes.delete(document.getElementById("gs-workspace-experience"));
     if (state.crossRoleJourneyKey !== crossRoleJourneyStorageKey()) {
       document.getElementById("gs-workspace-experience")?.remove();
     }
@@ -3508,7 +3550,34 @@ function renderRoleDemo(role,sub,district,region,recs) {
       if(key==="ws-save-item"){var sel=document.getElementById("gs-customer-save-select"),sku=sel&&sel.value;if(sku&&demo.saved.indexOf(sku)<0)demo.saved.push(sku);roleDemoLog(role,sku||"NONE","SAVED_REFERENCE_PREVIEW");note="Reference wishlist में session-only जोड़ा गया।";}
       else if(key==="ws-remove-item"){demo.saved=demo.saved.filter(function(x){return x!==id;});roleDemoLog(role,id,"REMOVED_FROM_SESSION_WISHLIST");note="Reference wishlist से हटाया गया।";}
       else if(key==="ws-area-save"){var ds=document.querySelector('[data-role-district="'+role+'"]'),chosen=ds?ds.value:selectedDistrict(),scope=ds?ds.closest("[data-gs-mp-scope]"):null,block=scope&&scope.querySelector('[data-gs-mp-child="blocks"]'),subdistrict=scope&&scope.querySelector('[data-gs-mp-child="subdistricts"]');if(role==="customer")demo.area={district:chosen,block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",status:"PREFERENCE_SAVED_IN_SESSION"};if(role==="producer")demo.profile={...demo.profile,district:chosen,block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:""};if(role==="seller")demo.serviceArea={district:chosen,block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",status:"PREFERENCE_SAVED_IN_SESSION"};if(role==="partner"){var srv=document.getElementById("gs-partner-service"),capacityNode=document.getElementById("gs-partner-capacity");demo.coverage={district:chosen,block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",service:srv?srv.value:"COLLECTION_PREVIEW",capacity:capacityNode?capacityNode.value:"INTEREST_ONLY_PREVIEW",status:"REQUEST_PREVIEW_ONLY"};var sharedPartnerJourney=getCrossRoleJourney();if(sharedPartnerJourney){var sharedExecution=ensurePartnerExecution(sharedPartnerJourney);sharedExecution.coverage={district:chosen,block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",service:srv?srv.value:"COLLECTION_PREVIEW",capacity:capacityNode?capacityNode.value:"INTEREST_ONLY_PREVIEW",status:"PROPOSED_COVERAGE_ONLY"};addCrossRoleJourneyEvent(sharedPartnerJourney,"PARTNER_WORKSPACE","PARTNER_COVERAGE_PROPOSAL_SAVED","PROPOSED_COVERAGE_ONLY","Proposed scope: "+chosen+"; capability and capacity are unverified; no serviceability or territory assignment.");}}roleDemoLog(role,chosen,"AREA_PREFERENCE_PREVIEW");note="क्षेत्र preference सहेजी गई; serviceability प्रमाणित नहीं।";}
-      else if(key==="ws-support-preview"){var topic=document.getElementById("gs-customer-support-topic"),ref=document.getElementById("gs-customer-support-reference"),ticket={id:"DEMO-SUPPORT-"+String(demo.support.length+1).padStart(3,"0"),topic:topic?topic.value:"General",reference:ref?ref.value:""};demo.support.unshift(ticket);roleDemoLog(role,ticket.id,"SUPPORT_PREVIEW_CREATED");note="Support preview बना; server ticket नहीं।";}
+      else if(key==="ws-support-preview"){
+        var topic=document.getElementById("gs-customer-support-topic");
+        var referenceInput=document.getElementById("gs-customer-support-reference");
+        var supportError=document.getElementById("gs-customer-support-error");
+        if(!topic||!referenceInput||!supportError)return;
+        var reference=referenceInput.value.trim().toUpperCase();
+        if(reference&&!cartProductRecord(reference)){
+          referenceInput.setAttribute("aria-invalid","true");
+          supportError.textContent=state.catalogue?.records?.length
+            ?"उत्पाद संदर्भ नहीं मिला। सही ID लिखें या यह खाना खाली छोड़ें।"
+            :"उत्पाद सूची अभी उपलब्ध नहीं है। बाद में फिर कोशिश करें या यह खाना खाली छोड़ें।";
+          referenceInput.focus();
+          return;
+        }
+        referenceInput.removeAttribute("aria-invalid");
+        supportError.textContent="";
+        if(demo.support.some(entry=>entry.topic===topic.value&&entry.reference===reference)){
+          showToast("इस विषय और संदर्भ का अभ्यास अनुरोध पहले से मौजूद है।");
+          return;
+        }
+        var ticket={id:"DEMO-SUPPORT-"+String(demo.support.length+1).padStart(3,"0"),topic:topic.value,reference:reference};
+        demo.support.unshift(ticket);
+        roleDemoLog(role,ticket.id,"SUPPORT_PREVIEW_CREATED");
+        renderWorkspace();
+        document.querySelector('[data-gs-action="ws-support-preview"]')?.focus();
+        showToast("अभ्यास अनुरोध बन गया। सहायता केंद्र को कोई टिकट नहीं भेजा गया।");
+        return;
+      }
       else if(key==="ws-shared-draft-search"){var searchNode=document.getElementById("gs-producer-source-search");state.producerSourceQuery=String(searchNode&&searchNode.value||"").trim().slice(0,120);state.producerSourceLimit=48;note="पूरा catalogue search किया गया: "+state.producerSourceQuery+".";}else if(key==="ws-shared-draft-search-reset"){state.producerSourceQuery="";state.producerSourceLimit=48;note="पूरा catalogue source picker reset किया गया।";}else if(key==="ws-shared-draft-more"){state.producerSourceLimit=Math.min(240,(Number(state.producerSourceLimit)||48)+48);note="अगले source references दिखाए जा रहे हैं।";}else if(key==="ws-shared-draft-create"){var sourceNode=document.getElementById("gs-producer-source-reference"),sourceId=sourceNode&&sourceNode.value;var sharedDraftCreated=createOrOpenSharedProductDraft(sourceId);note=sharedDraftCreated.message;}
       else if(key==="ws-shared-draft-open"||key==="ws-shared-draft-review-open"){state.activeProductDraftId=btn.getAttribute("data-draft-id")||id;note="Shared draft "+state.activeProductDraftId+" इसी stable ID से खोला गया।";}
       else if(key==="ws-shared-draft-save"){var producerEditor=btn.closest('[data-testid="producer-shared-draft-editor"]'),producerDraftId=producerEditor&&producerEditor.getAttribute("data-draft-id")||btn.getAttribute("data-draft-id")||id;var savedSharedDraft=updateSharedProductDraftFromForm(producerDraftId,producerEditor);note=savedSharedDraft.message;}
@@ -3644,13 +3713,16 @@ function renderRoleDemo(role,sub,district,region,recs) {
     }
   });
 
-  window.addEventListener("hashchange", scheduleRender);
+  window.addEventListener("hashchange", function () {
+    supportPreviewScopes.delete(document.getElementById("gs-workspace-experience"));
+    scheduleRender();
+  });
   if (root) {
     var observer = new MutationObserver(scheduleRender);
     observer.observe(root, { childList: true });
   }
   Promise.all([
-    catalogueReady.then(function (catalogue) { if (!catalogue) throw new Error("catalogue unavailable"); return catalogue; }),
+    catalogueReady,
     fetch("./image-review-manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("image manifest " + r.status); return r.json(); }).catch(function (error) { console.warn("Image review manifest unavailable:", error); return { assets: [], __unavailable: true }; }),
     fetch("./legacy-hosted-image-manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("legacy image manifest " + r.status); return r.json(); }).catch(function (error) { console.warn("Legacy image manifest unavailable:", error); return { assets: [], __unavailable: true }; }),
     fetch("./mp-administrative-master-v1.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("MP administrative master " + r.status); return r.json(); }).catch(function (error) { console.warn("MP administrative master unavailable:", error); return null; }),
@@ -3658,7 +3730,10 @@ function renderRoleDemo(role,sub,district,region,recs) {
     fetch("./v26-image-candidates.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("V2.6 image candidate manifest " + r.status); return r.json(); }).catch(function (error) { console.warn("V2.6 image candidate manifest unavailable:", error); return null; }),
     fetch("./product-image-manifest-v2.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("Exact-SKU product image manifest " + r.status); return r.json(); }).catch(function (error) { console.warn("Exact-SKU product image manifest unavailable:", error); return null; })
   ]).then(function (data) {
-    state.catalogue = data[0];
+    if (!state.catalogue && data[0]) {
+      state.catalogue = data[0];
+      state.catalogueSource = "STATIC_GITHUB";
+    }
     state.dataWarnings = [];
     if (data[1].__unavailable) state.dataWarnings.push("Image review manifest");
     if (data[2].__unavailable) state.dataWarnings.push("Legacy image archive");
@@ -3684,75 +3759,79 @@ function renderRoleDemo(role,sub,district,region,recs) {
     state.v26AggregationExceptions = v26Data && Array.isArray(v26Data.aggregation_exceptions) ? v26Data.aggregation_exceptions : [];
     setMpAdministrativeMaster(state.mpMaster);
     state.legacyImageBySku = Object.fromEntries(state.legacyImages.filter(function (x) { return x.catalogue_match; }).map(function (x) { return [x.sku, x]; }));
-    state.catalogueSource = "STATIC_GITHUB";
-
-    // The normal public site remains on the static GitHub catalogue. Only the
-    // trusted staging Preview may overlay it with the read-only Neon discovery
-    // projection. Any error or incomplete page set fails back to the static file.
-    if (legacyStagingEnabled()) {
-      listPublicDiscoveryCatalogue().then(function (databaseRows) {
-        var sourceById = new Map((state.catalogue.records || []).map(function (record) {
-          return [String(record.id), record];
-        }));
-        var databaseIds = new Set();
-        var mergedRecords = databaseRows.map(function (databaseRecord) {
-          var id = String(databaseRecord.source_record_id || "");
-          var sourceRecord = sourceById.get(id);
-          if (!id || !sourceRecord || databaseIds.has(id)) {
-            throw new Error("NEON_DISCOVERY_SOURCE_CROSSWALK_MISMATCH");
-          }
-          databaseIds.add(id);
-          var merged = Object.assign({}, sourceRecord, {
-            // Source names, descriptions and their evidence are one editorial
-            // record. The discovery view supplies staging state only.
-            seller_verified: false,
-            listing_status: databaseRecord.listing_state,
-            price_status: databaseRecord.price_state,
-            database_discovery: {
-              state: databaseRecord.product_state,
-              seller_verification: databaseRecord.seller_verification_state,
-              listing: databaseRecord.listing_state,
-              price: databaseRecord.price_state,
-              inventory: databaseRecord.inventory_state,
-              orderability: databaseRecord.orderability_state,
-              media_review: databaseRecord.media_review_state,
-              source_version: databaseRecord.seed_source_version
-            }
-          });
-          return merged;
-        });
-        if (mergedRecords.length !== 1196 || databaseIds.size !== 1196) {
-          throw new Error("NEON_DISCOVERY_SOURCE_SET_INCOMPLETE");
-        }
-        var categoryCounts = Object.create(null);
-        mergedRecords.forEach(function (record) {
-          var group = String(record.category_group || "uncategorised");
-          categoryCounts[group] = (categoryCounts[group] || 0) + 1;
-        });
-        state.catalogue = Object.assign({}, state.catalogue, {
-          record_count: mergedRecords.length,
-          records: mergedRecords,
-          summary: Object.assign({}, state.catalogue.summary || {}, {
-            total_catalogue_records: mergedRecords.length,
-            category_group_counts: categoryCounts,
-            source_of_truth: "NEON_DEVELOPMENT_PUBLIC_DISCOVERY_VIEW",
-            orderable_records: 0
-          })
-        });
-        state.catalogueSource = "NEON_DEV_PUBLIC_DISCOVERY";
-        scheduleRender();
-      }).catch(function (error) {
-        console.warn("Neon discovery overlay unavailable; static catalogue retained:", error);
-        state.catalogueSource = "STATIC_GITHUB_FALLBACK";
-        state.dataWarnings.push("Neon development discovery read unavailable; static catalogue fallback is active.");
-        scheduleRender();
-      });
-    }
+    catalogueMetadataReady = true;
+    if (!state.catalogue) showToast("कैटलॉग अभी उपलब्ध नहीं है। सूची के पेज पर फिर कोशिश करें।");
+    maybeLoadCatalogueOverlay();
     scheduleRender();
   }).catch(function (error) {
     console.error("GramSetu experience data:", error);
     showToast("कुछ demo data अभी लोड नहीं हुआ।");
   });
+
+  function maybeLoadCatalogueOverlay() {
+    // The normal public site remains on the static GitHub catalogue. Only the
+    // trusted staging Preview may overlay it with the read-only Neon discovery
+    // projection. Any error or incomplete page set fails back to the static file.
+    if (!catalogueMetadataReady || !state.catalogue || catalogueOverlayStarted || !legacyStagingEnabled()) return;
+    catalogueOverlayStarted = true;
+    listPublicDiscoveryCatalogue().then(function (databaseRows) {
+      var sourceById = new Map((state.catalogue.records || []).map(function (record) {
+        return [String(record.id), record];
+      }));
+      var databaseIds = new Set();
+      var mergedRecords = databaseRows.map(function (databaseRecord) {
+        var id = String(databaseRecord.source_record_id || "");
+        var sourceRecord = sourceById.get(id);
+        if (!id || !sourceRecord || databaseIds.has(id)) {
+          throw new Error("NEON_DISCOVERY_SOURCE_CROSSWALK_MISMATCH");
+        }
+        databaseIds.add(id);
+        var merged = Object.assign({}, sourceRecord, {
+          // Source names, descriptions and their evidence are one editorial
+          // record. The discovery view supplies staging state only.
+          seller_verified: false,
+          listing_status: databaseRecord.listing_state,
+          price_status: databaseRecord.price_state,
+          database_discovery: {
+            state: databaseRecord.product_state,
+            seller_verification: databaseRecord.seller_verification_state,
+            listing: databaseRecord.listing_state,
+            price: databaseRecord.price_state,
+            inventory: databaseRecord.inventory_state,
+            orderability: databaseRecord.orderability_state,
+            media_review: databaseRecord.media_review_state,
+            source_version: databaseRecord.seed_source_version
+          }
+        });
+        return merged;
+      });
+      if (mergedRecords.length !== 1196 || databaseIds.size !== 1196) {
+        throw new Error("NEON_DISCOVERY_SOURCE_SET_INCOMPLETE");
+      }
+      var categoryCounts = Object.create(null);
+      mergedRecords.forEach(function (record) {
+        var group = String(record.category_group || "uncategorised");
+        categoryCounts[group] = (categoryCounts[group] || 0) + 1;
+      });
+      state.catalogue = Object.assign({}, state.catalogue, {
+        record_count: mergedRecords.length,
+        records: mergedRecords,
+        summary: Object.assign({}, state.catalogue.summary || {}, {
+          total_catalogue_records: mergedRecords.length,
+          category_group_counts: categoryCounts,
+          source_of_truth: "NEON_DEVELOPMENT_PUBLIC_DISCOVERY_VIEW",
+          orderable_records: 0
+        })
+      });
+      state.catalogueSource = "NEON_DEV_PUBLIC_DISCOVERY";
+      scheduleRender();
+    }).catch(function (error) {
+      console.warn("Neon discovery overlay unavailable; static catalogue retained:", error);
+      state.catalogueSource = "STATIC_GITHUB_FALLBACK";
+      state.dataWarnings.push("Neon development discovery read unavailable; static catalogue fallback is active.");
+      scheduleRender();
+    });
+  }
   scheduleRender();
 })();
 

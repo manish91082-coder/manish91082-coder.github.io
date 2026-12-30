@@ -371,6 +371,7 @@ function localDiscovery(r){
 
 // Hindi/source-language reference search; exact SKU identity preserved.
 function normalizeCatalogueQuery(v){return String(v??'').normalize('NFKC').toLocaleLowerCase('hi-IN').trim().replace(/\s+/g,' ');}
+function hindiSearchKey(value){return value.replace(/\u093c/g,"");}
 function matchesCatalogueQuery(p,q){
  const needle=normalizeCatalogueQuery(q);if(!needle)return true;
  const code=needle.replace(/[\u0966-\u096f]/g,d=>String(d.charCodeAt(0)-0x0966)).replace(/\s*[-\u2010-\u2015\u2212]\s*/g,'-');
@@ -379,7 +380,8 @@ function matchesCatalogueQuery(p,q){
  }
  const legacyCategory=p.catalogue_category_review_pending===true?[]:[p.category,discoveryCategoryGroup(p)];
  const hay=normalizeCatalogueQuery([p.name,p.name_hi,p.district,districtHindiNames.get(p.district),p.description,p.description_hi,p.id,p.record_type,...legacyCategory].join(' '));
- return needle.split(' ').every(word=>hay.includes(word));
+ const searchable=hindiSearchKey(hay);
+ return hindiSearchKey(needle).split(' ').every(word=>searchable.includes(word));
 }
 function browse(r){
  const id=r.path.split("/")[2]||"village-origin",baseMeta=Object.hasOwn(DIV,id)?DIV[id]:null,meta=richCity&&id==="village-origin"&&baseMeta?{...baseMeta,name:"गाँव के उत्पादों की खोज · उत्पत्ति की पुष्टि बाकी"}:baseMeta;if(!meta)return notFound();
@@ -506,7 +508,7 @@ function searchPage(r){
  const invalidStatus=invalidDivision||invalidDistrict?`<p role="status" data-invalid-search-scope class="locality-coverage-note">${invalidDivision?"यह उत्पाद विभाग उपलब्ध नहीं है। ":""}${invalidDistrict?(S.districts.length?"यह जिला निर्देशिका में नहीं मिला। ":"जिला सूची अभी उपलब्ध नहीं है। "):""}सही विकल्प चुनकर फिर खोजें; इस चयन के परिणाम नहीं दिखाए जाएँगे।</p>`:"";
  const queryField=`<form id="search-page-form" class="product-toolbar" role="search" aria-label="कैटलॉग में उत्पाद खोजें">
   <input class="field" type="search" name="q" aria-label="उत्पाद या जगह खोजें" style="flex:1;min-width:220px" value="${esc(q)}" placeholder="उत्पाद, जिला या स्थानीय नाम">`;
- if(!S.records.length)return `<div class="page-shell"><h1>उत्पाद खोजें</h1>${catalogueLoading()}
+ if(!S.records.length)return `<div class="page-shell"><h1>उत्पाद खोजें</h1>${S.catalogueError?catalogueRecovery("h2"):catalogueLoading()}
   ${queryField}<button class="primary-button" ${division||districtName?"disabled":""}>खोजें</button></form></div>`;
  return `<div class="page-shell">${header("खोज","आपकी खोज के नतीजे",context+" · service-only references इस product search में शामिल नहीं हैं.")}
  ${invalidStatus}${queryField}
@@ -582,7 +584,7 @@ function catalogueDistrictLabel(district){
  const hindi=districtHindiNames.get(district);
  return hindi?`${hindi} · ${district}`:district;
 }
-const districtSearchKey = value => value.normalize("NFC").replace(/[\u200C\u200D]/gu,"").trim().replace(/\s+/gu," ").toLowerCase();
+const districtSearchKey = value => hindiSearchKey(value.normalize("NFC")).replace(/[\u200C\u200D]/gu,"").trim().replace(/\s+/gu," ").toLowerCase();
 
 function filterDistrictDirectory(value){
  const query=districtSearchKey(value);
@@ -779,18 +781,18 @@ function aiPage(){return `<div class="page-shell">${header("AI AND VOICE","GramS
 function helpPage(){return `<div class="page-shell">${header("HELP CENTRE","आपको किस बात में मदद चाहिए?","आम बोलचाल की हिंदी में सहायता।")}${pickupNoticeEnabled()?nav("notification-privacy","पिकअप सूचना की निजता","secondary-button"):""}${customerDataRequestEnabled()?nav("my-data-requests","मेरे डेटा के अनुरोध","secondary-button")+nav("centre-data-request-help","केंद्र पर डेटा अनुरोध की मदद","secondary-button"):""}<div class="help-grid"><div class="help-card"><h3>🛒 उत्पाद कैसे खोजें?</h3><p>तीन sections में जाएँ या ऊपर search लिखें। माइक से भी खोज सकते हैं।</p></div><div class="help-card"><h3>🌱 उत्पाद कैसे जोड़ें?</h3><p>उत्पादक आवेदन में अपना प्रकार, काम और जिला बताएँ।</p></div><div class="help-card"><h3>🧭 Franchise कैसे लें?</h3><p>पहले सेवा मॉडल और क्षेत्र देखें। फीस बाद में तय होगी।</p></div><div class="help-card"><h3>🎙️ Voice कैसे चलाएँ?</h3><p>बोलकर खोजें दबाएँ और “उज्जैन के खास स्वाद” कहें।</p></div></div><div class="panel"><h3>आम सवाल</h3><details class="accordion"><summary>क्या अभी खरीद सकता हूँ?</summary><p>नहीं। अभी UI preview है। Live seller, stock, price, delivery और payment बाद में जुड़ेंगे।</p></details><details class="accordion"><summary>क्या शहर के उत्पाद भी आएँगे?</summary><p>हाँ। Local Special Foods और Arts/Crafts/Handloom में गाँव, शहर और कस्बे सभी शामिल होंगे।</p></details></div></div>`}
 function infoPage(type){if(type==="verification")return verification();if(type==="franchise")return franchise();if(type==="producers")return producers();if(type==="about")return `<div class="page-shell">${header("हमारी सोच","मध्य प्रदेश की पहचान, उत्पादक के साथ","GramSetu गाँव में बने उत्पाद, स्थान-विशेष खाद्य स्वाद और प्रदेश की कला-कारीगरी को ग्राहक से जोड़ेगा।")}<div class="feature-grid"><div class="feature-card"><span class="feature-icon">🌾</span><h3>गाँव की उपज</h3><p>किसान, SHG और छोटे निर्माता।</p></div><div class="feature-card"><span class="feature-icon">🍲</span><h3>स्थानीय स्वाद</h3><p>शहर, कस्बे और गाँव की खासियत।</p></div><div class="feature-card"><span class="feature-icon">🧵</span><h3>कला और शिल्प</h3><p>कारीगर, बुनकर और कलाकार।</p></div></div></div>`;return `<div class="page-shell">${header("TRUST CENTRE","सुरक्षा और नीतियाँ","सहमति, सत्यापन, निजी जानकारी और AI review के नियम।")}<details class="accordion" open><summary>उत्पादक की सहमति</summary><p>Public directory में नाम होने से कोई active seller नहीं बनेगा। सहमति जरूरी है।</p></details><details class="accordion"><summary>उत्पाद और उत्पत्ति</summary><p>Village origin, local speciality और craft claims अलग प्रमाण से जाँचे जाएँगे।</p></details><details class="accordion"><summary>Payment और private data</summary><p>अभी real payment या private document upload नहीं है।</p></details><details class="accordion"><summary>AI और मानव समीक्षा</summary><p>AI सुझाव देगा। पहचान, compliance और financial approval जिम्मेदार reviewer करेगा।</p></details></div>`}
 function notFound(){return `<div class="page-shell">${header("पेज नहीं मिला","यह रास्ता अभी उपलब्ध नहीं है","होम पर लौटें या product sections में खोजें।")}<a class="primary-button" href="#/">होम पर जाएँ</a></div>`}
-function catalogueRecoveryPage(){
- return `<div class="page-shell"><section class="notice-panel" data-testid="catalogue-recovery-panel" role="alert" aria-live="assertive">
-  <p class="eyebrow">CONNECTION / DATA RECOVERY</p>
-  <h1>कैटलॉग अभी उपलब्ध नहीं है</h1>
-  <p>मुख्य catalogue data अभी load नहीं हो पाया। यह पेज रुका है; कोई आवेदन या transaction नहीं बना। Internet connection जाँचकर दोबारा कोशिश करें।</p>
+function catalogueRecovery(heading="h1"){
+ return `<section class="notice-panel" data-testid="catalogue-recovery-panel" aria-labelledby="catalogue-recovery-title">
+  <${heading} id="catalogue-recovery-title">कैटलॉग अभी उपलब्ध नहीं है</${heading}>
+  <p role="alert">कैटलॉग लोड नहीं हुआ। कनेक्शन जाँचकर फिर कोशिश करें।</p>
   <div class="hero-actions">
-   <button class="primary-button" type="button" data-action="retry-catalogue">फिर से कोशिश करें</button>
+   <button class="primary-button" type="button" data-action="retry-catalogue" ${catalogueRequest?'aria-disabled="true"':""}>फिर से कोशिश करें</button>
    <a class="secondary-button" href="#/help">मदद और जानकारी</a>
   </div>
-  <small class="local-theme-note">अगर आप offline हैं, तो connection लौटने के बाद Retry दबाएँ।</small>
- </section></div>`;
+  <p role="status" data-catalogue-progress>${catalogueRequest?"कैटलॉग फिर से खुल रहा है…":""}</p>
+ </section>`;
 }
+function catalogueRecoveryPage(){return `<div class="page-shell">${catalogueRecovery()}</div>`;}
 function render(){
  if(easyTaskSpeech)stopPageSpeech();
  const r=route(),p=r.path;let c="";
@@ -833,7 +835,7 @@ function render(){
  else if(p==="/pilot-pickup" && pilotPickupEnabled())c=renderPilotPickupAvailability();
  else if(p==="/notification-privacy" && pickupNoticeEnabled())c=renderPickupNotice();
  else if((p==="/my-data-requests" || p==="/centre-data-request-help") && customerDataRequestEnabled())c=renderCustomerDataRequests(p==="/centre-data-request-help");
- else if(S.catalogueError && !S.records.length && p!=="/help")c=catalogueRecoveryPage();
+ else if(S.catalogueError && !S.records.length && p!=="/help" && p!=="/search")c=catalogueRecoveryPage();
  else if(!S.records.length && (p==="/district" || p.startsWith("/browse/") || p.startsWith("/product/")))c=`<div class="page-shell">${catalogueLoading()}</div>`;
  else if(p==="/")c=home();
  else if(p==="/local-discovery" && localDiscoveryEnabled())c=localDiscovery(r);
@@ -1020,7 +1022,15 @@ function showShortcuts(){modal("कीबोर्ड से चलाएँ",["
 function modal(title,body){$("modal-root").innerHTML=`<div class="modal-backdrop"><section class="modal-card" role="dialog" aria-modal="true"><div class="modal-head"><div><p class="eyebrow">GRAMSETU</p><h2>${esc(title)}</h2></div><button class="modal-close" data-action="close-modal">×</button></div>${body}</section></div>`}
 function action(key,el){
  if(key==="voice"){if(easyTaskSpeech)stopPageSpeech();voice();return}
- if(key==="retry-catalogue"){location.reload();return}
+ if(key==="retry-catalogue"){
+  const panel=el.closest('[data-testid="catalogue-recovery-panel"]');
+  if(!panel){location.reload();return;}
+  if(catalogueRequest)return;
+  el.setAttribute("aria-disabled","true");
+  panel.querySelector("[data-catalogue-progress]").textContent="कैटलॉग फिर से खुल रहा है…";
+  loadCatalogue();
+  return;
+ }
  if(key==="close-modal"){$("modal-root").innerHTML="";return}
  if(key==="read-home-task"){
   const task=homeTasks.find(entry=>entry.id===el.dataset.task);
@@ -1079,7 +1089,7 @@ function init(){
   stopPageSpeech();stopRichRouteFocus();
   render();
   const special=root.querySelector("#easy-task-title, #home-guide-title");
-  if(special)special.focus();else if(richCity)focusRichRoute();
+  if(special)special.focus();else if(richCity||route().path==="/search")focusRichRoute();
  });
  window.addEventListener("gramsetu:staging-session-changed",()=>{
   stopPageSpeech();
@@ -1096,14 +1106,37 @@ function init(){
      (offerHubEnabled() && ["/offers","/workspace/customer","/workspace/customer/overview"].includes(path)))render();
  });
  window.addEventListener("pagehide",()=>{stopPageSpeech();stopRichRouteFocus();});
- const catalogue = fetch("./catalogue-v0.5.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("catalogue "+r.status);return r.json()}).then(d=>{
-  S.catalogueError=null;
+ render();
+ root.querySelector("#easy-task-title")?.focus();
+ loadCatalogue();
+}
+
+let catalogueRequest=null;
+let acceptCatalogue;
+export const catalogueReady=new Promise(resolve=>{acceptCatalogue=resolve;});
+
+function loadCatalogue(){
+ const controller=new AbortController();
+ let timer;
+ const deadline=new Promise((_,reject)=>{
+  timer=setTimeout(()=>{
+   reject(new Error("catalogue request timed out"));
+   controller.abort();
+  },12000);
+ });
+ const read=fetch("./catalogue-v0.5.json",{cache:"no-cache",signal:controller.signal}).then(response=>{
+  if(!response.ok)throw new Error("catalogue "+response.status);
+  return response.json();
+ });
+ catalogueRequest=Promise.race([read,deadline]).finally(()=>clearTimeout(timer)).then(d=>{
   if(!Array.isArray(d.records)||d.records.length!==1197||!Array.isArray(d.categories)||d.categories.length!==16||!Array.isArray(d.district_directory)||d.district_directory.length!==55)throw new Error("catalogue integrity");
   const districts=d.district_directory.map(x=>typeof x==="string"?x:x?.district);
   if(districts.some(name=>typeof name!=="string"||!name.trim())||new Set(districts).size!==55)throw new Error("district integrity");
   S.districts=districts.sort((a,b)=>a.localeCompare(b));S.records=d.records;S.cats=d.categories;
+  S.catalogueError=null;
   return d;
- }).catch(err=>{S.catalogueError=err;console.error(err);toast("Catalogue data नहीं खुला। नीचे दिए Retry button से फिर कोशिश करें।");return null}).finally(()=>{
+ }).catch(err=>{S.catalogueError=err;console.error(err);return null}).finally(()=>{
+  catalogueRequest=null;
   // These pages can already be in use while catalogue data loads for other routes.
   const {path,params}=route();
   // Rich commercial private panels are independent of the discovery data.
@@ -1126,7 +1159,9 @@ function init(){
   const oldDistrictSearch=path==="/districts"?$("district-search"):null;
   const districtQuery=oldDistrictSearch?.value;
   const restoreMain=Boolean(oldMain&&focused===oldMain);
-  const restoreHeading=Boolean(richCity&&oldMain&&focused===oldMain.querySelector("h1"));
+  const retrySelector='[data-testid="catalogue-recovery-panel"] [data-action="retry-catalogue"]';
+  const restoreRetry=focused?.matches(retrySelector);
+  const restoreHeading=Boolean((richCity||path==="/search")&&oldMain&&focused===oldMain.querySelector("h1"));
   render();
   const nextSearch=$("global-search");
   if(nextSearch && topDraft!==undefined){
@@ -1145,14 +1180,15 @@ function init(){
    restoreSearchFocus(oldDistrictSearch,districtSearch);
   }
   if(restoreMain)root.querySelector("#app-main")?.focus({preventScroll:true});
-  else if(restoreHeading)focusRichRoute();
- });
- // Render the static navigation and shell immediately; catalogue-dependent content fills after the request resolves.
- render();
- root.querySelector("#easy-task-title")?.focus();
- return catalogue.then(data=>{
+  else if(restoreRetry){
+   const retry=root.querySelector(retrySelector);
+   if(retry)retry.focus({preventScroll:true});
+   else focusRichRoute();
+  } else if(restoreHeading)focusRichRoute();
+ }).then(data=>{
+  // Initial readiness settles even when retry is still available.
+  acceptCatalogue(data);
   if(data)document.dispatchEvent(new CustomEvent("gramsetu:catalogue-ready",{detail:{catalogue:data}}));
-  return data;
  });
 }
-export const catalogueReady = init();
+init();

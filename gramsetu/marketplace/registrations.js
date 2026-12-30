@@ -1100,12 +1100,24 @@ function saveStagingDraft(form) {
   }
 }
 function queueStagingDraftSave(form) {
-  if (!form || !stagingDraftKey(form) || form._gsRestoringDraft) return;
-  if (form._gsDraftSaveTimer) window.clearTimeout(form._gsDraftSaveTimer);
+  var key = stagingDraftKey(form);
+  if (!key || form._gsRestoringDraft) return;
+  if (form._gsDraftSaveTimer != null) window.clearTimeout(form._gsDraftSaveTimer);
+  form._gsQueuedDraftKey = key;
   form._gsDraftSaveTimer = window.setTimeout(function() {
-    form._gsDraftSaveTimer = null;
-    saveStagingDraft(form);
+    flushQueuedRegistrationDraft(form);
   }, 180);
+}
+function flushQueuedRegistrationDraft(form) {
+  if (form._gsDraftSaveTimer == null) return;
+  window.clearTimeout(form._gsDraftSaveTimer);
+  form._gsDraftSaveTimer = null;
+  var queuedKey = form._gsQueuedDraftKey;
+  form._gsQueuedDraftKey = "";
+  if (form.isConnected && queuedKey === stagingDraftKey(form)) saveStagingDraft(form);
+}
+function flushQueuedRegistrationDrafts() {
+  document.querySelectorAll("form[data-gs-registration]").forEach(flushQueuedRegistrationDraft);
 }
 function setFormSessionDefaults(form) {
   var email = stagingDraftEmail();
@@ -1212,7 +1224,8 @@ function restoreStagingDraft(form) {
     updateConditionalRequirements(form);
     if (record.idempotencyKey) form.dataset.gsIdempotencyKey = String(record.idempotencyKey);
     var max = form.querySelectorAll("[data-gs-reg-step-panel]").length || 5;
-    var current = Math.max(1,Math.min(max,Number(record.currentStep || 1)));
+    var savedStep = record.currentStep;
+    var current = Number.isInteger(savedStep) && savedStep >= 1 && savedStep <= max ? savedStep : 1;
     showStep(form,current,{restore:true});
     if (current === 5) refreshReview(form);
     stagingDraftStatus(form, "✓ पिछला draft और चरण " + current + " / " + max + " इस browser से restore हुआ। आगे लिखते ही फिर autosave होगा।", false);
@@ -1434,6 +1447,7 @@ export function initRegistrationInteractions() {
   if (isRegistrationDraftMode()) {
     observeStagingRegistrationForms();
     window.addEventListener("hashchange", clearRegistrationAssist);
+    window.addEventListener("pagehide", flushQueuedRegistrationDrafts);
     window.addEventListener("pagehide", clearRegistrationAssist);
     window.addEventListener("gramsetu:staging-session-changed", clearRegistrationAssist);
     document.addEventListener("visibilitychange", function() {

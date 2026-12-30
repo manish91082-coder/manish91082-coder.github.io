@@ -18,3 +18,16 @@ test('reverse-availability result permits only a zero-fee non-bookable TEST read
   assert(!validHomeReturnOptions({...options,...override}));
  }
 });
+
+test('verified TEST refund requires evidence of the return and recorded amount',()=>{
+ const refunded={
+  ...buyer,returnId:R,returnQuantity:1,returnReason:'WRONG_ITEM',
+  returnStatus:'RECEIVED',refundStatus:'REFUNDED',refundAmountMinor:700,action:'NONE'
+ };
+ assert(validHomeReturnRow(refunded,'BUYER'));
+ const withoutReturn={...buyer,action:'NONE',refundStatus:'REFUNDED',refundAmountMinor:700};
+ assert(!validHomeReturnRow(withoutReturn,'BUYER'));
+ assert(!validHomeReturnRow({...refunded,refundAmountMinor:null},'BUYER'));
+ const queue={mode:'test',role:'BUYER',actorId:U,rows:[withoutReturn]};
+ assert(!validHomeReturnQueue(queue,'BUYER',U));
+});

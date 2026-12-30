@@ -86,7 +86,10 @@ export function mountPickupFinanceFixture(panel) {
         key => row[key] === null || Number.isSafeInteger(row[key])
       ) && row.refunded_minor >= 0 && (row.captured_minor === null || row.captured_minor >= row.refunded_minor) &&
       row.ledger_net_minor === (row.captured_minor === null ? null : row.captured_minor - row.refunded_minor) &&
-      (row.statement_net_minor === null) === (row.statement_currency === null);
+      (row.statement_net_minor === null) === (row.statement_currency === null) &&
+      (row.reconciliation_status !== "MATCHED" ||
+        (row.captured_minor !== null && row.statement_currency === row.currency &&
+          row.statement_cutoff !== null && row.statement_net_minor === row.ledger_net_minor));
   }
 
   function makeCard(row) {

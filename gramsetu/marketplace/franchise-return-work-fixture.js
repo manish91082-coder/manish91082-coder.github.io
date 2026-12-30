@@ -38,6 +38,8 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
   const status = panel.querySelector("[role=status]");
   const list = panel.querySelector("[data-return-list]");
   let pending = false;
+  // Keep confirmed receipt IDs only for this mounted counter workspace.
+  const acknowledgedReceipts = new Set();
 
   function validRow(row) {
     return uuid.test(row?.return_id) && uuid.test(row.order_id) && Object.hasOwn(returnStates,row.status) &&
@@ -49,14 +51,20 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
       (row.status !== "APPROVED" || row.approved_quantity !== null);
   }
 
+  const returnListUnavailable = "वापसी सूची नहीं खुली। सूची फिर देखें।";
   async function refresh() {
-    const rows = await rpc("list_franchise_sandbox_return_work", {p_workspace: workspace,p_limit: 10});
-    if (!panel.isConnected) return "";
-    if (!Array.isArray(rows) || rows.length > 10 || rows.some(row => !validRow(row))) {
-      throw new Error("Invalid return work");
+    try {
+      const rows = await rpc("list_franchise_sandbox_return_work", {p_workspace: workspace,p_limit: 10});
+      if (!panel.isConnected) return null;
+      if (!Array.isArray(rows) || rows.length > 10 || rows.some(row => !validRow(row))) {
+        throw new Error("Invalid return work");
+      }
+      list.replaceChildren(...rows.map(makeCard));
+      return rows.length ? "वापसी सूची खुली।" : "इस खाते में कोई वापसी नहीं है।";
+    } catch {
+      if (panel.isConnected) list.replaceChildren();
+      return null;
     }
-    list.replaceChildren(...rows.map(makeCard));
-    return rows.length ? "वापसी सूची खुली।" : "इस खाते में कोई वापसी नहीं है।";
   }
 
   async function run(task) {
@@ -80,8 +88,12 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
     const title = document.createElement("h4");
     title.textContent = row.product_name;
     card.append(title);
+    const receiptKey = !seller && row.status === "APPROVED"
+      ? JSON.stringify([String(row.order_id).toLowerCase(),String(row.return_id).toLowerCase()]) : null;
+    const receiptAcknowledged = receiptKey !== null && acknowledgedReceipts.has(receiptKey);
     const details = document.createElement("dl");
-    const pairs = [["वापसी कोड",row.return_id],["केंद्र",row.pickup_site],["स्थिति",returnStates[row.status]],
+    const pairs = [["वापसी कोड",row.return_id],["केंद्र",row.pickup_site],["स्थिति",
+      receiptAcknowledged ? "प्राप्ति दर्ज है। सूची में ताज़ा स्थिति बाकी है; फिर से न भेजें।" : returnStates[row.status]],
       ["माँगी गई मात्रा",row.requested_quantity],["स्वीकृत मात्रा",row.approved_quantity],
       ["मिली मात्रा",row.received_quantity]];
     if (seller) pairs.push(["कारण",row.reason]);
@@ -105,13 +117,13 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
         const result = await rpc("approve_franchise_sandbox_return", args);
         if (!panel.isConnected) return "";
         if (result !== row.return_id) throw new Error("Invalid return approval");
-        await refresh();
-        return "वापसी स्वीकृत हुई।";
+        const refreshed = await refresh();
+        return refreshed === null ? "वापसी स्वीकृत हुई। " + returnListUnavailable : "वापसी स्वीकृत हुई।";
       }));
       card.append(button);
     }
 
-    if (!seller && row.status === "APPROVED") {
+    if (receiptKey !== null && !receiptAcknowledged) {
       const form = document.createElement("form");
       form.noValidate = true;
       form.innerHTML = `
@@ -146,6 +158,7 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
       });
       form.addEventListener("submit", event => {
         event.preventDefault();
+        if (acknowledgedReceipts.has(receiptKey)) return;
         clearReceiptError();
         const quantity = quantityField.valueAsNumber;
         const evidence = evidenceField.value.trim().toLowerCase();
@@ -161,8 +174,9 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
           });
           if (!panel.isConnected) return "";
           if (result !== row.return_id) throw new Error("Invalid return receipt");
-          await refresh();
-          return "मिली मात्रा अलग रखी गई।";
+          acknowledgedReceipts.add(receiptKey);
+          const refreshed = await refresh();
+          return refreshed === null ? "मिली मात्रा अलग रखी गई। " + returnListUnavailable : "मिली मात्रा अलग रखी गई।";
         });
       });
       card.append(form);
@@ -350,8 +364,9 @@ export function mountFranchiseReturnWorkFixture(panel, role) {
   });
 
   if (returnsEnabled) {
-    panel.querySelector("[data-refresh]").addEventListener("click", () => run(refresh));
-    run(refresh);
+    const loadReturnList = () => run(async () => (await refresh()) ?? returnListUnavailable);
+    panel.querySelector("[data-refresh]").addEventListener("click", loadReturnList);
+    loadReturnList();
   }
   void refreshSellerQueue();
 }

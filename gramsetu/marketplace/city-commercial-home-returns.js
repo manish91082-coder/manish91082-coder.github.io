@@ -21,6 +21,7 @@ export function validHomeReturnRow(r,role){
  !(r.returnDeadline===null||time(r.returnDeadline))||!(r.changeMindDeadline===null||time(r.changeMindDeadline))||!(r.refundAmountMinor===null||int(r.refundAmountMinor)&&r.refundAmountMinor>0))return false;
  if(r.returnId===null){if(r.returnQuantity!==null||r.returnReason!==null||r.returnStatus!=='NO_RETURN'||role!=='BUYER')return false;}
  else if(!uuid(r.returnId)||!int(r.returnQuantity)||r.returnQuantity<1||r.returnQuantity>r.orderQuantity||!Object.hasOwn(REASONS,r.returnReason)||r.returnStatus==='NO_RETURN')return false;
+ if(r.refundStatus==='REFUNDED'&&(!uuid(r.returnId)||r.refundAmountMinor===null))return false;
  if(r.action==='REQUEST_RETURN')return role==='BUYER'&&r.returnId===null&&time(r.returnDeadline)&&time(r.changeMindDeadline)&&r.packet===null;
  if(r.action==='AWAITING_PRIVATE_REVIEW')return role!=='BUYER'&&uuid(r.returnId)&&r.packet===null;
  if(r.action!=='APPLY_PACKET')return r.packet===null;

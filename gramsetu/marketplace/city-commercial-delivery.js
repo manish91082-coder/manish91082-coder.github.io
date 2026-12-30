@@ -6,7 +6,8 @@ const intake={SUBMITTED:"आवेदन दर्ज",UNDER_REVIEW:"जाँ�
 const modes={WALK:"पैदल",BICYCLE:"साइकिल",MOTOR_TWO_WHEELER:"मोटर दोपहिया",MOTOR_FOUR_WHEELER:"मोटर चारपहिया"};
 const coverageStates={REVIEWED_PENDING_ROUTE:"क्षेत्र की समीक्षा पास, सेवा शुरू नहीं",REVIEW_REQUIRED:"नई जाँच जरूरी"};
 const N=(tag,v)=>{const e=document.createElement(tag);e.textContent=String(v);return e;};
-const actor=s=>{const id=s?.user?.id??s?.user_id;return typeof id==="string"&&UUID.test(id)?id.toLowerCase():null;};
+const validId=id=>typeof id==="string"&&UUID.test(id);
+const actor=s=>{const id=s?.user?.id??s?.user_id;return validId(id)?id.toLowerCase():null;};
 const textOk=v=>typeof v==="string"&&v.trim()&&v.length<=100;
 const int=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
 export function cityCommercialDeliveryEnabled(role,tab,config){
@@ -14,10 +15,25 @@ export function cityCommercialDeliveryEnabled(role,tab,config){
  ((role==="delivery"&&["overview","coverage"].includes(tab))||(role==="partner"&&["overview","coverage","deliveries"].includes(tab)));
 }
 function valid(row){
- return row&&UUID.test(row.enrollment_id)&&Object.hasOwn(intake,row.intake_status)&&typeof row.admission_current==="boolean"&&row.home_delivery_active===false&&
- (row.admission_id===null?!row.admission_current&&row.transport_mode===null&&row.max_daily_deliveries===null&&row.max_load_grams===null:
- UUID.test(row.admission_id)&&Object.hasOwn(modes,row.transport_mode)&&int(row.max_daily_deliveries,1,500)&&int(row.max_load_grams,1,1000000))&&
- Array.isArray(row.coverage)&&row.coverage.length<=100&&row.coverage.every(c=>textOk(c.district)&&typeof c.pincode==="string"&&/^[1-9][0-9]{5}$/.test(c.pincode)&&int(c.daily_capacity,1,500)&&Object.hasOwn(coverageStates,c.status));
+ if(!row||!validId(row.enrollment_id)||!Object.hasOwn(intake,row.intake_status)||
+  typeof row.admission_current!=="boolean"||row.home_delivery_active!==false||
+  !Array.isArray(row.coverage)||row.coverage.length>100)return false;
+ if(row.admission_id===null)return !row.admission_current&&row.transport_mode===null&&
+  row.max_daily_deliveries===null&&row.max_load_grams===null&&row.coverage.length===0;
+ if(!validId(row.admission_id)||!Object.hasOwn(modes,row.transport_mode)||
+  !int(row.max_daily_deliveries,1,500)||!int(row.max_load_grams,1,1000000)||
+  row.admission_current&&row.intake_status!=="APPROVED_IN_PRINCIPLE")return false;
+ let reviewedCapacity=0;
+ for(const coverage of row.coverage){
+  if(!coverage||!textOk(coverage.district)||typeof coverage.pincode!=="string"||
+   !/^[1-9][0-9]{5}$/.test(coverage.pincode)||!int(coverage.daily_capacity,1,500)||
+   !Object.hasOwn(coverageStates,coverage.status))return false;
+  if(coverage.status==="REVIEWED_PENDING_ROUTE"){
+   if(!row.admission_current)return false;
+   reviewedCapacity+=coverage.daily_capacity;
+  }
+ }
+ return reviewedCapacity<=row.max_daily_deliveries;
 }
 function admissionMessage(row) {
  if(row.intake_status==="REJECTED")return "आवेदन की समीक्षा पूरी हुई। डिलीवरी सेवा शुरू नहीं हुई।";
@@ -42,7 +58,7 @@ export function mountCityCommercialDelivery(panel,role,tab,config){
    const who=actor(await config.getSession(true));if(!who)throw Error("session");
    const rows=await config.callRpc("read_my_city_commercial_delivery_status",{});
    const after=actor(await config.getSession(true));if(!active(g))return;
-   if(after!==who||!Array.isArray(rows)||rows.length>50||!rows.every(valid)||new Set(rows.map(r=>r.enrollment_id)).size!==rows.length)throw Error("scope");
+   if(after!==who||!Array.isArray(rows)||rows.length>50||!rows.every(valid)||new Set(rows.map(r=>r.enrollment_id.toLowerCase())).size!==rows.length)throw Error("scope");
    for(const row of rows){
     const card=document.createElement("article");card.className="gs-card";card.dataset.deliveryEnrollment=row.enrollment_id;
     card.append(N("h4",intake[row.intake_status]),N("p",admissionMessage(row)));
@@ -69,7 +85,7 @@ export function mountCityCommercialDelivery(panel,role,tab,config){
     records.append(card);
    }
    if(!rows.length)records.append(N("p","आपके खाते में डिलीवरी साथी का आवेदन नहीं मिला।"));
-   status.textContent="सर्वर के वर्तमान डिलीवरी आवेदन रिकॉर्ड दिख रहे हैं।";
+   status.textContent=rows.length?"सर्वर के वर्तमान डिलीवरी आवेदन रिकॉर्ड दिख रहे हैं।":"डिलीवरी साथी का कोई आवेदन नहीं मिला।";
   }catch{if(active(g)){records.replaceChildren();status.textContent="आवेदन रिकॉर्ड नहीं खुला। अनुमति या कनेक्शन जाँचें।";}}
   finally{busy=false;if(!disposed)refresh.removeAttribute("aria-disabled");}
  }
