@@ -1,0 +1,104 @@
+name: GramSetu one-attempt historical refund diagnostic
+on:
+  pull_request:
+    types: [synchronize]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: gramsetu-7d4-diagnostic-only
+  cancel-in-progress: false
+jobs:
+  observe-synthetic-refund:
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.action == 'synchronize' &&
+      github.repository == 'manish91082-coder/manish91082-coder.github.io' &&
+      github.event.pull_request.number == 48 &&
+      github.event.pull_request.draft == true &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'gramsetu-city-operational-mvp-20261223' &&
+      github.event.pull_request.base.ref == 'main' &&
+      github.event.before == '09d83c9604b3b39ae73b6eb53bd7ce2aa0814055' &&
+      github.event.after == github.event.pull_request.head.sha &&
+      github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: scripts/gramsetu-commercial-payment/actor-runtime-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify exact triggering source
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        working-directory: .
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          parent=09d83c9604b3b39ae73b6eb53bd7ce2aa0814055
+          test "$(git show -s --format=%P HEAD)" = "$parent"
+          test "$(git rev-parse "$parent^{tree}")" = 7c7967dedf93efcdd5f08ac779e2562679d43889
+          diff -u <(printf '%s\n' .github/workflows/gramsetu-7d4-once-diagnostic.yml scripts/qa/refund-7d4-observer-v2/compose.py scripts/qa/refund-7d4-observer-v2/diagnostic.py scripts/qa/refund-7d4-observer-v2/observe.py scripts/qa/refund-7d4-observer-v2/test_source.py | LC_ALL=C sort) <(git diff --name-only "$parent" HEAD | LC_ALL=C sort)
+          sha256sum --strict --check - <<'PINS'
+          f621a1aeb78313efc29fb4d8cc536859d15159a41ec07874c6da01cdaac7bf27  scripts/prepare_gramsetu_historical_review.sh
+          cb8d120df1d1c3ddf1601c9e6cb2f89d80fc3a7f56e2ad24d107e48e20773699  scripts/qa/refund-7d4-observer-v2/observe.py
+          2b6ae6cd5943f5d879ad6046a328ca19ef2e0fc0eda3e0b4fb3b25c40fe4d2f0  scripts/qa/refund-7d4-observer-v2/diagnostic.py
+          b29de888ed279f8454be757d83277d3f1d60ee159c504131da709b6e0f71a5d3  scripts/qa/refund-7d4-observer-v2/compose.py
+          9633ba28f3259b5cc81d476c77aa676dc5c6ab25026677ff68cf13fbd7822a80  scripts/qa/refund-7d4-observer-v2/test_source.py
+          PINS
+          python3 -B scripts/qa/refund-7d4-observer-v2/test_source.py scripts/gramsetu-commercial-payment/actor-runtime-review
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exact locked disposable test dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install pinned browser test dependencies
+        working-directory: gramsetu/marketplace/e2e
+        run: |
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          python3 -m venv "$RUNNER_TEMP/gs-refund-order-python"
+          "$RUNNER_TEMP/gs-refund-order-python/bin/python" -m pip install --disable-pip-version-check 'playwright==1.62.0'
+      - name: Prepare explicit historical UI source and exact trigger review harness
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: bash "$GITHUB_WORKSPACE/scripts/prepare_gramsetu_historical_review.sh"
+      - name: Observe isolated historical refund stage and rollback
+        run: |
+          set -euo pipefail
+          umask 077
+          cd "$GS_HIST_ACTOR"
+          export GS_SOURCE_ROOT="$(git rev-parse --show-toplevel)"
+          export GS_TEST_CHROMIUM="$(cd "$GS_SOURCE_ROOT/gramsetu/marketplace/e2e" && node -e 'console.log(require("playwright").chromium.executablePath())')"
+          test -x "$GS_TEST_CHROMIUM"
+          export PATH="$RUNNER_TEMP/gs-refund-order-python/bin:$PATH"
+          PIN=7d4c54cdac6c33dd170757090ecf6e8be85d4a65
+          git cat-file -e "$PIN^{commit}" || git fetch --no-tags --depth=1 origin "$PIN"
+          scratch=$(mktemp -d "$RUNNER_TEMP/refund-observer-archive.XXXXXXXX")
+          trap 'rm -rf "$scratch"' EXIT
+          python3 "$GS_SOURCE_ROOT/scripts/package_gramsetu_rich_city_closed.py" --repo "$GS_SOURCE_ROOT" --sha "$PIN" --out "$scratch/review.zip"
+          echo "b80d4b2a4a22a5aec6403799a53ef3e59d2759e786c5606ca7259512d800dbbd  $scratch/review.zip" | sha256sum -c -
+          python3 -m zipfile -e "$scratch/review.zip" "$scratch/extract"
+          export GS_CLOSED_ROOT="$scratch/extract/gramsetu/marketplace"
+          base="$GS_SOURCE_ROOT/scripts/gramsetu-commercial-payment/actor-runtime-review"
+          export GS_TEXT_REVIEW_ROOT="$base/review-rich-dispatcher-refund-local/host-binder"
+          export GS_CURRENT_HOST_SCRIPT="$base/review-rich-dispatcher-refund-local/browser-refund-host-tunnel-review-v2.mjs"
+          export GS_CURRENT_BROWSER_DRIVER="$base/review-rich-dispatcher-refund-local/browser-refund-driver.py"
+          export GS_CORE_REVIEW_ROOT="$base/review-0256-hardened"
+          export GS_PICKUP_REVIEW_ROOT="$base/review-0257-v8"
+          export GS_AFTERCARE_REVIEW_ROOT="$base/review-fulfilment-aftercare-http"
+          (cd review-rich-dispatcher-refund-local && sha256sum -c SHA256SUMS && sha256sum -c SHA256SUMS-tunnel-review-v2 && node --test test.mjs)
+          (cd review-current-native-refund-7d4 && sha256sum -c SHA256SUMS && sha256sum -c SOURCE-PINS.txt)
+          python3 -B "$GITHUB_WORKSPACE/scripts/qa/refund-7d4-observer-v2/observe.py"
+      - name: Remove owned historical review worktree
+        if: always()
+        run: |
+          if [[ -n "${GS_HIST_ROOT:-}" && "$GS_HIST_ROOT" == "$RUNNER_TEMP"/gs-historical-ui.*/source ]]; then
+            git -C "$GITHUB_WORKSPACE" worktree remove --force "$GS_HIST_ROOT"
+          fi
