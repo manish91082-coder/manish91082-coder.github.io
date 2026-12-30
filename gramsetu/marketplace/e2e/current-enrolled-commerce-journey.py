@@ -147,6 +147,58 @@ def replay(work, sha):
 """
     browser = browser.replace(marker, addition + marker)
     require(hashlib.sha256(browser.encode()).hexdigest() == "05395460dfd567eb472adb5ebf99ef601e352f6bd2da08e6f40a343a481bc16b", "unexpected composed franchise driver")
+    marker = '    await go(docpath(role));await ready();assert.equal(await docs.locator'
+    require(browser.count(marker) == 1, "catalogue application anchor changed")
+    addition = """    const catalogueApplicant = {
+      PRODUCER: {path:'/workspace/producer/application', title:'उत्पादक'},
+      SELLER: {path:'/workspace/seller/application', title:'विक्रेता'}
+    }[role];
+    let catalogueApplicationReference;
+    if (catalogueApplicant) {
+      const original = panel.locator('[data-city-commercial-enrollment] [data-enrollment-reference]');
+      await original.waitFor({state:'visible'});
+      assert.equal(await original.count(),1);
+      catalogueApplicationReference = await original.innerText();
+      assert.match(catalogueApplicationReference,/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i);
+    }
+"""
+    browser = browser.replace(marker, addition + marker)
+    marker = "    console.error('PASS actual V8 enrollment+documents '+role);"
+    require(browser.count(marker) == 1, "catalogue application anchor changed")
+    addition = """    if (catalogueApplicant) {
+      let additionalSubmits = 0;
+      const observe = request => {
+        if (new URL(request.url()).pathname.endsWith('/submit_city_commercial_enrollment')) additionalSubmits++;
+      };
+      page.on('request',observe);
+      try {
+        for (const width of [390,1440]) {
+          await page.setViewportSize({width,height:900});
+          await go('/workspaces');
+          const route = catalogueApplicant.path;
+          const entry = panel.locator('a[href="#'+route+'"]');
+          await entry.waitFor({state:'visible'});
+          assert.equal(await entry.count(),1);
+          await entry.click();
+          assert.equal(new URL(page.url()).hash,'#'+route);
+          for (const reload of [false,true]) {
+            if (reload) await page.reload();
+            const formView = panel.locator('[data-city-commercial-enrollment]');
+            const ownReference = formView.locator('[data-enrollment-reference]');
+            await ownReference.waitFor({state:'visible'});
+            assert.equal(await ownReference.count(),1);
+            assert.equal(await ownReference.innerText(),catalogueApplicationReference);
+            assert.match(await ownReference.locator('..').innerText(),/आवेदन संदर्भ/);
+            await formView.getByText('इस खाते की '+catalogueApplicant.title+' क्षमता की वर्तमान जाँच पास।',{exact:false}).waitFor();
+          }
+          assert.equal(additionalSubmits,0);
+          console.error('PASS catalogue actor application readback '+route+' '+width);
+        }
+      } finally { page.off('request',observe); }
+    }
+"""
+    browser = browser.replace(marker, addition + marker)
+    require(hashlib.sha256(browser.encode()).hexdigest() == "b636a3179804c677791d9804fb23faa35760ae7e63008b97d316bb5023e7bdc8", "unexpected catalogue application driver")
     files["browser.cjs"] = browser
     for old, new, count in [
         ("c13e0adec6e2424a416834f6f28167cd5285134e", sha, 3),
@@ -308,7 +360,12 @@ sys.excepthook = report_error
     franchise = [line for line in lines if line.startswith("PASS original franchise application readback ")]
     require(franchise == [f"PASS original franchise application readback {width}" for width in (390, 1440)],
             "franchise application readback receipts incomplete")
-    print(json.dumps(dict(franchise_application=franchise, source=sha, archive=archive, manifest=manifest, phases=counts,
+    application_prefix = "PASS catalogue actor application readback "
+    applications = [line for line in lines if line.startswith(application_prefix)]
+    expected_applications = [f"{application_prefix}/workspace/{role}/application {width}"
+                             for role in ("producer", "seller") for width in (390, 1440)]
+    require(applications == expected_applications, "catalogue application readback receipts incomplete")
+    print(json.dumps(dict(catalogue_applications=applications, franchise_application=franchise, source=sha, archive=archive, manifest=manifest, phases=counts,
                           catalogue_readbacks=expected_readbacks, enrolled=6, scoped_documents=18, native_pickup=1, rollback=True,
                           support_events=6, staff_resolution=True, guest_bag=False, returns=False, hosted=False)))
 
