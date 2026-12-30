@@ -11962,3 +11962,39 @@ test("City catalogue rejects oversized or duplicated handoffs and retries only e
   await retry.click(); await expect(cards).toHaveCount(1); await expect(retry).toBeHidden();
   expect(calls).toBe(initialCalls+2);
 });
+
+test("Hindi catalogue search includes the displayed orange and distinguishes both search fields", async ({ page }) => {
+  await openApp(page);
+  const global = page.getByRole("searchbox", { name: "उत्पाद या जगह खोजें", exact: true });
+  await global.fill("संतरा");
+  await global.press("Enter");
+  for (const id of ["MP-0001", "OPP-0063", "OPP-0064"]) {
+    await expect(page.locator('article.product-card[data-product-id="' + id + '"]')).toBeVisible();
+  }
+  await expect(global).toHaveCount(1);
+  const results = page.getByRole("searchbox", { name: "कैटलॉग में फिर से खोजें", exact: true });
+  await expect(page.locator('article.product-card[data-product-id="MP-0002"]')).toHaveCount(0);
+  await results.fill("महुआ");
+  await results.press("Enter");
+  await expect(page.locator('article.product-card[data-product-id="MP-0002"]')).toBeVisible();
+  await page.getByLabel("जिला फ़िल्टर", { exact: true }).selectOption("Agar Malwa");
+  await results.fill("संतरा");
+  await results.press("Enter");
+  await expect(page.locator('article.product-card[data-product-id="MP-0001"]')).toBeVisible();
+  await expect(page.locator('article.product-card[data-product-id="OPP-0063"]')).toHaveCount(0);
+  await results.fill("unmatched-orange-764");
+  await results.press("Enter");
+  await expect(page.locator(".result-line")).toContainText("0 उत्पाद-संदर्भ");
+  await expect(page.locator("article.product-card")).toHaveCount(0);
+  await page.getByRole("link", { name: "फ़िल्टर साफ़ करें", exact: true }).click();
+  await expect(results).toHaveValue("");
+  await expect(page.getByLabel("जिला फ़िल्टर", { exact: true })).toHaveValue("");
+});
+
+test("home-care shortcut opens the existing filtered catalogue", async ({ page }) => {
+  await openApp(page);
+  const shortcut = page.locator('.home-category-discovery [data-category-group="homecare"]');
+  await expect(shortcut).toHaveAttribute("href", "#/browse/village-origin?category=homecare");
+  await shortcut.click();
+  await expect(page.locator("article.product-card")).toHaveCount(16);
+});
