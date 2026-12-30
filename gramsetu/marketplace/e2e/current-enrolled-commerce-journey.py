@@ -287,6 +287,9 @@ def replay(work, sha):
     ]:
         require(files["browser.cjs"].count(marker) == 1, "catalogue stage anchor changed")
         files["browser.cjs"] = files["browser.cjs"].replace(marker, addition + marker)
+    marker = "console.error('PASS joined independent ops publication browser');"
+    require(files['browser.cjs'].count(marker) == 1, 'Ops catalogue publication marker changed')
+    files['browser.cjs'] = files['browser.cjs'].replace(marker, marker + '\n  // Observe the existing publication only, after the fixture clears actionRole.\n  {\n    const originalViewport = page.viewportSize();\n    let publicationRequests = 0;\n    const countPublication = req => {\n      if (new URL(req.url()).pathname === \'/api/gramsetu/ops/private/publish_city_commercial_catalogue\') publicationRequests++;\n    };\n    const route = \'/workspace/ops/catalogue\';\n    const observeDraft = () => page.waitForResponse(response => {\n      const req = response.request();\n      return req.method() === \'POST\' && response.ok() &&\n        new URL(req.url()).pathname === \'/api/gramsetu/ops/private/read_my_city_commercial_catalogue_permissions\' &&\n        req.postDataJSON()?.p_draft === cat.draft;\n    });\n    page.on(\'request\', countPublication);\n    try {\n      assert.equal(actionRole, null);\n      for (const width of [390, 1440]) {\n        await page.setViewportSize({width, height:900});\n        await go(\'/workspaces\');\n        const link = panel.locator(\'a[href="#\'+route+\'"]\');\n        await link.waitFor();\n        assert.equal(await link.count(), 1);\n        assert.equal(await link.innerText(), \'कैटलॉग · नियंत्रित टेस्ट\');\n        for (const reload of [false, true]) {\n          const [response] = await Promise.all([observeDraft(), reload ? page.reload() : link.click()]);\n          assert.equal((await response.json()).value.draft_id, cat.draft);\n          assert.equal(new URL(page.url()).hash, \'#\'+route);\n          assert.equal(await page.evaluate(() => innerWidth), width);\n          const card = panel.locator(\'article\').filter({has:page.getByRole(\'heading\',{name:\'QA woven item · blue\',exact:true})});\n          await card.getByText(\'पैक: 1 piece · ₹25\',{exact:true}).waitFor();\n          await card.getByText(\'सूची तैयार है। स्टॉक, मार्ग, ऑफ़र और बिक्री की अलग मंज़ूरी बाकी।\',{exact:true}).waitFor();\n          assert.equal(await card.count(), 1);\n          assert.equal(await card.getByRole(\'button\',{name:\'संचालन सूची मंज़ूर करें\'}).count(), 0);\n        }\n        assert.equal(publicationRequests, 0);\n        console.error(\'PASS original Ops published catalogue readback \'+route+\' \'+width);\n      }\n    } finally {\n      page.off(\'request\', countPublication);\n      await page.setViewportSize(originalViewport);\n    }\n  }\n')
     files["commerce_stage.py"] += SUPPORT
     anchor = "('commercial_payment_intents',"
     require(files["native_all.py"].count(anchor) == 1, "missing rollback check")
@@ -374,7 +377,11 @@ sys.excepthook = report_error
     require(operations == [f"{ops_prefix}/workspace/ops/{route} {width}"
                            for route in ("verification", "partners") for width in (390, 1440)],
             "operations readback receipts incomplete")
-    print(json.dumps(dict(operations=operations, catalogue_applications=applications, franchise_application=franchise, source=sha, archive=archive, manifest=manifest, phases=counts,
+    prefix = "PASS original Ops published catalogue readback "
+    published = [line for line in lines if line.startswith(prefix)]
+    require(published == [prefix + "/workspace/ops/catalogue " + str(width) for width in (390, 1440)],
+            "Ops catalogue readback receipts incomplete")
+    print(json.dumps(dict(ops_published=published, operations=operations, catalogue_applications=applications, franchise_application=franchise, source=sha, archive=archive, manifest=manifest, phases=counts,
                           catalogue_readbacks=expected_readbacks, enrolled=6, scoped_documents=18, native_pickup=1, rollback=True,
                           support_events=6, staff_resolution=True, guest_bag=False, returns=False, hosted=False)))
 
