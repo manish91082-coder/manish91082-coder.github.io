@@ -106,6 +106,31 @@ def replay(work, sha):
     ]:
         require(sum(s.count(old) for s in files.values()) == count, "unexpected pin count")
         files = {name: s.replace(old, new) for name, s in files.items()}
+    # Extend the disposable browser copy after the existing seller stock assertion.
+    # The native setup inspected four units and accepted three into this exact lot.
+    browser = files["browser.cjs"]
+    marker = "  await login('OUTSIDER');await go('/workspace/seller/catalogue');"
+    require(browser.count(marker) == 1, "seller inventory fixture changed")
+    stock_readback = """
+  async function verifyAcceptedSellerLot() {
+    assert.equal(new URL(page.url()).hash, '#/workspace/seller/inventory');
+    await stock.waitFor();
+    assert.equal(await stock.count(), 1);
+    for (const [label, value] of [
+      ['रिकॉर्ड में शेष (बिक्री का वादा नहीं)', '3'],
+      ['जिम्मेदारी', 'अपने मालिकाना रिकॉर्ड'],
+      ['बिक्री जाँच', 'बिक्री की पुष्टि बाकी — सिर्फ़ स्टॉक रिकॉर्ड']
+    ]) {
+      const term = stock.getByText(label, {exact:true});
+      assert.equal(await term.count(), 1);
+      assert.equal(await term.locator('xpath=following-sibling::*[1][self::dd]').innerText(), value);
+    }
+  }
+  await verifyAcceptedSellerLot();
+  await page.reload();
+  await verifyAcceptedSellerLot();
+"""
+    files["browser.cjs"] = browser.replace(marker, stock_readback + marker)
     files["commerce_stage.py"] += SUPPORT
     anchor = "('commercial_payment_intents',"
     require(files["native_all.py"].count(anchor) == 1, "missing rollback check")
