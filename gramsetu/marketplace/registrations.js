@@ -1116,8 +1116,8 @@ function flushQueuedRegistrationDraft(form) {
   form._gsQueuedDraftKey = "";
   if (form.isConnected && queuedKey === stagingDraftKey(form)) saveStagingDraft(form);
 }
-function flushQueuedRegistrationDrafts() {
-  document.querySelectorAll("form[data-gs-registration]").forEach(flushQueuedRegistrationDraft);
+export function flushQueuedRegistrationDrafts(root = document) {
+  root.querySelectorAll("form[data-gs-registration]").forEach(flushQueuedRegistrationDraft);
 }
 function setFormSessionDefaults(form) {
   var email = stagingDraftEmail();
@@ -1447,7 +1447,7 @@ export function initRegistrationInteractions() {
   if (isRegistrationDraftMode()) {
     observeStagingRegistrationForms();
     window.addEventListener("hashchange", clearRegistrationAssist);
-    window.addEventListener("pagehide", flushQueuedRegistrationDrafts);
+    window.addEventListener("pagehide", () => flushQueuedRegistrationDrafts());
     window.addEventListener("pagehide", clearRegistrationAssist);
     window.addEventListener("gramsetu:staging-session-changed", clearRegistrationAssist);
     document.addEventListener("visibilitychange", function() {

@@ -2,6 +2,7 @@ import { richHomeConceptMarkup } from "./rich-home-concepts.mjs";
 import { localDiscoveryEnabled, mountLocalDiscovery } from "./local-discovery-fixture.js";
 import { mountAssistedRequest } from "./assisted-request.js";
 import { fixtureEnabled } from "./fixture-api.js";
+import { flushQueuedRegistrationDrafts } from "./registrations.js";
 import { mountPickupNotice, pickupNoticeEnabled, renderPickupNotice } from "./pickup-notice-fixture.js";
 import { createLocalHindiRecognition, localHindiRecognitionAPI, readWithLocalHindiVoice } from "./local-hindi-speech.js";
 import { customerDataRequestEnabled, mountCustomerDataRequests, renderCustomerDataRequests } from "./customer-data-request-fixture.js";
@@ -118,6 +119,7 @@ function focusRichRoute(){
 }
 
 function shell(content,path){
+ flushQueuedRegistrationDrafts(root);
  root.innerHTML=`<header class="site-header${richCity?" gs-rich-site-header":""}">
   ${richCity ? '<p class="gs-form-note" role="note">GramSetu · कैटलॉग संदर्भ और सत्यापित उपलब्धता अलग हैं। वास्तविक बिक्री अभी सक्रिय नहीं।</p>' : isCityTesterBuild() ? '<p class="gs-form-note" role="note">सेतु मार्केट परीक्षण · केवल काल्पनिक खाते, सामान और भुगतान</p>' : ""}
   <div class="header-main">
