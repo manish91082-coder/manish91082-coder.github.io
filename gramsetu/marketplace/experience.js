@@ -2025,7 +2025,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       if(sub==="overview") {
         html+='<div class="gs-grid">'+metric("वास्तविक ऑर्डर की स्थिति उपलब्ध नहीं है","केवल अभ्यास","यह पेज वास्तविक ऑर्डर की जानकारी नहीं देख सकता।","▣")+metric("Saved references",String(demo.saved.length),"Session-only पसंद सूची","♡")+metric("Area preference",esc(demo.area.district),"Delivery availability नहीं","⌖")+metric("Support previews",String(demo.support.length),"कोई live ticket नहीं","?")+'</div>';
         html+='<div class="gs-grid two">'+card("तीन product divisions","Catalogue references खोजें",'<div class="gs-action-row">'+link("गाँव के उत्पाद","#/browse/village-origin","primary")+link("स्थानीय स्वाद","#/browse/local-food")+link("कला और शिल्प","#/browse/arts-crafts")+'</div>')+'</div>';
-        html+=mpScopeSelector(demo.area.district,"ग्राहक का जिला / ब्लॉक / तहसील preference",true,true,"customer");
+        html+=mpScopeSelector(demo.area.district,"ग्राहक का जिला / ब्लॉक / तहसील preference",true,true,"customer",demo.area.block,demo.area.subdistrict);
         html+='<div class="gs-action-row">'+roleDemoButton("क्षेत्र preference रखें","ws-area-save","customer","","primary")+'</div>';
         html+='<div class="gs-card"><h3>खोज शुरू करें</h3><p>Product detail पर स्रोत, locality और verification state देखें।</p><div class="gs-action-row">'+link("पूरा catalogue","#/browse/village-origin","primary")+link("सभी पंजीकरण","#/join")+'</div></div>';
       } else if(sub==="orders") {
@@ -2039,7 +2039,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       } else if(sub==="cart") {
         html += renderCustomerCart();
       } else if(sub==="addresses") {
-        html+=mpScopeSelector(demo.area.district,"Area preference preview",true,true,"customer");
+        html+=mpScopeSelector(demo.area.district,"Area preference preview",true,true,"customer",demo.area.block,demo.area.subdistrict);
         html+='<div class="gs-card"><h3>क्षेत्रीय preference</h3><p class="gs-muted">असली घर का पता, फोन या निजी जानकारी दर्ज न करें।</p><div class="gs-form-field"><label for="gs-customer-area-city">शहर / कस्बा (नमूना)</label><input class="gs-field" id="gs-customer-area-city" aria-label="शहर या कस्बे का नमूना नाम" placeholder="जैसे उज्जैन"></div><div class="gs-action-row">'+roleDemoButton("Preference जाँचें","ws-area-save","customer","","primary")+'</div><p class="gs-form-note">'+esc(demo.area.status)+" · "+esc(demo.area.district)+'</p></div><div class="gs-image-warning">यह service-area preference है। इससे delivery coverage या delivery promise नहीं बनता।</div>';
       } else {
         html+='<div class="gs-card"><h3>सहायता अनुरोध preview</h3><p>फोन, पता, भुगतान या संवेदनशील दस्तावेज़ न डालें।</p><div class="gs-form-field"><label for="gs-customer-support-topic">विषय</label><select class="gs-field" id="gs-customer-support-topic" aria-label="सहायता अनुरोध का विषय चुनें"><option>Product जानकारी</option><option>Producer application</option><option>Website सहायता</option><option>Privacy / policy</option></select></div><div class="gs-form-field"><label for="gs-customer-support-reference">Product reference (optional)</label><input class="gs-field" id="gs-customer-support-reference" aria-label="वैकल्पिक product reference ID" aria-describedby="gs-customer-support-error" placeholder="MP-0001"><p id="gs-customer-support-error" class="gs-form-note" role="alert"></p></div><div class="gs-action-row">'+roleDemoButton("Support preview बनाएँ","ws-support-preview","customer","","primary")+'</div></div>';

@@ -3802,6 +3802,45 @@ test("every customer, producer, seller, partner and franchise workspace receives
   }
 });
 
+test("customer area preference preserves valid block and tehsil across session workspace views", async ({ page }) => {
+  await openApp(page);
+  const workspace = page.locator('[data-role-demo="customer"]');
+  const scope = workspace.locator("[data-gs-mp-scope]");
+  const district = scope.locator('[data-role-district="customer"]');
+  const block = scope.locator('[data-gs-mp-child="blocks"]');
+  const tehsil = scope.locator('[data-gs-mp-child="subdistricts"]');
+  const save = workspace.locator('[data-gs-action="ws-area-save"]');
+  async function view(route, heading) {
+    await page.evaluate(sub => { location.hash = "#/workspace/customer/" + sub; }, route);
+    await expect(scope.getByRole("heading", {name:heading, exact:true})).toBeVisible();
+  }
+  async function area(d, b, t) {
+    await expect(district).toHaveValue(d);
+    await expect(block).toHaveValue(b);
+    await expect(tehsil).toHaveValue(t);
+  }
+  const overview = "ग्राहक का जिला / ब्लॉक / तहसील preference";
+  const addresses = "Area preference preview";
+  await view("overview", overview);
+  await area("Ujjain", "", "");
+  await block.selectOption("Badnagar");
+  await tehsil.selectOption("Badnagar");
+  await save.click();
+  await area("Ujjain", "Badnagar", "Badnagar");
+  await view("addresses", addresses);
+  await area("Ujjain", "Badnagar", "Badnagar");
+  await district.selectOption("Indore");
+  await area("Indore", "", "");
+  await block.selectOption("Depalpur");
+  await tehsil.selectOption("Sanwer");
+  await save.click();
+  await area("Indore", "Depalpur", "Sanwer");
+  await view("overview", overview);
+  await area("Indore", "Depalpur", "Sanwer");
+  await view("addresses", addresses);
+  await area("Indore", "Depalpur", "Sanwer");
+});
+
 test("owner admin master directory and franchise territory dashboards are populated and interactive", async ({ page }, testInfo) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/workspace/ops/system"; });
