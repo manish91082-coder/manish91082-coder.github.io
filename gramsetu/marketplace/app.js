@@ -383,7 +383,9 @@ function matchesCatalogueQuery(p,q){
  const legacyCategory=p.catalogue_category_review_pending===true?[]:[p.category,discoveryCategoryGroup(p)];
  const hay=normalizeCatalogueQuery([p.name,p.name_hi,p.district,districtHindiNames.get(p.district),p.description,p.description_hi,p.id,p.record_type,...legacyCategory].join(' '));
  const searchable=hindiSearchKey(hay);
- return hindiSearchKey(needle).split(' ').every(word=>searchable.includes(word));
+ // Treat the two evidenced Hindi orange inflections as the same whole token.
+ const hasOrangeToken=()=>searchable.split(/[^\p{L}\p{M}\p{N}]+/u).some(token=>token==='संतरा'||token==='संतरे');
+ return hindiSearchKey(needle).split(' ').every(word=>word==='संतरा'||word==='संतरे'?hasOrangeToken():searchable.includes(word));
 }
 function browse(r){
  const id=r.path.split("/")[2]||"village-origin",baseMeta=Object.hasOwn(DIV,id)?DIV[id]:null,meta=richCity&&id==="village-origin"&&baseMeta?{...baseMeta,name:"गाँव के उत्पादों की खोज · उत्पत्ति की पुष्टि बाकी"}:baseMeta;if(!meta)return notFound();
@@ -512,7 +514,7 @@ function searchPage(r){
   <input class="field" type="search" name="q" aria-label="कैटलॉग में फिर से खोजें" style="flex:1;min-width:220px" value="${esc(q)}" placeholder="उत्पाद, जिला या स्थानीय नाम">`;
  if(!S.records.length)return `<div class="page-shell"><h1>उत्पाद खोजें</h1>${S.catalogueError?catalogueRecovery("h2"):catalogueLoading()}
   ${queryField}<button class="primary-button" ${division||districtName?"disabled":""}>खोजें</button></form></div>`;
- return `<div class="page-shell">${header("खोज","आपकी खोज के नतीजे",context+" · service-only references इस product search में शामिल नहीं हैं.")}
+ return `<div class="page-shell">${header("खोज",!invalidDivision&&!invalidDistrict&&!list.length?"कोई उत्पाद-संदर्भ नहीं मिला":"आपकी खोज के नतीजे",context+" · service-only references इस product search में शामिल नहीं हैं.")}
  ${invalidStatus}${queryField}
   <div class="filter-tools">
    <select class="field" name="division" aria-label="उत्पाद विभाग फ़िल्टर">${invalidDivision?'<option value="" disabled selected>सही विभाग चुनें</option>':""}<option value="">सभी विभाग</option>${Object.entries(DIV).map(([id,meta])=>`<option value="${id}" ${division===id?"selected":""}>${esc(meta.short)}</option>`).join("")}</select>
