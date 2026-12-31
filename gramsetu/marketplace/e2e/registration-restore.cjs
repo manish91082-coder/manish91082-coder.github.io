@@ -224,7 +224,38 @@ async function verify(browser) {
       page.off("request",observe);
     }
     console.log("PRODUCER_PROFILE_LOCAL_AND_INTAKE "+width);
+    const verificationURL=new URL("?gs_backend=staging#/workspace/producer/verification",base).href;
+    page.on("request",observe);
+    try {
+      await page.goto(verificationURL);
+      await expect(applicant.getByText("Reference: " + target)).toBeVisible();
+      const [response] = await Promise.all([
+        page.waitForResponse(res => {
+          if (new URL(res.url()).pathname!=="/__synthetic_registration_qa" || res.request().method()!=="POST") return false;
+          const q=res.request().postDataJSON();
+          return q.kind==="read" && q.name==="registration_intakes" && q.email===emails.producer &&
+            q.args.column==="applicant_user_id" && q.args.value===actors.producer.id;
+        }),
+        page.reload()
+      ]);
+      assert.equal(response.status(),200);
+      assert.deepEqual((await response.json()).map(row=>[row.id,row.application_type,row.application_status]),
+        [[target,"PRODUCER","APPROVED_IN_PRINCIPLE"]]);
+      assert.equal(page.url(),verificationURL);
+      assert.equal(await page.evaluate(()=>innerWidth),width);
+      await expect(applicant.getByText("Reference: " + target)).toBeVisible();
+      await expect(applicant).toContainText("सैद्धांतिक स्वीकृति");
+      await expect(page.getByRole("heading",{name:"आपकी पहचान और उत्पाद की जाँच"})).toBeVisible();
+      await expect(page.getByText("सहमति और छवि अधिकार",{exact:true})).toBeVisible();
+      assert.deepEqual(mutatingCalls,[]);
+    } finally {
+      page.off("request",observe);
+    }
     await logout();
+    await page.goto(verificationURL);
+    await expect(applicant).toContainText("पहले ऊपर अपने verified Neon staging account से login करें।");
+    await expect(applicant).not.toContainText(target);
+    console.log("PRODUCER_VERIFICATION_INTAKE "+width);
     console.log(`PASS: ${width}px browser, dummy session, keyboard, scoped Axe and real loopback registration permissions`);
   } finally { await context.close(); }
 }

@@ -2505,6 +2505,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
         out += '<div class="gs-grid">' + metric("Settlement entries","0","वास्तविक भुगतान नहीं","₹") + metric("Pending payout","—","वित्तीय backend नहीं","◷") + metric("Reconciliation","नहीं चला","कोई payment नहीं","⇄") + '</div>';
         out += checks([{title:"विक्रेता / उत्पाद स्वीकृति",note:"पहले verification और listing approval",done:false},{title:"ऑर्डर और invoice",note:"केवल वास्तविक order event पर",done:false},{title:"Payment reconciliation",note:"Gateway और webhook जुड़ने के बाद",done:false},{title:"Settlement approval",note:"मानव और audit नियंत्रण आवश्यक",done:false}]);
       } else {
+        if (sub === "verification") out += renderStagingApplicationsPanel("producer");
         out += pageHead("VERIFICATION GATES","आपकी पहचान और उत्पाद की जाँच","हर दावा और हर उत्पाद अलग प्रमाण से जाँचा जाएगा।");
         out += checks([{title:"व्यक्ति / संगठन अधिकार",note:"कौन आवेदन कर रहा है और किसकी ओर से",done:false},{title:"उत्पादन स्थान",note:"गाँव, कस्बा, ब्लॉक और जिला",done:false},{title:"काम का वास्तविक चरण",note:"GROWN / MADE / PROCESSED / PACKED",done:false},{title:"उत्पाद-विशेष सुरक्षा",note:"लागू मानक और labels",done:false},{title:"सहमति और छवि अधिकार",note:"प्रमाण, लाइसेंस और मानवीय समीक्षा",done:false}]);
       }

@@ -280,6 +280,14 @@ def verify_delivery_readback(output):
     return receipts
 
 
+def verify_verification_receipt(output, width):
+    prefix = "PRODUCER_VERIFICATION_INTAKE"
+    receipts = [line for line in output.splitlines() if line.startswith(prefix)]
+    if width not in (390, 1365) or receipts != [f"{prefix} {width}"]:
+        raise ValueError("Incomplete original Producer Verification receipt")
+    return receipts[0]
+
+
 def verify_profile_receipt(output, width):
     receipts = [line for line in output.splitlines() if line.startswith("PRODUCER_PROFILE_LOCAL_AND_INTAKE")]
     if width not in (390,1365) or receipts != [f"PRODUCER_PROFILE_LOCAL_AND_INTAKE {width}"]:
@@ -314,6 +322,7 @@ def exercise_registration_browser(db, rpc, secret, http_port, frontend):
                                stdout=subprocess.PIPE,text=True)
         verify_overview_receipts(child.stdout,"PRODUCER_OVERVIEW_INTAKE",[width])
         verify_profile_receipt(child.stdout,width)
+        print(verify_verification_receipt(child.stdout, width))
         assert db.execute("SELECT application_status FROM marketplace.registration_intakes WHERE id = %s",
                           (intake,)).fetchone() == ("APPROVED_IN_PRINCIPLE",)
         assert db.execute("SELECT count(*) FROM marketplace.registration_review_events WHERE registration_intake_id = %s",
