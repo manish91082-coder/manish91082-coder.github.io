@@ -135,6 +135,7 @@ jobs:
         shell: bash
         run: |
           evidence_path="$RUNNER_TEMP/gramsetu-pickup-recovery/recovery.json"
+          python -B scripts/qa/counter-teardown/check.py
           scratch=$(mktemp -d /tmp/gramsetu-db-qa.XXXXXX)
           source_socket="$scratch/source"
           target_socket="$scratch/target"
@@ -143,28 +144,27 @@ jobs:
           api_container="${source_container}-postgrest"
           database="gramsetu_stock_test_$(python -c 'from uuid import uuid4; print(uuid4().hex[:12])')"
           site_pid=
+          site_start=
+          scratch_identity=$(stat -c '%d:%i' "$scratch")
+          readonly scratch scratch_identity
+          export GS_COUNTER_SCRATCH="$scratch" GS_COUNTER_SCRATCH_ID="$scratch_identity"
           cleanup() {
             code=$?
-            if [[ -n "$site_pid" ]]; then
-              kill "$site_pid" 2>/dev/null || true
-            fi
-            if (( code != 0 )); then
-              docker logs "$source_container" 2>/dev/null || true
-              docker logs "$target_container" 2>/dev/null || true
-              docker logs "$api_container" 2>/dev/null || true
-            fi
-            docker rm --force --volumes "$api_container" "$source_container" "$target_container" >/dev/null 2>&1 || true
-            rm -rf "$scratch"
+            trap - EXIT
+            python -B scripts/qa/counter-teardown/observe.py "$scratch" "$scratch_identity" "$source_container" "$site_pid" "$site_start" || { if (( code == 0 )); then code=1; fi; }
+            exit "$code"
           }
           trap cleanup EXIT
 
           start_database() {
             local container="$1" socket_dir="$2"
             mkdir -m 1777 "$socket_dir"
-            docker run --detach --name "$container" --network none \
+            docker create --name "$container" --cidfile "$scratch/$container.cid" --network none --mount type=volume,destination=/var/lib/postgresql/data \
               --mount "type=bind,source=$socket_dir,target=/socket" \
               --env POSTGRES_USER=gramsetu_test --env POSTGRES_HOST_AUTH_METHOD=trust \
               "$POSTGRES_IMAGE" -c listen_addresses='' -c unix_socket_directories=/var/run/postgresql,/socket
+            python -B scripts/qa/counter-teardown/observe.py capture "$scratch" "$container" db
+            docker start "$(cat "$scratch/$container.cid")" >/dev/null
             for attempt in $(seq 1 30); do
               if docker exec "$container" sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -q -h /socket -U gramsetu_test'; then
                 [[ "$(docker exec "$container" psql -h /socket -U gramsetu_test -d postgres -Atc 'SHOW listen_addresses')" == "" ]]
@@ -238,11 +238,13 @@ jobs:
             -c 'CREATE ROLE gramsetu_http LOGIN NOINHERIT; GRANT anonymous, authenticated TO gramsetu_http;'
           PGRST_JWT_SECRET="$(python -c 'from secrets import token_hex; print(token_hex(32))')"
           export PGRST_JWT_SECRET
-          docker run --detach --name "$api_container" --publish 127.0.0.1::3000 \
+          docker create --name "$api_container" --cidfile "$scratch/$api_container.cid" --publish 127.0.0.1::3000 \
             --mount "type=bind,source=$target_socket,target=/socket,readonly" \
             --env "PGRST_DB_URI=postgresql://gramsetu_http@/$database?host=/socket" \
             --env PGRST_DB_SCHEMAS=marketplace --env PGRST_DB_ANON_ROLE=anonymous \
             --env PGRST_OPENAPI_MODE=disabled --env PGRST_JWT_SECRET "${POSTGREST_IMAGE:?Set the pinned PostgREST image}"
+          python -B scripts/qa/counter-teardown/observe.py capture "$scratch" "$api_container" api
+          docker start "$(cat "$scratch/$api_container.cid")" >/dev/null
           http_port=$(docker port "$api_container" 3000/tcp | awk -F: 'NR == 1 {print $NF}')
           for attempt in $(seq 1 30); do
             status=$(curl -s --max-time 2 -o /dev/null -w '%{http_code}' -H 'Content-Profile: marketplace' \
@@ -253,10 +255,11 @@ jobs:
           done
           python -m http.server 4173 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE" > "$scratch/marketplace-http.log" 2>&1 &
           site_pid=$!
+          site_start=$(awk '{print $22}' "/proc/$site_pid/stat")
           frontend="http://127.0.0.1:4173/gramsetu/marketplace/"
           curl --fail --silent --show-error --retry 10 --retry-connrefused --output /dev/null "$frontend"
           load_evidence="${evidence_path%/*}/read-load.json"
-          python -B scripts/verify_gramsetu_counter_order_readback.py --repo . --sha "${{ github.event.pull_request.head.sha || github.sha }}"
+          python -B scripts/verify_gramsetu_counter_teardown.py --repo . --sha "${{ github.event.pull_request.head.sha || github.sha }}"
           python scripts/test_gramsetu_marketplace_http.py --socket-dir "$target_socket" \
             --database-name "$database" --http-port "$http_port" --browser-frontend "$frontend" \
             --commit-sha "$(git rev-parse HEAD)" --read-load-evidence "$load_evidence"
