@@ -615,8 +615,9 @@ async function run(context) {
     return;
   }
   if (fixture.phase === "offer-hub") {
+    assert.ok(fixture.offerBuyerId && fixture.offerBuyerId !== fixture.buyerId);
     let token = fixture.offerToken;
-    const page = await open(context,"/browse/arts-crafts",()=>token,["list_my_franchise_p0_offer_hub"]);
+    const page = await open(context,"/browse/arts-crafts",()=>token,["list_my_franchise_p0_offer_hub"],()=>token ? fixture.offerBuyerId : null);
     await page.locator(".product-card").first().waitFor();
     await page.getByRole("link",{name:"परीक्षण ऑफ़र",exact:true}).click();
     await expect(page).toHaveURL(/#\/offers$/);
@@ -646,6 +647,30 @@ async function run(context) {
     await expect(panel.getByText("परीक्षण ऑफ़र A",{exact:true})).toBeVisible();
     await expect(panel.getByRole("link",{name:"अलग ऑफ़र पेज खोलें"})).toBeVisible();
 
+    for (const width of [390,1440]) {
+      await page.setViewportSize({width,height:900});
+      await page.reload();
+      assert.equal(new URL(page.url()).hash,"#/workspace/customer/overview");
+      assert.equal(await page.evaluate(()=>innerWidth),width);
+      for (const code of ["462001","456001"]) {
+        await pin.fill(code);
+        await quantity.fill("1");
+        const [response]=await Promise.all([
+          page.waitForResponse(r=>r.url().endsWith("/list_my_franchise_p0_offer_hub") && r.request().method()==="POST"),
+          search.press("Enter")
+        ]);
+        assert.equal(response.status(),200);
+        assert.deepEqual(response.request().postDataJSON(),{p_pincode:code,p_quantity:1});
+        const data=await response.json();
+        const titles=code==="456001"?["परीक्षण ऑफ़र A","परीक्षण ऑफ़र B"]:[];
+        assert.equal(data.pincode,code);
+        assert.equal(data.quantity,1);
+        assert.deepEqual(data.offers.map(row=>row.title).sort(),titles);
+        await expect(panel.getByRole("listitem")).toHaveCount(titles.length);
+        for (const title of titles) await expect(panel.getByText(title,{exact:true})).toBeVisible();
+      }
+      console.log("CUSTOMER_OVERVIEW_OFFERS "+width);
+    }
     token = null;
     await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
     await expect(panel.getByRole("listitem")).toHaveCount(0);

@@ -264,6 +264,15 @@ def exercise_registration_http(db, rpc, read, secret):
     print("PASS: restored HTTP Producer and reviewer routes enforce role scope, exact replay and same-session revocation")
 
 
+def verify_overview_receipts(output, route, widths):
+    tags = ("CUSTOMER_OVERVIEW_OFFERS","PRODUCER_OVERVIEW_INTAKE")
+    receipts = [line for line in output.splitlines() if line.startswith(tags)]
+    if route not in tags or receipts != [f"{route} {width}" for width in widths]:
+        raise ValueError("Incomplete original overview receipts")
+    for receipt in receipts:
+        print(receipt)
+
+
 def exercise_registration_browser(db, rpc, secret, http_port, frontend):
     address = urlsplit(frontend)
     if (address.scheme, address.hostname, address.path) != ("http", "127.0.0.1", "/gramsetu/marketplace/") or (
@@ -287,7 +296,9 @@ def exercise_registration_browser(db, rpc, secret, http_port, frontend):
                    GRAMSETU_BROWSER_DUMMY_INTAKE=intake, GRAMSETU_BROWSER_ACTORS=json.dumps(actors),
                    GRAMSETU_BROWSER_VIEWPORT=str(width))
         env.pop("PGRST_JWT_SECRET", None)
-        subprocess.run(["node", str(browser_script)], env=env, check=True, timeout=90)
+        child = subprocess.run(["node", str(browser_script)], env=env, check=True, timeout=90,
+                               stdout=subprocess.PIPE,text=True)
+        verify_overview_receipts(child.stdout,"PRODUCER_OVERVIEW_INTAKE",[width])
         assert db.execute("SELECT application_status FROM marketplace.registration_intakes WHERE id = %s",
                           (intake,)).fetchone() == ("APPROVED_IN_PRINCIPLE",)
         assert db.execute("SELECT count(*) FROM marketplace.registration_review_events WHERE registration_intake_id = %s",
@@ -3422,6 +3433,11 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
                     sellerToken=seller_token,counterToken=counter_token,handoff=handoff,slot=slots[0],**data)))
         env.pop("PGRST_JWT_SECRET",None)
         script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/franchise-p0-restore.cjs"
+        if phase == "offer-hub":
+            child = subprocess.run(["node",str(script)],env=env,check=True,timeout=90,
+                                   stdout=subprocess.PIPE,text=True)
+            verify_overview_receipts(child.stdout,"CUSTOMER_OVERVIEW_OFFERS",[390,1440])
+            return
         if phase == "offer-funding":
             child = subprocess.run(["node",str(script)],env=env,check=True,timeout=90,
                                    stdout=subprocess.PIPE,text=True)
@@ -3522,7 +3538,7 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
     exercise_p0_offer_funding(db,rpc,secret,handoff,slots[0],seller_token,other_token,
         (lambda offer,token,actor: browser_pass("offer-funding",fundingOffer=offer,financeToken=token,financeId=actor,sellerUserId=str(seller_user))) if frontend else None)
     def offer_hub_browser():
-        browser_pass("offer-hub",offerToken=other_token)
+        browser_pass("offer-hub",offerToken=other_token,offerBuyerId=str(other))
     exercise_franchise_p0_offer_hub(db,rpc,lot,slots[0],other_token,buyer_token,offer_hub_browser if frontend else None)
     exercise_p0_campaign_calendar(db,rpc,secret,handoff,slots[0],lot,other_token,
         (lambda token,actor: browser_pass("campaign-calendar",opsToken=token,opsId=actor)) if frontend else None)

@@ -161,6 +161,25 @@ async function verify(browser) {
     await page.goto(new URL(routes.producer, base).href);
     await expect(applicant.getByText("Reference: " + target)).toBeVisible();
     await expect(applicant).toContainText("सैद्धांतिक स्वीकृति");
+    const [readback] = await Promise.all([
+      page.waitForResponse(response => {
+        if (new URL(response.url()).pathname !== "/__synthetic_registration_qa" || response.request().method() !== "POST") return false;
+        const q = response.request().postDataJSON();
+        return q.kind === "read" && q.name === "registration_intakes" && q.args.column === "applicant_user_id" &&
+          q.args.value === actors.producer.id && q.email === emails.producer;
+      }),
+      page.reload()
+    ]);
+    assert.equal(new URL(page.url()).hash,"#/workspace/producer/overview");
+    assert.equal(await page.evaluate(()=>innerWidth),width);
+    assert.equal(readback.status(),200);
+    const entries=await readback.json();
+    assert.equal(entries.length,1);
+    assert.deepEqual([entries[0].id,entries[0].application_type,entries[0].application_status],
+      [target,"PRODUCER","APPROVED_IN_PRINCIPLE"]);
+    await expect(applicant.getByText("Reference: " + target)).toBeVisible();
+    await expect(applicant).toContainText("सैद्धांतिक स्वीकृति");
+    console.log("PRODUCER_OVERVIEW_INTAKE "+width);
     await logout();
     console.log(`PASS: ${width}px browser, dummy session, keyboard, scoped Axe and real loopback registration permissions`);
   } finally { await context.close(); }
