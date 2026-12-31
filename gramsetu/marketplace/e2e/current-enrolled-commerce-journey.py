@@ -80,6 +80,125 @@ SUPPORT = """
 """
 
 
+def producer_orders_review(browser):
+    """Only a disposable, enrolled producer synthetic read-only phase."""
+    def replace(old, new):
+        nonlocal browser
+        require(browser.count(old) == 1, "producer orders fixture anchor changed")
+        browser = browser.replace(old, new)
+    replace(
+        " let verified=true,admission=true,admitted=false,controlled=false,errs=[],nativeCount=0,cat=null,actionRole=null;",
+        """ let verified=true,admission=true,admitted=false,controlled=false,errs=[],nativeCount=0,cat=null,actionRole=null;
+ const producerOrdersReads=Object.freeze(['read_my_city_commercial_actor_activations','read_my_city_commercial_enrollments','list_my_city_commercial_catalogue_work','read_my_city_commercial_catalogue_permissions']);
+ let producerOrdersPhase=false;
+""")
+    replace(
+        "const actor={actor:m.actor,session:m.session,generation:m.generation};",
+        "const actor={actor:m.actor,session:m.session,generation:m.generation};if(producerOrdersPhase&&(m.actor!==f.actors.PRODUCER||!u.pathname.startsWith('/api/gramsetu/ops/private/')))return json({error:'CLOSED'},403);")
+    replace(
+        "const method=u.pathname.split('/').at(-1),payload=JSON.parse(body);if(!methods.includes(method)",
+        "const method=u.pathname.split('/').at(-1),payload=JSON.parse(body);if(producerOrdersPhase&&(m.actor!==f.actors.PRODUCER||!producerOrdersReads.includes(method)))return json({error:'CLOSED'},403);if(!methods.includes(method)")
+    replace(
+        "operations:controlled?[]:(cat?methods:enrollmentMethods)",
+        "operations:controlled?[]:(producerOrdersPhase?producerOrdersReads:(cat?methods:enrollmentMethods))")
+    replace(
+        "groups:['applicant','staffReview','membership','deliveryRead','deliveryEnrollment','deliveryDocuments','deliveryReview','deliveryApprove']",
+        "groups:producerOrdersPhase?['dashboardRead']:['applicant','staffReview','membership','deliveryRead','deliveryEnrollment','deliveryDocuments','deliveryReview','deliveryApprove']")
+    replace(
+        "RICH_CITY_CATALOGUE_STOCK_BUILD:cat&&admitted&&!controlled?catalogue:null",
+        "RICH_CITY_CATALOGUE_STOCK_BUILD:cat&&admitted&&!controlled&&!producerOrdersPhase?catalogue:null")
+    marker="console.error('PASS joined same enrolled producer consent browser');actionRole=null;"
+    addition="""
+  // Synthetic TEST-only observation after the already reviewed consent write.
+  // No approval or catalogue action is added to the native contract.
+  {
+    assert.equal(actionRole,null);
+    assert.equal(admitted,true);
+    assert.equal(controlled,false);
+    assert.ok(cat?.draft);
+    assert.equal((await raw('/api/gramsetu/auth/session')).value.userId,f.actors.PRODUCER);
+    const route='/workspace/producer/orders',originalViewport=page.viewportSize();
+    const requests=[];
+    const watch=req=>{const p=new URL(req.url()).pathname;if(p.startsWith('/api/gramsetu/ops/private/'))requests.push(p.split('/').at(-1));};
+    const permissionRead=()=>page.waitForResponse(res=>{
+      const req=res.request();
+      return res.ok()&&req.method()==='POST'&&new URL(res.url()).pathname==='/api/gramsetu/ops/private/read_my_city_commercial_catalogue_permissions'&&req.postDataJSON()?.p_draft===cat.draft;
+    });
+    const catalogueRead=()=>page.waitForResponse(res=>{
+      const req=res.request();
+      return res.ok()&&req.method()==='POST'&&new URL(res.url()).pathname==='/api/gramsetu/ops/private/list_my_city_commercial_catalogue_work'&&req.postDataJSON()?.p_limit===30;
+    });
+    const verify=async trigger=>{
+      const [permission,listing]=await Promise.all([permissionRead(),catalogueRead(),trigger()]);
+      const p=(await permission.json()).value,rows=(await listing.json()).value;
+      assert.equal(p.draft_id,cat.draft);
+      assert.equal(p.can_producer_confirm,true);
+      const own=rows.filter(x=>x.draft_id===cat.draft);
+      assert.equal(rows.length,1);
+      assert.equal(own.length,1);
+      assert.equal(own[0].producer_confirmed,true);
+      {
+        await panel.getByRole('heading',{name:'उत्पादक ऑर्डर · आपूर्ति सहमति',exact:true}).waitFor();
+        await panel.getByText('इस खाते की उत्पादक भूमिका के नियंत्रित रीड-ओनली रिकॉर्ड।',{exact:true}).waitFor();
+        const supply=panel.locator('section.gs-card').filter({has:page.getByRole('heading',{name:'आज का आपूर्ति / उत्पाद सहमति कार्य',exact:true})});
+        const row=supply.getByRole('row').filter({has:page.getByText('QA woven item',{exact:true})});
+        await row.waitFor();
+        assert.equal(await row.count(),1);
+        assert.deepEqual(await row.getByRole('cell').allTextContents(),['QA woven item','blue','दर्ज','अभी पुष्टि नहीं']);
+        await supply.getByText('इस सूची में कोई सहमति बाकी नहीं है।',{exact:true}).waitFor();
+        await panel.getByText('अपने उत्पादों की आपूर्ति सहमति और कैटलॉग की स्थिति देखें। खरीदार ऑर्डर की सूची अभी उपलब्ध नहीं है।',{exact:true}).waitFor();
+        assert.equal(await panel.locator('form').count(),0);
+      }
+    };
+    producerOrdersPhase=true;
+    page.on('request',watch);
+    try {
+      for(const width of [390,1440]){
+        await page.setViewportSize({width,height:900});
+        await go('/workspaces');
+        const link=panel.locator('a[href="#'+route+'"]');
+        await link.waitFor({state:'visible'});
+        assert.equal(await link.count(),1);
+        await verify(()=>link.click());
+        assert.equal(new URL(page.url()).hash,'#'+route);
+        await verify(()=>page.reload());
+        assert.equal(await page.evaluate(()=>innerWidth),width);
+        assert.equal(new URL(page.url()).hash,'#'+route);
+        assert.ok(requests.every(name=>producerOrdersReads.includes(name)));
+        console.error('PASS original producer supply consent readback '+width);
+      }
+      // Exercise an actual independent synthetic OUTSIDER session, not just a mismatched header.
+      await login('OUTSIDER');
+      assert.equal((await raw('/api/gramsetu/auth/session')).value.userId,f.actors.OUTSIDER);
+      await go(route);
+      const closed=panel.getByRole('heading',{name:'यह सुविधा अभी उपलब्ध नहीं है',exact:true});
+      const notAdmitted=panel.getByText('अधिकृत रिकॉर्ड की वर्तमान जाँच बाकी है।',{exact:true});
+      await closed.or(notAdmitted).first().waitFor({state:'visible'});
+      assert.equal(await panel.getByText('QA woven item',{exact:true}).count(),0);
+      const beforeForeign=nativeCount;
+      assert.equal((await raw('/api/gramsetu/ops/private/read_my_city_commercial_catalogue_permissions',{p_draft:cat.draft},f.actors.OUTSIDER)).status,403);
+      assert.equal(nativeCount,beforeForeign);
+      await raw('/api/gramsetu/auth/logout');
+      assert.equal((await raw('/api/gramsetu/auth/session')).status,401);
+      await go(route);
+      await closed.waitFor({state:'visible'});
+      assert.equal(await panel.getByText('QA woven item',{exact:true}).count(),0);
+      const beforeSignedOut=nativeCount;
+      assert.equal((await raw('/api/gramsetu/ops/private/read_my_city_commercial_catalogue_permissions',{p_draft:cat.draft},f.actors.PRODUCER)).status,403);
+      assert.equal(nativeCount,beforeSignedOut);
+      assert.ok(requests.every(name=>producerOrdersReads.includes(name)));
+      console.error('PASS original producer supply consent foreign and signed-out boundary');
+    } finally {
+      producerOrdersPhase=false;
+      page.off('request',watch);
+      await page.setViewportSize(originalViewport);
+    }
+  }
+"""
+    replace(marker,marker+"\n"+addition)
+    return browser
+
+
 def replay(work, sha):
     shared["prepare"](work, sha)
     source = work / "source"
@@ -287,6 +406,7 @@ def replay(work, sha):
     ]:
         require(files["browser.cjs"].count(marker) == 1, "catalogue stage anchor changed")
         files["browser.cjs"] = files["browser.cjs"].replace(marker, addition + marker)
+    files["browser.cjs"] = producer_orders_review(files["browser.cjs"])
     marker = "console.error('PASS joined independent ops publication browser');"
     require(files['browser.cjs'].count(marker) == 1, 'Ops catalogue publication marker changed')
     files['browser.cjs'] = files['browser.cjs'].replace(marker, marker + '\n  // Observe the existing publication only, after the fixture clears actionRole.\n  {\n    const originalViewport = page.viewportSize();\n    let publicationRequests = 0;\n    const countPublication = req => {\n      if (new URL(req.url()).pathname === \'/api/gramsetu/ops/private/publish_city_commercial_catalogue\') publicationRequests++;\n    };\n    const route = \'/workspace/ops/catalogue\';\n    const observeDraft = () => page.waitForResponse(response => {\n      const req = response.request();\n      return req.method() === \'POST\' && response.ok() &&\n        new URL(req.url()).pathname === \'/api/gramsetu/ops/private/read_my_city_commercial_catalogue_permissions\' &&\n        req.postDataJSON()?.p_draft === cat.draft;\n    });\n    page.on(\'request\', countPublication);\n    try {\n      assert.equal(actionRole, null);\n      for (const width of [390, 1440]) {\n        await page.setViewportSize({width, height:900});\n        await go(\'/workspaces\');\n        const link = panel.locator(\'a[href="#\'+route+\'"]\');\n        await link.waitFor();\n        assert.equal(await link.count(), 1);\n        assert.equal(await link.innerText(), \'कैटलॉग · नियंत्रित टेस्ट\');\n        for (const reload of [false, true]) {\n          const [response] = await Promise.all([observeDraft(), reload ? page.reload() : link.click()]);\n          assert.equal((await response.json()).value.draft_id, cat.draft);\n          assert.equal(new URL(page.url()).hash, \'#\'+route);\n          assert.equal(await page.evaluate(() => innerWidth), width);\n          const card = panel.locator(\'article\').filter({has:page.getByRole(\'heading\',{name:\'QA woven item · blue\',exact:true})});\n          await card.getByText(\'पैक: 1 piece · ₹25\',{exact:true}).waitFor();\n          await card.getByText(\'सूची तैयार है। स्टॉक, मार्ग, ऑफ़र और बिक्री की अलग मंज़ूरी बाकी।\',{exact:true}).waitFor();\n          assert.equal(await card.count(), 1);\n          assert.equal(await card.getByRole(\'button\',{name:\'संचालन सूची मंज़ूर करें\'}).count(), 0);\n        }\n        assert.equal(publicationRequests, 0);\n        console.error(\'PASS original Ops published catalogue readback \'+route+\' \'+width);\n      }\n    } finally {\n      page.off(\'request\', countPublication);\n      await page.setViewportSize(originalViewport);\n    }\n  }\n')
@@ -381,7 +501,12 @@ sys.excepthook = report_error
     published = [line for line in lines if line.startswith(prefix)]
     require(published == [prefix + "/workspace/ops/catalogue " + str(width) for width in (390, 1440)],
             "Ops catalogue readback receipts incomplete")
-    print(json.dumps(dict(ops_published=published, operations=operations, catalogue_applications=applications, franchise_application=franchise, source=sha, archive=archive, manifest=manifest, phases=counts,
+    producer_orders = [line for line in lines if line.startswith("PASS original producer supply consent ")]
+    require(producer_orders == ["PASS original producer supply consent readback 390",
+                                "PASS original producer supply consent readback 1440",
+                                "PASS original producer supply consent foreign and signed-out boundary"],
+            "producer supply consent readback receipts incomplete")
+    print(json.dumps(dict(producer_orders=producer_orders, ops_published=published, operations=operations, catalogue_applications=applications, franchise_application=franchise, source=sha, archive=archive, manifest=manifest, phases=counts,
                           catalogue_readbacks=expected_readbacks, enrolled=6, scoped_documents=18, native_pickup=1, rollback=True,
                           support_events=6, staff_resolution=True, guest_bag=False, returns=False, hosted=False)))
 
