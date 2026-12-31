@@ -180,6 +180,50 @@ async function verify(browser) {
     await expect(applicant.getByText("Reference: " + target)).toBeVisible();
     await expect(applicant).toContainText("सैद्धांतिक स्वीकृति");
     console.log("PRODUCER_OVERVIEW_INTAKE "+width);
+    await page.goto(new URL("?gs_backend=staging#/workspace/producer/profile",base).href);
+    const profileRead = page.waitForResponse(response => {
+      if (new URL(response.url()).pathname !== "/__synthetic_registration_qa" || response.request().method() !== "POST") return false;
+      const q=response.request().postDataJSON();
+      return q.kind==="read" && q.name==="registration_intakes" && q.email===emails.producer &&
+        q.args.column==="applicant_user_id" && q.args.value===actors.producer.id;
+    });
+    await page.reload();
+    const profileResponse = await profileRead;
+    assert.equal(profileResponse.status(),200);
+    const ownRows=await profileResponse.json();
+    assert.deepEqual(ownRows.map(row=>[row.id,row.application_type,row.application_status]),
+      [[target,"PRODUCER","APPROVED_IN_PRINCIPLE"]]);
+    assert.equal(new URL(page.url()).hash,"#/workspace/producer/profile");
+    assert.equal(await page.evaluate(()=>innerWidth),width);
+    await expect(applicant.getByText("Reference: " + target)).toBeVisible();
+    const editor=page.getByTestId("producer-local-profile-editor");
+    const preview=editor.getByTestId("producer-profile-preview");
+    const draftName="परीक्षण शिल्प समूह";
+    const mutatingCalls=[];
+    const observe = request => {
+      if (new URL(request.url()).pathname==="/__synthetic_registration_qa" &&
+          request.method()==="POST" && request.postDataJSON().kind!=="read") mutatingCalls.push(true);
+    };
+    page.on("request",observe);
+    try {
+      await editor.locator("#gs-producer-public-name").fill(draftName);
+      await editor.locator("#gs-producer-kind").selectOption({label:"कारीगर / बुनकर"});
+      await editor.locator("#gs-producer-summary").fill("केवल परीक्षण हेतु परिचय");
+      await editor.getByRole("button",{name:"Local profile preview सहेजें"}).click();
+      await expect(preview).toContainText(draftName);
+      await expect(preview).toContainText("LOCAL_DRAFT_SAVED");
+      await expect(preview).toContainText("NOT_CAPTURED");
+      await expect(preview).toContainText("NOT_VERIFIED");
+      await expect(preview).toHaveAttribute("data-publication-status","NOT_PUBLISHED");
+      await page.evaluate(()=>{location.hash="#/producers";});
+      const directory=page.getByTestId("producer-public-directory");
+      await expect(directory).toBeVisible();
+      await expect(directory).not.toContainText(draftName);
+      assert.deepEqual(mutatingCalls,[]);
+    } finally {
+      page.off("request",observe);
+    }
+    console.log("PRODUCER_PROFILE_LOCAL_AND_INTAKE "+width);
     await logout();
     console.log(`PASS: ${width}px browser, dummy session, keyboard, scoped Axe and real loopback registration permissions`);
   } finally { await context.close(); }

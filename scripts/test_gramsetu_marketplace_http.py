@@ -273,6 +273,13 @@ def verify_overview_receipts(output, route, widths):
         print(receipt)
 
 
+def verify_profile_receipt(output, width):
+    receipts = [line for line in output.splitlines() if line.startswith("PRODUCER_PROFILE_LOCAL_AND_INTAKE")]
+    if width not in (390,1365) or receipts != [f"PRODUCER_PROFILE_LOCAL_AND_INTAKE {width}"]:
+        raise ValueError("Incomplete original Producer Profile receipt")
+    print(receipts[0])
+
+
 def exercise_registration_browser(db, rpc, secret, http_port, frontend):
     address = urlsplit(frontend)
     if (address.scheme, address.hostname, address.path) != ("http", "127.0.0.1", "/gramsetu/marketplace/") or (
@@ -299,6 +306,7 @@ def exercise_registration_browser(db, rpc, secret, http_port, frontend):
         child = subprocess.run(["node", str(browser_script)], env=env, check=True, timeout=90,
                                stdout=subprocess.PIPE,text=True)
         verify_overview_receipts(child.stdout,"PRODUCER_OVERVIEW_INTAKE",[width])
+        verify_profile_receipt(child.stdout,width)
         assert db.execute("SELECT application_status FROM marketplace.registration_intakes WHERE id = %s",
                           (intake,)).fetchone() == ("APPROVED_IN_PRINCIPLE",)
         assert db.execute("SELECT count(*) FROM marketplace.registration_review_events WHERE registration_intake_id = %s",
