@@ -2738,7 +2738,7 @@ def exercise_p0_offer_funding(db,rpc,secret,handoff,slot,seller_token,buyer_toke
     assert new_terms["funding_revision"] == terms["funding_revision"]+1
     assert new_terms["seller_contribution_minor"] == 200 and new_terms["gramsetu_contribution_minor"] == 300
     if test_browser:
-        test_browser(str(offer),finance_token)
+        test_browser(str(offer),finance_token,str(finance))
     else:
         rpc(set_funding,dict(lookup,p_reviewed_terms=new_terms,p_approved=True),seller_token)
         rpc(set_funding,dict(lookup,p_reviewed_terms=new_terms,p_approved=False),seller_token)
@@ -3152,6 +3152,12 @@ def exercise_p0_campaign_calendar(db,rpc,secret,handoff,slot,lot,buyer_token,tes
     print("PASS: campaigns respect reviewed windows, lot, budget and funding revision; stale selection and missing plans fail closed")
 
 
+def verify_finance_receipts(output):
+    receipts = [line for line in output.splitlines() if line.startswith("OPS_FINANCE_READBACK")]
+    if receipts != ["OPS_FINANCE_READBACK 390", "OPS_FINANCE_READBACK 1440"]:
+        raise ValueError("Incomplete Ops Finance browser receipts")
+
+
 def verify_ops_orders_receipts(output):
     receipts = [line for line in output.splitlines() if line.startswith("OPS_ORDERS_READBACK")]
     if receipts != ["OPS_ORDERS_READBACK 390", "OPS_ORDERS_READBACK 1440"]:
@@ -3381,6 +3387,12 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
                     sellerToken=seller_token,counterToken=counter_token,handoff=handoff,slot=slots[0],**data)))
         env.pop("PGRST_JWT_SECRET",None)
         script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/franchise-p0-restore.cjs"
+        if phase == "offer-funding":
+            child = subprocess.run(["node",str(script)],env=env,check=True,timeout=90,
+                                   stdout=subprocess.PIPE,text=True)
+            verify_finance_receipts(child.stdout)
+            print("PASS Ops Finance funding readback and buyer denial at 390 and 1440")
+            return
         if phase == "campaign-outcomes":
             child = subprocess.run(["node",str(script)],env=env,check=True,timeout=90,
                                    stdout=subprocess.PIPE,text=True)
@@ -3471,7 +3483,7 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
 
     exercise_franchise_p0_offer_review(db,rpc,handoff,slots[0],other_token,buyer_token)
     exercise_p0_offer_funding(db,rpc,secret,handoff,slots[0],seller_token,other_token,
-        (lambda offer,finance: browser_pass("offer-funding",fundingOffer=offer,financeToken=finance)) if frontend else None)
+        (lambda offer,token,actor: browser_pass("offer-funding",fundingOffer=offer,financeToken=token,financeId=actor)) if frontend else None)
     def offer_hub_browser():
         browser_pass("offer-hub",offerToken=other_token)
     exercise_franchise_p0_offer_hub(db,rpc,lot,slots[0],other_token,buyer_token,offer_hub_browser if frontend else None)

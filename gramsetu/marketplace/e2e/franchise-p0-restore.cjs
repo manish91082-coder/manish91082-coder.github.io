@@ -328,7 +328,10 @@ async function run(context) {
     const read = "read_franchise_p0_offer_funding";
     const set = "set_my_franchise_p0_seller_funding";
     const seller = await open(context,"seller/billing",fixture.sellerToken,[read,set]);
-    const finance = await open(context,"ops/finance",fixture.financeToken,[read]);
+    assert.ok(fixture.financeId && fixture.financeId !== fixture.buyerId);
+    let financeToken = fixture.financeToken;
+    let financeActor = fixture.financeId;
+    const finance = await open(context,"ops/finance",()=>financeToken,[read],()=>financeActor);
     async function funding(page) {
       await page.waitForLoadState("networkidle");
       const panel = page.getByRole("region",{name:"परीक्षण ऑफ़र की छूट का हिसाब"});
@@ -350,6 +353,45 @@ async function run(context) {
     await expect(review.getByRole("status")).toHaveText("विक्रेता की मंज़ूरी वापस ली गई है");
     await finance.reload();
     await expect((await funding(finance)).getByRole("status")).toHaveText("विक्रेता की मंज़ूरी वापस ली गई है");
+    const panel = finance.getByRole("region",{name:"परीक्षण ऑफ़र की छूट का हिसाब"});
+    async function readFunding() {
+      await panel.getByLabel("ऑफ़र का परीक्षण कोड").fill(fixture.fundingOffer);
+      const [response] = await Promise.all([
+        finance.waitForResponse(r => r.url().endsWith("/"+read) && r.request().method()==="POST"),
+        panel.getByRole("button",{name:"छूट का हिसाब देखें"}).click()
+      ]);
+      assert.deepEqual(response.request().postDataJSON(),{p_offer_id:fixture.fundingOffer});
+      return response;
+    }
+    for (const width of [390,1440]) {
+      await finance.setViewportSize({width,height:900});
+      for (let pass=0; pass<2; pass++) {
+        await finance.reload();
+        assert.equal(new URL(finance.url()).hash,"#/workspace/ops/finance");
+        assert.equal(await finance.evaluate(()=>innerWidth),width);
+        const response=await readFunding();
+        assert.equal(response.status(),200);
+        const record=await response.json();
+        assert.equal(record.terms.id,fixture.fundingOffer);
+        assert.equal(record.funding_status,"SELLER_REVOKED");
+        assert.deepEqual([record.terms.currency,record.terms.discount_minor,
+          record.terms.gramsetu_contribution_minor,record.terms.seller_contribution_minor],["INR",500,300,200]);
+        await expect(panel).toContainText(record.terms.title);
+        await expect(panel).toContainText("GramSetu का हिस्सा ₹3.00");
+        await expect(panel).toContainText("विक्रेता का हिस्सा ₹2.00");
+        await expect(panel.getByRole("status")).toHaveText("विक्रेता की मंज़ूरी वापस ली गई है");
+        await expect(panel.locator("[data-approve], [data-revoke]")).toHaveCount(0);
+      }
+      financeToken=fixture.buyerToken;
+      financeActor=fixture.buyerId;
+      await finance.reload();
+      assert.equal((await readFunding()).status(),403);
+      await expect(panel.getByRole("status")).toContainText("अनुमति जाँचें");
+      await expect(panel).not.toContainText("₹3.00");
+      console.log("OPS_FINANCE_READBACK "+width);
+      financeToken=fixture.financeToken;
+      financeActor=fixture.financeId;
+    }
     console.log("PASS: seller approves exact offer funding and Finance sees the split and revocation after reload");
     return;
   }
