@@ -209,26 +209,54 @@ async function run(context) {
   }
   if (fixture.phase === "campaign-outcomes") {
     let token = fixture.opsToken;
-    const page = await open(context,"ops/orders",()=>token,["list_ops_test_campaign_outcomes"],fixture.opsId);
-    await page.waitForLoadState("networkidle");
+    let actor = fixture.opsId;
+    assert.ok(actor && fixture.buyerId && actor !== fixture.buyerId);
+    const method = "list_ops_test_campaign_outcomes";
+    const page = await open(context,"ops/orders",()=>token,[method],()=>actor);
     const panel = page.getByRole("region",{name:"परीक्षण अभियानों के नतीजे"});
     const refresh = panel.getByRole("button",{name:"लक्ष्य और नतीजे देखें"});
     const items = panel.getByRole("listitem");
-    await refresh.press("Enter");
-    await expect(items).toHaveCount(4);
-    await expect(items.filter({hasText:"नई खरीद का लक्ष्य"})).toContainText("लक्ष्य और सुरक्षा जाँच पूरी");
-    await expect(items.filter({hasText:"दोबारा खरीद का लक्ष्य"})).toContainText("लक्ष्य से कम");
-    await expect(items.filter({hasText:"सुरक्षित निकासी का लक्ष्य"})).toContainText("खाद्य सुरक्षा, विक्रेता का हिसाब");
-    await expect(items.filter({hasText:"कोटेशन का लक्ष्य"})).toContainText("साक्ष्य अधूरे");
-    await page.reload();
-    await page.waitForLoadState("networkidle");
-    await refresh.click();
-    await expect(items).toHaveCount(4);
-    token = fixture.buyerToken;
-    await page.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
-    await expect(items).toHaveCount(0);
-    await refresh.click();
-    await expect(panel.getByRole("status")).toContainText("संचालन की अनुमति चाहिए");
+    const expected = [
+      ["नई खरीद का लक्ष्य","TARGET_MET","लक्ष्य और सुरक्षा जाँच पूरी"],
+      ["दोबारा खरीद का लक्ष्य","TARGET_BELOW","लक्ष्य से कम"],
+      ["सुरक्षित निकासी का लक्ष्य","SAFETY_BLOCKED","खाद्य सुरक्षा, विक्रेता का हिसाब"],
+      ["कोटेशन का लक्ष्य","EVIDENCE_MISSING","साक्ष्य अधूरे"]
+    ];
+    async function read() {
+      const [response] = await Promise.all([
+        page.waitForResponse(r => r.url().endsWith("/"+method) && r.request().method()==="POST"),
+        refresh.press("Enter")
+      ]);
+      assert.deepEqual(response.request().postDataJSON(),{});
+      return response;
+    }
+    for (const width of [390,1440]) {
+      await page.setViewportSize({width,height:900});
+      for (let pass=0; pass<2; pass++) {
+        await page.reload();
+        assert.equal(new URL(page.url()).hash,"#/workspace/ops/orders");
+        assert.equal(await page.evaluate(()=>innerWidth),width);
+        const response = await read();
+        assert.equal(response.status(),200);
+        const rows = await response.json();
+        assert.equal(rows.length,expected.length);
+        await expect(items).toHaveCount(expected.length);
+        for (const [title,state,label] of expected) {
+          assert.equal(rows.find(row=>row.title===title)?.status,state);
+          await expect(items.filter({hasText:title})).toContainText(label);
+        }
+      }
+      token=fixture.buyerToken;
+      actor=fixture.buyerId;
+      await page.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+      await expect(items).toHaveCount(0);
+      assert.equal((await read()).status(),403);
+      await expect(panel.getByRole("status")).toContainText("संचालन की अनुमति चाहिए");
+      await expect(items).toHaveCount(0);
+      console.log("OPS_ORDERS_READBACK "+width);
+      token=fixture.opsToken;
+      actor=fixture.opsId;
+    }
     console.log("PASS: campaign outcomes separate categories, show failed safety checks and clear on account change");
     return;
   }

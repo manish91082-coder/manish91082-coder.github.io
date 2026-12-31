@@ -3152,6 +3152,12 @@ def exercise_p0_campaign_calendar(db,rpc,secret,handoff,slot,lot,buyer_token,tes
     print("PASS: campaigns respect reviewed windows, lot, budget and funding revision; stale selection and missing plans fail closed")
 
 
+def verify_ops_orders_receipts(output):
+    receipts = [line for line in output.splitlines() if line.startswith("OPS_ORDERS_READBACK")]
+    if receipts != ["OPS_ORDERS_READBACK 390", "OPS_ORDERS_READBACK 1440"]:
+        raise ValueError("Incomplete Ops Orders browser receipts")
+
+
 def exercise_p0_campaign_outcomes(db,rpc,secret,buyer_token,test_browser):
     operator = uuid4()
     db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s)',(operator,))
@@ -3375,6 +3381,12 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
                     sellerToken=seller_token,counterToken=counter_token,handoff=handoff,slot=slots[0],**data)))
         env.pop("PGRST_JWT_SECRET",None)
         script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/franchise-p0-restore.cjs"
+        if phase == "campaign-outcomes":
+            child = subprocess.run(["node",str(script)],env=env,check=True,timeout=90,
+                                   stdout=subprocess.PIPE,text=True)
+            verify_ops_orders_receipts(child.stdout)
+            print("PASS original Ops Orders 390/1440 native campaign outcomes, reload and buyer denial")
+            return
         subprocess.run(["node",str(script)],env=env,check=True,timeout=90)
 
     city_pin,village_pin = exercise_pilot_pickup_availability(db,rpc,secret,other_token,handoff,site,slots[0],lot)
