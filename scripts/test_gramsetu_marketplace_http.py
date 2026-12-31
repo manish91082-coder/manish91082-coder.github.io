@@ -2642,7 +2642,7 @@ def exercise_reviewed_franchise_handoff(db, rpc, secret, fixture, http_port, fro
               VALUES (%s,%s,1,'बड़े पैक को नमी से बचाएँ।')""",(division,sample_handoff))
         else:
             db.execute("INSERT INTO marketplace.franchise_p0_catalogue(division,handoff_id) VALUES (%s,%s)",(division,sample_handoff))
-    exercise_franchise_p0(db,rpc,secret,http_port,frontend,p0_handoff,seller,sku,site,approval,seller_token,counter_token,reviewer_token)
+    exercise_franchise_p0(db,rpc,secret,http_port,frontend,p0_handoff,seller,sku,site,approval,seller_token,counter_token,reviewer_token,counter)
 
 
 def exercise_franchise_p0_offer_review(db,rpc,handoff,slot,offer_buyer,unenrolled_buyer):
@@ -3326,7 +3326,7 @@ def exercise_p0_split_pickup(db,rpc,buyer_id,buyer_token,unrelated_token,seller_
     print("PASS: one ready pickup portion reaches handover through canonical approval and payment while the other remains pending")
 
 
-def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,site,approval,seller_token,counter_token,reviewer_token):
+def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,site,approval,seller_token,counter_token,reviewer_token,counter_actor):
     check_p0_checkout_schema(db)
     buyer,other = uuid4(),uuid4()
     db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s)',(buyer,other))
@@ -3568,6 +3568,14 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
     assert rpc(receipt,ref,other_token) is None
     assert rpc(receipt,ref,counter_token) is None
     if frontend:
+        counter_read = {"p_order_id": complete_order, "p_workspace": "COUNTER"}
+        name = "read_franchise_sandbox_pickup_work"
+        before = rpc(name, counter_read, counter_token)
+        assert before["order_id"] == complete_order and before["status"] == "DELIVERED" and before["can_handover"] is False
+        denied = rpc(name, counter_read, other_token, expected_status=403)
+        assert denied["code"] == "42501" and denied["message"] == "franchise_sandbox_counter_required"
+        browser_pass("counter-readback", order=complete_order, counterId=str(counter_actor))
+        assert rpc(name, counter_read, counter_token) == before and rpc(receipt, ref, buyer_token) == proof_row
         browser_pass("pickup-ratings",order=complete_order,otherBuyerToken=other_token)
         saved = rpc("list_my_verified_pickup_ratings",ref,buyer_token)
         assert [(row["aspect"],row["score"]) for row in saved] == [("PICKUP_SERVICE",5),("PRODUCT",1)]

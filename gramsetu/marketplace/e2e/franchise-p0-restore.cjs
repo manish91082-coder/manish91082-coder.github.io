@@ -67,6 +67,32 @@ function orderCard(page) {
 }
 
 async function run(context) {
+  if (fixture.phase === "counter-readback") {
+    assert.ok(fixture.counterId && fixture.counterId !== fixture.buyerId);
+    const page = await open(context, "franchise/operations", fixture.counterToken,
+      ["read_my_franchise_p0_intake", "list_franchise_sandbox_return_work", "read_franchise_sandbox_pickup_work"], fixture.counterId);
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({width, height:900});
+      await page.reload();
+      assert.equal(new URL(page.url()).hash, "#/workspace/franchise/operations");
+      assert.equal(await page.evaluate(() => innerWidth), width);
+      const [response, panel] = await Promise.all([
+        page.waitForResponse(r => r.url().endsWith("/read_franchise_sandbox_pickup_work") &&
+          r.request().postDataJSON()?.p_order_id === fixture.order),
+        openWork(page)
+      ]);
+      assert.equal(response.status(), 200);
+      assert.deepEqual(response.request().postDataJSON(), {p_order_id:fixture.order, p_workspace:"COUNTER"});
+      const row = await response.json();
+      assert.equal(row.order_id, fixture.order);
+      assert.equal(row.status, "DELIVERED");
+      assert.equal(row.can_handover, false);
+      await expect(panel.locator("[data-work-summary]")).toContainText(row.product_name+" · मात्रा "+row.quantity+" · "+row.pickup_site+" · सामान सौंपा गया");
+      await expect(panel.getByRole("button",{name:"सामान सौंपना दर्ज करें"})).toHaveCount(0);
+      console.log("PASS original franchise operations assigned delivered order readback "+width);
+    }
+    return;
+  }
   if (fixture.phase === "pickup-ratings") {
     let token = fixture.buyerToken;
     const page = await open(context,"customer/orders",()=>token,
