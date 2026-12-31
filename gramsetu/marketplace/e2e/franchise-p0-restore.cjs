@@ -179,13 +179,34 @@ async function run(context) {
     return;
   }
   if (fixture.phase === "gaon-walkin") {
+    let actor = fixture.operatorId;
+    assert.ok(actor && actor !== fixture.deniedId && fixture.deniedId);
     let token = fixture.operatorToken;
     const page = await open(context,"partner/tasks",()=>token,
-      ["list_my_gaon_test_walkin_slots","confirm_my_gaon_test_walkin_visit"]);
+      ["list_my_gaon_test_walkin_slots","confirm_my_gaon_test_walkin_visit"],()=>actor);
     await page.waitForLoadState("networkidle");
     const panel = page.getByRole("region",{name:"सीधे केंद्र आने वालों के परीक्षण स्लॉट"});
     const read = panel.getByRole("button",{name:"मेरे केंद्र के स्लॉट देखें"});
     const items = panel.getByRole("listitem");
+    for (const width of [390,1440]) {
+      await page.setViewportSize({width,height:900});
+      await page.reload();
+      assert.equal(new URL(page.url()).hash,"#/workspace/partner/tasks");
+      assert.equal(await page.evaluate(()=>innerWidth),width);
+      const [response]=await Promise.all([
+        page.waitForResponse(r=>r.url().endsWith("/list_my_gaon_test_walkin_slots") && r.request().method()==="POST"),
+        read.press("Enter")
+      ]);
+      assert.equal(response.status(),200);
+      assert.deepEqual(response.request().postDataJSON(),{});
+      const data=await response.json();
+      const matching=data.filter(row=>row.slot_id===fixture.walkinSlot);
+      assert.equal(matching.length,1);
+      const row=matching[0];
+      assert.deepEqual([row.remaining,row.walkin_remaining,row.public_remaining],[1,1,0]);
+      await expect(items.filter({hasText:row.site}).filter({hasText:"कुल खाली 1 · केंद्र आने वालों के लिए 1 · सभी के लिए 0"})).toHaveCount(1);
+      console.log("PARTNER_TASKS_READBACK "+width);
+    }
     await read.press("Enter");
     await expect(panel).toContainText("कुल खाली 1 · केंद्र आने वालों के लिए 1 · सभी के लिए 0");
     await expect(panel).toContainText("कुल खाली 1 · केंद्र आने वालों के लिए 0 · सभी के लिए 1");
@@ -199,6 +220,7 @@ async function run(context) {
     await page.waitForLoadState("networkidle");
     await read.click();
     await expect(items).toHaveCount(3);
+    actor = fixture.deniedId;
     token = fixture.buyerToken;
     await page.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
     await expect(items).toHaveCount(0);
@@ -535,13 +557,35 @@ async function run(context) {
     return;
   }
   if (fixture.phase === "demand-signals") {
+    let actor = fixture.operatorId;
+    assert.ok(actor && actor !== fixture.deniedId && fixture.deniedId);
     let token = fixture.operatorToken;
-    const page = await open(context,"ops/overview",()=>token,["list_ops_test_demand_signals"]);
+    const page = await open(context,"ops/overview",()=>token,["list_ops_test_demand_signals"],()=>actor);
     await page.waitForLoadState("networkidle");
     const panel = page.getByRole("region",{name:"अधूरी माँग के परीक्षण संकेत"});
     const read = panel.getByRole("button",{name:"मेरे संचालन क्षेत्र के संकेत देखें"});
     const rows = panel.getByRole("listitem");
     const status = panel.getByRole("status");
+    for (const width of [390,1440]) {
+      await page.setViewportSize({width,height:900});
+      await page.reload();
+      assert.equal(new URL(page.url()).hash,"#/workspace/ops/overview");
+      assert.equal(await page.evaluate(()=>innerWidth),width);
+      const [response]=await Promise.all([
+        page.waitForResponse(r=>r.url().endsWith("/list_ops_test_demand_signals") && r.request().method()==="POST"),
+        read.press("Enter")
+      ]);
+      assert.equal(response.status(),200);
+      assert.deepEqual(response.request().postDataJSON(),{});
+      const data=await response.json();
+      assert.deepEqual(data.signals,[
+        {district:"उज्जैन",reason:"SERVICE",band:"10–19"},
+        {district:"उज्जैन",reason:"STOCK",band:"5–9"}
+      ]);
+      await expect(rows).toHaveText(["उज्जैन · सेवा उपलब्ध नहीं थी · 10–19 परिवारों के संकेत",
+        "उज्जैन · सामान उपलब्ध नहीं था · 5–9 परिवारों के संकेत"]);
+      console.log("OPS_OVERVIEW_READBACK "+width);
+    }
     await read.click();
     await expect(rows).toHaveText([
       "उज्जैन · सेवा उपलब्ध नहीं थी · 10–19 परिवारों के संकेत",
@@ -552,6 +596,7 @@ async function run(context) {
     await expect(rows).toHaveCount(0);
     await read.press("Enter");
     await expect(rows).toHaveCount(2);
+    actor = fixture.deniedId;
     token = fixture.sellerToken;
     await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
     await expect(rows).toHaveCount(0);
@@ -560,6 +605,7 @@ async function run(context) {
     await expect(rows).toHaveCount(0);
     await page.evaluate(() => { location.hash = "#/workspace/seller/overview"; });
     await expect(panel).toHaveCount(0);
+    actor = null;
     token = null;
     await page.evaluate(() => { location.hash = "#/workspace/ops/overview"; });
     await read.click();

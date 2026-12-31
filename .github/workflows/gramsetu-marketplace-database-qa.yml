@@ -259,7 +259,7 @@ jobs:
           frontend="http://127.0.0.1:4173/gramsetu/marketplace/"
           curl --fail --silent --show-error --retry 10 --retry-connrefused --output /dev/null "$frontend"
           load_evidence="${evidence_path%/*}/read-load.json"
-          python -B scripts/verify_gramsetu_workspace_suggestions.py --repo . --sha "${{ github.event.pull_request.head.sha || github.sha }}"
+          python -B scripts/verify_gramsetu_scoped_capacity.py --repo . --sha "${{ github.event.pull_request.head.sha || github.sha }}"
           python scripts/test_gramsetu_marketplace_http.py --socket-dir "$target_socket" \
             --database-name "$database" --http-port "$http_port" --browser-frontend "$frontend" \
             --commit-sha "$(git rev-parse HEAD)" --read-load-evidence "$load_evidence"

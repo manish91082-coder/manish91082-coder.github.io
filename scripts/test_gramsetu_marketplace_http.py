@@ -83,11 +83,14 @@ def exercise_ops_demand_signals(db, rpc, read, secret, http_port, frontend):
     if frontend:
         env = dict(os.environ, GRAMSETU_BROWSER_FRONTEND=frontend,
                    GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
-                   GRAMSETU_P0_CITY_FIXTURE=json.dumps({"phase":"demand-signals", "buyerId":str(operator),
+                   GRAMSETU_P0_CITY_FIXTURE=json.dumps({"operatorId":str(operator),"deniedId":str(seller),"phase":"demand-signals", "buyerId":str(operator),
                      "operatorToken":operator_token, "sellerToken":seller_token}))
         env.pop("PGRST_JWT_SECRET", None)
         script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/franchise-p0-restore.cjs"
-        subprocess.run(["node", str(script)], env=env, check=True, timeout=90)
+        child = subprocess.run(["node",str(script)],env=env,check=True,timeout=90,
+                               stdout=subprocess.PIPE,text=True)
+        for receipt in verify_scoped_widths(child.stdout,"OPS_OVERVIEW"):
+            print(receipt)
     db.execute("UPDATE marketplace.platform_roles SET revoked_at=now() WHERE user_id=%s", (operator,))
     assert rpc(name, {}, operator_token, expected_status=403)["message"] == "demand_signals_operations_scope_required"
     print("PASS: demand signals band distinct synthetic households, suppress small and out-of-scope groups, and enforce role and revocation")
@@ -98,6 +101,15 @@ def verify_suggestion_receipts(output):
     receipts = [line for line in output.splitlines() if line.startswith(routes)]
     if receipts != [f"{route} {width}" for width in (390,1440) for route in routes]:
         raise ValueError("Incomplete workspace suggestion receipts")
+    return receipts
+
+
+def verify_scoped_widths(output, role):
+    labels = ("OPS_OVERVIEW_READBACK", "PARTNER_TASKS_READBACK")
+    tag = role + "_READBACK"
+    receipts = [line for line in output.splitlines() if line.startswith(labels)]
+    if tag not in labels or receipts != [f"{tag} 390", f"{tag} 1440"]:
+        raise ValueError("Incomplete scoped browser receipts")
     return receipts
 
 
@@ -1268,11 +1280,14 @@ def exercise_gaon_saathi_alternate_pickup(db, rpc, secret, http_port, frontend):
     if frontend:
         env = dict(os.environ,GRAMSETU_BROWSER_FRONTEND=frontend,
                    GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
-                   GRAMSETU_P0_CITY_FIXTURE=json.dumps({"phase":"gaon-walkin","buyerId":str(owner),
+                   GRAMSETU_P0_CITY_FIXTURE=json.dumps({"operatorId":str(original_operator),"deniedId":str(owner),"phase":"gaon-walkin","buyerId":str(owner),
                       "operatorToken":original_operator_token,"buyerToken":owner_token,"walkinSlot":str(slot)}))
         env.pop("PGRST_JWT_SECRET",None)
         script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/franchise-p0-restore.cjs"
-        subprocess.run(["node",str(script)],env=env,check=True,timeout=90)
+        child = subprocess.run(["node",str(script)],env=env,check=True,timeout=90,
+                               stdout=subprocess.PIPE,text=True)
+        for receipt in verify_scoped_widths(child.stdout,"PARTNER_TASKS"):
+            print(receipt)
     else:
         visit(slot,uuid4())
     assert db.execute("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",(slot,)).fetchone() == (0,)
