@@ -1319,6 +1319,22 @@ def exercise_gaon_saathi_alternate_pickup(db, rpc, secret, http_port, frontend):
                       "operatorToken":original_operator_token,"buyerToken":owner_token,"walkinSlot":str(slot)}))
         env.pop("PGRST_JWT_SECRET",None)
         script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/franchise-p0-restore.cjs"
+        coverage_env = dict(env)
+        fixture = json.loads(coverage_env["GRAMSETU_P0_CITY_FIXTURE"])
+        fixture["phase"] = "partner-coverage"
+        coverage_env["GRAMSETU_P0_CITY_FIXTURE"] = json.dumps(fixture)
+        capacity_before = rpc(roster,{},original_operator_token)
+        visits_before = db.execute("SELECT count(*) FROM marketplace.gaon_test_walkin_visits").fetchone()
+        observed = subprocess.run(["node",str(script)],env=coverage_env,check=True,timeout=90,
+                                  stdout=subprocess.PIPE,text=True)
+        markers = [s for s in observed.stdout.splitlines() if s.startswith("PARTNER_COVERAGE_READBACK")]
+        if markers != ["PARTNER_COVERAGE_READBACK 390","PARTNER_COVERAGE_READBACK 1365"]:
+            raise ValueError("Incomplete Partner Coverage readbacks")
+        assert rpc(roster,{},original_operator_token) == capacity_before
+        assert db.execute(counts).fetchone() == before_walkin
+        assert db.execute("SELECT count(*) FROM marketplace.gaon_test_walkin_visits").fetchone() == visits_before
+        for marker in markers:
+            print(marker)
         child = subprocess.run(["node",str(script)],env=env,check=True,timeout=90,
                                stdout=subprocess.PIPE,text=True)
         for receipt in verify_scoped_widths(child.stdout,"PARTNER_TASKS"):

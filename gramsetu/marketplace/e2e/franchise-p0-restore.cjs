@@ -45,7 +45,7 @@ async function open(context,view,token,allowed,actorId = fixture.buyerId) {
     fixture.phase === "offer-funding" ? "gs_offer_funding=fixture" :
     ["campaign-calendar","campaign-outcomes"].includes(fixture.phase) ? "gs_campaign_calendar=fixture" :
     fixture.phase === "workspace-suggestions" ? "gs_workspace_suggestions=fixture" :
-    fixture.phase === "gaon-walkin" ? "gs_gaon_walkin=fixture" :
+    ["gaon-walkin","partner-coverage"].includes(fixture.phase) ? "gs_gaon_walkin=fixture" :
     fixture.phase === "split-pickup" ? "gs_split_pickup=fixture" :
     fixture.phase === "pickup-ratings" ? "gs_pickup_ratings=fixture" :
       "gs_franchise_pickup=fixture&gs_p0_city=fixture&gs_offer_preview=fixture&gs_pickup_notice=fixture&gs_customer_data_requests=fixture";
@@ -176,6 +176,52 @@ async function run(context) {
     await expect(parts.first().getByRole("link",{name:"मेरे ऑर्डर देखें"})).toBeVisible();
     await expect(parts.nth(1)).toContainText("लंबित");
     console.log("PASS: one confirmed pickup portion becomes an order while the other quote stays pending after reload");
+    return;
+  }
+  if (fixture.phase === "partner-coverage") {
+    const read = "list_my_gaon_test_walkin_slots";
+    let token = fixture.operatorToken;
+    let actor = fixture.operatorId;
+    assert.ok(actor && actor !== fixture.deniedId && fixture.deniedId);
+    const page = await open(context,"partner/coverage",()=>token,[read],()=>actor);
+    const panel = page.getByRole("region",{name:"मेरे पिकअप केंद्रों की परीक्षण क्षमता"});
+    async function readRows() {
+      const [response] = await Promise.all([
+        page.waitForResponse(r=>r.url().endsWith("/"+read) && r.request().method()==="POST"),
+        panel.getByRole("button",{name:"केंद्र और क्षमता देखें"}).press("Enter")
+      ]);
+      assert.deepEqual(response.request().postDataJSON(),{});
+      return response;
+    }
+    for (const width of [390,1365]) {
+      token = fixture.operatorToken;
+      actor = fixture.operatorId;
+      await page.setViewportSize({width,height:900});
+      await page.reload();
+      assert.equal(new URL(page.url()).hash,"#/workspace/partner/coverage");
+      assert.equal(await page.evaluate(()=>innerWidth),width);
+      const response = await readRows();
+      assert.equal(response.status(),200);
+      const rows = await response.json();
+      const matches = rows.filter(row=>row.slot_id===fixture.walkinSlot);
+      assert.equal(matches.length,1);
+      const [row] = matches;
+      assert.deepEqual([row.remaining,row.walkin_remaining,row.public_remaining],[1,1,0]);
+      await expect(panel.getByRole("listitem")).toHaveCount(rows.length);
+      await expect(panel.getByRole("listitem").filter({hasText:row.site})
+        .filter({hasText:"केंद्र पर आने के लिए खाली स्थान: 1 · सामान्य खाली स्थान: 0"})).toHaveCount(1);
+      await expect(panel.getByRole("button")).toHaveCount(1);
+      for (const [id,key,status] of [[fixture.deniedId,fixture.buyerToken,403],[null,null,401]]) {
+        actor = id;
+        token = key;
+        await page.reload();
+        await expect(panel.getByRole("listitem")).toHaveCount(0);
+        assert.equal((await readRows()).status(),status);
+        await expect(panel.getByRole("status")).toContainText("क्षमता उपलब्ध नहीं है");
+        await expect(panel.getByRole("listitem")).toHaveCount(0);
+      }
+      console.log("PARTNER_COVERAGE_READBACK " + width);
+    }
     return;
   }
   if (fixture.phase === "gaon-walkin") {

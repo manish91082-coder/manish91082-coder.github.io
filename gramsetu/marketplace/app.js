@@ -892,7 +892,7 @@ function render(){
   mountWorkspaceSuggestions(root.querySelector("[data-workspace-suggestions]"),seller);
  }
  if(gaonWalkinEnabled(p)) {
-  $("app-main").insertAdjacentHTML("beforeend",renderGaonWalkin());
+  $("app-main").insertAdjacentHTML("beforeend",renderGaonWalkin(p));
   mountGaonWalkin(root.querySelector("[data-gaon-walkin]"));
  }
  if(splitPickupEnabled(p)) {
