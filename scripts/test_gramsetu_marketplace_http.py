@@ -2642,7 +2642,7 @@ def exercise_reviewed_franchise_handoff(db, rpc, secret, fixture, http_port, fro
               VALUES (%s,%s,1,'बड़े पैक को नमी से बचाएँ।')""",(division,sample_handoff))
         else:
             db.execute("INSERT INTO marketplace.franchise_p0_catalogue(division,handoff_id) VALUES (%s,%s)",(division,sample_handoff))
-    exercise_franchise_p0(db,rpc,secret,http_port,frontend,p0_handoff,seller,sku,site,approval,seller_token,counter_token,reviewer_token,counter)
+    exercise_franchise_p0(db,rpc,secret,http_port,frontend,p0_handoff,seller,sku,site,approval,seller_token,counter_token,reviewer_token,counter,seller_user)
 
 
 def exercise_franchise_p0_offer_review(db,rpc,handoff,slot,offer_buyer,unenrolled_buyer):
@@ -3152,6 +3152,13 @@ def exercise_p0_campaign_calendar(db,rpc,secret,handoff,slot,lot,buyer_token,tes
     print("PASS: campaigns respect reviewed windows, lot, budget and funding revision; stale selection and missing plans fail closed")
 
 
+def verify_seller_billing_receipts(output):
+    expected = [f"SELLER_BILLING {state} {width}"
+                for state in ("SELLER_APPROVED","SELLER_REVOKED") for width in (390,1440)]
+    if [line for line in output.splitlines() if line.startswith("SELLER_BILLING")] != expected:
+        raise ValueError("Incomplete seller billing receipts")
+
+
 def verify_finance_receipts(output):
     receipts = [line for line in output.splitlines() if line.startswith("OPS_FINANCE_READBACK")]
     if receipts != ["OPS_FINANCE_READBACK 390", "OPS_FINANCE_READBACK 1440"]:
@@ -3338,7 +3345,7 @@ def exercise_p0_split_pickup(db,rpc,buyer_id,buyer_token,unrelated_token,seller_
     print("PASS: one ready pickup portion reaches handover through canonical approval and payment while the other remains pending")
 
 
-def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,site,approval,seller_token,counter_token,reviewer_token,counter_actor):
+def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,site,approval,seller_token,counter_token,reviewer_token,counter_actor,seller_user):
     check_p0_checkout_schema(db)
     buyer,other = uuid4(),uuid4()
     db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s)',(buyer,other))
@@ -3390,7 +3397,9 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
         if phase == "offer-funding":
             child = subprocess.run(["node",str(script)],env=env,check=True,timeout=90,
                                    stdout=subprocess.PIPE,text=True)
+            verify_seller_billing_receipts(child.stdout)
             verify_finance_receipts(child.stdout)
+            print("PASS seller billing 390/1440 approval and revocation readbacks")
             print("PASS Ops Finance funding readback and buyer denial at 390 and 1440")
             return
         if phase == "campaign-outcomes":
@@ -3483,7 +3492,7 @@ def exercise_franchise_p0(db,rpc,secret,http_port,frontend,handoff,seller,sku,si
 
     exercise_franchise_p0_offer_review(db,rpc,handoff,slots[0],other_token,buyer_token)
     exercise_p0_offer_funding(db,rpc,secret,handoff,slots[0],seller_token,other_token,
-        (lambda offer,token,actor: browser_pass("offer-funding",fundingOffer=offer,financeToken=token,financeId=actor)) if frontend else None)
+        (lambda offer,token,actor: browser_pass("offer-funding",fundingOffer=offer,financeToken=token,financeId=actor,sellerUserId=str(seller_user))) if frontend else None)
     def offer_hub_browser():
         browser_pass("offer-hub",offerToken=other_token)
     exercise_franchise_p0_offer_hub(db,rpc,lot,slots[0],other_token,buyer_token,offer_hub_browser if frontend else None)

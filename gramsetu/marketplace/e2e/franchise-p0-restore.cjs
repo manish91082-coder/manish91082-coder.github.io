@@ -327,7 +327,32 @@ async function run(context) {
   if (fixture.phase === "offer-funding") {
     const read = "read_franchise_p0_offer_funding";
     const set = "set_my_franchise_p0_seller_funding";
-    const seller = await open(context,"seller/billing",fixture.sellerToken,[read,set]);
+    assert.ok(fixture.sellerUserId && fixture.sellerUserId !== fixture.buyerId);
+    const seller = await open(context,"seller/billing",fixture.sellerToken,[read,set],fixture.sellerUserId);
+    const decisions=[];
+    seller.on("request", req => {
+      if (new URL(req.url()).pathname.endsWith("/"+set)) decisions.push(req.postDataJSON());
+    });
+    async function observeSeller(state, message) {
+      for (const width of [390,1440]) {
+        await seller.setViewportSize({width,height:900});
+        await seller.reload();
+        assert.equal(new URL(seller.url()).hash,"#/workspace/seller/billing");
+        assert.equal(await seller.evaluate(()=>innerWidth),width);
+        const [response,panel]=await Promise.all([
+          seller.waitForResponse(r=>r.url().endsWith("/"+read) && r.request().method()==="POST"),
+          funding(seller)
+        ]);
+        assert.deepEqual(response.request().postDataJSON(),{p_offer_id:fixture.fundingOffer});
+        assert.equal(response.status(),200);
+        const row=await response.json();
+        assert.equal(row.terms.id,fixture.fundingOffer);
+        assert.equal(row.funding_status,state);
+        assert.deepEqual([row.terms.currency,row.terms.seller_contribution_minor],["INR",200]);
+        await expect(panel.getByRole("status")).toHaveText(message);
+        console.log("SELLER_BILLING "+state+" "+width);
+      }
+    }
     assert.ok(fixture.financeId && fixture.financeId !== fixture.buyerId);
     let financeToken = fixture.financeToken;
     let financeActor = fixture.financeId;
@@ -345,6 +370,7 @@ async function run(context) {
     await expect(review.getByRole("status")).toHaveText("विक्रेता की मंज़ूरी चाहिए");
     await review.getByRole("button",{name:"इस ऑफ़र में अपना हिस्सा मंज़ूर करें"}).press("Enter");
     await expect(review.getByRole("status")).toHaveText("विक्रेता की मंज़ूरी दर्ज है");
+    await observeSeller("SELLER_APPROVED","विक्रेता की मंज़ूरी दर्ज है");
     await finance.reload();
     const audit = await funding(finance);
     await expect(audit.getByRole("status")).toHaveText("विक्रेता की मंज़ूरी दर्ज है");
@@ -353,6 +379,11 @@ async function run(context) {
     await expect(review.getByRole("status")).toHaveText("विक्रेता की मंज़ूरी वापस ली गई है");
     await finance.reload();
     await expect((await funding(finance)).getByRole("status")).toHaveText("विक्रेता की मंज़ूरी वापस ली गई है");
+    await observeSeller("SELLER_REVOKED","विक्रेता की मंज़ूरी वापस ली गई है");
+    assert.deepEqual(decisions.map(d=>[d.p_offer_id,d.p_approved]),[
+      [fixture.fundingOffer,true],[fixture.fundingOffer,false]
+    ]);
+    assert.deepEqual(decisions[0].p_reviewed_terms,decisions[1].p_reviewed_terms);
     const panel = finance.getByRole("region",{name:"परीक्षण ऑफ़र की छूट का हिसाब"});
     async function readFunding() {
       await panel.getByLabel("ऑफ़र का परीक्षण कोड").fill(fixture.fundingOffer);
