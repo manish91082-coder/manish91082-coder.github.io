@@ -29,7 +29,7 @@ on:
       - 'scripts/reviewed-gramsetu-seller-lot-readback.inventory'
       - 'scripts/verify_gramsetu_ops_catalogue_readback.py'
       - 'scripts/verify_gramsetu_customer_address_support_readback.py'
-      - 'scripts/verify_gramsetu_stock_lot_identity.py'
+      - 'scripts/verify_gramsetu_joined_phase_counts.py'
       - 'scripts/reviewed-gramsetu-catalogue-readback.inventory'
       - 'scripts/verify_gramsetu_signed_journey_source.py'
       - 'scripts/verify_gramsetu_7a27a957_review.py'
@@ -108,7 +108,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$CURRENT_TRIGGER"
-          python3 scripts/verify_gramsetu_stock_lot_identity.py --repo . --sha "$CURRENT_TRIGGER"
+          python3 scripts/verify_gramsetu_joined_phase_counts.py --repo . --sha "$CURRENT_TRIGGER"
           # Retain exact immutable V5.9 39-flag application evidence; V6 native
           # rebind remains a separate review, not implied by this historical run.
           git cat-file -e "$HISTORICAL_V59^{commit}" || git fetch --no-tags --depth=1 origin "$HISTORICAL_V59"
@@ -169,7 +169,7 @@ jobs:
       - name: Check ordinary Hindi guest and registered buyer cart separately with intercepted V8 TEST responses
         run: node gramsetu/marketplace/e2e/rich-ordinary-cart-journey.cjs
       - name: Check six browser enrolments through same-SKU signed native TEST pickup and receipt
-        run: python3 -B scripts/qa/joined-child-status/caller.py
+        run: python3 -B scripts/qa/joined-phase-proposal/caller.py
       - name: Review isolated successor worker and disposable cumulative refund policy
         run: |
           node --test scripts/gramsetu-commercial-payment/refund-worker-v2.test.mjs
