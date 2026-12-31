@@ -79,7 +79,10 @@ function localityInfo(value){
 }
 function localityMarkup(value,compact=false){
  const location=localityInfo(value);
- return `<span class="locality-identity${compact?" locality-identity--compact":""}"><span class="locality-name">${esc(location.value)}</span><small class="locality-scope locality-scope--${location.type}">${esc(location.label)}</small></span>`;
+ // Use the same Hindi-first district label as the directory and search filters.
+ // Only the displayed exact-district name changes; locality classification and raw keys stay intact.
+ const displayName=location.type==="district"?catalogueDistrictLabel(location.value):location.value;
+ return `<span class="locality-identity${compact?" locality-identity--compact":""}"><span class="locality-name">${esc(displayName)}</span><small class="locality-scope locality-scope--${location.type}">${esc(location.label)}</small></span>`;
 }
 const counts=()=>Object.fromEntries(Object.keys(DIV).map(k=>[k,records(k).length]));
 const theme=()=>REGION[S.district]||"other";
