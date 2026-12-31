@@ -30,6 +30,7 @@ on:
       - 'scripts/verify_gramsetu_producer_orders_composer.py'
       - 'scripts/verify_gramsetu_producer_orders_diagnostics.py'
       - 'scripts/verify_gramsetu_producer_orders_stage_diagnostics.py'
+      - 'scripts/verify_gramsetu_producer_orders_second_width_diagnostics.py'
       - 'scripts/reviewed-gramsetu-hindi-search-usability.inventory'
       - 'scripts/reviewed-gramsetu-hindi-locality-display.inventory'
       - 'scripts/reviewed-gramsetu-hindi-locality-assertions.inventory'
@@ -38,6 +39,7 @@ on:
       - 'scripts/reviewed-gramsetu-producer-orders-composer.inventory'
       - 'scripts/reviewed-gramsetu-producer-orders-diagnostics.inventory'
       - 'scripts/reviewed-gramsetu-producer-orders-stage-diagnostics.inventory'
+      - 'scripts/reviewed-gramsetu-producer-orders-second-width-diagnostics.inventory'
       - 'scripts/reviewed-gramsetu-catalogue-readback.inventory'
       - 'scripts/verify_gramsetu_signed_journey_source.py'
       - 'scripts/verify_gramsetu_7a27a957_review.py'
@@ -122,7 +124,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_TRIGGER"
-          python3 scripts/verify_gramsetu_producer_orders_stage_diagnostics.py --repo . --sha "$EXPECTED_TRIGGER"
+          python3 scripts/verify_gramsetu_producer_orders_second_width_diagnostics.py --repo . --sha "$EXPECTED_TRIGGER"
           cd scripts/gramsetu-commercial-payment/actor-runtime-review/review-q12-recovery-pg17
           printf '%s  SHA256SUMS\n' 'f872f0ce0ba9dfdf0cf4ca632abd5f2b18b8c95b46fe6666fd60f8e612c1d982' | sha256sum -c
           sha256sum -c SHA256SUMS
@@ -226,7 +228,7 @@ jobs:
           (cd "$review"; echo "a1a2c68723e8df067b7c0e411fba9270240f35d2eaf7ff809568ed88ec5c0766  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
           review="$review/v2"
           (cd "$review"; echo "b30c8cf8e54ceb87978306bd0b02f8048ffa388d9183e57c727d4d6ba8546dbe  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
-          python3 scripts/verify_gramsetu_producer_orders_stage_diagnostics.py --repo . --sha "$EXPECTED_TRIGGER"
+          python3 scripts/verify_gramsetu_producer_orders_second_width_diagnostics.py --repo . --sha "$EXPECTED_TRIGGER"
           python3 "$review/native-contention.py" --source-root "$PWD" --validate-source-only
           PYTHONDONTWRITEBYTECODE=1 python3 "$review/test-import-closure.py" --source-root "$PWD"
       - name: Exact pinned database QA client
@@ -279,7 +281,7 @@ jobs:
           git fetch --no-tags --depth=1 --filter=blob:none origin f227555034dafc4f3d25c49238d04cc61f3b030c
           test "$(git rev-parse HEAD)" = "$EXPECTED_TRIGGER"
           test "$(GIT_NO_LAZY_FETCH=1 git --no-replace-objects rev-parse --verify 'f227555034dafc4f3d25c49238d04cc61f3b030c^{tree}')" = 54cf71d8b6fbb27a2cb31dc9dd726a1375bff456
-          python3 scripts/verify_gramsetu_producer_orders_stage_diagnostics.py --repo . --sha "$EXPECTED_TRIGGER"
+          python3 scripts/verify_gramsetu_producer_orders_second_width_diagnostics.py --repo . --sha "$EXPECTED_TRIGGER"
           review=scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-atomic-pg17/current-native-v2-1
           (cd "$review"; echo "444117c3a775beb3f42c0d3f3dc7becbb55a291a037a156a0b46741992566a6a  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
           python3 "$review/native-contention.py" --source-root "$PWD" --validate-source-only
