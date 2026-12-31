@@ -80,6 +80,61 @@ async function verifyBuyerOrders(context) {
   }
 }
 
+async function verifyAudit(context,width) {
+  const page = await context.newPage();
+  let token = finance;
+  try {
+    await page.route("**/*", async route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== base.origin) return route.abort();
+      if (!url.pathname.startsWith(prefix)) return route.continue();
+      assert.equal(url.pathname, prefix + history);
+      assert.equal(route.request().method(),"POST");
+      const args = route.request().postDataJSON();
+      assert.deepEqual(args,{p_order_id:order,p_limit:10});
+      const result = await fetch(new URL("rpc/" + history,gateway), {
+        method:"POST",redirect:"error",signal:AbortSignal.timeout(10000),
+        headers:{"Content-Profile":"marketplace","Content-Type":"application/json",
+          ...(token ? {Authorization:"Bearer " + token} : {})},body:JSON.stringify(args)
+      });
+      return route.fulfill({status:result.status,contentType:"application/json",body:await result.text()});
+    });
+    await page.goto(new URL("?gs_pickup_finance=fixture#/workspace/ops/audit",base).href);
+    const panel=page.locator('[data-gs-pickup-finance="audit"]');
+    async function lookup(){
+      await panel.getByLabel("परीक्षण ऑर्डर कोड").fill(order);
+      const [result]=await Promise.all([
+        page.waitForResponse(r=>new URL(r.url()).pathname===prefix+history && r.request().method()==="POST"),
+        panel.getByRole("button",{name:"दर्ज घटनाएँ देखें"}).press("Enter")
+      ]);
+      return result;
+    }
+    await expect(panel.getByRole("heading",{name:"पिकअप मिलान की समीक्षा का इतिहास"})).toBeVisible();
+    await page.reload();
+    assert.equal(new URL(page.url()).hash,"#/workspace/ops/audit");
+    assert.equal(await page.evaluate(()=>innerWidth),width);
+    const response=await lookup();
+    assert.equal(response.status(),200);
+    const events=await response.json();
+    assert.deepEqual(events.map(r=>r.action),["VERIFY_MATCH","ACKNOWLEDGE_MISMATCH"]);
+    assert.equal(events[0].acknowledgement_id,events[1].event_id);
+    const format=new Intl.DateTimeFormat("hi-IN",{timeZone:"Asia/Kolkata",dateStyle:"medium",timeStyle:"short"});
+    await expect(panel.getByRole("listitem")).toHaveText(events.map((r,i)=>
+      ["सुधरा मिलान जाँचा गया","अंतर देखा गया"][i]+" · "+format.format(new Date(r.recorded_at))));
+    await expect(panel.getByRole("button")).toHaveCount(1);
+    for(const [next,code] of [[operations,403],[null,401]]){
+      token=next;
+      await page.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+      await expect(panel.getByLabel("परीक्षण ऑर्डर कोड")).toHaveValue("");
+      await expect(panel.getByRole("listitem")).toHaveCount(0);
+      assert.equal((await lookup()).status(),code);
+      await expect(panel.getByRole("status")).toHaveText("इस इतिहास के लिए फ़ाइनेंस खाते से साइन इन करें।");
+      await expect(panel.getByRole("listitem")).toHaveCount(0);
+    }
+    console.log("OPS_AUDIT_REVIEW_HISTORY "+width);
+  } finally { await page.close(); }
+}
+
 async function verify(browser, width) {
   const context = await browser.newContext({ viewport: { width, height: 800 }, serviceWorkers: "block" });
   try {
@@ -177,6 +232,7 @@ async function verify(browser, width) {
     ]);
     console.log("PASS: " + width + "px restored Finance panel renders both directions and verified review history, filters scope, and clears on Operations denial");
     await verifyBuyerOrders(context);
+    await verifyAudit(context,width);
     console.log("PASS: " + width + "px real buyer workspaces recover the same city and village returns matched in Finance");
   } finally {
     await context.close();

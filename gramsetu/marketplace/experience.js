@@ -2441,7 +2441,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     if (cityVariantEvidenceFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-city-variant-evidence-fixture="' + (sub === "media-review" ? "media" : "work") + '"></section>';
     if (pickupOperationsFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-pickup-operations></section>';
     if (codShiftFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-cod-shift="' + role + '"></section>';
-    if (pickupFinanceFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-pickup-finance></section>';
+    if (pickupFinanceFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-pickup-finance="' + sub + '"></section>';
     if (franchiseReturnWorkFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-franchise-return-work></section>';
     if (franchiseOrdersFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-franchise-orders-fixture></section>';
     if (pickupRatingsFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-pickup-ratings></section>';
@@ -3184,7 +3184,9 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var preserveCodShift = codShift && existingCodShift?.dataset.gsCodShift === role;
     if (preserveCodShift) codShift.replaceWith(existingCodShift);
     var pickupFinance = host.querySelector("[data-gs-pickup-finance]");
-    if (pickupFinance && existingPickupFinance) pickupFinance.replaceWith(existingPickupFinance);
+    var preservePickupFinance = pickupFinance && existingPickupFinance &&
+      pickupFinance.dataset.gsPickupFinance === existingPickupFinance.dataset.gsPickupFinance;
+    if (preservePickupFinance) pickupFinance.replaceWith(existingPickupFinance);
     var franchiseReturnWork = host.querySelector("[data-gs-franchise-return-work]");
     var preserveFranchiseReturnWork = franchiseReturnWork && existingFranchiseReturnWork?.dataset.fixtureRole === role;
     if (preserveFranchiseReturnWork) franchiseReturnWork.replaceWith(existingFranchiseReturnWork);
@@ -3256,7 +3258,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     if (cityVariant && !existingCityVariant) mountCityVariantFixture(cityVariant);
     if (cityVariantEvidence && !preserveVariantEvidence) mountCityVariantEvidenceFixture(cityVariantEvidence);
     if (pickupOperations && !existingPickupOperations) mountPickupOperationsFixture(pickupOperations);
-    if (pickupFinance && !existingPickupFinance) mountPickupFinanceFixture(pickupFinance);
+    if (pickupFinance && !preservePickupFinance) mountPickupFinanceFixture(pickupFinance);
     if (codShift && !preserveCodShift) mountCodShiftFixture(codShift, role);
     if (franchiseReturnWork && !preserveFranchiseReturnWork) {
       franchiseReturnWork.dataset.fixtureRole = role;

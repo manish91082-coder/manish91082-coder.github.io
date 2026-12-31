@@ -15,7 +15,7 @@ const time = new Intl.DateTimeFormat("hi-IN", {
 });
 
 export function pickupFinanceFixtureEnabled(role, tab) {
-  return role === "ops" && tab === "finance" && fixtureEnabled(flag);
+  return role === "ops" && (tab === "finance" || tab === "audit") && fixtureEnabled(flag);
 }
 
 function formatAmount(minor, currency = "INR") {
@@ -25,7 +25,58 @@ function formatAmount(minor, currency = "INR") {
   return formatter.format(minor / (10 ** formatter.resolvedOptions().maximumFractionDigits));
 }
 
+const reviewCaptions = {ACKNOWLEDGE_MISMATCH:"अंतर देखा गया", VERIFY_MATCH:"सुधरा मिलान जाँचा गया"};
+
+function validAuditTimestamp(value) {
+  if (typeof value !== "string") return false;
+  // PostgreSQL timestamptz JSON has a complete date, time and zone, with up to six fractional digits.
+  const parts = /^(\d{4}-\d{2}-\d{2})T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,6})?(?:Z|[+-](?:(?:0\d|1[0-3]):[0-5]\d|14:00))$/.exec(value);
+  if (!parts || parts[0] !== value || parts[1].startsWith("0000")) return false;
+  const day = new Date(parts[1] + "T00:00:00Z");
+  return Number.isFinite(day.getTime()) && day.toISOString().slice(0,10) === parts[1];
+}
+
+function mountReviewHistory(panel) {
+  panel.innerHTML = `<h3>पिकअप मिलान की समीक्षा का इतिहास</h3>
+    <p>फ़ाइनेंस भूमिका वाले परीक्षण खाते से दर्ज घटनाएँ देखें। सबसे नई घटना पहले दिखाई जाती है।</p>
+    <form><label>परीक्षण ऑर्डर कोड <input name="order" required maxlength="36"></label>
+    <button class="gs-action" type="submit">दर्ज घटनाएँ देखें</button></form>
+    <p role="status"></p><ol></ol>`;
+  const form = panel.querySelector("form"), input = form.elements.order;
+  const status = panel.querySelector("[role=status]"), list = panel.querySelector("ol");
+  let sequence = 0;
+  function clear() { sequence++; list.replaceChildren(); status.textContent = ""; }
+  input.addEventListener("input",clear);
+  form.addEventListener("submit",async event => {
+    event.preventDefault();
+    clear();
+    const id = input.value.trim(), request = sequence;
+    if (!uuid.test(id)) { status.textContent = "सही परीक्षण ऑर्डर कोड भरें।"; input.focus(); return; }
+    status.textContent = "दर्ज घटनाएँ देख रहे हैं…";
+    try {
+      const rows = await callFixtureRpc(flag,"__pickup_finance_fixture__","list_sandbox_pickup_finance_review_events",{p_order_id:id,p_limit:10});
+      if (!panel.isConnected || request !== sequence) return;
+      if (!Array.isArray(rows) || rows.length > 10 || !rows.every(row => row && typeof row.event_id === "string" && row.event_id.length === 36 && uuid.test(row.event_id) &&
+          typeof row.action === "string" && Object.hasOwn(reviewCaptions,row.action) && validAuditTimestamp(row.recorded_at)) ||
+          new Set(rows.map(row=>row.event_id.toLowerCase())).size !== rows.length) throw new Error("Invalid review history");
+      list.replaceChildren(...rows.map(row=>{
+        const item = document.createElement("li");
+        item.textContent = reviewCaptions[row.action] + " · " + time.format(new Date(row.recorded_at));
+        return item;
+      }));
+      status.textContent = rows.length ? "समीक्षा का इतिहास खुला।" : "इस परीक्षण ऑर्डर के लिए कोई समीक्षा घटना नहीं मिली।";
+    } catch (error) {
+      if (panel.isConnected && request === sequence) status.textContent = [401,403].includes(error.status)
+        ? "इस इतिहास के लिए फ़ाइनेंस खाते से साइन इन करें।" : "समीक्षा का इतिहास उपलब्ध नहीं है।";
+    }
+  });
+}
+
 export function mountPickupFinanceFixture(panel) {
+  if (panel.dataset.gsPickupFinance === "audit") {
+    if (fixtureEnabled(flag)) mountReviewHistory(panel);
+    return;
+  }
   panel.innerHTML = `
     <h3>परीक्षण भुगतान का मिलान</h3>
     <label>ऑर्डर की दिशा
@@ -124,7 +175,7 @@ export function mountPickupFinanceFixture(panel) {
     const notice = document.createElement("p");
     notice.setAttribute("role","status");
     card.append(reveal,review,notice);
-    const captions = {ACKNOWLEDGE_MISMATCH:"अंतर देखा गया",VERIFY_MATCH:"सुधरा मिलान जाँचा गया"};
+    const captions = reviewCaptions;
 
     async function display() {
       const history = await rpc("list_sandbox_pickup_finance_review_events",{p_order_id:row.order_id,p_limit:10});

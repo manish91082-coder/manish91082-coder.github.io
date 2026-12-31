@@ -4550,7 +4550,17 @@ def exercise_sandbox_pickup_finance_review_events(db, rpc, secret, http_port, fr
                    GRAMSETU_BROWSER_MATCHED_ORDERS=json.dumps(matched_orders),
                    GRAMSETU_BROWSER_REVIEWED_ORDER=str(order))
         browser_script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/pickup-finance-restore.cjs"
-        subprocess.run(["node", str(browser_script)], env=env, check=True, timeout=90)
+        counts = """SELECT (SELECT count(*) FROM marketplace.sandbox_pickup_finance_review_events),
+          (SELECT count(*) FROM marketplace.orders),(SELECT count(*) FROM marketplace.payments),
+          (SELECT count(*) FROM marketplace.refunds),(SELECT count(*) FROM marketplace.outbox_events)"""
+        before = db.execute(counts).fetchone()
+        child = subprocess.run(["node", str(browser_script)], env=env, check=True, timeout=90,
+                               stdout=subprocess.PIPE,text=True)
+        print(child.stdout,end="")
+        markers = [line for line in child.stdout.splitlines() if line.startswith("OPS_AUDIT_REVIEW_HISTORY")]
+        if markers != ["OPS_AUDIT_REVIEW_HISTORY 1365","OPS_AUDIT_REVIEW_HISTORY 390"]:
+            raise ValueError("Incomplete Ops Audit review history receipts")
+        assert db.execute(counts).fetchone() == before and rpc(history,bounds,finance_token) == saved
 
 
 
