@@ -245,8 +245,13 @@ async function verify(browser) {
       assert.equal(await page.evaluate(()=>innerWidth),width);
       await expect(applicant.getByText("Reference: " + target)).toBeVisible();
       await expect(applicant).toContainText("सैद्धांतिक स्वीकृति");
-      await expect(page.getByRole("heading",{name:"आपकी पहचान और उत्पाद की जाँच"})).toBeVisible();
-      await expect(page.getByText("सहमति और छवि अधिकार",{exact:true})).toBeVisible();
+      await expect(applicant).toHaveCount(1);
+      const checklist = page.locator('[data-role-demo="producer"][data-role-sub="verification"]');
+      await expect(checklist.getByRole("heading",{name:"पहचान और उत्पत्ति जाँच",exact:true})).toBeVisible();
+      await expect(checklist.getByText("आवेदक की पहचान",{exact:true})).toBeVisible();
+      await expect(checklist.getByText("श्रेणी-विशेष सुरक्षा",{exact:true})).toBeVisible();
+      await expect(checklist.getByRole("heading",{name:"मानवीय समीक्षा",exact:true})).toBeVisible();
+      await expect(checklist).toContainText("आवेदन की स्थिति या AI का सुझाव इनकी स्वीकृति नहीं देता।");
       assert.deepEqual(mutatingCalls,[]);
     } finally {
       page.off("request",observe);

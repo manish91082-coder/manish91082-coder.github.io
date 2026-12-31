@@ -2063,7 +2063,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       } else if(sub==="settlements") {
         html+='<div class="gs-grid three">'+metric("Settlement rows","0","कोई payment data नहीं","₹")+metric("Gross / net amount","Not shown","Approved terms नहीं","⇄")+metric("Reconciliation","Not run","कोई gateway event नहीं","◷")+'</div>'+roleDemoChecklist(role,[{id:"producer-settlement-listing",title:"Approved seller listing",note:"Producer attribution and seller authority"},{id:"producer-settlement-order",title:"Order and invoice snapshot",note:"वास्तविक order event"},{id:"producer-settlement-payment",title:"Payment reconciliation",note:"Verified gateway webhook"},{id:"producer-settlement-tax",title:"Tax / deduction mapping",note:"Contract and applicable rules"},{id:"producer-settlement-audit",title:"Human settlement approval",note:"Append-only audit"}]);
       } else {
-        html+='<div class="gs-grid two">'+card("Verification dimensions","हर दावा अलग",roleDemoChecklist(role,[{id:"producer-check-identity",title:"Applicant identity",note:"Private reviewer workflow"},{id:"producer-check-organisation",title:"Organisation authority",note:"Legal / representative evidence"},{id:"producer-check-site",title:"Site and locality",note:"Physical operating location"},{id:"producer-check-origin",title:"Origin and activity",note:"Activity-stage proof"},{id:"producer-check-product",title:"Product compliance",note:"Category-specific safety"}]))+card("Human review boundary","AI suggestion approval का विकल्प नहीं",'<div class="gs-image-warning">Seller identity, origin, GI, safety और compliance approvals जिम्मेदार human reviewer करेंगे।</div>')+'</div>';
+        html+='<div class="gs-grid two">'+card("जाँच के विषय","हर दावा अलग",roleDemoChecklist(role,[{id:"producer-check-identity",title:"आवेदक की पहचान",note:"पहचान के प्रमाण की निजी समीक्षा"},{id:"producer-check-organisation",title:"संगठन का प्रतिनिधित्व",note:"प्रतिनिधित्व के अधिकार का प्रमाण"},{id:"producer-check-site",title:"उत्पादन स्थल और क्षेत्र",note:"उत्पादन कहाँ होता है"},{id:"producer-check-origin",title:"उत्पत्ति और उत्पादन का चरण",note:"कहाँ और किस चरण का काम होता है, इसका प्रमाण"},{id:"producer-check-product",title:"उत्पाद के लागू नियम",note:"श्रेणी-विशेष सुरक्षा"}]))+card("मानवीय समीक्षा","अंतिम निर्णय ज़िम्मेदार समीक्षक करेंगे",'<div class="gs-image-warning">पहचान, उत्पत्ति, भौगोलिक संकेत (GI), सुरक्षा और नियमों के पालन के लिए अलग-अलग प्रमाण जाँचे जाते हैं। आवेदन की स्थिति या AI का सुझाव इनकी स्वीकृति नहीं देता।</div>')+'</div>';
       }
     } else if(role==="seller") {
       if(sub==="overview") {
@@ -2461,7 +2461,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       if (role === "seller" && sub === "products") out += '<section data-gs-listing-queue-fixture="AUTHOR"></section>';
       if (role === "ops" && sub === "verification") out += '<section data-gs-listing-queue-fixture="REVIEWER"></section>';
     }
-    if (role !== "customer" && role !== "ops" && (sub === "overview" || sub === "application" || sub === "profile" || sub === "delivery-application")) out += renderStagingApplicationsPanel(role);
+    if (role !== "customer" && role !== "ops" && (sub === "overview" || sub === "application" || sub === "profile" || sub === "delivery-application" || (role === "producer" && sub === "verification"))) out += renderStagingApplicationsPanel(role);
     if (role === "ops") out += renderSharedOpsJourneyPanel(sub);
     if (role === "customer" && sub === "support" && getCrossRoleJourney() && getCrossRoleJourney().cart_preview) out += renderCustomerLifecyclePanel();
 
@@ -2505,7 +2505,6 @@ function renderRoleDemo(role,sub,district,region,recs) {
         out += '<div class="gs-grid">' + metric("Settlement entries","0","वास्तविक भुगतान नहीं","₹") + metric("Pending payout","—","वित्तीय backend नहीं","◷") + metric("Reconciliation","नहीं चला","कोई payment नहीं","⇄") + '</div>';
         out += checks([{title:"विक्रेता / उत्पाद स्वीकृति",note:"पहले verification और listing approval",done:false},{title:"ऑर्डर और invoice",note:"केवल वास्तविक order event पर",done:false},{title:"Payment reconciliation",note:"Gateway और webhook जुड़ने के बाद",done:false},{title:"Settlement approval",note:"मानव और audit नियंत्रण आवश्यक",done:false}]);
       } else {
-        if (sub === "verification") out += renderStagingApplicationsPanel("producer");
         out += pageHead("VERIFICATION GATES","आपकी पहचान और उत्पाद की जाँच","हर दावा और हर उत्पाद अलग प्रमाण से जाँचा जाएगा।");
         out += checks([{title:"व्यक्ति / संगठन अधिकार",note:"कौन आवेदन कर रहा है और किसकी ओर से",done:false},{title:"उत्पादन स्थान",note:"गाँव, कस्बा, ब्लॉक और जिला",done:false},{title:"काम का वास्तविक चरण",note:"GROWN / MADE / PROCESSED / PACKED",done:false},{title:"उत्पाद-विशेष सुरक्षा",note:"लागू मानक और labels",done:false},{title:"सहमति और छवि अधिकार",note:"प्रमाण, लाइसेंस और मानवीय समीक्षा",done:false}]);
       }
