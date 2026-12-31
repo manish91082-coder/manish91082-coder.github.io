@@ -42,6 +42,9 @@ async function main() {
       const action = url.pathname.slice(prefix.length);
       const endpoint = action === "session" ? "read_my_gaon_saathi_workspace_roles" : action;
       assert.ok(endpoints.has(endpoint));
+      if (fixture.phase === "original-counter-read") {
+        assert.ok(["read_my_gaon_saathi_workspace_roles","read_gaon_saathi_sandbox_lifecycle"].includes(endpoint));
+      }
       const args = route.request().postDataJSON();
       if (endpoint === "read_gaon_saathi_sandbox_lifecycle") lifecycleRequests++;
       if (args.p_order_id) assert.equal(args.p_order_id,
@@ -64,6 +67,38 @@ async function main() {
     });
     const query = fixture.phase === "waitlist" ? "?gs_gaon_lifecycle=fixture&gs_gaon_waitlist=fixture" : "?gs_gaon_lifecycle=fixture";
     const panel = page.locator("[data-gs-gaon-lifecycle-fixture]");
+    if (fixture.phase === "original-counter-read") {
+      for (const width of [390,1365]) {
+        await page.setViewportSize({width,height:900});
+        await page.goto(new URL(query+"#/workspace/partner/deliveries",base).href);
+        await page.reload();
+        assert.equal(new URL(page.url()).hash,"#/workspace/partner/deliveries");
+        assert.equal(await page.evaluate(()=>innerWidth),width);
+        const input=panel.getByLabel("परीक्षण ऑर्डर कोड");
+        await input.fill(fixture.order);
+        const [response]=await Promise.all([
+          page.waitForResponse(r=>r.url().endsWith("/read_gaon_saathi_sandbox_lifecycle") && r.request().method()==="POST"),
+          panel.getByRole("button",{name:"स्थिति देखें"}).press("Enter")
+        ]);
+        assert.deepEqual(response.request().postDataJSON(),{p_order_id:fixture.order,p_workspace_role:"counter"});
+        assert.equal(response.status(),200);
+        const row=await response.json();
+        assert.equal(row.order_id,fixture.order);
+        assert.equal(row.order_status,"CANCELLED");
+        assert.deepEqual(row.actions,[]);
+        assert.ok(!Object.hasOwn(row,"replacement_order_id"));
+        assert.equal(row.product_name,fixture.product);
+        assert.equal(row.pickup_location,fixture.site);
+        const value=label=>panel.locator("dt").filter({hasText:new RegExp("^"+label+"$")}).locator("+ dd");
+        await expect(value("ऑर्डर")).toHaveText("बुकिंग रद्द");
+        await expect(value("सामान")).toHaveText(fixture.product);
+        await expect(value("केंद्र")).toHaveText(fixture.site);
+        await expect(panel.locator("[data-gs-lifecycle-action]")).toBeHidden();
+        await expect(panel.getByRole("button",{name:"नई बुकिंग देखें"})).toHaveCount(0);
+        console.log("PARTNER_DELIVERIES_CANCELLED "+width);
+      }
+      return;
+    }
     for (const workspace of ["seller/orders", "partner/deliveries"]) {
       await page.goto(new URL(`${query}#/workspace/${workspace}`,base).href);
       await expect(panel.getByRole("status")).toContainText("सही परीक्षण भूमिका");

@@ -273,6 +273,13 @@ def verify_overview_receipts(output, route, widths):
         print(receipt)
 
 
+def verify_delivery_readback(output):
+    receipts = output.splitlines()
+    if receipts != ["PARTNER_DELIVERIES_CANCELLED 390","PARTNER_DELIVERIES_CANCELLED 1365"]:
+        raise ValueError("Incomplete partner deliveries browser receipts")
+    return receipts
+
+
 def verify_profile_receipt(output, width):
     receipts = [line for line in output.splitlines() if line.startswith("PRODUCER_PROFILE_LOCAL_AND_INTAKE")]
     if width not in (390,1365) or receipts != [f"PRODUCER_PROFILE_LOCAL_AND_INTAKE {width}"]:
@@ -1558,6 +1565,18 @@ def exercise_gaon_saathi_alternate_pickup(db, rpc, secret, http_port, frontend):
     assert latest["previous_order_id"] == order and latest["grand_total"] == option["total"]
     counter = rpc("read_gaon_saathi_sandbox_lifecycle",{**scope,"p_workspace_role":"counter"},original_operator_token)
     assert "replacement_order_id" not in counter and not counter["actions"]
+    if frontend:
+        assert counter["order_id"] == order and counter["order_status"] == "CANCELLED"
+        assert counter["product_name"] and counter["pickup_location"]
+        counter_env = dict(env,GRAMSETU_GAON_BROWSER_TOKEN=original_operator_token,
+                           GRAMSETU_GAON_BROWSER_FIXTURE=json.dumps({
+                               "phase":"original-counter-read","owner":str(original_operator),"order":order,
+                               "product":counter["product_name"],"site":counter["pickup_location"]}))
+        child = subprocess.run(["node",str(script)],env=counter_env,stdout=subprocess.PIPE,
+                               text=True,check=True,timeout=90)
+        for receipt in verify_delivery_readback(child.stdout):
+            print(receipt)
+
     assert db.execute("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",(slot,)).fetchone() == (1,)
     assert db.execute("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",(alternate_slot,)).fetchone() == (0,)
     assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s",(alternate_lot,)).fetchone() == (1,)
