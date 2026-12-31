@@ -67,7 +67,12 @@ def exercise_city_p0_draft_site_browser(db,rpc,secret,http_port,frontend,access_
         JOIN marketplace.product_skus sku ON sku.id=v.sku_id
         WHERE v.draft_id=%s AND sku.variant_name='प्रकार A'""",(draft,)).fetchone()
     evidence_env=dict(env,GRAMSETU_CITY_EVIDENCE_FIXTURE=json.dumps(dict(listing=str(evidence_listing),**actors)))
-    subprocess.run(["node",str(script.with_name("city-p0-variant-evidence-restore.cjs"))],env=evidence_env,check=True,timeout=90)
+    evidence_child = subprocess.run(["node",str(script.with_name("city-p0-variant-evidence-restore.cjs"))],
+                                    env=evidence_env,check=True,timeout=90,stdout=subprocess.PIPE,text=True)
+    print(evidence_child.stdout,end="")
+    markers = [line for line in evidence_child.stdout.splitlines() if line.startswith("OPS_MEDIA_REVIEW_READBACK")]
+    if markers != ["OPS_MEDIA_REVIEW_READBACK 390","OPS_MEDIA_REVIEW_READBACK 1365"]:
+        raise ValueError("Incomplete original Ops Media Review receipts")
     assert db.execute("SELECT listing_status,unit_price FROM marketplace.seller_listings WHERE id=%s",(evidence_listing,)).fetchone()[0]=="SUSPENDED"
     assert db.execute("SELECT count(*) FROM marketplace.city_p0_test_variant_publications p JOIN marketplace.city_p0_test_variant_evidence_submissions s ON s.id=p.submission_id WHERE s.listing_id=%s",(evidence_listing,)).fetchone()==(1,)
     assert db.execute("SELECT count(*) FROM marketplace.inventory_lots WHERE organisation_id=%s",(admission["organisation_id"],)).fetchone()==(0,)

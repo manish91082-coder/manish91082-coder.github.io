@@ -2438,7 +2438,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     if (cityPosReviewEnabled(role,sub)) out += '<section class="gs-card" data-gs-city-pos-review></section>';
     if (cityPosFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-city-pos-fixture></section>';
     if (cityVariantFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-city-variant-fixture></section>';
-    if (cityVariantEvidenceFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-city-variant-evidence-fixture></section>';
+    if (cityVariantEvidenceFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-city-variant-evidence-fixture="' + (sub === "media-review" ? "media" : "work") + '"></section>';
     if (pickupOperationsFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-pickup-operations></section>';
     if (codShiftFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-cod-shift="' + role + '"></section>';
     if (pickupFinanceFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-pickup-finance></section>';
@@ -3175,7 +3175,9 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var cityVariant = host.querySelector("[data-gs-city-variant-fixture]");
     if (cityVariant && existingCityVariant) cityVariant.replaceWith(existingCityVariant);
     var cityVariantEvidence = host.querySelector("[data-gs-city-variant-evidence-fixture]");
-    if (cityVariantEvidence && existingCityVariantEvidence) cityVariantEvidence.replaceWith(existingCityVariantEvidence);
+    var preserveVariantEvidence = cityVariantEvidence && existingCityVariantEvidence &&
+      cityVariantEvidence.dataset.gsCityVariantEvidenceFixture === existingCityVariantEvidence.dataset.gsCityVariantEvidenceFixture;
+    if (preserveVariantEvidence) cityVariantEvidence.replaceWith(existingCityVariantEvidence);
     var pickupOperations = host.querySelector("[data-gs-pickup-operations]");
     if (pickupOperations && existingPickupOperations) pickupOperations.replaceWith(existingPickupOperations);
     var codShift = host.querySelector("[data-gs-cod-shift]");
@@ -3252,7 +3254,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     if(cityPosReview&&!preserveCityPosReview){cityPosReview.dataset.fixtureRole=role;mountCityPosReview(cityPosReview,role);}
     if (cityPos && !existingCityPos) mountCityPosFixture(cityPos);
     if (cityVariant && !existingCityVariant) mountCityVariantFixture(cityVariant);
-    if (cityVariantEvidence && !existingCityVariantEvidence) mountCityVariantEvidenceFixture(cityVariantEvidence);
+    if (cityVariantEvidence && !preserveVariantEvidence) mountCityVariantEvidenceFixture(cityVariantEvidence);
     if (pickupOperations && !existingPickupOperations) mountPickupOperationsFixture(pickupOperations);
     if (pickupFinance && !existingPickupFinance) mountPickupFinanceFixture(pickupFinance);
     if (codShift && !preserveCodShift) mountCodShiftFixture(codShift, role);

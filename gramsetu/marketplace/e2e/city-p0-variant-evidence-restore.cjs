@@ -23,7 +23,12 @@ async function run(){
     const prefix=base.pathname+"__city_variant_evidence_fixture__/";
     if(!url.pathname.startsWith(prefix))return route.continue();
     const name=url.pathname.slice(prefix.length),who=typeof actor==="function"?actor():actor;
-    if(name==="session")return route.fulfill({json:{user_id:who.id}});
+    if(name==="session")return route.fulfill({json:{user_id:who?.id || null}});
+    if(view==="ops/media-review") {
+      assert.ok(who);
+      assert.equal(name,"list_city_p0_test_variant_evidence_queue");
+      assert.deepEqual(route.request().postDataJSON(),{p_limit:20});
+    }
     assert.ok(allowed.has(name),name);
     const args=route.request().postDataJSON();
     const r=await fetch(new URL("rpc/"+name,gateway),{method:"POST",headers:{"Content-Profile":"marketplace","Content-Type":"application/json",Authorization:"Bearer "+who.token},body:JSON.stringify(args),redirect:"error",signal:AbortSignal.timeout(10000)});
@@ -55,6 +60,38 @@ async function run(){
   await expect(sellerRow.getByRole("button",{name:"परीक्षण साक्ष्य मंज़ूर करें"})).toHaveCount(0);
   const reviewer=await open("ops/verification",fixture.reviewer),reviewRow=row(reviewer);
   await expect(reviewRow).toContainText("₹125.50");
+  let viewer=fixture.reviewer;
+  const mediaPage=await open("ops/media-review",()=>viewer);
+  const media=panel(mediaPage),cards=media.locator("[data-evidence-rows] section");
+  const expectedRefs=[evidence.media_ref,evidence.rights_ref];
+  for(const width of [390,1365]){
+    viewer=fixture.reviewer;
+    await mediaPage.setViewportSize({width,height:900});
+    const [res]=await Promise.all([
+      mediaPage.waitForResponse(r=>r.url().endsWith("/list_city_p0_test_variant_evidence_queue") && r.request().method()==="POST"),
+      mediaPage.reload()
+    ]);
+    assert.equal(res.status(),200);
+    assert.equal(new URL(mediaPage.url()).hash,"#/workspace/ops/media-review");
+    assert.equal(await mediaPage.evaluate(()=>innerWidth),width);
+    const rows=(await res.json()).filter(r=>r.listing_id===fixture.listing);
+    assert.equal(rows.length,1);
+    const [item]=rows;
+    assert.deepEqual([item.can_review,item.status,item.evidence.media_ref,item.evidence.rights_ref],[true,"SUBMITTED",...expectedRefs]);
+    const card=cards.filter({has:mediaPage.getByRole("heading",{name:item.variant_name,exact:true})});
+    await expect(card.locator("dd")).toHaveText(expectedRefs);
+    await expect(media.getByRole("button")).toHaveCount(1);
+    await expect(media.locator("input,form,a,img")).toHaveCount(0);
+    for(const [next,message] of [[fixture.other,"कोई लंबित चित्र समीक्षा नहीं मिली"],[null,"अधिकृत परीक्षण कतार नहीं खुली"]]){
+      viewer=next;
+      await mediaPage.evaluate(()=>window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+      await expect(media.getByRole("status")).toContainText(message);
+      await expect(cards).toHaveCount(0);
+      for(const ref of expectedRefs) await expect(media).not.toContainText(ref);
+    }
+    console.log("OPS_MEDIA_REVIEW_READBACK "+width);
+  }
+  await mediaPage.close();
   await reviewRow.getByRole("checkbox").check();
   await reviewRow.getByRole("button",{name:"परीक्षण साक्ष्य मंज़ूर करें"}).click();
   await expect(reviewRow).toContainText("अलग संचालन मंज़ूरी बाकी");

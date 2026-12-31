@@ -1,4 +1,5 @@
 import {cityMvpTransportEnabled as fixtureEnabled,callCityMvpRpc as callFixtureRpc} from "./city-mvp-transport.js";
+import { fixtureEnabled as localFixtureEnabled } from "./fixture-api.js";
 const flag="gs_city_variant_evidence",ns="__city_variant_evidence_fixture__";
 const uuid=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const ref=/^QA-[A-Za-z0-9_-]{3,75}$/;
@@ -7,10 +8,16 @@ const names={DRAFT:"प्रारूप",SUBMITTED:"साक्ष्य स�
 const validId=x=>typeof x==="string"&&uuid.test(x);
 const flags=["can_submit","can_review","can_publish","can_revoke"];
 const validRow=r=>validId(r?.listing_id)&&validId(r.sku_id)&&typeof r.variant_name==="string"&&r.variant_name.length<=80&&typeof r.specification_ref==="string"&&Object.hasOwn(names,r.status)&&flags.every(k=>typeof r[k]==="boolean")&&(r.submission_id===null||validId(r.submission_id))&&(r.evidence===null||(Object.keys(keys).every(k=>typeof r.evidence[k]==="string"&&ref.test(r.evidence[k]))&&Object.keys(r.evidence).length===6))&&(r.unit_price===null||Number.isFinite(Number(r.unit_price)));
-export function cityVariantEvidenceFixtureEnabled(role,tab){return fixtureEnabled(flag)&&((role==="seller"&&tab==="products")||(role==="ops"&&tab==="verification"));}
+export function cityVariantEvidenceFixtureEnabled(role,tab){
+ if(role==="ops" && tab==="media-review") return localFixtureEnabled(flag);
+ return fixtureEnabled(flag)&&((role==="seller"&&tab==="products")||(role==="ops"&&tab==="verification"));}
 export function mountCityVariantEvidenceFixture(panel){
- if(!fixtureEnabled(flag))return;
- panel.innerHTML=`<h3>उत्पाद साक्ष्य, मूल्य और अलग मंज़ूरी</h3><p>केवल काल्पनिक गैर-खाद्य परीक्षण। QA संदर्भ वास्तविक लाइसेंस, फोटो या व्यावसायिक मंज़ूरी नहीं हैं।</p><p role="status" aria-live="polite"></p>
+ const mediaOnly=panel.dataset.gsCityVariantEvidenceFixture==="media";
+ if(mediaOnly ? !localFixtureEnabled(flag) : !fixtureEnabled(flag))return;
+ panel.innerHTML=mediaOnly ? `<h3>समीक्षा के लिए चित्र और उपयोग अधिकार</h3>
+ <p>यहाँ केवल परीक्षण संदर्भ हैं। चित्र या लाइसेंस की पुष्टि अलग से करनी होगी।</p>
+ <p role="status" aria-live="polite"></p><button type="button" class="gs-action" data-evidence-refresh>संदर्भ फिर देखें</button>
+ <div data-evidence-rows></div>` : `<h3>उत्पाद साक्ष्य, मूल्य और अलग मंज़ूरी</h3><p>केवल काल्पनिक गैर-खाद्य परीक्षण। QA संदर्भ वास्तविक लाइसेंस, फोटो या व्यावसायिक मंज़ूरी नहीं हैं।</p><p role="status" aria-live="polite"></p>
  <button type="button" class="gs-action" data-evidence-refresh>परीक्षण साक्ष्य कतार देखें</button><div data-evidence-rows></div>`;
  const status=panel.querySelector("[role=status]"),host=panel.querySelector("[data-evidence-rows]");
  const rpc=(name,args={})=>callFixtureRpc(flag,ns,name,args);
@@ -54,6 +61,21 @@ export function mountCityVariantEvidenceFixture(panel){
    })();
   });
  }
+ function renderMedia(rows){
+  const pending=rows.filter(row=>row.can_review && row.status==="SUBMITTED" && validId(row.submission_id) && row.evidence);
+  host.replaceChildren();
+  for(const row of pending){
+   const card=document.createElement("section");
+   const title=document.createElement("h4");title.textContent=row.variant_name;card.append(title);
+   const fields=document.createElement("dl");
+   for(const key of ["media_ref","rights_ref"]){
+    const label=document.createElement("dt"),value=document.createElement("dd");
+    label.textContent=keys[key];value.textContent=row.evidence[key];fields.append(label,value);
+   }
+   card.append(fields);host.append(card);
+  }
+  status.textContent=pending.length?"चित्र और अधिकार के संदर्भ जाँच के लिए लंबित हैं।":"इस खाते के लिए कोई लंबित चित्र समीक्षा नहीं मिली।";
+ }
  function render(rows){
   host.replaceChildren();
   for(const row of rows){
@@ -95,6 +117,7 @@ export function mountCityVariantEvidenceFixture(panel){
    if((await rpc("session"))?.user_id!==session.user_id){if(current(g,session.user_id))reset("खाता बदल गया। फिर जाँचें।");return;}
    if(!current(g,session.user_id))return;
    if(!Array.isArray(rows)||rows.length>20||!rows.every(validRow))throw Error("invalid queue");
+   if(mediaOnly){renderMedia(rows);return;}
    render(rows);status.textContent=rows.length?"भूमिका के अनुसार परीक्षण कतार खुली।":"इस खाते की कोई पात्र परीक्षण लिस्टिंग नहीं।";
   }catch{if(g===generation)reset("अधिकृत परीक्षण कतार नहीं खुली।");}
  }
