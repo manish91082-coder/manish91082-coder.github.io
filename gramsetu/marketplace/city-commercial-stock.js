@@ -18,7 +18,7 @@ function roleTab(role,tab){return (role==="seller"&&tab==="inventory")||(role===
 export function cityCommercialStockEnabled(role,tab,config){
  return config?.enabled===true&&["test","live"].includes(config.mode)&&typeof config.getSession==="function"&&typeof config.callRpc==="function"&&roleTab(role,tab);
 }
-function validLot(r){return r&&UUID.test(r.lot_id)&&["OWNER","CUSTODY"].includes(r.view_scope)&&["FRANCHISE_TITLE_OWNED","ORIGINAL_OWNER"].includes(r.ownership_model)&&
+function validLot(r){return r&&typeof r.lot_id==="string"&&UUID.test(r.lot_id)&&["OWNER","CUSTODY"].includes(r.view_scope)&&["FRANCHISE_TITLE_OWNED","ORIGINAL_OWNER"].includes(r.ownership_model)&&
  [r.lot_code,r.product_name,r.sku_code,r.owner_name,r.location_name].every(validText)&&Object.hasOwn(lotStates,r.lot_status)&&Object.hasOwn(saleStates,r.sale_scope_status)&&
  [r.quantity_received,r.recorded_available_quantity,r.reviewable_available_quantity,r.active_held_quantity,r.expired_unreleased_quantity,r.title_out_quantity].every(n=>qty(n))&&
  r.reviewable_available_quantity<=r.recorded_available_quantity&&(r.lot_status==="AVAILABLE"||r.reviewable_available_quantity===0)&&
@@ -86,7 +86,7 @@ export function mountCityCommercialStock(panel,role,tab,config){
    if(data?.mode!==config.mode||typeof data.actor_id!=="string"||data.actor_id.toLowerCase()!==who||
     !["lots","dispatch","receive","history"].every(k=>Array.isArray(data[k])&&data[k].length<=20)||
     !data.lots.every(validLot)||!data.dispatch.every(r=>validWork(r,"DISPATCH"))||!data.receive.every(r=>validWork(r,"RECEIVE"))||!data.history.every(validHistory)||
-    new Set(data.lots.map(r=>r.lot_id)).size!==data.lots.length||
+    new Set(data.lots.map(r=>r.lot_id.toLowerCase())).size!==data.lots.length||
     new Set(data.dispatch.map(r=>r.route_id+":"+r.source_lot_id)).size!==data.dispatch.length||
     new Set(data.receive.map(r=>r.transfer_id)).size!==data.receive.length||
     new Set(data.history.map(r=>r.transfer_id)).size!==data.history.length)throw Error("invalid stock scope");
