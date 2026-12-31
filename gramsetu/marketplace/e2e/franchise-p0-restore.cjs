@@ -261,9 +261,12 @@ async function run(context) {
     return;
   }
   if (fixture.phase === "workspace-suggestions") {
+    assert.ok([fixture.sellerId,fixture.otherId,fixture.opsId].every(Boolean));
+    assert.equal(new Set([fixture.sellerId,fixture.otherId,fixture.opsId]).size,3);
+    let actor = fixture.sellerId;
     let token = fixture.sellerToken;
     const page = await open(context,"seller/overview",()=>token,
-      ["list_my_seller_test_suggestions","list_ops_test_workspace_suggestions"]);
+      ["list_my_seller_test_suggestions","list_ops_test_workspace_suggestions"],()=>actor);
     await page.waitForLoadState("networkidle");
     const seller = page.getByRole("region",{name:"विक्रेता के परीक्षण सुझाव"});
     const ops = page.getByRole("region",{name:"संचालन के परीक्षण सुझाव"});
@@ -274,6 +277,7 @@ async function run(context) {
     await expect(seller).toContainText("तीन से कम इकाई वाला स्टॉक: 1 उत्पाद");
     await expect(seller).not.toContainText("दूसरा परीक्षण विक्रेता");
     await expect(seller).not.toContainText("अधूरी माँग");
+    actor = fixture.otherId;
     token = fixture.otherToken;
     await switchSession();
     await expect(seller.getByRole("heading",{name:"पहला परीक्षण विक्रेता"})).toHaveCount(0);
@@ -283,6 +287,7 @@ async function run(context) {
     await page.evaluate(()=>{ location.hash = "#/workspace/ops/ai"; });
     await button(ops).click();
     await expect(ops.getByRole("status")).toContainText("इस खाते को अनुमति नहीं है");
+    actor = fixture.opsId;
     token = fixture.opsToken;
     await switchSession();
     await button(ops).click();
@@ -295,6 +300,49 @@ async function run(context) {
     await page.waitForLoadState("networkidle");
     await button(ops).press("Enter");
     await expect(ops).toContainText("उज्जैन");
+    async function readAt(width,path,record,method) {
+      await page.setViewportSize({width,height:900});
+      await page.evaluate(hash=>{location.hash=hash;},path);
+      await page.reload();
+      assert.equal(new URL(page.url()).hash,"#"+path);
+      assert.equal(await page.evaluate(()=>innerWidth),width);
+      const [response]=await Promise.all([
+        page.waitForResponse(r=>r.url().endsWith("/"+method) && r.request().method()==="POST"),
+        button(record).press("Enter")
+      ]);
+      assert.deepEqual(response.request().postDataJSON(),{});
+      return response;
+    }
+    for (const width of [390,1440]) {
+      for (const [id,session,title,stock,awaiting] of [
+        [fixture.sellerId,fixture.sellerToken,"पहला परीक्षण विक्रेता",1,1],
+        [fixture.otherId,fixture.otherToken,"दूसरा परीक्षण विक्रेता",0,2]
+      ]) {
+        actor=id; token=session;
+        const response=await readAt(width,"/workspace/seller/overview",seller,"list_my_seller_test_suggestions");
+        assert.equal(response.status(),200);
+        const {sellers}=await response.json();
+        assert.equal(sellers.length,1);
+        assert.deepEqual([sellers[0].seller,sellers[0].low_stock,sellers[0].awaiting],[title,stock,awaiting]);
+        await expect(seller.getByRole("heading",{name:title})).toBeVisible();
+        await expect(seller.getByRole("heading",{name:id===fixture.sellerId?"दूसरा परीक्षण विक्रेता":"पहला परीक्षण विक्रेता"})).toHaveCount(0);
+        await expect(seller).toContainText(stock?"तीन से कम इकाई वाला स्टॉक: 1 उत्पाद":"कार्रवाई के लिए देखें: 2 ऑर्डर");
+      }
+      console.log("SELLER_OVERVIEW_READBACK "+width);
+      const denied=await readAt(width,"/workspace/ops/ai",ops,"list_ops_test_workspace_suggestions");
+      assert.equal(denied.status(),403);
+      await expect(ops.getByRole("status")).toContainText("इस खाते को अनुमति नहीं है");
+      actor=fixture.opsId; token=fixture.opsToken;
+      const response=await readAt(width,"/workspace/ops/ai",ops,"list_ops_test_workspace_suggestions");
+      assert.equal(response.status(),200);
+      const {districts}=await response.json();
+      assert.deepEqual(districts.map(d=>[d.district,d.open_slots,d.remaining]),[["भोपाल",0,null],["उज्जैन",1,0]]);
+      await expect(ops).toContainText("उज्जैन · 1 खुले पिकअप स्लॉट · 0 जगह बाकी");
+      await expect(ops).toContainText("भोपाल · अगले 24 घंटों के स्लॉट दर्ज नहीं हैं");
+      await expect(ops).not.toContainText("इंदौर");
+      await expect(ops).not.toContainText("परीक्षण विक्रेता");
+      console.log("OPS_AI_READBACK "+width);
+    }
     console.log("PASS: seller account switch clears old suggestions; Operations sees assigned capacity and aggregate demand only");
     return;
   }

@@ -93,6 +93,14 @@ def exercise_ops_demand_signals(db, rpc, read, secret, http_port, frontend):
     print("PASS: demand signals band distinct synthetic households, suppress small and out-of-scope groups, and enforce role and revocation")
 
 
+def verify_suggestion_receipts(output):
+    routes = ("SELLER_OVERVIEW_READBACK", "OPS_AI_READBACK")
+    receipts = [line for line in output.splitlines() if line.startswith(routes)]
+    if receipts != [f"{route} {width}" for width in (390,1440) for route in routes]:
+        raise ValueError("Incomplete workspace suggestion receipts")
+    return receipts
+
+
 def exercise_workspace_suggestions(db, rpc, read, secret, http_port, frontend):
     seller, other, ops, buyer = (uuid4() for _ in range(4))
     db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s),(%s),(%s)',(seller,other,ops,buyer))
@@ -167,10 +175,15 @@ def exercise_workspace_suggestions(db, rpc, read, secret, http_port, frontend):
         env = dict(os.environ,GRAMSETU_BROWSER_FRONTEND=frontend,
                    GRAMSETU_BROWSER_POSTGREST=f"http://127.0.0.1:{http_port}/",
                    GRAMSETU_P0_CITY_FIXTURE=json.dumps({"phase":"workspace-suggestions","buyerId":str(buyer),
+                      "sellerId":str(seller),"otherId":str(other),"opsId":str(ops),
                       "opsToken":ops_token,"sellerToken":seller_token,"otherToken":other_token}))
         env.pop("PGRST_JWT_SECRET",None)
         script = Path(__file__).resolve().parents[1] / "gramsetu/marketplace/e2e/franchise-p0-restore.cjs"
-        subprocess.run(["node",str(script)],env=env,check=True,timeout=90)
+        child = subprocess.run(["node",str(script)],env=env,check=True,timeout=90,
+                               stdout=subprocess.PIPE,text=True)
+        receipts = verify_suggestion_receipts(child.stdout)
+        for receipt in receipts:
+            print(receipt)
     db.execute("UPDATE marketplace.organisation_members SET membership_status='SUSPENDED' WHERE user_id=%s AND organisation_id=%s",
                (seller,organisations[0]))
     assert rpc(seller_read,{},seller_token,expected_status=403)["code"] == "42501"
