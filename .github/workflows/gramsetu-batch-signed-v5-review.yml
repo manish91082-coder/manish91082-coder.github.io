@@ -37,6 +37,7 @@ on:
       - 'scripts/verify_gramsetu_producer_orders_readback.py'
       - 'scripts/verify_gramsetu_producer_orders_composer.py'
       - 'scripts/verify_gramsetu_producer_orders_diagnostics.py'
+      - 'scripts/verify_gramsetu_producer_orders_stage_diagnostics.py'
       - 'scripts/reviewed-gramsetu-hindi-search-usability.inventory'
       - 'scripts/reviewed-gramsetu-hindi-locality-display.inventory'
       - 'scripts/reviewed-gramsetu-hindi-locality-assertions.inventory'
@@ -44,8 +45,10 @@ on:
       - 'scripts/reviewed-gramsetu-producer-orders-readback.inventory'
       - 'scripts/reviewed-gramsetu-producer-orders-composer.inventory'
       - 'scripts/reviewed-gramsetu-producer-orders-diagnostics.inventory'
+      - 'scripts/reviewed-gramsetu-producer-orders-stage-diagnostics.inventory'
       - 'scripts/qa/producer-orders-composer-successor/**'
       - 'scripts/qa/producer-orders-diagnostics-successor/**'
+      - 'scripts/qa/producer-orders-stage-diagnostics-successor/**'
       - 'scripts/reviewed-gramsetu-catalogue-readback.inventory'
       - 'scripts/verify_gramsetu_signed_journey_source.py'
       - 'scripts/verify_gramsetu_7a27a957_review.py'
@@ -124,7 +127,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$CURRENT_TRIGGER"
-          python3 scripts/verify_gramsetu_producer_orders_diagnostics.py --repo . --sha "$CURRENT_TRIGGER"
+          python3 scripts/verify_gramsetu_producer_orders_stage_diagnostics.py --repo . --sha "$CURRENT_TRIGGER"
           # Retain exact immutable V5.9 39-flag application evidence; V6 native
           # rebind remains a separate review, not implied by this historical run.
           git cat-file -e "$HISTORICAL_V59^{commit}" || git fetch --no-tags --depth=1 origin "$HISTORICAL_V59"
@@ -188,7 +191,8 @@ jobs:
         run: |
           python3 -B scripts/qa/producer-orders-composer-successor/check.py
           python3 -B scripts/qa/producer-orders-diagnostics-successor/check.py
-          python3 -B scripts/qa/producer-orders-diagnostics-successor/caller.py
+          python3 -B scripts/qa/producer-orders-stage-diagnostics-successor/check.py
+          python3 -B scripts/qa/producer-orders-stage-diagnostics-successor/caller.py
       - name: Review isolated successor worker and disposable cumulative refund policy
         run: |
           node --test scripts/gramsetu-commercial-payment/refund-worker-v2.test.mjs
