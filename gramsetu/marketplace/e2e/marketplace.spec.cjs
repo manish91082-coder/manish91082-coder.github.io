@@ -5920,12 +5920,12 @@ test("catalogue locality scope distinguishes district, cluster, regional, multi-
     ["LOCAL-0076", "regional", "Nimar region", "क्षेत्रीय संदर्भ"],
     ["MP-0243", "multi", "Bagh, Dhar", "बहु-स्थान संदर्भ"],
     ["CRAFT-0003", "pending", "Madhya Pradesh - artisan locality to confirm", "स्थान की पुष्टि बाकी"],
-    ["MP-0001", "district", "Agar Malwa", "जिला निर्देशिका से exact match"],
+    ["MP-0001", "district", "Agar Malwa", "जिला निर्देशिका से exact match", "आगर मालवा · Agar Malwa"],
     ["CRAFT-0081", "bundle", "Madhya Pradesh - multi-maker bundle", "बहु-निर्माता संदर्भ"]
   ];
-  for (const [id, scope, rawLocation, label] of cases) {
+  for (const [id, scope, rawLocation, label, displayLocation=rawLocation] of cases) {
     await page.evaluate(value => { location.hash = "#/product/" + value; }, id);
-    await expect(page.locator(".locality-name").first(), id + " raw location").toHaveText(rawLocation);
+    await expect(page.locator(".locality-name").first(), id + " display location (raw reference: " + rawLocation + ")").toHaveText(displayLocation);
     await expect(page.locator(".locality-scope--" + scope).first(), id + " locality scope").toContainText(label);
   }
 });
@@ -5981,35 +5981,35 @@ test("product detail exposes honest source provenance and its catalogue image", 
 
 test("six featured district products show the exact ODOP reference and pending sale evidence", async ({ page }) => {
   const expected = [
-    ["MP-0001","Agar Malwa","आगर मालवा","संतरा"], ["MP-0002","Alirajpur","अलीराजपुर","महुआ"],
-    ["MP-0003","Anuppur","अनूपपुर","कोदो-कुटकी"], ["MP-0004","Ashoknagar","अशोकनगर","चंदेरी हथकरघा"],
-    ["MP-0005","Balaghat","बालाघाट","चिन्नौर चावल"], ["MP-0006","Barwani","बड़वानी","अदरक"]
+    ["MP-0001","Agar Malwa","आगर मालवा","संतरा","आगर मालवा · Agar Malwa"], ["MP-0002","Alirajpur","अलीराजपुर","महुआ","आलीराजपुर · Alirajpur"],
+    ["MP-0003","Anuppur","अनूपपुर","कोदो-कुटकी","अनूपपुर · Anuppur"], ["MP-0004","Ashoknagar","अशोकनगर","चंदेरी हथकरघा","अशोकनगर · Ashoknagar"],
+    ["MP-0005","Balaghat","बालाघाट","चिन्नौर चावल","बालाघाट · Balaghat"], ["MP-0006","Barwani","बड़वानी","अदरक","बड़वानी · Barwani"]
   ];
   await openApp(page);
-  for (const [id,canonicalDistrict,district,product] of expected) {
+  for (const [id,canonicalDistrict,district,product,displayLocation] of expected) {
     await page.evaluate(id => { location.hash = "#/product/" + id; }, id);
     const panel = page.locator(`.provenance-panel[data-product-id="${id}"]`);
     await expect(panel).toContainText(`जिला सूची में ${district} के लिए ${product} दर्ज है।`);
     await expect(panel).toContainText("इस बैच का निर्माण स्थान और उपलब्धता की पुष्टि अलग से बाकी है");
     await expect(panel.getByRole("link",{name:/जिला उत्पाद सूची खोलें/})).toHaveAttribute("href","https://invest.mp.gov.in/export-promotion/");
-    await expect(page.locator(".product-meta .locality-name").first()).toHaveText(canonicalDistrict);
+    await expect(page.locator(".product-meta .locality-name").first(), id + " display location (raw reference: " + canonicalDistrict + ")").toHaveText(displayLocation);
     await expect(page.getByText("यह खरीदने योग्य listing नहीं है।",{exact:false})).toBeVisible();
   }
 });
 
 test("matched ODOP families and general catalogue references use distinct source labels", async ({ page }) => {
   const samples = [
-    ["MP-0007","Betul"], ["MP-0020","Harda"], ["MP-0023","Jhabua"],
-    ["MP-0037","Ratlam"], ["MP-0051","Umaria"], ["MP-0098","Gwalior"]
+    ["MP-0007","Betul","बैतूल · Betul"], ["MP-0020","Harda","हरदा · Harda"], ["MP-0023","Jhabua","झाबुआ · Jhabua"],
+    ["MP-0037","Ratlam","रतलाम · Ratlam"], ["MP-0051","Umaria","उमरिया · Umaria"], ["MP-0098","Gwalior","ग्वालियर · Gwalior"]
   ];
   await openApp(page);
-  for (const [id,district] of samples) {
+  for (const [id,district,displayLocation] of samples) {
     await page.evaluate(id => { location.hash = "#/product/" + id; }, id);
     const panel = page.locator(`.provenance-panel[data-product-id="${id}"]`);
     await expect(panel).toContainText("आधिकारिक ODOP सूची में इस जिले के लिए यह उत्पाद-श्रेणी दर्ज है");
     await expect(panel).toContainText("इस बैच का निर्माण स्थान और उपलब्धता की पुष्टि अलग से बाकी है");
     await expect(panel.getByRole("link",{name:/जिला उत्पाद सूची खोलें/})).toHaveAttribute("href","https://invest.mp.gov.in/export-promotion/");
-    await expect(page.locator(".product-meta .locality-name").first()).toHaveText(district);
+    await expect(page.locator(".product-meta .locality-name").first(), id + " display location (raw reference: " + district + ")").toHaveText(displayLocation);
     await expect(page.getByText("यह खरीदने योग्य listing नहीं है।",{exact:false})).toBeVisible();
   }
   for (const id of ["MP-0031","MP-0059","MP-0062","MP-0184"]) {
