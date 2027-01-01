@@ -42,7 +42,7 @@ def run(*args, **kwargs):
 
 
 def prepare(work, sha):
-    run(sys.executable, "scripts/verify_gramsetu_listing_attribution.py", "--repo", ROOT, "--sha", sha)
+    run(sys.executable, "scripts/verify_gramsetu_body_attribution.py", "--repo", ROOT, "--sha", sha)
     review = work / "closed.zip"
     run(sys.executable, "scripts/package_gramsetu_rich_city_closed_v6_1.py",
         "--repo", ROOT, "--sha", sha, "--out", review)
