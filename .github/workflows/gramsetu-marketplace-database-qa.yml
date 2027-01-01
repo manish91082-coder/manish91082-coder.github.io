@@ -259,7 +259,7 @@ jobs:
           frontend="http://127.0.0.1:4173/gramsetu/marketplace/"
           curl --fail --silent --show-error --retry 10 --retry-connrefused --output /dev/null "$frontend"
           load_evidence="${evidence_path%/*}/read-load.json"
-          python -B scripts/verify_gramsetu_producer_orders_reload_readback_diagnostics.py --repo . --sha "${{ github.event.pull_request.head.sha || github.sha }}"
+          python -B scripts/verify_gramsetu_producer_native_failure.py --repo . --sha "${{ github.event.pull_request.head.sha || github.sha }}"
           node gramsetu/marketplace/e2e/producer-verification-dispatch.cjs
           node --test gramsetu/marketplace/e2e/ops-audit-row-format.test.mjs
           python scripts/test_gramsetu_marketplace_http.py --socket-dir "$target_socket" \
