@@ -28,6 +28,7 @@ const payoutStateLabel={
 const displayDate=new Intl.DateTimeFormat('hi-IN',{dateStyle:'long',timeZone:'UTC'});
 function validatePayoutSchedule(value){
  if(!exact(value,['state','cadence','plannedDate','payoutStatus','testOnly'])||
+    typeof value.state!=='string'||(value.cadence!==null&&typeof value.cadence!=='string')||
     value.testOnly!==true||value.payoutStatus!=='NOT_PAID_BY_THIS_SYSTEM')throw Error('PAYOUT_SCHEDULE_INVALID');
  if(value.state==='PLANNED'){
   if(!Object.hasOwn(cadenceLabel,value.cadence)||typeof value.plannedDate!=='string'||

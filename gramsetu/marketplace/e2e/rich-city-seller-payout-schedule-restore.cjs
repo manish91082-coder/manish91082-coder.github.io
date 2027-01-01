@@ -92,6 +92,18 @@ const response = {
         await expect(page.getByText('संभावित तारीख सत्यापित नहीं हुई।')).toBeVisible();
         await expect(date).toHaveCount(0);
 
+        for (const malformed of [
+          {...response, cadence:['NEXT_BUSINESS_DAY']},
+          {...response, state:['AWAITING_MATCH'], cadence:null, plannedDate:null},
+          {...response, state:'CALENDAR_UNCONFIRMED', cadence:['WEEKLY'], plannedDate:null}
+        ]) {
+          await page.evaluate(value => { qa.response = value; }, malformed);
+          await check.click();
+          await expect(check).not.toHaveAttribute('aria-disabled','true');
+          await expect(date).toHaveCount(0);
+          await expect(page.getByText('संभावित तारीख सत्यापित नहीं हुई।')).toBeVisible();
+        }
+        console.log('PASS malformed schedule enums rejected at', width);
         const previousReads = await page.evaluate(() => qa.calls.length);
         await page.evaluate(value => { qa.response = value; qa.defer = true; }, response);
         await check.press('Enter');
