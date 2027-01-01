@@ -32,7 +32,7 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   const config={enabled:true,mode:'test',getSession:async()=>{
   if(state.holdSession){state.holdSession=false;await new Promise(resolve=>{state.releaseSession=resolve;});}
   return state.user?{user:{id:state.user}}:null;
- },loadApprovedOfferTerms:async()=>{if(state.holdTerms){state.holdTerms=false;await new Promise(r=>{state.releaseTerms=r;});}return state.wrong?'wrong':T;},callRpc:async(name,args)=>{state.calls.push({name,args});switch(name){
+ },loadApprovedOfferTerms:async()=>{state.termsReads=(state.termsReads??0)+1;if(state.holdTerms){state.holdTerms=false;await new Promise(r=>{state.releaseTerms=r;});}return state.wrong?'wrong':T;},callRpc:async(name,args)=>{state.calls.push({name,args});switch(name){
   case 'list_city_commercial_pickup_offers':{const card={id:S,sku_code:'QA-CITY-CLOTH',mode:'test',sale_model:'INDEPENDENT_SELLER_ONLINE',product_name:state.foodScenario?'काल्पनिक खाद्य पैक':'कपड़ा',public_name:'कारीगर',district:'उज्जैन',village:'गाँव',net_quantity:state.measuredPack?250:1,quantity_unit:state.measuredPack?'ग्राम':'piece',unit_price_minor:2500,tax_per_unit_minor:0,pickup_fee_minor:500,max_quantity:2,location_name:'केंद्र'};return [card,{...card,id:L,mode:'live',product_name:'गलत मोड'},...(state.comparisonOffers??[]).map(offer=>({...card,...offer}))];}
   case 'list_city_commercial_offer_media':return state.media??[];
   case 'list_my_city_commercial_pickup_slots':
@@ -44,7 +44,7 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    ];
    if(state.invalidSlots)return [{slot_id:SL,opens_at:'invalid',closes_at:qs.closes_at}];
    return state.noSlots?[]:[{slot_id:SL,opens_at:state.slotOpensOverride??qs.opens_at+'Z',closes_at:qs.closes_at+'Z'},{slot_id:SL2,opens_at:'2026-12-23T19:00:00',closes_at:'2026-12-23T21:00:00'}];
-  case 'read_my_city_commercial_pickup_quote':if(state.quoteUnavailable)throw Error('commercial_pickup_offer_unavailable');if(state.holdQuote){state.holdQuote=false;await new Promise(r=>{state.releaseQuote=r;});}return {...qs,...(state.foodScenario&&state.foodWarning?{food_label_present_hi:'दूध',food_label_may_contact_hi:'मूंगफली'}:{}),pickup_slot_id:args.p_slot,quantity:args.p_quantity,unit_price_minor:state.price,subtotal_minor:state.price*args.p_quantity,tax_minor:state.taxPerPack*args.p_quantity,total_minor:(state.price+state.taxPerPack)*args.p_quantity+500,pickup_site_name:state.quoteCenter,pickup_location_id:state.quoteCenterId??L,opens_at:state.quoteOpens??(args.p_slot===SL2?'2026-12-23T19:00:00':qs.opens_at),closes_at:args.p_slot===SL2?'2026-12-23T21:00:00':qs.closes_at};
+  case 'read_my_city_commercial_pickup_quote':if(state.quoteUnavailable)throw Error('commercial_pickup_offer_unavailable');if(state.holdQuote){state.holdQuote=false;await new Promise(r=>{state.releaseQuote=r;});}return {...qs,terms_sha256:state.badRef?[H]:H,...(state.foodScenario&&state.foodWarning?{food_label_present_hi:'दूध',food_label_may_contact_hi:'मूंगफली'}:{}),pickup_slot_id:args.p_slot,quantity:args.p_quantity,unit_price_minor:state.price,subtotal_minor:state.price*args.p_quantity,tax_minor:state.taxPerPack*args.p_quantity,total_minor:(state.price+state.taxPerPack)*args.p_quantity+500,pickup_site_name:state.quoteCenter,pickup_location_id:state.quoteCenterId??L,opens_at:state.quoteOpens??(args.p_slot===SL2?'2026-12-23T19:00:00':qs.opens_at),closes_at:args.p_slot===SL2?'2026-12-23T21:00:00':qs.closes_at};
   case 'submit_my_city_commercial_pickup':state.rows=[{order_id:O,order_number:'QA-order',order_status:'PACKED',payment_status:'CAPTURED',amount_minor:3000,currency:'INR',quantity:1,product_name:'कपड़ा',seller_name:'कारीगर',pickup_site_name:'केंद्र',mode:'test',seller_of_record_id:qs.seller_of_record_id,sale_model:qs.sale_model,opens_at:qs.opens_at,closes_at:qs.closes_at,pickup_site_active:true,proof_reissue_possible:true}];if(state.lostOnce){state.lostOnce=false;throw Error('QA response lost after commit');}return O;
   case 'list_my_city_commercial_orders':{
    if(state.user!==U)return [];
@@ -65,6 +65,27 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await page.evaluate(()=>{qa.panel.navigate('/');});
  const search=async()=>{await page.getByLabel('अपना पिन कोड').fill('456001');await page.getByRole('button',{name:'सामान खोजें'}).click();};
  const offer=page.locator('[data-offer]').filter({has:page.getByRole('heading',{name:'कपड़ा',exact:true})});
+ // Reject a malformed terms reference before loading terms, then allow a fresh quote.
+ await page.evaluate(()=>{qa.wrong=false;qa.badRef=true;});
+ await search();
+ await offer.getByRole('button',{name:'थैले में जोड़ें'}).click();
+ await page.getByLabel('केंद्र पर लेने का समय').selectOption(SL2);
+ {
+  const quote=page.getByRole('button',{name:'कुल दाम और शर्तें देखें'});
+  await quote.click();
+  await page.getByText(/काम की स्थिति अभी स्पष्ट नहीं है/).waitFor();
+  assert.equal(await page.evaluate(()=>qa.termsReads??0),0);
+  assert.equal(await page.getByRole('checkbox').count(),0);
+  assert.equal(await page.getByRole('button',{name:'ऑर्डर भेजें'}).count(),0);
+  await page.evaluate(()=>{qa.badRef=false;});
+  await quote.click();
+  await page.getByRole('checkbox').waitFor();
+  assert.equal(await page.getByRole('checkbox').isChecked(),false);
+  assert.equal(await page.evaluate(()=>qa.termsReads),1);
+  assert.equal(await page.evaluate(()=>qa.calls.filter(c=>!c.name.startsWith('list_')&&!c.name.startsWith('read_')).length),0);
+ }
+ await page.evaluate(()=>{qa.panel.dispose();qa.calls=[];qa.wrong=true;qa.panel=qa.m.mountCityCommercialBuyer('/',qa.target);});
+ console.log('PASS malformed quote terms rejected before loading and valid quote recovers',viewport.width);
  // A food offer can lose its approved warning between quote reads.
  await page.evaluate(()=>{qa.wrong=false;qa.foodScenario=true;qa.foodWarning=true;});
  await search();
