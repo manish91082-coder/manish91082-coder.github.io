@@ -13,10 +13,29 @@ export function wholesaleRfqFixtureEnabled(role, tab) {
   );
 }
 
+function quoteDateKey(value) {
+  if (typeof value !== "string") return null;
+  const match = /^(\d{4,7})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match || match[0] !== value) return null;
+  const [year, month, day] = match.slice(1).map(Number);
+  if (year < 1 || month < 1 || month > 12) return null;
+  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  if (day < 1 || day > days[month - 1]) return null;
+  return year * 10000 + month * 100 + day;
+}
+
+class InvalidQuoteDate extends Error {}
+
 function quoteDetails(quote) {
   if (!quote || !Number.isSafeInteger(quote.total_minor) || quote.total_minor < 1 ||
       quote.currency !== "INR" || typeof quote.seller !== "string") {
     throw new Error("Invalid quote");
+  }
+  const delivery = quoteDateKey(quote.delivery_on);
+  const validity = quoteDateKey(quote.valid_until);
+  if (delivery === null || validity === null || validity > delivery) {
+    throw new InvalidQuoteDate("Invalid quote date");
   }
   const details = document.createElement("li");
   details.textContent = `बिल देने वाला ${quote.seller} · कुल रकम ${currency.format(quote.total_minor/100)} · पहुँचने की तारीख ${quote.delivery_on} · भाव मान्य ${quote.valid_until} तक`;
@@ -76,7 +95,7 @@ export function mountWholesaleRfqFixture(panel, role) {
     status.textContent = "इस खाते से अनुरोध उपलब्ध नहीं है।";
   }
 
-  async function load() {
+  async function load(retryButton = null) {
     const data = await rpc(buyer ? "read_my_wholesale_rfq" : "read_my_wholesale_invitation",scope);
     if (!panel.isConnected) return;
     if (data?.id !== scope.p_rfq_id || !Number.isInteger(data.quantity) || data.quantity < 1 ||
@@ -95,6 +114,7 @@ export function mountWholesaleRfqFixture(panel, role) {
     } else if (data.quote) {
       options.append(quoteDetails(data.quote));
     }
+    const restoreFocus = retryButton !== null && document.activeElement === retryButton;
     body.replaceChildren(request,options);
     if (typeof data.quality_requirements === "string" && data.quality_requirements.trim()) {
       const quality = document.createElement("p");
@@ -104,6 +124,7 @@ export function mountWholesaleRfqFixture(panel, role) {
     if (buyer) body.append(buyerLink("मेरे थोक अनुरोध",null));
     else body.append(sellerLink("मेरे थोक निमंत्रण",null));
     status.textContent = options.children.length ? "" : "अभी कोई लिखित भाव दर्ज नहीं है।";
+    if (restoreFocus && document.activeElement === document.body) body.querySelector('a')?.focus();
     if (!buyer && data.can_quote === true && !data.quote) showQuoteForm(data.needed_on);
   }
 
@@ -283,7 +304,27 @@ export function mountWholesaleRfqFixture(panel, role) {
     status.textContent = "इस खाते का परीक्षण अनुरोध खोलें।";
     return;
   }
-  load().catch(showUnavailable);
+  function handleReadError(error) {
+    if (!buyer || !(error instanceof InvalidQuoteDate)) return showUnavailable();
+    if (!panel.isConnected) return;
+    status.textContent = "भाव की तारीख की पुष्टि नहीं हो सकी।";
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.textContent = "भाव फिर से देखें";
+    body.replaceChildren(retry);
+    retry.addEventListener("click", async () => {
+      retry.setAttribute("aria-disabled", "true");
+      status.textContent = "भाव पढ़े जा रहे हैं।";
+      try {
+        await load(retry);
+      } catch (nextError) {
+        const restoreFocus = document.activeElement === retry;
+        handleReadError(nextError);
+        if (restoreFocus && panel.isConnected && document.activeElement === document.body) body.querySelector("button")?.focus();
+      }
+    }, {once:true});
+  }
+  load().catch(handleReadError);
 }
 
 function mountInstitutionalResearch(panel) {

@@ -12057,3 +12057,37 @@ for (const [routePath, invalidMaster] of [
     await expect(page).toHaveURL(url => url.hash === routePath);
   });
 }
+
+test("buyer wholesale quote dates recover on the original orders route", async ({ page, baseURL }) => {
+  test.skip(!["localhost", "127.0.0.1", "[::1]"].includes(new URL(baseURL).hostname));
+  const request = "00000000-0000-4000-8000-000000000001";
+  const quote = {seller:"काल्पनिक समूह", total_minor:12500, currency:"INR",
+    delivery_on:"2028-02-29", valid_until:"2028-02-28"};
+  const calls = [];
+  await page.route("**/__wholesale_rfq_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    calls.push(name);
+    expect(name).toBe("read_my_wholesale_rfq");
+    expect(route.request().postDataJSON()).toEqual({p_rfq_id:request});
+    const quotes = calls.length === 1 ? [quote, {...quote, delivery_on:null}]
+      : calls.length === 2 ? [{...quote, valid_until:"2028-03-01"}] : [quote];
+    await route.fulfill({json:{id:request, quantity:2, delivery_area:"परीक्षण क्षेत्र",
+      needed_on:"2028-03-01", quotes}});
+  });
+  await page.goto(`./?gs_wholesale_rfq=fixture&rfq=${request}#/workspace/customer/orders`);
+  const panel = page.locator("[data-gs-wholesale-rfq-fixture]");
+  const retry = panel.getByRole("button", {name:"भाव फिर से देखें"});
+  await expect(panel.getByRole("status")).toHaveText("भाव की तारीख की पुष्टि नहीं हो सकी।");
+  await expect(panel.getByRole("listitem")).toHaveCount(0);
+  const firstRetry = await retry.elementHandle();
+  await retry.press("Enter");
+  await expect.poll(() => firstRetry.evaluate(button => button.isConnected)).toBe(false);
+  await firstRetry.dispose();
+  await expect(retry).toBeFocused();
+  await expect(panel.getByRole("listitem")).toHaveCount(0);
+  await retry.press("Enter");
+  await expect(panel.getByRole("listitem")).toHaveCount(1);
+  await expect(panel.getByRole("listitem")).toContainText("पहुँचने की तारीख 2028-02-29");
+  await expect(panel.getByRole("link", {name:"मेरे थोक अनुरोध"})).toBeFocused();
+  expect(calls).toEqual(Array(3).fill("read_my_wholesale_rfq"));
+});

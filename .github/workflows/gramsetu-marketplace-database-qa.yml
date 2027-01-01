@@ -75,7 +75,9 @@ on:
       - "scripts/gramsetu_p0_schema.py"
       - "scripts/check_gramsetu_requirements.py"
       - "scripts/verify_gramsetu_producer_gate_diagnostics.py"
+      - "scripts/verify_gramsetu_wholesale_quote_recovery.py"
       - "scripts/reviewed-gramsetu-producer-gate-diagnostics.inventory"
+      - "scripts/reviewed-gramsetu-wholesale-quote-recovery.inventory"
       - "scripts/check_gramsetu_release_packet.py"
       - "scripts/test_gramsetu_release_packet.py"
       - "scripts/test_gramsetu_phase2_contracts.py"
@@ -261,7 +263,7 @@ jobs:
           frontend="http://127.0.0.1:4173/gramsetu/marketplace/"
           curl --fail --silent --show-error --retry 10 --retry-connrefused --output /dev/null "$frontend"
           load_evidence="${evidence_path%/*}/read-load.json"
-          python -B scripts/verify_gramsetu_producer_gate_diagnostics.py --repo . --sha "${{ github.event.pull_request.head.sha || github.sha }}"
+          python -B scripts/verify_gramsetu_wholesale_quote_recovery.py --repo . --sha "${{ github.event.pull_request.head.sha || github.sha }}"
           node gramsetu/marketplace/e2e/producer-verification-dispatch.cjs
           node --test gramsetu/marketplace/e2e/ops-audit-row-format.test.mjs
           python scripts/test_gramsetu_marketplace_http.py --socket-dir "$target_socket" \
