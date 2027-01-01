@@ -33,3 +33,10 @@ test('comparison bases preserve integer paise and omit ambiguous or redundant un
   assert.equal(comparablePackPrice({...card,net_quantity,quantity_unit},price),expected);
  }
 });
+
+test('offer identity requires a scalar UUID before comparing prices', () => {
+  assert.equal(validOffer(card), true);
+  for (const id of [[card.id], [[card.id]], [], {}, null]) {
+    assert.equal(validOffer({...card, id}), false);
+  }
+});

@@ -151,6 +151,13 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await offerListUnavailable.waitFor({timeout:5000});
  assert.equal(await page.locator('[data-offer]').count(),0);
  await page.evaluate(()=>{
+  const row=qa.originalOffers[0];
+  qa.comparisonOffers=[row,{...row,id:[row.id],unit_price_minor:row.unit_price_minor+1000}];
+ });
+ await search();
+ await offerListUnavailable.waitFor({timeout:5000});
+ assert.equal(await page.locator('[data-offer]').count(),0);
+ await page.evaluate(()=>{
   qa.comparisonOffers=Array.from({length:13},(_,index)=>({...qa.originalOffers[0],id:`abcd0123-1111-4111-8111-${String(index).padStart(12,'0')}`}));
  });
  await search();

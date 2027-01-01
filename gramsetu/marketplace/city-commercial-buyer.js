@@ -48,7 +48,7 @@ export function cityCommercialBuyerEnabled(path){
 // displayed literally; only comparison code may interpret reviewed unit names.
 const validOfferLabel=(v,max)=>typeof v==='string'&&v.trim().length>0&&Array.from(v).length<=max&&!/[\u0000-\u001f\u007f<>]/.test(v)&&v===v.toWellFormed();
 const validPackQuantity=v=>typeof v==='number'&&Number.isFinite(v)&&v>0&&v<=999999999.999&&/^\d+(?:\.\d{1,3})?$/.test(String(v));
-export function validOffer(o){return Boolean(o&&uuid.test(o.id)&&['INDEPENDENT_SELLER_ONLINE','FRANCHISE_RETAIL_OWNED'].includes(o.sale_model)&&validOfferLabel(o.product_name,300)&&validOfferLabel(o.public_name,300)&&validPackQuantity(o.net_quantity)&&validOfferLabel(o.quantity_unit,200)&&isAmount(o.unit_price_minor)&&o.unit_price_minor>0&&isAmount(o.tax_per_unit_minor)&&isAmount(o.pickup_fee_minor)&&Number.isInteger(o.max_quantity)&&o.max_quantity>=1&&o.max_quantity<=100);}
+export function validOffer(o){return Boolean(o&&typeof o.id==='string'&&uuid.test(o.id)&&['INDEPENDENT_SELLER_ONLINE','FRANCHISE_RETAIL_OWNED'].includes(o.sale_model)&&validOfferLabel(o.product_name,300)&&validOfferLabel(o.public_name,300)&&validPackQuantity(o.net_quantity)&&validOfferLabel(o.quantity_unit,200)&&isAmount(o.unit_price_minor)&&o.unit_price_minor>0&&isAmount(o.tax_per_unit_minor)&&isAmount(o.pickup_fee_minor)&&Number.isInteger(o.max_quantity)&&o.max_quantity>=1&&o.max_quantity<=100);}
 // Comparison bases match the City catalogue convention: 100 g, 100 ml or one piece.
 const grams = [100000n, "100 ग्राम"];
 const kilograms = [100n, "100 ग्राम"];
