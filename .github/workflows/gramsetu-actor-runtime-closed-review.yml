@@ -50,7 +50,9 @@ on:
       - 'scripts/verify_gramsetu_producer_native_failure.py'
       - 'scripts/verify_gramsetu_permission_attribution.py'
       - 'scripts/verify_gramsetu_permission_native_binding.py'
+      - 'scripts/verify_gramsetu_response_capture.py'
       - 'scripts/reviewed-gramsetu-permission-native-binding.inventory'
+      - 'scripts/reviewed-gramsetu-response-capture.inventory'
       - 'scripts/reviewed-gramsetu-permission-attribution.inventory'
       - 'scripts/reviewed-gramsetu-hindi-search-usability.inventory'
       - 'scripts/reviewed-gramsetu-hindi-locality-display.inventory'
@@ -564,7 +566,7 @@ jobs:
           set -euo pipefail
           cd "$GITHUB_WORKSPACE"
           test "$(git rev-parse HEAD)" = "$CURRENT_TRIGGER"
-          python3 scripts/verify_gramsetu_permission_native_binding.py --repo . --sha "$CURRENT_TRIGGER"
+          python3 scripts/verify_gramsetu_response_capture.py --repo . --sha "$CURRENT_TRIGGER"
           node --test --test-name-pattern='pending observation cannot undercut' scripts/gramsetu-commercial-payment/aftercare-recovery.test.mjs
           # Retain exact immutable V5.9 39-flag application evidence; V6 native
           # rebind remains a separate review, not implied by this historical run.
@@ -1899,7 +1901,7 @@ jobs:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -euo pipefail
-          python3 scripts/verify_gramsetu_permission_native_binding.py --repo . --sha "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_response_capture.py --repo . --sha "$EXPECTED_SHA"
           A=scripts/gramsetu-commercial-payment/actor-runtime-review
           # Frozen exact 39decd HOME component/native rollback and Fetch boundary proof integrity only.
           # HOME write mount is NOT commissioned; Fetch default503 and modeled read only, not real provider/host.
@@ -2057,7 +2059,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          python3 scripts/verify_gramsetu_permission_native_binding.py --repo . --sha "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_response_capture.py --repo . --sha "$EXPECTED_SHA"
           (cd scripts/gramsetu-commercial-payment/actor-runtime-review; npm ci --ignore-scripts --no-audit --no-fund)
           (cd gramsetu/marketplace/e2e; PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund; npx playwright install --with-deps chromium)
           python3 -m venv "$RUNNER_TEMP/gs-current-v60-python"
@@ -2180,7 +2182,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          python3 scripts/verify_gramsetu_permission_native_binding.py --repo . --sha "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_response_capture.py --repo . --sha "$EXPECTED_SHA"
           (cd scripts/gramsetu-commercial-payment/actor-runtime-review; npm ci --ignore-scripts --no-audit --no-fund)
           (cd gramsetu/marketplace/e2e; PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund; npx playwright install --with-deps chromium)
           python3 -m venv "$RUNNER_TEMP/gs-durable-v60-python"
