@@ -52,6 +52,7 @@ on:
       - 'scripts/verify_gramsetu_wholesale_quote_recovery.py'
       - 'scripts/verify_gramsetu_food_bag_recovery.py'
       - 'scripts/verify_gramsetu_split_pickup_hydration.py'
+      - 'scripts/verify_gramsetu_first_width_reload.py'
       - 'scripts/reviewed-gramsetu-permission-native-binding.inventory'
       - 'scripts/reviewed-gramsetu-response-capture.inventory'
       - 'scripts/reviewed-gramsetu-listing-attribution.inventory'
@@ -63,6 +64,7 @@ on:
       - 'scripts/reviewed-gramsetu-wholesale-quote-recovery.inventory'
       - 'scripts/reviewed-gramsetu-food-bag-recovery.inventory'
       - 'scripts/reviewed-gramsetu-split-pickup-hydration.inventory'
+      - 'scripts/reviewed-gramsetu-first-width-reload.inventory'
       - 'scripts/reviewed-gramsetu-permission-attribution.inventory'
       - 'scripts/reviewed-gramsetu-hindi-search-usability.inventory'
       - 'scripts/reviewed-gramsetu-hindi-locality-display.inventory'
@@ -164,7 +166,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$CURRENT_TRIGGER"
-          python3 scripts/verify_gramsetu_split_pickup_hydration.py --repo . --sha "$CURRENT_TRIGGER"
+          python3 scripts/verify_gramsetu_first_width_reload.py --repo . --sha "$CURRENT_TRIGGER"
           # Retain exact immutable V5.9 39-flag application evidence; V6 native
           # rebind remains a separate review, not implied by this historical run.
           git cat-file -e "$HISTORICAL_V59^{commit}" || git fetch --no-tags --depth=1 origin "$HISTORICAL_V59"
@@ -237,7 +239,7 @@ jobs:
           python3 -B scripts/qa/producer-listing-attribution/check.py
           python3 -B scripts/qa/producer-body-attribution/check.py
           python3 -B scripts/qa/producer-boundary-attribution/check.py
-          python3 -B scripts/qa/producer-request-correlation/gate-diagnostic-check.py
+          python3 -B scripts/qa/producer-request-correlation/first-width-reload-check.py
           python3 -B scripts/qa/producer-request-correlation/runner.py
       - name: Review isolated successor worker and disposable cumulative refund policy
         run: |

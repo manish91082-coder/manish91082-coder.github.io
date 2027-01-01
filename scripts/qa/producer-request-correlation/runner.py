@@ -56,6 +56,11 @@ def changes():
     # Use the detached observer's explicitly tested bounded deadline.
     pairs.append((old, new))
     pairs.append(('    };\n    producerOrdersPhase=true;', '      gate.assertClean();\n      } finally { gate.close(); }\n    };\n    producerOrdersPhase=true;'))
+    # Enable the existing fixed diagnostics on the 390 px reload too.
+    pairs.append(('const verify=async trigger=>{', 'const verify=async (trigger, firstReload=false)=>{'))
+    pairs.append(('await verify(()=>page.reload());', 'await verify(()=>page.reload(),width===390);'))
+    pairs.append(("if(secondWidthDiagnostic!=='reload')return;", "if(!firstReload && secondWidthDiagnostic!=='reload')return;"))
+    pairs.append(("if(secondWidthDiagnostic==='reload')console.error('JOINED_DIAG_STAGE PRODUCER_GATE_TRIGGER_REJECTED');", "if(firstReload || secondWidthDiagnostic==='reload')console.error('JOINED_DIAG_STAGE PRODUCER_GATE_TRIGGER_REJECTED');"))
     return pairs
 
 def prepare():
