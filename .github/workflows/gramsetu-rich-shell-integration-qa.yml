@@ -64,6 +64,7 @@ on:
       - "scripts/verify_gramsetu_split_pickup_receipt_type.py"
       - "scripts/verify_gramsetu_split_pickup_empty_read.py"
       - "scripts/verify_gramsetu_split_pickup_partial_read.py"
+      - "scripts/verify_gramsetu_producer_first_click.py"
       - "scripts/reviewed-gramsetu-producer-gate-diagnostics.inventory"
       - "scripts/reviewed-gramsetu-wholesale-quote-recovery.inventory"
       - "scripts/reviewed-gramsetu-food-bag-recovery.inventory"
@@ -72,6 +73,7 @@ on:
       - "scripts/reviewed-gramsetu-split-pickup-receipt-type.inventory"
       - "scripts/reviewed-gramsetu-split-pickup-empty-read.inventory"
       - "scripts/reviewed-gramsetu-split-pickup-partial-read.inventory"
+      - "scripts/reviewed-gramsetu-producer-first-click.inventory"
       - "scripts/reviewed-gramsetu-hindi-search-usability.inventory"
       - "scripts/reviewed-gramsetu-hindi-locality-display.inventory"
       - "scripts/reviewed-gramsetu-hindi-locality-assertions.inventory"
@@ -681,7 +683,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          python3 scripts/verify_gramsetu_split_pickup_partial_read.py --repo . --sha "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_producer_first_click.py --repo . --sha "$EXPECTED_SHA"
           node scripts/qa/stock-lot-identity/check.mjs gramsetu/marketplace/city-commercial-stock.js
           GS_REVIEW_REPO="$PWD" GS_REVIEW_SOURCE_SHA="$EXPECTED_SHA" PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_gramsetu_rich_city_closed_v6_1.py
           scratch=$(mktemp -d)
