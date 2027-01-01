@@ -2141,6 +2141,7 @@ jobs:
         with:
           node-version: '24'
       - name: Verify exact frozen local-only source and actual multi-process restart tests
+        id: frozen_mixed_durable
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
@@ -2150,6 +2151,20 @@ jobs:
           echo "85c437bf1a9dea16e22170996370884e2b03693b23ad09f786984c81fe5c2944  SHA256SUMS" | sha256sum -c -
           sha256sum -c SHA256SUMS
           node --test test.mjs
+      - name: Attribute a failed frozen mixed issuer test using the reviewed local synthetic fixture (TEST only)
+        if: ${{ failure() && !cancelled() && steps.frozen_mixed_durable.outcome == 'failure' }}
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          python3 -B scripts/verify_gramsetu_fictional_producer_directory.py --repo . --sha "$EXPECTED_SHA"
+          (cd scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-v6-durable-fence-portable; echo "85c437bf1a9dea16e22170996370884e2b03693b23ad09f786984c81fe5c2944  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          cd scripts/qa/mixed-issuer-child-attribution/candidate
+          echo "159baec7fe82cb0fd06e6dcbccc8fced2a26fba0e70b895683d7da092c7b8aab  SHA256SUMS" | sha256sum -c -
+          sha256sum -c SHA256SUMS
+          echo 'LOCAL_MIXED_DIAGNOSTIC_ONLY: original frozen failure remains failed; no native dispatch or retry.'
+          node --test --test-name-pattern='^actual independent concurrent processes claim exactly once; restart and fresh session stay status-only, no blind retry$' test.mjs
       - name: Actual local POS typed issuer one-attempt and restart tests (TEST only)
         run: |
           set -euo pipefail

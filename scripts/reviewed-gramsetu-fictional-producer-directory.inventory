@@ -3,7 +3,7 @@
   "files": {
     ".github/workflows/gramsetu-actor-runtime-closed-review.yml": {
       "mode": "100644",
-      "sha256": "8dfae331907210016144f44f049487e82b1dc154237453538519cf5bc67fd29d"
+      "sha256": "3eaeecf54d480ba4ee9775427b61e951c9adeacb559597c1e555548188a9bd52"
     },
     ".github/workflows/gramsetu-batch-signed-v5-review.yml": {
       "mode": "100644",
@@ -10817,6 +10817,42 @@
       "mode": "100644",
       "sha256": "900a1b5f2209fcfb307a9cb5da365a634a83b746ca9f2021bead9edb3938d779"
     },
+    "scripts/qa/mixed-issuer-child-attribution/base/worker.mjs": {
+      "mode": "100644",
+      "sha256": "0f1c014d71d5fbbf38b2917cbc2b07481cd1400db1c42800ce0f1bac19bb5f09"
+    },
+    "scripts/qa/mixed-issuer-child-attribution/candidate/README-DIAGNOSTIC.md": {
+      "mode": "100644",
+      "sha256": "7f88754799d97d933d773d6647360a299b294f207ec182933a1293ca30ee10fb"
+    },
+    "scripts/qa/mixed-issuer-child-attribution/candidate/README.md": {
+      "mode": "100644",
+      "sha256": "fc70f0ad84ea21f498b49ea1ae5383ad7a6a0b6e2119eb14fb83575da2a6ef75"
+    },
+    "scripts/qa/mixed-issuer-child-attribution/candidate/SHA256SUMS": {
+      "mode": "100644",
+      "sha256": "159baec7fe82cb0fd06e6dcbccc8fced2a26fba0e70b895683d7da092c7b8aab"
+    },
+    "scripts/qa/mixed-issuer-child-attribution/candidate/attribution.test.mjs": {
+      "mode": "100644",
+      "sha256": "80c77bfcd53304b9b4f19ea3c41395fbb5e16b8115abe3a0b8b8ef504ed71ba1"
+    },
+    "scripts/qa/mixed-issuer-child-attribution/candidate/fence.mjs": {
+      "mode": "100644",
+      "sha256": "ba83d8311c367873737f45735a54560aefb1e2c5c00e6a8eef3360a80f0597f5"
+    },
+    "scripts/qa/mixed-issuer-child-attribution/candidate/qa-diagnostic.mjs": {
+      "mode": "100644",
+      "sha256": "756d0228ef43750dafdd5ded56b041bbd9ee414b76013762cf7ae2b7b26b4ff4"
+    },
+    "scripts/qa/mixed-issuer-child-attribution/candidate/test.mjs": {
+      "mode": "100644",
+      "sha256": "c0e6e65eb0c7e602bb995611cd6f22be4e8ad31931abb95c4d5dca543147d42e"
+    },
+    "scripts/qa/mixed-issuer-child-attribution/candidate/worker.mjs": {
+      "mode": "100644",
+      "sha256": "615bf89a495f7948924341018fb2b9e0faa60ac0cfee5935c3ca734328c82d02"
+    },
     "scripts/qa/producer-body-attribution/check.py": {
       "mode": "100644",
       "sha256": "02544792be77dcda56799b0ec2c09cbaba1c1712c166b96167bf5ca7bc032142"
@@ -11455,7 +11491,7 @@
     },
     "scripts/verify_gramsetu_fictional_producer_directory.py": {
       "mode": "100644",
-      "sha256": "12efe032bb7aa394989d23974c0ef5db554b67c082cec444474835ae8e4a2544"
+      "sha256": "7349bc21a1331cea030b83e96c788032aa2ceb5b158c5e892ad613e34cc92556"
     },
     "scripts/verify_gramsetu_finance_readback.py": {
       "mode": "100644",
