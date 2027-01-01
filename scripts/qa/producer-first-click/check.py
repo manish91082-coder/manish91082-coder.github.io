@@ -52,3 +52,27 @@ need(digest(candidate)=='5f5280a72ced9e2dc9f34594412871df24a81eeaf606a5882f602fc
 need(digest(actual)=='89e1f9555e1f661406627382c51e0e1b69bba5cfd24c8208b3e6fa0c49d5e995')
 compile(candidate,'<signed-fixture>','exec')
 print('PASS composed source and browser pins, inverse and fabricated controls')
+
+# Run the existing fabricated request matrix against the exact first-reload refinement.
+refine = runpy.run_path(str(HERE/'run.py'))['refine_listing']
+program = refine(candidate)
+functions = [n for n in ast.parse(program).body if isinstance(n, ast.FunctionDef) and n.name in ('instrument_reload_readback','summarize')]
+exec(compile(ast.Module(functions,[]), '<listing-stage>', 'exec'), ns)
+updated = ns['instrument_reload_readback'](original)
+old_start = "if(outcome&&'error' in outcome)"
+end = "return captured;"
+start = updated.index(old_start)
+need(updated[:start] + actual[actual.index(old_start):actual.index(end,actual.index(old_start))] + updated[updated.index(end,start):] == actual)
+anchor = 'assert.ok(markers.includes(marker));'
+need(reload_test.count(anchor)==1)
+test_source = reload_test.replace(anchor, """
+ if (!permission && ['body','decode'].includes(mode)) {
+   const stage = mode==='body' ? 'BODY_READ' : 'JSON_DECODE';
+   assert.deepEqual(markers,[prefix+'LISTING_CAPTURED_'+stage]);
+ } else assert.ok(markers.includes(marker));
+""")
+subprocess.run(['node','--disable-proto=throw','-e',test_source],input=updated,text=True,check=True)
+for stage in ('BODY_READ','JSON_DECODE','UNKNOWN'):
+ label = 'PRODUCER_GATE_LISTING_CAPTURED_'+stage
+ need(label+':1' in ns['summarize'](['JOINED_DIAG_STAGE '+label])[0])
+print('PASS first-reload listing body/decode controls, exact browser inverse and fixed summary labels')

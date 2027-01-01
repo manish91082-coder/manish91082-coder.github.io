@@ -5,10 +5,32 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'producer-request-correlation'))
 from runner import prepare
 
+
+def refine_listing(program):
+    need(digest(program) == '5f5280a72ced9e2dc9f34594412871df24a81eeaf606a5882f602fc945fc60f6')
+    old = "if(outcome&&'error' in outcome)gateFailure(name,'CAPTURED_BODY_OR_DECODE');"
+    new = '''if(outcome&&'error' in outcome){
+            if(name==='listing' && firstReload){
+              const label = outcome.stage==='NATIVE_FAILED_LISTING_BODY_READ' ? 'PRODUCER_GATE_LISTING_CAPTURED_BODY_READ'
+                : outcome.stage==='NATIVE_FAILED_LISTING_JSON_DECODE' ? 'PRODUCER_GATE_LISTING_CAPTURED_JSON_DECODE'
+                : 'PRODUCER_GATE_LISTING_CAPTURED_UNKNOWN';
+              try { console.error('JOINED_DIAG_STAGE '+label); } catch { /* observation only */ }
+            } else gateFailure(name,'CAPTURED_BODY_OR_DECODE');
+          }'''
+    anchor = '    return source[:a]+part+source[b:]\ndef transform_stage6'
+    summary = "        ('PRODUCER_BOUNDARY',"
+    need(program.count(anchor) == program.count(summary) == 1)
+    transform = (f"    if part.count({old!r}) != 1: raise ValueError('LISTING_STAGE_DRIFT')\n"
+                 f"    part = part.replace({old!r}, {new!r}, 1)\n")
+    labels = ['PRODUCER_GATE_LISTING_CAPTURED_' + s for s in ('BODY_READ', 'JSON_DECODE', 'UNKNOWN')]
+    rows = ''.join(f"        ({label!r}, {'JOINED_DIAG_STAGE '+label!r}),\n" for label in labels)
+    return program.replace(anchor, transform + anchor).replace(summary, rows + summary)
+
 if __name__ == '__main__':
     try:
         program = compose(prepare())
         need(digest(program)=='5f5280a72ced9e2dc9f34594412871df24a81eeaf606a5882f602fc945fc60f6')
+        program = refine_listing(program)
         driver = HERE.parents[2] / 'gramsetu/marketplace/e2e/current-enrolled-commerce-journey.py'
         sys.argv = [str(driver)]
         sys.path[0] = str(driver.parent)
