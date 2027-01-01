@@ -58,6 +58,11 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   state.config=config;m.configureCityCommercialBuyer({...config,enabled:false});m.mountCityCommercialBuyer('/',target);if(target.childNodes.length)throw Error('default off failed');
   m.configureCityCommercialBuyer(config);state.panel=m.mountCityCommercialBuyer('/',target);
  },{U,Other,S,SL,SL2,O,L,T,H});
+ await page.evaluate(()=>qa.panel.navigate('/workspace/customer/orders'));
+ await page.getByText('अभी कोई ऑर्डर नहीं मिला।',{exact:true}).waitFor();
+ assert.equal(await page.locator('[data-city-commercial-buyer] h2').innerText(),'मेरे परीक्षण ऑर्डर');
+ assert.deepEqual(await page.evaluate(()=>qa.calls.map(c=>c.name)),['list_my_city_commercial_orders']);
+ await page.evaluate(()=>{qa.panel.navigate('/');});
  const search=async()=>{await page.getByLabel('अपना पिन कोड').fill('456001');await page.getByRole('button',{name:'सामान खोजें'}).click();};
  const offer=page.locator('[data-offer]').filter({has:page.getByRole('heading',{name:'कपड़ा',exact:true})});
  // A food offer can lose its approved warning between quote reads.

@@ -131,7 +131,7 @@ function offerPicture(item,media){
 export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
  if(!cityCommercialBuyerEnabled(path)||!target)return{dispose(){}};
  const cfg=configuration;const section=node('section',null,{class:'gs-card','data-city-commercial-buyer':'true'});target.replaceChildren(section);
- const orderTitle=cfg.firstReadOnly?'मेरे परीक्षण ऑर्डर':'मेरे वास्तविक ऑर्डर';
+ const orderTitle=(cfg.mode==='test'||cfg.firstReadOnly)?'मेरे परीक्षण ऑर्डर':'मेरे वास्तविक ऑर्डर';
  const title=node('h2',path.includes('/orders')?orderTitle:'शहर के केंद्र से सामान लें');const status=node('p','',{role:'status','aria-live':'polite'});const content=node('div',null);section.append(title,status,content);
  const bagsRequiringFoodLabel=new WeakSet();
  let disposed=false,epoch=0,user=null,busy=false,bag=null,pending=null,proofs=new Map(),cancelRequests=new Map(),paymentAttempts=new Map(),lastPin=typeof initialPin==='string'&&validPin(initialPin)?initialPin:'';let transferredPin=Boolean(lastPin),invalidateQuote=null,networkLocked=false,offlineDraft=null,offlineCollection='',snapshotDraft=null,recoveryAction=null,quoteAction=null;const reconnect=node('div');section.insertBefore(reconnect,content);
