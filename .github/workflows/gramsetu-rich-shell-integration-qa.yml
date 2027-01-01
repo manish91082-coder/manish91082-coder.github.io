@@ -54,6 +54,7 @@ on:
       - "scripts/verify_gramsetu_producer_orders_stage_diagnostics.py"
       - "scripts/verify_gramsetu_producer_orders_second_width_diagnostics.py"
       - "scripts/verify_gramsetu_boundary_attribution.py"
+      - "scripts/verify_gramsetu_request_correlation.py"
       - "scripts/reviewed-gramsetu-hindi-search-usability.inventory"
       - "scripts/reviewed-gramsetu-hindi-locality-display.inventory"
       - "scripts/reviewed-gramsetu-hindi-locality-assertions.inventory"
@@ -663,7 +664,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          python3 scripts/verify_gramsetu_boundary_attribution.py --repo . --sha "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_request_correlation.py --repo . --sha "$EXPECTED_SHA"
           node scripts/qa/stock-lot-identity/check.mjs gramsetu/marketplace/city-commercial-stock.js
           GS_REVIEW_REPO="$PWD" GS_REVIEW_SOURCE_SHA="$EXPECTED_SHA" PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_gramsetu_rich_city_closed_v6_1.py
           scratch=$(mktemp -d)
