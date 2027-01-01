@@ -58,6 +58,13 @@ export function mountSplitPickup(panel) {
       if (!current()) return;
       if (!Array.isArray(parts) || parts.length>4 || !parts.every(validPart) ||
           new Set(parts.map(part=>partKey(planId,part))).size!==parts.length) throw new Error("Invalid split pickup plan");
+      if (parts.length === 0) {
+        const hasReceipt = [...acknowledgedOrders.keys()].some(key => key.startsWith(planId + ":"));
+        status.textContent = hasReceipt
+          ? "पहले स्वीकार किया गया हिस्सा इस सूची में नहीं दिखा। उसे दोबारा दर्ज न करें। सूची फिर देखने के लिए ‘हिस्से देखें’ दबाएँ।"
+          : "इस जाँच में कोई पिकअप हिस्सा नहीं दिखा। कोड जाँचकर फिर ‘हिस्से देखें’ दबाएँ।";
+        return;
+      }
       const waiting = parts.some(part=>acknowledgedOrders.has(partKey(planId,part)) && part.status!=="SUBMITTED");
       for (const part of parts) {
         const order = acknowledgedOrders.get(partKey(planId,part));

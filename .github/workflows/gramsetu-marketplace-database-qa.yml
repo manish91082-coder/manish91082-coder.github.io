@@ -80,12 +80,14 @@ on:
       - "scripts/verify_gramsetu_split_pickup_hydration.py"
       - "scripts/verify_gramsetu_first_width_reload.py"
       - "scripts/verify_gramsetu_split_pickup_receipt_type.py"
+      - "scripts/verify_gramsetu_split_pickup_empty_read.py"
       - "scripts/reviewed-gramsetu-producer-gate-diagnostics.inventory"
       - "scripts/reviewed-gramsetu-wholesale-quote-recovery.inventory"
       - "scripts/reviewed-gramsetu-food-bag-recovery.inventory"
       - "scripts/reviewed-gramsetu-split-pickup-hydration.inventory"
       - "scripts/reviewed-gramsetu-first-width-reload.inventory"
       - "scripts/reviewed-gramsetu-split-pickup-receipt-type.inventory"
+      - "scripts/reviewed-gramsetu-split-pickup-empty-read.inventory"
       - "scripts/check_gramsetu_release_packet.py"
       - "scripts/test_gramsetu_release_packet.py"
       - "scripts/test_gramsetu_phase2_contracts.py"
@@ -271,7 +273,7 @@ jobs:
           frontend="http://127.0.0.1:4173/gramsetu/marketplace/"
           curl --fail --silent --show-error --retry 10 --retry-connrefused --output /dev/null "$frontend"
           load_evidence="${evidence_path%/*}/read-load.json"
-          python -B scripts/verify_gramsetu_split_pickup_receipt_type.py --repo . --sha "${{ github.event.pull_request.head.sha || github.sha }}"
+          python -B scripts/verify_gramsetu_split_pickup_empty_read.py --repo . --sha "${{ github.event.pull_request.head.sha || github.sha }}"
           node gramsetu/marketplace/e2e/producer-verification-dispatch.cjs
           node --test gramsetu/marketplace/e2e/ops-audit-row-format.test.mjs
           python scripts/test_gramsetu_marketplace_http.py --socket-dir "$target_socket" \
