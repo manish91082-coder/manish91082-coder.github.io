@@ -29,19 +29,30 @@ def changes():
         catalogueRead().then(capture('NATIVE_FAILED_LISTING_BODY_READ','NATIVE_FAILED_LISTING_JSON_DECODE')),
         trigger()
       ]);"""
-    new = """      const gate = observeNewRequests(page, {permission:permissionRead, listing:catalogueRead}, {
+    new = """      const gateFailure=(name,code)=>{
+        if(secondWidthDiagnostic!=='reload')return;
+        const kind=name==='permission'?'PERMISSION':name==='listing'?'LISTING':null;
+        if(kind&&['DUPLICATE_REQUEST','MATCHER_THROW','HTTP_FAILURE','REQUEST_FAILED','READ_THROW','TIMEOUT_NO_REQUEST','TIMEOUT_WAIT_RESPONSE','TIMEOUT_WAIT_BODY','CAPTURED_BODY_OR_DECODE'].includes(code))
+          console.error('JOINED_DIAG_STAGE PRODUCER_GATE_'+kind+'_'+code);
+      };
+      const gate = observeNewRequests(page, {permission:permissionRead, listing:catalogueRead}, {
+        onFailure: gateFailure,
         // Match the fixture's 30-second page budget, including body consumption.
         timeoutMs: 30000,
         read: async (response, name) => {
           const captured = name === 'permission'
             ? capture('NATIVE_FAILED_PERMISSION_BODY_READ','NATIVE_FAILED_PERMISSION_JSON_DECODE')(response)
             : capture('NATIVE_FAILED_LISTING_BODY_READ','NATIVE_FAILED_LISTING_JSON_DECODE')(response);
-          await captured.ready;
+          const outcome=await captured.ready;
+          if(outcome&&'error' in outcome)gateFailure(name,'CAPTURED_BODY_OR_DECODE');
           return captured;
         }
       });
       try {
-      const [permission,listing]=await Promise.all([gate.results.permission,gate.results.listing,trigger()]);"""
+      const [permission,listing]=await Promise.all([gate.results.permission,gate.results.listing,trigger().catch(error=>{
+        if(secondWidthDiagnostic==='reload')console.error('JOINED_DIAG_STAGE PRODUCER_GATE_TRIGGER_REJECTED');
+        throw error;
+      })]);"""
     # Use the detached observer's explicitly tested bounded deadline.
     pairs.append((old, new))
     pairs.append(('    };\n    producerOrdersPhase=true;', '      gate.assertClean();\n      } finally { gate.close(); }\n    };\n    producerOrdersPhase=true;'))
@@ -55,7 +66,14 @@ def prepare():
     insert = ("    for old,new in "+repr(changes())+":\n"
               "        if part.count(old)!=1:raise ValueError('C13_BROWSER_DRIFT')\n"
               "        part=part.replace(old,new,1)\n")
-    return source.replace(anchor, insert+anchor, 1)
+    marker = c12_compose.SUMMARY_MARK
+    require(source.count(marker)==1)
+    labels = tuple('PRODUCER_GATE_'+name+'_'+code for name in ('PERMISSION','LISTING')
+        for code in ('DUPLICATE_REQUEST','MATCHER_THROW','HTTP_FAILURE','REQUEST_FAILED','READ_THROW',
+                     'TIMEOUT_NO_REQUEST','TIMEOUT_WAIT_RESPONSE','TIMEOUT_WAIT_BODY','CAPTURED_BODY_OR_DECODE'))
+    labels += ('PRODUCER_GATE_TRIGGER_REJECTED',)
+    rows = ''.join(f"        ({label!r}, {'JOINED_DIAG_STAGE '+label!r}),\n" for label in labels)
+    return source.replace(anchor, insert+anchor, 1).replace(marker, rows+marker, 1)
 
 if __name__ == '__main__':
     try:
