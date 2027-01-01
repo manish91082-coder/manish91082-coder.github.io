@@ -1,11 +1,11 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {createDashboardSummary} from '../dashboard-readonly-summary.mjs';
 const actor='00000000-0000-4000-8000-000000000001',other='00000000-0000-4000-8000-000000000002',draft='00000000-0000-4000-8000-000000000003';
-function setup({role='PRODUCER',revoked=false,swap=false,foreign=false,missing=[],staleAfter=false}={}){
+function setup({role='PRODUCER',revoked=false,swap=false,foreign=false,missing=[],staleAfter=false,supplyRows}={}){
  let epoch='1',calls=[],activationReads=0;const summary=createDashboardSummary({getCurrent:()=>({actor,sessionEpoch:epoch}),enabledRoute:n=>!missing.includes(n),rpc:async(n,a)=>{
  calls.push(n);if(n==='read_my_city_commercial_actor_activations'){activationReads++;return [{role,activation_id:actor,capability_current:!revoked&&!(staleAfter&&activationReads>1)}];}
  if(n==='read_my_city_commercial_enrollments')return [{role,policy_current:true,private_evidence_current:true,review_attested:true,membership_status:'ACTIVE',intake_status:'APPROVED',private_secret:'never'}];
- if(n==='list_my_city_commercial_catalogue_work'){if(swap)epoch='2';return [{draft_id:draft,product_name:'QA cloth',producer_confirmed:false,sale_ready:false,private_secret:'never'}];}
+ if(n==='list_my_city_commercial_catalogue_work'){if(swap)epoch='2';return supplyRows ?? [{draft_id:draft,product_name:'QA cloth',producer_confirmed:false,sale_ready:false,private_secret:'never'}];}
  if(n==='read_my_city_commercial_catalogue_permissions')return {draft_id:draft,can_producer_confirm:!foreign};
  if(n==='list_my_city_commercial_stock_dashboard')return {actor_id:foreign?other:actor,mode:'test',lots:[{product_name:'QA cloth',lot_status:'AVAILABLE',recorded_available_quantity:2,reviewable_available_quantity:2,active_held_quantity:1,view_scope:'CUSTODY',private_secret:'never'}],dispatch:[],receive:[]};
  if(n==='list_my_city_commercial_operations_work')return {actor_id:actor,mode:'test',operation:a.p_operation,rows:[]};
@@ -79,4 +79,27 @@ test('delivery capacity is per admission and only current PINs consume it',async
  assert.deepEqual(current.rows.map(r=>r.dailyCapacity),[2,1]);
  assert.equal(JSON.stringify(current).includes(other),false);
  assert.equal((await read(entry,{...entry,enrollment_id:actor,admission_id:'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'})).rows.length,4);
+});
+
+test('producer supply rejects malformed consent or repeated drafts before reading permissions', async () => {
+  const id = 'abcdefab-1234-4567-8000-abcdefabcdef';
+  const row = {draft_id:id, product_name:'QA cloth', producer_confirmed:false};
+  const malformed = [null,undefined,0,'false',{}].map(value => [{...row,producer_confirmed:value}]);
+  for (const supplyRows of [...malformed,[row,row],[row,{...row,draft_id:id.toUpperCase()}]]) {
+    const {summary,calls} = setup({supplyRows});
+    const result = await summary('/workspace/producer/orders');
+    assert.deepEqual(result.panels.supply,{status:'REVIEW_REQUIRED',rows:[]});
+    assert.equal(calls.includes('read_my_city_commercial_catalogue_permissions'),false);
+  }
+});
+test('producer supply distinguishes empty work and both confirmed consent states', async () => {
+  const empty = await setup({supplyRows:[]}).summary('/workspace/producer/orders');
+  assert.deepEqual(empty.panels.supply,{status:'CURRENT_SCOPED_READ',rows:[],bounded:false});
+  for(const [value,label] of [[true,'CONFIRMED'],[false,'AWAITING_PRODUCER']]){
+    const {summary,calls} = setup({supplyRows:[{draft_id:draft,producer_confirmed:value}]});
+    const result = await summary('/workspace/producer/orders');
+    assert.equal(result.panels.supply.rows[0].supplyConsent,label);
+    assert.equal(calls.filter(name=>name==='read_my_city_commercial_catalogue_permissions').length,1);
+    assert.equal(result.panels.supply.rows[0].saleReady,false);
+  }
 });

@@ -123,7 +123,14 @@ export function createDashboardSummary({rpc,getCurrent,enabledRoute}={}){
    if(role==='PRODUCER'&&(view==='overview'||view==='supply')){
     panels.supply=await scoped(async()=>{
      const work=arr(await call('list_my_city_commercial_catalogue_work',{p_limit:30}),30),out=[];
-     for(const row of work){if(!id(row?.draft_id))throw Error('SHAPE');
+     const draftIds=new Set();
+     for(const row of work){
+      if(!id(row?.draft_id)||typeof row.producer_confirmed!=='boolean')throw Error('SHAPE');
+      const key=row.draft_id.toLowerCase();
+      if(draftIds.has(key))throw Error('SHAPE');
+      draftIds.add(key);
+     }
+     for(const row of work){
       const permission=await call('read_my_city_commercial_catalogue_permissions',{p_draft:row.draft_id});
       if(permission===null)continue;
       if(permission?.draft_id!==row.draft_id||typeof permission.can_producer_confirm!=='boolean')throw Error('PERMISSION_SHAPE');
