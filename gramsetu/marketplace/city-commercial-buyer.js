@@ -338,7 +338,7 @@ export function mountCityCommercialBuyer(path,target,{initialPin=""}={}){
   try{slots=await rpc('list_my_city_commercial_pickup_slots',{p_scope:item.id});}
   catch{slots=null;}
   if(!valid(x)||bag!==item||!select.isConnected)return;
-  if(!Array.isArray(slots)||slots.some(s=>!s||!uuid.test(s.slot_id)||!(pickupTime(s.opens_at)<pickupTime(s.closes_at)))||
+  if(!Array.isArray(slots)||slots.some(s=>typeof s?.slot_id!=='string'||!uuid.test(s.slot_id)||!(pickupTime(s.opens_at)<pickupTime(s.closes_at)))||
    new Set(slots.map(s=>s.slot_id)).size!==slots.length){
    notice('केंद्र के समय की पुष्टि नहीं हुई। कोई ऑर्डर नहीं भेजा गया। फिर जाँचें।');
    return;

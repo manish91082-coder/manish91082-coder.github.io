@@ -38,6 +38,10 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   case 'list_my_city_commercial_pickup_slots':
    if(state.holdSlots){state.holdSlots=false;await new Promise(resolve=>{state.releaseSlots=resolve;});}
    if(state.failSlots)throw Error('Synthetic pickup time read unavailable');
+   if(state.conflictingSlotIds)return [
+    {slot_id:SL,opens_at:qs.opens_at+'Z',closes_at:qs.closes_at+'Z'},
+    {slot_id:[SL],opens_at:'2026-12-23T19:00:00Z',closes_at:'2026-12-23T21:00:00Z'}
+   ];
    if(state.invalidSlots)return [{slot_id:SL,opens_at:'invalid',closes_at:qs.closes_at}];
    return state.noSlots?[]:[{slot_id:SL,opens_at:state.slotOpensOverride??qs.opens_at+'Z',closes_at:qs.closes_at+'Z'},{slot_id:SL2,opens_at:'2026-12-23T19:00:00',closes_at:'2026-12-23T21:00:00'}];
   case 'read_my_city_commercial_pickup_quote':if(state.quoteUnavailable)throw Error('commercial_pickup_offer_unavailable');if(state.holdQuote){state.holdQuote=false;await new Promise(r=>{state.releaseQuote=r;});}return {...qs,...(state.foodScenario&&state.foodWarning?{food_label_present_hi:'दूध',food_label_may_contact_hi:'मूंगफली'}:{}),pickup_slot_id:args.p_slot,quantity:args.p_quantity,unit_price_minor:state.price,subtotal_minor:state.price*args.p_quantity,tax_minor:state.taxPerPack*args.p_quantity,total_minor:(state.price+state.taxPerPack)*args.p_quantity+500,pickup_site_name:state.quoteCenter,pickup_location_id:state.quoteCenterId??L,opens_at:state.quoteOpens??(args.p_slot===SL2?'2026-12-23T19:00:00':qs.opens_at),closes_at:args.p_slot===SL2?'2026-12-23T21:00:00':qs.closes_at};
@@ -262,7 +266,7 @@ try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  assert.equal(await refreshSlotList.isEnabled(),true);
  assert.equal(await slot.inputValue(),SL,'a confirmed same window keeps the selected slot');
  console.log('PASS keyboard focus and single read during pickup slot refresh',viewport.width);
- for(const flag of ['failSlots','invalidSlots']){
+ for(const flag of ['failSlots','invalidSlots','conflictingSlotIds']){
   await page.evaluate(flag=>{qa[flag]=true;},flag);
   await refreshSlotList.click();
   await page.getByText('केंद्र के समय की पुष्टि नहीं हुई। कोई ऑर्डर नहीं भेजा गया। फिर जाँचें।',{exact:true}).waitFor({timeout:4000});
