@@ -12154,45 +12154,63 @@ test("split pickup clears the receipt when the returned order ID is an array", a
   expect(reads).toBe(2);
 });
 
-test("empty pickup reads distinguish an acknowledged plan from a different plan", async ({ page, baseURL }) => {
-  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Split pickup fixture is loopback-only");
-  const plan = "00000000-0000-4000-8000-000000000010";
-  const order = "00000000-0000-4000-8000-000000000015";
-  const ready = {part_id:"00000000-0000-4000-8000-000000000011",status:"READY",quantity:2,product_name:"परीक्षण अनाज",
-    pack:{sku_code:"QA-GRAIN"},quote:{quantity:2,currency:"INR",pickup_site_name:"शहर केंद्र",
-      opens_at:"2030-01-01T02:00:00",closes_at:"2030-01-01T03:00:00",pickup_fee:5,grand_total:40}};
-  const other = "00000000-0000-4000-8000-000000000020";
-  let writes = 0;
-  let reads = [];
-  await page.route("**/__franchise_pickup_fixture__/*", async route => {
-    const name = new URL(route.request().url()).pathname.split("/").at(-1);
-    if (name === "submit_my_franchise_p0_split_part") {
-      expect(route.request().postDataJSON()).toEqual({p_plan_id:plan,p_part_id:ready.part_id,p_reviewed:ready,p_confirmed:true});
-      writes++;
-      return route.fulfill({json:order});
+for (const [partial,title] of [
+  [false,"empty pickup reads distinguish an acknowledged plan from a different plan"],
+  [true,"partial pickup read retains the acknowledgement warning alongside remaining portions"]
+]) {
+  test(title, async ({ page, baseURL }) => {
+    test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Split pickup fixture is loopback-only");
+    const plan = "00000000-0000-4000-8000-000000000010";
+    const order = "00000000-0000-4000-8000-000000000015";
+    const ready = {part_id:"00000000-0000-4000-8000-000000000011",status:"READY",quantity:2,product_name:"परीक्षण अनाज",
+      pack:{sku_code:"QA-GRAIN"},quote:{quantity:2,currency:"INR",pickup_site_name:"शहर केंद्र",
+        opens_at:"2030-01-01T02:00:00",closes_at:"2030-01-01T03:00:00",pickup_fee:5,grand_total:40}};
+    const other = "00000000-0000-4000-8000-000000000020";
+    const pending = {part_id:"00000000-0000-4000-8000-000000000012",status:"PENDING",quantity:1};
+    let writes = 0;
+    let reads = [];
+    await page.route("**/__franchise_pickup_fixture__/*", async route => {
+      const name = new URL(route.request().url()).pathname.split("/").at(-1);
+      if (name === "submit_my_franchise_p0_split_part") {
+        expect(route.request().postDataJSON()).toEqual({p_plan_id:plan,p_part_id:ready.part_id,p_reviewed:ready,p_confirmed:true});
+        writes++;
+        return route.fulfill({json:order});
+      }
+      expect(name).toBe("read_my_franchise_p0_split_pickup");
+      const {p_plan_id} = route.request().postDataJSON();
+      reads.push(p_plan_id);
+      if (p_plan_id === plan && reads.length <= 2) return route.fulfill({json:[ready]});
+      if (partial && reads.length === 5) return route.fulfill({json:[{...ready,status:"SUBMITTED",order_id:order},pending]});
+      return route.fulfill({json:partial ? [pending] : []});
+    });
+    await page.goto("./?gs_split_pickup=fixture#/workspace/customer/cart");
+    await page.evaluate(async () => await (await import("./app.js")).catalogueReady);
+    const panel = page.getByRole("region",{name:"सामान के हिस्सों की अलग समीक्षा"});
+    const read = async id => {
+      await panel.getByLabel("पिकअप योजना का परीक्षण कोड").fill(id);
+      await panel.getByRole("button",{name:"हिस्से देखें"}).click();
+    };
+    await read(plan);
+    await panel.getByRole("checkbox").check();
+    await panel.getByRole("button",{name:"केवल यह परीक्षण हिस्सा दर्ज करें"}).click();
+    await expect(panel.getByText("इस हिस्से को सर्वर ने स्वीकार किया। ऑर्डर की सूची का मिलान बाकी है।",{exact:true})).toBeVisible();
+    await read(plan);
+    await expect(panel.locator(":scope > [role=status]")).toHaveText("पहले स्वीकार किया गया हिस्सा इस सूची में नहीं दिखा। उसे दोबारा दर्ज न करें। सूची फिर देखने के लिए ‘हिस्से देखें’ दबाएँ।");
+    await expect(panel.getByRole("article")).toHaveCount(partial ? 1 : 0);
+    if (partial) await expect(panel.getByRole("article")).toContainText("लंबित · समय और रकम की जाँच बाकी है।");
+    await expect(panel.getByRole("checkbox")).toHaveCount(0);
+    await expect(panel.getByRole("link",{name:"मेरे ऑर्डर देखें"})).toHaveCount(0);
+    await read(other);
+    await expect(panel.locator(":scope > [role=status]")).toHaveText(partial ? "हर हिस्सा अलग है। दर्ज हिस्से की अगली कार्रवाई ‘मेरे ऑर्डर’ में देखें।" : "इस जाँच में कोई पिकअप हिस्सा नहीं दिखा। कोड जाँचकर फिर ‘हिस्से देखें’ दबाएँ।");
+    await expect(panel.getByRole("article")).toHaveCount(partial ? 1 : 0);
+    expect(reads).toEqual([plan,plan,plan,other]);
+    if (partial) {
+      await read(plan);
+      await expect(panel.getByRole("link",{name:"मेरे ऑर्डर देखें"})).toBeVisible();
+      await expect(panel.getByRole("article")).toHaveCount(2);
+      await expect(panel.locator(":scope > [role=status]")).toHaveText("हर हिस्सा अलग है। दर्ज हिस्से की अगली कार्रवाई ‘मेरे ऑर्डर’ में देखें।");
+      expect(reads).toEqual([plan,plan,plan,other,plan]);
     }
-    expect(name).toBe("read_my_franchise_p0_split_pickup");
-    const {p_plan_id} = route.request().postDataJSON();
-    reads.push(p_plan_id);
-    return route.fulfill({json: p_plan_id === plan && reads.length <= 2 ? [ready] : []});
+    expect(writes).toBe(1);
   });
-  await page.goto("./?gs_split_pickup=fixture#/workspace/customer/cart");
-  await page.evaluate(async () => await (await import("./app.js")).catalogueReady);
-  const panel = page.getByRole("region",{name:"सामान के हिस्सों की अलग समीक्षा"});
-  const read = async id => {
-    await panel.getByLabel("पिकअप योजना का परीक्षण कोड").fill(id);
-    await panel.getByRole("button",{name:"हिस्से देखें"}).click();
-  };
-  await read(plan);
-  await panel.getByRole("checkbox").check();
-  await panel.getByRole("button",{name:"केवल यह परीक्षण हिस्सा दर्ज करें"}).click();
-  await expect(panel.getByText("इस हिस्से को सर्वर ने स्वीकार किया। ऑर्डर की सूची का मिलान बाकी है।",{exact:true})).toBeVisible();
-  await read(plan);
-  await expect(panel.getByRole("status")).toHaveText("पहले स्वीकार किया गया हिस्सा इस सूची में नहीं दिखा। उसे दोबारा दर्ज न करें। सूची फिर देखने के लिए ‘हिस्से देखें’ दबाएँ।");
-  await expect(panel.getByRole("article")).toHaveCount(0);
-  await read(other);
-  await expect(panel.getByRole("status")).toHaveText("इस जाँच में कोई पिकअप हिस्सा नहीं दिखा। कोड जाँचकर फिर ‘हिस्से देखें’ दबाएँ।");
-  await expect(panel.getByRole("article")).toHaveCount(0);
-  expect(reads).toEqual([plan,plan,plan,other]);
-  expect(writes).toBe(1);
-});
+}

@@ -58,10 +58,12 @@ export function mountSplitPickup(panel) {
       if (!current()) return;
       if (!Array.isArray(parts) || parts.length>4 || !parts.every(validPart) ||
           new Set(parts.map(part=>partKey(planId,part))).size!==parts.length) throw new Error("Invalid split pickup plan");
+      const listedKeys = new Set(parts.map(part => partKey(planId, part)));
+      const missingReceipt = [...acknowledgedOrders.keys()].some(key =>
+        key.startsWith(planId + ":") && !listedKeys.has(key));
+      const missingMessage = "पहले स्वीकार किया गया हिस्सा इस सूची में नहीं दिखा। उसे दोबारा दर्ज न करें। सूची फिर देखने के लिए ‘हिस्से देखें’ दबाएँ।";
       if (parts.length === 0) {
-        const hasReceipt = [...acknowledgedOrders.keys()].some(key => key.startsWith(planId + ":"));
-        status.textContent = hasReceipt
-          ? "पहले स्वीकार किया गया हिस्सा इस सूची में नहीं दिखा। उसे दोबारा दर्ज न करें। सूची फिर देखने के लिए ‘हिस्से देखें’ दबाएँ।"
+        status.textContent = missingReceipt ? missingMessage
           : "इस जाँच में कोई पिकअप हिस्सा नहीं दिखा। कोड जाँचकर फिर ‘हिस्से देखें’ दबाएँ।";
         return;
       }
@@ -137,7 +139,7 @@ export function mountSplitPickup(panel) {
         }
         list.append(article);
       }
-      status.textContent = waiting
+      status.textContent = missingReceipt ? missingMessage : waiting
         ? "इस हिस्से को सर्वर ने स्वीकार किया। ऑर्डर की सूची का मिलान बाकी है।"
         : "हर हिस्सा अलग है। दर्ज हिस्से की अगली कार्रवाई ‘मेरे ऑर्डर’ में देखें।";
     } catch {
