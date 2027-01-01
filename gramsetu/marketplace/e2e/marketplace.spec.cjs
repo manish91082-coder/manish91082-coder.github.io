@@ -1175,6 +1175,8 @@ test("split pickup guards a confirmed portion while the other stays pending on r
   });
 
   await page.goto("./?gs_split_pickup=fixture#/workspace/customer/cart");
+  const catalogueLoaded = () => page.evaluate(async () => Boolean(await (await import("./app.js")).catalogueReady));
+  expect(await catalogueLoaded()).toBe(true);
   const panel = page.getByRole("region", {name:"सामान के हिस्सों की अलग समीक्षा"});
   const parts = panel.getByRole("article");
   const read = async () => {
@@ -1193,11 +1195,42 @@ test("split pickup guards a confirmed portion while the other stays pending on r
   expect(writes).toBe(1);
 
   synced = true;
-  await page.reload();
-  await read();
+  const catalogueBody = fs.readFileSync(path.resolve(__dirname, "../catalogue-v0.5.json"));
+  let releaseCatalogue;
+  const catalogueGate = new Promise(resolve => { releaseCatalogue = resolve; });
+  await page.route("**/catalogue-v0.5.json", async route => {
+    await catalogueGate;
+    await route.fulfill({ contentType: "application/json", body: catalogueBody });
+  });
+  const catalogueRequest = page.waitForRequest(request =>
+    new URL(request.url()).pathname.endsWith("/catalogue-v0.5.json"));
+  const receipt = parts.first().getByRole("link", {name:"मेरे ऑर्डर देखें"});
+  try {
+    await page.reload({waitUntil:"domcontentloaded"});
+    await catalogueRequest;
+    await read();
+    await receipt.focus();
+  } finally {
+    releaseCatalogue();
+  }
+  expect(await catalogueLoaded()).toBe(true);
+  await expect(receipt).toBeFocused();
+  await expect(parts).toHaveCount(2);
   await expect(parts.first().getByRole("link",{name:"मेरे ऑर्डर देखें"})).toBeVisible();
   await expect(parts.nth(1)).toContainText("लंबित");
   await expect(parts.nth(1).getByRole("link",{name:"मेरे ऑर्डर देखें"})).toHaveCount(0);
+  expect(writes).toBe(1);
+  // The retained review belongs only to this visit and session.
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(parts).toHaveCount(0);
+  await expect(panel.getByLabel("पिकअप योजना का परीक्षण कोड")).toHaveValue("");
+  await read();
+  await receipt.click();
+  await expect(page).toHaveURL(/#\/workspace\/customer\/orders$/);
+  await expect(panel).toHaveCount(0);
+  await page.goBack();
+  await expect(panel.getByLabel("पिकअप योजना का परीक्षण कोड")).toHaveValue("");
+  await expect(parts).toHaveCount(0);
   expect(writes).toBe(1);
 });
 

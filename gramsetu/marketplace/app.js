@@ -800,7 +800,7 @@ function catalogueRecovery(heading="h1"){
  </section>`;
 }
 function catalogueRecoveryPage(){return `<div class="page-shell">${catalogueRecovery()}</div>`;}
-function render(){
+function render(retainedSplitPanel=null){
  if(easyTaskSpeech)stopPageSpeech();
  const r=route(),p=r.path;let c="";
  if(richCity){
@@ -901,8 +901,12 @@ function render(){
   mountGaonWalkin(root.querySelector("[data-gaon-walkin]"));
  }
  if(splitPickupEnabled(p)) {
-  $("app-main").insertAdjacentHTML("beforeend",renderSplitPickup());
-  mountSplitPickup(root.querySelector("[data-split-pickup]"));
+  if(retainedSplitPanel){
+   $("app-main").append(retainedSplitPanel);
+  }else{
+   $("app-main").insertAdjacentHTML("beforeend",renderSplitPickup());
+   mountSplitPickup(root.querySelector("[data-split-pickup]"));
+  }
  }
  if(demandSignalsEnabled(p)) {
   $("app-main").insertAdjacentHTML("beforeend",renderDemandSignals());
@@ -1169,7 +1173,11 @@ function loadCatalogue(){
   const retrySelector='[data-testid="catalogue-recovery-panel"] [data-action="retry-catalogue"]';
   const restoreRetry=focused?.matches(retrySelector);
   const restoreHeading=Boolean((richCity||path==="/search")&&oldMain&&focused===oldMain.querySelector("h1"));
-  render();
+  // Discovery data can arrive while the independent pickup review is in use.
+  const splitPanel=splitPickupEnabled(path)?root.querySelector("[data-split-pickup]"):null;
+  const splitFocus=splitPanel?.contains(focused)?focused:null;
+  render(splitPanel);
+  if(splitFocus?.isConnected)splitFocus.focus({preventScroll:true});
   const nextSearch=$("global-search");
   if(nextSearch && topDraft!==undefined){
    nextSearch.value=topDraft;
