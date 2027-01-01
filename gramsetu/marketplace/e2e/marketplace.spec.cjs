@@ -12124,3 +12124,32 @@ test("buyer wholesale quote dates recover on the original orders route", async (
   await expect(panel.getByRole("link", {name:"मेरे थोक अनुरोध"})).toBeFocused();
   expect(calls).toEqual(Array(3).fill("read_my_wholesale_rfq"));
 });
+
+test("split pickup clears the receipt when the returned order ID is an array", async ({page, baseURL}) => {
+  test.skip(!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(baseURL), "Loopback fixture only");
+  const plan = "00000000-0000-4000-8000-000000000010";
+  const order = "00000000-0000-4000-8000-000000000015";
+  let reads = 0;
+  await page.route("**/__franchise_pickup_fixture__/*", async route => {
+    expect(new URL(route.request().url()).pathname.split("/").at(-1)).toBe("read_my_franchise_p0_split_pickup");
+    expect(route.request().postDataJSON()).toEqual({p_plan_id:plan});
+    reads++;
+    return route.fulfill({json:[{part_id:"00000000-0000-4000-8000-000000000011",
+      quantity:1, status:"SUBMITTED", order_id:reads===1 ? order : [order], pack:{sku_code:"QA-GRAIN"},
+      quote:{currency:"INR",quantity:1,pickup_site_name:"परीक्षण केंद्र",pickup_fee:0,grand_total:40,
+        opens_at:"2030-01-01T02:00:00",closes_at:"2030-01-01T03:00:00"}}]});
+  });
+  await page.goto("./?gs_split_pickup=fixture#/workspace/customer/cart");
+  await page.evaluate(async () => await (await import("./app.js")).catalogueReady);
+  const panel = page.getByRole("region", {name:"सामान के हिस्सों की अलग समीक्षा"});
+  await panel.getByLabel("पिकअप योजना का परीक्षण कोड").fill(plan);
+  const read = panel.getByRole("button",{name:"हिस्से देखें"});
+  const receipt = panel.getByRole("link",{name:"मेरे ऑर्डर देखें"});
+  await read.click();
+  await expect(receipt).toBeVisible();
+  await read.click();
+  await expect(panel.getByRole("status")).toHaveText("परीक्षण योजना नहीं खुली। कोड और खाते की अनुमति जाँचें।");
+  await expect(receipt).toHaveCount(0);
+  await expect(panel.getByRole("article")).toHaveCount(0);
+  expect(reads).toBe(2);
+});

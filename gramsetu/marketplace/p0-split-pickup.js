@@ -4,6 +4,7 @@ import { formatPickupWindow } from "./pickup-window-review.js";
 
 const flag = "gs_split_pickup";
 const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
+const validUuid = value => typeof value === "string" && uuid.test(value);
 const money = new Intl.NumberFormat("hi-IN",{style:"currency",currency:"INR"});
 
 export const splitPickupEnabled = path => fixtureEnabled(flag) && path==="/workspace/customer/cart";
@@ -21,14 +22,14 @@ export function renderSplitPickup() {
 }
 
 function validPart(part) {
-  if (!uuid.test(part?.part_id) || !Number.isSafeInteger(part.quantity) || part.quantity<=0) return false;
+  if (!validUuid(part?.part_id) || !Number.isSafeInteger(part.quantity) || part.quantity<=0) return false;
   if (part.status==="PENDING") {
     const estimate = part.estimate;
     return estimate==null || (estimate.currency==="INR" && typeof estimate.site==="string" &&
       Number.isFinite(estimate.total) && estimate.total>0 && Date.parse(estimate.opens_at)<Date.parse(estimate.closes_at));
   }
   const quote = part.quote;
-  return ["READY","SUBMITTED"].includes(part.status) && (part.status!=="SUBMITTED" || uuid.test(part.order_id)) &&
+  return ["READY","SUBMITTED"].includes(part.status) && (part.status!=="SUBMITTED" || validUuid(part.order_id)) &&
     quote?.currency==="INR" && quote.quantity===part.quantity && typeof quote.pickup_site_name==="string" &&
     Number.isFinite(quote.pickup_fee) && quote.pickup_fee>=0 &&
     Number.isFinite(quote.grand_total) && quote.grand_total>0 &&
@@ -112,7 +113,7 @@ export function mountSplitPickup(panel) {
             try {
               const orderId = await rpc("submit_my_franchise_p0_split_part",{p_plan_id:planId,p_part_id:part.part_id,
                 p_reviewed:part,p_confirmed:true});
-              if (!uuid.test(orderId)) throw new Error("Invalid split pickup receipt");
+              if (!validUuid(orderId)) throw new Error("Invalid split pickup receipt");
               acknowledgedOrders.set(key,orderId.toLowerCase());
               if (current()) await read(planId);
             } catch {
