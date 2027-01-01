@@ -28,7 +28,7 @@ const response = {
         });
         const page = await context.newPage();
         await page.goto(origin);
-        const mount = (enabled, role = 'SELLER', paginate = false) => page.evaluate(async ({ enabled, role, label, response, paginate }) => {
+        const mount = (enabled, role = 'SELLER', paginate = false, amountMinor = 2000) => page.evaluate(async ({ enabled, role, label, response, paginate, amountMinor }) => {
           const app = await import('/statement.mjs');
           window.statement?.dispose();
           window.qa = { calls: [], offsets: [], response, current: true, defer: false, failNextPage: paginate };
@@ -44,7 +44,7 @@ const response = {
                 testOnly:true,scope:'PICKUP_AND_EXACT_WHOLESALE',nextOffset:paginate&&offset===0?20:null,wholesale:[],
                 wholesaleTruncated:false,payoutsEnabled:false,
                 rows:offset===0?[{label,kind:role==='SELLER'?'SELLER_PAYABLE':'FRANCHISE_SELLER_PAYABLE',
-                  state:'REVIEWED_STATEMENT_MATCH',amountMinor:2000,currency:'INR',reviewCurrent:true,paidBySystem:false}]:[]
+                  state:amountMinor===null?'AWAITING_ALLOCATION':'REVIEWED_STATEMENT_MATCH',amountMinor,currency:'INR',reviewCurrent:amountMinor!==null,paidBySystem:false}]:[]
               };
             },
             ...(enabled ? { readPayoutSchedule: async args => {
@@ -53,9 +53,20 @@ const response = {
               return qa.response;
             }} : {})
           });
-        }, { enabled, role, label, response, paginate });
+        }, { enabled, role, label, response, paginate, amountMinor });
 
         const check = page.getByRole('button', { name:'टेस्ट भुगतान की संभावित तारीख देखें' });
+        for (const [amount, display] of [
+          [12345, '₹123.45'], [0, '₹0.00'], [null, 'राशि उपलब्ध नहीं / लागू नहीं'],
+          [Number.MAX_SAFE_INTEGER - 1, '₹9,00,71,99,25,47,409.90'],
+          [Number.MAX_SAFE_INTEGER, '₹9,00,71,99,25,47,409.91']
+        ]) {
+          await mount(false, 'SELLER', false, amount);
+          await expect(page.locator('article').filter({has: page.getByRole('heading', {name:label})})
+            .getByText(display, {exact:true})).toBeVisible();
+          assert.deepEqual(await page.evaluate(() => qa.calls), []);
+        }
+        console.log('PASS exact fictional statement amounts at', width);
         await mount(false);
         await expect(page.getByRole('heading', { name:label })).toBeVisible();
         await expect(check).toHaveCount(0);

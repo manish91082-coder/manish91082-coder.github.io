@@ -5,7 +5,13 @@ const kinds={SELLER:'SELLER_PAYABLE',FRANCHISE:'FRANCHISE_SELLER_PAYABLE',COUNTE
 const status={AWAITING_ALLOCATION:'आवंटन अभी बाकी',AWAITING_OPS_CONFIRMATION:'संचालन पुष्टि बाकी — अंतिम देय नहीं',REVIEWED_STATEMENT_MATCH:'जाँचे विवरण से मेल — भुगतान नहीं',HISTORICAL_REVIEW_REQUIRED:'पुराना विवरण — नई जाँच बाकी',NO_DIRECT_PRODUCER_ALLOCATION:'इस ऑर्डर में उत्पादक को सीधा आवंटन नहीं',RECORDED_PAID_TITLE:'दर्ज थोक स्वामित्व के अलग भुगतान प्रमाण',HISTORICAL_EVIDENCE_REVOKED:'पुराना थोक प्रमाण — अब वर्तमान नहीं'};
 const base=['label','kind','state','amountMinor','currency','reviewCurrent','paidBySystem'],finance=['capturedMinor','refundedMinor','providerFeeMinor','providerFeeTaxMinor','sellerPayableMinor','counterPayableMinor','commissionPayableMinor','merchantServicePayableMinor','taxLiabilityMinor'];
 const exact=(v,k)=>v&&Object.getPrototypeOf(v)===Object.prototype&&Object.keys(v).length===k.length&&k.every(x=>Object.hasOwn(v,x)),minor=x=>Number.isSafeInteger(x)&&x>=0;
-const money=x=>x===null?'राशि उपलब्ध नहीं / लागू नहीं':new Intl.NumberFormat('hi-IN',{style:'currency',currency:'INR'}).format(x/100);
+const rupees=new Intl.NumberFormat('hi-IN',{style:'currency',currency:'INR'});
+function money(minorUnits){
+ if(minorUnits===null)return 'राशि उपलब्ध नहीं / लागू नहीं';
+ const paise=BigInt(minorUnits);
+ const fraction=String(paise%100n).padStart(2,'0');
+ return rupees.formatToParts(paise/100n).map(part=>part.type==='fraction'?fraction:part.value).join('');
+}
 const offsetOK=x=>Number.isInteger(x)&&x>=0&&x<=1000&&x%20===0;
 export function validateStatementPage(v,role,offset){
  if(!Object.hasOwn(kinds,role)||!offsetOK(offset)||!exact(v,['testOnly','scope','rows','nextOffset','wholesale','wholesaleTruncated','payoutsEnabled'])||v.testOnly!==true||v.scope!=='PICKUP_AND_EXACT_WHOLESALE'||v.payoutsEnabled!==false||!Array.isArray(v.rows)||v.rows.length>20||!Array.isArray(v.wholesale)||v.wholesale.length>20||typeof v.wholesaleTruncated!=='boolean'||!(v.nextOffset===null||v.nextOffset===offset+20&&offsetOK(v.nextOffset)))throw Error('STATEMENT_INVALID');

@@ -1995,7 +1995,7 @@
     },
     "gramsetu/marketplace/e2e/rich-city-seller-payout-schedule-restore.cjs": {
       "mode": "100644",
-      "sha256": "8e02f2d7ce66768efc5f9a239a6f7860ae8abb41dc7964f9e4b4a85cccc7a9a0"
+      "sha256": "18ba7fcc3cdf36b9d38790c746d6cfafdd1c3284b7b69edecaee8fda6ba9f67a"
     },
     "gramsetu/marketplace/e2e/rich-city-shell-bound-restore.cjs": {
       "mode": "100644",
@@ -4531,7 +4531,7 @@
     },
     "gramsetu/marketplace/rich-beneficiary-statement.mjs": {
       "mode": "100644",
-      "sha256": "4958ce0a57b7c538b4cfdeb3addce5401ef92773c8bd8f338654e3f706b28a3e"
+      "sha256": "cf8f8ffd12a76e2efe73793026fad10f57968f1607d21aeffa6051d66c92e48d"
     },
     "gramsetu/marketplace/rich-catalogue-action-review.mjs": {
       "mode": "100644",
@@ -11491,7 +11491,7 @@
     },
     "scripts/verify_gramsetu_fictional_producer_directory.py": {
       "mode": "100644",
-      "sha256": "82b95f2e224c51fb0ed2c53c860035caa3919c8b78156beb8beea44a8fe488f2"
+      "sha256": "60e1bf3c3c577d2778e2666b7538c79ef3b54959e242758cce1b0b70770b26e2"
     },
     "scripts/verify_gramsetu_finance_readback.py": {
       "mode": "100644",
