@@ -57,6 +57,7 @@ on:
       - 'scripts/verify_gramsetu_split_pickup_empty_read.py'
       - 'scripts/verify_gramsetu_split_pickup_partial_read.py'
       - 'scripts/verify_gramsetu_producer_first_click.py'
+      - 'scripts/verify_gramsetu_fictional_producer_directory.py'
       - 'scripts/reviewed-gramsetu-permission-native-binding.inventory'
       - 'scripts/reviewed-gramsetu-response-capture.inventory'
       - 'scripts/reviewed-gramsetu-listing-attribution.inventory'
@@ -73,6 +74,7 @@ on:
       - 'scripts/reviewed-gramsetu-split-pickup-empty-read.inventory'
       - 'scripts/reviewed-gramsetu-split-pickup-partial-read.inventory'
       - 'scripts/reviewed-gramsetu-producer-first-click.inventory'
+      - 'scripts/reviewed-gramsetu-fictional-producer-directory.inventory'
       - 'scripts/reviewed-gramsetu-permission-attribution.inventory'
       - 'scripts/reviewed-gramsetu-hindi-search-usability.inventory'
       - 'scripts/reviewed-gramsetu-hindi-locality-display.inventory'
@@ -175,7 +177,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$CURRENT_TRIGGER"
-          python3 scripts/verify_gramsetu_producer_first_click.py --repo . --sha "$CURRENT_TRIGGER"
+          python3 scripts/verify_gramsetu_fictional_producer_directory.py --repo . --sha "$CURRENT_TRIGGER"
           # Retain exact immutable V5.9 39-flag application evidence; V6 native
           # rebind remains a separate review, not implied by this historical run.
           git cat-file -e "$HISTORICAL_V59^{commit}" || git fetch --no-tags --depth=1 origin "$HISTORICAL_V59"

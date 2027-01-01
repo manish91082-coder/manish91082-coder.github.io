@@ -65,6 +65,7 @@ on:
       - "scripts/verify_gramsetu_split_pickup_empty_read.py"
       - "scripts/verify_gramsetu_split_pickup_partial_read.py"
       - "scripts/verify_gramsetu_producer_first_click.py"
+      - "scripts/verify_gramsetu_fictional_producer_directory.py"
       - "scripts/reviewed-gramsetu-producer-gate-diagnostics.inventory"
       - "scripts/reviewed-gramsetu-wholesale-quote-recovery.inventory"
       - "scripts/reviewed-gramsetu-food-bag-recovery.inventory"
@@ -74,6 +75,8 @@ on:
       - "scripts/reviewed-gramsetu-split-pickup-empty-read.inventory"
       - "scripts/reviewed-gramsetu-split-pickup-partial-read.inventory"
       - "scripts/reviewed-gramsetu-producer-first-click.inventory"
+      - "scripts/reviewed-gramsetu-fictional-producer-directory.inventory"
+      - 'scripts/qa/fictional-producer-directory/**'
       - "scripts/reviewed-gramsetu-hindi-search-usability.inventory"
       - "scripts/reviewed-gramsetu-hindi-locality-display.inventory"
       - "scripts/reviewed-gramsetu-hindi-locality-assertions.inventory"
@@ -617,6 +620,10 @@ jobs:
           node gramsetu/marketplace/e2e/rich-city-closed-v5-9-routes.cjs
           node gramsetu/marketplace/e2e/rich-city-saved-address-v5-9-packaged-dormant.cjs
           (cd gramsetu/marketplace/e2e; node rich-current-batch-signed-test.mjs; node rich-current-distributor-overview.cjs; node rich-current-seller-source-next.cjs; node rich-current-batch-aftercare-review.mjs; node rich-current-full-return-review.mjs; node rich-pickup-request-recovery.test.cjs; node rich-pickup-payment-recovery.test.cjs; node city-commercial-buyer-restore.cjs; node city-commercial-buyer-offline-restore.cjs; node city-commercial-quote-slot-busy.test.cjs; node city-commercial-cancellation-restore.cjs; node --test city-commercial-buyer-pack-validation.test.mjs)
+          NODE_PATH="$PWD/gramsetu/marketplace/e2e/node_modules" node --disable-proto=throw scripts/qa/fictional-producer-directory/test.mjs
+          NODE_PATH="$PWD/gramsetu/marketplace/e2e/node_modules" node --disable-proto=throw scripts/qa/fictional-producer-directory/boundary.test.mjs
+          NODE_PATH="$PWD/gramsetu/marketplace/e2e/node_modules" node --disable-proto=throw scripts/qa/fictional-producer-directory/duplicate.test.mjs
+          NODE_PATH="$PWD/gramsetu/marketplace/e2e/node_modules" node --disable-proto=throw scripts/qa/fictional-producer-directory/screen.cjs
           python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m["source_sha"]==sys.argv[2] and m["production_ready"] is False and m["deployable"] is False and m["server_runtime_included"] is False' "$GS_CLOSED_ARCHIVE_ROOT/review-manifest.json" "$EXPECTED_SHA"
 
 
@@ -683,7 +690,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          python3 scripts/verify_gramsetu_producer_first_click.py --repo . --sha "$EXPECTED_SHA"
+          python3 scripts/verify_gramsetu_fictional_producer_directory.py --repo . --sha "$EXPECTED_SHA"
           node scripts/qa/stock-lot-identity/check.mjs gramsetu/marketplace/city-commercial-stock.js
           GS_REVIEW_REPO="$PWD" GS_REVIEW_SOURCE_SHA="$EXPECTED_SHA" PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_gramsetu_rich_city_closed_v6_1.py
           scratch=$(mktemp -d)

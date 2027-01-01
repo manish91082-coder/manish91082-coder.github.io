@@ -1,0 +1,23 @@
+// Benign fictional malformed inputs only. No real dataset, browser, service or security testing.
+import assert from 'node:assert/strict';
+import {decide,project,simulatePrivateClaimIntent} from './decision.mjs';
+import {A,B,C,D,E,fixtures} from './fixtures.mjs';
+import {render} from './render.mjs';
+let n=0;const test=(label,fn)=>{fn();n++;console.log('PASS '+label)};
+const alter=(r,p)=>({...r,...p});const nested=(r,field,p)=>alter(r,{[field]:{...r[field],...p}});
+const no=(r)=>{const d=decide(r);assert.equal(d.decision,'WITHHELD');assert.equal(d.commercialState,'INACTIVE');assert.equal(d.orderability,'NOT_ORDERABLE');assert.equal(simulatePrivateClaimIntent(r,'SIMULATED_PRIVATE_INTENT_ONLY').decision,'WITHHELD')};
+const withoutOrigin={...A};delete withoutOrigin.origin;
+for(const [label,record] of [
+ ['missing origin',withoutOrigin],['UNKNOWN origin',alter(A,{origin:'UNKNOWN'})],['unreviewed origin',alter(A,{origin:'UNREVIEWED'})],['boxed origin',alter(A,{origin:new String('SYNTHETIC_SOURCE')})],['array origin',alter(A,{origin:['SYNTHETIC_SOURCE']})],['symbol origin',alter(A,{origin:Symbol('synthetic')})],
+ ['null input',null],['symbol input',Symbol('fiction')],['number input',1],['boolean input',true],['string input','fiction'],['array input',[A]],['boxed input',new String('fiction')],['null-prototype input',Object.assign(Object.create(null),A)],
+ ['boxed display name',alter(A,{displayName:new String(A.displayName)})],['array display name',alter(A,{displayName:[A.displayName]})],['symbol display name',alter(A,{displayName:Symbol('fiction')})],['arbitrary fictitious Z',alter(A,{displayName:'काल्पनिक उत्पादक Z'})],
+ ['mismatched product and category',nested(A,'product',{category:B.product.category})],['mismatched product name',nested(A,'product',{label:B.product.label})],['mismatched geography',nested(A,'geography',{locality:B.geography.locality})],['mismatched registration',alter(A,{registration:B.registration})],['boxed product evidence',nested(A,'product',{evidence:new String(A.product.evidence)})],['array date provenance',nested(A,'provenance',{asOf:[A.provenance.asOf]})],['symbol geography label',nested(A,'geography',{locality:Symbol('fiction')})],['unknown registration',alter(A,{registration:'UNKNOWN'})],['symbol registration',alter(A,{registration:Symbol('fiction')})],['wrong date',nested(A,'provenance',{asOf:'2027-01-02'})],
+ ['existing consent rejection',C],['existing conflict rejection',D],['existing private draft',E]
+])test(label,()=>no(record));
+test('getter on own approved field not invoked',()=>{let calls=0;const r={...A};Object.defineProperty(r,'origin',{get(){calls++;return 'SYNTHETIC_SOURCE'}});no(r);assert.equal(calls,0)});
+test('nested getter not invoked',()=>{let calls=0;const r={...A,product:{...A.product}};Object.defineProperty(r.product,'evidence',{get(){calls++;return 'VERIFIED_SYNTHETIC'}});no(r);assert.equal(calls,0)});
+test('proxy and revoked proxy denied without traps or throws',()=>{let calls=0;const p=new Proxy(A,{getOwnPropertyDescriptor(){calls++;throw Error('fiction')},getPrototypeOf(){calls++;throw Error('fiction')}});no(p);assert.equal(calls,0);const r=Proxy.revocable(A,{});r.revoke();no(r.proxy)});
+test('input coercion function never invoked',()=>{let calls=0;const r=alter(A,{displayName:{toString(){calls++;return A.displayName}}});no(r);assert.equal(calls,0)});
+test('array with accessor, holes or excessive length held without getter',()=>{let calls=0;const arr=[A];Object.defineProperty(arr,'0',{get(){calls++;return A}});for(const x of [arr,Array(1),Array(51).fill(A),new Proxy([A],{})]){assert.equal(project(x).status,'SYNTHETIC_INPUT_INVALID');assert.deepEqual(project(x).cards,[])}assert.equal(calls,0)});
+test('A/B exact approved tuple and public output labels unchanged, no private state or actions',()=>{for(const r of [A,B]){const d=decide(r);assert.equal(d.decision,'VISIBLE_FABRICATED_INACTIVE');assert.equal(d.publicCard.displayName,r.displayName);assert.equal(d.publicCard.commercialState,'INACTIVE');assert.equal(d.publicCard.orderability,'NOT_ORDERABLE');const intent=simulatePrivateClaimIntent(r,'SIMULATED_PRIVATE_INTENT_ONLY');assert.equal(intent.decision,'PRIVATE_INTENT_PENDING_REVIEW');assert.equal(intent.stored,false);assert.equal(intent.reviewed,false);assert.equal(intent.orderability,'NOT_ORDERABLE')}const p=project(fixtures);assert.equal(p.cards.length,2);assert.equal(p.withheldCount,3);assert.doesNotMatch(JSON.stringify(p),/FICTIONAL_PRIVATE/);assert.doesNotMatch(render(fixtures),/<button|<form|<script|https?:\/\/|FICTIONAL_PRIVATE/i)});
+console.log(`PASS ${n} R1-C1 benign fabricated boundary controls; no real data/network/activity`);
