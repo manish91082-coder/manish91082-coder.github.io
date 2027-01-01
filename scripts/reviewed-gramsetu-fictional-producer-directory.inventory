@@ -43,7 +43,7 @@
     },
     ".github/workflows/gramsetu-rich-shell-integration-qa.yml": {
       "mode": "100644",
-      "sha256": "842846702a50090b825877c3b62db996530b859c414307e40cff9320613a925e"
+      "sha256": "123e883a17810b2147e4de3ed7c6d22db34814e5a045cb7fbdfa9e899c5558b2"
     },
     "gramsetu/marketplace/BACKEND-PARALLEL-IMPLEMENTATION-PLAN-v1.0.md": {
       "mode": "100644",
@@ -11455,7 +11455,7 @@
     },
     "scripts/verify_gramsetu_fictional_producer_directory.py": {
       "mode": "100644",
-      "sha256": "2ec55bc2dfc74ffeb78a39efbb5a02bf400a17037ee24bfb0f3312d300b23218"
+      "sha256": "12efe032bb7aa394989d23974c0ef5db554b67c082cec444474835ae8e4a2544"
     },
     "scripts/verify_gramsetu_finance_readback.py": {
       "mode": "100644",

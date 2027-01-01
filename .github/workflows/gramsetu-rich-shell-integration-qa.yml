@@ -620,10 +620,6 @@ jobs:
           node gramsetu/marketplace/e2e/rich-city-closed-v5-9-routes.cjs
           node gramsetu/marketplace/e2e/rich-city-saved-address-v5-9-packaged-dormant.cjs
           (cd gramsetu/marketplace/e2e; node rich-current-batch-signed-test.mjs; node rich-current-distributor-overview.cjs; node rich-current-seller-source-next.cjs; node rich-current-batch-aftercare-review.mjs; node rich-current-full-return-review.mjs; node rich-pickup-request-recovery.test.cjs; node rich-pickup-payment-recovery.test.cjs; node city-commercial-buyer-restore.cjs; node city-commercial-buyer-offline-restore.cjs; node city-commercial-quote-slot-busy.test.cjs; node city-commercial-cancellation-restore.cjs; node --test city-commercial-buyer-pack-validation.test.mjs)
-          NODE_PATH="$PWD/gramsetu/marketplace/e2e/node_modules" node --disable-proto=throw scripts/qa/fictional-producer-directory/test.mjs
-          NODE_PATH="$PWD/gramsetu/marketplace/e2e/node_modules" node --disable-proto=throw scripts/qa/fictional-producer-directory/boundary.test.mjs
-          NODE_PATH="$PWD/gramsetu/marketplace/e2e/node_modules" node --disable-proto=throw scripts/qa/fictional-producer-directory/duplicate.test.mjs
-          NODE_PATH="$PWD/gramsetu/marketplace/e2e/node_modules" node --disable-proto=throw scripts/qa/fictional-producer-directory/screen.cjs
           python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m["source_sha"]==sys.argv[2] and m["production_ready"] is False and m["deployable"] is False and m["server_runtime_included"] is False' "$GS_CLOSED_ARCHIVE_ROOT/review-manifest.json" "$EXPECTED_SHA"
 
 
@@ -703,6 +699,10 @@ jobs:
           node gramsetu/marketplace/e2e/rich-city-closed-v6-1-routes.cjs
           node gramsetu/marketplace/e2e/rich-city-saved-address-v6-1-packaged-dormant.cjs
           node gramsetu/marketplace/e2e/rich-city-counter-assistance-restore.cjs
+          NODE_PATH="$PWD/gramsetu/marketplace/e2e/node_modules" node --disable-proto=throw scripts/qa/fictional-producer-directory/test.mjs
+          NODE_PATH="$PWD/gramsetu/marketplace/e2e/node_modules" node --disable-proto=throw scripts/qa/fictional-producer-directory/boundary.test.mjs
+          NODE_PATH="$PWD/gramsetu/marketplace/e2e/node_modules" node --disable-proto=throw scripts/qa/fictional-producer-directory/duplicate.test.mjs
+          NODE_PATH="$PWD/gramsetu/marketplace/e2e/node_modules" node --disable-proto=throw scripts/qa/fictional-producer-directory/screen.cjs
           python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m["source_sha"]==sys.argv[2] and m["version"]=="GS_RICH_CLOSED_REVIEW_V6_1" and len(m["files"])==155 and m["production_ready"] is False and m["deployable"] is False and m["server_runtime_included"] is False' "$GS_CLOSED_ARCHIVE_ROOT/review-manifest.json" "$EXPECTED_SHA"
 
 
