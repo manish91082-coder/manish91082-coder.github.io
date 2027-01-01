@@ -10787,11 +10787,11 @@
     },
     "scripts/qa/fictional-producer-directory/render.mjs": {
       "mode": "100644",
-      "sha256": "db8119a100dde0d7122e0d11f6036f2a2e72544d8a1fda5d0e178845fddcda13"
+      "sha256": "c9e87a64471e0f2440ea60907cc84f23e42220c6828ab54d56484920fc03d93e"
     },
     "scripts/qa/fictional-producer-directory/screen.cjs": {
       "mode": "100644",
-      "sha256": "6d8dbea4b2f412d0b1f27ff302e426a7d4fa615116569eab3447b4541aa19110"
+      "sha256": "679bc8a102abe8fe052dfb0213c8342d9dd0cf85716492ae804e385c3a45853b"
     },
     "scripts/qa/fictional-producer-directory/test.mjs": {
       "mode": "100644",
@@ -11491,7 +11491,7 @@
     },
     "scripts/verify_gramsetu_fictional_producer_directory.py": {
       "mode": "100644",
-      "sha256": "7349bc21a1331cea030b83e96c788032aa2ceb5b158c5e892ad613e34cc92556"
+      "sha256": "acb45f540e53119ca5fc492e10080d5728cff2ece3a1d452e0bdcf5c459982e3"
     },
     "scripts/verify_gramsetu_finance_readback.py": {
       "mode": "100644",

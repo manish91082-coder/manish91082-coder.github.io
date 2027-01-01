@@ -16,6 +16,9 @@ const {chromium} = require('playwright');
       for (const card of await cards.all()) {
         assert.equal(await card.isVisible(),true);
         assert.match(await card.innerText(),/INACTIVE · NOT_ORDERABLE/);
+        const badge = card.locator('.badge');
+        assert.equal(await badge.isVisible(),true);
+        assert.match(await badge.innerText(),/निष्क्रिय · ऑर्डर नहीं लिया जाता/);
       }
       assert.equal(await page.locator('button,a,form,input,script').count(),0);
       const boxes = await Promise.all((await cards.all()).map(card=>card.boundingBox()));
