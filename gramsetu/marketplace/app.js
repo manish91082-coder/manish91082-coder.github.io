@@ -513,6 +513,11 @@ function searchPage(r){
  if(districtName&&districtKnown)list=list.filter(p=>p.district===districtName);
  const context=[q?`आपने खोजा: “${esc(q)}”`:"सभी उत्पाद-संदर्भ",division&&divisionKnown?esc(DIV[division].short):"",districtName&&districtKnown?esc(catalogueDistrictLabel(districtName)):""].filter(Boolean).join(" · ");
  const invalidStatus=invalidDivision||invalidDistrict?`<p role="status" data-invalid-search-scope class="locality-coverage-note">${invalidDivision?"यह उत्पाद विभाग उपलब्ध नहीं है। ":""}${invalidDistrict?(S.districts.length?"यह जिला निर्देशिका में नहीं मिला। ":"जिला सूची अभी उपलब्ध नहीं है। "):""}सही विकल्प चुनकर फिर खोजें; इस चयन के परिणाम नहीं दिखाए जाएँगे।</p>`:"";
+ const retainedFilters=new URLSearchParams();
+ if(division&&divisionKnown)retainedFilters.set("division",division);
+ if(districtName&&districtKnown)retainedFilters.set("district",districtName);
+ const clearTerm=q&&!list.length&&!invalidDivision&&!invalidDistrict&&retainedFilters.size
+  ? `<a class="secondary-button" href="#/search?${esc(retainedFilters.toString())}">खोज शब्द हटाएँ और चुने हुए फ़िल्टर रखें</a>`:"";
  const queryField=`<form id="search-page-form" class="product-toolbar" role="search" aria-label="कैटलॉग में उत्पाद खोजें">
   <input class="field" type="search" name="q" aria-label="कैटलॉग में फिर से खोजें" style="flex:1;min-width:220px" value="${esc(q)}" placeholder="उत्पाद, जिला या स्थानीय नाम">`;
  if(!S.records.length)return `<div class="page-shell"><h1>उत्पाद खोजें</h1>${S.catalogueError?catalogueRecovery("h2"):catalogueLoading()}
@@ -527,7 +532,7 @@ function searchPage(r){
   <a class="secondary-button" href="#/search">फ़िल्टर साफ़ करें</a>
  </form>
  <div class="result-line"><span>${fmt(list.length)} उत्पाद-संदर्भ मिले</span><span>दिखाए गए परिणाम पृष्ठों में बाँटे गए हैं</span></div><p class="locality-coverage-note">जिला फ़िल्टर केवल जिले के नाम से exact-match वाले रिकॉर्ड दिखाता है। क्षेत्र/क्लस्टर/बहु-स्थान references raw location search से मिलेंगे, लेकिन किसी एक जिले में नहीं जोड़े जाते।</p>
- ${catalogueResults(list,"search",r.params)}${q?relatedCatalogueReferences(list,districtName||S.district):""}</div>`;
+ ${clearTerm}${catalogueResults(list,"search",r.params)}${q?relatedCatalogueReferences(list,districtName||S.district):""}</div>`;
 }
 // These aliases label existing district keys. They do not assign new locations or coverage.
 const districtHindiNames = new Map([

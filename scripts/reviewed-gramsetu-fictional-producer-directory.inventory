@@ -167,7 +167,7 @@
     },
     "gramsetu/marketplace/app.js": {
       "mode": "100644",
-      "sha256": "96e379beb046632199083a81f46e53402ada7ff43a07f5ae683b20cf03946668"
+      "sha256": "3f79e66ca4403f08bc5a1d3dc9438ee94fc483569a28d71f71908a74191a4564"
     },
     "gramsetu/marketplace/assisted-checkout-fixture.js": {
       "mode": "100644",
@@ -1987,7 +1987,7 @@
     },
     "gramsetu/marketplace/e2e/rich-city-search-scope-restore.cjs": {
       "mode": "100644",
-      "sha256": "2b29053256742d24fef069c045cff32c778501e971b4cffc5f50d36e59e3affd"
+      "sha256": "adcc60dc9d18af5b5adc09662bfd78db47a84243358df6e33e38e8fdea2bd0ec"
     },
     "gramsetu/marketplace/e2e/rich-city-seller-draft-v13-restore.cjs": {
       "mode": "100644",
@@ -11491,7 +11491,7 @@
     },
     "scripts/verify_gramsetu_fictional_producer_directory.py": {
       "mode": "100644",
-      "sha256": "2d01fb2a21e1f4cd3e656bc12cb8a9f235819fd6df2bf87ea6a72b8f4bbb1642"
+      "sha256": "c0f69a6dbbf8755f7160b02627110ff819d0e7119b4354b4c5e649d57f3400b0"
     },
     "scripts/verify_gramsetu_finance_readback.py": {
       "mode": "100644",

@@ -11,6 +11,22 @@ const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));
 const waitReady=async()=>{await page.waitForFunction(()=>document.querySelector('#search-page-form select[name=district]')?.options.length>=55);};
 await page.goto(base+'#/search?division=local-food&district=Ujjain');await waitReady();
 const count=await page.locator('.product-card').count();assert(count>0);const ids=await page.locator('.product-card').evaluateAll(x=>x.map(y=>y.dataset.productId));assert(ids.length&&new Set(ids).size===ids.length);assert.equal(await page.locator('#search-page-form select[name=district]').inputValue(),'Ujjain');assert.equal(await page.locator('[data-invalid-search-scope]').count(),0);
+const clearTerm=page.getByRole('link',{name:'खोज शब्द हटाएँ और चुने हुए फ़िल्टर रखें'});
+const scopedHash='#/search?division=local-food&district=Ujjain';
+assert.equal(await clearTerm.count(),0);
+await page.goto(base+scopedHash+'&q=fictional-no-match-041&page=7');
+await page.getByRole('heading',{name:'कोई उत्पाद-संदर्भ नहीं मिला'}).waitFor();
+assert.equal(await clearTerm.getAttribute('href'),scopedHash);
+await clearTerm.focus();
+await page.keyboard.press('Enter');
+await page.waitForURL(url=>url.hash===scopedHash);
+assert.deepEqual(await page.locator('.product-card').evaluateAll(cards=>cards.map(card=>card.dataset.productId)),ids);
+assert.equal(await page.locator('#search-page-form [name=q]').inputValue(),'');
+for(const query of ['district=fictional-absent','division=fictional-absent','q=fictional-no-match-041']){
+ await page.goto(base+'#/search?'+query+'&q=fictional-no-match-041');await waitReady();
+ assert.equal(await clearTerm.count(),0);
+}
+console.log('PASS catalogue no-match keyboard recovery retains department and district',width);
 await page.goto(base+'#/search?q='+encodeURIComponent('ＭＰ-０００１'));await waitReady();assert.equal(await page.locator('.product-card').count(),1);
 for(const [input,id] of [['MP–०००१','MP-0001'],['KBR – ०१ – ००१','KBR-01-001'],['CRAFT-००४०','CRAFT-0040']]){
  await page.goto(base+'#/search?q='+encodeURIComponent(input));await waitReady();
