@@ -21,6 +21,28 @@ for(const [i,[hindi,original]] of examples.entries()){
 }
 await detail.close();
 console.log('PASS product detail distinct, duplicate and fallback names',width);
+// Product district navigation uses the catalogue's exact raw district key.
+const localityPage=await ctx.newPage();
+const data=JSON.parse(fs.readFileSync(path.join(root,'catalogue-v0.5.json'),'utf8'));
+data.records=data.records.map((row,i)=>({
+ id:row.id,name:'Example '+i,name_hi:'नमूना '+i,kind:'product',category_group:'crafts',
+ district:i===0||i===1?'Agar Malwa':i===2?'Ujjain / Dewas':'Ujjain',
+ source_reference_scope:i===1?'CATEGORY_REFERENCE':'',description:''
+}));
+await localityPage.route('**/catalogue-v0.5.json',route=>route.fulfill({json:data}));
+for(const i of [1,2,0]){
+ await localityPage.goto(base+'#/product/'+encodeURIComponent(data.records[i].id));
+ await localityPage.getByRole('heading',{level:1,name:'नमूना '+i,exact:true}).waitFor();
+ const districtLink=localityPage.locator('.product-detail-hero a[href^="#/district?name="]');
+ assert.equal(await districtLink.count(),i===0?1:0,'exact district detail link');
+ if(i===0){
+  assert.equal(await districtLink.getAttribute('href'),'#/district?name=Agar%20Malwa');
+  await districtLink.focus();await localityPage.keyboard.press('Enter');
+  await localityPage.getByRole('heading',{name:'आगर मालवा · Agar Malwa से जुड़े उत्पाद'}).waitFor();
+  assert.deepEqual(await localityPage.locator('.product-card').evaluateAll(cards=>cards.map(c=>c.dataset.productId)),data.records.slice(0,2).map(r=>r.id));
+ }
+}
+await localityPage.close();console.log('PASS product district keyboard navigation and scope',width);
 const waitReady=async()=>{await page.waitForFunction(()=>document.querySelector('#search-page-form select[name=district]')?.options.length>=55);};
 await page.goto(base+'#/search?division=local-food&district=Ujjain');await waitReady();
 const count=await page.locator('.product-card').count();assert(count>0);const ids=await page.locator('.product-card').evaluateAll(x=>x.map(y=>y.dataset.productId));assert(ids.length&&new Set(ids).size===ids.length);assert.equal(await page.locator('#search-page-form select[name=district]').inputValue(),'Ujjain');assert.equal(await page.locator('[data-invalid-search-scope]').count(),0);

@@ -431,6 +431,9 @@ function product(id){
  if(isCatalogueService(p))return serviceReference(p);
  const d=divFor(p),m=DIV[d],referenceOnly=p.marketplace_reference_only===true;
  const has=(value)=>value!==undefined&&value!==null&&String(value).trim()!=="";
+ const locality=catalogueProductLocality(p);
+ const detailLocality=p.source_reference_scope!=="CATEGORY_REFERENCE"&&S.districts.includes(p.district)
+  ? `<a href="#/district?name=${encodeURIComponent(p.district)}" aria-label="${esc(catalogueDistrictLabel(p.district))} से जुड़े उत्पाद देखें">${locality}</a>`:locality;
  const originalName=typeof p.name==="string"?p.name.trim():"";
  const hindiName=typeof p.name_hi==="string"?p.name_hi.trim():"";
  const alternateName=hindiName&&originalName&&hindiName.normalize("NFC")!==originalName.normalize("NFC")
@@ -470,7 +473,7 @@ function product(id){
  ];
  return `<div class="page-shell"><div class="result-line"><a href="#/browse/${d}">← ${m.short} पर लौटें</a><span class="pill pending">सिर्फ खोज-संदर्भ</span></div>
  <div class="split-section product-detail-hero" style="align-items:start"><div class="product-art product-detail-art ${m.tone}" data-product-id="${esc(p.id)}"></div>
- <div><p class="eyebrow ${m.tone}">${m.name}</p><h1 style="color:var(--blue);font-size:34px;margin:8px 0 14px">${esc(hindiName||originalName)}</h1>${alternateName}<div class="product-meta"><span>${esc(p.id)}</span>${catalogueProductLocality(p)}</div><span class="status-pending" style="margin:14px 0">${referenceOnly?"केवल जिला संदर्भ":"विक्रेता पुष्टि बाकी"}</span><p style="color:var(--muted)">${esc(p.description_hi||p.description||"इस रिकॉर्ड का विवरण उपलब्ध नहीं।")}</p>
+ <div><p class="eyebrow ${m.tone}">${m.name}</p><h1 style="color:var(--blue);font-size:34px;margin:8px 0 14px">${esc(hindiName||originalName)}</h1>${alternateName}<div class="product-meta"><span>${esc(p.id)}</span>${detailLocality}</div><span class="status-pending" style="margin:14px 0">${referenceOnly?"केवल जिला संदर्भ":"विक्रेता पुष्टि बाकी"}</span><p style="color:var(--muted)">${esc(p.description_hi||p.description||"इस रिकॉर्ड का विवरण उपलब्ध नहीं।")}</p>
  ${descriptionResearchMarkup}
  ${!referenceOnly&&foodCatalogueGroups.has(p.category_group) ? `<section class="notice-panel" data-food-label-status aria-labelledby="food-label-heading">
   <strong id="food-label-heading">पैक की सामग्री, पोषण और एलर्जी</strong>
